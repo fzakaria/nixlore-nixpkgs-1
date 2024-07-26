@@ -1,55 +1,38 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glslang: add dev and lib outputs to prevent cross comp issues
-Date: Fri, 26 Jul 2024 04:39:14 +0000
-Message-ID: <330065.patch.9b7f1a391316@nixpkgs.nixlore.dev>
-In-Reply-To: <330065@nixpkgs.nixlore.dev>
-References: <330065@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] workflows/check-nixf-tidy.yml: init
+Date: Fri, 26 Jul 2024 04:48:28 +0000
+Message-ID: <330066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330065/commits/9b7f1a3913168bc9b9c070dbc9720dad1d06b49c
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330066
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/glslang/default.nix | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
-index 5fe11e35a434..fff581bae4f6 100644
---- a/pkgs/development/compilers/glslang/default.nix
-+++ b/pkgs/development/compilers/glslang/default.nix
-@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
-     hash = "sha256-slKBFq6NyWHQmJq/YR3LmbGnHyZgRg0hej90tZDOGzA=";
-   };
- 
-+  outputs = [ "bin" "out" "dev" ];
-+
-   # These get set at all-packages, keep onto them for child drvs
-   passthru = {
-     spirv-tools = spirv-tools;
-@@ -33,16 +35,19 @@ stdenv.mkDerivation rec {
- 
-   # This is a dirty fix for lib/cmake/SPIRVTargets.cmake:51 which includes this directory
-   postInstall = ''
--    mkdir $out/include/External
-+    mkdir -p $dev/include/External
-+    moveToOutput lib/pkgconfig "''${!outputDev}"
-+    moveToOutput lib/cmake "''${!outputDev}"
-   '';
- 
-   # Fix the paths in .pc, even though it's unclear if these .pc are really useful.
-   postFixup = ''
--    substituteInPlace $out/lib/pkgconfig/*.pc \
--      --replace '=''${prefix}//' '=/'
-+    substituteInPlace $dev/lib/pkgconfig/*.pc \
-+      --replace-fail '=''${prefix}//' '=/' \
-+      --replace-fail "includedir=$dev/$dev" "includedir=$dev"
- 
-     # add a symlink for backwards compatibility
--    ln -s $out/bin/glslang $out/bin/glslangValidator
-+    ln -s $dev/bin/glslang $dev/bin/glslangValidator
-   '';
- 
-   meta = with lib; {
+CC @inclyc @Sigmanificient (I saw you were working on such clean-ups) @rhendric (https://github.com/NixOS/nixpkgs/issues/313981#issuecomment-2232074936)
+
+Here is an example test: https://github.com/Aleksanaa/nixpkgs/pull/1/files
+
+This check will fail on:
+
+1. Parsing error (Thanks to the recursive decent parser, it is possible to get better error reporting than nix itself) https://github.com/nix-community/nixd/tree/main/libnixf#background--motivation
+2. Unused variables (function arguments, variable definition, unused `rec`, `with`, etc). This addresses https://github.com/NixOS/nixpkgs/issues/313981
+3. Escaping `with` (reference variables outside of `with` expression). This also partially addresses https://github.com/NixOS/nixpkgs/issues/208242
+
+It uses `nixf-tidy` in `nixf` package. The json output is processed by `jq` to form [GitHub workflow message](https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions#setting-an-error-message)s, which will be rendered in PR's 'Files changed' overview.
+
+Like the workflow of nixfmt check, this workflow only fails when regression occurs (that is, the old file has no errors, but errors occur after the change; or the new file has errors). This is to avoid some larger files that cannot pass nixf-tidy (such as all-packages.nix). A feature that filters errors based on the lines affected (in git diff) may be implemented, but may require nixf improvements and more testing to work well.
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330066
+base-commit: b250bc0454a64962c6b34d152961d1546ac4218d

@@ -1,15 +1,15 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] curl: 8.8.0 -> 8.9.0
-Date: Thu, 25 Jul 2024 23:56:18 +0000
-Message-ID: <329636.c2251591746@nixpkgs.nixlore.dev>
-In-Reply-To: <329636@nixpkgs.nixlore.dev>
-References: <329636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.el-easydraw: 1.2.0-unstable-2024-07-01 -> 1.2.0-unstable-2024-07-24
+Date: Fri, 26 Jul 2024 00:10:48 +0000
+Message-ID: <329960.merged.1721952648@nixpkgs.nixlore.dev>
+In-Reply-To: <329960@nixpkgs.nixlore.dev>
+References: <329960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329636#issuecomment-2251591746
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329960
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built `passthru.tests`, macos 12 x86_64. Built `pkgsMusl.curl.tests.withCheck` on nixos x86_64.
+Merged into master as d7136b1c8415a81756a76b3505e2078bc0cb9cb3.

@@ -1,65 +1,28 @@
-From: "jh-devv" <jesper.halenius@jh-devv.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 16/16] cosmic-player: lint
-Date: Fri, 26 Jul 2024 12:54:15 +0000
-Message-ID: <330167.patch.b3e691689bbf@nixpkgs.nixlore.dev>
-In-Reply-To: <330167@nixpkgs.nixlore.dev>
-References: <330167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luaPackages.rustaceanvim: 4.25.1 -> 5.0.0
+Date: Fri, 26 Jul 2024 12:54:23 +0000
+Message-ID: <330157.rc1693022197@nixpkgs.nixlore.dev>
+In-Reply-To: <330157.patch.25d45b3298ba@nixpkgs.nixlore.dev>
+References: <330157@nixpkgs.nixlore.dev> <330157.patch.25d45b3298ba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330167/commits/b3e691689bbfa0090d6f1c76081d4866b63e8b95
-X-GitHub-Login: sofiedotcafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330157#discussion_r1693022197
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-forgot to do this before :3
----
- pkgs/by-name/co/cosmic-player/package.nix | 28 +++++++++++------------
- 1 file changed, 14 insertions(+), 14 deletions(-)
+> diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+> @@ -9833,18 +9833,6 @@ final: prev:
+>      meta.homepage = "https://github.com/rust-lang/rust.vim/";
+>    };
+>  
+> -  rustaceanvim = buildNeovimPlugin {
 
-diff --git a/pkgs/by-name/co/cosmic-player/package.nix b/pkgs/by-name/co/cosmic-player/package.nix
-index 902c18f15c5f..b195227cd40f 100644
---- a/pkgs/by-name/co/cosmic-player/package.nix
-+++ b/pkgs/by-name/co/cosmic-player/package.nix
-@@ -1,4 +1,4 @@
--{ 
-+{
-   lib,
-   stdenv,
-   fetchFromGitHub,
-@@ -41,22 +41,22 @@ rustPlatform.buildRustPackage rec {
-       "smithay-clipboard-0.8.0" = "sha256-MqzynFCZvzVg9/Ry/zrbH5R6//erlZV+nmQ2St63Wnc=";
-       "taffy-0.3.11" = "sha256-SCx9GEIJjWdoNVyq+RZAGn0N71qraKZxf9ZWhvyzLaI=";
-       "winit-0.29.10" = "sha256-ScTII2AzK3SC8MVeASZ9jhVWsEaGrSQ2BnApTxgfxK4=";
--  };
-+    };
-   };
- 
--  nativeBuildInputs = [ 
--    just 
--    pkg-config 
--    makeBinaryWrapper 
--    rustPlatform.bindgenHook 
-+  nativeBuildInputs = [
-+    just
-+    pkg-config
-+    makeBinaryWrapper
-+    rustPlatform.bindgenHook
-   ];
--  
--  buildInputs = [ 
--    wayland 
--    libxkbcommon 
--    alsa-lib 
--    ffmpeg 
--    llvmPackages.clang 
-+
-+  buildInputs = [
-+    wayland
-+    libxkbcommon
-+    alsa-lib
-+    ffmpeg
-+    llvmPackages.clang
-   ];
- 
-   dontUseJustBuild = true;
+The hybrid way made sense while there was interrogations about how well we can support luarocks.org. It made it possible to bypass the nixpkgs lua infrastructure easily. 
+Now that the nixpkgs infra is a lot better and we have NURR, I believe we have robust enough bases to have something that would automate the
+```
+rustaceanvim = neovimUtils.buildNeovimPlugin { luaAttr = "rustaceanvim"; };
+```
+part.
+maybe sthg like `buildNeovimPlugin lua.pkgs.rustaceanvim` with lua coming from neovim. I dont have all the details in mind but something worth investigating. cc @GaetanLepage

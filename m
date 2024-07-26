@@ -1,15 +1,27 @@
-From: "WhiteBlackGoose" <WhiteBlackGoose@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] tuxedo-drivers: init at 4.6.1
-Date: Thu, 25 Jul 2024 20:38:20 +0000
-Message-ID: <293017.c2251354506@nixpkgs.nixlore.dev>
-In-Reply-To: <293017@nixpkgs.nixlore.dev>
-References: <293017@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 15:52:19 +0000
+Message-ID: <293017.rc1693286367@nixpkgs.nixlore.dev>
+In-Reply-To: <293017.patch.6c9d023f984a@nixpkgs.nixlore.dev>
+References: <293017@nixpkgs.nixlore.dev> <293017.patch.6c9d023f984a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017#issuecomment-2251354506
-X-GitHub-Login: WhiteBlackGoose
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017#discussion_r1693286367
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I copied default.nix and loaded the modules. Worked perfectly. Thank you.
+> diff --git a/nixos/modules/hardware/tuxedo-drivers.nix b/nixos/modules/hardware/tuxedo-drivers.nix
+> @@ -3,13 +3,20 @@
+> [...]
+>    {
+> -    options.hardware.tuxedo-keyboard = {
+> +    imports = [
+> +      (mkRenamedOptionModule [ "hardware" "tuxedo-keyboard" "enable" ] [ "hardware" "tuxedo-drivers" "enable" ])
+> +    ];
+> +
+> +    options.hardware.tuxedo-drivers = {
+>        enable = mkEnableOption (lib.mdDoc ''
+
+I think lib.mdDoc should no longer be used, see https://nixos.org/manual/nixpkgs/unstable#function-library-lib.options.mdDoc

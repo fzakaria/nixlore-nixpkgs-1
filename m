@@ -1,156 +1,134 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] cc-wrapper: add support for shadowstack hardening flag
-Date: Fri, 26 Jul 2024 07:56:25 +0000
-Message-ID: <330112.patch.b207b6ef740d@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] glibc: add option enableCETRuntimeDefault to runtime-enable CET by default
+Date: Fri, 26 Jul 2024 07:56:26 +0000
+Message-ID: <330112.patch.3ebc7bbf61df@nixpkgs.nixlore.dev>
 In-Reply-To: <330112@nixpkgs.nixlore.dev>
 References: <330112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112/commits/b207b6ef740dd402cfa96dac681c0523996835ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112/commits/3ebc7bbf61dfd9b0fa2bc65d6484ea9a44adb3e4
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2411.section.md        | 2 ++
- pkgs/build-support/cc-wrapper/add-hardening.sh           | 6 +++++-
- pkgs/development/compilers/gcc/default.nix               | 6 ++++++
- pkgs/development/compilers/llvm/common/clang/default.nix | 5 +++++
- pkgs/stdenv/darwin/default.nix                           | 1 +
- pkgs/stdenv/generic/make-derivation.nix                  | 1 +
- pkgs/stdenv/linux/bootstrap-tools-musl/default.nix       | 1 +
- pkgs/stdenv/linux/bootstrap-tools/default.nix            | 1 +
- pkgs/top-level/stage.nix                                 | 1 +
- 9 files changed, 23 insertions(+), 1 deletion(-)
+this appears to have been added to glibc because of the number
+of packages in some distributions that were built with CET enabled
+before a CET enabled machine was available to test for breakage
+with.
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index c27d948be4c2..7ca984a8eef4 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -242,6 +242,8 @@
-   - Nemo is now built with gtk-layer-shell support, note that for now it will be expected to see nemo-desktop
-     listed as a regular entry in Cinnamon Wayland session's window list applet.
- 
-+- The `shadowstack` hardening flag has been added, though disabled by default.
+we don't have that problem to such an extent and users of hardened
+systems will likely want to enable this by default.
+---
+ .../2.39-revert-cet-default-disable.patch     | 49 +++++++++++++++++++
+ pkgs/development/libraries/glibc/common.nix   |  5 +-
+ pkgs/development/libraries/glibc/default.nix  |  3 +-
+ 3 files changed, 55 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/libraries/glibc/2.39-revert-cet-default-disable.patch
+
+diff --git a/pkgs/development/libraries/glibc/2.39-revert-cet-default-disable.patch b/pkgs/development/libraries/glibc/2.39-revert-cet-default-disable.patch
+new file mode 100644
+index 000000000000..8590581daf0b
+--- /dev/null
++++ b/pkgs/development/libraries/glibc/2.39-revert-cet-default-disable.patch
+@@ -0,0 +1,49 @@
++Revert 55d63e731253de82e96ed4ddca2e294076cd0bc5
 +
- - Support for *runner registration tokens* has been [deprecated](https://gitlab.com/gitlab-org/gitlab/-/issues/380872)
-   in `gitlab-runner` 15.6 and is expected to be removed in `gitlab-runner` 18.0. Configuration of existing runners
-   should be changed to using *runner authentication tokens* by configuring
-diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
-index 0dca3b3347e5..fc457ed0134a 100644
---- a/pkgs/build-support/cc-wrapper/add-hardening.sh
-+++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
-@@ -32,7 +32,7 @@ if [[ -n "${hardeningEnableMap[fortify3]-}" ]]; then
- fi
++--- b/sysdeps/x86/cpu-features.c
+++++ a/sysdeps/x86/cpu-features.c
++@@ -110,7 +110,7 @@
++   if (!CPU_FEATURES_CPU_P (cpu_features, RTM_ALWAYS_ABORT))
++     CPU_FEATURE_SET_ACTIVE (cpu_features, RTM);
++ 
+++#if CET_ENABLED
++-#if CET_ENABLED && 0
++   CPU_FEATURE_SET_ACTIVE (cpu_features, IBT);
++   CPU_FEATURE_SET_ACTIVE (cpu_features, SHSTK);
++ #endif
++reverted:
++--- b/sysdeps/x86/cpu-tunables.c
+++++ a/sysdeps/x86/cpu-tunables.c
++@@ -35,17 +35,6 @@
++       break;								\
++     }
++ 
++-#define CHECK_GLIBC_IFUNC_CPU_BOTH(f, cpu_features, name, len)		\
++-  _Static_assert (sizeof (#name) - 1 == len, #name " != " #len);	\
++-  if (tunable_str_comma_strcmp_cte (&f, #name))				\
++-    {									\
++-      if (f.disable)							\
++-	CPU_FEATURE_UNSET (cpu_features, name)				\
++-      else								\
++-	CPU_FEATURE_SET_ACTIVE (cpu_features, name)			\
++-      break;								\
++-    }
++-
++ /* Disable a preferred feature NAME.  We don't enable a preferred feature
++    which isn't available.  */
++ #define CHECK_GLIBC_IFUNC_PREFERRED_OFF(f, cpu_features, name, len)	\
++@@ -142,13 +131,11 @@
++ 	    }
++ 	  break;
++ 	case 5:
++-	  {
++-	    CHECK_GLIBC_IFUNC_CPU_BOTH (n, cpu_features, SHSTK, 5);
++-	  }
++ 	  if (n.disable)
++ 	    {
++ 	      CHECK_GLIBC_IFUNC_CPU_OFF (n, cpu_features, LZCNT, 5);
++ 	      CHECK_GLIBC_IFUNC_CPU_OFF (n, cpu_features, MOVBE, 5);
+++	      CHECK_GLIBC_IFUNC_CPU_OFF (n, cpu_features, SHSTK, 5);
++ 	      CHECK_GLIBC_IFUNC_CPU_OFF (n, cpu_features, SSSE3, 5);
++ 	      CHECK_GLIBC_IFUNC_CPU_OFF (n, cpu_features, XSAVE, 5);
++ 	    }
+diff --git a/pkgs/development/libraries/glibc/common.nix b/pkgs/development/libraries/glibc/common.nix
+index 25a83b1dc6d2..382a1eea076d 100644
+--- a/pkgs/development/libraries/glibc/common.nix
++++ b/pkgs/development/libraries/glibc/common.nix
+@@ -37,6 +37,7 @@
+ , profilingLibraries ? false
+ , withGd ? false
+ , enableCET ? false
++, enableCETRuntimeDefault ? false
+ , extraBuildInputs ? []
+ , extraNativeBuildInputs ? []
+ , ...
+@@ -50,6 +51,7 @@ in
  
- if (( "${NIX_DEBUG:-0}" >= 1 )); then
--  declare -a allHardeningFlags=(fortify fortify3 stackprotector stackclashprotection pie pic strictoverflow format trivialautovarinit zerocallusedregs)
-+  declare -a allHardeningFlags=(fortify fortify3 shadowstack stackprotector stackclashprotection pie pic strictoverflow format trivialautovarinit zerocallusedregs)
-   declare -A hardeningDisableMap=()
+ assert withLinuxHeaders -> linuxHeaders != null;
+ assert withGd -> gd != null && libpng != null;
++assert enableCET == false -> !enableCETRuntimeDefault;
  
-   # Determine which flags were effectively disabled so we can report below.
-@@ -75,6 +75,10 @@ for flag in "${!hardeningEnableMap[@]}"; do
-           ;;
-       esac
-       ;;
-+    shadowstack)
-+      if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling shadowstack >&2; fi
-+      hardeningCFlagsBefore+=('-fcf-protection=return')
-+      ;;
-     stackprotector)
-       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling stackprotector >&2; fi
-       hardeningCFlagsBefore+=('-fstack-protector-strong' '--param' 'ssp-buffer-size=4')
-diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-index 5eb92fd701da..e5dcb1e0b331 100644
---- a/pkgs/development/compilers/gcc/default.nix
-+++ b/pkgs/development/compilers/gcc/default.nix
-@@ -430,6 +430,12 @@ pipe ((callFile ./common/builder.nix {}) ({
-       ) "stackclashprotection"
-       ++ optional (!atLeast11) "zerocallusedregs"
-       ++ optionals (!atLeast12) [ "fortify3" "trivialautovarinit" ]
-+      ++ optional (!(
-+        atLeast8
-+        && targetPlatform.isLinux
-+        && targetPlatform.isx86_64
-+        && targetPlatform.libc == "glibc"
-+      )) "shadowstack"
-       ++ optionals (langFortran) [ "fortify" "format" ];
-   };
+ stdenv.mkDerivation ({
+   version = version + patchSuffix;
+@@ -114,7 +116,8 @@ stdenv.mkDerivation ({
+       lib.optional (isAarch64 && isLinux) ./0001-aarch64-math-vector.h-add-NVCC-include-guard.patch
+     )
+     ++ lib.optional stdenv.hostPlatform.isMusl ./fix-rpc-types-musl-conflicts.patch
+-    ++ lib.optional stdenv.buildPlatform.isDarwin ./darwin-cross-build.patch;
++    ++ lib.optional stdenv.buildPlatform.isDarwin ./darwin-cross-build.patch
++    ++ lib.optional enableCETRuntimeDefault ./2.39-revert-cet-default-disable.patch;
  
-diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
-index 922eb8657cee..862c5cbb1178 100644
---- a/pkgs/development/compilers/llvm/common/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/common/clang/default.nix
-@@ -138,6 +138,11 @@ let
-       isClang = true;
-       hardeningUnsupportedFlagsByTargetPlatform = targetPlatform:
-         [ "fortify3" ]
-+        ++ lib.optional (
-+          (lib.versionOlder release_version "7")
-+          || !targetPlatform.isLinux
-+          || !targetPlatform.isx86_64
-+        ) "shadowstack"
-         ++ lib.optional (
-           (lib.versionOlder release_version "11")
-           || (targetPlatform.isAarch64 && (lib.versionOlder release_version "18.1"))
-diff --git a/pkgs/stdenv/darwin/default.nix b/pkgs/stdenv/darwin/default.nix
-index 5e5f2be12ba6..dcab951fdfcc 100644
---- a/pkgs/stdenv/darwin/default.nix
-+++ b/pkgs/stdenv/darwin/default.nix
-@@ -416,6 +416,7 @@ in
-                 isFromBootstrapFiles = true;
-                 hardeningUnsupportedFlags = [
-                   "fortify3"
-+                  "shadowstack"
-                   "stackclashprotection"
-                   "zerocallusedregs"
-                 ];
-diff --git a/pkgs/stdenv/generic/make-derivation.nix b/pkgs/stdenv/generic/make-derivation.nix
-index 952b8b66c10c..bda0060900dd 100644
---- a/pkgs/stdenv/generic/make-derivation.nix
-+++ b/pkgs/stdenv/generic/make-derivation.nix
-@@ -115,6 +115,7 @@ let
-     "format"
-     "fortify"
-     "fortify3"
-+    "shadowstack"
-     "pic"
-     "pie"
-     "relro"
-diff --git a/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix b/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
-index 4450679983ff..3b69f7c53194 100644
---- a/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
-+++ b/pkgs/stdenv/linux/bootstrap-tools-musl/default.nix
-@@ -17,6 +17,7 @@ derivation ({
-   isGNU = true;
-   hardeningUnsupportedFlags = [
-     "fortify3"
-+    "shadowstack"
-     "stackclashprotection"
-     "trivialautovarinit"
-     "zerocallusedregs"
-diff --git a/pkgs/stdenv/linux/bootstrap-tools/default.nix b/pkgs/stdenv/linux/bootstrap-tools/default.nix
-index 4450679983ff..3b69f7c53194 100644
---- a/pkgs/stdenv/linux/bootstrap-tools/default.nix
-+++ b/pkgs/stdenv/linux/bootstrap-tools/default.nix
-@@ -17,6 +17,7 @@ derivation ({
-   isGNU = true;
-   hardeningUnsupportedFlags = [
-     "fortify3"
-+    "shadowstack"
-     "stackclashprotection"
-     "trivialautovarinit"
-     "zerocallusedregs"
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index b0c7ec03827b..648b81f95a5c 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -292,6 +292,7 @@ let
-           pkgsExtraHardening = super';
-           stdenv = super'.withDefaultHardeningFlags (
-             super'.stdenv.cc.defaultHardeningFlags ++ [
-+              "shadowstack"
-               "stackclashprotection"
-               "trivialautovarinit"
-             ]
+   postPatch =
+     ''
+diff --git a/pkgs/development/libraries/glibc/default.nix b/pkgs/development/libraries/glibc/default.nix
+index 96a08178637d..490f29e99cfb 100644
+--- a/pkgs/development/libraries/glibc/default.nix
++++ b/pkgs/development/libraries/glibc/default.nix
+@@ -3,6 +3,7 @@
+ , profilingLibraries ? false
+ , withGd ? false
+ , enableCET ? if stdenv.hostPlatform.isx86_64 then "permissive" else false
++, enableCETRuntimeDefault ? false
+ , pkgsBuildBuild
+ , libgcc
+ }:
+@@ -16,7 +17,7 @@ let
+ in
+ 
+ (callPackage ./common.nix { inherit stdenv; } {
+-  inherit withLinuxHeaders withGd profilingLibraries enableCET;
++  inherit withLinuxHeaders withGd profilingLibraries enableCET enableCETRuntimeDefault;
+   pname = "glibc" + lib.optionalString withGd "-gd" + lib.optionalString (stdenv.cc.isGNU && libgcc==null) "-nolibgcc";
+ }).overrideAttrs(previousAttrs: {
+ 

@@ -1,44 +1,48 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [Backport release-24.05] chromium,chromedriver: 126.0.6478.182 -> 127.0.6533.72
-Date: Fri, 26 Jul 2024 21:29:10 +0000
-Message-ID: <330273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] chromium: fix `update.py` python3.12 compat
+Date: Fri, 26 Jul 2024 21:29:11 +0000
+Message-ID: <330273.patch.e2beea21b79c@nixpkgs.nixlore.dev>
+In-Reply-To: <330273@nixpkgs.nixlore.dev>
+References: <330273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330273/commits/e2beea21b79cdd9f05961570b9c11ba43232dbfb
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Manual backport of #330023 without the ninja 1.12 compat patches.
-
-Ref https://github.com/NixOS/nixpkgs/pull/330023#issuecomment-2252565461.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 793613662146fe14937e8b42e083733bbe663428)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/330273
-base-commit: 8c50662509100d53229d4be607f1a3a31157fa12
+ pkgs/applications/networking/browsers/chromium/update.py | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/browsers/chromium/update.py b/pkgs/applications/networking/browsers/chromium/update.py
+index d92a9dae8a8c..17bd20c1a794 100755
+--- a/pkgs/applications/networking/browsers/chromium/update.py
++++ b/pkgs/applications/networking/browsers/chromium/update.py
+@@ -1,5 +1,5 @@
+ #! /usr/bin/env nix-shell
+-#! nix-shell -i python -p python3 nix nixfmt-classic nix-prefetch-git
++#! nix-shell -i python -p python3Packages.looseversion nix nixfmt-classic nix-prefetch-git
+ 
+ """This script automatically updates chromium, google-chrome, chromedriver, and ungoogled-chromium
+ via upstream-info.nix."""
+@@ -15,7 +15,7 @@ import sys
+ from codecs import iterdecode
+ from collections import OrderedDict
+ from datetime import datetime
+-from distutils.version import LooseVersion
++from looseversion import LooseVersion
+ from os.path import abspath, dirname
+ from urllib.request import urlopen
+ 
+@@ -214,7 +214,7 @@ with urlopen(RELEASES_URL) as resp:
+         releases.append(get_latest_ungoogled_chromium_build(linux_stable_versions))
+ 
+     for release in releases:
+-        channel_name = re.findall("chrome\/platforms\/linux\/channels\/(.*)\/versions\/", release['name'])[0]
++        channel_name = re.findall("chrome/platforms/linux/channels/(.*)/versions/", release['name'])[0]
+ 
+         # If we've already found a newer release for this channel, we're
+         # no longer interested in it.

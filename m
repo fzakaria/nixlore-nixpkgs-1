@@ -1,39 +1,43 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] libpipeline: update gnu config scripts
-Date: Fri, 26 Jul 2024 07:56:30 +0000
-Message-ID: <330112.patch.97e18621b0be@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] systemd: re-enable bpf-framework
+Date: Fri, 26 Jul 2024 07:56:31 +0000
+Message-ID: <330112.patch.ef593db9caff@nixpkgs.nixlore.dev>
 In-Reply-To: <330112@nixpkgs.nixlore.dev>
 References: <330112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112/commits/97e18621b0be225b24a341b7a8d7d050419cdb2f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112/commits/ef593db9caff6d700c0c72ba03a7ee79a58c9575
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libpipeline/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+systemd meson.build apparently didn't check properly that the option was
+enabled in all code paths, so it was possible to build systemd such as
+--version would have -BPF_FRAMEWORK (properly disabled in config.h) with
+-Dbpf-framework=enabled.
 
-diff --git a/pkgs/development/libraries/libpipeline/default.nix b/pkgs/development/libraries/libpipeline/default.nix
-index 3630980353a5..3aeb79b46af8 100644
---- a/pkgs/development/libraries/libpipeline/default.nix
-+++ b/pkgs/development/libraries/libpipeline/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl }:
-+{ lib, stdenv, fetchurl, updateAutotoolsGnuConfigScriptsHook }:
+Fix the failing check, which was `clang -target bpf` breaking with
+zerocallusedregs hardening -- this is apparently a known problem as it's
+disabled in quite a few other packages that mention bpf in comment above
+the exception...
+
+Link: https://github.com/systemd/systemd/pull/33793
+---
+ pkgs/os-specific/linux/systemd/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index 68209a4e2ccb..7e99fce543ea 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -412,7 +412,8 @@ stdenv.mkDerivation (finalAttrs: {
+   hardeningDisable = [
+     # https://gcc.gnu.org/bugzilla/show_bug.cgi?id=111523
+     "trivialautovarinit"
+-  ];
++    # breaks clang -target bpf; should be fixed to filter target?
++  ] ++ (lib.optional withLibBPF "zerocallusedregs");
  
- stdenv.mkDerivation rec {
-   pname = "libpipeline";
-@@ -11,6 +11,10 @@ stdenv.mkDerivation rec {
- 
-   patches = lib.optionals stdenv.isDarwin [ ./fix-on-osx.patch ];
- 
-+  # necessary to build on FreeBSD native pending inclusion of
-+  # https://git.savannah.gnu.org/cgit/config.git/commit/?id=e4786449e1c26716e3f9ea182caf472e4dbc96e0
-+  nativeBuildInputs = [ updateAutotoolsGnuConfigScriptsHook ];
-+
-   meta = with lib; {
-     homepage = "http://libpipeline.nongnu.org";
-     description = "C library for manipulating pipelines of subprocesses in a flexible and convenient way";
+   nativeBuildInputs =
+     [

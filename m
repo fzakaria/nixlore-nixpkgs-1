@@ -1,19 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] live-server: init at 0.7.0
-Date: Fri, 26 Jul 2024 22:49:10 +0000
-Message-ID: <330279.c2253607656@nixpkgs.nixlore.dev>
-In-Reply-To: <330279@nixpkgs.nixlore.dev>
-References: <330279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.chart-studio: Remove nose dependency
+Date: Fri, 26 Jul 2024 22:49:29 +0000
+Message-ID: <330248.r2202832584@nixpkgs.nixlore.dev>
+In-Reply-To: <330248@nixpkgs.nixlore.dev>
+References: <330248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330279#issuecomment-2253607656
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330248#pullrequestreview-2202832584
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330279` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- live-server
+Changes requested.

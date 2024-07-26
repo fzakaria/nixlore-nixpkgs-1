@@ -1,59 +1,122 @@
-From: "joshheinrichs-shopify" <joshheinrichs-shopify@users.noreply.github.com>
+From: "Josh Heinrichs" <josh.heinrichs@shopify.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] percona: fix references to utilities in scripts
-Date: Fri, 26 Jul 2024 06:32:34 +0000
-Message-ID: <330085@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] percona: fix references to utilities in scripts
+Date: Fri, 26 Jul 2024 06:32:35 +0000
+Message-ID: <330085.patch.a5dcd41e27c1@nixpkgs.nixlore.dev>
+In-Reply-To: <330085@nixpkgs.nixlore.dev>
+References: <330085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330085
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330085/commits/a5dcd41e27c1330eb8333951938511c3a5e97f9c
 X-GitHub-Login: joshheinrichs-shopify
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+I encountered errors when attempting to run Vitess which calls out to
+mysqld_safe[1]. Several utilities are needed in order for it to run e.g.
+grep, sed, env, ps, date, hostname, etc.
 
-I encountered errors when attempting to run Vitess which calls out to mysqld_safe[^1]. Several utilities are needed in order for it to run e.g. grep, sed, env, ps, date, hostname, etc.
+Additionally, if ps, kill, and grep aren't available to
+scripts/CMakeLists.txt, mysqld_start can end up getting generated with
+syntax errors as FIND_PROC will be substituted into the script template
+as an empty string[2][3].
 
-Additionally, if ps, kill, and grep aren't available to scripts/CMakeLists.txt, mysqld_start can end up getting generated with syntax errors as FIND_PROC will be substituted into the script template as an empty string[^2][^3].
-
-The presence of systemd in percona-server_innovation seems to prevent mysqld_multi from being built on Linux so it gets patched conditionally.
+The presence of systemd in percona-server_innovation seems to prevent
+mysqld_multi from being built on Linux so it gets patched conditionally.
 
 This same patch could be applied to MySQL if desired.
 
-[^1]: https://github.com/vitessio/vitess/blob/v20.0.1/go/vt/mysqlctl/mysqld.go#L363-L369
-[^2]: https://github.com/percona/percona-server/blob/79c1086e8272ea96f162b25121b58e1b01ff853b/scripts/CMakeLists.txt#L255
-[^3]: https://github.com/percona/percona-server/blob/79c1086e8272ea96f162b25121b58e1b01ff853b/scripts/mysqld_safe.sh#L869
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1]: https://github.com/vitessio/vitess/blob/v20.0.1/go/vt/mysqlctl/mysqld.go#L363-L369
+[2]: https://github.com/percona/percona-server/blob/79c1086e8272ea96f162b25121b58e1b01ff853b/scripts/CMakeLists.txt#L255
+[3]: https://github.com/percona/percona-server/blob/79c1086e8272ea96f162b25121b58e1b01ff853b/scripts/mysqld_safe.sh#L869
 ---
+ pkgs/servers/sql/percona-server/innovation.nix | 17 ++++++++++++++---
+ pkgs/servers/sql/percona-server/lts.nix        | 16 +++++++++++++---
+ 2 files changed, 27 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330085
-base-commit: a3429d0088150594a9273a8c78b1af6c1dd93458
+diff --git a/pkgs/servers/sql/percona-server/innovation.nix b/pkgs/servers/sql/percona-server/innovation.nix
+index d19c17554226..27272410033f 100644
+--- a/pkgs/servers/sql/percona-server/innovation.nix
++++ b/pkgs/servers/sql/percona-server/innovation.nix
+@@ -1,9 +1,10 @@
+ { lib, stdenv, fetchurl, bison, cmake, pkg-config
+ , boost, icu, libedit, libevent, lz4, ncurses, openssl, perl, protobuf, re2, readline, zlib, zstd, libfido2
+ , numactl, cctools, CoreServices, developer_cmds, libtirpc, rpcsvc-proto, curl, DarwinTools, nixosTests
++, coreutils, procps, gnused, gnugrep, hostname, makeWrapper
+ , systemd
+ # Percona-specific deps
+-, coreutils, cyrus_sasl, gnumake, openldap
++, cyrus_sasl, gnumake, openldap
+ # optional: different malloc implementations
+ , withJemalloc ? false, withTcmalloc ? false, jemalloc, gperftools
+ }:
+@@ -20,8 +21,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-GeuifzqCkStmb4qYa8147XBHvMogYwfsn0FyHdO4WEg";
+   };
+ 
+-  nativeBuildInputs = [ bison cmake pkg-config ]
+-    ++ lib.optionals (!stdenv.isDarwin) [ rpcsvc-proto ];
++  nativeBuildInputs = [
++    bison cmake pkg-config makeWrapper
++    # required for scripts/CMakeLists.txt
++    coreutils gnugrep procps
++  ] ++ lib.optionals (!stdenv.isDarwin) [ rpcsvc-proto ];
+ 
+   patches = [
+     ./no-force-outline-atomics.patch # Do not force compilers to turn on -moutline-atomics switch
+@@ -88,6 +92,13 @@ stdenv.mkDerivation (finalAttrs: {
+     moveToOutput "lib/*.a" $static
+     so=${stdenv.hostPlatform.extensions.sharedLibrary}
+     ln -s libmysqlclient$so $out/lib/libmysqlclient_r$so
++
++    wrapProgram $out/bin/mysqld_safe --prefix PATH : ${lib.makeBinPath [ coreutils procps gnugrep gnused hostname ]}
++    wrapProgram $out/bin/mysql_config --prefix PATH : ${lib.makeBinPath [ coreutils gnused ]}
++    wrapProgram $out/bin/ps_mysqld_helper --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep ]}
++    wrapProgram $out/bin/ps-admin --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep ]}
++  '' + lib.optionalString stdenv.isDarwin ''
++    wrapProgram $out/bin/mysqld_multi --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep ]}
+   '';
+ 
+   passthru = {
+diff --git a/pkgs/servers/sql/percona-server/lts.nix b/pkgs/servers/sql/percona-server/lts.nix
+index 4531a2db7b7a..19e81654dd7b 100644
+--- a/pkgs/servers/sql/percona-server/lts.nix
++++ b/pkgs/servers/sql/percona-server/lts.nix
+@@ -1,8 +1,9 @@
+ { lib, stdenv, fetchurl, bison, cmake, pkg-config
+ , boost, icu, libedit, libevent, lz4, ncurses, openssl, perl, protobuf, re2, readline, zlib, zstd, libfido2
+ , numactl, cctools, CoreServices, developer_cmds, libtirpc, rpcsvc-proto, curl, DarwinTools, nixosTests
++, coreutils, procps, gnused, gnugrep, hostname, makeWrapper
+ # Percona-specific deps
+-, coreutils, cyrus_sasl, gnumake, openldap
++, cyrus_sasl, gnumake, openldap
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -14,8 +15,11 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-iktEvZz3mjjmJ16PX51OjSwwiFS3H9W/XRco//Q6aEQ=";
+   };
+ 
+-  nativeBuildInputs = [ bison cmake pkg-config ]
+-    ++ lib.optionals (!stdenv.isDarwin) [ rpcsvc-proto ];
++  nativeBuildInputs = [
++    bison cmake pkg-config makeWrapper
++    # required for scripts/CMakeLists.txt
++    coreutils gnugrep procps
++  ] ++ lib.optionals (!stdenv.isDarwin) [ rpcsvc-proto ];
+ 
+   patches = [
+     ./no-force-outline-atomics.patch # Do not force compilers to turn on -moutline-atomics switch
+@@ -73,6 +77,12 @@ stdenv.mkDerivation (finalAttrs: {
+     moveToOutput "lib/*.a" $static
+     so=${stdenv.hostPlatform.extensions.sharedLibrary}
+     ln -s libmysqlclient$so $out/lib/libmysqlclient_r$so
++
++    wrapProgram $out/bin/mysqld_safe --prefix PATH : ${lib.makeBinPath [ coreutils procps gnugrep gnused hostname ]}
++    wrapProgram $out/bin/mysql_config --prefix PATH : ${lib.makeBinPath [ coreutils gnused ]}
++    wrapProgram $out/bin/ps_mysqld_helper --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep ]}
++    wrapProgram $out/bin/ps-admin --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep ]}
++    wrapProgram $out/bin/mysqld_multi --prefix PATH : ${lib.makeBinPath [ coreutils gnugrep ]}
+   '';
+ 
+   passthru = {

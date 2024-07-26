@@ -1,51 +1,60 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] faiss: 1.7.4 -> 1.8.0
-Date: Fri, 26 Jul 2024 14:54:27 +0000
-Message-ID: <330191@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] faiss: 1.7.4 -> 1.8.0
+Date: Fri, 26 Jul 2024 14:54:28 +0000
+Message-ID: <330191.patch.9e6bb0d03195@nixpkgs.nixlore.dev>
+In-Reply-To: <330191@nixpkgs.nixlore.dev>
+References: <330191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330191
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330191/commits/9e6bb0d0319583070bcf60bbd30999d1d1cd0137
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 (cherry picked from commit 39dc5d0d768ec5cb51636b449f08fefd96c70745)
-
-Trying to recover @bcdrwin's https://github.com/NixOS/nixpkgs/pull/313192
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/science/math/faiss/default.nix       | 14 ++------------
+ 1 file changed, 2 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330191
-base-commit: 8d65389cd8eab1309e7f9141fef46bd64e9ed307
+diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
+index ac19356d1a73..3e1b9f1536d0 100644
+--- a/pkgs/development/libraries/science/math/faiss/default.nix
++++ b/pkgs/development/libraries/science/math/faiss/default.nix
+@@ -1,7 +1,6 @@
+ { lib
+ , config
+ , fetchFromGitHub
+-, fetchpatch2
+ , stdenv
+ , cmake
+ , cudaPackages ? { }
+@@ -26,7 +25,7 @@
+ 
+ let
+   pname = "faiss";
+-  version = "1.7.4";
++  version = "1.8.0";
+ 
+   inherit (cudaPackages) flags backendStdenv;
+ 
+@@ -51,18 +50,9 @@ stdenv.mkDerivation {
+     owner = "facebookresearch";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-WSce9X6sLZmGM5F0ZkK54VqpIy8u1VB0e9/l78co29M=";
++    hash = "sha256-nS8nhkNGGb2oAJKfr/MIAZjAwMxBGbNd16/CkEtv67I=";
+   };
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      # Replace distutils with packaging for version checks
+-      url = "https://github.com/facebookresearch/faiss/commit/c540e762ca0ecf8f43da0bfc215da148c5cf420e.patch";
+-      includes = [ "faiss/python/loader.py" ];
+-      hash = "sha256-yMHAXo0+oDXknSpv1fxUgil3R/WG1+vTLyxvwVR3VtE=";
+-    })
+-  ];
+-
+   postPatch = ''
+     # Remove the following substituteInPlace when updating
+     # to a release that contains change from PR

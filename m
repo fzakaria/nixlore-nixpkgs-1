@@ -1,81 +1,49 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "kkoniuszy" <kkoniuszy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.kaleido: init at 0.2.1
-Date: Fri, 26 Jul 2024 05:32:01 +0000
-Message-ID: <330071.patch.fceea996df7c@nixpkgs.nixlore.dev>
-In-Reply-To: <330071@nixpkgs.nixlore.dev>
-References: <330071@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwig-studio5: 5.1.9 -> 5.2
+Date: Fri, 26 Jul 2024 05:38:07 +0000
+Message-ID: <330072@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330071/commits/fceea996df7c2bf48481b6b3babf658a3b2c8a7e
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330072
+X-GitHub-Login: kkoniuszy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/kaleido/default.nix        | 42 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/kaleido/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/kaleido/default.nix b/pkgs/development/python-modules/kaleido/default.nix
-new file mode 100644
-index 000000000000..4cf8ef04da1c
---- /dev/null
-+++ b/pkgs/development/python-modules/kaleido/default.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "kaleido";
-+  version = "0.2.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "plotly";
-+    repo = "Kaleido";
-+    rev = "refs/tags/v${version}.post1";
-+    hash = "sha256-D9ttX1EefoM9KN6kdXqk/SgGCKE1vv8ayxbl8A1rJHg=";
-+  };
-+
-+  sourceRoot = "${src.name}/repos/kaleido/py";
-+
-+  postPatch = ''
-+    # this file is ignored on the repository, but required to build
-+    echo "__version__ = '${version}'" > kaleido/_version.py
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  pythonImportsCheck = [
-+    "kaleido"
-+    "kaleido.scopes"
-+  ];
-+
-+  doCheck = false; # requires network to fetch data
-+
-+  meta = {
-+    description = "Fast static image export for web-based visualization libraries with zero dependencies";
-+    homepage = "https://github.com/plotly/Kaleido";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7c5ac7cbb3fc..bc0326033432 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6494,6 +6494,8 @@ self: super: with self; {
- 
-   kaldi-active-grammar = callPackage ../development/python-modules/kaldi-active-grammar { };
- 
-+  kaleido =  callPackage ../development/python-modules/kaleido { };
-+
-   kanidm = callPackage ../development/python-modules/kanidm { };
- 
-   kaptan = callPackage ../development/python-modules/kaptan { };
+https://www.bitwig.com/dl/Bitwig%20Studio/5.2/release_notes/
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330072
+base-commit: 7bc54752866c67e60d543f3d11cc174ea87d58c9

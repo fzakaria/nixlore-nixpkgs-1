@@ -1,51 +1,35 @@
-From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
+From: "jh-devv" <jesper.halenius@jh-devv.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/16] (deprecated) cosmic-player: init at unstable-2024-03-13
-Date: Fri, 26 Jul 2024 12:53:59 +0000
-Message-ID: <330167@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/16] maintainers: add jh-devv
+Date: Fri, 26 Jul 2024 12:54:00 +0000
+Message-ID: <330167.patch.d4412fa4d213@nixpkgs.nixlore.dev>
+In-Reply-To: <330167@nixpkgs.nixlore.dev>
+References: <330167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330167/commits/d4412fa4d2137b0a1a8c7008900f65b413d4a23d
 X-GitHub-Login: sofiedotcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Media Player for the COSMIC Desktop Environment.
-
-Please note, the project is still heavily work in progress, so expect it not being so finished and stable!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330167
-base-commit: a957a602759debf387f20ab9171eb4631725ad6b
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index f9b93e2b2dde..99a9f4022e09 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -9454,6 +9454,12 @@
+     githubId = 6445082;
+     name = "Joseph Lukasik";
+   };
++  jh-devv = {
++    email = "jesper.halenius@jh-devv.com";
++    github = "jh-devv";
++    githubId = 122896463;
++    name = "Jesper Halenius";
++  };
+   jhh = {
+     email = "jeff@j3ff.io";
+     github = "jhh";

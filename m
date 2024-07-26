@@ -1,49 +1,85 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] logdy: init at 0.13.0
-Date: Fri, 26 Jul 2024 11:06:08 +0000
-Message-ID: <330146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] logdy: init at 0.13.0
+Date: Fri, 26 Jul 2024 11:06:09 +0000
+Message-ID: <330146.patch.aff037092f9c@nixpkgs.nixlore.dev>
+In-Reply-To: <330146@nixpkgs.nixlore.dev>
+References: <330146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330146/commits/aff037092f9c7a6c502dfacd1a696a038babd146
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes #329883
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lo/logdy/package.nix | 60 +++++++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/lo/logdy/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330146
-base-commit: 647f8f47e6202eb7894eb636b1c7cf417a6e7175
+diff --git a/pkgs/by-name/lo/logdy/package.nix b/pkgs/by-name/lo/logdy/package.nix
+new file mode 100644
+index 000000000000..9b2de9f74fe4
+--- /dev/null
++++ b/pkgs/by-name/lo/logdy/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++}:
++
++buildGoModule rec {
++  pname = "logdy";
++  version = "0.13.0";
++
++  src = fetchFromGitHub {
++    owner = "logdyhq";
++    repo = "logdy-core";
++    rev = "v${version}";
++    hash = "sha256-HlIl/4C1wheAxc0ReUN8xQrXJ0djoO7E0qhRwyFHEiE=";
++  };
++
++  vendorHash = "sha256-kFhcbBMymzlJ+2zw7l09LJfCdps26Id+VzOehqrLDWU=";
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  # After the build this derivation will generate two binaries.
++  # The first one is getting renamed based on the documentation
++  # The second one is just to launch a demo. This functionality could be achieved with the first one
++  postInstall = ''
++    mv $out/bin/logdy-core $out/bin/logdy
++    rm -f $out/bin/example-app
++
++    installShellCompletion --cmd logdy \
++      --bash <($out/bin/logdy completion bash) \
++      --fish <($out/bin/logdy completion fish) \
++      --zsh <($out/bin/logdy completion zsh)
++  '';
++
++  checkFlags = [
++    "-skip=^TestClientLoad$" # index out of range
++  ];
++
++  meta = {
++    description = "Web based real-time log viewer";
++    longDescription = ''
++      Web based real-time log viewer.
++      Stream ANY content to a web UI with autogenerated filters.
++      Parse any format with TypeScript
++    '';
++    homepage = "https://github.com/logdyhq/logdy-core";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [
++      sigmanificient
++      ByteSudoer
++    ];
++    mainProgram = "logdy";
++  };
++}

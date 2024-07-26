@@ -1,52 +1,43 @@
-From: "MrQubo" <MrQubo@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: imhex: Pattern files not found if used from nix-shell
-Date: Fri, 26 Jul 2024 21:27:54 +0000
-Message-ID: <330271@nixpkgs.nixlore.dev>
+Subject: odamex: missing desktop files
+Date: Fri, 26 Jul 2024 21:28:54 +0000
+Message-ID: <330272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330271
-X-GitHub-Login: MrQubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330272
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-
-The list of pattern files to import is empty if imhex is run from nix-shell. Works correctly if installed using nix-env.
+The odamex derivation lacks desktop files.
 
 ### Steps To Reproduce
-
-1. `nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/b93b4e9b527904aadf52dba6ca35efde2067cbd4.tar.gz -p imhex --run 'imhex /bin/sh'`
-or
-`nix-shell -I nixpkgs=https://github.com/eclairevoyant/nixpkgs/archive/imhex-fix.tar.gz -p imhex --run 'imhex /bin/sh'`
-
-Version of imhex from unstable and nixos-24.05 crashes. Commit b93b4e9b527904aadf52dba6ca35efde2067cbd4 is the latest working version of imhex. The second command is the not yet merged fix. The issue is present in both version.
-
-2. Go to `File` > `Import...` > `Pattern file`.
-3. The list of files is empty.
+Steps to reproduce the behavior:
+1. ?
 
 ### Expected behavior
+The derivation should have desktop files.
 
-The list should contain .hexpat files form imhex database.
+### Additional context
+The upstream repository [has these](https://github.com/odamex/odamex/tree/stable/installer/arch) in its package for Arch Linux, but they are generic (the `/usr/share/doom` path _might_ need tweaking, though). Preferably use these over homemade ones, as these have the upstream seal of approval.
 
 ### Notify maintainers
-
-@kashw2 @cafkafk
+(unmaintained, if I am interpreting correctly)
 
 ### Metadata
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 6.6.41, NixOS, 24.05 (Uakari), 24.05.3164.63d37ccd2d17`
+ - host os: `Linux 6.10.0, NixOS, 24.11 (Vicuna), 24.11pre657537.5ad6a14c6bf0`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.18.5`
- - channels(nix): `""`
- - channels(root): `"home-manager-24.05.tar.gz, nixos-24.05, nixos-hardware, nixos-unstable, nur"`
+ - channels(root): `"nixos"`
  - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 ```
-
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -55,4 +46,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/330271
+GitHub: https://github.com/NixOS/nixpkgs/issues/330272

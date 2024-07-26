@@ -1,15 +1,15 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.ms-vscode-cpptools: 1.20.5 -> 1.21.4
-Date: Fri, 26 Jul 2024 16:39:40 +0000
-Message-ID: <330165.c2253115722@nixpkgs.nixlore.dev>
-In-Reply-To: <330165@nixpkgs.nixlore.dev>
-References: <330165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 6.1.1.36333 -> 6.1.5.37534 for darwin and 6.1.1.443 -> 6.1.5.871 for linux
+Date: Fri, 26 Jul 2024 16:40:10 +0000
+Message-ID: <330212.r2202271346@nixpkgs.nixlore.dev>
+In-Reply-To: <330212@nixpkgs.nixlore.dev>
+References: <330212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330165#issuecomment-2253115722
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330212#pullrequestreview-2202271346
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason now I'm getting a permission denied error when running the executables even though they're +x.
+Please reword commit to `zoom-us: 6.1.1.36333 -> 6.1.5.37534 for darwin and 6.1.1.443 -> 6.1.5.871 for linux`

@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php82Packages.phan: 5.4.3 -> 5.4.4
-Date: Fri, 26 Jul 2024 05:52:36 +0000
-Message-ID: <330076.patch.92b874a0217e@nixpkgs.nixlore.dev>
-In-Reply-To: <330076@nixpkgs.nixlore.dev>
-References: <330076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.kaleido: init at 0.2.1
+Date: Fri, 26 Jul 2024 05:53:39 +0000
+Message-ID: <330071.c2252025814@nixpkgs.nixlore.dev>
+In-Reply-To: <330071@nixpkgs.nixlore.dev>
+References: <330071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330076/commits/92b874a0217e7e8e894d43fb1db717cc0285b7b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330071#issuecomment-2252025814
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/php-packages/phan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/php-packages/phan/default.nix b/pkgs/development/php-packages/phan/default.nix
-index af95847c37bf..bfa5b81aa1b1 100644
---- a/pkgs/development/php-packages/phan/default.nix
-+++ b/pkgs/development/php-packages/phan/default.nix
-@@ -7,13 +7,13 @@
- (php.withExtensions ({ enabled, all }: enabled ++ (with all; [ ast ]))).buildComposerProject
-   (finalAttrs: {
-     pname = "phan";
--    version = "5.4.3";
-+    version = "5.4.4";
- 
-     src = fetchFromGitHub {
-       owner = "phan";
-       repo = "phan";
-       rev = finalAttrs.version;
--      hash = "sha256-O0dtnDsz6X99B99VbRQf3Wr/xJfsJqd+2l5Z5iWxHyU=";
-+      hash = "sha256-9kHTDuCvh0qV6Av6uLD0t4vJO5XLL9dgRAgaREsV7zM=";
-     };
- 
-     vendorHash = "sha256-yE85MBseJa0VGV5EbjT0te4QT3697YvtumGkMMfZtxI=";
+FYI: https://github.com/NixOS/nixpkgs/pull/324363

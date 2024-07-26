@@ -1,53 +1,133 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] textlint-rule-prh: init at 6.0.0
-Date: Fri, 26 Jul 2024 08:52:49 +0000
-Message-ID: <330122@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] textlint-rule-prh: init at 6.0.0
+Date: Fri, 26 Jul 2024 08:52:50 +0000
+Message-ID: <330122.patch.81a8702fd902@nixpkgs.nixlore.dev>
+In-Reply-To: <330122@nixpkgs.nixlore.dev>
+References: <330122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330122
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330122/commits/81a8702fd9021d2887d3a04a6d81db9fafc606f2
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[textlint](https://github.com/textlint-rule/textlint) rule for [prh/prh: proofreading helper](https://github.com/prh/prh).
-
-This rule check the spell by used with prh.yml.
-
-https://github.com/textlint-rule/textlint-rule-prh
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/textlint-rule-prh/package.nix | 63 +++++++++++++++++++
+ pkgs/by-name/te/textlint-rule-prh/test.md     |  1 +
+ pkgs/by-name/te/textlint-rule-prh/textlintrc  |  7 +++
+ pkgs/by-name/te/textlint/package.nix          |  2 +
+ 4 files changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/te/textlint-rule-prh/package.nix
+ create mode 100644 pkgs/by-name/te/textlint-rule-prh/test.md
+ create mode 100644 pkgs/by-name/te/textlint-rule-prh/textlintrc
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330122
-base-commit: 11054378584b9ff970b521c05cb432705c1eb0ec
+diff --git a/pkgs/by-name/te/textlint-rule-prh/package.nix b/pkgs/by-name/te/textlint-rule-prh/package.nix
+new file mode 100644
+index 000000000000..349946cbcc84
+--- /dev/null
++++ b/pkgs/by-name/te/textlint-rule-prh/package.nix
+@@ -0,0 +1,63 @@
++{
++  lib,
++  stdenvNoCC,
++  fetchFromGitHub,
++  fetchYarnDeps,
++  nodejs,
++  npmHooks,
++  yarnBuildHook,
++  yarnConfigHook,
++  runCommand,
++  textlint,
++  textlint-rule-prh,
++}:
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  pname = "textlint-rule-prh";
++  version = "6.0.0";
++
++  src = fetchFromGitHub {
++    owner = "textlint-rule";
++    repo = "textlint-rule-prh";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-K2WkHh7sLnhObM2ThvdXVbZymLInjSB6XTshxALotKU=";
++  };
++
++  postPatch = ''
++    substituteInPlace package.json \
++      --replace-fail "git config --local core.hooksPath .githooks" ""
++  '';
++
++  offlineCache = fetchYarnDeps {
++    yarnLock = "${finalAttrs.src}/yarn.lock";
++    hash = "sha256-tZMMadWue85L+5c7swKgFqUsLSARjS4EK0Cwi1FjX88=";
++  };
++
++  nativeBuildInputs = [
++    nodejs
++    npmHooks.npmInstallHook
++    yarnBuildHook
++    yarnConfigHook
++  ];
++
++  passthru.tests = {
++    "textlint-rule-prh-test" =
++      runCommand "textlint-rule-prh-test"
++        { nativeBuildInputs = [ (textlint.withPackages [ textlint-rule-prh ]) ]; }
++        ''
++          substitute ${./textlintrc} .textlintrc \
++            --subst-var-by textlint_rule_prh "${textlint-rule-prh}"
++
++          grep prh <(textlint ${./test.md}) > $out
++        '';
++  };
++
++  meta = {
++    description = "Textlint rule for prh";
++    homepage = "https://github.com/textlint-rule/textlint-rule-prh";
++    changelog = "https://github.com/textlint-rule/textlint-rule-prh/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ natsukium ];
++    platforms = textlint.meta.platforms;
++  };
++})
+diff --git a/pkgs/by-name/te/textlint-rule-prh/test.md b/pkgs/by-name/te/textlint-rule-prh/test.md
+new file mode 100644
+index 000000000000..84d3c98dfd12
+--- /dev/null
++++ b/pkgs/by-name/te/textlint-rule-prh/test.md
+@@ -0,0 +1 @@
++オープンソースソフトウェア
+diff --git a/pkgs/by-name/te/textlint-rule-prh/textlintrc b/pkgs/by-name/te/textlint-rule-prh/textlintrc
+new file mode 100644
+index 000000000000..4f9b96404e0e
+--- /dev/null
++++ b/pkgs/by-name/te/textlint-rule-prh/textlintrc
+@@ -0,0 +1,7 @@
++{
++  "rules": {
++    "prh": {
++      "rulePaths": [ "@textlint_rule_prh@/lib/node_modules/textlint-rule-prh/node_modules/prh/prh-rules/media/WEB+DB_PRESS.yml" ]
++    }
++  }
++}
+diff --git a/pkgs/by-name/te/textlint/package.nix b/pkgs/by-name/te/textlint/package.nix
+index 4a4eb75c5055..ce22941b3115 100644
+--- a/pkgs/by-name/te/textlint/package.nix
++++ b/pkgs/by-name/te/textlint/package.nix
+@@ -17,6 +17,7 @@
+   textlint-rule-no-start-duplicated-conjunction,
+   textlint-rule-period-in-list-item,
+   textlint-rule-preset-ja-technical-writing,
++  textlint-rule-prh,
+   textlint-rule-stop-words,
+   textlint-rule-terminology,
+   textlint-rule-unexpanded-acronym,
+@@ -117,6 +118,7 @@ buildNpmPackage rec {
+         textlint-rule-no-start-duplicated-conjunction
+         textlint-rule-period-in-list-item
+         textlint-rule-preset-ja-technical-writing
++        textlint-rule-prh
+         textlint-rule-stop-words
+         textlint-rule-terminology
+         textlint-rule-unexpanded-acronym

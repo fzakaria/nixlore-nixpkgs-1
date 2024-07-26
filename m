@@ -1,17 +1,16 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] corefreq: init at 1.98.4
-Date: Fri, 26 Jul 2024 02:07:52 +0000
-Message-ID: <330049.r2200786388@nixpkgs.nixlore.dev>
-In-Reply-To: <330049@nixpkgs.nixlore.dev>
-References: <330049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ttf-indic fonts
+Date: Fri, 26 Jul 2024 02:11:53 +0000
+Message-ID: <330050.c2251834952@nixpkgs.nixlore.dev>
+In-Reply-To: <330050@nixpkgs.nixlore.dev>
+References: <330050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330049#pullrequestreview-2200786388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330050#issuecomment-2251834952
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Run the formatter on the files.
+I suppose that since you did not fill the maintainers field, you want to to put this package for adoption.
+Can I adopt this?

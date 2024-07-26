@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docker-compose: 2.29.0 -> 2.29.1
-Date: Fri, 26 Jul 2024 19:00:30 +0000
-Message-ID: <329714.merged.1722020430@nixpkgs.nixlore.dev>
-In-Reply-To: <329714@nixpkgs.nixlore.dev>
-References: <329714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quantlib: 1.34 -> 1.35
+Date: Fri, 26 Jul 2024 19:04:09 +0000
+Message-ID: <329781.c2253314281@nixpkgs.nixlore.dev>
+In-Reply-To: <329781@nixpkgs.nixlore.dev>
+References: <329781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329714
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329781#issuecomment-2253314281
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 56389851a6b45877c5e41cb42c7e2c8ec395d42e.
+RAM usage during most of the process stayed between 5 to 9 gigs, but at some point, towards the end, it did reach 23 gigs for some time and then decreased to around 11 gigs until it was finished.

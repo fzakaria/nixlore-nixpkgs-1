@@ -1,19 +1,27 @@
-From: "eliandoran" <eliandoran@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] notion-app-enhanced: fix infinite loading
-Date: Fri, 26 Jul 2024 15:12:06 +0000
-Message-ID: <328005.r2202110295@nixpkgs.nixlore.dev>
-In-Reply-To: <328005@nixpkgs.nixlore.dev>
-References: <328005@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia-container-toolkit: add device-name-strategy option
+Date: Fri, 26 Jul 2024 16:00:54 +0000
+Message-ID: <327914.rc1693295933@nixpkgs.nixlore.dev>
+In-Reply-To: <327914.patch.42e7fd46e76d@nixpkgs.nixlore.dev>
+References: <327914@nixpkgs.nixlore.dev> <327914.patch.42e7fd46e76d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328005#pullrequestreview-2202110295
-X-GitHub-Login: eliandoran
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327914#discussion_r1693295933
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/default.nix
+> @@ -52,6 +52,15 @@
+>          '';
+>        };
+>  
+> +      device-name-strategy = lib.mkOption {
+> +        default = [ "index" ];
 
-Tested locally on `linux-x86_64` and seems to be working just fine, I was able to log in.
+```suggestion
+        default = "index";
+```
 
-Reviewed-by: eliandoran <eliandoran@users.noreply.github.com>
+Shouldn't the default be provided like so?

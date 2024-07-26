@@ -1,27 +1,15 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebsd: 14.0 -> 14.1
-Date: Fri, 26 Jul 2024 07:12:20 +0000
-Message-ID: <330069.rc1692613254@nixpkgs.nixlore.dev>
-In-Reply-To: <330069.rc1692553319@nixpkgs.nixlore.dev>
-References: <330069@nixpkgs.nixlore.dev> <330069.rc1692553319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php83Packages.phan: 5.4.3 -> 5.4.4
+Date: Fri, 26 Jul 2024 07:13:27 +0000
+Message-ID: <330074.merged.1721978007@nixpkgs.nixlore.dev>
+In-Reply-To: <330074@nixpkgs.nixlore.dev>
+References: <330074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330069#discussion_r1692613254
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330074
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/fsck.nix b/pkgs/os-specific/bsd/freebsd/pkgs/fsck.nix
-> @@ -1,5 +1,34 @@
-> [...]
-> +{
-> +  lib,
-> +  mkDerivation,
-> +  libufs,
-> +  compatIfNeeded,
-> +  withUfs ? true,
-> +  withMsdosfs ? true,
-> +}:
-
-fsck is added in this PR, and while it's not related to 14.1 per se, the vm refused to boot until I added it.
+Merged into master as b43fa7065df613c1ef7d66f43acc2a69876ed5aa.

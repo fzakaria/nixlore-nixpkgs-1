@@ -1,17 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] g4music: 3.7.2 -> 3.8 and rename package to gapless
-Date: Fri, 26 Jul 2024 10:08:11 +0000
-Message-ID: <330019.r2201464338@nixpkgs.nixlore.dev>
-In-Reply-To: <330019@nixpkgs.nixlore.dev>
-References: <330019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyclonedx-python: 3.11.7 -> 4.5.0
+Date: Fri, 26 Jul 2024 10:42:05 +0000
+Message-ID: <329874.c2252487143@nixpkgs.nixlore.dev>
+In-Reply-To: <329874@nixpkgs.nixlore.dev>
+References: <329874@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330019#pullrequestreview-2201464338
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329874#issuecomment-2252487143
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+@kirillrdy fixed

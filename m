@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/home-assistant: customComponents must use buildHomeAssistantComponent
-Date: Fri, 26 Jul 2024 15:02:14 +0000
-Message-ID: <330152.r2202090122@nixpkgs.nixlore.dev>
-In-Reply-To: <330152@nixpkgs.nixlore.dev>
-References: <330152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.ms-vscode-cpptools: 1.20.5 -> 1.21.4
+Date: Fri, 26 Jul 2024 15:04:49 +0000
+Message-ID: <330165.c2252958757@nixpkgs.nixlore.dev>
+In-Reply-To: <330165@nixpkgs.nixlore.dev>
+References: <330165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330152#pullrequestreview-2202090122
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330165#issuecomment-2252958757
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Hmm I don't have x86 machine to test. Perhaps it's statically linked on aarch64 but not on x86.
 
-Reviewed-by: mweinelt <mweinelt@users.noreply.github.com>
+Edit: I changed the commit so it only applies the manual patches on x86.

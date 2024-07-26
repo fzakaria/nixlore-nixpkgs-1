@@ -1,43 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "1adept" <1adept@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] koboldcpp: Fix Package Build Failure with CUDA Enabled
-Date: Fri, 26 Jul 2024 16:35:49 +0000
-Message-ID: <330038.c2253110181@nixpkgs.nixlore.dev>
-In-Reply-To: <330038@nixpkgs.nixlore.dev>
-References: <330038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nushell: 0.95.0 -> 0.96.0
+Date: Fri, 26 Jul 2024 16:35:58 +0000
+Message-ID: <329681.c2253110406@nixpkgs.nixlore.dev>
+In-Reply-To: <329681@nixpkgs.nixlore.dev>
+References: <329681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330038#issuecomment-2253110181
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329681#issuecomment-2253110406
+X-GitHub-Login: 1adept
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330038 --extra-nixpkgs-config '{
-  cudaSupport = true;
-  cudaCapabilities = [
-    "7.0"
-    "8.0"
-    "8.6"
-  ];
-  cudaEnableForwardCompat = false;
-  allowUnfreePredicate =
-    p:
-    builtins.all (
-      license:
-      license.free
-      || builtins.elem license.shortName [
-        "CUDA EULA"
-        "cuDNN EULA"
-        "cuTENSOR EULA"
-        "NVidia OptiX EULA"
-      ]
-    ) (if builtins.isList p.meta.license then p.meta.license else [ p.meta.license ]);
-  permittedInsecurePackages = [
-    "electron-24.8.6"
-    "zotero-6.0.27"
-  ];
-}'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+`nixpkgs-review rev update-nushell` successfully build all packages after adding `pkg-config` and `openssl` to the query plugin.
 
-  1 package built:
-
-- koboldcpp
+Not sure what to do about the nushell test failures. I didnt see any on my end when building ...?

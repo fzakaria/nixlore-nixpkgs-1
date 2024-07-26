@@ -1,29 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] textlint-rule-prh: init at 6.0.0
-Date: Fri, 26 Jul 2024 09:01:15 +0000
-Message-ID: <330122.rc1692740100@nixpkgs.nixlore.dev>
-In-Reply-To: <330122.patch.81a8702fd902@nixpkgs.nixlore.dev>
-References: <330122@nixpkgs.nixlore.dev> <330122.patch.81a8702fd902@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgssglue: 0.4 -> 0.9; build from source
+Date: Fri, 26 Jul 2024 09:01:50 +0000
+Message-ID: <330095.r2201299261@nixpkgs.nixlore.dev>
+In-Reply-To: <330095@nixpkgs.nixlore.dev>
+References: <330095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330122#discussion_r1692740100
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330095#pullrequestreview-2201299261
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/textlint-rule-prh/package.nix b/pkgs/by-name/te/textlint-rule-prh/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    repo = "textlint-rule-prh";
-> +    rev = "refs/tags/v${finalAttrs.version}";
-> +    hash = "sha256-K2WkHh7sLnhObM2ThvdXVbZymLInjSB6XTshxALotKU=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace package.json \
-> +      --replace "git config --local core.hooksPath .githooks" ""
+Approved.
 
-```suggestion
-      --replace-fail "git config --local core.hooksPath .githooks" ""
-```
+Did not build this yet but diff looks good to me
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

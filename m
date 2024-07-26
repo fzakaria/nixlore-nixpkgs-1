@@ -1,113 +1,66 @@
 From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] x265: 3.5 -> 3.6
-Date: Fri, 26 Jul 2024 07:56:14 +0000
-Message-ID: <330112.patch.381c7ccf76ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] libproxy: 0.5.6 -> 0.5.7
+Date: Fri, 26 Jul 2024 07:56:15 +0000
+Message-ID: <330112.patch.e6bb2e638d73@nixpkgs.nixlore.dev>
 In-Reply-To: <330112@nixpkgs.nixlore.dev>
 References: <330112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112/commits/381c7ccf76adda7e88f56570c4189b2bdb1a34bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112/commits/e6bb2e638d731588ffa85fc5269ecda4772b5df2
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changes: https://github.com/libproxy/libproxy/releases/tag/0.5.7
 ---
- pkgs/development/libraries/x265/default.nix   | 30 ++-----------------
- .../libraries/x265/fix-neon-detection.patch   | 28 -----------------
- 2 files changed, 2 insertions(+), 56 deletions(-)
- delete mode 100644 pkgs/development/libraries/x265/fix-neon-detection.patch
+ pkgs/development/libraries/libproxy/default.nix             | 4 ++--
+ .../development/libraries/libproxy/hardcode-gsettings.patch | 6 +++---
+ 2 files changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
-index 7f44834d4867..323b0ede0f5c 100644
---- a/pkgs/development/libraries/x265/default.nix
-+++ b/pkgs/development/libraries/x265/default.nix
-@@ -1,7 +1,6 @@
- { lib
- , stdenv
- , fetchurl
--, fetchpatch
- , cmake
- , nasm
+diff --git a/pkgs/development/libraries/libproxy/default.nix b/pkgs/development/libraries/libproxy/default.nix
+index 1183f46799ef..59b2966711dd 100644
+--- a/pkgs/development/libraries/libproxy/default.nix
++++ b/pkgs/development/libraries/libproxy/default.nix
+@@ -20,7 +20,7 @@
  
-@@ -30,7 +29,7 @@ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libproxy";
+-  version = "0.5.6";
++  version = "0.5.7";
  
- stdenv.mkDerivation rec {
-   pname = "x265";
--  version = "3.5";
-+  version = "3.6";
+   outputs = [ "out" "dev" "devdoc" ];
  
-   outputs = [ "out" "dev" ];
- 
-@@ -38,36 +37,11 @@ stdenv.mkDerivation rec {
-   # whether we fetch a source tarball or a tag from the git repo
-   src = fetchurl {
-     url = "https://bitbucket.org/multicoreware/x265_git/downloads/x265_${version}.tar.gz";
--    hash = "sha256-5wozNcrKy7oLOiDsb+zWeDkyKI68gWOtdLzJYGR3yug=";
-+    hash = "sha256-ZjUx80HFOJ9GDXMOYuEKT8yjQoyiyhCWk4Z7xf4uKAc=";
+@@ -28,7 +28,7 @@ stdenv.mkDerivation (finalAttrs: {
+     owner = "libproxy";
+     repo = "libproxy";
+     rev = finalAttrs.version;
+-    hash = "sha256-2uDlKjxzrKlyZKV0BSUDzmLSo2voJKDerbZZkamgNYk=";
++    hash = "sha256-VKVazLkmm1BZeGxrQmkpHors27bki0l8US3ZGI6OR0w=";
    };
  
-   sourceRoot = "x265_${version}/source";
- 
--  patches = [
--    # More aliases for ARM platforms + do not force CLFAGS for ARM :
--    (fetchpatch {
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-libs/x265/files/arm-r1.patch?id=1d1de341e1404a46b15ae3e84bc400d474cf1a2c";
--      sha256 = "1hgzq5vxkwh0nyikxjfz8gz3jvx2nq3yy12mz3fn13qvzdlb5ilp";
--    })
--    # use proper check to avoid undefined symbols when enabling assembly on ARM :
--    (fetchpatch {
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-libs/x265/files/neon.patch?id=1d1de341e1404a46b15ae3e84bc400d474cf1a2c";
--      sha256 = "1mmshpbyldrfqxfmdajqal4l647zvlrwdai8pxw99qg4v8gajfii";
--    })
--    # More complete PPC64 matches :
--    (fetchpatch {
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-libs/x265/files/x265-3.3-ppc64.patch?id=1d1de341e1404a46b15ae3e84bc400d474cf1a2c";
--      sha256 = "1mvw678xfm0vr59n5jilq56qzcgk1gmcip2afyafkqiv21nbms8c";
--    })
--    # Namespace functions for multi-bitdepth builds so that libraries are self-contained (and tests succeeds) :
--    (fetchpatch {
--      url = "https://gitweb.gentoo.org/repo/gentoo.git/plain/media-libs/x265/files/test-ns.patch?id=1d1de341e1404a46b15ae3e84bc400d474cf1a2c";
--      sha256 = "0zg3g53l07yh7ar5c241x50y5zp7g8nh8rh63ad4bdpchpc2f52d";
--    })
--    # Fix detection of NEON (and armv6 build) :
--    ./fix-neon-detection.patch
--  ];
--
-   postPatch = ''
-     substituteInPlace cmake/Version.cmake \
-       --replace "unknown" "${version}" \
-diff --git a/pkgs/development/libraries/x265/fix-neon-detection.patch b/pkgs/development/libraries/x265/fix-neon-detection.patch
-deleted file mode 100644
-index dbb826e54668..000000000000
---- a/pkgs/development/libraries/x265/fix-neon-detection.patch
-+++ /dev/null
-@@ -1,28 +0,0 @@
--commit 72489cd0a1c229258abe4f20e4fdfd414dfa88da
--Author: rnhmjoj <rnhmjoj@inventati.org>
--Date:   Sun Oct 2 00:15:24 2022 +0200
--
--    Fix NEON detection
--
--diff --git a/cmake/FindNeon.cmake b/cmake/FindNeon.cmake
--index 0062449..9c436d9 100644
----- a/cmake/FindNeon.cmake
--+++ b/cmake/FindNeon.cmake
--@@ -1,10 +1,11 @@
-- include(FindPackageHandleStandardArgs)
-- 
-- # Check the version of neon supported by the ARM CPU
---execute_process(COMMAND cat /proc/cpuinfo | grep Features | grep neon
---                OUTPUT_VARIABLE neon_version
---                ERROR_QUIET
---                OUTPUT_STRIP_TRAILING_WHITESPACE)
---if(neon_version)
---    set(CPU_HAS_NEON 1)
--+message(STATUS "Detecting NEON support")
--+execute_process(COMMAND sed -n "/Features.* neon/q 1" /proc/cpuinfo
--+                RESULT_VARIABLE CPU_HAS_NEON)
--+if(CPU_HAS_NEON)
--+    message(STATUS "Detecting NEON support - supported")
--+else()
--+    message(STATUS "Detecting NEON support - not supported" )
-- endif()
+   patches = [
+diff --git a/pkgs/development/libraries/libproxy/hardcode-gsettings.patch b/pkgs/development/libraries/libproxy/hardcode-gsettings.patch
+index 22aeb5836f9c..6f4b3ec0e031 100644
+--- a/pkgs/development/libraries/libproxy/hardcode-gsettings.patch
++++ b/pkgs/development/libraries/libproxy/hardcode-gsettings.patch
+@@ -1,8 +1,8 @@
+ diff --git a/src/backend/plugins/config-gnome/config-gnome.c b/src/backend/plugins/config-gnome/config-gnome.c
+-index 820827b..338e269 100644
++index 52e812e..a1141c5 100644
+ --- a/src/backend/plugins/config-gnome/config-gnome.c
+ +++ b/src/backend/plugins/config-gnome/config-gnome.c
+-@@ -85,11 +85,60 @@ px_config_gnome_init (PxConfigGnome *self)
++@@ -83,11 +83,60 @@ px_config_gnome_init (PxConfigGnome *self)
+    if (!self->available)
+      return;
+  
+@@ -69,7 +69,7 @@ index 820827b..338e269 100644
+  
+  static void
+ diff --git a/tests/config-gnome-test.c b/tests/config-gnome-test.c
+-index f80914a..118d429 100644
++index 677a3e9..a28d277 100644
+ --- a/tests/config-gnome-test.c
+ +++ b/tests/config-gnome-test.c
+ @@ -60,11 +60,60 @@ static void

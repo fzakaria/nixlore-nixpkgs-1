@@ -1,51 +1,55 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] glslang: add dev and lib outputs to prevent cross comp issues
-Date: Fri, 26 Jul 2024 04:39:13 +0000
-Message-ID: <330065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] glslang: add dev and lib outputs to prevent cross comp issues
+Date: Fri, 26 Jul 2024 04:39:14 +0000
+Message-ID: <330065.patch.9b7f1a391316@nixpkgs.nixlore.dev>
+In-Reply-To: <330065@nixpkgs.nixlore.dev>
+References: <330065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330065/commits/9b7f1a3913168bc9b9c070dbc9720dad1d06b49c
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Related #330057
-
-Moved the headers, CMake files, and pkg-config files out of `$out` and into `$dev`. Hopefully this will prevent `buildPlatforms.glslang` which is built with `libstdc++` linking with `mesa`'s intel-clc which is built with `libc++` in `pkgsLLVM`.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/glslang/default.nix | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330065
-base-commit: 4b25d1a7ec3e000d56284319de905a9aa77d982c
+diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
+index 5fe11e35a434..fff581bae4f6 100644
+--- a/pkgs/development/compilers/glslang/default.nix
++++ b/pkgs/development/compilers/glslang/default.nix
+@@ -18,6 +18,8 @@ stdenv.mkDerivation rec {
+     hash = "sha256-slKBFq6NyWHQmJq/YR3LmbGnHyZgRg0hej90tZDOGzA=";
+   };
+ 
++  outputs = [ "bin" "out" "dev" ];
++
+   # These get set at all-packages, keep onto them for child drvs
+   passthru = {
+     spirv-tools = spirv-tools;
+@@ -33,16 +35,19 @@ stdenv.mkDerivation rec {
+ 
+   # This is a dirty fix for lib/cmake/SPIRVTargets.cmake:51 which includes this directory
+   postInstall = ''
+-    mkdir $out/include/External
++    mkdir -p $dev/include/External
++    moveToOutput lib/pkgconfig "''${!outputDev}"
++    moveToOutput lib/cmake "''${!outputDev}"
+   '';
+ 
+   # Fix the paths in .pc, even though it's unclear if these .pc are really useful.
+   postFixup = ''
+-    substituteInPlace $out/lib/pkgconfig/*.pc \
+-      --replace '=''${prefix}//' '=/'
++    substituteInPlace $dev/lib/pkgconfig/*.pc \
++      --replace-fail '=''${prefix}//' '=/' \
++      --replace-fail "includedir=$dev/$dev" "includedir=$dev"
+ 
+     # add a symlink for backwards compatibility
+-    ln -s $out/bin/glslang $out/bin/glslangValidator
++    ln -s $dev/bin/glslang $dev/bin/glslangValidator
+   '';
+ 
+   meta = with lib; {

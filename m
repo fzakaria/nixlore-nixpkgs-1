@@ -1,24 +1,15 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luaPackages.rustaceanvim: 4.25.1 -> 5.0.0
-Date: Fri, 26 Jul 2024 12:23:53 +0000
-Message-ID: <330157.c2252652848@nixpkgs.nixlore.dev>
-In-Reply-To: <330157@nixpkgs.nixlore.dev>
-References: <330157@nixpkgs.nixlore.dev>
+Subject: Re: OBS Studio hangs in uninterruptible sleep since updating from 23.11
+Date: Fri, 26 Jul 2024 12:25:09 +0000
+Message-ID: <330149.c2252655060@nixpkgs.nixlore.dev>
+In-Reply-To: <330149@nixpkgs.nixlore.dev>
+References: <330149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330157#issuecomment-2252652848
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330149#issuecomment-2252655060
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330157` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- lua51Packages.rustaceanvim
-- lua52Packages.rustaceanvim
-- lua53Packages.rustaceanvim
-- lua54Packages.rustaceanvim
-- luajitPackages.rustaceanvim
-- vimPlugins.rustaceanvim
+Based on the last error... mind running `nix-shell -p libva-utils --run vainfo`?

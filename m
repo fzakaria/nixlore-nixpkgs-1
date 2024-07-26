@@ -1,16 +1,37 @@
-From: "dariusz-f" <dariusz-f@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xev{d,e}: Fix darwin build
-Date: Fri, 26 Jul 2024 12:13:28 +0000
-Message-ID: <328422.c2252634804@nixpkgs.nixlore.dev>
-In-Reply-To: <328422@nixpkgs.nixlore.dev>
-References: <328422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
+Date: Fri, 26 Jul 2024 13:29:07 +0000
+Message-ID: <328258.c2252769392@nixpkgs.nixlore.dev>
+In-Reply-To: <328258@nixpkgs.nixlore.dev>
+References: <328258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328422#issuecomment-2252634804
-X-GitHub-Login: dariusz-f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#issuecomment-2252769392
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
-we applied all patches to xeve and xevd that you're submitted except changes in cmake, because we prefer different approach. If you have any further problems, please feel free to create an issue or submit a PR.
+Result of `nixpkgs-review pr 328258 --extra-nixpkgs-config '{ cudaSupport = true; cudaCapabilities = [ "7.0" "8.0" "8.6" ]; cudaEnableForwardCompat = false; allowUnfreePredicate = p: builtins.all ( license: license.free || builtins.elem license.shortName [ "CUDA EULA" "cuDNN EULA" "cuTENSOR EULA" "NVidia OptiX EULA" ] ) (if builtins.isList p.meta.license then p.meta.license else [ p.meta.license ]); permittedInsecurePackages = [ "electron-24.8.6" "zotero-6.0.27" ]; }'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python312Packages.vllm
+- python312Packages.vllm.dist
+
+  14 packages built:
+
+- python311Packages.lm-format-enforcer
+- python311Packages.lm-format-enforcer.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.pyairports
+- python311Packages.pyairports.dist
+- python311Packages.vllm
+- python311Packages.vllm.dist
+- python312Packages.lm-format-enforcer
+- python312Packages.lm-format-enforcer.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.pyairports
+- python312Packages.pyairports.dist

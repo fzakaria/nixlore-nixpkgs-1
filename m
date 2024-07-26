@@ -1,15 +1,15 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 048/100] Merge pull request #321604 from trofi/libksba-update
-Date: Fri, 26 Jul 2024 07:57:00 +0000
-Message-ID: <330112.patch.c954eec73edf@nixpkgs.nixlore.dev>
+Subject: [PATCH 049/100] Merge staging-next into staging
+Date: Fri, 26 Jul 2024 07:57:01 +0000
+Message-ID: <330112.patch.24120bc88ae1@nixpkgs.nixlore.dev>
 In-Reply-To: <330112@nixpkgs.nixlore.dev>
 References: <330112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112/commits/c954eec73edfb64284ec3618b5e9027b9a4232ef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112/commits/24120bc88ae182b0ba832c63e11d08f099efb438
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit c954eec73edfb64284ec3618b5e9027b9a4232ef is a merge and has no patch of its own.]
+[nixlore: commit 24120bc88ae182b0ba832c63e11d08f099efb438 is a merge and has no patch of its own.]

@@ -1,36 +1,38 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] kdePackages.appstream-qt: fix up cmake file more
-Date: Fri, 26 Jul 2024 10:56:57 +0000
-Message-ID: <330143.patch.86be73ea8521@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] bazarr: use libarchive instead of unar
+Date: Fri, 26 Jul 2024 10:56:58 +0000
+Message-ID: <330143.patch.0481587e3594@nixpkgs.nixlore.dev>
 In-Reply-To: <330143@nixpkgs.nixlore.dev>
 References: <330143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330143/commits/86be73ea85213174b51a63bfed23a364f7da9e90
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330143/commits/0481587e3594e99ce4a47cb183a3c8f427a0afd5
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+unar is ObjC, doesn't build currently and is largely dead.
+Bazarr only uses it to unpack RAR archives, so just give it
+libarchive bsdtar instead, which can handle any reasonable archive,
+is not unfree and is not dead.
 ---
- pkgs/development/libraries/appstream/qt.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+ pkgs/servers/bazarr/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/appstream/qt.nix b/pkgs/development/libraries/appstream/qt.nix
-index 1916774b8cfc..4699c7ce934e 100644
---- a/pkgs/development/libraries/appstream/qt.nix
-+++ b/pkgs/development/libraries/appstream/qt.nix
-@@ -24,9 +24,13 @@ stdenv.mkDerivation {
+diff --git a/pkgs/servers/bazarr/default.nix b/pkgs/servers/bazarr/default.nix
+index e30beee899ef..daa8f55e87cb 100644
+--- a/pkgs/servers/bazarr/default.nix
++++ b/pkgs/servers/bazarr/default.nix
+@@ -1,9 +1,9 @@
+-{ stdenv, lib, fetchurl, makeWrapper, unzip, python3, unar, ffmpeg, nixosTests }:
++{ stdenv, lib, fetchurl, makeWrapper, unzip, python3, libarchive, ffmpeg, nixosTests }:
  
-   dontWrapQtApps = true;
- 
-+  # AppStreamQt tries to be relocatable, in hacky cmake ways that generally fail
-+  # horribly on NixOS. Just hardcode the paths.
-   postFixup = ''
-     sed -i "$dev/lib/cmake/AppStreamQt${qtSuffix}/AppStreamQt${qtSuffix}Config.cmake" \
-       -e "/INTERFACE_INCLUDE_DIRECTORIES/ s@\''${PACKAGE_PREFIX_DIR}@$dev@"
-+    sed -i "$dev/lib/cmake/AppStreamQt${qtSuffix}/AppStreamQt${qtSuffix}Config.cmake" \
-+      -e "/IMPORTED_LOCATION/ s@\''${PACKAGE_PREFIX_DIR}@$out@"
-   '';
- 
-   passthru = appstream.passthru // {
+ let
+   runtimeProgDeps = [
+     ffmpeg
+-    unar
++    libarchive
+   ];
+ in
+ stdenv.mkDerivation rec {

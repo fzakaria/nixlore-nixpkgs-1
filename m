@@ -1,29 +1,20 @@
-From: "mjgallag" <mjgallag@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: k3d
-Date: Fri, 26 Jul 2024 20:48:06 +0000
-Message-ID: <330264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] discord-development: 0.0.23 -> 0.0.24
+Date: Fri, 26 Jul 2024 20:48:27 +0000
+Message-ID: <330265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330264
-X-GitHub-Login: mjgallag
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330265
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Build log
+Bot-based backport to `release-24.05`, triggered by a label in #330258.
 
-https://nixpkgs-update-logs.nix-community.org/k3d/2024-07-20.log
-
-### Notify maintainers
-
-@kuznero @jlesquembre @ngerstle @jk @ricochet
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/330264
+GitHub: https://github.com/NixOS/nixpkgs/pull/330265
+base-commit: b60702574e26ae6ae7390ee67fd17391853426ea

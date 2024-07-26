@@ -1,71 +1,49 @@
-From: "ruro" <ruro@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `ffmpeg` -> `frei0r` -> `opencv` -> `ffmpeg` circular dependency
-Date: Fri, 26 Jul 2024 14:21:57 +0000
-Message-ID: <330181@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/30] deepin desktop environment: update
+Date: Fri, 26 Jul 2024 14:23:21 +0000
+Message-ID: <330182@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330181
-X-GitHub-Login: ruro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330182
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-- `ffmpeg` optionally depends on `frei0r` if the `withFrei0r` option is set
-    (or if `withFullDeps` is set or if using the `ffmpeg-full` variant)
-- `frei0r` depends on `opencv`
-- `opencv` depends on `ffmpeg`
+minor update for dde
 
-This means that
-1. `ffmpeg-full` depends on `ffmpeg`, so you essentially have to build `ffmpeg` twice
-2. You can't override the default `ffmpeg` to be `ffmpeg-full`
-    (or any variation of `ffmpeg` that sets `withFrei0r = true`)
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-
-1. Apply the following overlay to nixpkgs:
-    ```nix
-    final: prev: {
-      ffmpeg = prev.ffmpeg.override { withFrei0r = true; };
-      # or
-      # ffmpeg = prev.ffmpeg-full;
-    };
-    ```
-
-2. Try to build `ffmpeg`
-
-4. Observe "infinite recursion encountered" error:
-    ```
-    error:
-           … while evaluating derivation 'opencv-4.9.0'
-           … while evaluating attribute 'buildInputs' of derivation 'opencv-4.9.0'
-           … while evaluating derivation 'ffmpeg-6.1.1'
-           … while evaluating attribute 'buildInputs' of derivation 'ffmpeg-6.1.1'
-           … while evaluating derivation 'frei0r-plugins-2.3.2'
-           … while evaluating attribute 'buildInputs' of derivation 'frei0r-plugins-2.3.2'
-           error: infinite recursion encountered
-    ```
-
-### Expected behavior
-
-Build succeeds. I am honestly not sure, how this circular dependency could be avoided, though.
-
-### Notify maintainers
-
-@Atemu
-@arthsmn
-@jopejoe1
-@cillianderoiste
-@basvandijk
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/330181
+GitHub: https://github.com/NixOS/nixpkgs/pull/330182
+base-commit: 6e8fd7e6ceeee6201d30a200fc83de299afe6eb4

@@ -1,74 +1,72 @@
 From: "bwkam" <userdev987@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python311Packages.pwinput: init at 1.3.0
-Date: Fri, 26 Jul 2024 22:29:51 +0000
-Message-ID: <330286.patch.e640bd83b7b8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] zotify: init at 0.6.13
+Date: Fri, 26 Jul 2024 22:29:52 +0000
+Message-ID: <330286.patch.fa466badd86e@nixpkgs.nixlore.dev>
 In-Reply-To: <330286@nixpkgs.nixlore.dev>
 References: <330286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330286/commits/e640bd83b7b8a00e380169726c168279f6af7b1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330286/commits/fa466badd86e776cbd8e042d85cbfeeccf7e8869
 X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pwinput/default.nix        | 35 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 37 insertions(+)
- create mode 100644 pkgs/development/python-modules/pwinput/default.nix
+ pkgs/by-name/zo/zotify/package.nix | 47 ++++++++++++++++++++++++++++++
+ 1 file changed, 47 insertions(+)
+ create mode 100644 pkgs/by-name/zo/zotify/package.nix
 
-diff --git a/pkgs/development/python-modules/pwinput/default.nix b/pkgs/development/python-modules/pwinput/default.nix
+diff --git a/pkgs/by-name/zo/zotify/package.nix b/pkgs/by-name/zo/zotify/package.nix
 new file mode 100644
-index 000000000000..66105db31a07
+index 000000000000..d5250b780a42
 --- /dev/null
-+++ b/pkgs/development/python-modules/pwinput/default.nix
-@@ -0,0 +1,35 @@
++++ b/pkgs/by-name/zo/zotify/package.nix
+@@ -0,0 +1,47 @@
 +{
-+  buildPythonPackage,
-+  fetchPypi,
-+  setuptools,
++  fetchFromGitHub,
++  python3Packages,
 +  lib,
-+  pythonOlder,
 +}:
-+buildPythonPackage rec {
-+  pname = "pwinput";
-+  version = "1.0.3";
++python3Packages.buildPythonApplication rec {
++  pname = "zotify";
++  version = "0.6.13";
 +
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchPypi {
-+    inherit version;
-+    pname = "pwinput";
-+    hash = "sha256-yhqL0G4ohy11Hb1BMthjcSfCW0COo6NJN3MUpUkUJvM=";
++  src = fetchFromGitHub {
++    owner = "zotify-dev";
++    repo = "zotify";
++    # repository has no version tags
++    # https://github.com/zotify-dev/zotify/issues/124
++    rev = "5da27d32a1f522e80a3129c61f939b1934a0824a";
++    hash = "sha256-KA+Q4sk+riaFTybRQ3aO5lgPg4ECZE6G+By+x2uP/VM=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ python3Packages.setuptools ];
 +
-+  pythonImportsCheck = [ "pwinput" ];
++  nativeBuildInputs = [ python3Packages.pythonRelaxDepsHook ];
 +
-+  # Requires graphical environment to use pyautogui
-+  doCheck = false;
++  pythonRelaxDeps = [ "protobuf" ];
++
++  dependencies = with python3Packages; [
++    ffmpy
++    music-tag
++    pillow
++    tabulate
++    tqdm
++    librespot
++    pwinput
++    protobuf
++  ];
++
++  pythonImportsCheck = [ "zotify" ];
 +
 +  meta = {
-+    description = "Python module that masks password input";
-+    homepage = "https://github.com/asweigart/pwinput";
-+    license = lib.licenses.mit;
++    description = "Fast and customizable music and podcast downloader";
++    homepage = "https://github.com/zotify-dev/zotify";
++    license = lib.licenses.zlib;
++    mainProgram = "zotify";
 +    maintainers = with lib.maintainers; [ bwkam ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 53e7cd1eaa10..ad497402b6a1 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9996,6 +9996,8 @@ self: super: with self; {
- 
-   pyaprilaire = callPackage ../development/python-modules/pyaprilaire { };
- 
-+  pwinput = callPackage ../development/python-modules/pwinput { };
-+
-   pybars3 = callPackage ../development/python-modules/pybars3 { };
- 
-   pymeta3 = callPackage ../development/python-modules/pymeta3 { };

@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-development: 0.0.23 -> 0.0.24
-Date: Fri, 26 Jul 2024 20:16:49 +0000
-Message-ID: <330258.patch.a39107357761@nixpkgs.nixlore.dev>
-In-Reply-To: <330258@nixpkgs.nixlore.dev>
-References: <330258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.xlwt: Remove nose dependency
+Date: Fri, 26 Jul 2024 20:16:59 +0000
+Message-ID: <330217.rc1693564705@nixpkgs.nixlore.dev>
+In-Reply-To: <330217.patch.b8954a889c2f@nixpkgs.nixlore.dev>
+References: <330217@nixpkgs.nixlore.dev> <330217.patch.b8954a889c2f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330258/commits/a39107357761c76a61bd083aa25c47e92577ff06
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330217#discussion_r1693564705
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/xlwt/default.nix b/pkgs/development/python-modules/xlwt/default.nix
+> @@ -1,49 +1,41 @@
+> [...]
+> +  six,
+>  }:
+>  
+> -buildPythonPackage rec {
+> +buildPythonPackage {
+>    pname = "xlwt";
+> -  version = "1.3.0";
+> +  version = "unstable-2018-09-16";
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index e639f2c4d023..0f14d131ac98 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -5,7 +5,7 @@ let
-       stable = "0.0.60";
-       ptb = "0.0.95";
-       canary = "0.0.455";
--      development = "0.0.23";
-+      development = "0.0.24";
-     } else {
-       stable = "0.0.311";
-       ptb = "0.0.124";
-@@ -29,7 +29,7 @@ let
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
--        hash = "sha256-dLHfiWih2e0pFVglQgViZ3As+fCPIfWHIgl5Nv34Iug=";
-+        hash = "sha256-rSlGL2BwtUxLJltSD2Ms94qmZ4kuX5i9jFqyYC30jyQ=";
-       };
-     };
-     x86_64-darwin = {
+```suggestion
+  version = "1.3.0-unstable-2018-09-16";
+```
+
+(Not sure if this is documented in the manual yet but we agreed to include the previous release version in `unstable` versions, or `0-unstable-…` if there is none.)

@@ -1,99 +1,27 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cavalcade: init at 0.8
-Date: Fri, 26 Jul 2024 05:00:32 +0000
-Message-ID: <330067.patch.f1e0916d3008@nixpkgs.nixlore.dev>
-In-Reply-To: <330067@nixpkgs.nixlore.dev>
-References: <330067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-pr: init at 0.0.2
+Date: Fri, 26 Jul 2024 05:02:00 +0000
+Message-ID: <330063.rc1692515142@nixpkgs.nixlore.dev>
+In-Reply-To: <330063.rc1692511317@nixpkgs.nixlore.dev>
+References: <330063@nixpkgs.nixlore.dev> <330063.rc1692511317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330067/commits/f1e0916d30089d9c35a0ae6d33711cf782521a69
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330063#discussion_r1692515142
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/cavalcade/package.nix | 74 +++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/ca/cavalcade/package.nix
+> diff --git a/pkgs/by-name/gi/git-pr/package.nix b/pkgs/by-name/gi/git-pr/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  vendorHash = "sha256-tu5C7hz6UTgn/jCCotXzZHlUmGVNERhA7Osxi31Domk=";
+> +
+> +  meta = {
+> +    homepage = "https://pr.pico.sh";
+> +    description = "Simple git collaboration tool";
+> +    license = lib.licenses.bsd3;
+> +    maintainers = with lib.maintainers; [ sigmanificient ];
+> +    mainProgram = "ssh";
 
-diff --git a/pkgs/by-name/ca/cavalcade/package.nix b/pkgs/by-name/ca/cavalcade/package.nix
-new file mode 100644
-index 000000000000..f5cf8e667152
---- /dev/null
-+++ b/pkgs/by-name/ca/cavalcade/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  python3Packages,
-+  fetchFromGitHub,
-+  gtk3,
-+  cava,
-+  gst_all_1,
-+  gobject-introspection,
-+  wrapGAppsHook3,
-+  copyDesktopItems,
-+  makeDesktopItem,
-+  fetchurl,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "cavalcade";
-+  version = "0.8";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "worron";
-+    repo = "cavalcade";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-VyWOPNidN0+pfuxsgPWq6lI5gXQsiRpmYjQYjZW6i9w=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace cavalcade/cava.py \
-+      --replace-fail '"cava"' '"${cava}/bin/cava"'
-+  '';
-+
-+  build-system = [ python3Packages.setuptools ];
-+
-+  dependencies = with python3Packages; [
-+    pygobject3
-+    gst-python
-+    pillow
-+  ];
-+
-+  nativeBuildInputs = [
-+    wrapGAppsHook3
-+    copyDesktopItems
-+    gobject-introspection
-+    gst_all_1.gstreamer
-+  ];
-+
-+  buildInputs = [ gtk3 ];
-+
-+  desktopItems = [
-+    (makeDesktopItem {
-+      name = "Cavalcade";
-+      type = "Application";
-+      exec = "cavalcade";
-+      icon = fetchurl {
-+        url = "https://raw.githubusercontent.com/worron/cavalcade/68ba5a2b2effd1c46b0568f4a27852689c2cdf32/desktop/cavalcade.svg";
-+        hash = "sha256-GJR5kUmSnFG6dE+o2UWKaHmiKPZNDGZZqXCIP8o883M=";
-+      };
-+      comment = "CAVA GUI";
-+      categories = [
-+        "AudioVideo"
-+        "Audio"
-+        "GTK"
-+      ];
-+      desktopName = "Cavalcade";
-+    })
-+  ];
-+
-+  meta = {
-+    description = "Python wrapper for C.A.V.A. utility with a GUI";
-+    homepage = "https://github.com/worron/cavalcade";
-+    license = lib.licenses.gpl3Only;
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-+  };
-+}
+No i dont think so, mainProgram is use to designate of one the binaries provided by the derivation as the main one

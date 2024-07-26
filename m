@@ -1,17 +1,29 @@
 From: "jukremer" <jukremer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/76] zotify: init at 0.6.13
-Date: Fri, 26 Jul 2024 17:34:12 +0000
-Message-ID: <310701.c2253192523@nixpkgs.nixlore.dev>
-In-Reply-To: <310701@nixpkgs.nixlore.dev>
-References: <310701@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 17:41:46 +0000
+Message-ID: <310701.rc1693406347@nixpkgs.nixlore.dev>
+In-Reply-To: <310701.patch.46acfdd4a070@nixpkgs.nixlore.dev>
+References: <310701@nixpkgs.nixlore.dev> <310701.patch.46acfdd4a070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#issuecomment-2253192523
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310701#discussion_r1693406347
 X-GitHub-Login: jukremer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I've resolved everything, but this has been stale for a while, and I gave up on it getting merged. You can try with a new PR.
+> diff --git a/pkgs/development/python-modules/pwinput/default.nix b/pkgs/development/python-modules/pwinput/default.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +
+> +  src = fetchPypi {
+> +    inherit version;
+> +    pname = "pwinput";
+> +    hash = "sha256-yhqL0G4ohy11Hb1BMthjcSfCW0COo6NJN3MUpUkUJvM=";
+> +  };
+> +
+> +  build-system = [setuptools];
 
-`pkgs/development/python-modules/pwinput/default.nix` needs to be formatted.
+```suggestion
+  build-system = [ setuptools ];
+```

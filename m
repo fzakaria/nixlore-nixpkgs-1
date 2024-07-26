@@ -1,40 +1,15 @@
-From: =?utf-8?q?=E7=99=BE=E5=9C=B0_=E5=B8=8C=E7=95=99=E8=80=B6?= <65301509+KiruyaMomochi@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] koboldcpp: add separator to the prefix option of makeWrapper
-Date: Fri, 26 Jul 2024 00:18:06 +0000
-Message-ID: <330038.patch.f0ff29350933@nixpkgs.nixlore.dev>
-In-Reply-To: <330038@nixpkgs.nixlore.dev>
-References: <330038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailwindcss: 3.4.5 -> 3.4.7
+Date: Fri, 26 Jul 2024 00:23:32 +0000
+Message-ID: <329999.merged.1721953412@nixpkgs.nixlore.dev>
+In-Reply-To: <329999@nixpkgs.nixlore.dev>
+References: <329999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330038/commits/f0ff29350933140f2d69ef044c11414f74e89df2
-X-GitHub-Login: KiruyaMomochi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329999
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index 51400a89e76b..7d49b8dd4588 100644
---- a/pkgs/by-name/ko/koboldcpp/package.nix
-+++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -40,7 +40,7 @@ let
-   makeBool = option: bool: (if bool then "${option}=1" else "");
- 
-   libraryPathWrapperArgs = lib.optionalString config.cudaSupport ''
--    --prefix LD_LIBRARY_PATH: "${lib.makeLibraryPath [ addDriverRunpath.driverLink ]}"
-+    --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ addDriverRunpath.driverLink ]}"
-   '';
- 
-   darwinFrameworks =
-@@ -158,7 +158,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-   postFixup = ''
-     wrapPythonProgramsIn "$out/bin" "$pythonPath"
-     makeWrapper "$out/bin/koboldcpp.unwrapped" "$out/bin/koboldcpp" \
--      --prefix PATH ${lib.makeBinPath [ tk ]} ${libraryPathWrapperArgs}
-+      --prefix PATH : ${lib.makeBinPath [ tk ]} ${libraryPathWrapperArgs}
-   '';
- 
-   passthru.updateScript = gitUpdater { rev-prefix = "v"; };
+Merged into master as 9cb99744c338ed8c6b53bcda61b2fb5c77d4563a.

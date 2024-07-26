@@ -1,15 +1,38 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python{311,312}Packages: restore recurseIntoAttrs for package sets
-Date: Fri, 26 Jul 2024 16:03:07 +0000
-Message-ID: <330205.merged.1722009787@nixpkgs.nixlore.dev>
-In-Reply-To: <330205@nixpkgs.nixlore.dev>
-References: <330205@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.transformers: 4.43.2 -> 4.43.3
+Date: Fri, 26 Jul 2024 16:04:32 +0000
+Message-ID: <330204.c2253062780@nixpkgs.nixlore.dev>
+In-Reply-To: <330204@nixpkgs.nixlore.dev>
+References: <330204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330205
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330204#issuecomment-2253062780
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9014875e6f995a84dd72072e5ef73313e5665faa.
+Result of `nixpkgs-review pr 330204` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- open-webui
+- open-webui.dist
+
+  2 packages failed to build:
+
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  8 packages built:
+
+- libretranslate
+- libretranslate.dist
+- mokuro
+- mokuro.dist
+- rclip
+- rclip.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

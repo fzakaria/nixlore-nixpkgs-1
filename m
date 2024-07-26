@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prowler: 3.15.0 -> 3.16.11
-Date: Thu, 25 Jul 2024 22:01:16 +0000
-Message-ID: <327110.merged.1721944876@nixpkgs.nixlore.dev>
-In-Reply-To: <327110@nixpkgs.nixlore.dev>
-References: <327110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _1password-gui: remove lib-binding for meta, mark as broken for darwin / nixfmt
+Date: Fri, 26 Jul 2024 08:31:33 +0000
+Message-ID: <327189.r2201240966@nixpkgs.nixlore.dev>
+In-Reply-To: <327189@nixpkgs.nixlore.dev>
+References: <327189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327110
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327189#pullrequestreview-2201240966
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fe5c85fab5a23da5ef294feb7e6e2981c63ab9c.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

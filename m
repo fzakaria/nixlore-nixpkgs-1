@@ -1,22 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kakounePlugins.hop-kak: init at 0.2.0
-Date: Fri, 26 Jul 2024 02:38:46 +0000
-Message-ID: <328538.rc1692419227@nixpkgs.nixlore.dev>
-In-Reply-To: <328538.patch.1d4821cd659b@nixpkgs.nixlore.dev>
-References: <328538@nixpkgs.nixlore.dev> <328538.patch.1d4821cd659b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages: migrate code generation to use JSON
+Date: Fri, 26 Jul 2024 04:35:45 +0000
+Message-ID: <328272.c2251958597@nixpkgs.nixlore.dev>
+In-Reply-To: <328272@nixpkgs.nixlore.dev>
+References: <328272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328538#discussion_r1692419227
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#issuecomment-2251958597
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/kakoune/plugins/overrides.nix b/pkgs/applications/editors/kakoune/plugins/overrides.nix
-> @@ -131,6 +132,41 @@ declare-option -hidden str ansi_filter %{'"$out"'/bin/kak-ansi-filter}
->      '';
->    });
->  
-> +  hop-kak = rustPlatform.buildRustPackage rec {
+> Also, is there a reason why we're not writing straight into the generated files from the code?
 
-This package may not be suitable here?
+Historical reasons mostly, it would offer some useful flexibility if not for the new side effect of producing a file for the bioc version. This new file is particularly awkward if someone wanted to maintain multiple sets. What do you think about moving the `biocVersion` into the JSON package file at the top level and shifting the current tree to a key like `pkgs`?

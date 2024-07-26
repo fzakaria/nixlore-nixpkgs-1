@@ -1,27 +1,23 @@
-From: "p4p4j0hn" <p4p4j0hn@users.noreply.github.com>
+From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mcman: init at 0.4.3
-Date: Sat, 20 Jul 2024 03:40:50 +0000
-Message-ID: <278113.rc1685234475@nixpkgs.nixlore.dev>
-In-Reply-To: <278113.patch.691e1d4517af@nixpkgs.nixlore.dev>
-References: <278113@nixpkgs.nixlore.dev> <278113.patch.691e1d4517af@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] keepass-keeotp2: init at 1.5.9
+Date: Fri, 26 Jul 2024 13:04:14 +0000
+Message-ID: <278107.rc1693033414@nixpkgs.nixlore.dev>
+In-Reply-To: <278107.patch.319b97cb9fa3@nixpkgs.nixlore.dev>
+References: <278107@nixpkgs.nixlore.dev> <278107.patch.319b97cb9fa3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278113#discussion_r1685234475
-X-GitHub-Login: p4p4j0hn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278107#discussion_r1693033414
+X-GitHub-Login: judgeNotFound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mc/mcman/package.nix b/pkgs/by-name/mc/mcman/package.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +, zstd
-> +, stdenv
-> +, darwin
-> +}:
+> diff --git a/pkgs/applications/misc/keepass-plugins/keeotp2/default.nix b/pkgs/applications/misc/keepass-plugins/keeotp2/default.nix
+> @@ -0,0 +1,30 @@
+> +{ lib, stdenv, buildEnv, fetchurl, mono }:
 > +
-> +rustPlatform.buildRustPackage rec {
-> +  pname = "mcman";
-> +  version = "0.4.3";
+> +let
+> +  version = "1.5.9";
+> +  drv = stdenv.mkDerivation {
 
-Update to version 0.4.5.
+Please use a recursive pattern here, instead of inheriting the version. For further information, [see here](https://github.com/tiuub/KeeOtp2/releases/download/v${version}/KeeOtp2.plgx).

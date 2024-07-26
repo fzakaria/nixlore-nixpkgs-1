@@ -1,19 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freetube: 0.21.1 -> 0.21.2
-Date: Fri, 26 Jul 2024 13:13:46 +0000
-Message-ID: <330099.r2201803307@nixpkgs.nixlore.dev>
-In-Reply-To: <330099@nixpkgs.nixlore.dev>
-References: <330099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.ms-vscode-cpptools: 1.20.5 -> 1.21.4
+Date: Fri, 26 Jul 2024 13:16:40 +0000
+Message-ID: <330165.c2252746173@nixpkgs.nixlore.dev>
+In-Reply-To: <330165@nixpkgs.nixlore.dev>
+References: <330165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330099#pullrequestreview-2201803307
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330165#issuecomment-2252746173
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Why change the auto patching?
 
-Tested on `x86_64-linux` and it works nicely :+1:
-
-Reviewed-by: eljamm <eljamm@users.noreply.github.com>
+`cpptools`, `cpptools-srv` and `cpptools-wordexp`  are statically linked now which `autoPatchElfHook` deals with gracefully and manual patching fails.

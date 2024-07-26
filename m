@@ -1,87 +1,80 @@
 From: "Mathieu Rene" <mathieu.rene@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] corefreq: init at 1.98.4
-Date: Fri, 26 Jul 2024 01:50:51 +0000
-Message-ID: <330049.patch.ed18fab640e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/corefreq: add program defining both the daemon service and its kernel module
+Date: Fri, 26 Jul 2024 01:50:52 +0000
+Message-ID: <330049.patch.dcc8b99d856d@nixpkgs.nixlore.dev>
 In-Reply-To: <330049@nixpkgs.nixlore.dev>
 References: <330049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330049/commits/ed18fab640e343bbee1afe81569e5e6d83fcf15a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330049/commits/dcc8b99d856d77d373cd4c0ec88329e5bfb042b6
 X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/corefreq/default.nix | 48 +++++++++++++++++++++
- pkgs/top-level/linux-kernels.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/os-specific/linux/corefreq/default.nix
+ nixos/modules/module-list.nix       |  1 +
+ nixos/modules/programs/corefreq.nix | 42 +++++++++++++++++++++++++++++
+ 2 files changed, 43 insertions(+)
+ create mode 100644 nixos/modules/programs/corefreq.nix
 
-diff --git a/pkgs/os-specific/linux/corefreq/default.nix b/pkgs/os-specific/linux/corefreq/default.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index c86a571cc0c0..a6766429dfca 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -171,6 +171,7 @@
+   ./programs/cpu-energy-meter.nix
+   ./programs/command-not-found/command-not-found.nix
+   ./programs/coolercontrol.nix
++  ./programs/corefreq.nix
+   ./programs/criu.nix
+   ./programs/darling.nix
+   ./programs/dconf.nix
+diff --git a/nixos/modules/programs/corefreq.nix b/nixos/modules/programs/corefreq.nix
 new file mode 100644
-index 000000000000..66102f27cbc4
+index 000000000000..c656b4a13da1
 --- /dev/null
-+++ b/pkgs/os-specific/linux/corefreq/default.nix
-@@ -0,0 +1,48 @@
++++ b/nixos/modules/programs/corefreq.nix
+@@ -0,0 +1,42 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  kernel,
-+  hostPlatform,
-+  # See the official readme for a list of optional flags:
-+  # https://github.com/cyring/CoreFreq/blob/master/README.md
-+  extraFlags ? [ ],
++  pkgs,
++  ...
 +}:
 +
-+stdenv.mkDerivation rec {
-+  pname = "corefreq";
-+  version = "1.98.4";
++let
++  cfg = config.programs.corefreq;
++  kernelPackages = config.boot.kernelPackages;
++in
++{
++  options = {
++    programs.corefreq = {
++      enable = lib.mkEnableOption "Whether to enable the corefreq daemon and kernel module";
 +
-+  src = fetchFromGitHub {
-+    owner = "cyring";
-+    repo = "CoreFreq";
-+    rev = version;
-+    hash = "sha256-ljo8EDoJmcdfVvC8s+Xbf5TsYruvSOU1OSYBPwQst1c=";
++      package = lib.mkOption {
++        type = lib.types.package;
++        default = kernelPackages.corefreq;
++        defaultText = lib.literalExpression "config.boot.kernelPackages.corefreq";
++        description = ''
++          The corefreq package to use.
++        '';
++      };
++    };
 +  };
 +
-+  nativeBuildInputs = kernel.moduleBuildDependencies;
++  config = lib.mkIf cfg.enable {
++    environment.systemPackages = [ cfg.package ];
++    boot.extraModulePackages = [ cfg.package ];
++    boot.kernelModules = [ "corefreqk" ];
 +
-+  env.NIX_CFLAGS_COMPILE = "-I${src}/${hostPlatform.qemuArch}";
-+  makeFlags = [
-+    "KERNELDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+    "INSTALL_MOD_PATH=$(out)"
-+  ] ++ extraFlags;
-+
-+  preInstall = ''
-+    mkdir -p $out/bin
-+  '';
-+
-+  installFlags = [ "PREFIX=$(out)" ];
-+
-+  meta = {
-+    description = "CPU monitoring and tuning software designed for 64-bit processors";
-+    homepage = "https://github.com/cyring/CoreFreq";
-+    license = lib.licenses.gpl2Only;
-+    maintainers = with lib.maintainers; [ mrene ];
-+    mainProgram = "corefreq-cli";
-+    platforms = [
-+      "x86_64-linux"
-+      "aarch64-linux"
-+    ];
++    # Create a systemd service for the corefreq daemon
++    systemd.services.corefreq = {
++      description = "CoreFreq daemon";
++      wantedBy = [ "multi-user.target" ];
++      serviceConfig = {
++        ExecStart = lib.getExe' cfg.package "corefreqd";
++      };
++    };
 +  };
 +}
-diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-index 4255d0c036e8..3129d7cfef88 100644
---- a/pkgs/top-level/linux-kernels.nix
-+++ b/pkgs/top-level/linux-kernels.nix
-@@ -531,6 +531,8 @@ in {
- 
-     turbostat = callPackage ../os-specific/linux/turbostat { };
- 
-+    corefreq = callPackage ../os-specific/linux/corefreq { };
-+
-     trelay = callPackage ../os-specific/linux/trelay { };
- 
-     universal-pidff = callPackage ../os-specific/linux/universal-pidff { };

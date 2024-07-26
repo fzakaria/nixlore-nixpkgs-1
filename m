@@ -1,15 +1,15 @@
-From: "BonewheelMaster" <BonewheelMaster@users.noreply.github.com>
+From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: allow selecting qt5 or 6 and gtk3 or 4
-Date: Thu, 25 Jul 2024 01:32:07 +0000
-Message-ID: <292148.c2249190839@nixpkgs.nixlore.dev>
-In-Reply-To: <292148@nixpkgs.nixlore.dev>
-References: <292148@nixpkgs.nixlore.dev>
+Subject: Re: Package request: DITA Open Toolkit
+Date: Fri, 26 Jul 2024 19:49:42 +0000
+Message-ID: <292341.c2253369484@nixpkgs.nixlore.dev>
+In-Reply-To: <292341@nixpkgs.nixlore.dev>
+References: <292341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292148#issuecomment-2249190839
-X-GitHub-Login: BonewheelMaster
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292341#issuecomment-2253369484
+X-GitHub-Login: judgeNotFound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was able to get Vivaldi running on Plasma 6 by installing the package `libsForQt5.qt5.qtwayland` and using the Wayland Ozone backend (achieved by adding `--ozone-platform=wayland`).
+Closed by #328403.

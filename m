@@ -1,42 +1,36 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-deny: 0.14.24 -> 0.15.0
+Subject: [PATCH 1/1] blueman: 2.4.2 -> 2.4.3
 Date: Fri, 26 Jul 2024 07:23:37 +0000
-Message-ID: <330097.patch.db232207fee1@nixpkgs.nixlore.dev>
-In-Reply-To: <330097@nixpkgs.nixlore.dev>
-References: <330097@nixpkgs.nixlore.dev>
+Message-ID: <330098.patch.0bad76709f10@nixpkgs.nixlore.dev>
+In-Reply-To: <330098@nixpkgs.nixlore.dev>
+References: <330098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330097/commits/db232207fee11b770b9d53ce99412129ac1c2096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330098/commits/0bad76709f10e06af6e1a264b486c78e8d51baf6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-deny/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/bluetooth/blueman/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-deny/default.nix b/pkgs/development/tools/rust/cargo-deny/default.nix
-index 7a88815b2c1d..b76b0a2f38ac 100644
---- a/pkgs/development/tools/rust/cargo-deny/default.nix
-+++ b/pkgs/development/tools/rust/cargo-deny/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/tools/bluetooth/blueman/default.nix b/pkgs/tools/bluetooth/blueman/default.nix
+index 45713d5b8e62..572a73be3c88 100644
+--- a/pkgs/tools/bluetooth/blueman/default.nix
++++ b/pkgs/tools/bluetooth/blueman/default.nix
+@@ -8,11 +8,11 @@ let
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-deny";
--  version = "0.14.24";
-+  version = "0.15.0";
+ in stdenv.mkDerivation rec {
+   pname = "blueman";
+-  version = "2.4.2";
++  version = "2.4.3";
  
-   src = fetchFromGitHub {
-     owner = "EmbarkStudios";
-     repo = "cargo-deny";
-     rev = version;
--    hash = "sha256-pCgOT1czLTlL3u4mqhQroal9Z5FHxnBR0YLx3wqp7ps=";
-+    hash = "sha256-utgafrYBm9UCHmvJtxEPHMjXZ0luFUUEDrgLO6i3CJg=";
+   src = fetchurl {
+     url = "https://github.com/blueman-project/blueman/releases/download/${version}/${pname}-${version}.tar.xz";
+-    sha256 = "sha256-B6COCPNtzXxAT9Ve70N5WvWR2VFLKviWPfIg76BLIa0=";
++    sha256 = "sha256-vfxJkJdCy3koj4oR1vZmt1wnE7kcCF5tDdMpQ0eT/oU=";
    };
  
--  cargoHash = "sha256-LCdP9i+LogdPVVCI4UIhqGRy6H3GTMpEwX2QOlXbo8Q=";
-+  cargoHash = "sha256-XdBcFtt7LJq6um3QiX2VBQTIMVuOAqfpy0dY3GLIXmM=";
- 
    nativeBuildInputs = [
-     pkg-config

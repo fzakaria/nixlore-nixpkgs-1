@@ -1,25 +1,262 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luaPackages.rustaceanvim: 4.25.1 -> 5.0.0
-Date: Fri, 26 Jul 2024 12:31:44 +0000
-Message-ID: <330157.c2252666285@nixpkgs.nixlore.dev>
-In-Reply-To: <330157@nixpkgs.nixlore.dev>
-References: <330157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.inflect: add missing dependency + cleaning
+Date: Fri, 26 Jul 2024 12:31:47 +0000
+Message-ID: <330114.c2252666401@nixpkgs.nixlore.dev>
+In-Reply-To: <330114@nixpkgs.nixlore.dev>
+References: <330114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330157#issuecomment-2252666285
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330114#issuecomment-2252666401
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330157` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 330114` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  7 packages built:
+  4 packages marked as broken and skipped:
 
-- lua51Packages.rustaceanvim
-- lua52Packages.rustaceanvim
-- lua53Packages.rustaceanvim
-- lua54Packages.rustaceanvim
-- luajitPackages.rustaceanvim
-- vimPlugins.rustaceanvim
-- vimPluginsUpdater
+- baserow
+- baserow.dist
+- spring
+- springLobby
+
+  6 packages failed to build:
+
+- flexget
+- flexget.dist
+- fontbakery
+- fontbakery.dist
+- freeipa
+- powerdns-admin
+
+  228 packages built:
+
+- adapta-gtk-theme
+- adenum
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- autotools-language-server
+- autotools-language-server.dist
+- ayu-theme-gtk
+- azure-cli-extensions.rdbms-connect
+- azure-cli-extensions.rdbms-connect.dist
+- bitbake-language-server
+- bitbake-language-server.dist
+- breeze-hacked-cursor-theme
+- buildbot (buildbotPackages.buildbot)
+- buildbot-full (buildbotPackages.buildbot-full)
+- buildbot-ui (buildbotPackages.buildbot-ui)
+- buildbot.dist (buildbotPackages.buildbot.dist)
+- calibre-web
+- calibre-web.dist
+- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
+- capitaine-cursors
+- catppuccin-cursors
+- catppuccin-cursors.frappeBlue
+- catppuccin-cursors.frappeDark
+- catppuccin-cursors.frappeFlamingo
+- catppuccin-cursors.frappeGreen
+- catppuccin-cursors.frappeLavender
+- catppuccin-cursors.frappeLight
+- catppuccin-cursors.frappeMaroon
+- catppuccin-cursors.frappeMauve
+- catppuccin-cursors.frappePeach
+- catppuccin-cursors.frappePink
+- catppuccin-cursors.frappeRed
+- catppuccin-cursors.frappeRosewater
+- catppuccin-cursors.frappeSapphire
+- catppuccin-cursors.frappeSky
+- catppuccin-cursors.frappeTeal
+- catppuccin-cursors.frappeYellow
+- catppuccin-cursors.latteBlue
+- catppuccin-cursors.latteDark
+- catppuccin-cursors.latteFlamingo
+- catppuccin-cursors.latteGreen
+- catppuccin-cursors.latteLavender
+- catppuccin-cursors.latteLight
+- catppuccin-cursors.latteMaroon
+- catppuccin-cursors.latteMauve
+- catppuccin-cursors.lattePeach
+- catppuccin-cursors.lattePink
+- catppuccin-cursors.latteRed
+- catppuccin-cursors.latteRosewater
+- catppuccin-cursors.latteSapphire
+- catppuccin-cursors.latteSky
+- catppuccin-cursors.latteTeal
+- catppuccin-cursors.latteYellow
+- catppuccin-cursors.macchiatoBlue
+- catppuccin-cursors.macchiatoDark
+- catppuccin-cursors.macchiatoFlamingo
+- catppuccin-cursors.macchiatoGreen
+- catppuccin-cursors.macchiatoLavender
+- catppuccin-cursors.macchiatoLight
+- catppuccin-cursors.macchiatoMaroon
+- catppuccin-cursors.macchiatoMauve
+- catppuccin-cursors.macchiatoPeach
+- catppuccin-cursors.macchiatoPink
+- catppuccin-cursors.macchiatoRed
+- catppuccin-cursors.macchiatoRosewater
+- catppuccin-cursors.macchiatoSapphire
+- catppuccin-cursors.macchiatoSky
+- catppuccin-cursors.macchiatoTeal
+- catppuccin-cursors.macchiatoYellow
+- catppuccin-cursors.mochaBlue
+- catppuccin-cursors.mochaDark
+- catppuccin-cursors.mochaFlamingo
+- catppuccin-cursors.mochaGreen
+- catppuccin-cursors.mochaLavender
+- catppuccin-cursors.mochaLight
+- catppuccin-cursors.mochaMaroon
+- catppuccin-cursors.mochaMauve
+- catppuccin-cursors.mochaPeach
+- catppuccin-cursors.mochaPink
+- catppuccin-cursors.mochaRed
+- catppuccin-cursors.mochaRosewater
+- catppuccin-cursors.mochaSapphire
+- catppuccin-cursors.mochaSky
+- catppuccin-cursors.mochaTeal
+- catppuccin-cursors.mochaYellow
+- ceph (ceph-dev)
+- ceph-client
+- ceph-csi
+- ceph.dev (ceph-dev.dev)
+- ceph.doc (ceph-dev.doc)
+- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
+- ceph.man (ceph-dev.man)
+- cinnamon-screensaver
+- clevis
+- clevis.man
+- cmake-language-server
+- cmake-language-server.dist
+- conpass
+- conpass.dist
+- coreboot-configurator
+- cwltool
+- cwltool.dist
+- dblatexFull
+- disorderfs
+- emojione
+- errbot
+- errbot.dist
+- fava
+- fava.dist
+- fim
+- find-billy
+- fit-trackee
+- fit-trackee.dist
+- frigate
+- gnomecast
+- gnomecast.dist
+- hackneyed
+- heisenbridge
+- heisenbridge.dist
+- hikounomizu
+- home-assistant-component-tests.abode
+- inkscape
+- inkscape-extensions.textext
+- inkscape-extensions.textext.dist
+- inkscape-with-extensions
+- iso-flags
+- iso-flags-png-320x240
+- k40-whisperer
+- kabeljau
+- rep (kakounePlugins.rep)
+- labplot
+- lacus
+- lacus.dist
+- ldapmonitor
+- libretranslate
+- libretranslate.dist
+- luksmeta
+- mate.mate-panel-with-applets
+- mate.mate-utils
+- material-cursors
+- mealie
+- mealie.dist
+- mnemosyne
+- mnemosyne.dist
+- mojave-gtk-theme
+- mycli
+- mycli.dist
+- nginx-language-server
+- nginx-language-server.dist
+- nitrokey-app2
+- nitrokey-app2.dist
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- octoprint
+- octoprint.dist
+- open-webui
+- open-webui.dist
+- parquet-tools
+- parquet-tools.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- pip-audit
+- pip-audit.dist
+- plata-theme
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+- pop-gtk-theme
+- powerhub
+- powerhub.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pyload-ng
+- pyload-ng.dist
+- pynitrokey
+- pynitrokey.dist
+- pyocd
+- pyocd.dist
+- pyrosimple
+- pyrosimple.dist
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- quickemu
+- quickgui
+- rnginline
+- rnginline.dist
+- ruff-lsp
+- ruff-lsp.dist
+- sabnzbd
+- sage
+- sageWithDoc
+- sambaFull (samba4Full)
+- sambaFull.dev (samba4Full.dev)
+- sambaFull.man (samba4Full.man)
+- sherlock
+- sherlock.dist
+- silenthound
+- skytemple
+- skytemple.dist
+- snapcraft
+- snapcraft.dist
+- sqlfluff
+- sqlfluff.dist
+- tang
+- tang.man
+- theharvester
+- theharvester.dist
+- ufmt
+- ufmt.dist
+- vimPlugins.YouCompleteMe
+- vimix-cursors
+- volantes-cursors
+- vscode-extensions.ms-python.python
+- wpa_supplicant_gui
+- yakut
+- yakut.dist
+- ycmd

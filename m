@@ -1,31 +1,31 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kakounePlugins.kakoune-catppuccin: init at 2024-03-29
-Date: Fri, 26 Jul 2024 15:19:46 +0000
-Message-ID: <328730.rc1693247372@nixpkgs.nixlore.dev>
-In-Reply-To: <328730.patch.3212a3719697@nixpkgs.nixlore.dev>
-References: <328730@nixpkgs.nixlore.dev> <328730.patch.3212a3719697@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dependency-track: init at 4.11.6
+Date: Fri, 26 Jul 2024 16:39:58 +0000
+Message-ID: <328669.rc1693335478@nixpkgs.nixlore.dev>
+In-Reply-To: <328669.rc1692990827@nixpkgs.nixlore.dev>
+References: <328669@nixpkgs.nixlore.dev> <328669.rc1692990827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328730#discussion_r1693247372
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328669#discussion_r1693335478
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/kakoune/plugins/overrides.nix b/pkgs/applications/editors/kakoune/plugins/overrides.nix
-> @@ -158,4 +158,21 @@ declare-option -hidden str ansi_filter %{'"$out"'/bin/kak-ansi-filter}
-> [...]
-> +    src = fetchFromGitHub {
-> +      owner = "catppuccin";
-> +      repo = "kakoune";
-> +      rev = "7f187d9da2867a7fda568b2135d29b9c00cfbb94";
-> +      sha256 = "0vfpkmm111srkxshvchqfayv26qbfs85gifv5460nckww914xh39";
-> +    };
-> +    meta = with lib; {
-> +      description = "🥝 Soothing pastel theme for Kakoune";
+> diff --git a/pkgs/by-name/ma/maven/build-maven-package.nix b/pkgs/by-name/ma/maven/build-maven-package.nix
+> @@ -93,6 +94,7 @@ stdenv.mkDerivation (builtins.removeAttrs args [ "mvnFetchExtraArgs" ] // {
+>      runHook preBuild
+>  
+>      mvnDeps=$(cp -dpR ${fetchedMavenDeps}/.m2 ./ && chmod +w -R .m2 && pwd)
+> +    ${afterDepsSetup}
 
-```suggestion
-      description = "Soothing pastel theme for Kakoune";
-```
+Mostly because GitHub is a mess :(
+GitHub is PR- and merge-centric.
 
-I dare not try it...
+Because of it, it is better to at least open a PR for the change in Maven, so that the discussions about Maven (that affects all Java+Maven packages) can happen without clobbering the discussion on the inclusion of this package.
+
+Imagine that instead of Maven a similar proposal was made for a Meson package, and I believe you will understand the dimensions of it. Fortunately (yet?) Maven is not so popular in order to cause mass rebuilds.
+
+This is more preeminent given that when I tried to run nixpkgs-review it got stuck building many unrelated packages.
+
+(this is why so many oldschoool developers use e-mail...)

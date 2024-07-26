@@ -1,49 +1,62 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "Guanpeng Xu" <herberteuler@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jetbrains: verify download urls
-Date: Fri, 26 Jul 2024 14:43:29 +0000
-Message-ID: <330189@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jetbrains: verify download urls
+Date: Fri, 26 Jul 2024 14:43:30 +0000
+Message-ID: <330189.patch.25544b7c981d@nixpkgs.nixlore.dev>
+In-Reply-To: <330189@nixpkgs.nixlore.dev>
+References: <330189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330189
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330189/commits/25544b7c981d22ac3ab8facad4204dce0740096b
 X-GitHub-Login: herberteuler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is a revision of #320186 to include only the changes to `update_bin.py`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/jetbrains/bin/update_bin.py       | 19 ++++++++++++++++++-
+ 1 file changed, 18 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330189
-base-commit: f6458bf397f20f2d02b4e3eeb8de3828253ff756
+diff --git a/pkgs/applications/editors/jetbrains/bin/update_bin.py b/pkgs/applications/editors/jetbrains/bin/update_bin.py
+index 604499203363..25616e2321fe 100755
+--- a/pkgs/applications/editors/jetbrains/bin/update_bin.py
++++ b/pkgs/applications/editors/jetbrains/bin/update_bin.py
+@@ -6,6 +6,8 @@ import logging
+ import requests
+ import subprocess
+ import sys
++from urllib.error import HTTPError
++import urllib.request
+ import xmltodict
+ from packaging import version
+ 
+@@ -57,6 +59,19 @@ def download_sha256(url):
+ channels = download_channels()
+ 
+ 
++def get_url(template, version_or_build_number, version_number):
++    release = [str(n) for n in version.parse(version_number).release]
++    for k in range(len(release), 0, -1):
++        s = ".".join(release[0:k])
++        url = template.format(version=version_or_build_number, versionMajorMinor=s)
++        try:
++            if urllib.request.urlopen(url).getcode() == 200:
++                return url
++        except HTTPError:
++            pass
++    return None
++
++
+ def update_product(name, product):
+     update_channel = product["update-channel"]
+     logging.info("Updating %s", name)
+@@ -78,7 +93,9 @@ def update_product(name, product):
+             else:
+                 version_or_build_number = new_build_number
+             version_number = new_version.split(' ')[0]
+-            download_url = product["url-template"].format(version=version_or_build_number, versionMajorMinor=version_number)
++            download_url = get_url(product["url-template"], version_or_build_number, version_number)
++            if not download_url:
++                raise Exception(f"No valid url for {name} version {version_or_build_number}")
+             product["url"] = download_url
+             if "sha256" not in product or product.get("build_number") != new_build_number:
+                 fromVersions[name] = product["version"]

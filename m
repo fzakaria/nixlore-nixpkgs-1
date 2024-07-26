@@ -1,262 +1,49 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "wrbbz" <wrbbz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.inflect: add missing dependency + cleaning
-Date: Fri, 26 Jul 2024 12:31:47 +0000
-Message-ID: <330114.c2252666401@nixpkgs.nixlore.dev>
-In-Reply-To: <330114@nixpkgs.nixlore.dev>
-References: <330114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pulumi-bin: 3.126.0 -> 3.127.0
+Date: Fri, 26 Jul 2024 12:40:11 +0000
+Message-ID: <330161@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330114#issuecomment-2252666401
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330161
+X-GitHub-Login: wrbbz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330114` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  4 packages marked as broken and skipped:
+https://github.com/pulumi/pulumi/compare/v3.125.0...v3.126.0
 
-- baserow
-- baserow.dist
-- spring
-- springLobby
+## Things done
 
-  6 packages failed to build:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- flexget
-- flexget.dist
-- fontbakery
-- fontbakery.dist
-- freeipa
-- powerdns-admin
+---
 
-  228 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- adapta-gtk-theme
-- adenum
-- arc-theme
-- arx-libertatis
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asciidoc-full-with-plugins.dist
-- asciidoc-full.dist
-- autotools-language-server
-- autotools-language-server.dist
-- ayu-theme-gtk
-- azure-cli-extensions.rdbms-connect
-- azure-cli-extensions.rdbms-connect.dist
-- bitbake-language-server
-- bitbake-language-server.dist
-- breeze-hacked-cursor-theme
-- buildbot (buildbotPackages.buildbot)
-- buildbot-full (buildbotPackages.buildbot-full)
-- buildbot-ui (buildbotPackages.buildbot-ui)
-- buildbot.dist (buildbotPackages.buildbot.dist)
-- calibre-web
-- calibre-web.dist
-- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
-- capitaine-cursors
-- catppuccin-cursors
-- catppuccin-cursors.frappeBlue
-- catppuccin-cursors.frappeDark
-- catppuccin-cursors.frappeFlamingo
-- catppuccin-cursors.frappeGreen
-- catppuccin-cursors.frappeLavender
-- catppuccin-cursors.frappeLight
-- catppuccin-cursors.frappeMaroon
-- catppuccin-cursors.frappeMauve
-- catppuccin-cursors.frappePeach
-- catppuccin-cursors.frappePink
-- catppuccin-cursors.frappeRed
-- catppuccin-cursors.frappeRosewater
-- catppuccin-cursors.frappeSapphire
-- catppuccin-cursors.frappeSky
-- catppuccin-cursors.frappeTeal
-- catppuccin-cursors.frappeYellow
-- catppuccin-cursors.latteBlue
-- catppuccin-cursors.latteDark
-- catppuccin-cursors.latteFlamingo
-- catppuccin-cursors.latteGreen
-- catppuccin-cursors.latteLavender
-- catppuccin-cursors.latteLight
-- catppuccin-cursors.latteMaroon
-- catppuccin-cursors.latteMauve
-- catppuccin-cursors.lattePeach
-- catppuccin-cursors.lattePink
-- catppuccin-cursors.latteRed
-- catppuccin-cursors.latteRosewater
-- catppuccin-cursors.latteSapphire
-- catppuccin-cursors.latteSky
-- catppuccin-cursors.latteTeal
-- catppuccin-cursors.latteYellow
-- catppuccin-cursors.macchiatoBlue
-- catppuccin-cursors.macchiatoDark
-- catppuccin-cursors.macchiatoFlamingo
-- catppuccin-cursors.macchiatoGreen
-- catppuccin-cursors.macchiatoLavender
-- catppuccin-cursors.macchiatoLight
-- catppuccin-cursors.macchiatoMaroon
-- catppuccin-cursors.macchiatoMauve
-- catppuccin-cursors.macchiatoPeach
-- catppuccin-cursors.macchiatoPink
-- catppuccin-cursors.macchiatoRed
-- catppuccin-cursors.macchiatoRosewater
-- catppuccin-cursors.macchiatoSapphire
-- catppuccin-cursors.macchiatoSky
-- catppuccin-cursors.macchiatoTeal
-- catppuccin-cursors.macchiatoYellow
-- catppuccin-cursors.mochaBlue
-- catppuccin-cursors.mochaDark
-- catppuccin-cursors.mochaFlamingo
-- catppuccin-cursors.mochaGreen
-- catppuccin-cursors.mochaLavender
-- catppuccin-cursors.mochaLight
-- catppuccin-cursors.mochaMaroon
-- catppuccin-cursors.mochaMauve
-- catppuccin-cursors.mochaPeach
-- catppuccin-cursors.mochaPink
-- catppuccin-cursors.mochaRed
-- catppuccin-cursors.mochaRosewater
-- catppuccin-cursors.mochaSapphire
-- catppuccin-cursors.mochaSky
-- catppuccin-cursors.mochaTeal
-- catppuccin-cursors.mochaYellow
-- ceph (ceph-dev)
-- ceph-client
-- ceph-csi
-- ceph.dev (ceph-dev.dev)
-- ceph.doc (ceph-dev.doc)
-- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
-- ceph.man (ceph-dev.man)
-- cinnamon-screensaver
-- clevis
-- clevis.man
-- cmake-language-server
-- cmake-language-server.dist
-- conpass
-- conpass.dist
-- coreboot-configurator
-- cwltool
-- cwltool.dist
-- dblatexFull
-- disorderfs
-- emojione
-- errbot
-- errbot.dist
-- fava
-- fava.dist
-- fim
-- find-billy
-- fit-trackee
-- fit-trackee.dist
-- frigate
-- gnomecast
-- gnomecast.dist
-- hackneyed
-- heisenbridge
-- heisenbridge.dist
-- hikounomizu
-- home-assistant-component-tests.abode
-- inkscape
-- inkscape-extensions.textext
-- inkscape-extensions.textext.dist
-- inkscape-with-extensions
-- iso-flags
-- iso-flags-png-320x240
-- k40-whisperer
-- kabeljau
-- rep (kakounePlugins.rep)
-- labplot
-- lacus
-- lacus.dist
-- ldapmonitor
-- libretranslate
-- libretranslate.dist
-- luksmeta
-- mate.mate-panel-with-applets
-- mate.mate-utils
-- material-cursors
-- mealie
-- mealie.dist
-- mnemosyne
-- mnemosyne.dist
-- mojave-gtk-theme
-- mycli
-- mycli.dist
-- nginx-language-server
-- nginx-language-server.dist
-- nitrokey-app2
-- nitrokey-app2.dist
-- numix-cursor-theme
-- numix-solarized-gtk-theme
-- octoprint
-- octoprint.dist
-- open-webui
-- open-webui.dist
-- parquet-tools
-- parquet-tools.dist
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- pip-audit
-- pip-audit.dist
-- plata-theme
-- poetry
-- poetry.dist
-- poetryPlugins.poetry-audit-plugin
-- poetryPlugins.poetry-audit-plugin.dist
-- poetryPlugins.poetry-plugin-up
-- poetryPlugins.poetry-plugin-up.dist
-- pop-gtk-theme
-- powerhub
-- powerhub.dist
-- pretalx
-- pretalx.dist
-- pretalx.static
-- pyload-ng
-- pyload-ng.dist
-- pynitrokey
-- pynitrokey.dist
-- pyocd
-- pyocd.dist
-- pyrosimple
-- pyrosimple.dist
-- qemu_full
-- qemu_full.debug
-- qemu_full.ga
-- quickemu
-- quickgui
-- rnginline
-- rnginline.dist
-- ruff-lsp
-- ruff-lsp.dist
-- sabnzbd
-- sage
-- sageWithDoc
-- sambaFull (samba4Full)
-- sambaFull.dev (samba4Full.dev)
-- sambaFull.man (samba4Full.man)
-- sherlock
-- sherlock.dist
-- silenthound
-- skytemple
-- skytemple.dist
-- snapcraft
-- snapcraft.dist
-- sqlfluff
-- sqlfluff.dist
-- tang
-- tang.man
-- theharvester
-- theharvester.dist
-- ufmt
-- ufmt.dist
-- vimPlugins.YouCompleteMe
-- vimix-cursors
-- volantes-cursors
-- vscode-extensions.ms-python.python
-- wpa_supplicant_gui
-- yakut
-- yakut.dist
-- ycmd
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330161
+base-commit: cd3ac4d9337a8be63e48a38583c5978627f4daeb

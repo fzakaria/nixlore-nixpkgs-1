@@ -1,53 +1,52 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.ms-vscode-cpptools: 1.20.5 -> 1.21.4
-Date: Fri, 26 Jul 2024 14:45:13 +0000
-Message-ID: <330165.c2252923852@nixpkgs.nixlore.dev>
-In-Reply-To: <330165@nixpkgs.nixlore.dev>
-References: <330165@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] freecad: add ifc support
+Date: Fri, 26 Jul 2024 14:53:16 +0000
+Message-ID: <330190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330165#issuecomment-2252923852
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330190
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-All three of those executables are segfaulting me on x86-64_linux:
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-330165]$ ./results/vscode-extensions.ms-vscode.cpptools/share/vscode/extensions/ms-vscode.cpptools/bin/cpptools-wordexp 
-Segmentation fault (core dumped)
 
-[nix-shell:~/.cache/nixpkgs-review/pr-330165]$ gdb ./results/vscode-extensions.ms-vscode.cpptools/share/vscode/extensions/ms-vscode.cpptools/bin/cpptools-srv 
-GNU gdb (GDB) 14.2
-Copyright (C) 2023 Free Software Foundation, Inc.
-License GPLv3+: GNU GPL version 3 or later <http://gnu.org/licenses/gpl.html>
-This is free software: you are free to change and redistribute it.
-There is NO WARRANTY, to the extent permitted by law.
-Type "show copying" and "show warranty" for details.
-This GDB was configured as "x86_64-unknown-linux-gnu".
-Type "show configuration" for configuration details.
-For bug reporting instructions, please see:
-<https://www.gnu.org/software/gdb/bugs/>.
-Find the GDB manual and other documentation resources online at:
-    <http://www.gnu.org/software/gdb/documentation/>.
+## Description of changes
 
-For help, type "help".
-Type "apropos word" to search for commands related to "word"...
-Reading symbols from ./results/vscode-extensions.ms-vscode.cpptools/share/vscode/extensions/ms-vscode.cpptools/bin/cpptools-srv...
-(gdb) r
-Starting program: /nix/store/ls9b3p24fq9mwmmk37372dwf5kis75zg-vscode-extension-ms-vscode-cpptools-1.21.4/share/vscode/extensions/ms-vscode.cpptools/bin/cpptools-srv 
-Downloading separate debug info for system-supplied DSO at 0x7ffff7fc5000
-warning: Unable to find libthread_db matching inferior's thread library, thread debugging will not be available.                                                
+This PR adds optional ifc support with ifcopenshell.
 
-Program received signal SIGSEGV, Segmentation fault.
-0x00007ffff7f6dcec in do_init_fini ()
-   from /nix/store/ls9b3p24fq9mwmmk37372dwf5kis75zg-vscode-extension-ms-vscode-cpptools-1.21.4/share/vscode/extensions/ms-vscode.cpptools/bin/libc.so
-(gdb) bt
-#0  0x00007ffff7f6dcec in do_init_fini ()
-   from /nix/store/ls9b3p24fq9mwmmk37372dwf5kis75zg-vscode-extension-ms-vscode-cpptools-1.21.4/share/vscode/extensions/ms-vscode.cpptools/bin/libc.so
-#1  0x00007ffff7f6fc54 in __libc_start_init ()
-   from /nix/store/ls9b3p24fq9mwmmk37372dwf5kis75zg-vscode-extension-ms-vscode-cpptools-1.21.4/share/vscode/extensions/ms-vscode.cpptools/bin/libc.so
-#2  0x00007ffff7f31d4a in libc_start_main_stage2 ()
-   from /nix/store/ls9b3p24fq9mwmmk37372dwf5kis75zg-vscode-extension-ms-vscode-cpptools-1.21.4/share/vscode/extensions/ms-vscode.cpptools/bin/libc.so
-#3  0x0000000000642b04 in _start ()
-```
+It depends on #312381 (fix ifcopenshell build)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330190
+base-commit: 3010e3c0b2c3231d31d44d61a9abd3ece448fe65

@@ -1,17 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "akssri" <akssri@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL_image: fix build with clang 16
-Date: Fri, 26 Jul 2024 09:35:48 +0000
-Message-ID: <329809.r2201368229@nixpkgs.nixlore.dev>
-In-Reply-To: <329809@nixpkgs.nixlore.dev>
-References: <329809@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ttf-indic fonts
+Date: Fri, 26 Jul 2024 10:01:18 +0000
+Message-ID: <330050.rc1692828509@nixpkgs.nixlore.dev>
+In-Reply-To: <330050.rc1692446348@nixpkgs.nixlore.dev>
+References: <330050@nixpkgs.nixlore.dev> <330050.rc1692446348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329809#pullrequestreview-2201368229
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330050#discussion_r1692828509
+X-GitHub-Login: akssri
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/data/fonts/ttf-indic/default.nix b/pkgs/data/fonts/ttf-indic/default.nix
+> @@ -0,0 +1,30 @@
+> +{
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+done.

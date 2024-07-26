@@ -1,32 +1,40 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] kanidm: allow dead code warnings
-Date: Fri, 26 Jul 2024 10:56:59 +0000
-Message-ID: <330143.patch.bb292ebc85fb@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] kdePackages.kimageformats: explicitly add libavif dependencies
+Date: Fri, 26 Jul 2024 10:57:00 +0000
+Message-ID: <330143.patch.c3943851a180@nixpkgs.nixlore.dev>
 In-Reply-To: <330143@nixpkgs.nixlore.dev>
 References: <330143@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330143/commits/bb292ebc85fb801dba55a79f15a938f621f19313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330143/commits/c3943851a180f0036da85eb3631fdbfc32171914
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+These should be propagated, but it's too late in the cycle to change that.
 ---
- pkgs/by-name/ka/kanidm/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/kde/frameworks/kimageformats/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ka/kanidm/package.nix b/pkgs/by-name/ka/kanidm/package.nix
-index de9694227fcd..855bd8a12526 100644
---- a/pkgs/by-name/ka/kanidm/package.nix
-+++ b/pkgs/by-name/ka/kanidm/package.nix
-@@ -71,6 +71,9 @@ rustPlatform.buildRustPackage rec {
-     cp -r server/web_ui/pkg $out/ui
-   '';
+diff --git a/pkgs/kde/frameworks/kimageformats/default.nix b/pkgs/kde/frameworks/kimageformats/default.nix
+index 21c84cb56992..e15c863003a8 100644
+--- a/pkgs/kde/frameworks/kimageformats/default.nix
++++ b/pkgs/kde/frameworks/kimageformats/default.nix
+@@ -4,6 +4,9 @@
+   libheif,
+   libjxl,
+   libavif,
++  dav1d,
++  libaom,
++  libyuv,
+   libraw,
+   openexr_3,
+ }:
+@@ -12,5 +15,5 @@ mkKdeDerivation {
  
-+  # Otherwise build breaks on some unused code
-+  env.RUSTFLAGS = "-A dead_code";
-+
-   # Not sure what pathological case it hits when compiling tests with LTO,
-   # but disabling it takes the total `cargo check` time from 40 minutes to
-   # around 5 on a 16-core machine.
+   extraCmakeFlags = ["-DKIMAGEFORMATS_HEIF=1"];
+   extraNativeBuildInputs = [pkg-config];
+-  extraBuildInputs = [libheif libjxl libavif libraw openexr_3];
++  extraBuildInputs = [libheif libjxl libavif dav1d libaom libyuv libraw openexr_3];
+ }

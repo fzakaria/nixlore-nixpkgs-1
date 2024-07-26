@@ -1,24 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvm-oracle: init at 22
-Date: Thu, 25 Jul 2024 19:47:07 +0000
-Message-ID: <321026.rc1692035568@nixpkgs.nixlore.dev>
-In-Reply-To: <321026.rc1691959030@nixpkgs.nixlore.dev>
-References: <321026@nixpkgs.nixlore.dev> <321026.rc1691959030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libhwy: 1.0.7 -> 1.3.0, gcc15: backport aarch64 ICE on vreg split
+Date: Fri, 26 Jul 2024 21:42:23 +0000
+Message-ID: <320616.c2253546703@nixpkgs.nixlore.dev>
+In-Reply-To: <320616@nixpkgs.nixlore.dev>
+References: <320616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321026#discussion_r1692035568
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320616#issuecomment-2253546703
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -15880,6 +15880,7 @@ with pkgs;
->    openjdk_headless = jdk_headless;
->  
->    graalvmCEPackages = callPackage ../development/compilers/graalvm/community-edition { };
-> +  graalvmPackages = recurseIntoAttrs (callPackage ../development/compilers/graalvm { });
-
-> I can do that, but can you be more specific? Do we want graalvmPackages to temporarily be the CE packages and also graalvmPackages.oracle + graalvmPackages.ce as the long-term, stable names?
-
-Yes. But probably the names will be `graalvmPackages.graalvm-oracle` and `graalvmPackages.graalvm-ce`, because there are other packages inside `graalvmCEPackages` too.
+@ofborg build libhwy

@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: OBS Studio hangs in uninterruptible sleep since updating from 23.11
-Date: Fri, 26 Jul 2024 22:12:40 +0000
-Message-ID: <330149.c2253576856@nixpkgs.nixlore.dev>
-In-Reply-To: <330149@nixpkgs.nixlore.dev>
-References: <330149@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libvpx_1_8: remove
+Date: Fri, 26 Jul 2024 22:12:52 +0000
+Message-ID: <330268.merged.1722031972@nixpkgs.nixlore.dev>
+In-Reply-To: <330268@nixpkgs.nixlore.dev>
+References: <330268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330149#issuecomment-2253576856
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330268
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-probably a config error then, look into https://wiki.archlinux.org/title/Hardware_video_acceleration#Configuring_VA-API etc.
+Merged into master as eb47a2214c1b185f2cbe706eea5b77246188adc6.

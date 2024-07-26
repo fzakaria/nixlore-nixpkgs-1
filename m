@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ldc: bump to LLVM 18, expose `ldcBootstrap` in passthru
-Date: Fri, 26 Jul 2024 05:57:37 +0000
-Message-ID: <324690.c2252029452@nixpkgs.nixlore.dev>
-In-Reply-To: <324690@nixpkgs.nixlore.dev>
-References: <324690@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dmd: bootstrap from source
+Date: Fri, 26 Jul 2024 06:35:00 +0000
+Message-ID: <324982.c2252071361@nixpkgs.nixlore.dev>
+In-Reply-To: <324982@nixpkgs.nixlore.dev>
+References: <324982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324690#issuecomment-2252029452
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324982#issuecomment-2252071361
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4319
+Bootstrapping from LDC worked, thanks @dukc!

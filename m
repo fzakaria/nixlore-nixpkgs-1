@@ -1,32 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.wat: init at 0.1.2
-Date: Fri, 26 Jul 2024 23:33:31 +0000
-Message-ID: <330203.rc1693690244@nixpkgs.nixlore.dev>
-In-Reply-To: <330203.rc1693276518@nixpkgs.nixlore.dev>
-References: <330203@nixpkgs.nixlore.dev> <330203.rc1693276518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] firefox-unwrapped: 128.0.2 -> 128.0.3
+Date: Fri, 26 Jul 2024 23:34:56 +0000
+Message-ID: <330219.merged.1722036896@nixpkgs.nixlore.dev>
+In-Reply-To: <330219@nixpkgs.nixlore.dev>
+References: <330219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330203#discussion_r1693690244
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330219
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nuclear/default.nix b/pkgs/development/python-modules/nuclear/default.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    mock
-> +    pydantic
-> +    backoff
-> +  ];
-> +  pytestFlagsArray = [
-> +    "tests"
-> +    "--ignore tests/autocomplete/test_bash_install.py"
-> +    "--ignore tests/sublog/test_context_logger.py"
-
-It seems the test doesn't expect a trailing `Z` in the datetime. Perhaps this is locale dependent. Try something like
-```nix
-preCheck = ''
-  export LC_ALL=C
-'';
-```
+Merged into release-24.05 as 357a7ce2c4ad3493c548eba8f609be67a0ef4124.

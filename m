@@ -1,27 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] algia: init at 0.0.74
-Date: Fri, 26 Jul 2024 02:28:06 +0000
-Message-ID: <324971.rc1692414234@nixpkgs.nixlore.dev>
-In-Reply-To: <324971.patch.cff7937495d8@nixpkgs.nixlore.dev>
-References: <324971@nixpkgs.nixlore.dev> <324971.patch.cff7937495d8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/meta: Add sourceProvenance to "Standard meta-attributes" section
+Date: Fri, 26 Jul 2024 03:07:05 +0000
+Message-ID: <324687.merged.1721963225@nixpkgs.nixlore.dev>
+In-Reply-To: <324687@nixpkgs.nixlore.dev>
+References: <324687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324971#discussion_r1692414234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324687
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/al/algia/package.nix b/pkgs/by-name/al/algia/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +
-> +  vendorHash = "sha256-fko9WC/Rh5fmoypqBuFKiuIuIJYMbKV+1uQKf5tFil0=";
-> +
-> +  meta = {
-> +    description = "CLI application for nostr";
-> +    homepage = "https://github.com/mattn/algia";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ haruki7049 ];
-
-missing `mainProgram`
+Merged into master as 40c6a068bd07a419f937093308191893fc22d1fd.

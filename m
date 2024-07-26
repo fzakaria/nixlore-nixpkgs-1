@@ -1,35 +1,52 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] spirv-llvm-translator: 14.0.0+unstable-2024-02-14 -> 14.0.0+unstable-2024-05-27
-Date: Fri, 26 Jul 2024 18:47:10 +0000
-Message-ID: <330240.patch.251582eae653@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] opencl-clang: unstable-2023-06-12 -> unstable-2024-06-06
+Date: Fri, 26 Jul 2024 18:47:11 +0000
+Message-ID: <330240.patch.17d332648207@nixpkgs.nixlore.dev>
 In-Reply-To: <330240@nixpkgs.nixlore.dev>
 References: <330240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330240/commits/251582eae653796733360622c64f9060921bf09c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330240/commits/17d332648207a054a5b9e8819b177f10e5857ae5
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/compilers/spirv-llvm-translator/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/libraries/opencl-clang/default.nix | 12 +++---------
+ 1 file changed, 3 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/compilers/spirv-llvm-translator/default.nix b/pkgs/development/compilers/spirv-llvm-translator/default.nix
-index 3e2ef4532c11..6321b6940ec7 100644
---- a/pkgs/development/compilers/spirv-llvm-translator/default.nix
-+++ b/pkgs/development/compilers/spirv-llvm-translator/default.nix
-@@ -32,9 +32,9 @@ let
-       rev = "v${version}";
-       hash = "sha256-OsDohXRxovtEXaWiRGp8gJ0dXmoALyO+ZimeSO8aPVI=";
-     } else if llvmMajor == "14" then {
--      version = "14.0.0+unstable-2024-02-14";
--      rev = "2221771c28dc224d5d560faf6a2cd73f8ecf713d";
--      hash = "sha256-J4qOgDdcsPRU1AXXXWN+qe4c47uMCrjmtM8MSrl9NjE=";
-+      version = "14.0.0+unstable-2024-05-27";
-+      rev = "62f5b09b11b1da42274371b1f7535f6f2ab11485";
-+      hash = "sha256-lEOdWHyq9hEyBZPz9z1LxUAZqNub+mZFHHWMlzh3HaI=";
-     } else if llvmMajor == "11" then {
-       version = "11.0.0+unstable-2022-05-04";
-       rev = "4ef524240833abfeee1c5b9fff6b1bd53f4806b3"; # 267 commits ahead of v11.0.0
+diff --git a/pkgs/development/libraries/opencl-clang/default.nix b/pkgs/development/libraries/opencl-clang/default.nix
+index 1c90cc386733..44315ed898ee 100644
+--- a/pkgs/development/libraries/opencl-clang/default.nix
++++ b/pkgs/development/libraries/opencl-clang/default.nix
+@@ -54,26 +54,20 @@ let
+     };
+   };
+ 
+-  version = "unstable-2023-06-12";
++  version = "unstable-2024-06-06";
+   src = applyPatches {
+     src = fetchFromGitHub {
+       owner = "intel";
+       repo = "opencl-clang";
+       # https://github.com/intel/opencl-clang/compare/ocl-open-140
+-      rev = "cf95b338d14685e4f3402ab1828bef31d48f1fd6";
+-      hash = "sha256-To1RlQX9IJ+1zAwEXaW7ua3VNfjK9mu7pgsRPsfa8g8=";
++      rev = "66a54cbef6726c4e791986779a60d7a45b09c9c9";
++      hash = "sha256-vM2IlF/e3b2GIXMaHYre+iQn4WKsFIU3x90Ee5KVHtI=";
+     };
+ 
+     patches = [
+       # Build script tries to find Clang OpenCL headers under ${llvm}
+       # Work around it by specifying that directory manually.
+       ./opencl-headers-dir.patch
+-
+-      # fix CMake throwing errors
+-      (fetchpatch {
+-        url = "https://github.com/intel/opencl-clang/commit/321e3b99c1a8d54c8475f5ae998452069cc5eb71.patch";
+-        hash = "sha256-cATbH+AMVtcabhl3EkzAH7w3wGreUV53hQYHVUUEP4g=";
+-      })
+     ];
+ 
+     postPatch = ''

@@ -1,41 +1,66 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] Pantheon updates 2024-07-26
-Date: Fri, 26 Jul 2024 13:47:45 +0000
-Message-ID: <330174@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] pantheon.elementary-calendar: 7.0.0 -> 8.0.0
+Date: Fri, 26 Jul 2024 13:47:46 +0000
+Message-ID: <330174.patch.bae3aa032723@nixpkgs.nixlore.dev>
+In-Reply-To: <330174@nixpkgs.nixlore.dev>
+References: <330174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330174
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330174/commits/bae3aa0327234146499a25d44824b93cb8933616
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-https://github.com/NixOS/nixpkgs/pull/312449
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/elementary/calendar/compare/7.0.0...8.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/330174
-base-commit: ad9a6e0d22778f06e4caeabd22011199b9bb7f2c
+ .../pantheon/apps/elementary-calendar/default.nix     | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+index 24deffaa01ec..43a49528df08 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
+@@ -5,7 +5,6 @@
+ , meson
+ , ninja
+ , pkg-config
+-, python3
+ , vala
+ , wrapGAppsHook3
+ , clutter
+@@ -24,20 +23,19 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-calendar";
+-  version = "7.0.0";
++  version = "8.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "calendar";
+     rev = version;
+-    sha256 = "sha256-qZvSzhLGr4Gg9DSJ638IQRLlPiZkbJUCJ7tZ8ZFZZ1E=";
++    sha256 = "sha256-gBQfrRSaw3TKcsSAQh/hcTpBoEQstGdLbppoZ1/Z1q8=";
+   };
+ 
+   nativeBuildInputs = [
+     meson
+     ninja
+     pkg-config
+-    python3
+     vala
+     wrapGAppsHook3
+   ];
+@@ -57,11 +55,6 @@ stdenv.mkDerivation rec {
+     libportal-gtk3
+   ];
+ 
+-  postPatch = ''
+-    chmod +x meson/post_install.py
+-    patchShebangs meson/post_install.py
+-  '';
+-
+   passthru = {
+     updateScript = nix-update-script { };
+   };

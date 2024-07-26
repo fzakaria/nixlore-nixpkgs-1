@@ -1,17 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1197 -> 3.0.1198
-Date: Fri, 26 Jul 2024 21:20:28 +0000
-Message-ID: <330247.r2202765245@nixpkgs.nixlore.dev>
-In-Reply-To: <330247@nixpkgs.nixlore.dev>
-References: <330247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pidginPackages: re-add recurseIntoAttrs
+Date: Fri, 26 Jul 2024 21:20:44 +0000
+Message-ID: <330220.c2253523268@nixpkgs.nixlore.dev>
+In-Reply-To: <330220@nixpkgs.nixlore.dev>
+References: <330220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330247#pullrequestreview-2202765245
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330220#issuecomment-2253523268
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Looks good. (but why not wait for ofborg eval)
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+It now passed 🎉

@@ -1,39 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] lightgbm: 4.4.0 -> 4.5.0
-Date: Fri, 26 Jul 2024 08:30:02 +0000
-Message-ID: <330116.patch.aac18ed2c852@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] lightgbm: fix build on darwin
+Date: Fri, 26 Jul 2024 08:30:03 +0000
+Message-ID: <330116.patch.484c1da8e962@nixpkgs.nixlore.dev>
 In-Reply-To: <330116@nixpkgs.nixlore.dev>
 References: <330116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330116/commits/aac18ed2c8522dcaf2f51b8c3fe863da578a2a97
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330116/commits/484c1da8e96239809eb68ee08a6c919721f1e4f6
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/lightgbm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/lightgbm/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/lightgbm/default.nix b/pkgs/development/libraries/lightgbm/default.nix
-index 86c85e66ace2..e50e8916de0d 100644
+index e50e8916de0d..4aa28f6461e1 100644
 --- a/pkgs/development/libraries/lightgbm/default.nix
 +++ b/pkgs/development/libraries/lightgbm/default.nix
-@@ -23,14 +23,14 @@ stdenv.mkDerivation rec {
-   #   in \
-   #   rWrapper.override{ packages = [ lgbm ]; }"
-   pname = lib.optionalString rLibrary "r-" + pnameBase;
--  version = "4.4.0";
-+  version = "4.5.0";
- 
-   src = fetchFromGitHub {
-     owner = "microsoft";
-     repo = pnameBase;
-     rev = "v${version}";
-     fetchSubmodules = true;
--    hash = "sha256-i4mtJwSwnbGMXVfQ8a9jZZPUBBibXyQPgMVJ3uXxeGQ=";
-+    hash = "sha256-nST6+/c3Y4/hqwgEUhx03gWtjxhlmUu1XKDCy2pSsvU=";
-   };
- 
-   nativeBuildInputs = [ cmake ]
+@@ -109,7 +109,7 @@ stdenv.mkDerivation rec {
+       mkdir -p $out/lib
+       mkdir -p $out/bin
+       cp -r ../include $out
+-      install -Dm755 ../lib_lightgbm.so $out/lib/lib_lightgbm.so
++      install -Dm755 ../lib_lightgbm${stdenv.hostPlatform.extensions.sharedLibrary} $out/lib/lib_lightgbm${stdenv.hostPlatform.extensions.sharedLibrary}
+     '' + lib.optionalString (!rLibrary && !pythonLibrary) ''
+       install -Dm755 ../lightgbm $out/bin/lightgbm
+     '' + lib.optionalString javaWrapper ''

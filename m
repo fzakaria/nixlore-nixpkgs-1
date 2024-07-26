@@ -1,27 +1,47 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "willcohen" <willcohen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pymee: init at 2.2.0
-Date: Fri, 26 Jul 2024 12:50:13 +0000
-Message-ID: <326655.rc1693016998@nixpkgs.nixlore.dev>
-In-Reply-To: <326655.rc1693002209@nixpkgs.nixlore.dev>
-References: <326655@nixpkgs.nixlore.dev> <326655.rc1693002209@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emscripten: 3.1.55 -> 3.1.64
+Date: Fri, 26 Jul 2024 14:12:07 +0000
+Message-ID: <326633.c2252861886@nixpkgs.nixlore.dev>
+In-Reply-To: <326633@nixpkgs.nixlore.dev>
+References: <326633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326655#discussion_r1693016998
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326633#issuecomment-2252861886
+X-GitHub-Login: willcohen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pymee/default.nix b/pkgs/development/python-modules/pymee/default.nix
-> @@ -0,0 +1,34 @@
-> [...]
-> +    hash = "sha256-4XKd0lZ6RAsG2zXjKMUeST6cNcg+SjT371gxLIhxkAA=";
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +  dependencies = [ aiohttp websockets ];
-> +
-> +  pythonImportsCheck = [ "pymee" ];
-> +
+Result of `nixpkgs-review pr 326633` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-why do I always forget something
+  11 packages marked as broken and skipped:
+
+- faust2alqt
+- faust2alsa
+- faust2jack
+- faust2jaqt
+- faust2sc
+- teleport
+- teleport.client
+- teleport_15
+- teleport_15.client
+- teleport_16
+- teleport_16.client
+
+  1 package failed to build:
+
+- rerun
+
+  11 packages built:
+
+- binaryen
+- emscripten
+- faust (faust2)
+- faust2csound
+- faust2firefox
+- faust2jackrust
+- faust2ladspa
+- faust2lv2
+- pagefind
+- tinygo
+- vlang

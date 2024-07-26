@@ -1,48 +1,81 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.cgroup-utils: remove nose dependency and modernize
-Date: Fri, 26 Jul 2024 22:31:16 +0000
-Message-ID: <330287@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.cgroup-utils: remove nose dependency and modernize
+Date: Fri, 26 Jul 2024 22:31:17 +0000
+Message-ID: <330287.patch.62e632d4308b@nixpkgs.nixlore.dev>
+In-Reply-To: <330287@nixpkgs.nixlore.dev>
+References: <330287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330287
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330287/commits/62e632d4308bf7a8e896a1af10e5a88db0d2f326
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Part of #326513
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cgroup-utils/default.nix   | 40 ++++++++++---------
+ 1 file changed, 21 insertions(+), 19 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330287
-base-commit: 75ad9293a9a6f92af1a7d8ef3ab19515000358d3
+diff --git a/pkgs/development/python-modules/cgroup-utils/default.nix b/pkgs/development/python-modules/cgroup-utils/default.nix
+index 89b05b5f3408..17047a321389 100644
+--- a/pkgs/development/python-modules/cgroup-utils/default.nix
++++ b/pkgs/development/python-modules/cgroup-utils/default.nix
+@@ -2,25 +2,13 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  pep8,
+-  nose,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+-  version = "0.8";
+-  format = "setuptools";
+   pname = "cgroup-utils";
+-
+-  buildInputs = [
+-    pep8
+-    nose
+-  ];
+-  # Pep8 tests fail...
+-  doCheck = false;
+-
+-  postPatch = ''
+-    sed -i -e "/argparse/d" setup.py
+-  '';
++  version = "0.8";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "peo3";
+@@ -29,11 +17,25 @@ buildPythonPackage rec {
+     sha256 = "0qnbn8cnq8m14s8s1hcv25xjd55dyb6yy54l5vc7sby5xzzp11fq";
+   };
+ 
+-  meta = with lib; {
++  postPatch = ''
++    sed -i -e "/argparse/d" setup.py
++  '';
++
++  build-system = [ setuptools ];
++
++  # Upon running `from cgutils import cgroup`, it attempts to read a file in `/sys`.
++  # Due to the Nix build sandbox, this is disallowed, and so all possible tests fail,
++  # so we don't run them. Plain `import cgutils` works, so we run pythonImportsCheck below.
++  doCheck = false;
++
++  pythonImportsCheck = [ "cgutils" ];
++
++  meta = {
+     description = "Utility tools for control groups of Linux";
++    homepage = "https://github.com/peo3/cgroup-utils";
+     mainProgram = "cgutil";
+-    maintainers = with maintainers; [ layus ];
+-    platforms = platforms.linux;
+-    license = licenses.gpl2;
++    maintainers = with lib.maintainers; [ layus ];
++    platforms = lib.platforms.linux;
++    license = lib.licenses.gpl2Plus;
+   };
+ }

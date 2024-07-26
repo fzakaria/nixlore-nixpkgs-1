@@ -1,36 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beeper: 3.107.2 -> 3.108.3
-Date: Fri, 26 Jul 2024 18:26:00 +0000
-Message-ID: <330238.patch.849eb6fe97e5@nixpkgs.nixlore.dev>
-In-Reply-To: <330238@nixpkgs.nixlore.dev>
-References: <330238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] docker: move default from 24.x to 27.x, docker_24 mark as vulnerable, docker_{25,26}: bump
+Date: Fri, 26 Jul 2024 18:30:18 +0000
+Message-ID: <330109.rc1693452865@nixpkgs.nixlore.dev>
+In-Reply-To: <330109.rc1693384758@nixpkgs.nixlore.dev>
+References: <330109@nixpkgs.nixlore.dev> <330109.rc1693384758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330238/commits/849eb6fe97e50d397c931c3e02976535035e539a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330109#discussion_r1693452865
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/beeper/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29916,7 +29916,7 @@ with pkgs;
+>    inherit (callPackage ../applications/virtualization/docker {})
+>      docker_24 docker_25 docker_26 docker_27;
 
-diff --git a/pkgs/applications/networking/instant-messengers/beeper/default.nix b/pkgs/applications/networking/instant-messengers/beeper/default.nix
-index 94e456867c47..b9ce525a9cbb 100644
---- a/pkgs/applications/networking/instant-messengers/beeper/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/beeper/default.nix
-@@ -10,10 +10,10 @@
- }:
- let
-   pname = "beeper";
--  version = "3.107.2";
-+  version = "3.108.3";
-   src = fetchurl {
--    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.107.2-build-240624c0qmp116e-x86_64.AppImage";
--    hash = "sha256-DFzPPVw8OCM7K6COQcC68ZntEZiqBW58IpiD4rpgguc=";
-+    url = "https://download.todesktop.com/2003241lzgn20jd/beeper-3.108.3-build-2407188w36frwla-x86_64.AppImage";
-+    hash = "sha256-mlbw5K7+xZqz05FWKgKnro5SiVG+uSTI7muErAt8PM0=";
-   };
-   appimage = appimageTools.wrapType2 {
-     inherit version pname src;
+Good point. I'm back at a computer on Monday. Anybody with availability feel free to take over if you like.

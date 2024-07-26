@@ -1,47 +1,130 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "tahanonu" <tochipreciousahan@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pcre2-py: init at 0.4.0
-Date: Fri, 26 Jul 2024 15:14:51 +0000
-Message-ID: <330193@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pcre2-py: init at 0.4.0
+Date: Fri, 26 Jul 2024 15:14:52 +0000
+Message-ID: <330193.patch.a6fd49dbc1c3@nixpkgs.nixlore.dev>
+In-Reply-To: <330193@nixpkgs.nixlore.dev>
+References: <330193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330193/commits/a6fd49dbc1c389ff01c04215b8c687f249e53f9f
 X-GitHub-Login: Tochiaha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Release: https://github.com/grtetrault/pcre2.py/releases/tag/v0.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pcre2-py/default.nix       | 90 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 92 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pcre2-py/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330193
-base-commit: 6cacf1e7f031ef5d2c37c13bedcc83521264f8c8
+diff --git a/pkgs/development/python-modules/pcre2-py/default.nix b/pkgs/development/python-modules/pcre2-py/default.nix
+new file mode 100644
+index 000000000000..d4c84f99affd
+--- /dev/null
++++ b/pkgs/development/python-modules/pcre2-py/default.nix
+@@ -0,0 +1,90 @@
++{
++  build,
++  bzip2,
++  cmake,
++  cython,
++  editline,
++  gitpython,
++  pytestCheckHook,
++  buildPythonPackage,
++  fetchFromGitHub,
++  haskellPackages,
++  lib,
++  libedit,
++  libz,
++  pcre2,
++  scikit-build,
++  setuptools,
++  twine,
++  readline,
++  requests,
++}:
++
++buildPythonPackage rec {
++  pname = "pcre2-py";
++  version = "0.4.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "grtetrault";
++    repo = "pcre2.py";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-NPpI3IWg58num0MZjlEam37Qz9D3dDMhFjfVXB8ugOg=";
++    fetchSubmodules = false;
++  };
++
++  postPatch = ''
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "add_subdirectory(src/libpcre2)" "" \
++      --replace-fail "install" "#install"
++    substituteInPlace src/pcre2/CMakeLists.txt \
++      --replace-fail "\''${PCRE2_INCLUDE_DIR}" "${pcre2.dev}/include" \
++      --replace-fail "pcre2-8-static" "pcre2-8"
++  '';
++
++  dontUseCmakeConfigure = true;
++
++  build-system = [
++    cmake
++    cython
++    scikit-build
++    setuptools
++  ];
++
++  dependencies =
++    [
++      haskellPackages.bz2
++      haskellPackages.memfd
++    ]
++    ++ [
++      build
++      bzip2
++      editline
++      libedit
++      libz
++      pcre2
++      readline
++      requests
++    ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    twine
++    gitpython
++  ];
++
++  pythonImportsCheck = [ "pcre2" ];
++
++  postCheck = ''
++    cd $out
++    rm -rf *.t* *.py requirements Makefile LICENSE *.md
++  '';
++
++  meta = {
++    description = "Python bindings for the PCRE2 library created by Philip Hazel";
++    homepage = "https://github.com/grtetrault/pcre2.py";
++    changelog = "https://github.com/grtetrault/pcre2.py/releases/tag/v{version}";
++    license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ tochiaha ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 377d5e2587d1..95bf76fb6243 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9286,6 +9286,8 @@ self: super: with self; {
+ 
+   pcpp = callPackage ../development/python-modules/pcpp { };
+ 
++  pcre2-py = callPackage ../development/python-modules/pcre2-py { };
++
+   pdb2pqr = callPackage ../development/python-modules/pdb2pqr { };
+ 
+   pdbfixer = callPackage ../development/python-modules/pdbfixer { };

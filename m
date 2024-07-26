@@ -1,27 +1,27 @@
 From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openvpn3: v20 -> v23
-Date: Fri, 26 Jul 2024 23:50:11 +0000
-Message-ID: <326623.rc1693696023@nixpkgs.nixlore.dev>
-In-Reply-To: <326623.rc1693660227@nixpkgs.nixlore.dev>
-References: <326623@nixpkgs.nixlore.dev> <326623.rc1693660227@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 23:54:24 +0000
+Message-ID: <326623.rc1693697183@nixpkgs.nixlore.dev>
+In-Reply-To: <326623.rc1693662390@nixpkgs.nixlore.dev>
+References: <326623@nixpkgs.nixlore.dev> <326623.rc1693662390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623#discussion_r1693696023
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326623#discussion_r1693697183
 X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/openvpn3/package.nix b/pkgs/by-name/op/openvpn3/package.nix
-> @@ -0,0 +1,133 @@
+> diff --git a/nixos/modules/programs/openvpn3.nix b/nixos/modules/programs/openvpn3.nix
+> @@ -1,43 +1,116 @@
 > [...]
-> +    ./patches/0001-customizable-asio-path.patch
-> +    ./patches/0002-customizable-installation-paths.patch
-> +  ];
-> +
-> +  postPatch = ''
-> +    echo '#define OPENVPN_VERSION "3.git:unknown:unknown"' > ./src/build-version.h
-> +    echo '#define PACKAGE_GUIVERSION "${builtins.replaceStrings ["_"] [":"] version}_unknown__s"' >> ./src/build-version.h
-> +    echo '#define PACKAGE_NAME "openvpn3-linux"' >> ./src/build-version.h
+> +    environment = {
+> +      systemPackages = [ cfg.package ];
+> +      etc = let
+> +        genConfig = name: options: {
+> +          "openvpn3/${name}".source = json.generate name options;
+> +        };
+> +      in (genConfig "netcfg.json" cfg.netcfg.settings)
+> +      // (genConfig "log-service.json" cfg.log-service.settings);
 
-True, thanks!
+Done

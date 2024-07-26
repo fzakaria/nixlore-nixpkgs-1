@@ -1,37 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_libjson-rpc-cpp_1.3.0_=E2=86=92_1.4.1?=
-Date: Fri, 26 Jul 2024 07:33:59 +0000
-Message-ID: <330101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] magnetico: unstable-2022-08-10 -> 0.12.1
+Date: Fri, 26 Jul 2024 07:36:21 +0000
+Message-ID: <330078.merged.1721979381@nixpkgs.nixlore.dev>
+In-Reply-To: <330078@nixpkgs.nixlore.dev>
+References: <330078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330101
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330078
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: libjson-rpc-cpp
-- Latest released version: 1.3.0
-
-- Current version on the unstable channel: 1.3.0
-- Current version on the stable/release channel: 1.3.0
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-no maintainers :<
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/330101
+Merged into release-24.05 as fed828d83c04b91d9b9e41390736a949d386e5f1.

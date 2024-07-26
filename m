@@ -1,27 +1,27 @@
-From: "luisnquin" <luisnquin@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] encore: init at version 1.39.0
-Date: Fri, 26 Jul 2024 18:12:30 +0000
-Message-ID: <328519.rc1693438244@nixpkgs.nixlore.dev>
-In-Reply-To: <328519.rc1689283778@nixpkgs.nixlore.dev>
-References: <328519@nixpkgs.nixlore.dev> <328519.rc1689283778@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-pve-exporter: 3.2.4 -> 3.4.3
+Date: Fri, 26 Jul 2024 18:19:03 +0000
+Message-ID: <328148.c2253255850@nixpkgs.nixlore.dev>
+In-Reply-To: <328148@nixpkgs.nixlore.dev>
+References: <328148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328519#discussion_r1693438244
-X-GitHub-Login: luisnquin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328148#issuecomment-2253255850
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/en/encore/tsparser.nix b/pkgs/by-name/en/encore/tsparser.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +      # the build complains about the diff between both cargo.lock files and
-> +      # is necessary to have a cargo.lock since it contains git deps
-> +      rm -rf tsparser/Cargo.lock
-> +      cp ${cargoLockFile} Cargo.lock
-> +
-> +      # to avoid to compile "broken" members
-> +      rm -rf runtimes
-> +      substituteInPlace Cargo.toml \
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-It was trying to compile every workspace member... maybe I'm doing something wrong but that was a progress while trying to package this project.
+Result of `nixpkgs-review pr 328148` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+2 packages built:
+
+- prometheus-pve-exporter
+- prometheus-pve-exporter.dist

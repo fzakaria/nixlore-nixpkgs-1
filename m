@@ -1,21 +1,25 @@
 From: "PhDyellow" <PhDyellow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rPackages.torch: Fix torch
-Date: Fri, 26 Jul 2024 02:04:10 +0000
-Message-ID: <273536.c2251829252@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 02:13:17 +0000
+Message-ID: <273536.c2251836019@nixpkgs.nixlore.dev>
 In-Reply-To: <273536@nixpkgs.nixlore.dev>
 References: <273536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273536#issuecomment-2251829252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273536#issuecomment-2251836019
 X-GitHub-Login: PhDyellow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@b-rodrigues, thanks for testing the GPU version, I had hoped that your simple fix would also work for GPU, it would have made maintenance much easier. Which Nvidia GPU did you test with? I had access to a GTX 3070, and ran it on a range of GPUs in a HPC cluster, A100, H100 and maybe an L45 if I recall correctly.
+Regarding two packages versus one package, I think the way to approach it is to check for CUDA. If the user has
 
-Could you try out one more thing before abandoning your approach? 
+```
+config.cudaSupport = true;
+```
 
-It sounds like you were using Nix inside Opensuse, and not NixOS. Is that correct? If so, please try again, but with [nix-gl-host](https://github.com/numtide/nix-gl-host), eg `nixglhost R -e "torch::cuda_memory_stats()"`. If you need more support using `nix-gl-host`, please ask, I can provide more details.
+then provide the GPU accelerated version, otherwise provide the CPU-only version.
 
-Torch bundled by this PR only worked on a HPC running CentOS when I added `nix-gl-host` before my call to `R`. The reason is that Nix outside of NixOS does not really provide access to the system graphics drivers, and software bundled in nix is modified to not look outside of Nix for external dependencies. It took some troubleshooting to figure that out, as I didn't have to use `nix-gl-host` on my local dev machine running NixOS.
+We may need some documentation or a warning if `cudaSupport = false`, I think most people using `torch` expect to use a GPU, but may not realise that they have to enable CUDA in Nix globally.
+
+A wiki is probably important, as issues like requiring `nix-gl-host` for running CUDA software installed by Nix on non-NixOS systems is surprising and not obvious. I got lucky, I stumbled across the `nixGL` webpage by chance and was able to use it to get CUDA working on the HPC.

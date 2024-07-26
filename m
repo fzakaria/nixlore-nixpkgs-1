@@ -1,17 +1,26 @@
-From: "rowanG077" <rowanG077@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vscode-extensions.ms-vscode-cpptools: 1.20.5 -> 1.21.4
-Date: Fri, 26 Jul 2024 15:04:49 +0000
-Message-ID: <330165.c2252958757@nixpkgs.nixlore.dev>
-In-Reply-To: <330165@nixpkgs.nixlore.dev>
-References: <330165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] faiss: 1.7.4 -> 1.8.0
+Date: Fri, 26 Jul 2024 15:06:09 +0000
+Message-ID: <330191.c2252961099@nixpkgs.nixlore.dev>
+In-Reply-To: <330191@nixpkgs.nixlore.dev>
+References: <330191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330165#issuecomment-2252958757
-X-GitHub-Login: rowanG077
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330191#issuecomment-2252961099
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm I don't have x86 machine to test. Perhaps it's statically linked on aarch64 but not on x86.
+Result of `nixpkgs-review pr 330191` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Edit: I changed the commit so it only applies the manual patches on x86.
+  3 packages failed to build:
+
+- sqlite-vss
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+
+  2 packages built:
+
+- faiss
+- faiss.demos

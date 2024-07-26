@@ -1,42 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 3.2.207 -> 3.2.208
-Date: Fri, 26 Jul 2024 19:14:53 +0000
-Message-ID: <330244.patch.3304ae4078f4@nixpkgs.nixlore.dev>
-In-Reply-To: <330244@nixpkgs.nixlore.dev>
-References: <330244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] docker: move default from 24.x to 27.x, docker_24 mark as vulnerable, docker_{25,26}: bump
+Date: Fri, 26 Jul 2024 19:17:45 +0000
+Message-ID: <330109.r2202592809@nixpkgs.nixlore.dev>
+In-Reply-To: <330109@nixpkgs.nixlore.dev>
+References: <330109@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330244/commits/3304ae4078f4e30af642deee8d0335b600cb77d9
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330109#pullrequestreview-2202592809
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.207...3.2.208
+Approved.
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.208
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 2186d82f5186..099e4f7c6026 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.2.207";
-+  version = "3.2.208";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     rev = "refs/tags/${version}";
--    hash = "sha256-pqMzN7ON7Yv7IHlhW86DpJ0CGOmZum5by88+YA9bv24=";
-+    hash = "sha256-bCaqwgFG/bHy9nWYKqiGMoeXvE9bTc5QZmtp3rDOkUk=";
-   };
- 
-   patches = [ ./flake8-compat-5.x.patch ];
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

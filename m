@@ -1,30 +1,27 @@
-From: "redyf" <mateusalvespereira7@gmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixd: add redyf as maintainer
-Date: Fri, 26 Jul 2024 16:09:38 +0000
-Message-ID: <330206.patch.06276436e036@nixpkgs.nixlore.dev>
-In-Reply-To: <330206@nixpkgs.nixlore.dev>
-References: <330206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nvidia-container-toolkit: do not shadow docker executable
+Date: Fri, 26 Jul 2024 16:10:08 +0000
+Message-ID: <330197.rc1693305795@nixpkgs.nixlore.dev>
+In-Reply-To: <330197.rc1693267122@nixpkgs.nixlore.dev>
+References: <330197@nixpkgs.nixlore.dev> <330197.rc1693267122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330206/commits/06276436e036cc0a22f14237306a0f8ac7311dc3
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330197#discussion_r1693305795
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/language-servers/nixd/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
+> @@ -56,6 +56,12 @@ buildGoModule rec {
+> [...]
+>    ];
+>  
+> +  subPackages = [
+> +    "cmd/nvidia-ctk"
+> +    "cmd/nvidia-container-runtime"
+> +    "cmd/nvidia-container-runtime-hook"
+> +  ];
+> +
 
-diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
-index b2fe62f3d33a..71e9133fcea0 100644
---- a/pkgs/development/tools/language-servers/nixd/default.nix
-+++ b/pkgs/development/tools/language-servers/nixd/default.nix
-@@ -51,6 +51,7 @@ let
-         inclyc
-         Ruixi-rebirth
-         aleksana
-+        redyf
-       ];
-       platforms = lib.platforms.unix;
-     };
+So instead of moving runtime wrappers to a separate output or prefix, this removes the wrappers entirely. I've no idea if the wrappers still have any users, I think we should go with the moving instead

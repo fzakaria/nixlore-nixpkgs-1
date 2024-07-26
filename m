@@ -1,54 +1,50 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gnustep.libobjc2: 2.1 -> 2.2.1
-Date: Fri, 26 Jul 2024 12:22:14 +0000
-Message-ID: <330159@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gnustep.libobjc2: 2.1 -> 2.2.1
+Date: Fri, 26 Jul 2024 12:22:15 +0000
+Message-ID: <330159.patch.5eb1cba085cd@nixpkgs.nixlore.dev>
+In-Reply-To: <330159@nixpkgs.nixlore.dev>
+References: <330159@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330159/commits/5eb1cba085cdeee0fae171956f60887ae5bcb878
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 https://github.com/gnustep/libobjc2/releases/tag/v2.2
 https://github.com/gnustep/libobjc2/releases/tag/v2.2.1
-
-Fixes build on staging-next https://github.com/NixOS/nixpkgs/pull/328673.
-
-- https://hydra.nixos.org/build/267041174
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/desktops/gnustep/libobjc2/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330159
-base-commit: 9e852fddaaee7711128b8729709a262a922b84b4
+diff --git a/pkgs/desktops/gnustep/libobjc2/default.nix b/pkgs/desktops/gnustep/libobjc2/default.nix
+index 2e487fddf431..ce83250fe678 100644
+--- a/pkgs/desktops/gnustep/libobjc2/default.nix
++++ b/pkgs/desktops/gnustep/libobjc2/default.nix
+@@ -2,21 +2,23 @@
+ , stdenv
+ , fetchFromGitHub
+ , cmake
++, robin-map
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libobjc2";
+-  version = "2.1";
++  version = "2.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "gnustep";
+     repo = "libobjc2";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-iDOVEDnTAfg9r3/kdHp7hzX2oIjO1ovaqgrlIV7V68M=";
++    hash = "sha256-+NP214bbisk7dCFAHaxnhNOfC/0bZLp8Dd2A9F2vK+s=";
+     fetchSubmodules = true;
+   };
+ 
+   nativeBuildInputs = [ cmake ];
++  buildInputs = [ robin-map ];
+ 
+   cmakeFlags = [ "-DCMAKE_INSTALL_LIBDIR=lib" ];
+ 

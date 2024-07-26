@@ -1,37 +1,37 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] libksba: 1.6.6 -> 1.6.7
-Date: Fri, 26 Jul 2024 07:56:16 +0000
-Message-ID: <330112.patch.366f8032cead@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] publicsuffix-list: add update script
+Date: Fri, 26 Jul 2024 07:56:17 +0000
+Message-ID: <330112.patch.896027bc0e89@nixpkgs.nixlore.dev>
 In-Reply-To: <330112@nixpkgs.nixlore.dev>
 References: <330112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112/commits/366f8032ceaddd094972ba27b77d3e7e00474533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112/commits/896027bc0e89cbd9269b869c4dfe9179cf0f2a7e
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://dev.gnupg.org/T7173
 ---
- pkgs/development/libraries/libksba/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/data/misc/publicsuffix-list/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/libraries/libksba/default.nix b/pkgs/development/libraries/libksba/default.nix
-index d33de73e4091..accd730f1968 100644
---- a/pkgs/development/libraries/libksba/default.nix
-+++ b/pkgs/development/libraries/libksba/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/data/misc/publicsuffix-list/default.nix b/pkgs/data/misc/publicsuffix-list/default.nix
+index b2c69dff1091..1a8e8f8801b9 100644
+--- a/pkgs/data/misc/publicsuffix-list/default.nix
++++ b/pkgs/data/misc/publicsuffix-list/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenvNoCC, fetchFromGitHub }:
++{ lib, stdenvNoCC, fetchFromGitHub, unstableGitUpdater }:
  
- stdenv.mkDerivation rec {
-   pname = "libksba";
--  version = "1.6.6";
-+  version = "1.6.7";
+ stdenvNoCC.mkDerivation {
+   pname = "publicsuffix-list";
+@@ -21,6 +21,8 @@ stdenvNoCC.mkDerivation {
+     runHook postInstall
+   '';
  
-   src = fetchurl {
-     url = "mirror://gnupg/libksba/libksba-${version}.tar.bz2";
--    hash = "sha256-XewDPSEVWTOIOMDElXxz39w+6G9zl31ieWQMnNCM5qQ=";
-+    hash = "sha256-z3JRC467TrZpPu92V0nYNnegPHkpGjEQQKW/15uqt2M=";
-   };
- 
-   outputs = [ "out" "dev" "info" ];
++  passthru.updateScript = unstableGitUpdater { };
++
+   meta = with lib; {
+     homepage = "https://publicsuffix.org/";
+     description = "Cross-vendor public domain suffix database";

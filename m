@@ -1,21 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] neovim-unwrapped: Fix 'disallowedRequisites' error
-Date: Fri, 26 Jul 2024 20:52:29 +0000
-Message-ID: <330026.c2253491205@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 21:04:23 +0000
+Message-ID: <330026.c2253504006@nixpkgs.nixlore.dev>
 In-Reply-To: <330026@nixpkgs.nixlore.dev>
 References: <330026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330026#issuecomment-2253491205
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330026#issuecomment-2253504006
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> CC: @tie you added these bits originally can you look at this?
-
-👀
-
-I'll try to take a look at this tomorrow.
-
-We should probably keep removeReferences though since IIRC neovim embeds the path to the compiler used to build it (e.g. you can verify this with `nix-tree`).
+alright if that's the case https://github.com/NixOS/nixpkgs/commit/eedc7c098d7baeb03da5e610f429704852431770 should work, i'm not sure on the exact correct nix version i believe it's 2.18 that `outputChecks.<output>.disallowedReferences` was added but i'm not entirely sure

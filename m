@@ -1,38 +1,243 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cpython: Use config.allowUnreproducibleOptimizations
-Date: Fri, 26 Jul 2024 10:07:07 +0000
-Message-ID: <330136.patch.5bc0901a6eba@nixpkgs.nixlore.dev>
-In-Reply-To: <330136@nixpkgs.nixlore.dev>
-References: <330136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.inflect: add missing dependency + cleaning
+Date: Fri, 26 Jul 2024 10:16:35 +0000
+Message-ID: <330114.c2252441845@nixpkgs.nixlore.dev>
+In-Reply-To: <330114@nixpkgs.nixlore.dev>
+References: <330114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330136/commits/5bc0901a6eba853aeccf732f0fc18efc85fb3329
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330114#issuecomment-2252441845
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/python/cpython/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 330114` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/interpreters/python/cpython/default.nix b/pkgs/development/interpreters/python/cpython/default.nix
-index 5a1172786147..127caa9851dd 100644
---- a/pkgs/development/interpreters/python/cpython/default.nix
-+++ b/pkgs/development/interpreters/python/cpython/default.nix
-@@ -1,4 +1,5 @@
--{ lib
-+{ config
-+, lib
- , stdenv
- , fetchurl
- , fetchpatch
-@@ -64,7 +65,7 @@
- 
- # pgo (not reproducible) + -fno-semantic-interposition
- # https://docs.python.org/3/using/configure.html#cmdoption-enable-optimizations
--, enableOptimizations ? false
-+, enableOptimizations ? config.allowUnreproducibleOptimizations
- 
- # improves performance, but remains reproducible
- , enableNoSemanticInterposition ? true
+  4 packages marked as broken and skipped:
+
+- baserow
+- baserow.dist
+- open-webui
+- open-webui.dist
+
+  5 packages failed to build:
+
+- flexget
+- flexget.dist
+- fontbakery
+- fontbakery.dist
+- freeipa
+
+  210 packages built:
+
+- adapta-gtk-theme
+- adenum
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- autotools-language-server
+- autotools-language-server.dist
+- ayu-theme-gtk
+- azure-cli-extensions.rdbms-connect
+- azure-cli-extensions.rdbms-connect.dist
+- bitbake-language-server
+- bitbake-language-server.dist
+- breeze-hacked-cursor-theme
+- buildbot (buildbotPackages.buildbot)
+- buildbot-full (buildbotPackages.buildbot-full)
+- buildbot-ui (buildbotPackages.buildbot-ui)
+- buildbot.dist (buildbotPackages.buildbot.dist)
+- calibre-web
+- calibre-web.dist
+- cantor (libsForQt5.cantor ,plasma5Packages.cantor)
+- capitaine-cursors
+- catppuccin-cursors
+- catppuccin-cursors.frappeBlue
+- catppuccin-cursors.frappeDark
+- catppuccin-cursors.frappeFlamingo
+- catppuccin-cursors.frappeGreen
+- catppuccin-cursors.frappeLavender
+- catppuccin-cursors.frappeLight
+- catppuccin-cursors.frappeMaroon
+- catppuccin-cursors.frappeMauve
+- catppuccin-cursors.frappePeach
+- catppuccin-cursors.frappePink
+- catppuccin-cursors.frappeRed
+- catppuccin-cursors.frappeRosewater
+- catppuccin-cursors.frappeSapphire
+- catppuccin-cursors.frappeSky
+- catppuccin-cursors.frappeTeal
+- catppuccin-cursors.frappeYellow
+- catppuccin-cursors.latteBlue
+- catppuccin-cursors.latteDark
+- catppuccin-cursors.latteFlamingo
+- catppuccin-cursors.latteGreen
+- catppuccin-cursors.latteLavender
+- catppuccin-cursors.latteLight
+- catppuccin-cursors.latteMaroon
+- catppuccin-cursors.latteMauve
+- catppuccin-cursors.lattePeach
+- catppuccin-cursors.lattePink
+- catppuccin-cursors.latteRed
+- catppuccin-cursors.latteRosewater
+- catppuccin-cursors.latteSapphire
+- catppuccin-cursors.latteSky
+- catppuccin-cursors.latteTeal
+- catppuccin-cursors.latteYellow
+- catppuccin-cursors.macchiatoBlue
+- catppuccin-cursors.macchiatoDark
+- catppuccin-cursors.macchiatoFlamingo
+- catppuccin-cursors.macchiatoGreen
+- catppuccin-cursors.macchiatoLavender
+- catppuccin-cursors.macchiatoLight
+- catppuccin-cursors.macchiatoMaroon
+- catppuccin-cursors.macchiatoMauve
+- catppuccin-cursors.macchiatoPeach
+- catppuccin-cursors.macchiatoPink
+- catppuccin-cursors.macchiatoRed
+- catppuccin-cursors.macchiatoRosewater
+- catppuccin-cursors.macchiatoSapphire
+- catppuccin-cursors.macchiatoSky
+- catppuccin-cursors.macchiatoTeal
+- catppuccin-cursors.macchiatoYellow
+- catppuccin-cursors.mochaBlue
+- catppuccin-cursors.mochaDark
+- catppuccin-cursors.mochaFlamingo
+- catppuccin-cursors.mochaGreen
+- catppuccin-cursors.mochaLavender
+- catppuccin-cursors.mochaLight
+- catppuccin-cursors.mochaMaroon
+- catppuccin-cursors.mochaMauve
+- catppuccin-cursors.mochaPeach
+- catppuccin-cursors.mochaPink
+- catppuccin-cursors.mochaRed
+- catppuccin-cursors.mochaRosewater
+- catppuccin-cursors.mochaSapphire
+- catppuccin-cursors.mochaSky
+- catppuccin-cursors.mochaTeal
+- catppuccin-cursors.mochaYellow
+- ceph (ceph-dev)
+- ceph-client
+- ceph-csi
+- ceph.dev (ceph-dev.dev)
+- ceph.doc (ceph-dev.doc)
+- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
+- ceph.man (ceph-dev.man)
+- cinnamon-screensaver
+- cmake-language-server
+- cmake-language-server.dist
+- conpass
+- conpass.dist
+- coreboot-configurator
+- cwltool
+- cwltool.dist
+- dblatexFull
+- disorderfs
+- errbot
+- errbot.dist
+- fava
+- fava.dist
+- fim
+- fit-trackee
+- fit-trackee.dist
+- frigate
+- gnomecast
+- gnomecast.dist
+- hackneyed
+- heisenbridge
+- heisenbridge.dist
+- hikounomizu
+- home-assistant-component-tests.abode
+- inkscape
+- inkscape-extensions.textext
+- inkscape-extensions.textext.dist
+- inkscape-with-extensions
+- iso-flags
+- iso-flags-png-320x240
+- k40-whisperer
+- rep (kakounePlugins.rep)
+- labplot
+- lacus
+- lacus.dist
+- ldapmonitor
+- libretranslate
+- libretranslate.dist
+- mate.mate-utils
+- material-cursors
+- mealie
+- mealie.dist
+- mnemosyne
+- mnemosyne.dist
+- mojave-gtk-theme
+- mycli
+- mycli.dist
+- nginx-language-server
+- nginx-language-server.dist
+- nitrokey-app2
+- nitrokey-app2.dist
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- octoprint
+- octoprint.dist
+- parquet-tools
+- parquet-tools.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- pip-audit
+- pip-audit.dist
+- plata-theme
+- poetry
+- poetry.dist
+- poetryPlugins.poetry-audit-plugin
+- poetryPlugins.poetry-audit-plugin.dist
+- poetryPlugins.poetry-plugin-up
+- poetryPlugins.poetry-plugin-up.dist
+- pop-gtk-theme
+- powerhub
+- powerhub.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pyload-ng
+- pyload-ng.dist
+- pynitrokey
+- pynitrokey.dist
+- pyocd
+- pyocd.dist
+- pyrosimple
+- pyrosimple.dist
+- qemu_full
+- qemu_full.ga
+- rnginline
+- rnginline.dist
+- ruff-lsp
+- ruff-lsp.dist
+- sabnzbd
+- sage
+- sageWithDoc
+- sherlock
+- sherlock.dist
+- silenthound
+- skytemple
+- skytemple.dist
+- snapcraft
+- snapcraft.dist
+- sqlfluff
+- sqlfluff.dist
+- theharvester
+- theharvester.dist
+- ufmt
+- ufmt.dist
+- vimPlugins.YouCompleteMe
+- vimix-cursors
+- volantes-cursors
+- wpa_supplicant_gui
+- yakut
+- yakut.dist
+- ycmd

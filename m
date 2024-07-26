@@ -1,15 +1,29 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.pydantic-core: 2.18.4 -> 2.20.1
-Date: Fri, 26 Jul 2024 12:24:38 +0000
-Message-ID: <329464.c2252654189@nixpkgs.nixlore.dev>
-In-Reply-To: <329464@nixpkgs.nixlore.dev>
-References: <329464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cross-seed: init at 6.8.4
+Date: Fri, 26 Jul 2024 12:31:31 +0000
+Message-ID: <329243.rc1692995702@nixpkgs.nixlore.dev>
+In-Reply-To: <329243.patch.299747728093@nixpkgs.nixlore.dev>
+References: <329243@nixpkgs.nixlore.dev> <329243.patch.299747728093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329464#issuecomment-2252654189
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329243#discussion_r1692995702
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since #330114 is required in this PR and that it has been merged on `master`, I cherry-picked it in here.
+> diff --git a/pkgs/by-name/cr/cross-seed/package.nix b/pkgs/by-name/cr/cross-seed/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +}:
+> +buildNpmPackage rec {
+> +  pname = "cross-seed";
+> +  version = "6.0.0-24";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "cross-seed";
+> +    repo = pname;
+
+```suggestion
+    repo = "cross-seed";
+```

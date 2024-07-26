@@ -1,51 +1,93 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "Philipp Arras" <c@philipp-arras.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.wat: init at 0.1.2
-Date: Fri, 26 Jul 2024 15:42:41 +0000
-Message-ID: <330203@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.nuclear: init at 2.2.5
+Date: Fri, 26 Jul 2024 15:42:42 +0000
+Message-ID: <330203.patch.e31b67579830@nixpkgs.nixlore.dev>
+In-Reply-To: <330203@nixpkgs.nixlore.dev>
+References: <330203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330203
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330203/commits/e31b67579830d4c42149358a9d8e6742f5f42fc6
 X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Project homepage: https://igrek51.github.io/wat/
-
-Deep inspection of Python objects. WAT is a powerful inspection tool that allows you to delve into and examine unknown objects at runtime.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/nuclear/default.nix        | 54 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/python-modules/nuclear/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330203
-base-commit: f144faebf182043b121d06a5374599938a5f42b8
+diff --git a/pkgs/development/python-modules/nuclear/default.nix b/pkgs/development/python-modules/nuclear/default.nix
+new file mode 100644
+index 000000000000..ac7d35419835
+--- /dev/null
++++ b/pkgs/development/python-modules/nuclear/default.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++  colorama,
++  mock,
++  pyyaml,
++  pydantic,
++  backoff,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "nuclear";
++  version = "2.2.5";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "igrek51";
++    repo = "nuclear";
++    rev = version;
++    hash = "sha256-JuO7BKmlQE6bWKqy1QvX5U4A9YkKu/4ouTSJh9R7JGo=";
++  };
++
++  build-system = [ setuptools ];
++  dependencies = [
++    colorama
++    pyyaml
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    mock
++    pydantic
++    backoff
++  ];
++  disabledTestPaths = [
++    # Disabled because test tries to install bash in a non-NixOS way
++    "tests/autocomplete/test_bash_install.py"
++  ];
++  disabledTests = [
++    # Setting the time zone in nix sandbox does not work - to be investigated
++    "test_context_logger"
++  ];
++  pythonImportsCheck = [ "nuclear" ];
++
++  meta = with lib; {
++    homepage = "https://igrek51.github.io/nuclear/";
++    description = "Binding glue for CLI Python applications";
++    license = licenses.mit;
++    maintainers = with maintainers; [ parras ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7c5ac7cbb3fc..745e9a234b3c 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9163,6 +9163,8 @@ self: super: with self; {
+ 
+   ntplib = callPackage ../development/python-modules/ntplib { };
+ 
++  nuclear = callPackage ../development/python-modules/nuclear { };
++
+   nuitka = callPackage ../development/python-modules/nuitka { };
+ 
+   nuheat = callPackage ../development/python-modules/nuheat { };

@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] qmplay2: 24.04.07 -> 24.06.16
-Date: Fri, 26 Jul 2024 11:53:29 +0000
-Message-ID: <321056.rc1692954228@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 11:59:05 +0000
+Message-ID: <321056.rc1692959636@nixpkgs.nixlore.dev>
 In-Reply-To: <321056.rc1692625310@nixpkgs.nixlore.dev>
 References: <321056@nixpkgs.nixlore.dev> <321056.rc1692625310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321056#discussion_r1692954228
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321056#discussion_r1692959636
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      files, Rayman 2 music and chiptunes. It contains YouTube and MyFreeMP3
 > +      browser.
 
-On a 6 week old PR, I'd rather not nit grammar, and just focus on the CI, expression, and runtime behaviour itself. A quick PR to clean up the desc wouldn't be unwelcome if needed.
+This was a copy-paste from upstream IIRC.

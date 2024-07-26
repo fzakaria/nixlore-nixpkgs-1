@@ -1,17 +1,17 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xev{d,e}: Fix darwin build
-Date: Fri, 26 Jul 2024 16:19:28 +0000
-Message-ID: <328422.c2253086418@nixpkgs.nixlore.dev>
-In-Reply-To: <328422@nixpkgs.nixlore.dev>
-References: <328422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] librime: enable librime-octagram plugin by default
+Date: Fri, 26 Jul 2024 16:41:48 +0000
+Message-ID: <328396.c2253118755@nixpkgs.nixlore.dev>
+In-Reply-To: <328396@nixpkgs.nixlore.dev>
+References: <328396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328422#issuecomment-2253086418
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328396#issuecomment-2253118755
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, shucks. I'm currently awaiting upstream's response to [another pair of PRs that should solve the `-lm` problem](https://github.com/mpeg5/xevd/pull/70) but I don't expect that to fix the build for aarch64-linux.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I'll move this back to draft until I have more info.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4323

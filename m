@@ -1,38 +1,59 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.para: Remove nose dependency
-Date: Fri, 26 Jul 2024 17:53:58 +0000
-Message-ID: <330229.patch.c2c274094798@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.para: modernize
+Date: Fri, 26 Jul 2024 17:53:59 +0000
+Message-ID: <330229.patch.34b82689e3a5@nixpkgs.nixlore.dev>
 In-Reply-To: <330229@nixpkgs.nixlore.dev>
 References: <330229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330229/commits/c2c2740947982fe4153a32beffcea57c9ce5fc2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330229/commits/34b82689e3a5b0dbe4ed00a5e493d88881f18045
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/para/default.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/python-modules/para/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/para/default.nix b/pkgs/development/python-modules/para/default.nix
-index c5ef2bcdc1a7..26f3d441d583 100644
+index 26f3d441d583..f34260bf1531 100644
 --- a/pkgs/development/python-modules/para/default.nix
 +++ b/pkgs/development/python-modules/para/default.nix
-@@ -2,7 +2,6 @@
-   lib,
+@@ -3,28 +3,29 @@
    buildPythonPackage,
    fetchPypi,
--  nose,
    pytestCheckHook,
++  setuptools,
  }:
  
-@@ -17,7 +16,6 @@ buildPythonPackage rec {
+ buildPythonPackage rec {
+   pname = "para";
+   version = "0.0.8";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-RsMjKunY6p2IbP0IzdESiSICvthkX0C2JVWXukz+8hc=";
    };
  
-   nativeCheckInputs = [
--    nose
-     pytestCheckHook
-   ];
+-  nativeCheckInputs = [
+-    pytestCheckHook
+-  ];
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
  
+   pythonImportsCheck = [ "para" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Set utilities that ake advantage of python's 'multiprocessing' module to distribute CPU-intensive tasks";
+     homepage = "https://pypi.org/project/para";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ GaetanLepage ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
+   };
+ }

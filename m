@@ -1,15 +1,18 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell-modules/generic-builder.nix: undo hook workaround
-Date: Fri, 26 Jul 2024 15:55:08 +0000
-Message-ID: <329529.c2253047898@nixpkgs.nixlore.dev>
-In-Reply-To: <329529@nixpkgs.nixlore.dev>
-References: <329529@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: tuxedo-keyboard
+Date: Fri, 26 Jul 2024 16:06:15 +0000
+Message-ID: <329383.c2253065902@nixpkgs.nixlore.dev>
+In-Reply-To: <329383@nixpkgs.nixlore.dev>
+References: <329383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329529#issuecomment-2253047898
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329383#issuecomment-2253065902
+X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This includes 8225b6ebf98699af2ba9980a778ee65f83d00924, which I guess isn’t currently in `staging`. Do you know if it’ll cause any problems with the `staging-next` → `staging` merges to merge it in with this?
+This should help: 
+[fix-dot-owner.patch](https://github.com/user-attachments/files/16394088/fix-dot-owner.patch)
+
+The upstream issue is [here](https://gitlab.com/tuxedocomputers/development/packages/tuxedo-drivers/-/issues/182)

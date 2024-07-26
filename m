@@ -1,27 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ck3d" <ck3d@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Document editorconfig and nixfmt, remove manual rules
-Date: Fri, 26 Jul 2024 04:58:43 +0000
-Message-ID: <330030.rc1692513410@nixpkgs.nixlore.dev>
-In-Reply-To: <330030.rc1692230374@nixpkgs.nixlore.dev>
-References: <330030@nixpkgs.nixlore.dev> <330030.rc1692230374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vdrPlugins.softhddevice: 2.3.5 -> 2.3.6
+Date: Fri, 26 Jul 2024 05:00:37 +0000
+Message-ID: <329981.merged.1721970037@nixpkgs.nixlore.dev>
+In-Reply-To: <329981@nixpkgs.nixlore.dev>
+References: <329981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330030#discussion_r1692513410
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329981
+X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
-> @@ -557,138 +557,11 @@ Names of files and directories should be in lowercase, with dashes between words
-> [...]
-> -  ```nix
-> -  { arg1, arg2, arg3
-> -  , arg4
-> -  # Some comment...
-> -  ,  argN
-> -  }: { }
-> -  ```
-> +- New files must be formatted by entering the `nix-shell` from the repository root and running `nixfmt`.
-
-Just so we are clear, `nixfmt` in the `nix-shell` is from the `nixfmt-rfc-style` package, right?
+Merged into master as f5b58de9cb20a3835300d4fd537b4c6919430c36.

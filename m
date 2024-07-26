@@ -1,72 +1,20 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pypass: Remove nose dependency
-Date: Fri, 26 Jul 2024 17:29:49 +0000
-Message-ID: <330222.patch.93201c2d232a@nixpkgs.nixlore.dev>
-In-Reply-To: <330222@nixpkgs.nixlore.dev>
-References: <330222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] docker: move default from 24.x to 27.x, docker_24 mark as vulnerable, docker_{25,26}: bump
+Date: Fri, 26 Jul 2024 17:29:50 +0000
+Message-ID: <330109.rc1693384758@nixpkgs.nixlore.dev>
+In-Reply-To: <330109.patch.b381163c0b6e@nixpkgs.nixlore.dev>
+References: <330109@nixpkgs.nixlore.dev> <330109.patch.b381163c0b6e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330222/commits/93201c2d232a6c5c61474b8a0bad978757e2972a
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330109#discussion_r1693384758
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pypass/default.nix         | 28 ++++++++-----------
- 1 file changed, 11 insertions(+), 17 deletions(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -29916,7 +29916,7 @@ with pkgs;
+>    inherit (callPackage ../applications/virtualization/docker {})
+>      docker_24 docker_25 docker_26 docker_27;
 
-diff --git a/pkgs/development/python-modules/pypass/default.nix b/pkgs/development/python-modules/pypass/default.nix
-index 3a2fc269ceda..911861a65151 100644
---- a/pkgs/development/python-modules/pypass/default.nix
-+++ b/pkgs/development/python-modules/pypass/default.nix
-@@ -8,11 +8,10 @@
-   git,
-   gnugrep,
-   gnupg,
--  nose,
-   pbr,
-   pexpect,
-   pythonAtLeast,
--  pythonOlder,
-+  pytestCheckHook,
-   substituteAll,
-   tree,
-   xclip,
-@@ -55,26 +54,21 @@ buildPythonPackage rec {
-     pexpect
-   ];
- 
--  doCheck = pythonOlder "3.12";
--
--  nativeCheckInputs = [ nose ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   # Configuration so that the tests work
-   preCheck = ''
--    HOME=$TEMP ${git}/bin/git config --global user.email "nix-builder@nixos.org"
--    HOME=$TEMP ${git}/bin/git config --global user.name "Nix Builder"
--    HOME=$TEMP ${git}/bin/git config --global pull.ff only
--    HOME=$TEMP make setup_gpg
-+    export HOME=$(mktemp -d)
-+    export GNUPGHOME=pypass/tests/gnupg
-+    ${git}/bin/git config --global user.email "nix-builder@nixos.org"
-+    ${git}/bin/git config --global user.name "Nix Builder"
-+    ${git}/bin/git config --global pull.ff only
-+    make setup_gpg
-   '';
- 
--  # Run tests but exclude the test that uses clipboard as I wasn't able to make
--  # it work - probably the X clipboard just doesn't work in the build
--  # environment..
--  checkPhase = ''
--    runHook preCheck
--    HOME=$TEMP GNUPGHOME=pypass/tests/gnupg nosetests -v --exclude=test_show_clip .
--    runHook postCheck
--  '';
-+  # Presumably this test needs the X clipboard, which we don't have
-+  # as the test environment is non-graphical.
-+  disabledTests = [ "test_show_clip" ];
- 
-   meta = with lib; {
-     broken = stdenv.isDarwin;
+We should at least mark docker_24 as insecure.

@@ -1,54 +1,33 @@
 From: "Someone Serge" <sergei.kozlukov@aalto.fi>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] faiss: disable the demo (cuda version fails at linkage)
-Date: Fri, 26 Jul 2024 14:54:29 +0000
-Message-ID: <330191.patch.ee0e3fb5405c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] sqlite-vss: mark broken
+Date: Fri, 26 Jul 2024 14:54:30 +0000
+Message-ID: <330191.patch.0376102e9b68@nixpkgs.nixlore.dev>
 In-Reply-To: <330191@nixpkgs.nixlore.dev>
 References: <330191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330191/commits/ee0e3fb5405c655fba5162a660340d4a8cdd0d57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330191/commits/0376102e9b68a3a977483eea5ec6a3539e850cb7
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Low maintenance, incompatible with faiss
 ---
- .../libraries/science/math/faiss/default.nix   | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ pkgs/by-name/sq/sqlite-vss/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
-index 3e1b9f1536d0..4ee0112337e8 100644
---- a/pkgs/development/libraries/science/math/faiss/default.nix
-+++ b/pkgs/development/libraries/science/math/faiss/default.nix
-@@ -97,12 +97,14 @@ stdenv.mkDerivation {
-     "-DCMAKE_CUDA_ARCHITECTURES=${flags.cmakeCudaArchitecturesString}"
-   ];
+diff --git a/pkgs/by-name/sq/sqlite-vss/package.nix b/pkgs/by-name/sq/sqlite-vss/package.nix
+index e1c65b63407a..5f25699c9920 100644
+--- a/pkgs/by-name/sq/sqlite-vss/package.nix
++++ b/pkgs/by-name/sq/sqlite-vss/package.nix
+@@ -43,6 +43,9 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
  
--  buildFlags = [
--    "faiss"
--    "demo_ivfpq_indexing"
--  ] ++ lib.optionals pythonSupport [
--    "swigfaiss"
--  ];
-+
-+  buildFlags =
-+    [ "faiss" ]
-+    # This is just a demo app used as a test.
-+    # Disabled because linkage fails:
-+    # https://github.com/facebookresearch/faiss/issues/3484
-+    ++ lib.optionals (!cudaSupport) [ "demo_ivfpq_indexing" ]
-+    ++ lib.optionals pythonSupport [ "swigfaiss" ];
- 
-   # pip wheel->pip install commands copied over from opencv4
- 
-@@ -113,7 +115,9 @@ stdenv.mkDerivation {
- 
-   postInstall = ''
-     mkdir -p $demos/bin
--    cp ./demos/demo_ivfpq_indexing $demos/bin/
-+    if [[ "$buildInputs" == *demo_ivfpq_indexing* ]] ; then
-+      cp ./demos/demo_ivfpq_indexing $demos/bin/
-+    fi
-   '' + lib.optionalString pythonSupport ''
-     mkdir -p $out/${pythonPackages.python.sitePackages}
-     (cd faiss/python && python -m pip install dist/*.whl --no-index --no-warn-script-location --prefix="$out" --no-cache)
+   meta = with lib;{
++    # Low maintenance mode, doesn't support up-to-date faiss
++    # https://github.com/NixOS/nixpkgs/pull/330191#issuecomment-2252965866
++    broken = lib.versionAtLeast faiss.version "1.8.0";
+     description = "SQLite extension for efficient vector search based on Faiss";
+     homepage = "https://github.com/asg017/sqlite-vss";
+     changelog = "https://github.com/asg017/sqlite-vss/releases/tag/v${finalAttrs.version}";

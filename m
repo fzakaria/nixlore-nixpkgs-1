@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.gstools: init at 1.5.2; python312Packages.hankel: init at 1.2.2; python312Packages.pyevtk: init at 1.2.0
-Date: Fri, 26 Jul 2024 07:59:22 +0000
-Message-ID: <325617.c2252187996@nixpkgs.nixlore.dev>
-In-Reply-To: <325617@nixpkgs.nixlore.dev>
-References: <325617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Remove .envrc
+Date: Fri, 26 Jul 2024 16:36:31 +0000
+Message-ID: <325793.merged.1722011791@nixpkgs.nixlore.dev>
+In-Reply-To: <325793@nixpkgs.nixlore.dev>
+References: <325793@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325617#issuecomment-2252187996
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325793
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4321
+Merged into master as 236fdd549f0ec83afbe263e76c6fd6253057ab62.

@@ -1,39 +1,29 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libselinux: fix version script with lld 17+
-Date: Fri, 26 Jul 2024 18:42:10 +0000
-Message-ID: <330239.patch.9c6f292f411a@nixpkgs.nixlore.dev>
-In-Reply-To: <330239@nixpkgs.nixlore.dev>
-References: <330239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libgssglue: 0.4 -> 0.9; build from source
+Date: Fri, 26 Jul 2024 18:43:56 +0000
+Message-ID: <330095.rc1693464110@nixpkgs.nixlore.dev>
+In-Reply-To: <330095.patch.d265ac739de5@nixpkgs.nixlore.dev>
+References: <330095@nixpkgs.nixlore.dev> <330095.patch.d265ac739de5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330239/commits/9c6f292f411a76fa19a0119abd5875c22378f177
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330095#discussion_r1693464110
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/libselinux/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/libraries/libgssglue/default.nix b/pkgs/development/libraries/libgssglue/default.nix
+> @@ -1,14 +1,26 @@
+> [...]
+> +  src = fetchFromGitLab {
+> +    owner = "gsasl";
+> +    repo = "libgssglue";
+> +    rev = "tags/libgssglue-${finalAttrs.version}";
+> +    hash = "sha256-p9dujLklv2ZC1YA1gKGCRJf9EvF3stv5v4Z/5m1nSeM=";
+>    };
+>  
+> +  preConfigure = "touch ChangeLog";
 
-diff --git a/pkgs/os-specific/linux/libselinux/default.nix b/pkgs/os-specific/linux/libselinux/default.nix
-index de092af473de..28cf291fd785 100644
---- a/pkgs/os-specific/linux/libselinux/default.nix
-+++ b/pkgs/os-specific/linux/libselinux/default.nix
-@@ -8,7 +8,7 @@ assert enablePython -> swig != null && python3 != null;
- 
- with lib;
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation (rec {
-   pname = "libselinux";
-   version = "3.6";
-   inherit (libsepol) se_url;
-@@ -96,4 +96,6 @@ stdenv.mkDerivation rec {
-   meta = removeAttrs libsepol.meta ["outputsToInstall"] // {
-     description = "SELinux core library";
-   };
--}
-+} // lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") {
-+  NIX_LDFLAGS = "--undefined-version";
-+})
+looks like preConfigure happends after the check for if ChangeLog exists, sorry for the wrong info before,
+
+Could you please move `touch ChangeLog` to the `postPatch` section as that runs before the check for the changelog is run.

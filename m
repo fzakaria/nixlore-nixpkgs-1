@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.inflect: add missing dependency + cleaning
-Date: Fri, 26 Jul 2024 10:24:56 +0000
-Message-ID: <330114.c2252456029@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 10:26:28 +0000
+Message-ID: <330114.c2252458654@nixpkgs.nixlore.dev>
 In-Reply-To: <330114@nixpkgs.nixlore.dev>
 References: <330114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330114#issuecomment-2252456029
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330114#issuecomment-2252458654
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330114` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 330114` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   25 packages marked as broken and skipped:
 
@@ -60,10 +60,10 @@ Result of `nixpkgs-review pr 330114` run on aarch64-darwin [1](https://github.co
 - ldapmonitor
 - mealie
 - mealie.dist
+- open-webui
+- open-webui.dist
 - parquet-tools
 - parquet-tools.dist
-- pyload-ng
-- pyload-ng.dist
 - silenthound
 - ufmt
 - ufmt.dist
@@ -105,8 +105,6 @@ Result of `nixpkgs-review pr 330114` run on aarch64-darwin [1](https://github.co
 - numix-cursor-theme
 - octoprint
 - octoprint.dist
-- open-webui
-- open-webui.dist
 - pgadmin4
 - pgadmin4-desktopmode
 - pgadmin4-desktopmode.dist
@@ -121,6 +119,8 @@ Result of `nixpkgs-review pr 330114` run on aarch64-darwin [1](https://github.co
 - poetryPlugins.poetry-plugin-up.dist
 - powerhub
 - powerhub.dist
+- pyload-ng
+- pyload-ng.dist
 - pynitrokey
 - pynitrokey.dist
 - pyocd

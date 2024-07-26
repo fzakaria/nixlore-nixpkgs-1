@@ -1,15 +1,19 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] jupyter updates 2024-07-25
-Date: Fri, 26 Jul 2024 01:35:25 +0000
-Message-ID: <329887.merged.1721957725@nixpkgs.nixlore.dev>
-In-Reply-To: <329887@nixpkgs.nixlore.dev>
-References: <329887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.cohere: 5.6.2 -> 5.7.0
+Date: Fri, 26 Jul 2024 01:36:43 +0000
+Message-ID: <329934.r2200727945@nixpkgs.nixlore.dev>
+In-Reply-To: <329934@nixpkgs.nixlore.dev>
+References: <329934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329887
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329934#pullrequestreview-2200727945
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 70b7e0b1a899b9aa3e6e1198c77b0a1f668c6886.
+Approved.
+
+Thanks.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

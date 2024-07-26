@@ -1,15 +1,15 @@
-From: "kkoniuszy" <kkoniuszy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitwig-studio: 5.1.9 -> 5.2
-Date: Fri, 26 Jul 2024 18:58:59 +0000
-Message-ID: <330120.closed.1722020339@nixpkgs.nixlore.dev>
-In-Reply-To: <330120@nixpkgs.nixlore.dev>
-References: <330120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docker: update default from 24 to 25
+Date: Fri, 26 Jul 2024 19:00:13 +0000
+Message-ID: <330130.c2253308964@nixpkgs.nixlore.dev>
+In-Reply-To: <330130@nixpkgs.nixlore.dev>
+References: <330130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330120
-X-GitHub-Login: kkoniuszy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330130#issuecomment-2253308964
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closing in favor of #330109

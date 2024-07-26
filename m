@@ -1,47 +1,68 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mouse_m908: fix pname, remove uncessary &&, other cleanup
-Date: Fri, 26 Jul 2024 21:35:48 +0000
-Message-ID: <330275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mouse_m908: fix pname, remove uncessary &&, other cleanup
+Date: Fri, 26 Jul 2024 21:35:49 +0000
+Message-ID: <330275.patch.f5a84301234e@nixpkgs.nixlore.dev>
+In-Reply-To: <330275@nixpkgs.nixlore.dev>
+References: <330275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330275/commits/f5a84301234e987c0c8203d30c377a64686c286c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mo/mouse_m908/package.nix | 24 +++++++++++++-----------
+ 1 file changed, 13 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330275
-base-commit: d535c9b1846f4320005497d8b8768d5e4386a2cc
+diff --git a/pkgs/by-name/mo/mouse_m908/package.nix b/pkgs/by-name/mo/mouse_m908/package.nix
+index e41e9de62cbf..905b8fb1ef1e 100644
+--- a/pkgs/by-name/mo/mouse_m908/package.nix
++++ b/pkgs/by-name/mo/mouse_m908/package.nix
+@@ -4,13 +4,11 @@
+ , installShellFiles
+ , fetchFromGitHub
+ , pkg-config
+-}: stdenv.mkDerivation (finalAttrs: {
+-  name = "mouse_m908";
+-  version = "3.4";
+-
+-  nativeBuildInputs = [ pkg-config installShellFiles ];
++}:
+ 
+-  buildInputs = [ libusb1.dev ];
++stdenv.mkDerivation (finalAttrs: {
++  pname = "mouse_m908";
++  version = "3.4";
+ 
+   src = fetchFromGitHub {
+     owner = "dokutan";
+@@ -19,6 +17,10 @@
+     sha256 = "sha256-sCAvjNpJYkp4G0KkDJtHOBR1vc80DZJtWR2W9gakkzQ=";
+   };
+ 
++  nativeBuildInputs = [ pkg-config installShellFiles ];
++
++  buildInputs = [ libusb1 ];
++
+   # Uses proper nix directories rather than the ones specified in the makefile
+   installPhase = ''
+     runHook preInstall
+@@ -28,11 +30,11 @@
+       $out/share/doc/mouse_m908 \
+       $out/lib/udev/rules.d
+ 
+-    cp mouse_m908 $out/bin/mouse_m908 && \
+-    cp mouse_m908.rules $out/lib/udev/rules.d && \
+-    cp examples/* $out/share/doc/mouse_m908 && \
+-    cp README.md $out/share/doc/mouse_m908 && \
+-    cp keymap.md $out/share/doc/mouse_m908 && \
++    cp mouse_m908 $out/bin/mouse_m908
++    cp mouse_m908.rules $out/lib/udev/rules.d
++    cp examples/* $out/share/doc/mouse_m908
++    cp README.md $out/share/doc/mouse_m908
++    cp keymap.md $out/share/doc/mouse_m908
+     installManPage mouse_m908.1
+ 
+     runHook postInstall

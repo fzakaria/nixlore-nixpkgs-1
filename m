@@ -1,17 +1,19 @@
-From: "chuangzhu" <chuangzhu@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] viu: 1.4.0 -> 1.5.0; orphan
-Date: Mon, 08 Jul 2024 16:47:00 +0000
-Message-ID: <269170.c2214675938@nixpkgs.nixlore.dev>
-In-Reply-To: <269170@nixpkgs.nixlore.dev>
-References: <269170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mouse-actions-gui: init at 0.4.4
+Date: Fri, 26 Jul 2024 17:03:57 +0000
+Message-ID: <269518.r2202308456@nixpkgs.nixlore.dev>
+In-Reply-To: <269518@nixpkgs.nixlore.dev>
+References: <269518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269170#issuecomment-2214675938
-X-GitHub-Login: chuangzhu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/269518#pullrequestreview-2202308456
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess the cause of buffer overflow is that I turned on `withSixel` by default, though I couldn't reproduce that on my terminal (foot). I'm turning that off.
+Approved.
 
-I adopted the package because I was using a terminal file manager that depends on it. Since I'm not using that file manager any more, I'm removing myself from the maintainers
+Resolved conflict
+
+Reviewed-by: Artturin <Artturin@users.noreply.github.com>

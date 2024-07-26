@@ -1,38 +1,42 @@
 From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libavif: propagate the newly-required dependencies
-Date: Fri, 26 Jul 2024 16:24:41 +0000
-Message-ID: <330211.patch.d131ecd62851@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Revert "kdePackages.kimageformats: explicitly add libavif dependencies"
+Date: Fri, 26 Jul 2024 16:24:42 +0000
+Message-ID: <330211.patch.7a01a1bd6b38@nixpkgs.nixlore.dev>
 In-Reply-To: <330211@nixpkgs.nixlore.dev>
 References: <330211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330211/commits/d131ecd6285146d8c99405505e5a685b97a1573c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330211/commits/7a01a1bd6b382c7baef0e0a5526010dd02a57dfe
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libavif/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+This reverts commit c3943851a180f0036da85eb3631fdbfc32171914.
 
-diff --git a/pkgs/development/libraries/libavif/default.nix b/pkgs/development/libraries/libavif/default.nix
-index ec2c22a247c0..8e7ebeb0a251 100644
---- a/pkgs/development/libraries/libavif/default.nix
-+++ b/pkgs/development/libraries/libavif/default.nix
-@@ -48,11 +48,14 @@ stdenv.mkDerivation rec {
+Proper fix in previous commit.
+---
+ pkgs/kde/frameworks/kimageformats/default.nix | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
+
+diff --git a/pkgs/kde/frameworks/kimageformats/default.nix b/pkgs/kde/frameworks/kimageformats/default.nix
+index e15c863003a8..21c84cb56992 100644
+--- a/pkgs/kde/frameworks/kimageformats/default.nix
++++ b/pkgs/kde/frameworks/kimageformats/default.nix
+@@ -4,9 +4,6 @@
+   libheif,
+   libjxl,
+   libavif,
+-  dav1d,
+-  libaom,
+-  libyuv,
+   libraw,
+   openexr_3,
+ }:
+@@ -15,5 +12,5 @@ mkKdeDerivation {
  
-   buildInputs = [
-     gdk-pixbuf
--    libaom
-     zlib
-     libpng
-     libjpeg
-+  ];
-+
-+  propagatedBuildInputs = [
-     dav1d
-+    libaom
-     libyuv
-   ];
- 
+   extraCmakeFlags = ["-DKIMAGEFORMATS_HEIF=1"];
+   extraNativeBuildInputs = [pkg-config];
+-  extraBuildInputs = [libheif libjxl libavif dav1d libaom libyuv libraw openexr_3];
++  extraBuildInputs = [libheif libjxl libavif libraw openexr_3];
+ }

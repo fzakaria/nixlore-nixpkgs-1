@@ -1,15 +1,27 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] libvirt: add patch for CVE-2024-4418
-Date: Fri, 26 Jul 2024 07:17:30 +0000
-Message-ID: <329236.merged.1721978250@nixpkgs.nixlore.dev>
-In-Reply-To: <329236@nixpkgs.nixlore.dev>
-References: <329236@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pinit: init at 2.1.1
+Date: Fri, 26 Jul 2024 07:59:25 +0000
+Message-ID: <329113.rc1692665443@nixpkgs.nixlore.dev>
+In-Reply-To: <329113.rc1689340727@nixpkgs.nixlore.dev>
+References: <329113@nixpkgs.nixlore.dev> <329113.rc1689340727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329236
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329113#discussion_r1692665443
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as b29dece4bc2656163c1dfd434795cb8c677d0320.
+> diff --git a/pkgs/by-name/pi/pinit/package.nix b/pkgs/by-name/pi/pinit/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    libgee
+> +  ];
+> +
+> +  meta = {
+> +    description = "Pin portable apps to the launcher";
+> +    homepage = "https://github.com/ryonakano/pinit";
+> +    license = with lib.licenses; [ gpl3Plus cc0 ];
+> +    mainProgram = "com.github.ryonakano.pinit";
+
+So, do we have a consensus here ?

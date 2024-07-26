@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] path-of-building.data: 2.45.0 -> 2.46.0
-Date: Fri, 26 Jul 2024 05:06:50 +0000
-Message-ID: <330039.c2251982887@nixpkgs.nixlore.dev>
-In-Reply-To: <330039@nixpkgs.nixlore.dev>
-References: <330039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quantlib: 1.34 -> 1.35
+Date: Fri, 26 Jul 2024 05:09:19 +0000
+Message-ID: <329781.c2251984815@nixpkgs.nixlore.dev>
+In-Reply-To: <329781@nixpkgs.nixlore.dev>
+References: <329781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330039#issuecomment-2251982887
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329781#issuecomment-2251984815
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been holding off on this due to the very questionable data source used for the popular builds feature, see https://www.reddit.com/r/pathofexile/comments/1ec10fo/path_of_building_has_been_hijacked_by_a_forprofit/
+Everything looks fine to me and I don't see such the high memory usage mentioned on Matrix when compiling:
+```
+peak_rss           2.13GB ±  365KB
+```
+I'm possibly measuring it incorrectly. @b-rodrigues would you be able to build `rPackages.RQuantLib` to double check?

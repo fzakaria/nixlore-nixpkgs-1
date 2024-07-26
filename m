@@ -1,78 +1,51 @@
-From: "Augustin Trancart" <augustin.trancart@oslandia.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] freeecad: add an option to support ifc files
-Date: Fri, 26 Jul 2024 14:53:17 +0000
-Message-ID: <330190.patch.64477a82198e@nixpkgs.nixlore.dev>
-In-Reply-To: <330190@nixpkgs.nixlore.dev>
-References: <330190@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] faiss: 1.7.4 -> 1.8.0
+Date: Fri, 26 Jul 2024 14:54:27 +0000
+Message-ID: <330191@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330190/commits/64477a82198e7d5c7cfbffcef4ddd444c7ca5d12
-X-GitHub-Login: autra
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330191
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fr/freecad/README.md         | 7 +++++++
- pkgs/by-name/fr/freecad/package.nix       | 5 +++++
- pkgs/by-name/fr/freecad/tests/default.nix | 2 ++
- 3 files changed, 14 insertions(+)
- create mode 100644 pkgs/by-name/fr/freecad/README.md
+(cherry picked from commit 39dc5d0d768ec5cb51636b449f08fefd96c70745)
 
-diff --git a/pkgs/by-name/fr/freecad/README.md b/pkgs/by-name/fr/freecad/README.md
-new file mode 100644
-index 000000000000..b8dd940578ee
---- /dev/null
-+++ b/pkgs/by-name/fr/freecad/README.md
-@@ -0,0 +1,7 @@
-+This package supports the following parameters:
-+
-+- withWayland (default: true): when false, set QT_QPA_PLATFORM to xcb
-+- spaceNavSupport (enabled by default on linux): whether to enable
-+  [spacenavd support](https://spacenav.sourceforge.net/)
-+- ifcSupport (default: false): whether to enable ifc support through
-+  ifcopenshell
-diff --git a/pkgs/by-name/fr/freecad/package.nix b/pkgs/by-name/fr/freecad/package.nix
-index 551269240c4c..f840898d4804 100644
---- a/pkgs/by-name/fr/freecad/package.nix
-+++ b/pkgs/by-name/fr/freecad/package.nix
-@@ -23,6 +23,7 @@
- , pkg-config
- , python311Packages
- , spaceNavSupport ? stdenv.hostPlatform.isLinux
-+, ifcSupport ? false
- , stdenv
- , swig
- , vtk
-@@ -47,6 +48,7 @@ let
-   inherit (python311Packages)
-     boost
-     gitpython
-+    ifcopenshell
-     matplotlib
-     pivy
-     ply
-@@ -126,6 +128,9 @@ freecad-utils.makeCustomizable (stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optionals spaceNavSupport [
-       libspnav
-       qtx11extras
-+    ]
-+    ++ lib.optionals ifcSupport [
-+      ifcopenshell
-     ];
- 
-   patches = [
-diff --git a/pkgs/by-name/fr/freecad/tests/default.nix b/pkgs/by-name/fr/freecad/tests/default.nix
-index 26fa5db07640..954aadaf17ff 100644
---- a/pkgs/by-name/fr/freecad/tests/default.nix
-+++ b/pkgs/by-name/fr/freecad/tests/default.nix
-@@ -1,7 +1,9 @@
- {
-   callPackage,
-+  freecad,
- }:
- {
-   python-path = callPackage ./python-path.nix { };
-   modules = callPackage ./modules.nix { };
-+  withIfcSupport = freecad.override { ifcSupport = true; };
- }
+Trying to recover @bcdrwin's https://github.com/NixOS/nixpkgs/pull/313192
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330191
+base-commit: 8d65389cd8eab1309e7f9141fef46bd64e9ed307

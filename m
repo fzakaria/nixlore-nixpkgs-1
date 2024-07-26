@@ -1,17 +1,32 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-headless: enable additional encoders
-Date: Fri, 26 Jul 2024 08:09:56 +0000
-Message-ID: <330056.r2201200952@nixpkgs.nixlore.dev>
-In-Reply-To: <330056@nixpkgs.nixlore.dev>
-References: <330056@nixpkgs.nixlore.dev>
+Subject: Package request: linuxKernels.packages.linux_cachyos[_<variant>]
+Date: Fri, 26 Jul 2024 08:13:52 +0000
+Message-ID: <330115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330056#pullrequestreview-2201200952
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330115
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+See https://wiki.cachyos.org/kernel/kernel/ for information about all the different cachyos kernels.
+
+**Metadata**
+
+* homepage URL: https://cachyos.org/
+* source URL: https://github.com/CachyOS/linux-cachyos
+* license: gpl2+
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330115

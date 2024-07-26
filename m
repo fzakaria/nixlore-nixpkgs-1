@@ -1,85 +1,110 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] python312Packages.protobuf5: init at 5.27.2
-Date: Fri, 26 Jul 2024 18:02:30 +0000
-Message-ID: <330233.patch.522b294896aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] mitmproxy: 10.3.1 -> 10.4.0
+Date: Fri, 26 Jul 2024 18:02:31 +0000
+Message-ID: <330233.patch.88c9f72cb78b@nixpkgs.nixlore.dev>
 In-Reply-To: <330233@nixpkgs.nixlore.dev>
 References: <330233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330233/commits/522b294896aa41a7dfc1efd699d5354942455e78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330233/commits/88c9f72cb78b7604219471fe6c77c8112a7636a7
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-in 5.XX.X the setup.py we used before from the repo got moved and the
-pypi source distribution doesn't seemingly require any packages to
-compile or supports the cpp implementation flag.
-
-see https://github.com/protocolbuffers/protobuf/commit/5722aeffcad72e9a335a3ec7985858dfa31477be
-for more details
+Changelog: https://github.com/mitmproxy/mitmproxy/releases/tag/v10.4.0
 ---
- .../python-modules/protobuf/default.nix       | 39 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  3 ++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/protobuf/default.nix
+ .../python-modules/mitmproxy/default.nix      | 34 +++++++++++++------
+ 1 file changed, 24 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/protobuf/default.nix b/pkgs/development/python-modules/protobuf/default.nix
-new file mode 100644
-index 000000000000..75dc81ccbad3
---- /dev/null
-+++ b/pkgs/development/python-modules/protobuf/default.nix
-@@ -0,0 +1,39 @@
-+{
-+  buildPythonPackage,
-+  fetchPypi,
-+  lib,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "protobuf";
-+  version = "5.27.2";
-+  pyproject = true;
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-8+ze8ia5r4VgdfKCJ/8skM46WU0JLDm+5VE1c/JeJxQ=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  # the pypi source archive does not ship tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [
-+    "google.protobuf"
-+    "google.protobuf.compiler"
-+    "google.protobuf.internal"
-+    "google.protobuf.pyext"
-+    "google.protobuf.testdata"
-+    "google.protobuf.util"
-+    "google._upb._message"
-+  ];
-+
-+  meta = with lib; {
-+    description = "Protocol Buffers are Google's data interchange format";
-+    homepage = "https://developers.google.com/protocol-buffers/";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ SuperSandro2000 ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 085c63f7c3cc..87c117dc994d 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10691,6 +10691,9 @@ self: super: with self; {
-     protobuf = pkgs.protobuf;
+diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
+index e04490dd4642..3df81ce29ce4 100644
+--- a/pkgs/development/python-modules/mitmproxy/default.nix
++++ b/pkgs/development/python-modules/mitmproxy/default.nix
+@@ -21,7 +21,7 @@
+   mitmproxy-rs,
+   msgpack,
+   passlib,
+-  protobuf,
++  protobuf5,
+   publicsuffix2,
+   pyopenssl,
+   pyparsing,
+@@ -30,7 +30,7 @@
+   setuptools,
+   sortedcontainers,
+   tornado,
+-  urwid-mitmproxy,
++  urwid,
+   wsproto,
+   zstandard,
+   # Additional check requirements
+@@ -45,7 +45,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "mitmproxy";
+-  version = "10.3.1";
++  version = "10.4.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -54,15 +54,12 @@ buildPythonPackage rec {
+     owner = "mitmproxy";
+     repo = "mitmproxy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-rIyRY1FolbdoaI4OgFG7D2/mot8NiRHalgittPzledw=";
++    hash = "sha256-W+m7PVphj4sP5+Um7dtPbdnaZ+edZn/fcE4XJGX1E6M=";
    };
  
-+  # Protobuf 5.x
-+  protobuf5 = callPackage ../development/python-modules/protobuf/default.nix { };
-+
-   # If a protobuf upgrade causes many Python packages to fail, please pin it here to the previous version.
-   protobuf = protobuf4;
  
+   pythonRelaxDeps = [
+-    "aioquic"
+-    "cryptography"
+-    "pyperclip"
+-    "tornado"
++    "urwid"
+   ];
+ 
+   propagatedBuildInputs = [
+@@ -81,7 +78,7 @@ buildPythonPackage rec {
+     mitmproxy-rs
+     msgpack
+     passlib
+-    protobuf
++    protobuf5
+     publicsuffix2
+     pyopenssl
+     pyparsing
+@@ -90,7 +87,7 @@ buildPythonPackage rec {
+     setuptools
+     sortedcontainers
+     tornado
+-    urwid-mitmproxy
++    urwid
+     wsproto
+     zstandard
+   ] ++ lib.optionals stdenv.isDarwin [ mitmproxy-macos ];
+@@ -126,6 +123,23 @@ buildPythonPackage rec {
+     # FileNotFoundError: [Errno 2] No such file or directory
+     # likely wireguard is also not working in the sandbox
+     "test_wireguard"
++    # test require a DNS server
++    # RuntimeError: failed to get dns servers: io error: entity not found
++    "test_errorcheck"
++    "test_errorcheck"
++    "test_dns"
++    "test_order"
++  ];
++
++  disabledTestPaths = [
++    # test require a DNS server
++    # RuntimeError: failed to get dns servers: io error: entity not found
++    "test/mitmproxy/addons/test_dns_resolver.py"
++    "test/mitmproxy/tools/test_dump.py"
++    "test/mitmproxy/tools/test_main.py"
++    "test/mitmproxy/tools/web/test_app.py"
++    "test/mitmproxy/tools/web/test_app.py" # 2 out of 31 tests work
++    "test/mitmproxy/tools/web/test_master.py"
+   ];
+ 
+   dontUsePytestXdist = true;

@@ -1,326 +1,85 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.protobuf: make place for protobuf5
-Date: Fri, 26 Jul 2024 18:02:29 +0000
-Message-ID: <330233.patch.b79c8acabc6b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.protobuf5: init at 5.27.2
+Date: Fri, 26 Jul 2024 18:02:30 +0000
+Message-ID: <330233.patch.522b294896aa@nixpkgs.nixlore.dev>
 In-Reply-To: <330233@nixpkgs.nixlore.dev>
 References: <330233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330233/commits/b79c8acabc6b6df88233a974886715853f3b6888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330233/commits/522b294896aa41a7dfc1efd699d5354942455e78
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/protobuf/4.nix | 131 ++++++++++++++++++
- .../python-modules/protobuf/default.nix       | 131 ------------------
- pkgs/top-level/python-packages.nix            |  14 +-
- 3 files changed, 139 insertions(+), 137 deletions(-)
- create mode 100644 pkgs/development/python-modules/protobuf/4.nix
- delete mode 100644 pkgs/development/python-modules/protobuf/default.nix
+in 5.XX.X the setup.py we used before from the repo got moved and the
+pypi source distribution doesn't seemingly require any packages to
+compile or supports the cpp implementation flag.
 
-diff --git a/pkgs/development/python-modules/protobuf/4.nix b/pkgs/development/python-modules/protobuf/4.nix
+see https://github.com/protocolbuffers/protobuf/commit/5722aeffcad72e9a335a3ec7985858dfa31477be
+for more details
+---
+ .../python-modules/protobuf/default.nix       | 39 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  3 ++
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/protobuf/default.nix
+
+diff --git a/pkgs/development/python-modules/protobuf/default.nix b/pkgs/development/python-modules/protobuf/default.nix
 new file mode 100644
-index 000000000000..9d10deca12a5
+index 000000000000..75dc81ccbad3
 --- /dev/null
-+++ b/pkgs/development/python-modules/protobuf/4.nix
-@@ -0,0 +1,131 @@
++++ b/pkgs/development/python-modules/protobuf/default.nix
+@@ -0,0 +1,39 @@
 +{
-+  buildPackages,
 +  buildPythonPackage,
-+  fetchpatch,
-+  isPyPy,
++  fetchPypi,
 +  lib,
-+  numpy,
-+  protobuf,
-+  pytestCheckHook,
-+  pythonAtLeast,
-+  substituteAll,
-+  tzdata,
++  setuptools,
 +}:
 +
-+assert lib.versionOlder protobuf.version "21" -> throw "Protobuf 21 or newer required";
++buildPythonPackage rec {
++  pname = "protobuf";
++  version = "5.27.2";
++  pyproject = true;
 +
-+let
-+  protobufVersionMajor = lib.versions.major protobuf.version;
-+  protobufVersionMinor = lib.versions.minor protobuf.version;
-+in
-+buildPythonPackage {
-+  inherit (protobuf) pname src;
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-8+ze8ia5r4VgdfKCJ/8skM46WU0JLDm+5VE1c/JeJxQ=";
++  };
 +
-+  # protobuf 21 corresponds with its python library 4.21
-+  version = "4.${protobufVersionMajor}.${protobufVersionMinor}";
-+  format = "setuptools";
++  build-system = [ setuptools ];
 +
-+  sourceRoot = "${protobuf.src.name}/python";
-+
-+  patches =
-+    lib.optionals (lib.versionAtLeast protobuf.version "22") [
-+      # Replace the vendored abseil-cpp with nixpkgs'
-+      (substituteAll {
-+        src = ./use-nixpkgs-abseil-cpp.patch;
-+        abseil_cpp_include_path = "${lib.getDev protobuf.abseil-cpp}/include";
-+      })
-+    ]
-+    ++ lib.optionals (pythonAtLeast "3.11" && lib.versionOlder protobuf.version "22") [
-+      (fetchpatch {
-+        name = "support-python311.patch";
-+        url = "https://github.com/protocolbuffers/protobuf/commit/2206b63c4649cf2e8a06b66c9191c8ef862ca519.diff";
-+        stripLen = 1; # because sourceRoot above
-+        hash = "sha256-3GaoEyZIhS3QONq8LEvJCH5TdO9PKnOgcQF0GlEiwFo=";
-+      })
-+    ];
-+
-+  prePatch = ''
-+    if [[ "$(<../version.json)" != *'"python": "'"$version"'"'* ]]; then
-+      echo "Python library version mismatch. Derivation version: $version, actual: $(<../version.json)"
-+      exit 1
-+    fi
-+  '';
-+
-+  # Remove the line in setup.py that forces compiling with C++14. Upstream's
-+  # CMake build has been updated to support compiling with other versions of
-+  # C++, but the Python build has not. Without this, we observe compile-time
-+  # errors using GCC.
-+  #
-+  # Fedora appears to do the same, per this comment:
-+  #
-+  #   https://github.com/protocolbuffers/protobuf/issues/12104#issuecomment-1542543967
-+  #
-+  postPatch = ''
-+    sed -i "/extra_compile_args.append('-std=c++14')/d" setup.py
-+
-+    # The former function has been renamed into the latter in Python 3.12.
-+    # Does not apply to all protobuf versions, hence --replace-warn.
-+    substituteInPlace google/protobuf/internal/json_format_test.py \
-+      --replace-warn assertRaisesRegexp assertRaisesRegex
-+  '';
-+
-+  nativeBuildInputs = lib.optional isPyPy tzdata;
-+
-+  buildInputs = [ protobuf ];
-+
-+  propagatedNativeBuildInputs = [
-+    # For protoc of the same version.
-+    buildPackages."protobuf_${protobufVersionMajor}"
-+  ];
-+
-+  setupPyGlobalFlags = [ "--cpp_implementation" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+  ] ++ lib.optionals (lib.versionAtLeast protobuf.version "22") [ numpy ];
-+
-+  disabledTests = lib.optionals isPyPy [
-+    # error message differs
-+    "testInvalidTimestamp"
-+    # requires tracemalloc which pypy does not implement
-+    # https://foss.heptapod.net/pypy/pypy/-/issues/3048
-+    "testUnknownFieldsNoMemoryLeak"
-+    # assertion is not raised for some reason
-+    "testStrictUtf8Check"
-+  ];
-+
-+  disabledTestPaths =
-+    lib.optionals (lib.versionAtLeast protobuf.version "23") [
-+      # The following commit (I think) added some internal test logic for Google
-+      # that broke generator_test.py. There is a new proto file that setup.py is
-+      # not generating into a .py file. However, adding this breaks a bunch of
-+      # conflict detection in descriptor_test.py that I don't understand. So let's
-+      # just disable generator_test.py for now.
-+      #
-+      #   https://github.com/protocolbuffers/protobuf/commit/5abab0f47e81ac085f0b2d17ec3b3a3b252a11f1
-+      #
-+      "google/protobuf/internal/generator_test.py"
-+    ]
-+    ++ lib.optionals (lib.versionAtLeast protobuf.version "25") [
-+      "minimal_test.py" # ModuleNotFoundError: No module named 'google3'
-+    ];
++  # the pypi source archive does not ship tests
++  doCheck = false;
 +
 +  pythonImportsCheck = [
 +    "google.protobuf"
-+    "google.protobuf.internal._api_implementation" # Verify that --cpp_implementation worked
++    "google.protobuf.compiler"
++    "google.protobuf.internal"
++    "google.protobuf.pyext"
++    "google.protobuf.testdata"
++    "google.protobuf.util"
++    "google._upb._message"
 +  ];
-+
-+  passthru = {
-+    inherit protobuf;
-+  };
 +
 +  meta = with lib; {
 +    description = "Protocol Buffers are Google's data interchange format";
 +    homepage = "https://developers.google.com/protocol-buffers/";
 +    license = licenses.bsd3;
-+    maintainers = with maintainers; [ knedlsepp ];
-+    # Tests are currently failing because backend is unavailable and causes tests to fail
-+    # Progress tracked in https://github.com/NixOS/nixpkgs/pull/264902
-+    broken = lib.versionAtLeast protobuf.version "26";
++    maintainers = with maintainers; [ SuperSandro2000 ];
 +  };
 +}
-diff --git a/pkgs/development/python-modules/protobuf/default.nix b/pkgs/development/python-modules/protobuf/default.nix
-deleted file mode 100644
-index 9d10deca12a5..000000000000
---- a/pkgs/development/python-modules/protobuf/default.nix
-+++ /dev/null
-@@ -1,131 +0,0 @@
--{
--  buildPackages,
--  buildPythonPackage,
--  fetchpatch,
--  isPyPy,
--  lib,
--  numpy,
--  protobuf,
--  pytestCheckHook,
--  pythonAtLeast,
--  substituteAll,
--  tzdata,
--}:
--
--assert lib.versionOlder protobuf.version "21" -> throw "Protobuf 21 or newer required";
--
--let
--  protobufVersionMajor = lib.versions.major protobuf.version;
--  protobufVersionMinor = lib.versions.minor protobuf.version;
--in
--buildPythonPackage {
--  inherit (protobuf) pname src;
--
--  # protobuf 21 corresponds with its python library 4.21
--  version = "4.${protobufVersionMajor}.${protobufVersionMinor}";
--  format = "setuptools";
--
--  sourceRoot = "${protobuf.src.name}/python";
--
--  patches =
--    lib.optionals (lib.versionAtLeast protobuf.version "22") [
--      # Replace the vendored abseil-cpp with nixpkgs'
--      (substituteAll {
--        src = ./use-nixpkgs-abseil-cpp.patch;
--        abseil_cpp_include_path = "${lib.getDev protobuf.abseil-cpp}/include";
--      })
--    ]
--    ++ lib.optionals (pythonAtLeast "3.11" && lib.versionOlder protobuf.version "22") [
--      (fetchpatch {
--        name = "support-python311.patch";
--        url = "https://github.com/protocolbuffers/protobuf/commit/2206b63c4649cf2e8a06b66c9191c8ef862ca519.diff";
--        stripLen = 1; # because sourceRoot above
--        hash = "sha256-3GaoEyZIhS3QONq8LEvJCH5TdO9PKnOgcQF0GlEiwFo=";
--      })
--    ];
--
--  prePatch = ''
--    if [[ "$(<../version.json)" != *'"python": "'"$version"'"'* ]]; then
--      echo "Python library version mismatch. Derivation version: $version, actual: $(<../version.json)"
--      exit 1
--    fi
--  '';
--
--  # Remove the line in setup.py that forces compiling with C++14. Upstream's
--  # CMake build has been updated to support compiling with other versions of
--  # C++, but the Python build has not. Without this, we observe compile-time
--  # errors using GCC.
--  #
--  # Fedora appears to do the same, per this comment:
--  #
--  #   https://github.com/protocolbuffers/protobuf/issues/12104#issuecomment-1542543967
--  #
--  postPatch = ''
--    sed -i "/extra_compile_args.append('-std=c++14')/d" setup.py
--
--    # The former function has been renamed into the latter in Python 3.12.
--    # Does not apply to all protobuf versions, hence --replace-warn.
--    substituteInPlace google/protobuf/internal/json_format_test.py \
--      --replace-warn assertRaisesRegexp assertRaisesRegex
--  '';
--
--  nativeBuildInputs = lib.optional isPyPy tzdata;
--
--  buildInputs = [ protobuf ];
--
--  propagatedNativeBuildInputs = [
--    # For protoc of the same version.
--    buildPackages."protobuf_${protobufVersionMajor}"
--  ];
--
--  setupPyGlobalFlags = [ "--cpp_implementation" ];
--
--  nativeCheckInputs = [
--    pytestCheckHook
--  ] ++ lib.optionals (lib.versionAtLeast protobuf.version "22") [ numpy ];
--
--  disabledTests = lib.optionals isPyPy [
--    # error message differs
--    "testInvalidTimestamp"
--    # requires tracemalloc which pypy does not implement
--    # https://foss.heptapod.net/pypy/pypy/-/issues/3048
--    "testUnknownFieldsNoMemoryLeak"
--    # assertion is not raised for some reason
--    "testStrictUtf8Check"
--  ];
--
--  disabledTestPaths =
--    lib.optionals (lib.versionAtLeast protobuf.version "23") [
--      # The following commit (I think) added some internal test logic for Google
--      # that broke generator_test.py. There is a new proto file that setup.py is
--      # not generating into a .py file. However, adding this breaks a bunch of
--      # conflict detection in descriptor_test.py that I don't understand. So let's
--      # just disable generator_test.py for now.
--      #
--      #   https://github.com/protocolbuffers/protobuf/commit/5abab0f47e81ac085f0b2d17ec3b3a3b252a11f1
--      #
--      "google/protobuf/internal/generator_test.py"
--    ]
--    ++ lib.optionals (lib.versionAtLeast protobuf.version "25") [
--      "minimal_test.py" # ModuleNotFoundError: No module named 'google3'
--    ];
--
--  pythonImportsCheck = [
--    "google.protobuf"
--    "google.protobuf.internal._api_implementation" # Verify that --cpp_implementation worked
--  ];
--
--  passthru = {
--    inherit protobuf;
--  };
--
--  meta = with lib; {
--    description = "Protocol Buffers are Google's data interchange format";
--    homepage = "https://developers.google.com/protocol-buffers/";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ knedlsepp ];
--    # Tests are currently failing because backend is unavailable and causes tests to fail
--    # Progress tracked in https://github.com/NixOS/nixpkgs/pull/264902
--    broken = lib.versionAtLeast protobuf.version "26";
--  };
--}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index af15cff7a2b7..085c63f7c3cc 100644
+index 085c63f7c3cc..87c117dc994d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10681,17 +10681,19 @@ self: super: with self; {
- 
-   proto-plus = callPackage ../development/python-modules/proto-plus { };
- 
--  # Protobuf 4.x
--  protobuf = callPackage ../development/python-modules/protobuf {
--    # If a protobuf upgrade causes many Python packages to fail, please pin it here to the previous version.
--    protobuf = pkgs.protobuf;
--  };
--
-   # Protobuf 3.x
-   protobuf3 = callPackage ../development/python-modules/protobuf/3.nix {
-     protobuf = pkgs.protobuf3_20;
+@@ -10691,6 +10691,9 @@ self: super: with self; {
+     protobuf = pkgs.protobuf;
    };
  
-+  # Protobuf 4.x
-+  protobuf4 = callPackage ../development/python-modules/protobuf/4.nix {
-+    protobuf = pkgs.protobuf;
-+  };
++  # Protobuf 5.x
++  protobuf5 = callPackage ../development/python-modules/protobuf/default.nix { };
 +
-+  # If a protobuf upgrade causes many Python packages to fail, please pin it here to the previous version.
-+  protobuf = protobuf4;
-+
-   protobuf3-to-dict = callPackage ../development/python-modules/protobuf3-to-dict { };
+   # If a protobuf upgrade causes many Python packages to fail, please pin it here to the previous version.
+   protobuf = protobuf4;
  
-   proton-client = callPackage ../development/python-modules/proton-client { };

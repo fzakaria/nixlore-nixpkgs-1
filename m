@@ -1,15 +1,27 @@
-From: "akssri" <akssri@users.noreply.github.com>
+From: "CnTeng" <CnTeng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ttf-indic fonts
-Date: Fri, 26 Jul 2024 03:23:10 +0000
-Message-ID: <330050.c2251889303@nixpkgs.nixlore.dev>
-In-Reply-To: <330050@nixpkgs.nixlore.dev>
-References: <330050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kulala-fmt: init at 1.1.0
+Date: Fri, 26 Jul 2024 03:28:20 +0000
+Message-ID: <329830.rc1692442512@nixpkgs.nixlore.dev>
+In-Reply-To: <329830.rc1692416416@nixpkgs.nixlore.dev>
+References: <329830@nixpkgs.nixlore.dev> <329830.rc1692416416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330050#issuecomment-2251889303
-X-GitHub-Login: akssri
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329830#discussion_r1692442512
+X-GitHub-Login: CnTeng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah, no I'm happy maintaining this. I didn't quite know what the protocol for adding myself to the maintainers list was before listing myself as the maintainer, but it looks like I can do that together with my first contribution (updated the PR accordingly).
+> diff --git a/pkgs/by-name/ku/kulala-fmt/package.nix b/pkgs/by-name/ku/kulala-fmt/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +    "-X github.com/mistweaverco/kulala-fmt/cmd/kulalafmt.VERSION=${version}"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "An opinionated 🦄 .http and .rest 🐼 files linter 💄 and  formatter";
+
+OK

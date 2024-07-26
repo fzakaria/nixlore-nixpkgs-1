@@ -1,15 +1,17 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] FreeBSD stdenv: re-init
-Date: Fri, 26 Jul 2024 07:37:42 +0000
-Message-ID: <328582.c2252154708@nixpkgs.nixlore.dev>
-In-Reply-To: <328582@nixpkgs.nixlore.dev>
-References: <328582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghi: init at 1.2.1
+Date: Fri, 26 Jul 2024 07:59:24 +0000
+Message-ID: <328736.c2252188066@nixpkgs.nixlore.dev>
+In-Reply-To: <328736@nixpkgs.nixlore.dev>
+References: <328736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328582#issuecomment-2252154708
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328736#issuecomment-2252188066
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These should _not_ require an x86_64-freebsd system - they're the cross jobs, I built them myself on a linux system. The problem is probably the recursive-nix feature flag.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4321

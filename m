@@ -1,53 +1,47 @@
-From: "phaer" <hello@phaer.org>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkdocs-awesome-pages-plugin: 2.9.2 -> 2.9.3
-Date: Fri, 26 Jul 2024 08:04:22 +0000
-Message-ID: <330113.patch.a9f50264491b@nixpkgs.nixlore.dev>
-In-Reply-To: <330113@nixpkgs.nixlore.dev>
-References: <330113@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.inflect: add missing dependency + cleaning
+Date: Fri, 26 Jul 2024 08:09:06 +0000
+Message-ID: <330114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330113/commits/a9f50264491bef609337702a3ef2ec0ce3b3681c
-X-GitHub-Login: phaer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330114
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fixes #329191
----
- .../mkdocs-awesome-pages-plugin/default.nix              | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/mkdocs-awesome-pages-plugin/default.nix b/pkgs/development/python-modules/mkdocs-awesome-pages-plugin/default.nix
-index f7bf173400dd..8799dfcd380a 100644
---- a/pkgs/development/python-modules/mkdocs-awesome-pages-plugin/default.nix
-+++ b/pkgs/development/python-modules/mkdocs-awesome-pages-plugin/default.nix
-@@ -14,7 +14,7 @@
- }:
- buildPythonPackage rec {
-   pname = "mkdocs-awesome-pages-plugin";
--  version = "2.9.2";
-+  version = "2.9.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "lukasgeiter";
-     repo = "mkdocs-awesome-pages-plugin";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pYyZ84eNrslxgLSBr3teQqmV7hA+LHwJ+Z99QgPdh6U=";
-+    hash = "sha256-jDPoMAJ20n9bQu11CRNvKLQthRUh3+jR6t+fM3+vGzY=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -41,11 +41,6 @@ buildPythonPackage rec {
-     importlib-metadata
-   ];
- 
--  disabledTestPaths = [
--    # requires "generatedfiles" mkdocs plugin
--    "mkdocs_awesome_pages_plugin/tests/e2e/test_gen_files.py"
--  ];
--
-   meta = with lib; {
-     description = "An MkDocs plugin that simplifies configuring page titles and their order";
-     homepage = "https://github.com/lukasgeiter/mkdocs-awesome-pages-plugin";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330114
+base-commit: da8fd5be9f9ae454e56fe8ef69931cff19f30920

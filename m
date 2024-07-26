@@ -1,17 +1,17 @@
-From: "RafaelKr" <RafaelKr@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mailpit: implement `passthru.updateScript`
-Date: Fri, 26 Jul 2024 11:05:29 +0000
-Message-ID: <324302.c2252525274@nixpkgs.nixlore.dev>
-In-Reply-To: <324302@nixpkgs.nixlore.dev>
-References: <324302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] db4: fix pthread configure detection
+Date: Fri, 26 Jul 2024 15:20:09 +0000
+Message-ID: <324471.rc1693247843@nixpkgs.nixlore.dev>
+In-Reply-To: <324471.rc1689592577@nixpkgs.nixlore.dev>
+References: <324471@nixpkgs.nixlore.dev> <324471.rc1689592577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324302#issuecomment-2252525274
-X-GitHub-Login: RafaelKr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324471#discussion_r1693247843
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's a new mailpit release fixing a stored XSS vulnerability: https://github.com/axllent/mailpit/releases/tag/v1.19.3
+> diff --git a/pkgs/development/libraries/db/clang-4.8.patch b/pkgs/development/libraries/db/clang-4.8.patch
 
-I'd like to get mailpit updated in nixpkgs. Should I create a separate PR for that version or can we get this PR merged and @r-ryantm will do it for us?
+Ah, sorry, I misinterpreted what the 4.8 was referring to. Something like `db-4.8-modern-compilers` or your `autoconf-modernization` suggestion or whatever seem fine to me.

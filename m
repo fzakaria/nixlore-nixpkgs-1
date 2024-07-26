@@ -1,36 +1,37 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.gstools: init at 1.5.2; python312Packages.hankel: init at 1.2.2; python312Packages.pyevtk: init at 1.2.0
-Date: Fri, 26 Jul 2024 21:46:30 +0000
-Message-ID: <325617.rc1693632096@nixpkgs.nixlore.dev>
-In-Reply-To: <325617.patch.b5d6c28116c3@nixpkgs.nixlore.dev>
-References: <325617@nixpkgs.nixlore.dev> <325617.patch.b5d6c28116c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/nginx-sso: allow using file-based secrets
+Date: Fri, 26 Jul 2024 22:05:12 +0000
+Message-ID: <325838.rc1693641911@nixpkgs.nixlore.dev>
+In-Reply-To: <325838.patch.415acef9c908@nixpkgs.nixlore.dev>
+References: <325838@nixpkgs.nixlore.dev> <325838.patch.415acef9c908@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325617#discussion_r1693632096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325838#discussion_r1693641911
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyevtk/default.nix b/pkgs/development/python-modules/pyevtk/default.nix
-> @@ -0,0 +1,37 @@
+> diff --git a/nixos/modules/services/security/nginx-sso.nix b/nixos/modules/services/security/nginx-sso.nix
+> @@ -47,14 +51,34 @@ in {
 > [...]
-> +    hash = "sha256-HrodoVxjREZiutgRJ3ZUrART29+gAZfpR9f4A4SRh4Q=";
-> +  };
+> +          # Relies on YAML being a superset of JSON
+> +          ${utils.genJqSecretsReplacementSnippet cfg.configuration configPath}
 > +
-> +  build-system = [ setuptools ];
-> +  dependencies = [ pytest-runner numpy ];
-> +
-> +  pythonImportsCheck = [ "pyevtk" ];
-> +  nativeCheckInputs = [ pytestCheckHook pytest-cov ];
+> +          # Fix permissions
+> +          chown nginx-sso:nginx-sso ${configPath}
+> +          chmod 0600 ${configPath}
+> +        ''
+> +        }'';
 
 ```suggestion
-  build-system = [ setuptools ];
-
-  dependencies = [ numpy ];
-
-  nativeCheckInputs = [ pytestCheckHook pytest-cov ];
-
-  pythonImportsCheck = [ "pyevtk" ];
+        ExecStartPre = pkgs.writeShellScript "merge-nginx-sso-config" ''
+          rm -f '${configPath}'
+          # Relies on YAML being a superset of JSON
+          ${utils.genJqSecretsReplacementSnippet cfg.configuration configPath}
+          # Fix permissions
+          chown nginx-sso:nginx-sso ${configPath}
+          chmod 0600 ${configPath}
+        '';
 ```
-those deps are rather useless in nixpkgs
+Fixing permissions afterwards leaves us with a race condition where the permissions are not correct.

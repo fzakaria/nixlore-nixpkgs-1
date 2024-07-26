@@ -1,33 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libgssglue: 0.4 -> 0.9; build from source
-Date: Fri, 26 Jul 2024 08:39:04 +0000
-Message-ID: <330095.rc1692712935@nixpkgs.nixlore.dev>
-In-Reply-To: <330095.patch.d265ac739de5@nixpkgs.nixlore.dev>
-References: <330095@nixpkgs.nixlore.dev> <330095.patch.d265ac739de5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-deny: 0.14.24 -> 0.15.0
+Date: Fri, 26 Jul 2024 08:39:40 +0000
+Message-ID: <330097.r2201256305@nixpkgs.nixlore.dev>
+In-Reply-To: <330097@nixpkgs.nixlore.dev>
+References: <330097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330095#discussion_r1692712935
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330097#pullrequestreview-2201256305
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/libgssglue/default.nix b/pkgs/development/libraries/libgssglue/default.nix
-> @@ -1,14 +1,32 @@
-> [...]
->  
-> +  preConfigure = "./bootstrap";
-> +
-> +  nativeBuildInputs = [
-> +    autoconf
-> +    automake
-> +    libtool
-> +  ];
+Approved.
 
-Did not test this but in most cases this should work.
-
-```suggestion
-  nativeBuildInputs = [
-    autoreconfHook
-  ];
-```
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

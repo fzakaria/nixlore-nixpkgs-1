@@ -1,40 +1,58 @@
-From: "kai-tub" <kai-tub@users.noreply.github.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] uwsm: 0.17.0 -> 0.17.2, fix paths and deps by wrapping the binaries
-Date: Fri, 26 Jul 2024 21:25:46 +0000
-Message-ID: <330245.c2253528614@nixpkgs.nixlore.dev>
-In-Reply-To: <330245@nixpkgs.nixlore.dev>
-References: <330245@nixpkgs.nixlore.dev>
+Subject: imhex: Pattern files not found if used from nix-shell
+Date: Fri, 26 Jul 2024 21:27:54 +0000
+Message-ID: <330271@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330245#issuecomment-2253528614
-X-GitHub-Login: kai-tub
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330271
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @JohnRTitor.
-I am happy to see that you have followed my discussions over at the [uwsm](https://github.com/Vladimir-csp/uwsm/pull/34) repo and have taken it as an inspiration to make the PR.
+### Describe the bug
 
-But I would've liked it if you could've waited maybe a bit longer before opening this PR, as my main goal was to first create a solid flake and shake all of the bugs out before pushing it into nixpkgs. Ideally, while discussing possible upstream changes and learning from other Nixpkgs Wayland modules. :/
+The list of pattern files to import is empty if imhex is run from nix-shell. Works correctly if installed using nix-env.
 
-Second, if you copy my patches and request a review from me, it has a bitter taste since you only add yourself as the maintainer & do not add me as a co-author to the init commit.
+### Steps To Reproduce
 
-But moving on. Please have a look at my `draft` branch on [uwsm-nix](https://github.com/kai-tub/uwsm-nix/tree/draft).
-I have added NixOS module tests in `flake.nix` that check if hyprland, sway & wayfire correctly boot.
+1. `nix-shell -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/b93b4e9b527904aadf52dba6ca35efde2067cbd4.tar.gz -p imhex --run 'imhex /bin/sh'`
+or
+`nix-shell -I nixpkgs=https://github.com/eclairevoyant/nixpkgs/archive/imhex-fix.tar.gz -p imhex --run 'imhex /bin/sh'`
 
-In `module.nix` I have created the module implementation with quite a bit of comments about my reasoning (+ quite some out-dated and messy information but I wasn't really planning on sharing it yet, sorry for that).
+Version of imhex from unstable and nixos-24.05 crashes. Commit b93b4e9b527904aadf52dba6ca35efde2067cbd4 is the latest working version of imhex. The second command is the not yet merged fix. The issue is present in both version.
 
-The TL;DR is: I would like to avoid _injecting_ the different Wayland packages into `uwsm` wrapper. Apart from the additional derivations (for each activated compositor one), the big issue is that it might point to the _wrong_ package. If you have a look at the `wayfire` or `sway` module, you will see that the actual package isn't `pkgs.sway` but rather a package with custom overlays applied to it https://github.com/NixOS/nixpkgs/blob/5ad6a14c6bf098e98800b091668718c336effc95/nixos/modules/programs/wayland/sway.nix#L17-L38
+2. Go to `File` > `Import...` > `Pattern file`.
+3. The list of files is empty.
 
-To get access to the _real_ packages, you need to access [services.displayManager.sessionPackages](https://github.com/NixOS/nixpkgs/blob/0c53b6b8c2a3e46c68e04417e247bba660689c9d/nixos/modules/services/display-managers/default.nix#L188C5-L188C40) (if I understand it correctly).
+### Expected behavior
 
-In my most recent iteration, I have avoided this issue by simply injecting all of the `sessionPackages` (including my newly build uwsm-based ones) into the `systemd.user.extraConfig` 
+The list should contain .hexpat files form imhex database.
 
-https://github.com/kai-tub/uwsm-nix/blob/cea3b709c4dfdddaaec9d66a8f0f6d5c20edf16b/nix/module.nix#L130-L134
+### Notify maintainers
 
-as it was done in #320737. Ahhh. But I see that you are working on an alternative solution in #322000, nice!
+@kashw2 @cafkafk
 
-But yeah, simply calling the full path would be easiest, but _is not_ supported by `uswm`.
-If https://github.com/Vladimir-csp/uwsm/issues/35 does get resolved, there might be a way to simply use the "default" desktop entry files.
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 
-I have changed it locally to calling the `.desktop` files instead without the systemd modification and it _seems_ to work. But as I couldn't fully grasp the `uwsm` code and wasn't sure if it would break in the future, I asked the question in https://github.com/Vladimir-csp/uwsm/issues/35 ;)
+```
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.41, NixOS, 24.05 (Uakari), 24.05.3164.63d37ccd2d17`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(nix): `""`
+ - channels(root): `"home-manager-24.05.tar.gz, nixos-24.05, nixos-hardware, nixos-unstable, nur"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330271

@@ -1,24 +1,35 @@
-From: "samuela" <samuela@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.dm-tree: fix darwin build
-Date: Fri, 26 Jul 2024 03:35:39 +0000
-Message-ID: <329946.rc1692445705@nixpkgs.nixlore.dev>
-In-Reply-To: <329946.patch.b56adcaac715@nixpkgs.nixlore.dev>
-References: <329946@nixpkgs.nixlore.dev> <329946.patch.b56adcaac715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ttf-indic fonts
+Date: Fri, 26 Jul 2024 03:36:32 +0000
+Message-ID: <330050.rc1692446061@nixpkgs.nixlore.dev>
+In-Reply-To: <330050.r2200847932@nixpkgs.nixlore.dev>
+References: <330050@nixpkgs.nixlore.dev> <330050.r2200847932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329946#discussion_r1692445705
-X-GitHub-Login: samuela
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330050#discussion_r1692446061
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/dm-tree/default.nix b/pkgs/development/python-modules/dm-tree/default.nix
-> @@ -48,8 +51,7 @@ buildPythonPackage rec {
->    pythonImportsCheck = [ "tree" ];
->  
->    meta = with lib; {
-> -    broken = stdenv.isDarwin;
-> -    description = "Tree is a library for working with nested data structures";
-> +    description = "Tree is a library for working with nested data structures.";
+> diff --git a/pkgs/data/fonts/ttf-indic/default.nix b/pkgs/data/fonts/ttf-indic/default.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +  '';
+> +
+> +  meta = with lib; {
+> +    homepage = "https://www.indlinux.org/wiki/index.php/Downloads";
+> +    description = "Indic Opentype Fonts collection";
+> +    license = licenses.gpl2Only;
+> +    maintainers = [ maintainers.akssri ];
+> +  };
 
-leave this as it was, esp no period. see https://ryantm.github.io/nixpkgs/stdenv/meta/#var-meta-description
+```suggestion
+  meta = {
+    homepage = "https://www.indlinux.org/wiki/index.php/Downloads";
+    description = "Indic Opentype Fonts collection";
+    license = lib.licenses.gpl2Only;
+    maintainers = [ lib.maintainers.akssri ];
+    platforms = lib.platforms.all;
+  };
+```

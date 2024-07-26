@@ -1,21 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xcodeenv: accept version & perform runtime checks
-Date: Fri, 26 Jul 2024 15:59:59 +0000
-Message-ID: <324248.r2202202979@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 17:35:56 +0000
+Message-ID: <324248.c2253195085@nixpkgs.nixlore.dev>
 In-Reply-To: <324248@nixpkgs.nixlore.dev>
 References: <324248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324248#pullrequestreview-2202202979
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324248#issuecomment-2253195085
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM though I haven't tested this.
-
-The only addition I'd consider is echoing some form of warning when `versions` is an empty list so that users learn about the need to specify their own version constraints. Maybe with a helpful message about why you might want to do so.
-
-Reviewed-by: toonn <toonn@users.noreply.github.com>
+We could also just make `versions` required, if all downstream users want to restrict the versions, and save the code complexity of the branches?

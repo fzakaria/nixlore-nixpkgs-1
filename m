@@ -1,15 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xen: 4.15 -> {4.16,4.17,4.18,4.19}
-Date: Fri, 26 Jul 2024 01:49:34 +0000
-Message-ID: <324693.c2251806531@nixpkgs.nixlore.dev>
-In-Reply-To: <324693@nixpkgs.nixlore.dev>
-References: <324693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] algia: init at 0.0.74
+Date: Fri, 26 Jul 2024 02:28:06 +0000
+Message-ID: <324971.rc1692414234@nixpkgs.nixlore.dev>
+In-Reply-To: <324971.patch.cff7937495d8@nixpkgs.nixlore.dev>
+References: <324971@nixpkgs.nixlore.dev> <324971.patch.cff7937495d8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324693#issuecomment-2251806531
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324971#discussion_r1692414234
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-bumping this pr
+> diff --git a/pkgs/by-name/al/algia/package.nix b/pkgs/by-name/al/algia/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +
+> +  vendorHash = "sha256-fko9WC/Rh5fmoypqBuFKiuIuIJYMbKV+1uQKf5tFil0=";
+> +
+> +  meta = {
+> +    description = "CLI application for nostr";
+> +    homepage = "https://github.com/mattn/algia";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ haruki7049 ];
+
+missing `mainProgram`

@@ -1,26 +1,20 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rubyPackages.{curses,gtk3,hpricot,iconv,libxml-ruby}: fix package build failures
-Date: Fri, 26 Jul 2024 04:52:15 +0000
-Message-ID: <330053.rc1692509793@nixpkgs.nixlore.dev>
-In-Reply-To: <330053.rc1692493573@nixpkgs.nixlore.dev>
-References: <330053@nixpkgs.nixlore.dev> <330053.rc1692493573@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cinny, cinny-desktop: 3.2.0 -> 4.0.3
+Date: Fri, 26 Jul 2024 04:55:20 +0000
+Message-ID: <329885.c2251973630@nixpkgs.nixlore.dev>
+In-Reply-To: <329885@nixpkgs.nixlore.dev>
+References: <329885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330053#discussion_r1692509793
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329885#issuecomment-2251973630
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-> @@ -447,9 +457,20 @@ in
->      buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
->    };
->  
-> +  hpricot = attrs: {
-> +    dontBuild = false;
-> +    patches = [
-> +      # Fix incompatible function pointer conversion errors with clang 16
-> +      ./hpricot-fix-incompatible-function-pointer-conversion.patch
+Result of `nixpkgs-review pr 329885` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-ah, they use ronn to build manual and it depends on hpricot,
+  2 packages failed to build:
+
+- cinny
+- cinny-desktop

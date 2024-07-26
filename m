@@ -1,15 +1,30 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "I-Want-ToBelieve" <I-Want-ToBelieve@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imhex-bin: init at 1.35.4
-Date: Fri, 26 Jul 2024 23:14:14 +0000
-Message-ID: <330284.c2253636015@nixpkgs.nixlore.dev>
-In-Reply-To: <330284@nixpkgs.nixlore.dev>
-References: <330284@nixpkgs.nixlore.dev>
+Subject: Package request: keyviz
+Date: Fri, 26 Jul 2024 23:14:51 +0000
+Message-ID: <330292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330284#issuecomment-2253636015
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330292
+X-GitHub-Login: I-Want-ToBelieve
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Having a draft PR with the source build imhex package would be helpful for collaboration, mind creating one?
+**Project description**
+
+**Metadata**
+
+* homepage URL: https://mularahul.github.io/keyviz/
+* source URL: https://github.com/mulaRahul/keyviz
+* license:  gpl3
+* platforms: unix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330292

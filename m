@@ -1,49 +1,50 @@
-From: "theVakhovskeIsTaken" <theVakhovskeIsTaken@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Unable to build profile. There is a conflict [cinnamon, 24.05]
-Date: Fri, 26 Jul 2024 19:07:21 +0000
-Message-ID: <330243@nixpkgs.nixlore.dev>
+Subject: Re: `ffmpeg` -> `frei0r` -> `opencv` -> `ffmpeg` circular dependency
+Date: Fri, 26 Jul 2024 19:08:31 +0000
+Message-ID: <330181.c2253319759@nixpkgs.nixlore.dev>
+In-Reply-To: <330181@nixpkgs.nixlore.dev>
+References: <330181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330243
-X-GitHub-Login: theVakhovskeIsTaken
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330181#issuecomment-2253319759
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+> ```nix
+> final: prev: {
+>   ffmpeg = final.ffmpeg-full.override {
+>     frei0r = final.frei0r.override {
+>       opencv = final.opencv.override {
+>         ffmpeg = prev.ffmpeg;
+>       };
+>     };
+>   };
+>   # instead of
+>   # ffmpeg = final.ffmpeg-full;
+> }
+> ```
 
-Steps to reproduce the behavior:
-1. `nix-env -iA nixpkgs.cinnamon`
+It ought to be enough to just `ffmpeg-full.override { frei0r = prev.frei0r; }`.
 
-### Build log
+> It seems that `chromaprint` actually explicitly depends on `ffmpeg_6` instead of `ffmpeg`, so there is no infinite recursion in that case (although it still ends up including two instances of `ffmpeg` in its closure).
 
-```
-error: Unable to build profile. There is a conflict for the following files:
-         /nix/store/7vqs7f3mgs8vy4wy87rmpd1d3lbj33z4-nemo-emblems-6.2.1/lib/python3.12/site-packages/nemo_emblems-6.2.1.dist-info/RECORD
-         /nix/store/9qv171y28k4g5pzzlcfkvz437a2ki33j-nemo-with-extensions-6.2.6/lib/python3.12/site-packages/nemo_emblems-6.2.1.dist-info/RECORD
-error: builder for '/nix/store/xpw79v886g224nwfg3n42vq1192z8rad-user-environment.drv' failed with exit code 1
-```
+That might be the case currently but we strive to keep everything using the maximum version of ffmpeg.
 
-### Additional context
+> Of course, this isn't a very nice fix, because the resulting packages end up building and using multiple instances of `ffmpeg`/`opencv`.
 
-When running the installation command, Nix is unable to build the profile due to conflicts between those two packages.
+You need at minimum two ffmpeg instances in any case: A "bootstrap" instance and the actual instance.
 
-Additionally, this issue is also reproducible on other DE packages such as: `gnome`,`xfce`
+We already do this: In the case of ffmpeg-full, the "bootstrap ffmpeg" is `ffmpeg`. That's why overriding `ffmpeg = ffmpeg-full` causes a cycle.  
+We actually do this twice as some deps of the regular (non-full) ffmpeg variant also depend on ffmpeg. That's what `ffmpeg-headless` was invented for.
 
-This issue might not be reproducible on NixOS, But is reproducible on any non-native Nix installations.
+So what you actually want to do is overlay the "bootstrap ffmpeg" and `ffmpeg` separately and then pass the bootstrap instance to any dependency of ffmpeg which itself depends on ffmpeg.
 
-### Metadata
+I've been meaning to make `opencv` and friends depend on `ffmpeg-headless` too such that `ffmpeg-full` does not depend on `ffmpeg` and `ffmpeg-headless` thereby becomes this "bootstrap ffmpeg". I'm not sure whether these themselves require deps only present in non-headless `ffmpeg` though and haven't found the time yet.   
 
-```console
-[vak@deniz1 ~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.41-1-lts, Arch Linux, noversion, rolling`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.23.3`
- - channels(root): `"home-manager, nixgl, nixpkgs"`
- - nixpkgs: `/home/vak/.nix-defexpr/channels/nixpkgs`
-```
+> I wonder what is the idiomatic way to fix such issues in nix/nixpkgs?
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/330243
+There is no idiomatic fix for this. Circular dependencies are not allowed period.
+
+That's why bootstrap is quite complex.

@@ -1,12 +1,12 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/58] haskellPackages.base64: remove override
-Date: Fri, 26 Jul 2024 09:32:54 +0000
-Message-ID: <330127.patch.2b16e31a7eb2@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/58] haskellPackages.tzdata: remove override
+Date: Fri, 26 Jul 2024 09:32:55 +0000
+Message-ID: <330127.patch.bd47af9693a3@nixpkgs.nixlore.dev>
 In-Reply-To: <330127@nixpkgs.nixlore.dev>
 References: <330127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330127/commits/2b16e31a7eb20c8e66bf911b68164cee878cb23c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330127/commits/bd47af9693a36d385d2096169f68dcb8f9f2e512
 X-GitHub-Login: thielema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,16 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index fd2fc716ebee..af6b45ca3ac1 100644
+index af6b45ca3ac1..b0849322b45b 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2586,9 +2586,6 @@ self: super: {
-   # 2022-02-25: Unmaintained and to strict upper bounds
-   paths = doJailbreak super.paths;
+@@ -2723,9 +2723,6 @@ self: super: {
+     purenix
+     ;
  
--  # 2022-02-26: https://github.com/emilypi/base64/issues/39
--  base64 = dontCheck super.base64;
+-  # 2022-11-05: https://github.com/ysangkok/haskell-tzdata/issues/3
+-  tzdata = dontCheck super.tzdata;
 -
-   # 2022-03-16: Upstream stopped updating bounds https://github.com/haskell-hvr/base-noprelude/pull/15
-   base-noprelude = doJailbreak super.base-noprelude;
+   # We provide newer dependencies than upstream expects.
+   swarm = doJailbreak super.swarm;
  

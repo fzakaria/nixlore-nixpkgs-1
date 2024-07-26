@@ -1,53 +1,54 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] legitify: 0.1.5 -> 1.0.11
-Date: Fri, 26 Jul 2024 06:34:30 +0000
-Message-ID: <330086.patch.a6573fca4e41@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] legitify: refactor
+Date: Fri, 26 Jul 2024 06:34:31 +0000
+Message-ID: <330086.patch.171f5bd8f72f@nixpkgs.nixlore.dev>
 In-Reply-To: <330086@nixpkgs.nixlore.dev>
 References: <330086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330086/commits/a6573fca4e41adb1c5f49a0a9f32f3abc100cf6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330086/commits/171f5bd8f72fa23ad8047a4cf8e72840fe950bc0
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/legitify/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ pkgs/development/tools/legitify/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/tools/legitify/default.nix b/pkgs/development/tools/legitify/default.nix
-index 24ef9d6a6dc0..3b2064821c9d 100644
+index 3b2064821c9d..4759f9f19967 100644
 --- a/pkgs/development/tools/legitify/default.nix
 +++ b/pkgs/development/tools/legitify/default.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "legitify";
--  version = "0.1.5";
-+  version = "1.0.11";
+@@ -9,8 +9,8 @@ buildGoModule rec {
  
    src = fetchFromGitHub {
      owner = "Legit-Labs";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-Sr6P5S5+DqbP0ihCj97l84739/NRAlYJLnXp4B5gHNE=";
-+    hash = "sha256-ijW0vvamuqcN6coV5pAtmjAUjzNXxiqr2S9EwrNlrJc=";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "legitify";
++    rev = "refs/tags/v${version}";
+     hash = "sha256-ijW0vvamuqcN6coV5pAtmjAUjzNXxiqr2S9EwrNlrJc=";
    };
  
--  vendorHash = "sha256-EJMXzWrOXFl7JFYBp/XAcHLcNyWCKbOBAyo/Yf2mh5s=";
-+  vendorHash = "sha256-QwSh7+LuwdbBtrIGk3ZK6cMW9h7wzNArPT/lVZgUGBU=";
- 
+@@ -19,7 +19,7 @@ buildGoModule rec {
    ldflags = [
      "-w"
-@@ -22,6 +22,10 @@ buildGoModule rec {
-     "-X github.com/Legit-Labs/legitify/internal/version.Version=${version}"
+     "-s"
+-    "-X github.com/Legit-Labs/legitify/internal/version.Version=${version}"
++    "-X=github.com/Legit-Labs/legitify/internal/version.Version=${version}"
    ];
  
-+  preCheck = ''
-+    rm e2e/e2e_test.go # tests requires network
-+  '';
-+
+   preCheck = ''
+@@ -28,10 +28,10 @@ buildGoModule rec {
+ 
    meta = with lib; {
      description = "Tool to detect and remediate misconfigurations and security risks of GitHub assets";
-     mainProgram = "legitify";
+-    mainProgram = "legitify";
+     homepage = "https://github.com/Legit-Labs/legitify";
+     changelog = "https://github.com/Legit-Labs/legitify/releases/tag/v${version}";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ fab ];
++    mainProgram = "legitify";
+   };
+ }

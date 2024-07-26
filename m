@@ -1,53 +1,77 @@
-From: "Eisfunke" <Eisfunke@users.noreply.github.com>
+From: "Nicolas Lenz" <nicolas@eisfunke.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Support setting devicetree for systemd-boot via bootspec
-Date: Fri, 26 Jul 2024 15:19:17 +0000
-Message-ID: <330195@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/systemd-boot: support setting devicetree via bootspec
+Date: Fri, 26 Jul 2024 15:19:18 +0000
+Message-ID: <330195.patch.67748667ab3a@nixpkgs.nixlore.dev>
+In-Reply-To: <330195@nixpkgs.nixlore.dev>
+References: <330195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330195
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330195/commits/67748667ab3a9ff82cca0366409e19713db803fa
 X-GitHub-Login: Eisfunke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This adds support for setting the devicetree when using systemd-boot as bootloader via a bootspec extension.
-
-I'm currently running this successfully on a Raspberry Pi 4B.
-
-Note that I've added the devicetree setting to bootspec as an extension, it might make more sense to add it natively, I'm not sure.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../systemd-boot/systemd-boot-builder.py       | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330195
-base-commit: bb7d08ac86ae13fad7166d6082a2d8d0582c6ef3
+diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+index 0d8763e97154..c85061c1f6a7 100644
+--- a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
++++ b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+@@ -44,6 +44,7 @@ class BootSpec:
+     toplevel: str
+     specialisations: dict[str, "BootSpec"]
+     sortKey: str  # noqa: N815
++    deviceTree: str | None
+     initrdSecrets: str | None = None  # noqa: N815
+ 
+ 
+@@ -135,18 +136,26 @@ def bootspec_from_json(bootspec_json: dict[str, Any]) -> BootSpec:
+     specialisations = {k: bootspec_from_json(v) for k, v in specialisations.items()}
+     systemdBootExtension = bootspec_json.get('org.nixos.systemd-boot', {})
+     sortKey = systemdBootExtension.get('sortKey', 'nixos')
++    deviceTreeExtension = bootspec_json.get('org.nixos.deviceTree', {})
++    deviceTree = deviceTreeExtension.get('file', None)
+     return BootSpec(
+         **bootspec_json['org.nixos.bootspec.v1'],
+         specialisations=specialisations,
+-        sortKey=sortKey
++        sortKey=sortKey,
++        deviceTree=deviceTree,
+     )
+ 
+ 
+ def copy_from_file(file: str, dry_run: bool = False) -> str:
+     store_file_path = os.path.realpath(file)
+     suffix = os.path.basename(store_file_path)
+-    store_dir = os.path.basename(os.path.dirname(store_file_path))
+-    efi_file_path = f"{NIXOS_DIR}/{store_dir}-{suffix}.efi"
++    dirname = os.path.relpath(store_file_path, "/nix/store")
++    # find the first part of dirname, i.e. the store directory the file is in
++    # e.g. "iibg9gw9mi8c3qv5qs5di66wahh8nhnv-initrd-linux-6.9.8"
++    # the looked after string is in basename after the loop
++    while dirname:
++        dirname, basename = os.path.split(dirname)
++    efi_file_path = f"{NIXOS_DIR}/{basename}-{suffix}.efi"
+     if not dry_run:
+         copy_if_not_exists(store_file_path, f"{BOOT_MOUNT_POINT}{efi_file_path}")
+     return efi_file_path
+@@ -157,6 +166,7 @@ def write_entry(profile: str | None, generation: int, specialisation: str | None
+         bootspec = bootspec.specialisations[specialisation]
+     kernel = copy_from_file(bootspec.kernel)
+     initrd = copy_from_file(bootspec.initrd)
++    deviceTree: str | None = copy_from_file(bootspec.deviceTree) if bootspec.deviceTree else None
+ 
+     title = "{name}{profile}{specialisation}".format(
+         name=DISTRO_NAME,
+@@ -194,6 +204,8 @@ def write_entry(profile: str | None, generation: int, specialisation: str | None
+                     description=f"{bootspec.label}, built on {build_date}"))
+         if machine_id is not None:
+             f.write("machine-id %s\n" % machine_id)
++        if deviceTree is not None:
++            f.write("devicetree %s\n" % deviceTree)
+         f.flush()
+         os.fsync(f.fileno())
+     os.rename(tmp_path, entry_file)

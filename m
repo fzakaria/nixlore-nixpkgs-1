@@ -1,55 +1,93 @@
 From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] rubyPackages.gtk3: fix build on Darwin and Linux
-Date: Fri, 26 Jul 2024 02:35:44 +0000
-Message-ID: <330053.patch.5a5fda7a906b@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] rubyPackages.hpricot: fix build with clang 16
+Date: Fri, 26 Jul 2024 02:35:45 +0000
+Message-ID: <330053.patch.e1d14f12b1d7@nixpkgs.nixlore.dev>
 In-Reply-To: <330053@nixpkgs.nixlore.dev>
 References: <330053@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330053/commits/5a5fda7a906b9c4add5e93d17716a6c7f427826b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330053/commits/e1d14f12b1d778cbd55436052835fd589383efc1
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Add missing Ruby dependency (cairo); and
-- Add missing build input (lerc).
 ---
- pkgs/development/ruby-modules/gem-config/default.nix | 3 ++-
- pkgs/top-level/ruby-packages.nix                     | 2 +-
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ .../ruby-modules/gem-config/default.nix       |  8 ++++
+ ...mpatible-function-pointer-conversion.patch | 48 +++++++++++++++++++
+ 2 files changed, 56 insertions(+)
+ create mode 100644 pkgs/development/ruby-modules/gem-config/hpricot-fix-incompatible-function-pointer-conversion.patch
 
 diff --git a/pkgs/development/ruby-modules/gem-config/default.nix b/pkgs/development/ruby-modules/gem-config/default.nix
-index ccb00bfcfed7..c0f2103fbac3 100644
+index c0f2103fbac3..693907a6b2d9 100644
 --- a/pkgs/development/ruby-modules/gem-config/default.nix
 +++ b/pkgs/development/ruby-modules/gem-config/default.nix
-@@ -21,7 +21,7 @@
- , libiconv, postgresql, nodejs, clang, sqlite, zlib, imagemagick, lasem
- , pkg-config , ncurses, xapian, gpgme, util-linux, tzdata, icu, libffi
- , cmake, libssh2, openssl, openssl_1_1, libmysqlclient, git, perl, pcre, pcre2, gecode_3, curl
--, libsodium, snappy, libossp_uuid, lxc, libpcap, xorg, gtk2, gtk3, buildRubyGem
-+, libsodium, snappy, libossp_uuid, lxc, libpcap, xorg, gtk2, gtk3, lerc, buildRubyGem
- , cairo, expat, re2, rake, gobject-introspection, gdk-pixbuf, zeromq, czmq, graphicsmagick, libcxx
- , file, libvirt, glib, vips, taglib, libopus, linux-pam, libidn, protobuf, fribidi, harfbuzz
- , bison, flex, pango, python3, patchelf, binutils, freetds, wrapGAppsHook3, atk
-@@ -388,6 +388,7 @@ in
-       gtk3
-       cairo
-       harfbuzz
-+      lerc
-       libdatrie
-       libthai
-       pcre
-diff --git a/pkgs/top-level/ruby-packages.nix b/pkgs/top-level/ruby-packages.nix
-index 386b8506c73c..101dd8cf8c4d 100644
---- a/pkgs/top-level/ruby-packages.nix
-+++ b/pkgs/top-level/ruby-packages.nix
-@@ -1244,7 +1244,7 @@
-     version = "2.0.24";
+@@ -457,6 +457,14 @@ in
+     buildInputs = lib.optionals stdenv.isDarwin [ CoreServices ];
    };
-   gtk3 = {
--    dependencies = ["atk" "gdk3"];
-+    dependencies = ["atk" "cairo" "gdk3"];
-     groups = ["default"];
-     platforms = [];
-     source = {
+ 
++  hpricot = attrs: {
++    dontBuild = false;
++    patches = [
++      # Fix incompatible function pointer conversion errors with clang 16
++      ./hpricot-fix-incompatible-function-pointer-conversion.patch
++    ];
++  };
++
+   iconv = attrs: {
+     dontBuild = false;
+     buildFlags = lib.optional stdenv.isDarwin "--with-iconv-dir=${libiconv}";
+diff --git a/pkgs/development/ruby-modules/gem-config/hpricot-fix-incompatible-function-pointer-conversion.patch b/pkgs/development/ruby-modules/gem-config/hpricot-fix-incompatible-function-pointer-conversion.patch
+new file mode 100644
+index 000000000000..1a4a0b55c20d
+--- /dev/null
++++ b/pkgs/development/ruby-modules/gem-config/hpricot-fix-incompatible-function-pointer-conversion.patch
+@@ -0,0 +1,48 @@
++diff --git a/ext/fast_xs/fast_xs.c b/ext/fast_xs/fast_xs.c
++index 11ef71f..d5eb8d8 100644
++--- a/ext/fast_xs/fast_xs.c
+++++ b/ext/fast_xs/fast_xs.c
++@@ -144,7 +144,7 @@ static VALUE unpack_utf8(VALUE self)
++ 	return rb_funcall(self, unpack_id, 1, U_fmt);
++ }
++ 
++-static VALUE unpack_uchar(VALUE self)
+++static VALUE unpack_uchar(VALUE self, VALUE _exn)
++ {
++ 	return rb_funcall(self, unpack_id, 1, C_fmt);
++ }
++diff --git a/ext/hpricot_scan/hpricot_scan.c b/ext/hpricot_scan/hpricot_scan.c
++index f11cbb5..161ebd4 100644
++--- a/ext/hpricot_scan/hpricot_scan.c
+++++ b/ext/hpricot_scan/hpricot_scan.c
++@@ -22,7 +22,7 @@ struct hpricot_struct {
++ #define RSTRING_PTR(str) RSTRING(str)->ptr
++ #endif
++ 
++-VALUE hpricot_css(VALUE, VALUE, VALUE, VALUE, VALUE);
+++VALUE hpricot_css(VALUE, VALUE, VALUE, VALUE);
++ 
++ #define NO_WAY_SERIOUSLY "*** This should not happen, please file a bug report with the HTML you're parsing at http://github.com/hpricot/hpricot/issues.  So sorry!"
++ 
++diff --git a/ext/hpricot_scan/hpricot_scan.rl b/ext/hpricot_scan/hpricot_scan.rl
++index 0f17f11..8b00a38 100644
++--- a/ext/hpricot_scan/hpricot_scan.rl
+++++ b/ext/hpricot_scan/hpricot_scan.rl
++@@ -20,7 +20,7 @@ struct hpricot_struct {
++ #define RSTRING_PTR(str) RSTRING(str)->ptr
++ #endif
++ 
++-VALUE hpricot_css(VALUE, VALUE, VALUE, VALUE, VALUE);
+++VALUE hpricot_css(VALUE, VALUE, VALUE, VALUE);
++ 
++ #define NO_WAY_SERIOUSLY "*** This should not happen, please file a bug report with the HTML you're parsing at http://github.com/hpricot/hpricot/issues.  So sorry!"
++ 
++@@ -806,7 +806,7 @@ make_hpricot_struct(VALUE members, VALUE (*alloc)(VALUE klass))
++   for (i = 0; i < len; i++) {
++     ID id = SYM2ID(rb_ary_entry(members, i));
++     const char* name = rb_id2name(id);
++-    int len = strlen(name);
+++    size_t len = strlen(name);
++ 
++     memcpy(attr_set, name, strlen(name));
++     attr_set[len] = '=';

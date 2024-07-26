@@ -1,50 +1,148 @@
-From: "DCsunset" <DCsunset@users.noreply.github.com>
+From: "DCsunset" <DCsunset@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/stirling-pdf: init module
-Date: Fri, 26 Jul 2024 01:14:02 +0000
-Message-ID: <330046@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/stirling-pdf: init module
+Date: Fri, 26 Jul 2024 01:14:03 +0000
+Message-ID: <330046.patch.05113f61f031@nixpkgs.nixlore.dev>
+In-Reply-To: <330046@nixpkgs.nixlore.dev>
+References: <330046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330046/commits/05113f61f031f04d404a4f6d982c75b1ab1c64ae
 X-GitHub-Login: DCsunset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add a NixOS module for Stirling PDF.
-It is derived from https://github.com/NixOS/nixpkgs/pull/305307 but with simplified options and updated dependencies.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/module-list.nix                 |   1 +
+ .../services/web-apps/stirling-pdf.nix        | 110 ++++++++++++++++++
+ 2 files changed, 111 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/stirling-pdf.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330046
-base-commit: eb47a2214c1b185f2cbe706eea5b77246188adc6
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e028704c5d0f..289b71c7717c 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1468,6 +1468,7 @@
+   ./services/web-apps/slskd.nix
+   ./services/web-apps/snipe-it.nix
+   ./services/web-apps/sogo.nix
++  ./services/web-apps/stirling-pdf.nix
+   ./services/web-apps/trilium.nix
+   ./services/web-apps/tt-rss.nix
+   ./services/web-apps/vikunja.nix
+diff --git a/nixos/modules/services/web-apps/stirling-pdf.nix b/nixos/modules/services/web-apps/stirling-pdf.nix
+new file mode 100644
+index 000000000000..cd8638aff14d
+--- /dev/null
++++ b/nixos/modules/services/web-apps/stirling-pdf.nix
+@@ -0,0 +1,110 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.services.stirling-pdf;
++in
++{
++  options.services.stirling-pdf = {
++    enable = lib.mkEnableOption "the stirling-pdf service";
++
++    package = lib.mkPackageOption pkgs "stirling-pdf" { };
++
++    environment = lib.mkOption {
++      type = lib.types.attrsOf (
++        lib.types.oneOf [
++          lib.types.str
++          lib.types.int
++        ]
++      );
++      default = { };
++      example = {
++        SERVER_PORT = 8080;
++        INSTALL_BOOK_AND_ADVANCED_HTML_OPS = "true";
++      };
++      description = ''
++        Environment variables for the stirling-pdf app.
++        See https://github.com/Stirling-Tools/Stirling-PDF#customisation for available options.
++      '';
++    };
++
++    environmentFiles = lib.mkOption {
++      type = lib.types.listOf lib.types.path;
++      default = [ ];
++      description = ''
++        Files containing additional environment variables to pass to Stirling PDF.
++        Secrets should be added in environmentFiles instead of environment.
++      '';
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    systemd.services.stirling-pdf = {
++      environment = lib.mapAttrs (_: toString) cfg.environment;
++
++      # following https://github.com/Stirling-Tools/Stirling-PDF#locally
++      path = with pkgs; [
++        unpaper
++        libreoffice
++        ocrmypdf
++        poppler_utils
++        unoconv
++        opencv
++        pngquant
++        tesseract
++        python3Packages.weasyprint
++        calibre
++      ];
++
++      wantedBy = [ "multi-user.target" ];
++
++      serviceConfig = {
++        BindReadOnlyPaths = [ "${pkgs.tesseract}/share/tessdata:/usr/share/tessdata" ];
++        CacheDirectory = "stirling-pdf";
++        Environment = [ "HOME=%S/stirling-pdf" ];
++        EnvironmentFile = cfg.environmentFiles;
++        ExecStart = lib.getExe cfg.package;
++        RuntimeDirectory = "stirling-pdf";
++        StateDirectory = "stirling-pdf";
++        SuccessExitStatus = 143;
++        User = "stirling-pdf";
++        WorkingDirectory = "/var/lib/stirling-pdf";
++
++        # Hardening
++        CapabilityBoundingSet = "";
++        DynamicUser = true;
++        LockPersonality = true;
++        NoNewPrivileges = true;
++        PrivateDevices = true;
++        PrivateUsers = true;
++        ProcSubset = "pid";
++        ProtectClock = true;
++        ProtectControlGroups = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectProc = "invisible";
++        RestrictAddressFamilies = [
++          "AF_INET"
++          "AF_INET6"
++          "AF_UNIX"
++        ];
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        SystemCallArchitectures = "native";
++        SystemCallFilter = [
++          "~@cpu-emulation @debug @keyring @mount @obsolete @privileged @resources @clock @setuid @chown"
++        ];
++        UMask = "0077";
++      };
++    };
++  };
++
++  meta.maintainers = with lib.maintainers; [ DCsunset ];
++}

@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "mrphil2105" <mrphil2105@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dockerTools.streamLayeredImage: add includeNixDB argument, expose conf and streamScript
-Date: Wed, 24 Jul 2024 14:03:07 +0000
-Message-ID: <308822.c2248056103@nixpkgs.nixlore.dev>
-In-Reply-To: <308822@nixpkgs.nixlore.dev>
-References: <308822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] megasync: 4.9.1.0 -> 5.2.1.0
+Date: Fri, 26 Jul 2024 16:01:12 +0000
+Message-ID: <308640.c2253057367@nixpkgs.nixlore.dev>
+In-Reply-To: <308640@nixpkgs.nixlore.dev>
+References: <308640@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308822#issuecomment-2248056103
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308640#issuecomment-2253057367
+X-GitHub-Login: mrphil2105
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you Yorick!
+Any update on this? I use MEGAsync and the current version on nixpkgs is over a year old.

@@ -1,19 +1,17 @@
-From: "YvesStraten" <YvesStraten@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skimpdf: 1.7.2 -> 1.7.3
-Date: Fri, 26 Jul 2024 03:03:53 +0000
-Message-ID: <330045.c2251875620@nixpkgs.nixlore.dev>
-In-Reply-To: <330045@nixpkgs.nixlore.dev>
-References: <330045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.isearch-plus: 3434-unstable-2021-08-23 -> 3434-unstable-2023-09-27
+Date: Fri, 26 Jul 2024 03:14:26 +0000
+Message-ID: <329660.r2200834283@nixpkgs.nixlore.dev>
+In-Reply-To: <329660@nixpkgs.nixlore.dev>
+References: <329660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330045#issuecomment-2251875620
-X-GitHub-Login: YvesStraten
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329660#pullrequestreview-2200834283
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330045` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- skimpdf
+Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>

@@ -1,30 +1,24 @@
-From: "RafaelKr" <RafaelKr@users.noreply.github.com>
+From: "Guekka" <Guekka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mailpit: init
-Date: Fri, 26 Jul 2024 13:30:58 +0000
-Message-ID: <329657.rc1693066859@nixpkgs.nixlore.dev>
-In-Reply-To: <329657.rc1692945765@nixpkgs.nixlore.dev>
-References: <329657@nixpkgs.nixlore.dev> <329657.rc1692945765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vcpkg: support builtin-baseline without git
+Date: Fri, 26 Jul 2024 13:31:39 +0000
+Message-ID: <329939.rc1693067691@nixpkgs.nixlore.dev>
+In-Reply-To: <329939.rc1692718164@nixpkgs.nixlore.dev>
+References: <329939@nixpkgs.nixlore.dev> <329939.rc1692718164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329657#discussion_r1693066859
-X-GitHub-Login: RafaelKr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329939#discussion_r1693067691
+X-GitHub-Login: Guekka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/mailpit.nix b/nixos/modules/services/mail/mailpit.nix
-> @@ -0,0 +1,103 @@
-> [...]
-> +          types.oneOf [
-> +            types.str
-> +            types.int
-> +            types.bool
-> +          ]
-> +        );
-> +        options = {
-> +          db-file = mkOption {
+> diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
+> @@ -41,6 +41,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+>        ''}
+>  
+>        ln -s "$out/bin/vcpkg" "$out/share/vcpkg/vcpkg"
+> +      echo '{ "readonly": true, "usegitregistry": true, "deployment": "Git", "embeddedsha": "f7423ee180c4b7f40d43402c2feb3859161ef625" }' > "$out/share/vcpkg/vcpkg-bundle.json"
 
-FYI I already opened https://github.com/NixOS/nixpkgs/pull/324302 for automatic update PRs via @r-ryantm 
-Still waiting to get it merged.
+> Nix can't do `src.currentGitHash` or something like that, right?
 
-Btw I also initiated that the mailpit documentation shows the version in which specific options were added. See https://github.com/axllent/mailpit/issues/328 for more info.
+Well, the currentGitHash is simply the revision, isn't it?

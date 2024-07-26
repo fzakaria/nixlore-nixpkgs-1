@@ -1,30 +1,22 @@
-From: "I-Want-ToBelieve" <I-Want-ToBelieve@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: keyviz
-Date: Fri, 26 Jul 2024 23:14:51 +0000
-Message-ID: <330292@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/check-nixf-tidy.yml: init
+Date: Fri, 26 Jul 2024 23:15:50 +0000
+Message-ID: <330066.rc1693684031@nixpkgs.nixlore.dev>
+In-Reply-To: <330066.rc1693505468@nixpkgs.nixlore.dev>
+References: <330066@nixpkgs.nixlore.dev> <330066.rc1693505468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330292
-X-GitHub-Login: I-Want-ToBelieve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330066#discussion_r1693684031
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/.github/workflows/check-nixf-tidy.yml b/.github/workflows/check-nixf-tidy.yml
+> @@ -0,0 +1,97 @@
+> +name: Check changed Nix files with nixf-tidy (experimental)
+> +
+> +on:
+> +  pull_request_target:
 
-**Metadata**
-
-* homepage URL: https://mularahul.github.io/keyviz/
-* source URL: https://github.com/mulaRahul/keyviz
-* license:  gpl3
-* platforms: unix
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/330292
+GitHub Actions is a fickle beast: https://github.com/NixOS/nixpkgs/blob/d2a2dbc06347b4c5e30dd258743f6b3cae30d985/.github/workflows/check-by-name.yml#L8C1-L8C103

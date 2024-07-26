@@ -1,34 +1,33 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] wayland: don't propagate bin output
-Date: Fri, 26 Jul 2024 07:56:45 +0000
-Message-ID: <330112.patch.3f15de595911@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] texinfo: set texinfo_cv_sys_iconv_converts_euc_cn=yes when cross compiling version >= 7.1
+Date: Fri, 26 Jul 2024 07:56:46 +0000
+Message-ID: <330112.patch.2ea2276b3032@nixpkgs.nixlore.dev>
 In-Reply-To: <330112@nixpkgs.nixlore.dev>
 References: <330112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112/commits/3f15de5959114a7b7b793b2fc9568b6605eb069d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112/commits/2ea2276b3032dc1ae8d21d23fd87b1fc5c3f0f66
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes the host platform wayland-scanner binary
-leaking into cross builds.
+Reference: https://lists.openembedded.org/g/openembedded-core/message/197071
 ---
- pkgs/development/libraries/wayland/default.nix | 3 +++
+ pkgs/development/tools/misc/texinfo/common.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/development/libraries/wayland/default.nix b/pkgs/development/libraries/wayland/default.nix
-index 5a78a5c993ef..6a057a9847dd 100644
---- a/pkgs/development/libraries/wayland/default.nix
-+++ b/pkgs/development/libraries/wayland/default.nix
-@@ -55,6 +55,9 @@ stdenv.mkDerivation (finalAttrs: {
+diff --git a/pkgs/development/tools/misc/texinfo/common.nix b/pkgs/development/tools/misc/texinfo/common.nix
+index 9b5959d40e47..a43eab5f00e5 100644
+--- a/pkgs/development/tools/misc/texinfo/common.nix
++++ b/pkgs/development/tools/misc/texinfo/common.nix
+@@ -101,6 +101,9 @@ stdenv.mkDerivation {
+       "--enable-perl-xs=no"
+       "TI_AWK=${getBin gawk}/bin/awk"
+     ]
++    ++ optionals (crossBuildTools && lib.versionAtLeast version "7.1") [
++      "texinfo_cv_sys_iconv_converts_euc_cn=yes"
++    ]
+     ++ optional stdenv.isSunOS "AWK=${gawk}/bin/awk";
  
-   outputs = [ "out" "bin" "dev" ] ++ lib.optionals withDocumentation [ "doc" "man" ];
-   separateDebugInfo = true;
-+  # We don't want `bin` to be propagated, as it'd propagate wayland-scanner, which breaks cross.
-+  # See https://github.com/NixOS/nixpkgs/pull/328804
-+  propagatedBuildOutputs = [ "out" "dev" ];
- 
-   mesonFlags = [
-     "-Ddocumentation=${lib.boolToString withDocumentation}"
+   installFlags = [ "TEXMF=$(out)/texmf-dist" ];

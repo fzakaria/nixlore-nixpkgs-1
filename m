@@ -1,12 +1,12 @@
 From: "jh-devv" <jesper.halenius@jh-devv.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/16] cosmic-player: format repo name
-Date: Fri, 26 Jul 2024 12:54:04 +0000
-Message-ID: <330167.patch.78212454e4ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/16] cosmic-player: format meta
+Date: Fri, 26 Jul 2024 12:54:05 +0000
+Message-ID: <330167.patch.a283df951549@nixpkgs.nixlore.dev>
 In-Reply-To: <330167@nixpkgs.nixlore.dev>
 References: <330167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330167/commits/78212454e4acd68a01f144259595c051e25afb63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330167/commits/a283df951549511332a26cffabc81e39a9f727b6
 X-GitHub-Login: sofiedotcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,15 +18,15 @@ Co-authored-by: Donovan Glover <donovan@dglover.co>
  1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/co/cosmic-player/package.nix b/pkgs/by-name/co/cosmic-player/package.nix
-index ca8cfdec8b0e..afcadbc8224e 100644
+index afcadbc8224e..153f3eadd8d2 100644
 --- a/pkgs/by-name/co/cosmic-player/package.nix
 +++ b/pkgs/by-name/co/cosmic-player/package.nix
-@@ -20,7 +20,7 @@ rustPlatform.buildRustPackage rec {
+@@ -86,7 +86,7 @@ rustPlatform.buildRustPackage rec {
+       }
+   '';
  
-   src = fetchFromGitHub {
-     owner = "pop-os";
--    repo = pname;
-+    repo = "cosmic-player";
-     rev = "afcb8c72bc0fc4022ebc68393056e9578bfe8db0";
-     hash = "sha256-JEKEZ3Vb41CKKCwd/AJam26GgfUIGH3kc5kzOiinsj8=";
-   };
+-  meta = with lib; {
++  meta = {
+     homepage = "https://github.com/pop-os/cosmic-player";
+     description = "Media Player for the COSMIC Desktop Environment";
+     license = licenses.gpl3Only;

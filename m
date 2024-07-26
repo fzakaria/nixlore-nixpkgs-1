@@ -1,27 +1,31 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nvidia-container-toolkit: do not shadow docker executable
-Date: Fri, 26 Jul 2024 15:35:33 +0000
-Message-ID: <330197.rc1693267122@nixpkgs.nixlore.dev>
-In-Reply-To: <330197.patch.c5f03a0c8f53@nixpkgs.nixlore.dev>
-References: <330197@nixpkgs.nixlore.dev> <330197.patch.c5f03a0c8f53@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] mesa: fix building with llvm
+Date: Fri, 26 Jul 2024 15:39:31 +0000
+Message-ID: <330112.rc1693271606@nixpkgs.nixlore.dev>
+In-Reply-To: <330112@nixpkgs.nixlore.dev>
+References: <330112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330197#discussion_r1693267122
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112#discussion_r1693271606
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
-> @@ -56,6 +56,12 @@ buildGoModule rec {
-> [...]
->    ];
->  
-> +  subPackages = [
-> +    "cmd/nvidia-ctk"
-> +    "cmd/nvidia-container-runtime"
-> +    "cmd/nvidia-container-runtime-hook"
-> +  ];
-> +
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -171,6 +171,8 @@ in stdenv.mkDerivation {
+>    # Needed to discover llvm-config for cross
+>    preConfigure = ''
+>      PATH=${llvmPackages.libllvm.dev}/bin:$PATH
+> +  '' + lib.optionalString (stdenv.targetPlatform.useLLVM or false) ''
+> +    export PKG_CONFIG_PATH_FOR_BUILD="${glslang}/lib/pkgconfig:$PKG_CONFIG_PATH_FOR_BUILD"
 
-I'm stupid, what does this do?
+```suggestion
+    export PKG_CONFIG_PATH_FOR_BUILD="${buildPackages.glslang}/lib/pkgconfig:$PKG_CONFIG_PATH_FOR_BUILD"
+```
+
+Otherwise it'll be wrong for cross
+
+
+
+Why is this necessary when `depsBuildBuild` has `pkg-config` and `nativeBuildInputs` has `glslang` already. Needs a comment so it wont be removed.

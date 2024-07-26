@@ -1,27 +1,30 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "RafaelKr" <RafaelKr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.inflect: 7.2.1 -> 7.3.1
-Date: Fri, 26 Jul 2024 13:28:03 +0000
-Message-ID: <329679.rc1693063163@nixpkgs.nixlore.dev>
-In-Reply-To: <329679.rc1691859062@nixpkgs.nixlore.dev>
-References: <329679@nixpkgs.nixlore.dev> <329679.rc1691859062@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/mailpit: init
+Date: Fri, 26 Jul 2024 13:30:58 +0000
+Message-ID: <329657.rc1693066859@nixpkgs.nixlore.dev>
+In-Reply-To: <329657.rc1692945765@nixpkgs.nixlore.dev>
+References: <329657@nixpkgs.nixlore.dev> <329657.rc1692945765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329679#discussion_r1693063163
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329657#discussion_r1693066859
+X-GitHub-Login: RafaelKr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/inflect/default.nix b/pkgs/development/python-modules/inflect/default.nix
-> @@ -1,31 +1,32 @@
+> diff --git a/nixos/modules/services/mail/mailpit.nix b/nixos/modules/services/mail/mailpit.nix
+> @@ -0,0 +1,103 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "jaraco";
-> +    repo = "inflect";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-J0XgSKPzZIt/7WnMGARXpyYzagBGiqRiuNmNnGKDBrs=";
->    };
->  
-> -  nativeBuildInputs = [ setuptools-scm ];
+> +          types.oneOf [
+> +            types.str
+> +            types.int
+> +            types.bool
+> +          ]
+> +        );
+> +        options = {
+> +          db-file = mkOption {
 
-I don't care.
+FYI I already opened https://github.com/NixOS/nixpkgs/pull/324302 for automatic update PRs via @r-ryantm 
+Still waiting to get it merged.
+
+Btw I also initiated that the mailpit documentation shows the version in which specific options were added. See https://github.com/axllent/mailpit/issues/328 for more info.

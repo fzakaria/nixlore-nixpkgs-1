@@ -1,142 +1,68 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.inflect: add missing dependency + cleaning
-Date: Fri, 26 Jul 2024 10:26:28 +0000
-Message-ID: <330114.c2252458654@nixpkgs.nixlore.dev>
-In-Reply-To: <330114@nixpkgs.nixlore.dev>
-References: <330114@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bitwarden-desktop: 2024.6.4 -> 2024.8.0
+Date: Fri, 26 Jul 2024 10:27:44 +0000
+Message-ID: <330137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330114#issuecomment-2252458654
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330137
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330114` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+It currently fails to launch with
+```
+Error: /nix/store/k8axbxrhfbwgmbq08p5pjn5x3b24vk9c-bitwarden-desktop-2024.7.1/opt/Bitwarden/resources/app.asar.unpacked/node_modules/argon2/build/Release/argon2.node: undefined symbol: argon2_ctx
+    at process.func [as dlopen] (node:electron/js2c/node_init:2:2559)
+    at Module._extensions..node (node:internal/modules/cjs/loader:1470:18)
+    at Object.func [as .node] (node:electron/js2c/node_init:2:2786)
+    at Module.load (node:internal/modules/cjs/loader:1215:32)
+    at Module._load (node:internal/modules/cjs/loader:1031:12)
+    at c._load (node:electron/js2c/node_init:2:17025)
+    at Module.require (node:internal/modules/cjs/loader:1240:19)
+    at require (node:internal/modules/helpers:179:18)
+    at load (/nix/store/k8axbxrhfbwgmbq08p5pjn5x3b24vk9c-bitwarden-desktop-2024.7.1/opt/Bitwarden/resources/app.asar/node_modules/node-gyp-build/node-gyp-build.js:22:10)
+    at Object.<anonymous> (/nix/store/k8axbxrhfbwgmbq08p5pjn5x3b24vk9c-bitwarden-desktop-2024.7.1/opt/Bitwarden/resources/app.asar/node_modules/argon2/argon2.cjs:7:32)
+```
+## Description of changes
+Diff: https://github.com/bitwarden/clients/compare/desktop-v2024.6.4...desktop-v2024.8.0
 
-  25 packages marked as broken and skipped:
+Changelog:
+https://github.com/bitwarden/clients/releases/tag/desktop-v2024.7.1
+https://github.com/bitwarden/clients/releases/tag/desktop-v2024.8.0
 
-- baserow
-- baserow.dist
-- buildbot
-- buildbot-full
-- buildbot-ui
-- buildbot.dist
-- buildbotPackages.buildbot
-- buildbotPackages.buildbot-full
-- buildbotPackages.buildbot-ui
-- buildbotPackages.buildbot.dist
-- fontbakery
-- fontbakery.dist
-- frigate
-- gnomecast
-- gnomecast.dist
-- labplot
-- libretranslate
-- libretranslate.dist
-- mate.mate-utils
-- mnemosyne
-- mnemosyne.dist
-- mojave-gtk-theme
-- qemu_full
-- skytemple
-- skytemple.dist
+## Things done
 
-  26 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- adenum
-- conpass
-- conpass.dist
-- cwltool
-- cwltool.dist
-- flexget
-- flexget.dist
-- hackneyed
-- heisenbridge
-- heisenbridge.dist
-- hikounomizu
-- inkscape-extensions.textext
-- inkscape-extensions.textext.dist
-- ldapmonitor
-- mealie
-- mealie.dist
-- open-webui
-- open-webui.dist
-- parquet-tools
-- parquet-tools.dist
-- silenthound
-- ufmt
-- ufmt.dist
-- volantes-cursors
-- yakut
-- yakut.dist
+related: https://github.com/NixOS/nixpkgs/issues/325428
 
-  67 packages built:
+---
 
-- asciidoc-full
-- asciidoc-full-with-plugins
-- asciidoc-full-with-plugins.dist
-- asciidoc-full.dist
-- autotools-language-server
-- autotools-language-server.dist
-- azure-cli-extensions.rdbms-connect
-- azure-cli-extensions.rdbms-connect.dist
-- bitbake-language-server
-- bitbake-language-server.dist
-- calibre-web
-- calibre-web.dist
-- cmake-language-server
-- cmake-language-server.dist
-- dblatexFull
-- fava
-- fava.dist
-- inkscape
-- inkscape-with-extensions
-- k40-whisperer
-- rep (kakounePlugins.rep)
-- lacus
-- lacus.dist
-- mycli
-- mycli.dist
-- nginx-language-server
-- nginx-language-server.dist
-- nitrokey-app2
-- nitrokey-app2.dist
-- numix-cursor-theme
-- octoprint
-- octoprint.dist
-- pgadmin4
-- pgadmin4-desktopmode
-- pgadmin4-desktopmode.dist
-- pgadmin4.dist
-- pip-audit
-- pip-audit.dist
-- poetry
-- poetry.dist
-- poetryPlugins.poetry-audit-plugin
-- poetryPlugins.poetry-audit-plugin.dist
-- poetryPlugins.poetry-plugin-up
-- poetryPlugins.poetry-plugin-up.dist
-- powerhub
-- powerhub.dist
-- pyload-ng
-- pyload-ng.dist
-- pynitrokey
-- pynitrokey.dist
-- pyocd
-- pyocd.dist
-- pyrosimple
-- pyrosimple.dist
-- rnginline
-- rnginline.dist
-- ruff-lsp
-- ruff-lsp.dist
-- sherlock
-- sherlock.dist
-- sqlfluff
-- sqlfluff.dist
-- theharvester
-- theharvester.dist
-- vimPlugins.YouCompleteMe
-- vscode-extensions.ms-python.python
-- ycmd
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330137
+base-commit: 48614c893c1a5393345f8bda6f0500e86d193826

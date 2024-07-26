@@ -1,31 +1,26 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/check-nixf-tidy.yml: init
-Date: Fri, 26 Jul 2024 23:25:29 +0000
-Message-ID: <330066.rc1693687418@nixpkgs.nixlore.dev>
-In-Reply-To: <330066.patch.81755ffcdecd@nixpkgs.nixlore.dev>
-References: <330066@nixpkgs.nixlore.dev> <330066.patch.81755ffcdecd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.braintree: 4.14.0 -> 4.29.0; remove nose and modernize
+Date: Fri, 26 Jul 2024 23:25:46 +0000
+Message-ID: <330290.r2202861561@nixpkgs.nixlore.dev>
+In-Reply-To: <330290@nixpkgs.nixlore.dev>
+References: <330290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330066#discussion_r1693687418
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330290#pullrequestreview-2202861561
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-nixf-tidy.yml b/.github/workflows/check-nixf-tidy.yml
-> @@ -0,0 +1,97 @@
-> [...]
-> +                  def getNote: . as $top|(.range|getRange) + " "+ .sname + ": " +
-> +                    (.message|sub("{}" ; ($top.args.[]|tostring)));
-> +                  def getNoteNewline: "\n  " + (.|getNote);
-> +                  def getMessage: (.|getNote) + (if (.notes|length)>0 then
-> +                    (.notes.[]|getNoteNewline) else "" end) + "\n";
-> +                  .[]|getMessage
-> +                ' | sed 's/^/  /' # indent 2 spaces
-> +                failedFiles+=("$file")
+Approved.
 
-```suggestion
-                failedFiles+=("$dest")
-```
+Result of `nixpkgs-review pr 330290` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-This should also be fixed in https://github.com/NixOS/nixpkgs/blob/eecca18adfeaf293a151a11003f70c8d8b6cb380/.github/workflows/check-nix-format.yml#L79 my mistake
+  4 packages built:
+
+- python311Packages.braintree
+- python311Packages.braintree.dist
+- python312Packages.braintree
+- python312Packages.braintree.dist
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

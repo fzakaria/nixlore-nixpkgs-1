@@ -1,27 +1,27 @@
-From: "mrene" <mrene@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] corefreq: init at 1.98.4
-Date: Fri, 26 Jul 2024 22:48:28 +0000
-Message-ID: <330049.rc1693662269@nixpkgs.nixlore.dev>
-In-Reply-To: <330049.rc1693468456@nixpkgs.nixlore.dev>
-References: <330049@nixpkgs.nixlore.dev> <330049.rc1693468456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.vxi11: drop nose dependency
+Date: Fri, 26 Jul 2024 22:53:50 +0000
+Message-ID: <329994.rc1693665568@nixpkgs.nixlore.dev>
+In-Reply-To: <329994.rc1693322915@nixpkgs.nixlore.dev>
+References: <329994@nixpkgs.nixlore.dev> <329994.rc1693322915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330049#discussion_r1693662269
-X-GitHub-Login: mrene
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329994#discussion_r1693665568
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/corefreq.nix b/nixos/modules/programs/corefreq.nix
-> @@ -0,0 +1,50 @@
+> diff --git a/pkgs/development/python-modules/vxi11/default.nix b/pkgs/development/python-modules/vxi11/default.nix
+> @@ -17,10 +18,14 @@ buildPythonPackage rec {
 > [...]
-> +
-> +    # Create a systemd service for the corefreq daemon
-> +    systemd.services.corefreq = {
-> +      description = "CoreFreq daemon";
-> +      wantedBy = [ "multi-user.target" ];
-> +      serviceConfig = {
-> +        ExecStartPre = "${cfg.kmod}/bin/modprobe corefreqk";
-> +        ExecStart = "${cfg.package}/bin/corefreqd";
+>  
+> -  nativeCheckInputs = [ nose ];
+> -  checkPhase = ''
+> -    nosetests
+> -  '';
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/python-ivi/python-vxi11/pull/47.patch";
 
-Ah good idea. The `mainProgram` defined in the package was wrong too.
+Yeah, that fixes warnings on Python 3.12.

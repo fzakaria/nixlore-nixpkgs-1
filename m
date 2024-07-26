@@ -1,12 +1,12 @@
 From: =?utf-8?q?=E7=99=BE=E5=9C=B0_=E5=B8=8C=E7=95=99=E8=80=B6?= <65301509+KiruyaMomochi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] koboldcpp: fix gpu-architecture flags from CUDA_DOCKER_ARCH
-Date: Fri, 26 Jul 2024 00:18:05 +0000
-Message-ID: <330038.patch.d01482ec08db@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] koboldcpp: add separator to the prefix option of makeWrapper
+Date: Fri, 26 Jul 2024 00:18:06 +0000
+Message-ID: <330038.patch.f0ff29350933@nixpkgs.nixlore.dev>
 In-Reply-To: <330038@nixpkgs.nixlore.dev>
 References: <330038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330038/commits/d01482ec08db66f5341002d8a019fb21bd31b9d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330038/commits/f0ff29350933140f2d69ef044c11414f74e89df2
 X-GitHub-Login: KiruyaMomochi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,24 +17,24 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index 8f23b6167e3d..51400a89e76b 100644
+index 51400a89e76b..7d49b8dd4588 100644
 --- a/pkgs/by-name/ko/koboldcpp/package.nix
 +++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -22,7 +22,7 @@
-   cublasSupport ? config.cudaSupport,
-   # You can find a full list here: https://arnon.dk/matching-sm-architectures-arch-and-gencode-for-various-nvidia-cards/
-   # For example if you're on an GTX 1080 that means you're using "Pascal" and you need to pass "sm_60"
--  cudaArches ? cudaPackages.cudaFlags.arches or [ ],
-+  cudaArches ? cudaPackages.cudaFlags.realArches or [ ],
+@@ -40,7 +40,7 @@ let
+   makeBool = option: bool: (if bool then "${option}=1" else "");
  
-   clblastSupport ? stdenv.isLinux,
-   clblast,
-@@ -129,7 +129,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
-     (makeBool "LLAMA_CLBLAST" clblastSupport)
-     (makeBool "LLAMA_VULKAN" vulkanSupport)
-     (makeBool "LLAMA_METAL" metalSupport)
--    (lib.optionals cublasSupport "CUDA_DOCKER_ARCH=sm_${builtins.head cudaArches}")
-+    (lib.optionals cublasSupport "CUDA_DOCKER_ARCH=${builtins.head cudaArches}")
-   ];
+   libraryPathWrapperArgs = lib.optionalString config.cudaSupport ''
+-    --prefix LD_LIBRARY_PATH: "${lib.makeLibraryPath [ addDriverRunpath.driverLink ]}"
++    --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ addDriverRunpath.driverLink ]}"
+   '';
  
-   installPhase = ''
+   darwinFrameworks =
+@@ -158,7 +158,7 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+   postFixup = ''
+     wrapPythonProgramsIn "$out/bin" "$pythonPath"
+     makeWrapper "$out/bin/koboldcpp.unwrapped" "$out/bin/koboldcpp" \
+-      --prefix PATH ${lib.makeBinPath [ tk ]} ${libraryPathWrapperArgs}
++      --prefix PATH : ${lib.makeBinPath [ tk ]} ${libraryPathWrapperArgs}
+   '';
+ 
+   passthru.updateScript = gitUpdater { rev-prefix = "v"; };

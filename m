@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/28] Remove overuses of `with lib;` in packages i maintain
-Date: Fri, 26 Jul 2024 02:53:38 +0000
-Message-ID: <330035.merged.1721962418@nixpkgs.nixlore.dev>
-In-Reply-To: <330035@nixpkgs.nixlore.dev>
-References: <330035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libkrunfw: 4.0.0-unstable-2024-06-10 -> 4.2.0, libkrun: 1.9.3 -> 1.9.4
+Date: Fri, 26 Jul 2024 02:53:54 +0000
+Message-ID: <330054.c2251867096@nixpkgs.nixlore.dev>
+In-Reply-To: <330054@nixpkgs.nixlore.dev>
+References: <330054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330035
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330054#issuecomment-2251867096
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 024bbd9b1179b550bc2dbd4a051a0c3d5c1ebf77.
+It's working for me

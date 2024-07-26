@@ -1,15 +1,15 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/suricata: init module
-Date: Thu, 25 Jul 2024 06:33:54 +0000
-Message-ID: <313671.c2249563532@nixpkgs.nixlore.dev>
-In-Reply-To: <313671@nixpkgs.nixlore.dev>
-References: <313671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] salt-lint: add 0.9.2
+Date: Fri, 26 Jul 2024 03:25:29 +0000
+Message-ID: <313854.c2251890798@nixpkgs.nixlore.dev>
+In-Reply-To: <313854@nixpkgs.nixlore.dev>
+References: <313854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313671#issuecomment-2249563532
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313854#issuecomment-2251890798
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For whatever reason, the formatting check fails, even though the files are formated as required by the rfc. If I run `nixfmt 'nixos/modules/services/networking/suricata/default.nix' 'nixos/modules/services/networking/suricata/settings.nix' 'nixos/tests/suricata.nix'` nothing happens...
+@ofborg eval

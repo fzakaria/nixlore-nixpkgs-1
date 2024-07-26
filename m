@@ -1,15 +1,16 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] haskell-modules/generic-builder.nix: undo hook workaround
-Date: Fri, 26 Jul 2024 16:52:35 +0000
-Message-ID: <329529.merged.1722012755@nixpkgs.nixlore.dev>
-In-Reply-To: <329529@nixpkgs.nixlore.dev>
-References: <329529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.pydantic-core: 2.18.4 -> 2.20.1
+Date: Fri, 26 Jul 2024 17:14:34 +0000
+Message-ID: <329464.c2253166094@nixpkgs.nixlore.dev>
+In-Reply-To: <329464@nixpkgs.nixlore.dev>
+References: <329464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329529
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329464#issuecomment-2253166094
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cce21b78e2797f8e853d5f2024182dd74647c9f3.
+@ofborg build python3Packages.pydantic-core python3Packages.pydantic python3Packages.pydantic-settings python3Packages.pydantic-extra-types
+@ofborg build python311Packages.pydantic-core python311Packages.pydantic python311Packages.pydantic-settings python311Packages.pydantic-extra-types

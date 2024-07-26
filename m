@@ -1,27 +1,15 @@
-From: "DCsunset" <DCsunset@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/stirling-pdf: init module
-Date: Fri, 26 Jul 2024 22:11:11 +0000
-Message-ID: <330046.rc1693644910@nixpkgs.nixlore.dev>
-In-Reply-To: <330046.rc1693013716@nixpkgs.nixlore.dev>
-References: <330046@nixpkgs.nixlore.dev> <330046.rc1693013716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-spice: init at 0.3.0
+Date: Fri, 26 Jul 2024 22:37:21 +0000
+Message-ID: <329556.merged.1722033441@nixpkgs.nixlore.dev>
+In-Reply-To: <329556@nixpkgs.nixlore.dev>
+References: <329556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330046#discussion_r1693644910
-X-GitHub-Login: DCsunset
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329556
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/stirling-pdf.nix b/nixos/modules/services/web-apps/stirling-pdf.nix
-> @@ -0,0 +1,104 @@
-> [...]
-> +{
-> +  options.services.stirling-pdf = {
-> +    enable = lib.mkEnableOption "the stirling-pdf service";
-> +
-> +    package = lib.mkPackageOption pkgs "stirling-pdf" { };
-> +
-> +    environment = lib.mkOption {
-> +      type = lib.types.attrsOf (lib.types.nullOr (lib.types.either lib.types.str lib.types.path));
-
-Yeah that's a good idea.
+Merged into master as de59dc097a324c3e3fa6207b99ad3707be2d38d7.

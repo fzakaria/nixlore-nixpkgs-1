@@ -1,15 +1,17 @@
 From: "ryanseipp" <ryanseipp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: buildDotnetModule seems to break when specifying the projectFile and setting packNupkg=true?
-Date: Wed, 17 Jul 2024 23:33:08 +0000
-Message-ID: <283430.c2234720170@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 00:08:26 +0000
+Message-ID: <283430.c2251606499@nixpkgs.nixlore.dev>
 In-Reply-To: <283430@nixpkgs.nixlore.dev>
 References: <283430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283430#issuecomment-2234720170
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283430#issuecomment-2251606499
 X-GitHub-Login: ryanseipp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`dotnet pack` does not take a `--runtime` argument as it's meant to publish a NuGet package usable on any supported architecture. As I see it, the options are to remove the `--no-build` flag, and let dotnet rebuild within the pack command, or re-run `dotnet build` without the `runtimeIdFlagsArray` arguments.
+I didn't realize artifacts from the restore hook aren't available in the install hook, so we can't build during `dotnet pack` as we don't have the dependencies downloaded. I do have something working though, but I'm unsure what else it could break.
+
+If `packNupkg` is set, we can omit the population of `runtimeIdFlagsArray` in `dotnet-build-hook.sh` and `dotnet-install-hook.sh`, and pack completes successfully.

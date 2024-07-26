@@ -1,62 +1,29 @@
-From: "Malzoro" <bitbunny@skiff.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] fixed package structure
-Date: Fri, 26 Jul 2024 08:49:30 +0000
-Message-ID: <330121.patch.283b20e6ec16@nixpkgs.nixlore.dev>
-In-Reply-To: <330121@nixpkgs.nixlore.dev>
-References: <330121@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freetube: 0.21.1 -> 0.21.2
+Date: Fri, 26 Jul 2024 08:50:40 +0000
+Message-ID: <330099.rc1692726981@nixpkgs.nixlore.dev>
+In-Reply-To: <330099.patch.8f509ee7483f@nixpkgs.nixlore.dev>
+References: <330099@nixpkgs.nixlore.dev> <330099.patch.8f509ee7483f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330121/commits/283b20e6ec16fcb2d86cda84917e7e0e57285904
-X-GitHub-Login: algoatson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330099#discussion_r1692726981
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shellstorm-qt/package.nix | 20 +++++++++++++++-----
- 1 file changed, 15 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/video/freetube/default.nix b/pkgs/applications/video/freetube/default.nix
+> @@ -1,19 +1,25 @@
+> [...]
+>    pname = "freetube";
+> -  version = "0.21.1";
+> +  version = "0.21.2";
+>  
+>    src = fetchurl {
+>      url = "https://github.com/FreeTubeApp/FreeTube/releases/download/v${version}-beta/freetube_${version}_amd64.AppImage";
+> -    sha256 = "sha256-HAtOWa/2j8xIICz8BQcG9X4t5Wu+VjlpWUGcTVteeME=";
+> +    sha256 = "sha256-Mk8qHDiUs2Nd8APMR8q1wZhTtxyzRhBAeXew9ogC3nk=";
 
-diff --git a/pkgs/by-name/sh/shellstorm-qt/package.nix b/pkgs/by-name/sh/shellstorm-qt/package.nix
-index a54f37935fe4..9cd502d2bfbb 100644
---- a/pkgs/by-name/sh/shellstorm-qt/package.nix
-+++ b/pkgs/by-name/sh/shellstorm-qt/package.nix
-@@ -1,4 +1,9 @@
--{ stdenv, fetchFromGitHub, cmake, qt6 }:
-+{
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  qt6,
-+}:
- 
- stdenv.mkDerivation {
-   pname = "shellstorm-qt";
-@@ -7,19 +12,24 @@ stdenv.mkDerivation {
-   src = fetchFromGitHub {
-     owner = "algoatson";
-     repo = "shellstorm-qt";
--    rev =
--      "b8bc420773fa08caa7846b75fb388b9fae6cd8ec"; # or another commit, tag, or branch
-+    rev = "b8bc420773fa08caa7846b75fb388b9fae6cd8ec"; # or another commit, tag, or branch
-     sha256 = "sha256-KbdqGVqOz8CLPBOGiC5qsOpLW4Rzoalnsl0l55afJ7s";
-   };
- 
--  buildInputs = [ qt6.qtbase qt6.full ];
-+  buildInputs = [
-+    qt6.qtbase
-+    qt6.full
-+  ];
- 
-   configurePhase = ''
-     cd src
-     cmake .
-   '';
- 
--  nativeBuildInputs = [ cmake qt6.wrapQtAppsHook ];
-+  nativeBuildInputs = [
-+    cmake
-+    qt6.wrapQtAppsHook
-+  ];
- 
-   buildPhase = ''
-     cmake --build . --config Release
+```suggestion
+    hash = "sha256-Mk8qHDiUs2Nd8APMR8q1wZhTtxyzRhBAeXew9ogC3nk=";
+```

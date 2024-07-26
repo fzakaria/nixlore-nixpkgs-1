@@ -1,43 +1,42 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "LennyLizowzskiy" <LennyLizowzskiy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] docker_26: 26.1.4 -> 26.1.5
-Date: Fri, 26 Jul 2024 07:47:20 +0000
-Message-ID: <330109.patch.e2963b7913f7@nixpkgs.nixlore.dev>
-In-Reply-To: <330109@nixpkgs.nixlore.dev>
-References: <330109@nixpkgs.nixlore.dev>
+Subject: Documentation: `turbo` now uses MIT license instead of MPL
+Date: Fri, 26 Jul 2024 07:47:52 +0000
+Message-ID: <330110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330109/commits/e2963b7913f7c4c6c75d50518d8f20c91dd91646
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330110
+X-GitHub-Login: LennyLizowzskiy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/virtualization/docker/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+## Problem
+As of the commit at https://github.com/vercel/turbo/commit/78462054753ba0128acc2cb1ad518553d3e9a39b, they migrated from the MPL to the MIT license.
 
-diff --git a/pkgs/applications/virtualization/docker/default.nix b/pkgs/applications/virtualization/docker/default.nix
-index 85bca56eb6d0..b77d419e186f 100644
---- a/pkgs/applications/virtualization/docker/default.nix
-+++ b/pkgs/applications/virtualization/docker/default.nix
-@@ -309,15 +309,15 @@ rec {
-   };
- 
-   docker_26 = callPackage dockerGen rec {
--    version = "26.1.4";
-+    version = "26.1.5";
-     cliRev = "v${version}";
--    cliHash = "sha256-7yCR49Un1i1kB+66IKt/8lgwKNkUjtVh52DH9OY8Pw4=";
-+    cliHash = "sha256-UlN+Uc0YHhLyu14h5oDBXP4K9y2tYKPOIPTGZCe4PVY=";
-     mobyRev = "v${version}";
--    mobyHash = "sha256-0WwlpUECvmNq6DBm7U7rjzYfGKF7pxsfs9+x5uVPV0k=";
-+    mobyHash = "sha256-6Hx7GnA7P6HqDlnGoc+HpPHSl69XezwAEGbvWYUVQlE=";
-     runcRev = "v1.1.12";
-     runcHash = "sha256-N77CU5XiGYIdwQNPFyluXjseTeaYuNJ//OsEUS0g/v0=";
--    containerdRev = "v1.7.15";
--    containerdHash = "sha256-qLrPLGxsUmgEscrhyl+1rJ0k7c9ibKnpMpsJPD4xDZU=";
-+    containerdRev = "v1.7.18";
-+    containerdHash = "sha256-IlK5IwniaBhqMgxQzV8btQcbdJkNEQeUMoh6aOsBOHQ=";
-     tiniRev = "v0.19.0";
-     tiniHash = "sha256-ZDKu/8yE5G0RYFJdhgmCdN3obJNyRWv6K/Gd17zc1sI=";
-   };
+## Proposal
+Change license in nixpkgs
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+@dlip
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330110

@@ -1,27 +1,19 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] textlint-rule-prh: init at 6.0.0
-Date: Fri, 26 Jul 2024 11:06:58 +0000
-Message-ID: <330122.rc1692903188@nixpkgs.nixlore.dev>
-In-Reply-To: <330122.rc1692740100@nixpkgs.nixlore.dev>
-References: <330122@nixpkgs.nixlore.dev> <330122.rc1692740100@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 11:11:05 +0000
+Message-ID: <330122.rc1692906992@nixpkgs.nixlore.dev>
+In-Reply-To: <330122.rc1692741498@nixpkgs.nixlore.dev>
+References: <330122@nixpkgs.nixlore.dev> <330122.rc1692741498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330122#discussion_r1692903188
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330122#discussion_r1692906992
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/textlint-rule-prh/package.nix b/pkgs/by-name/te/textlint-rule-prh/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +    repo = "textlint-rule-prh";
-> +    rev = "refs/tags/v${finalAttrs.version}";
-> +    hash = "sha256-K2WkHh7sLnhObM2ThvdXVbZymLInjSB6XTshxALotKU=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace package.json \
-> +      --replace "git config --local core.hooksPath .githooks" ""
+> diff --git a/pkgs/by-name/te/textlint-rule-prh/test.md b/pkgs/by-name/te/textlint-rule-prh/test.md
+> @@ -0,0 +1 @@
+> +オープンソースソフトウェア
 
-good catch, thanks.
+A separate file is also helpful for quick debugging.

@@ -1,15 +1,21 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bitmagnet: 0.9.4 -> 0.9.5
-Date: Fri, 26 Jul 2024 01:41:05 +0000
-Message-ID: <330016.merged.1721958065@nixpkgs.nixlore.dev>
-In-Reply-To: <330016@nixpkgs.nixlore.dev>
-References: <330016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove trailing space in description
+Date: Fri, 26 Jul 2024 01:42:13 +0000
+Message-ID: <330042.c2251796169@nixpkgs.nixlore.dev>
+In-Reply-To: <330042@nixpkgs.nixlore.dev>
+References: <330042@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330016
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330042#issuecomment-2251796169
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d70ed668002cc49e96057afe36c1cb503cf40271.
+Would love to give same treatment with periods, but there is about 3800 of them :sweat_smile:
+
+```
+grep -rP 'description\s+=\s+"[^"]+[.]";'
+```
+
+Should I do a tracking pr and do them block by block just like https://github.com/NixOS/nixpkgs/issues/313981?

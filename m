@@ -1,40 +1,47 @@
 From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] libkrunfw: 4.0.0-unstable-2024-06-10 -> 4.2.0
-Date: Fri, 26 Jul 2024 02:40:12 +0000
-Message-ID: <330054.patch.53f1f531bc8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] libkrun: 1.9.3 -> 1.9.4
+Date: Fri, 26 Jul 2024 02:40:13 +0000
+Message-ID: <330054.patch.403b0383425a@nixpkgs.nixlore.dev>
 In-Reply-To: <330054@nixpkgs.nixlore.dev>
 References: <330054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330054/commits/53f1f531bc8a926684d6d4cd806c457cbf49e376
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330054/commits/403b0383425ac6a8145e6313781581817b823cd0
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/containers/libkrunfw/compare/12236fa4caa42423ff3081b6179aa0a5f37c67c9...v4.2.0
+Diff: https://github.com/containers/libkrun/compare/refs/tags/v1.9.3...v1.9.4
 ---
- pkgs/development/libraries/libkrunfw/default.nix | 6 +++---
+ pkgs/development/libraries/libkrun/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/libkrunfw/default.nix b/pkgs/development/libraries/libkrunfw/default.nix
-index 21b8918d75ec..ef9e43001198 100644
---- a/pkgs/development/libraries/libkrunfw/default.nix
-+++ b/pkgs/development/libraries/libkrunfw/default.nix
-@@ -14,13 +14,13 @@
+diff --git a/pkgs/development/libraries/libkrun/default.nix b/pkgs/development/libraries/libkrun/default.nix
+index 30730d38a6f7..b08232605ce7 100644
+--- a/pkgs/development/libraries/libkrun/default.nix
++++ b/pkgs/development/libraries/libkrun/default.nix
+@@ -21,20 +21,20 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "libkrunfw";
--  version = "4.0.0-unstable-2024-06-10";
-+  version = "4.2.0";
+   pname = "libkrun";
+-  version = "1.9.3";
++  version = "1.9.4";
  
    src = fetchFromGitHub {
      owner = "containers";
-     repo = "libkrunfw";
--    rev = "12236fa4caa42423ff3081b6179aa0a5f37c67c9";
--    hash = "sha256-Vcbg2zBVMQsiAQF/cEEIRMqppMBVGnqUBlDquGzRBsc=";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-LaIyPk9QkxPFP169r6PqyBMpFujbQBlX77z63OqKGYc=";
+     repo = "libkrun";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-LIp2/794gbHPweBJcHCjbF0m+bJAs0SPF7WivW7fxLI=";
++    hash = "sha256-QzyNPThwbjPKANeZ4GAT9b4f8LTcjXnCiK+vzRkhM4c=";
    };
  
-   kernelSrc = fetchurl {
+   outputs = [ "out" "dev" ];
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit (finalAttrs) pname version src;
+-    hash = "sha256-g4ceYi16mjEgvWTAQEW8ShT/e5IKnlgLgk49Mg0N2fQ=";
++    hash = "sha256-33s62iOWYh1a8ETY/fbPRxvnj8dR4/UfG8mjFyWwz5k=";
+   };
+ 
+   nativeBuildInputs = [

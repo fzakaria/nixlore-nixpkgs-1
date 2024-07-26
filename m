@@ -1,45 +1,40 @@
-From: "Lana Black" <lana@illuminati.industries>
+From: "rowanG077" <rowanG077@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] solo5: fix tests with qemu 9
-Date: Fri, 26 Jul 2024 12:43:14 +0000
-Message-ID: <330164.patch.aefe3b7281e6@nixpkgs.nixlore.dev>
-In-Reply-To: <330164@nixpkgs.nixlore.dev>
-References: <330164@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode-extensions.ms-vscode-cpptools: 1.20.5 -> 1.21.4
+Date: Fri, 26 Jul 2024 12:48:16 +0000
+Message-ID: <330165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330164/commits/aefe3b7281e61ea79dc3c41639176e1c4f10ade0
-X-GitHub-Login: greydot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330165
+X-GitHub-Login: rowanG077
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/solo5/package.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/so/solo5/package.nix b/pkgs/by-name/so/solo5/package.nix
-index 1ca866c81e5e..8bd8a01e7f82 100644
---- a/pkgs/by-name/so/solo5/package.nix
-+++ b/pkgs/by-name/so/solo5/package.nix
-@@ -24,6 +24,13 @@ in stdenv.mkDerivation {
-     sha256 = "sha256-J1xcL/AdcLQ7Ph3TFwEaS9l4cWjDQsTaXTdBDcT7p6E=";
-   };
- 
-+  patches = [
-+    (fetchurl {
-+      url = "https://github.com/wegank/solo5/commit/38bacb4155b54447dcbefff1fdc5260e5e6e31a7.patch";
-+      sha256 = "10dz4i1pvcdsv6pd9civipngfzs2k03wjaf65inh6jch1swm5r19";
-+    })
-+  ];
-+
-   hardeningEnable = [ "pie" ];
- 
-   configurePhase = ''
-@@ -59,8 +66,6 @@ in stdenv.mkDerivation {
-   checkPhase = ''
-     runHook preCheck
-     patchShebangs tests
--    substituteInPlace scripts/virtio-run/solo5-virtio-run.sh \
--      --replace " -no-acpi" ""
-     ./tests/bats-core/bats ./tests/tests.bats
-     runHook postCheck
-   '';
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330165
+base-commit: f4f322d1424aa547eba9cb092f905f5ceb9b639c

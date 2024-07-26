@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnustep.gui, gnustep.back: 0.30.0 -> 0.31.1
-Date: Fri, 26 Jul 2024 19:30:01 +0000
-Message-ID: <318884.c2253346092@nixpkgs.nixlore.dev>
-In-Reply-To: <318884@nixpkgs.nixlore.dev>
-References: <318884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] duckdb: add maintainer; fix: cross, cmake install dirs; remove update script
+Date: Fri, 26 Jul 2024 20:58:40 +0000
+Message-ID: <319030.c2253497776@nixpkgs.nixlore.dev>
+In-Reply-To: <319030@nixpkgs.nixlore.dev>
+References: <319030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318884#issuecomment-2253346092
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319030#issuecomment-2253497776
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4324
+what a waste of time

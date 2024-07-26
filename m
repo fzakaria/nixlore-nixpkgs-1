@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafanaPlugins.grafana-oncall-app: 1.7.1 -> 1.8.5
-Date: Fri, 26 Jul 2024 07:10:14 +0000
-Message-ID: <328156.c2252116540@nixpkgs.nixlore.dev>
-In-Reply-To: <328156@nixpkgs.nixlore.dev>
-References: <328156@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-pve-exporter: 3.2.4 -> 3.4.3
+Date: Fri, 26 Jul 2024 07:10:15 +0000
+Message-ID: <328148.c2252116555@nixpkgs.nixlore.dev>
+In-Reply-To: <328148@nixpkgs.nixlore.dev>
+References: <328148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328156#issuecomment-2252116540
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328148#issuecomment-2252116555
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,30 +1,20 @@
-From: "Mynacol" <Mynacol@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodi: Add meta.mainProgram
-Date: Fri, 26 Jul 2024 16:16:36 +0000
-Message-ID: <330207.patch.876f697a145b@nixpkgs.nixlore.dev>
-In-Reply-To: <330207@nixpkgs.nixlore.dev>
-References: <330207@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nss_latest: 3.102 -> 3.102.1
+Date: Fri, 26 Jul 2024 16:18:19 +0000
+Message-ID: <330208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330207/commits/876f697a145bbaae1920bdf786d516e8f4020744
-X-GitHub-Login: Mynacol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330208
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So users can leverage `lib.getExe` on Kodi.
----
- pkgs/applications/video/kodi/unwrapped.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.05`, triggered by a label in #329749.
 
-diff --git a/pkgs/applications/video/kodi/unwrapped.nix b/pkgs/applications/video/kodi/unwrapped.nix
-index 4c6b158b323a..d3fdd0d054b2 100644
---- a/pkgs/applications/video/kodi/unwrapped.nix
-+++ b/pkgs/applications/video/kodi/unwrapped.nix
-@@ -261,5 +261,6 @@ in stdenv.mkDerivation (finalAttrs: {
-       license     = licenses.gpl2Plus;
-       platforms   = platforms.linux;
-       maintainers = teams.kodi.members;
-+      mainProgram = "kodi";
-     };
- })
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330208
+base-commit: 236a12b90ad31b1c9da19d87a67cd6233d9aea71

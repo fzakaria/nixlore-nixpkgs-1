@@ -1,39 +1,40 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python3Packages.beziers: add update script
-Date: Fri, 26 Jul 2024 06:26:54 +0000
-Message-ID: <330084.patch.ba86177a6857@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python3Packages.beziers: 0.5.0 -> 0.6.0
+Date: Fri, 26 Jul 2024 06:26:55 +0000
+Message-ID: <330084.patch.2da100fd0be2@nixpkgs.nixlore.dev>
 In-Reply-To: <330084@nixpkgs.nixlore.dev>
 References: <330084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330084/commits/ba86177a685727449e3c75909e3d5bbb67f58f6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330084/commits/2da100fd0be2b260e1623e29cf6df0ccfe87bb4b
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/beziers/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/development/python-modules/beziers/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/beziers/default.nix b/pkgs/development/python-modules/beziers/default.nix
-index e132936a1c39..d668d34ac6ff 100644
+index d668d34ac6ff..2af89a69c9fd 100644
 --- a/pkgs/development/python-modules/beziers/default.nix
 +++ b/pkgs/development/python-modules/beziers/default.nix
-@@ -6,6 +6,7 @@
-   matplotlib,
-   pyclipper,
-   unittestCheckHook,
-+  gitUpdater,
- }:
+@@ -11,7 +11,7 @@
  
  buildPythonPackage rec {
-@@ -35,6 +36,8 @@ buildPythonPackage rec {
-     "-v"
-   ];
+   pname = "beziers";
+-  version = "0.5.0";
++  version = "0.6.0";
+   format = "setuptools";
  
-+  passthru.updateScript = gitUpdater { rev-prefix = "v"; };
-+
-   meta = with lib; {
-     description = "Python library for manipulating Bezier curves and paths in fonts";
-     homepage = "https://github.com/simoncozens/beziers.py";
+   # PyPI doesn't have a proper source tarball, fetch from Github instead
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "simoncozens";
+     repo = "beziers.py";
+     rev = "v${version}";
+-    hash = "sha256-4014u7s47Tfdpa2Q9hKAoHg7Ebcs1/DVW5TpEmoh2bc=";
++    hash = "sha256-NjmWsRz/NPPwXPbiSaOeKJMrYmSyNTt5ikONyAljgvM=";
+   };
+ 
+   propagatedBuildInputs = [ pyclipper ];

@@ -1,29 +1,24 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "toastal" <toastal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] update kcl to version 0.9.3
-Date: Fri, 26 Jul 2024 08:31:31 +0000
-Message-ID: <327390.rc1692703407@nixpkgs.nixlore.dev>
-In-Reply-To: <327390.rc1692696486@nixpkgs.nixlore.dev>
-References: <327390@nixpkgs.nixlore.dev> <327390.rc1692696486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] .envrc: add dotenv_if_exists
+Date: Fri, 26 Jul 2024 16:17:22 +0000
+Message-ID: <327493.rc1693313037@nixpkgs.nixlore.dev>
+In-Reply-To: <327493.patch.55e83f15964a@nixpkgs.nixlore.dev>
+References: <327493@nixpkgs.nixlore.dev> <327493.patch.55e83f15964a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327390#discussion_r1692703407
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327493#discussion_r1693313037
+X-GitHub-Login: toastal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/kc/kcl/package.nix b/pkgs/by-name/kc/kcl/package.nix
-> @@ -1,44 +1,59 @@
-> [...]
->      "-w -s"
->      "-X=kcl-lang.io/cli/pkg/version.version=v${version}"
->    ];
->  
-> -  nativeBuildInputs = [ makeWrapper installShellFiles ];
-> -  buildInputs = [ kclvm kclvm_cli ];
-> +  nativeBuildInputs = [ makeWrapper installShellFiles ] ++ (
-> +    lib.optionals stdenv.isDarwin [ darwin.cctools ]
+> diff --git a/.envrc b/.envrc
+> @@ -1 +1,6 @@
+>  use nix
+> +
+> +# following the advice from https://github.com/direnv/direnv/wiki/.envrc-Boilerplate
+> +# load developer's own local .env
+> +
+> +dotenv_if_exists || direnv status # https://direnv.net/man/direnv-stdlib.1.html
 
-builds fine on x64 darwin removing the cctools from inputs
-
-https://github.com/NixOS/nixpkgs/pull/330118
+What if I want to load variables before `use nix` that influence how Nix will operate?

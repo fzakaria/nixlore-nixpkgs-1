@@ -1,16 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv: cannot take screenshots in AVIF, JXL or WebP
-Date: Fri, 26 Jul 2024 13:10:08 +0000
-Message-ID: <330125.c2252733993@nixpkgs.nixlore.dev>
-In-Reply-To: <330125@nixpkgs.nixlore.dev>
-References: <330125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.inflect: add missing dependency + cleaning
+Date: Fri, 26 Jul 2024 13:10:14 +0000
+Message-ID: <330114.r2201796196@nixpkgs.nixlore.dev>
+In-Reply-To: <330114@nixpkgs.nixlore.dev>
+References: <330114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330125#issuecomment-2252733993
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330114#pullrequestreview-2201796196
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
- #330056 might solve your webp woes
-but if you want jxl you'll probably need to override mpv to use ffmpeg-full
+What a useless PR.

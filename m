@@ -1,38 +1,143 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aleksana" <me@aleksana.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] workflows/check-nixf-tidy.yml: init
-Date: Fri, 26 Jul 2024 04:48:28 +0000
-Message-ID: <330066@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] workflows/check-nixf-tidy.yml: init
+Date: Fri, 26 Jul 2024 04:48:29 +0000
+Message-ID: <330066.patch.81755ffcdecd@nixpkgs.nixlore.dev>
+In-Reply-To: <330066@nixpkgs.nixlore.dev>
+References: <330066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330066/commits/81755ffcdecdd9a563a991e72ca990fabda83495
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-CC @inclyc @Sigmanificient (I saw you were working on such clean-ups) @rhendric (https://github.com/NixOS/nixpkgs/issues/313981#issuecomment-2232074936)
-
-Here is an example test: https://github.com/Aleksanaa/nixpkgs/pull/1/files
-
-This check will fail on:
-
-1. Parsing error (Thanks to the recursive decent parser, it is possible to get better error reporting than nix itself) https://github.com/nix-community/nixd/tree/main/libnixf#background--motivation
-2. Unused variables (function arguments, variable definition, unused `rec`, `with`, etc). This addresses https://github.com/NixOS/nixpkgs/issues/313981
-3. Escaping `with` (reference variables outside of `with` expression). This also partially addresses https://github.com/NixOS/nixpkgs/issues/208242
-
-It uses `nixf-tidy` in `nixf` package. The json output is processed by `jq` to form [GitHub workflow message](https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions#setting-an-error-message)s, which will be rendered in PR's 'Files changed' overview.
-
-Like the workflow of nixfmt check, this workflow only fails when regression occurs (that is, the old file has no errors, but errors occur after the change; or the new file has errors). This is to avoid some larger files that cannot pass nixf-tidy (such as all-packages.nix). A feature that filters errors based on the lines affected (in git diff) may be implemented, but may require nixf improvements and more testing to work well.
-
 ---
+ .github/workflows/check-nixf-tidy.yml | 118 ++++++++++++++++++++++++++
+ 1 file changed, 118 insertions(+)
+ create mode 100644 .github/workflows/check-nixf-tidy.yml
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330066
-base-commit: b250bc0454a64962c6b34d152961d1546ac4218d
+diff --git a/.github/workflows/check-nixf-tidy.yml b/.github/workflows/check-nixf-tidy.yml
+new file mode 100644
+index 000000000000..a6be72d3332a
+--- /dev/null
++++ b/.github/workflows/check-nixf-tidy.yml
+@@ -0,0 +1,118 @@
++name: Check changed Nix files with nixf-tidy (experimental)
++
++on:
++  pull_request_target:
++    types: [opened, synchronize, reopened, edited]
++permissions:
++  contents: read
++
++jobs:
++  nixos:
++    runs-on: ubuntu-latest
++    if: "!contains(github.event.pull_request.title, '[skip treewide]')"
++    steps:
++      - uses: actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332 # v4.1.7
++        with:
++          # pull_request_target checks out the base branch by default
++          ref: refs/pull/${{ github.event.pull_request.number }}/merge
++          # Fetches the merge commit and its parents
++          fetch-depth: 2
++      - name: Checking out base branch
++        run: |
++          base=$(mktemp -d)
++          baseRev=$(git rev-parse HEAD^1)
++          git worktree add "$base" "$baseRev"
++          echo "baseRev=$baseRev" >> "$GITHUB_ENV"
++          echo "base=$base" >> "$GITHUB_ENV"
++      - name: Get Nixpkgs revision for nixf
++        run: |
++          # pin to a commit from nixpkgs-unstable to avoid e.g. building nixf
++          # from staging
++          # This should not be a URL, because it would allow PRs to run arbitrary code in CI!
++          rev=$(jq -r .rev ci/pinned-nixpkgs.json)
++          echo "url=https://github.com/NixOS/nixpkgs/archive/$rev.tar.gz" >> "$GITHUB_ENV"
++      - uses: cachix/install-nix-action@ba0dd844c9180cbf77aa72a116d6fbc515d0e87b # v27
++        with:
++          # explicitly enable sandbox
++          extra_nix_config: sandbox = true
++          nix_path: nixpkgs=${{ env.url }}
++      - name: Install nixf and jq
++        # provided jq is incompatible with our expression
++        run: "nix-env -f '<nixpkgs>' -iAP nixf jq"
++      - name: Check that Nix files pass nixf-tidy
++        run: |
++          failedFiles=()
++
++          # Don't report errors to file overview
++          # to avoid duplicates when editing title and description
++          if [[ "${{ github.event.action }}" == 'edited' ]] && [[ -z "${{ github.event.edited.changes.base }}" ]]; then
++            DONT_REPORT_ERROR=1
++          else
++            DONT_REPORT_ERROR=
++          fi
++          # TODO: Make this more parallel
++
++          # Loop through all Nix files touched by the PR
++          while readarray -d '' -n 2 entry && (( ${#entry[@]} != 0 )); do
++            type=${entry[0]}
++            file=${entry[1]}
++            case $type in
++              A*)
++                source=""
++                dest=$file
++                ;;
++              M*)
++                source=$file
++                dest=$file
++                ;;
++              C*|R*)
++                source=$file
++                read -r -d '' dest
++                ;;
++              *)
++                echo "Ignoring file $file with type $type"
++                continue
++            esac
++
++            if [[ -n "$source" ]] && [[ "$(nixf-tidy --variable-lookup < ${{ env.base }}/"$source")" != '[]' ]] 2>/dev/null; then
++              echo "Ignoring file $file because it doesn't pass nixf-tidy in the base commit"
++              echo # insert blank line
++            else
++              nixf_report="$(nixf-tidy --variable-lookup < "$dest")"
++              if [[ "$nixf_report" != '[]' ]]; then
++                echo "$dest doesn't pass nixf-tidy. Reported by nixf-tidy:"
++                errors=$(echo "$nixf_report" | jq -r --arg dest "$dest" '
++                  def getLCur: "line=" + (.line+1|tostring) + ",col=" + (.column|tostring);
++                  def getRCur: "endLine=" + (.line+1|tostring) + ",endColumn=" + (.column|tostring);
++                  def getRange: "file=\($dest)," + (.lCur|getLCur) + "," + (.rCur|getRCur);
++                  def getBody: . as $top|(.range|getRange) + ",title="+ .sname + "::" +
++                    (.message|sub("{}" ; ($top.args.[]|tostring)));
++                  def getNote: "\n::notice " + (.|getBody);
++                  def getMessage: "::error " + (.|getBody) + (if (.notes|length)>0 then
++                    ([.notes.[]|getNote]|add) else "" end);
++                  .[]|getMessage
++                ')
++                if [[ -z "$DONT_REPORT_ERROR" ]]; then
++                  echo "$errors"
++                else
++                  # just print in plain text
++                  echo "$errors" | sed 's/^:://'
++                  echo # add one empty line
++                fi
++                failedFiles+=("$dest")
++              fi
++            fi
++          done < <(git diff -z --name-status ${{ env.baseRev }} -- '*.nix')
++
++          if [[ -n "$DONT_REPORT_ERROR" ]]; then
++            echo "Edited the PR but didn't change the base branch, only the description/title."
++            echo "Not reporting errors again to avoid duplication."
++            echo # add one empty line
++          fi
++
++          if (( "${#failedFiles[@]}" > 0 )); then
++            echo "Some new/changed Nix files don't pass nixf-tidy."
++            echo "See ${{ github.event.pull_request.html_url }}/files for reported errors."
++            echo "If you believe this is a false positive, ping @Aleksanaa and @inclyc in this PR."
++            exit 1
++          fi

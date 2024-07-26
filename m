@@ -1,38 +1,40 @@
-From: "rewine" <luhongxu@deepin.org>
+From: "Martin Weinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/30] deepin.dde-session-ui: 6.0.19 -> 6.0.20
+Subject: [PATCH 1/1] Revert "faiss: 1.7.4 -> 1.8.0"
 Date: Fri, 26 Jul 2024 14:23:45 +0000
-Message-ID: <330182.patch.21bd54679600@nixpkgs.nixlore.dev>
-In-Reply-To: <330182@nixpkgs.nixlore.dev>
-References: <330182@nixpkgs.nixlore.dev>
+Message-ID: <330183.patch.e679a0644fd3@nixpkgs.nixlore.dev>
+In-Reply-To: <330183@nixpkgs.nixlore.dev>
+References: <330183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330182/commits/21bd54679600fca5bc99a16d5f290b1a94af629c
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330183/commits/e679a0644fd32ce5787e67dc9f17f3a4dac4f689
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/desktops/deepin/core/dde-session-ui/default.nix | 4 ++--
+ pkgs/development/libraries/science/math/faiss/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/core/dde-session-ui/default.nix b/pkgs/desktops/deepin/core/dde-session-ui/default.nix
-index 478214bc199e..24085d682f0b 100644
---- a/pkgs/desktops/deepin/core/dde-session-ui/default.nix
-+++ b/pkgs/desktops/deepin/core/dde-session-ui/default.nix
-@@ -17,13 +17,13 @@
+diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
+index 6dd0bb96e866..9b7b4d268197 100644
+--- a/pkgs/development/libraries/science/math/faiss/default.nix
++++ b/pkgs/development/libraries/science/math/faiss/default.nix
+@@ -26,7 +26,7 @@
  
- stdenv.mkDerivation rec {
-   pname = "dde-session-ui";
--  version = "6.0.19";
-+  version = "6.0.20";
+ let
+   pname = "faiss";
+-  version = "1.8.0";
++  version = "1.7.4";
  
-   src = fetchFromGitHub {
-     owner = "linuxdeepin";
+   inherit (cudaPackages) flags backendStdenv;
+ 
+@@ -51,7 +51,7 @@ stdenv.mkDerivation {
+     owner = "facebookresearch";
      repo = pname;
-     rev = version;
--    hash = "sha256-elDtY7fZf2I8ngEmMB9sRRhm78nEDf5ag6jny7UDG70=";
-+    hash = "sha256-3twtJ1KT7TqpyLopHqPY2Lo8oZsH9liir0SJUV/k3OU=";
+     rev = "v${version}";
+-    hash = "sha256-nS8nhkNGGb2oAJKfr/MIAZjAwMxBGbNd16/CkEtv67I=";
++    hash = "sha256-WSce9X6sLZmGM5F0ZkK54VqpIy8u1VB0e9/l78co29M=";
    };
  
-   postPatch = ''
+   patches = [

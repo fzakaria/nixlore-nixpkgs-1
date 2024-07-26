@@ -1,28 +1,15 @@
-From: "ju1m" <ju1m@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/radicle: fix support of absolute file paths for SSH keys
-Date: Fri, 26 Jul 2024 23:36:26 +0000
-Message-ID: <329731.c2253648560@nixpkgs.nixlore.dev>
-In-Reply-To: <329731@nixpkgs.nixlore.dev>
-References: <329731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sampledata: drop
+Date: Fri, 26 Jul 2024 23:37:10 +0000
+Message-ID: <330029.c2253649004@nixpkgs.nixlore.dev>
+In-Reply-To: <330029@nixpkgs.nixlore.dev>
+References: <330029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329731#issuecomment-2253648560
-X-GitHub-Login: ju1m
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330029#issuecomment-2253649004
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, I should not have dropped the `str` type for `privateKeyFile`:
-> - [X] Only support absolute paths for privateKeyFile by dropping str type.
-
-`str` is actually needed to use an encrypted `privateKeyFile`, as in:
-
-```console
-$ ssh-keygen -t ed25519 -f radicle -N ""
-$ systemd-creds encrypt --name radicle --with-key=auto radicle radicle.cred
-```
-And:
-```nix
-services.radicle.privateKeyFile = "radicle:${path/to/radicle.cred}"
-```
-Here the name of the credential appears as a prefix and thus `privateKeyFile` is no longer a `path`.
+[Wheelodex](https://www.wheelodex.org) for PyPI, `rg '\bpackage-name\b'` for Nixpkgs direct reverse dependencies, @trofi’s [`arevdeps.nix`](https://github.com/NixOS/nixpkgs/issues/326513#issuecomment-2253548659) for Nixpkgs transitive reverse dependencies.

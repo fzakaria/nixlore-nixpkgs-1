@@ -1,33 +1,15 @@
-From: "Montmorency" <lamberh@tcd.ie>
+From: "thielema" <thielema@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/58] libiconv with comment for with-utf8
-Date: Fri, 26 Jul 2024 09:32:33 +0000
-Message-ID: <330127.patch.c07e06bfe2c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/58] Merge master into haskell-updates
+Date: Fri, 26 Jul 2024 09:32:34 +0000
+Message-ID: <330127.patch.6d3eb65d4327@nixpkgs.nixlore.dev>
 In-Reply-To: <330127@nixpkgs.nixlore.dev>
 References: <330127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330127/commits/c07e06bfe2c33268d1e88dd4f6984253ac3fce63
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330127/commits/6d3eb65d432766f92b8a611f20572d4e5155752d
 X-GitHub-Login: thielema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/haskell-modules/configuration-darwin.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
-index 16e5d2613fb2..e9fbbcb2ddb6 100644
---- a/pkgs/development/haskell-modules/configuration-darwin.nix
-+++ b/pkgs/development/haskell-modules/configuration-darwin.nix
-@@ -79,6 +79,10 @@ self: super: ({
- 
-   proteaaudio = addExtraLibrary darwin.apple_sdk.frameworks.AudioToolbox super.proteaaudio;
- 
-+  # issues finding libcharset.h without libiconv in buildInputs on darwin.
-+  with-utf8 = addExtraLibrary pkgs.libiconv super.with-utf8;
-+  with-utf8_1_1_0_0 = addExtraLibrary pkgs.libiconv super.with-utf8_1_1_0_0;
-+
-   # the system-fileio tests use canonicalizePath, which fails in the sandbox
-   system-fileio = dontCheck super.system-fileio;
- 
+[nixlore: commit 6d3eb65d432766f92b8a611f20572d4e5155752d is a merge and has no patch of its own.]

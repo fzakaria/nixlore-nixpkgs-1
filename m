@@ -1,27 +1,22 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.unicode-slugify: drop nose dependency
-Date: Fri, 26 Jul 2024 23:09:51 +0000
-Message-ID: <329998.rc1693681732@nixpkgs.nixlore.dev>
-In-Reply-To: <329998.rc1693681540@nixpkgs.nixlore.dev>
-References: <329998@nixpkgs.nixlore.dev> <329998.rc1693681540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.vxi11: drop nose dependency
+Date: Fri, 26 Jul 2024 23:24:28 +0000
+Message-ID: <329994.c2253641967@nixpkgs.nixlore.dev>
+In-Reply-To: <329994@nixpkgs.nixlore.dev>
+References: <329994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329998#discussion_r1693681732
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329994#issuecomment-2253641967
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/unicode-slugify/default.nix b/pkgs/development/python-modules/unicode-slugify/default.nix
-> @@ -18,15 +18,22 @@ buildPythonPackage rec {
-> [...]
->    };
->  
-> +  patches = [
-> +    ./use_pytest_instead_of_nose.patch
-> +    (fetchpatch {
-> +      url = "https://github.com/mozilla/unicode-slugify/pull/41/commits/a18826f440d0b74e536f5e32ebdcf30e720f20d8.patch";
-> +      hash = "sha256-B27psp0XI5GhoR0l5lFpUOh88hHzjJYzJS5PnIkfFws=";
-> +    })
+Result of `nixpkgs-review pr 329994` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Er, sorry, I messed up the URL. Forget the part about the 2013 PR.
+  4 packages built:
+
+- python311Packages.vxi11
+- python311Packages.vxi11.dist
+- python312Packages.vxi11
+- python312Packages.vxi11.dist

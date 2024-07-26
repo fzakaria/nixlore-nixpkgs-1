@@ -1,12 +1,12 @@
 From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] rubyPackages.{curses,gtk3,hpricot,iconv,libxml-ruby}: fix package build failures
-Date: Fri, 26 Jul 2024 04:49:47 +0000
-Message-ID: <330053.rc1692508468@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 04:52:15 +0000
+Message-ID: <330053.rc1692509793@nixpkgs.nixlore.dev>
 In-Reply-To: <330053.rc1692493573@nixpkgs.nixlore.dev>
 References: <330053@nixpkgs.nixlore.dev> <330053.rc1692493573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330053#discussion_r1692508468
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330053#discussion_r1692509793
 X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,6 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +      # Fix incompatible function pointer conversion errors with clang 16
 > +      ./hpricot-fix-incompatible-function-pointer-conversion.patch
 
-looks like published gem is just binaries  https://my.diffend.io/gems/ejson/1.3.1/1.4.1
-
-so yes its written in go now :-) :cactus:
+ah, they use ronn to build manual and it depends on hpricot,

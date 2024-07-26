@@ -1,49 +1,49 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker: update default from 24 to 25
-Date: Fri, 26 Jul 2024 09:43:29 +0000
-Message-ID: <330130@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker: update default from 24 to 25
+Date: Fri, 26 Jul 2024 09:43:30 +0000
+Message-ID: <330130.patch.651387d1b3cb@nixpkgs.nixlore.dev>
+In-Reply-To: <330130@nixpkgs.nixlore.dev>
+References: <330130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330130
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330130/commits/651387d1b3cb7a6df850d8f4d03b4adc5929e0b2
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Among other improvements, this version of Docker has support for Container Device Interface (CDI) under Linux, what streamlines our capabilities to expose specialized hardware to containers without the need to configure container runtime wrappers.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Among other improvements, this version of Docker has support for
+Container Device Interface (CDI) under Linux, what streamlines our
+capabilities to expose specialized hardware to containers without the
+need to configure container runtime wrappers.
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
+ pkgs/top-level/all-packages.nix                   | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330130
-base-commit: 11054378584b9ff970b521c05cb432705c1eb0ec
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 1c3865b5f834..afbfba078037 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -13,6 +13,8 @@
+ - `authelia` has been upgraded to version 4.38. This version brings several features and improvements which are detailed in the [release blog post](https://www.authelia.com/blog/4.38-release-notes/).
+   This release also deprecates some configuration keys, which are likely to be removed in future version 5.0, but they are still supported and expected to be working in the current version.
+ 
++- Docker now defaults to `docker_25`. This version of Docker has support for features such as the Container Device Interface (CDI), removing the need for runtime wrappers in order to expose specialized hardware to containers.
++
+ - `hardware.display` is a new module implementing workarounds for misbehaving monitors
+   through setting up custom EDID files and forcing kernel/framebuffer modes.
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 24c05bba8f60..53ad8ccbe8eb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29914,7 +29914,7 @@ with pkgs;
+   inherit (callPackage ../applications/virtualization/docker {})
+     docker_24 docker_25 docker_26 docker_27;
+ 
+-  docker = docker_24;
++  docker = docker_25;
+   docker-client = docker.override { clientOnly = true; };
+ 
+   docker-gc = callPackage ../applications/virtualization/docker/gc.nix { };

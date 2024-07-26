@@ -1,17 +1,31 @@
-From: "ryanseipp" <ryanseipp@users.noreply.github.com>
+From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: buildDotnetModule seems to break when specifying the projectFile and setting packNupkg=true?
-Date: Fri, 26 Jul 2024 00:08:26 +0000
-Message-ID: <283430.c2251606499@nixpkgs.nixlore.dev>
-In-Reply-To: <283430@nixpkgs.nixlore.dev>
-References: <283430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gsc: init at 1.3
+Date: Fri, 26 Jul 2024 19:39:14 +0000
+Message-ID: <283431.rc1693509162@nixpkgs.nixlore.dev>
+In-Reply-To: <283431.patch.a64183fc085d@nixpkgs.nixlore.dev>
+References: <283431@nixpkgs.nixlore.dev> <283431.patch.a64183fc085d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/283430#issuecomment-2251606499
-X-GitHub-Login: ryanseipp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/283431#discussion_r1693509162
+X-GitHub-Login: judgeNotFound
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't realize artifacts from the restore hook aren't available in the install hook, so we can't build during `dotnet pack` as we don't have the dependencies downloaded. I do have something working though, but I'm unsure what else it could break.
+> diff --git a/pkgs/by-name/gs/gsc/package.nix b/pkgs/by-name/gs/gsc/package.nix
+> @@ -0,0 +1,28 @@
+> [...]
+> +
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "gsc";
+> +  version = "1.3";
+> +
+> +  src = fetchgit {
+> +    url = "https://git.launchpad.net/gsc";
+> +    sha256 = "sha256-U5lP8tpk8Vfsg2GMC80Az/oHdmqHApYZFX01clT/moo=";
 
-If `packNupkg` is set, we can omit the population of `runtimeIdFlagsArray` in `dotnet-build-hook.sh` and `dotnet-install-hook.sh`, and pack completes successfully.
+```suggestion
+    url = "https://git.launchpad.net/gsc";
+    rev = "dc6a7bee9ef8bd0732e06e350239ee5fce6c49e9";
+    sha256 = "sha256-cub3XtdUWokNZmri5v7EkhwGrWfP0wxbRnJ337ldQnY=";
+```

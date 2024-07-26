@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei-templates: 9.9.1 -> 9.9.2
-Date: Fri, 26 Jul 2024 19:08:51 +0000
-Message-ID: <326742.merged.1722020931@nixpkgs.nixlore.dev>
-In-Reply-To: <326742@nixpkgs.nixlore.dev>
-References: <326742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pandoc-latex-environment: init at 1.1.6.4
+Date: Fri, 26 Jul 2024 21:48:41 +0000
+Message-ID: <326672.merged.1722030521@nixpkgs.nixlore.dev>
+In-Reply-To: <326672@nixpkgs.nixlore.dev>
+References: <326672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326742
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326672
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8441e24942bf0607cd21537165e4b70de3b205a8.
+Merged into master as 78938ef7254de45c01b9c4dda6f22919a901bf9e.

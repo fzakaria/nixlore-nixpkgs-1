@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-deny: 0.14.24 -> 0.15.0
-Date: Fri, 26 Jul 2024 18:13:48 +0000
-Message-ID: <330097.r2202456429@nixpkgs.nixlore.dev>
-In-Reply-To: <330097@nixpkgs.nixlore.dev>
-References: <330097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-workspaces: 0.3.2 -> 0.3.5
+Date: Fri, 26 Jul 2024 18:13:51 +0000
+Message-ID: <330103.r2202456495@nixpkgs.nixlore.dev>
+In-Reply-To: <330103@nixpkgs.nixlore.dev>
+References: <330103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330097#pullrequestreview-2202456429
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330103#pullrequestreview-2202456495
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

@@ -1,50 +1,64 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] pantheon.elementary-calendar: 7.0.0 -> 8.0.0
-Date: Fri, 26 Jul 2024 13:47:46 +0000
-Message-ID: <330174.patch.bae3aa032723@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] pantheon.elementary-settings-daemon: 1.3.1 -> 8.0.0
+Date: Fri, 26 Jul 2024 13:47:47 +0000
+Message-ID: <330174.patch.33316af5e5a7@nixpkgs.nixlore.dev>
 In-Reply-To: <330174@nixpkgs.nixlore.dev>
 References: <330174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330174/commits/bae3aa0327234146499a25d44824b93cb8933616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330174/commits/33316af5e5a78350ee7a6674c5aa9cb80f385a59
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/calendar/compare/7.0.0...8.0.0
+https://github.com/elementary/settings-daemon/compare/1.3.1...8.0.0
 ---
- .../pantheon/apps/elementary-calendar/default.nix     | 11 ++---------
- 1 file changed, 2 insertions(+), 9 deletions(-)
+ .../elementary-settings-daemon/default.nix      | 17 ++++++++---------
+ 1 file changed, 8 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-index 24deffaa01ec..43a49528df08 100644
---- a/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-calendar/default.nix
-@@ -5,7 +5,6 @@
+diff --git a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
+index ed9da1181514..d2780cdcfe65 100644
+--- a/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
++++ b/pkgs/desktops/pantheon/services/elementary-settings-daemon/default.nix
+@@ -5,31 +5,33 @@
  , meson
  , ninja
  , pkg-config
 -, python3
  , vala
+ , accountsservice
+ , dbus
+ , desktop-file-utils
+ , fwupd
++, gdk-pixbuf
+ , geoclue2
++, gexiv2
+ , glib
+ , gobject-introspection
+ , gtk3
+ , granite
+ , libgee
++, packagekit
+ , systemd
  , wrapGAppsHook3
- , clutter
-@@ -24,20 +23,19 @@
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "elementary-calendar";
--  version = "7.0.0";
+   pname = "elementary-settings-daemon";
+-  version = "1.3.1";
 +  version = "8.0.0";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "calendar";
+     repo = "settings-daemon";
      rev = version;
--    sha256 = "sha256-qZvSzhLGr4Gg9DSJ638IQRLlPiZkbJUCJ7tZ8ZFZZ1E=";
-+    sha256 = "sha256-gBQfrRSaw3TKcsSAQh/hcTpBoEQstGdLbppoZ1/Z1q8=";
+-    sha256 = "sha256-mEmc9uLwUTObsP70P0G2vcRdQF6do/wMTQjvfLUU//o=";
++    sha256 = "sha256-e70OVdvyKzzF+W7epzj23/Q1lsJiSJd7z1fj41sWfWU=";
    };
  
    nativeBuildInputs = [
+@@ -38,7 +40,6 @@ stdenv.mkDerivation rec {
      meson
      ninja
      pkg-config
@@ -52,8 +66,19 @@ index 24deffaa01ec..43a49528df08 100644
      vala
      wrapGAppsHook3
    ];
-@@ -57,11 +55,6 @@ stdenv.mkDerivation rec {
-     libportal-gtk3
+@@ -47,19 +48,17 @@ stdenv.mkDerivation rec {
+     accountsservice
+     dbus
+     fwupd
++    gdk-pixbuf
+     geoclue2
++    gexiv2
+     glib
+     gtk3
+     granite
+     libgee
++    packagekit
+     systemd
    ];
  
 -  postPatch = ''

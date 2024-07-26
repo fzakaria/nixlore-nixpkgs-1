@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kjeremy" <kjeremy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qlog: 0.37.1 -> 0.37.2
-Date: Fri, 26 Jul 2024 16:40:20 +0000
-Message-ID: <330213.patch.1a367877db79@nixpkgs.nixlore.dev>
-In-Reply-To: <330213@nixpkgs.nixlore.dev>
-References: <330213@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vscode-extensions.ms-vscode-cpptools: 1.20.5 -> 1.21.4
+Date: Fri, 26 Jul 2024 16:41:14 +0000
+Message-ID: <330165.rc1693336701@nixpkgs.nixlore.dev>
+In-Reply-To: <330165.patch.1ba8539cc0b0@nixpkgs.nixlore.dev>
+References: <330165@nixpkgs.nixlore.dev> <330165.patch.1ba8539cc0b0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330213/commits/1a367877db79dc81b8078b3df505b0707b8d3b3b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330165#discussion_r1693336701
+X-GitHub-Login: kjeremy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/radio/qlog/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/editors/vscode/extensions/ms-vscode.cpptools/default.nix b/pkgs/applications/editors/vscode/extensions/ms-vscode.cpptools/default.nix
+> @@ -73,35 +76,40 @@ vscode-utils.buildVscodeMarketplaceExtension {
+> [...]
+> +      find "${clang-tools}" -mindepth 1 -maxdepth 1 | xargs ln -s -t "./LLVM"
+> +
+> +      # Patching binaries
+> +      chmod +x bin/cpptools bin/cpptools-srv bin/cpptools-wordexp debugAdapters/bin/OpenDebugAD7
+> +      patchelf --replace-needed liblttng-ust.so.0 liblttng-ust.so.1 ./debugAdapters/bin/libcoreclrtraceptprovider.so
+> +    ''
+> +    + lib.optionalString isx86Linux ''
+> +      chmod +x bin/cpptools
 
-diff --git a/pkgs/applications/radio/qlog/default.nix b/pkgs/applications/radio/qlog/default.nix
-index 1db81dab27ba..b8df78021495 100644
---- a/pkgs/applications/radio/qlog/default.nix
-+++ b/pkgs/applications/radio/qlog/default.nix
-@@ -16,13 +16,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "qlog";
--  version = "0.37.1";
-+  version = "0.37.2";
- 
-   src = fetchFromGitHub {
-     owner = "foldynl";
-     repo = "QLog";
-     rev = "v${version}";
--    hash = "sha256-ZIgKyPRTzlk6N23SmDEPNM8vXXh0FizXb9/WqtbmSCU=";
-+    hash = "sha256-cphbM9dl+Ls2i3H5QjOugW0nXqa9bp5LpcnE9ACjqWM=";
-     fetchSubmodules = true;
-   };
- 
+It looks like this happens above on line 101

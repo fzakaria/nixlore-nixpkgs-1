@@ -1,27 +1,15 @@
-From: "CnTeng" <CnTeng@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kulala-fmt: init at 1.1.0
-Date: Fri, 26 Jul 2024 03:28:20 +0000
-Message-ID: <329830.rc1692442512@nixpkgs.nixlore.dev>
-In-Reply-To: <329830.rc1692416416@nixpkgs.nixlore.dev>
-References: <329830@nixpkgs.nixlore.dev> <329830.rc1692416416@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vlc-bin: 3.0.20 -> 3.0.21
+Date: Fri, 26 Jul 2024 03:31:23 +0000
+Message-ID: <329837.merged.1721964683@nixpkgs.nixlore.dev>
+In-Reply-To: <329837@nixpkgs.nixlore.dev>
+References: <329837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329830#discussion_r1692442512
-X-GitHub-Login: CnTeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329837
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ku/kulala-fmt/package.nix b/pkgs/by-name/ku/kulala-fmt/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
-> +    "-X github.com/mistweaverco/kulala-fmt/cmd/kulalafmt.VERSION=${version}"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "An opinionated 🦄 .http and .rest 🐼 files linter 💄 and  formatter";
-
-OK
+Merged into master as 9fc9f4fbd4f83ea9e4282180d433d07484c2a617.

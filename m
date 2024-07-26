@@ -1,21 +1,24 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] kcl,kclvm,kclvm_cli: remove darwin.cctools
-Date: Fri, 26 Jul 2024 10:29:47 +0000
-Message-ID: <330118.c2252464736@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 10:30:50 +0000
+Message-ID: <330118.c2252466639@nixpkgs.nixlore.dev>
 In-Reply-To: <330118@nixpkgs.nixlore.dev>
 References: <330118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330118#issuecomment-2252464736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330118#issuecomment-2252466639
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330118` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+aarch64-darwin fails with
 
-  3 packages built:
-
-- kcl
-- kclvm
-- kclvm_cli
+```
+kclvm-aarch64-darwin>   = note: ld: warning: directory not found for option '-F/nix/store/gjzhqa45aa5lbrbc7xr799gfkz1aznk6-apple-framework-CoreServices-11.0.0/Library/Frameworks'
+kclvm-aarch64-darwin>           ld: warning: directory not found for option '-F/nix/store/3flja1959zg9nja49rrvi1x46ic8kznm-apple-framework-CoreAudio-11.0.0/Library/Frameworks'
+kclvm-aarch64-darwin>           ld: warning: directory not found for option '-F/nix/store/2r05qvq8x3x0krvvi4j69ma6bam2qvip-apple-framework-CoreAudioTypes-11.0.0/Library/Frameworks'
+kclvm-aarch64-darwin>           ld: framework not found CoreServices
+kclvm-aarch64-darwin>           clang-16: error: linker command failed with exit code 1 (use -v to see invocation)
+kclvm-aarch64-darwin>
+```

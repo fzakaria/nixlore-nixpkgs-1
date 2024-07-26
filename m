@@ -1,12 +1,12 @@
 From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] tuxedo-drivers: init at 4.6.1
-Date: Fri, 26 Jul 2024 15:52:19 +0000
-Message-ID: <293017.rc1693286367@nixpkgs.nixlore.dev>
-In-Reply-To: <293017.patch.6c9d023f984a@nixpkgs.nixlore.dev>
-References: <293017@nixpkgs.nixlore.dev> <293017.patch.6c9d023f984a@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 15:53:01 +0000
+Message-ID: <293017.rc1693287102@nixpkgs.nixlore.dev>
+In-Reply-To: <293017.rc1693286367@nixpkgs.nixlore.dev>
+References: <293017@nixpkgs.nixlore.dev> <293017.rc1693286367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017#discussion_r1693286367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017#discussion_r1693287102
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    options.hardware.tuxedo-drivers = {
 >        enable = mkEnableOption (lib.mdDoc ''
 
-I think lib.mdDoc should no longer be used, see https://nixos.org/manual/nixpkgs/unstable#function-library-lib.options.mdDoc
+(you can just remove it completely I think)

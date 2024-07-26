@@ -1,47 +1,72 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.chart-studio: Modernize
-Date: Fri, 26 Jul 2024 19:27:39 +0000
-Message-ID: <330248.patch.47ad667debf1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.chart-studio: 5.23.0 -> 1.1.0-unstable-2024-07-23
+Date: Fri, 26 Jul 2024 19:27:40 +0000
+Message-ID: <330248.patch.55e56b8e841a@nixpkgs.nixlore.dev>
 In-Reply-To: <330248@nixpkgs.nixlore.dev>
 References: <330248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330248/commits/47ad667debf16904322f4a35e93ed506ed4866ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330248/commits/55e56b8e841a6451c4a560aa7560c468e87d76be
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/chart-studio/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/chart-studio/default.nix          | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/chart-studio/default.nix b/pkgs/development/python-modules/chart-studio/default.nix
-index da3f85f58ddc..e3affbee36d3 100644
+index e3affbee36d3..b850ed89301e 100644
 --- a/pkgs/development/python-modules/chart-studio/default.nix
 +++ b/pkgs/development/python-modules/chart-studio/default.nix
-@@ -27,9 +27,9 @@ buildPythonPackage rec {
+@@ -4,24 +4,23 @@
+   fetchFromGitHub,
+   mock,
+   plotly,
+-  pytest,
+   requests,
+   retrying,
+   setuptools,
+-  six,
+   pytestCheckHook,
+ }:
  
-   sourceRoot = "${src.name}/packages/python/chart-studio";
+ buildPythonPackage rec {
+   pname = "chart-studio";
+-  version = "5.23.0";
++  version = "1.1.0-unstable-2024-07-23";
+   pyproject = true;
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+   # chart-studio was split from plotly
+   src = fetchFromGitHub {
+     owner = "plotly";
+     repo = "plotly.py";
+-    rev = "refs/tags/v${version}";
++    # We use plotly's upstream version as it's the same repo, but chart studio has its own version number.
++    rev = "v5.23.0";
+     hash = "sha256-K1hEs00AGBCe2fgytyPNWqE5M0jU5ESTzynP55kc05Y=";
+   };
  
--  propagatedBuildInputs = [
-+  dependencies = [
+@@ -33,19 +32,18 @@ buildPythonPackage rec {
      plotly
      requests
      retrying
-@@ -51,10 +51,10 @@ buildPythonPackage rec {
-     "chart_studio/tests/test_plot_ly/test_api"
+-    six
    ];
  
--  meta = with lib; {
-+  meta = {
-     description = "Utilities for interfacing with Plotly's Chart Studio service";
-     homepage = "https://github.com/plotly/plotly.py/tree/master/packages/python/chart-studio";
--    license = with licenses; [ mit ];
-+    license = with lib.licenses; [ mit ];
-     maintainers = [ ];
-   };
- }
+   nativeCheckInputs = [
+     mock
+     pytestCheckHook
+-    pytest
+   ];
++
+   preCheck = ''
+     export HOME=$(mktemp -d)
+   '';
+ 
+-  # most tests talk to a network service, so only run ones that don't
++  # most tests talk to a network service, so only run ones that don't do that.
+   pytestFlagsArray = [
+     "chart_studio/tests/test_core"
+     "chart_studio/tests/test_plot_ly/test_api"

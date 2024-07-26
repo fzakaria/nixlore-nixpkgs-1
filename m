@@ -1,29 +1,15 @@
-From: "YvanDaSilva" <YvanDaSilva@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kcl,kclvm,kclvm_cli: remove darwin.cctools
-Date: Fri, 26 Jul 2024 08:45:33 +0000
-Message-ID: <330118.r2201267449@nixpkgs.nixlore.dev>
-In-Reply-To: <330118@nixpkgs.nixlore.dev>
-References: <330118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.inflect: add missing dependency + cleaning
+Date: Fri, 26 Jul 2024 08:47:00 +0000
+Message-ID: <330114.c2252266980@nixpkgs.nixlore.dev>
+In-Reply-To: <330114@nixpkgs.nixlore.dev>
+References: <330114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330118#pullrequestreview-2201267449
-X-GitHub-Login: YvanDaSilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330114#issuecomment-2252266980
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Thanks for the testing !
-
-Edit:
-Tested on aarch64 darwin ✅ 
-
-Edit2:
-Tested on nixos x86_64 ✅ 
-
-@paparodeo if you want to update the description :)
-
-Reviewed-by: YvanDaSilva <YvanDaSilva@users.noreply.github.com>
+should commit message use `python312Packages.inflect` attribute or inflect doesn't work with  3.12

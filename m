@@ -1,22 +1,42 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.beta: 550.40.07 -> 555.42.02
-Date: Thu, 25 Jul 2024 21:04:18 +0000
-Message-ID: <313440.c2251393272@nixpkgs.nixlore.dev>
-In-Reply-To: <313440@nixpkgs.nixlore.dev>
-References: <313440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faiss: 1.7.4 -> 1.8.0
+Date: Fri, 26 Jul 2024 12:54:18 +0000
+Message-ID: <313192.c2252705400@nixpkgs.nixlore.dev>
+In-Reply-To: <313192@nixpkgs.nixlore.dev>
+References: <313192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313440#issuecomment-2251393272
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313192#issuecomment-2252705400
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I was about to argue this is a release with new functionality (Wouldn't explicit sync count as "new functionality?"), but I'm guessing there's breaking changes and that's why it's blocked from stable?
+Result of `nixpkgs-review pr 313192` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't know if there are breaking changes.
-But IMHO it's relatively simple:
-- you want new versions? Use `nixos-unstable`
-- you want a stable system, without a lot of changes? Use the release branches
+  2 packages marked as broken and skipped:
 
-Because of generations and the ease of rollbacks it's also not very scary to be on unstable.
+- python312Packages.txtai
+- python312Packages.txtai.dist
+
+  19 packages failed to build:
+
+- faiss (python312Packages.faiss)
+- faiss.demos (python312Packages.faiss.demos)
+- faissWithCuda
+- faissWithCuda.demos
+- python311Packages.autofaiss
+- python311Packages.autofaiss.dist
+- python311Packages.faiss
+- python311Packages.faiss.demos
+- python311Packages.pyannote-audio
+- python311Packages.pyannote-audio.dist
+- python311Packages.pytorch-metric-learning
+- python311Packages.pytorch-metric-learning.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.autofaiss
+- python312Packages.autofaiss.dist
+- python312Packages.pytorch-metric-learning
+- python312Packages.pytorch-metric-learning.dist
+- sqlite-vss

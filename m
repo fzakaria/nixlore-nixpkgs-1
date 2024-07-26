@@ -1,49 +1,63 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] libcamera: 0.3.0 -> 0.3.1
-Date: Fri, 26 Jul 2024 21:24:45 +0000
-Message-ID: <330270@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] libcamera: 0.3.0 -> 0.3.1
+Date: Fri, 26 Jul 2024 21:24:46 +0000
+Message-ID: <330270.patch.63930d484ca2@nixpkgs.nixlore.dev>
+In-Reply-To: <330270@nixpkgs.nixlore.dev>
+References: <330270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330270
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330270/commits/63930d484ca2c1f351704cbf2e780d1c8ad00417
 X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Changes: https://git.libcamera.org/libcamera/libcamera.git/tag/?h=v0.3.1
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libcamera/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330270
-base-commit: 8c2e73a4ed903c701f3c6205634d5f4907b873b0
+diff --git a/pkgs/by-name/li/libcamera/package.nix b/pkgs/by-name/li/libcamera/package.nix
+index c6f470c78953..3f713a204b75 100644
+--- a/pkgs/by-name/li/libcamera/package.nix
++++ b/pkgs/by-name/li/libcamera/package.nix
+@@ -19,18 +19,18 @@
+ , withTracing ? lib.meta.availableOn stdenv.hostPlatform lttng-ust
+ , lttng-ust # withTracing
+ , withQcam ? false
+-, qt5 # withQcam
++, qt6 # withQcam
+ , libtiff # withQcam
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "libcamera";
+-  version = "0.3.0";
++  version = "0.3.1";
+ 
+   src = fetchgit {
+     url = "https://git.libcamera.org/libcamera/libcamera.git";
+     rev = "v${version}";
+-    hash = "sha256-eCtOtdjpwn0S56ZyRVdG1QCBk1KGPh8YTXD50xev7Bc=";
++    hash = "sha256-vB7dxBDG0y8YvG/2vCgrhyBJmumGG66Vl7yZwprxj5c=";
+   };
+ 
+   outputs = [ "out" "dev" ];
+@@ -73,7 +73,7 @@ stdenv.mkDerivation rec {
+ 
+     gtest
+   ] ++ lib.optionals withTracing [ lttng-ust ]
+-    ++ lib.optionals withQcam [ libtiff qt5.qtbase qt5.qttools ];
++    ++ lib.optionals withQcam [ libtiff qt6.qtbase qt6.qttools ];
+ 
+   nativeBuildInputs = [
+     meson
+@@ -88,7 +88,7 @@ stdenv.mkDerivation rec {
+     graphviz
+     doxygen
+     openssl
+-  ] ++ lib.optional withQcam qt5.wrapQtAppsHook;
++  ] ++ lib.optional withQcam qt6.wrapQtAppsHook;
+ 
+   mesonFlags = [
+     "-Dv4l2=true"

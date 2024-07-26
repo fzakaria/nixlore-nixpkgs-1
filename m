@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "danbulant" <danbulant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] udev-block-notify: init at 0.7.11
-Date: Fri, 26 Jul 2024 07:33:19 +0000
-Message-ID: <327891.rc1692636052@nixpkgs.nixlore.dev>
-In-Reply-To: <327891.patch.9ac50cec5033@nixpkgs.nixlore.dev>
-References: <327891@nixpkgs.nixlore.dev> <327891.patch.9ac50cec5033@nixpkgs.nixlore.dev>
+Date: Fri, 26 Jul 2024 07:42:49 +0000
+Message-ID: <327891.rc1692646307@nixpkgs.nixlore.dev>
+In-Reply-To: <327891.rc1692631863@nixpkgs.nixlore.dev>
+References: <327891@nixpkgs.nixlore.dev> <327891.rc1692631863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327891#discussion_r1692636052
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327891#discussion_r1692646307
+X-GitHub-Login: danbulant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,17 +15,14 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ud/udev-block-notify/package.nix b/pkgs/by-name/ud/udev-block-notify/package.nix
 > @@ -0,0 +1,58 @@
 > [...]
-> +    runHook postInstall
-> +  '';
+> +    owner = "eworm-de";
+> +    repo = "udev-block-notify";
+> +    rev = "refs/tags/${finalAttrs.version}";
+> +    hash = "sha256-A0uhfb2mEAAJgxRkv+MWTk/9oFiz3r7deAlu1Kpk+CI=";
+> +  };
 > +
-> +  meta = {
-> +    homepage = "https://github.com/eworm-de/udev-block-notify";
-> +    description = "Notify about udev block events";
-> +    mainProgram = "udev-block-notify";
-> +    license = lib.licenses.gpl3Only;
+> +  nativeBuildInputs = [
+> +    multimarkdown
 
-```suggestion
-    license = lib.licenses.gpl3Plus;
-```
-
-https://github.com/eworm-de/udev-block-notify/tree/main?tab=readme-ov-file#license-and-warranty
+Makefile uses this during build to generate the HTML documentation.
+I could disable that if that's not desired.

@@ -1,33 +1,15 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/check-nixf-tidy.yml: init
-Date: Fri, 26 Jul 2024 23:18:53 +0000
-Message-ID: <330066.rc1693685216@nixpkgs.nixlore.dev>
-In-Reply-To: <330066.patch.81755ffcdecd@nixpkgs.nixlore.dev>
-References: <330066@nixpkgs.nixlore.dev> <330066.patch.81755ffcdecd@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_agate:_3.3.7_=E2=86=92_3.3.8?=
+Date: Fri, 26 Jul 2024 23:19:25 +0000
+Message-ID: <330253.merged.1722035965@nixpkgs.nixlore.dev>
+In-Reply-To: <330253@nixpkgs.nixlore.dev>
+References: <330253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330066#discussion_r1693685216
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330253
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-nixf-tidy.yml b/.github/workflows/check-nixf-tidy.yml
-> @@ -0,0 +1,97 @@
-> [...]
-> +    types: [opened, synchronize, reopened, edited]
-> +permissions:
-> +  contents: read
-> +
-> +jobs:
-> +  nixos:
-> +    runs-on: ubuntu-latest
-> +    # if: "github.repository_owner == 'NixOS' && !contains(github.event.pull_request.title, '[skip treewide]')"
-
-Honestly I don't get why some workflows use `github.repository_owner == 'NixOS'` at all. It's really annoying when wanting to test the workflow, as you've discovered.
-
-Notably I didn't add this to the [`pkgs/by-name` check workflow](https://github.com/NixOS/nixpkgs/blob/master/.github/workflows/check-by-name.yml), and didn't hear anybody complain about it, so let's do the same here
-
-```suggestion
-    if: "!contains(github.event.pull_request.title, '[skip treewide]')"
-```
+Merged into master as 9b70d206f22a28558d69b460fb0823ef2ec49f6a.

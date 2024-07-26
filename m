@@ -1,33 +1,33 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/58] haskellPackages.email-validate: remove overide
-Date: Fri, 26 Jul 2024 09:32:48 +0000
-Message-ID: <330127.patch.58e725657030@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/58] haskellPackages.streamly-bytestring: remove dontCheck
+Date: Fri, 26 Jul 2024 09:32:49 +0000
+Message-ID: <330127.patch.b6f921c1bb25@nixpkgs.nixlore.dev>
 In-Reply-To: <330127@nixpkgs.nixlore.dev>
 References: <330127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330127/commits/58e725657030400d90b9604998087bfe6f1ea865
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330127/commits/b6f921c1bb259ecf0d6a01492eb22d5cbf2e314c
 X-GitHub-Login: thielema
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 4 ----
- 1 file changed, 4 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 25cba733c1c7..376ff90ab77b 100644
+index 376ff90ab77b..c21026bfd6a7 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2375,10 +2375,6 @@ self: super: {
-   # https://github.com/muesli4/table-layout/issues/16
-   table-layout = doJailbreak super.table-layout;
+@@ -578,9 +578,8 @@ self: super: {
+   HerbiePlugin = dontCheck super.HerbiePlugin;
+   wai-cors = dontCheck super.wai-cors;
  
--  # 2021-06-20: Outdated upper bounds
--  # https://github.com/Porges/email-validate-hs/issues/58
--  email-validate = doJailbreak super.email-validate;
--
-   # https://github.com/plow-technologies/hspec-golden-aeson/issues/17
-   hspec-golden-aeson = dontCheck super.hspec-golden-aeson;
+-  # 2022-01-29: Tests fail: https://github.com/psibi/streamly-bytestring/issues/27
+   # 2022-02-14: Strict upper bound: https://github.com/psibi/streamly-bytestring/issues/30
+-  streamly-bytestring = dontCheck (doJailbreak super.streamly-bytestring);
++  streamly-bytestring = doJailbreak super.streamly-bytestring;
  
+   # 2024-05-18: Upstream tests against a different pandoc version
+   pandoc-crossref = dontCheck super.pandoc-crossref;

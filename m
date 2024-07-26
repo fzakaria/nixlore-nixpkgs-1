@@ -1,55 +1,50 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pkgsLLVM.mesa
-Date: Fri, 26 Jul 2024 02:56:33 +0000
-Message-ID: <330057@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.yt-dlp-dearrow: init at 2023.01.01
+Date: Fri, 26 Jul 2024 03:07:21 +0000
+Message-ID: <330058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330057
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330058
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build `pkgsLLVM.mesa` (works best in the [Nixpkgs LLVM WS project](https://github.com/RossComputerGuy/nixpkgs-llvm-ws))
+Fixes:
+- #329748
 
-### Build log
+## Things done
 
-https://github.com/RossComputerGuy/nixpkgs-llvm-ws/runs/27943668454
-https://github.com/RossComputerGuy/nixpkgs-llvm-ws/runs/27943669465
-```
-[662/4113] Linking target src/intel/compiler/intel_clc
-FAILED: src/intel/compiler/intel_clc
-aarch64-unknown-linux-gnu-clang++  -o src/intel/compiler/intel_clc src/intel/compiler/intel_clc.p/intel_clc.c.o src/intel/compiler/intel_clc.p/brw_kernel.c.o src/intel/compiler/intel_clc.p/elk_elk_nir_options.c.o -Wl,--as-needed -Wl,--no-undefined -Wl,--start-group src/intel/common/libintel_common.a src/intel/isl/libisl.a src/intel/isl/libisl_per_hw_ver40.a src/util/libmesa_util.a src/util/libmesa_util_sse41.a src/util/blake3/libblake3.a src/c11/impl/libmesa_util_c11.a src/intel/dev/libintel_dev.a src/intel/isl/libisl_per_hw_ver50.a src/intel/isl/libisl_per_hw_ver60.a src/intel/isl/libisl_per_hw_ver70.a src/intel/isl/libisl_per_hw_ver75.a src/intel/isl/libisl_per_hw_ver80.a src/intel/isl/libisl_per_hw_ver90.a src/intel/isl/libisl_per_hw_ver110.a src/intel/isl/libisl_per_hw_ver120.a src/intel/isl/libisl_per_hw_ver125.a src/intel/isl/libisl_per_hw_ver200.a src/intel/isl/libisl_tiled_memcpy.a src/compiler/nir/libnir.a src/compiler/libcompiler.a src/compiler/spirv/libvtn.a src/compiler/clc/liblibmesaclc.a src/intel/compiler/libintel_compiler.a -Wl,--build-id=sha1 /nix/store/2w14qrlww85wr3k22jrgvqw7s5vnc7vz-zlib-aarch64-unknown-linux-gnu-1.3.1/lib/libz.so -pthread -lm /nix/store/4h4qb1k5zw9bf85dk04hhwfls78i7h0y-zstd-aarch64-unknown-linux-gnu-1.5.6/lib/libzstd.so /nix/store/1bhyb3dvm90p5qs4x367hbjp6xd50q6q-libunwind-aarch64-unknown-linux-gnu-1.8.1/lib/libunwind.so -fPIC /nix/store/7izql3d8s8z0814rr71wjp5m686hmlxf-libdrm-aarch64-unknown-linux-gnu-2.4.121/lib/libdrm.so /nix/store/lf25mknix4g8m357l1xq9lsirw7dmnif-clang-aarch64-unknown-linux-gnu-17.0.6-lib/lib/libclang-cpp.so -L/nix/store/pmbyc5abgd12iq9iyaxg1yjsclldz334-llvm-aarch64-unknown-linux-gnu-17.0.6-lib/lib -lLLVM-17 /nix/store/8by1pi58fk512z5kf0z5jg2ka9nkpqpz-SPIRV-LLVM-Translator-aarch64-unknown-linux-gnu-17.0.0/lib/libLLVMSPIRVLib.so /nix/store/nn5fdgyddrymj5hzbfqpfdw10mjh5bd8-glslang-14.2.0/lib/libSPIRV-Tools-opt.a /nix/store/nn5fdgyddrymj5hzbfqpfdw10mjh5bd8-glslang-14.2.0/lib/libSPIRV-Tools.a /nix/store/nn5fdgyddrymj5hzbfqpfdw10mjh5bd8-glslang-14.2.0/lib/libSPIRV-Tools-link.a -Wl,--end-group
-aarch64-unknown-linux-gnu-ld: error: undefined symbol: std::basic_ostream<char, std::char_traits<char>>& std::__ostream_insert<char, std::char_traits<char>>(std::basic_ostream<char, std::char_traits<char>>&, char const*, long)
->>> referenced by timer.cpp.o:(spvtools::utils::PrintTimerDescription(std::ostream*, bool)) in archive /nix/store/nn5fdgyddrymj5hzbfqpfdw10mjh5bd8-glslang-14.2.0/lib/libSPIRV-Tools.a
->>> referenced by timer.cpp.o:(spvtools::utils::PrintTimerDescription(std::ostream*, bool)) in archive /nix/store/nn5fdgyddrymj5hzbfqpfdw10mjh5bd8-glslang-14.2.0/lib/libSPIRV-Tools.a
->>> referenced by timer.cpp.o:(spvtools::utils::PrintTimerDescription(std::ostream*, bool)) in archive /nix/store/nn5fdgyddrymj5hzbfqpfdw10mjh5bd8-glslang-14.2.0/lib/libSPIRV-Tools.a
->>> referenced 3698 more times
-```
-### Additional context
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@vcunat @primeos
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/330057
+GitHub: https://github.com/NixOS/nixpkgs/pull/330058
+base-commit: d2abfd872cafc81a0b8ff1b893367bdb729d7880

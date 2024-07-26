@@ -1,89 +1,65 @@
 From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] eg25-manager: init at 0.4.6
-Date: Fri, 26 Jul 2024 20:20:49 +0000
-Message-ID: <330260.patch.38653c5be271@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/eg25-manager: init
+Date: Fri, 26 Jul 2024 20:20:50 +0000
+Message-ID: <330260.patch.a61d4728e890@nixpkgs.nixlore.dev>
 In-Reply-To: <330260@nixpkgs.nixlore.dev>
 References: <330260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330260/commits/38653c5be27143fcff1dd7297b63269121c0fd6e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330260/commits/a61d4728e8903284688909db392b53a0d75b27ab
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/eg/eg25-manager/package.nix | 64 ++++++++++++++++++++++++
- 1 file changed, 64 insertions(+)
- create mode 100644 pkgs/by-name/eg/eg25-manager/package.nix
+ .../modules/hardware/network/eg25-manager.nix | 27 +++++++++++++++++++
+ nixos/modules/module-list.nix                 |  1 +
+ 2 files changed, 28 insertions(+)
+ create mode 100644 nixos/modules/hardware/network/eg25-manager.nix
 
-diff --git a/pkgs/by-name/eg/eg25-manager/package.nix b/pkgs/by-name/eg/eg25-manager/package.nix
+diff --git a/nixos/modules/hardware/network/eg25-manager.nix b/nixos/modules/hardware/network/eg25-manager.nix
 new file mode 100644
-index 000000000000..320771bafe88
+index 000000000000..485c1da68f0a
 --- /dev/null
-+++ b/pkgs/by-name/eg/eg25-manager/package.nix
-@@ -0,0 +1,64 @@
++++ b/nixos/modules/hardware/network/eg25-manager.nix
+@@ -0,0 +1,27 @@
 +{
++  config,
 +  lib,
-+  stdenv,
-+  fetchFromGitLab,
-+  gnugrep,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  scdoc,
-+  curl,
-+  glib,
-+  libgpiod_1,
-+  libgudev,
-+  libusb1,
-+  modemmanager,
++  pkgs,
++  ...
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "eg25-manager";
-+  version = "0.4.6";
++let
++  inherit (lib) mkEnableOption mkIf mkPackageOption;
++  cfg = config.services.eg25-manager;
++in
++{
++  options.services.eg25-manager = {
++    enable = mkEnableOption "Quectel EG25 modem manager service";
 +
-+  src = fetchFromGitLab {
-+    owner = "mobian1";
-+    repo = "eg25-manager";
-+    rev = finalAttrs.version;
-+    hash = "sha256-2JsdwK1ZOr7ljNHyuUMzVCpl+HV0C5sA5LAOkmELqag=";
++    package = mkPackageOption pkgs "eg25-manager" { };
 +  };
-+
-+  postPatch = ''
-+    substituteInPlace 'udev/80-modem-eg25.rules' \
-+      --replace-fail '/bin/grep' '${lib.getExe gnugrep}'
-+  '';
-+
-+  depsBuildBuild = [ pkg-config ];
-+
-+  nativeBuildInputs = [
-+    glib # Contains gdbus-codegen program
-+    meson
-+    ninja
-+    pkg-config
-+    scdoc
-+  ];
-+
-+  buildInputs = [
-+    curl
-+    glib
-+    libgpiod_1 # Tracking issue for compatibility with libgpiod 2.0: https://gitlab.com/mobian1/eg25-manager/-/issues/45
-+    libgudev
-+    libusb1
-+    modemmanager
-+  ];
-+
-+  strictDeps = true;
++  config = mkIf cfg.enable {
++    systemd.packages = [ cfg.package ];
++    services.udev.packages = [ cfg.package ];
++    systemd.services.eg25-manager.wantedBy = [ "multi-user.target" ];
++  };
 +
 +  meta = {
-+    description = "Manager daemon for the Quectel EG25 mobile broadband modem found on the Pine64 PinePhone and PinePhone Pro";
-+    homepage = "https://gitlab.com/mobian1/eg25-manager";
-+    changelog = "https://gitlab.com/mobian1/eg25-manager/-/tags/${finalAttrs.version}";
-+    license = lib.licenses.gpl3Plus;
-+    mainProgram = "eg25-manager";
 +    maintainers = with lib.maintainers; [ Luflosi ];
-+    platforms = lib.platforms.linux;
 +  };
-+})
++}
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f97a6b47512c..106800608be9 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -81,6 +81,7 @@
+   ./hardware/mcelog.nix
+   ./hardware/network/ath-user-regd.nix
+   ./hardware/network/b43.nix
++  ./hardware/network/eg25-manager.nix
+   ./hardware/network/intel-2200bg.nix
+   ./hardware/new-lg4ff.nix
+   ./hardware/nitrokey.nix

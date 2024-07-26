@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackfire: 2.28.7 -> 2.28.9
-Date: Fri, 26 Jul 2024 12:57:51 +0000
-Message-ID: <329572.merged.1721998671@nixpkgs.nixlore.dev>
-In-Reply-To: <329572@nixpkgs.nixlore.dev>
-References: <329572@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Pantheon updates 2024-07-25 (elementary-bluetooth-daemon 1.0.0)
+Date: Fri, 26 Jul 2024 13:03:35 +0000
+Message-ID: <329895.c2252721790@nixpkgs.nixlore.dev>
+In-Reply-To: <329895@nixpkgs.nixlore.dev>
+References: <329895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329572
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329895#issuecomment-2252721790
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d3cb976fd6f25afe144b36abd861806038586799.
+@ofborg test pantheon

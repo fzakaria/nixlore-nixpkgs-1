@@ -1,15 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: mqtt-explorer
-Date: Thu, 18 Jul 2024 18:32:04 +0000
-Message-ID: <312716.closed.1721327524@nixpkgs.nixlore.dev>
-In-Reply-To: <312716@nixpkgs.nixlore.dev>
-References: <312716@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] isisdl: init at 1.3.20
+Date: Sat, 27 Jul 2024 09:57:47 +0000
+Message-ID: <312629.c2254098229@nixpkgs.nixlore.dev>
+In-Reply-To: <312629@nixpkgs.nixlore.dev>
+References: <312629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/312716
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/312629#issuecomment-2254098229
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1862

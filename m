@@ -1,41 +1,42 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.opentelemetry-api: 1.25.0 -> 1.26.0
-Date: Sat, 27 Jul 2024 13:36:26 +0000
-Message-ID: <330418.patch.0ac40a06c50b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.opentelemetry-instrumentation: 0.46b0 -> 0.47b0
+Date: Sat, 27 Jul 2024 13:36:27 +0000
+Message-ID: <330418.patch.38047274fc3b@nixpkgs.nixlore.dev>
 In-Reply-To: <330418@nixpkgs.nixlore.dev>
 References: <330418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330418/commits/0ac40a06c50bfafbd46a627367425fd631584473
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330418/commits/38047274fc3bab187a8ea1988e4b929d6cebb934
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/open-telemetry/opentelemetry-python/releases/tag/refs/tags/v1.26.0
+Changelog:
+https://github.com/open-telemetry/opentelemetry-python-contrib/releases/tag/v0.47b0
 ---
- pkgs/development/python-modules/opentelemetry-api/default.nix | 4 ++--
+ .../python-modules/opentelemetry-instrumentation/default.nix  | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/opentelemetry-api/default.nix b/pkgs/development/python-modules/opentelemetry-api/default.nix
-index 8fde20af6cbf..d81a0ed09812 100644
---- a/pkgs/development/python-modules/opentelemetry-api/default.nix
-+++ b/pkgs/development/python-modules/opentelemetry-api/default.nix
-@@ -15,7 +15,7 @@
- let
-   self = buildPythonPackage rec {
-     pname = "opentelemetry-api";
--    version = "1.25.0";
-+    version = "1.26.0";
-     pyproject = true;
+diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
+index 1939a63fa6a1..bdf9720c6c38 100644
+--- a/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
++++ b/pkgs/development/python-modules/opentelemetry-instrumentation/default.nix
+@@ -13,7 +13,7 @@
  
-     disabled = pythonOlder "3.8";
-@@ -25,7 +25,7 @@ let
-       owner = "open-telemetry";
-       repo = "opentelemetry-python";
-       rev = "refs/tags/v${version}";
--      hash = "sha256-9mxgPYliGkNsZGOhF9YCmxZjP3hc2UUmxSpWY4IMLCo=";
-+      hash = "sha256-slb1ZKGnfJRZiBh++S20en7U6RckspHHuMohHOz2Hts=";
-     };
+ buildPythonPackage rec {
+   pname = "opentelemetry-instrumentation";
+-  version = "0.46b0";
++  version = "0.47b0";
+   pyproject = true;
  
-     sourceRoot = "${src.name}/opentelemetry-api";
+   disabled = pythonOlder "3.8";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "open-telemetry";
+     repo = "opentelemetry-python-contrib";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-BC/RJL4GgC3vGe4bC9mavPNpE+j8ZIkOKCbK4I4LuGQ=";
++    hash = "sha256-XtJ4u891vI7wDtReoucm+qk3BkKJ+aZrYy7zfxmqfgk=";
+   };
+ 
+   sourceRoot = "${src.name}/opentelemetry-instrumentation";

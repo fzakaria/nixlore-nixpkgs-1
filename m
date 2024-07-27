@@ -1,49 +1,63 @@
-From: "lluchs" <lluchs@users.noreply.github.com>
+From: "Lukas Werling" <lukas@lwrl.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] canon-cups-ufr2: 5.70 -> 5.90
-Date: Sat, 27 Jul 2024 16:50:25 +0000
-Message-ID: <330458@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] canon-cups-ufr2: 5.70 -> 5.90
+Date: Sat, 27 Jul 2024 16:50:26 +0000
+Message-ID: <330458.patch.aea44d2f1931@nixpkgs.nixlore.dev>
+In-Reply-To: <330458@nixpkgs.nixlore.dev>
+References: <330458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330458
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330458/commits/aea44d2f19311078531268063ba559e578c94e5e
 X-GitHub-Login: lluchs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Package update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/misc/cups/drivers/canon/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330458
-base-commit: 933c3874106e919094da93d2eabec3bf8ffb2923
+diff --git a/pkgs/misc/cups/drivers/canon/default.nix b/pkgs/misc/cups/drivers/canon/default.nix
+index 8614bdda2ab2..afee42090329 100644
+--- a/pkgs/misc/cups/drivers/canon/default.nix
++++ b/pkgs/misc/cups/drivers/canon/default.nix
+@@ -13,11 +13,9 @@
+ , gdk-pixbuf
+ , pango
+ , cairo
+-, coreutils
+ , atk
+ , pkg-config
+ , libxml2
+-, runtimeShell
+ , libredirect
+ , ghostscript
+ , pkgs
+@@ -32,13 +30,15 @@ let
+   ld64 = "${stdenv.cc}/nix-support/dynamic-linker";
+   libs = pkgs: lib.makeLibraryPath buildInputs;
+ 
+-  version = "5.70";
+-  dl = "8/0100007658/33";
++  version = "5.90";
++  dl = "8/0100007658/40";
++  suffix1 = "m17n";
++  suffix2 = "03";
+ 
+   versionNoDots = builtins.replaceStrings [ "." ] [ "" ] version;
+   src_canon = fetchurl {
+-    url = "http://gdlp01.c-wss.com/gds/${dl}/linux-UFRII-drv-v${versionNoDots}-m17n-11.tar.gz";
+-    hash = "sha256-d5VHlPpUPAr3RWVdQRdn42YLuVekOw1IaMFLVt1Iu7o=";
++    url = "http://gdlp01.c-wss.com/gds/${dl}/linux-UFRII-drv-v${versionNoDots}-${suffix1}-${suffix2}.tar.gz";
++    hash = "sha256-HvuRQYqkHRCwfajSJPridDcADq7VkYwBEo4qr9W5mqA=";
+   };
+ 
+   buildInputs = [ cups zlib jbigkit glib gtk3 libxml2 gdk-pixbuf pango cairo atk ];
+@@ -51,7 +51,7 @@ stdenv.mkDerivation rec {
+   postUnpack = ''
+     (
+       cd $sourceRoot
+-      tar -xf Sources/cnrdrvcups-lb-${version}-1.11.tar.xz
++      tar -xf Sources/cnrdrvcups-lb-${version}-1.${suffix2}.tar.xz
+       sed -ie "s@_prefix=/usr@_prefix=$out@" cnrdrvcups-common-${version}/allgen.sh
+       sed -ie "s@_libdir=/usr/lib@_libdir=$out/lib@" cnrdrvcups-common-${version}/allgen.sh
+       sed -ie "s@_bindir=/usr/bin@_bindir=$out/bin@" cnrdrvcups-common-${version}/allgen.sh

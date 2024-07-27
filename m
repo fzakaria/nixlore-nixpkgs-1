@@ -1,117 +1,80 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.sopel: fix
-Date: Sat, 27 Jul 2024 21:12:12 +0000
-Message-ID: <330509.patch.33f43c502df0@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.pygeoip: drop
+Date: Sat, 27 Jul 2024 21:12:13 +0000
+Message-ID: <330509.patch.e5d85ebcc3b5@nixpkgs.nixlore.dev>
 In-Reply-To: <330509@nixpkgs.nixlore.dev>
 References: <330509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330509/commits/33f43c502df06dc4b6ef3a0d0ff57f8d18a900f3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330509/commits/e5d85ebcc3b50a979a996914fa3d618b50495a33
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sopel/default.nix          | 55 ++++++++++---------
- 1 file changed, 30 insertions(+), 25 deletions(-)
+ .../python-modules/pygeoip/default.nix        | 28 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 30 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pygeoip/default.nix
 
-diff --git a/pkgs/development/python-modules/sopel/default.nix b/pkgs/development/python-modules/sopel/default.nix
-index 54943d0cb625..853c2ae32cac 100644
---- a/pkgs/development/python-modules/sopel/default.nix
-+++ b/pkgs/development/python-modules/sopel/default.nix
-@@ -6,20 +6,21 @@
-   geoip2,
-   ipython,
-   isPyPy,
-+  setuptools,
-   praw,
-   pyenchant,
--  pygeoip,
-   pytestCheckHook,
-   pythonOlder,
-   pytz,
-   sqlalchemy,
-   xmltodict,
-+  importlib-metadata,
- }:
- 
- buildPythonPackage rec {
-   pname = "sopel";
-   version = "8.0.0";
+diff --git a/pkgs/development/python-modules/pygeoip/default.nix b/pkgs/development/python-modules/pygeoip/default.nix
+deleted file mode 100644
+index b4bdc7c405e7..000000000000
+--- a/pkgs/development/python-modules/pygeoip/default.nix
++++ /dev/null
+@@ -1,28 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  nose,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "pygeoip";
+-  version = "0.3.2";
 -  format = "setuptools";
-+  pyproject = true;
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "f22c4e00ddf1213e0fae36dc60b46ee7c25a6339941ec1a975539014c1f9a96d";
+-  };
+-
+-  # requires geoip samples
+-  doCheck = false;
+-
+-  buildInputs = [ nose ];
+-
+-  meta = with lib; {
+-    description = "Pure Python GeoIP API";
+-    homepage = "https://github.com/appliedsec/pygeoip";
+-    license = licenses.lgpl3Plus;
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index e361c3ec83bd..b1c471c94299 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -424,6 +424,7 @@ mapAliases ({
+   pyramid_multiauth = pyramid-multiauth; # added 2023-08-24
+   pyreadability = readability-lxml; # added 2022-05-24
+   pyres = throw "pyres has been removed, since it is abandoned and broken"; # added 2023-06-20
++  pygeoip = throw "pygeoip has been removed, since it wash archived in April 2018"; # added 2024-07-27
+   pygeos = throw "pygeos has been removed, since it was merged with shapely 2.0"; # added 2024-05-26
+   pyRFC3339 = pyrfc3339; # added 2024-01-07
+   pyroute2-core = throw "pyroute2 migrated back to a single package scheme in version 0.7.1"; # added 2022-07-16
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 659d218baf01..ef7525005ebb 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11361,8 +11361,6 @@ self: super: with self; {
  
-   disabled = isPyPy || pythonOlder "3.7";
+   pygdbmi = callPackage ../development/python-modules/pygdbmi { };
  
-@@ -28,43 +29,47 @@ buildPythonPackage rec {
-     hash = "sha256-juLJp0Et5qMZwBZzw0e4tKg1cBYqAsH8KUzqNoIP70U=";
-   };
+-  pygeoip = callPackage ../development/python-modules/pygeoip { };
+-
+   pygetwindow = callPackage ../development/python-modules/pygetwindow { };
  
--  patches = [
--    # https://github.com/sopel-irc/sopel/issues/2401
--    # https://github.com/sopel-irc/sopel/commit/596adc44330939519784389cbb927435305ef758.patch
--    # rewrite the patch because there are too many patches needed to apply the above patch.
--    ./python311-support.patch
--  ];
-+  build-system = [ setuptools ];
-+
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools~=66.1" "setuptools"
-+  '';
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     dnspython
-     geoip2
-     ipython
-     praw
-     pyenchant
--    pygeoip
-     pytz
-     sqlalchemy
-     xmltodict
-+    importlib-metadata
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  pythonRemoveDeps = [ "sopel-help" ];
- 
--  postPatch = ''
--    substituteInPlace requirements.txt \
--      --replace "praw>=4.0.0,<6.0.0" "praw" \
--      --replace "sqlalchemy<1.4" "sqlalchemy" \
--      --replace "xmltodict==0.12" "xmltodict>=0.12"
--  '';
-+  pythonRelaxDeps = [ "sqlalchemy" ];
- 
--  preCheck = ''
--    export TESTDIR=$(mktemp -d)
--    cp -R ./test $TESTDIR
--    pushd $TESTDIR
--  '';
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
--  postCheck = ''
--    popd
--  '';
-+  disabledTests = [
-+    # requires network access
-+    "test_example_exchange_cmd_0"
-+    "test_example_exchange_cmd_1"
-+    "test_example_duck_0"
-+    "test_example_duck_1"
-+    "test_example_suggest_0"
-+    "test_example_suggest_1"
-+    "test_example_suggest_2"
-+    "test_example_tr2_0"
-+    "test_example_tr2_1"
-+    "test_example_tr2_2"
-+    "test_example_title_command_0"
-+    "test_example_wiktionary_0"
-+    "test_example_wiktionary_ety_0"
-+  ];
- 
-   pythonImportsCheck = [ "sopel" ];
- 
+   pygit2 = callPackage ../development/python-modules/pygit2 { };

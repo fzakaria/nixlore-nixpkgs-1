@@ -1,19 +1,17 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixd: 2.2.3 -> 2.3.0
-Date: Sat, 27 Jul 2024 13:27:14 +0000
-Message-ID: <330206.c2254149722@nixpkgs.nixlore.dev>
-In-Reply-To: <330206@nixpkgs.nixlore.dev>
-References: <330206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dust: 1.1.0 -> 1.1.1
+Date: Sat, 27 Jul 2024 13:28:55 +0000
+Message-ID: <330282.r2203175380@nixpkgs.nixlore.dev>
+In-Reply-To: <330282@nixpkgs.nixlore.dev>
+References: <330282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330206#issuecomment-2254149722
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330282#pullrequestreview-2203175380
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Hey inclyc, the package was built successfully without it. However I didn't notice that there was a PR adding it in the official nixd repo 5 days ago. I believe it's better to add it in this PR too.
-> 
-> Thanks, maybe just push a commit to add yourself to the maintainers list 👍 .
+Approved.
 
-Done :+1:
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

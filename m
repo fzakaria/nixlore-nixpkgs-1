@@ -1,31 +1,29 @@
-From: "Anthony ROUSSEL" <anthony@roussel.dev>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/17] python311Packages.tempest: relax defusedxml
-Date: Sat, 27 Jul 2024 19:18:34 +0000
-Message-ID: <330486.patch.06f41b2e3bef@nixpkgs.nixlore.dev>
-In-Reply-To: <330486@nixpkgs.nixlore.dev>
-References: <330486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Notesnook v3.0.8 -> v3.0.13
+Date: Sat, 27 Jul 2024 19:21:19 +0000
+Message-ID: <330464.rc1694006675@nixpkgs.nixlore.dev>
+In-Reply-To: <330464.rc1693997659@nixpkgs.nixlore.dev>
+References: <330464@nixpkgs.nixlore.dev> <330464.rc1693997659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330486/commits/06f41b2e3bef6e5691a9718a3b1e1a4c11cd2e3f
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330464#discussion_r1694006675
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/tempest/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/applications/misc/notesnook/default.nix b/pkgs/applications/misc/notesnook/default.nix
+> @@ -1,12 +1,17 @@
+> [...]
+>    inherit (stdenv.hostPlatform) system;
+>    throwSystem = throw "Unsupported system: ${system}";
+>  
+> +  pname = "notesnook";
+> +  version = {
+> +    x86_64-linux = "3.0.13";
+> +    x86_64-darwin = "3.0.8";
+> +    aarch64-darwin = "3.0.8";
 
-diff --git a/pkgs/development/python-modules/tempest/default.nix b/pkgs/development/python-modules/tempest/default.nix
-index 66b7e1aee3db..77326c7152c1 100644
---- a/pkgs/development/python-modules/tempest/default.nix
-+++ b/pkgs/development/python-modules/tempest/default.nix
-@@ -42,6 +42,8 @@ buildPythonPackage rec {
-     hash = "sha256-l4qKbTfQRWiRsoHN9fiAAiGMGP+q3gwRH1pMSXV/eSU=";
-   };
- 
-+  pythonRelaxDeps = [ "defusedxml" ];
-+
-   nativeBuildInputs = [ setuptools ];
- 
-   propagatedBuildInputs = [
+We rarely use diverging versions of the same package for different platforms. As per [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#built-on-platforms), it's not required to test such changes on all platforms.
+
+So, feel free to bump it for all platforms. Someone will check it sooner or later. To find hashes for other platforms you could use the command `nix store prefetch-file`.

@@ -1,44 +1,48 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/17] cargo-semver-checks: 0.32.0 -> 0.33.0
-Date: Sat, 27 Jul 2024 08:58:07 +0000
-Message-ID: <330365.patch.f9139838f487@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/17] cargo-tauri: 1.6.8 -> 1.7.1
+Date: Sat, 27 Jul 2024 08:58:08 +0000
+Message-ID: <330365.patch.b09f03157f66@nixpkgs.nixlore.dev>
 In-Reply-To: <330365@nixpkgs.nixlore.dev>
 References: <330365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330365/commits/f9139838f4870d65c48d54368592e9a029674064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330365/commits/b09f03157f6699b1ab378bfbf73d14518e7a8cc2
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2f5fb56cb33f1c0a58fd2fe23c5bd0e8bf922835)
+(cherry picked from commit d2ef3b395999a5d14a295cf30be3fbdad9873e15)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-semver-checks/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-tauri/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-semver-checks/default.nix b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-index e9c8122d108c..003e6f5db82b 100644
---- a/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-+++ b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-@@ -10,16 +10,16 @@
- 
+diff --git a/pkgs/development/tools/rust/cargo-tauri/default.nix b/pkgs/development/tools/rust/cargo-tauri/default.nix
+index db1a2821de96..d6bc6ed75407 100644
+--- a/pkgs/development/tools/rust/cargo-tauri/default.nix
++++ b/pkgs/development/tools/rust/cargo-tauri/default.nix
+@@ -17,20 +17,20 @@ let
+ in
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-semver-checks";
--  version = "0.32.0";
-+  version = "0.33.0";
+   pname = "tauri";
+-  version = "1.6.8";
++  version = "1.7.1";
  
    src = fetchFromGitHub {
-     owner = "obi1kenobi";
+     owner = "tauri-apps";
      repo = pname;
-     rev = "v${version}";
--    hash = "sha256-2B9i9S6OY+7DEorZoXfQQx9cEU2Y8FoyIyytJ8C7dXU=";
-+    hash = "sha256-E9jEZXD7nY90v35y4Wv1cUp2aoKzC7dR9bFOTI+2fqo=";
+     rev = "tauri-v${version}";
+-    hash = "sha256-6GUgxSfuy2v38lYVdjsN0vd63/Aci0ERgG2kF2E2AFA=";
++    hash = "sha256-xQsj+NjfWc4nU/MKPzWal6n+YZpruypPoUm926JiI7k=";
    };
  
--  cargoHash = "sha256-S03fgnefhU6c5e9YtFMBart+nfBQj7f4O+lSPe8fgqg=";
-+  cargoHash = "sha256-1lHF8S0Xf5iOLQyARoYeWGGC9i68GVpk3EvSHo21Q2w=";
+   # Manually specify the sourceRoot since this crate depends on other crates in the workspace. Relevant info at
+   # https://discourse.nixos.org/t/difficulty-using-buildrustpackage-with-a-src-containing-multiple-cargo-workspaces/10202
+   sourceRoot = "${src.name}/tooling/cli";
  
-   nativeBuildInputs = [
-     cmake
+-  cargoHash = "sha256-HC+6AoBx51ahK6QA1Ug7jaKftkE5W3FS629uQ0yrV3Q=";
++  cargoHash = "sha256-xcytn3cV1Tw6O9glihbyCvERuUBA1yioR4PIbL1T53Q=";
+ 
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isLinux [ glibc libsoup cairo gtk3 webkitgtk ]
+     ++ lib.optionals stdenv.isDarwin [ CoreServices Security SystemConfiguration ];

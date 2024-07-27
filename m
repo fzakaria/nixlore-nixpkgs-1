@@ -1,69 +1,85 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] wvdial: init at unstable-2016-06-15
-Date: Sat, 27 Jul 2024 16:06:28 +0000
-Message-ID: <330448.patch.83b336093975@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/wvdial: init module
+Date: Sat, 27 Jul 2024 16:06:29 +0000
+Message-ID: <330448.patch.21e3a4214f99@nixpkgs.nixlore.dev>
 In-Reply-To: <330448@nixpkgs.nixlore.dev>
 References: <330448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330448/commits/83b33609397553504eeabbebfacc6fb224cfd9a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330448/commits/21e3a4214f9917755ef220baf6982df749912d27
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wv/wvdial/package.nix | 44 ++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/wv/wvdial/package.nix
+ nixos/modules/module-list.nix                |  1 +
+ nixos/modules/services/networking/wvdial.nix | 47 ++++++++++++++++++++
+ 2 files changed, 48 insertions(+)
+ create mode 100644 nixos/modules/services/networking/wvdial.nix
 
-diff --git a/pkgs/by-name/wv/wvdial/package.nix b/pkgs/by-name/wv/wvdial/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index f97a6b47512c..d5e23170c267 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1242,6 +1242,7 @@
+   ./services/networking/websockify.nix
+   ./services/networking/wg-access-server.nix
+   ./services/networking/wg-netmanager.nix
++  ./services/networking/wvdial.nix
+   ./services/networking/webhook.nix
+   ./services/networking/wg-quick.nix
+   ./services/networking/wgautomesh.nix
+diff --git a/nixos/modules/services/networking/wvdial.nix b/nixos/modules/services/networking/wvdial.nix
 new file mode 100644
-index 000000000000..c71addca1a9b
+index 000000000000..8e06d64940d0
 --- /dev/null
-+++ b/pkgs/by-name/wv/wvdial/package.nix
-@@ -0,0 +1,44 @@
++++ b/nixos/modules/services/networking/wvdial.nix
+@@ -0,0 +1,47 @@
++# Global configuration for wvdial.
++
 +{
-+  stdenv,
-+  fetchFromGitea,
-+  fetchpatch,
-+  wvstreams,
-+  pkg-config,
++  config,
 +  lib,
++  pkgs,
++  ...
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "wvdial";
-+  version = "unstable-2016-06-15";
-+
-+  src = fetchFromGitea {
-+    domain = "gitea.osmocom.org";
-+    owner = "retronetworking";
-+    repo = "wvdial";
-+    rev = "42d084173cc939586c1963b8835cb00ec56b2823";
-+    hash = "sha256-q7pFvpJvv+ZvbN4xxolI9ZRULr+N5sqO9BOXUqSG5v4=";
++let
++  cfg = config.environment.wvdial;
++in
++{
++  options = {
++    environment.wvdial = {
++      dialerDefaults = lib.mkOption {
++        default = "";
++        type = lib.types.str;
++        example = ''Init1 = AT+CGDCONT=1,"IP","internet.t-mobile"'';
++        description = ''
++          Contents of the "Dialer Defaults" section of
++          <filename>/etc/wvdial.conf</filename>.
++        '';
++      };
++      pppDefaults = lib.mkOption {
++        default = ''
++          noipdefault
++          usepeerdns
++          defaultroute
++          persist
++          noauth
++        '';
++        type = lib.types.str;
++        description = "Default ppp settings for wvdial.";
++      };
++    };
 +  };
 +
-+  patches = [
-+    (fetchpatch {
-+      url = "https://git.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvdial/typo_pon.wvdial.1.patch?h=73a68490efe05cdbec540ec6f17782816632a24d";
-+      hash = "sha256-fsneoB5GeKH/nxwW0z8Mk6892PtnZ3J77wP4BGo3Tj8=";
-+    })
-+  ];
-+
-+  buildInputs = [ wvstreams ];
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  makeFlags = [
-+    "prefix=${placeholder "out"}"
-+    "PPPDIR=${placeholder "out"}/etc/ppp/peers"
-+  ];
-+
-+  meta = {
-+    description = "A dialer that automatically recognises the modem";
-+    homepage = "https://gitea.osmocom.org/retronetworking/wvdial";
-+    license = lib.licenses.lgpl2;
-+    maintainers = with lib.maintainers; [ flokli ];
-+    platforms = lib.platforms.linux;
++  config = lib.mkIf (cfg.dialerDefaults != "") {
++    environment.etc."wvdial.conf".source = pkgs.writeText "wvdial.conf" ''
++      [Dialer Defaults]
++      PPPD PATH = ${pkgs.ppp}/sbin/pppd
++      ${config.environment.wvdial.dialerDefaults}
++    '';
++    environment.etc."ppp/peers/wvdial".source = pkgs.writeText "wvdial" cfg.pppDefaults;
 +  };
 +}

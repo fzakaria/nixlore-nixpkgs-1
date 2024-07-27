@@ -1,33 +1,44 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] cargo-zigbuild: use zig from buildPackages
-Date: Sat, 27 Jul 2024 08:58:10 +0000
-Message-ID: <330365.patch.9ead5c9a35df@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] cargo-zigbuild: 0.19.0 -> 0.19.1
+Date: Sat, 27 Jul 2024 08:58:11 +0000
+Message-ID: <330365.patch.31d8a580e820@nixpkgs.nixlore.dev>
 In-Reply-To: <330365@nixpkgs.nixlore.dev>
 References: <330365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330365/commits/9ead5c9a35df0528937a2032a5fdd5656a615572
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330365/commits/31d8a580e8209caa7743353b4b5d2bdf62609f1f
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f22a643625e9f42883c602e26f470cb5a95a4191)
+(cherry picked from commit 509de8578d3085d346685872690b712a620648a8)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/top-level/all-packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/tools/rust/cargo-zigbuild/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 619aa156a7c8..759d7dab2f4a 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -16698,7 +16698,7 @@ with pkgs;
-   cargo-public-api = callPackage ../development/tools/rust/cargo-public-api { };
+diff --git a/pkgs/development/tools/rust/cargo-zigbuild/default.nix b/pkgs/development/tools/rust/cargo-zigbuild/default.nix
+index a4d12310780c..4e77551d68e1 100644
+--- a/pkgs/development/tools/rust/cargo-zigbuild/default.nix
++++ b/pkgs/development/tools/rust/cargo-zigbuild/default.nix
+@@ -2,16 +2,16 @@
  
-   cargo-zigbuild = callPackage ../development/tools/rust/cargo-zigbuild {
--    zig = zig_0_12;
-+    zig = buildPackages.zig_0_12;
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-zigbuild";
+-  version = "0.19.0";
++  version = "0.19.1";
+ 
+   src = fetchFromGitHub {
+     owner = "messense";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-1WTV6XqV9Y7d6WlH7rBb0Lfki6ftf+3z/azqQwzcOts=";
++    hash = "sha256-AY5oq8fSF1IEvmbB5hRjo+Esz7EE9ZI4EKwtZIjbasA=";
    };
  
-   cauwugo = callPackage ../development/tools/rust/cauwugo { };
+-  cargoHash = "sha256-Msi3V8mVnz9AqXdci79N9cbCouOyvVI4NdUAFP2IEsg=";
++  cargoHash = "sha256-StYEw5DvgxEojRcF0g88CTa58qUDjgNJiw6BCYKNzBY=";
+ 
+   nativeBuildInputs = [ makeWrapper ];
+ 

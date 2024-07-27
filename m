@@ -1,15 +1,49 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd-stage-1/plymouth: Password prompt takes a long time to appear
-Date: Fri, 19 Jul 2024 21:51:26 +0000
-Message-ID: <266804.c2240268442@nixpkgs.nixlore.dev>
-In-Reply-To: <266804@nixpkgs.nixlore.dev>
-References: <266804@nixpkgs.nixlore.dev>
+Subject: Re: nix run nixpkgs#kmail fails to launch -- The Email program encountered a fatal error and will terminate now. The error was: Unable to obtain agent type ''.
+Date: Sat, 27 Jul 2024 22:05:25 +0000
+Message-ID: <266565.c2254265787@nixpkgs.nixlore.dev>
+In-Reply-To: <266565@nixpkgs.nixlore.dev>
+References: <266565@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266804#issuecomment-2240268442
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/266565#issuecomment-2254265787
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@misuzu That's interesting; that change seems to resolve an issue where `simpledrm` takes *too long* to be initialized, which is not at all what we're seeing here. In NixOS, `simpledrm` isn't used *at all* at first unless you pass `plymouth.use-simpledrm` on the cmdline, which is why it waits 8 seconds to fall back to it. The issue they describe in that merge request says that even simpledrm was timing out and it was falling all the way back to text mode.
+I'm afraid I need to re-open this:
+
+```
+$ LANG=C nix run nixpkgs#kmail         
+qt.qpa.wayland: Wayland does not support QWindow::requestActivate()
+org.kde.pim.akonadicore: "QLocalSocket: Remote closed" "/run/user/1000/akonadi/akonadiserver-cmd.socket"
+org.kde.pim.akonadicore: Socket error occurred: "QLocalSocket: Remote closed"
+org.kde.pim.akonadicore: Job error:  "Cannot connect to the Akonadi service." for collection: QVector()
+We have an error during reading password  "Entry not found"
+org.kde.pim.akonadicore: "QLocalSocket: Remote closed" "/run/user/1000/akonadi/akonadiserver-cmd.socket"
+org.kde.pim.akonadicore: Socket error occurred: "QLocalSocket: Remote closed"
+org.kde.pim.akonadicore: ""
+org.kde.pim.akonadicore: Failed SpecialCollectionsRequestJob::slotResult "Cannot connect to the Akonadi service."
+org.kde.pim.mailcommon: "The Email program encountered a fatal error and will terminate now"
+We have an error during reading password  "Entry not found"
+We have an error during reading password  "Entry not found"
+```
+
+I'm on NixOS 24.05 with plasma6 and just deleted all my `~/.config/.akonadi*` and `~/.local/share/akonadi*` to switch over to the sqlite driver.
+
+Slightly related: I already have KMail, Kontact, and several PIM packages installed into my home-manager profile or my system packages. When I run kmail from there without the `nix run` part, it successfully opens. 
+But when trying to add a new e-mail account I got the error window `Could not start the account wizard. Please make sure you have AccountWizard properly installed.` until I've explicitly added the `kmail-account-wizard` package. 
+See [my system config](https://git.orlives.de/schmittlauch/nixconfigs/src/branch/mainline/home/modules/packages.nix) for the packages I've installed.
+
+System details:
+```
+$ nix-shell -p nix-info --run "nix-info -m"                                                                                                                                      130 ↵
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.8.12, NixOS, 24.05 (Uakari), 24.05.20240725.a1cc729`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.90.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/sj9yrq21wbbfr5715hys3laa2qd6x471-source`
+```

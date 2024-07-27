@@ -1,16 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "hax404" <hax404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.zha: 0.0.20 -> 0.0.23
-Date: Sat, 27 Jul 2024 16:45:45 +0000
-Message-ID: <327112.c2254197093@nixpkgs.nixlore.dev>
-In-Reply-To: <327112@nixpkgs.nixlore.dev>
-References: <327112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] nixos/systemd-networkd: add PREF64 related options
+Date: Sat, 27 Jul 2024 18:58:50 +0000
+Message-ID: <327190.c2254228109@nixpkgs.nixlore.dev>
+In-Reply-To: <327190@nixpkgs.nixlore.dev>
+References: <327190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327112#issuecomment-2254197093
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327190#issuecomment-2254228109
+X-GitHub-Login: hax404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> > So the options are not compatible to the master branch.
+> 
+> Is the compatibility the same as the rest of the 24.05 networkd options are with master? I thought the old structure was made into warnings on master, not incompatible.
 
-@ofborg build python312Packages.zha
+It should be compatible. I did not test it. When backporting, the question was if I use the code as it is and add the function `mkSubsectionType` from master or if I change to code to make it fit into the old structure.

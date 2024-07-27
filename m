@@ -1,56 +1,49 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: homeassistant: aiohttp_fast_zlib: zlib_ng not available, performance degraded
-Date: Sat, 27 Jul 2024 10:28:02 +0000
-Message-ID: <330377@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] smile: add xdotool and wl-clipboard to wrapper path
+Date: Sat, 27 Jul 2024 10:28:36 +0000
+Message-ID: <330378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330377
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330378
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-Getting the following warning in the home assistant log. It doesn't seem that bad, but still wanted to hear your opinion and see if there's any solution for this.
+Closes https://github.com/NixOS/nixpkgs/issues/330372
 
-Logger: aiohttp_fast_zlib
-Bron: components/http/__init__.py:201
-Eerst voorgekomen: 23 juli 2024 om 22:46:45 (1 gebeurtenissen)
-Laatst gelogd: 23 juli 2024 om 22:46:45
-zlib_ng and isal are not available, falling back to zlib, performance will be degraded.
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Do a fresh install of home-assistant.
-2. Go through the initial setup flow.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Expected behavior
-
-Dependencies are included by default.
-
-### Additional context
-
-https://github.com/mindavi/nixos-configuration/tree/master/machines/aqua/modules/home-assistant.nix
-
-### Notify maintainers
-
-@fabaff @mweinelt @dotlambda
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-TBD, now on my phone looking at the home-assistant UI. But in general, running unstable at a recent channel update (<5d ago). See also the linked config which is flake-based.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/330377
+GitHub: https://github.com/NixOS/nixpkgs/pull/330378
+base-commit: 41d81b51eb8901a4f3352cf25eca6c14045cbd4c

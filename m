@@ -1,67 +1,57 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/17] python311Packages.ironicclient: use pyproject = true
-Date: Sat, 27 Jul 2024 19:18:29 +0000
-Message-ID: <330486.patch.8a4ee285d037@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/17] python311Packages.python-manilaclient: use pyproject = true
+Date: Sat, 27 Jul 2024 19:18:30 +0000
+Message-ID: <330486.patch.5e44eda33b95@nixpkgs.nixlore.dev>
 In-Reply-To: <330486@nixpkgs.nixlore.dev>
 References: <330486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330486/commits/8a4ee285d037d9ba6eedc45bef0c3be50b7e7a2d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330486/commits/5e44eda33b950f7b664d1ebe8f95a3af625d4016
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-ironicclient/default.nix     | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../python-modules/python-manilaclient/default.nix        | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-ironicclient/default.nix b/pkgs/development/python-modules/python-ironicclient/default.nix
-index cab2feede92d..2936c3ec2f4c 100644
---- a/pkgs/development/python-modules/python-ironicclient/default.nix
-+++ b/pkgs/development/python-modules/python-ironicclient/default.nix
-@@ -16,6 +16,7 @@
-   pyyaml,
+diff --git a/pkgs/development/python-modules/python-manilaclient/default.nix b/pkgs/development/python-modules/python-manilaclient/default.nix
+index a0bac66c204a..bb444dd15ab2 100644
+--- a/pkgs/development/python-modules/python-manilaclient/default.nix
++++ b/pkgs/development/python-modules/python-manilaclient/default.nix
+@@ -11,6 +11,7 @@
+   prettytable,
    requests,
-   requests-mock,
+   simplejson,
 +  setuptools,
-   sphinxcontrib-apidoc,
    sphinxHook,
-   stestr,
-@@ -25,22 +26,23 @@
+   sphinxcontrib-programoutput,
+   babel,
+@@ -23,22 +24,23 @@
  buildPythonPackage rec {
-   pname = "python-ironicclient";
-   version = "5.7.0";
+   pname = "python-manilaclient";
+   version = "4.9.1";
 -  format = "setuptools";
 +  pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
-     hash = "sha256-Blx0pr73uZA8eHd2iZ9WY+aozBFWsQhWpxoQKtjtJSk=";
+     hash = "sha256-TebykdG0fkeC+5Vs9eiwuJpXam41gg8gR4F2poYKDhI=";
    };
  
 -  nativeBuildInputs = [
 +  build-system = [
      openstackdocstheme
 +    setuptools
-     sphinxcontrib-apidoc
      sphinxHook
+     sphinxcontrib-programoutput
    ];
  
    sphinxBuilders = [ "man" ];
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     cliff
-     dogpile-cache
-     jsonschema
-@@ -62,7 +64,9 @@ buildPythonPackage rec {
-   ];
- 
-   checkPhase = ''
-+    runHook preCheck
-     stestr run
-+    runHook postCheck
-   '';
- 
-   pythonImportsCheck = [ "ironicclient" ];
+     pbr
+     oslo-config
+     oslo-log

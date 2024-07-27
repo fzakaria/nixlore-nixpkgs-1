@@ -1,15 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] freshBootstrapTools: refactor to use callPackage style for Darwin
-Date: Sat, 27 Jul 2024 19:10:41 +0000
-Message-ID: <330481.c2254230793@nixpkgs.nixlore.dev>
-In-Reply-To: <330481@nixpkgs.nixlore.dev>
-References: <330481@nixpkgs.nixlore.dev>
+Subject: Re: cannot pass in spaces with --add-flags with makeBinaryWrapper
+Date: Sat, 27 Jul 2024 19:10:42 +0000
+Message-ID: <330471.c2254230798@nixpkgs.nixlore.dev>
+In-Reply-To: <330471@nixpkgs.nixlore.dev>
+References: <330471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330481#issuecomment-2254230793
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330471#issuecomment-2254230798
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build freshBootstrapTools.test
+Hmm, we could add `--add-flag` as a workaround for now, but maybe it's better to wait for https://github.com/NixOS/nixpkgs/pull/318614.

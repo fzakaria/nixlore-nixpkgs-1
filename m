@@ -1,37 +1,19 @@
-From: "pancho horrillo" <pancho@pancho.name>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/kmscon: fix cfgfile missing trailing newline
-Date: Sat, 27 Jul 2024 13:59:01 +0000
-Message-ID: <330424.patch.1f88956b9591@nixpkgs.nixlore.dev>
-In-Reply-To: <330424@nixpkgs.nixlore.dev>
-References: <330424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.{blackdiag,seqdiag,actdiag,nwdiag}: drop nose dependency
+Date: Sat, 27 Jul 2024 13:59:17 +0000
+Message-ID: <330396.c2254157017@nixpkgs.nixlore.dev>
+In-Reply-To: <330396@nixpkgs.nixlore.dev>
+References: <330396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330424/commits/1f88956b959196af4de00276153fe6a88fba72bf
-X-GitHub-Login: panchoh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330396#issuecomment-2254157017
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Currently, the `kmscon.conf` file that is generated is missing a
-trailing newline.  This breaks `kmscon`, since its parser assumes
-well-formedness.
+> Thanks!
+> 
+> The two pull requests we’re vendoring here are included in a fork by the author of one of them at [yuzutech/blockdiag](https://github.com/yuzutech/blockdiag), which also has other clean‐ups. I think we should strongly consider switching to that instead of applying more patches, as it seems unlikely that they’ll ever be merged upstream.
 
-I noticed this while trying to specify a font, whose spec ended up on
-the last line, but without the trailing newline, `kmscon` would not honor it.
----
- nixos/modules/services/ttys/kmscon.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/nixos/modules/services/ttys/kmscon.nix b/nixos/modules/services/ttys/kmscon.nix
-index 6b05886756fe..d274b508300f 100644
---- a/nixos/modules/services/ttys/kmscon.nix
-+++ b/nixos/modules/services/ttys/kmscon.nix
-@@ -105,7 +105,7 @@ in {
-           ));
-         render = optionals cfg.hwRender [ "drm" "hwaccel" ];
-         fonts = optional (cfg.fonts != null) "font-name=${lib.concatMapStringsSep ", " (f: f.name) cfg.fonts}";
--      in lib.concatStringsSep "\n" (xkb ++ render ++ fonts);
-+      in lib.concatLines (xkb ++ render ++ fonts);
- 
-     hardware.graphics.enable = mkIf cfg.hwRender true;
- 
+Lets see @bjornfor opinion (if he doens't reply, well try to migrate)

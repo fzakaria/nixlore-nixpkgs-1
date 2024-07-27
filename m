@@ -1,15 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] toolong: init at 1.4.0
-Date: Sat, 27 Jul 2024 01:17:28 +0000
-Message-ID: <327803.merged.1722043048@nixpkgs.nixlore.dev>
-In-Reply-To: <327803@nixpkgs.nixlore.dev>
-References: <327803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.whool: init at 1.0.1
+Date: Sat, 27 Jul 2024 06:24:18 +0000
+Message-ID: <327887.c2253821846@nixpkgs.nixlore.dev>
+In-Reply-To: <327887@nixpkgs.nixlore.dev>
+References: <327887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327887#issuecomment-2253821846
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf68af8f227324fe958ccf127b6f1d4a0c0ced1c.
+@ofborg build python312Packages.whool

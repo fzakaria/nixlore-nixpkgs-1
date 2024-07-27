@@ -1,32 +1,33 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Silvan Mosberger" <contact@infinisil.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Nix format check minor fix
-Date: Sat, 27 Jul 2024 12:24:40 +0000
-Message-ID: <330400@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] workflows/check-nix-format: Fix reporting of renamed files
+Date: Sat, 27 Jul 2024 12:24:41 +0000
+Message-ID: <330400.patch.44f17f8392f9@nixpkgs.nixlore.dev>
+In-Reply-To: <330400@nixpkgs.nixlore.dev>
+References: <330400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330400
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330400/commits/44f17f8392f9eed8103783ba712ed8635ffcdf2d
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Fixes the workflow reporting the old file location needing to be reformatted when it was moved (e.g. see https://github.com/infinisil/nixpkgs/actions/runs/10123400466/job/27996643633?pr=3), discovered in https://github.com/NixOS/nixpkgs/pull/330066#discussion_r1693687418
-- Allows testing the workflow from forks. Limiting it to non-forks seems to be a left-over from https://github.com/NixOS/nixpkgs/pull/94079
-
-Ping @NixOS/nix-formatting @Aleksanaa
-
-## Things done
-
-- [x] Tested successfully: https://github.com/infinisil/nixpkgs/pull/4 ([run](https://github.com/infinisil/nixpkgs/actions/runs/10123472868/job/27996786554?pr=4))
+When a file was renamed, it would previously report the old path as
+being unformatted. This fixes it to report the new one instead.
 ---
+ .github/workflows/check-nix-format.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330400
-base-commit: 9abd3c724d4fe238d7dc95d74a47a551d7874745
+diff --git a/.github/workflows/check-nix-format.yml b/.github/workflows/check-nix-format.yml
+index a3ffc40cc37b..bd1d54091c23 100644
+--- a/.github/workflows/check-nix-format.yml
++++ b/.github/workflows/check-nix-format.yml
+@@ -76,7 +76,7 @@ jobs:
+             if [[ -n "$source" ]] && ! nixfmt --check ${{ env.base }}/"$source" 2>/dev/null; then
+               echo "Ignoring file $file because it's not formatted in the base commit"
+             elif ! nixfmt --check "$dest"; then
+-              unformattedFiles+=("$file")
++              unformattedFiles+=("$dest")
+             fi
+           done < <(git diff -z --name-status ${{ env.baseRev }} -- '*.nix')
+ 

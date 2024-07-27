@@ -1,17 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/check-nixf-tidy.yml: init
-Date: Sat, 27 Jul 2024 03:21:47 +0000
-Message-ID: <330066.c2253728424@nixpkgs.nixlore.dev>
-In-Reply-To: <330066@nixpkgs.nixlore.dev>
-References: <330066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] sngrep: 1.8.1 -> 1.8.2
+Date: Sat, 27 Jul 2024 03:23:27 +0000
+Message-ID: <330269.merged.1722050607@nixpkgs.nixlore.dev>
+In-Reply-To: <330269@nixpkgs.nixlore.dev>
+References: <330269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330066#issuecomment-2253728424
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330269
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> will an empty maintainer list `mantainers = with lib.mantainers; []` tigger a warning CI? We might want to filter this one if it causes problem
-
-Yes, it's unused with. But I want it to report this error because we don't really need that `with`. Also, it will not throw new errors for files that already contain errors before editing.
+Merged into release-24.05 as c5afc9f7f2133031756b452701083ff7b69f5c69.

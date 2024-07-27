@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "benley" <benley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php83Extensions.spx: 0.4.15 -> 0.4.16
-Date: Sat, 27 Jul 2024 16:22:03 +0000
-Message-ID: <330419.merged.1722097323@nixpkgs.nixlore.dev>
-In-Reply-To: <330419@nixpkgs.nixlore.dev>
-References: <330419@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] melonDS: format with nixfmt-rfc-style; fix segfault on wayland
+Date: Sat, 27 Jul 2024 16:23:19 +0000
+Message-ID: <330422.r2203202307@nixpkgs.nixlore.dev>
+In-Reply-To: <330422@nixpkgs.nixlore.dev>
+References: <330422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330419
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330422#pullrequestreview-2203202307
+X-GitHub-Login: benley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2e6104af3687faa0e13d4dbaa5ebf4ae2b61c039.
+Approved.
+
+Some of the whitespace changes seem a little odd, but if that's what the formatting RFC mandates then it's fine with me.  Thanks for the wayland fix!
+
+Reviewed-by: benley <benley@users.noreply.github.com>

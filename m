@@ -1,22 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.kmapper: 2.0.1 -> 2.1.0
-Date: Sat, 27 Jul 2024 06:20:23 +0000
-Message-ID: <328094.c2253817624@nixpkgs.nixlore.dev>
-In-Reply-To: <328094@nixpkgs.nixlore.dev>
-References: <328094@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sway-scratch: init at 0.2.1
+Date: Sat, 27 Jul 2024 14:05:10 +0000
+Message-ID: <328416.c2254158534@nixpkgs.nixlore.dev>
+In-Reply-To: <328416@nixpkgs.nixlore.dev>
+References: <328416@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328094#issuecomment-2253817624
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328416#issuecomment-2254158534
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328094` at 408d5fa3 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built successfully:
-
-- python311Packages.kmapper
-- python311Packages.scikit-tda
-- python312Packages.kmapper
-- python312Packages.scikit-tda
+```
+error: hash mismatch in fixed-output derivation '/nix/store/k23vhv4hz7p3qv3smg6m4j7inx9rd807-source.drv':
+         specified: sha256-wfwCg51Pfj4IGqOYK2Y/4If7PzZv9JHXewVWQDgbPko=
+            got:    sha256-1N/33XtkEWamgQYNDyZgSSaaGD+2HtbseEpQgrAz3CU=
+```

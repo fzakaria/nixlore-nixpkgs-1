@@ -1,68 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "keenanweaver" <keenanweaver@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: use lld on Darwin
-Date: Sat, 27 Jul 2024 14:01:54 +0000
-Message-ID: <330423.c2254157650@nixpkgs.nixlore.dev>
-In-Reply-To: <330423@nixpkgs.nixlore.dev>
-References: <330423@nixpkgs.nixlore.dev>
+Subject: Re: odamex: missing desktop files
+Date: Sat, 27 Jul 2024 14:02:20 +0000
+Message-ID: <330272.c2254157762@nixpkgs.nixlore.dev>
+In-Reply-To: <330272@nixpkgs.nixlore.dev>
+References: <330272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330423#issuecomment-2254157650
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330272#issuecomment-2254157762
+X-GitHub-Login: keenanweaver
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330423` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- muzika
-
-  46 packages built:
-
-- gst_all_1.gst-plugins-rs
-- gst_all_1.gst-plugins-rs.dev
-- mopidy
-- mopidy-bandcamp
-- mopidy-bandcamp.dist
-- mopidy-iris
-- mopidy-iris.dist
-- mopidy-jellyfin
-- mopidy-jellyfin.dist
-- mopidy-local
-- mopidy-local.dist
-- mopidy-moped
-- mopidy-moped.dist
-- mopidy-mopify
-- mopidy-mopify.dist
-- mopidy-mpd
-- mopidy-mpd.dist
-- mopidy-mpris
-- mopidy-mpris.dist
-- mopidy-muse
-- mopidy-muse.dist
-- mopidy-musicbox-webclient
-- mopidy-musicbox-webclient.dist
-- mopidy-notify
-- mopidy-notify.dist
-- mopidy-podcast
-- mopidy-podcast.dist
-- mopidy-scrobbler
-- mopidy-scrobbler.dist
-- mopidy-somafm
-- mopidy-somafm.dist
-- mopidy-soundcloud
-- mopidy-soundcloud.dist
-- mopidy-spotify
-- mopidy-spotify.dist
-- mopidy-subidy
-- mopidy-subidy.dist
-- mopidy-tidal
-- mopidy-tidal.dist
-- mopidy-tunein
-- mopidy-tunein.dist
-- mopidy-youtube
-- mopidy-youtube.dist
-- mopidy-ytmusic
-- mopidy-ytmusic.dist
-- mopidy.dist
+The version offered in nixpkgs is also ancient, so it probably needs an all-around do-over.

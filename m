@@ -1,22 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.atomman: 1.4.6-unstable-2023-07-28 -> 1.4.11
-Date: Sat, 27 Jul 2024 09:48:05 +0000
-Message-ID: <329962.c2254096310@nixpkgs.nixlore.dev>
-In-Reply-To: <329962@nixpkgs.nixlore.dev>
-References: <329962@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] g4music: 3.7.2 -> 3.8 and rename package to gapless
+Date: Sat, 27 Jul 2024 09:52:18 +0000
+Message-ID: <330019.merged.1722073938@nixpkgs.nixlore.dev>
+In-Reply-To: <330019@nixpkgs.nixlore.dev>
+References: <330019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329962#issuecomment-2254096310
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330019
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329962` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.atomman
-- python311Packages.atomman.dist
-- python312Packages.atomman
-- python312Packages.atomman.dist
+Merged into master as e36e9f57337d0ff0cf77aceb58af4c805472bfae.

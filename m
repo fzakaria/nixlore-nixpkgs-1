@@ -1,60 +1,68 @@
-From: "kylelovestoad" <kylelovestoad@users.noreply.github.com>
+From: "kylelovestoad" <kylelovestoad+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] jetbrains.plugins: add Catppuccin Theme, Catppuccin Icons, Rainbow Brackets, .ignore, and Makefile Language
-Date: Sat, 27 Jul 2024 07:59:52 +0000
-Message-ID: <330352@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] jetbrains.plugins: add catppuccin-theme
+Date: Sat, 27 Jul 2024 07:59:53 +0000
+Message-ID: <330352.patch.966c979c3a00@nixpkgs.nixlore.dev>
+In-Reply-To: <330352@nixpkgs.nixlore.dev>
+References: <330352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330352
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330352/commits/966c979c3a00c16a15ed78caea6c0e5b348b69d9
 X-GitHub-Login: kylelovestoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add catppuccin theme and icons:
-
-- [Catppuccin Theme](https://plugins.jetbrains.com/plugin/18682-catppuccin-theme)
-- [Catppuccin Icons](https://plugins.jetbrains.com/plugin/23029-catppuccin-icons)
-
-And a few other useful plugins:
-
-- [Rainbow Brackets](https://plugins.jetbrains.com/plugin/10080-rainbow-brackets)
-- [.ignore](https://plugins.jetbrains.com/plugin/7495--ignore)
-- [Makefile Language](https://plugins.jetbrains.com/plugin/9333-makefile-language)
-
-Tested by running locally:
-```bash
-NIXPKGS_ALLOW_UNFREE=1 nix build --expr 'let pkgs = import ./. {}; in pkgs.jetbrains.plugins.addPlugins pkgs.jetbrains.idea-ultimate [ "catppuccin-theme" "catppuccin-icons" "rainbow-brackets" "-ignore" "makefile-language" ]' --impure
-```
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/jetbrains/plugins/plugins.json    | 32 +++++++++++++++++++
+ 1 file changed, 32 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330352
-base-commit: 799bc8d7b16e6779f0105713e6794899133c4a38
+diff --git a/pkgs/applications/editors/jetbrains/plugins/plugins.json b/pkgs/applications/editors/jetbrains/plugins/plugins.json
+index d5a2a085770a..4a120de3979c 100644
+--- a/pkgs/applications/editors/jetbrains/plugins/plugins.json
++++ b/pkgs/applications/editors/jetbrains/plugins/plugins.json
+@@ -645,6 +645,37 @@
+       },
+       "name": "netbeans-6-5-keymap"
+     },
++    "18682": {
++      "compatible": [
++        "clion",
++        "datagrip",
++        "goland",
++        "idea-community",
++        "idea-ultimate",
++        "mps",
++        "phpstorm",
++        "pycharm-community",
++        "pycharm-professional",
++        "rider",
++        "ruby-mine",
++        "rust-rover",
++        "webstorm"
++      ],
++      "builds": {
++        "233.13135.1068": "https://plugins.jetbrains.com/files/18682/546280/Catppuccin_Theme-3.3.1.zip",
++        "241.17890.24": "https://plugins.jetbrains.com/files/18682/546280/Catppuccin_Theme-3.3.1.zip",
++        "241.17890.43": "https://plugins.jetbrains.com/files/18682/546280/Catppuccin_Theme-3.3.1.zip",
++        "241.18034.45": "https://plugins.jetbrains.com/files/18682/546280/Catppuccin_Theme-3.3.1.zip",
++        "241.18034.50": "https://plugins.jetbrains.com/files/18682/546280/Catppuccin_Theme-3.3.1.zip",
++        "241.18034.61": "https://plugins.jetbrains.com/files/18682/546280/Catppuccin_Theme-3.3.1.zip",
++        "241.18034.62": "https://plugins.jetbrains.com/files/18682/546280/Catppuccin_Theme-3.3.1.zip",
++        "241.18034.63": "https://plugins.jetbrains.com/files/18682/546280/Catppuccin_Theme-3.3.1.zip",
++        "241.18034.69": "https://plugins.jetbrains.com/files/18682/546280/Catppuccin_Theme-3.3.1.zip",
++        "241.18034.76": "https://plugins.jetbrains.com/files/18682/546280/Catppuccin_Theme-3.3.1.zip",
++        "241.18034.82": "https://plugins.jetbrains.com/files/18682/546280/Catppuccin_Theme-3.3.1.zip"
++      },
++      "name": "catppuccin-theme"
++    },
+     "20146": {
+       "compatible": [
+         "clion",
+@@ -707,6 +738,7 @@
+     "https://plugins.jetbrains.com/files/164/578496/IdeaVIM-2.15.2.zip": "sha256-87U5KPVLKQ76UfXS021+lhuaWLcxGdBdZeH4l/ccFPU=",
+     "https://plugins.jetbrains.com/files/17718/578624/github-copilot-intellij-1.5.17.6356.zip": "sha256-oIH+bJ9ucU+tIs3m0tz5Mr2oqE6BeA4x9RjxJ95OZR0=",
+     "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip": "sha256-KrzZTKZMQqoEMw+vDUv2jjs0EX0leaPBkU8H/ecq/oI=",
++    "https://plugins.jetbrains.com/files/18682/546280/Catppuccin_Theme-3.3.1.zip": "sha256-AlxMNYxS84BvQalaj3o14zHEXONuRNE5EOaJO7kNqAQ=",
+     "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip": "sha256-DUiIQYIzYoXmgtBakSLtMB+xxJMaR70Jgg9erySa3wQ=",
+     "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip": "sha256-OqeQCqFe8iW/8NPg+9i+UKh+twIPQ9uLZrItMukCi7k=",
+     "https://plugins.jetbrains.com/files/22407/578199/intellij-rust-241.37890.44.zip": "sha256-p9A3RzGg0cTX6zgqSIX1qxlrroypIdPkSoW12leI2Hs=",

@@ -1,34 +1,34 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/check-nixf-tidy.yml: init
-Date: Sat, 27 Jul 2024 00:18:27 +0000
-Message-ID: <330066.c2253670382@nixpkgs.nixlore.dev>
-In-Reply-To: <330066@nixpkgs.nixlore.dev>
-References: <330066@nixpkgs.nixlore.dev>
+Subject: Re: `ffmpeg` -> `frei0r` -> `opencv` -> `ffmpeg` circular dependency
+Date: Sat, 27 Jul 2024 00:19:03 +0000
+Message-ID: <330181.c2253670680@nixpkgs.nixlore.dev>
+In-Reply-To: <330181@nixpkgs.nixlore.dev>
+References: <330181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330066#issuecomment-2253670382
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330181#issuecomment-2253670680
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-for the CI output, maybe printing the line in question would be wanted?
-This would provide more context than just the affected line/col
+> From the names of `ffmpeg-headless`, `ffmpeg` and `ffmpeg-full` (and from how `ffmpeg` is normally packaged in other distros), I was under the impression that these variants of ffmpeg were all "user-facing" variations with different feature sets.
+> 
+> Instead, it seems that these names were also co-opted for the bootstrapping process (which is arguably an internal implementation detail of nixpkgs). It seems to me, that the bootstrapping logic and the user-facing `ffmpegVariant` classification ought to be decoupled.
 
-As an example:
+It's both: User-facing and bootstrapping.
 
-```
-  [line 30, column 38 ~ line 30, column 45] sema-escaping-with: this variable comes from the scope outside of the `with` expression
-    [line 5, column 2 ~ line 5, column 9] var-bind-to-this: variable will bind to this definition
-```
+While it was originally born out of the necessity for bootstrap, `ffmpeg-headless` is also useful to minimise closure size.  
+A server deployment has no need for i.e. SDL. This is also relevant for components that depend on ffmpeg/libav such as e.g. a service that generates thumbnails; such applications do not need to be able to capture Xorg windows.
 
-would become
-```
-  [line 30, column 38 ~ line 30, column 45]
-  `     maintainers = with maintainers; [ version ];`
-  sema-escaping-with: this variable comes from the scope outside of the `with` expression
+> Also, in this case, you should get **at most** one "extra" instance of `ffmpeg` instead of two.
 
-    [line 5, column 2 ~ line 5, column 9]
-    `  version = "0.35.1";`
-    var-bind-to-this: variable will bind to this definition
-```
+That is not caused by separating the `ffmpeg-bootstrap` but rather by using the same instance of ffmpeg to build the regular `ffmpeg`'s and `ffmpeg-full`'s deps.
+
+In fact, this would cause you to require an additional instances of ffmpeg in closures where ffmpeg-headless is present.
+
+> It might be better to keep `ffmpeg-headless` and the (hypothetical) `ffmpeg-internal-bootstrap` as separate names, even if `ffmpeg-headless` is essentially just an alias for `ffmpeg-internal-bootstrap` (unless the user overwrites/overrides it, of course).
+
+I had that idea in my head too. I see it as the best solution to your little problem here.
+
+Making `ffmpeg-bootstrap = ffmpeg-headless` would also prevent the +1 instance issue I mentioned.

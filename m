@@ -1,32 +1,25 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/nvidia: drop nvidia-vaapi-driver from 32bit drivers
-Date: Sat, 27 Jul 2024 16:32:26 +0000
-Message-ID: <330455.patch.83c0ed1fe86d@nixpkgs.nixlore.dev>
-In-Reply-To: <330455@nixpkgs.nixlore.dev>
-References: <330455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wpa_supplicant/hostapd: 2.10 -> 2.11
+Date: Sat, 27 Jul 2024 16:34:01 +0000
+Message-ID: <330386.rc1693984676@nixpkgs.nixlore.dev>
+In-Reply-To: <330386.rc1693963376@nixpkgs.nixlore.dev>
+References: <330386@nixpkgs.nixlore.dev> <330386.rc1693963376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330455/commits/83c0ed1fe86dc01a724cf4fcda4c507126ade05b
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330386#discussion_r1693984676
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-nvidia-vaapi-driver is designed to work with firefox which is 64bit
-only. On my system this adds almost 600 MiB closure size.
----
- nixos/modules/hardware/video/nvidia.nix | 1 -
- 1 file changed, 1 deletion(-)
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27763,9 +27763,7 @@ with pkgs;
+>  
+>    wpa_supplicant = callPackage ../os-specific/linux/wpa_supplicant { };
+>  
+> -  wpa_supplicant_ro_ssids = wpa_supplicant.override {
+> -    readOnlyModeSSIDs = true;
+> -  };
+> +  wpa_supplicant_ro_ssids = wpa_supplicant;
 
-diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
-index 1aa79166dee7..b4e833186e55 100644
---- a/nixos/modules/hardware/video/nvidia.nix
-+++ b/nixos/modules/hardware/video/nvidia.nix
-@@ -472,7 +472,6 @@ in
- 
-           hardware.graphics = {
-             extraPackages = [ pkgs.nvidia-vaapi-driver ];
--            extraPackages32 = [ pkgs.pkgsi686Linux.nvidia-vaapi-driver ];
-           };
- 
-           environment.systemPackages =
+I added a warning. Is lib.trivial.warn the right fn to call here?

@@ -1,69 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] faiss: 1.7.4 -> 1.8.0
-Date: Sat, 27 Jul 2024 21:24:23 +0000
-Message-ID: <330191.c2254257946@nixpkgs.nixlore.dev>
-In-Reply-To: <330191@nixpkgs.nixlore.dev>
-References: <330191@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.pygeoip: drop
+Date: Sat, 27 Jul 2024 21:26:09 +0000
+Message-ID: <330509.c2254258298@nixpkgs.nixlore.dev>
+In-Reply-To: <330509@nixpkgs.nixlore.dev>
+References: <330509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330191#issuecomment-2254257946
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330509#issuecomment-2254258298
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330191 --extra-nixpkgs-config '{
-  cudaSupport = true;
-  cudaCapabilities = [
-    "7.0"
-    "8.0"
-    "8.6"
-  ];
-  cudaEnableForwardCompat = false;
-  allowUnfreePredicate =
-    p:
-    builtins.all (
-      license:
-      license.free
-      || builtins.elem license.shortName [
-        "CUDA EULA"
-        "cuDNN EULA"
-        "cuTENSOR EULA"
-        "NVidia OptiX EULA"
-      ]
-    ) (if builtins.isList p.meta.license then p.meta.license else [ p.meta.license ]);
-  permittedInsecurePackages = [
-    "electron-24.8.6"
-    "zotero-6.0.27"
-  ];
-}'` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages marked as broken and skipped:
-
-- python312Packages.txtai
-- python312Packages.txtai.dist
-- sqlite-vss
-
-  21 packages built:
-
-- faiss (faissWithCuda ,python312Packages.faiss)
-- faiss.demos (faissWithCuda.demos ,python312Packages.faiss.demos)
-- nixpkgs-manual
-- python311Packages.autofaiss
-- python311Packages.autofaiss.dist
-- python311Packages.faiss
-- python311Packages.faiss.demos
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pytorch-metric-learning
-- python311Packages.pytorch-metric-learning.dist
-- python311Packages.txtai
-- python311Packages.txtai.dist
-- python312Packages.autofaiss
-- python312Packages.autofaiss.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pytorch-metric-learning
-- python312Packages.pytorch-metric-learning.dist
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
+@mog (sopel maintainer)

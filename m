@@ -1,29 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.yt-dlp-dearrow: init at 2023.01.01
-Date: Sat, 27 Jul 2024 01:33:19 +0000
-Message-ID: <330058.rc1693720329@nixpkgs.nixlore.dev>
-In-Reply-To: <330058.patch.0a23f138457e@nixpkgs.nixlore.dev>
-References: <330058@nixpkgs.nixlore.dev> <330058.patch.0a23f138457e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cracklib: fix build on Darwin
+Date: Sat, 27 Jul 2024 01:34:11 +0000
+Message-ID: <330304.c2253697117@nixpkgs.nixlore.dev>
+In-Reply-To: <330304@nixpkgs.nixlore.dev>
+References: <330304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330058#discussion_r1693720329
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330304#issuecomment-2253697117
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/yt-dlp-dearrow/default.nix b/pkgs/development/python-modules/yt-dlp-dearrow/default.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +  buildPythonPackage,
-> +  fetchFromGitHub,
-> +  setuptools,
-> +}:
-> +
-> +buildPythonPackage {
-> +  pname = "yt-dlp-dearrow";
-> +  version = "2023.01.01"; # setup.cfg
-
-```suggestion
-  version = "2023.01.01-unstable-2024-01-13"; # setup.cfg
-```
+* libpwquality appears to related to the distutils removal from Python 3.12.
+* ocamlPackages.caqti-driver-mariadb fails to build due to missing `codesign`.
+* snipe-it is because of libxml2 2.13 compatibility issues with PHP 8.1 modules.

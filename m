@@ -1,22 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.devito: switch to pypa builder
-Date: Sat, 27 Jul 2024 11:49:39 +0000
-Message-ID: <330328.c2254126633@nixpkgs.nixlore.dev>
-In-Reply-To: <330328@nixpkgs.nixlore.dev>
-References: <330328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.traittypes: unstable-2019-06-23 -> 0.2.1-unstable-2020-07-17
+Date: Sat, 27 Jul 2024 11:50:11 +0000
+Message-ID: <330236.rc1693945938@nixpkgs.nixlore.dev>
+In-Reply-To: <330236.patch.e220b2cf081e@nixpkgs.nixlore.dev>
+References: <330236@nixpkgs.nixlore.dev> <330236.patch.e220b2cf081e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330328#issuecomment-2254126633
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330236#discussion_r1693945938
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330328` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/traittypes/default.nix b/pkgs/development/python-modules/traittypes/default.nix
+> @@ -14,47 +13,40 @@
+> [...]
+> -      url = "https://github.com/minrk/traittypes/commit/a02441e5b259e5858453a853207260c9bd4efbb5.patch";
+> -      sha256 = "120dsvr5nksizw75z1ah3h38mi399fxbvz5anakica557jahi0aw";
+> -    })
+> -  ];
+> +  postPatch = ''
+> +    substituteInPlace traittypes/tests/test_traittypes.py \
+> +      --replace-fail "np.int" "int"
+> +  '';
 
-  4 packages built:
-
-- python311Packages.devito
-- python311Packages.devito.dist
-- python312Packages.devito
-- python312Packages.devito.dist
+I guess upstream is dead, but it might make sense to send this as a PR for anyone else packaging this?

@@ -1,44 +1,27 @@
-From: "Nick Cao" <nickcao@nichi.co>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cri-tools: fix cross compilation
-Date: Sat, 27 Jul 2024 19:48:46 +0000
-Message-ID: <330495.patch.67adae7a865a@nixpkgs.nixlore.dev>
-In-Reply-To: <330495@nixpkgs.nixlore.dev>
-References: <330495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prismlauncher: support all openal binary backends
+Date: Sat, 27 Jul 2024 19:50:22 +0000
+Message-ID: <330394.rc1694010034@nixpkgs.nixlore.dev>
+In-Reply-To: <330394.rc1693989355@nixpkgs.nixlore.dev>
+References: <330394@nixpkgs.nixlore.dev> <330394.rc1693989355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330495/commits/67adae7a865a5ad815a148076ccb9ba1d737730b
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330394#discussion_r1694010034
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/cri-tools/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/pr/prismlauncher/package.nix b/pkgs/by-name/pr/prismlauncher/package.nix
+> @@ -102,21 +106,29 @@ symlinkJoin {
+> [...]
+> -
+> -          udev # oshi
+> +          ## openal
+> +          alsa-lib
+> +          libjack2
+> +          libpulseaudio
+> +          pipewire
+> +          portaudio
 
-diff --git a/pkgs/tools/virtualization/cri-tools/default.nix b/pkgs/tools/virtualization/cri-tools/default.nix
-index de0e562366cf..b04305c90702 100644
---- a/pkgs/tools/virtualization/cri-tools/default.nix
-+++ b/pkgs/tools/virtualization/cri-tools/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , buildGoModule
- , fetchFromGitHub
- , installShellFiles
-@@ -30,11 +31,12 @@ buildGoModule rec {
-   installPhase = ''
-     runHook preInstall
-     make install BINDIR=$out/bin
--
-+  '' + lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-     for shell in bash fish zsh; do
--      $out/bin/crictl completion $shell > crictl.$shell
--      installShellCompletion crictl.$shell
-+      installShellCompletion --cmd crictl \
-+        --$shell <($out/bin/crictl completion $shell)
-     done
-+  '' + ''
-     runHook postInstall
-   '';
- 
+I agree, PipeWire, Pulse and ALSA should be all we need realistically. If people want to use JACK, they can just add it using an override

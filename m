@@ -1,27 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] remind: 05.00.01 -> 05.00.02
-Date: Sat, 27 Jul 2024 00:16:19 +0000
-Message-ID: <330300.rc1693703344@nixpkgs.nixlore.dev>
-In-Reply-To: <330300.patch.9470e164c9c3@nixpkgs.nixlore.dev>
-References: <330300@nixpkgs.nixlore.dev> <330300.patch.9470e164c9c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] live-server: init at 0.7.0
+Date: Sat, 27 Jul 2024 00:18:07 +0000
+Message-ID: <330279.c2253670205@nixpkgs.nixlore.dev>
+In-Reply-To: <330279@nixpkgs.nixlore.dev>
+References: <330279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330300#discussion_r1693703344
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330279#issuecomment-2253670205
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/remind/package.nix b/pkgs/by-name/re/remind/package.nix
-> @@ -1,32 +1,36 @@
-> [...]
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchurl,
-> +  tk,
-> +  tcllib,
-> +  tcl,
-> +  tkremind ? true,
+Result of `nixpkgs-review pr 330279` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-it needs a better name.
+  1 package built:
+
+- live-server

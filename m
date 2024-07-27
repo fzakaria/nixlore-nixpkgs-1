@@ -1,15 +1,15 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pcre2-py: init at 0.4.0
-Date: Sat, 27 Jul 2024 11:04:13 +0000
-Message-ID: <330193.c2254115176@nixpkgs.nixlore.dev>
-In-Reply-To: <330193@nixpkgs.nixlore.dev>
-References: <330193@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dqlite: 1.16.5 -> 1.16.6
+Date: Sat, 27 Jul 2024 11:05:40 +0000
+Message-ID: <330351.merged.1722078340@nixpkgs.nixlore.dev>
+In-Reply-To: <330351@nixpkgs.nixlore.dev>
+References: <330351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330193#issuecomment-2254115176
-X-GitHub-Login: Tochiaha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330351
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 a little bit of clean up needed or a better way to way to output results.
+Merged into master as de37b7a1a80f4eabf91afcaadb153a507c338a2d.

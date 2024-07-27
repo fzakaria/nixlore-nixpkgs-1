@@ -1,17 +1,19 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: Fix 'disallowedRequisites' error
-Date: Sat, 27 Jul 2024 11:33:36 +0000
-Message-ID: <330026.r2203162824@nixpkgs.nixlore.dev>
-In-Reply-To: <330026@nixpkgs.nixlore.dev>
-References: <330026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geoserver: 2.25.2 -> 2.25.3
+Date: Sat, 27 Jul 2024 11:39:27 +0000
+Message-ID: <329855.c2254124489@nixpkgs.nixlore.dev>
+In-Reply-To: <329855@nixpkgs.nixlore.dev>
+References: <329855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330026#pullrequestreview-2203162824
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329855#issuecomment-2254124489
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 329855` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: tie <tie@users.noreply.github.com>
+  1 package built:
+
+- geoserver

@@ -1,41 +1,47 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] libjodycode: add jdupes as reverse dependency
-Date: Sat, 27 Jul 2024 12:47:30 +0000
-Message-ID: <330406.patch.317929b849a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] libjodycode: nixfmt
+Date: Sat, 27 Jul 2024 12:47:31 +0000
+Message-ID: <330406.patch.d8c8ee0c11f9@nixpkgs.nixlore.dev>
 In-Reply-To: <330406@nixpkgs.nixlore.dev>
 References: <330406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330406/commits/317929b849a8171ba6f85425afd96a074a15de29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330406/commits/d8c8ee0c11f95a550a315cfecb449f2e028af812
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/libjodycode/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../development/libraries/libjodycode/default.nix | 15 ++++++++++-----
+ 1 file changed, 10 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/libraries/libjodycode/default.nix b/pkgs/development/libraries/libjodycode/default.nix
-index 4e5c272ba8d8..656e0e3da7c2 100644
+index 656e0e3da7c2..b2ce994dc5b9 100644
 --- a/pkgs/development/libraries/libjodycode/default.nix
 +++ b/pkgs/development/libraries/libjodycode/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , stdenv
- , fetchFromGitea
-+, jdupes
+@@ -1,14 +1,19 @@
+-{ lib
+-, stdenv
+-, fetchFromGitea
+-, jdupes
++{
++  lib,
++  stdenv,
++  fetchFromGitea,
++  jdupes,
  }:
  
  stdenv.mkDerivation rec {
-@@ -19,6 +20,10 @@ stdenv.mkDerivation rec {
+   pname = "libjodycode";
+   version = "3.1.1";
  
-   env.PREFIX = placeholder "out";
+-  outputs = [ "out" "man" "dev" ];
++  outputs = [
++    "out"
++    "man"
++    "dev"
++  ];
  
-+  passthru.tests = {
-+    inherit jdupes;
-+  };
-+
-   meta = with lib; {
-     description = "Shared code used by several utilities written by Jody Bruchon";
-     homepage = "https://github.com/jbruchon/libjodycode";
+   src = fetchFromGitea {
+     domain = "codeberg.org";

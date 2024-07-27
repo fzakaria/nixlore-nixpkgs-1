@@ -1,57 +1,68 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] python311Packages.debtcollector: use pyproject = true
-Date: Sat, 27 Jul 2024 19:18:32 +0000
-Message-ID: <330486.patch.731c5e441015@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] python311Packages.openstacksdk: build manpage with sphinxHook
+Date: Sat, 27 Jul 2024 19:18:33 +0000
+Message-ID: <330486.patch.c827fea0813c@nixpkgs.nixlore.dev>
 In-Reply-To: <330486@nixpkgs.nixlore.dev>
 References: <330486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330486/commits/731c5e4410159ac8a87b48bad7d9f4b44159c823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330486/commits/c827fea0813c67020a6e200c9f2978738a2c1170
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/debtcollector/default.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/openstacksdk/default.nix   | 21 ++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/debtcollector/default.nix b/pkgs/development/python-modules/debtcollector/default.nix
-index e5583dd0b1ad..d9b2011b17f2 100644
---- a/pkgs/development/python-modules/debtcollector/default.nix
-+++ b/pkgs/development/python-modules/debtcollector/default.nix
-@@ -5,6 +5,7 @@
-   openstackdocstheme,
+diff --git a/pkgs/development/python-modules/openstacksdk/default.nix b/pkgs/development/python-modules/openstacksdk/default.nix
+index afd98f1f61ed..5bf0f23accba 100644
+--- a/pkgs/development/python-modules/openstacksdk/default.nix
++++ b/pkgs/development/python-modules/openstacksdk/default.nix
+@@ -11,12 +11,14 @@
+   keystoneauth1,
+   munch,
+   netifaces,
++  openstackdocstheme,
+   os-service-types,
    pbr,
-   six,
-+  setuptools,
-   sphinxHook,
-   wrapt,
-   callPackage,
-@@ -13,22 +14,23 @@
- buildPythonPackage rec {
-   pname = "debtcollector";
-   version = "3.0.0";
--  format = "setuptools";
-+  pyproject = true;
+   pythonOlder,
+   pyyaml,
+   requestsexceptions,
+   setuptools,
++  sphinxHook,
+ }:
  
+ buildPythonPackage rec {
+@@ -26,12 +28,29 @@ buildPythonPackage rec {
+ 
+   disabled = pythonOlder "3.7";
+ 
++  outputs = [
++    "out"
++    "man"
++  ];
++
    src = fetchPypi {
      inherit pname version;
-     hash = "sha256-KokX0lsOHx0NNl08HG7Px6UiselxbooaSpFRJvfM6m8=";
+     hash = "sha256-BghpDKN8pzMnsPo3YdF+ZTlb43/yALhzXY8kJ3tPSYA=";
    };
  
--  nativeBuildInputs = [
+-  build-system = [ setuptools ];
++  postPatch = ''
++    # Disable rsvgconverter not needed to build manpage
++    substituteInPlace doc/source/conf.py \
++      --replace-fail "'sphinxcontrib.rsvgconverter'," "#'sphinxcontrib.rsvgconverter',"
++  '';
++
 +  build-system = [
-     openstackdocstheme
-     pbr
++    openstackdocstheme
 +    setuptools
-     sphinxHook
-   ];
++    sphinxHook
++  ];
++
++  sphinxBuilders = [ "man" ];
  
-   sphinxBuilders = [ "man" ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     six
-     wrapt
-   ];
+   dependencies = [
+     platformdirs

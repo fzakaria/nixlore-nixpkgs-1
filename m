@@ -1,43 +1,43 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/17] python311Packages.python-manilaclient: use sphinxHook
-Date: Sat, 27 Jul 2024 19:18:22 +0000
-Message-ID: <330486.patch.91f804f53fe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/17] python311Packages.python-openstackclient: use sphinxHook
+Date: Sat, 27 Jul 2024 19:18:23 +0000
+Message-ID: <330486.patch.65d7a89e6027@nixpkgs.nixlore.dev>
 In-Reply-To: <330486@nixpkgs.nixlore.dev>
 References: <330486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330486/commits/91f804f53fe8456c11bad3f503eff959c6c2d673
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330486/commits/65d7a89e6027664a039327e9be49b306f216b5ce
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-manilaclient/default.nix | 14 ++++----------
- 1 file changed, 4 insertions(+), 10 deletions(-)
+ .../python-openstackclient/default.nix              | 13 ++++---------
+ 1 file changed, 4 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-manilaclient/default.nix b/pkgs/development/python-modules/python-manilaclient/default.nix
-index c3256d0d5447..a0bac66c204a 100644
---- a/pkgs/development/python-modules/python-manilaclient/default.nix
-+++ b/pkgs/development/python-modules/python-manilaclient/default.nix
-@@ -2,7 +2,6 @@
-   lib,
+diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
+index fc48197864ab..e77afb78c81b 100644
+--- a/pkgs/development/python-modules/python-openstackclient/default.nix
++++ b/pkgs/development/python-modules/python-openstackclient/default.nix
+@@ -3,7 +3,6 @@
    buildPythonPackage,
    fetchPypi,
+   ddt,
 -  installShellFiles,
-   pbr,
    openstackdocstheme,
-   oslo-config,
-@@ -12,7 +11,7 @@
-   prettytable,
-   requests,
-   simplejson,
+   osc-lib,
+   pbr,
+@@ -11,7 +10,7 @@
+   python-keystoneclient,
+   python-novaclient,
+   requests-mock,
 -  sphinx,
 +  sphinxHook,
-   sphinxcontrib-programoutput,
-   babel,
-   osc-lib,
-@@ -32,12 +31,13 @@ buildPythonPackage rec {
+   sphinxcontrib-apidoc,
+   stestr,
+ }:
+@@ -27,12 +26,13 @@ buildPythonPackage rec {
    };
  
    nativeBuildInputs = [
@@ -45,24 +45,23 @@ index c3256d0d5447..a0bac66c204a 100644
      openstackdocstheme
 -    sphinx
 +    sphinxHook
-     sphinxcontrib-programoutput
+     sphinxcontrib-apidoc
    ];
  
 +  sphinxBuilders = [ "man" ];
 +
    propagatedBuildInputs = [
+     osc-lib
      pbr
-     oslo-config
-@@ -53,12 +53,6 @@ buildPythonPackage rec {
-     debtcollector
+@@ -41,11 +41,6 @@ buildPythonPackage rec {
+     python-novaclient
    ];
  
 -  postInstall = ''
--    export PATH=$out/bin:$PATH
 -    sphinx-build -a -E -d doc/build/doctrees -b man doc/source doc/build/man
--    installManPage doc/build/man/python-manilaclient.1
+-    installManPage doc/build/man/openstack.1
 -  '';
 -
-   # Checks moved to 'passthru.tests' to workaround infinite recursion
-   doCheck = false;
- 
+   nativeCheckInputs = [
+     ddt
+     stestr

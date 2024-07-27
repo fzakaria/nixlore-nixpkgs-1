@@ -1,53 +1,90 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tests.overriding: structure tests as an attribut set
-Date: Sat, 27 Jul 2024 15:04:37 +0000
-Message-ID: <330434@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tests.overriding: structure tests as an attribut set
+Date: Sat, 27 Jul 2024 15:04:38 +0000
+Message-ID: <330434.patch.fdd16729a2dc@nixpkgs.nixlore.dev>
+In-Reply-To: <330434@nixpkgs.nixlore.dev>
+References: <330434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330434
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330434/commits/fdd16729a2dc80cf2b16d31542d24c7b8504f2c2
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR restructures the exposed `passthru.tests` of `tests.overriding` from a list to an attribute set, making individual tests accessible by their names.
-
-This is extracted from #330010 and implemented with currently available library functions. Whether to add `lib.concatMapStringAttrsSep` is still under discussion.
-
-Cc: @roberth
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux (no rebuild)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Make individual tests accessible via tests.override.tests.<name>
 ---
+ .../manual/release-notes/rl-2411.section.md   |  2 ++
+ pkgs/test/overriding.nix                      | 30 ++++++++-----------
+ 2 files changed, 15 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330434
-base-commit: 19e330cc3874651b656a3ae02ad63ec11fbffc27
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index c4de4128b040..243a6eaeb5fc 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -134,6 +134,8 @@
+   Refer to upstream [upgrade instructions](https://goteleport.com/docs/management/operations/upgrading/)
+   and [release notes for v16](https://goteleport.com/docs/changelog/#1600-061324).
+ 
++- `tests.overriding` has its `passthru.tests` restructured as an attribute set instead of a list, making individual tests accessible by their names.
++
+ - `vaultwarden` lost the capability to bind to privileged ports. If you rely on
+    this behavior, override the systemd unit to allow `CAP_NET_BIND_SERVICE` in
+    your local configuration.
+diff --git a/pkgs/test/overriding.nix b/pkgs/test/overriding.nix
+index f2519088f138..e4c1f257c819 100644
+--- a/pkgs/test/overriding.nix
++++ b/pkgs/test/overriding.nix
+@@ -5,33 +5,29 @@ let
+     let
+       p = pkgs.python3Packages.xpybutil.overridePythonAttrs (_: { dontWrapPythonPrograms = true; });
+     in
+-    [
+-      ({
+-        name = "overridePythonAttrs";
++    {
++      overridePythonAttrs = {
+         expr = !lib.hasInfix "wrapPythonPrograms" p.postFixup;
+         expected = true;
+-      })
+-      ({
+-        name = "repeatedOverrides-pname";
++      };
++      repeatedOverrides-pname = {
+         expr = repeatedOverrides.pname == "a-better-hello-with-blackjack";
+         expected = true;
+-      })
+-      ({
+-        name = "repeatedOverrides-entangled-pname";
++      };
++      repeatedOverrides-entangled-pname = {
+         expr = repeatedOverrides.entangled.pname == "a-better-figlet-with-blackjack";
+         expected = true;
+-      })
+-      ({
+-        name = "overriding-using-only-attrset";
++      };
++      overriding-using-only-attrset = {
+         expr = (pkgs.hello.overrideAttrs { pname = "hello-overriden"; }).pname == "hello-overriden";
+         expected = true;
+-      })
+-      ({
++      };
++      overriding-using-only-attrset-no-final-attrs = {
+         name = "overriding-using-only-attrset-no-final-attrs";
+         expr = ((stdenvNoCC.mkDerivation { pname = "hello-no-final-attrs"; }).overrideAttrs { pname = "hello-no-final-attrs-overridden"; }).pname == "hello-no-final-attrs-overridden";
+         expected = true;
+-      })
+-    ];
++      };
++    };
+ 
+   addEntangled = origOverrideAttrs: f:
+     origOverrideAttrs (
+@@ -62,5 +58,5 @@ stdenvNoCC.mkDerivation {
+   passthru = { inherit tests; };
+   buildCommand = ''
+     touch $out
+-  '' + lib.concatMapStringsSep "\n" (t: "([[ ${lib.boolToString t.expr} == ${lib.boolToString t.expected} ]] && echo '${t.name} success') || (echo '${t.name} fail' && exit 1)") tests;
++  '' + lib.concatStringsSep "\n" (lib.attrValues (lib.mapAttrs (name: t: "([[ ${lib.boolToString t.expr} == ${lib.boolToString t.expected} ]] && echo '${name} success') || (echo '${name} fail' && exit 1)") tests));
+ }

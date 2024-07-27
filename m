@@ -1,27 +1,17 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Should `meta.homepage` endswith a trailling `/`?
-Date: Sat, 27 Jul 2024 16:32:52 +0000
-Message-ID: <330032.c2254194344@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jul 2024 16:45:33 +0000
+Message-ID: <330032.c2254197043@nixpkgs.nixlore.dev>
 In-Reply-To: <330032@nixpkgs.nixlore.dev>
 References: <330032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330032#issuecomment-2254194344
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330032#issuecomment-2254197043
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's a matter of the style only for root paths (e.g. `example.com` and `example.com/` are equivalent).
+FWIW, I consider `https://example.com/` canonical for root paths, and my understanding is that the WHATWG URL Standard concurs (`new URL("https://example.com").href === "https://example.com/"`, `.origin === "https://example.com"`, `.pathname === "/"`, the results are the same for `"https://example.com/"`). Plus it just makes sense, since it results in `GET /`.
 
----
-
-For non-root paths they might point to different pages. Examples found in the Nixpkgs repo:
-- https://github.com/NixOS/nixpkgs/blob/3e02ed0e94c3f19b8caf1192d6297e06fccfe8a5/pkgs/applications/audio/brutefir/default.nix#L26
-  - [`https://torger.se/anders/brutefir.html`](https://torger.se/anders/brutefir.html) is valid.
-  - [`https://torger.se/anders/brutefir.html/`](https://torger.se/anders/brutefir.html/) is not valid.
-- https://github.com/NixOS/nixpkgs/blob/3e02ed0e94c3f19b8caf1192d6297e06fccfe8a5/pkgs/tools/package-management/pacman/default.nix#L127
-  - [`https://archlinux.org/pacman/`](https://archlinux.org/pacman/) is valid.
-  - [`https://archlinux.org/pacman`](https://archlinux.org/pacman) is not valid.
-
-If both are available, I'd suggest to use a canonical one or the one that responds with 200 OK rather than 301 Moved Permanently.
+But yes, other than that they’re absolutely not equivalent, so it doesn’t make sense to have a general rule. We could do a tree‐wide sweep to resolve 301 redirects or pick one arbitrarily when both are valid and return the exact same content, but I’m unconvinced it’s worth it.

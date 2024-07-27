@@ -1,15 +1,26 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openscad-unstable: 2024-03-10 -> 2024-07-24
-Date: Sat, 27 Jul 2024 13:51:04 +0000
-Message-ID: <330306.merged.1722088264@nixpkgs.nixlore.dev>
-In-Reply-To: <330306@nixpkgs.nixlore.dev>
-References: <330306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bindfs: fix darwin build by disabling system binding
+Date: Sat, 27 Jul 2024 13:51:09 +0000
+Message-ID: <330366.rc1693961373@nixpkgs.nixlore.dev>
+In-Reply-To: <330366.patch.3d54e5af5c02@nixpkgs.nixlore.dev>
+References: <330366@nixpkgs.nixlore.dev> <330366.patch.3d54e5af5c02@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330306
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330366#discussion_r1693961373
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02b71e2685475e9e1318bd595aa3de0bdcb0ffe9.
+> diff --git a/pkgs/tools/filesystems/bindfs/default.nix b/pkgs/tools/filesystems/bindfs/default.nix
+> @@ -21,6 +21,10 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    buildInputs = if stdenv.isDarwin then [ fuse ] else [ fuse3 ];
+>  
+> +  preConfigure = lib.optionalString stdenv.isDarwin ''
+> +    export configureFlags="--disable-macos-fs-link"
+> +  '';
+
+```suggestion
+  configureFlags = lib.optional stdenv.hostPlatform.isDarwin "--disable-macos-fs-link";
+```

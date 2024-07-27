@@ -1,15 +1,25 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "oddlama" <oddlama@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sbcl: 2.4.6 -> 2.4.7
-Date: Sat, 27 Jul 2024 19:23:59 +0000
-Message-ID: <330465.c2254233445@nixpkgs.nixlore.dev>
-In-Reply-To: <330465@nixpkgs.nixlore.dev>
-References: <330465@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wpa_supplicant/hostapd: 2.10 -> 2.11
+Date: Sat, 27 Jul 2024 19:24:11 +0000
+Message-ID: <330386.rc1694006982@nixpkgs.nixlore.dev>
+In-Reply-To: <330386.rc1693963376@nixpkgs.nixlore.dev>
+References: <330386@nixpkgs.nixlore.dev> <330386.rc1693963376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330465#issuecomment-2254233445
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330386#discussion_r1694006982
+X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sbcl.pkgs.iolib
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27763,9 +27763,7 @@ with pkgs;
+>  
+>    wpa_supplicant = callPackage ../os-specific/linux/wpa_supplicant { };
+>  
+> -  wpa_supplicant_ro_ssids = wpa_supplicant.override {
+> -    readOnlyModeSSIDs = true;
+> -  };
+> +  wpa_supplicant_ro_ssids = wpa_supplicant;
+
+Yes that should be fine, thanks!

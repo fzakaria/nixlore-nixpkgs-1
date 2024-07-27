@@ -1,15 +1,23 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] treewide: fix packages that use cmake strict deps when cmake strict deps works
-Date: Sat, 27 Jul 2024 19:19:23 +0000
-Message-ID: <324545.merged.1722107963@nixpkgs.nixlore.dev>
-In-Reply-To: <324545@nixpkgs.nixlore.dev>
-References: <324545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
+Date: Sat, 27 Jul 2024 20:42:24 +0000
+Message-ID: <324127.rc1694015524@nixpkgs.nixlore.dev>
+In-Reply-To: <324127.patch.cedcd9f4f02c@nixpkgs.nixlore.dev>
+References: <324127@nixpkgs.nixlore.dev> <324127.patch.cedcd9f4f02c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324545
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1694015524
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63cc38bf1048e62014b262ef2822640dd961d8cd.
+> diff --git a/nixos/modules/services/web-apps/immich.nix b/nixos/modules/services/web-apps/immich.nix
+> @@ -0,0 +1,283 @@
+> +{
+> +  config,
+> +  lib,
+> +  pkgs,
+> +  self,
+
+definition `self` is not used

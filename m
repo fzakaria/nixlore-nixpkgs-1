@@ -1,15 +1,19 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] grafana: 10.4.5 -> 10.4.6
-Date: Sat, 27 Jul 2024 10:38:08 +0000
-Message-ID: <330257.merged.1722076688@nixpkgs.nixlore.dev>
-In-Reply-To: <330257@nixpkgs.nixlore.dev>
-References: <330257@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] proton-pass: 1.20.1 -> 1.20.2
+Date: Sat, 27 Jul 2024 10:40:46 +0000
+Message-ID: <330185.c2254109848@nixpkgs.nixlore.dev>
+In-Reply-To: <330185@nixpkgs.nixlore.dev>
+References: <330185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330257
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330185#issuecomment-2254109848
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 629bb6ddf5ea06df3b0e55515d8d660ebd84218e.
+Result of `nixpkgs-review pr 330185` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- proton-pass

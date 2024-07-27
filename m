@@ -1,42 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "armijnhemel" <armijnhemel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tabiew: 0.6.0 -> 0.6.1
-Date: Sat, 27 Jul 2024 12:14:03 +0000
-Message-ID: <330397.patch.6f4f3086c38b@nixpkgs.nixlore.dev>
-In-Reply-To: <330397@nixpkgs.nixlore.dev>
-References: <330397@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_memray_1.11.0_=E2=86=92_1.13.4?=
+Date: Sat, 27 Jul 2024 12:15:39 +0000
+Message-ID: <330398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330397/commits/6f4f3086c38b6b53c544de757f84fba8271cf520
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330398
+X-GitHub-Login: armijnhemel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ta/tabiew/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: memray
+- Latest released version: 1.13.4
 
-diff --git a/pkgs/by-name/ta/tabiew/package.nix b/pkgs/by-name/ta/tabiew/package.nix
-index a4367bdf43fb..bc5bf7e69cc3 100644
---- a/pkgs/by-name/ta/tabiew/package.nix
-+++ b/pkgs/by-name/ta/tabiew/package.nix
-@@ -5,16 +5,16 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "tabiew";
--  version = "0.6.0";
-+  version = "0.6.1";
- 
-   src = fetchFromGitHub {
-     owner = "shshemi";
-     repo = "tabiew";
-     rev = "v${version}";
--    hash = "sha256-Sui2UX2EWXgtkU83tb2QP0EQCImAvWrR2dYkfXjqDdc=";
-+    hash = "sha256-WnIlGWfIoCq9jrMG9SI3zYFs6ItjrMFF6KiNYkiA9Ag=";
-   };
- 
--  cargoHash = "sha256-QEuO5Jtv9xw9W2jI2g3pJENi/CQcFsC3PCc63v2Cd40=";
-+  cargoHash = "sha256-lB6EaJnPoUxB+cs6rmiiOmgoOo+kzETRwKWbtsik42A=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+- Current version on the unstable channel: 1.11.0
+- Current version on the stable/release channel: 1.11.0
+
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+Additionally, memray introduced a dependency on Textual in 1.11.0 for "live mode", which has not yet been incorporated (but which I think is probably one of the cooler new features).
+
+**Notify maintainers**
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330398

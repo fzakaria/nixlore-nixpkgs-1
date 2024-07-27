@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cri-tools: fix cross compilation
-Date: Sat, 27 Jul 2024 21:58:12 +0000
-Message-ID: <330495.merged.1722117492@nixpkgs.nixlore.dev>
-In-Reply-To: <330495@nixpkgs.nixlore.dev>
-References: <330495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: fix on darwin
+Date: Sat, 27 Jul 2024 22:00:13 +0000
+Message-ID: <330513.c2254264587@nixpkgs.nixlore.dev>
+In-Reply-To: <330513@nixpkgs.nixlore.dev>
+References: <330513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330495
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330513#issuecomment-2254264587
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 918a1f795e75bfce42c9665487fe329161319e45.
+Result of `nixpkgs-review pr 330513` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)

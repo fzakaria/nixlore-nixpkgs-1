@@ -1,51 +1,83 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openstackclient-full: init
-Date: Sat, 27 Jul 2024 17:48:31 +0000
-Message-ID: <330474@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openstackclient-full: init
+Date: Sat, 27 Jul 2024 17:48:32 +0000
+Message-ID: <330474.patch.b5fc3a09e191@nixpkgs.nixlore.dev>
+In-Reply-To: <330474@nixpkgs.nixlore.dev>
+References: <330474@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330474
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330474/commits/b5fc3a09e191b7401d52b4226fc8ebce8dd7051e
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Goal of this package is to package OpenStack client with all available
+OpenStack CLI plugins in NixOS.
 
-Goal of this package is to package OpenStack client with all the available OpenStack CLI plugins in NixOS.
-
-I suggest creating a new openstackclient-full package, rather than adding the CLI plugins to the openstackclient, which should remain minimal to give the user the choice of using one of these two versions.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See https://github.com/openstack/python-openstackclient/blob/master/doc/source/contributor/plugins.rst
 ---
+ .../python-openstackclient/default.nix         | 18 +++++++++++++++++-
+ pkgs/top-level/all-packages.nix                |  3 +++
+ 2 files changed, 20 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330474
-base-commit: bc7808397cb68f8e95a3e02d18294d673da4224b
+diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
+index 50aa590d6b6a..7460aab4dbbc 100644
+--- a/pkgs/development/python-modules/python-openstackclient/default.nix
++++ b/pkgs/development/python-modules/python-openstackclient/default.nix
+@@ -6,8 +6,13 @@
+   openstackdocstheme,
+   osc-lib,
+   pbr,
++  python-barbicanclient,
+   python-cinderclient,
++  python-designateclient,
++  python-heatclient,
++  python-ironicclient,
+   python-keystoneclient,
++  python-manilaclient,
+   python-novaclient,
+   requests-mock,
+   setuptools,
+@@ -45,8 +50,8 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
+     ddt
+-    stestr
+     requests-mock
++    stestr
+   ];
+ 
+   checkPhase = ''
+@@ -57,6 +62,17 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "openstackclient" ];
+ 
++  passthru.optional-dependencies = {
++    # See https://github.com/openstack/python-openstackclient/blob/master/doc/source/contributor/plugins.rst
++    cli-plugins = [
++      python-barbicanclient
++      python-designateclient
++      python-heatclient
++      python-ironicclient
++      python-manilaclient
++    ];
++  };
++
+   meta = with lib; {
+     description = "OpenStack Command-line Client";
+     mainProgram = "openstack";
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index de8370e44f07..1bcb4eedce44 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -23337,6 +23337,9 @@ with pkgs;
+   openslp = callPackage ../development/libraries/openslp { };
+ 
+   openstackclient = with python311Packages; toPythonApplication python-openstackclient;
++  openstackclient-full = openstackclient.overridePythonAttrs (oldAttrs: {
++    dependencies = oldAttrs.dependencies ++ oldAttrs.passthru.optional-dependencies.cli-plugins;
++  });
+   barbicanclient = with python311Packages; toPythonApplication python-barbicanclient;
+   glanceclient = with python311Packages; toPythonApplication python-glanceclient;
+   heatclient = with python311Packages; toPythonApplication python-heatclient;

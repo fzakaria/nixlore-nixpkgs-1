@@ -1,56 +1,18 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "greydot" <greydot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: dooit
-Date: Sat, 27 Jul 2024 19:07:24 +0000
-Message-ID: <330380.c2254230067@nixpkgs.nixlore.dev>
-In-Reply-To: <330380@nixpkgs.nixlore.dev>
-References: <330380@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] solo5: fix tests with qemu 9 without enabling ACPI
+Date: Sat, 27 Jul 2024 19:08:15 +0000
+Message-ID: <330164.c2254230251@nixpkgs.nixlore.dev>
+In-Reply-To: <330164@nixpkgs.nixlore.dev>
+References: <330164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330380#issuecomment-2254230067
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330164#issuecomment-2254230251
+X-GitHub-Login: greydot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-If you do not ping listed maintainers for `dooit` package (ie in `Notify maintainers`) they are not going to see this issue.
+> Was this not fixed by #321975?
 
-Ping:
-@khaneliman @wesleyjrz
-
-Log with full chain:
-```text
-error:
-       … while evaluating derivation 'dooit-2.2.0'
-       … while evaluating attribute 'propagatedBuildInputs' of derivation 'dooit-2.2.0'
-       … while evaluating derivation 'python3.12-textual-0.72.0'
-       … while evaluating attribute 'nativeBuildInputs' of derivation 'python3.12-textual-0.72.0'
-       … while evaluating derivation 'python3.12-tree-sitter-languages-1.10.2'
-       … while evaluating attribute 'propagatedBuildInputs' of derivation 'python3.12-tree-sitter-languages-1.10.2'
-       error: tree-sitter0_21-0.21.3 not supported for interpreter python3.12
-```
-
-I assume from this fix for `autotools-language-server` (`tree-sitter0_21` was added with it in #316901):
-https://github.com/NixOS/nixpkgs/pull/326135
-the intended way to fix it is to use `python311` for `dooit` and not fix `tree-sitter0_21` build for python 3.12.
-```diff
-diff --git a/pkgs/by-name/do/dooit/package.nix b/pkgs/by-name/do/dooit/package.nix
-index ea549fff7196..bdc54b3f5dee 100644
---- a/pkgs/by-name/do/dooit/package.nix
-+++ b/pkgs/by-name/do/dooit/package.nix
-@@ -1,11 +1,14 @@
- { lib
- , fetchFromGitHub
- , dooit
--, python3
-+, python311
- , testers
- , nix-update-script
- }:
-
-+let
-+  python3 = python311;
-+in
- python3.pkgs.buildPythonApplication rec {
-   pname = "dooit";
-   version = "2.2.0";
-```
+Oh true. I was running an old version and didn't have that.
+Anyhow, this version would be closer to the original tests since it runs with ACPI disabled. Not sure if this makes any difference for Solo5 testsuite. Up to you.

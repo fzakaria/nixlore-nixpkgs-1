@@ -1,15 +1,24 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-07-20
-Date: Sat, 27 Jul 2024 16:49:12 +0000
-Message-ID: <328673.c2254197881@nixpkgs.nixlore.dev>
-In-Reply-To: <328673@nixpkgs.nixlore.dev>
-References: <328673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zynaddsubfx: hardcode system installed banks & presets
+Date: Sat, 27 Jul 2024 17:06:23 +0000
+Message-ID: <329041.c2254201878@nixpkgs.nixlore.dev>
+In-Reply-To: <329041@nixpkgs.nixlore.dev>
+References: <329041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328673#issuecomment-2254197881
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329041#issuecomment-2254201878
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry for the noise, you can just skip nixf-tidy and nixfmt check by adding `[skip treewide]` to PR title
+Result of `nixpkgs-review pr 329041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- zynaddsubfx
+- zynaddsubfx-fltk
+- zynaddsubfx-fltk.doc
+- zynaddsubfx-ntk
+- zynaddsubfx-ntk.doc
+- zynaddsubfx.doc

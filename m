@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pidginPackages: re-add recurseIntoAttrs
-Date: Sat, 27 Jul 2024 05:57:15 +0000
-Message-ID: <330220.c2253794899@nixpkgs.nixlore.dev>
-In-Reply-To: <330220@nixpkgs.nixlore.dev>
-References: <330220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imhex-bin: init at 1.35.4
+Date: Sat, 27 Jul 2024 05:58:21 +0000
+Message-ID: <330284.c2253795983@nixpkgs.nixlore.dev>
+In-Reply-To: <330284@nixpkgs.nixlore.dev>
+References: <330284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330220#issuecomment-2253794899
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330284#issuecomment-2253795983
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't mean to imply there was any eval failure.
+While conversation and work is ongoing on the [collaborative source PR](https://github.com/NixOS/nixpkgs/pull/330303) mind converting this one to a draft, @pcasaretto? We can always come back to this one later.

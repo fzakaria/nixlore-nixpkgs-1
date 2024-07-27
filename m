@@ -1,29 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] remind: 05.00.01 -> 05.00.02
-Date: Sat, 27 Jul 2024 18:34:03 +0000
-Message-ID: <330300.rc1694001623@nixpkgs.nixlore.dev>
-In-Reply-To: <330300.rc1693703344@nixpkgs.nixlore.dev>
-References: <330300@nixpkgs.nixlore.dev> <330300.rc1693703344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rnote: 0.10.2 -> 0.11.0
+Date: Sat, 27 Jul 2024 18:36:09 +0000
+Message-ID: <330288.r2203220689@nixpkgs.nixlore.dev>
+In-Reply-To: <330288@nixpkgs.nixlore.dev>
+References: <330288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330300#discussion_r1694001623
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330288#pullrequestreview-2203220689
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/remind/package.nix b/pkgs/by-name/re/remind/package.nix
-> @@ -1,32 +1,36 @@
-> [...]
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchurl,
-> +  tk,
-> +  tcllib,
-> +  tcl,
-> +  tkremind ? true,
+Approved.
 
-Now it has a Wiki page!
+Tested on x86_64-linux, LGTM!
 
-https://wiki.nixos.org/wiki/Nix_Cookbook#Deprecating_a_specific_input_parameter_in_mkDerivation-style_packages
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

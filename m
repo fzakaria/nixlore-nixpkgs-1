@@ -1,164 +1,62 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "fsagbuya" <fsagbuya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tempora: 5.6.0 -> 5.7.0
-Date: Sat, 27 Jul 2024 04:01:09 +0000
-Message-ID: <330141.c2253743808@nixpkgs.nixlore.dev>
-In-Reply-To: <330141@nixpkgs.nixlore.dev>
-References: <330141@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.passlib: fix bcrypt version compatibility issue
+Date: Sat, 27 Jul 2024 04:06:06 +0000
+Message-ID: <330315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330141#issuecomment-2253743808
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330315
+X-GitHub-Login: fsagbuya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330141` at d2db417d run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  2 packages marked as broken and skipped:
+Fix for AttributeError in passlib `1.7.4` for bcript `4.1.1+`.
 
-- spring
-- springLobby
+See: https://foss.heptapod.net/python-libs/passlib/-/issues/190
 
-  16 packages failed to build:
+It seems a fix is pending in version `1.7.5` but still no update upstream.
 
-- ceph <https://gist.github.com/natsukium/fb1304ade2a05cefb57d0f581ffde438> (ceph-dev)
-- ceph-client
-- ceph-csi
-- ceph.dev <https://gist.github.com/natsukium/ba8ee981df21234fb990f193a760da97> (ceph-dev.dev)
-- ceph.doc <https://gist.github.com/natsukium/a928f83abe3b856453e35fc44b1986a6> (ceph-dev.doc)
-- libceph <https://gist.github.com/natsukium/4acc3d132dd880e846dc0c60868636d7> (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
-- ceph.man <https://gist.github.com/natsukium/65b6cf1522d7b37655a36a6146f0bac7> (ceph-dev.man)
-- flexget <https://gist.github.com/natsukium/910d4f37456e2d786e79b43041e9a1d2>
-- qemu_full
-- qemu_full.debug
-- qemu_full.ga
-- quickemu
-- quickgui
-- sambaFull (samba4Full)
-- sambaFull.dev (samba4Full.dev)
-- sambaFull.man (samba4Full.man)
+Error log:
+```
+(trapped) error reading bcrypt version
+Traceback (most recent call last):
+  File "/nix/store/r1bymqkga7hhh55m0c5sckpaz3p1kxqj-python3.11-passlib-1.7.4/lib/python3.11/site-packages/passlib/handlers/bcrypt.py", line 620, in _load_backend_mixin
+    version = _bcrypt.__about__.__version__
+              ^^^^^^^^^^^^^^^^^
+AttributeError: module 'bcrypt' has no attribute '__about__'
+```
+## Things done
 
-  122 packages built successfully:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- adapta-gtk-theme
-- arc-theme
-- arx-libertatis
-- asciidoc-full
-- asciidoc-full-with-plugins
-- ayu-theme-gtk
-- breeze-hacked-cursor-theme
-- capitaine-cursors
-- catppuccin-cursors
-- catppuccin-cursors.frappeBlue
-- catppuccin-cursors.frappeDark
-- catppuccin-cursors.frappeFlamingo
-- catppuccin-cursors.frappeGreen
-- catppuccin-cursors.frappeLavender
-- catppuccin-cursors.frappeLight
-- catppuccin-cursors.frappeMaroon
-- catppuccin-cursors.frappeMauve
-- catppuccin-cursors.frappePeach
-- catppuccin-cursors.frappePink
-- catppuccin-cursors.frappeRed
-- catppuccin-cursors.frappeRosewater
-- catppuccin-cursors.frappeSapphire
-- catppuccin-cursors.frappeSky
-- catppuccin-cursors.frappeTeal
-- catppuccin-cursors.frappeYellow
-- catppuccin-cursors.latteBlue
-- catppuccin-cursors.latteDark
-- catppuccin-cursors.latteFlamingo
-- catppuccin-cursors.latteGreen
-- catppuccin-cursors.latteLavender
-- catppuccin-cursors.latteLight
-- catppuccin-cursors.latteMaroon
-- catppuccin-cursors.latteMauve
-- catppuccin-cursors.lattePeach
-- catppuccin-cursors.lattePink
-- catppuccin-cursors.latteRed
-- catppuccin-cursors.latteRosewater
-- catppuccin-cursors.latteSapphire
-- catppuccin-cursors.latteSky
-- catppuccin-cursors.latteTeal
-- catppuccin-cursors.latteYellow
-- catppuccin-cursors.macchiatoBlue
-- catppuccin-cursors.macchiatoDark
-- catppuccin-cursors.macchiatoFlamingo
-- catppuccin-cursors.macchiatoGreen
-- catppuccin-cursors.macchiatoLavender
-- catppuccin-cursors.macchiatoLight
-- catppuccin-cursors.macchiatoMaroon
-- catppuccin-cursors.macchiatoMauve
-- catppuccin-cursors.macchiatoPeach
-- catppuccin-cursors.macchiatoPink
-- catppuccin-cursors.macchiatoRed
-- catppuccin-cursors.macchiatoRosewater
-- catppuccin-cursors.macchiatoSapphire
-- catppuccin-cursors.macchiatoSky
-- catppuccin-cursors.macchiatoTeal
-- catppuccin-cursors.macchiatoYellow
-- catppuccin-cursors.mochaBlue
-- catppuccin-cursors.mochaDark
-- catppuccin-cursors.mochaFlamingo
-- catppuccin-cursors.mochaGreen
-- catppuccin-cursors.mochaLavender
-- catppuccin-cursors.mochaLight
-- catppuccin-cursors.mochaMaroon
-- catppuccin-cursors.mochaMauve
-- catppuccin-cursors.mochaPeach
-- catppuccin-cursors.mochaPink
-- catppuccin-cursors.mochaRed
-- catppuccin-cursors.mochaRosewater
-- catppuccin-cursors.mochaSapphire
-- catppuccin-cursors.mochaSky
-- catppuccin-cursors.mochaTeal
-- catppuccin-cursors.mochaYellow
-- cinnamon-screensaver
-- clevis
-- clevis.man
-- coreboot-configurator
-- cwltool
-- dblatexFull
-- disorderfs
-- emojione
-- errbot
-- fava
-- fim
-- find-billy
-- frigate
-- hackneyed
-- heisenbridge
-- hikounomizu
-- home-assistant-component-tests.abode
-- inkscape
-- inkscape-extensions.textext
-- inkscape-with-extensions
-- iso-flags
-- iso-flags-png-320x240
-- k40-whisperer
-- kabeljau
-- rep (kakounePlugins.rep)
-- luksmeta
-- mate.mate-panel-with-applets
-- mate.mate-utils
-- material-cursors
-- mnemosyne
-- mojave-gtk-theme
-- numix-cursor-theme
-- numix-solarized-gtk-theme
-- pip-audit
-- plata-theme
-- poetry
-- poetryPlugins.poetry-audit-plugin
-- poetryPlugins.poetry-plugin-up
-- pop-gtk-theme
-- powerhub
-- pyload-ng
-- sabnzbd
-- sherlock
-- snapcraft
-- tang
-- tang.man
-- vimix-cursors
-- volantes-cursors
-- wpa_supplicant_gui
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330315
+base-commit: daacb4e2e090f04b59d5735066c547e0ec6f0a5d

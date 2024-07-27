@@ -1,49 +1,61 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] buildFHSEnv: replace all chroot occurences with generic names
-Date: Sat, 27 Jul 2024 18:22:11 +0000
-Message-ID: <330478@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] buildFHSEnv: replace all chroot occurences with generic names
+Date: Sat, 27 Jul 2024 18:22:12 +0000
+Message-ID: <330478.patch.cd11c4bba3b1@nixpkgs.nixlore.dev>
+In-Reply-To: <330478@nixpkgs.nixlore.dev>
+References: <330478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330478
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330478/commits/cd11c4bba3b17d3c7b1eb339f49be2ea759bbe8c
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Because it is no chroot.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Atemu <git@atemu.net>
 ---
+ .../build-fhsenv-bubblewrap/buildFHSEnv.nix            | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330478
-base-commit: 2f8754457b3dbebd212ed977cb0ee1bdabdc5958
+diff --git a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
+index ffd19cfd4a8a..c00aff0b2288 100644
+--- a/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
++++ b/pkgs/build-support/build-fhsenv-bubblewrap/buildFHSEnv.nix
+@@ -51,7 +51,7 @@ let
+   # list of packages which are for x86 (only multiPkgs, only for x86_64 hosts)
+   multiPaths = multiPkgs pkgsi686Linux;
+ 
+-  # base packages of the chroot
++  # base packages of the fhsenv
+   # these match the host's architecture, glibc_multi is used for multilib
+   # builds. glibcLocales must be before glibc or glibc_multi as otherwiese
+   # the wrong LOCALE_ARCHIVE will be used where only C.UTF-8 is available.
+@@ -84,7 +84,7 @@ let
+   '';
+ 
+   etcProfile = writeText "profile" ''
+-    export PS1='${name}-chrootenv:\u@\h:\w\$ '
++    export PS1='${name}-fhsenv:\u@\h:\w\$ '
+     export LOCALE_ARCHIVE='/usr/lib/locale/locale-archive'
+     export LD_LIBRARY_PATH="/run/opengl-driver/lib:/run/opengl-driver-32/lib''${LD_LIBRARY_PATH:+:}$LD_LIBRARY_PATH"
+     export PATH="/run/wrappers/bin:/usr/bin:/usr/sbin:$PATH"
+@@ -123,8 +123,8 @@ let
+     ${profile}
+   '';
+ 
+-  # Compose /etc for the chroot environment
+-  etcPkg = runCommandLocal "${name}-chrootenv-etc" { } ''
++  # Compose /etc for the fhs environment
++  etcPkg = runCommandLocal "${name}-fhs-etc" { } ''
+     mkdir -p $out/etc
+     pushd $out/etc
+ 
+@@ -215,7 +215,7 @@ let
+                  then setupLibDirsTarget
+                  else setupLibDirsMulti;
+ 
+-  # the target profile is the actual profile that will be used for the chroot
++  # the target profile is the actual profile that will be used for the fhs
+   setupTargetProfile = ''
+     mkdir -m0755 usr
+     pushd usr

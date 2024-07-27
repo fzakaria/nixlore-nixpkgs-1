@@ -1,21 +1,19 @@
-From: "pcasaretto" <pcasaretto@users.noreply.github.com>
+From: "derekcollison" <derekcollison@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Sat, 27 Jul 2024 21:37:12 +0000
-Message-ID: <330303.c2254260318@nixpkgs.nixlore.dev>
-In-Reply-To: <330303@nixpkgs.nixlore.dev>
-References: <330303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.10.17 -> 2.10.18
+Date: Sat, 27 Jul 2024 21:38:41 +0000
+Message-ID: <330516.r2203236676@nixpkgs.nixlore.dev>
+In-Reply-To: <330516@nixpkgs.nixlore.dev>
+References: <330516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2254260318
-X-GitHub-Login: pcasaretto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330516#pullrequestreview-2203236676
+X-GitHub-Login: derekcollison
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/user-attachments/assets/77908d64-14d6-4dcf-90c1-ead43b0c2080
+Approved.
 
-The official version has all these resources packaged in.
+LGTM
 
-Our version is rather barren 😅
-
-https://github.com/user-attachments/assets/43b33fcd-45a3-45c3-a0f3-12e62833e06d
+Reviewed-by: derekcollison <derekcollison@users.noreply.github.com>

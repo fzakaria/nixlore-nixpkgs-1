@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python3Packages.pygeoip: drop
-Date: Sat, 27 Jul 2024 21:26:09 +0000
-Message-ID: <330509.c2254258298@nixpkgs.nixlore.dev>
-In-Reply-To: <330509@nixpkgs.nixlore.dev>
-References: <330509@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: fix on darwin
+Date: Sat, 27 Jul 2024 21:26:23 +0000
+Message-ID: <330513.r2203235617@nixpkgs.nixlore.dev>
+In-Reply-To: <330513@nixpkgs.nixlore.dev>
+References: <330513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330509#issuecomment-2254258298
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330513#pullrequestreview-2203235617
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@mog (sopel maintainer)
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

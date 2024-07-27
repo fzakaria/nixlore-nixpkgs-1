@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] starship: 1.20.0 -> 1.20.1
-Date: Sat, 27 Jul 2024 20:48:35 +0000
-Message-ID: <330426.merged.1722113315@nixpkgs.nixlore.dev>
-In-Reply-To: <330426@nixpkgs.nixlore.dev>
-References: <330426@nixpkgs.nixlore.dev>
+Subject: Re: cannot pass in spaces with --add-flags with makeBinaryWrapper
+Date: Sat, 27 Jul 2024 20:49:02 +0000
+Message-ID: <330471.c2254251026@nixpkgs.nixlore.dev>
+In-Reply-To: <330471@nixpkgs.nixlore.dev>
+References: <330471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330426
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330471#issuecomment-2254251026
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67fe42cd0fc0404b9d3e14c3fa818031eb3e8496.
+You're right, it doesn't matter for the current implementation. Though, with structuredAttrs we could implement makeWrapper differently, using derivation arguments. E.g.
+
+```nix
+stdenv.mkDerivation {
+...
+wrapPrograms = [
+  {
+    path = "bin/example";
+    addFlags = [ "--cmd" "foo bar" ];
+  }
+];
+}
+```

@@ -1,15 +1,27 @@
-From: "ahuston-0" <ahuston-0@users.noreply.github.com>
+From: "lavafroth" <lavafroth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing to create a docker image with runAsRoot
-Date: Fri, 26 Jul 2024 21:41:52 +0000
-Message-ID: <325308.c2253546200@nixpkgs.nixlore.dev>
-In-Reply-To: <325308@nixpkgs.nixlore.dev>
-References: <325308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] seagoat: init at 0.50.1
+Date: Sat, 27 Jul 2024 15:47:42 +0000
+Message-ID: <325545.rc1693979102@nixpkgs.nixlore.dev>
+In-Reply-To: <325545.rc1675662905@nixpkgs.nixlore.dev>
+References: <325545@nixpkgs.nixlore.dev> <325545.rc1675662905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325308#issuecomment-2253546200
-X-GitHub-Login: ahuston-0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325545#discussion_r1693979102
+X-GitHub-Login: lavafroth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah that's not a problem. I have the sandbox to work off of and can figure it out from there hopefully. Thank you for all the help
+> diff --git a/pkgs/by-name/se/seagoat/package.nix b/pkgs/by-name/se/seagoat/package.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +  ];
+> +
+> +  src = fetchPypi {
+> +    inherit pname version;
+> +    hash = "sha256-MnRUl6hDfl1NGcV2cXZO+WxVqWUD4TmhP+KkMEYVve8=";
+> +  };
+> +
+> +  stop-words = python3Packages.buildPythonApplication rec {
+
+Apologies for necrobumping but would you still require me to package `stop-words` separately?

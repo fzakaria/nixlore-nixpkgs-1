@@ -2,11 +2,11 @@ From: "nixf-tidy-review" <nixf-tidy-review@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Imhex darwin
 Date: Sat, 27 Jul 2024 21:40:00 +0000
-Message-ID: <330303.rc1694021356@nixpkgs.nixlore.dev>
+Message-ID: <330303.rc1694021358@nixpkgs.nixlore.dev>
 In-Reply-To: <330303.patch.19c568f3871f@nixpkgs.nixlore.dev>
 References: <330303@nixpkgs.nixlore.dev> <330303.patch.19c568f3871f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#discussion_r1694021356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#discussion_r1694021358
 X-GitHub-Login: nixf-tidy-review
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    mv $out/imhex.app $out/Applications
 > +    install_name_tool \
 
-unexpected text
+expected }

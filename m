@@ -1,32 +1,53 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "kylehendricks" <kylehendricks@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: prismlauncher: 1.20.5+ of minecraft (java 21) cannot locate libpipewire-0.3.so.0 (openal)
-Date: Sat, 27 Jul 2024 11:44:49 +0000
-Message-ID: <330154.c2254125573@nixpkgs.nixlore.dev>
-In-Reply-To: <330154@nixpkgs.nixlore.dev>
-References: <330154@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gasket: 1.0-18-unstable-2023-09-05 -> 1.0-18-unstable-2024-04-25
+Date: Sat, 27 Jul 2024 11:45:23 +0000
+Message-ID: <330392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330154#issuecomment-2254125573
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330392
+X-GitHub-Login: kylehendricks
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can't reproduce this, but based on my local `/tmp/openal.log`
+## Description of changes
 
-```
-[ALSOFT] (WW) Failed to load libpipewire-0.3.so.0
-[ALSOFT] (WW) Failed to initialize backend "pipewire"
-[ALSOFT] (II) Key pulse/spawn-server not found
-[ALSOFT] (II) Initialized backend "pulse"
-[ALSOFT] (II) Added "pulse" for playback
-[ALSOFT] (II) Added "pulse" for capture
-```
+Fixes building on kernels >= 6.8
 
-I can assume that it works in my case because i have `pipewire-pulse` enabled and we [include](https://github.com/NixOS/nixpkgs/blob/a1cc729dcbc31d9b0d11d86dc7436163548a9665/pkgs/games/prismlauncher/wrapper.nix#L99) libpulseaudio in the wrapper. Could you check for config for [services.pipewire.pulse.enable](https://search.nixos.org/options?channel=24.05&from=0&size=50&sort=relevance&type=packages&query=pipewire.pulse)? Another workaround is to go to instance settings>workarounds and check "Use system installation of OpenAL."
+Diff: https://github.com/google/gasket-driver/compare/09385d..5815ee
 
-For maintainer: the top of the log output for Mojang's prebuild binaries reports
+Fixes: https://github.com/NixOS/nixpkgs/issues/329001
 
-> [ALSOFT] (II) Supported backends: pipewire, pulse, alsa, oss, jack, port, null, wave
+## Things done
 
-We should be linking libraries for all of these. I'll probably make a PR soon :p
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330392
+base-commit: 20345452845fa398b92561a19caaeaff0a97f85b

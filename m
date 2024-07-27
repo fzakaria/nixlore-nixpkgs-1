@@ -1,32 +1,40 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] git-blame-ignore-revs: add steam formatting commit
-Date: Sat, 27 Jul 2024 17:35:42 +0000
-Message-ID: <330468.patch.52cf1248c128@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] steam: drop game specific libraries now duplicated with steam own
+Date: Sat, 27 Jul 2024 17:35:43 +0000
+Message-ID: <330468.patch.ca0c4a606025@nixpkgs.nixlore.dev>
 In-Reply-To: <330468@nixpkgs.nixlore.dev>
 References: <330468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330468/commits/52cf1248c12866f2f58c03c7aedb3b4c0b1dec8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330468/commits/ca0c4a606025fb749a4d5e0c5e5d4df2db6503a8
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .git-blame-ignore-revs | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/games/steam/fhsenv.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-diff --git a/.git-blame-ignore-revs b/.git-blame-ignore-revs
-index fe5ae020247b..48bee84ab456 100644
---- a/.git-blame-ignore-revs
-+++ b/.git-blame-ignore-revs
-@@ -154,6 +154,9 @@ bdfde18037f8d9f9b641a4016c8ada4dc4cbf856
- # nixos/ollama: format with nixfmt-rfc-style (#329561)
- 246d1ee533810ac1946d863bbd9de9b525818d56
+diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
+index b897582da7a4..bca4c04882dd 100644
+--- a/pkgs/games/steam/fhsenv.nix
++++ b/pkgs/games/steam/fhsenv.nix
+@@ -206,7 +206,6 @@ in buildFHSEnv rec {
+     gst_all_1.gst-plugins-ugly
+     gst_all_1.gst-plugins-base
+     json-glib # paradox launcher (Stellaris)
+-    libdrm
+     libxkbcommon # paradox launcher
+     libvorbis # Dead Cells
+     libxcrypt # Alien Isolation, XCOM 2, Company of Heroes 2
+@@ -223,9 +222,7 @@ in buildFHSEnv rec {
+     zlib
+     atk
+     cairo
+-    freetype
+     gdk-pixbuf
+-    fontconfig
  
-+# steam: cleanup (#216972)
-+ad815aebfbfe1415ff6436521d545029c803c3fb
-+
- # nixos/nvidia: apply nixfmt-rfc-style (#313440)
- fbdcdde04a7caa007e825a8b822c75fab9adb2d6
- 
+     # Prison Architect
+     libGLU

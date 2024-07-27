@@ -1,30 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "antholeole" <antholeole@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnu-cobol: 3.1.2 -> 3.2
-Date: Fri, 26 Jul 2024 22:39:51 +0000
-Message-ID: <328342.rc1693658035@nixpkgs.nixlore.dev>
-In-Reply-To: <328342.patch.5df7117630c0@nixpkgs.nixlore.dev>
-References: <328342@nixpkgs.nixlore.dev> <328342.patch.5df7117630c0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kakounePlugins.hop-kak: init at 0.2.0
+Date: Sat, 27 Jul 2024 01:17:39 +0000
+Message-ID: <328538.rc1693717543@nixpkgs.nixlore.dev>
+In-Reply-To: <328538.rc1692419227@nixpkgs.nixlore.dev>
+References: <328538@nixpkgs.nixlore.dev> <328538.rc1692419227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328342#discussion_r1693658035
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328538#discussion_r1693717543
+X-GitHub-Login: antholeole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/gnu-cobol/default.nix b/pkgs/development/compilers/gnu-cobol/default.nix
-> @@ -51,14 +53,27 @@ stdenv.mkDerivation rec {
-> [...]
-> +    sed -i '2894s/^/AT_SKIP_IF([true])/' tests/testsuite.src/run_file.at
->    '';
+> diff --git a/pkgs/applications/editors/kakoune/plugins/overrides.nix b/pkgs/applications/editors/kakoune/plugins/overrides.nix
+> @@ -131,6 +132,41 @@ declare-option -hidden str ansi_filter %{'"$out"'/bin/kak-ansi-filter}
+>      '';
+>    });
 >  
->    preConfigure = ''
->      autoconf
->      aclocal
->      automake
-> +  '' + lib.optionalString (stdenv.isDarwin) ''
+> +  hop-kak = rustPlatform.buildRustPackage rec {
 
-```suggestion
-  '' + lib.optionalString stdenv.isDarwin ''
-```
-those are unnecessary. same below.
+where do you think it should go? this seems to be the file for kakoune plugins that have some build that is not just fetching.

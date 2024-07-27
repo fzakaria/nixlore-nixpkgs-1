@@ -1,26 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.rioxarray: 0.15.7 -> 0.17.0
-Date: Sat, 27 Jul 2024 19:59:02 +0000
-Message-ID: <328941.c2254240220@nixpkgs.nixlore.dev>
-In-Reply-To: <328941@nixpkgs.nixlore.dev>
-References: <328941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayland: don't propagate bin output
+Date: Sat, 27 Jul 2024 19:59:19 +0000
+Message-ID: <328804.c2254240278@nixpkgs.nixlore.dev>
+In-Reply-To: <328804@nixpkgs.nixlore.dev>
+References: <328804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328941#issuecomment-2254240220
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328804#issuecomment-2254240278
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 328941` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python311Packages.rio-tiler
-- python311Packages.rio-tiler.dist
-- python311Packages.rioxarray
-- python311Packages.rioxarray.dist
-- python312Packages.rio-tiler
-- python312Packages.rio-tiler.dist
-- python312Packages.rioxarray
-- python312Packages.rioxarray.dist
+It should be possible to re‐apply this now that @paparodeo’s work in https://github.com/NixOS/nixpkgs/pull/318226 has landed in `staging`.

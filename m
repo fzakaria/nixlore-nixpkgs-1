@@ -1,49 +1,65 @@
-From: "ck3d" <ck3d@users.noreply.github.com>
+From: =?utf-8?q?Christian_K=C3=B6gler?= <ck3d@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] local-ai: 2.18.1 -> 2.19.4
-Date: Sat, 27 Jul 2024 06:37:30 +0000
-Message-ID: <330331@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] local-ai: Switch test to llama 3.1
+Date: Sat, 27 Jul 2024 06:37:31 +0000
+Message-ID: <330331.patch.c8fd4604a3a3@nixpkgs.nixlore.dev>
+In-Reply-To: <330331@nixpkgs.nixlore.dev>
+References: <330331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330331/commits/c8fd4604a3a38da444165d947dea2c525c904cb4
 X-GitHub-Login: ck3d
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-update local-ai to latest version
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lo/local-ai/tests.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330331
-base-commit: d83edf3126b7f68d2ad3b030c143d382ca277b3b
+diff --git a/pkgs/by-name/lo/local-ai/tests.nix b/pkgs/by-name/lo/local-ai/tests.nix
+index 5740362f24ef..17119d2b250e 100644
+--- a/pkgs/by-name/lo/local-ai/tests.nix
++++ b/pkgs/by-name/lo/local-ai/tests.nix
+@@ -101,17 +101,16 @@ in
+ 
+       # https://localai.io/advanced/#full-config-model-file-reference
+       model-configs.${model} = rec {
+-        context_size = 8192;
++        context_size = 16 * 1024; # 128kb is possible, but needs 16GB RAM
+         backend = "llama-cpp";
+         parameters = {
+-          # https://huggingface.co/lmstudio-community/Meta-Llama-3-8B-Instruct-GGUF
+-          # https://ai.meta.com/blog/meta-llama-3/
++          # https://ai.meta.com/blog/meta-llama-3-1/
+           model = fetchurl {
+-            url = "https://huggingface.co/lmstudio-community/Meta-Llama-3-8B-Instruct-GGUF/resolve/main/Meta-Llama-3-8B-Instruct-Q4_K_M.gguf";
+-            sha256 = "ab9e4eec7e80892fd78f74d9a15d0299f1e22121cea44efd68a7a02a3fe9a1da";
++            url = "https://huggingface.co/lmstudio-community/Meta-Llama-3.1-8B-Instruct-GGUF/resolve/main/Meta-Llama-3.1-8B-Instruct-Q4_K_M.gguf";
++            sha256 = "f2be3e1a239c12c9f3f01a962b11fb2807f8032fdb63b0a5502ea42ddef55e44";
+           };
+           # defaults from:
+-          # https://deepinfra.com/meta-llama/Meta-Llama-3-8B-Instruct
++          # https://deepinfra.com/meta-llama/Meta-Llama-3.1-8B-Instruct
+           temperature = 0.7;
+           top_p = 0.9;
+           top_k = 0;
+@@ -135,7 +134,9 @@ in
+ 
+             {{.Content}}${builtins.head stopwords}'';
+ 
+-          chat = "<|begin_of_text|>{{.Input}}<|start_header_id|>assistant<|end_header_id|>";
++          chat = "{{.Input}}<|start_header_id|>assistant<|end_header_id|>";
++
++          completion = "{{.Input}}";
+         };
+       };
+ 
+@@ -185,7 +186,7 @@ in
+           machine.succeed("curl -f http://localhost:${port}/v1/chat/completions --json @${writers.writeJSON "request-chat-completions.json" requests.chat-completions} --output chat-completions.json")
+           machine.copy_from_vm("chat-completions.json")
+           machine.succeed("${jq}/bin/jq --exit-status 'debug | .object == \"chat.completion\"' chat-completions.json")
+-          machine.succeed("${jq}/bin/jq --exit-status 'debug | .choices | first.message.content | tonumber == 3' chat-completions.json")
++          machine.succeed("${jq}/bin/jq --exit-status 'debug | .choices | first.message.content | split(\" \") | last | tonumber == 3' chat-completions.json")
+ 
+           machine.succeed("curl -f http://localhost:${port}/v1/edits --json @${writers.writeJSON "request-edit-completions.json" requests.edit-completions} --output edit-completions.json")
+           machine.copy_from_vm("edit-completions.json")

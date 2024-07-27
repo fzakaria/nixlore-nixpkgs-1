@@ -1,15 +1,15 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "ArtemChandragupta" <ArtemChandragupta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ext4fuse: init at 0.1.3
-Date: Sat, 27 Jul 2024 19:51:03 +0000
-Message-ID: <330431.c2254238692@nixpkgs.nixlore.dev>
-In-Reply-To: <330431@nixpkgs.nixlore.dev>
-References: <330431@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: dooit
+Date: Sat, 27 Jul 2024 19:52:45 +0000
+Message-ID: <330380.c2254239010@nixpkgs.nixlore.dev>
+In-Reply-To: <330380@nixpkgs.nixlore.dev>
+References: <330380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330431#issuecomment-2254238692
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330380#issuecomment-2254239010
+X-GitHub-Login: ArtemChandragupta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please format the file with `nixfmt-rfc-style`, as [GitHub action complains about](https://github.com/NixOS/nixpkgs/actions/runs/10125652221/job/28001375437?pr=330431).
+Oh, sorry, I made a mistake with the formatting when I mentioned the package maintainer, I left it in the comment

@@ -1,44 +1,27 @@
-From: "Florian Brandes" <florian.brandes@posteo.de>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] radicle-httpd: 0.14.0 -> 0.15.0
-Date: Sat, 27 Jul 2024 08:09:04 +0000
-Message-ID: <330357.patch.ad7d5a8764f8@nixpkgs.nixlore.dev>
-In-Reply-To: <330357@nixpkgs.nixlore.dev>
-References: <330357@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/check-nixf-tidy.yml: init
+Date: Sat, 27 Jul 2024 08:13:39 +0000
+Message-ID: <330066.rc1693919381@nixpkgs.nixlore.dev>
+In-Reply-To: <330066.rc1693916070@nixpkgs.nixlore.dev>
+References: <330066@nixpkgs.nixlore.dev> <330066.rc1693916070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330357/commits/ad7d5a8764f88a733c978e202d2dabdd632c2aaa
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330066#discussion_r1693919381
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Florian Brandes <florian.brandes@posteo.de>
----
- pkgs/by-name/ra/radicle-httpd/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/.github/workflows/check-nixf-tidy.yml b/.github/workflows/check-nixf-tidy.yml
+> @@ -0,0 +1,118 @@
+> [...]
+> +                  def getRange: "file=\($dest)," + (.lCur|getLCur) + "," + (.rCur|getRCur);
+> +                  def getBody: . as $top|(.range|getRange) + ",title="+ .sname + "::" +
+> +                    (.message|sub("{}" ; ($top.args.[]|tostring)));
+> +                  def getNote: "\n::notice " + (.|getBody);
+> +                  def getMessage: "::error " + (.|getBody) + (if (.notes|length)>0 then
+> +                    (.notes.[]|getNote) else "" end);
+> +                  .[]|getMessage
+> +                ' | awk '!seen[$0]++') # nixf reports two errors when having two notes
 
-diff --git a/pkgs/by-name/ra/radicle-httpd/package.nix b/pkgs/by-name/ra/radicle-httpd/package.nix
-index 6f2333e3d745..dc06524034ad 100644
---- a/pkgs/by-name/ra/radicle-httpd/package.nix
-+++ b/pkgs/by-name/ra/radicle-httpd/package.nix
-@@ -13,17 +13,17 @@
- }:
- rustPlatform.buildRustPackage rec {
-   pname = "radicle-httpd";
--  version = "0.14.0";
-+  version = "0.15.0";
-   env.RADICLE_VERSION = version;
- 
-   src = fetchgit {
-     url = "https://seed.radicle.xyz/z4V1sjrXqjvFdnCUbxPFqd5p4DtH5.git";
-     rev = "refs/namespaces/z6MkkfM3tPXNPrPevKr3uSiQtHPuwnNhu2yUVjgd2jXVsVz5/refs/tags/v${version}";
--    hash = "sha256-WuaKYX3rGcIGmz4OAtCvoSwWUr09qfmXM2KI4uGu9s0=";
-+    hash = "sha256-wd+ST8ax988CpGcdFb3LUcA686U7BLmbi1k8Y3GAEIc=";
-     sparseCheckout = [ "radicle-httpd" ];
-   };
-   sourceRoot = "${src.name}/radicle-httpd";
--  cargoHash = "sha256-pe+x4fn45I1+6WaLT23KmO7RyAMNdU+7nwG9GSGSeMc=";
-+  cargoHash = "sha256-YIux5/BFAZNI9ZwP4lVKj4UGQ4lKrhZ675bCdUaXN70=";
- 
-   nativeBuildInputs = [
-     asciidoctor
+Resolved

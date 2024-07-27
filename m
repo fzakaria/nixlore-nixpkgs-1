@@ -1,30 +1,21 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] remind: 05.00.01 -> 05.00.02
-Date: Sat, 27 Jul 2024 00:20:51 +0000
-Message-ID: <330300.rc1693704715@nixpkgs.nixlore.dev>
-In-Reply-To: <330300.rc1693703344@nixpkgs.nixlore.dev>
-References: <330300@nixpkgs.nixlore.dev> <330300.rc1693703344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/check-nixf-tidy.yml: init
+Date: Sat, 27 Jul 2024 00:23:07 +0000
+Message-ID: <330066.c2253672690@nixpkgs.nixlore.dev>
+In-Reply-To: <330066@nixpkgs.nixlore.dev>
+References: <330066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330300#discussion_r1693704715
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330066#issuecomment-2253672690
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/remind/package.nix b/pkgs/by-name/re/remind/package.nix
-> @@ -1,32 +1,36 @@
-> [...]
-> +{
-> +  lib,
-> +  stdenv,
-> +  fetchurl,
-> +  tk,
-> +  tcllib,
-> +  tcl,
-> +  tkremind ? true,
+Ohh! GitHub Actions can actually do this very nicely with [a workflow command](https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions#setting-a-warning-message):
 
-I thought so too, @AndersonTorres, but was hesitant as I believe it would be a breaking change for folks disabling it.
+```
+echo "::warning file=app.js,line=1,col=5,endColumn=7::Missing semicolon"
+```
 
-What do you think about naming it `withGUI`?
-And what would be a good path forward? Is an entry in the release notes enough?
+This should highlight the problematic lines in the file view of PRs!

@@ -1,27 +1,29 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: support all openal binary backends
-Date: Sat, 27 Jul 2024 19:50:22 +0000
-Message-ID: <330394.rc1694010034@nixpkgs.nixlore.dev>
-In-Reply-To: <330394.rc1693989355@nixpkgs.nixlore.dev>
-References: <330394@nixpkgs.nixlore.dev> <330394.rc1693989355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] volk: 3.0.0 -> 3.1.2
+Date: Sat, 27 Jul 2024 19:50:44 +0000
+Message-ID: <330477.rc1694010067@nixpkgs.nixlore.dev>
+In-Reply-To: <330477.rc1694009742@nixpkgs.nixlore.dev>
+References: <330477@nixpkgs.nixlore.dev> <330477.rc1694009742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330394#discussion_r1694010034
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330477#discussion_r1694010067
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prismlauncher/package.nix b/pkgs/by-name/pr/prismlauncher/package.nix
-> @@ -102,21 +106,29 @@ symlinkJoin {
+> diff --git a/pkgs/by-name/vo/volk/package.nix b/pkgs/by-name/vo/volk/package.nix
+> @@ -0,0 +1,46 @@
 > [...]
-> -
-> -          udev # oshi
-> +          ## openal
-> +          alsa-lib
-> +          libjack2
-> +          libpulseaudio
-> +          pipewire
-> +          portaudio
+> +    repo = "volk";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-R1FT5sbl0fAAl6YIX5aD5CiQ/AjZkCSDPPQPiuy4WBY=";
+> +    fetchSubmodules = true;
+> +  };
+> +  patches = [
+> +    (fetchpatch {
+> +      url = "https://github.com/gnuradio/volk/commit/e46771a739658b5483c25ee1203587bf07468c4d.patch";
 
-I agree, PipeWire, Pulse and ALSA should be all we need realistically. If people want to use JACK, they can just add it using an override
+> lost a comment here. is this patch still needed?
+
+I forgot to comment, this patch is a different patch: https://github.com/gnuradio/volk/pull/766 .

@@ -1,19 +1,31 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "tko" <tko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pylacrosse: drop nose dependency
-Date: Sat, 27 Jul 2024 20:23:45 +0000
-Message-ID: <330500.r2203230792@nixpkgs.nixlore.dev>
-In-Reply-To: <330500@nixpkgs.nixlore.dev>
-References: <330500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] volk: 3.0.0 -> 3.1.2
+Date: Sat, 27 Jul 2024 20:24:23 +0000
+Message-ID: <330477.rc1694013496@nixpkgs.nixlore.dev>
+In-Reply-To: <330477.rc1694011034@nixpkgs.nixlore.dev>
+References: <330477@nixpkgs.nixlore.dev> <330477.rc1694011034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330500#pullrequestreview-2203230792
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330477#discussion_r1694013496
+X-GitHub-Login: tko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/vo/volk/package.nix b/pkgs/by-name/vo/volk/package.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +stdenv.mkDerivation (finalAttrs: {
+> +  pname = "volk";
+> +  version = "3.1.2";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "gnuradio";
+> +    repo = "volk";
+> +    rev = "v${finalAttrs.version}";
 
-Thanks! Not sure how this one fell through the cracks of my grep script.
+In general sure, all good points.
 
-Edit: Oh, it didn’t, I just missed it when going to add this 🙃
+None apply here?
+
+(I have zero experience with nix maintenance)

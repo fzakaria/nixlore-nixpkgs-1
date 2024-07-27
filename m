@@ -1,44 +1,44 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/17] cargo-deny: 0.14.24 -> 0.15.0
-Date: Sat, 27 Jul 2024 08:58:21 +0000
-Message-ID: <330365.patch.b8e31dda0463@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/17] cargo-component: 0.13.2 -> 0.14.0
+Date: Sat, 27 Jul 2024 08:58:22 +0000
+Message-ID: <330365.patch.43b0bf9e2bd1@nixpkgs.nixlore.dev>
 In-Reply-To: <330365@nixpkgs.nixlore.dev>
 References: <330365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330365/commits/b8e31dda0463e3a67e68f535cd20a003250f33ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330365/commits/43b0bf9e2bd139fb5bc9b9d3f72a8524e7b26af0
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit db232207fee11b770b9d53ce99412129ac1c2096)
+(cherry picked from commit 14d7585308265f14af7059c3f96339a92a5f2435)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-deny/default.nix | 6 +++---
+ pkgs/development/tools/rust/cargo-component/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-deny/default.nix b/pkgs/development/tools/rust/cargo-deny/default.nix
-index 7a88815b2c1d..b76b0a2f38ac 100644
---- a/pkgs/development/tools/rust/cargo-deny/default.nix
-+++ b/pkgs/development/tools/rust/cargo-deny/default.nix
+diff --git a/pkgs/development/tools/rust/cargo-component/default.nix b/pkgs/development/tools/rust/cargo-component/default.nix
+index bbafbbe5264c..d1b0df03bea7 100644
+--- a/pkgs/development/tools/rust/cargo-component/default.nix
++++ b/pkgs/development/tools/rust/cargo-component/default.nix
 @@ -9,16 +9,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-deny";
--  version = "0.14.24";
-+  version = "0.15.0";
+   pname = "cargo-component";
+-  version = "0.13.2";
++  version = "0.14.0";
  
    src = fetchFromGitHub {
-     owner = "EmbarkStudios";
-     repo = "cargo-deny";
-     rev = version;
--    hash = "sha256-pCgOT1czLTlL3u4mqhQroal9Z5FHxnBR0YLx3wqp7ps=";
-+    hash = "sha256-utgafrYBm9UCHmvJtxEPHMjXZ0luFUUEDrgLO6i3CJg=";
+     owner = "bytecodealliance";
+     repo = "cargo-component";
+     rev = "v${version}";
+-    hash = "sha256-b5PXmycnDGuKFRObz9fRQOCQHlepnPRjMGtSzAX6etg=";
++    hash = "sha256-+fCK+PnZHjXWMfk2g2d4ecVPM3l+tAnbrNAOSNogpko=";
    };
  
--  cargoHash = "sha256-LCdP9i+LogdPVVCI4UIhqGRy6H3GTMpEwX2QOlXbo8Q=";
-+  cargoHash = "sha256-XdBcFtt7LJq6um3QiX2VBQTIMVuOAqfpy0dY3GLIXmM=";
+-  cargoHash = "sha256-OcWkYSVpbRXXoZfQeglPLWol2IJazYCVAUpurFn37ZE=";
++  cargoHash = "sha256-8B/xpwxeJgNWfvTAQ4kXdvLK8amVNJeeDFBeJZNWbH0=";
  
    nativeBuildInputs = [
      pkg-config

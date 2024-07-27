@@ -1,12 +1,12 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] volk: 3.0.0 -> 3.1.2
-Date: Sat, 27 Jul 2024 19:50:44 +0000
-Message-ID: <330477.rc1694010067@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jul 2024 19:51:00 +0000
+Message-ID: <330477.rc1694010083@nixpkgs.nixlore.dev>
 In-Reply-To: <330477.rc1694009742@nixpkgs.nixlore.dev>
 References: <330477@nixpkgs.nixlore.dev> <330477.rc1694009742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330477#discussion_r1694010067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330477#discussion_r1694010083
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    (fetchpatch {
 > +      url = "https://github.com/gnuradio/volk/commit/e46771a739658b5483c25ee1203587bf07468c4d.patch";
 
-> lost a comment here. is this patch still needed?
-
-I forgot to comment, this patch is a different patch: https://github.com/gnuradio/volk/pull/766 .
+Now https://github.com/gnuradio/volk/pull/766 is mentioned in a comment.

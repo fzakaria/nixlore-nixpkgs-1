@@ -1,19 +1,27 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: Fix 'disallowedRequisites' error
-Date: Sat, 27 Jul 2024 00:02:00 +0000
-Message-ID: <330026.c2253660969@nixpkgs.nixlore.dev>
-In-Reply-To: <330026@nixpkgs.nixlore.dev>
-References: <330026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.telfhash: drop nose dependency
+Date: Sat, 27 Jul 2024 00:03:17 +0000
+Message-ID: <330005.rc1693699809@nixpkgs.nixlore.dev>
+In-Reply-To: <330005.rc1693340879@nixpkgs.nixlore.dev>
+References: <330005@nixpkgs.nixlore.dev> <330005.rc1693340879@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330026#issuecomment-2253660969
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330005#discussion_r1693699809
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-your suggested solution works on 
-- 2.3
-- 2.18
-- 2.24-pre
-- 2.24-pre CA
+> diff --git a/pkgs/development/python-modules/telfhash/default.nix b/pkgs/development/python-modules/telfhash/default.nix
+> @@ -34,11 +33,7 @@ buildPythonPackage rec {
+> [...]
+>    ];
+>  
+> -  nativeCheckInputs = [ nose ];
+> -
+> -  checkPhase = ''
+> -    nosetests
+> -  '';
+> +  doCheck = false; # no tests
+
+Alright; very strange.

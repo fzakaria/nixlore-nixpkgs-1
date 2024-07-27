@@ -1,19 +1,17 @@
-From: "aorith" <aorith@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] silverbullet: 0.8.2 -> 0.8.4
-Date: Sat, 27 Jul 2024 10:32:52 +0000
-Message-ID: <330374.c2254108146@nixpkgs.nixlore.dev>
-In-Reply-To: <330374@nixpkgs.nixlore.dev>
-References: <330374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] grafana: 10.4.5 -> 10.4.6
+Date: Sat, 27 Jul 2024 10:38:00 +0000
+Message-ID: <330257.r2203157077@nixpkgs.nixlore.dev>
+In-Reply-To: <330257@nixpkgs.nixlore.dev>
+References: <330257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330374#issuecomment-2254108146
-X-GitHub-Login: aorith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330257#pullrequestreview-2203157077
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330374` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- silverbullet
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

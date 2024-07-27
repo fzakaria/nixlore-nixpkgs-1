@@ -1,41 +1,79 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] discord-stable: 0.0.60 -> 0.0.61
-Date: Sat, 27 Jul 2024 12:42:31 +0000
-Message-ID: <330405.patch.1606915e33a5@nixpkgs.nixlore.dev>
-In-Reply-To: <330405@nixpkgs.nixlore.dev>
-References: <330405@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_memray_1.11.0_=E2=86=92_1.13.4?=
+Date: Sat, 27 Jul 2024 12:46:34 +0000
+Message-ID: <330398.c2254140264@nixpkgs.nixlore.dev>
+In-Reply-To: <330398@nixpkgs.nixlore.dev>
+References: <330398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330405/commits/1606915e33a56adc3358b15ea5c4183c2f760984
-X-GitHub-Login: cafkafk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330398#issuecomment-2254140264
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Christina Sørensen <christina@cafkafk.com>
----
- .../networking/instant-messengers/discord/default.nix         | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+When updating to 1.13.4`, there is a bunch of tests that aren't passing
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 0f14d131ac98..6826a5f834bc 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -2,7 +2,7 @@
- let
-   versions =
-     if stdenv.isLinux then {
--      stable = "0.0.60";
-+      stable = "0.0.61";
-       ptb = "0.0.95";
-       canary = "0.0.455";
-       development = "0.0.24";
-@@ -17,7 +17,7 @@ let
-     x86_64-linux = {
-       stable = fetchurl {
-         url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
--        hash = "sha256-hu1+/z/ZtHoobjHF+pgNm040r4LQJUTnpZ06RNERFr8=";
-+        hash = "sha256-jJapVZ67nqLSNhti7LkfsGNV3JzglZjQkHhTwJvPO98=";
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+```diff
++, fetchpatch2
+ , libunwind
+ , lz4
+ , pkg-config
+-, python3
++, elfutils
++, python311Packages
+ }:
+ 
+-python3.pkgs.buildPythonApplication rec {
++python311Packages.buildPythonApplication rec {
+   pname = "memray";
+-  version = "1.11.0";
++  version = "1.13.4";
+   format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "bloomberg";
+     repo = "memray";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-DaJ1Hhg7q4ckA5feUx0twOsmy28v5aBBCTUAkn43xAo=";
++    hash = "sha256-8ztnXNdsthoMvooWoJLKrB9yGHjkYhQ2jiwF3KujAnw=";
+   };
+ 
++  patches = [
++    (fetchpatch2 {
++      url = "https://github.com/bloomberg/memray/commit/f6e4039a80ac57847956218bea6934c88208c1f7.patch?full_index=1";
++      hash = "sha256-mOWAc7l67cSVcyoySyOozmiDSoiEJg6FKyY95rvFTr0=";
++    })
++  ];
++
+   nativeBuildInputs = [
+     pkg-config
+   ];
+@@ -25,18 +34,23 @@ python3.pkgs.buildPythonApplication rec {
+   buildInputs = [
+     libunwind
+     lz4
+-  ] ++ (with python3.pkgs; [
++    elfutils  # for `-ldebuginfod`
++  ] ++ (with python311Packages; [
+     cython
+   ]);
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
++  propagatedBuildInputs = with python311Packages; [
++    pkgconfig
++    textual
+     jinja2
+     rich
+   ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [
++  nativeCheckInputs = with python311Packages; [
+     ipython
+     pytestCheckHook
++    pytest-textual-snapshot
++    pytest-cov # fix Unknown pytest.mark.no_cover
+   ] ++ lib.optionals (pythonOlder "3.12") [
+     greenlet
+   ];
+```

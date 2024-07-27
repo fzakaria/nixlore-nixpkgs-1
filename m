@@ -1,21 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "justinlovinger" <justinlovinger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/check-nixf-tidy.yml: init
-Date: Sat, 27 Jul 2024 00:23:07 +0000
-Message-ID: <330066.c2253672690@nixpkgs.nixlore.dev>
-In-Reply-To: <330066@nixpkgs.nixlore.dev>
-References: <330066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eg25-manager: init at 0.4.6
+Date: Sat, 27 Jul 2024 00:24:55 +0000
+Message-ID: <330260.c2253673476@nixpkgs.nixlore.dev>
+In-Reply-To: <330260@nixpkgs.nixlore.dev>
+References: <330260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330066#issuecomment-2253672690
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330260#issuecomment-2253673476
+X-GitHub-Login: justinlovinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ohh! GitHub Actions can actually do this very nicely with [a workflow command](https://docs.github.com/en/actions/using-workflows/workflow-commands-for-github-actions#setting-a-warning-message):
+Also, note that Mobile NixOS is not fully compatible with NixOS. It uses an experimental kernel-builder that is incompatible with NixOS modules enabling kernel-features, <https://github.com/mobile-nixos/mobile-nixos/issues/715>. It is even incompatible with NixOS defaults since the latest release. There are good reasons to use NixOS on a mobile device without using Mobile NixOS.
 
-```
-echo "::warning file=app.js,line=1,col=5,endColumn=7::Missing semicolon"
-```
-
-This should highlight the problematic lines in the file view of PRs!
+I agree with moving this out of Mobile NixOS, but I wonder whether Nixpkgs or `nixos-hardware` is more appropriate for this. I am not advocating either way. What is the precedent?

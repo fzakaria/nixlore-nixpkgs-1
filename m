@@ -1,15 +1,26 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.05]_libcamera:_0.2.0_?= =?utf-8?q?=E2=86=92_0.3.0?=
-Date: Sat, 27 Jul 2024 11:49:29 +0000
-Message-ID: <330393.c2254126601@nixpkgs.nixlore.dev>
-In-Reply-To: <330393@nixpkgs.nixlore.dev>
-References: <330393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.traittypes: unstable-2019-06-23 -> 0.2.1-unstable-2020-07-17
+Date: Sat, 27 Jul 2024 11:49:34 +0000
+Message-ID: <330236.rc1693945835@nixpkgs.nixlore.dev>
+In-Reply-To: <330236.patch.e220b2cf081e@nixpkgs.nixlore.dev>
+References: <330236@nixpkgs.nixlore.dev> <330236.patch.e220b2cf081e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330393#issuecomment-2254126601
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330236#discussion_r1693945835
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport should solve build issue (https://github.com/nix-community/raspberry-pi-nix/issues/37)
+> diff --git a/pkgs/development/python-modules/traittypes/default.nix b/pkgs/development/python-modules/traittypes/default.nix
+> @@ -14,47 +13,40 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "traittypes";
+> -  version = "unstable-2019-06-23";
+> -  format = "setuptools";
+> +  version = "unstable-2020-07-17";
+
+```suggestion
+  version = "0.2.1-unstable-2020-07-17";
+```

@@ -1,8 +1,8 @@
 From: "pcasaretto" <pcasaretto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Sat, 27 Jul 2024 22:42:06 +0000
-Message-ID: <330303.closed.1722120126@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jul 2024 22:42:12 +0000
+Message-ID: <330303.reopened.1722120132@nixpkgs.nixlore.dev>
 In-Reply-To: <330303@nixpkgs.nixlore.dev>
 References: <330303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

@@ -1,15 +1,16 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tesla-fleet-api: 0.7.2 -> 0.7.3
-Date: Sat, 27 Jul 2024 13:54:36 +0000
-Message-ID: <330361.merged.1722088476@nixpkgs.nixlore.dev>
-In-Reply-To: <330361@nixpkgs.nixlore.dev>
-References: <330361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] eg25-manager: init at 0.4.6
+Date: Sat, 27 Jul 2024 13:55:09 +0000
+Message-ID: <330260.c2254156077@nixpkgs.nixlore.dev>
+In-Reply-To: <330260@nixpkgs.nixlore.dev>
+References: <330260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330361
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330260#issuecomment-2254156077
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 09f8205a5b4b4ccc5abff4770ff9749cd9a4e39b.
+Nixpkgs has basically no restrictions for adding things.
+Further, ideally I believe nixos-hardware should be merged into the monorepo.

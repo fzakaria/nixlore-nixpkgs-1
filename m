@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Gerg-L" <Gerg-L@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-07-25
-Date: Fri, 26 Jul 2024 23:58:42 +0000
-Message-ID: <329992.c2253659327@nixpkgs.nixlore.dev>
-In-Reply-To: <329992@nixpkgs.nixlore.dev>
-References: <329992@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: Fix 'disallowedRequisites' error
+Date: Sat, 27 Jul 2024 00:02:00 +0000
+Message-ID: <330026.c2253660969@nixpkgs.nixlore.dev>
+In-Reply-To: <330026@nixpkgs.nixlore.dev>
+References: <330026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329992#issuecomment-2253659327
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330026#issuecomment-2253660969
+X-GitHub-Login: Gerg-L
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #330298
+your suggested solution works on 
+- 2.3
+- 2.18
+- 2.24-pre
+- 2.24-pre CA

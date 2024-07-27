@@ -1,15 +1,20 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "dwt" <dwt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] conftest: 0.54.0 -> 0.55.0
-Date: Sat, 27 Jul 2024 13:53:37 +0000
-Message-ID: <330362.merged.1722088417@nixpkgs.nixlore.dev>
-In-Reply-To: <330362@nixpkgs.nixlore.dev>
-References: <330362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] remind: 05.00.01 -> 05.00.02
+Date: Sat, 27 Jul 2024 13:54:10 +0000
+Message-ID: <330300.c2254155875@nixpkgs.nixlore.dev>
+In-Reply-To: <330300@nixpkgs.nixlore.dev>
+References: <330300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330362
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330300#issuecomment-2254155875
+X-GitHub-Login: dwt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8e448d05c8e117d139ab0953110b42a90d3eb36f.
+Result of `nixpkgs-review pr 330300` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- remind
+- wyrd

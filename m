@@ -1,21 +1,27 @@
-From: "pcasaretto" <pcasaretto@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Sat, 27 Jul 2024 21:30:30 +0000
-Message-ID: <330303.c2254259102@nixpkgs.nixlore.dev>
-In-Reply-To: <330303@nixpkgs.nixlore.dev>
-References: <330303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixd: 2.2.3 -> 2.3.0
+Date: Sat, 27 Jul 2024 21:31:26 +0000
+Message-ID: <330206.rc1694020435@nixpkgs.nixlore.dev>
+In-Reply-To: <330206.rc1694016917@nixpkgs.nixlore.dev>
+References: <330206@nixpkgs.nixlore.dev> <330206.rc1694016917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2254259102
-X-GitHub-Login: pcasaretto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330206#discussion_r1694020435
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully built and run. However, it seems that we might be missing some functionality related to patterns.
-Open a Gameboy ROM with the pre-built image from the official Releases I get this behavior:
+> diff --git a/pkgs/development/tools/language-servers/nixd/default.nix b/pkgs/development/tools/language-servers/nixd/default.nix
+> @@ -16,22 +16,24 @@
+> [...]
+> -      hash = "sha256-1i4U012vqw84NuD5cjgfVX/he4vW9MyEeIetJ55g280=";
+> +      hash = "sha256-iB6Hc3kgtsZ360JlAhPqCRWFTf3tawHEKYAeYt7DM4E=";
+>      };
+>  
+>      nativeBuildInputs = [
+>        meson
+>        ninja
+> +      python312
 
-https://github.com/user-attachments/assets/4aec1c3b-9c0c-463f-a3dd-a407952925bf
-
-The same does not happen with our version.
-Investigating.
+It really is, I just pushed the changes. Thanks!

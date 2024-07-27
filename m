@@ -1,28 +1,40 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.playwrightcapture: 1.25.8 -> 1.25.9, python312Packages.lacuscore: 1.10.7 -> 1.10.8
-Date: Sat, 27 Jul 2024 07:12:04 +0000
-Message-ID: <330343.c2253868998@nixpkgs.nixlore.dev>
-In-Reply-To: <330343@nixpkgs.nixlore.dev>
-References: <330343@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Imhex darwin
+Date: Sat, 27 Jul 2024 07:23:19 +0000
+Message-ID: <330303.rc1693912883@nixpkgs.nixlore.dev>
+In-Reply-To: <330303.patch.19c568f3871f@nixpkgs.nixlore.dev>
+References: <330303@nixpkgs.nixlore.dev> <330303.patch.19c568f3871f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330343#issuecomment-2253868998
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#discussion_r1693912883
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330343` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
+> @@ -60,29 +62,33 @@ stdenv.mkDerivation rec {
+> [...]
+>    ];
+>  
+> -  # rsync is used here so we can not copy the _schema.json files
+>    postInstall = ''
+>      mkdir -p $out/share/imhex
+> -    rsync -av --exclude="*_schema.json" ${patterns_src}/{constants,encodings,includes,magic,patterns} $out/share/imhex
+> +    cp -aR ${patterns_src}/{constants,encodings,includes,magic,patterns} $out/share/imhex
+> +    find $out/share/imhex -name '*_schema.json' -exec rm {} \;
 
-  10 packages built:
+* After building this locally `share/imhex/constants/_schema.json` still exists, I'm uncertain why the find command does not properly remove it 🤔 
 
-- lacus
-- lacus.dist
-- python311Packages.lacuscore
-- python311Packages.lacuscore.dist
-- python311Packages.playwrightcapture
-- python311Packages.playwrightcapture.dist
-- python312Packages.lacuscore
-- python312Packages.lacuscore.dist
-- python312Packages.playwrightcapture
-- python312Packages.playwrightcapture.dist
+* A ~~solution~~workaround for the current darwin build issue is to manually fix the reference to `libimhex` in the app using `install_name_tool`. I'm not particularly fond of doing it this way and maybe someone from @NixOS/darwin-maintainers has a better approach or idea.
+```suggestion
+    find $out/share/imhex -name '*_schema.json' -exec rm {} \;
+  '' + lib.optionalString stdenv.isDarwin ''
+    mkdir -p $out/Applications
+    mv $out/imhex.app $out/Applications
+    install_name_tool \
+      -change "$out/lib/libimhex.${finalAttrs.version}${stdenv.hostPlatform.extensions.sharedLibrary}" \
+      "@executable_path/../Frameworks/libimhex.${finalAttrs.version}${stdenv.hostPlatform.extensions.
+⣀ sharedLibrary}" \
+      "$out/Applications/imhex.app/Contents/MacOS/imhex"
+```

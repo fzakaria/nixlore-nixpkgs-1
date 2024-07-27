@@ -1,49 +1,81 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.{nose-pattern-exclude,nose-warnings-filters}: drop
-Date: Sat, 27 Jul 2024 15:33:01 +0000
-Message-ID: <330439@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.nose-pattern-exclude: drop
+Date: Sat, 27 Jul 2024 15:33:02 +0000
+Message-ID: <330439.patch.d9a2cab2abf4@nixpkgs.nixlore.dev>
+In-Reply-To: <330439@nixpkgs.nixlore.dev>
+References: <330439@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330439/commits/d9a2cab2abf4025471e9fe48ac65d795a3993c72
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/NixOS/nixpkgs/issues/326513
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../nose-pattern-exclude/default.nix          | 29 -------------------
+ pkgs/top-level/python-aliases.nix             |  1 +
+ pkgs/top-level/python-packages.nix            |  2 --
+ 3 files changed, 1 insertion(+), 31 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/nose-pattern-exclude/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330439
-base-commit: 3032a3844cb85ce7477b3bbb64e2f18ce3948416
+diff --git a/pkgs/development/python-modules/nose-pattern-exclude/default.nix b/pkgs/development/python-modules/nose-pattern-exclude/default.nix
+deleted file mode 100644
+index 62fc26fe7b7a..000000000000
+--- a/pkgs/development/python-modules/nose-pattern-exclude/default.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  nose,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "nose-pattern-exclude";
+-  version = "0.1.3";
+-  format = "setuptools";
+-
+-  propagatedBuildInputs = [ nose ];
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "0apzxx8lavsdlxlpaxqw1snx5p7q8v5dfbip6v32f9pj2vyain1i";
+-  };
+-
+-  # There are no tests
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Exclude specific files and directories from nosetests runs";
+-    homepage = "https://github.com/jakubroztocil/nose-pattern-exclude";
+-    license = licenses.bsd3;
+-    maintainers = with maintainers; [ jluttine ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
+index 3932083c9845..a6e3eeba6297 100644
+--- a/pkgs/top-level/python-aliases.nix
++++ b/pkgs/top-level/python-aliases.nix
+@@ -334,6 +334,7 @@ mapAliases ({
+   nose-cprof = throw "nose-cprof has been removed since it has not been maintained for 7 years and there are no dependent packages"; # added 2024-05-21
+   nose-exclude = throw "nose-exclude has been removed since it has not been maintained since 2016"; # added 2024-05-21
+   nose-randomly = throw "nose-randomly has been removed, it was archived and unmaintained since 2019"; # added 2024-05-22
++  nose-pattern-exclude = throw "nose-pattern-exclude has been removed as it has been unmaintained since 2014"; # added 2024-07-27
+   nose_progressive = throw "nose_progressive has been removed, it was using setuptools 2to3 translation feature, which has been removed in setuptools 58"; #added 2023-02-21
+   nose_warnings_filters = nose-warnings-filters; # added 2024-01-07
+   notifymuch = throw "notifymuch has been promoted to a top-level attribute name: `pkgs.notifymuch`"; # added 2022-10-02
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a283a5c167a3..e1fe60fa3bc6 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -9117,8 +9117,6 @@ self: super: with self; {
+ 
+   nose-timer = callPackage ../development/python-modules/nose-timer { };
+ 
+-  nose-pattern-exclude = callPackage ../development/python-modules/nose-pattern-exclude { };
+-
+   nose-warnings-filters = callPackage ../development/python-modules/nose-warnings-filters { };
+ 
+   nose-xunitmp = callPackage ../development/python-modules/nose-xunitmp { };

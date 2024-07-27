@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.apprise: 1.8.0 -> 1.8.1
-Date: Sat, 27 Jul 2024 06:46:33 +0000
-Message-ID: <330332.merged.1722062793@nixpkgs.nixlore.dev>
-In-Reply-To: <330332@nixpkgs.nixlore.dev>
-References: <330332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mkdocstrings: 0.25.1 -> 0.25.2
+Date: Sat, 27 Jul 2024 06:47:10 +0000
+Message-ID: <330330.r2203126731@nixpkgs.nixlore.dev>
+In-Reply-To: <330330@nixpkgs.nixlore.dev>
+References: <330330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330332
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330330#pullrequestreview-2203126731
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b1621c8b91e199843bdf20bb5dec67a3eec5935.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

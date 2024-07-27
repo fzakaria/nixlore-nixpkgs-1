@@ -1,26 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.telfhash: drop nose dependency
-Date: Sat, 27 Jul 2024 00:45:14 +0000
-Message-ID: <330005.rc1693710953@nixpkgs.nixlore.dev>
-In-Reply-To: <330005.patch.3fafc1a39b8f@nixpkgs.nixlore.dev>
-References: <330005@nixpkgs.nixlore.dev> <330005.patch.3fafc1a39b8f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Package.sure: drop nose dependency
+Date: Sat, 27 Jul 2024 00:46:28 +0000
+Message-ID: <330012.rc1693711328@nixpkgs.nixlore.dev>
+In-Reply-To: <330012.patch.3b6f64bb88bd@nixpkgs.nixlore.dev>
+References: <330012@nixpkgs.nixlore.dev> <330012.patch.3b6f64bb88bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330005#discussion_r1693710953
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330012#discussion_r1693711328
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/telfhash/default.nix b/pkgs/development/python-modules/telfhash/default.nix
-> @@ -23,22 +23,21 @@ buildPythonPackage rec {
->    # The tlsh library's name is just "tlsh"
->    postPatch = ''
->      substituteInPlace requirements.txt \
-> -       --replace "python-tlsh" "tlsh" \
-> -       --replace "py-tlsh" "tlsh"
-> +       --replace-fail "python-tlsh" "tlsh" \
-> +       --replace-fail "py-tlsh" "tlsh" \
-> +       --replace-fail "nose>=1.3.7" ""
+> diff --git a/pkgs/development/python-modules/sure/default.nix b/pkgs/development/python-modules/sure/default.nix
+> @@ -23,17 +23,20 @@ buildPythonPackage rec {
+> [...]
+>    ];
+> -
+> -  doCheck = pythonOlder "3.12"; # nose requires imp module
+> -
+> -  nativeCheckInputs = [ nose ];
+> +  preCheck = ''
+> +    rm tests/test_old_api.py # require nose
+> +  '';
 
-nits: you can use `pythonRemoveDeps` here.
+Can you use `disabledTests`/`disabledTestPaths` here? (Nit: Please add a newline before the definition, as well.)

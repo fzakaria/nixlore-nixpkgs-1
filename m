@@ -1,54 +1,67 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] python311Packages.python-ironicclient: build manpage with sphinxHook
-Date: Sat, 27 Jul 2024 19:18:28 +0000
-Message-ID: <330486.patch.70a09d3c3c0d@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] python311Packages.ironicclient: use pyproject = true
+Date: Sat, 27 Jul 2024 19:18:29 +0000
+Message-ID: <330486.patch.8a4ee285d037@nixpkgs.nixlore.dev>
 In-Reply-To: <330486@nixpkgs.nixlore.dev>
 References: <330486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330486/commits/70a09d3c3c0d2893f2c7e6ae7b64e0c91aa308e4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330486/commits/8a4ee285d037d9ba6eedc45bef0c3be50b7e7a2d
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-ironicclient/default.nix    | 11 +++++++++++
- 1 file changed, 11 insertions(+)
+ .../python-modules/python-ironicclient/default.nix     | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/python-ironicclient/default.nix b/pkgs/development/python-modules/python-ironicclient/default.nix
-index 13cd6f4749ee..cab2feede92d 100644
+index cab2feede92d..2936c3ec2f4c 100644
 --- a/pkgs/development/python-modules/python-ironicclient/default.nix
 +++ b/pkgs/development/python-modules/python-ironicclient/default.nix
-@@ -6,6 +6,7 @@
-   dogpile-cache,
-   jsonschema,
-   keystoneauth1,
-+  openstackdocstheme,
-   openstacksdk,
-   osc-lib,
-   oslo-utils,
-@@ -15,6 +16,8 @@
+@@ -16,6 +16,7 @@
    pyyaml,
    requests,
    requests-mock,
-+  sphinxcontrib-apidoc,
-+  sphinxHook,
++  setuptools,
+   sphinxcontrib-apidoc,
+   sphinxHook,
    stestr,
-   stevedore,
- }:
-@@ -29,6 +32,14 @@ buildPythonPackage rec {
+@@ -25,22 +26,23 @@
+ buildPythonPackage rec {
+   pname = "python-ironicclient";
+   version = "5.7.0";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
      hash = "sha256-Blx0pr73uZA8eHd2iZ9WY+aozBFWsQhWpxoQKtjtJSk=";
    };
  
-+  nativeBuildInputs = [
-+    openstackdocstheme
-+    sphinxcontrib-apidoc
-+    sphinxHook
-+  ];
-+
-+  sphinxBuilders = [ "man" ];
-+
-   propagatedBuildInputs = [
+-  nativeBuildInputs = [
++  build-system = [
+     openstackdocstheme
++    setuptools
+     sphinxcontrib-apidoc
+     sphinxHook
+   ];
+ 
+   sphinxBuilders = [ "man" ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
      cliff
      dogpile-cache
+     jsonschema
+@@ -62,7 +64,9 @@ buildPythonPackage rec {
+   ];
+ 
+   checkPhase = ''
++    runHook preCheck
+     stestr run
++    runHook postCheck
+   '';
+ 
+   pythonImportsCheck = [ "ironicclient" ];

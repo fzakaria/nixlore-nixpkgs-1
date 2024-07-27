@@ -1,15 +1,15 @@
-From: "Enzime" <Enzime@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gparted: doesn't work on plasma 6 wayland session
-Date: Tue, 23 Jul 2024 04:01:46 +0000
-Message-ID: <299729.c2244206196@nixpkgs.nixlore.dev>
-In-Reply-To: <299729@nixpkgs.nixlore.dev>
-References: <299729@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] programs/kde-pim: init
+Date: Sat, 27 Jul 2024 22:07:33 +0000
+Message-ID: <299599.c2254266319@nixpkgs.nixlore.dev>
+In-Reply-To: <299599@nixpkgs.nixlore.dev>
+References: <299599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/299729#issuecomment-2244206196
-X-GitHub-Login: Enzime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299599#issuecomment-2254266319
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've opened #328086 that should fix this, can someone test to see if the PR works for you?
+Backporting because people keep hitting this.

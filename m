@@ -1,16 +1,19 @@
-From: "1adept" <1adept@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.95.0 -> 0.96.0
-Date: Sat, 27 Jul 2024 09:31:04 +0000
-Message-ID: <329681.c2254092235@nixpkgs.nixlore.dev>
-In-Reply-To: <329681@nixpkgs.nixlore.dev>
-References: <329681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vatprism: init at 0.3.5
+Date: Sat, 27 Jul 2024 09:42:40 +0000
+Message-ID: <329794.r2203150877@nixpkgs.nixlore.dev>
+In-Reply-To: <329794@nixpkgs.nixlore.dev>
+References: <329794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329681#issuecomment-2254092235
-X-GitHub-Login: 1adept
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329794#pullrequestreview-2203150877
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-How would i continue ? 
-Should i disable `doCheck` for all systems or do something like `doCheck = ! stdenv.isDarwin; # Darwin tests fail since 0.96.0` since all other checks/tests apparently pass ?
+Approved.
+
+Built and ran successfully.
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

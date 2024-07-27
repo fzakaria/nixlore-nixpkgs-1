@@ -1,19 +1,27 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Unable to build profile. There is a conflict [cinnamon, 24.05]
-Date: Sat, 27 Jul 2024 16:13:03 +0000
-Message-ID: <330243.c2254189966@nixpkgs.nixlore.dev>
-In-Reply-To: <330243@nixpkgs.nixlore.dev>
-References: <330243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-mapnik: drop nose dependency
+Date: Sat, 27 Jul 2024 16:13:46 +0000
+Message-ID: <330432.c2254190125@nixpkgs.nixlore.dev>
+In-Reply-To: <330432@nixpkgs.nixlore.dev>
+References: <330432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330243#issuecomment-2254189966
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330432#issuecomment-2254190125
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`cinnamon` is not a package - it is a set, thought removed on current `unstable`
-So you probably want `cinnamon-common` on `unstable` or `cinnamon.cinnamon-common` on `24.05` (or older `unstable`).
-Same with `gnome` and `xfce`, you can check on search.nixos.org:
-https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=gnome
-https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=xfce
+Updating to lateset commit seems to cause trouble with the patches:
+```
+source root is source
+calling 'postUnpack' function hook '_ensureNewerSources'
+calling 'postUnpack' function hook '_updateSourceDateEpochFromSourceRoot'
+setting SOURCE_DATE_EPOCH to timestamp 315619200 of file source/test/visual.py
+Running phase: patchPhase
+applying patch /nix/store/5hajf0pbx3grazw5b3s166xasfwbal9f-find-libmapnik.patch
+patching file build.py
+patching file setup.py
+Hunk #1 FAILED at 118.
+1 out of 1 hunk FAILED -- saving rejects to file setup.py.rej
+```

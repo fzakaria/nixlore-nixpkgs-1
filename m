@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ttf-indic fonts
-Date: Sat, 27 Jul 2024 18:45:52 +0000
-Message-ID: <330050.c2254225387@nixpkgs.nixlore.dev>
-In-Reply-To: <330050@nixpkgs.nixlore.dev>
-References: <330050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.atomman: 1.4.6-unstable-2023-07-28 -> 1.4.11
+Date: Sat, 27 Jul 2024 19:23:28 +0000
+Message-ID: <329962.merged.1722108208@nixpkgs.nixlore.dev>
+In-Reply-To: <329962@nixpkgs.nixlore.dev>
+References: <329962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330050#issuecomment-2254225387
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329962
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@akssri by the way, welcome to Nixpkgs!
+Merged into master as 0ad7ed487c49eaee43c557133c6e37612d59a632.

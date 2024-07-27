@@ -1,42 +1,60 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Charles Hall" <charles@computer.surgery>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/17] cargo-hack: 0.6.29 -> 0.6.30
-Date: Sat, 27 Jul 2024 08:58:17 +0000
-Message-ID: <330365.patch.4f4f51f85c37@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/17] cargo-llvm-cov: 0.6.10 -> 0.6.11
+Date: Sat, 27 Jul 2024 08:58:18 +0000
+Message-ID: <330365.patch.09c5c6705aa5@nixpkgs.nixlore.dev>
 In-Reply-To: <330365@nixpkgs.nixlore.dev>
 References: <330365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330365/commits/4f4f51f85c37ba92123f732b2c183e32f132b2ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330365/commits/09c5c6705aa5a9c88694b85b48ffc373f85ca771
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 80f1af4dc0969a8b4b0761f8d08ac9e77a53fe15)
+(cherry picked from commit c07cdd34decacb4cac467962b20c94b3670d89a0)
 Signed-off-by: Matthias Beyer <mail@beyermatthias.de>
 ---
- pkgs/development/tools/rust/cargo-hack/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/rust/cargo-llvm-cov/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-hack/default.nix b/pkgs/development/tools/rust/cargo-hack/default.nix
-index b5941912fdc9..05efe5dd2ade 100644
---- a/pkgs/development/tools/rust/cargo-hack/default.nix
-+++ b/pkgs/development/tools/rust/cargo-hack/default.nix
-@@ -2,14 +2,14 @@
+diff --git a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+index 5bced7f36e9c..5c9ac80d56e7 100644
+--- a/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
++++ b/pkgs/development/tools/rust/cargo-llvm-cov/default.nix
+@@ -26,7 +26,7 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-hack";
--  version = "0.6.29";
-+  version = "0.6.30";
+ let
+   pname = "cargo-llvm-cov";
+-  version = "0.6.10";
++  version = "0.6.11";
  
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-9UV+oU+jiv3vpmo2u0DQl9ExjoCEftbqZgjiy8APHro=";
-+    hash = "sha256-t2fpQWXHZzdwkgGk7yhi5IsEDYxeQ5c9gpq78xl9cb0=";
+   owner = "taiki-e";
+   homepage = "https://github.com/${owner}/${pname}";
+@@ -37,7 +37,7 @@ let
+   cargoLock = fetchurl {
+     name = "Cargo.lock";
+     url = "https://crates.io/api/v1/crates/${pname}/${version}/download";
+-    sha256 = "sha256-mlmvM/7FQkhSjLtueEJqZU3D86lL8Kf1EFXiY1+b/Oo=";
++    sha256 = "sha256-/PwzG+Erz1aMDg50glZBP7mNHzuvvn2Dn+dicMG2ouo=";
+     downloadToTemp = true;
+     postFetch = ''
+       tar xzf $downloadedFile ${pname}-${version}/Cargo.lock
+@@ -55,7 +55,7 @@ rustPlatform.buildRustPackage {
+     inherit owner;
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-yF4i1V50TpR3pEqHQfAK4VTUW+GmT+XU6WVTWMzCUwo=";
++    sha256 = "sha256-1HZNYC7bMG7olnZH4oOC/fXOAF9qt7MYhlQbaOKDmvg=";
    };
  
--  cargoHash = "sha256-JzkbuPOwisxDk67bBLlTJ/NZkgm7ttCSeamT3/ZZWeA=";
-+  cargoHash = "sha256-FUODX+alK3lWRPXDxhduNeA9WW44I3fAw33sNCmIUKc=";
+   # Upstream doesn't include the lockfile so we need to add it back
+@@ -63,7 +63,7 @@ rustPlatform.buildRustPackage {
+     cp ${cargoLock} source/Cargo.lock
+   '';
  
-   # some necessary files are absent in the crate version
-   doCheck = false;
+-  cargoSha256 = "sha256-6VQEu38g5a8bfbs8P/nOa3Zg2bSYnEOClzoMF95LAHI=";
++  cargoSha256 = "sha256-sN3vNZgi45pcDXI8kQ0L/r6HCDGs8l2VMwI+LHjwZ6Q=";
+ 
+   # `cargo-llvm-cov` reads these environment variables to find these binaries,
+   # which are needed to run the tests

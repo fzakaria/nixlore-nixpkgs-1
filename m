@@ -1,15 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "aorith" <aorith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: update email address for getpsyched
-Date: Sat, 27 Jul 2024 10:29:43 +0000
-Message-ID: <330336.merged.1722076183@nixpkgs.nixlore.dev>
-In-Reply-To: <330336@nixpkgs.nixlore.dev>
-References: <330336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverbullet: 0.8.2 -> 0.8.4
+Date: Sat, 27 Jul 2024 10:32:52 +0000
+Message-ID: <330374.c2254108146@nixpkgs.nixlore.dev>
+In-Reply-To: <330374@nixpkgs.nixlore.dev>
+References: <330374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330336
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330374#issuecomment-2254108146
+X-GitHub-Login: aorith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 46ed972ad94074be8a3e749a7713255358da065d.
+Result of `nixpkgs-review pr 330374` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- silverbullet

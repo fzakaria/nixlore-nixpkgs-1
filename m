@@ -1,19 +1,15 @@
-From: "hauskens" <hauskens@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] infisical: 0.25.0 -> 0.26.1
-Date: Sat, 27 Jul 2024 08:00:04 +0000
-Message-ID: <329884.r2203139970@nixpkgs.nixlore.dev>
-In-Reply-To: <329884@nixpkgs.nixlore.dev>
-References: <329884@nixpkgs.nixlore.dev>
+Subject: Re: Rendering crashing in kdenlive (again)
+Date: Sat, 27 Jul 2024 08:30:12 +0000
+Message-ID: <329747.closed.1722069012@nixpkgs.nixlore.dev>
+In-Reply-To: <329747@nixpkgs.nixlore.dev>
+References: <329747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329884#pullrequestreview-2203139970
-X-GitHub-Login: hauskens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329747
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Tested cli login and export
-
-Reviewed-by: hauskens <hauskens@users.noreply.github.com>
+Closed.

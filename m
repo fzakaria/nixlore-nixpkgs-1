@@ -1,67 +1,68 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/17] python311Packages.cliff: use sphinxHook
-Date: Sat, 27 Jul 2024 19:18:21 +0000
-Message-ID: <330486.patch.e0f2264c1421@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/17] python311Packages.python-manilaclient: use sphinxHook
+Date: Sat, 27 Jul 2024 19:18:22 +0000
+Message-ID: <330486.patch.91f804f53fe8@nixpkgs.nixlore.dev>
 In-Reply-To: <330486@nixpkgs.nixlore.dev>
 References: <330486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330486/commits/e0f2264c14212a6682ce41eeae6e77c750fd97c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330486/commits/91f804f53fe8456c11bad3f503eff959c6c2d673
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cliff/default.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ .../python-modules/python-manilaclient/default.nix | 14 ++++----------
+ 1 file changed, 4 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cliff/default.nix b/pkgs/development/python-modules/cliff/default.nix
-index 88c01daa680c..416a34be304d 100644
---- a/pkgs/development/python-modules/cliff/default.nix
-+++ b/pkgs/development/python-modules/cliff/default.nix
-@@ -5,7 +5,6 @@
-   autopage,
-   cmd2,
-   importlib-metadata,
+diff --git a/pkgs/development/python-modules/python-manilaclient/default.nix b/pkgs/development/python-modules/python-manilaclient/default.nix
+index c3256d0d5447..a0bac66c204a 100644
+--- a/pkgs/development/python-modules/python-manilaclient/default.nix
++++ b/pkgs/development/python-modules/python-manilaclient/default.nix
+@@ -2,7 +2,6 @@
+   lib,
+   buildPythonPackage,
+   fetchPypi,
 -  installShellFiles,
-   openstackdocstheme,
    pbr,
+   openstackdocstheme,
+   oslo-config,
+@@ -12,7 +11,7 @@
    prettytable,
-@@ -13,7 +12,7 @@
-   pyyaml,
-   setuptools,
-   stevedore,
+   requests,
+   simplejson,
 -  sphinx,
 +  sphinxHook,
-   callPackage,
- }:
+   sphinxcontrib-programoutput,
+   babel,
+   osc-lib,
+@@ -32,12 +31,13 @@ buildPythonPackage rec {
+   };
  
-@@ -34,12 +33,13 @@ buildPythonPackage rec {
-   '';
- 
-   build-system = [
+   nativeBuildInputs = [
 -    installShellFiles
      openstackdocstheme
-     setuptools
 -    sphinx
 +    sphinxHook
+     sphinxcontrib-programoutput
    ];
  
 +  sphinxBuilders = [ "man" ];
 +
-   dependencies = [
-     autopage
-     cmd2
-@@ -51,11 +51,6 @@ buildPythonPackage rec {
-     stevedore
+   propagatedBuildInputs = [
+     pbr
+     oslo-config
+@@ -53,12 +53,6 @@ buildPythonPackage rec {
+     debtcollector
    ];
  
 -  postInstall = ''
+-    export PATH=$out/bin:$PATH
 -    sphinx-build -a -E -d doc/build/doctrees -b man doc/source doc/build/man
--    installManPage doc/build/man/cliff.1
+-    installManPage doc/build/man/python-manilaclient.1
 -  '';
 -
-   # check in passthru.tests.pytest to escape infinite recursion with stestr
+   # Checks moved to 'passthru.tests' to workaround infinite recursion
    doCheck = false;
  

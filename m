@@ -1,15 +1,19 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "autra" <autra@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushell: 0.95.0 -> 0.96.0
-Date: Sat, 27 Jul 2024 15:31:24 +0000
-Message-ID: <329681.c2254179573@nixpkgs.nixlore.dev>
-In-Reply-To: <329681@nixpkgs.nixlore.dev>
-References: <329681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] geoserver: 2.25.2 -> 2.25.3
+Date: Sat, 27 Jul 2024 15:46:15 +0000
+Message-ID: <329855.r2203198293@nixpkgs.nixlore.dev>
+In-Reply-To: <329855@nixpkgs.nixlore.dev>
+References: <329855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329681#issuecomment-2254179573
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329855#pullrequestreview-2203198293
+X-GitHub-Login: autra
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you !
+Approved.
+
+ran `nix-build --attr nixosTests.geoserver` successfully locally, everything looks fine :-)
+
+Reviewed-by: autra <autra@users.noreply.github.com>

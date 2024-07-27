@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "BirdeeHub" <BirdeeHub@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] okteto: 2.27.4 -> 2.29.3
-Date: Sat, 27 Jul 2024 16:02:57 +0000
-Message-ID: <329664.merged.1722096177@nixpkgs.nixlore.dev>
-In-Reply-To: <329664@nixpkgs.nixlore.dev>
-References: <329664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dep-tree: 0.20.3 -> 0.23.0
+Date: Sat, 27 Jul 2024 16:15:14 +0000
+Message-ID: <329589.c2254190372@nixpkgs.nixlore.dev>
+In-Reply-To: <329589@nixpkgs.nixlore.dev>
+References: <329589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329664
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329589#issuecomment-2254190372
+X-GitHub-Login: BirdeeHub
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f80f708cfb0b0c0cb4ec1b88788205e5564c0dd2.
+awww shoot that looks like an error in dep-tree itself on mac.... hmmmm........... Will have to investigate. I dont have a mac so I may have to abuse github actions.

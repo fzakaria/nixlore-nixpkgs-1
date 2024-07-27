@@ -1,27 +1,27 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Notesnook v3.0.8 -> v3.0.13
-Date: Sat, 27 Jul 2024 17:58:00 +0000
-Message-ID: <330464.rc1693997659@nixpkgs.nixlore.dev>
-In-Reply-To: <330464.patch.0b36a25408fa@nixpkgs.nixlore.dev>
-References: <330464@nixpkgs.nixlore.dev> <330464.patch.0b36a25408fa@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pyquaternion: Remove nose dependency
+Date: Sat, 27 Jul 2024 17:58:21 +0000
+Message-ID: <330459.c2254214148@nixpkgs.nixlore.dev>
+In-Reply-To: <330459@nixpkgs.nixlore.dev>
+References: <330459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330464#discussion_r1693997659
-X-GitHub-Login: xzfc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330459#issuecomment-2254214148
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/notesnook/default.nix b/pkgs/applications/misc/notesnook/default.nix
-> @@ -1,12 +1,17 @@
-> [...]
->    inherit (stdenv.hostPlatform) system;
->    throwSystem = throw "Unsupported system: ${system}";
->  
-> +  pname = "notesnook";
-> +  version = {
-> +    x86_64-linux = "3.0.13";
-> +    x86_64-darwin = "3.0.8";
-> +    aarch64-darwin = "3.0.8";
+Result of `nixpkgs-review pr 330459` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Why `x86_64-linux` only but not the others?
+  9 packages built:
+
+- nixpkgs-manual
+- python311Packages.bbox
+- python311Packages.bbox.dist
+- python311Packages.pyquaternion
+- python311Packages.pyquaternion.dist
+- python312Packages.bbox
+- python312Packages.bbox.dist
+- python312Packages.pyquaternion
+- python312Packages.pyquaternion.dist

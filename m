@@ -1,15 +1,19 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Fri, 26 Jul 2024 21:35:00 +0000
-Message-ID: <294504.c2253538755@nixpkgs.nixlore.dev>
-In-Reply-To: <294504@nixpkgs.nixlore.dev>
-References: <294504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] minigalaxy: 1.2.2 -> 1.3.0
+Date: Sat, 27 Jul 2024 00:43:49 +0000
+Message-ID: <294275.r2202884993@nixpkgs.nixlore.dev>
+In-Reply-To: <294275@nixpkgs.nixlore.dev>
+References: <294275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#issuecomment-2253538755
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294275#pullrequestreview-2202884993
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Change is looking pretty promising now. Letting it run on my systems to see if I hit any regressions. Other than that, after the enxt iteration this is hopefully good to go.
+Approved.
+
+I've took the freedom to push the 1.3.0 update onto this PR and cleanup the dependencies a bit.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

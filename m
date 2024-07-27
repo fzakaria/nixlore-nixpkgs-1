@@ -1,27 +1,15 @@
 From: "nixf-tidy-review" <nixf-tidy-review@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Sat, 27 Jul 2024 21:40:00 +0000
-Message-ID: <330303.rc1694021358@nixpkgs.nixlore.dev>
-In-Reply-To: <330303.patch.19c568f3871f@nixpkgs.nixlore.dev>
-References: <330303@nixpkgs.nixlore.dev> <330303.patch.19c568f3871f@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jul 2024 21:42:56 +0000
+Message-ID: <330303.c2254261315@nixpkgs.nixlore.dev>
+In-Reply-To: <330303@nixpkgs.nixlore.dev>
+References: <330303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#discussion_r1694021358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2254261315
 X-GitHub-Login: nixf-tidy-review
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
-> @@ -60,29 +67,41 @@
-> [...]
->      mkdir -p $out/share/imhex
-> -    rsync -av --exclude="*_schema.json" ${patterns_src}/{constants,encodings,includes,magic,patterns} $out/share/imhex
-> +    cp -aR ${patterns_src}/{constants,encodings,includes,magic,patterns} $out/share/imhex
-> +    find $out/share/imhex -name '*_schema.json' -exec rm {} \;
-> +  '' + lib.optionalString stdenv.isDarwin ''
-> +    mkdir -p $out/Applications
-> +    mv $out/imhex.app $out/Applications
-> +    install_name_tool \
-
-expected }
+There seems to be syntax errors in your revision dfc0609a0b0a68cf7ec40a996d33f96f3e4a1f5d, CC @pcasaretto. If you feel I'm reporting false positives, Please ping `@inclyc`

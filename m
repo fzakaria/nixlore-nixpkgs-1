@@ -1,32 +1,15 @@
 From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dwlb: init at 0-unstable-2024-05-17
-Date: Sat, 27 Jul 2024 18:13:26 +0000
-Message-ID: <325656.rc1693999418@nixpkgs.nixlore.dev>
-In-Reply-To: <325656.patch.69df11a3d138@nixpkgs.nixlore.dev>
-References: <325656@nixpkgs.nixlore.dev> <325656.patch.69df11a3d138@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jul 2024 18:14:55 +0000
+Message-ID: <325656.r2203217630@nixpkgs.nixlore.dev>
+In-Reply-To: <325656@nixpkgs.nixlore.dev>
+References: <325656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325656#discussion_r1693999418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325656#pullrequestreview-2203217630
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dw/dwlb/package.nix b/pkgs/by-name/dw/dwlb/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +, pkg-config
-> +, wayland
-> +, wayland-protocols
-> +, pixman
-> +, fcft
-> +, conf ? null
-> +}:
-> +stdenv.mkDerivation {
-
-```suggestion
-
-# It we set withCustomConfigDefH, let's not forget configDefH
-assert withCustomConfigDefH -> configDefH != null;
-stdenv.mkDerivation {
-```
+Changes requested.

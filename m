@@ -1,42 +1,20 @@
-From: "Kyle Hendricks" <kyle-github@mail.hendricks.nu>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gasket: 1.0-18-unstable-2023-09-05 -> 1.0-18-unstable-2024-04-25
-Date: Sat, 27 Jul 2024 11:45:24 +0000
-Message-ID: <330392.patch.85213416e8ae@nixpkgs.nixlore.dev>
-In-Reply-To: <330392@nixpkgs.nixlore.dev>
-References: <330392@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-24.05]_libcamera:_0.2.0_=E2=86=92?= =?utf-8?q?_0.3.0?=
+Date: Sat, 27 Jul 2024 11:49:19 +0000
+Message-ID: <330393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330392/commits/85213416e8ae73387811bee257f7f5cff8da66be
-X-GitHub-Login: kylehendricks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330393
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/google/gasket-driver/compare/09385d..5815ee
+Bot-based backport to `release-24.05`, triggered by a label in #316159.
 
-Fixes building on kernels >= 6.8
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/os-specific/linux/gasket/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/gasket/default.nix b/pkgs/os-specific/linux/gasket/default.nix
-index e8df9acf8e4b..a25bbeee4033 100644
---- a/pkgs/os-specific/linux/gasket/default.nix
-+++ b/pkgs/os-specific/linux/gasket/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gasket";
--  version = "1.0-18-unstable-2023-09-05";
-+  version = "1.0-18-unstable-2024-04-25";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "gasket-driver";
--    rev = "09385d485812088e04a98a6e1227bf92663e0b59";
--    sha256 = "fcnqCBh04e+w8g079JyuyY2RPu34M+/X+Q8ObE+42i4=";
-+    rev = "5815ee3908a46a415aac616ac7b9aedcb98a504c";
-+    sha256 = "O17+msok1fY5tdX1DvqYVw6plkUDF25i8sqwd6mxYf8=";
-   };
- 
-   makeFlags = kernel.makeFlags ++ [
+GitHub: https://github.com/NixOS/nixpkgs/pull/330393
+base-commit: 629bb6ddf5ea06df3b0e55515d8d660ebd84218e

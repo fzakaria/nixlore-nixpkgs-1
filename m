@@ -1,19 +1,40 @@
-From: "denbeigh2000" <denbeigh2000@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bindfs: fix darwin build by disabling system binding
-Date: Sat, 27 Jul 2024 09:37:42 +0000
-Message-ID: <330366.c2254094005@nixpkgs.nixlore.dev>
-In-Reply-To: <330366@nixpkgs.nixlore.dev>
-References: <330366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/17] [Backport 24.05]: cargo tools updates
+Date: Sat, 27 Jul 2024 09:42:18 +0000
+Message-ID: <330365.c2254095023@nixpkgs.nixlore.dev>
+In-Reply-To: <330365@nixpkgs.nixlore.dev>
+References: <330365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330366#issuecomment-2254094005
-X-GitHub-Login: denbeigh2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330365#issuecomment-2254095023
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330366` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 330365` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  1 package failed to build:
 
-- bindfs
+- insulator2
+
+  18 packages built:
+
+- cargo-component
+- cargo-deny
+- cargo-dist
+- cargo-hack
+- cargo-llvm-cov
+- cargo-semver-checks
+- cargo-tally
+- cargo-tauri
+- cargo-udeps
+- cargo-workspaces
+- cargo-zigbuild
+- cinny-desktop
+- kiwitalk
+- modrinth-app
+- modrinth-app-unwrapped
+- pot
+- surrealist
+- treedome

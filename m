@@ -1,27 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.chart-studio: Remove nose dependency
-Date: Sat, 27 Jul 2024 17:26:48 +0000
-Message-ID: <330248.rc1693993201@nixpkgs.nixlore.dev>
-In-Reply-To: <330248.rc1693662519@nixpkgs.nixlore.dev>
-References: <330248@nixpkgs.nixlore.dev> <330248.rc1693662519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] remind: 05.00.01 -> 05.00.02
+Date: Sat, 27 Jul 2024 17:27:07 +0000
+Message-ID: <330300.c2254206708@nixpkgs.nixlore.dev>
+In-Reply-To: <330300@nixpkgs.nixlore.dev>
+References: <330300@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330248#discussion_r1693993201
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330300#issuecomment-2254206708
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/chart-studio/default.nix b/pkgs/development/python-modules/chart-studio/default.nix
-> @@ -3,53 +3,57 @@
-> [...]
->      owner = "plotly";
->      repo = "plotly.py";
-> -    rev = "refs/tags/v${version}";
-> -    hash = "sha256-cEm0vLQ4PAVxvplqK+yayxLpNCvyfZtjZva0Bl2Sdfs=";
-> +    # Get version by splitting the version by dashes and getting first element.
-> +    # Should always be the x.x.x version number.
-> +    rev = "refs/tags/v${lib.findFirst (v: v == v) version (lib.splitString "-" version)}";
-> +    hash = "sha256-K1hEs00AGBCe2fgytyPNWqE5M0jU5ESTzynP55kc05Y=";
-
-I agree that it’s probably best not to couple the sources for now. However, in that case we probably shouldn’t inherit from `plotly`’s version, because the FOD hash won’t be updated when `plotly` does, causing confusing and nondeterministic results depending on what previous versions you’ve built. I think we should just hardcode the tag for now.
+A quick grep shows 30 occurrences of `withGui`, 19 of `withGUI`, 12 of `enableGui`, 9 of `enableGUI`. For this PR I'd like to stick with what the majority of other packages are using, unless there is clear, documented guidance on how this kind of parameter should be named.

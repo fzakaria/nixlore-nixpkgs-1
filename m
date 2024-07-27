@@ -1,15 +1,20 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.hcloud: 2.0.1 -> 2.1.0
-Date: Sat, 27 Jul 2024 05:54:20 +0000
-Message-ID: <329941.merged.1722059660@nixpkgs.nixlore.dev>
-In-Reply-To: <329941@nixpkgs.nixlore.dev>
-References: <329941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.univers: 30.11.0 -> 30.12.0
+Date: Sat, 27 Jul 2024 06:05:13 +0000
+Message-ID: <329923.c2253803396@nixpkgs.nixlore.dev>
+In-Reply-To: <329923@nixpkgs.nixlore.dev>
+References: <329923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329923#issuecomment-2253803396
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 21112ee965def98d00b3f3d70083507ef99ae232.
+Result of `nixpkgs-review pr 329923` at 505d414f run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built successfully:
+
+- python311Packages.univers
+- python312Packages.univers

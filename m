@@ -1,23 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pynws: 1.8.2 -> 2.0.0
-Date: Sat, 27 Jul 2024 07:32:44 +0000
-Message-ID: <330342.c2253919262@nixpkgs.nixlore.dev>
-In-Reply-To: <330342@nixpkgs.nixlore.dev>
-References: <330342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.discordpy: refactor
+Date: Sat, 27 Jul 2024 07:34:33 +0000
+Message-ID: <330347.rc1693914373@nixpkgs.nixlore.dev>
+In-Reply-To: <330347.patch.5b72cfbb3df2@nixpkgs.nixlore.dev>
+References: <330347@nixpkgs.nixlore.dev> <330347.patch.5b72cfbb3df2@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330342#issuecomment-2253919262
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330347#discussion_r1693914373
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330342` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
+> @@ -6,62 +6,62 @@
+> [...]
+> -    '';
+> +  patchPhase = lib.optionalString withVoice ''
+> +    substituteInPlace "discord/opus.py" \
+> +      --replace-fail "ctypes.util.find_library('opus')" "'${libopus}/lib/libopus${stdenv.hostPlatform.extensions.sharedLibrary}'"
+> +
+> +    substituteInPlace "discord/player.py" \
+> +      --replace-fail "executable: str = 'ffmpeg'" "executable: str = '${lib.getExe ffmpeg}'"
+> +  '';
 
-  5 packages built:
-
-- home-assistant-component-tests.nws
-- python311Packages.pynws
-- python311Packages.pynws.dist
-- python312Packages.pynws
-- python312Packages.pynws.dist
+Loosely related, do we even need this? Can the lib not auto detect the `ffmpeg` binary without doing this replace? Also note that this replace was broken since [`discord.py` version `2.0.0`](https://github.com/Rapptz/discord.py/releases/tag/v2.0.0)

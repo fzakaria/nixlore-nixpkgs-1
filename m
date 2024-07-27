@@ -1,26 +1,22 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.traittypes: unstable-2019-06-23 -> 0.2.1-unstable-2020-07-17
-Date: Sat, 27 Jul 2024 11:49:34 +0000
-Message-ID: <330236.rc1693945835@nixpkgs.nixlore.dev>
-In-Reply-To: <330236.patch.e220b2cf081e@nixpkgs.nixlore.dev>
-References: <330236@nixpkgs.nixlore.dev> <330236.patch.e220b2cf081e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.devito: switch to pypa builder
+Date: Sat, 27 Jul 2024 11:49:39 +0000
+Message-ID: <330328.c2254126633@nixpkgs.nixlore.dev>
+In-Reply-To: <330328@nixpkgs.nixlore.dev>
+References: <330328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330236#discussion_r1693945835
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330328#issuecomment-2254126633
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/traittypes/default.nix b/pkgs/development/python-modules/traittypes/default.nix
-> @@ -14,47 +13,40 @@
->  
->  buildPythonPackage rec {
->    pname = "traittypes";
-> -  version = "unstable-2019-06-23";
-> -  format = "setuptools";
-> +  version = "unstable-2020-07-17";
+Result of `nixpkgs-review pr 330328` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  version = "0.2.1-unstable-2020-07-17";
-```
+  4 packages built:
+
+- python311Packages.devito
+- python311Packages.devito.dist
+- python312Packages.devito
+- python312Packages.devito.dist

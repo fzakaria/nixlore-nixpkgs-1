@@ -1,31 +1,30 @@
 From: "kylelovestoad" <kylelovestoad+github@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] jetbrains.plugins: add catppuccin-icons
-Date: Sat, 27 Jul 2024 07:59:54 +0000
-Message-ID: <330352.patch.07f0d7112128@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] jetbrains.plugins: add rainbow-brackets
+Date: Sat, 27 Jul 2024 07:59:55 +0000
+Message-ID: <330352.patch.a500df97cf97@nixpkgs.nixlore.dev>
 In-Reply-To: <330352@nixpkgs.nixlore.dev>
 References: <330352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330352/commits/07f0d71121289fd2c5315de6e002acbd2bcb087e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330352/commits/a500df97cf975d1d8228b22b86c8b48690955b5a
 X-GitHub-Login: kylelovestoad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../editors/jetbrains/plugins/plugins.json    | 32 +++++++++++++++++++
- 1 file changed, 32 insertions(+)
+ .../editors/jetbrains/plugins/plugins.json    | 33 +++++++++++++++++++
+ 1 file changed, 33 insertions(+)
 
 diff --git a/pkgs/applications/editors/jetbrains/plugins/plugins.json b/pkgs/applications/editors/jetbrains/plugins/plugins.json
-index 4a120de3979c..d789b035084c 100644
+index d789b035084c..b348bffeb257 100644
 --- a/pkgs/applications/editors/jetbrains/plugins/plugins.json
 +++ b/pkgs/applications/editors/jetbrains/plugins/plugins.json
-@@ -719,6 +719,37 @@
-         "241.18034.62": "https://plugins.jetbrains.com/files/22407/578199/intellij-rust-241.37890.44.zip"
+@@ -397,6 +397,37 @@
        },
-       "name": "rust"
-+    },
-+    "23029": {
+       "name": "csv-editor"
+     },
++    "10080": {
 +      "compatible": [
 +        "clion",
 +        "datagrip",
@@ -42,27 +41,29 @@ index 4a120de3979c..d789b035084c 100644
 +        "webstorm"
 +      ],
 +      "builds": {
-+        "233.13135.1068": "https://plugins.jetbrains.com/files/23029/560748/Catppuccin_Icons-1.6.0.zip",
-+        "241.17890.24": "https://plugins.jetbrains.com/files/23029/560748/Catppuccin_Icons-1.6.0.zip",
-+        "241.17890.43": "https://plugins.jetbrains.com/files/23029/560748/Catppuccin_Icons-1.6.0.zip",
-+        "241.18034.45": "https://plugins.jetbrains.com/files/23029/560748/Catppuccin_Icons-1.6.0.zip",
-+        "241.18034.50": "https://plugins.jetbrains.com/files/23029/560748/Catppuccin_Icons-1.6.0.zip",
-+        "241.18034.61": "https://plugins.jetbrains.com/files/23029/560748/Catppuccin_Icons-1.6.0.zip",
-+        "241.18034.62": "https://plugins.jetbrains.com/files/23029/560748/Catppuccin_Icons-1.6.0.zip",
-+        "241.18034.63": "https://plugins.jetbrains.com/files/23029/560748/Catppuccin_Icons-1.6.0.zip",
-+        "241.18034.69": "https://plugins.jetbrains.com/files/23029/560748/Catppuccin_Icons-1.6.0.zip",
-+        "241.18034.76": "https://plugins.jetbrains.com/files/23029/560748/Catppuccin_Icons-1.6.0.zip",
-+        "241.18034.82": "https://plugins.jetbrains.com/files/23029/560748/Catppuccin_Icons-1.6.0.zip"
++        "233.13135.1068": "https://plugins.jetbrains.com/files/10080/579100/intellij-rainbow-brackets-2024.2.6-233.zip",
++        "241.17890.24": "https://plugins.jetbrains.com/files/10080/579101/intellij-rainbow-brackets-2024.2.6-241.zip",
++        "241.17890.43": "https://plugins.jetbrains.com/files/10080/579101/intellij-rainbow-brackets-2024.2.6-241.zip",
++        "241.18034.45": "https://plugins.jetbrains.com/files/10080/579101/intellij-rainbow-brackets-2024.2.6-241.zip",
++        "241.18034.50": "https://plugins.jetbrains.com/files/10080/579101/intellij-rainbow-brackets-2024.2.6-241.zip",
++        "241.18034.61": "https://plugins.jetbrains.com/files/10080/579101/intellij-rainbow-brackets-2024.2.6-241.zip",
++        "241.18034.62": "https://plugins.jetbrains.com/files/10080/579101/intellij-rainbow-brackets-2024.2.6-241.zip",
++        "241.18034.63": "https://plugins.jetbrains.com/files/10080/579101/intellij-rainbow-brackets-2024.2.6-241.zip",
++        "241.18034.69": "https://plugins.jetbrains.com/files/10080/579101/intellij-rainbow-brackets-2024.2.6-241.zip",
++        "241.18034.76": "https://plugins.jetbrains.com/files/10080/579101/intellij-rainbow-brackets-2024.2.6-241.zip",
++        "241.18034.82": "https://plugins.jetbrains.com/files/10080/579101/intellij-rainbow-brackets-2024.2.6-241.zip"
 +      },
-+      "name": "catppuccin-icons"
-     }
-   },
++      "name": "rainbow-brackets"
++    },
+     "11349": {
+       "compatible": [
+         "clion",
+@@ -755,6 +786,8 @@
    "files": {
-@@ -742,6 +773,7 @@
-     "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip": "sha256-DUiIQYIzYoXmgtBakSLtMB+xxJMaR70Jgg9erySa3wQ=",
-     "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip": "sha256-OqeQCqFe8iW/8NPg+9i+UKh+twIPQ9uLZrItMukCi7k=",
-     "https://plugins.jetbrains.com/files/22407/578199/intellij-rust-241.37890.44.zip": "sha256-p9A3RzGg0cTX6zgqSIX1qxlrroypIdPkSoW12leI2Hs=",
-+    "https://plugins.jetbrains.com/files/23029/560748/Catppuccin_Icons-1.6.0.zip": "sha256-52tkitp0GL9T41iBuMxzq4AeaEzCX/EQ4eRuH0RXaCM=",
-     "https://plugins.jetbrains.com/files/631/559769/python-241.18034.62.zip": "sha256-DnjjUcwRL9dbNrHTnZacQYPE0biRFLmq6lR2ApRGgXI=",
-     "https://plugins.jetbrains.com/files/6981/561911/ini-241.18034.82.zip": "sha256-PdS+qm3vG4JB5J/kNc9/hsVvjO/gMl/RZTg69jCNWlQ=",
-     "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip": "sha256-kVUEgfEKUupV/qlB4Dpzi5pFHjhVvX74XIPetKtjysM=",
+     "https://plugins.jetbrains.com/files/10037/493010/CSVEditor-3.3.0-241.zip": "sha256-P8AFMVp/rFi7zTh9f/i45q/QalvI37itnK57Dz/W/z4=",
+     "https://plugins.jetbrains.com/files/10037/493012/CSVEditor-3.3.0-233.zip": "sha256-C3l3Z9a7maCrMjc2Fk/wf3AoExRbvN+fn2mAtXigt0A=",
++    "https://plugins.jetbrains.com/files/10080/579100/intellij-rainbow-brackets-2024.2.6-233.zip": "sha256-4ogV2TxNdMS2Vv7klHliTib5cQuPhgSZb7+LOGd7+SI=",
++    "https://plugins.jetbrains.com/files/10080/579101/intellij-rainbow-brackets-2024.2.6-241.zip": "sha256-E3kDcJm627fvYyLC5TnxMxke+vleUT9oWIO0y21/+Pk=",
+     "https://plugins.jetbrains.com/files/11349/578646/aws-toolkit-jetbrains-standalone-3.20-233.zip": "sha256-Xa+swM/llXNDTg5ol5Li25VPKZuZQYpboCnaxIQuVLI=",
+     "https://plugins.jetbrains.com/files/11349/578649/aws-toolkit-jetbrains-standalone-3.20-241.zip": "sha256-M4xEhew2p2fPrEuVgnrkfuWs8HYQwi89dSda5o0f9/s=",
+     "https://plugins.jetbrains.com/files/12062/508223/keymap-vscode-241.14494.150.zip": "sha256-LeQ5vi9PCJYmWNmT/sutWjSlwZaAYYuEljVJBYG2VpY=",

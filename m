@@ -1,49 +1,89 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/10] Kernel updates for 2024-07-27
-Date: Sat, 27 Jul 2024 15:13:26 +0000
-Message-ID: <330435@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/10] linux/update-mainline: always pick the latest kernel on a branch
+Date: Sat, 27 Jul 2024 15:13:27 +0000
+Message-ID: <330435.patch.4363d5a0f58f@nixpkgs.nixlore.dev>
+In-Reply-To: <330435@nixpkgs.nixlore.dev>
+References: <330435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330435/commits/4363d5a0f58fb6f1e46520e8435efe4620dfc7a4
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Now with a new update script edge case!
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also clean up stringy version handling a bit
 ---
+ .../linux/kernel/update-mainline.py           | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330435
-base-commit: 0b735a8175853bdcc863abf235b4c5aac88250ee
+diff --git a/pkgs/os-specific/linux/kernel/update-mainline.py b/pkgs/os-specific/linux/kernel/update-mainline.py
+index bf5001ee378a..79ac283faab6 100755
+--- a/pkgs/os-specific/linux/kernel/update-mainline.py
++++ b/pkgs/os-specific/linux/kernel/update-mainline.py
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env nix-shell
+ #!nix-shell -i python3 -p "python3.withPackages (ps: [ ps.beautifulsoup4 ps.lxml ps.packaging ])"
++from itertools import groupby
+ import json
+ import os
+ import pathlib
+@@ -11,7 +12,7 @@ from enum import Enum
+ 
+ from bs4 import BeautifulSoup, NavigableString, Tag
+ from packaging.version import parse as parse_version, Version
+-from typing import List
++
+ 
+ HERE = pathlib.Path(__file__).parent
+ ROOT = HERE.parent.parent.parent.parent
+@@ -41,7 +42,7 @@ def parse_release(release: Tag) -> KernelRelease | None:
+     except KeyError:
+         return None
+ 
+-    version = columns[1].get_text().rstrip(" [EOL]")
++    version = parse_version(columns[1].get_text().rstrip(" [EOL]"))
+     date = columns[2].get_text()
+     link = columns[3].find("a")
+     if link is not None and isinstance(link, Tag):
+@@ -59,13 +60,12 @@ def parse_release(release: Tag) -> KernelRelease | None:
+     )
+ 
+ 
+-def get_branch(version: str):
++def get_branch(version: Version):
+     # This is a testing kernel.
+-    if "rc" in version:
++    if version.is_prerelease:
+         return "testing"
+     else:
+-        major, minor, *_ = version.split(".")
+-        return f"{major}.{minor}"
++        return f"{version.major}.{version.minor}"
+ 
+ 
+ def get_hash(kernel: KernelRelease):
+@@ -113,11 +113,11 @@ def main():
+ 
+     oldest_branch = get_oldest_branch()
+ 
+-    for kernel in parsed_releases:
+-        branch = get_branch(kernel.version)
++    for (branch, kernels) in groupby(parsed_releases, lambda kernel: get_branch(kernel.version)):
++        kernel = max(kernels, key=lambda kernel: kernel.version)
+         nixpkgs_branch = branch.replace(".", "_")
+ 
+-        old_version = all_kernels.get(branch, {}).get("version")
++        old_version = parse_version(all_kernels.get(branch, {}).get("version"))
+         if old_version == kernel.version:
+             print(f"linux_{nixpkgs_branch}: {kernel.version} is latest, skipping...")
+             continue
+@@ -144,7 +144,7 @@ def main():
+         print(message, file=sys.stderr)
+ 
+         all_kernels[branch] = {
+-            "version": kernel.version,
++            "version": str(kernel.version),
+             "hash": get_hash(kernel),
+         }
+ 

@@ -1,49 +1,57 @@
-From: "hellodword" <hellodword@users.noreply.github.com>
+From: "hellodword" <46193371+hellodword@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] restic: 0.16.5 -> 0.17.0
-Date: Sat, 27 Jul 2024 03:42:31 +0000
-Message-ID: <330313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] restic: 0.16.5 -> 0.17.0
+Date: Sat, 27 Jul 2024 03:42:32 +0000
+Message-ID: <330313.patch.44c84dc78330@nixpkgs.nixlore.dev>
+In-Reply-To: <330313@nixpkgs.nixlore.dev>
+References: <330313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330313/commits/44c84dc783309e3e948387783a3a85b108dfcc00
 X-GitHub-Login: hellodword
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added `python3` for https://github.com/restic/restic/blob/76d56e24d615b2460247bf184ed4c0906d8e39eb/cmd/restic/cmd_backup_integration_test.go#L572
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/restic/default.nix | 10 ++++++----
+ 1 file changed, 6 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330313
-base-commit: 353d7e840402afb3c3484a58beb89dc2d17b6024
+diff --git a/pkgs/tools/backup/restic/default.nix b/pkgs/tools/backup/restic/default.nix
+index 198a5dda0593..5f802f487903 100644
+--- a/pkgs/tools/backup/restic/default.nix
++++ b/pkgs/tools/backup/restic/default.nix
+@@ -1,15 +1,15 @@
+ { stdenv, lib, buildGoModule, fetchFromGitHub, installShellFiles, makeWrapper
+-, nixosTests, rclone }:
++, nixosTests, rclone, python3 }:
+ 
+ buildGoModule rec {
+   pname = "restic";
+-  version = "0.16.5";
++  version = "0.17.0";
+ 
+   src = fetchFromGitHub {
+     owner = "restic";
+     repo = "restic";
+     rev = "v${version}";
+-    hash = "sha256-WwySXQU8eoyQRcI+zF+pIIKLEFheTnqkPTw0IZeUrhA=";
++    hash = "sha256-fd67ZehmgHHd+R/V4hJCREWoY3lFKSTfvbLRgJ0PSAM=";
+   };
+ 
+   patches = [
+@@ -17,12 +17,14 @@ buildGoModule rec {
+     ./0001-Skip-testing-restore-with-permission-failure.patch
+   ];
+ 
+-  vendorHash = "sha256-VZTX0LPZkqN4+OaaIkwepbGwPtud8Cu7Uq7t1bAUC8M=";
++  vendorHash = "sha256-tU2msDHktlU0SvvxLQCU64p8DpL8B0QiliVCuHlLTHQ=";
+ 
+   subPackages = [ "cmd/restic" ];
+ 
+   nativeBuildInputs = [ installShellFiles makeWrapper ];
+ 
++  nativeCheckInputs = [ python3 ];
++
+   passthru.tests.restic = nixosTests.restic;
+ 
+   postPatch = ''

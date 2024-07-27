@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.78.1 -> 1.79
-Date: Sat, 27 Jul 2024 13:26:48 +0000
-Message-ID: <330327.merged.1722086808@nixpkgs.nixlore.dev>
-In-Reply-To: <330327@nixpkgs.nixlore.dev>
-References: <330327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixd: 2.2.3 -> 2.3.0
+Date: Sat, 27 Jul 2024 13:27:14 +0000
+Message-ID: <330206.c2254149722@nixpkgs.nixlore.dev>
+In-Reply-To: <330206@nixpkgs.nixlore.dev>
+References: <330206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330327
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330206#issuecomment-2254149722
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ea6dedcbea1b422926578934923466872fcbd683.
+> > Hey inclyc, the package was built successfully without it. However I didn't notice that there was a PR adding it in the official nixd repo 5 days ago. I believe it's better to add it in this PR too.
+> 
+> Thanks, maybe just push a commit to add yourself to the maintainers list 👍 .
+
+Done :+1:

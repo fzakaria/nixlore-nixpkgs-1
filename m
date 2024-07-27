@@ -1,17 +1,15 @@
-From: "mitchmindtree" <mitchmindtree@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] railway-wallet: init at 5.17.0
-Date: Fri, 26 Jul 2024 23:06:03 +0000
-Message-ID: <320395.rc1693680488@nixpkgs.nixlore.dev>
-In-Reply-To: <320395.rc1693657306@nixpkgs.nixlore.dev>
-References: <320395@nixpkgs.nixlore.dev> <320395.rc1693657306@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lksctp-tools: 1.0.17 -> 1.0.19
+Date: Sat, 27 Jul 2024 21:14:51 +0000
+Message-ID: <320350.c2254256061@nixpkgs.nixlore.dev>
+In-Reply-To: <320350@nixpkgs.nixlore.dev>
+References: <320350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320395#discussion_r1693680488
-X-GitHub-Login: mitchmindtree
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320350#issuecomment-2254256061
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ra/railway-wallet-bin/package.nix b/pkgs/by-name/ra/railway-wallet-bin/package.nix
-
-Thanks @SuperSandro2000, I've removed the `-bin` suffix from the package name, package directory and amended the commit message.
+Rebased. Fixed single conflict around `licenses` change.

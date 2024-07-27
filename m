@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dqlite: 1.16.5 -> 1.16.6
-Date: Sat, 27 Jul 2024 07:47:30 +0000
-Message-ID: <330351.patch.1ceba038c42e@nixpkgs.nixlore.dev>
-In-Reply-To: <330351@nixpkgs.nixlore.dev>
-References: <330351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/check-nixf-tidy.yml: init
+Date: Sat, 27 Jul 2024 07:47:56 +0000
+Message-ID: <330066.rc1693916070@nixpkgs.nixlore.dev>
+In-Reply-To: <330066.patch.81755ffcdecd@nixpkgs.nixlore.dev>
+References: <330066@nixpkgs.nixlore.dev> <330066.patch.81755ffcdecd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330351/commits/1ceba038c42ef9b4ecc629dab2d76ee4a06c06cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330066#discussion_r1693916070
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/dqlite/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/check-nixf-tidy.yml b/.github/workflows/check-nixf-tidy.yml
+> @@ -0,0 +1,118 @@
+> [...]
+> +                  def getRange: "file=\($dest)," + (.lCur|getLCur) + "," + (.rCur|getRCur);
+> +                  def getBody: . as $top|(.range|getRange) + ",title="+ .sname + "::" +
+> +                    (.message|sub("{}" ; ($top.args.[]|tostring)));
+> +                  def getNote: "\n::notice " + (.|getBody);
+> +                  def getMessage: "::error " + (.|getBody) + (if (.notes|length)>0 then
+> +                    (.notes.[]|getNote) else "" end);
+> +                  .[]|getMessage
+> +                ' | awk '!seen[$0]++') # nixf reports two errors when having two notes
 
-diff --git a/pkgs/development/libraries/dqlite/default.nix b/pkgs/development/libraries/dqlite/default.nix
-index d0a8bdbafb24..0821488c1652 100644
---- a/pkgs/development/libraries/dqlite/default.nix
-+++ b/pkgs/development/libraries/dqlite/default.nix
-@@ -3,13 +3,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dqlite";
--  version = "1.16.5";
-+  version = "1.16.6";
- 
-   src = fetchFromGitHub {
-     owner = "canonical";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-dk4OEQuADPMfdfAmrgA36Bdzo6qm5Ak4/Rw/L9C75a0=";
-+    hash = "sha256-NtBEhtK6PysRqCUNcbFvPMBEmDR9WWJkWdFdzTOKt/8=";
-   };
- 
-   nativeBuildInputs = [ autoreconfHook file pkg-config ];
+This seems to be a `jq` feature, not `nixf`'s bug

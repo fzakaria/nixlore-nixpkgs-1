@@ -1,19 +1,17 @@
-From: "brookst" <brookst@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gyb: crashes on startup, complains about missing python module
-Date: Sat, 27 Jul 2024 11:00:44 +0000
-Message-ID: <329225.c2254114275@nixpkgs.nixlore.dev>
-In-Reply-To: <329225@nixpkgs.nixlore.dev>
-References: <329225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] digikam: modernize, update, and use Qt 6; libsForQt5.libqtav: drop
+Date: Sat, 27 Jul 2024 11:57:17 +0000
+Message-ID: <329470.c2254128271@nixpkgs.nixlore.dev>
+In-Reply-To: <329470@nixpkgs.nixlore.dev>
+References: <329470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329225#issuecomment-2254114275
-X-GitHub-Login: brookst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329470#issuecomment-2254128271
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So after a lot of fiddling around with the Google API config, I managed to get a backup started.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-The solution for the 'Read-only file system' error is to always explicitly specify the config directory with `--config-folder` and an appropriate path.
-
-I'm not sure what makes gyb work when installed as a system package, but perhaps that will work for others.
+https://discourse.nixos.org/t/frustrations-about-splicing/49607/23

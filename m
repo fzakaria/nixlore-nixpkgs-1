@@ -1,136 +1,69 @@
 From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] wvstreams: init at 4.6.1
-Date: Sat, 27 Jul 2024 16:06:27 +0000
-Message-ID: <330448.patch.0470545c87fc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] wvdial: init at unstable-2016-06-15
+Date: Sat, 27 Jul 2024 16:06:28 +0000
+Message-ID: <330448.patch.83b336093975@nixpkgs.nixlore.dev>
 In-Reply-To: <330448@nixpkgs.nixlore.dev>
 References: <330448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330448/commits/0470545c87fc2f588f2c499894306163da948905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330448/commits/83b33609397553504eeabbebfacc6fb224cfd9a5
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pick patches from openembedded.
 ---
- pkgs/by-name/wv/wvstreams/package.nix | 110 ++++++++++++++++++++++++++
- 1 file changed, 110 insertions(+)
- create mode 100644 pkgs/by-name/wv/wvstreams/package.nix
+ pkgs/by-name/wv/wvdial/package.nix | 44 ++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/wv/wvdial/package.nix
 
-diff --git a/pkgs/by-name/wv/wvstreams/package.nix b/pkgs/by-name/wv/wvstreams/package.nix
+diff --git a/pkgs/by-name/wv/wvdial/package.nix b/pkgs/by-name/wv/wvdial/package.nix
 new file mode 100644
-index 000000000000..347b67313048
+index 000000000000..c71addca1a9b
 --- /dev/null
-+++ b/pkgs/by-name/wv/wvstreams/package.nix
-@@ -0,0 +1,110 @@
++++ b/pkgs/by-name/wv/wvdial/package.nix
+@@ -0,0 +1,44 @@
 +{
 +  stdenv,
++  fetchFromGitea,
 +  fetchpatch,
-+  fetchurl,
-+  dbus,
-+  zlib,
-+  openssl,
-+  readline,
++  wvstreams,
++  pkg-config,
 +  lib,
-+  perl,
 +}:
 +
 +stdenv.mkDerivation {
-+  pname = "wvstreams";
-+  version = "4.6.1";
++  pname = "wvdial";
++  version = "unstable-2016-06-15";
 +
-+  # See https://layers.openembedded.org/layerindex/recipe/190863/
-+  src = fetchurl {
-+    url = "https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/wvstreams/wvstreams-4.6.1.tar.gz";
-+    hash = "sha256-hAP1+/g6qawMbOFdl/2FYHSIFSqoTgB7fQYhuOvAdjM=";
++  src = fetchFromGitea {
++    domain = "gitea.osmocom.org";
++    owner = "retronetworking";
++    repo = "wvdial";
++    rev = "42d084173cc939586c1963b8835cb00ec56b2823";
++    hash = "sha256-q7pFvpJvv+ZvbN4xxolI9ZRULr+N5sqO9BOXUqSG5v4=";
 +  };
 +
 +  patches = [
 +    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/04_signed_request.diff?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-zlPiME+KYjesmKt3a+JoE087qE1MbnlVPjC75qQoIks=";
-+    })
-+    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/05_gcc.diff?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-Twqk0J8E05kAvhHjAoAuYEpS445t3mb/BvuxTmaaGoM=";
-+    })
-+    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/06_gcc-4.7.diff?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-JMPNUdfAJ/gq+am/F1DE2q3+35ItiLAve1+LLl8+Oe4=";
-+    })
-+    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/07_buildflags.diff?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-N3HmuBakD5VHoToOqU6EmTHlgFG6A7x84Gbf2P2u+s8=";
-+    })
-+    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/gcc-6.patch?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-fXhBUKaHD27mspwrKNY5G7F6UHqq/dmnPlf9cIvM7hM=";
-+    })
-+    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/argp.patch?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-55vWFfd/SDa9dE+GmSHDMU2kTrn+tNUW2clPknSdi7g=";
-+    })
-+    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/0001-Check-for-limits.h-during-configure.patch?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-XRJCZMnygcQie9sUc1iCe9HVE9lEFCed4JRDtd/C/84=";
-+    })
-+    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/0003-wvtask-Check-for-HAVE_LIBC_STACK_END-only-on-glibc-s.patch?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-v0WAFyWwQ70dpq1BEXQjkOrdUUk4tBFJVKeHffs4FmA=";
-+    })
-+    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/0004-wvcrash-Replace-use-of-basename-API.patch?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-1UZziDaE0BCM/YmYjBgFA2Q8zfnWpQcal08a0qcClmo=";
-+    })
-+    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/0005-check-for-libexecinfo-during-configure.patch?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-4Ad10pijea/qusrdCJAEjpc1/qfQNE32t/M2YMk5jNg=";
-+    })
-+    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/0001-build-fix-parallel-make.patch?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-zWREskvLoAH2sYn6kbemTC1V5KrF9jX0B0d+ASExQBA=";
-+    })
-+    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/0002-wvrules.mk-Use-_DEFAULT_SOURCE.patch?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-ACiuwqwg5nUbzqoJR5h9GENXmN3ELzkBjujZivBoM4g=";
-+    })
-+    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/openssl-buildfix.patch?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-pMHopuBEge7Llq1Syb8sZJArhUOWBNmcOvVcNtFgnbA=";
-+    })
-+    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/0001-Forward-port-to-OpenSSL-1.1.x.patch?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-R5pfYxefEvvxB1k+gZzRQgsbmkgpK9cBqZxCXHQnQlM=";
-+    })
-+    (fetchpatch {
-+      url = "https://cgit.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvstreams/0001-Fix-narrowing-conversion-error.patch?id=0e6c34f82ca4d43cbca3754c5fe37c5b3bdd0f37";
-+      hash = "sha256-esCD7jMVxD1sC2C4jx+pnnIWHpXAVGF/CGXvwHc9rhU=";
++      url = "https://git.openembedded.org/meta-openembedded/plain/meta-oe/recipes-connectivity/wvdial/wvdial/typo_pon.wvdial.1.patch?h=73a68490efe05cdbec540ec6f17782816632a24d";
++      hash = "sha256-fsneoB5GeKH/nxwW0z8Mk6892PtnZ3J77wP4BGo3Tj8=";
 +    })
 +  ];
 +
-+  outputs = [
-+    "bin"
-+    "dev"
-+    "lib"
-+    "out"
-+  ];
++  buildInputs = [ wvstreams ];
++  nativeBuildInputs = [ pkg-config ];
 +
-+  enableParallelBuilding = true;
-+
-+  buildInputs = [
-+    dbus
-+    zlib
-+    openssl
-+    readline
-+    perl
++  makeFlags = [
++    "prefix=${placeholder "out"}"
++    "PPPDIR=${placeholder "out"}/etc/ppp/peers"
 +  ];
 +
 +  meta = {
-+    description = "Network programming library in C++";
-+    homepage = "http://alumnit.ca/wiki/index.php?page=WvStreams";
++    description = "A dialer that automatically recognises the modem";
++    homepage = "https://gitea.osmocom.org/retronetworking/wvdial";
 +    license = lib.licenses.lgpl2;
-+    maintainers = [ lib.maintainers.flokli ];
++    maintainers = with lib.maintainers; [ flokli ];
 +    platforms = lib.platforms.linux;
 +  };
 +}

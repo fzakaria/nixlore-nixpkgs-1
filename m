@@ -1,42 +1,68 @@
 From: "Peter Hoeg" <peter@hoeg.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] prometheus-smartctl-exporter: fix path to smartctl
-Date: Sat, 27 Jul 2024 08:27:49 +0000
-Message-ID: <330359.patch.d337e3f2f607@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/prometheus-smartctl-exporter: providing the path to the binary is no longer needed
+Date: Sat, 27 Jul 2024 08:27:50 +0000
+Message-ID: <330359.patch.065e46772a60@nixpkgs.nixlore.dev>
 In-Reply-To: <330359@nixpkgs.nixlore.dev>
 References: <330359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330359/commits/d337e3f2f6076f078e7555b87d1694503727e988
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330359/commits/065e46772a608428a2872ddba2b0c28d2656eee9
 X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../monitoring/prometheus/smartctl-exporter/default.nix     | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../monitoring/prometheus/exporters/smartctl.nix   | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix b/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix
-index b03a006982ec..707c8bbb0c1d 100644
---- a/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix
-+++ b/pkgs/servers/monitoring/prometheus/smartctl-exporter/default.nix
-@@ -2,6 +2,7 @@
- , fetchFromGitHub
- , buildGoModule
- , nixosTests
-+, smartmontools
- }:
+diff --git a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
+index 8aadd87abbed..e3dcc6126ff1 100644
+--- a/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
++++ b/nixos/modules/services/monitoring/prometheus/exporters/smartctl.nix
+@@ -2,20 +2,23 @@
  
- buildGoModule rec {
-@@ -17,6 +18,11 @@ buildGoModule rec {
- 
-   vendorHash = "sha256-WUB2FgBl4Tybz7T0yvcSYIlG75NEhXpn1F0yuB9F21g=";
- 
-+  postPatch = ''
-+    substituteInPlace main.go README.md \
-+      --replace-fail /usr/sbin/smartctl ${lib.getExe smartmontools}
-+  '';
+ let
+   cfg = config.services.prometheus.exporters.smartctl;
 +
-   ldflags = [
-     "-X github.com/prometheus/common/version.Version=${version}"
-   ];
+   inherit (lib) mkOption types literalExpression;
++
+   args = lib.escapeShellArgs ([
+     "--web.listen-address=${cfg.listenAddress}:${toString cfg.port}"
+-    "--smartctl.path=${pkgs.smartmontools}/bin/smartctl"
+     "--smartctl.interval=${cfg.maxInterval}"
+   ] ++ map (device: "--smartctl.device=${device}") cfg.devices
+   ++ cfg.extraFlags);
+-in {
++
++in
++{
+   port = 9633;
+ 
+   extraOpts = {
+     devices = mkOption {
+       type = types.listOf types.str;
+-      default = [];
++      default = [ ];
+       example = literalExpression ''
+         [ "/dev/sda", "/dev/nvme0n1" ];
+       '';
+@@ -24,6 +27,7 @@ in {
+         all disks if none given.
+       '';
+     };
++
+     maxInterval = mkOption {
+       type = types.str;
+       default = "60s";
+@@ -50,9 +54,7 @@ in {
+         "block-sd rw"
+         "char-nvme rw"
+       ];
+-      ExecStart = ''
+-        ${pkgs.prometheus-smartctl-exporter}/bin/smartctl_exporter ${args}
+-      '';
++      ExecStart = "${pkgs.prometheus-smartctl-exporter}/bin/smartctl_exporter ${args}";
+       PrivateDevices = lib.mkForce false;
+       ProtectProc = "invisible";
+       ProcSubset = "pid";

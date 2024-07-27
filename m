@@ -1,15 +1,28 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] remind: 05.00.01 -> 05.00.02
-Date: Sat, 27 Jul 2024 17:27:07 +0000
-Message-ID: <330300.c2254206708@nixpkgs.nixlore.dev>
-In-Reply-To: <330300@nixpkgs.nixlore.dev>
-References: <330300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/speechd: avoid by default on headless systems
+Date: Sat, 27 Jul 2024 17:27:50 +0000
+Message-ID: <330440.rc1693993356@nixpkgs.nixlore.dev>
+In-Reply-To: <330440.patch.1e9b3c1af1e3@nixpkgs.nixlore.dev>
+References: <330440@nixpkgs.nixlore.dev> <330440.patch.1e9b3c1af1e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330300#issuecomment-2254206708
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330440#discussion_r1693993356
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A quick grep shows 30 occurrences of `withGui`, 19 of `withGUI`, 12 of `enableGui`, 9 of `enableGUI`. For this PR I'd like to stick with what the majority of other packages are using, unless there is clear, documented guidance on how this kind of parameter should be named.
+> diff --git a/nixos/modules/services/accessibility/speechd.nix b/nixos/modules/services/accessibility/speechd.nix
+> @@ -17,7 +17,10 @@ in
+>    options.services.speechd = {
+>      # FIXME: figure out how to deprecate this EXTREMELY CAREFULLY
+>      enable = mkEnableOption "speech-dispatcher speech synthesizer daemon" // {
+> -      default = true;
+> +      # conservative guess, as in ../misc/graphical-desktop.nix
+> +      default = config.services.xserver.enable || config.services.displayManager.enable;
+> +      defaultText = lib.literalExpression
+> +        "config.services.xserver.enable || config.services.displayManager.enable";
+
+How about we move this into graphical-desktop.nix instead of doing guess work here?
+
+Also just noticed the same 😂

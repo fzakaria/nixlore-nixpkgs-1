@@ -1,15 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [staging-24.05] curl: fix CVE-2024-6197
-Date: Sat, 27 Jul 2024 13:41:31 +0000
-Message-ID: <329643.c2254152765@nixpkgs.nixlore.dev>
-In-Reply-To: <329643@nixpkgs.nixlore.dev>
-References: <329643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamlscript: 0.1.66 -> 0.1.68
+Date: Sat, 27 Jul 2024 14:00:35 +0000
+Message-ID: <329634.r2203179953@nixpkgs.nixlore.dev>
+In-Reply-To: <329634@nixpkgs.nixlore.dev>
+References: <329634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329643#issuecomment-2254152765
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329634#pullrequestreview-2203179953
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built `curl.tests.withCheck` on macos 12 x86_64 successfully.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

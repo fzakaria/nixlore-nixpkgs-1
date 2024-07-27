@@ -1,15 +1,56 @@
-From: "algoatson" <algoatson@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] Add shellstorm qt
+Subject: Re: Build failure: dooit
 Date: Sat, 27 Jul 2024 19:07:24 +0000
-Message-ID: <330121.c2254230063@nixpkgs.nixlore.dev>
-In-Reply-To: <330121@nixpkgs.nixlore.dev>
-References: <330121@nixpkgs.nixlore.dev>
+Message-ID: <330380.c2254230067@nixpkgs.nixlore.dev>
+In-Reply-To: <330380@nixpkgs.nixlore.dev>
+References: <330380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330121#issuecomment-2254230063
-X-GitHub-Login: algoatson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330380#issuecomment-2254230067
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ready for merge
+If you do not ping listed maintainers for `dooit` package (ie in `Notify maintainers`) they are not going to see this issue.
+
+Ping:
+@khaneliman @wesleyjrz
+
+Log with full chain:
+```text
+error:
+       … while evaluating derivation 'dooit-2.2.0'
+       … while evaluating attribute 'propagatedBuildInputs' of derivation 'dooit-2.2.0'
+       … while evaluating derivation 'python3.12-textual-0.72.0'
+       … while evaluating attribute 'nativeBuildInputs' of derivation 'python3.12-textual-0.72.0'
+       … while evaluating derivation 'python3.12-tree-sitter-languages-1.10.2'
+       … while evaluating attribute 'propagatedBuildInputs' of derivation 'python3.12-tree-sitter-languages-1.10.2'
+       error: tree-sitter0_21-0.21.3 not supported for interpreter python3.12
+```
+
+I assume from this fix for `autotools-language-server` (`tree-sitter0_21` was added with it in #316901):
+https://github.com/NixOS/nixpkgs/pull/326135
+the intended way to fix it is to use `python311` for `dooit` and not fix `tree-sitter0_21` build for python 3.12.
+```diff
+diff --git a/pkgs/by-name/do/dooit/package.nix b/pkgs/by-name/do/dooit/package.nix
+index ea549fff7196..bdc54b3f5dee 100644
+--- a/pkgs/by-name/do/dooit/package.nix
++++ b/pkgs/by-name/do/dooit/package.nix
+@@ -1,11 +1,14 @@
+ { lib
+ , fetchFromGitHub
+ , dooit
+-, python3
++, python311
+ , testers
+ , nix-update-script
+ }:
+
++let
++  python3 = python311;
++in
+ python3.pkgs.buildPythonApplication rec {
+   pname = "dooit";
+   version = "2.2.0";
+```

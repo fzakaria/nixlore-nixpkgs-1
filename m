@@ -1,36 +1,21 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.strings.concatMapAttrsStringSep: init
-Date: Sat, 27 Jul 2024 00:27:46 +0000
-Message-ID: <330010.c2253674631@nixpkgs.nixlore.dev>
-In-Reply-To: <330010@nixpkgs.nixlore.dev>
-References: <330010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tempita: drop nose dependency
+Date: Sat, 27 Jul 2024 00:29:08 +0000
+Message-ID: <330004.c2253675288@nixpkgs.nixlore.dev>
+In-Reply-To: <330004@nixpkgs.nixlore.dev>
+References: <330004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330010#issuecomment-2253674631
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330004#issuecomment-2253675288
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> `concatMapStringsSep` has put us on a [slippery slope](https://wiki.haskell.org/Fairbairn_threshold)
+Ah, the thing from 2021 is just a wheel of a version from 2013. Weird.
 
-@roberth Thank you for sharing insight into the structural problem of adding all these composite functions. Providing reusable and composable parts is indeed better than pouring all the combinations of `concat[I][Map]String[Attr]s[Sep]` into `lib.strings`.
+I favour dropping this and `sqlalchemy-migrate`. I was going to cite the small list of reverse dependencies on Wheelodex that I remembered seeing when I left my last comment but it looks like I made the site fall over by using it too much.
 
-> 4\. Wait for Nixpkgs to bump `lib/minver.nix`. There's 2.3 hold-outs in the community, so may have to compromise on a backport and point release.
+However, `openlp` depends on `sqlalchemy-migrate`. It is on an outdated version, and the latest upstream release does not use the dependency any more. So we’d have to bump that, or drop the package, which would be unfortunate as it seems like an actively‐maintained end‐user application.
 
-I didn't find explicit documentation about the lifecycle of each Nix version and the backport policy, and Nixpkgs's `lib/minver.nix` seems to have stayed at `2.3` for years. (Is it a result of the 2.4 CLI changing controversy?) Does Nixpkgs adopt any new Language features developed after Nix 2.3?
-
-> ```nix
-> concatStringsSep "\n" <| unique <| mapAttrs (k: v: f k v) <| attrs
-> ```
-As for the current standard library, `mapAttrs` maps between attribute sets, and the equivalent representation of `concatMapStringAttrsSep (k: v: f k v) attrs` with `mapAttrs` would be
-```nix
-concatStringsSep "\n" (attrValues (mapAttrs (k: v: f k v) attrs))
-```
-With the pipe operator, it would be
-```nix
-concatStringsSep "\n" <| attrValues <| mapAttrs  (k: v: f k v) <| attrs
-```
-Or the other direction.
-
-I'll restructure the `tests.overriding.tests` with the `mapAttrs`-based pattern in another PR so that the test writing experience of overriding-related features would be smoother.
+@jorsn Would you be willing to update `openlp` to help unblock this?

@@ -1,27 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.telfhash: drop nose dependency
-Date: Sat, 27 Jul 2024 00:03:17 +0000
-Message-ID: <330005.rc1693699809@nixpkgs.nixlore.dev>
-In-Reply-To: <330005.rc1693340879@nixpkgs.nixlore.dev>
-References: <330005@nixpkgs.nixlore.dev> <330005.rc1693340879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Package.sure: drop nose dependency
+Date: Sat, 27 Jul 2024 00:08:25 +0000
+Message-ID: <330012.c2253664642@nixpkgs.nixlore.dev>
+In-Reply-To: <330012@nixpkgs.nixlore.dev>
+References: <330012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330005#discussion_r1693699809
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330012#issuecomment-2253664642
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/telfhash/default.nix b/pkgs/development/python-modules/telfhash/default.nix
-> @@ -34,11 +33,7 @@ buildPythonPackage rec {
-> [...]
->    ];
->  
-> -  nativeCheckInputs = [ nose ];
-> -
-> -  checkPhase = ''
-> -    nosetests
-> -  '';
-> +  doCheck = false; # no tests
-
-Alright; very strange.
+Well there isn't any tags for `3.0.1a` and it hasn't yet been updated on pypi too (https://pypi.org/project/sure/#files), so I believe the intent of the developer is to keep working on it before doing the release

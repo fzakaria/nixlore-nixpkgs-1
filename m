@@ -1,28 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/speechd: avoid by default on headless systems
-Date: Sat, 27 Jul 2024 17:27:50 +0000
-Message-ID: <330440.rc1693993356@nixpkgs.nixlore.dev>
-In-Reply-To: <330440.patch.1e9b3c1af1e3@nixpkgs.nixlore.dev>
-References: <330440@nixpkgs.nixlore.dev> <330440.patch.1e9b3c1af1e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnomeExtensions.systemd-manager: 16 -> 17
+Date: Sat, 27 Jul 2024 17:28:39 +0000
+Message-ID: <330429.merged.1722101319@nixpkgs.nixlore.dev>
+In-Reply-To: <330429@nixpkgs.nixlore.dev>
+References: <330429@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330440#discussion_r1693993356
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330429
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/accessibility/speechd.nix b/nixos/modules/services/accessibility/speechd.nix
-> @@ -17,7 +17,10 @@ in
->    options.services.speechd = {
->      # FIXME: figure out how to deprecate this EXTREMELY CAREFULLY
->      enable = mkEnableOption "speech-dispatcher speech synthesizer daemon" // {
-> -      default = true;
-> +      # conservative guess, as in ../misc/graphical-desktop.nix
-> +      default = config.services.xserver.enable || config.services.displayManager.enable;
-> +      defaultText = lib.literalExpression
-> +        "config.services.xserver.enable || config.services.displayManager.enable";
-
-How about we move this into graphical-desktop.nix instead of doing guess work here?
-
-Also just noticed the same 😂
+Merged into master as 72275858e8705090541f7ea8431b3b9c6f812841.

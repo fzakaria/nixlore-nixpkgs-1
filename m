@@ -1,31 +1,15 @@
-From: "GetPsyched" <priyanshu@getpsyched.dev>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] maintainers: update email address for getpsyched
-Date: Sat, 27 Jul 2024 06:49:03 +0000
-Message-ID: <330336.patch.c7792bba4eec@nixpkgs.nixlore.dev>
-In-Reply-To: <330336@nixpkgs.nixlore.dev>
-References: <330336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.147 -> 1.34.149, python312Packages.botocore-stubs: 1.34.147 -> 1.34.149
+Date: Sat, 27 Jul 2024 06:49:11 +0000
+Message-ID: <330246.merged.1722062951@nixpkgs.nixlore.dev>
+In-Reply-To: <330246@nixpkgs.nixlore.dev>
+References: <330246@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330336/commits/c7792bba4eecb26f87c8011c79b3300cd30363a0
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330246
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 864367a22444..5e0c6883f3e0 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -7353,7 +7353,7 @@
-   };
-   getpsyched = {
-     name = "Priyanshu Tripathi";
--    email = "priyanshu@getpsyched.dev";
-+    email = "nixos@getpsyched.dev";
-     matrix = "@getpsyched:matrix.org";
-     github = "getpsyched";
-     githubId = 43472218;
+Merged into master as c8a2d3cb46523db3aeb154b48bd8f0576aa5210d.

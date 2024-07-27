@@ -1,15 +1,15 @@
-From: "judgeNotFound" <judgeNotFound@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] keepass-keeotp2: init at 1.5.9
-Date: Fri, 26 Jul 2024 13:18:17 +0000
-Message-ID: <278107.r2201784443@nixpkgs.nixlore.dev>
-In-Reply-To: <278107@nixpkgs.nixlore.dev>
-References: <278107@nixpkgs.nixlore.dev>
+Subject: Re: Phosh runs on top of Steam
+Date: Sat, 27 Jul 2024 21:54:33 +0000
+Message-ID: <278204.c2254263586@nixpkgs.nixlore.dev>
+In-Reply-To: <278204@nixpkgs.nixlore.dev>
+References: <278204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278107#pullrequestreview-2201784443
-X-GitHub-Login: judgeNotFound
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278204#issuecomment-2254263586
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi! Thank you very much for your contribution. I have some comments about the style and I'd like you also to put yourself as maintainer.
+This sounds more like a jovian issue than a generall nixos one.

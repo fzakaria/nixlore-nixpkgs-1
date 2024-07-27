@@ -1,72 +1,59 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] freshBootstrapTools: nixfmt make-bootstrap-tools.nix
-Date: Sat, 27 Jul 2024 18:40:22 +0000
-Message-ID: <330481.patch.91e1f1c9d6dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] freshBootstrapTools: remove rec in favor of explicit attrset building
+Date: Sat, 27 Jul 2024 18:40:23 +0000
+Message-ID: <330481.patch.1441f48d9952@nixpkgs.nixlore.dev>
 In-Reply-To: <330481@nixpkgs.nixlore.dev>
 References: <330481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330481/commits/91e1f1c9d6dc7c80e6940e73d43b66aba6e4d2a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330481/commits/1441f48d9952de0dcff900bfb943b87a9d0120a7
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/darwin/make-bootstrap-tools.nix | 37 +++++++++++++--------
- 1 file changed, 24 insertions(+), 13 deletions(-)
+ pkgs/stdenv/darwin/make-bootstrap-tools.nix | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-index 0a81b86be5ea..b8189ccf2456 100644
+index b8189ccf2456..49ea90cda7bd 100644
 --- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
 +++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-@@ -9,16 +9,22 @@
- }:
- 
- let
--  cross = if crossSystem != null
--    then { inherit crossSystem; }
--    else {};
--
--  custom-bootstrap = if bootstrapFiles != null
--    then { stdenvStages = args:
--            let args' = args // { bootstrapFiles = bootstrapFiles; };
--            in (import "${pkgspath}/pkgs/stdenv/darwin" args');
--         }
--    else {};
-+  cross = if crossSystem != null then { inherit crossSystem; } else { };
-+
-+  custom-bootstrap =
-+    if bootstrapFiles != null then
-+      {
-+        stdenvStages =
-+          args:
-+          let
-+            args' = args // {
-+              bootstrapFiles = bootstrapFiles;
-+            };
-+          in
-+          (import "${pkgspath}/pkgs/stdenv/darwin" args');
-+      }
-+    else
-+      { };
+@@ -27,14 +27,11 @@ let
+       { };
  
    pkgs = import pkgspath ({ inherit localSystem; } // cross // custom-bootstrap);
- in
-@@ -40,8 +46,13 @@ rec {
-     # that platform.
-     localSystem = if crossSystem != null then crossSystem else localSystem;
+-in
  
--    stdenvStages = args: let
--        args' = args // { inherit bootstrapFiles; };
--      in (import (test-pkgspath + "/pkgs/stdenv/darwin") args');
-+    stdenvStages =
-+      args:
-+      let
-+        args' = args // {
-+          inherit bootstrapFiles;
-+        };
-+      in
-+      (import (test-pkgspath + "/pkgs/stdenv/darwin") args');
+-rec {
+   build = pkgs.callPackage ./stdenv-bootstrap-tools.nix { };
+-  inherit (build) bootstrapFiles;
+ 
+   bootstrapTools = pkgs.callPackage ./bootstrap-tools.nix {
+-    inherit (bootstrapFiles) bootstrapTools unpack;
++    inherit (build.bootstrapFiles) bootstrapTools unpack;
    };
+ 
+   test = pkgs.callPackage ./test-bootstrap-tools.nix { inherit bootstrapTools; };
+@@ -50,9 +47,19 @@ rec {
+       args:
+       let
+         args' = args // {
+-          inherit bootstrapFiles;
++          inherit (build) bootstrapFiles;
+         };
+       in
+       (import (test-pkgspath + "/pkgs/stdenv/darwin") args');
+   };
++in
++{
++  inherit
++    build
++    bootstrapTools
++    test
++    test-pkgs
++    ;
++
++  inherit (build) bootstrapFiles;
  }

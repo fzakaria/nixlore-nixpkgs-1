@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pcasaretto" <pcasaretto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.streamlit: 1.36.0 -> 1.37.0
-Date: Sat, 27 Jul 2024 01:32:12 +0000
-Message-ID: <330092.merged.1722043932@nixpkgs.nixlore.dev>
-In-Reply-To: <330092@nixpkgs.nixlore.dev>
-References: <330092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Imhex darwin
+Date: Sat, 27 Jul 2024 01:32:26 +0000
+Message-ID: <330303.c2253696589@nixpkgs.nixlore.dev>
+In-Reply-To: <330303@nixpkgs.nixlore.dev>
+References: <330303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330092
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2253696589
+X-GitHub-Login: pcasaretto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d2abfd872cafc81a0b8ff1b893367bdb729d7880.
+Well, it seems it is at least partially necessary: https://github.com/WerWolv/ImHex/issues/1807#issuecomment-2225791612

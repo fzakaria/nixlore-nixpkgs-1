@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "sachinchaudhary1808" <sachinchaudhary1808@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.objexplore: 1.5.4 -> 1.6.2
-Date: Sat, 27 Jul 2024 13:25:27 +0000
-Message-ID: <329698.merged.1722086727@nixpkgs.nixlore.dev>
-In-Reply-To: <329698@nixpkgs.nixlore.dev>
-References: <329698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-unwrapped: Fix 'disallowedRequisites' error
+Date: Sat, 27 Jul 2024 13:27:27 +0000
+Message-ID: <330026.r2203175248@nixpkgs.nixlore.dev>
+In-Reply-To: <330026@nixpkgs.nixlore.dev>
+References: <330026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329698
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330026#pullrequestreview-2203175248
+X-GitHub-Login: sachinchaudhary1808
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6d4e3bf5c71e017536ec5bcad8f5f2c29a6d302e.
+Approved.
+
+Reviewed-by: sachinchaudhary1808 <sachinchaudhary1808@users.noreply.github.com>

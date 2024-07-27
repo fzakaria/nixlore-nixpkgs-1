@@ -1,20 +1,20 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-07-26
-Date: Sat, 27 Jul 2024 11:55:40 +0000
-Message-ID: <330175.c2254127904@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jul 2024 11:55:52 +0000
+Message-ID: <330175.c2254127953@nixpkgs.nixlore.dev>
 In-Reply-To: <330175@nixpkgs.nixlore.dev>
 References: <330175@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330175#issuecomment-2254127904
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330175#issuecomment-2254127953
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330175` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 330175` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  212 packages built:
+  213 packages built:
 
 - vimPlugins.ChatGPT-nvim
 - vimPlugins.CopilotChat-nvim
@@ -111,6 +111,7 @@ Result of `nixpkgs-review pr 330175` run on x86_64-darwin [1](https://github.com
 - vimPlugins.nvim-autopairs
 - vimPlugins.nvim-colorizer-lua
 - vimPlugins.nvim-dap-go
+- vimPlugins.nvim-dbee
 - vimPlugins.nvim-genghis
 - vimPlugins.nvim-highlite
 - vimPlugins.nvim-lspconfig

@@ -1,20 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] remind: 05.00.01 -> 05.00.02
-Date: Sat, 27 Jul 2024 00:15:03 +0000
-Message-ID: <330300.c2253668418@nixpkgs.nixlore.dev>
-In-Reply-To: <330300@nixpkgs.nixlore.dev>
-References: <330300@nixpkgs.nixlore.dev>
+Date: Sat, 27 Jul 2024 00:16:19 +0000
+Message-ID: <330300.rc1693703344@nixpkgs.nixlore.dev>
+In-Reply-To: <330300.patch.9470e164c9c3@nixpkgs.nixlore.dev>
+References: <330300@nixpkgs.nixlore.dev> <330300.patch.9470e164c9c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330300#issuecomment-2253668418
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330300#discussion_r1693703344
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330300` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/re/remind/package.nix b/pkgs/by-name/re/remind/package.nix
+> @@ -1,32 +1,36 @@
+> [...]
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchurl,
+> +  tk,
+> +  tcllib,
+> +  tcl,
+> +  tkremind ? true,
 
-  2 packages built:
-
-- remind
-- wyrd
+it needs a better name.

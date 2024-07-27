@@ -1,27 +1,19 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/check-nixf-tidy.yml: init
-Date: Sat, 27 Jul 2024 07:47:56 +0000
-Message-ID: <330066.rc1693916070@nixpkgs.nixlore.dev>
-In-Reply-To: <330066.patch.81755ffcdecd@nixpkgs.nixlore.dev>
-References: <330066@nixpkgs.nixlore.dev> <330066.patch.81755ffcdecd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Imhex darwin
+Date: Sat, 27 Jul 2024 07:48:39 +0000
+Message-ID: <330303.r2203136054@nixpkgs.nixlore.dev>
+In-Reply-To: <330303@nixpkgs.nixlore.dev>
+References: <330303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330066#discussion_r1693916070
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#pullrequestreview-2203136054
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/.github/workflows/check-nixf-tidy.yml b/.github/workflows/check-nixf-tidy.yml
-> @@ -0,0 +1,118 @@
-> [...]
-> +                  def getRange: "file=\($dest)," + (.lCur|getLCur) + "," + (.rCur|getRCur);
-> +                  def getBody: . as $top|(.range|getRange) + ",title="+ .sname + "::" +
-> +                    (.message|sub("{}" ; ($top.args.[]|tostring)));
-> +                  def getNote: "\n::notice " + (.|getBody);
-> +                  def getMessage: "::error " + (.|getBody) + (if (.notes|length)>0 then
-> +                    (.notes.[]|getNote) else "" end);
-> +                  .[]|getMessage
-> +                ' | awk '!seen[$0]++') # nixf reports two errors when having two notes
+Changes requested.
 
-This seems to be a `jq` feature, not `nixf`'s bug
+Please find below a few suggestions that fix the build on `aarch64-darwin` for me and I'm able to build, open, and run imhex 🥳 
+
+I've not tested imhex's functionality, mind taking a closer look to ensure it works as you'd expect, @pcasaretto ?

@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lianad: init at 6.0
-Date: Fri, 26 Jul 2024 03:37:52 +0000
-Message-ID: <323696.rc1692446590@nixpkgs.nixlore.dev>
-In-Reply-To: <323696.patch.194f865bd43c@nixpkgs.nixlore.dev>
-References: <323696@nixpkgs.nixlore.dev> <323696.patch.194f865bd43c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Doc: migrate lib.strings to commonmark
+Date: Sat, 27 Jul 2024 10:10:59 +0000
+Message-ID: <323843.c2254102080@nixpkgs.nixlore.dev>
+In-Reply-To: <323843@nixpkgs.nixlore.dev>
+References: <323843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323696#discussion_r1692446590
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323843#issuecomment-2254102080
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/lianad/package.nix b/pkgs/by-name/li/lianad/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +
-> +  postInstall = ''
-> +    install -Dm0644 ./contrib/lianad_config_example.toml $out/etc/liana/config.toml
-> +  '';
-> +
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
+> I did a spot check and couldn't find any issues with this, nice work as always! Unfortunately it needs a rebase after #315411 (which also added some new docs in the old format), didn't see this PR until after I merged it, sorry!
 
-Better to avoid `with lib`
+Ah yeah. Could we merge this; i'll rebase it the next days. If  little mistakes where found afterwards we can make small fixes afterwards if that sound okay to you.

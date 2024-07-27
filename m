@@ -1,50 +1,44 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] [24.05] argocd: 2.11.0 -> 2.11.3
-Date: Sat, 27 Jul 2024 17:07:14 +0000
-Message-ID: <330462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] argocd: 2.11.0 -> 2.11.1
+Date: Sat, 27 Jul 2024 17:07:15 +0000
+Message-ID: <330462.patch.5a83705f4e39@nixpkgs.nixlore.dev>
+In-Reply-To: <330462@nixpkgs.nixlore.dev>
+References: <330462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330462/commits/5a83705f4e39cfe37682c9fd1afb25f6bd8189a5
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2024-36106
-https://nvd.nist.gov/vuln/detail/CVE-2024-37152
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 7d7251c9b07cfb1e3e3af2eba09c2f6d83245605)
 ---
+ pkgs/applications/networking/cluster/argocd/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330462
-base-commit: 8c50662509100d53229d4be607f1a3a31157fa12
+diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
+index 64cd0aaa2413..fc26ce3d5ba8 100644
+--- a/pkgs/applications/networking/cluster/argocd/default.nix
++++ b/pkgs/applications/networking/cluster/argocd/default.nix
+@@ -2,17 +2,17 @@
+ 
+ buildGoModule rec {
+   pname = "argocd";
+-  version = "2.11.0";
++  version = "2.11.1";
+ 
+   src = fetchFromGitHub {
+     owner = "argoproj";
+     repo = "argo-cd";
+     rev = "v${version}";
+-    hash = "sha256-HVkR5sG3CfTW56pTB15S+w4kwbv7he9Be6RKmpu+E4E=";
++    hash = "sha256-v3Y85e0I5CCL4+cT4O/VhKRIHKiw088XbqjuwZr0CeM=";
+   };
+ 
+   proxyVendor = true; # darwin/linux hash mismatch
+-  vendorHash = "sha256-c0fTUU5zXI0QDo/bAL4v6zjEp0rNvCpQFAGwpgDWDFY=";
++  vendorHash = "sha256-+YRLIQWInGCV2ORuABvM4cCjiMznENmAmE2jF9Eql6w=";
+ 
+   # Set target as ./cmd per cli-local
+   # https://github.com/argoproj/argo-cd/blob/master/Makefile#L227

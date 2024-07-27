@@ -1,27 +1,109 @@
-From: "pcasaretto" <pcasaretto@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Sat, 27 Jul 2024 21:36:18 +0000
-Message-ID: <330303.rc1694020995@nixpkgs.nixlore.dev>
-In-Reply-To: <330303.rc1693912883@nixpkgs.nixlore.dev>
-References: <330303@nixpkgs.nixlore.dev> <330303.rc1693912883@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: fix on darwin
+Date: Sat, 27 Jul 2024 21:36:20 +0000
+Message-ID: <330513.c2254260187@nixpkgs.nixlore.dev>
+In-Reply-To: <330513@nixpkgs.nixlore.dev>
+References: <330513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#discussion_r1694020995
-X-GitHub-Login: pcasaretto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330513#issuecomment-2254260187
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
-> @@ -60,29 +62,33 @@ stdenv.mkDerivation rec {
-> [...]
->    ];
->  
-> -  # rsync is used here so we can not copy the _schema.json files
->    postInstall = ''
->      mkdir -p $out/share/imhex
-> -    rsync -av --exclude="*_schema.json" ${patterns_src}/{constants,encodings,includes,magic,patterns} $out/share/imhex
-> +    cp -aR ${patterns_src}/{constants,encodings,includes,magic,patterns} $out/share/imhex
-> +    find $out/share/imhex -name '*_schema.json' -exec rm {} \;
+Result of `nixpkgs-review pr 330513` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-What was the motivation for the removal of rsync? Was it necessary?
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  2 packages failed to build:
+
+- nbqa
+- nbqa.dist
+
+  81 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langgraph
+- python311Packages.langgraph.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.marimo
+- python311Packages.marimo.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- shell-gpt
+- shell-gpt.dist
+- vunnel
+- vunnel.dist

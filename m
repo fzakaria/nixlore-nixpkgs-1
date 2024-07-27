@@ -1,40 +1,27 @@
-From: "illode" <illode@illode.io>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixos/zfs: remove mention of using GUIDs from zfs extraPools options as they cause a boot hang
-Date: Sat, 27 Jul 2024 00:48:51 +0000
-Message-ID: <330302.patch.408f02775107@nixpkgs.nixlore.dev>
-In-Reply-To: <330302@nixpkgs.nixlore.dev>
-References: <330302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] workflows/check-nixf-tidy.yml: init
+Date: Sat, 27 Jul 2024 00:53:36 +0000
+Message-ID: <330066.rc1693712909@nixpkgs.nixlore.dev>
+In-Reply-To: <330066.rc1693501617@nixpkgs.nixlore.dev>
+References: <330066@nixpkgs.nixlore.dev> <330066.rc1693501617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330302/commits/408f02775107697b6caba6bc605e3eed7b7ce656
-X-GitHub-Login: illode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330066#discussion_r1693712909
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/tasks/filesystems/zfs.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/.github/workflows/check-nixf-tidy.yml b/.github/workflows/check-nixf-tidy.yml
+> @@ -0,0 +1,97 @@
+> [...]
+> +      - uses: cachix/install-nix-action@ba0dd844c9180cbf77aa72a116d6fbc515d0e87b # v27
+> +        with:
+> +          # explicitly enable sandbox
+> +          extra_nix_config: sandbox = true
+> +          nix_path: nixpkgs=${{ env.url }}
+> +      - name: Install nixf and jq
+> +        # provided jq is incompatible with our expression
+> +        run: "nix-env -f '<nixpkgs>' -iAP nixf jq"
 
-diff --git a/nixos/modules/tasks/filesystems/zfs.nix b/nixos/modules/tasks/filesystems/zfs.nix
-index 4d69df52e856..066a24512c0f 100644
---- a/nixos/modules/tasks/filesystems/zfs.nix
-+++ b/nixos/modules/tasks/filesystems/zfs.nix
-@@ -224,7 +224,7 @@ in
-         default = [];
-         example = [ "encrypted_data" ];
-         description = ''
--          Name or GUID of extra ZFS pools that you wish to import during boot stage 1.
-+          Name of extra ZFS pools that you wish to import during boot stage 1.
- 
-           Most setups should use {option}`boot.zfs.extraPools` to import extra pools during
-           stage 2 instead. The root pool(s) do not need to be listed here, as they are
-@@ -272,7 +272,7 @@ in
-         default = [];
-         example = [ "tank" "data" ];
-         description = ''
--          Name or GUID of extra ZFS pools that you wish to import during boot.
-+          Name of extra ZFS pools that you wish to import during boot.
- 
-           Usually this is not necessary. Instead, you should set the mountpoint property
-           of ZFS filesystems to `legacy` and add the ZFS filesystems to
+I've tried it, and it cannot interpret my expression (see comment above). 1.6 was released in 2018.

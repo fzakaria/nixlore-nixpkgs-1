@@ -1,12 +1,12 @@
 From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/16] (deprecated) cosmic-player: init at unstable-2024-03-13
-Date: Sun, 28 Jul 2024 15:58:05 +0000
-Message-ID: <330167.rc1694274354@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 15:59:16 +0000
+Message-ID: <330167.rc1694274492@nixpkgs.nixlore.dev>
 In-Reply-To: <330167.rc1694259667@nixpkgs.nixlore.dev>
 References: <330167@nixpkgs.nixlore.dev> <330167.rc1694259667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330167#discussion_r1694274354
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330167#discussion_r1694274492
 X-GitHub-Login: sofiedotcafe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    substituteInPlace justfile --replace '#!/usr/bin/env' "#!$(command -v env)"
 
-Oh wups....
-
-Do you mean like replacing the prefix with the correct one? Doesn't ```"--set prefix ${placeholder "out"}"``` on line 65 already do that?
+I mean, I can replace it in the justfile too but doesn't the arguments passed to the just script already force that?

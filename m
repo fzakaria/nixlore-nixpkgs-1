@@ -1,17 +1,28 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: fix compiling with llvm
-Date: Sun, 28 Jul 2024 14:52:07 +0000
-Message-ID: <329823.r2203512187@nixpkgs.nixlore.dev>
-In-Reply-To: <329823@nixpkgs.nixlore.dev>
-References: <329823@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vscode-extensions: Add various C# extensions
+Date: Sun, 28 Jul 2024 14:52:12 +0000
+Message-ID: <329948.rc1694263149@nixpkgs.nixlore.dev>
+In-Reply-To: <329948.patch.79b30f904c34@nixpkgs.nixlore.dev>
+References: <329948@nixpkgs.nixlore.dev> <329948.patch.79b30f904c34@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329823#pullrequestreview-2203512187
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329948#discussion_r1694263149
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+> @@ -1099,6 +1099,18 @@ let
+> [...]
+> +      csharpier.csharpier-vscode = buildVscodeMarketplaceExtension {
+> +        mktplcRef = {
+> +          name = "csharpier-vscode";
+> +          publisher = "csharpier";
+> +          version = "1.7.3";
+> +          hash = "sha256-/ZLjnlLl6xmgEazdCbnuE6UuuV1tDwAjpxz+vmBuYHE=";
+> +        };
+> +        meta = {
 
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Meta is incomplete. Add changelog, downloadPage, description, homepage, maintainers, etc.
+Consider making yourself a maintainer to be notified on updates.

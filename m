@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libical: fix strict deps
-Date: Sat, 27 Jul 2024 14:43:02 +0000
-Message-ID: <324951.merged.1722091382@nixpkgs.nixlore.dev>
-In-Reply-To: <324951@nixpkgs.nixlore.dev>
-References: <324951@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dmd: bootstrap from source
+Date: Sun, 28 Jul 2024 06:12:13 +0000
+Message-ID: <324982.c2254358514@nixpkgs.nixlore.dev>
+In-Reply-To: <324982@nixpkgs.nixlore.dev>
+References: <324982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324951
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324982#issuecomment-2254358514
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0e125ce305e72479e9272d6837f21e3763b8967a.
+I'm a bit stuck here, I've just realised that DMD can only generate code for x86 CPUs which won't work for all platforms. On the other hand LDC 0.17 won't compile because it's too old. The `dmd-rewrite-last-cdmd` branch seems to contain DMD code without an LLVM backend, essentially an older version of DMD's `dmd-cxx`. What would you suggest?

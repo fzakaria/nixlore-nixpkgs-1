@@ -1,49 +1,73 @@
-From: "numinit" <numinit@users.noreply.github.com>
+From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/unifi: fix stop behavior
-Date: Sun, 28 Jul 2024 04:08:14 +0000
-Message-ID: <330574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/unifi: fix stop behavior
+Date: Sun, 28 Jul 2024 04:08:15 +0000
+Message-ID: <330574.patch.b38fd353d4ac@nixpkgs.nixlore.dev>
+In-Reply-To: <330574@nixpkgs.nixlore.dev>
+References: <330574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330574/commits/b38fd353d4ac87575bfd135af43fbed6e5ef88ad
 X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The previous stop behavior for unifi resulted in systems waiting for up to 5 minutes for Unifi to be killed, which is a lot for NixOS routers. Use SuccessExitStatus and KillMode to avoid errors from systemd while letting it exit in a reasonable amount of time.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The previous stop behavior for unifi resulted in systems waiting
+for up to 5 minutes for Unifi to be killed. Use SuccessExitStatus
+and KillMode to avoid errors from systemd while letting it exit
+in a reasonable amount of time.
 ---
+ nixos/modules/services/networking/unifi.nix | 13 ++++++-------
+ nixos/tests/unifi.nix                       |  6 ++++++
+ 2 files changed, 12 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330574
-base-commit: fab30d25a33138a22121167f9a4254408a4024b0
+diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+index 38908e3d6f1d..0e21739906c4 100644
+--- a/nixos/modules/services/networking/unifi.nix
++++ b/nixos/modules/services/networking/unifi.nix
+@@ -1,4 +1,4 @@
+-{ config, options, lib, pkgs, utils, ... }:
++{ config, lib, pkgs, ... }:
+ let
+   cfg = config.services.unifi;
+   stateDir = "/var/lib/unifi";
+@@ -128,16 +128,15 @@ in
+         Type = "simple";
+         ExecStart = "${cmd} start";
+         ExecStop = "${cmd} stop";
++        # Send the signal to the main process so it can clean up its child processes.
++        KillMode = "mixed";
++        # 0 and SIGTERM (143 from bash) indicate successful exit.
++        SuccessExitStatus = 143;
+         Restart = "on-failure";
+-        TimeoutSec = "5min";
++        TimeoutSec = lib.mkDefault 30;
+         User = "unifi";
+         UMask = "0077";
+         WorkingDirectory = "${stateDir}";
+-        # the stop command exits while the main process is still running, and unifi
+-        # wants to manage its own child processes. this means we have to set KillSignal
+-        # to something the main process ignores, otherwise every stop will have unifi.service
+-        # fail with SIGTERM status.
+-        KillSignal = "SIGCONT";
+ 
+         # Hardening
+         AmbientCapabilities = "";
+diff --git a/nixos/tests/unifi.nix b/nixos/tests/unifi.nix
+index 789b11b55985..fd06255a14ea 100644
+--- a/nixos/tests/unifi.nix
++++ b/nixos/tests/unifi.nix
+@@ -27,7 +27,13 @@ let
+ 
+     testScript = ''
+       server.wait_for_unit("unifi.service")
++      server.succeed("systemctl show unifi.service | grep -q 'ActiveState=active'")
+       server.wait_until_succeeds("curl -Lk https://localhost:8443 >&2", timeout=300)
++      server.succeed("systemctl stop unifi.service")
++      server.succeed("systemctl show unifi.service | grep -q 'ActiveState=inactive'")
++      server.succeed("systemctl start unifi.service")
++      server.wait_for_unit("unifi.service")
++      server.succeed("systemctl show unifi.service | grep -q 'ActiveState=active'")
+     '';
+   };
+ in with pkgs; {

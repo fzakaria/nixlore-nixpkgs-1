@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nats-server: 2.10.17 -> 2.10.18
-Date: Sun, 28 Jul 2024 14:28:53 +0000
-Message-ID: <330516.c2254539098@nixpkgs.nixlore.dev>
-In-Reply-To: <330516@nixpkgs.nixlore.dev>
-References: <330516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Treewide: remove inactive maintainer viric
+Date: Sun, 28 Jul 2024 14:30:28 +0000
+Message-ID: <330232.rc1694258954@nixpkgs.nixlore.dev>
+In-Reply-To: <330232.rc1694256791@nixpkgs.nixlore.dev>
+References: <330232@nixpkgs.nixlore.dev> <330232.rc1694256791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330516#issuecomment-2254539098
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330232#discussion_r1694258954
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should set the ldflags: https://github.com/nats-io/nats-server/compare/v2.10.17...v2.10.18#diff-42e26dc67aed8aa3edb2472b4403288c1699fb6dc47419b9a475f0f224fe4689L19
+> diff --git a/pkgs/applications/audio/lingot/default.nix b/pkgs/applications/audio/lingot/default.nix
+> @@ -46,6 +46,6 @@ stdenv.mkDerivation rec {
+>      homepage = "https://www.nongnu.org/lingot/";
+>      license = lib.licenses.gpl2Plus;
+>      platforms = with lib.platforms; linux;
+> -    maintainers = with lib.maintainers; [ viric ];
+> +    maintainers = with lib.maintainers; [ ];
+
+Mhm. I was hoping, I could just commit these straight to the branch, it it seems like github no longer allows me to add those.

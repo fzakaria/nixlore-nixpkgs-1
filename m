@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "tko" <tko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.para: Remove nose dependency
-Date: Sun, 28 Jul 2024 11:08:55 +0000
-Message-ID: <330229.merged.1722164935@nixpkgs.nixlore.dev>
-In-Reply-To: <330229@nixpkgs.nixlore.dev>
-References: <330229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] volk: 3.0.0 -> 3.1.2
+Date: Sun, 28 Jul 2024 11:10:11 +0000
+Message-ID: <330477.c2254477735@nixpkgs.nixlore.dev>
+In-Reply-To: <330477@nixpkgs.nixlore.dev>
+References: <330477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330229
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330477#issuecomment-2254477735
+X-GitHub-Login: tko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2931770656438b69d3156d64a86e0aa74eb2ca8.
+[gnuradio3_8Minimal.log](https://github.com/user-attachments/files/16403030/gnuradio3_8Minimal.log)

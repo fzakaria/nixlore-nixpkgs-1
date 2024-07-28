@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] waf: 2.1.1 -> 2.1.2
-Date: Sun, 28 Jul 2024 03:02:22 +0000
-Message-ID: <328237.c2254324149@nixpkgs.nixlore.dev>
-In-Reply-To: <328237@nixpkgs.nixlore.dev>
-References: <328237@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zig-shell-completions: 0-unstable-2023-11-18 -> 0-unstable-2024-07-08
+Date: Sun, 28 Jul 2024 03:19:20 +0000
+Message-ID: <328268.c2254327162@nixpkgs.nixlore.dev>
+In-Reply-To: <328268@nixpkgs.nixlore.dev>
+References: <328268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328237#issuecomment-2254324149
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328268#issuecomment-2254327162
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+@NixOS/nixpkgs-merge-bot merge

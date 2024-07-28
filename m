@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "allout58" <allout58@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soteria: init at 0.1.0
-Date: Sun, 28 Jul 2024 22:19:31 +0000
-Message-ID: <330682.rc1694347334@nixpkgs.nixlore.dev>
-In-Reply-To: <330682.patch.a41fd020a691@nixpkgs.nixlore.dev>
-References: <330682@nixpkgs.nixlore.dev> <330682.patch.a41fd020a691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ersatztv: init at 0.8.7-beta; nixos/ersatztv init module
+Date: Sun, 28 Jul 2024 22:19:33 +0000
+Message-ID: <330706.rc1694347336@nixpkgs.nixlore.dev>
+In-Reply-To: <330706.rc1694322938@nixpkgs.nixlore.dev>
+References: <330706@nixpkgs.nixlore.dev> <330706.rc1694322938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330682#discussion_r1694347334
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330706#discussion_r1694347336
+X-GitHub-Login: allout58
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/so/soteria/package.nix b/pkgs/by-name/so/soteria/package.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/nixos/modules/services/misc/ersatztv.nix b/nixos/modules/services/misc/ersatztv.nix
+> @@ -0,0 +1,126 @@
 > [...]
+> +      };
+> +    };
 > +
-> +  # From upstream packaging:
-> +  #  Takes advantage of nixpkgs manually editing PACKAGE_PREFIX by grabbing it from
-> +  #  the binary itself.
-> +  #  https://github.com/NixOS/nixpkgs/blob/9b5328b7f761a7bbdc0e332ac4cf076a3eedb89b/pkgs/development/libraries/polkit/default.nix#L142
-> +  #  https://github.com/polkit-org/polkit/blob/d89c3604e2a86f4904566896c89e1e6b037a6f50/src/polkitagent/polkitagentsession.c#L599
-> +  preBuild = ''
-> +    export POLKIT_AGENT_HELPER_PATH="$(strings ${polkit.out}/lib/libpolkit-agent-1.so | grep "polkit-agent-helper-1")"
+> +    users.groups = mkIf (cfg.group == "ersatztv") { ersatztv = { }; };
+> +
+> +    networking.firewall = mkIf cfg.openFirewall {
+> +      # from https://ersatztv.org/docs/user-guide/install#manual-installation-2
+> +      allowedTCPPorts = [ 8409 ];
 
-Just hardcode /run/wrappers/bin/polkit-agent-helper-1
+I'll play around with it and see what I can do

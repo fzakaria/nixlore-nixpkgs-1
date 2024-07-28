@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "pcasaretto" <pcasaretto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python312Packages.python-etcd:_0.4.5_->_0.5.0-u?= =?utf-8?q?nstable-2023-10-31;_dr=E2=80=A6?=
-Date: Sun, 28 Jul 2024 17:43:55 +0000
-Message-ID: <330438.merged.1722188635@nixpkgs.nixlore.dev>
-In-Reply-To: <330438@nixpkgs.nixlore.dev>
-References: <330438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] imhex-bin: init at 1.35.4
+Date: Sun, 28 Jul 2024 17:53:06 +0000
+Message-ID: <330284.closed.1722189186@nixpkgs.nixlore.dev>
+In-Reply-To: <330284@nixpkgs.nixlore.dev>
+References: <330284@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330438
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330284
+X-GitHub-Login: pcasaretto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6668b98f2805c67177f9acdf7801ca8cfb7af1be.
+Closed without merging.

@@ -1,42 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubeshark: 52.3.69 -> 52.3.72
-Date: Sun, 28 Jul 2024 18:27:55 +0000
-Message-ID: <330704.patch.1c87a85a6541@nixpkgs.nixlore.dev>
-In-Reply-To: <330704@nixpkgs.nixlore.dev>
-References: <330704@nixpkgs.nixlore.dev>
+Subject: Re: warnUndeclaredOptions warns about packageOverrides
+Date: Sun, 28 Jul 2024 18:30:46 +0000
+Message-ID: <330627.c2254604846@nixpkgs.nixlore.dev>
+In-Reply-To: <330627@nixpkgs.nixlore.dev>
+References: <330627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330704/commits/1c87a85a6541e87bffc2a5de9f3cb0c17ab617b0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330627#issuecomment-2254604846
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/kubeshark/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I guess something like this should fix the issue?
 
-diff --git a/pkgs/applications/networking/cluster/kubeshark/default.nix b/pkgs/applications/networking/cluster/kubeshark/default.nix
-index 37c0bb3b74ae..473614160618 100644
---- a/pkgs/applications/networking/cluster/kubeshark/default.nix
-+++ b/pkgs/applications/networking/cluster/kubeshark/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "kubeshark";
--  version = "52.3.69";
-+  version = "52.3.72";
- 
-   src = fetchFromGitHub {
-     owner = "kubeshark";
-     repo = "kubeshark";
-     rev = "v${version}";
--    hash = "sha256-ZjpuzR+psdZAH7t9uV4jXN6Im1u+JDCDARAxAuBN4nk=";
-+    hash = "sha256-2c86/VeByTLBG3pwLfSiUw7V3WJZuwnVopLmM8njbkQ=";
+```diff
+diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
+index 67a9a60dbaea..372b0e5244df 100644
+--- a/pkgs/top-level/config.nix
++++ b/pkgs/top-level/config.nix
+@@ -162,6 +162,15 @@ let
+         Whether to check that the `meta` attribute of derivations are correct during evaluation time.
+       '';
+     };
++
++    packageOverrides = mkOption {
++      type = types.functionTo (types.anything);
++      description = ''
++        Function taking set of packages and returning transformed set of packages.
++
++        See [Modify packages via packageOverrides](https://nixos.org/manual/nixpkgs/unstable/#sec-modify-via-packageOverrides).
++      '';
++    };
    };
  
--  vendorHash = "sha256-0WRmAqslZj63m+kCFKIBgoRX47ZyRuU7ZihmF6wmZy4=";
-+  vendorHash = "sha256-b3Aq3970E19jOJPjw/e0ly1W9x9HiDN+bfuB4uP09BY=";
- 
-   ldflags = let t = "github.com/kubeshark/kubeshark"; in [
-    "-s" "-w"
+ in {
+```

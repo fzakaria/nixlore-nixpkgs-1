@@ -1,17 +1,27 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom: fix cross compilation, set strictDeps
-Date: Sun, 28 Jul 2024 22:39:57 +0000
-Message-ID: <330719.r2203604590@nixpkgs.nixlore.dev>
-In-Reply-To: <330719@nixpkgs.nixlore.dev>
-References: <330719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soteria: init at 0.1.0
+Date: Sun, 28 Jul 2024 22:45:07 +0000
+Message-ID: <330682.rc1694351692@nixpkgs.nixlore.dev>
+In-Reply-To: <330682.rc1694347334@nixpkgs.nixlore.dev>
+References: <330682@nixpkgs.nixlore.dev> <330682.rc1694347334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330719#pullrequestreview-2203604590
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330682#discussion_r1694351692
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/so/soteria/package.nix b/pkgs/by-name/so/soteria/package.nix
+> @@ -0,0 +1,62 @@
+> [...]
+> +
+> +  # From upstream packaging:
+> +  #  Takes advantage of nixpkgs manually editing PACKAGE_PREFIX by grabbing it from
+> +  #  the binary itself.
+> +  #  https://github.com/NixOS/nixpkgs/blob/9b5328b7f761a7bbdc0e332ac4cf076a3eedb89b/pkgs/development/libraries/polkit/default.nix#L142
+> +  #  https://github.com/polkit-org/polkit/blob/d89c3604e2a86f4904566896c89e1e6b037a6f50/src/polkitagent/polkitagentsession.c#L599
+> +  preBuild = ''
+> +    export POLKIT_AGENT_HELPER_PATH="$(strings ${polkit.out}/lib/libpolkit-agent-1.so | grep "polkit-agent-helper-1")"
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Is it *guaranteed* to be there?

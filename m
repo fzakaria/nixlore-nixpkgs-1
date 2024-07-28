@@ -1,12 +1,12 @@
 From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stu: 0.5.0 -> 0.5.1
-Date: Sun, 28 Jul 2024 15:16:28 +0000
-Message-ID: <329241.r2203517353@nixpkgs.nixlore.dev>
-In-Reply-To: <329241@nixpkgs.nixlore.dev>
-References: <329241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] md-tui: 0.8.1 -> 0.8.3
+Date: Sun, 28 Jul 2024 15:17:04 +0000
+Message-ID: <329190.r2203517452@nixpkgs.nixlore.dev>
+In-Reply-To: <329190@nixpkgs.nixlore.dev>
+References: <329190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329241#pullrequestreview-2203517353
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329190#pullrequestreview-2203517452
 X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

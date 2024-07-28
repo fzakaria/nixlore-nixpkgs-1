@@ -1,115 +1,15 @@
-From: "tea" <tea@teatwig.net>
+From: "mf81234" <mf81234@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] cve-bin-tool: format with `nixfmt-rfc-style`
-Date: Sun, 28 Jul 2024 13:43:01 +0000
-Message-ID: <330653.patch.c4b2816ead7d@nixpkgs.nixlore.dev>
-In-Reply-To: <330653@nixpkgs.nixlore.dev>
-References: <330653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sleek-grub-theme: unstable-2022-06-04 -> unstable-2023-12-31
+Date: Sun, 28 Jul 2024 13:47:08 +0000
+Message-ID: <330651.closed.1722174428@nixpkgs.nixlore.dev>
+In-Reply-To: <330651@nixpkgs.nixlore.dev>
+References: <330651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330653/commits/c4b2816ead7d64be922a2418638a9fef35f9f2a2
-X-GitHub-Login: teatwig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330651
+X-GitHub-Login: mf81234
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/cve-bin-tool/default.nix | 77 +++++++++-----------
- 1 file changed, 35 insertions(+), 42 deletions(-)
-
-diff --git a/pkgs/tools/security/cve-bin-tool/default.nix b/pkgs/tools/security/cve-bin-tool/default.nix
-index e2b36b4edf96..65d38a29d1f6 100644
---- a/pkgs/tools/security/cve-bin-tool/default.nix
-+++ b/pkgs/tools/security/cve-bin-tool/default.nix
-@@ -1,34 +1,35 @@
--{ lib
--, buildPythonApplication
--, fetchFromGitHub
-+{
-+  lib,
-+  buildPythonApplication,
-+  fetchFromGitHub,
-   # aiohttp[speedups]
--, aiodns
--, aiohttp
--, beautifulsoup4
--, brotlipy
--, cvss
--, distro
--, filetype
--, google-cloud-sdk
--, jinja2
--, jsonschema
--, lib4sbom
--, packageurl-python
--, packaging
--, plotly
--, pytestCheckHook
--, python-gnupg
--, pyyaml
--, requests
--, rich
--, rpmfile
--, setuptools
--, xmlschema
--, zstandard
--, reportlab
--, pip
--, testers
--, cve-bin-tool
-+  aiodns,
-+  aiohttp,
-+  beautifulsoup4,
-+  brotlipy,
-+  cvss,
-+  distro,
-+  filetype,
-+  google-cloud-sdk,
-+  jinja2,
-+  jsonschema,
-+  lib4sbom,
-+  packageurl-python,
-+  packaging,
-+  plotly,
-+  pytestCheckHook,
-+  python-gnupg,
-+  pyyaml,
-+  requests,
-+  rich,
-+  rpmfile,
-+  setuptools,
-+  xmlschema,
-+  zstandard,
-+  reportlab,
-+  pip,
-+  testers,
-+  cve-bin-tool,
- }:
- 
- buildPythonApplication rec {
-@@ -73,22 +74,14 @@ buildPythonApplication rec {
-   ];
- 
-   optional-dependencies = {
--    pdf = [
--      reportlab
--    ];
-+    pdf = [ reportlab ];
-   };
- 
--  propagatedBuildInputs = [
--    pip
--  ];
-+  propagatedBuildInputs = [ pip ];
- 
--  nativeCheckInputs = [
--    pytestCheckHook
--  ] ++ lib.flatten (lib.attrValues optional-dependencies);
-+  nativeCheckInputs = [ pytestCheckHook ] ++ lib.flatten (lib.attrValues optional-dependencies);
- 
--  pythonImportsCheck = [
--    "cve_bin_tool"
--  ];
-+  pythonImportsCheck = [ "cve_bin_tool" ];
- 
-   passthru.tests.version = testers.testVersion { package = cve-bin-tool; };
- 
+Closed without merging.

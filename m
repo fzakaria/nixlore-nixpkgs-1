@@ -1,15 +1,29 @@
-From: "willcohen" <willcohen@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_emscripten_3.1.51_=E2=86=92_3.1.57?=
-Date: Sat, 27 Jul 2024 12:12:45 +0000
-Message-ID: <306649.closed.1722082365@nixpkgs.nixlore.dev>
-In-Reply-To: <306649@nixpkgs.nixlore.dev>
-References: <306649@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] obj-magic: init at unstable-2020-09-20
+Date: Sun, 28 Jul 2024 20:33:04 +0000
+Message-ID: <306627.rc1694319803@nixpkgs.nixlore.dev>
+In-Reply-To: <306627.patch.8811a8fafc24@nixpkgs.nixlore.dev>
+References: <306627@nixpkgs.nixlore.dev> <306627.patch.8811a8fafc24@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/306649
-X-GitHub-Login: willcohen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306627#discussion_r1694319803
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/by-name/ob/obj-magic/package.nix b/pkgs/by-name/ob/obj-magic/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -D obj-magic $out/bin/obj-magic
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "A command line tool for manipulating Wavefront OBJ 3D meshes";
+
+```suggestion
+    description = "Command line tool for manipulating Wavefront OBJ 3D meshes";
+```

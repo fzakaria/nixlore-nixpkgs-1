@@ -1,17 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-headless: enable additional encoders
-Date: Sun, 28 Jul 2024 23:10:46 +0000
-Message-ID: <330056.r2203609342@nixpkgs.nixlore.dev>
-In-Reply-To: <330056@nixpkgs.nixlore.dev>
-References: <330056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wpa_supplicant/hostapd: 2.10 -> 2.11
+Date: Sun, 28 Jul 2024 23:19:38 +0000
+Message-ID: <330386.r2203611082@nixpkgs.nixlore.dev>
+In-Reply-To: <330386@nixpkgs.nixlore.dev>
+References: <330386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330056#pullrequestreview-2203609342
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330386#pullrequestreview-2203611082
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

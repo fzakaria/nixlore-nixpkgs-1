@@ -1,27 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add documentation for `pkgs.{substitute,substituteAll,substituteAllFiles}`
-Date: Sun, 28 Jul 2024 20:12:42 +0000
-Message-ID: <326383.rc1694316901@nixpkgs.nixlore.dev>
-In-Reply-To: <326383.rc1694316598@nixpkgs.nixlore.dev>
-References: <326383@nixpkgs.nixlore.dev> <326383.rc1694316598@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages: get rid of uses of nose
+Date: Sun, 28 Jul 2024 20:15:46 +0000
+Message-ID: <326513.c2254632584@nixpkgs.nixlore.dev>
+In-Reply-To: <326513@nixpkgs.nixlore.dev>
+References: <326513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326383#discussion_r1694316901
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326513#issuecomment-2254632584
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/packages/build-support.md b/doc/packages/build-support.md
-> @@ -0,0 +1,92 @@
-> [...]
-> +}
-> +```
-> +
-> +## `pkgs.substituteAll` {#pkgs-substituteall}
-> +
-> +`pkgs.substituteAll` is a wrapper around [the `substituteAll` function](#fun-substituteAll) provided
-> +by the stdenv. It substitutes all instances of `@varName@` in `src` with the value of environment
-> +variable `varName`. As this uses the `substituteAll` function, its limitations also apply here,
+> Maybe this will come in handy for stuff we need to patch: https://github.com/pytest-dev/nose2pytest.
 
-Also: isn't that already documented in stdenv `substituteAll` ? We should only maintain those in one place.
+I’ve packaged this in https://github.com/NixOS/nixpkgs/pull/330725 and am working on nose3 and its dependents.

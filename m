@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Treewide: remove inactive maintainer viric
-Date: Sun, 28 Jul 2024 14:04:27 +0000
-Message-ID: <330232.c2254530895@nixpkgs.nixlore.dev>
-In-Reply-To: <330232@nixpkgs.nixlore.dev>
-References: <330232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pocketbase: 0.22.17 -> 0.22.18
+Date: Sun, 28 Jul 2024 14:04:39 +0000
+Message-ID: <330482.r2203498045@nixpkgs.nixlore.dev>
+In-Reply-To: <330482@nixpkgs.nixlore.dev>
+References: <330482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330232#issuecomment-2254530895
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330482#pullrequestreview-2203498045
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As the first person to encounter the unused with error due to this, can you share your thoughts on this? 😄🎙️
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

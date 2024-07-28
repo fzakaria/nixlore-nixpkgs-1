@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] c3c: 0.5.5 -> 0.6.1
-Date: Sun, 28 Jul 2024 07:28:55 +0000
-Message-ID: <330456.c2254376071@nixpkgs.nixlore.dev>
-In-Reply-To: <330456@nixpkgs.nixlore.dev>
-References: <330456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi-unwrapped: add vergen environment variables
+Date: Sun, 28 Jul 2024 07:32:29 +0000
+Message-ID: <330520.c2254377026@nixpkgs.nixlore.dev>
+In-Reply-To: <330520@nixpkgs.nixlore.dev>
+References: <330520@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330456#issuecomment-2254376071
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330520#issuecomment-2254377026
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Would `VERGEN_BUILD_DATE` hurt reproducibility?
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4326
+If not, would it be possible to automate it?

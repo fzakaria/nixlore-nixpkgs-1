@@ -1,25 +1,15 @@
-From: "nixf-tidy-review" <nixf-tidy-review@users.noreply.github.com>
+From: "Chaostheorie" <Chaostheorie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] dotnet: use unpacked packages in store
-Date: Sun, 28 Jul 2024 15:21:35 +0000
-Message-ID: <327651.rc1694268375@nixpkgs.nixlore.dev>
-In-Reply-To: <327651.patch.d3ca5027fabc@nixpkgs.nixlore.dev>
-References: <327651@nixpkgs.nixlore.dev> <327651.patch.d3ca5027fabc@nixpkgs.nixlore.dev>
+Subject: Re: `services.gitlab`: Allow using `services.gitlab.registry` without specifying certificate
+Date: Sun, 28 Jul 2024 17:47:51 +0000
+Message-ID: <327635.c2254593262@nixpkgs.nixlore.dev>
+In-Reply-To: <327635@nixpkgs.nixlore.dev>
+References: <327635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327651#discussion_r1694268375
-X-GitHub-Login: nixf-tidy-review
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327635#issuecomment-2254593262
+X-GitHub-Login: Chaostheorie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/godot/3/mono/default.nix b/pkgs/development/tools/godot/3/mono/default.nix
-> @@ -1,7 +1,6 @@
->  { godot3
->  , callPackage
->  , mkNugetDeps
-> -, mkNugetSource
->  , mono
->  , dotnet-sdk
->  , writeText
-
-definition `writeText` is not used
+I seem to have misunderstood the use of keyFile and certFile.

@@ -1,15 +1,26 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] python311Packages.wagtail: 6.0.2 -> 6.0.5
-Date: Sun, 28 Jul 2024 10:09:11 +0000
-Message-ID: <330425.merged.1722161351@nixpkgs.nixlore.dev>
-In-Reply-To: <330425@nixpkgs.nixlore.dev>
-References: <330425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/speechd: avoid by default on headless systems
+Date: Sun, 28 Jul 2024 10:17:04 +0000
+Message-ID: <330440.rc1694214059@nixpkgs.nixlore.dev>
+In-Reply-To: <330440.rc1693993356@nixpkgs.nixlore.dev>
+References: <330440@nixpkgs.nixlore.dev> <330440.rc1693993356@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330425
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330440#discussion_r1694214059
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 975e7d7c596913e7b228b0144fda6148cc719f66.
+> diff --git a/nixos/modules/services/accessibility/speechd.nix b/nixos/modules/services/accessibility/speechd.nix
+> @@ -17,7 +17,10 @@ in
+>    options.services.speechd = {
+>      # FIXME: figure out how to deprecate this EXTREMELY CAREFULLY
+>      enable = mkEnableOption "speech-dispatcher speech synthesizer daemon" // {
+> -      default = true;
+> +      # conservative guess, as in ../misc/graphical-desktop.nix
+> +      default = config.services.xserver.enable || config.services.displayManager.enable;
+> +      defaultText = lib.literalExpression
+> +        "config.services.xserver.enable || config.services.displayManager.enable";
+
+OK, moved there and retested.

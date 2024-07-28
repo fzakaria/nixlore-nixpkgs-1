@@ -1,39 +1,22 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sketchybar-app-font: 2.0.19 -> 2.0.20
-Date: Sun, 28 Jul 2024 07:16:40 +0000
-Message-ID: <330592.patch.91a7e98b2589@nixpkgs.nixlore.dev>
-In-Reply-To: <330592@nixpkgs.nixlore.dev>
-References: <330592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] emacs: teach elisp builders the finalAttrs pattern
+Date: Sun, 28 Jul 2024 07:28:16 +0000
+Message-ID: <330589.c2254375881@nixpkgs.nixlore.dev>
+In-Reply-To: <330589@nixpkgs.nixlore.dev>
+References: <330589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330592/commits/91a7e98b2589e1e6bf96da74e57d9c6f9110489d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330589#issuecomment-2254375881
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sk/sketchybar-app-font/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+My local run of `nixpkgs-review` tells me it is indeed **0 rebuilds** 🎉
 
-diff --git a/pkgs/by-name/sk/sketchybar-app-font/package.nix b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-index 91b050403a01..56bdcfd4937a 100644
---- a/pkgs/by-name/sk/sketchybar-app-font/package.nix
-+++ b/pkgs/by-name/sk/sketchybar-app-font/package.nix
-@@ -9,13 +9,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sketchybar-app-font";
--  version = "2.0.19";
-+  version = "2.0.20";
- 
-   src = fetchFromGitHub {
-     owner = "kvndrsslr";
-     repo = "sketchybar-app-font";
--    rev = "v2.0.19";
--    hash = "sha256-4D3ONeGSvFYdeD3alzXlDxyLh6EyIC+lr4A6t7YWBaw=";
-+    rev = "v2.0.20";
-+    hash = "sha256-vWOVPllygKFeJe3aDOnXKdfIq9foL2V/sr1kj4VBhbc=";
-   };
- 
-   pnpmDeps = pnpm.fetchDeps {
+---
+
+The 1 [rebuild][1] detected by ofborg is not relevant.
+> x86_64-linux	nixpkgs-manual
+
+[1]: https://gist.github.com/GrahamcOfBorg/94d02c951ce5252d7f0f0e5f366ce5e0

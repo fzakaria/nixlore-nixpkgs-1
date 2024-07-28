@@ -1,19 +1,39 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] xen: 4.15 -> {4.16,4.17,4.18,4.19}
-Date: Sun, 28 Jul 2024 17:30:54 +0000
-Message-ID: <324693.c2254589096@nixpkgs.nixlore.dev>
-In-Reply-To: <324693@nixpkgs.nixlore.dev>
-References: <324693@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] wavebox: 10.124.17-2 -> 10.127.10-2
+Date: Sun, 28 Jul 2024 18:19:16 +0000
+Message-ID: <324822.c2254602034@nixpkgs.nixlore.dev>
+In-Reply-To: <324822@nixpkgs.nixlore.dev>
+References: <324822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324693#issuecomment-2254589096
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324822#issuecomment-2254602034
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, though I have also said I don't have a personal stake in AArch64 Xen, so I have no real interest in supporting it. If others have interest in Xen for ARM machines, they can maintain the ARM infrastructure themselves.
+Error when running nixpkgs-review.
+```
+error:
+       … while calling the 'listToAttrs' builtin
 
-In other news, 4.19 is out tomorrow, and 4.19-rc4 already works with no changes to the generic builder. I'll be updating the PR again once it's out. This means 24.11 will ship with four Xen versions, though 4.16 will be dropped a few weeks after 24.11 launches, as it'll only be security-supported until mid-December.
+         at /nix/store/fg7dh6aandk5iy5hmfr5n6n8nqggsr93-nixpkgs-review-2.10.5/lib/python3.12/site-packages/nixpkgs_review/nix/evalAttrs.nix:46:1:
 
-Update: They're running late.
+           45|
+           46| listToAttrs (concatMap getProperties attrs)
+             | ^
+           47|
+
+       … while calling the 'concatMap' builtin
+
+         at /nix/store/fg7dh6aandk5iy5hmfr5n6n8nqggsr93-nixpkgs-review-2.10.5/lib/python3.12/site-packages/nixpkgs_review/nix/evalAttrs.nix:46:14:
+
+           45|
+           46| listToAttrs (concatMap getProperties attrs)
+             |              ^
+           47|
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: evaluation aborted with the following error message: 'lib.customisation.callPackageWith: Function called without required argument "addOpenGLRunpath" at /home/masum/.cache/nixpkgs-review/pr-324822-1/nixpkgs/pkgs/applications/networking/instant-messengers/wavebox/default.nix:34'
+```

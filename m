@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.kserve: 0.13.0 -> 0.13.1
-Date: Sun, 28 Jul 2024 18:27:04 +0000
-Message-ID: <330703.c2254603868@nixpkgs.nixlore.dev>
-In-Reply-To: <330703@nixpkgs.nixlore.dev>
-References: <330703@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rapidjson: 1.1.0 -> unstable-2024-04-09, rapidjson-unstable: drop
+Date: Sun, 28 Jul 2024 18:27:36 +0000
+Message-ID: <330698.r2203549662@nixpkgs.nixlore.dev>
+In-Reply-To: <330698@nixpkgs.nixlore.dev>
+References: <330698@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330703#issuecomment-2254603868
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330698#pullrequestreview-2203549662
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330703` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Might be a good idea to move to `pkgs/by-name` while you are at it.

@@ -1,20 +1,27 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cmake: fix strictDeps
-Date: Sun, 28 Jul 2024 07:05:18 +0000
-Message-ID: <318226.c2254369677@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 08:32:41 +0000
+Message-ID: <318226.c2254394459@nixpkgs.nixlore.dev>
 In-Reply-To: <318226@nixpkgs.nixlore.dev>
 References: <318226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318226#issuecomment-2254369677
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318226#issuecomment-2254394459
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm still waiting for the results on `pkgsCross.aarch64-multiplatform.glfw` (I keep getting stuck on gnutls tests; maybe I should've just used the modified cmake with glfw from master) but it's ok to merge before.
+>  so need to thread cmake2 in there as well or else the addCMakeParams gets clobbered and the wrong env var gets set.
 
+M'hm this sounds like we want to put a guard around https://github.com/NixOS/nixpkgs/blob/55575065f591c8c000412c62bd612a10c9d571cc/pkgs/by-name/cm/cmake/setup-hook.sh#L146
+
+Something like
+```bash
+if (( "$hostOffset" < 0 )); then 
+    addEnvHooks "$targetOffset" addCMakeParams
+fi
 ```
-nix-build -E 'with import ./.{}; pkgsCross.aarch64-multiplatform.glfw.override { cmake = cmake2; extra-cmake-modules = extra-cmake-modules.override { cmake = cmake2; }; }'
-```
-builds on master where cmake2 is the patched cmake from this PR. `extra-cmake-modules` adds cmake to its `propogatedBuildInputs` so need to thread cmake2 in there as well or else the `addCMakeParams` gets clobbered and the wrong env var gets set. with both getting cmake2 build succeeds finding the correct `wayland-scanner` binary.
+...would prevent the hook from running from buildInputs' cmake. Anyone know a good reason not to do that?
+
+Also if we're propagating a path with a hook like this, maybe we want to add some sort of a `#pragma once`

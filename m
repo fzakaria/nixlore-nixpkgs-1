@@ -1,44 +1,23 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cmake: fix strictDeps
-Date: Sun, 28 Jul 2024 11:56:27 +0000
-Message-ID: <318226.c2254491401@nixpkgs.nixlore.dev>
-In-Reply-To: <318226@nixpkgs.nixlore.dev>
-References: <318226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roslyn-ls: 4.10.0-2.24124.2 -> 4.12.0-1.24359.11
+Date: Sun, 28 Jul 2024 13:33:08 +0000
+Message-ID: <318497.c2254521119@nixpkgs.nixlore.dev>
+In-Reply-To: <318497@nixpkgs.nixlore.dev>
+References: <318497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318226#issuecomment-2254491401
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318497#issuecomment-2254521119
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[edit] tho this method breaks down if `NIX_STORE` is set to `/`
+Because the fix for darwin build in the upstream repo is nowhere in sight, could we try a different approach here?
 
+I have [a working example in my personal repo](https://github.com/konradmalik/nixpkgs-extra/blob/12b5e3ef48473aeceba504fcab9136c4461c0ac7/pkgs/roslyn-ls/default.nix) where I install roslyn-ls from the Nuget packages published to [this feed](https://dev.azure.com/azure-public/vside/_artifacts/feed/vs-impl) - those are official Microsoft builds.
 
-so @SomeoneSerge, you might have suggested or implied and i missed it. so seems like we can use cmake's cross framework to avoid patching cmake. can just set `CMAKE_FIND_ROOT_PATH=${NIX_STORE}` and then `CMAKE_PREFIX_PATH` would contain the pkgs paths sans `/nix/store`. this should solve the out of sandbox problem as when cmake tries to search the the paths in the bare `CMAKE_PREFIX_PATH` eg: `/kp2j7yn0wzwq5piy494r54dafrh83s6s-gcc-wrapper-13.3.0` they will be useless without `/nix/store` prepended to them.
+This is the same approach that VSCode's C# Dev Kit extension uses to install this server based on: https://github.com/dotnet/roslyn/issues/71474#issuecomment-2177303207
 
-still would need to find a solution to the meson problem -- would need to patch in `CMAKE_FIND_ROOT_PATH=${NIX_STORE}` somewhere and maybe some other things.
+@SuperSandro2000 could we have something like that in nixpkgs? It would simplify this package quite a bit, but the downside is that we would rely on binary blobs published to nuget. On the other hand, we already rely on them when downloading nuget dependencies for any dotnet project.
 
-but cmake would just require setup-hook.sh modifications like
-```bash
-addCMakeParams() {
-    # just a bogus var name to collect paths
-    addToSearchPath NIXPKGS_CMAKE_PREFIX_PATH "$1"
-}
-
-cmakeConfigurePhase() {
-[...]
-    # Remove the $NIX_STORE component from the paths so a valid path requires
-    # prepending CMAKE_FIND_ROOT_PATH to it. This allows us to use the
-    # CMAKE_FIND_ROOT_PATH_MODE_XXX flags to prohibit cmake from looking up
-    # programs in the concatenated paths.
-    export CMAKE_PREFIX_PATH="${NIXPKGS_CMAKE_PREFIX_PATH//${NIX_STORE}//}"
-    cmakeFlags="-DCMAKE_FIND_ROOT_PATH=${NIX_STORE} $cmakeFlags"
-    cmakeFlags="-DCMAKE_FIND_ROOT_PATH_MODE_PROGRAM=NEVER $cmakeFlags"
-    cmakeFlags="-DCMAKE_FIND_ROOT_PATH_MODE_LIBRARY=ONLY $cmakeFlags"
-    cmakeFlags="-DCMAKE_FIND_ROOT_PATH_MODE_INCLUDE=ONLY $cmakeFlags"
-[...]
-}
-```
-
-i suppose someone else can tackle that if they hate the cmake patch.
+FYI: my proposition here: https://github.com/NixOS/nixpkgs/pull/330683

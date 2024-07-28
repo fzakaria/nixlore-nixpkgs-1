@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: simplify manualPackages with packagesFromDirectoryRecursive
-Date: Sun, 28 Jul 2024 15:38:54 +0000
-Message-ID: <330632.merged.1722181134@nixpkgs.nixlore.dev>
-In-Reply-To: <330632@nixpkgs.nixlore.dev>
-References: <330632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove unused `with` statements from maintainer lists
+Date: Sun, 28 Jul 2024 15:40:45 +0000
+Message-ID: <330664.c2254560354@nixpkgs.nixlore.dev>
+In-Reply-To: <330664@nixpkgs.nixlore.dev>
+References: <330664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330632
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330664#issuecomment-2254560354
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4e31f2bd28fa12146b76cf17aee1f9132548a824.
+Thanks! Btw there's a `:` after your commit message, and better to use `treewide` instead of `tree-wide` in case someone is writing a script to filter commit history or something

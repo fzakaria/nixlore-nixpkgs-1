@@ -1,27 +1,23 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] vscode-extensions: Add various C# extensions
-Date: Sun, 28 Jul 2024 14:53:09 +0000
-Message-ID: <329948.rc1694263301@nixpkgs.nixlore.dev>
-In-Reply-To: <329948.patch.79b30f904c34@nixpkgs.nixlore.dev>
-References: <329948@nixpkgs.nixlore.dev> <329948.patch.79b30f904c34@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 14:54:02 +0000
+Message-ID: <329948.c2254546239@nixpkgs.nixlore.dev>
+In-Reply-To: <329948@nixpkgs.nixlore.dev>
+References: <329948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329948#discussion_r1694263301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329948#issuecomment-2254546239
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-> @@ -3109,6 +3121,62 @@ let
-> [...]
-> +        nativeBuildInputs = lib.optionals stdenv.isLinux [ autoPatchelfHook ];
-> +        buildInputs = [
-> +          stdenv.cc.cc.lib
-> +          zlib
-> +        ];
-> +        meta = {
-> +          license = lib.licenses.unfree;
-> +          platforms = [
+The structure of commits is not right. Each package should be a single commit.
+In this case, there should exist no nixfmt commit. Because you are adding a package.
 
-> lib.platforms.unix
+> vscode-extensions.publisher.name-of-extension: xxxxx
+
+Follow this format. We should be able to build using: `nix build .#vscode-extensions.publisher.name-of-extension`
+
+Instructions on adding extensions at:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vscode/extensions/README.md

@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lksctp-tools: 1.0.17 -> 1.0.19
-Date: Sun, 28 Jul 2024 20:01:22 +0000
-Message-ID: <320350.merged.1722196882@nixpkgs.nixlore.dev>
-In-Reply-To: <320350@nixpkgs.nixlore.dev>
-References: <320350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zls: 0.12 -> 0.13
+Date: Sun, 28 Jul 2024 23:35:59 +0000
+Message-ID: <320079.merged.1722209759@nixpkgs.nixlore.dev>
+In-Reply-To: <320079@nixpkgs.nixlore.dev>
+References: <320079@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320350
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320079
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 018e32bfe04858dca946b48bc8c7d0e8cc13e227.
+Merged into master as 6a73382094ac5b7fbc1bdc9dc251fd02bc56ebb6.

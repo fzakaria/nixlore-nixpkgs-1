@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] xmlto: 0.0.28 -> 0.0.29
-Date: Sun, 28 Jul 2024 19:57:20 +0000
-Message-ID: <321117.rc1694314728@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 20:08:40 +0000
+Message-ID: <321117.rc1694316171@nixpkgs.nixlore.dev>
 In-Reply-To: <321117.rc1693626830@nixpkgs.nixlore.dev>
 References: <321117@nixpkgs.nixlore.dev> <321117.rc1693626830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321117#discussion_r1694314728
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321117#discussion_r1694316171
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >    nativeBuildInputs = [
 > +    autoreconfHook
 
-It fails through git. see the full ofborg log for the details
+Does it fail for you as well? What should I run locally to see the same failure?

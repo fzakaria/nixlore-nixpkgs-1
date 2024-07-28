@@ -1,15 +1,22 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.14.88 -> 3.14.90
-Date: Sun, 28 Jul 2024 08:28:44 +0000
-Message-ID: <330590.c2254393269@nixpkgs.nixlore.dev>
-In-Reply-To: <330590@nixpkgs.nixlore.dev>
-References: <330590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite3-to-mysql: 2.2.1 -> 2.3.0
+Date: Sun, 28 Jul 2024 08:31:49 +0000
+Message-ID: <330594.c2254394222@nixpkgs.nixlore.dev>
+In-Reply-To: <330594@nixpkgs.nixlore.dev>
+References: <330594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330590#issuecomment-2254393269
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330594#issuecomment-2254394222
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 330594` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+2 packages built:
+
+- sqlite3-to-mysql
+- sqlite3-to-mysql.dist

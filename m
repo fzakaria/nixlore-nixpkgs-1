@@ -1,42 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] tuckr: 0.8.1 -> 0.9.0
-Date: Sun, 28 Jul 2024 03:36:51 +0000
-Message-ID: <330569.patch.bf7e58037c43@nixpkgs.nixlore.dev>
-In-Reply-To: <330569@nixpkgs.nixlore.dev>
-References: <330569@nixpkgs.nixlore.dev>
+Subject: Re: [Discussion] How to use linter (`nixf`) to standardize the usage of `with`?
+Date: Sun, 28 Jul 2024 03:43:17 +0000
+Message-ID: <330563.c2254331042@nixpkgs.nixlore.dev>
+In-Reply-To: <330563@nixpkgs.nixlore.dev>
+References: <330563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330569/commits/bf7e58037c430599fa9284adbab8bc0a4e7066d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330563#issuecomment-2254331042
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/tuckr/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+I am still leaning towards banning escaping-with. Not only is the `version` in `meta` case specifically relevant, but also if you have the same name in two package sets, it may not be clear to the users that in the below code:
 
-diff --git a/pkgs/applications/misc/tuckr/default.nix b/pkgs/applications/misc/tuckr/default.nix
-index d660248deef8..46dcf25f08e9 100644
---- a/pkgs/applications/misc/tuckr/default.nix
-+++ b/pkgs/applications/misc/tuckr/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "tuckr";
--  version = "0.8.1";
-+  version = "0.9.0";
- 
-   src = fetchFromGitHub {
-     owner = "RaphGL";
-     repo = "Tuckr";
-     rev = version;
--    hash = "sha256-oQSuR0Zt1T8YU3O2Dq/qHl4ysVDl+3EVvp9r2mD3hRA=";
-+    hash = "sha256-cIyqka/+CrO9RuKr7tI79QvpPA0mDL/YzWWWrcwin8E=";
-   };
- 
--  cargoHash = "sha256-ESDfUZsoqwBurXuwNIRSqxoDWnA2VpDZ9Q9GGaV8B4Y=";
-+  cargoHash = "sha256-5Z7UpkLlNMW8prtdJO+Xr45fpacjhDBoD/RFv/H44t0=";
- 
-   doCheck = false; # test result: FAILED. 5 passed; 3 failed;
- 
+```nix
+{ foo, bar, someBuilder, pythonPackages }:
+someBuilder {
+  # ...
+  someList = with pythonPackages; [ bar baz ];
+}
+```
+
+`bar` will never come from `pythonPackages` even if `pythonPackages.bar` exists, because there is some binding `bar` already in scope that takes precedence.
+
+If we still want `with`, it's better to explicitly write:
+
+```nix
+{ foo, bar, someBuilder, pythonPackages }:
+someBuilder {
+  # ...
+  someList = (with pythonPackages; [ baz ]) ++ [ bar ];
+}
+```
+
+And of course if we instead want to get `bar` from `pythonPackages`, we wouldn't use `with`.
+
+IMO we should not permit constructs that invite confusion and make the code harder to read (since the human reading it has to do the "eval", not just "parsing"). I'd rather make the computers do that work where we can.

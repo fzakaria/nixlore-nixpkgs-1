@@ -1,15 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pmix: 5.0.1 -> 5.0.3
-Date: Tue, 23 Jul 2024 10:23:34 +0000
-Message-ID: <297815.merged.1721730214@nixpkgs.nixlore.dev>
-In-Reply-To: <297815@nixpkgs.nixlore.dev>
-References: <297815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aiken: init at 1.0.29-alpha
+Date: Sun, 28 Jul 2024 21:27:39 +0000
+Message-ID: <297914.c2254654651@nixpkgs.nixlore.dev>
+In-Reply-To: <297914@nixpkgs.nixlore.dev>
+References: <297914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297815
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297914#issuecomment-2254654651
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 784bf62ef39056317c297fdcfd0f6074ccf953ea.
+please either set `meta.platforms = lib.platforms.linux;` or `meta.broken = stdenv.isDarwin;`

@@ -1,15 +1,343 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] python311Packages.python-barbicanclient: build manpage with sphinxHook
-Date: Sun, 28 Jul 2024 20:16:49 +0000
-Message-ID: <330486.merged.1722197809@nixpkgs.nixlore.dev>
-In-Reply-To: <330486@nixpkgs.nixlore.dev>
-References: <330486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dpkg: 1.22.6 -> 1.22.10
+Date: Sun, 28 Jul 2024 20:21:54 +0000
+Message-ID: <330503.c2254633945@nixpkgs.nixlore.dev>
+In-Reply-To: <330503@nixpkgs.nixlore.dev>
+References: <330503@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330486
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330503#issuecomment-2254633945
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7c7ddf3b0c564fd906bb0bd64e2b603dbed6d6c7.
+Result of `nixpkgs-review pr 330503` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  15 packages marked as broken and skipped:
+
+- aws-workspaces
+- googleearth-pro
+- ideamaker
+- lx-music-desktop
+- pcsc-safenet
+- runescape
+- tests.hardeningFlags-clang.allExplicitDisabledRelRO
+- tests.hardeningFlags-clang.fortify3ExplicitEnabled
+- tests.hardeningFlags-clang.relROExplicitDisabled
+- tests.hardeningFlags-gcc.allExplicitDisabledRelRO
+- tests.hardeningFlags-gcc.relROExplicitDisabled
+- tests.hardeningFlags.allExplicitDisabledRelRO
+- tests.hardeningFlags.relROExplicitDisabled
+- unifi-video
+- wechat-uos
+
+  56 packages failed to build:
+
+- ayatana-indicator-datetime
+- ayatana-indicator-display
+- ayatana-indicator-power
+- ayatana-indicator-session
+- ayatana-indicator-sound
+- ciscoPacketTracer7
+- ciscoPacketTracer8
+- deltatouch
+- fahviewer
+- hydra_unstable
+- insync
+- libayatana-common
+- lomiri.content-hub
+- lomiri.content-hub.dev
+- lomiri.content-hub.examples
+- lomiri.lomiri
+- lomiri.lomiri-calculator-app
+- lomiri.lomiri-clock-app
+- lomiri.lomiri-filemanager-app
+- lomiri.lomiri-indicator-network
+- lomiri.lomiri-indicator-network.dev
+- lomiri.lomiri-indicator-network.doc
+- lomiri.lomiri-push-qml
+- lomiri.lomiri-session
+- lomiri.lomiri-system-settings
+- lomiri.lomiri-system-settings-security-privacy
+- lomiri.lomiri-system-settings-unwrapped
+- lomiri.lomiri-system-settings-unwrapped.dev
+- lomiri.lomiri-terminal-app
+- lomiri.lomiri-ui-extras
+- lomiri.lomiri-ui-toolkit
+- lomiri.lomiri-ui-toolkit.dev
+- lomiri.lomiri-url-dispatcher
+- lomiri.lomiri-url-dispatcher.dev
+- lomiri.morph-browser
+- lomiri.qtmir
+- lomiri.qtmir.dev
+- lomiri.telephony-service
+- lomiri.teleports
+- mblock-mlink
+- microsoft-identity-broker
+- pdfstudioviewer
+- rocmPackages.rocprofiler (rocmPackages_6.rocprofiler)
+- rocmPackages_5.rocprofiler
+- tests.auto-patchelf-hook.withStructuredAttrs
+- tests.auto-patchelf-hook.withoutStructuredAttrs
+- tests.hardeningFlags-clang.allExplicitDisabledPie
+- tests.hardeningFlags-clang.fortify1ExplicitEnabledCmdlineDisabled
+- tests.hardeningFlags-clang.fortifyStdenvUnsupp
+- tests.hardeningFlags-clang.pieExplicitDisabled
+- tests.hardeningFlags-clang.stackProtectorStdenvUnsupp
+- tests.hardeningFlags-clang.stackProtectorUnsupportedEnabledEnv
+- tests.hardeningFlags.fortify1ExplicitEnabledCmdlineDisabled (tests.hardeningFlags-gcc.fortify1ExplicitEnabledCmdlineDisabled)
+- upwork
+- viber
+- wonderdraft
+
+  248 packages built:
+
+- alfaview
+- android-studio-for-platform (androidStudioForPlatformPackages.stable)
+- androidStudioForPlatformPackages.canary
+- ipscan (angryipscanner)
+- apkg
+- apkg.dist
+- appgate-sdp
+- apt
+- apt.dev
+- apt.doc
+- apt.man
+- armcord
+- bdf2psf
+- beyond-identity
+- bisq-desktop
+- bitscope.chart
+- bitscope.console
+- bitscope.display
+- bitscope.dso
+- bitscope.logic
+- bitscope.meter
+- bitscope.proto
+- bitscope.server
+- bitwig-studio (bitwig-studio5)
+- bitwig-studio3
+- bitwig-studio4
+- blackfire
+- bluej
+- bluemail
+- brave
+- breitbandmessung
+- cargo-deb
+- clash-verge
+- clash-verge-rev
+- cloudflare-warp
+- cups-brother-hl1110
+- cups-brother-hl1210w
+- cups-brother-hl2260d
+- cups-brother-hl3140cw
+- cups-brother-hll2340dw
+- cups-brother-hll2350dw
+- cups-brother-hll2375dw
+- cups-brother-hll3230cdw
+- cups-brother-mfcl2750dw
+- cups-brother-mfcl2800dw
+- dcp375cw-cupswrapper
+- dcp375cwlpr
+- dcp9020cdw-cupswrapper
+- dcp9020cdwlpr
+- debian-devscripts
+- debootstrap
+- deconz
+- dell-command-configure
+- distrobuilder
+- dorion
+- dpkg
+- edgetpu-compiler
+- enpass
+- epson-alc1100
+- expressvpn
+- feishu
+- fflinuxprint
+- figma-linux
+- flashprint
+- fxlinuxprint
+- fxlinuxprintutil
+- gamepad-tool
+- gohufont
+- goofcord
+- greenfoot
+- hakuneko
+- headphones-toolbox
+- headset
+- holochain-launcher
+- hyper
+- insync-emblem-icons
+- insync-nautilus
+- intune-portal
+- jibri
+- jicofo
+- jigasi
+- jitsi-meet-prosody
+- jitsi-videobridge
+- keeweb
+- kodelife
+- koreader
+- lexmark-aex
+- lightworks
+- lomiri.lomiri-app-launch
+- lomiri.lomiri-app-launch.dev
+- lomiri.lomiri-app-launch.doc
+- lunacy
+- mailspring
+- marvin
+- mfc465cncupswrapper
+- mfc465cnlpr
+- mfc5890cncupswrapper
+- mfc5890cnlpr
+- mfc9140cdncupswrapper
+- mfc9140cdnlpr
+- mfcj470dw-cupswrapper
+- mfcj470dwlpr
+- mfcj6510dw-cupswrapper
+- mfcj6510dwlpr
+- mfcj880dwcupswrapper
+- mfcj880dwlpr
+- mfcl2700dncupswrapper
+- mfcl2720dwcupswrapper
+- mfcl2720dwlpr
+- mfcl2740dwcupswrapper
+- mfcl2740dwlpr
+- mfcl3770cdwcupswrapper
+- mfcl3770cdwlpr
+- mfcl8690cdwcupswrapper
+- mfcl8690cdwlpr
+- molly-guard
+- mongodb-compass
+- morgen
+- msalsdk-dbusclient
+- mullvad-vpn
+- multiviewer-for-f1
+- networkaudiod
+- nixpkgs-manual
+- ocenaudio
+- odafileconverter
+- odoo
+- odoo.dist
+- odoo16
+- odoo16.dist
+- onlyoffice-bin
+- onlyoffice-documentserver
+- opera
+- pantum-driver
+- parsec-bin
+- pdfstudio2021
+- pdfstudio2022
+- pdfstudio2023
+- picoscope
+- pixeluvo
+- plex
+- plexRaw
+- plexRaw.basedb
+- polar-bookshelf
+- polar-bookshelf1
+- proton-pass
+- protonmail-desktop
+- python311Packages.python-apt
+- python311Packages.python-apt.dist
+- python312Packages.python-apt
+- python312Packages.python-apt.dist
+- qq
+- quickgui
+- rescuetime
+- roam-research
+- rockcraft
+- rockcraft.dist
+- rocmPackages.hsa-amd-aqlprofile-bin (rocmPackages_6.hsa-amd-aqlprofile-bin)
+- rocmPackages_5.hsa-amd-aqlprofile-bin
+- signal-desktop
+- signal-desktop-beta
+- slack
+- snapcraft
+- snapcraft.dist
+- spacedrive
+- spotube
+- sslmate-agent
+- standardnotes
+- staruml
+- synology-drive-client
+- tana
+- terra-station
+- tests.buildFHSEnv.liblzma
+- tests.buildFHSEnv.libtinfo
+- tests.hardeningFlags-clang.allExplicitDisabledBindNow
+- tests.hardeningFlags-clang.allExplicitDisabledFortify
+- tests.hardeningFlags-clang.allExplicitDisabledStackProtector
+- tests.hardeningFlags-clang.bindNowExplicitDisabled
+- tests.hardeningFlags-clang.bindNowExplicitEnabled
+- tests.hardeningFlags-clang.fortify1ExplicitDisabledCmdlineEnabled
+- tests.hardeningFlags-clang.fortify3EnabledEnvEnablesFortify
+- tests.hardeningFlags-clang.fortify3ExplicitDisabled
+- tests.hardeningFlags-clang.fortify3ExplicitDisabledDoesntDisableFortify
+- tests.hardeningFlags-clang.fortify3StdenvUnsupp
+- tests.hardeningFlags-clang.fortify3StdenvUnsuppDoesntUnsuppFortify
+- tests.hardeningFlags-clang.fortifyEnabledEnvDoesntEnableFortify3
+- tests.hardeningFlags-clang.fortifyExplicitDisabled
+- tests.hardeningFlags-clang.fortifyExplicitDisabledDisablesFortify3
+- tests.hardeningFlags-clang.fortifyExplicitEnabled
+- tests.hardeningFlags-clang.fortifyStdenvUnsuppUnsupportsFortify3
+- tests.hardeningFlags-clang.pieExplicitEnabled
+- tests.hardeningFlags-clang.relROExplicitEnabled
+- tests.hardeningFlags-clang.stackProtectorExplicitDisabled
+- tests.hardeningFlags-clang.stackProtectorExplicitEnabled
+- tests.hardeningFlags-clang.stackProtectorRedisabledEnv
+- tests.hardeningFlags-clang.stackProtectorReenabledEnv
+- tests.hardeningFlags-clang.stackProtectorReenabledFromAllEnv
+- tests.hardeningFlags.allExplicitDisabledBindNow (tests.hardeningFlags-gcc.allExplicitDisabledBindNow)
+- tests.hardeningFlags.allExplicitDisabledFortify (tests.hardeningFlags-gcc.allExplicitDisabledFortify)
+- tests.hardeningFlags.allExplicitDisabledPie (tests.hardeningFlags-gcc.allExplicitDisabledPie)
+- tests.hardeningFlags.allExplicitDisabledStackProtector (tests.hardeningFlags-gcc.allExplicitDisabledStackProtector)
+- tests.hardeningFlags.bindNowExplicitDisabled (tests.hardeningFlags-gcc.bindNowExplicitDisabled)
+- tests.hardeningFlags.bindNowExplicitEnabled (tests.hardeningFlags-gcc.bindNowExplicitEnabled)
+- tests.hardeningFlags.fortify1ExplicitDisabledCmdlineEnabled (tests.hardeningFlags-gcc.fortify1ExplicitDisabledCmdlineEnabled)
+- tests.hardeningFlags.fortify3EnabledEnvEnablesFortify (tests.hardeningFlags-gcc.fortify3EnabledEnvEnablesFortify)
+- tests.hardeningFlags.fortify3ExplicitDisabled (tests.hardeningFlags-gcc.fortify3ExplicitDisabled)
+- tests.hardeningFlags.fortify3ExplicitDisabledDoesntDisableFortify (tests.hardeningFlags-gcc.fortify3ExplicitDisabledDoesntDisableFortify)
+- tests.hardeningFlags.fortify3ExplicitEnabled (tests.hardeningFlags-gcc.fortify3ExplicitEnabled)
+- tests.hardeningFlags.fortify3StdenvUnsupp (tests.hardeningFlags-gcc.fortify3StdenvUnsupp)
+- tests.hardeningFlags.fortify3StdenvUnsuppDoesntUnsuppFortify (tests.hardeningFlags-gcc.fortify3StdenvUnsuppDoesntUnsuppFortify)
+- tests.hardeningFlags.fortifyEnabledEnvDoesntEnableFortify3 (tests.hardeningFlags-gcc.fortifyEnabledEnvDoesntEnableFortify3)
+- tests.hardeningFlags.fortifyExplicitDisabled (tests.hardeningFlags-gcc.fortifyExplicitDisabled)
+- tests.hardeningFlags.fortifyExplicitDisabledDisablesFortify3 (tests.hardeningFlags-gcc.fortifyExplicitDisabledDisablesFortify3)
+- tests.hardeningFlags.fortifyExplicitEnabled (tests.hardeningFlags-gcc.fortifyExplicitEnabled)
+- tests.hardeningFlags.fortifyStdenvUnsupp (tests.hardeningFlags-gcc.fortifyStdenvUnsupp)
+- tests.hardeningFlags.fortifyStdenvUnsuppUnsupportsFortify3 (tests.hardeningFlags-gcc.fortifyStdenvUnsuppUnsupportsFortify3)
+- tests.hardeningFlags.pieExplicitDisabled (tests.hardeningFlags-gcc.pieExplicitDisabled)
+- tests.hardeningFlags.pieExplicitEnabled (tests.hardeningFlags-gcc.pieExplicitEnabled)
+- tests.hardeningFlags.relROExplicitEnabled (tests.hardeningFlags-gcc.relROExplicitEnabled)
+- tests.hardeningFlags.stackProtectorExplicitDisabled (tests.hardeningFlags-gcc.stackProtectorExplicitDisabled)
+- tests.hardeningFlags.stackProtectorExplicitEnabled (tests.hardeningFlags-gcc.stackProtectorExplicitEnabled)
+- tests.hardeningFlags.stackProtectorRedisabledEnv (tests.hardeningFlags-gcc.stackProtectorRedisabledEnv)
+- tests.hardeningFlags.stackProtectorReenabledEnv (tests.hardeningFlags-gcc.stackProtectorReenabledEnv)
+- tests.hardeningFlags.stackProtectorReenabledFromAllEnv (tests.hardeningFlags-gcc.stackProtectorReenabledFromAllEnv)
+- tests.hardeningFlags.stackProtectorStdenvUnsupp (tests.hardeningFlags-gcc.stackProtectorStdenvUnsupp)
+- tests.hardeningFlags.stackProtectorUnsupportedEnabledEnv (tests.hardeningFlags-gcc.stackProtectorUnsupportedEnabledEnv)
+- texturepacker
+- thedesk
+- ticktick
+- tidal-hifi
+- tonelib-gfx
+- tonelib-jam
+- tonelib-metal
+- tonelib-noisereducer
+- tonelib-zoom
+- touchosc
+- trillian-im
+- twingate
+- typora
+- unifi (unifi7)
+- unifi8
+- unigine-superposition
+- unityhub
+- unixODBCDrivers.msodbcsql17
+- unixODBCDrivers.msodbcsql18
+- unixODBCDrivers.redshift
+- uw-ttyp0
+- wkhtmltopdf
+- yesplaymusic

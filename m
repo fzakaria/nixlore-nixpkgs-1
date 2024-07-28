@@ -1,19 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: remove shadow dependency
-Date: Sun, 28 Jul 2024 11:02:35 +0000
-Message-ID: <317786.c2254475311@nixpkgs.nixlore.dev>
-In-Reply-To: <317786@nixpkgs.nixlore.dev>
-References: <317786@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] caddy: add support for compiling with Caddy modules (plugins)
+Date: Sun, 28 Jul 2024 17:47:07 +0000
+Message-ID: <317881.rc1694291536@nixpkgs.nixlore.dev>
+In-Reply-To: <317881.patch.9d6fe435941f@nixpkgs.nixlore.dev>
+References: <317881@nixpkgs.nixlore.dev> <317881.patch.9d6fe435941f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317786#issuecomment-2254475311
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317881#discussion_r1694291536
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review request, however as I am not knowledgeable in this topic, I am not confident that replacing this with a dummy package won't cause any issues. 
+> diff --git a/pkgs/by-name/ca/caddy/package.nix b/pkgs/by-name/ca/caddy/package.nix
+> @@ -27,53 +30,124 @@ buildGoModule {
+> [...]
+> -    inherit (nixosTests) caddy;
+> -    version = testers.testVersion {
+> -      command = "${caddy}/bin/caddy version";
+> -      package = caddy;
+> -    };
+> -  };
+> +  nativeBuildInputs = [
+> +    gnused
 
-If in future the package ends up relying more on this dependency, this change would break the package then. 
-
-I'll let others handle this.
+gnused shouldn't be necessary for non-extended caddy. Even in the `withPlugins` case, it doesn't seem strictly necessary (builds fine without it) though I don't know whether if it's best practice to include it anyway.

@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] codeql: 2.18.0 -> 2.18.1
-Date: Sun, 28 Jul 2024 22:27:38 +0000
-Message-ID: <330153.merged.1722205658@nixpkgs.nixlore.dev>
-In-Reply-To: <330153@nixpkgs.nixlore.dev>
-References: <330153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] steam: fix 32bit driver check, use 32bit compatible ldd, make pressure-vessel better
+Date: Sun, 28 Jul 2024 22:34:39 +0000
+Message-ID: <330468.c2254672702@nixpkgs.nixlore.dev>
+In-Reply-To: <330468@nixpkgs.nixlore.dev>
+References: <330468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330153
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330468#issuecomment-2254672702
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02a436d183259c916ad275d9999b1d0d10f4efaf.
+Yes, the steam package is now kinda fat :(
+
+```
+steam: +6069086.3 KiB
+```

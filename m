@@ -1,15 +1,23 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libsForQt5.kimageformats: provide dav1d, libaom and libyuv
-Date: Sun, 28 Jul 2024 16:02:06 +0000
-Message-ID: <330679.merged.1722182526@nixpkgs.nixlore.dev>
-In-Reply-To: <330679@nixpkgs.nixlore.dev>
-References: <330679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/unifi: fix stop behavior
+Date: Sun, 28 Jul 2024 16:09:58 +0000
+Message-ID: <330574.rc1694276065@nixpkgs.nixlore.dev>
+In-Reply-To: <330574.rc1694218710@nixpkgs.nixlore.dev>
+References: <330574@nixpkgs.nixlore.dev> <330574.rc1694218710@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330679
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330574#discussion_r1694276065
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33f54cb280363cebe4b346a3a98cbd33da6d5091.
+> diff --git a/nixos/modules/services/networking/unifi.nix b/nixos/modules/services/networking/unifi.nix
+> @@ -128,16 +128,15 @@ in
+>          Type = "simple";
+>          ExecStart = "${cmd} start";
+>          ExecStop = "${cmd} stop";
+> +        # Send the signal to the main process so it can clean up its child processes.
+> +        KillMode = "mixed";
+
+I also encountered this kind of problem when debugging ollama. Maybe we should try more signals, such as SIGTERM

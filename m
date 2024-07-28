@@ -1,15 +1,19 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "nixf-tidy-review" <nixf-tidy-review@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskell.compiler.ghc8107Binary: fix build on staging-next
-Date: Sun, 28 Jul 2024 06:39:28 +0000
-Message-ID: <330559.merged.1722148768@nixpkgs.nixlore.dev>
-In-Reply-To: <330559@nixpkgs.nixlore.dev>
-References: <330559@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacs: clean and fix genericBuild
+Date: Sun, 28 Jul 2024 06:40:55 +0000
+Message-ID: <330588.rc1694113406@nixpkgs.nixlore.dev>
+In-Reply-To: <330588.patch.6b3965ed806c@nixpkgs.nixlore.dev>
+References: <330588@nixpkgs.nixlore.dev> <330588.patch.6b3965ed806c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330559
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330588#discussion_r1694113406
+X-GitHub-Login: nixf-tidy-review
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 9fe04b52f4e990a633da78a34a45addc07b8e3d1.
+> diff --git a/pkgs/applications/editors/emacs/build-support/generic.nix b/pkgs/applications/editors/emacs/build-support/generic.nix
+> @@ -26,7 +26,6 @@ in
+>  { pname
+
+definition `version` is not used

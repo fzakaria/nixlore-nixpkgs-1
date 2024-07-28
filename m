@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Doc: migrate lib.strings to commonmark
-Date: Sat, 27 Jul 2024 12:43:03 +0000
-Message-ID: <323843.merged.1722084183@nixpkgs.nixlore.dev>
-In-Reply-To: <323843@nixpkgs.nixlore.dev>
-References: <323843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-wallpaperengine: drop
+Date: Sun, 28 Jul 2024 03:26:34 +0000
+Message-ID: <323821.c2254328300@nixpkgs.nixlore.dev>
+In-Reply-To: <323821@nixpkgs.nixlore.dev>
+References: <323821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323843
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323821#issuecomment-2254328300
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90d83ba3f8b0d17f355e64c868c31290f286bbf9.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/1016/163

@@ -1,29 +1,20 @@
-From: "woojiq" <woojiq@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lib.network: ipv6 type, mkNetworkingOption and lib documentation
-Date: Sat, 27 Jul 2024 19:45:05 +0000
-Message-ID: <326765.c2254237463@nixpkgs.nixlore.dev>
-In-Reply-To: <326765@nixpkgs.nixlore.dev>
-References: <326765@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh_hpn: 9.7p1 -> 9.8p1
+Date: Sun, 28 Jul 2024 04:39:18 +0000
+Message-ID: <326807.c2254341108@nixpkgs.nixlore.dev>
+In-Reply-To: <326807@nixpkgs.nixlore.dev>
+References: <326807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326765#issuecomment-2254237463
-X-GitHub-Login: woojiq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326807#issuecomment-2254341108
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added `mkNetworkingOption` and used `coercedTo` as suggested. Iiuc it will automatically convert a string version of an IP address to the parsed version (using `fromString`).
-I returned back the second type `ipv6AddrAttrs`. I think it would be easier to document the code with it, we can just say it returns this type instead of mentioning all the returned attributes.
+Result of `nixpkgs-review pr 326807` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I see we can write modules.sh tests to check `mkNetworkingOption`, but I'll probably do that when adding ipv4.
+  2 packages built:
 
-Currently, the usage of the library is roughly as follows:
-```nix
-listen_addrs_ipv6 = mkNetworkingOption {
-  type = 6;
-};
-...
-${config.listen_addrs_ipv6.url}
-# or
-${(lib.network.ipv6.lastAddress config.listen_addrs_ipv6).addrCidr}
-```
+- openssh_hpn
+- openssh_hpnWithKerberos

@@ -1,77 +1,52 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "Shawn8901" <Shawn8901@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lexical: 0.6.1 -> 0.7.0
-Date: Sun, 28 Jul 2024 20:54:07 +0000
-Message-ID: <330730.patch.17260b299f6d@nixpkgs.nixlore.dev>
-In-Reply-To: <330730@nixpkgs.nixlore.dev>
-References: <330730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] proton-ge-bin: GE-Proton9-10 -> GE-Proton9-11
+Date: Sun, 28 Jul 2024 20:57:44 +0000
+Message-ID: <330731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330730/commits/17260b299f6db0f5c47b2f272995a6e339329a1e
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330731
+X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff:
-https://github.com/lexical-lsp/lexical/compare/refs/tags/v0.6.1...v0.7.0
+## Description of changes
 
-Changelog: https://github.com/lexical-lsp/lexical/releases/tag/v0.7.0
+https://github.com/GloriousEggroll/proton-ge-custom/releases/tag/GE-Proton9-11
+
+Tested by shortly starting a game in steam that does not have a native version and i use proton for gaming.
+Did not start a gaming session, so it was just a short view if everything works in first view.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/le/lexical/package.nix | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/le/lexical/package.nix b/pkgs/by-name/le/lexical/package.nix
-index d836b471cc8d..18a73f2825de 100644
---- a/pkgs/by-name/le/lexical/package.nix
-+++ b/pkgs/by-name/le/lexical/package.nix
-@@ -3,23 +3,26 @@
-   beamPackages,
-   fetchFromGitHub,
-   elixir,
-+  nix-update-script,
-+  testers,
-+  lexical,
- }:
- 
- beamPackages.mixRelease rec {
-   pname = "lexical";
--  version = "0.6.1";
-+  version = "0.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "lexical-lsp";
-     repo = "lexical";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-gDiNjtYeEGoYoyoNmPh73EuYCvY36y9lUyLasbFrFgs=";
-+    hash = "sha256-veIFr8oovEhukwkGzj02pdc6vN1FCXGz1kn4FAcMALQ=";
-   };
- 
-   mixFodDeps = beamPackages.fetchMixDeps {
-     inherit pname version src;
- 
--    hash = "sha256-xihxPfdLPr5jWFfcX2tccFUl7ND1mi9u8Dn28k6lGVA=";
-+    hash = "sha256-pqghYSBeDHfeZclC7jQU0FbadioTZ6uT3+InEUSW3rY=";
-   };
- 
-   installPhase = ''
-@@ -36,11 +39,17 @@ beamPackages.mixRelease rec {
-     makeWrapper "$out/libexec/start_lexical.sh" "$out/bin/lexical" --set RELEASE_COOKIE lexical
-   '';
- 
--  meta = with lib; {
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion { package = lexical; };
-+  };
-+
-+  meta = {
-     description = "Lexical is a next-generation elixir language server";
-     homepage = "https://github.com/lexical-lsp/lexical";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ GaetanLepage ];
-+    changelog = "https://github.com/lexical-lsp/lexical/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ GaetanLepage ];
-     mainProgram = "lexical";
-     platforms = beamPackages.erlang.meta.platforms;
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330731
+base-commit: bc7808397cb68f8e95a3e02d18294d673da4224b

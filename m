@@ -1,19 +1,19 @@
-From: "rhelmot" <rhelmot@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freebsd: Handle MACHINE/MACHINE_ARCH/MACHINE_CPUARCH differences
-Date: Sun, 28 Jul 2024 21:35:00 +0000
-Message-ID: <330722.r2203591299@nixpkgs.nixlore.dev>
-In-Reply-To: <330722@nixpkgs.nixlore.dev>
-References: <330722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lexical: 0.6.1 -> 0.7.0
+Date: Sun, 28 Jul 2024 21:37:27 +0000
+Message-ID: <330730.c2254657255@nixpkgs.nixlore.dev>
+In-Reply-To: <330730@nixpkgs.nixlore.dev>
+References: <330730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330722#pullrequestreview-2203591299
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330730#issuecomment-2254657255
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 330730` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Seems pretty straightforward
+  1 package built:
 
-Reviewed-by: rhelmot <rhelmot@users.noreply.github.com>
+- lexical

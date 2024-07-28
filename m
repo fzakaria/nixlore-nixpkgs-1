@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jre_minimal: convert `passthru.tests` to an attribute set and fix pre/post hook running
-Date: Sun, 28 Jul 2024 23:30:53 +0000
-Message-ID: <299046.rc1694358805@nixpkgs.nixlore.dev>
-In-Reply-To: <299046@nixpkgs.nixlore.dev>
-References: <299046@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 23:40:22 +0000
+Message-ID: <299046.rc1694360564@nixpkgs.nixlore.dev>
+In-Reply-To: <299046.rc1694358805@nixpkgs.nixlore.dev>
+References: <299046@nixpkgs.nixlore.dev> <299046.rc1694358805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299046#discussion_r1694358805
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299046#discussion_r1694360564
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- `jre_minimal.tests` is now an attribute set of package tests instead of a list, making it easier to access individual test cases. This change does not affect the CI, since `nix-build jre_minimal.tests` still works.
 
-I don't think this is noteworthy at all.
+I had thought it would be considered breaking.

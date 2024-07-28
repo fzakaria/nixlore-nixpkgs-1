@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: routersploit
-Date: Sun, 28 Jul 2024 16:50:21 +0000
-Message-ID: <326970.c2254578449@nixpkgs.nixlore.dev>
-In-Reply-To: <326970@nixpkgs.nixlore.dev>
-References: <326970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] cc-wrapper: add support for `shadowstack` hardening flag
+Date: Sun, 28 Jul 2024 18:07:46 +0000
+Message-ID: <326819.r2203547261@nixpkgs.nixlore.dev>
+In-Reply-To: <326819@nixpkgs.nixlore.dev>
+References: <326819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326970#issuecomment-2254578449
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326819#pullrequestreview-2203547261
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/threat9/routersploit/issues/819
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

@@ -1,90 +1,135 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] epson-escpr2: 1.2.12 -> 1.2.13
-Date: Sun, 28 Jul 2024 21:17:22 +0000
-Message-ID: <330734@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] epson-escpr2: 1.2.12 -> 1.2.13
+Date: Sun, 28 Jul 2024 21:17:23 +0000
+Message-ID: <330734.patch.c1d26a15a336@nixpkgs.nixlore.dev>
+In-Reply-To: <330734@nixpkgs.nixlore.dev>
+References: <330734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330734
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330734/commits/c1d26a15a3367aa20b4031095f730fbfb3c84315
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The new version fails on our toolchain initially with
-```log
-epson-inkjet-printer-escpr2>  cd . && /nix/store/m101dg80ngyjdb02g6jwy80sr7kzj26g-bash-5.2p26/bin/bash /build/epson-inkjet-printer-escpr2-1.2.13/missing automake-1.15 --gnu Makefile
-epson-inkjet-printer-escpr2> /build/epson-inkjet-printer-escpr2-1.2.13/missing: line 81: automake-1.15: command not found
-epson-inkjet-printer-escpr2> WARNING: 'automake-1.15' is missing on your system.
-epson-inkjet-printer-escpr2>          You should only need it if you modified 'Makefile.am' or
-epson-inkjet-printer-escpr2>          'configure.ac' or m4 files included by 'configure.ac'.
-epson-inkjet-printer-escpr2>          The 'automake' program is part of the GNU Automake package:
-epson-inkjet-printer-escpr2>          <http://www.gnu.org/software/automake>
-epson-inkjet-printer-escpr2>          It also requires GNU Autoconf, GNU m4 and Perl in order to run:
-epson-inkjet-printer-escpr2>          <http://www.gnu.org/software/autoconf>
-epson-inkjet-printer-escpr2>          <http://www.gnu.org/software/m4/>
-epson-inkjet-printer-escpr2>          <http://www.perl.org/>
-epson-inkjet-printer-escpr2> make: *** [Makefile:381: Makefile.in] Error 127
-
-```
-and after adding automake 115 and autoconf269 with
-```log
-epson-inkjet-printer-escpr2> configure.ac:33: error: version mismatch.  This is Automake 1.15.1,
-epson-inkjet-printer-escpr2> configure.ac:33: but the definition used by this AM_INIT_AUTOMAKE
-epson-inkjet-printer-escpr2> configure.ac:33: comes from Automake 1.15.  You should recreate
-epson-inkjet-printer-escpr2> configure.ac:33: aclocal.m4 with aclocal and run automake again.
-epson-inkjet-printer-escpr2> WARNING: 'automake-1.15' is probably too old.
-epson-inkjet-printer-escpr2>          You should only need it if you modified 'Makefile.am' or
-epson-inkjet-printer-escpr2>          'configure.ac' or m4 files included by 'configure.ac'.
-epson-inkjet-printer-escpr2>          The 'automake' program is part of the GNU Automake package:
-epson-inkjet-printer-escpr2>          <http://www.gnu.org/software/automake>
-epson-inkjet-printer-escpr2>          It also requires GNU Autoconf, GNU m4 and Perl in order to run:
-epson-inkjet-printer-escpr2>          <http://www.gnu.org/software/autoconf>
-epson-inkjet-printer-escpr2>          <http://www.gnu.org/software/m4/>
-epson-inkjet-printer-escpr2>          <http://www.perl.org/>
-epson-inkjet-printer-escpr2> make: *** [Makefile:381: Makefile.in] Error 63
-```
-Actually i am not 100% sure why it did run on the old ones, maybe Epson messed something up on the new version
-
-When running autoconf via our hook we nuke our custom patch for CUPS dir.
-
-After looking on the code for quite a while i dont really understand why we have that custom patch at all, as there is already a direct way for defining the output directories.
-
-The same patch is also used on `escpr` (so version 1), not sure if we want to remove that there also.
-
-With those changes applied the build is successful again and my ET3750 still prints fine on the new version
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+use autoreconfHook to avoid version incompatibilities,
+use configureFlags for setting output of cupsppddir and cupsfilterdir
+remove custom patch as it is overriden on autoreconf
 ---
+ .../epson-escpr2/cups-filter-ppd-dirs.patch   | 55 -------------------
+ pkgs/misc/drivers/epson-escpr2/default.nix    | 15 +++--
+ 2 files changed, 10 insertions(+), 60 deletions(-)
+ delete mode 100644 pkgs/misc/drivers/epson-escpr2/cups-filter-ppd-dirs.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330734
-base-commit: 179867eb14cfe33d75ab3b4f42f93c2b142aa551
+diff --git a/pkgs/misc/drivers/epson-escpr2/cups-filter-ppd-dirs.patch b/pkgs/misc/drivers/epson-escpr2/cups-filter-ppd-dirs.patch
+deleted file mode 100644
+index 02897f4f44d9..000000000000
+--- a/pkgs/misc/drivers/epson-escpr2/cups-filter-ppd-dirs.patch
++++ /dev/null
+@@ -1,55 +0,0 @@
+-diff --git a/configure.orig b/configure
+-index e9d400f..dac1943 100755
+---- a/configure.orig
+-+++ b/configure
+-@@ -12184,48 +12184,8 @@ esac
+- #	*)		ESCPR_LIB_NAME="escpr2_32" ;;
+- #esac
+- 
+--
+--
+--# Check whether --with-cupsfilterdir was given.
+--if test "${with_cupsfilterdir+set}" = set; then :
+--  withval=$with_cupsfilterdir;
+--else
+--  with_cupsfilterdir=no
+--fi
+--
+--if test "xno" = "x${with_cupsfilterdir}"; then
+--   if test "xyes" = "x$have_cups_config" ; then
+--            CUPS_FILTER_DIR="${cups_default_prefix}`cups-config --serverbin | sed -e 's,^/[^/][^/]*,,'`/filter"
+--   else
+--      CUPS_FILTER_DIR="${cups_default_prefix}/lib/cups/filter"
+--   fi
+--else
+--   CUPS_FILTER_DIR="${with_cupsfilterdir}"
+--fi
+--
+--
+--# Check whether --with-cupsppddir was given.
+--if test "${with_cupsppddir+set}" = set; then :
+--  withval=$with_cupsppddir;
+--else
+--  with_cupsppddir=no
+--fi
+--
+--if test "xno" = "x${with_cupsppddir}"; then
+--   if test -d "${cups_default_prefix}/share/ppd" ; then
+--      CUPS_PPD_DIR="${cups_default_prefix}/share/ppd"
+--   elif test "xyes" = "x$have_cups_config" ; then
+--            CUPS_PPD_DIR="${cups_default_prefix}`cups-config --datadir | sed -e 's,^/[^/][^/]*,,'`/model"
+--   else
+--      CUPS_PPD_DIR="${cups_default_prefix}/share/cups/model"
+--   fi
+--else
+--   CUPS_PPD_DIR="${with_cupsppddir}"
+--fi
+--
+--
+--
+--
+-+CUPS_FILTER_DIR="${prefix}/lib/cups/filter"
+-+CUPS_PPD_DIR="${prefix}/share/cups/model"
+- 
+- # Check whether --enable-lsb was given.
+- if test "${enable_lsb+set}" = set; then :
+diff --git a/pkgs/misc/drivers/epson-escpr2/default.nix b/pkgs/misc/drivers/epson-escpr2/default.nix
+index 2037b311639b..d15c5d7cfc37 100644
+--- a/pkgs/misc/drivers/epson-escpr2/default.nix
++++ b/pkgs/misc/drivers/epson-escpr2/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   stdenv,
+   fetchurl,
++  autoreconfHook,
+   cups,
+   rpm,
+   cpio,
+@@ -9,14 +10,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "epson-inkjet-printer-escpr2";
+-  version = "1.2.12";
++  version = "1.2.13";
+ 
+   src = fetchurl {
+     # To find the most recent version go to
+     # https://support.epson.net/linux/Printer/LSB_distribution_pages/en/escpr2.php
+     # and retreive the download link for source package for x86 CPU
+-    url = "https://download3.ebz.epson.net/dsc/f/03/00/15/98/70/f6a682eeeba1fd8bdf2ac112d5e1111d951c64a6/epson-inkjet-printer-escpr2-1.2.12-1.src.rpm";
+-    sha256 = "sha256-7OkDlYhfQ/S3OD5QeN7DgNK0+LHabIm8zErtUDYcqwo=";
++    url = "https://download3.ebz.epson.net/dsc/f/03/00/16/00/23/60c57d2774eea9b27d2c636f0c3615b8619291b3/epson-inkjet-printer-escpr2-1.2.13-1.src.rpm";
++    sha256 = "sha256-yOZqeNrtC28OucY5HOT6OY6qqvLSGh1LTIXbIB7VNrY=";
+   };
+ 
+   unpackPhase = ''
+@@ -29,14 +30,18 @@ stdenv.mkDerivation rec {
+     runHook postUnpack
+   '';
+ 
+-  patches = [ ./cups-filter-ppd-dirs.patch ];
+-
+   buildInputs = [ cups ];
+   nativeBuildInputs = [
++    autoreconfHook
+     rpm
+     cpio
+   ];
+ 
++  configureFlags = [
++    "--with-cupsfilterdir=${builtins.placeholder "out"}/lib/cups/filter"
++    "--with-cupsppddir=${builtins.placeholder "out"}/share/cups/model"
++  ];
++
+   meta = with lib; {
+     homepage = "http://download.ebz.epson.net/dsc/search/01/search/";
+     description = "ESC/P-R 2 Driver (generic driver)";

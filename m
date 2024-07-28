@@ -1,27 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] arma3-unix-launcher: init at 413
-Date: Sun, 28 Jul 2024 22:17:41 +0000
-Message-ID: <324452.rc1694347057@nixpkgs.nixlore.dev>
-In-Reply-To: <324452.rc1694344293@nixpkgs.nixlore.dev>
-References: <324452@nixpkgs.nixlore.dev> <324452.rc1694344293@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 22:25:00 +0000
+Message-ID: <324452.c2254670245@nixpkgs.nixlore.dev>
+In-Reply-To: <324452@nixpkgs.nixlore.dev>
+References: <324452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324452#discussion_r1694347057
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324452#issuecomment-2254670245
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ar/arma3-unix-launcher/package.nix b/pkgs/by-name/ar/arma3-unix-launcher/package.nix
-> @@ -0,0 +1,85 @@
-> [...]
-> +  ];
-> +
-> +  buildInputs = [
-> +    qt5.qtbase
-> +    qt5.qtsvg
-> +  ];
-> +
-> +  cmakeFlags = [ "-Wno-dev" ] ++ lib.optionals buildDayZLauncher [ "-DBUILD_DAYZ_LAUNCHER=ON" ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-formatting nit
+https://discourse.nixos.org/t/satisfaction-survey-from-the-new-rfc-166-formatting/49758/7

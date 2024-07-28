@@ -1,15 +1,17 @@
-From: "jadewilk" <jadewilk@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: soft-serve systemd service cannot bind to ssh port 22
-Date: Sun, 28 Jul 2024 00:16:09 +0000
-Message-ID: <329384.closed.1722125769@nixpkgs.nixlore.dev>
-In-Reply-To: <329384@nixpkgs.nixlore.dev>
-References: <329384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.oracledb: 2.2.1 -> 2.3.0
+Date: Sun, 28 Jul 2024 03:31:28 +0000
+Message-ID: <329552.r2203259455@nixpkgs.nixlore.dev>
+In-Reply-To: <329552@nixpkgs.nixlore.dev>
+References: <329552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329384
-X-GitHub-Login: jadewilk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329552#pullrequestreview-2203259455
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

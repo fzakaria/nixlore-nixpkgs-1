@@ -1,15 +1,17 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.tensorflow-estimator-bin: 2.11.0 -> 2.15.0
-Date: Sun, 07 Jul 2024 17:58:18 +0000
-Message-ID: <298882.merged.1720375098@nixpkgs.nixlore.dev>
-In-Reply-To: <298882@nixpkgs.nixlore.dev>
-References: <298882@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] jre_minimal: convert `passthru.tests` to an attribute set and fix pre/post hook running
+Date: Sun, 28 Jul 2024 18:00:04 +0000
+Message-ID: <299046.c2254596275@nixpkgs.nixlore.dev>
+In-Reply-To: <299046@nixpkgs.nixlore.dev>
+References: <299046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/298882
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299046#issuecomment-2254596275
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 6ba84299e5540999ac0953d9bd9c0d33515203d0.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4332

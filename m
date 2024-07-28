@@ -1,68 +1,90 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] python312Packages.python-hglib: Remove nose dependency
-Date: Sun, 28 Jul 2024 22:31:45 +0000
-Message-ID: <330739.patch.edf6a2bbf2b0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] python312Packages.glean-parser: 4.1.2 -> 4.3.0
+Date: Sun, 28 Jul 2024 22:31:46 +0000
+Message-ID: <330739.patch.ea02102a7c0f@nixpkgs.nixlore.dev>
 In-Reply-To: <330739@nixpkgs.nixlore.dev>
 References: <330739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330739/commits/edf6a2bbf2b0282fcdc2333344abaa36aaa3b33a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330739/commits/ea02102a7c0f3eb77e9c536614e714c73c6fb048
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/python-hglib/default.nix   | 27 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 6 deletions(-)
+ .../python-modules/glean-parser/default.nix   | 26 ++++++++-----------
+ 1 file changed, 11 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-hglib/default.nix b/pkgs/development/python-modules/python-hglib/default.nix
-index 528316240c0a..8477de756358 100644
---- a/pkgs/development/python-modules/python-hglib/default.nix
-+++ b/pkgs/development/python-modules/python-hglib/default.nix
-@@ -1,9 +1,10 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchzip,
-   mercurial,
--  nose,
-+  pytestCheckHook,
-+  fetchpatch2,
+diff --git a/pkgs/development/python-modules/glean-parser/default.nix b/pkgs/development/python-modules/glean-parser/default.nix
+index 8196b35ce363..c36ca579afe9 100644
+--- a/pkgs/development/python-modules/glean-parser/default.nix
++++ b/pkgs/development/python-modules/glean-parser/default.nix
+@@ -8,43 +8,39 @@
+   jinja2,
+   jsonschema,
+   pytestCheckHook,
+-  pythonOlder,
+   pyyaml,
+   setuptools,
+   setuptools-scm,
+-  yamllint,
  }:
  
  buildPythonPackage rec {
-@@ -11,14 +12,28 @@ buildPythonPackage rec {
-   version = "2.6.2";
-   format = "setuptools";
+   pname = "glean-parser";
+-  version = "14.1.2";
+-  format = "setuptools";
+-
+-  disabled = pythonOlder "3.8";
++  version = "14.3.0";
++  pyproject = true;
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-sYvR7VPJDuV9VxTWata7crZOkw1K7KmDCJLAi7KNpgg=";
-+  src = fetchzip {
-+    url = "https://repo.mercurial-scm.org/python-hglib/archive/${version}.tar.gz";
-+    hash = "sha256-UXersegqJ9VAxy4Kvpb2IiOJfQbWryeeaGvwiR4ncW8=";
+   src = fetchPypi {
+     pname = "glean_parser";
+     inherit version;
+-    hash = "sha256-OL59Tg+rD4M0DjQnkU4IqGMcf6sIioxg6bVDyrbqgww=";
++    hash = "sha256-tI1kMCn7gksLdq2ytKAOiKSd5OxHmsnFrdUsUR6b5IE=";
    };
  
-+  patches = [
-+    (fetchpatch2 {
-+      name = "remove-nose.patch";
-+      excludes = [ "heptapod-ci.yml" ];
-+      url = "https://repo.mercurial-scm.org/python-hglib/raw-rev/8341f2494b3f";
-+      hash = "sha256-4gicVCAH94itxHY0l8ek0L/RVhUrw2lMbbnENbWrV6U=";
-+    })
-+    (fetchpatch2 {
-+      name = "fix-tests.patch";
-+      url = "https://repo.mercurial-scm.org/python-hglib/raw-rev/a2afbf236ca8";
-+      hash = "sha256-T/yKJ8cMMOBVk24SXwyPOoD321S1fZEIunaPJAxI0KI=";
-+    })
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace "pytest-runner" "" \
+-      --replace "MarkupSafe>=1.1.1,<=2.0.1" "MarkupSafe>=1.1.1"
++      --replace-fail "pytest-runner" ""
+   '';
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  build-system = [
++    setuptools
++    setuptools-scm
 +  ];
-+
-   nativeCheckInputs = [
-     mercurial
--    nose
-+    pytestCheckHook
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     appdirs
+     click
+     diskcache
+     jinja2
+     jsonschema
+     pyyaml
+-    setuptools
+-    yamllint
    ];
  
-   preCheck = ''
+   nativeCheckInputs = [ pytestCheckHook ];
+@@ -63,12 +59,12 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "glean_parser" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Tools for parsing the metadata for Mozilla's glean telemetry SDK";
+     mainProgram = "glean_parser";
+     homepage = "https://github.com/mozilla/glean_parser";
+     changelog = "https://github.com/mozilla/glean_parser/blob/v${version}/CHANGELOG.md";
+-    license = licenses.mpl20;
++    license = lib.licenses.mpl20;
+     maintainers = [ ];
+   };
+ }

@@ -1,50 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] volk: 3.0.0 -> 3.1.2
-Date: Sun, 28 Jul 2024 07:39:49 +0000
-Message-ID: <330477.c2254378764@nixpkgs.nixlore.dev>
-In-Reply-To: <330477@nixpkgs.nixlore.dev>
-References: <330477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Imhex darwin
+Date: Sun, 28 Jul 2024 07:46:09 +0000
+Message-ID: <330303.rc1694148592@nixpkgs.nixlore.dev>
+In-Reply-To: <330303.rc1694089099@nixpkgs.nixlore.dev>
+References: <330303@nixpkgs.nixlore.dev> <330303.rc1694089099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330477#issuecomment-2254378764
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#discussion_r1694148592
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330477` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
+> @@ -60,29 +78,41 @@ stdenv.mkDerivation rec {
+> [...]
+> +    (lib.cmakeBool "USE_SYSTEM_NLOHMANN_JSON" true)
+> +    (lib.cmakeBool "USE_SYSTEM_YARA" true)
+>    ];
+>  
+> -  # rsync is used here so we can not copy the _schema.json files
+>    postInstall = ''
+>      mkdir -p $out/share/imhex
+>      rsync -av --exclude="*_schema.json" ${patterns_src}/{constants,encodings,includes,magic,patterns} $out/share/imhex
 
-  14 packages failed to build:
-
-- gnuradio3_8
-- gnuradio3_8Minimal
-- gnuradio3_8Packages.ais
-- gnuradio3_8Packages.grnet
-- gnuradio3_8Packages.limesdr
-- gnuradio3_8Packages.osmosdr
-- gnuradio3_8Packages.osmosdr.dev
-- gnuradio3_8Packages.rds
-- gnuradio3_9
-- gnuradio3_9Packages.grnet
-- gnuradio3_9Packages.osmosdr
-- gnuradio3_9Packages.osmosdr.dev
-- inspectrum
-- qradiolink
-
-  15 packages built:
-
-- gnss-sdr
-- gnuradio
-- gnuradioMinimal (gnuradio3_9Minimal)
-- gnuradioPackages.osmosdr
-- gnuradioPackages.osmosdr.dev
-- gqrx
-- gqrx-gr-audio
-- gqrx-portaudio
-- nixpkgs-manual
-- sdrpp
-- sigdigger
-- sigutils
-- suscan
-- suwidgets
-- volk
+What can we do to avoid use of rsync? It feels unnecessary...

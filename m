@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_`zed-editor`_0.141.3_=E2=86=92_0.145.1?=
-Date: Sun, 28 Jul 2024 20:18:37 +0000
-Message-ID: <329783.closed.1722197917@nixpkgs.nixlore.dev>
-In-Reply-To: <329783@nixpkgs.nixlore.dev>
-References: <329783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmuxPlugins.tmux-floax: init at unstable-2024-07-24
+Date: Sun, 28 Jul 2024 20:27:36 +0000
+Message-ID: <329683.merged.1722198456@nixpkgs.nixlore.dev>
+In-Reply-To: <329683@nixpkgs.nixlore.dev>
+References: <329683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329783
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329683
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 6eaaad7c3bf8305405ee769139c1efe303836cd4.

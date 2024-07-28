@@ -1,17 +1,25 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdmd: init at 0.1.0-unstable-2024-05-30
-Date: Sun, 28 Jul 2024 08:12:22 +0000
-Message-ID: <330572.r2203405865@nixpkgs.nixlore.dev>
-In-Reply-To: <330572@nixpkgs.nixlore.dev>
-References: <330572@nixpkgs.nixlore.dev>
+Subject: Try to rewrite emacs packages updater.
+Date: Sun, 28 Jul 2024 08:17:36 +0000
+Message-ID: <330595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330572#pullrequestreview-2203405865
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330595
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I tried to rewrite the emacs packages updater in pure emacs lisp without third party dependencies. 
 
-Reviewed-by: CyberShadow <CyberShadow@users.noreply.github.com>
+But I have less time to fix it recently. 
+Therefore, I public my code here and hope someone could make it as a pr.
+
+[source code](https://github.com/Vonfry/nixpkgs/tree/rewrite-emacs-packages-updater)
+
+**Goals**
+1. Get rid of the inactive emacs2nix project.
+2. Only use emacs builtin functions to reduce maintance costs.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330595

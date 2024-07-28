@@ -1,27 +1,19 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] emacs: teach elisp builders the finalAttrs pattern
-Date: Sun, 28 Jul 2024 14:49:29 +0000
-Message-ID: <330589.rc1694262676@nixpkgs.nixlore.dev>
-In-Reply-To: <330589.rc1694242787@nixpkgs.nixlore.dev>
-References: <330589@nixpkgs.nixlore.dev> <330589.rc1694242787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite3-to-mysql: 2.2.1 -> 2.3.0
+Date: Sun, 28 Jul 2024 14:49:46 +0000
+Message-ID: <330594.r2203509604@nixpkgs.nixlore.dev>
+In-Reply-To: <330594@nixpkgs.nixlore.dev>
+References: <330594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330589#discussion_r1694262676
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330594#pullrequestreview-2203509604
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/build-support/melpa.nix b/pkgs/applications/editors/emacs/build-support/melpa.nix
-> @@ -62,17 +64,17 @@ in
-> [...]
->      Default: a minimally functional recipe
->    */
-> -, recipe ? (writeText "${pname}-recipe" ''
-> -    (${ename} :fetcher git :url ""
-> -              ${lib.optionalString (files != null) ":files ${files}"})
-> +, recipe ? (writeText "${finalAttrs.pname}-recipe" ''
-> +    (${finalAttrs.ename} :fetcher git :url ""
-> +              ${lib.optionalString (finalAttrs.files or null != null) ":files ${finalAttrs.files}"})
+Approved.
 
-You're right. The pattern that would cause infinite recursion is "specifying the value of an attribute based on its existence in `finalAttrs`."
+Diff: https://github.com/techouse/sqlite3-to-mysql/compare/v2.2.1...v2.3.0
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

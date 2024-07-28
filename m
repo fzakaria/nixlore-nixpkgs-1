@@ -1,94 +1,56 @@
-From: "Emily" <vcs@emily.moe>
+From: "Feyorsh" <Feyorsh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 9/9] python3Packages.nose3: drop
-Date: Sun, 28 Jul 2024 22:49:39 +0000
-Message-ID: <330741.patch.9b7e7d74161b@nixpkgs.nixlore.dev>
-In-Reply-To: <330741@nixpkgs.nixlore.dev>
-References: <330741@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wireshark-qt: Fix plugins on darwin
+Date: Sun, 28 Jul 2024 22:53:25 +0000
+Message-ID: <330742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330741/commits/9b7e7d74161b4ed14bea376c1dc07c0aad0bca15
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330742
+X-GitHub-Login: Feyorsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/nose3/default.nix          | 42 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 44 deletions(-)
- delete mode 100644 pkgs/development/python-modules/nose3/default.nix
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/nose3/default.nix b/pkgs/development/python-modules/nose3/default.nix
-deleted file mode 100644
-index df0fde3fc4a3..000000000000
---- a/pkgs/development/python-modules/nose3/default.nix
-+++ /dev/null
-@@ -1,42 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  coverage,
--  fetchPypi,
--  isPyPy,
--  isPy311,
--  python,
--  pythonAtLeast,
--  stdenv,
--}:
--
--buildPythonPackage rec {
--  pname = "nose3";
--  version = "1.3.8";
--  format = "setuptools";
--
--  # https://github.com/jayvdb/nose3/issues/5
--  disabled = pythonAtLeast "3.12";
--
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-diquIsrbiYsAudT0u7n46H+ODd5sSaiM0MVU9OWSW3Y=";
--  };
--
--  propagatedBuildInputs = [ coverage ];
--
--  # PyPy hangs for unknwon reason
--  # Darwin and python 3.11 fail at various assertions and I didn't find an easy way to find skip those tests
--  doCheck = !isPyPy && !stdenv.isDarwin && !isPy311;
--
--  checkPhase = ''
--    ${python.pythonOnBuildForHost.interpreter} selftest.py
--  '';
--
--  meta = with lib; {
--    description = "Fork of nose v1 not using lib2to3 for compatibility with Python 3";
--    homepage = "https://github.com/jayvdb/nose3";
--    license = licenses.lgpl3;
--    maintainers = with maintainers; [ SuperSandro2000 ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 61eedcce492e..385a851fa147 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -327,6 +327,7 @@ mapAliases ({
-   net2grid = gridnet; # add 2022-04-22
-   nghttp2 = throw "in 1.52.0 removed deprecated python bindings."; # added 2023-06-08
-   ninja-python = ninja; # add 2022-08-03
-+  nose3 = throw "nose3 has been removed since it is unmaintained and does not work with Python 3.12"; # added 2024-07-28
-   nosejs = throw "nosejs has been removed since it has not been maintained for 15 years and there are no dependent packages"; # added 2024-05-21
-   nose-cov = throw "nose-cov has been removed, it was archived and unmaintained since 2012"; # added 2024-05-21
-   nosexcover = throw "nosexcover has been removed since it has not been maintained and there are no dependent packages"; # added 2024-05-21
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 36532146e9b0..99d2b1902bc4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9134,8 +9134,6 @@ self: super: with self; {
- 
-   nose2pytest = callPackage ../development/python-modules/nose2pytest { };
- 
--  nose3 = callPackage ../development/python-modules/nose3 { };
--
-   notebook = callPackage ../development/python-modules/notebook { };
- 
-   notebook-shim = callPackage ../development/python-modules/notebook-shim { };
+When running graphical Wireshark on Darwin, the window hangs and then spits out a bunch of warnings like `The plugin 'profinet.so' has no "plugin_version" symbol`.
+
+The first issue is due to the linker failing to load extcap plugins because Wireshark libraries are searched for using rpath; I borrowed code from [circt-llvm](https://github.com/NixOS/nixpkgs/blob/6668b98f2805c67177f9acdf7801ca8cfb7af1be/pkgs/development/compilers/circt/circt-llvm.nix#L72-L84) to just use the store paths instead.
+
+The second issue is because plugins under Wireshark.app are being wrapped when they shouldn't be (they are meant to be directly loaded by Wireshark). I thought this wrapping came from [wrapQtApps](https://github.com/NixOS/nixpkgs/blob/f27b62e789ceae5531852d8a015bae05ada145de/pkgs/development/libraries/qt-5/hooks/wrap-qt-apps-hook.sh#L79), but it looks like they ignore Mach-O so maybe not.
+I fixed this by copying over the "untainted" plugins from `$out/lib` instead of just deleting the wrappers under `$out/Applications`, primarily because I was originally trying to get rid of as many paths inside the application bundle and use paths from `$out/lib` instead. However, these paths are deeply entangled in the Wireshark runtime [itself](https://gitlab.com/wireshark/wireshark/-/blob/254b74b9748cfc915cae1b44b6e2fd045cc7819d/wsutil/filesystem.c#L237), so this isn't really possible without a refactor upstream.
+
+This should fix https://github.com/NixOS/nixpkgs/issues/103944 and https://github.com/NixOS/nixpkgs/issues/217303.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330742
+base-commit: 1bd4d2fb42d1e6e8b4820fbbe62a3393a60d3d86

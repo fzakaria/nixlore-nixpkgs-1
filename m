@@ -1,65 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: update to latest
-Date: Sun, 28 Jul 2024 03:49:50 +0000
-Message-ID: <330568.c2254332090@nixpkgs.nixlore.dev>
-In-Reply-To: <330568@nixpkgs.nixlore.dev>
-References: <330568@nixpkgs.nixlore.dev>
+Subject: Re: [Discussion] How to use linter (`nixf`) to standardize the usage of `with`?
+Date: Sun, 28 Jul 2024 03:52:42 +0000
+Message-ID: <330563.c2254332531@nixpkgs.nixlore.dev>
+In-Reply-To: <330563@nixpkgs.nixlore.dev>
+References: <330563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330568#issuecomment-2254332090
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330563#issuecomment-2254332531
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330568` at 131df0bf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I saw this example yesterday and it's kinda reasonable:
 
-  47 packages built successfully:
+https://github.com/NixOS/nixpkgs/blob/b73c2221a46c13557b1b3be9c2070cc42cf01eb3/pkgs/os-specific/linux/kernel/linux-rt-5.15.nix#L33-L41
 
-- authentik
-- balena-cli
-- bat-extras.prettybat
-- code-server
-- commitlint
-- concurrently
-- create-cycle-app
-- documenso
-- emanote
-- emanote.data
-- emanote.doc
-- fast-cli
-- joplin
-- lighthouse
-- lunarvim
-- mastodon-bot
-- mpvScripts.mpv-cheatsheet
-- n8n
-- node2nix
-- nodehun
-- openvscode-server
-- postcss-cli
-- pscid
-- pulp
-- purescript-psa
-- shout
-- theLoungePlugins.plugins.closepms
-- theLoungePlugins.plugins.giphy
-- theLoungePlugins.themes.flat-blue
-- theLoungePlugins.themes.flat-dark
-- uppy-companion
-- vimPlugins.coc-docker
-- vimPlugins.coc-explorer
-- vimPlugins.coc-haxe
-- vimPlugins.coc-metals
-- vimPlugins.coc-pyright
-- vimPlugins.coc-rust-analyzer
-- vimPlugins.coc-sh
-- vimPlugins.coc-spell-checker
-- vimPlugins.coc-sqlfluff
-- vimPlugins.coc-stylelint
-- vimPlugins.coc-tslint
-- vimPlugins.coc-tsserver
-- vimPlugins.coc-vetur
-- vscode-extensions.rust-lang.rust-analyzer
-- vscode-js-debug
-- wasm-text-gen
+But as long as lib.mkForce is used inside, it will be escaping with, so not agreed by nixf.

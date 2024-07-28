@@ -1,38 +1,40 @@
 From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/9] emacs: make elpa2nix of elpaBuild consistent with melpaBuild
-Date: Sun, 28 Jul 2024 06:33:27 +0000
-Message-ID: <330589.patch.e64ccec7e762@nixpkgs.nixlore.dev>
+Subject: [PATCH 9/9] emacs: inherit files in melpaBuild to make nixf-tidy CI happy
+Date: Sun, 28 Jul 2024 06:33:28 +0000
+Message-ID: <330589.patch.bdd773414192@nixpkgs.nixlore.dev>
 In-Reply-To: <330589@nixpkgs.nixlore.dev>
 References: <330589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330589/commits/e64ccec7e762e326a0b8f042762abb5a3b7d53df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330589/commits/bdd77341419276125dbae522fa4a8a16cc895ecf
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/emacs/build-support/elpa.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/editors/emacs/build-support/melpa.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/build-support/elpa.nix b/pkgs/applications/editors/emacs/build-support/elpa.nix
-index 48381c4239eb..5a8f0ab9e52c 100644
---- a/pkgs/applications/editors/emacs/build-support/elpa.nix
-+++ b/pkgs/applications/editors/emacs/build-support/elpa.nix
-@@ -18,12 +18,14 @@ libBuildHelper.extendMkDerivation' genericBuild (finalAttrs:
+diff --git a/pkgs/applications/editors/emacs/build-support/melpa.nix b/pkgs/applications/editors/emacs/build-support/melpa.nix
+index 4a22ea195a98..718a0c4d2c1c 100644
+--- a/pkgs/applications/editors/emacs/build-support/melpa.nix
++++ b/pkgs/applications/editors/emacs/build-support/melpa.nix
+@@ -66,7 +66,7 @@ libBuildHelper.extendMkDerivation' genericBuild (finalAttrs:
+   */
+ , recipe ? (writeText "${finalAttrs.pname}-recipe" ''
+     (${finalAttrs.ename} :fetcher git :url ""
+-              ${lib.optionalString (finalAttrs.files or null != null) ":files ${finalAttrs.files}"})
++              ${lib.optionalString (finalAttrs.files != null) ":files ${finalAttrs.files}"})
+   '')
+ , preUnpack ? ""
+ , postUnpack ? ""
+@@ -79,7 +79,7 @@ libBuildHelper.extendMkDerivation' genericBuild (finalAttrs:
+   elpa2nix = args.elpa2nix or ./elpa2nix.el;
+   melpa2nix = args.melpa2nix or ./melpa2nix.el;
  
- {
+-  inherit commit ename recipe;
++  inherit commit ename files recipe;
  
-+  elpa2nix = args.elpa2nix or ./elpa2nix.el;
-+
-   inherit dontUnpack;
- 
-   installPhase = args.installPhase or ''
-     runHook preInstall
- 
--    emacs --batch -Q -l ${./elpa2nix.el} \
-+    emacs --batch -Q -l "$elpa2nix" \
-         -f elpa2nix-install-package \
-         "$src" "$out/share/emacs/site-lisp/elpa"
+   packageBuild = args.packageBuild or packageBuild;
  

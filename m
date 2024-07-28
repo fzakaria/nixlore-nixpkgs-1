@@ -1,50 +1,21 @@
-From: "MrQubo" <MrQubo@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: torchWithRocm
-Date: Sun, 28 Jul 2024 12:46:36 +0000
-Message-ID: <330636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] librewolf-unwrapped: 128.0-2 -> 128.0.3-1
+Date: Sun, 28 Jul 2024 12:49:19 +0000
+Message-ID: <330615.c2254507915@nixpkgs.nixlore.dev>
+In-Reply-To: <330615@nixpkgs.nixlore.dev>
+References: <330615@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330636
-X-GitHub-Login: MrQubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330615#issuecomment-2254507915
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Result of `nixpkgs-review pr 330615` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Steps to reproduce the behavior:
-1. `nix-shell -p python3Packages.torchWithRocm`
+  3 packages built:
 
-### Build log
-
-https://gist.github.com/MrQubo/7b716c741198284dbffa22d98b2e7b1a
-
-### Notify maintainers
-
-@mschwaig (that might be a relevant person looking at commits, sorry if that's a mistake)
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-❯ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.32-hardened1, NixOS, 24.05 (Uakari), 24.05.3164.63d37ccd2d17`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(nix): `""`
- - channels(root): `"home-manager-24.05.tar.gz, nixos-24.05, nixos-hardware, nixos-unstable, nur"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/330636
+- librewolf
+- librewolf-unwrapped
+- librewolf-unwrapped.debug

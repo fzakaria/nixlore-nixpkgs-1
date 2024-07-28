@@ -1,15 +1,17 @@
-From: "symphorien" <symphorien@users.noreply.github.com>
+From: "r-burns" <r-burns@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: DynamicUser units race with nscd at system startup
-Date: Sat, 27 Jul 2024 18:34:28 +0000
-Message-ID: <328404.c2254223004@nixpkgs.nixlore.dev>
-In-Reply-To: <328404@nixpkgs.nixlore.dev>
-References: <328404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] boost: fix build for s390
+Date: Sun, 28 Jul 2024 01:23:19 +0000
+Message-ID: <328204.r2203251652@nixpkgs.nixlore.dev>
+In-Reply-To: <328204@nixpkgs.nixlore.dev>
+References: <328204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328404#issuecomment-2254223004
-X-GitHub-Login: symphorien
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328204#pullrequestreview-2203251652
+X-GitHub-Login: r-burns
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See previous discussions there https://github.com/NixOS/nixpkgs/pull/105354
+Approved.
+
+Reviewed-by: r-burns <r-burns@users.noreply.github.com>

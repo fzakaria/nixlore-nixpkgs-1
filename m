@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexical: 0.6.1 -> 0.7.0
-Date: Sun, 28 Jul 2024 20:59:23 +0000
-Message-ID: <330730.c2254642205@nixpkgs.nixlore.dev>
-In-Reply-To: <330730@nixpkgs.nixlore.dev>
-References: <330730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] markdownlint-cli2: set meta.mainProgram
+Date: Sun, 28 Jul 2024 20:59:52 +0000
+Message-ID: <330641.r2203573221@nixpkgs.nixlore.dev>
+In-Reply-To: <330641@nixpkgs.nixlore.dev>
+References: <330641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330730#issuecomment-2254642205
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330641#pullrequestreview-2203573221
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330730` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- lexical
+Reviewed-by: hsjobeki <hsjobeki@users.noreply.github.com>

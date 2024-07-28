@@ -1,25 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: fix compiling with llvm
-Date: Sun, 28 Jul 2024 04:11:54 +0000
-Message-ID: <329823.rc1694056381@nixpkgs.nixlore.dev>
-In-Reply-To: <329823.rc1694040360@nixpkgs.nixlore.dev>
-References: <329823@nixpkgs.nixlore.dev> <329823.rc1694040360@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gitbutler
+Date: Sun, 28 Jul 2024 04:11:56 +0000
+Message-ID: <329918.c2254336618@nixpkgs.nixlore.dev>
+In-Reply-To: <329918@nixpkgs.nixlore.dev>
+References: <329918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329823#discussion_r1694056381
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329918#issuecomment-2254336618
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
-> @@ -105,4 +105,6 @@ stdenv.mkDerivation rec {
->      license = with licenses; [ gpl2Only lgpl3Plus gpl3Plus ];
->      maintainers = with maintainers; [ eelco r-burns ];
->    };
-> -}
-> +} // lib.optionalAttrs (stdenv.targetPlatform.useLLVM or false) {
-> +  NIX_CFLAGS_COMPILE = "-Wno-unused-private-field";
-> +})
-
-Done
+Should be fixed in https://github.com/NixOS/nixpkgs/pull/328302

@@ -1,17 +1,27 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "Marin-Kitagawa" <Marin-Kitagawa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: check-by-name fails when editing a merged PR
-Date: Sun, 28 Jul 2024 03:56:59 +0000
-Message-ID: <330543.c2254333247@nixpkgs.nixlore.dev>
-In-Reply-To: <330543@nixpkgs.nixlore.dev>
-References: <330543@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Notesnook v3.0.8 -> v3.0.13
+Date: Sun, 28 Jul 2024 04:00:20 +0000
+Message-ID: <330464.rc1694055217@nixpkgs.nixlore.dev>
+In-Reply-To: <330464.rc1693997659@nixpkgs.nixlore.dev>
+References: <330464@nixpkgs.nixlore.dev> <330464.rc1693997659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330543#issuecomment-2254333247
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330464#discussion_r1694055217
+X-GitHub-Login: Marin-Kitagawa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think there's an easy way to fix it, but I also don't think we need to, since this is mostly cosmetic
+> diff --git a/pkgs/applications/misc/notesnook/default.nix b/pkgs/applications/misc/notesnook/default.nix
+> @@ -1,12 +1,17 @@
+> [...]
+>    inherit (stdenv.hostPlatform) system;
+>    throwSystem = throw "Unsupported system: ${system}";
+>  
+> +  pname = "notesnook";
+> +  version = {
+> +    x86_64-linux = "3.0.13";
+> +    x86_64-darwin = "3.0.8";
+> +    aarch64-darwin = "3.0.8";
 
-true. tho it looks like my change is now sitting in the staging queue with failed tests -- now marked with red X -- but the change passed eval and should be well tested (cmake change with patches to cmake and meson) and built almost 40% of attributes that have cmake in `nativeBuildInputs` as well as stdenv on darwin. i upvoted the github issue. thanks for taking a look -- feel free to close.
+Done

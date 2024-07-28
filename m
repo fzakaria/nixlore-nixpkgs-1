@@ -1,17 +1,15 @@
-From: "nixf-tidy-review" <nixf-tidy-review@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] Seafile: 10.0.1 -> 11.0.12
-Date: Sat, 27 Jul 2024 21:54:20 +0000
-Message-ID: <318727.r2203237773@nixpkgs.nixlore.dev>
-In-Reply-To: <318727@nixpkgs.nixlore.dev>
-References: <318727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.finetuning-scheduler: init at 2.3.3
+Date: Sun, 28 Jul 2024 20:10:33 +0000
+Message-ID: <318695.c2254631311@nixpkgs.nixlore.dev>
+In-Reply-To: <318695@nixpkgs.nixlore.dev>
+References: <318695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318727#pullrequestreview-2203237773
-X-GitHub-Login: nixf-tidy-review
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318695#issuecomment-2254631311
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nixf-tidy-review <nixf-tidy-review@users.noreply.github.com>
+Marked broken on Darwin due to `torch.distributed` issues.

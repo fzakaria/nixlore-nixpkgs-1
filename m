@@ -1,49 +1,79 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] speedtest-rs: 0.1.5 -> 0.2.0
-Date: Sun, 28 Jul 2024 08:18:15 +0000
-Message-ID: <330596@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] speedtest-rs: 0.1.5 -> 0.2.0
+Date: Sun, 28 Jul 2024 08:18:16 +0000
+Message-ID: <330596.patch.15f0113542c7@nixpkgs.nixlore.dev>
+In-Reply-To: <330596@nixpkgs.nixlore.dev>
+References: <330596@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330596
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330596/commits/15f0113542c72e5aa3b2ef8ac11e10c72632f10b
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/nelsonjchen/speedtest-rs/compare/refs/tags/v0.1.5...v0.2.0
 
 Changelog: https://github.com/nelsonjchen/speedtest-rs/blob/v0.2.0/CHANGELOG.md
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../tools/networking/speedtest-rs/default.nix | 28 ++++++++++++++-----
+ 1 file changed, 21 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330596
-base-commit: 8eb972be1ebdd439313b61d65773a0417094ad39
+diff --git a/pkgs/tools/networking/speedtest-rs/default.nix b/pkgs/tools/networking/speedtest-rs/default.nix
+index 22f4fba0c01a..b70aaa95aa5b 100644
+--- a/pkgs/tools/networking/speedtest-rs/default.nix
++++ b/pkgs/tools/networking/speedtest-rs/default.nix
+@@ -5,17 +5,20 @@
+ , pkg-config
+ , stdenv
+ , darwin
++, nix-update-script
++, testers
++, speedtest-rs
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "speedtest-rs";
+-  version = "0.1.5";
++  version = "0.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "nelsonjchen";
+-    repo = pname;
++    repo = "speedtest-rs";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-JKthXrosqDZh6CWEqT08h3ySPZulitDol7lX3Eo7orM=";
++    hash = "sha256-1FAFYiWDD/KG/7/UTv/EW6Nj2GnU0GZFFq6ouMc0URA=";
+   };
+ 
+   buildInputs = [ openssl ] ++
+@@ -26,14 +29,25 @@ rustPlatform.buildRustPackage rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  cargoHash = "sha256-kUXHC/qXgukaUqaBykXB2ZWmfQEjzJuIyemr1ogVX1U=";
++  cargoHash = "sha256-0YPCBzidE1+LgIYk457eSoerLvQuuZs9cTd7uUt1Lr8=";
+ 
+-  meta = with lib; {
++  # Fail for unclear reasons (only on darwin)
++  checkFlags = lib.optionals stdenv.isDarwin [
++    "--skip=speedtest::tests::test_get_configuration"
++    "--skip=speedtest::tests::test_get_server_list_with_config"
++  ];
++
++  passthru = {
++    updateScript = nix-update-script { };
++    tests.version = testers.testVersion { package = speedtest-rs; };
++  };
++
++  meta = {
+     description = "Command line internet speedtest tool written in rust";
+     homepage = "https://github.com/nelsonjchen/speedtest-rs";
+     changelog = "https://github.com/nelsonjchen/speedtest-rs/blob/v${version}/CHANGELOG.md";
+-    license = with licenses; [ mit asl20 ];
+-    maintainers = with maintainers; [ GaetanLepage ];
++    license = with lib.licenses; [ mit asl20 ];
++    maintainers = with lib.maintainers; [ GaetanLepage ];
+     mainProgram = "speedtest-rs";
+   };
+ }

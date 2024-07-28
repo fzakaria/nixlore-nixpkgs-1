@@ -1,39 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kamoshi" <kamoshi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] marimo: 0.7.11 -> 0.7.12
-Date: Sun, 28 Jul 2024 09:39:51 +0000
-Message-ID: <330605.patch.54036fe28f41@nixpkgs.nixlore.dev>
-In-Reply-To: <330605@nixpkgs.nixlore.dev>
-References: <330605@nixpkgs.nixlore.dev>
+Subject: Issue with ALSA when enabled via PipeWire
+Date: Sun, 28 Jul 2024 09:40:14 +0000
+Message-ID: <330606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330605/commits/54036fe28f41435c9dcd99349447ea524106e2a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330606
+X-GitHub-Login: kamoshi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/marimo/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Here's a thread where this problem was originally posted:
+https://discourse.nixos.org/t/issue-after-sound-option-was-removed-in-unstable/49394
 
-diff --git a/pkgs/development/python-modules/marimo/default.nix b/pkgs/development/python-modules/marimo/default.nix
-index 44b702a12711..2639001081e1 100644
---- a/pkgs/development/python-modules/marimo/default.nix
-+++ b/pkgs/development/python-modules/marimo/default.nix
-@@ -24,14 +24,14 @@
- 
- buildPythonPackage rec {
-   pname = "marimo";
--  version = "0.7.11";
-+  version = "0.7.12";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-yyz0gCdyMHSCoyaMr+cqW4/kmEmaufAl2PrNVYCovOg=";
-+    hash = "sha256-YrxxqFLSNF5KZV8dDUnr6VT4r5ECErOfguQSCdAsgO4=";
-   };
- 
-   build-system = [ setuptools ];
+When enabling PipeWire, we can also enable ALSA support using the option `services.pipewire.alsa.enable`. However, this setting does not include sound card state persistence, potentially leading to various hardware issues.
+
+To fix this problem, the option `hardware.alsa.enablePersistence = true;` needs to be included in the configuration.
+
+The current NixOS Wiki lacks information about the potential problems caused by not saving sound card state when using PipeWire, which may cause confusion among users:
+https://wiki.nixos.org/wiki/PipeWire
+
+The ALSA article does mention state persistence, but the information is outdated since `sound.enable = true;` is being deprecated.
+https://wiki.nixos.org/wiki/ALSA
+
+It might be beneficial to update the Wiki documentation, add details in the option descriptions, or include the persistence option as part of `services.pipewire.alsa.enable` to prevent hardware issues and/or point users in the right direction.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330606

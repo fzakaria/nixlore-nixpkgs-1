@@ -1,49 +1,66 @@
-From: "mf81234" <mf81234@users.noreply.github.com>
+From: "mf81234" <mafrye5853@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sleek-grub-theme: unstable-2022-06-04 -> unstable-2024-06-16
-Date: Sun, 28 Jul 2024 13:51:07 +0000
-Message-ID: <330654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sleek-grub-theme: unstable-2022-06-04 -> unstable-2024-06-16
+Date: Sun, 28 Jul 2024 13:51:08 +0000
+Message-ID: <330654.patch.cdaddc06aa9e@nixpkgs.nixlore.dev>
+In-Reply-To: <330654@nixpkgs.nixlore.dev>
+References: <330654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330654/commits/cdaddc06aa9ee6e5799f37fc5483ca965ca70fd1
 X-GitHub-Login: mf81234
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated to latest source commit. Includes fixes and additional icons. Edited withStyle to match.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sl/sleek-grub-theme/package.nix | 25 ++++++++++++++++----
+ 1 file changed, 20 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330654
-base-commit: 0a152aced6a4ba747695aef880ad1b3e6d37bfdf
+diff --git a/pkgs/by-name/sl/sleek-grub-theme/package.nix b/pkgs/by-name/sl/sleek-grub-theme/package.nix
+index efeb01e4d812..dd5d7501cfa5 100644
+--- a/pkgs/by-name/sl/sleek-grub-theme/package.nix
++++ b/pkgs/by-name/sl/sleek-grub-theme/package.nix
+@@ -1,23 +1,38 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch2
+ , withBanner ? "Grub Bootloader" # use override to specify your own banner text
+-, withStyle ? "white" # use override to specify one of "dark" / "orange" / "bigSur"
++, withStyle ? "light" # use override to specify one of "dark" / "orange" / "bigSur"
+ }:
+ 
+-assert builtins.any (s: withStyle == s) ["white" "dark" "orange" "bigSur"];
++assert builtins.any (s: withStyle == s) ["light" "dark" "orange" "bigSur"];
+ 
+ stdenv.mkDerivation {
+   pname = "sleek-grub-theme";
+-  version = "unstable-2022-06-04";
++  version = "unstable-2024-06-16";
+ 
+   src = fetchFromGitHub ({
+     owner = "sandesh236";
+     repo = "sleek--themes";
+-    rev = "981326a8e35985dc23f1b066fdbe66ff09df2371";
+-    hash = "sha256-yD4JuoFGTXE/aI76EtP4rEWCc5UdFGi7Ojys6Yp8Z58=";
++    rev = "0a680163a0711c4ed23d5d3b1b9a0f67115cb6d8";
++    hash = "sha256-bof/4Ab9XmhlG7kRQfVGzsyClAW2bctHn4kdcIJox9o=";
+   });
+ 
++  # Rename patches broken. This fix comes from luochen1990
++  # See https://github.com/sandesh236/sleek--themes/pull/25
++  prePatch = ''
++    mv 'Sleek theme-white'/sleek/icons/* 'Sleek theme-light'/sleek/icons/
++  '';
++
++  patches = [
++    (fetchpatch2 {
++      name = "fix-bigSur-typo.patch";
++      url = "https://github.com/sandesh236/sleek--themes/commit/58097d7ca3d6c2cac4e6faf461fbee38986e8d2d.patch";
++      hash = "sha256-lIa4MFG3txgGlv1vRg9U6bCR6Pe4qpKobLTNGx+243U=";
++    })
++  ];
++
+   installPhase = ''
+     runHook preInstall
+ 

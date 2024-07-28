@@ -1,21 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Sun, 28 Jul 2024 16:10:32 +0000
-Message-ID: <330303.c2254568895@nixpkgs.nixlore.dev>
-In-Reply-To: <330303@nixpkgs.nixlore.dev>
-References: <330303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages: remove unused arguments
+Date: Sun, 28 Jul 2024 16:17:05 +0000
+Message-ID: <330312.c2254570455@nixpkgs.nixlore.dev>
+In-Reply-To: <330312@nixpkgs.nixlore.dev>
+References: <330312@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2254568895
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330312#issuecomment-2254570455
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The order of work/commits that has worked well for me for similar PRs is:
-
-* version bump
-* add support for darwin
-* refactor & modernize
-
-All in one PR. Th order of commits allows to split work/commits into separate PRs if the reviewers cannot decide "quickly" on a path forward. This has rarely happened in my experience.
+See https://github.com/NixOS/nixpkgs/pull/311459#issuecomment-2254523011, seems caused by nixpkgs-manual refactoring, should be safe to ignore

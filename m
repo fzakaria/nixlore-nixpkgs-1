@@ -1,15 +1,25 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] linuxKernel.kernels.linux_zen: 6.9.8-zen1 -> 6.10.1-zen1 ; linuxKernel.kernels.linux_lqx: 6.9.8-lqx1 -> 6.9.11-lqx1
-Date: Sun, 28 Jul 2024 14:25:34 +0000
-Message-ID: <330554.merged.1722176734@nixpkgs.nixlore.dev>
-In-Reply-To: <330554@nixpkgs.nixlore.dev>
-References: <330554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Treewide: remove inactive maintainer viric
+Date: Sun, 28 Jul 2024 14:25:41 +0000
+Message-ID: <330232.rc1694258097@nixpkgs.nixlore.dev>
+In-Reply-To: <330232.patch.9a624d10e33c@nixpkgs.nixlore.dev>
+References: <330232@nixpkgs.nixlore.dev> <330232.patch.9a624d10e33c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330554
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330232#discussion_r1694258097
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as ed739215d981ac5071ba6d7d568865c43aa2c29f.
+> diff --git a/pkgs/tools/misc/pal/default.nix b/pkgs/tools/misc/pal/default.nix
+> @@ -24,7 +24,7 @@ stdenv.mkDerivation rec {
+>      homepage = "https://palcal.sourceforge.net/";
+>      description = "Command-line calendar program that can keep track of events";
+>      license = lib.licenses.gpl2Plus;
+> -    maintainers = with lib.maintainers; [viric];
+> +    maintainers = with lib.maintainers; [ ];
+
+```suggestion
+    maintainers = [ ];
+```

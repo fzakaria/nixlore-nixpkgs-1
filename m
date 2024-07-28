@@ -1,51 +1,71 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "Randy Eckenrode" <randy@largeandhighquality.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskell.compiler.ghc8107Binary: fix build on staging-next
-Date: Sun, 28 Jul 2024 02:36:18 +0000
-Message-ID: <330559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskell.compiler.ghc8107Binary: fix invalid code signatures on aarch64-darwin
+Date: Sun, 28 Jul 2024 02:36:19 +0000
+Message-ID: <330559.patch.101588795246@nixpkgs.nixlore.dev>
+In-Reply-To: <330559@nixpkgs.nixlore.dev>
+References: <330559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330559/commits/101588795246d454f8f60682dc27d8b6079af29e
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes build failures on staging-next https://github.com/NixOS/nixpkgs/pull/328673.
-
-- https://hydra.nixos.org/build/267094094
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Because the binaries in the bindist lack the linker-signed flag in their signatures, `install_name_tool` will invalidate them when it processes them. Repair the signatures using `rcodesign`, which can also set the linker-signed flag when it replaces the signatures. Having the flag present causes future invocations of `install_name_tool` and `strip` on them to update the signatures.
 ---
+ .../compilers/ghc/8.10.7-binary.nix           | 20 ++++++++++++++++---
+ 1 file changed, 17 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330559
-base-commit: 62e86d24d6851778c405fbc0b333b08393bc14b5
+diff --git a/pkgs/development/compilers/ghc/8.10.7-binary.nix b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+index c29b3c89f4b8..a4602c9a645c 100644
+--- a/pkgs/development/compilers/ghc/8.10.7-binary.nix
++++ b/pkgs/development/compilers/ghc/8.10.7-binary.nix
+@@ -4,6 +4,7 @@
+ , ncurses6, gmp, libiconv, numactl
+ , llvmPackages
+ , coreutils
++, rcodesign
+ , targetPackages
+ 
+   # minimal = true; will remove files that aren't strictly necessary for
+@@ -190,7 +191,15 @@ stdenv.mkDerivation rec {
+   #           https://gitlab.haskell.org/ghc/ghc/-/issues/20059
+   #       and update this comment accordingly.
+ 
+-  nativeBuildInputs = [ perl ];
++  nativeBuildInputs = [ perl ]
++    # Upstream binaries may not be linker-signed, which invalidates their signatures
++    # because `install_name_tool` will only replace a signature if it is both
++    # an ad hoc signature and the signature is flagged as linker-signed.
++    #
++    # rcodesign is used to replace the signature instead of sigtool because it
++    # supports setting the linker-signed flag, which will ensure future processing
++    # of the binaries does not invalidate their signatures.
++    ++ lib.optionals (stdenv.isDarwin && stdenv.isAarch64) [ rcodesign ];
+ 
+   # Set LD_LIBRARY_PATH or equivalent so that the programs running as part
+   # of the bindist installer can find the libraries they expect.
+@@ -236,15 +245,20 @@ stdenv.mkDerivation rec {
+         ])
+     # GHC has dtrace probes, which causes ld to try to open /usr/lib/libdtrace.dylib
+     # during linking
+-    + lib.optionalString stdenv.isDarwin ''
++    + lib.optionalString stdenv.isDarwin (''
+       export NIX_LDFLAGS+=" -no_dtrace_dof"
+       # not enough room in the object files for the full path to libiconv :(
+       for exe in $(find . -type f -executable); do
+         isScript $exe && continue
+         ln -fs ${libiconv}/lib/libiconv.dylib $(dirname $exe)/libiconv.dylib
+         install_name_tool -change /usr/lib/libiconv.2.dylib @executable_path/libiconv.dylib -change /usr/local/lib/gcc/6/libgcc_s.1.dylib ${gcc.cc.lib}/lib/libgcc_s.1.dylib $exe
++    '' + lib.optionalString stdenv.isAarch64 ''
++        # Resign the binary and set the linker-signed flag. Ignore failures when the file is an object file.
++        # Object files don’t have signatures, so ignoring the failures is harmless.
++        rcodesign sign --code-signature-flags linker-signed $exe || true
++    '' + ''
+       done
+-    '' +
++    '') +
+ 
+     # Some scripts used during the build need to have their shebangs patched
+     ''

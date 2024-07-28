@@ -1,15 +1,19 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "werner291" <werner291@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] [Backport 24.05]: cargo tools updates
-Date: Sun, 28 Jul 2024 07:52:53 +0000
-Message-ID: <330365.merged.1722153173@nixpkgs.nixlore.dev>
-In-Reply-To: <330365@nixpkgs.nixlore.dev>
-References: <330365@nixpkgs.nixlore.dev>
+Subject: Re: Missing icons in Gajim
+Date: Sun, 28 Jul 2024 07:52:57 +0000
+Message-ID: <330506.c2254382133@nixpkgs.nixlore.dev>
+In-Reply-To: <330506@nixpkgs.nixlore.dev>
+References: <330506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330365
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330506#issuecomment-2254382133
+X-GitHub-Login: werner291
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 7bba2df68503b68634e0070483ddaf6d59dc6530.
+Changed it to `env.GTK_UPDATE_ICON_CACHE = "${pkgs.gtk3}/bin/gtk-update-icon-cache --ignore-theme-index";`
+
+Icons do not show up either.
+
+Not sure what to do at this point; I need someone who knows gtk better, I'm just throwing stuff at the wall to see what sticks.

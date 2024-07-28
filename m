@@ -1,38 +1,25 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stats: 2.11.1 -> 2.11.4
-Date: Sun, 28 Jul 2024 12:24:37 +0000
-Message-ID: <330629.patch.d650b71d7abb@nixpkgs.nixlore.dev>
-In-Reply-To: <330629@nixpkgs.nixlore.dev>
-References: <330629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] emacs: teach elisp builders the finalAttrs pattern
+Date: Sun, 28 Jul 2024 12:25:02 +0000
+Message-ID: <330589.c2254500899@nixpkgs.nixlore.dev>
+In-Reply-To: <330589@nixpkgs.nixlore.dev>
+References: <330589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330629/commits/d650b71d7abbece49b23d83fcad915f6ddc12ce5
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330589#issuecomment-2254500899
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/exelban/stats/releases/tag/v2.11.4
-Diff: https://github.com/exelban/stats/compare/v2.11.4...v2.11.1
----
- pkgs/by-name/st/stats/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Actually, those variables in `generic.nix` are not "unused". They are passed to `stdenv.mkDerivation` and are used there. 😅
 
-diff --git a/pkgs/by-name/st/stats/package.nix b/pkgs/by-name/st/stats/package.nix
-index 14073bc8d2cd..105ed52dbdfd 100644
---- a/pkgs/by-name/st/stats/package.nix
-+++ b/pkgs/by-name/st/stats/package.nix
-@@ -8,11 +8,11 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "stats";
--  version = "2.11.1";
-+  version = "2.11.4";
- 
-   src = fetchurl {
-     url = "https://github.com/exelban/stats/releases/download/v${finalAttrs.version}/Stats.dmg";
--    hash = "sha256-/6QFchDpWrJZEKuIsQi6FcGprVOa8J8THJ9Kt3ESrwY=";
-+    hash = "sha256-Cm5gu+rL3eerAOnNcNUL2MlXsxV2jMiJLwgGtskIVP4=";
-   };
- 
-   sourceRoot = ".";
+I just kindly ask how they are passed to `stdenv.mkDerivation` ? Maybe we can explicitly use it in the attrset like `{ inherit files; }` ? 
+
+> It is indeed a hard thing for a parser to understand.
+
+The parser can only understand the variable being used directly by other variables but not do heavily value tracking about how the names are used. There are indeed some cases where function formals (a.k.a parameters) in nix language they are used in `builtins.functionArgs`, in such case we can ignore the warnings emitted.
+
+> These unused parameters serve as the interface and documentation of the build helper, providing information about the expected parameters to both and the Nix interpreter and people reading the Nix expression
+
+I don't think they do exactly provide "expected parameters" to *Nix interpreter* in this case, because we can remove it without having any side-effect. If they are the part of documentation why shouldn't they go under `/** */` as per [RFC 0415](https://github.com/NixOS/rfcs/pull/145)?

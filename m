@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plasma-panel-colorizer: init at 0.5.2
-Date: Sun, 28 Jul 2024 23:29:55 +0000
-Message-ID: <329669.rc1694358644@nixpkgs.nixlore.dev>
-In-Reply-To: <329669.patch.d8d48a5a4f5e@nixpkgs.nixlore.dev>
-References: <329669@nixpkgs.nixlore.dev> <329669.patch.d8d48a5a4f5e@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 23:52:52 +0000
+Message-ID: <329669.rc1694363669@nixpkgs.nixlore.dev>
+In-Reply-To: <329669.rc1694358644@nixpkgs.nixlore.dev>
+References: <329669@nixpkgs.nixlore.dev> <329669.rc1694358644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329669#discussion_r1694358644
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329669#discussion_r1694363669
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    kdePackages.extra-cmake-modules
 > +    kdePackages.plasma-desktop
 
-plasma-desktop should probably go to buildInputs
+plasma-desktop is only needed for building, assuming that the user is already using kde plasma

@@ -1,17 +1,35 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "peigongdsd" <peigongdsd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/unifi: fix stop behavior
-Date: Sun, 28 Jul 2024 10:01:26 +0000
-Message-ID: <330574.c2254457989@nixpkgs.nixlore.dev>
-In-Reply-To: <330574@nixpkgs.nixlore.dev>
-References: <330574@nixpkgs.nixlore.dev>
+Subject: Package request: Yggstack
+Date: Sun, 28 Jul 2024 10:03:42 +0000
+Message-ID: <330608@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330574#issuecomment-2254457989
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330608
+X-GitHub-Login: peigongdsd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @fpletz technically unifi is unfree so the tests don't run on hydra, hmm... any ideas so we can get this going in CI?
+**Project description**
 
-Oh, yeah right. I'm gonna run them locally. :sweat_smile:
+Yggstack is an alternative client for yggdrasil network. It acts as a socks proxy instead of a VPN to access yggdrasil overlay network.
+
+**Metadata**
+
+* homepage URL: https://github.com/yggdrasil-network/yggstack
+* source URL: https://github.com/yggdrasil-network/yggstack
+* license: LGPLv3
+* platforms: linux, darwin, ...
+
+
+---
+
+Maybe the maintainers of yggdrasil will be interested in this? @ehmry @gazally @Lassulus 
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330608

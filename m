@@ -1,17 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: ananicy-cpp service failure on hardened kernel
-Date: Sun, 28 Jul 2024 01:49:03 +0000
-Message-ID: <327382.c2254308521@nixpkgs.nixlore.dev>
-In-Reply-To: <327382@nixpkgs.nixlore.dev>
-References: <327382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pulumi-aws: 6.41.0 -> 6.46.0
+Date: Sun, 28 Jul 2024 03:58:39 +0000
+Message-ID: <327461.merged.1722139119@nixpkgs.nixlore.dev>
+In-Reply-To: <327461@nixpkgs.nixlore.dev>
+References: <327461@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327382#issuecomment-2254308521
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327461
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No need to add an additional module. You can check if `services.ananicy.package`'s pname == `pkgs.ananicy-cpp`'s pname  AND `config.boot.kernelPackages.isHardened == true`, then the override should be applied. 
-
-You could send the patch here and I'll commit it for you, or send another PR after I merge this.
+Merged into master as aef2c8d87843fc4f484be7deb98e39666604087c.

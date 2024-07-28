@@ -1,27 +1,15 @@
-From: "Marin-Kitagawa" <Marin-Kitagawa@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Notesnook v3.0.8 -> v3.0.13
-Date: Sun, 28 Jul 2024 03:14:32 +0000
-Message-ID: <330464.rc1694050923@nixpkgs.nixlore.dev>
-In-Reply-To: <330464.rc1693997659@nixpkgs.nixlore.dev>
-References: <330464@nixpkgs.nixlore.dev> <330464.rc1693997659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] textlint-rule-terminology: 5.0.0 -> 5.2.16
+Date: Sun, 28 Jul 2024 03:18:01 +0000
+Message-ID: <330533.c2254326976@nixpkgs.nixlore.dev>
+In-Reply-To: <330533@nixpkgs.nixlore.dev>
+References: <330533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330464#discussion_r1694050923
-X-GitHub-Login: Marin-Kitagawa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330533#issuecomment-2254326976
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/notesnook/default.nix b/pkgs/applications/misc/notesnook/default.nix
-> @@ -1,12 +1,17 @@
-> [...]
->    inherit (stdenv.hostPlatform) system;
->    throwSystem = throw "Unsupported system: ${system}";
->  
-> +  pname = "notesnook";
-> +  version = {
-> +    x86_64-linux = "3.0.13";
-> +    x86_64-darwin = "3.0.8";
-> +    aarch64-darwin = "3.0.8";
-
-Oh sure. Will do that
+test fails

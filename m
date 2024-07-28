@@ -1,15 +1,25 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "aaronpkelly" <aaronpkelly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beancount: 2.3.6 -> 3.0.0
-Date: Sun, 28 Jul 2024 12:54:00 +0000
-Message-ID: <328055.c2254509305@nixpkgs.nixlore.dev>
-In-Reply-To: <328055@nixpkgs.nixlore.dev>
-References: <328055@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: swift
+Date: Sun, 28 Jul 2024 22:50:59 +0000
+Message-ID: <327836.c2254676718@nixpkgs.nixlore.dev>
+In-Reply-To: <327836@nixpkgs.nixlore.dev>
+References: <327836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328055#issuecomment-2254509305
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327836#issuecomment-2254676718
+X-GitHub-Login: aaronpkelly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They did release 3.0.0 but it is not stable? :confused:
+Hello swift maintainers @dtzWill @trepetti @dduan @Trundle @stephank
+
+on the nixpkgs trunk branch, swift-unwrapped is currently failing to build on 3/4 platforms:
+- https://hydra.nixos.org/job/nixpkgs/trunk/swiftPackages.swift-unwrapped.aarch64-darwin ❌ 
+- https://hydra.nixos.org/job/nixpkgs/trunk/swiftPackages.swift-unwrapped.aarch64-linux ❌ 
+- https://hydra.nixos.org/job/nixpkgs/trunk/swiftPackages.swift-unwrapped.x86_64-darwin ❌ 
+- https://hydra.nixos.org/job/nixpkgs/trunk/swiftPackages.swift-unwrapped.x86_64-linux ✅ 
+
+two of the above platforms (aarch64-darwin, x86_64-darwin) have been broken for 1.5 months :(
+
+can you please take a look?

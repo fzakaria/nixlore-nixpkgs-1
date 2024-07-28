@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tests.overriding: structure tests as an attribut set
-Date: Sun, 28 Jul 2024 13:13:34 +0000
-Message-ID: <330434.c2254515406@nixpkgs.nixlore.dev>
-In-Reply-To: <330434@nixpkgs.nixlore.dev>
-References: <330434@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wvdial, wvstreams: init
+Date: Sun, 28 Jul 2024 13:20:43 +0000
+Message-ID: <330448.c2254517481@nixpkgs.nixlore.dev>
+In-Reply-To: <330448@nixpkgs.nixlore.dev>
+References: <330448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330434#issuecomment-2254515406
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330448#issuecomment-2254517481
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+so we merge for now with the patches and update later to the new upstream?

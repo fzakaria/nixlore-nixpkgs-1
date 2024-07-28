@@ -1,33 +1,84 @@
-From: "gmile" <gmile@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.apprise: 1.8.0 -> 1.8.1
-Date: Sun, 28 Jul 2024 14:33:25 +0000
-Message-ID: <330332.c2254540520@nixpkgs.nixlore.dev>
-In-Reply-To: <330332@nixpkgs.nixlore.dev>
-References: <330332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.anthropic: 0.28.1 -> 0.31.2
+Date: Sun, 28 Jul 2024 14:33:27 +0000
+Message-ID: <330371.c2254540526@nixpkgs.nixlore.dev>
+In-Reply-To: <330371@nixpkgs.nixlore.dev>
+References: <330371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330332#issuecomment-2254540520
-X-GitHub-Login: gmile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330371#issuecomment-2254540526
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-FWIW, I am getting an error related to apprise upon updating to latest unstable in my flake:
+Result of `nixpkgs-review pr 330371` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-error: builder for '/nix/store/0125rdivg3a3h74chxnsjcp8xq2p4qdb-python3.12-apprise-1.8.1.drv' failed with exit code 1;
-       last 10 log lines:
-       > SKIPPED [1] test/test_apprise_translations.py:232: Unique Windows test cases
-       > SKIPPED [1] test/test_asyncio.py:44: Requires Python 3.0 to 3.6
-       > SKIPPED [1] test/test_plugin_fcm.py:905: Requires that cryptography NOT be installed
-       > SKIPPED [1] test/test_plugin_growl.py:60: Requires that gntp NOT be installed
-       > SKIPPED [1] test/test_plugin_mqtt.py:72: Requires that `paho-mqtt` is NOT installed
-       > SKIPPED [1] test/test_plugin_simplepush.py:120: Requires that cryptography NOT be installed
-       > SKIPPED [1] test/test_plugin_windows.py:193: Requires win32api, win32con, and win32gui
-       > FAILED test/test_plugin_workflows.py::test_plugin_workflows_templating_target_success - assert False
-       > ================== 1 failed, 487 passed, 9 skipped in 20.96s ===================
-       > /nix/store/5r0df66ikad3xw06azlqvswcvncll8wa-stdenv-linux/setup: line 1641: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/0125rdivg3a3h74chxnsjcp8xq2p4qdb-python3.12-apprise-1.8.1.drv'.
-```
+  2 packages marked as broken and skipped:
 
-P.S.: not sure where else to report it
+- khoj
+- khoj.dist
+
+  6 packages failed to build:
+
+- open-webui
+- open-webui.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+
+  52 packages built:
+
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.anthropic
+- python311Packages.anthropic.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langgraph
+- python311Packages.langgraph.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python312Packages.anthropic
+- python312Packages.anthropic.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- shell-gpt
+- shell-gpt.dist

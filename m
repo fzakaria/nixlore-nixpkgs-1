@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] vscode-extensions: Add various C# extensions
-Date: Sun, 28 Jul 2024 19:10:40 +0000
-Message-ID: <329948.merged.1722193840@nixpkgs.nixlore.dev>
-In-Reply-To: <329948@nixpkgs.nixlore.dev>
-References: <329948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dep-tree: 0.20.3 -> 0.23.0
+Date: Sun, 28 Jul 2024 19:55:25 +0000
+Message-ID: <329589.c2254627083@nixpkgs.nixlore.dev>
+In-Reply-To: <329589@nixpkgs.nixlore.dev>
+References: <329589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329948
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329589#issuecomment-2254627083
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 49515b38849b3640f0ae8c67e2a3b1861db032a2.
+off-by-ones are sometimes due to a race condition, lets retry
+
+@ofborg build dep-tree

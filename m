@@ -1,20 +1,23 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] git-igitt: init at 0.1.18
-Date: Sun, 28 Jul 2024 15:08:24 +0000
-Message-ID: <330652.c2254550600@nixpkgs.nixlore.dev>
-In-Reply-To: <330652@nixpkgs.nixlore.dev>
-References: <330652@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: simplify manualPackages with packagesFromDirectoryRecursive
+Date: Sun, 28 Jul 2024 15:09:23 +0000
+Message-ID: <330632.rc1694266250@nixpkgs.nixlore.dev>
+In-Reply-To: <330632.patch.429bbdb5ace7@nixpkgs.nixlore.dev>
+References: <330632@nixpkgs.nixlore.dev> <330632.patch.429bbdb5ace7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330652#issuecomment-2254550600
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330632#discussion_r1694266250
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330652` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages.nix
+> @@ -4,111 +4,33 @@ self:
+>  let
+>    inherit (self) callPackage;
+>  in
+> -{
+> +lib.packagesFromDirectoryRecursive {
 
-  2 packages built:
-
-- git-igitt
-- nixpkgs-manual
+TIL

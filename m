@@ -1,61 +1,51 @@
-From: "diadatp" <git@diadatp.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nstool: init at 1.9.0
-Date: Sun, 28 Jul 2024 19:15:25 +0000
-Message-ID: <330710.patch.3f900de54047@nixpkgs.nixlore.dev>
-In-Reply-To: <330710@nixpkgs.nixlore.dev>
-References: <330710@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libheif: 1.18.0 -> 1.18.2
+Date: Sun, 28 Jul 2024 19:19:15 +0000
+Message-ID: <330711@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330710/commits/3f900de54047c932b67c226980669ac4c394e254
-X-GitHub-Login: diadatp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330711
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ns/nstool/package.nix | 36 ++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
- create mode 100644 pkgs/by-name/ns/nstool/package.nix
+Changes:
+- https://github.com/strukturag/libheif/releases/tag/v1.18.1
+- https://github.com/strukturag/libheif/releases/tag/v1.18.2
 
-diff --git a/pkgs/by-name/ns/nstool/package.nix b/pkgs/by-name/ns/nstool/package.nix
-new file mode 100644
-index 000000000000..d8da97e3c2de
---- /dev/null
-+++ b/pkgs/by-name/ns/nstool/package.nix
-@@ -0,0 +1,36 @@
-+{
-+  fetchFromGitHub,
-+  lib,
-+  stdenv,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "nstool";
-+  version = "1.9.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "jakcron";
-+    repo = "nstool";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-NGuosc4Vwc4WA+b7mtn2WyJFPI4xfx/vJsd8S58js+U=";
-+    fetchSubmodules = true;
-+  };
-+
-+  preBuild = ''
-+    make deps
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    cp -v bin/nstool $out/bin
-+  '';
-+
-+  meta = {
-+    description = "General purpose reading/extraction tool for Nintendo Switch file formats";
-+    homepage = "https://github.com/jakcron/nstool";
-+    license = lib.licenses.mit;
-+    mainProgram = "nstool";
-+    maintainers = with lib.maintainers; [ diadatp ];
-+    platforms = lib.platforms.unix;
-+  };
-+})
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330711
+base-commit: 79f7a3140827ec881fc73b811c77000d18324034

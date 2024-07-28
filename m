@@ -1,145 +1,105 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] {qt5,qt6}.qtwebengine: add patches for FFmpeg 7
-Date: Sun, 28 Jul 2024 13:22:13 +0000
-Message-ID: <330648.patch.3be3946fc395@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] pipewire_0_2: drop
+Date: Sun, 28 Jul 2024 13:22:14 +0000
+Message-ID: <330648.patch.1b74cb45fe84@nixpkgs.nixlore.dev>
 In-Reply-To: <330648@nixpkgs.nixlore.dev>
 References: <330648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330648/commits/3be3946fc39517fd879e7389c5145821904101a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330648/commits/1b74cb45fe84b53af37e62c16e480fa25e722393
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you to the Arch package maintainer for incorporating the WebRTC
-patches (which I had previously manually added) the day before I went
-to clean this up for PRing!
 ---
- .../libraries/qt-5/modules/qtwebengine.nix    | 35 ++++++++++++++++---
- .../libraries/qt-6/modules/qtwebengine.nix    | 13 +++++--
- 2 files changed, 42 insertions(+), 6 deletions(-)
+ pkgs/development/libraries/pipewire/0.2.nix | 54 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  1 -
+ 3 files changed, 1 insertion(+), 55 deletions(-)
+ delete mode 100644 pkgs/development/libraries/pipewire/0.2.nix
 
-diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-index 73920c1646b9..68f3772a9976 100644
---- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
-@@ -1,6 +1,7 @@
- { qtModule
- , qtdeclarative, qtquickcontrols, qtlocation, qtwebchannel
- , fetchpatch
-+, fetchpatch2
+diff --git a/pkgs/development/libraries/pipewire/0.2.nix b/pkgs/development/libraries/pipewire/0.2.nix
+deleted file mode 100644
+index 7bcacad37dc9..000000000000
+--- a/pkgs/development/libraries/pipewire/0.2.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub, meson, ninja, pkg-config, doxygen, graphviz
+-, glib, dbus, gst_all_1, alsa-lib, ffmpeg_4, libjack2, udev, libva, xorg
+-, sbc, SDL2, makeFontsConf
+-}:
+-
+-let
+-  fontsConf = makeFontsConf {
+-    fontDirectories = [ ];
+-  };
+-in stdenv.mkDerivation rec {
+-  pname = "pipewire";
+-  version = "0.2.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "PipeWire";
+-    repo = "pipewire";
+-    rev = version;
+-    sha256 = "1q5wrqnhhs6r49p8yvkw1pl0cnsd4rndxy4h5lvdydwgf1civcwc";
+-  };
+-
+-  outputs = [ "out" "lib" "dev" "doc" ];
+-
+-  nativeBuildInputs = [
+-    meson ninja pkg-config doxygen graphviz
+-  ];
+-  buildInputs = [
+-    glib dbus gst_all_1.gst-plugins-base gst_all_1.gstreamer
+-    alsa-lib ffmpeg_4 libjack2 udev libva xorg.libX11 sbc SDL2
+-  ];
+-
+-  # Workaround build on gcc-10+ and clang11+:
+-  #  spa/plugins/bluez5/libspa-bluez5.so.p/bluez5-monitor.c.o:(.bss+0x0):
+-  #    multiple definition of `spa_a2dp_sink_factory'
+-  env.NIX_CFLAGS_COMPILE = toString [ "-fcommon" ];
+-
+-  mesonFlags = [
+-    "-Ddocs=true"
+-    "-Dgstreamer=enabled"
+-  ];
+-
+-  PKG_CONFIG_SYSTEMD_SYSTEMDUSERUNITDIR = "${placeholder "out"}/lib/systemd/user";
+-
+-  FONTCONFIG_FILE = fontsConf; # Fontconfig error: Cannot load default config file
+-
+-  doCheck = true;
+-
+-  meta = with lib; {
+-    description = "Server and user space API to deal with multimedia pipelines";
+-    homepage = "https://pipewire.org/";
+-    license = licenses.lgpl21;
+-    platforms = platforms.linux;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 35d8138fdfa4..00156240f10e 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1120,6 +1120,7 @@ mapAliases ({
+   php80Packages = php80; # Added 2023-06-21
+   php80Extensions = php80; # Added 2023-06-21
  
- , bison, flex, git, gperf, ninja, pkg-config, python, which
- , nodejs, perl
-@@ -24,12 +25,12 @@
- , ImageCaptureCore, CoreBluetooth, IOBluetooth, CoreWLAN, Quartz, Cocoa, LocalAuthentication
- , MediaPlayer, MediaAccessibility, SecurityInterface, Vision, CoreML, OpenDirectory, Accelerate
- , cups, openbsm, xcbuild, writeScriptBin
--, ffmpeg_4 ? null
-+, ffmpeg_7 ? null
- , lib, stdenv
- , version ? null
- , qtCompatVersion
- , pipewireSupport ? stdenv.isLinux
--, pipewire_0_2
-+, pipewire
- , postPatch ? ""
- , nspr
- , lndir
-@@ -77,6 +78,32 @@ qtModule ({
-   # which cannot be set at the same time as -Wformat-security
-   hardeningDisable = [ "format" ];
++  pipewire_0_2 = throw "pipewire_0_2 has been removed as it is outdated and no longer used"; # Added 2024-07-28
+   pipewire-media-session = throw "pipewire-media-session is no longer maintained and has been removed. Please use Wireplumber instead.";
+   pkgconfig = throw "'pkgconfig' has been renamed to/replaced by 'pkg-config'"; # Converted to throw 2023-09-10
+   pleroma-otp = pleroma; # Added 2021-07-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 94c74d914ebd..497719a598d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17198,7 +17198,6 @@ with pkgs;
+     ffmpeg = ffmpeg-headless;
+   };
  
-+  patches = [
-+    # Support FFmpeg 5
-+    (fetchpatch2 {
-+      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/qt5-webengine/-/raw/14074e4d789167bd776939037fe6df8d4d7dc0b3/qt5-webengine-ffmpeg5.patch";
-+      hash = "sha256-jTbJFXBPwRMzr8IeTxrv9dtS+/xDS/zR4dysV/bRg3I=";
-+      stripLen = 1;
-+      extraPrefix = "src/3rdparty/";
-+    })
-+
-+    # Support FFmpeg 7
-+    (fetchpatch2 {
-+      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/qt5-webengine/-/raw/e8fb4f86104243b90966b69cdfaa967273d834b6/qt5-webengine-ffmpeg7.patch";
-+      hash = "sha256-YNeHmOVp0M5HB+b91AOxxJxl+ktBtLYVdHlq13F7xtY=";
-+      stripLen = 1;
-+      extraPrefix = "src/3rdparty/chromium/";
-+    })
-+
-+    # Support PipeWire ≥ 0.3
-+    (fetchpatch2 {
-+      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/qt5-webengine/-/raw/c9db2cd9e144bd7a5e9246f5f7a01fe52fd089ba/qt5-webengine-pipewire-0.3.patch";
-+      hash = "sha256-mGexRfVDF3yjNzSi9BjavhzPtsXI0BooSr/rZ1z/BDo=";
-+      stripLen = 1;
-+      extraPrefix = "src/3rdparty/";
-+    })
-+  ];
-+
-   postPatch = ''
-     # Patch Chromium build tools
-     (
-@@ -201,7 +228,7 @@ qtModule ({
-     harfbuzz icu
+-  pipewire_0_2 = callPackage ../development/libraries/pipewire/0.2.nix { };
+   wireplumber = callPackage ../development/libraries/pipewire/wireplumber.nix { };
  
-     libevent
--    ffmpeg_4
-+    ffmpeg_7
-   ] ++ lib.optionals (!stdenv.isDarwin) [
-     dbus zlib minizip snappy nss protobuf jsoncpp
- 
-@@ -221,7 +248,7 @@ qtModule ({
- 
-   ] ++ lib.optionals pipewireSupport [
-     # Pipewire
--    pipewire_0_2
-+    pipewire
-   ]
- 
-   # FIXME These dependencies shouldn't be needed but can't find a way
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-index 997fe0394fa2..8da3b7b62842 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwebengine.nix
-@@ -3,6 +3,7 @@
- , qtwebchannel
- , qtpositioning
- , qtwebsockets
-+, fetchpatch2
- , buildPackages
- , bison
- , coreutils
-@@ -49,7 +50,7 @@
- , systemd
- , pipewire
- , gn
--, ffmpeg_4
-+, ffmpeg_7
- , lib
- , stdenv
- , glib
-@@ -131,6 +132,14 @@ qtModule {
- 
-     # Override locales install path so they go to QtWebEngine's $out
-     ../patches/qtwebengine-locales-path.patch
-+
-+    # Support FFmpeg 7
-+    (fetchpatch2 {
-+      url = "https://gitlab.archlinux.org/archlinux/packaging/packages/qt6-webengine/-/raw/6bee5464ac6340e925e08c7ed023026e727ae9d5/qtwebengine-ffmpeg-7.patch";
-+      hash = "sha256-OdCIu1KMW3YcpCnfUP1uD7OJRl6Iwap9X4aJhGpoaNs=";
-+      stripLen = 1;
-+      extraPrefix = "src/3rdparty/chromium/";
-+    })
-   ];
- 
-   postPatch = ''
-@@ -228,7 +237,7 @@ qtModule {
-     lcms2
- 
-     libevent
--    ffmpeg_4
-+    ffmpeg_7
-   ] ++ lib.optionals stdenv.hostPlatform.isLinux [
-     dbus
-     zlib
+   pw-volume = callPackage ../tools/audio/pw-volume { };

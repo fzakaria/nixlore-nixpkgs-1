@@ -1,20 +1,29 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protonup-rs: init 0.8.2
-Date: Sat, 27 Jul 2024 14:14:27 +0000
-Message-ID: <300714.c2254161006@nixpkgs.nixlore.dev>
-In-Reply-To: <300714@nixpkgs.nixlore.dev>
-References: <300714@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hid-fanatecff: init module
+Date: Sun, 28 Jul 2024 20:31:27 +0000
+Message-ID: <300682.rc1694319579@nixpkgs.nixlore.dev>
+In-Reply-To: <300682.patch.6f7734435b07@nixpkgs.nixlore.dev>
+References: <300682@nixpkgs.nixlore.dev> <300682.patch.6f7734435b07@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300714#issuecomment-2254161006
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300682#discussion_r1694319579
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 300714` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/os-specific/linux/hid-fanatecff/default.nix b/pkgs/os-specific/linux/hid-fanatecff/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +    runHook postPatch
+> +  '';
+> +
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    mkdir -p $out/etc/udev/rules.d
+> +    cp ${src}/fanatec.rules $out/etc/udev/rules.d/99-fanatec.rules
 
-  2 packages built:
-
-- nixpkgs-manual
-- protonup-rs
+```suggestion
+    cp fanatec.rules $out/etc/udev/rules.d/99-fanatec.rules
+```

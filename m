@@ -1,23 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] picom: fix cross compilation, set strictDeps
-Date: Sun, 28 Jul 2024 21:07:12 +0000
-Message-ID: <330719.r2203578653@nixpkgs.nixlore.dev>
-In-Reply-To: <330719@nixpkgs.nixlore.dev>
-References: <330719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {qt5,qt6}.qtwebengine: add patches for FFmpeg 7
+Date: Sun, 28 Jul 2024 21:08:52 +0000
+Message-ID: <330648.c2254648675@nixpkgs.nixlore.dev>
+In-Reply-To: <330648@nixpkgs.nixlore.dev>
+References: <330648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330719#pullrequestreview-2203578653
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330648#issuecomment-2254648675
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+The Arch patches are just compilations of upstream Chromium changes.
 
-I confirm it's broken in master. Fixed here.
-
-![image](https://github.com/user-attachments/assets/dccd893e-7aab-4992-ad0e-5d1a962c8f0d)
-
-Waiting CI to merge.
-
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+The Qt 6 WebEngine build got OOM‐killed on the community builder so the `nixpkgs-review` is still chugging away, but I verified that it all builds previously FWIW, so unless something unexpected changes there should be no regressions.

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.testrail-api: 1.13.1 -> 1.13.2
-Date: Sun, 28 Jul 2024 14:40:10 +0000
-Message-ID: <330526.merged.1722177610@nixpkgs.nixlore.dev>
-In-Reply-To: <330526@nixpkgs.nixlore.dev>
-References: <330526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] clanlib: add arm/aarch64/riscv to supported platforms
+Date: Sun, 28 Jul 2024 14:40:55 +0000
+Message-ID: <330497.merged.1722177655@nixpkgs.nixlore.dev>
+In-Reply-To: <330497@nixpkgs.nixlore.dev>
+References: <330497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330526
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330497
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 672dd3768270b8d5051e7a528a18d3dd37389f00.
+Merged into master as f0cd9632d1552fd4d9546740424322d597fd5216.

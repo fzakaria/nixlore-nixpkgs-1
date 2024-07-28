@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vatprism: init at 0.3.5
-Date: Sun, 28 Jul 2024 06:45:11 +0000
-Message-ID: <329794.merged.1722149111@nixpkgs.nixlore.dev>
-In-Reply-To: <329794@nixpkgs.nixlore.dev>
-References: <329794@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] thunderbirdPackages.thunderbird-128: 128.0esr -> 128.0.1esr
+Date: Sun, 28 Jul 2024 07:05:25 +0000
+Message-ID: <329971.merged.1722150325@nixpkgs.nixlore.dev>
+In-Reply-To: <329971@nixpkgs.nixlore.dev>
+References: <329971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329794
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329971
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8c4fe10ef07f2e723d7d29c8cd1604f96e97c16c.
+Merged into release-24.05 as 6258be5e4011438334c94872162042cbe7502430.

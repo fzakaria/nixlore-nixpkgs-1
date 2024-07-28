@@ -1,39 +1,17 @@
-From: "huwaireb" <huwaireb@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: swift-5.8
-Date: Sun, 28 Jul 2024 18:50:47 +0000
-Message-ID: <320900.c2254609697@nixpkgs.nixlore.dev>
-In-Reply-To: <320900@nixpkgs.nixlore.dev>
-References: <320900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libhwy: 1.0.7 -> 1.3.0, gcc15: backport aarch64 ICE on vreg split
+Date: Sun, 28 Jul 2024 20:13:28 +0000
+Message-ID: <320616.c2254632032@nixpkgs.nixlore.dev>
+In-Reply-To: <320616@nixpkgs.nixlore.dev>
+References: <320616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320900#issuecomment-2254609697
-X-GitHub-Login: huwaireb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320616#issuecomment-2254632032
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hello swift-unwrapped maintainers @dduan @stephank @trepetti @Trundle
-> 
-> on the nixpkgs staging-next branch, swift-unwrapped is currently failing to build on 3/4 platforms:
-> 
-> * [hydra.nixos.org/job/nixpkgs/staging-next/swiftPackages.swift-unwrapped.aarch64-darwin](https://hydra.nixos.org/job/nixpkgs/staging-next/swiftPackages.swift-unwrapped.aarch64-darwin) ❌
-> * [hydra.nixos.org/job/nixpkgs/staging-next/swiftPackages.swift-unwrapped.aarch64-linux](https://hydra.nixos.org/job/nixpkgs/staging-next/swiftPackages.swift-unwrapped.aarch64-linux) ❌
-> * [hydra.nixos.org/job/nixpkgs/staging-next/swiftPackages.swift-unwrapped.x86_64-darwin](https://hydra.nixos.org/job/nixpkgs/staging-next/swiftPackages.swift-unwrapped.x86_64-darwin) ❌
-> * [hydra.nixos.org/job/nixpkgs/staging-next/swiftPackages.swift-unwrapped.x86_64-linux](https://hydra.nixos.org/job/nixpkgs/staging-next/swiftPackages.swift-unwrapped.x86_64-linux) ✅
-> 
-> two of those platforms haven't had a successful build in almost 2 months :(
-> 
-> can you please take a look?
+> aarch64-linux fails to build
 
-~~Looks like the initial error that was caused by nixpkgs's clang is now back. We had no leads to what commit caused it given it suddenly disappeared.~~
-
-~~could someone reopen this issue as the option isn't available for me.~~
-
-~~cc @NixOS/maintainers~~
-
-EDIT:
-
-Probably better to just move to a newer issue that was opened 2 weeks ago: 
-https://github.com/NixOS/nixpkgs/issues/327836
-
-@aaronpkelly
+that still doesn't work...

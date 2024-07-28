@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "maralorn" <maralorn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] lib.trivial: rename NIX_ABORT_ON_WARN to NIXPKGS_ABORT_ON_WARN
-Date: Tue, 23 Jul 2024 11:41:05 +0000
-Message-ID: <306026.closed.1721734865@nixpkgs.nixlore.dev>
-In-Reply-To: <306026@nixpkgs.nixlore.dev>
-References: <306026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.kmonad: mark as broken on darwin
+Date: Sun, 28 Jul 2024 18:26:10 +0000
+Message-ID: <305823.c2254603650@nixpkgs.nixlore.dev>
+In-Reply-To: <305823@nixpkgs.nixlore.dev>
+References: <305823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306026
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305823#issuecomment-2254603650
+X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+wfm

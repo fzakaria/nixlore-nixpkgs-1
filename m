@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixd: 2.2.3 -> 2.3.0
-Date: Sun, 28 Jul 2024 01:01:58 +0000
-Message-ID: <330206.merged.1722128518@nixpkgs.nixlore.dev>
-In-Reply-To: <330206@nixpkgs.nixlore.dev>
-References: <330206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeBinaryWrapper: ensure wrapper works with llvm
+Date: Sun, 28 Jul 2024 01:02:10 +0000
+Message-ID: <330305.c2254299974@nixpkgs.nixlore.dev>
+In-Reply-To: <330305@nixpkgs.nixlore.dev>
+References: <330305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330206
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330305#issuecomment-2254299974
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bf29019bd353915a7f8d16c5027ad02bc879ccd7.
+Well, that sucks. I got an idea of how to fix this, I'll be in the NixOS Discord server in probably like 20 - 30 minutes so we can probably work through this together.

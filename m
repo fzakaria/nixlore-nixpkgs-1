@@ -1,17 +1,31 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue with ALSA when enabled via PipeWire
-Date: Sun, 28 Jul 2024 09:43:41 +0000
-Message-ID: <330606.c2254453340@nixpkgs.nixlore.dev>
-In-Reply-To: <330606@nixpkgs.nixlore.dev>
-References: <330606@nixpkgs.nixlore.dev>
+Subject: Package request: neovim-gtk-unwrapped for `config.programs.neovim.package`
+Date: Sun, 28 Jul 2024 09:44:44 +0000
+Message-ID: <330607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330606#issuecomment-2254453340
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330607
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Right now it's not obvious how to enable neovim with the GTK variant of the package. Setting  `config.programs.neovim.package = pkgs.neovim-gtk;` results in "error: attribute 'lua' missing". Presumably an unwrapped package is necessary.
 
-https://discourse.nixos.org/t/issue-after-sound-option-was-removed-in-unstable/49394/9
+**Project description**
+
+Same as neovim-gtk, but usable in `config.programs.neovim.package`.
+
+**Metadata**
+
+N/A, same as neovim-gtk.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330607

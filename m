@@ -1,12 +1,12 @@
 From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] doc: add documentation for `pkgs.{substitute,substituteAll,substituteAllFiles}`
-Date: Sun, 28 Jul 2024 20:10:47 +0000
-Message-ID: <326383.rc1694316598@nixpkgs.nixlore.dev>
-In-Reply-To: <326383.patch.65bb6ca25df6@nixpkgs.nixlore.dev>
-References: <326383@nixpkgs.nixlore.dev> <326383.patch.65bb6ca25df6@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 20:12:42 +0000
+Message-ID: <326383.rc1694316901@nixpkgs.nixlore.dev>
+In-Reply-To: <326383.rc1694316598@nixpkgs.nixlore.dev>
+References: <326383@nixpkgs.nixlore.dev> <326383.rc1694316598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326383#discussion_r1694316598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326383#discussion_r1694316901
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +by the stdenv. It substitutes all instances of `@varName@` in `src` with the value of environment
 > +variable `varName`. As this uses the `substituteAll` function, its limitations also apply here,
 
-```suggestion
-variable `varName`. As this uses the `substituteAll` function, it has the following limitations:
-```
+Also: isn't that already documented in stdenv `substituteAll` ? We should only maintain those in one place.

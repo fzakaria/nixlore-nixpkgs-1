@@ -1,50 +1,29 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.tasty_1_5_1: fix
-Date: Sun, 28 Jul 2024 13:06:15 +0000
-Message-ID: <330643.patch.9dc86a2318cb@nixpkgs.nixlore.dev>
-In-Reply-To: <330643@nixpkgs.nixlore.dev>
-References: <330643@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] emacs: teach elisp builders the finalAttrs pattern
+Date: Sun, 28 Jul 2024 13:08:05 +0000
+Message-ID: <330589.rc1694244153@nixpkgs.nixlore.dev>
+In-Reply-To: <330589.rc1694242787@nixpkgs.nixlore.dev>
+References: <330589@nixpkgs.nixlore.dev> <330589.rc1694242787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330643/commits/9dc86a2318cb0bfc462476e14063aa67bc92c696
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330589#discussion_r1694244153
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix  | 21 +++++++++++++++++++
- 1 file changed, 21 insertions(+)
+> diff --git a/pkgs/applications/editors/emacs/build-support/melpa.nix b/pkgs/applications/editors/emacs/build-support/melpa.nix
+> @@ -62,17 +64,17 @@ in
+> [...]
+>      Default: a minimally functional recipe
+>    */
+> -, recipe ? (writeText "${pname}-recipe" ''
+> -    (${ename} :fetcher git :url ""
+> -              ${lib.optionalString (files != null) ":files ${files}"})
+> +, recipe ? (writeText "${finalAttrs.pname}-recipe" ''
+> +    (${finalAttrs.ename} :fetcher git :url ""
+> +              ${lib.optionalString (finalAttrs.files or null != null) ":files ${finalAttrs.files}"})
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 1ec1d5d34451..e2ac70dd69a2 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -2851,6 +2851,27 @@ self: super: {
-   # https://github.com/brandonchinn178/tasty-autocollect/issues/54
-   tasty-autocollect = dontCheck super.tasty-autocollect;
- 
-+  # https://github.com/UnkindPartition/tasty/pull/420#issuecomment-2187406691
-+  # Note also 1.5.1 was faux-revoked because of this. See
-+  # https://github.com/UnkindPartition/tasty/issues/426
-+  tasty_1_5_1 = lib.pipe super.tasty_1_5_1 [
-+    (appendPatch
-+      (fetchpatch2 {
-+        name = "tasty-1.5.1-revert-cr-sufficient-to-clear-line";
-+        url = "https://github.com/UnkindPartition/tasty/commit/b152a0bc63166a4592e1f3639ef09e78a43f2b57.diff";
-+        hash = "sha256-tlFCyEnIp8geNlJSkye32tUOaPMwkdqLHBMzpAwSDVQ=";
-+        revert = true;
-+        stripLen = 1;
-+      })
-+    )
-+    (overrideCabal
-+      (drv: assert drv.revision == "1"; {
-+          revision = null;
-+          editedCabalFile = null;
-+      })
-+    )
-+  ];
-+
-   postgrest = lib.pipe super.postgrest [
-     # 2023-12-20: New version needs extra dependencies
-     (addBuildDepends [ self.extra self.fuzzyset_0_2_4 self.cache self.timeit ])
+> One must not attempt to determine the existence of an attribute in `finalAttrs`, as this will lead to infinite recursion when evaluated.
+
+Both packages with null `files` (`emacs.pkgs.git-undo`) and non-null `files` (`emacs.pkgs.urweb-mode`) build.  Also, ofborg evaluates without error.  So presumably there is no infinite recursion here.

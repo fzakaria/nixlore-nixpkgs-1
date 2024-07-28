@@ -1,97 +1,97 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python3Packages.pkutils: drop
-Date: Sun, 28 Jul 2024 22:49:35 +0000
-Message-ID: <330741.patch.7ef27e1420a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] gixy: modernize
+Date: Sun, 28 Jul 2024 22:49:36 +0000
+Message-ID: <330741.patch.5db8f3da5f1f@nixpkgs.nixlore.dev>
 In-Reply-To: <330741@nixpkgs.nixlore.dev>
 References: <330741@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330741/commits/7ef27e1420a824f8ac259574fab58868df0eee20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330741/commits/5db8f3da5f1fde50eae7080a0593f31ebea69a9a
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pkutils/default.nix        | 45 -------------------
- pkgs/top-level/python-aliases.nix             |  1 +
- pkgs/top-level/python-packages.nix            |  2 -
- 3 files changed, 1 insertion(+), 47 deletions(-)
- delete mode 100644 pkgs/development/python-modules/pkutils/default.nix
+ pkgs/tools/admin/gixy/default.nix | 36 +++++++++++++++----------------
+ 1 file changed, 18 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pkutils/default.nix b/pkgs/development/python-modules/pkutils/default.nix
-deleted file mode 100644
-index 724e991ee143..000000000000
---- a/pkgs/development/python-modules/pkutils/default.nix
-+++ /dev/null
-@@ -1,45 +0,0 @@
--{
--  lib,
--  buildPythonPackage,
--  fetchFromGitHub,
--  nose3,
--  pythonOlder,
--  semver,
--}:
--
--buildPythonPackage rec {
--  pname = "pkutils";
--  version = "3.0.2";
+diff --git a/pkgs/tools/admin/gixy/default.nix b/pkgs/tools/admin/gixy/default.nix
+index dadf70e773ce..f998818d68a2 100644
+--- a/pkgs/tools/admin/gixy/default.nix
++++ b/pkgs/tools/admin/gixy/default.nix
+@@ -1,4 +1,8 @@
+-{ lib, fetchFromGitHub, python311 }:
++{
++  lib,
++  fetchFromGitHub,
++  python311,
++}:
+ 
+ let
+   python = python311.override {
+@@ -11,9 +15,7 @@ let
+           rev = "pyparsing_${version}";
+           sha256 = "14pfy80q2flgzjcx8jkracvnxxnr59kjzp3kdm5nh232gk1v6g6h";
+         };
+-        nativeBuildInputs = [
+-          super.setuptools
+-        ];
++        nativeBuildInputs = [ super.setuptools ];
+       };
+     };
+   };
+@@ -21,10 +23,7 @@ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "gixy";
+   version = "0.1.20";
 -  format = "setuptools";
 -
--  disabled = pythonOlder "3.6";
--
--  src = fetchFromGitHub {
--    owner = "reubano";
--    repo = "pkutils";
--    rev = "refs/tags/v${version}";
--    hash = "sha256-AK+xX+LPz6IVLZedsqMUm7G28ue0s3pXgIzxS4EHHLE=";
--  };
--
--  pythonRelaxDeps = [ "semver" ];
--
--
--  propagatedBuildInputs = [ semver ];
--
--  nativeCheckInputs = [ nose3 ];
--
--  checkPhase = ''
--    runHook preCheck
--    nosetests
--    runHook postCheck
+-  # package is only compatible with python 2.7 and 3.5+
+-  disabled = with python.pkgs; !(pythonAtLeast "3.5" || isPy27);
++  pyproject = true;
+ 
+   # fetching from GitHub because the PyPi source is missing the tests
+   src = fetchFromGitHub {
+@@ -34,21 +33,21 @@ python.pkgs.buildPythonApplication rec {
+     sha256 = "14arz3fjidb8z37m08xcpih1391varj8s0v3gri79z3qb4zq5k6b";
+   };
+ 
+-  postPatch = ''
+-    sed -ie '/argparse/d' setup.py
 -  '';
--
--  pythonImportsCheck = [ "pkutils" ];
--
++  build-system = [ python.pkgs.setuptools ];
+ 
+-  propagatedBuildInputs = with python.pkgs; [
++  dependencies = with python.pkgs; [
+     cached-property
+     configargparse
+     pyparsing
+     jinja2
+-    nose3
+-    setuptools
+     six
+   ];
+ 
 -  meta = with lib; {
--    description = "Python packaging utility library";
--    homepage = "https://github.com/reubano/pkutils/";
--    license = licenses.mit;
--    maintainers = with maintainers; [ drewrisinger ];
--  };
--}
-diff --git a/pkgs/top-level/python-aliases.nix b/pkgs/top-level/python-aliases.nix
-index 273eb3f16751..61eedcce492e 100644
---- a/pkgs/top-level/python-aliases.nix
-+++ b/pkgs/top-level/python-aliases.nix
-@@ -360,6 +360,7 @@ mapAliases ({
-   pdfposter = throw "pdfposter was promoted to a top-level attribute"; # Added 2023-06-29
-   pdfminer = pdfminer-six; # added 2022-05-25
-   pep257 = pydocstyle; # added 2022-04-12
-+  pkutils = throw "pkutils was removed as it was unused and is not applicable to modern Python build tools"; # added 2024-07-28
-   poetry = throw "poetry was promoted to a top-level attribute, use poetry-core to build Python packages"; # added 2023-01-09
-   poetry2conda = throw "poetry2conda was promoted to a top-level attribute"; # Added 2022-10-02
-   Polygon3 = polygon3; # Added 2023-08-08
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 69b4d2db6f37..36532146e9b0 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10454,8 +10454,6 @@ self: super: with self; {
- 
-   pyzipper = callPackage ../development/python-modules/pyzipper { };
- 
--  pkutils = callPackage ../development/python-modules/pkutils { };
--
-   plac = callPackage ../development/python-modules/plac { };
- 
-   plaid-python = callPackage ../development/python-modules/plaid-python { };
++  nativeCheckInputs = [ python.pkgs.nose3 ];
++
++  pythonRemoveDeps = [ "argparse" ];
++
++  meta = {
+     description = "Nginx configuration static analyzer";
+     mainProgram = "gixy";
+     longDescription = ''
+@@ -56,8 +55,9 @@ python.pkgs.buildPythonApplication rec {
+       The main goal of Gixy is to prevent security misconfiguration and automate flaw detection.
+     '';
+     homepage = "https://github.com/yandex/gixy";
+-    license = licenses.mpl20;
+-    maintainers = [ maintainers.willibutz ];
+-    platforms = platforms.unix;
++    sourceProvenance = [ lib.sourceTypes.fromSource ];
++    license = lib.licenses.mpl20;
++    maintainers = [ lib.maintainers.willibutz ];
++    platforms = lib.platforms.unix;
+   };
+ }

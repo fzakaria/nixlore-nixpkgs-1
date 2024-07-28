@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages: remove unused arguments
-Date: Sun, 28 Jul 2024 16:17:05 +0000
-Message-ID: <330312.c2254570455@nixpkgs.nixlore.dev>
-In-Reply-To: <330312@nixpkgs.nixlore.dev>
-References: <330312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Imhex darwin
+Date: Sun, 28 Jul 2024 16:27:42 +0000
+Message-ID: <330303.c2254572979@nixpkgs.nixlore.dev>
+In-Reply-To: <330303@nixpkgs.nixlore.dev>
+References: <330303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330312#issuecomment-2254570455
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2254572979
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See https://github.com/NixOS/nixpkgs/pull/311459#issuecomment-2254523011, seems caused by nixpkgs-manual refactoring, should be safe to ignore
+I would usually refactor (and/or reformat) before significant changes to add platform support, to avoid doing work just to redo it, so to speak. (Rule of thumb: If there are a ton of lines in your commit diffs that don’t show up in the final PR diff, you’ve probably wasted time and not really made it any easier on reviewers.)
+
+But otherwise, agreed with @afh.

@@ -1,27 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pycdio: drop nose dependency
-Date: Sun, 28 Jul 2024 21:52:27 +0000
-Message-ID: <330695.rc1694343342@nixpkgs.nixlore.dev>
-In-Reply-To: <330695.patch.2736355cf94a@nixpkgs.nixlore.dev>
-References: <330695@nixpkgs.nixlore.dev> <330695.patch.2736355cf94a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.libmatekbd: build with meson, fix cross compilation
+Date: Sun, 28 Jul 2024 21:52:53 +0000
+Message-ID: <330713.rc1694343385@nixpkgs.nixlore.dev>
+In-Reply-To: <330713.patch.649a482d9454@nixpkgs.nixlore.dev>
+References: <330713@nixpkgs.nixlore.dev> <330713.patch.649a482d9454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330695#discussion_r1694343342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330713#discussion_r1694343385
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycdio/default.nix b/pkgs/development/python-modules/pycdio/default.nix
-> @@ -29,23 +32,33 @@ buildPythonPackage rec {
+> diff --git a/pkgs/desktops/mate/libmatekbd/default.nix b/pkgs/desktops/mate/libmatekbd/default.nix
+> @@ -1,35 +1,47 @@
 > [...]
->      ./setup.py install_lib -d .
-> -    nosetests
-> +
-> +    substituteInPlace test/test-cdtext.py \
-> +      --replace-fail "assertEquals" "assertEqual"
->    '';
+> +    gtk3
+>      libxklavier
+>    ];
 >  
-> +  pytestFlagsArray = [
+> -  enableParallelBuilding = true;
+> -
+> -  passthru.updateScript = mateUpdateScript { inherit pname; };
+> +  passthru.updateScript = nix-update-script { };
 
-Maybe we can rename them to make pytest find them on itself?
+Don't they do odd even stable?

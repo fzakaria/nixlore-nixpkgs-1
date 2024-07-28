@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages: update to latest
-Date: Sun, 28 Jul 2024 15:17:44 +0000
-Message-ID: <330568.merged.1722179864@nixpkgs.nixlore.dev>
-In-Reply-To: <330568@nixpkgs.nixlore.dev>
-References: <330568@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pylint: set meta.mainProgram
+Date: Sun, 28 Jul 2024 15:19:36 +0000
+Message-ID: <330628.r2203519007@nixpkgs.nixlore.dev>
+In-Reply-To: <330628@nixpkgs.nixlore.dev>
+References: <330628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330568
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330628#pullrequestreview-2203519007
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 067751f9e8a6476b4b7a503caf1dc9f15edf3e73.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

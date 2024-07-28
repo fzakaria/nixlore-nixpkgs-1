@@ -1,15 +1,19 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] misconfig-mapper: 1.7.0 -> 1.8.0
-Date: Sun, 28 Jul 2024 16:32:11 +0000
-Message-ID: <330660.merged.1722184331@nixpkgs.nixlore.dev>
-In-Reply-To: <330660@nixpkgs.nixlore.dev>
-References: <330660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trufflehog: 3.80.0 -> 3.80.2
+Date: Sun, 28 Jul 2024 16:32:36 +0000
+Message-ID: <330631.r2203533960@nixpkgs.nixlore.dev>
+In-Reply-To: <330631@nixpkgs.nixlore.dev>
+References: <330631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330631#pullrequestreview-2203533960
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1ca9ea4cf690348c8194fe5f0511e4c160a5a01d.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

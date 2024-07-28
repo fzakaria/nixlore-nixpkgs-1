@@ -1,90 +1,139 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python312Packages.glean-parser: 4.1.2 -> 4.3.0
-Date: Sun, 28 Jul 2024 22:31:46 +0000
-Message-ID: <330739.patch.ea02102a7c0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python312Packages.glean-sdk: 52.7.0 -> 60.4.0
+Date: Sun, 28 Jul 2024 22:31:47 +0000
+Message-ID: <330739.patch.2ec9bc5d5b5c@nixpkgs.nixlore.dev>
 In-Reply-To: <330739@nixpkgs.nixlore.dev>
 References: <330739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330739/commits/ea02102a7c0f3eb77e9c536614e714c73c6fb048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330739/commits/2ec9bc5d5b5c0a2df98049b859439f6636d3276c
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/glean-parser/default.nix   | 26 ++++++++-----------
- 1 file changed, 11 insertions(+), 15 deletions(-)
+ .../python-modules/glean-sdk/default.nix      | 56 +++++++------------
+ pkgs/top-level/python-packages.nix            |  4 +-
+ 2 files changed, 22 insertions(+), 38 deletions(-)
 
-diff --git a/pkgs/development/python-modules/glean-parser/default.nix b/pkgs/development/python-modules/glean-parser/default.nix
-index 8196b35ce363..c36ca579afe9 100644
---- a/pkgs/development/python-modules/glean-parser/default.nix
-+++ b/pkgs/development/python-modules/glean-parser/default.nix
-@@ -8,43 +8,39 @@
-   jinja2,
-   jsonschema,
+diff --git a/pkgs/development/python-modules/glean-sdk/default.nix b/pkgs/development/python-modules/glean-sdk/default.nix
+index 6a577a000f60..5dea3e473665 100644
+--- a/pkgs/development/python-modules/glean-sdk/default.nix
++++ b/pkgs/development/python-modules/glean-sdk/default.nix
+@@ -2,55 +2,41 @@
+   stdenv,
+   lib,
+   buildPythonPackage,
+-  cargo,
+-  cffi,
+-  fetchPypi,
++  fetchFromGitHub,
+   glean-parser,
+-  iso8601,
+-  lmdb,
+-  pkg-config,
+   pytest-localserver,
    pytestCheckHook,
+-  python,
 -  pythonOlder,
-   pyyaml,
-   setuptools,
-   setuptools-scm,
--  yamllint,
+-  rustc,
+   rustPlatform,
+   semver,
+-  setuptools-rust,
++  setuptools,
  }:
  
  buildPythonPackage rec {
-   pname = "glean-parser";
--  version = "14.1.2";
+   pname = "glean-sdk";
+-  version = "52.7.0";
 -  format = "setuptools";
--
--  disabled = pythonOlder "3.8";
-+  version = "14.3.0";
++  version = "60.4.0";
 +  pyproject = true;
  
-   src = fetchPypi {
-     pname = "glean_parser";
-     inherit version;
--    hash = "sha256-OL59Tg+rD4M0DjQnkU4IqGMcf6sIioxg6bVDyrbqgww=";
-+    hash = "sha256-tI1kMCn7gksLdq2ytKAOiKSd5OxHmsnFrdUsUR6b5IE=";
+-  disabled = pythonOlder "3.6";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-sLjdGHiS7Co/oA9gQyAFkD14tAYjmwjWcPr4CRrzw/0=";
++  src = fetchFromGitHub {
++    owner = "mozilla";
++    repo = "glean";
++    rev = "v${version}";
++    hash = "sha256-C3wQdxPNBPQN6eUK6Vq0bA6Wpqb28e9BTBf7c/hTQxU=";
    };
  
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "pytest-runner" "" \
--      --replace "MarkupSafe>=1.1.1,<=2.0.1" "MarkupSafe>=1.1.1"
-+      --replace-fail "pytest-runner" ""
-   '';
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-5TlgWcLmjklxhtDbB0aRF71iIRTJwetFj1Jii1DGdvU=";
++    hash = "sha256-XqOCHnvM64kZNifU5Wt/bFAvyRVy28ozWSwlvm/sMk8=";
+   };
  
--  nativeBuildInputs = [ setuptools-scm ];
+-  nativeBuildInputs = [
+-    cargo
+-    pkg-config
+-    rustc
 +  build-system = [
+     rustPlatform.cargoSetupHook
+-    setuptools-rust
++    rustPlatform.maturinBuildHook
 +    setuptools
-+    setuptools-scm
-+  ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     appdirs
-     click
-     diskcache
-     jinja2
-     jsonschema
-     pyyaml
--    setuptools
--    yamllint
    ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
-@@ -63,12 +59,12 @@ buildPythonPackage rec {
+-  buildInputs = [ lmdb ];
+-
+-  propagatedBuildInputs = [
+-    cffi
++  dependencies = [
+     glean-parser
+-    iso8601
+     semver
+   ];
  
-   pythonImportsCheck = [ "glean_parser" ];
+@@ -59,23 +45,23 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
++  pytestFlagsArray = [ "glean-core/python/tests" ];
++
+   disabledTests = [
+     # RuntimeError: No ping received.
+     "test_client_activity_api"
+     "test_flipping_upload_enabled_respects_order_of_events"
++    # A warning causes this test to fail
++    "test_get_language_tag_reports_the_tag_for_the_default_locale"
+   ];
+ 
+-  postInstallCheck = lib.optionalString stdenv.hostPlatform.isElf ''
+-    readelf -a $out/${python.sitePackages}/glean/libglean_ffi.so | grep -F 'Shared library: [liblmdb.so'
+-  '';
+-
+   pythonImportsCheck = [ "glean" ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Tools for parsing the metadata for Mozilla's glean telemetry SDK";
-     mainProgram = "glean_parser";
-     homepage = "https://github.com/mozilla/glean_parser";
-     changelog = "https://github.com/mozilla/glean_parser/blob/v${version}/CHANGELOG.md";
+     broken = stdenv.isDarwin;
+     description = "Telemetry client libraries and are a part of the Glean project";
+     homepage = "https://mozilla.github.io/glean/book/index.html";
 -    license = licenses.mpl20;
+-    maintainers = with maintainers; [ melling ];
 +    license = lib.licenses.mpl20;
-     maintainers = [ ];
++    maintainers = with lib.maintainers; [ melling ];
    };
  }
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index b515694b0b91..73187b49b259 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4968,9 +4968,7 @@ self: super: with self; {
+ 
+   glean-parser = callPackage ../development/python-modules/glean-parser { };
+ 
+-  glean-sdk = callPackage ../development/python-modules/glean-sdk {
+-    inherit (pkgs) lmdb;
+-  };
++  glean-sdk = callPackage ../development/python-modules/glean-sdk { };
+ 
+   glfw = callPackage ../development/python-modules/glfw { };
+ 

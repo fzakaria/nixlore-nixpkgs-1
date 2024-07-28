@@ -1,19 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] steam: fix 32bit driver check, use 32bit compatible ldd, make pressure-vessel better
-Date: Sun, 28 Jul 2024 22:34:39 +0000
-Message-ID: <330468.c2254672702@nixpkgs.nixlore.dev>
-In-Reply-To: <330468@nixpkgs.nixlore.dev>
-References: <330468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.traittypes: unstable-2019-06-23 -> 0.2.1-unstable-2020-07-17
+Date: Sun, 28 Jul 2024 22:50:06 +0000
+Message-ID: <330236.c2254676489@nixpkgs.nixlore.dev>
+In-Reply-To: <330236@nixpkgs.nixlore.dev>
+References: <330236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330468#issuecomment-2254672702
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330236#issuecomment-2254676489
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, the steam package is now kinda fat :(
-
-```
-steam: +6069086.3 KiB
-```
+Commit title updated

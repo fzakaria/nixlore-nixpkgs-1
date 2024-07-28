@@ -1,24 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] mesa: fix building with llvm
-Date: Sun, 28 Jul 2024 19:57:28 +0000
-Message-ID: <330112.rc1694314744@nixpkgs.nixlore.dev>
-In-Reply-To: <330112@nixpkgs.nixlore.dev>
-References: <330112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] steam: fix 32bit driver check, use 32bit compatible ldd, make pressure-vessel better
+Date: Sun, 28 Jul 2024 20:00:13 +0000
+Message-ID: <330468.c2254628209@nixpkgs.nixlore.dev>
+In-Reply-To: <330468@nixpkgs.nixlore.dev>
+References: <330468@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112#discussion_r1694314744
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330468#issuecomment-2254628209
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -392,4 +394,6 @@ in stdenv.mkDerivation {
->        substitutions.drivers = mesa.drivers;
->      } ./llvmpipe-hook.sh;
->    };
-> -}
-> +} // lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") {
-> +  NIX_LDFLAGS = "--undefined-version";
-
-Why?
+Yeah, fine for me. I think my initial issue was caused by corrupted files for whatever reason. It also works without this patch but the runtime check run through pressure-vessel reports pots of issues which is probably not great.

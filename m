@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmuxPlugins.tmux-floax: init at unstable-2024-07-24
-Date: Sun, 28 Jul 2024 20:27:36 +0000
-Message-ID: <329683.merged.1722198456@nixpkgs.nixlore.dev>
-In-Reply-To: <329683@nixpkgs.nixlore.dev>
-References: <329683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] xar: 1.6.1 -> 498
+Date: Sun, 28 Jul 2024 20:33:42 +0000
+Message-ID: <329721.c2254636596@nixpkgs.nixlore.dev>
+In-Reply-To: <329721@nixpkgs.nixlore.dev>
+References: <329721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329683
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329721#issuecomment-2254636596
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6eaaad7c3bf8305405ee769139c1efe303836cd4.
+Mostly ready for review, but there are some test failures because of mismatching mtime in `pkgsMusl.xar.tests.integrationTest` (that is, with musl in particular).

@@ -1,17 +1,15 @@
 From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] emacs updater: trivialBuild -> melpaBuild
-Date: Sun, 28 Jul 2024 13:26:44 +0000
-Message-ID: <329008.r2203488905@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 13:26:51 +0000
+Message-ID: <329008.merged.1722173211@nixpkgs.nixlore.dev>
 In-Reply-To: <329008@nixpkgs.nixlore.dev>
 References: <329008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329008#pullrequestreview-2203488905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329008
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jian-lin <jian-lin@users.noreply.github.com>
+Merged into master as 6badbad9f0925bd35e8ca64b4c14b85b1d8fcbb3.

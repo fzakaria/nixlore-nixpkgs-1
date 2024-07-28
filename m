@@ -1,18 +1,15 @@
 From: "JarvisCraft" <JarvisCraft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] chatzone-desktop: init at 5.2.1
-Date: Sun, 28 Jul 2024 23:08:08 +0000
-Message-ID: <311654.c2254681623@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 23:11:38 +0000
+Message-ID: <311654.c2254682724@nixpkgs.nixlore.dev>
 In-Reply-To: <311654@nixpkgs.nixlore.dev>
 References: <311654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311654#issuecomment-2254681623
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/311654#issuecomment-2254682724
 X-GitHub-Login: JarvisCraft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 thanks for your review! All fixed
-I've also populated more useful desktop entry metadata.
-
-I've also removed the update script for now since the URLs have changed and there is no good alternative for discovering the latest version for now (for history, the last commit with the update script was 39e70d5f2169436df7cc841aba976717deb613b7).
+I've also rebased to `master` applying the required `nixfmt` fixes

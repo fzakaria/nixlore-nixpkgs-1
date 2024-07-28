@@ -1,27 +1,25 @@
-From: "Gerg-L" <Gerg-L@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos/direnv: Add myself as maintainer, format, add enable{Bash.Fish.Zsh}Integration options
-Date: Sun, 28 Jul 2024 05:08:15 +0000
-Message-ID: <330498.rc1694062892@nixpkgs.nixlore.dev>
-In-Reply-To: <330498.rc1694061284@nixpkgs.nixlore.dev>
-References: <330498@nixpkgs.nixlore.dev> <330498.rc1694061284@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wpa_supplicant/hostapd: 2.10 -> 2.11
+Date: Sun, 28 Jul 2024 05:15:37 +0000
+Message-ID: <330386.rc1694066191@nixpkgs.nixlore.dev>
+In-Reply-To: <330386.rc1693963376@nixpkgs.nixlore.dev>
+References: <330386@nixpkgs.nixlore.dev> <330386.rc1693963376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330498#discussion_r1694062892
-X-GitHub-Login: Gerg-L
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330386#discussion_r1694066191
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/direnv.nix b/nixos/modules/programs/direnv.nix
-> @@ -3,9 +3,18 @@
-> [...]
->    cfg = config.programs.direnv;
-> -in {
-> +  enabledOption =
-> +    x:
-> +    lib.mkEnableOption x
-> +    // {
-> +      default = true;
-> +      example = "false";
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -27763,9 +27763,7 @@ with pkgs;
+>  
+>    wpa_supplicant = callPackage ../os-specific/linux/wpa_supplicant { };
+>  
+> -  wpa_supplicant_ro_ssids = wpa_supplicant.override {
+> -    readOnlyModeSSIDs = true;
+> -  };
+> +  wpa_supplicant_ro_ssids = wpa_supplicant;
 
-Oh yeah that would be correct
+This should be moved into `pkgs/top-level/aliases.nix`.

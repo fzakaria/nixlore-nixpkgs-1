@@ -1,25 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Treewide: remove inactive maintainer viric
-Date: Sun, 28 Jul 2024 14:28:29 +0000
-Message-ID: <330232.rc1694258656@nixpkgs.nixlore.dev>
-In-Reply-To: <330232.patch.9a624d10e33c@nixpkgs.nixlore.dev>
-References: <330232@nixpkgs.nixlore.dev> <330232.patch.9a624d10e33c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nats-server: 2.10.17 -> 2.10.18
+Date: Sun, 28 Jul 2024 14:28:53 +0000
+Message-ID: <330516.c2254539098@nixpkgs.nixlore.dev>
+In-Reply-To: <330516@nixpkgs.nixlore.dev>
+References: <330516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330232#discussion_r1694258656
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330516#issuecomment-2254539098
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/text/multitran/mtutils/default.nix b/pkgs/tools/text/multitran/mtutils/default.nix
-> @@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
->      description = "Multitran: simple command line utilities for dictionary maintenance";
->      mainProgram = "mtquery";
->      license = lib.licenses.gpl2Only;
-> -    maintainers = with lib.maintainers; [viric];
-> +    maintainers = with lib.maintainers; [ ];
-
-```suggestion
-    maintainers = [ ];
-```
+We should set the ldflags: https://github.com/nats-io/nats-server/compare/v2.10.17...v2.10.18#diff-42e26dc67aed8aa3edb2472b4403288c1699fb6dc47419b9a475f0f224fe4689L19

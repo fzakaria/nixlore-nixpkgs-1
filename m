@@ -1,154 +1,49 @@
-From: "SomeoneSerge" <else@someonex.net>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faiss: mv test.pytest to python3Packages.test, fix eval
-Date: Sun, 28 Jul 2024 16:53:33 +0000
-Message-ID: <330687.patch.670ac5606ce2@nixpkgs.nixlore.dev>
-In-Reply-To: <330687@nixpkgs.nixlore.dev>
-References: <330687@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.pygatt: drop nose
+Date: Sun, 28 Jul 2024 16:56:16 +0000
+Message-ID: <330688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330687/commits/670ac5606ce26f56a46f2b63f54a9e59b13f4f6a
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330688
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/math/faiss/default.nix  |  4 +-
- .../libraries/science/math/faiss/tests.nix    | 37 -----------------
- .../python-modules/faiss/default.nix          |  9 +++++
- .../python-modules/faiss/pytest.nix           | 40 +++++++++++++++++++
- 4 files changed, 52 insertions(+), 38 deletions(-)
- delete mode 100644 pkgs/development/libraries/science/math/faiss/tests.nix
- create mode 100644 pkgs/development/python-modules/faiss/pytest.nix
+## Description of changes
 
-diff --git a/pkgs/development/libraries/science/math/faiss/default.nix b/pkgs/development/libraries/science/math/faiss/default.nix
-index 5ef390b2e1ff..9d0dea3ff6a1 100644
---- a/pkgs/development/libraries/science/math/faiss/default.nix
-+++ b/pkgs/development/libraries/science/math/faiss/default.nix
-@@ -137,7 +137,9 @@ stdenv.mkDerivation {
-           ''
-             demo_ivfpq_indexing && touch $out
-           '';
--    } // lib.optionalAttrs pythonSupport { pytest = pythonPackages.callPackage ./tests.nix { }; };
-+      pythonFaiss = pythonPackages.faiss;
-+      pytest = pythonPackages.faiss.tests.pytest;
-+    };
-   };
- 
-   meta = with lib; {
-diff --git a/pkgs/development/libraries/science/math/faiss/tests.nix b/pkgs/development/libraries/science/math/faiss/tests.nix
-deleted file mode 100644
-index 858a980bfeaf..000000000000
---- a/pkgs/development/libraries/science/math/faiss/tests.nix
-+++ /dev/null
-@@ -1,37 +0,0 @@
--{ lib
--, buildPythonPackage
--, faiss
--, scipy
--, pytestCheckHook
--}:
--
--assert faiss.pythonSupport;
--
--buildPythonPackage {
--  pname = "faiss-pytest-suite";
--  inherit (faiss) version;
--
--  format = "other";
--
--  src = "${faiss.src}/tests";
--
--  dontBuild = true;
--  dontInstall = true;
--
--  # Tests that need GPUs and would fail in the sandbox
--  disabledTestPaths = lib.optionals faiss.cudaSupport [
--    "test_contrib.py"
--  ];
--
--  disabledTests = [
--    # https://github.com/facebookresearch/faiss/issues/2836
--    "test_update_codebooks_with_double"
--  ];
--
--  nativeCheckInputs = [
--    faiss
--    pytestCheckHook
--    scipy
--  ] ++
--  faiss.extra-requires.all;
--}
-diff --git a/pkgs/development/python-modules/faiss/default.nix b/pkgs/development/python-modules/faiss/default.nix
-index 06ff4a4563ee..f6eee8cc5e32 100644
---- a/pkgs/development/python-modules/faiss/default.nix
-+++ b/pkgs/development/python-modules/faiss/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
-+  callPackage,
-   faiss-build,
-   numpy,
-   packaging,
-@@ -39,6 +40,14 @@ buildPythonPackage {
- 
-   pythonImportsCheck = [ "faiss" ];
- 
-+  passthru = {
-+    inherit (faiss-build) cudaSupport cudaPackages pythonSupport;
-+
-+    tests = {
-+      pytest = callPackage ./pytest.nix { inherit faiss-build; };
-+    };
-+  };
-+
-   meta = lib.pipe (faiss-build.meta or { }) [
-     (lib.flip builtins.removeAttrs [ "mainProgram" ])
-     (m: m // { description = "Bindings for faiss, the similarity search library"; })
-diff --git a/pkgs/development/python-modules/faiss/pytest.nix b/pkgs/development/python-modules/faiss/pytest.nix
-new file mode 100644
-index 000000000000..b90ee9c244c6
---- /dev/null
-+++ b/pkgs/development/python-modules/faiss/pytest.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  faiss,
-+  faiss-build,
-+  scipy,
-+  pytestCheckHook,
-+}:
-+
-+assert faiss.pythonSupport;
-+
-+buildPythonPackage {
-+  pname = "faiss-pytest-suite";
-+  inherit (faiss) version;
-+
-+  format = "other";
-+
-+  src = "${faiss-build.src}/tests";
-+
-+  dontBuild = true;
-+  dontInstall = true;
-+
-+  # Tests that need GPUs and would fail in the sandbox
-+  disabledTestPaths = lib.optionals faiss.cudaSupport [ "test_contrib.py" ];
-+
-+  disabledTests = [
-+    # https://github.com/facebookresearch/faiss/issues/2836
-+    "test_update_codebooks_with_double"
-+  ];
-+
-+  nativeCheckInputs = [
-+    faiss
-+    pytestCheckHook
-+    scipy
-+  ];
-+
-+  meta = faiss.meta // {
-+    description = "Faiss test suite";
-+  };
-+}
+- #326513
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330688
+base-commit: fd38193010d1e467520e0a6541b872dad3c8c5b4

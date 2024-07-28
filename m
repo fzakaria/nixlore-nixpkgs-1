@@ -1,15 +1,22 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] publicsuffix-list: 0-unstable-2024-01-07 -> 0-unstable-2024-06-19, add update script
-Date: Sun, 28 Jul 2024 19:20:57 +0000
-Message-ID: <321081.c2254618491@nixpkgs.nixlore.dev>
-In-Reply-To: <321081@nixpkgs.nixlore.dev>
-References: <321081@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmlto: 0.0.28 -> 0.0.29
+Date: Sun, 28 Jul 2024 19:57:20 +0000
+Message-ID: <321117.rc1694314728@nixpkgs.nixlore.dev>
+In-Reply-To: <321117.rc1693626830@nixpkgs.nixlore.dev>
+References: <321117@nixpkgs.nixlore.dev> <321117.rc1693626830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321081#issuecomment-2254618491
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321117#discussion_r1694314728
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for merging
+> diff --git a/pkgs/tools/typesetting/xmlto/default.nix b/pkgs/tools/typesetting/xmlto/default.nix
+> @@ -64,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    # `libxml2' provides `xmllint', needed at build-time and run-time.
+>    # `libxslt' provides `xsltproc', used by `xmlto' at run-time.
+>    nativeBuildInputs = [
+> +    autoreconfHook
+
+It fails through git. see the full ofborg log for the details

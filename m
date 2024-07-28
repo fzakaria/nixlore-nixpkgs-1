@@ -1,22 +1,15 @@
-From: "tejing1" <tejing1@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] steam: fix 32bit driver check, use 32bit compatible ldd, make pressure-vessel better
-Date: Sun, 28 Jul 2024 13:47:43 +0000
-Message-ID: <330468.rc1694251561@nixpkgs.nixlore.dev>
-In-Reply-To: <330468.patch.dc8cfc565e66@nixpkgs.nixlore.dev>
-References: <330468@nixpkgs.nixlore.dev> <330468.patch.dc8cfc565e66@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wvdial, wvstreams: init
+Date: Sun, 28 Jul 2024 13:55:16 +0000
+Message-ID: <330448.c2254527746@nixpkgs.nixlore.dev>
+In-Reply-To: <330448@nixpkgs.nixlore.dev>
+References: <330448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330468#discussion_r1694251561
-X-GitHub-Login: tejing1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330448#issuecomment-2254527746
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/steam/fhsenv.nix b/pkgs/games/steam/fhsenv.nix
-> @@ -303,6 +299,7 @@ in buildFHSEnv rec {
->    '' + args.extraPreBwrapCmds or "";
->  
->    extraBwrapArgs = [
-> +    "--bind /etc/NIXOS /etc/NIXOS" # required 32bit driver check in runScript
-
-Wouldn't this fit better in `etcBindEntries` in the `buildFHSEnv` code?
+I think so, yes. Other distros also use that patchset. Once these patches are in a canonical upstream, we can switch our expression to build with sources from there.

@@ -1,27 +1,21 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "seanrmurphy" <seanrmurphy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdmd: init at 0.1.0-unstable-2024-05-30
-Date: Sun, 28 Jul 2024 08:33:32 +0000
-Message-ID: <330572.rc1694179230@nixpkgs.nixlore.dev>
-In-Reply-To: <330572.rc1694152424@nixpkgs.nixlore.dev>
-References: <330572@nixpkgs.nixlore.dev> <330572.rc1694152424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skypilot: 0.6.0 -> 0.6.1
+Date: Sun, 28 Jul 2024 08:35:30 +0000
+Message-ID: <330575.c2254395201@nixpkgs.nixlore.dev>
+In-Reply-To: <330575@nixpkgs.nixlore.dev>
+References: <330575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330572#discussion_r1694179230
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330575#issuecomment-2254395201
+X-GitHub-Login: seanrmurphy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gd/gdmd/package.nix b/pkgs/by-name/gd/gdmd/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +    gdc
-> +    perl
-> +  ];
-> +
-> +  postPatch = ''
-> +    substituteInPlace dmd-script \
-> +      --subst-var-by gdc_dir ${gdc}/bin
-> +  '';
+Result of `nixpkgs-review pr 330575` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Ah, it's a function you can import by adding it to the package arguments.
+  3 packages built:
+
+- nixpkgs-manual
+- skypilot
+- skypilot.dist

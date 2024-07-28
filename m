@@ -1,31 +1,41 @@
 From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] pkgs/top-level/stage.nix: guard pkgsLLVM on Darwin
-Date: Sun, 28 Jul 2024 03:36:12 +0000
-Message-ID: <330567.patch.8a0da100a1c1@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] pkgs/top-level/release-attrpaths-superset.nix: enable pkgsLLVM
+Date: Sun, 28 Jul 2024 03:36:13 +0000
+Message-ID: <330567.patch.18ca929590dd@nixpkgs.nixlore.dev>
 In-Reply-To: <330567@nixpkgs.nixlore.dev>
 References: <330567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330567/commits/8a0da100a1c1363fda7d68a5a84c311bae4fe416
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330567/commits/18ca929590dda19a097b3723af7ae55cb06369f5
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/stage.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/top-level/release-attrpaths-superset.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
-diff --git a/pkgs/top-level/stage.nix b/pkgs/top-level/stage.nix
-index 1cedd8dd1845..a1af0fc3b2b1 100644
---- a/pkgs/top-level/stage.nix
-+++ b/pkgs/top-level/stage.nix
-@@ -192,7 +192,7 @@ let
-                               nixpkgsFun { inherit crossSystem; })
-                               lib.systems.examples;
+diff --git a/pkgs/top-level/release-attrpaths-superset.nix b/pkgs/top-level/release-attrpaths-superset.nix
+index 9a89062bd174..5f07bd3a83ef 100644
+--- a/pkgs/top-level/release-attrpaths-superset.nix
++++ b/pkgs/top-level/release-attrpaths-superset.nix
+@@ -49,7 +49,6 @@ let
+     targetPackages = true;
  
--    pkgsLLVM = nixpkgsFun {
-+    pkgsLLVM = if stdenv.hostPlatform.isDarwin then self else nixpkgsFun {
-       overlays = [
-         (self': super': {
-           pkgsLLVM = super';
+     # cross packagesets
+-    pkgsLLVM = true;
+     pkgsMusl = true;
+     pkgsStatic = true;
+     pkgsCross = true;
+@@ -186,10 +185,6 @@ let
+     # I am not entirely sure why these three packages end up in
+     # the Hydra jobset.  But they do, and they don't meet the
+     # criteria above, so at the moment they are special-cased.
+-    [
+-      "pkgsLLVM"
+-      "stdenv"
+-    ]
+     [
+       "pkgsStatic"
+       "stdenv"

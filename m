@@ -1,17 +1,27 @@
-From: "Izorkin" <Izorkin@users.noreply.github.com>
+From: "0x61nas" <0x61nas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nftables: 1.0.9 -> 1.1.0
-Date: Sun, 28 Jul 2024 08:23:41 +0000
-Message-ID: <330508.r2203419758@nixpkgs.nixlore.dev>
-In-Reply-To: <330508@nixpkgs.nixlore.dev>
-References: <330508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] c3c: 0.5.5 -> 0.6.1
+Date: Sun, 28 Jul 2024 08:30:16 +0000
+Message-ID: <330456.rc1694177446@nixpkgs.nixlore.dev>
+In-Reply-To: <330456.rc1694161243@nixpkgs.nixlore.dev>
+References: <330456@nixpkgs.nixlore.dev> <330456.rc1694161243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330508#pullrequestreview-2203419758
-X-GitHub-Login: Izorkin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330456#discussion_r1694177446
+X-GitHub-Login: 0x61nas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/compilers/c3c/default.nix b/pkgs/development/compilers/c3c/default.nix
+> @@ -1,23 +1,24 @@
+> [...]
+> -  version = "0.5.5";
+> +  version = "0.6.1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "c3lang";
+>      repo = "c3c";
+> -    rev = "refs/tags/${finalAttrs.version}";
+> +    rev = "v${finalAttrs.version}";
 
-Reviewed-by: Izorkin <Izorkin@users.noreply.github.com>
+oh, i didn't know that can cause an issue, thx

@@ -1,15 +1,25 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "odygrd" <odygrd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] briar-desktop: 0.6.0 -> 0.6.1
-Date: Sun, 28 Jul 2024 14:14:18 +0000
-Message-ID: <316361.c2254534587@nixpkgs.nixlore.dev>
-In-Reply-To: <316361@nixpkgs.nixlore.dev>
-References: <316361@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quill-log init at 6.0.0
+Date: Sun, 28 Jul 2024 21:04:06 +0000
+Message-ID: <316404.c2254643795@nixpkgs.nixlore.dev>
+In-Reply-To: <316404@nixpkgs.nixlore.dev>
+References: <316404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316361#issuecomment-2254534587
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316404#issuecomment-2254643795
+X-GitHub-Login: odygrd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For fixing the libGL bug yes but there's still some issue with unpatched Tor binaries. Briar will be unable to connect
+@SuperSandro2000 @FliegendeWurst @Aleksanaa Could you please review and merge this PR when you get a chance? 
+
+This is a good library with a lot of effort put in it.
+
+I noticed that there are also other PRs for this package for different versions. Merging this can also close the other PRs
+
+Duplicated PRs :
+
+https://github.com/NixOS/nixpkgs/pull/306840
+
+https://github.com/NixOS/nixpkgs/pull/256454

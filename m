@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] cc-wrapper: add support for `shadowstack` hardening flag
-Date: Sun, 28 Jul 2024 16:24:47 +0000
-Message-ID: <326819.rc1694278176@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 16:37:58 +0000
+Message-ID: <326819.rc1694280079@nixpkgs.nixlore.dev>
 In-Reply-To: <326819.rc1694270970@nixpkgs.nixlore.dev>
 References: <326819@nixpkgs.nixlore.dev> <326819.rc1694270970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326819#discussion_r1694278176
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326819#discussion_r1694280079
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          pcre-cpp = super'.pcre-cpp.override { enableJit = false; };
 > +          pcre16 = super'.pcre16.override { enableJit = false; };
 
-Right, okay. The fact that it would require disabling it for all the downstream packages makes this make sense to me.
+Yes, this is the first time we're overriding an actual package.

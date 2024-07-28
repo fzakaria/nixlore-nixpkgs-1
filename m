@@ -1,39 +1,65 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Discussion] How to use linter (`nixf`) to standardize the usage of `with`?
-Date: Sun, 28 Jul 2024 03:43:17 +0000
-Message-ID: <330563.c2254331042@nixpkgs.nixlore.dev>
-In-Reply-To: <330563@nixpkgs.nixlore.dev>
-References: <330563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nodePackages: update to latest
+Date: Sun, 28 Jul 2024 03:49:50 +0000
+Message-ID: <330568.c2254332090@nixpkgs.nixlore.dev>
+In-Reply-To: <330568@nixpkgs.nixlore.dev>
+References: <330568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330563#issuecomment-2254331042
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330568#issuecomment-2254332090
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am still leaning towards banning escaping-with. Not only is the `version` in `meta` case specifically relevant, but also if you have the same name in two package sets, it may not be clear to the users that in the below code:
+Result of `nixpkgs-review pr 330568` at 131df0bf run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```nix
-{ foo, bar, someBuilder, pythonPackages }:
-someBuilder {
-  # ...
-  someList = with pythonPackages; [ bar baz ];
-}
-```
+  47 packages built successfully:
 
-`bar` will never come from `pythonPackages` even if `pythonPackages.bar` exists, because there is some binding `bar` already in scope that takes precedence.
-
-If we still want `with`, it's better to explicitly write:
-
-```nix
-{ foo, bar, someBuilder, pythonPackages }:
-someBuilder {
-  # ...
-  someList = (with pythonPackages; [ baz ]) ++ [ bar ];
-}
-```
-
-And of course if we instead want to get `bar` from `pythonPackages`, we wouldn't use `with`.
-
-IMO we should not permit constructs that invite confusion and make the code harder to read (since the human reading it has to do the "eval", not just "parsing"). I'd rather make the computers do that work where we can.
+- authentik
+- balena-cli
+- bat-extras.prettybat
+- code-server
+- commitlint
+- concurrently
+- create-cycle-app
+- documenso
+- emanote
+- emanote.data
+- emanote.doc
+- fast-cli
+- joplin
+- lighthouse
+- lunarvim
+- mastodon-bot
+- mpvScripts.mpv-cheatsheet
+- n8n
+- node2nix
+- nodehun
+- openvscode-server
+- postcss-cli
+- pscid
+- pulp
+- purescript-psa
+- shout
+- theLoungePlugins.plugins.closepms
+- theLoungePlugins.plugins.giphy
+- theLoungePlugins.themes.flat-blue
+- theLoungePlugins.themes.flat-dark
+- uppy-companion
+- vimPlugins.coc-docker
+- vimPlugins.coc-explorer
+- vimPlugins.coc-haxe
+- vimPlugins.coc-metals
+- vimPlugins.coc-pyright
+- vimPlugins.coc-rust-analyzer
+- vimPlugins.coc-sh
+- vimPlugins.coc-spell-checker
+- vimPlugins.coc-sqlfluff
+- vimPlugins.coc-stylelint
+- vimPlugins.coc-tslint
+- vimPlugins.coc-tsserver
+- vimPlugins.coc-vetur
+- vscode-extensions.rust-lang.rust-analyzer
+- vscode-js-debug
+- wasm-text-gen

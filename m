@@ -1,17 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] speechd: introduce minimal variant, use it everywhere, inject big variant impurely
-Date: Sun, 28 Jul 2024 10:19:48 +0000
-Message-ID: <329658.c2254463448@nixpkgs.nixlore.dev>
-In-Reply-To: <329658@nixpkgs.nixlore.dev>
-References: <329658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nss: 3.101.1 -> 3.101.2
+Date: Sun, 28 Jul 2024 10:30:52 +0000
+Message-ID: <329753.merged.1722162652@nixpkgs.nixlore.dev>
+In-Reply-To: <329753@nixpkgs.nixlore.dev>
+References: <329753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329658#issuecomment-2254463448
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329753
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now that I think of it, I'm not sure if `services.speechd` is the best place, maybe `programs.speechd`?
-
-I don't care really.  But now when it's new (not even on master yet) such changes are easiest.  So I'm just posting this note...
+Merged into staging as f59383d662f1996792150738103a5450eebdee74.

@@ -1,135 +1,57 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "starptr" <starptr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] epson-escpr2: 1.2.12 -> 1.2.13
-Date: Sun, 28 Jul 2024 21:17:23 +0000
-Message-ID: <330734.patch.c1d26a15a336@nixpkgs.nixlore.dev>
-In-Reply-To: <330734@nixpkgs.nixlore.dev>
-References: <330734@nixpkgs.nixlore.dev>
+Subject: vscode-fhs fails to build on aarch64-darwin
+Date: Sun, 28 Jul 2024 21:18:24 +0000
+Message-ID: <330735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330734/commits/c1d26a15a3367aa20b4031095f730fbfb3c84315
-X-GitHub-Login: Shawn8901
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330735
+X-GitHub-Login: starptr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-use autoreconfHook to avoid version incompatibilities,
-use configureFlags for setting output of cupsppddir and cupsfilterdir
-remove custom patch as it is overriden on autoreconf
----
- .../epson-escpr2/cups-filter-ppd-dirs.patch   | 55 -------------------
- pkgs/misc/drivers/epson-escpr2/default.nix    | 15 +++--
- 2 files changed, 10 insertions(+), 60 deletions(-)
- delete mode 100644 pkgs/misc/drivers/epson-escpr2/cups-filter-ppd-dirs.patch
+### Describe the bug
+vscode-fhs fails to build on arm macos. The error probably happens because a dependency, `glibc-nolibgcc-2.39-5`, isn't marked supported on darwin:
+```
+error: Package ‘glibc-nolibgcc-2.39-5’ in /nix/store/6nnv8z57j976ij3img6ni46fkbac9vb0-nixpkgs/nixpkgs/pkgs/development/libraries/glibc/default.nix:184 is not available on the requested hostPlatform:
+         hostPlatform.config = "aarch64-apple-darwin"
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Allow unfree packages via `~/.config/nixpkgs/config.nix`
+2. Run `nix-shell -p vscode-fhs`
 
-diff --git a/pkgs/misc/drivers/epson-escpr2/cups-filter-ppd-dirs.patch b/pkgs/misc/drivers/epson-escpr2/cups-filter-ppd-dirs.patch
-deleted file mode 100644
-index 02897f4f44d9..000000000000
---- a/pkgs/misc/drivers/epson-escpr2/cups-filter-ppd-dirs.patch
-+++ /dev/null
-@@ -1,55 +0,0 @@
--diff --git a/configure.orig b/configure
--index e9d400f..dac1943 100755
----- a/configure.orig
--+++ b/configure
--@@ -12184,48 +12184,8 @@ esac
-- #	*)		ESCPR_LIB_NAME="escpr2_32" ;;
-- #esac
-- 
---
---
---# Check whether --with-cupsfilterdir was given.
---if test "${with_cupsfilterdir+set}" = set; then :
---  withval=$with_cupsfilterdir;
---else
---  with_cupsfilterdir=no
---fi
---
---if test "xno" = "x${with_cupsfilterdir}"; then
---   if test "xyes" = "x$have_cups_config" ; then
---            CUPS_FILTER_DIR="${cups_default_prefix}`cups-config --serverbin | sed -e 's,^/[^/][^/]*,,'`/filter"
---   else
---      CUPS_FILTER_DIR="${cups_default_prefix}/lib/cups/filter"
---   fi
---else
---   CUPS_FILTER_DIR="${with_cupsfilterdir}"
---fi
---
---
---# Check whether --with-cupsppddir was given.
---if test "${with_cupsppddir+set}" = set; then :
---  withval=$with_cupsppddir;
---else
---  with_cupsppddir=no
---fi
---
---if test "xno" = "x${with_cupsppddir}"; then
---   if test -d "${cups_default_prefix}/share/ppd" ; then
---      CUPS_PPD_DIR="${cups_default_prefix}/share/ppd"
---   elif test "xyes" = "x$have_cups_config" ; then
---            CUPS_PPD_DIR="${cups_default_prefix}`cups-config --datadir | sed -e 's,^/[^/][^/]*,,'`/model"
---   else
---      CUPS_PPD_DIR="${cups_default_prefix}/share/cups/model"
---   fi
---else
---   CUPS_PPD_DIR="${with_cupsppddir}"
---fi
---
---
---
---
--+CUPS_FILTER_DIR="${prefix}/lib/cups/filter"
--+CUPS_PPD_DIR="${prefix}/share/cups/model"
-- 
-- # Check whether --enable-lsb was given.
-- if test "${enable_lsb+set}" = set; then :
-diff --git a/pkgs/misc/drivers/epson-escpr2/default.nix b/pkgs/misc/drivers/epson-escpr2/default.nix
-index 2037b311639b..d15c5d7cfc37 100644
---- a/pkgs/misc/drivers/epson-escpr2/default.nix
-+++ b/pkgs/misc/drivers/epson-escpr2/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  autoreconfHook,
-   cups,
-   rpm,
-   cpio,
-@@ -9,14 +10,14 @@
- 
- stdenv.mkDerivation rec {
-   pname = "epson-inkjet-printer-escpr2";
--  version = "1.2.12";
-+  version = "1.2.13";
- 
-   src = fetchurl {
-     # To find the most recent version go to
-     # https://support.epson.net/linux/Printer/LSB_distribution_pages/en/escpr2.php
-     # and retreive the download link for source package for x86 CPU
--    url = "https://download3.ebz.epson.net/dsc/f/03/00/15/98/70/f6a682eeeba1fd8bdf2ac112d5e1111d951c64a6/epson-inkjet-printer-escpr2-1.2.12-1.src.rpm";
--    sha256 = "sha256-7OkDlYhfQ/S3OD5QeN7DgNK0+LHabIm8zErtUDYcqwo=";
-+    url = "https://download3.ebz.epson.net/dsc/f/03/00/16/00/23/60c57d2774eea9b27d2c636f0c3615b8619291b3/epson-inkjet-printer-escpr2-1.2.13-1.src.rpm";
-+    sha256 = "sha256-yOZqeNrtC28OucY5HOT6OY6qqvLSGh1LTIXbIB7VNrY=";
-   };
- 
-   unpackPhase = ''
-@@ -29,14 +30,18 @@ stdenv.mkDerivation rec {
-     runHook postUnpack
-   '';
- 
--  patches = [ ./cups-filter-ppd-dirs.patch ];
--
-   buildInputs = [ cups ];
-   nativeBuildInputs = [
-+    autoreconfHook
-     rpm
-     cpio
-   ];
- 
-+  configureFlags = [
-+    "--with-cupsfilterdir=${builtins.placeholder "out"}/lib/cups/filter"
-+    "--with-cupsppddir=${builtins.placeholder "out"}/share/cups/model"
-+  ];
-+
-   meta = with lib; {
-     homepage = "http://download.ebz.epson.net/dsc/search/01/search/";
-     description = "ESC/P-R 2 Driver (generic driver)";
+### Expected behavior
+vscode-fhs should build successfully (its dependencies should be supported on aarch64-darwin). Alternatively, vscode-fhs should not be marked as supported on aarch64-darwin (and probably also x86_64-darwin as well).
+
+### Screenshots
+NA
+
+### Additional context
+NA
+
+### Notify maintainers
+
+@eadwu @Synthetica9 @bobby285271 @JohnRTitor
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.2.0, macOS 14.2.1`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330735

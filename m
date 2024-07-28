@@ -1,17 +1,32 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openfortivpn-webview: init at 1.2.0
-Date: Sun, 28 Jul 2024 19:52:38 +0000
-Message-ID: <302409.c2254626439@nixpkgs.nixlore.dev>
-In-Reply-To: <302409@nixpkgs.nixlore.dev>
-References: <302409@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 23:31:52 +0000
+Message-ID: <302409.rc1694359018@nixpkgs.nixlore.dev>
+In-Reply-To: <302409.patch.a45a079bbc27@nixpkgs.nixlore.dev>
+References: <302409@nixpkgs.nixlore.dev> <302409.patch.a45a079bbc27@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302409#issuecomment-2254626439
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302409#discussion_r1694359018
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/op/openfortivpn-webview/package.nix b/pkgs/by-name/op/openfortivpn-webview/package.nix
+> @@ -0,0 +1,41 @@
+> [...]
+> +let
+> +  version = "1.2.0";
+> +in
+> +
+> +buildNpmPackage {
+> +  inherit version;
+> +
+> +  pname = "openfortivpn-webview";
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1865
+```suggestion
+in
+buildNpmPackage {
+  pname = "openfortivpn-webview";
+  inherit version;
+```

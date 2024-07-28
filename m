@@ -1,15 +1,17 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsLLVM.makeBinaryWrapper
-Date: Sun, 28 Jul 2024 03:22:57 +0000
-Message-ID: <330059.closed.1722136977@nixpkgs.nixlore.dev>
-In-Reply-To: <330059@nixpkgs.nixlore.dev>
-References: <330059@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lightgbm: 4.4.0 -> 4.5.0
+Date: Sun, 28 Jul 2024 03:23:33 +0000
+Message-ID: <330358.r2203259000@nixpkgs.nixlore.dev>
+In-Reply-To: <330358@nixpkgs.nixlore.dev>
+References: <330358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330059
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330358#pullrequestreview-2203259000
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] jre_minimal: convert `passthru.tests` to an attribute set and fix pre/post hook running
-Date: Sun, 28 Jul 2024 18:00:04 +0000
-Message-ID: <299046.c2254596275@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 23:30:53 +0000
+Message-ID: <299046.rc1694358805@nixpkgs.nixlore.dev>
 In-Reply-To: <299046@nixpkgs.nixlore.dev>
 References: <299046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299046#issuecomment-2254596275
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/299046#discussion_r1694358805
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -54,6 +54,8 @@
+>  
+>  - `buildbot` was updated to 4.0, the AngularJS frontend has been replaced by a React frontend, see the [upstream release notes](https://docs.buildbot.net/current/manual/upgrading/4.0-upgrade.html).
+>  
+> +- `jre_minimal.tests` is now an attribute set of package tests instead of a list, making it easier to access individual test cases. This change does not affect the CI, since `nix-build jre_minimal.tests` still works.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4332
+I don't think this is noteworthy at all.

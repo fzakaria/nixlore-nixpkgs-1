@@ -1,86 +1,49 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "allout58" <allout58@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pprintpp: drop nose dependency; change source
-Date: Sun, 28 Jul 2024 18:33:05 +0000
-Message-ID: <330705.patch.76453af3d1c7@nixpkgs.nixlore.dev>
-In-Reply-To: <330705@nixpkgs.nixlore.dev>
-References: <330705@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] ersatztv: init at 0.8.7-beta; nixos/ersatztv init module
+Date: Sun, 28 Jul 2024 18:33:12 +0000
+Message-ID: <330706@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330705/commits/76453af3d1c7634bfabfe9268d9de77922df24a6
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330706
+X-GitHub-Login: allout58
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pprintpp/default.nix       | 34 +++++--------------
- 1 file changed, 8 insertions(+), 26 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pprintpp/default.nix b/pkgs/development/python-modules/pprintpp/default.nix
-index 904e067b6c0a..d791e77972b9 100644
---- a/pkgs/development/python-modules/pprintpp/default.nix
-+++ b/pkgs/development/python-modules/pprintpp/default.nix
-@@ -2,9 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchpatch,
--  fetchPypi,
--  nose,
--  parameterized,
-+  fetchFromGitHub,
-   pytestCheckHook,
-   pythonOlder,
-   setuptools,
-@@ -12,22 +10,19 @@
- 
- buildPythonPackage rec {
-   pname = "pprintpp";
--  version = "0.4.0";
-+  version = "0.4.0-unstable-2022-05-31";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-6oJhCOLH9J3G1mx1KXPD/JdJFCp5jWslTh4wHP28ZAM=";
-+  src = fetchFromGitHub {
-+    owner = "joaonc";
-+    repo = "pprintpp2";
-+    rev = "303f0652c9420f2cf0a0f4fe1907377508a17b3d"; # no tags
-+    hash = "sha256-rjOf38m5mzIyJ3aVrD0+WQuzIyFjfa/4zmpFGGhF2hs=";
-   };
- 
-   patches = [
--    # Replace nose-parameterized with parameterized, https://github.com/wolever/pprintpp/pull/21
--    (fetchpatch {
--      url = "https://github.com/wolever/pprintpp/commit/873217674cc824b4c1cfdad4867c560c60e8d806.patch";
--      hash = "sha256-Y+2yVUkDHkwo49ynNHYXVXJpX4DfVYJ0CWKgzFX/HWc=";
--    })
-     # Remove "U" move from open(), https://github.com/wolever/pprintpp/pull/31
-     (fetchpatch {
-       name = "remove-u.patch";
-@@ -38,22 +33,9 @@ buildPythonPackage rec {
- 
-   build-system = [ setuptools ];
- 
--  nativeCheckInputs = [
--    nose
--    parameterized
--    pytestCheckHook
--  ];
--
-   pythonImportsCheck = [ "pprintpp" ];
- 
--  pytestFlagsArray = [ "test.py" ];
--
--  disabledTests = [
--    # AttributeError: 'EncodedFile' object has no attribute 'getvalue'
--    "test_pp"
--    "test_pp_pprint"
--    "test_fmt"
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = with lib; {
-     description = "Drop-in replacement for pprint that's actually pretty";
+This adds the package and nixos module for [ErsatzTV](https://ersatztv.org/)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330706
+base-commit: df70905630af5cdb524dc46c5954fbe800284e0c

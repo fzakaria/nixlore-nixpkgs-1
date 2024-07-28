@@ -1,15 +1,15 @@
-From: "katrinafyi" <katrinafyi@users.noreply.github.com>
+From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: ocamlPackages.bap 2.5.0 -> unstable?
-Date: Sat, 27 Jul 2024 00:46:06 +0000
-Message-ID: <297117.c2253681740@nixpkgs.nixlore.dev>
-In-Reply-To: <297117@nixpkgs.nixlore.dev>
-References: <297117@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add nixos/ly module and package update
+Date: Sun, 28 Jul 2024 00:38:02 +0000
+Message-ID: <297434.c2254295775@nixpkgs.nixlore.dev>
+In-Reply-To: <297434@nixpkgs.nixlore.dev>
+References: <297434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297117#issuecomment-2253681740
-X-GitHub-Login: katrinafyi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#issuecomment-2254295775
+X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Some experimentation has found this trickier and less beneficial than anticipated. I'll leave it to someone else if desired.
+v1.0.1 released, rebased on master and format files.

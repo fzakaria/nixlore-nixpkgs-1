@@ -1,27 +1,21 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] plasma-panel-colorizer: init at 0.5.2
-Date: Sun, 28 Jul 2024 12:26:30 +0000
-Message-ID: <329669.rc1694236359@nixpkgs.nixlore.dev>
-In-Reply-To: <329669.rc1694234990@nixpkgs.nixlore.dev>
-References: <329669@nixpkgs.nixlore.dev> <329669.rc1694234990@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 12:43:14 +0000
+Message-ID: <329669.c2254506174@nixpkgs.nixlore.dev>
+In-Reply-To: <329669@nixpkgs.nixlore.dev>
+References: <329669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329669#discussion_r1694236359
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329669#issuecomment-2254506174
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +stdenv.mkDerivation (finalAttrs: {
-> +  pname = "plasma-panel-colorizer";
-> +  version = "0.5.2";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "luisbocanegra";
-> +    repo = "plasma-panel-colorizer";
-> +    rev = "v${finalAttrs.version}";
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Done.
+Result of `nixpkgs-review pr 329669` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- plasma-panel-colorizer

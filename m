@@ -1,15 +1,27 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] wvdial, wvstreams: init
-Date: Sun, 28 Jul 2024 16:49:33 +0000
-Message-ID: <330448.merged.1722185373@nixpkgs.nixlore.dev>
-In-Reply-To: <330448@nixpkgs.nixlore.dev>
-References: <330448@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python312Packages.python-etcd:_0.4.5_->_0.5.0-u?= =?utf-8?q?nstable-2023-10-31;_dr=E2=80=A6?=
+Date: Sun, 28 Jul 2024 16:52:06 +0000
+Message-ID: <330438.rc1694282236@nixpkgs.nixlore.dev>
+In-Reply-To: <330438.patch.e061d3e939d4@nixpkgs.nixlore.dev>
+References: <330438@nixpkgs.nixlore.dev> <330438.patch.e061d3e939d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330448
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330438#discussion_r1694282236
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc83c7cf5798ebb297c20a1c42d4b18e610f2d04.
+> diff --git a/pkgs/development/python-modules/python-etcd/default.nix b/pkgs/development/python-modules/python-etcd/default.nix
+> @@ -1,41 +1,45 @@
+> [...]
+>  
+> -  buildInputs = [
+> -    nose
+> +  build-system = [ setuptools ];
+> +
+> +  dependencies = [
+>      mock
+>      pyopenssl
+
+These are only required for testing, so they should go in `nativeCheckInputs`.

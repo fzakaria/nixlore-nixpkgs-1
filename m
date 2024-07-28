@@ -1,25 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "ThePuzzlemaker" <ThePuzzlemaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: fix compiling with llvm
-Date: Sun, 28 Jul 2024 02:00:42 +0000
-Message-ID: <329823.rc1694044427@nixpkgs.nixlore.dev>
-In-Reply-To: <329823.rc1694040360@nixpkgs.nixlore.dev>
-References: <329823@nixpkgs.nixlore.dev> <329823.rc1694040360@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vatprism: init at 0.3.5
+Date: Sun, 28 Jul 2024 02:39:22 +0000
+Message-ID: <329794.rc1694047856@nixpkgs.nixlore.dev>
+In-Reply-To: <329794.rc1693931113@nixpkgs.nixlore.dev>
+References: <329794@nixpkgs.nixlore.dev> <329794.rc1693931113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329823#discussion_r1694044427
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329794#discussion_r1694047856
+X-GitHub-Login: ThePuzzlemaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/elfutils/default.nix b/pkgs/development/tools/misc/elfutils/default.nix
-> @@ -105,4 +105,6 @@ stdenv.mkDerivation rec {
->      license = with licenses; [ gpl2Only lgpl3Plus gpl3Plus ];
->      maintainers = with maintainers; [ eelco r-burns ];
->    };
-> -}
-> +} // lib.optionalAttrs (stdenv.targetPlatform.useLLVM or false) {
-> +  NIX_CFLAGS_COMPILE = "-Wno-unused-private-field";
-> +})
+> diff --git a/pkgs/by-name/va/vatprism/package.nix b/pkgs/by-name/va/vatprism/package.nix
+> @@ -0,0 +1,98 @@
+> [...]
+> +      desktopName = "VATprism";
+> +      exec = "vatprism";
+> +      terminal = false;
+> +      icon = "vatprism";
+> +    })
+> +  ];
+> +
+> +  mvnHash = "sha256-9uyNCUqnMgpiwm2kz544pWNB/SkRpASm2Dln0e4yZos=";
 
-Wouldn't that affect the rebuild count?
+I'm honestly not setup to build/run on aarch64-linux, but I can add this.

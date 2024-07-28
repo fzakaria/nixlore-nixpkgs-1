@@ -1,48 +1,55 @@
-From: =?utf-8?q?C=C3=A9sar_Gonz=C3=A1lez_Gir=C3=B3n?= <58153130+Gambled23@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rquickshare: 0.8.2 -> 0.10.2
-Date: Sun, 28 Jul 2024 01:07:47 +0000
-Message-ID: <330551.patch.c9f3e91a2ea1@nixpkgs.nixlore.dev>
-In-Reply-To: <330551@nixpkgs.nixlore.dev>
-References: <330551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.anthropic: 0.28.1 -> 0.31.2
+Date: Sun, 28 Jul 2024 01:08:29 +0000
+Message-ID: <330371.c2254301046@nixpkgs.nixlore.dev>
+In-Reply-To: <330371@nixpkgs.nixlore.dev>
+References: <330371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330551/commits/c9f3e91a2ea11d4da84a63693300fe0ba680855d
-X-GitHub-Login: Gambled23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330371#issuecomment-2254301046
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rq/rquickshare/package.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+Result of `nixpkgs-review pr 330371` at 5170187e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/rq/rquickshare/package.nix b/pkgs/by-name/rq/rquickshare/package.nix
-index 6f47876dc2e4..b738690c65c9 100644
---- a/pkgs/by-name/rq/rquickshare/package.nix
-+++ b/pkgs/by-name/rq/rquickshare/package.nix
-@@ -5,19 +5,19 @@
- }:
- let
-   pname = "rquickshare";
--  version = "0.8.2";
-+  version = "0.10.2";
-   src = fetchurl {
--    url = "https://github.com/Martichou/rquickshare/releases/download/v${version}/r-quick-share_${version}_amd64.AppImage";
--    hash = "sha256-0r8G3f46nHfTeReai4mWCykyx65AoaoGc0L7nrGEhTQ=";
-+    url = "https://github.com/Martichou/rquickshare/releases/download/v${version}/r-quick-share-main_v${version}_glibc-2.39_amd64.AppImage";
-+    hash = "sha256-VbHz9bSob3XSt7ut3jAiSl1/AV+Jw+SOP1mWBI5ggYQ=";
-   };
-   appimageContents = appimageTools.extractType2 { inherit pname version src; };
- in
- appimageTools.wrapType2 {
-   inherit pname version src;
-   extraInstallCommands = ''
--    install -Dm444 ${appimageContents}/r-quick-share.desktop -t $out/share/applications
--    substituteInPlace $out/share/applications/r-quick-share.desktop \
--      --replace-fail 'Exec=r-quick-share' 'Exec=rquickshare %u'
-+    install -Dm444 ${appimageContents}/rquickshare.desktop -t $out/share/applications
-+    substituteInPlace $out/share/applications/rquickshare.desktop \
-+      --replace-fail 'Exec=rquickshare' 'Exec=rquickshare %u'
-     cp -r ${appimageContents}/usr/share/icons $out/share
-   '';
- 
+  1 package marked as broken and skipped:
+
+- khoj
+
+  2 packages failed to build:
+
+- open-webui
+- python312Packages.langchain-chroma
+
+  28 packages built successfully:
+
+- nixpkgs-manual
+- pentestgpt
+- python311Packages.anthropic
+- python311Packages.instructor
+- python311Packages.langchain
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-chroma
+- python311Packages.langchain-community
+- python311Packages.langchain-core
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-openai
+- python311Packages.langchain-text-splitters
+- python311Packages.langgraph
+- python311Packages.langsmith
+- python312Packages.anthropic
+- python312Packages.instructor
+- python312Packages.langchain
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-community
+- python312Packages.langchain-core
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-openai
+- python312Packages.langchain-text-splitters
+- python312Packages.langgraph
+- python312Packages.langsmith
+- shell-gpt

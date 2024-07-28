@@ -1,15 +1,17 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Treewide: remove inactive maintainer viric
-Date: Sun, 28 Jul 2024 14:45:02 +0000
-Message-ID: <330232.c2254543719@nixpkgs.nixlore.dev>
-In-Reply-To: <330232@nixpkgs.nixlore.dev>
-References: <330232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-plugin-blurredwallpaper: init at 3.1.0
+Date: Sun, 28 Jul 2024 14:45:39 +0000
+Message-ID: <330375.r2203505922@nixpkgs.nixlore.dev>
+In-Reply-To: <330375@nixpkgs.nixlore.dev>
+References: <330375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330232#issuecomment-2254543719
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330375#pullrequestreview-2203505922
+X-GitHub-Login: dr460nf1r3
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I will fix empty maintainer lists using the `with` expression in a follow up PR.
+Approved.
+
+Reviewed-by: dr460nf1r3 <dr460nf1r3@users.noreply.github.com>

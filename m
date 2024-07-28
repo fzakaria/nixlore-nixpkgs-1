@@ -1,19 +1,17 @@
-From: "hax404" <hax404@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] nixos/systemd-networkd: add PREF64 related options
-Date: Sat, 27 Jul 2024 18:58:50 +0000
-Message-ID: <327190.c2254228109@nixpkgs.nixlore.dev>
-In-Reply-To: <327190@nixpkgs.nixlore.dev>
-References: <327190@nixpkgs.nixlore.dev>
+Subject: Re: `Cargo.lock` considered harmful
+Date: Sun, 28 Jul 2024 04:33:39 +0000
+Message-ID: <327063.c2254340238@nixpkgs.nixlore.dev>
+In-Reply-To: <327063@nixpkgs.nixlore.dev>
+References: <327063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327190#issuecomment-2254228109
-X-GitHub-Login: hax404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327063#issuecomment-2254340238
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > So the options are not compatible to the master branch.
-> 
-> Is the compatibility the same as the rest of the 24.05 networkd options are with master? I thought the old structure was made into warnings on master, not incompatible.
+> Of course if we have computed derivations as in [NixOS/rfcs#92](https://github.com/NixOS/rfcs/pull/92) than we could make this whole thing a lot more elegant and compute these crate fetcher derivation at build time instead of runtime.
 
-It should be compatible. I did not test it. When backporting, the question was if I use the code as it is and add the function `mkSubsectionType` from master or if I change to code to make it fit into the old structure.
+Dynamic derivations are still not complete, but it would be great to have some help putting the final touches on it and starting to build out the necessary libraries and user-facing components.

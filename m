@@ -1,200 +1,144 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] testers.shellcheck: init
-Date: Sun, 28 Jul 2024 11:31:46 +0000
-Message-ID: <330623.patch.2b357c3d6e4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixos/activation-script: Add lib.sh with warn()
+Date: Sun, 28 Jul 2024 11:31:47 +0000
+Message-ID: <330623.patch.b096badfebff@nixpkgs.nixlore.dev>
 In-Reply-To: <330623@nixpkgs.nixlore.dev>
 References: <330623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330623/commits/2b357c3d6e4fab27838202fadcfcf937ad107de6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330623/commits/b096badfebff08eee540fc7a3d73cd58ed24fe42
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Needed for testing upcoming commit.
-
-(cherry picked from commit 3fb14db08a2f7b48427bdb39372f89bcab16df39)
+(cherry picked from commit 1022da85abc8df47c7a4b7e8791ecbabd3d0770c)
 ---
- doc/build-helpers/testers.chapter.md          | 49 +++++++++++++++++++
- pkgs/build-support/testers/default.nix        |  2 +
- .../testers/shellcheck/example.sh             |  3 ++
- .../testers/shellcheck/tester.nix             | 28 +++++++++++
- .../testers/shellcheck/tests.nix              | 38 ++++++++++++++
- pkgs/build-support/testers/test/default.nix   |  2 +
- 6 files changed, 122 insertions(+)
- create mode 100644 pkgs/build-support/testers/shellcheck/example.sh
- create mode 100644 pkgs/build-support/testers/shellcheck/tester.nix
- create mode 100644 pkgs/build-support/testers/shellcheck/tests.nix
+ .../system/activation/activation-script.nix   |  2 ++
+ nixos/modules/system/activation/lib/lib.sh    |  5 +++
+ nixos/modules/system/activation/lib/test.nix  | 36 +++++++++++++++++++
+ nixos/modules/system/activation/lib/test.sh   | 34 ++++++++++++++++++
+ nixos/tests/all-tests.nix                     |  1 +
+ 5 files changed, 78 insertions(+)
+ create mode 100644 nixos/modules/system/activation/lib/lib.sh
+ create mode 100644 nixos/modules/system/activation/lib/test.nix
+ create mode 100755 nixos/modules/system/activation/lib/test.sh
 
-diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-index 34cfc00a4953..9b2dbcd8365d 100644
---- a/doc/build-helpers/testers.chapter.md
-+++ b/doc/build-helpers/testers.chapter.md
-@@ -116,6 +116,55 @@ It has two modes:
+diff --git a/nixos/modules/system/activation/activation-script.nix b/nixos/modules/system/activation/activation-script.nix
+index fc29aa3cb2f7..195ad31b1e56 100644
+--- a/nixos/modules/system/activation/activation-script.nix
++++ b/nixos/modules/system/activation/activation-script.nix
+@@ -33,6 +33,8 @@ let
+     ''
+       #!${pkgs.runtimeShell}
  
- : The `lychee` package to use.
++      source ${./lib/lib.sh}
++
+       systemConfig='@out@'
  
-+## `shellcheck` {#tester-shellcheck}
-+
-+Runs files through `shellcheck`, a static analysis tool for shell scripts.
-+
-+:::{.example #ex-shellcheck}
-+# Run `testers.shellcheck`
-+
-+A single script
-+
-+```nix
-+testers.shellcheck {
-+  name = "shellcheck";
-+  src = ./script.sh;
-+}
-+```
-+
-+Multiple files
-+
-+```nix
-+let
-+  inherit (lib) fileset;
-+in
-+testers.shellcheck {
-+  name = "shellcheck";
-+  src = fileset.toSource {
-+    root = ./.;
-+    fileset = fileset.unions [
-+      ./lib.sh
-+      ./nixbsd-activate
-+    ];
-+  };
-+}
-+```
-+
-+:::
-+
-+### Inputs {#tester-shellcheck-inputs}
-+
-+[`src` (path or string)]{#tester-shellcheck-param-src}
-+
-+: The path to the shell script(s) to check.
-+  This can be a single file or a directory containing shell files.
-+  All files in `src` will be checked, so you may want to provide `fileset`-based source instead of a whole directory.
-+
-+### Return value {#tester-shellcheck-return}
-+
-+A derivation that runs `shellcheck` on the given script(s).
-+The build will fail if `shellcheck` finds any issues.
-+
- ## `testVersion` {#tester-testVersion}
- 
- Checks that the output from running a command contains the specified version string in it as a whole word.
-diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
-index dbf9a6d6cb05..f70b54461141 100644
---- a/pkgs/build-support/testers/default.nix
-+++ b/pkgs/build-support/testers/default.nix
-@@ -151,4 +151,6 @@
-   hasPkgConfigModules = callPackage ./hasPkgConfigModules/tester.nix { };
- 
-   testMetaPkgConfig = callPackage ./testMetaPkgConfig/tester.nix { };
-+
-+  shellcheck = callPackage ./shellcheck/tester.nix { };
- }
-diff --git a/pkgs/build-support/testers/shellcheck/example.sh b/pkgs/build-support/testers/shellcheck/example.sh
+       export PATH=/empty
+diff --git a/nixos/modules/system/activation/lib/lib.sh b/nixos/modules/system/activation/lib/lib.sh
 new file mode 100644
-index 000000000000..7e89bf37d3cc
+index 000000000000..5ecf94e81604
 --- /dev/null
-+++ b/pkgs/build-support/testers/shellcheck/example.sh
-@@ -0,0 +1,3 @@
-+#!/usr/bin/env bash
++++ b/nixos/modules/system/activation/lib/lib.sh
+@@ -0,0 +1,5 @@
++# shellcheck shell=bash
 +
-+echo $@
-diff --git a/pkgs/build-support/testers/shellcheck/tester.nix b/pkgs/build-support/testers/shellcheck/tester.nix
-new file mode 100644
-index 000000000000..66f048f23095
---- /dev/null
-+++ b/pkgs/build-support/testers/shellcheck/tester.nix
-@@ -0,0 +1,28 @@
-+# Dependencies (callPackage)
-+{ lib, stdenv, shellcheck }:
-+
-+# testers.shellcheck function
-+# Docs: doc/build-helpers/testers.chapter.md
-+# Tests: ./tests.nix
-+{ src }:
-+let
-+  inherit (lib) fileset pathType isPath;
-+in
-+stdenv.mkDerivation {
-+  name = "run-shellcheck";
-+  src =
-+    if isPath src && pathType src == "regular" # note that for strings this would have been IFD, which we prefer to avoid
-+    then fileset.toSource { root = dirOf src; fileset = src; }
-+    else src;
-+  nativeBuildInputs = [ shellcheck ];
-+  doCheck = true;
-+  dontConfigure = true;
-+  dontBuild = true;
-+  checkPhase = ''
-+    find . -type f -print0 \
-+      | xargs -0 shellcheck
-+  '';
-+  installPhase = ''
-+    touch $out
-+  '';
++warn() {
++    printf "\033[1;35mwarning:\033[0m %s\n" "$*" >&2
 +}
-diff --git a/pkgs/build-support/testers/shellcheck/tests.nix b/pkgs/build-support/testers/shellcheck/tests.nix
+diff --git a/nixos/modules/system/activation/lib/test.nix b/nixos/modules/system/activation/lib/test.nix
 new file mode 100644
-index 000000000000..855aa14afead
+index 000000000000..39886d305195
 --- /dev/null
-+++ b/pkgs/build-support/testers/shellcheck/tests.nix
-@@ -0,0 +1,38 @@
++++ b/nixos/modules/system/activation/lib/test.nix
+@@ -0,0 +1,36 @@
 +# Run:
-+#   nix-build -A tests.testers.shellcheck
-+
-+{ lib, testers, runCommand }:
++#   nix-build -A nixosTests.activation-lib
++{ lib, stdenv, testers }:
 +let
 +  inherit (lib) fileset;
++
++  runTests = stdenv.mkDerivation {
++    name = "tests-activation-lib";
++    src = fileset.toSource {
++      root = ./.;
++      fileset = fileset.unions [
++        ./lib.sh
++        ./test.sh
++      ];
++    };
++    buildPhase = ":";
++    doCheck = true;
++    postUnpack = ''
++      patchShebangs --build .
++    '';
++    checkPhase = ''
++      ./test.sh
++    '';
++    installPhase = ''
++      touch $out
++    '';
++  };
++
++  runShellcheck = testers.shellcheck {
++    src = runTests.src;
++  };
++
 +in
 +lib.recurseIntoAttrs {
-+
-+  example-dir = runCommand "test-testers-shellcheck-example-dir" {
-+    failure = testers.testBuildFailure
-+      (testers.shellcheck {
-+        src = fileset.toSource {
-+          root = ./.;
-+          fileset = fileset.unions [
-+            ./example.sh
-+          ];
-+        };
-+      });
-+  } ''
-+    log="$failure/testBuildFailure.log"
-+    echo "Checking $log"
-+    grep SC2068 "$log"
-+    touch $out
-+  '';
-+
-+  example-file = runCommand "test-testers-shellcheck-example-file" {
-+    failure = testers.testBuildFailure
-+      (testers.shellcheck {
-+        src = ./example.sh;
-+      });
-+  } ''
-+    log="$failure/testBuildFailure.log"
-+    echo "Checking $log"
-+    grep SC2068 "$log"
-+    touch $out
-+  '';
++  inherit runTests runShellcheck;
 +}
-diff --git a/pkgs/build-support/testers/test/default.nix b/pkgs/build-support/testers/test/default.nix
-index a815fe63e416..d719b0f349e4 100644
---- a/pkgs/build-support/testers/test/default.nix
-+++ b/pkgs/build-support/testers/test/default.nix
-@@ -16,6 +16,8 @@ lib.recurseIntoAttrs {
- 
-   hasPkgConfigModules = pkgs.callPackage ../hasPkgConfigModules/tests.nix { };
- 
-+  shellcheck = pkgs.callPackage ../shellcheck/tests.nix { };
+diff --git a/nixos/modules/system/activation/lib/test.sh b/nixos/modules/system/activation/lib/test.sh
+new file mode 100755
+index 000000000000..9b146383ad4b
+--- /dev/null
++++ b/nixos/modules/system/activation/lib/test.sh
+@@ -0,0 +1,34 @@
++#!/usr/bin/env bash
 +
-   runNixOSTest-example = pkgs-with-overlay.testers.runNixOSTest ({ lib, ... }: {
-     name = "runNixOSTest-test";
-     nodes.machine = { pkgs, ... }: {
++# Run:
++#   ./test.sh
++# or:
++#   nix-build -A nixosTests.activation-lib
++
++cd "$(dirname "${BASH_SOURCE[0]}")"
++set -euo pipefail
++
++# report failure
++onerr() {
++  set +e
++  # find failed statement
++  echo "call trace:"
++  local i=0
++  while t="$(caller $i)"; do
++    line="${t%% *}"
++    file="${t##* }"
++    echo "  $file:$line" >&2
++    ((i++))
++  done
++  # red
++  printf "\033[1;31mtest failed\033[0m\n" >&2
++  exit 1
++}
++trap onerr ERR
++
++source ./lib.sh
++
++(warn hi, this works >/dev/null) 2>&1 | grep -E $'.*warning:.* hi, this works' >/dev/null
++
++# green
++printf "\033[1;32mok\033[0m\n"
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 08f67d16b5c5..624fb6813517 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -294,6 +294,7 @@ in {
+   esphome = handleTest ./esphome.nix {};
+   etc = pkgs.callPackage ../modules/system/etc/test.nix { inherit evalMinimalConfig; };
+   activation = pkgs.callPackage ../modules/system/activation/test.nix { };
++  activation-lib = pkgs.callPackage ../modules/system/activation/lib/test.nix { };
+   activation-var = runTest ./activation/var.nix;
+   activation-nix-channel = runTest ./activation/nix-channel.nix;
+   activation-etc-overlay-mutable = runTest ./activation/etc-overlay-mutable.nix;

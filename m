@@ -1,31 +1,19 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Schweber" <Schweber@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] emacs: teach elisp builders the finalAttrs pattern
-Date: Sun, 28 Jul 2024 07:10:33 +0000
-Message-ID: <330589.rc1694129180@nixpkgs.nixlore.dev>
-In-Reply-To: <330589.rc1694126870@nixpkgs.nixlore.dev>
-References: <330589@nixpkgs.nixlore.dev> <330589.rc1694126870@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nh: system fails to boot if `flake` is not set/set to a wrong value
+Date: Sun, 28 Jul 2024 07:12:58 +0000
+Message-ID: <330571.c2254371731@nixpkgs.nixlore.dev>
+In-Reply-To: <330571@nixpkgs.nixlore.dev>
+References: <330571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330589#discussion_r1694129180
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330571#issuecomment-2254371731
+X-GitHub-Login: Schweber
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/build-support/elpa.nix b/pkgs/applications/editors/emacs/build-support/elpa.nix
-> @@ -3,21 +3,24 @@
-> [...]
-> +  libBuildHelper = import ./lib-build-helper.nix { inherit lib; };
->  
->  in
->  
-> +libBuildHelper.extendMkDerivation { } genericBuild (finalAttrs:
-> +
->  { pname
->  , version
+While trying to reproduce the issue to provide "clean" logs i noticed that i can't reproduce it now from my working system.
 
-This is not a package.  It is a build helper (or builder).
+I had several issues yesterday while synching my desktop pc from my laptop including changes to the system etc. and that must have played a part. The problems were finally gone after i set the `flake` value in `configuration.nix` again  but apparently that was just a part of it.
 
-It still works if `version` is removed.  However, as I said above, it should not be removed.
-
->  These unused parameters serve as the interface and documentation of the build helper, providing information about the expected parameters to both and the Nix interpreter and people reading the Nix expression
+I'm closing this issue as i can't reproduce it now, sorry.

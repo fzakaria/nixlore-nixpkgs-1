@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ray: 2.32.0 -> 2.33.0
-Date: Sun, 28 Jul 2024 21:46:05 +0000
-Message-ID: <330006.merged.1722203165@nixpkgs.nixlore.dev>
-In-Reply-To: <330006@nixpkgs.nixlore.dev>
-References: <330006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-panel-colorizer: init at 0.5.2
+Date: Sun, 28 Jul 2024 23:29:55 +0000
+Message-ID: <329669.rc1694358644@nixpkgs.nixlore.dev>
+In-Reply-To: <329669.patch.d8d48a5a4f5e@nixpkgs.nixlore.dev>
+References: <329669@nixpkgs.nixlore.dev> <329669.patch.d8d48a5a4f5e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330006
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329669#discussion_r1694358644
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6757ddeee06b645e9170b5ddf3360c51521ad399.
+> diff --git a/pkgs/by-name/pl/plasma-panel-colorizer/package.nix b/pkgs/by-name/pl/plasma-panel-colorizer/package.nix
+> @@ -0,0 +1,36 @@
+> [...]
+> +    rev = "refs/tags/v${finalAttrs.version}";
+> +    hash = "sha256-+JweNB+zjbXh6Htyvu2vgogAr5Fl5wDPCpm6GV18NJ0=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    kdePackages.extra-cmake-modules
+> +    kdePackages.plasma-desktop
+
+plasma-desktop should probably go to buildInputs

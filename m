@@ -1,51 +1,49 @@
 From: "RomeoV" <RomeoV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Python `mlflow` package: missing propagated build input `setuptools`
-Date: Sun, 28 Jul 2024 23:50:57 +0000
-Message-ID: <330746@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.mlflow: add `setuptools` to `propagatedBuildInputs`
+Date: Sun, 28 Jul 2024 23:59:36 +0000
+Message-ID: <330747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330746
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330747
 X-GitHub-Login: RomeoV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
-The python package `mlflow` is calling `import pkg_resources` internally and fails because `setuptools` are not available.
-This crashes trying to load `mlflow` library or trying to launch the `mlflow-server` executable.
+## Description of changes
 
-### Steps to reproduce
-Try to import mlflow:
-``` nix
-nix-shell -p 'python3.withPackages (ps: with ps; [ mlflow ])' --run "python -c 'import mlflow'"
-this derivation will be built:
-  /nix/store/rsz95d827b8hj28jdh0c74vna1r29sss-python3-3.11.9-env.drv
-  [...]
-  File "/nix/store/7033g1fvcjdpz9s50pxaqcgss1bm3p7b-python3-3.11.9-env/lib/python3.11/site-packages/mlflow/utils/requirements_utils.py", line 20, in <module>
-    import pkg_resources  # noqa: TID251
-    ^^^^^^^^^^^^^^^^^^^^
-ModuleNotFoundError: No module named 'pkg_resources'
-```
-but can be fixed by also loading the `setuptools` package.
-``` sh
-nix-shell -p 'python3.withPackages (ps: with ps; [ mlflow setuptools ])' --run "python -c 'import mlflow'"
-# works
+Fixes #330746.
 
+## Things done
 
-## Technical details
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-``` sh
-[nix-shell:/nix/store]# nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.42, NixOS, 24.05 (Uakari), 24.05.20240727.8c50662`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.23.3`
- - channels(root): `"nixos-23.05"`
- - nixpkgs: `/nix/store/d6533m6b80n3c9lia5kvaz59ad3fynwk-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.05 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) (or backporting [23.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2305.section.md) and [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/330746
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330747
+base-commit: 54dbf4a10bb5ffc473f021e3ea8f6e49b9576d28

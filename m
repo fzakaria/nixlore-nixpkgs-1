@@ -1,51 +1,70 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.lottie: init at 0.7.0
-Date: Sun, 28 Jul 2024 13:27:08 +0000
-Message-ID: <330649@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.lottie: init at 0.7.0
+Date: Sun, 28 Jul 2024 13:27:09 +0000
+Message-ID: <330649.patch.a93cfa6bc08d@nixpkgs.nixlore.dev>
+In-Reply-To: <330649@nixpkgs.nixlore.dev>
+References: <330649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330649/commits/a93cfa6bc08df9400fe3c0209e773cee50bf95d8
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-See https://pypi.org/project/lottie/
-
-I am currently in the process of packaging https://github.com/modmail-dev/modmail, which depends on this module
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ .../python-modules/lottie/default.nix         | 30 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 32 insertions(+)
+ create mode 100644 pkgs/development/python-modules/lottie/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330649
-base-commit: 6badbad9f0925bd35e8ca64b4c14b85b1d8fcbb3
+diff --git a/pkgs/development/python-modules/lottie/default.nix b/pkgs/development/python-modules/lottie/default.nix
+new file mode 100644
+index 000000000000..a1ced236e8c8
+--- /dev/null
++++ b/pkgs/development/python-modules/lottie/default.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  buildPythonPackage,
++  distutils,
++  fetchPypi,
++  setuptools,
++}:
++buildPythonPackage rec {
++  pname = "lottie";
++  version = "0.7.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-oyQvi6NwUfvddQPs0WggOgjkrybxe+LsygimSvHn08E=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ distutils ];
++
++  pythonImportsCheck = [ "lottie" ];
++
++  meta = with lib; {
++    description = "Framework to work with lottie files and telegram animated stickers (tgs)";
++    homepage = "https://gitlab.com/mattbas/python-lottie/";
++    license = licenses.agpl3Plus;
++    maintainers = with maintainers; [ Scrumplex ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7c5ac7cbb3fc..85186cb6ef06 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7235,6 +7235,8 @@ self: super: with self; {
+ 
+   losant-rest = callPackage ../development/python-modules/losant-rest { };
+ 
++  lottie = callPackage ../development/python-modules/lottie { };
++
+   lpc-checksum = callPackage ../development/python-modules/lpc-checksum { };
+ 
+   lrcalc-python = callPackage ../development/python-modules/lrcalc-python { };

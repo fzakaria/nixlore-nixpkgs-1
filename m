@@ -1,27 +1,42 @@
-From: "antholeole" <antholeole@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kakounePlugins.hop-kak: init at 0.2.0
-Date: Sun, 28 Jul 2024 19:10:25 +0000
-Message-ID: <328538.rc1694307649@nixpkgs.nixlore.dev>
-In-Reply-To: <328538.rc1693829718@nixpkgs.nixlore.dev>
-References: <328538@nixpkgs.nixlore.dev> <328538.rc1693829718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] turbo: 1.13.2 -> 2.0.11; modernize; adopt
+Date: Sun, 28 Jul 2024 20:18:20 +0000
+Message-ID: <328295.rc1694317713@nixpkgs.nixlore.dev>
+In-Reply-To: <328295.patch.711d9f11ce6c@nixpkgs.nixlore.dev>
+References: <328295@nixpkgs.nixlore.dev> <328295.patch.711d9f11ce6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328538#discussion_r1694307649
-X-GitHub-Login: antholeole
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328295#discussion_r1694317713
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/kakoune/wrapper.nix b/pkgs/applications/editors/kakoune/wrapper.nix
-> @@ -14,10 +14,17 @@ in
+> diff --git a/pkgs/by-name/tu/turbo-unwrapped/package.nix b/pkgs/by-name/tu/turbo-unwrapped/package.nix
+> @@ -0,0 +1,100 @@
 > [...]
-> +      mkdir -p $out/share/kak/bin
+> +    # updateScript = nix-update-script { };
+> +  };
 > +
->        # location of kak binary is used to find ../share/kak/autoload,
->        # unless explicitly overriden with KAKOUNE_RUNTIME
->        rm "$out/bin/kak"
-> -      makeWrapper "${kakoune}/bin/kak" "$out/bin/kak" --set KAKOUNE_RUNTIME "$out/share/kak"
-> +      makeWrapper "${kakoune}/bin/kak" "$out/bin/kak" \
-> +        --set KAKOUNE_RUNTIME "$out/share/kak" \
+> +  meta = {
+> +    description = "High-performance build system for JavaScript and TypeScript codebases";
+> +    homepage = "https://turbo.build/";
+> +    changelog = "https://github.com/vercel/turbo/releases/tag/v${version}";
+> +    license = lib.licenses.mpl20;
 
-Good pointer. I tested and it seems that if i put hop-kak binary into that directory, it actually picks it up without a kak/share directory. I'm going to keep it where it is though w/ the path modification, because that directory may get polluted if a user installs many binary-based plugins. Either way, this is a user-invisible change, so if this turns out to be a bad decision we can revert it in the future without too much hassle.
+```suggestion
+    license = lib.licenses.mit;
+```
+
+```console
+$ cat $(nix-build --no-out-link . -A turbo-unwrapped.src)/LICENSE
+Copyright (c) 2024 Vercel, Inc
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+```
+
+See #330110.

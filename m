@@ -1,34 +1,49 @@
-From: "CyberShadow" <CyberShadow@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdmd: init at 0.1.0-unstable-2024-05-30
-Date: Sun, 28 Jul 2024 08:03:35 +0000
-Message-ID: <330572.rc1694158797@nixpkgs.nixlore.dev>
-In-Reply-To: <330572.patch.6257c8d29bc7@nixpkgs.nixlore.dev>
-References: <330572@nixpkgs.nixlore.dev> <330572.patch.6257c8d29bc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite3-to-mysql: 2.2.1 -> 2.3.0
+Date: Sun, 28 Jul 2024 08:03:38 +0000
+Message-ID: <330594@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330572#discussion_r1694158797
-X-GitHub-Login: CyberShadow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330594
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gd/gdmd/package.nix b/pkgs/by-name/gd/gdmd/package.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +      --subst-var-by gdc_dir ${gdc}/bin
-> +  '';
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -Dm755 dmd-script $out/bin/gdmd
-> +    install -Dm644 dmd-script.1 $out/share/man/man1/gdmd.1
+## Description of changes
 
-May or may not be better:
+https://github.com/techouse/sqlite3-to-mysql/blob/master/CHANGELOG.md ("MySQL 8.4 and MariaDB 11.4 support")
 
-```suggestion
-    install -d $out/bin $out/share/man/man1
-    make DESTDIR=$out prefix= install
-```
+## Things done
 
-Probably the `install -d` should be sent upstream.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330594
+base-commit: 3824a76849a48f48611ac2d0fe70e367e09db41c

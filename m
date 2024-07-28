@@ -1,77 +1,200 @@
-From: "Vladimir Panteleev" <git@cy.md>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/7] nix-channel: do not set empty nix-path when disabling channels
-Date: Sun, 28 Jul 2024 11:31:45 +0000
-Message-ID: <330623.patch.98bccac2f9da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/7] testers.shellcheck: init
+Date: Sun, 28 Jul 2024 11:31:46 +0000
+Message-ID: <330623.patch.2b357c3d6e4f@nixpkgs.nixlore.dev>
 In-Reply-To: <330623@nixpkgs.nixlore.dev>
 References: <330623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330623/commits/98bccac2f9da37bc659a6f157fa79e947f3b6c41
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330623/commits/2b357c3d6e4fab27838202fadcfcf937ad107de6
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An empty nix-path in nix.conf will disable NIX_PATH environment variable
-entirely, which is not necessarily implied by users who want to disable
-nix channels. NIX_PATH also has some usages in tools like nixos-rebuild
-or just as user aliases.
+Needed for testing upcoming commit.
 
-That change is surprising and debatable, and also caused breakages in
-nixpkgs-review and user configs.
-
-See:
-- https://github.com/NixOS/nixpkgs/pull/242098/files#r1269891427
-- https://github.com/Mic92/nixpkgs-review/issues/343
-- https://github.com/NixOS/nix/pull/10998
-
-Co-authored-by: oxalica <oxalicc@pm.me>
-(cherry picked from commit 1e6acabaebb2d3eb13cde9d8742aadb9480abcd7)
+(cherry picked from commit 3fb14db08a2f7b48427bdb39372f89bcab16df39)
 ---
- nixos/modules/config/nix-channel.nix | 24 ++++++++++++++++++++++--
- 1 file changed, 22 insertions(+), 2 deletions(-)
+ doc/build-helpers/testers.chapter.md          | 49 +++++++++++++++++++
+ pkgs/build-support/testers/default.nix        |  2 +
+ .../testers/shellcheck/example.sh             |  3 ++
+ .../testers/shellcheck/tester.nix             | 28 +++++++++++
+ .../testers/shellcheck/tests.nix              | 38 ++++++++++++++
+ pkgs/build-support/testers/test/default.nix   |  2 +
+ 6 files changed, 122 insertions(+)
+ create mode 100644 pkgs/build-support/testers/shellcheck/example.sh
+ create mode 100644 pkgs/build-support/testers/shellcheck/tester.nix
+ create mode 100644 pkgs/build-support/testers/shellcheck/tests.nix
 
-diff --git a/nixos/modules/config/nix-channel.nix b/nixos/modules/config/nix-channel.nix
-index 84fbf45bab35..f0654ba411ad 100644
---- a/nixos/modules/config/nix-channel.nix
-+++ b/nixos/modules/config/nix-channel.nix
-@@ -12,6 +12,7 @@ let
-     mkDefault
-     mkIf
-     mkOption
-+    stringAfter
-     types
-     ;
+diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
+index 34cfc00a4953..9b2dbcd8365d 100644
+--- a/doc/build-helpers/testers.chapter.md
++++ b/doc/build-helpers/testers.chapter.md
+@@ -116,6 +116,55 @@ It has two modes:
  
-@@ -94,10 +95,29 @@ in
-       NIX_PATH = cfg.nixPath;
-     };
+ : The `lychee` package to use.
  
--    nix.settings.nix-path = mkIf (! cfg.channel.enable) (mkDefault "");
--
-     systemd.tmpfiles.rules = lib.mkIf cfg.channel.enable [
-       ''f /root/.nix-channels - - - - ${config.system.defaultChannel} nixos\n''
-     ];
++## `shellcheck` {#tester-shellcheck}
 +
-+    system.activationScripts.no-nix-channel = mkIf (!cfg.channel.enable)
-+      (stringAfter [ "etc" "users" ] ''
-+        if [ -e "/root/.nix-defexpr/channels" ]; then
-+            echo "WARNING: /root/.nix-defexpr/channels exists, but channels have been disabled." 1>&2
-+            echo "Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset." 1>&2
-+            echo "Delete the above directory to prevent this." 1>&2
-+        fi
-+        if [ -e "/nix/var/nix/profiles/per-user/root/channels" ]; then
-+            echo "WARNING: /nix/var/nix/profiles/per-user/root/channels exists, but channels have been disabled." 1>&2
-+            echo "Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset." 1>&2
-+            echo "Delete the above directory to prevent this." 1>&2
-+        fi
-+        getent passwd | while IFS=: read -r _ _ _ _ _ home _ ; do
-+            if [ -n  "$home" -a -e "$home/.nix-defexpr/channels" ]; then
-+                echo "WARNING: $home/.nix-defexpr/channels exists, but channels have been disabled." 1>&2
-+                echo "Due to https://github.com/NixOS/nix/issues/9574, Nix may still use these channels when NIX_PATH is unset." 1>&2
-+                echo "Delete the above directory to prevent this." 1>&2
-+            fi
-+        done
-+      '');
-   };
++Runs files through `shellcheck`, a static analysis tool for shell scripts.
++
++:::{.example #ex-shellcheck}
++# Run `testers.shellcheck`
++
++A single script
++
++```nix
++testers.shellcheck {
++  name = "shellcheck";
++  src = ./script.sh;
++}
++```
++
++Multiple files
++
++```nix
++let
++  inherit (lib) fileset;
++in
++testers.shellcheck {
++  name = "shellcheck";
++  src = fileset.toSource {
++    root = ./.;
++    fileset = fileset.unions [
++      ./lib.sh
++      ./nixbsd-activate
++    ];
++  };
++}
++```
++
++:::
++
++### Inputs {#tester-shellcheck-inputs}
++
++[`src` (path or string)]{#tester-shellcheck-param-src}
++
++: The path to the shell script(s) to check.
++  This can be a single file or a directory containing shell files.
++  All files in `src` will be checked, so you may want to provide `fileset`-based source instead of a whole directory.
++
++### Return value {#tester-shellcheck-return}
++
++A derivation that runs `shellcheck` on the given script(s).
++The build will fail if `shellcheck` finds any issues.
++
+ ## `testVersion` {#tester-testVersion}
+ 
+ Checks that the output from running a command contains the specified version string in it as a whole word.
+diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+index dbf9a6d6cb05..f70b54461141 100644
+--- a/pkgs/build-support/testers/default.nix
++++ b/pkgs/build-support/testers/default.nix
+@@ -151,4 +151,6 @@
+   hasPkgConfigModules = callPackage ./hasPkgConfigModules/tester.nix { };
+ 
+   testMetaPkgConfig = callPackage ./testMetaPkgConfig/tester.nix { };
++
++  shellcheck = callPackage ./shellcheck/tester.nix { };
  }
+diff --git a/pkgs/build-support/testers/shellcheck/example.sh b/pkgs/build-support/testers/shellcheck/example.sh
+new file mode 100644
+index 000000000000..7e89bf37d3cc
+--- /dev/null
++++ b/pkgs/build-support/testers/shellcheck/example.sh
+@@ -0,0 +1,3 @@
++#!/usr/bin/env bash
++
++echo $@
+diff --git a/pkgs/build-support/testers/shellcheck/tester.nix b/pkgs/build-support/testers/shellcheck/tester.nix
+new file mode 100644
+index 000000000000..66f048f23095
+--- /dev/null
++++ b/pkgs/build-support/testers/shellcheck/tester.nix
+@@ -0,0 +1,28 @@
++# Dependencies (callPackage)
++{ lib, stdenv, shellcheck }:
++
++# testers.shellcheck function
++# Docs: doc/build-helpers/testers.chapter.md
++# Tests: ./tests.nix
++{ src }:
++let
++  inherit (lib) fileset pathType isPath;
++in
++stdenv.mkDerivation {
++  name = "run-shellcheck";
++  src =
++    if isPath src && pathType src == "regular" # note that for strings this would have been IFD, which we prefer to avoid
++    then fileset.toSource { root = dirOf src; fileset = src; }
++    else src;
++  nativeBuildInputs = [ shellcheck ];
++  doCheck = true;
++  dontConfigure = true;
++  dontBuild = true;
++  checkPhase = ''
++    find . -type f -print0 \
++      | xargs -0 shellcheck
++  '';
++  installPhase = ''
++    touch $out
++  '';
++}
+diff --git a/pkgs/build-support/testers/shellcheck/tests.nix b/pkgs/build-support/testers/shellcheck/tests.nix
+new file mode 100644
+index 000000000000..855aa14afead
+--- /dev/null
++++ b/pkgs/build-support/testers/shellcheck/tests.nix
+@@ -0,0 +1,38 @@
++# Run:
++#   nix-build -A tests.testers.shellcheck
++
++{ lib, testers, runCommand }:
++let
++  inherit (lib) fileset;
++in
++lib.recurseIntoAttrs {
++
++  example-dir = runCommand "test-testers-shellcheck-example-dir" {
++    failure = testers.testBuildFailure
++      (testers.shellcheck {
++        src = fileset.toSource {
++          root = ./.;
++          fileset = fileset.unions [
++            ./example.sh
++          ];
++        };
++      });
++  } ''
++    log="$failure/testBuildFailure.log"
++    echo "Checking $log"
++    grep SC2068 "$log"
++    touch $out
++  '';
++
++  example-file = runCommand "test-testers-shellcheck-example-file" {
++    failure = testers.testBuildFailure
++      (testers.shellcheck {
++        src = ./example.sh;
++      });
++  } ''
++    log="$failure/testBuildFailure.log"
++    echo "Checking $log"
++    grep SC2068 "$log"
++    touch $out
++  '';
++}
+diff --git a/pkgs/build-support/testers/test/default.nix b/pkgs/build-support/testers/test/default.nix
+index a815fe63e416..d719b0f349e4 100644
+--- a/pkgs/build-support/testers/test/default.nix
++++ b/pkgs/build-support/testers/test/default.nix
+@@ -16,6 +16,8 @@ lib.recurseIntoAttrs {
+ 
+   hasPkgConfigModules = pkgs.callPackage ../hasPkgConfigModules/tests.nix { };
+ 
++  shellcheck = pkgs.callPackage ../shellcheck/tests.nix { };
++
+   runNixOSTest-example = pkgs-with-overlay.testers.runNixOSTest ({ lib, ... }: {
+     name = "runNixOSTest-test";
+     nodes.machine = { pkgs, ... }: {

@@ -1,17 +1,15 @@
-From: "sund3RRR" <sund3RRR@users.noreply.github.com>
+From: "vidhvath28" <vidhvath28@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gi-crystal: 0.22.2 -> 0.24.0
-Date: Sun, 28 Jul 2024 08:58:08 +0000
-Message-ID: <289184.r2203437254@nixpkgs.nixlore.dev>
-In-Reply-To: <289184@nixpkgs.nixlore.dev>
-References: <289184@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages.jaxlib: use `targetPrefix` pattern
+Date: Sun, 28 Jul 2024 09:54:05 +0000
+Message-ID: <289427.c2254455986@nixpkgs.nixlore.dev>
+In-Reply-To: <289427@nixpkgs.nixlore.dev>
+References: <289427@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/289184#pullrequestreview-2203437254
-X-GitHub-Login: sund3RRR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/289427#issuecomment-2254455986
+X-GitHub-Login: vidhvath28
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sund3RRR <sund3RRR@users.noreply.github.com>
+hey @samuela I'm planning to submit a PR to add the targetPrefix attribute to the jaxlib package to improve cross-compilation support. Just wanted to check if there's anything specific I should consider before making this change. Thanks!

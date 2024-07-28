@@ -1,23 +1,24 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 000/100] mesa: fix building with llvm
-Date: Sun, 28 Jul 2024 19:57:15 +0000
-Message-ID: <330112.rc1694314726@nixpkgs.nixlore.dev>
-In-Reply-To: <330112.rc1693271606@nixpkgs.nixlore.dev>
-References: <330112@nixpkgs.nixlore.dev> <330112.rc1693271606@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 19:57:28 +0000
+Message-ID: <330112.rc1694314744@nixpkgs.nixlore.dev>
+In-Reply-To: <330112@nixpkgs.nixlore.dev>
+References: <330112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112#discussion_r1694314726
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112#discussion_r1694314744
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -171,6 +171,8 @@ in stdenv.mkDerivation {
->    # Needed to discover llvm-config for cross
->    preConfigure = ''
->      PATH=${llvmPackages.libllvm.dev}/bin:$PATH
-> +  '' + lib.optionalString (stdenv.targetPlatform.useLLVM or false) ''
-> +    export PKG_CONFIG_PATH_FOR_BUILD="${glslang}/lib/pkgconfig:$PKG_CONFIG_PATH_FOR_BUILD"
+> @@ -392,4 +394,6 @@ in stdenv.mkDerivation {
+>        substitutions.drivers = mesa.drivers;
+>      } ./llvmpipe-hook.sh;
+>    };
+> -}
+> +} // lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") {
+> +  NIX_LDFLAGS = "--undefined-version";
 
-I think the better question is why is our glslang propagating spirv-tools.
+Why?

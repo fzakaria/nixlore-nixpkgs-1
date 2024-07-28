@@ -1,24 +1,23 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] cmake: fix strictDeps
-Date: Sun, 28 Jul 2024 09:40:57 +0000
-Message-ID: <318226.c2254452690@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 10:22:24 +0000
+Message-ID: <318226.c2254464042@nixpkgs.nixlore.dev>
 In-Reply-To: <318226@nixpkgs.nixlore.dev>
 References: <318226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318226#issuecomment-2254452690
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318226#issuecomment-2254464042
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, idk https://github.com/NixOS/nixpkgs/blob/55575065f591c8c000412c62bd612a10c9d571cc/pkgs/development/libraries/kde-frameworks/extra-cmake-modules/default.nix#L16 looks wrong to me. cmake nor pkg-config should be in propogatedBuildInputs. and i don't feel like they should be propogated at all. do include files propogate a c compiler?
+> looks wrong to me. cmake nor pkg-config should be in propogatedBuildInputs. and i don't feel like they should be propogated at all. do include files propogate a c compiler?
 
-as for the discourse discussion. no idea. that makes no sense to me. cmake isn't building extra-cmake-modules in any module except for when creating the `extra-cmake-modules` so why would it need to be `depsBuildBuild-ing` anything. [TODO} lookup depsBuildBuild
+Very implicit, but it could be to propagate the cmake and pkg-config hooks... (we do something like that with cuda which I'm very sorry about). What's wrong is that there's no comment above propagatedBuildInputs. We should inspect the git-blame to find out why it's there
 
-> Moving cmake to propagatedNativeBuildInputs (assuming extra-cmake-modules always go to buildInputs) would hide this issue?
+> extra-cmake-modules is in nativeBuildInputs from what i've seen,
 
-`extra-cmake-modules ` is in nativeBuildInputs from what i've seen, but you're correct, if `extra-cmake-modules` is still propagating cmake no downstream modules will need to get modified -- i guess i was thinking cmake should not get propogated at all.
+We could also put ecm in buildInputs and cmake/pkg-config in propagatedNativeBuildInputs or maybe depsBuildBuildPropagated to the exact same effect (I always forget if there are any constants added to the offsets)
 
-
-will get back to the offset stuff...
+But I agree that propagating cmake/pkg-config from ECM is weird.

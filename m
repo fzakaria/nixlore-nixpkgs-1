@@ -1,19 +1,21 @@
-From: "KucharczykL" <KucharczykL@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv: cannot take screenshots in AVIF, JXL or WebP
-Date: Sun, 28 Jul 2024 07:47:15 +0000
-Message-ID: <330125.c2254380754@nixpkgs.nixlore.dev>
-In-Reply-To: <330125@nixpkgs.nixlore.dev>
-References: <330125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] atop: 2.10.0 -> 2.11.0
+Date: Sun, 28 Jul 2024 07:48:26 +0000
+Message-ID: <330550.c2254381064@nixpkgs.nixlore.dev>
+In-Reply-To: <330550@nixpkgs.nixlore.dev>
+References: <330550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330125#issuecomment-2254380754
-X-GitHub-Login: KucharczykL
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330550#issuecomment-2254381064
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #330056 might solve your webp woes but if you want jxl you'll probably need to override mpv to use ffmpeg-full
+Result of `nixpkgs-review pr 330550` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks, I didn't know about that solution. I don't mind at all using ffmpeg-full and testing it just now, all the screenshot formats work, including JXL, AVIF, and WebP.
+  3 packages built:
 
-Reading through the topic you linked made me wonder: why is size considered so important? Shouldn't the program working without throwing errors be more important?
+- atop
+- hollywood
+- nixpkgs-manual

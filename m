@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vcpkg: fix binaries not being able to find libstdc++
-Date: Sun, 28 Jul 2024 00:43:18 +0000
-Message-ID: <329033.c2254296600@nixpkgs.nixlore.dev>
-In-Reply-To: <329033@nixpkgs.nixlore.dev>
-References: <329033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vsce: 2.28.0 -> 2.31.1
+Date: Sun, 28 Jul 2024 03:18:31 +0000
+Message-ID: <328963.c2254327047@nixpkgs.nixlore.dev>
+In-Reply-To: <328963@nixpkgs.nixlore.dev>
+References: <328963@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329033#issuecomment-2254296600
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328963#issuecomment-2254327047
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'll merge this tomorrow unless you have any more comments @gracicot @Guekka
+@NixOS/nixpkgs-merge-bot merge

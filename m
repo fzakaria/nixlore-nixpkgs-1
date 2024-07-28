@@ -1,15 +1,21 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teams.openstack: add anthonyroussel
-Date: Sun, 28 Jul 2024 16:07:06 +0000
-Message-ID: <330490.merged.1722182826@nixpkgs.nixlore.dev>
-In-Reply-To: <330490@nixpkgs.nixlore.dev>
-References: <330490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Imhex darwin
+Date: Sun, 28 Jul 2024 16:10:32 +0000
+Message-ID: <330303.c2254568895@nixpkgs.nixlore.dev>
+In-Reply-To: <330303@nixpkgs.nixlore.dev>
+References: <330303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330490
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2254568895
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b34ca580417e1ebc56c4df57d8b387dad686665.
+The order of work/commits that has worked well for me for similar PRs is:
+
+* version bump
+* add support for darwin
+* refactor & modernize
+
+All in one PR. Th order of commits allows to split work/commits into separate PRs if the reviewers cannot decide "quickly" on a path forward. This has rarely happened in my experience.

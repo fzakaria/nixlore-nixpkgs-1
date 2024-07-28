@@ -1,31 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] (deprecated) cosmic-player: init at unstable-2024-03-13
-Date: Sun, 28 Jul 2024 14:34:46 +0000
-Message-ID: <330167.rc1694259785@nixpkgs.nixlore.dev>
-In-Reply-To: <330167.patch.b3e691689bbf@nixpkgs.nixlore.dev>
-References: <330167@nixpkgs.nixlore.dev> <330167.patch.b3e691689bbf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reindeer: 2024.07.15.00 -> 2024.07.22.00
+Date: Sun, 28 Jul 2024 14:36:39 +0000
+Message-ID: <330553.r2203504168@nixpkgs.nixlore.dev>
+In-Reply-To: <330553@nixpkgs.nixlore.dev>
+References: <330553@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330167#discussion_r1694259785
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330553#pullrequestreview-2203504168
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/cosmic-player/package.nix b/pkgs/by-name/co/cosmic-player/package.nix
-> @@ -0,0 +1,96 @@
-> [...]
-> +  buildInputs = [ wayland libxkbcommon alsa-lib ffmpeg llvmPackages.clang ];
-> +
-> +  dontUseJustBuild = true;
-> +
-> +  justFlags = [
-> +    "--set"
-> +    "prefix"
-> +    (placeholder "out")
+Approved.
 
-```suggestion
-    "--set prefix ${placeholder "out"}"
-```
-
-Also for the other
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

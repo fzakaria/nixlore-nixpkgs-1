@@ -1,37 +1,69 @@
 From: "edef" <edef@edef.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] flashrom: 1.3.0 -> 1.4.0
-Date: Sun, 28 Jul 2024 05:11:49 +0000
-Message-ID: <330581.patch.42cba0906c03@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] flashrom: build with meson
+Date: Sun, 28 Jul 2024 05:11:50 +0000
+Message-ID: <330581.patch.c6e946b03c11@nixpkgs.nixlore.dev>
 In-Reply-To: <330581@nixpkgs.nixlore.dev>
 References: <330581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330581/commits/42cba0906c03ecf3fe54c9caf29a084adf20ab81
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330581/commits/c6e946b03c1165273f3d7387528ef70c88b0a48f
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Per the 1.4.0 release notes, Meson will be the only supported build
+system for future versions.
 ---
- pkgs/tools/misc/flashrom/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/misc/flashrom/default.nix | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
 diff --git a/pkgs/tools/misc/flashrom/default.nix b/pkgs/tools/misc/flashrom/default.nix
-index 744876ffb62e..7aca14f80e7b 100644
+index 7aca14f80e7b..99bf935cb3fa 100644
 --- a/pkgs/tools/misc/flashrom/default.nix
 +++ b/pkgs/tools/misc/flashrom/default.nix
-@@ -12,11 +12,11 @@
+@@ -1,12 +1,16 @@
+ { fetchurl
+ , stdenv
+-, installShellFiles
++, bash-completion
++, cmocka
+ , lib
+ , libftdi1
+ , libjaylink
+ , libusb1
++, meson
++, ninja
+ , pciutils
+ , pkg-config
++, sphinx
+ , jlinkSupport ? false
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "flashrom";
--  version = "1.3.0";
-+  version = "1.4.0";
- 
-   src = fetchurl {
--    url = "https://download.flashrom.org/releases/flashrom-v${version}.tar.bz2";
--    hash = "sha256-oFMjRFPM0BLnnzRDvcxhYlz5e3/Xy0zdi/v/vosUliM=";
-+    url = "https://download.flashrom.org/releases/flashrom-${version}.tar.xz";
-+    hash = "sha256-rX7htJI5xvtPj1XjZwb81zFDXbGkvS+rPYDx9yUIzO4=";
+@@ -19,9 +23,9 @@ stdenv.mkDerivation rec {
+     hash = "sha256-rX7htJI5xvtPj1XjZwb81zFDXbGkvS+rPYDx9yUIzO4=";
    };
  
-   nativeBuildInputs = [ pkg-config installShellFiles ];
+-  nativeBuildInputs = [ pkg-config installShellFiles ];
+-  buildInputs = [ libftdi1 libusb1 ]
+-    ++ lib.optionals (!stdenv.hostPlatform.isDarwin) [ pciutils ]
++  nativeBuildInputs = [ meson ninja pkg-config sphinx bash-completion ];
++  buildInputs = [ cmocka libftdi1 libusb1 ]
++    ++ lib.optionals (!stdenv.isDarwin) [ pciutils ]
+     ++ lib.optional jlinkSupport libjaylink;
+ 
+   postPatch = ''
+@@ -29,12 +33,8 @@ stdenv.mkDerivation rec {
+       --replace 'GROUP="plugdev"' 'TAG+="uaccess", TAG+="udev-acl"'
+   '';
+ 
+-  makeFlags = [ "PREFIX=$(out)" "libinstall" ]
+-    ++ lib.optional jlinkSupport "CONFIG_JLINK_SPI=yes"
+-    ++ lib.optionals (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) [ "CONFIG_INTERNAL_X86=no" "CONFIG_INTERNAL_DMI=no" "CONFIG_RAYER_SPI=no" ];
+-
+   postInstall = ''
+-    install -Dm644 util/flashrom_udev.rules $out/lib/udev/rules.d/flashrom.rules
++    install -Dm644 $NIX_BUILD_TOP/$sourceRoot/util/flashrom_udev.rules $out/lib/udev/rules.d/flashrom.rules
+   '';
+ 
+   meta = with lib; {

@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.webhelpers: drop
-Date: Sun, 28 Jul 2024 15:46:43 +0000
-Message-ID: <330399.c2254562020@nixpkgs.nixlore.dev>
-In-Reply-To: <330399@nixpkgs.nixlore.dev>
-References: <330399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] wvdial, wvstreams: init
+Date: Sun, 28 Jul 2024 15:50:17 +0000
+Message-ID: <330448.r2203528046@nixpkgs.nixlore.dev>
+In-Reply-To: <330448@nixpkgs.nixlore.dev>
+References: <330448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330399#issuecomment-2254562020
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330448#pullrequestreview-2203528046
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done! Rebased 1300 commits :sweat_smile:
+Approved.
+
+Reviewed-by: lassulus <lassulus@users.noreply.github.com>

@@ -1,17 +1,17 @@
-From: "sephii" <sephii@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] python311Packages.wagtail: 6.0.2 -> 6.0.5
-Date: Sun, 28 Jul 2024 06:26:27 +0000
-Message-ID: <330425.r2203393120@nixpkgs.nixlore.dev>
-In-Reply-To: <330425@nixpkgs.nixlore.dev>
-References: <330425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] [staging-next] PHP 8.2 and 8.3 fixes for libxml2 2.13
+Date: Sun, 28 Jul 2024 06:32:09 +0000
+Message-ID: <330299.c2254362431@nixpkgs.nixlore.dev>
+In-Reply-To: <330299@nixpkgs.nixlore.dev>
+References: <330299@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330425#pullrequestreview-2203393120
-X-GitHub-Login: sephii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330299#issuecomment-2254362431
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Oh, you enabled tests on the soap part. They pass on aarch64-darwin for me, but clearly not on *-linux, so let me simply disable them on Linux again.
 
-Reviewed-by: sephii <sephii@users.noreply.github.com>
+I assumed it was a libxml2 issue not some other issue. Thanks for catching that and fixing it.

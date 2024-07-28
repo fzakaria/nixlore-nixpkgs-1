@@ -1,40 +1,67 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pyswitchbee: 1.8.0 -> 1.8.3
-Date: Sun, 28 Jul 2024 00:32:12 +0000
-Message-ID: <330542.patch.c5d71db7fa34@nixpkgs.nixlore.dev>
-In-Reply-To: <330542@nixpkgs.nixlore.dev>
-References: <330542@nixpkgs.nixlore.dev>
+Subject: check-by-name fails when editing a merged PR
+Date: Sun, 28 Jul 2024 00:33:43 +0000
+Message-ID: <330543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330542/commits/c5d71db7fa340df116bfc4a36c059689a60158d2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330543
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyswitchbee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
 
-diff --git a/pkgs/development/python-modules/pyswitchbee/default.nix b/pkgs/development/python-modules/pyswitchbee/default.nix
-index 715d084ad9c1..3d81a5b01ce6 100644
---- a/pkgs/development/python-modules/pyswitchbee/default.nix
-+++ b/pkgs/development/python-modules/pyswitchbee/default.nix
-@@ -11,7 +11,7 @@
- 
- buildPythonPackage rec {
-   pname = "pyswitchbee";
--  version = "1.8.0";
-+  version = "1.8.3";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "jafar-atili";
-     repo = "pySwitchbee";
-     rev = "refs/tags/${version}";
--    hash = "sha256-bMxWrapFX689yvC6+9NUunEtTe79+QNauFa1ZjG9ON4=";
-+    hash = "sha256-at/HCY6htUz1ej09XPrb2QEyoiOWhIEpgSwJange1cU=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+I edited the PR description to match the committed changes and list the testing done. The PR was already merged and branch deleted but i wanted the PR to be accurate to what the change was at merge time.
+
+https://github.com/NixOS/nixpkgs/actions/runs/10127461463
+
+note the format check also fails https://github.com/NixOS/nixpkgs/actions/runs/10127461462 as does the tidy check https://github.com/NixOS/nixpkgs/issues/330546
+
+PR https://github.com/NixOS/nixpkgs/pull/318226
+```
+Run # This checks for mergeability of a pull request as recommended in
+Checking whether the pull request can be merged
+GitHub is still computing whether this PR can be merged, waiting 5 seconds before trying again (4 retries left)
+Checking whether the pull request can be merged
+GitHub is still computing whether this PR can be merged, waiting 10 seconds before trying again (3 retries left)
+Checking whether the pull request can be merged
+GitHub is still computing whether this PR can be merged, waiting 20 seconds before trying again (2 retries left)
+Checking whether the pull request can be merged
+GitHub is still computing whether this PR can be merged, waiting 40 seconds before trying again (1 retries left)
+Checking whether the pull request can be merged
+GitHub is still computing whether this PR can be merged, waiting 80 seconds before trying again (0 retries left)
+Checking whether the pull request can be merged
+Not retrying anymore. It's likely that GitHub is having internal issues: check https://www.githubstatus.com/
+Error: Process completed with exit code 1.
+```
+### Steps To Reproduce
+idk maybe.
+1. create PR
+2. merge PR
+3. delete branch
+4. edit PR description
+
+### Expected behavior
+
+0 failures, the PR already merged
+
+### Notify maintainers
+
+@philiptaron @infinisil
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330543

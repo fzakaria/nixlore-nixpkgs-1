@@ -1,27 +1,37 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "devurandom" <devurandom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] emacs: teach elisp builders the finalAttrs pattern
-Date: Sun, 28 Jul 2024 13:51:25 +0000
-Message-ID: <330589.rc1694252173@nixpkgs.nixlore.dev>
-In-Reply-To: <330589.rc1694111289@nixpkgs.nixlore.dev>
-References: <330589@nixpkgs.nixlore.dev> <330589.rc1694111289@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_signal-desktop_7.16.0_=E2=86=92_7.17.0?=
+Date: Sun, 28 Jul 2024 13:52:18 +0000
+Message-ID: <330655@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330589#discussion_r1694252173
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330655
+X-GitHub-Login: devurandom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/build-support/generic.nix b/pkgs/applications/editors/emacs/build-support/generic.nix
-> @@ -21,21 +21,26 @@
-> [...]
->  
-> +  libBuildHelper = import ./lib-build-helper.nix { inherit lib; };
-> +
->  in
->  
-> +libBuildHelper.adaptMkDerivation { } stdenv.mkDerivation (finalAttrs:
-> +
->  { pname
+- Package name: signal-desktop
+- Latest released version: [7.17.0](https://github.com/signalapp/Signal-Desktop/releases/tag/v7.17.0)
 
-indirectly used as `finalAttrs.version` here https://github.com/NixOS/nixpkgs/pull/330589/files#diff-4d0cbd8553ca2ab2a1daac35346bf2ae8322d3d69cf5dc64f1413e84a784a13bR43
+- Current version on the unstable channel: 7.16.0
+- Current version on the stable/release channel: 7.16.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@teutat3s, @bkchr, @urandom2, @equirosa, @Mic92, @eclairevoyant
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330655

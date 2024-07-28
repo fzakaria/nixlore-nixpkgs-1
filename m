@@ -1,17 +1,25 @@
-From: "sofiedotcafe" <sofiedotcafe@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] (deprecated) cosmic-player: init at unstable-2024-03-13
-Date: Sun, 28 Jul 2024 14:13:32 +0000
-Message-ID: <330167.c2254534288@nixpkgs.nixlore.dev>
-In-Reply-To: <330167@nixpkgs.nixlore.dev>
-References: <330167@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Treewide: remove inactive maintainer viric
+Date: Sun, 28 Jul 2024 14:18:42 +0000
+Message-ID: <330232.rc1694256791@nixpkgs.nixlore.dev>
+In-Reply-To: <330232.patch.9a624d10e33c@nixpkgs.nixlore.dev>
+References: <330232@nixpkgs.nixlore.dev> <330232.patch.9a624d10e33c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330167#issuecomment-2254534288
-X-GitHub-Login: sofiedotcafe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330232#discussion_r1694256791
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Welcome to nixpkgs! Make sure to format your code with [`nixfmt-rfc-style`](https://search.nixos.org/packages?query=nixfmt-rfc) available in [`shell.nix`](https://wiki.nixos.org/wiki/Development_environment_with_nix-shell)
+> diff --git a/pkgs/applications/audio/lingot/default.nix b/pkgs/applications/audio/lingot/default.nix
+> @@ -46,6 +46,6 @@ stdenv.mkDerivation rec {
+>      homepage = "https://www.nongnu.org/lingot/";
+>      license = lib.licenses.gpl2Plus;
+>      platforms = with lib.platforms; linux;
+> -    maintainers = with lib.maintainers; [ viric ];
+> +    maintainers = with lib.maintainers; [ ];
 
-Thanks and well yeah... I forgot to do that :3
+```suggestion
+    maintainers = [ ];
+```

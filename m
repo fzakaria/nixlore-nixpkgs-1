@@ -1,18 +1,16 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ungoogled-chromium: 126.0.6478.182-1 -> 127.0.6533.72-1
-Date: Sun, 28 Jul 2024 10:16:35 +0000
-Message-ID: <330610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ungoogled-chromium: 126.0.6478.182-1 -> 127.0.6533.72-1
+Date: Sun, 28 Jul 2024 10:16:36 +0000
+Message-ID: <330610.patch.bb19f848aed4@nixpkgs.nixlore.dev>
+In-Reply-To: <330610@nixpkgs.nixlore.dev>
+References: <330610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330610/commits/bb19f848aed45c5769d148854776e85352d039bf
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
-
-Same underlying changes as #330023
 
 https://chromereleases.googleblog.com/2024/07/stable-channel-update-for-desktop_23.html
 
@@ -23,38 +21,67 @@ CVE-2024-6988 CVE-2024-6989 CVE-2024-6991 CVE-2024-6994 CVE-2024-6995
 CVE-2024-6996 CVE-2024-6997 CVE-2024-6998 CVE-2024-6999 CVE-2024-7000
 CVE-2024-7001 CVE-2024-7003 CVE-2024-7004 CVE-2024-7005
 
-This pull request also includes a fix for the ungoogled-chromium binary pruning script removing a node binary we linked into place which is now required for building.
+The ungoogled-chromium binary pruning list got updated to include the
+path to a node binary previously not included in the chromium source
+tarball. We already did link the binary from our node package into place,
+however as we were running the pruning script after the linking the
+binary would get removed, causing the build to fail.
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: emilylange <git@emilylange.de>
 ---
+ .../networking/browsers/chromium/common.nix        |  5 ++++-
+ .../networking/browsers/chromium/upstream-info.nix | 14 +++++++-------
+ 2 files changed, 11 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330610
-base-commit: b5019955b549bf1b1afb90b1cd1ae200704b1648
+diff --git a/pkgs/applications/networking/browsers/chromium/common.nix b/pkgs/applications/networking/browsers/chromium/common.nix
+index 8275a287450b..742acb09cdc4 100644
+--- a/pkgs/applications/networking/browsers/chromium/common.nix
++++ b/pkgs/applications/networking/browsers/chromium/common.nix
+@@ -388,6 +388,10 @@ let
+       find . -type f -perm -0100 -exec sed -i -e '$a\' {} +
+ 
+       patchShebangs .
++    '' + lib.optionalString (ungoogled) ''
++      # Prune binaries (ungoogled only) *before* linking our own binaries:
++      ${ungoogler}/utils/prune_binaries.py . ${ungoogler}/pruning.list || echo "some errors"
++    '' + ''
+       # Link to our own Node.js and Java (required during the build):
+       mkdir -p third_party/node/linux/node-linux-x64/bin
+       ln -s${lib.optionalString (chromiumVersionAtLeast "127") "f"} "${pkgsBuildHost.nodejs}/bin/node" third_party/node/linux/node-linux-x64/bin/node
+@@ -400,7 +404,6 @@ let
+       substituteInPlace build/toolchain/linux/BUILD.gn \
+         --replace 'toolprefix = "aarch64-linux-gnu-"' 'toolprefix = ""'
+     '' + lib.optionalString ungoogled ''
+-      ${ungoogler}/utils/prune_binaries.py . ${ungoogler}/pruning.list || echo "some errors"
+       ${ungoogler}/utils/patches.py . ${ungoogler}/patches
+       ${ungoogler}/utils/domain_substitution.py apply -r ${ungoogler}/domain_regex.list -f ${ungoogler}/domain_substitution.list -c ./ungoogled-domsubcache.tar.gz .
+     '';
+diff --git a/pkgs/applications/networking/browsers/chromium/upstream-info.nix b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+index 4d04fec278fa..0129b89e3cfb 100644
+--- a/pkgs/applications/networking/browsers/chromium/upstream-info.nix
++++ b/pkgs/applications/networking/browsers/chromium/upstream-info.nix
+@@ -21,17 +21,17 @@
+   ungoogled-chromium = {
+     deps = {
+       gn = {
+-        hash = "sha256-mNoQeHSSM+rhR0UHrpbyzLJC9vFqfxK1SD0X8GiRsqw=";
+-        rev = "df98b86690c83b81aedc909ded18857296406159";
++        hash = "sha256-vzZu/Mo4/xATSD9KgKcRuBKVg9CoRZC9i0PEajYr4UM=";
++        rev = "b3a0bff47dd81073bfe67a402971bad92e4f2423";
+         url = "https://gn.googlesource.com/gn";
+-        version = "2024-05-13";
++        version = "2024-06-06";
+       };
+       ungoogled-patches = {
+-        hash = "sha256-jDWL4gXcWF6GMlFJ/sua4dfVURs9vWYXRMjnYNqESWc=";
+-        rev = "126.0.6478.182-1";
++        hash = "sha256-IBdOV+eFJWD+kCxnhSWWjiBgMbP/DxF+gUVIIpWf4rc=";
++        rev = "127.0.6533.72-1";
+       };
+     };
+-    hash = "sha256-vZ7P8+vHTMCo6lXkV84ENqRZVG3/fDEwl+BTNJTGMn4=";
+-    version = "126.0.6478.182";
++    hash = "sha256-m99HaGCuIihDdbVnmu6xatnC/QDxgLVby2TWY/L+RHk=";
++    version = "127.0.6533.72";
+   };
+ }

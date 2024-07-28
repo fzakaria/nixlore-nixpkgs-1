@@ -1,19 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexical: 0.6.1 -> 0.7.0
-Date: Sun, 28 Jul 2024 21:37:27 +0000
-Message-ID: <330730.c2254657255@nixpkgs.nixlore.dev>
-In-Reply-To: <330730@nixpkgs.nixlore.dev>
-References: <330730@nixpkgs.nixlore.dev>
+Subject: PySide6 rebuilds Qt WebEngine
+Date: Sun, 28 Jul 2024 21:42:32 +0000
+Message-ID: <330736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330730#issuecomment-2254657255
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330736
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330730` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+…because, I think, it propagates its Python to the Qt build, even though there’s no reason those should need to be shared.
 
-  1 package built:
-
-- lexical
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330736

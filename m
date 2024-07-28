@@ -1,22 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xmlto: 0.0.28 -> 0.0.29
-Date: Sun, 28 Jul 2024 20:08:40 +0000
-Message-ID: <321117.rc1694316171@nixpkgs.nixlore.dev>
-In-Reply-To: <321117.rc1693626830@nixpkgs.nixlore.dev>
-References: <321117@nixpkgs.nixlore.dev> <321117.rc1693626830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.pytask: init at 0.5.1
+Date: Sun, 28 Jul 2024 21:58:08 +0000
+Message-ID: <321304.rc1694344127@nixpkgs.nixlore.dev>
+In-Reply-To: <321304.patch.aef583fa260c@nixpkgs.nixlore.dev>
+References: <321304@nixpkgs.nixlore.dev> <321304.patch.aef583fa260c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321117#discussion_r1694316171
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321304#discussion_r1694344127
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/typesetting/xmlto/default.nix b/pkgs/tools/typesetting/xmlto/default.nix
-> @@ -64,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
->    # `libxml2' provides `xmllint', needed at build-time and run-time.
->    # `libxslt' provides `xsltproc', used by `xmlto' at run-time.
->    nativeBuildInputs = [
-> +    autoreconfHook
+> diff --git a/pkgs/development/python-modules/pytask/default.nix b/pkgs/development/python-modules/pytask/default.nix
+> @@ -0,0 +1,87 @@
+> [...]
+> +  syrupy,
+> +  aiohttp,
+> +  git,
+> +}:
+> +buildPythonPackage rec {
+> +  pname = "pytask";
+> +  version = "0.5.1";
+> +  format = "pyproject";
 
-Does it fail for you as well? What should I run locally to see the same failure?
+```suggestion
+  pyproject = true;
+```

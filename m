@@ -1,15 +1,24 @@
-From: "bbigras" <bbigras@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] restic: 0.16.5 -> 0.17.0
-Date: Sun, 28 Jul 2024 20:30:51 +0000
-Message-ID: <330313.merged.1722198651@nixpkgs.nixlore.dev>
-In-Reply-To: <330313@nixpkgs.nixlore.dev>
-References: <330313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] mesa: fix building with llvm
+Date: Sun, 28 Jul 2024 20:32:51 +0000
+Message-ID: <330112.rc1694319785@nixpkgs.nixlore.dev>
+In-Reply-To: <330112.rc1694314744@nixpkgs.nixlore.dev>
+References: <330112@nixpkgs.nixlore.dev> <330112.rc1694314744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330313
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112#discussion_r1694319785
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5923af1244a23e4706058a0e496c675eabc351d.
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -392,4 +394,6 @@ in stdenv.mkDerivation {
+>        substitutions.drivers = mesa.drivers;
+>      } ./llvmpipe-hook.sh;
+>    };
+> -}
+> +} // lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") {
+> +  NIX_LDFLAGS = "--undefined-version";
+
+https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/25551 possibly relevant?

@@ -1,42 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JeppeX" <JeppeX@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] circumflex: 3.6 -> 3.7
-Date: Sun, 28 Jul 2024 12:41:51 +0000
-Message-ID: <330634.patch.7bb84e96ffe7@nixpkgs.nixlore.dev>
-In-Reply-To: <330634@nixpkgs.nixlore.dev>
-References: <330634@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_nuclear_0.6.30_=E2=86=92_0.6.31?=
+Date: Sun, 28 Jul 2024 12:42:50 +0000
+Message-ID: <330635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330634/commits/7bb84e96ffe7f2a6157185d20437c0a7c96e3d5f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330635
+X-GitHub-Login: JeppeX
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/circumflex/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+- Package name: nuclear
+- Latest released version: 0.6.31
+- Current version on the unstable channel: 0.6.30
+- Current version on the stable/release channel: 0.6.30
 
-diff --git a/pkgs/applications/networking/circumflex/default.nix b/pkgs/applications/networking/circumflex/default.nix
-index 8fce759acff6..354bc383271a 100644
---- a/pkgs/applications/networking/circumflex/default.nix
-+++ b/pkgs/applications/networking/circumflex/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "circumflex";
--  version = "3.6";
-+  version = "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "bensadeh";
-     repo = "circumflex";
-     rev = version;
--    hash = "sha256-FzJUmF2X4Iyf83cIEa8b8EFCcWUyYEZBVyvXuhiaaWM=";
-+    hash = "sha256-jjtjOT8lFPsk300Q9EtsX/w8Bck0pwrS/GyouoBsZ+0=";
-   };
- 
--  vendorHash = "sha256-x/NgcodS/hirXJHxBHeUP9MgOBHq1yQWHprMrlpqsas=";
-+  vendorHash = "sha256-Nlv8H5YqHrqACW2kEXg+mkc3bCgXVudrSNfyu+xeFBA=";
- 
-   nativeBuildInputs = [ makeWrapper ];
- 
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@NotAShelf
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330635

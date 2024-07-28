@@ -1,15 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bochs: refactor
-Date: Tue, 23 Jul 2024 00:30:55 +0000
-Message-ID: <307276.closed.1721694655@nixpkgs.nixlore.dev>
-In-Reply-To: <307276@nixpkgs.nixlore.dev>
-References: <307276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Add Intel VTune
+Date: Sun, 28 Jul 2024 19:53:09 +0000
+Message-ID: <307132.c2254626582@nixpkgs.nixlore.dev>
+In-Reply-To: <307132@nixpkgs.nixlore.dev>
+References: <307132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307276
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307132#issuecomment-2254626582
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4333

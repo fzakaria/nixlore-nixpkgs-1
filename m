@@ -1,19 +1,15 @@
-From: "Frontear" <Frontear@users.noreply.github.com>
+From: "bonds" <bonds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nano: add option defaultEditor to automatically set $EDITOR
-Date: Sun, 28 Jul 2024 04:20:44 +0000
-Message-ID: <330325.r2203302187@nixpkgs.nixlore.dev>
-In-Reply-To: <330325@nixpkgs.nixlore.dev>
-References: <330325@nixpkgs.nixlore.dev>
+Subject: Re: Package request: vudials
+Date: Sun, 28 Jul 2024 04:20:54 +0000
+Message-ID: <330540.c2254338116@nixpkgs.nixlore.dev>
+In-Reply-To: <330540@nixpkgs.nixlore.dev>
+References: <330540@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330325#pullrequestreview-2203302187
-X-GitHub-Login: Frontear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330540#issuecomment-2254338116
+X-GitHub-Login: bonds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-lgtm!
-
-Reviewed-by: Frontear <Frontear@users.noreply.github.com>
+Also, it should ideally restart when the computer wakes up, as it loses the connection to the USB port and doesn't fix itself. Maybe this helps?: https://superuser.com/questions/1528786/how-to-restart-a-systemd-service-upon-resume

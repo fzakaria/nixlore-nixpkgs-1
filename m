@@ -1,35 +1,71 @@
 From: "pinage404" <pinage404@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainer-list: add pinage404
-Date: Sun, 28 Jul 2024 13:38:03 +0000
-Message-ID: <330652.patch.558762f114cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] git-igitt: init at 0.1.18
+Date: Sun, 28 Jul 2024 13:38:04 +0000
+Message-ID: <330652.patch.ee93a3955da8@nixpkgs.nixlore.dev>
 In-Reply-To: <330652@nixpkgs.nixlore.dev>
 References: <330652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330652/commits/558762f114cf43495bd78e821fa33d2c66b4018a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330652/commits/ee93a3955da8941ee5281a13bfcb5a2b53ffbf28
 X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/gi/git-igitt/package.nix | 46 +++++++++++++++++++++++++++
+ 1 file changed, 46 insertions(+)
+ create mode 100644 pkgs/by-name/gi/git-igitt/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index faeca5bde79d..a0f70a36a8f7 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15953,6 +15953,12 @@
-     githubId = 34967;
-     name = "Julius de Bruijn";
-   };
-+  pinage404 = {
-+    email = "pinage404+nixpkgs@gmail.com";
-+    github = "pinage404";
-+    githubId = 6325757;
-+    name = "pinage404";
+diff --git a/pkgs/by-name/gi/git-igitt/package.nix b/pkgs/by-name/gi/git-igitt/package.nix
+new file mode 100644
+index 000000000000..19183790b8ea
+--- /dev/null
++++ b/pkgs/by-name/gi/git-igitt/package.nix
+@@ -0,0 +1,46 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  libgit2,
++  oniguruma,
++  zlib,
++}:
++
++let
++  pname = "git-igitt";
++  version = "0.1.18";
++in
++rustPlatform.buildRustPackage {
++  inherit pname version;
++
++  src = fetchFromGitHub {
++    owner = "mlange-42";
++    repo = pname;
++    rev = version;
++    hash = "sha256-JXEWnekL9Mtw0S3rI5aeO1HB9kJ7bRJDJ6EJ4ATlFeQ=";
 +  };
-   pineapplehunter = {
-     email = "peshogo+nixpkgs@gmail.com";
-     github = "pineapplehunter";
++
++  cargoHash = "sha256-5UgcgM/WuyApNFCd8YBodx9crJP3+Bygu9nSBJqPCaQ=";
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    libgit2
++    oniguruma
++    zlib
++  ];
++
++  env = {
++    RUSTONIG_SYSTEM_LIBONIG = true;
++  };
++
++  meta = {
++    description = "Interactive, cross-platform Git terminal application with clear git graphs arranged for your branching model";
++    homepage = "https://github.com/mlange-42/git-igitt";
++    license = lib.licenses.mit;
++    maintainers = [ lib.maintainers.pinage404 ];
++    mainProgram = "git-igitt";
++  };
++}

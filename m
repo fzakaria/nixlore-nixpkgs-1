@@ -1,25 +1,27 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "Marin-Kitagawa" <Marin-Kitagawa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/nvidia: drop nvidia-vaapi-driver from 32bit drivers
-Date: Sun, 28 Jul 2024 03:08:10 +0000
-Message-ID: <330455.r2203258087@nixpkgs.nixlore.dev>
-In-Reply-To: <330455@nixpkgs.nixlore.dev>
-References: <330455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Notesnook v3.0.8 -> v3.0.13
+Date: Sun, 28 Jul 2024 03:14:32 +0000
+Message-ID: <330464.rc1694050923@nixpkgs.nixlore.dev>
+In-Reply-To: <330464.rc1693997659@nixpkgs.nixlore.dev>
+References: <330464@nixpkgs.nixlore.dev> <330464.rc1693997659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330455#pullrequestreview-2203258087
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330464#discussion_r1694050923
+X-GitHub-Login: Marin-Kitagawa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/misc/notesnook/default.nix b/pkgs/applications/misc/notesnook/default.nix
+> @@ -1,12 +1,17 @@
+> [...]
+>    inherit (stdenv.hostPlatform) system;
+>    throwSystem = throw "Unsupported system: ${system}";
+>  
+> +  pname = "notesnook";
+> +  version = {
+> +    x86_64-linux = "3.0.13";
+> +    x86_64-darwin = "3.0.8";
+> +    aarch64-darwin = "3.0.8";
 
-> `nvidia-vaapi-driver` is designed to work with Firefox specifically.
-
-> We don't really support i686 standalone anyway, so there is no real point.
-
-Good points.
-
-Though it still seems to me that making `extraPackages32` conditional wouldn't hurt, and could potentially help. But considering that this change is exceedingly unlikely to negatively affect anyone, I now approve.
-
-Reviewed-by: abysssol <abysssol@users.noreply.github.com>
+Oh sure. Will do that

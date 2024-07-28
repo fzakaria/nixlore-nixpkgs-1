@@ -1,15 +1,15 @@
 From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [staging-next] PHP 8.2 and 8.3 fixes for libxml2 2.13
+Subject: Re: [PATCH 0/1] gst_all_1.gst-plugins-rs: use lld on Darwin
 Date: Sun, 28 Jul 2024 06:37:01 +0000
-Message-ID: <330299.merged.1722148621@nixpkgs.nixlore.dev>
-In-Reply-To: <330299@nixpkgs.nixlore.dev>
-References: <330299@nixpkgs.nixlore.dev>
+Message-ID: <330423.merged.1722148621@nixpkgs.nixlore.dev>
+In-Reply-To: <330423@nixpkgs.nixlore.dev>
+References: <330423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330299
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330423
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 4e4a7d83c715e585be92ba3acbf214cad7f1198d.
+Merged into staging-next as 3bbf40b07e057b3d778ec07eb261e7e3e0ad848c.

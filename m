@@ -1,15 +1,17 @@
-From: "jhollowe" <jhollowe@users.noreply.github.com>
+From: "imvaskel" <imvaskel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hamrs: init at 1.0.7
-Date: Sun, 28 Jul 2024 23:50:11 +0000
-Message-ID: <330745.c2254694444@nixpkgs.nixlore.dev>
-In-Reply-To: <330745@nixpkgs.nixlore.dev>
-References: <330745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] soteria: init at 0.1.0
+Date: Sun, 28 Jul 2024 23:50:51 +0000
+Message-ID: <330682.r2203617692@nixpkgs.nixlore.dev>
+In-Reply-To: <330682@nixpkgs.nixlore.dev>
+References: <330682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330745#issuecomment-2254694444
-X-GitHub-Login: jhollowe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330682#pullrequestreview-2203617692
+X-GitHub-Login: imvaskel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've run `nixfmt 'pkgs/by-name/ha/hamrs/package.nix'` in my workspace and it shows no changes so I'm not sure why the CI check is still failing.
+Approved.
+
+Reviewed-by: imvaskel <imvaskel@users.noreply.github.com>

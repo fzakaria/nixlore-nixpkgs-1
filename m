@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] cri-o: 1.30.0 -> 1.30.1
-Date: Sun, 28 Jul 2024 14:43:31 +0000
-Message-ID: <330428.merged.1722177811@nixpkgs.nixlore.dev>
-In-Reply-To: <330428@nixpkgs.nixlore.dev>
-References: <330428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Treewide: remove inactive maintainer viric
+Date: Sun, 28 Jul 2024 14:45:02 +0000
+Message-ID: <330232.c2254543719@nixpkgs.nixlore.dev>
+In-Reply-To: <330232@nixpkgs.nixlore.dev>
+References: <330232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330428
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330232#issuecomment-2254543719
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as ed5f791303c4ccfa520fbbf340d0c971620679c1.
+I will fix empty maintainer lists using the `with` expression in a follow up PR.

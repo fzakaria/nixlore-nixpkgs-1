@@ -1,57 +1,36 @@
-From: "Shogo Takata" <peshogo@gmail.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] immich-cli: 2.2.4 -> 2.2.12
-Date: Sun, 28 Jul 2024 03:17:40 +0000
-Message-ID: <330562.patch.3b6dcb3aab34@nixpkgs.nixlore.dev>
-In-Reply-To: <330562@nixpkgs.nixlore.dev>
-References: <330562@nixpkgs.nixlore.dev>
+Subject: [Discussion] How to use linter (`nixf`) to standardize the usage of `with`?
+Date: Sun, 28 Jul 2024 03:25:26 +0000
+Message-ID: <330563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330562/commits/3b6dcb3aab34e5322527d5dedded436d837e8cad
-X-GitHub-Login: pineapplehunter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330563
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/immich-cli/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+Currently nixf-tidy (and nixd, of course) has some limitations for `with`:
 
-diff --git a/pkgs/tools/misc/immich-cli/default.nix b/pkgs/tools/misc/immich-cli/default.nix
-index 21d0600d92b1..b02e58132939 100644
---- a/pkgs/tools/misc/immich-cli/default.nix
-+++ b/pkgs/tools/misc/immich-cli/default.nix
-@@ -5,13 +5,13 @@
- }:
- 
- let
--  version = "2.2.4";
-+  version = "2.2.12";
-   src = fetchFromGitHub {
-     owner = "immich-app";
-     repo = "immich";
-     # Using a fixed commit until upstream has release tags for cli.
--    rev = "8c2195c8205156f6e3168cc52fa34db334568ea9";
--    hash = "sha256-Tseu6aIrYU4Af/jWDi2wDtP77n/aogp7Qkn9mosMaes=";
-+    rev = "04340b3a6210dc7a00359e781815ee0b9cd1b8fd";
-+    hash = "sha256-PS1aZ6fcOudWlCFPuTeLBu3QrgUYnEuI5pBq3GGJ/bc=";
-   };
-   meta' = {
-     description = "CLI utilities for Immich to help upload images and videos";
-@@ -25,7 +25,7 @@ let
-     pname = "immich-cli-openapi-typescript-sdk";
-     inherit src version;
- 
--    npmDepsHash = "sha256-WhNdFaFBwb6ehEQgbNJGdzPb3FdJk1Nefi8DcJfY9Wc=";
-+    npmDepsHash = "sha256-TRFN+xg8BdvzJKP1Y7GJsoRaWqdGoxS3qYx1OlhnOoY=";
- 
-     postPatch = ''
-       cd open-api/typescript-sdk
-@@ -44,7 +44,7 @@ let
-     pname = "immich-cli";
-     inherit src version;
- 
--    npmDepsHash = "sha256-aSTN+I8B/aLT2ItGoyZTlbdn1VCK0ZmOb1QG7ZQuz+Q=";
-+    npmDepsHash = "sha256-rzjfGqYxrfGQHRCMiEpP229eSHCWVugMohQ/ZL1r1EQ=";
- 
-     postPatch = ''
-       ln -sv ${open-api-typescript-sdk}/lib/node_modules/@immich/sdk/{build,node_modules} open-api/typescript-sdk
+1. Cannot use variables outside the `with` expression (`let foo = "foo" in with bar; [ foo sthInsideBar ]`).
+2. Cannot make the `with` expression unused (`with bar; []` `with bar; [ sthOutsideBar ]`).
+
+The first one seemed a bit strict, and we already have a lot of "anti-patterns" in Nixpkgs, so I disabled it for now. @inclyc also wants to remove this check from nixf itself. The second one is also a bit problematic, because when people abandon packages, they write `maintainers = with lib.maintainers; [ ];` which won't go through `nixf-tidy`, but since this is not so obvious, I choose to leave it alone and wait for others' feedback.
+
+The question now is: can we come up with some better rules?
+
+Some ideas, after discussing with @inclyc 
+
+1. Ban `meta = with lib;`, so if the linter sees `meta`, it forbids using `with lib` to enclose the following expression. This is effective but a bit too non-universal
+2. Ban `with` expression on "top level", e.g. at the top of expressions in a file, or directly behind function arguments. This is pretty good, but may not be very friendly to small files.
+3. Ban nested `with` expression at all, like `with a; with b;`, but it's also not very friendly.
+4. Ban nested `with`, where the second argument comes from the first, like `with a; with bFromA`, this can also be controversial and requires a bit of evaluation involved, not just parsing
+
+This is what we have come up with so far, hope you can provide more ideas!
+
+Related: https://github.com/NixOS/nixpkgs/issues/292468
+
+CC @inclyc @AndersonTorres @lolbinarycat @eclairevoyant @infinisil @roberth
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330563

@@ -1,17 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Discussion] How to use linter (`nixf`) to standardize the usage of `with`?
-Date: Sun, 28 Jul 2024 11:20:20 +0000
-Message-ID: <330563.c2254480904@nixpkgs.nixlore.dev>
-In-Reply-To: <330563@nixpkgs.nixlore.dev>
-References: <330563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kdePackages.marknote: 1.2.1 -> 1.3.0
+Date: Sun, 28 Jul 2024 11:22:18 +0000
+Message-ID: <330611.merged.1722165738@nixpkgs.nixlore.dev>
+In-Reply-To: <330611@nixpkgs.nixlore.dev>
+References: <330611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330563#issuecomment-2254480904
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330611
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't feel strongly about how we reduce the use of `with`, and I'd be happy to see any rule implemented.
-You could even start with banning triple `with`, or immediate nestings of it, ie matching `with a; with b; c`, but not `with a; x: with b; x foo bar`.
-Those are simple rules that I think would be uncontroversial, and gives you a starting point for more effective rules, and you might find something along the way.
+Merged into master as 90586b3347f6b12d5e42872f1857df7b12ff5b7c.

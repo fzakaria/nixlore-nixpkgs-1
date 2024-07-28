@@ -1,22 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite3-to-mysql: 2.2.1 -> 2.3.0
-Date: Sun, 28 Jul 2024 08:31:49 +0000
-Message-ID: <330594.c2254394222@nixpkgs.nixlore.dev>
-In-Reply-To: <330594@nixpkgs.nixlore.dev>
-References: <330594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdmd: init at 0.1.0-unstable-2024-05-30
+Date: Sun, 28 Jul 2024 08:32:33 +0000
+Message-ID: <330572.rc1694178748@nixpkgs.nixlore.dev>
+In-Reply-To: <330572.rc1694152424@nixpkgs.nixlore.dev>
+References: <330572@nixpkgs.nixlore.dev> <330572.rc1694152424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330594#issuecomment-2254394222
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330572#discussion_r1694178748
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> diff --git a/pkgs/by-name/gd/gdmd/package.nix b/pkgs/by-name/gd/gdmd/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    gdc
+> +    perl
+> +  ];
+> +
+> +  postPatch = ''
+> +    substituteInPlace dmd-script \
+> +      --subst-var-by gdc_dir ${gdc}/bin
+> +  '';
 
-Result of `nixpkgs-review pr 330594` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-2 packages built:
-
-- sqlite3-to-mysql
-- sqlite3-to-mysql.dist
+Sorry, where does `substituteAll` come from?

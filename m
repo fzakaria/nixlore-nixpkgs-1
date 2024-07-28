@@ -1,15 +1,20 @@
 From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rnote: 0.10.2 -> 0.11.0
-Date: Sun, 28 Jul 2024 04:23:38 +0000
-Message-ID: <330288.merged.1722140618@nixpkgs.nixlore.dev>
-In-Reply-To: <330288@nixpkgs.nixlore.dev>
-References: <330288@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rmpc: init at 0.2.1
+Date: Sun, 28 Jul 2024 04:23:44 +0000
+Message-ID: <330527.c2254338531@nixpkgs.nixlore.dev>
+In-Reply-To: <330527@nixpkgs.nixlore.dev>
+References: <330527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330527#issuecomment-2254338531
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as d94fe8dbab47efeb0bc412f7625932d0766a282f.
+Result of `nixpkgs-review pr 330527` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- nixpkgs-manual
+- rmpc

@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pulumi-aws: 6.41.0 -> 6.46.0
-Date: Sun, 28 Jul 2024 03:58:39 +0000
-Message-ID: <327461.merged.1722139119@nixpkgs.nixlore.dev>
-In-Reply-To: <327461@nixpkgs.nixlore.dev>
-References: <327461@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] gnucash: 5.6 -> 5.8
+Date: Sun, 28 Jul 2024 04:36:16 +0000
+Message-ID: <327459.merged.1722141376@nixpkgs.nixlore.dev>
+In-Reply-To: <327459@nixpkgs.nixlore.dev>
+References: <327459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327461
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327459
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as aef2c8d87843fc4f484be7deb98e39666604087c.
+Merged into release-24.05 as 99d336765b9c5ec92883c891b5881fdba31c40c1.

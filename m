@@ -1,19 +1,27 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Sun, 28 Jul 2024 21:35:53 +0000
-Message-ID: <330303.c2254656616@nixpkgs.nixlore.dev>
-In-Reply-To: <330303@nixpkgs.nixlore.dev>
-References: <330303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] resticprofile: fix darwin build by disabling some additional tests
+Date: Sun, 28 Jul 2024 21:49:21 +0000
+Message-ID: <330502.rc1694342781@nixpkgs.nixlore.dev>
+In-Reply-To: <330502.patch.559e9a7f9d48@nixpkgs.nixlore.dev>
+References: <330502@nixpkgs.nixlore.dev> <330502.patch.559e9a7f9d48@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2254656616
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330502#discussion_r1694342781
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ready for review! 
-> 
-> @kashw2 I'll glady add myself as a mantainer to help with darwin if you want. 
+> diff --git a/pkgs/by-name/re/resticprofile/package.nix b/pkgs/by-name/re/resticprofile/package.nix
+> @@ -50,11 +50,8 @@ buildGoModule rec {
+> [...]
+>      rm restic/downloader_test.go # tries to use network
+>      rm schedule/schedule_test.go # tries to use systemctl
+> -
+> -    # `config/path_test.go` expects `$HOME` to be the same as `~nixbld` which is `$NIX_BUILD_TOP`
+> -    export HOME="$NIX_BUILD_TOP"
+> -    # `util/tempdir_test.go` expects `$HOME/.cache` to exist
+> -    mkdir "$HOME/.cache"
+> +    rm config/path_test.go # expects normal environment
 
-I'd recommend it, it's nice having a Darwin maintainer on most derivations that require some legwork like that.
+Shouldn't those then be conditional on darwin?

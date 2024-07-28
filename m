@@ -1,40 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ocamlPackages.ppx_yojson_conv_lib: 0.16.0 -> 0.17.0
-Date: Sun, 28 Jul 2024 00:34:37 +0000
-Message-ID: <330545.patch.137d52020d61@nixpkgs.nixlore.dev>
-In-Reply-To: <330545@nixpkgs.nixlore.dev>
-References: <330545@nixpkgs.nixlore.dev>
+Subject: check-nixf-tidy fails after editing a PR description from merged pr
+Date: Sun, 28 Jul 2024 00:38:25 +0000
+Message-ID: <330546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330545/commits/137d52020d61966f330f149dd4238241d75a8ca0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330546
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/ocaml-modules/ppx_yojson_conv_lib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+similar to issue https://github.com/NixOS/nixpkgs/issues/330543
 
-diff --git a/pkgs/development/ocaml-modules/ppx_yojson_conv_lib/default.nix b/pkgs/development/ocaml-modules/ppx_yojson_conv_lib/default.nix
-index 7ddbc1f5d514..49d02693843c 100644
---- a/pkgs/development/ocaml-modules/ppx_yojson_conv_lib/default.nix
-+++ b/pkgs/development/ocaml-modules/ppx_yojson_conv_lib/default.nix
-@@ -2,7 +2,7 @@
- 
- buildDunePackage rec {
-   pname = "ppx_yojson_conv_lib";
--  version = "0.16.0";
-+  version = "0.17.0";
- 
-   minimalOCamlVersion = "4.02.3";
- 
-@@ -10,7 +10,7 @@ buildDunePackage rec {
-     owner = "janestreet";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-TOf6DKyvc+RsSWsLi//LXW+J0sd5uJtF/HFQllcL7No=";
-+    hash = "sha256-XGgpcAEemBNEagblBjpK+BiL0OUsU2JPqOq+heHbqVk=";
-   };
- 
-   propagatedBuildInputs = [ yojson ];
+I edited the PR description to match the committed changes and list the testing done. The PR was already merged and branch deleted but i wanted the PR to be accurate to what the change was at merge time.
+
+https://github.com/NixOS/nixpkgs/actions/runs/10127461468
+
+PR https://github.com/NixOS/nixpkgs/pull/318226
+```
+Run actions/checkout@692973e3d937129bcbf40652eb9f2f61becf3332
+Syncing repository: NixOS/nixpkgs
+Getting Git version info
+Temporarily overriding HOME='/home/runner/work/_temp/626e9042-efc1-4715-a57f-617847f255e7' before making global git config changes
+Adding repository directory to the temporary git global config as a safe directory
+/usr/bin/git config --global --add safe.directory /home/runner/work/nixpkgs/nixpkgs
+Deleting the contents of '/home/runner/work/nixpkgs/nixpkgs'
+Initializing the repository
+Disabling automatic garbage collection
+Setting up auth
+Fetching the repository
+  /usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin +refs/pull/318226/merge:refs/remotes/pull/318226/merge
+  Error: fatal: couldn't find remote ref refs/pull/318226/merge
+  The process '/usr/bin/git' failed with exit code 128
+  Waiting 15 seconds before trying again
+  /usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin +refs/pull/318226/merge:refs/remotes/pull/318226/merge
+  Error: fatal: couldn't find remote ref refs/pull/318226/merge
+  The process '/usr/bin/git' failed with exit code 128
+  Waiting 14 seconds before trying again
+  /usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=2 origin +refs/pull/318226/merge:refs/remotes/pull/318226/merge
+  Error: fatal: couldn't find remote ref refs/pull/318226/merge
+  Error: The process '/usr/bin/git' failed with exit code 128
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+dk maybe.
+1. create PR
+2. merge PR
+3. delete branch
+4. edit PR description
+
+### Expected behavior
+checks either don't run or don't fail.
+
+### Notify maintainers
+
+@Aleksanaa
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330546

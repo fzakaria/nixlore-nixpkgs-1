@@ -1,15 +1,17 @@
-From: "allout58" <allout58@users.noreply.github.com>
+From: "appsforartists" <appsforartists@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] Merge branch 'NixOS:master' into master
-Date: Sun, 28 Jul 2024 18:33:15 +0000
-Message-ID: <330706.patch.b70f397207e3@nixpkgs.nixlore.dev>
-In-Reply-To: <330706@nixpkgs.nixlore.dev>
-References: <330706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handheld-daemon: 3.2.1 -> 3.3.3
+Date: Sun, 28 Jul 2024 18:47:37 +0000
+Message-ID: <330604.r2203551899@nixpkgs.nixlore.dev>
+In-Reply-To: <330604@nixpkgs.nixlore.dev>
+References: <330604@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330706/commits/b70f397207e343b46ae143d68c1f0f6bb79f068e
-X-GitHub-Login: allout58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330604#pullrequestreview-2203551899
+X-GitHub-Login: appsforartists
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit b70f397207e343b46ae143d68c1f0f6bb79f068e is a merge and has no patch of its own.]
+Approved.
+
+Reviewed-by: appsforartists <appsforartists@users.noreply.github.com>

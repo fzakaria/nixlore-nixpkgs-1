@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-wallpaperengine: drop
-Date: Sun, 28 Jul 2024 03:26:34 +0000
-Message-ID: <323821.c2254328300@nixpkgs.nixlore.dev>
-In-Reply-To: <323821@nixpkgs.nixlore.dev>
-References: <323821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nix-channel: do not set empty nix-path when disabling channels
+Date: Sun, 28 Jul 2024 11:31:10 +0000
+Message-ID: <323613.merged.1722166270@nixpkgs.nixlore.dev>
+In-Reply-To: <323613@nixpkgs.nixlore.dev>
+References: <323613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323821#issuecomment-2254328300
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323613
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/1016/163
+Merged into master as 4ca52fdf5f0da995fc26e7d07c6c30a710ed4f8a.

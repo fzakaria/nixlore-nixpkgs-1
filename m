@@ -1,27 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.libmatekbd: build with meson, fix cross compilation
-Date: Sun, 28 Jul 2024 21:59:39 +0000
-Message-ID: <330713.rc1694344309@nixpkgs.nixlore.dev>
-In-Reply-To: <330713.rc1694343385@nixpkgs.nixlore.dev>
-References: <330713@nixpkgs.nixlore.dev> <330713.rc1694343385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pycdio: drop nose dependency
+Date: Sun, 28 Jul 2024 22:00:57 +0000
+Message-ID: <330695.rc1694344423@nixpkgs.nixlore.dev>
+In-Reply-To: <330695.patch.2736355cf94a@nixpkgs.nixlore.dev>
+References: <330695@nixpkgs.nixlore.dev> <330695.patch.2736355cf94a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330713#discussion_r1694344309
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330695#discussion_r1694344423
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/desktops/mate/libmatekbd/default.nix b/pkgs/desktops/mate/libmatekbd/default.nix
-> @@ -1,35 +1,47 @@
+> diff --git a/pkgs/development/python-modules/pycdio/default.nix b/pkgs/development/python-modules/pycdio/default.nix
+> @@ -29,23 +32,33 @@ buildPythonPackage rec {
 > [...]
-> +    gtk3
->      libxklavier
+> +    swig
 >    ];
->  
-> -  enableParallelBuilding = true;
-> -
-> -  passthru.updateScript = mateUpdateScript { inherit pname; };
-> +  passthru.updateScript = nix-update-script { };
+> -  buildInputs = [
+> -    setuptools
+> -    pkgs.libcdio
+> -  ] ++ lib.optional stdenv.isDarwin pkgs.libiconv;
+> +
+> +  dependencies = [ libcdio ] ++ lib.optional stdenv.isDarwin libiconv;
 
-Thanks for reminder. Seems they do use odd-unstable, do nix-update-script support this?
+Nit: `libiconv` isn’t a Python dependency so it should be in `buildInputs`.

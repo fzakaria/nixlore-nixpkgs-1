@@ -1,26 +1,31 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "ereslibre" <ereslibre@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/wayfire: fix import file with settings required to start service
-Date: Sun, 28 Jul 2024 13:31:08 +0000
-Message-ID: <322312.rc1694248249@nixpkgs.nixlore.dev>
-In-Reply-To: <322312.patch.2483ea35cd29@nixpkgs.nixlore.dev>
-References: <322312@nixpkgs.nixlore.dev> <322312.patch.2483ea35cd29@nixpkgs.nixlore.dev>
+Subject: Re: `nvidia-container-runtime` fails to run containers with the `-it` flag
+Date: Sun, 28 Jul 2024 14:57:21 +0000
+Message-ID: <322400.c2254547051@nixpkgs.nixlore.dev>
+In-Reply-To: <322400@nixpkgs.nixlore.dev>
+References: <322400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322312#discussion_r1694248249
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322400#issuecomment-2254547051
+X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/wayland/wayfire.nix b/nixos/modules/programs/wayland/wayfire.nix
-> @@ -46,5 +47,10 @@ in
->        # https://bugs.debian.org/cgi-bin/bugreport.cgi?bug=1050914
->        config.wayfire.default = lib.mkDefault [ "wlr" "gtk" ];
->      };
-> -  };
-> +  }
-> +  (import ./wayland-session.nix {
+> But I was wondering why after enabling hardware.nvidia-container-toolkit.enable there's no nvidia-ckt in the path and only the latter of the following 2 work:
 
-Can we use the module system here?
+Enabling `hardware.nvidia-container-toolkit.enable` does not put `nvidia-ctk` in the PATH. It creates a systemd unit (`nvidia-container-toolkit-cdi-generator.service`) that calls to `nvidia-ctk cdi generate` and puts the result (after massagging the JSON) into `/var/run/cdi/nvidia-container-toolkit.json`.
 
-`imports = [ ]` in top level?
+With CDI, you don't specify the GPU's as you do with the runtime wrappers. So the second option with CDI is the correct one (`--device=nvidia.com/gpu=all`), not the first one (`--gpus all`).
+
+With CDI also, there's no need for wrappers, so this:
+
+```
+    daemon.settings = {
+        default-runtime = "nvidia";
+        runtimes.nvidia.path = "${pkgs.nvidia-docker}/bin/nvidia-container-runtime";
+        exec-opts = ["native.cgroupdriver=cgroupfs"];
+    };
+```
+
+can go away entirely. CDI completely removes the need for runtime wrappers. However, I don't know about nomad. I would be willing to help in whatever is needed though.

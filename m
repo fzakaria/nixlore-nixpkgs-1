@@ -1,15 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "tko" <tko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi-unwrapped: add vergen environment variables
-Date: Sun, 28 Jul 2024 08:58:17 +0000
-Message-ID: <330520.c2254402432@nixpkgs.nixlore.dev>
-In-Reply-To: <330520@nixpkgs.nixlore.dev>
-References: <330520@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] volk: 3.0.0 -> 3.1.2
+Date: Sun, 28 Jul 2024 08:58:29 +0000
+Message-ID: <330477.c2254402465@nixpkgs.nixlore.dev>
+In-Reply-To: <330477@nixpkgs.nixlore.dev>
+References: <330477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330520#issuecomment-2254402432
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330477#issuecomment-2254402465
+X-GitHub-Login: tko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Which update script does this break, exactly?
+```
+error:
+       … while querying the derivation named 'gr-ais-2020-08-13'
+[..]
+       error: attribute 'volk' missing
+
+       at /Users/tko/.cache/nixpkgs-review/pr-330477-6/nixpkgs/pkgs/development/gnuradio-modules/mkDerivation.nix:29:59:
+
+           28|     # always be needed
+           29|     buildInputs = (args.buildInputs or []) ++ [ unwrapped unwrapped.volk ];
+             |                                                           ^
+           30|   };
+```

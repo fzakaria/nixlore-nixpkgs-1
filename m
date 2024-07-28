@@ -1,23 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixf-tidy-review" <nixf-tidy-review@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: simplify manualPackages with packagesFromDirectoryRecursive
-Date: Sun, 28 Jul 2024 15:24:38 +0000
-Message-ID: <330632.r2203516215@nixpkgs.nixlore.dev>
-In-Reply-To: <330632@nixpkgs.nixlore.dev>
-References: <330632@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: remove unused `with` statements from maintainer lists
+Date: Sun, 28 Jul 2024 15:30:48 +0000
+Message-ID: <330664.r2203525233@nixpkgs.nixlore.dev>
+In-Reply-To: <330664@nixpkgs.nixlore.dev>
+References: <330664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330632#pullrequestreview-2203516215
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330664#pullrequestreview-2203525233
+X-GitHub-Login: nixf-tidy-review
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Result of `nixpkgs-review pr 330632` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+✅ Looks good!
 
-  1 package built:
-
-- nixpkgs-manual
-
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Reviewed-by: nixf-tidy-review <nixf-tidy-review@users.noreply.github.com>

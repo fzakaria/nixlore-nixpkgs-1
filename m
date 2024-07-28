@@ -1,19 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caddy: add support for compiling with Caddy modules (plugins)
-Date: Sun, 28 Jul 2024 08:22:38 +0000
-Message-ID: <317881.r2203419576@nixpkgs.nixlore.dev>
-In-Reply-To: <317881@nixpkgs.nixlore.dev>
-References: <317881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-tss: remove shadow dependency
+Date: Sun, 28 Jul 2024 11:02:35 +0000
+Message-ID: <317786.c2254475311@nixpkgs.nixlore.dev>
+In-Reply-To: <317786@nixpkgs.nixlore.dev>
+References: <317786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317881#pullrequestreview-2203419576
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317786#issuecomment-2254475311
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Thanks for the review request, however as I am not knowledgeable in this topic, I am not confident that replacing this with a dummy package won't cause any issues. 
 
-LGTM!
+If in future the package ends up relying more on this dependency, this change would break the package then. 
 
-Reviewed-by: flokli <flokli@users.noreply.github.com>
+I'll let others handle this.

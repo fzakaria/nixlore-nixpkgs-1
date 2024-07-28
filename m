@@ -1,27 +1,29 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] todesk: init at 4.7.2.0
-Date: Sun, 28 Jul 2024 11:26:20 +0000
-Message-ID: <310474.rc1694225624@nixpkgs.nixlore.dev>
-In-Reply-To: <310474.patch.1c77c14c21d4@nixpkgs.nixlore.dev>
-References: <310474@nixpkgs.nixlore.dev> <310474.patch.1c77c14c21d4@nixpkgs.nixlore.dev>
+Date: Sun, 28 Jul 2024 11:29:16 +0000
+Message-ID: <310474.rc1694226100@nixpkgs.nixlore.dev>
+In-Reply-To: <310474.patch.0295652d91b3@nixpkgs.nixlore.dev>
+References: <310474@nixpkgs.nixlore.dev> <310474.patch.0295652d91b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#discussion_r1694225624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#discussion_r1694226100
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/monitoring/todesk.nix b/nixos/modules/services/monitoring/todesk.nix
-> @@ -0,0 +1,78 @@
+> diff --git a/pkgs/by-name/to/todesk/package.nix b/pkgs/by-name/to/todesk/package.nix
+> @@ -0,0 +1,173 @@
 > [...]
-> +    users.users.${cfg.user} = {
-> +      description = "ToDesk user";
-> +      uid = config.ids.uids.todesk;
-> +      group = cfg.group;
-> +    };
-> +
-> +    users.groups.${cfg.group} = {
-> +      gid = config.ids.gids.todesk;
+> +    mkdir "$out"
+> +    cp -r todesk-src/* "$out"
+> +    mv "$out/opt/todesk/bin" "$out/bin"
+> +    # todesk puts their config into /opt/todesk, however we haven't got this. So we just use bubblewrap to create a correct /opt/todesk for todesk
+> +    echo "#! ${bash}/bin/bash -e" > "$out/bin/ToDesk-Wrap"
+> +    echo "if [ ! -d /var/lib/todesk ]; then">> "$out/bin/ToDesk-Wrap"
+> +    echo "mkdir /var/lib/todesk" >> "$out/bin/ToDesk-Wrap"
+> +    echo "fi">> "$out/bin/ToDesk-Wrap"
 
-You'll also need a `gid` from `nixos/modules/misc/ids.nix`
+```suggestion
+```
+Don't do this. Don't write to system directories from the wrapper script

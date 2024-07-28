@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] exploitdb: 2024-07-17 -> 2024-07-27
-Date: Sun, 28 Jul 2024 14:04:09 +0000
-Message-ID: <330501.merged.1722175449@nixpkgs.nixlore.dev>
-In-Reply-To: <330501@nixpkgs.nixlore.dev>
-References: <330501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Treewide: remove inactive maintainer viric
+Date: Sun, 28 Jul 2024 14:04:27 +0000
+Message-ID: <330232.c2254530895@nixpkgs.nixlore.dev>
+In-Reply-To: <330232@nixpkgs.nixlore.dev>
+References: <330232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330501
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330232#issuecomment-2254530895
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d179dd95d137ba6b4b2b25132e291cbd32870d4e.
+As the first person to encounter the unused with error due to this, can you share your thoughts on this? 😄🎙️

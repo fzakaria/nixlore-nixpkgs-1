@@ -1,22 +1,19 @@
-From: "allout58" <allout58@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ersatztv: init at 0.8.7-beta; nixos/ersatztv init module
-Date: Sun, 28 Jul 2024 22:19:50 +0000
-Message-ID: <330706.rc1694347383@nixpkgs.nixlore.dev>
-In-Reply-To: <330706.rc1694321161@nixpkgs.nixlore.dev>
-References: <330706@nixpkgs.nixlore.dev> <330706.rc1694321161@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.premailer: drop nose dependency
+Date: Sun, 28 Jul 2024 22:25:28 +0000
+Message-ID: <330702.r2203602511@nixpkgs.nixlore.dev>
+In-Reply-To: <330702@nixpkgs.nixlore.dev>
+References: <330702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330706#discussion_r1694347383
-X-GitHub-Login: allout58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330702#pullrequestreview-2203602511
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-> @@ -68,6 +68,8 @@
->  
->  - [OpenGFW](https://github.com/apernet/OpenGFW), an implementation of the Great Firewall on Linux. Available as [services.opengfw](#opt-services.opengfw.enable).
->  
-> +- [ErsatzTV](https://ersatztv.org), a personal IPTV server. Available as [services.ersatztv](#opt-services.ersatztv)
+The `disabled` definition can be dropped.
 
-🤦‍♂️ Thanks!
+Would you be up for sourcing this from GitHub instead and applying https://github.com/peterbe/premailer/pull/288 to get the test suite to run? You can use a `/compare/‹base revision›…‹last PR commit›.patch` URL to get a reasonably stable patch without having to fetch every single commit individually, or just vendor the `/pull/‹number›.patch` file in Nixpkgs.
+
+This is an unambiguous improvement though, so I won’t block it if you don’t feel like doing that.

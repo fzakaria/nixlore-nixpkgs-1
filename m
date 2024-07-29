@@ -1,15 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "IldenH" <IldenH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 550.100 -> 550.107.02
-Date: Mon, 29 Jul 2024 19:14:22 +0000
-Message-ID: <330894.merged.1722280462@nixpkgs.nixlore.dev>
-In-Reply-To: <330894@nixpkgs.nixlore.dev>
-References: <330894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radio-cli: init at 2.3.1
+Date: Mon, 29 Jul 2024 19:18:04 +0000
+Message-ID: <330817.rc1695747130@nixpkgs.nixlore.dev>
+In-Reply-To: <330817.patch.46cfae29076f@nixpkgs.nixlore.dev>
+References: <330817@nixpkgs.nixlore.dev> <330817.patch.46cfae29076f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330894
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330817#discussion_r1695747130
+X-GitHub-Login: IldenH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 54fee3a7e34a613aabc6dece34d5b7993183369c.
+> diff --git a/pkgs/by-name/ra/radio-cli/package.nix b/pkgs/by-name/ra/radio-cli/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  nativeBuildInputs = [ pkg-config ];
+> +  buildInputs = [ openssl ];
+> +
+> +  meta = {
+> +    description = "Simple radio CLI written in rust";
+> +    homepage = "https://github.com/margual56/radio-cli";
+> +    changelog = "https://github.com/margual56/radio-cli/releases/tag/v${version}";
+> +    license = lib.licenses.mit;
+
+```suggestion
+    license = lib.licenses.gpl2Only;
+```

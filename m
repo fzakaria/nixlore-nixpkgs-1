@@ -1,32 +1,17 @@
-From: "Feel-ix-343" <Feel-ix-343@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: harper
-Date: Mon, 29 Jul 2024 19:07:06 +0000
-Message-ID: <330920@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] parallel-disk-usage: 0.9.2 -> 0.9.3
+Date: Mon, 29 Jul 2024 19:07:09 +0000
+Message-ID: <330772.r2205774731@nixpkgs.nixlore.dev>
+In-Reply-To: <330772@nixpkgs.nixlore.dev>
+References: <330772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330920
-X-GitHub-Login: Feel-ix-343
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330772#pullrequestreview-2205774731
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Performant grammar checker for developers
-
-**Metadata**
-
-* homepage URL:https://writewithharper.com/
-* source URL:https://github.com/elijah-potter/harper
-* license: apache 2.0
-* platforms: all
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/330920
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

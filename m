@@ -1,15 +1,17 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "ilyx-me" <ilyx-me@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] sapling: 0.2.202401116 -> 0.2.20240718
-Date: Mon, 29 Jul 2024 02:28:51 +0000
-Message-ID: <330324.merged.1722220131@nixpkgs.nixlore.dev>
-In-Reply-To: <330324@nixpkgs.nixlore.dev>
-References: <330324@nixpkgs.nixlore.dev>
+Subject: Re: black/glitchy screen upon boot since https://github.com/NixOS/nixpkgs/pull/279789 with amd+nvidia GPUs in laptop
+Date: Mon, 29 Jul 2024 02:41:55 +0000
+Message-ID: <330379.c2254832771@nixpkgs.nixlore.dev>
+In-Reply-To: <330379@nixpkgs.nixlore.dev>
+References: <330379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330324
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330379#issuecomment-2254832771
+X-GitHub-Login: ilyx-me
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as da652d5ac0a5ebcb65d8f56ed6119f127bb8135e.
+Could this be related to this discussion? I am getting a similar experience when updating my Nvidia system to 24.05 and when booting the official Gnome and KDE live images.
+
+https://discourse.nixos.org/t/nixos-24-05-graphical-installation-iso-crashes-after-selecting-a-boot-option/47614/16

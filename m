@@ -1,39 +1,27 @@
-From: "pacjo" <pacjo@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_pixelorama_0.11.4_=E2=86=92_1.0?=
-Date: Mon, 29 Jul 2024 17:39:34 +0000
-Message-ID: <330905@nixpkgs.nixlore.dev>
+Subject: Package request: Metadata Cleaner
+Date: Mon, 29 Jul 2024 17:40:04 +0000
+Message-ID: <330906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330905
-X-GitHub-Login: pacjo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330906
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Orama-Interactive/Pixelorama/releases/tag/v1.0
+Please add  Metadata Cleaner
 
-- Package name: Pixelorama
-- Latest released version: 1.0
+Metadata Cleaner allows you to view metadata in your files and to get rid of it, as much as possible.
 
-- Current version on the unstable channel: 0.11.4
-- Current version on the stable/release channel: 0.11.4
+**Websites:**
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+- https://gitlab.com/rmnvgr/metadata-cleaner/
+- https://metadatacleaner.romainvigier.fr/
 
-**Notify maintainers**
-
-@felschr
-
------
-
-Note for maintainers: Please tag this issue in your PR.
+**LICENSE:**
+https://gitlab.com/rmnvgr/metadata-cleaner/-/blob/main/LICENSE.md
+The source code is released under the terms of the GNU General Public License 3.0 or later.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/330905
+GitHub: https://github.com/NixOS/nixpkgs/issues/330906

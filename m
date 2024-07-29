@@ -1,15 +1,17 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] phosh: 0.39.0 -> 0.41.0, feedbackd: 0.2.0 -> 0.4.1, squeekboard: 1.38.0 -> 1.41.0, gmobile: init at 0.2.1
-Date: Mon, 29 Jul 2024 10:52:05 +0000
-Message-ID: <329938.c2255610058@nixpkgs.nixlore.dev>
-In-Reply-To: <329938@nixpkgs.nixlore.dev>
-References: <329938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.commitizen: Add library along with binary
+Date: Mon, 29 Jul 2024 11:02:25 +0000
+Message-ID: <329638.r2204616550@nixpkgs.nixlore.dev>
+In-Reply-To: <329638@nixpkgs.nixlore.dev>
+References: <329638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329938#issuecomment-2255610058
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329638#pullrequestreview-2204616550
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks. The changes so far look fine, but I haven't tried building and/or running this branch yet. What else needs to be done for Phosh 0.40.0?
+Approved.
+
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>

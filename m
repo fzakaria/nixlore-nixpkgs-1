@@ -1,41 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] goa: 3.17.2 -> 3.18.0
-Date: Mon, 29 Jul 2024 07:18:54 +0000
-Message-ID: <330804.patch.df469220b407@nixpkgs.nixlore.dev>
-In-Reply-To: <330804@nixpkgs.nixlore.dev>
-References: <330804@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] python312Packages.{mwtypes,mwxml}: drop nose dependency; modernize
+Date: Mon, 29 Jul 2024 07:19:28 +0000
+Message-ID: <330805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330804/commits/df469220b4074efe453fb859d0cf4387745f1ebf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330805
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/goa/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
+Updates these two packages to their latest releases to pull in new fixes, as well as adding patches that remove nose from their test suites. Upstream PRs have been sent, and they are linked next to the patches.
+Part of #326513
 
-diff --git a/pkgs/development/tools/goa/default.nix b/pkgs/development/tools/goa/default.nix
-index 626276a40c3a..79ec969e88f9 100644
---- a/pkgs/development/tools/goa/default.nix
-+++ b/pkgs/development/tools/goa/default.nix
-@@ -5,15 +5,15 @@
- 
- buildGoModule rec {
-   pname = "goa";
--  version = "3.17.2";
-+  version = "3.18.0";
- 
-   src = fetchFromGitHub {
-     owner = "goadesign";
-     repo = "goa";
-     rev = "v${version}";
--    hash = "sha256-1ONgo7l2zHOyCFKa13R2zxUiD16aEQQTKVJex+P9fUM=";
-+    hash = "sha256-hteD8wxpkw27tduBUYkCIE+vgN/ggkIezEgFWqSuxbo=";
-   };
--  vendorHash = "sha256-2aAOM8v2LOZOBfCjnUGN3frJloabmj5fBMpZxMHVFmk=";
-+  vendorHash = "sha256-AwpPuj/nX8MD//JL/oF+RGGQi1fdUo28KII2+y5Ptso=";
- 
-   subPackages = [ "cmd/goa" ];
- 
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330805
+base-commit: 94e563b1b0a812556d4b536363ee0341422d733a

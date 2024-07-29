@@ -1,19 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] roslyn-ls: 4.10.0-2.24124.2 -> 4.12.0-1.24359.11
-Date: Mon, 29 Jul 2024 16:58:46 +0000
-Message-ID: <318497.c2256442680@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 17:02:49 +0000
+Message-ID: <318497.c2256453305@nixpkgs.nixlore.dev>
 In-Reply-To: <318497@nixpkgs.nixlore.dev>
 References: <318497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318497#issuecomment-2256442680
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318497#issuecomment-2256453305
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 318497` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- roslyn-ls
+Thanks! Looks good to me. Are you happy if I merge it now?

@@ -1,125 +1,33 @@
 From: "Marin Kitagawa" <49131888+Marin-Kitagawa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] waveterm: init at 0.7.6
-Date: Mon, 29 Jul 2024 18:53:04 +0000
-Message-ID: <330918.patch.0fec54e9aafb@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] Waveterm: init at v0.7.6
+Date: Mon, 29 Jul 2024 18:53:05 +0000
+Message-ID: <330918.patch.25f5c0fe2f2d@nixpkgs.nixlore.dev>
 In-Reply-To: <330918@nixpkgs.nixlore.dev>
 References: <330918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330918/commits/0fec54e9aafb4bdc7bef6228c4f76d760c56fb19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330918/commits/25f5c0fe2f2d6ed9464dc917ea0d070f3bb6f05a
 X-GitHub-Login: Marin-Kitagawa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/waveterm/package.nix | 100 +++++++++++++++++++++++++++
- 1 file changed, 100 insertions(+)
- create mode 100644 pkgs/by-name/wa/waveterm/package.nix
+ pkgs/by-name/wa/waveterm/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/wa/waveterm/package.nix b/pkgs/by-name/wa/waveterm/package.nix
-new file mode 100644
-index 000000000000..b4b4d9626489
---- /dev/null
+index b4b4d9626489..87f229ab3d2f 100644
+--- a/pkgs/by-name/wa/waveterm/package.nix
 +++ b/pkgs/by-name/wa/waveterm/package.nix
-@@ -0,0 +1,100 @@
-+{
-+  lib,
-+  stdenv,
-+  appimageTools,
-+  fetchurl,
-+  _7zz,
-+}:
-+
-+let
-+  inherit (stdenv.hostPlatform) system;
-+  throwSystem = throw "Unsupported system: ${system}";
-+
-+  pname = "waveterm";
-+  version = "0.7.6";
-+
-+  suffix =
-+    {
-+      x86_64-linux = "linux-x86_64-${version}.AppImage";
-+      x86_64-darwin = "darwin-universal-${version}.dmg";
-+      aarch64-darwin = "darwin-universal-${version}.dmg";
-+    }
-+    .${system} or throwSystem;
-+
-+  src = fetchurl {
-+    url = "https://github.com/wavetermdev/waveterm/releases/download/v${version}/Wave-${suffix}";
-+    hash =
-+      {
-+        x86_64-linux = "sha256-JacFG2jBhLvl+hMkHQG+VfKoDJd1cgU2S3gkloSeh5A=";
-+        x86_64-darwin = "sha256-b75eQnUteQ767+crVe+gWfBf7PrrEjoNFVTx8s/jTXM=";
-+        aarch64-darwin = "sha256-b75eQnUteQ767+crVe+gWfBf7PrrEjoNFVTx8s/jTXM=";
-+      }
-+      .${system} or throwSystem;
-+  };
-+
-+  appimageContents = appimageTools.extractType2 { inherit pname version src; };
-+
-+  meta = with lib; {
-+    description = "An Open-Source, AI-Native, Terminal Built for Seamless Workflows";
-+    longDescription = ''
-+      Wave is an open-source AI-native terminal built for seamless workflows.
-+      Wave isn't just another terminal emulator; it's a rethink on how terminals are built.
-+      Wave combines command line with the power of the open web to help veteran CLI users and new developers alike.
-+    '';
-+    homepage = "https://waveterm.dev";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ Marin-Kitagawa ];
-+    platforms = [
-+      "x86_64-linux"
-+      "x86_64-darwin"
-+      "aarch64-darwin"
-+    ];
-+    mainProgram = "waveterm";
-+  };
-+
-+  linux = appimageTools.wrapType2 rec {
-+    inherit
-+      pname
-+      version
-+      src
-+      meta
-+      ;
-+
-+    profile = ''
-+      export LC_ALL=C.UTF-8
-+    '';
-+
-+    extraInstallCommands = ''
-+      install -Dm444 ${appimageContents}/Wave.desktop -t $out/share/applications
-+      install -Dm444 ${appimageContents}/Wave.png -t $out/share/pixmaps
-+      substituteInPlace $out/share/applications/Wave.desktop \
-+        --replace 'Exec=AppRun --no-sandbox %U' 'Exec=${pname}'
-+    '';
-+  };
-+
-+  darwin = stdenv.mkDerivation {
-+    inherit
-+      pname
-+      version
-+      src
-+      meta
-+      ;
-+
-+    nativeBuildInputs = [ _7zz ];
-+
-+    sourceRoot = "Waveterm.app";
-+
-+    # 7zz did not unpack in setup hook for some reason, done manually here
-+    unpackPhase = ''
-+      7zz x $src
-+    '';
-+
-+    installPhase = ''
-+      runHook preInstall
-+      mkdir -p $out/Applications/Waveterm.app
-+      cp -R . $out/Applications/Waveterm.app
-+      runHook postInstall
-+    '';
-+  };
-+in
-+if stdenv.isDarwin then darwin else linux
+@@ -91,8 +91,8 @@ let
+ 
+     installPhase = ''
+       runHook preInstall
+-      mkdir -p $out/Applications/Waveterm.app
+-      cp -R . $out/Applications/Waveterm.app
++      mkdir -p $out/Applications/Wave.app
++      cp -R . $out/Applications/Wave.app
+       runHook postInstall
+     '';
+   };

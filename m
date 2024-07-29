@@ -1,27 +1,15 @@
-From: "allout58" <allout58@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ersatztv: init at 0.8.7-beta; nixos/ersatztv init module
-Date: Mon, 29 Jul 2024 00:26:58 +0000
-Message-ID: <330706.rc1694384841@nixpkgs.nixlore.dev>
-In-Reply-To: <330706.rc1694354838@nixpkgs.nixlore.dev>
-References: <330706@nixpkgs.nixlore.dev> <330706.rc1694354838@nixpkgs.nixlore.dev>
+Subject: Re: PySide6 rebuilds Qt WebEngine
+Date: Mon, 29 Jul 2024 00:29:18 +0000
+Message-ID: <330736.c2254732324@nixpkgs.nixlore.dev>
+In-Reply-To: <330736@nixpkgs.nixlore.dev>
+References: <330736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330706#discussion_r1694384841
-X-GitHub-Login: allout58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330736#issuecomment-2254732324
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ersatztv.nix b/nixos/modules/services/misc/ersatztv.nix
-> @@ -0,0 +1,126 @@
-> [...]
-> +        wants = [ "network-online.target" ];
-> +        wantedBy = [ "multi-user.target" ];
-> +
-> +        serviceConfig = {
-> +          Type = "simple";
-> +          User = cfg.user;
-> +          Group = cfg.group;
-> +          UMask = "0077";
-
-I based this on the Jellyfin service and didn't think to change it when it worked. Would it make more sense to just drop the UMask?
+Makes sense. Hopefully we can hear back from the original PR author about whether this is truly necessary or not. Letting the two Pythons coexist in the same dependency tree *should* be a core strength of Nix…

@@ -1,79 +1,47 @@
-From: "magnouvean" <c6af1d08-d039-472f-b890-6eaf2e96e961@anonaddy.me>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] vscode-extensions.ms-dotnettools.vscodeintellicode-csharp: init 2.1.11
-Date: Mon, 29 Jul 2024 09:24:13 +0000
-Message-ID: <330832.patch.090a65e3b00c@nixpkgs.nixlore.dev>
-In-Reply-To: <330832@nixpkgs.nixlore.dev>
-References: <330832@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] meson: 1.5.0 -> 1.5.1
+Date: Mon, 29 Jul 2024 09:26:01 +0000
+Message-ID: <330833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330832/commits/090a65e3b00c7c5c0accb8383a02182e06ccdadc
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330833
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 79b30f904c34d66a29a47e49bf44fab1a502c516)
----
- .../editors/vscode/extensions/default.nix     | 49 +++++++++++++++++++
- 1 file changed, 49 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index df4ba9f02a05..3f417d35379a 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -2894,6 +2894,55 @@ let
-         };
-       };
- 
-+      ms-dotnettools.vscodeintellicode-csharp = buildVscodeMarketplaceExtension {
-+        mktplcRef =
-+          let
-+            sources = {
-+              "x86_64-linux" = {
-+                arch = "linux-x64";
-+                hash = "sha256-oQMwzQuW5vjxtDboRCeiEO5aytsAY6rb14JDTmK3JPg=";
-+              };
-+              "x86_64-darwin" = {
-+                arch = "darwin-x64";
-+                hash = "sha256-/9+qtLDNYUFvdoehit3BihA38p6RqJ7na5Q27xxpZk0=";
-+              };
-+              "aarch64-linux" = {
-+                arch = "linux-arm64";
-+                hash = "sha256-JqLlYMKyTXaEzuTPPxVaO8WJiuCUN+9xBzyA6+aYdSc=";
-+              };
-+              "aarch64-darwin" = {
-+                arch = "darwin-arm64";
-+                hash = "sha256-dhiUePePkO3MxRQ5UP+lOxRax503JlERe/GWJ8pPUIg=";
-+              };
-+            };
-+          in
-+          {
-+            name = "vscodeintellicode-csharp";
-+            publisher = "ms-dotnettools";
-+            version = "2.1.11";
-+          }
-+          // sources.${stdenv.system};
-+        nativeBuildInputs = lib.optionals stdenv.isLinux [ autoPatchelfHook ];
-+        buildInputs = [
-+          stdenv.cc.cc.lib
-+          zlib
-+        ];
-+        meta = {
-+          changelog = "https://marketplace.visualstudio.com/items/ms-dotnettools.vscodeintellicode-csharp/changelog";
-+          description = "AI-assisted development features for C# in Visual Studio Code";
-+          downloadPage = "https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.vscodeintellicode-csharp";
-+          homepage = "https://github.com/MicrosoftDocs/intellicode";
-+          license = lib.licenses.unfree;
-+          maintainers = [ lib.maintainers.magnouvean ];
-+          platforms = [
-+            "x86_64-linux"
-+            "x86_64-darwin"
-+            "aarch64-darwin"
-+            "aarch64-linux"
-+          ];
-+        };
-+      };
-+
-       ms-kubernetes-tools.vscode-kubernetes-tools = buildVscodeMarketplaceExtension {
-         mktplcRef = {
-           name = "vscode-kubernetes-tools";
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330833
+base-commit: d9518581b75978dc4ad4f95780ce142f78f256b7

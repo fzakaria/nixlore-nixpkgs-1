@@ -1,26 +1,26 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.pyexcel-ods: remove nose dependency
-Date: Mon, 29 Jul 2024 02:16:12 +0000
-Message-ID: <330758.patch.9b36743f0029@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.pyexcel-xls: remove nose dependency
+Date: Mon, 29 Jul 2024 02:16:13 +0000
+Message-ID: <330758.patch.792b0849b7a8@nixpkgs.nixlore.dev>
 In-Reply-To: <330758@nixpkgs.nixlore.dev>
 References: <330758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330758/commits/9b36743f0029d5086a2b8bc0d9bf089e363e21b2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330758/commits/792b0849b7a83e732cdc566f830e6c6ee1e33a68
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pyexcel-ods/default.nix    | 28 +++++++++++++------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ .../python-modules/pyexcel-xls/default.nix    | 31 +++++++++++++------
+ 1 file changed, 21 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyexcel-ods/default.nix b/pkgs/development/python-modules/pyexcel-ods/default.nix
-index 646bd2e8adc7..0dcb5e87e96f 100644
---- a/pkgs/development/python-modules/pyexcel-ods/default.nix
-+++ b/pkgs/development/python-modules/pyexcel-ods/default.nix
-@@ -1,13 +1,15 @@
+diff --git a/pkgs/development/python-modules/pyexcel-xls/default.nix b/pkgs/development/python-modules/pyexcel-xls/default.nix
+index 5ff87b2390eb..2da479c3d0b4 100644
+--- a/pkgs/development/python-modules/pyexcel-xls/default.nix
++++ b/pkgs/development/python-modules/pyexcel-xls/default.nix
+@@ -1,13 +1,14 @@
  {
    lib,
    buildPythonPackage,
@@ -28,55 +28,60 @@ index 646bd2e8adc7..0dcb5e87e96f 100644
 +  fetchFromGitHub,
 +  fetchpatch2,
    pyexcel-io,
-   odfpy,
+   xlrd,
+   xlwt,
 -  nose,
    pyexcel,
-   pyexcel-xls,
-   psutil,
+-  mock,
 +  pytestCheckHook,
 +  pytest-cov,
  }:
  
  buildPythonPackage rec {
-@@ -15,25 +17,35 @@ buildPythonPackage rec {
-   version = "0.6.0";
+@@ -15,11 +16,23 @@ buildPythonPackage rec {
+   version = "0.7.0";
    format = "setuptools";
  
 -  src = fetchPypi {
 -    inherit pname version;
--    sha256 = "f61b56515fd4ccd4687f0a112422f74ce8535247ad2da49db90038d7e3ed397c";
+-    sha256 = "5ec606ef8667aafbb0c3fbd8242a7c23bf175ee7c10b08f70799b84fb2db84cb";
 +  src = fetchFromGitHub {
 +    owner = "pyexcel";
-+    repo = "pyexcel-ods";
++    repo = "pyexcel-xls";
 +    rev = "v${version}";
-+    hash = "sha256-wptjCSi56hotmiIE0TrLY7jsCHKwDR+a7d89sAQWBHg=";
++    hash = "sha256-wxsx/LfeBxi+NnHxfxk3svzsBcdwOiLQ1660eoHfmLg=";
    };
  
 +  patches = [
-+    # https://github.com/pyexcel/pyexcel-ods/pull/45
++    # https://github.com/pyexcel/pyexcel-xls/pull/54
 +    (fetchpatch2 {
 +      name = "nose-to-pytest.patch";
-+      url = "https://github.com/pyexcel/pyexcel-ods/compare/661d4f0b484ed281128c72e1a2701e2d33fc1879...838b410e800a86c147644568aaa8b2c005d13491.patch";
-+      hash = "sha256-1a52VM8yGDEjSFXTq3Di74xwv10d/QskpctOnz9zW1w=";
++      url = "https://github.com/pyexcel/pyexcel-xls/compare/d8953c8ff7dc9a4a3465f2cfc182acafa49f6ea2...9f0d48035114f73077dd0f109395af32b4d9d48b.patch";
++      hash = "sha256-2kVdN+kEYaJjXGzv9eudfKjRweMG0grTd5wnZXIDzUU=";
++      excludes = [ ".github/*" ];
 +    })
 +  ];
 +
    propagatedBuildInputs = [
      pyexcel-io
-     odfpy
+     xlrd
+@@ -27,17 +40,15 @@ buildPythonPackage rec {
    ];
  
    nativeCheckInputs = [
 -    nose
 +    pytestCheckHook
-+    pytest-cov
      pyexcel
-     pyexcel-xls
-     psutil
+-    mock
++    pytest-cov
    ];
  
--  checkPhase = "nosetests";
+   postPatch = ''
+     substituteInPlace setup.py --replace "xlrd<2" "xlrd<3"
+   '';
+ 
+-  checkPhase = "nosetests --exclude test_issue_151";
 -
    meta = {
-     description = "Plug-in to pyexcel providing the capbility to read, manipulate and write data in ods formats using odfpy";
+     description = "Wrapper library to read, manipulate and write data in xls using xlrd and xlwt";
      homepage = "http://docs.pyexcel.org/";

@@ -1,19 +1,25 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.hkdf: drop
-Date: Mon, 29 Jul 2024 11:21:38 +0000
-Message-ID: <330769.r2204659264@nixpkgs.nixlore.dev>
-In-Reply-To: <330769@nixpkgs.nixlore.dev>
-References: <330769@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.llscheck: init at 0.5.0-1
+Date: Mon, 29 Jul 2024 11:22:16 +0000
+Message-ID: <330645.c2255671911@nixpkgs.nixlore.dev>
+In-Reply-To: <330645@nixpkgs.nixlore.dev>
+References: <330645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330769#pullrequestreview-2204659264
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330645#issuecomment-2255671911
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An HKDF implementation is probably one of the less concerning cryptography libraries to not be updated for a decade, but I still don’t feel great about this.
+Result of `nixpkgs-review pr 330645` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-`autobahn` only requires it (and `spake2`) optionally for some dead cryptocurrency thing that we should probably drop, but `magic-wormhole` depends on this through `spake2`. It looks like `magic-wormhole` was [removed by Fedora](https://github.com/magic-wormhole/magic-wormhole/pull/468) along with `hkdf` and `spake2` in favour of the Rust version from the same upstream.
+  7 packages built:
 
-I’m going to ask around about this, but it might be better just to drop this if we find the Rust version of Magic Wormhole to be an acceptable replacement.
+- lua51Packages.llscheck
+- luaPackages.llscheck (lua52Packages.llscheck)
+- lua53Packages.llscheck
+- lua54Packages.llscheck
+- luajitPackages.llscheck
+- nixpkgs-manual
+- vimPluginsUpdater

@@ -1,27 +1,30 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] presenterm: 0.7.0 -> 0.8.0
-Date: Mon, 29 Jul 2024 16:04:39 +0000
-Message-ID: <330868.rc1695492700@nixpkgs.nixlore.dev>
-In-Reply-To: <330868.rc1695351301@nixpkgs.nixlore.dev>
-References: <330868@nixpkgs.nixlore.dev> <330868.rc1695351301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.nose-xunitmp: drop
+Date: Mon, 29 Jul 2024 16:04:46 +0000
+Message-ID: <330869.c2256320550@nixpkgs.nixlore.dev>
+In-Reply-To: <330869@nixpkgs.nixlore.dev>
+References: <330869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330868#discussion_r1695492700
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330869#issuecomment-2256320550
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
-> @@ -2,46 +2,42 @@
-> [...]
->    ];
->  
-> -  cargoHash = "sha256-w1uXCH8Ybf78EPTIKrhPlPHAnNBp1iiBpFJHY98IPWY=";
-> +  cargoHash = "sha256-2aHJnGSuP0TEBMxF1zljbEyk1g6ECTpnByyH8jaj78s=";
->  
-> -  # Crashes at runtime on darwin with:
-> -  # Library not loaded: .../out/lib/libsixel.1.dylib
-> -  buildFeatures = lib.optionals (!stdenv.isDarwin) [ "sixel" ];
+Result of `nixpkgs-review pr 330869` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I was not able to reproduce the bug. Do you happen to own a mac ?
+  2 packages marked as broken and skipped:
+
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+
+  7 packages built:
+
+- nixpkgs-manual
+- python311Packages.dm-control
+- python311Packages.dm-control.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist

@@ -1,156 +1,168 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] micro: get rid of rec
-Date: Mon, 29 Jul 2024 01:57:46 +0000
-Message-ID: <330755.patch.c54fb7baa926@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] micro: refactor tests
+Date: Mon, 29 Jul 2024 01:57:47 +0000
+Message-ID: <330755.patch.7e8c970b4fa1@nixpkgs.nixlore.dev>
 In-Reply-To: <330755@nixpkgs.nixlore.dev>
 References: <330755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330755/commits/c54fb7baa92682bfd726dbbbc245bcf2f9de5e5a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330755/commits/7e8c970b4fa1bb64c199f7d6490ec172aeb87993
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- create a directory for holding tests
+
+  `packagesFromDirectoryRecursive` is really useful!
+
+- add version test
+- rename and rework expect test
 ---
- pkgs/by-name/mi/micro/package.nix | 112 ++++++++++++++++--------------
- 1 file changed, 58 insertions(+), 54 deletions(-)
+ pkgs/by-name/mi/micro/package.nix             | 12 ++++----
+ pkgs/by-name/mi/micro/test-with-expect.nix    | 30 -------------------
+ .../micro/tests/_001-hello-expect/hello.tcl   | 13 ++++++++
+ .../micro/tests/_001-hello-expect/package.nix | 26 ++++++++++++++++
+ pkgs/by-name/mi/micro/tests/version.nix       |  6 ++++
+ 5 files changed, 52 insertions(+), 35 deletions(-)
+ delete mode 100644 pkgs/by-name/mi/micro/test-with-expect.nix
+ create mode 100644 pkgs/by-name/mi/micro/tests/_001-hello-expect/hello.tcl
+ create mode 100644 pkgs/by-name/mi/micro/tests/_001-hello-expect/package.nix
+ create mode 100644 pkgs/by-name/mi/micro/tests/version.nix
 
 diff --git a/pkgs/by-name/mi/micro/package.nix b/pkgs/by-name/mi/micro/package.nix
-index ac04ed2bf873..4dc704cfdc4e 100644
+index 4dc704cfdc4e..601dc8b95be9 100644
 --- a/pkgs/by-name/mi/micro/package.nix
 +++ b/pkgs/by-name/mi/micro/package.nix
-@@ -19,75 +19,79 @@
+@@ -9,7 +9,6 @@
+ , makeWrapper
+ # Boolean flags
+ , withXclip ? stdenv.isLinux
+-, withWlclip ? null
+ , withWlClipboard ?
+   if withWlclip != null then
+     lib.warn ''
+@@ -17,6 +16,10 @@
+       use withWlClipboard instead.
+     '' withWlclip
    else stdenv.isLinux
++# Deprecated options
++# Remove them before or right after next version update from Nixpkgs or this
++# package itself
++, withWlclip ? null
  }:
  
--buildGoModule rec {
--  pname = "micro";
--  version = "2.0.13";
-+let
-+  self = buildGoModule {
-+    pname = "micro";
-+    version = "2.0.13";
+ let
+@@ -68,10 +71,9 @@ let
+         '';
  
--  src = fetchFromGitHub {
--    owner = "zyedidia";
--    repo = "micro";
--    rev = "v${version}";
--    hash = "sha256-fe+7RkUwCveBk14bYzg5uLGOqTVVJsrqixBQhCS79hY=";
--  };
-+    src = fetchFromGitHub {
-+      owner = "zyedidia";
-+      repo = "micro";
-+      rev = "v${self.version}";
-+      hash = "sha256-fe+7RkUwCveBk14bYzg5uLGOqTVVJsrqixBQhCS79hY=";
-+    };
- 
--  vendorHash = "sha256-ePhObvm3m/nT+7IyT0W6K+y+9UNkfd2kYjle2ffAd9Y=";
-+    vendorHash = "sha256-ePhObvm3m/nT+7IyT0W6K+y+9UNkfd2kYjle2ffAd9Y=";
- 
--  nativeBuildInputs = [ installShellFiles makeWrapper ];
-+    nativeBuildInputs = [ installShellFiles makeWrapper ];
- 
--  outputs = [ "out" "man" ];
-+    outputs = [ "out" "man" ];
- 
--  subPackages = [ "cmd/micro" ];
-+    subPackages = [ "cmd/micro" ];
- 
--  ldflags = let t = "github.com/zyedidia/micro/v2/internal"; in [
--    "-s"
--    "-w"
--    "-X ${t}/util.Version=${version}"
--    "-X ${t}/util.CommitHash=${src.rev}"
--  ];
-+    ldflags = let t = "github.com/zyedidia/micro/v2/internal"; in [
-+      "-s"
-+      "-w"
-+      "-X ${t}/util.Version=${self.version}"
-+      "-X ${t}/util.CommitHash=${self.src.rev}"
-+    ];
- 
--  strictDeps = true;
-+    strictDeps = true;
- 
--  preBuild = ''
--    GOOS= GOARCH= go generate ./runtime
-+    preBuild = ''
-+      GOOS= GOARCH= go generate ./runtime
-   '';
- 
--  postInstall = ''
--    installManPage assets/packaging/micro.1
--    install -Dm444 assets/packaging/micro.desktop $out/share/applications/micro.desktop
--    install -Dm644 assets/micro-logo-mark.svg $out/share/icons/hicolor/scalable/apps/micro.svg
-+    postInstall = ''
-+      installManPage assets/packaging/micro.1
-+      install -Dm444 assets/packaging/micro.desktop $out/share/applications/micro.desktop
-+      install -Dm644 assets/micro-logo-mark.svg $out/share/icons/hicolor/scalable/apps/micro.svg
-   '';
- 
--  postFixup = let
--    clipboardPackages =
--      lib.optionals withXclip [ xclip ] ++ lib.optionals withWlClipboard [ wl-clipboard ];
--  in
--    lib.optionalString (withXclip || withWlClipboard)
--  ''
--    wrapProgram "$out/bin/micro" \
--      --prefix PATH : "${lib.makeBinPath clipboardPackages}"
--  '';
-+    postFixup = let
-+      clipboardPackages =
-+        lib.optionals withXclip [ xclip ] ++ lib.optionals withWlClipboard [ wl-clipboard ];
-+    in
-+      lib.optionalString (withXclip || withWlClipboard)
-+        ''wrapProgram "$out/bin/micro" \
-+          --prefix PATH : "${lib.makeBinPath clipboardPackages}"
-+        '';
- 
--  passthru = {
--    tests = {
--      expect = callPackage ./test-with-expect.nix { };
-+    passthru = {
-+      tests = {
-+        expect = callPackage ./test-with-expect.nix {
-+          micro = self;
-+        };
-+      };
+     passthru = {
+-      tests = {
+-        expect = callPackage ./test-with-expect.nix {
+-          micro = self;
+-        };
++      tests = lib.packagesFromDirectoryRecursive {
++        inherit callPackage;
++        directory = ./tests;
+       };
      };
--  };
  
--  meta = {
--    homepage = "https://micro-editor.github.io";
--    description = "Modern and intuitive terminal-based text editor";
--    longDescription = ''
--      micro is a terminal-based text editor that aims to be easy to use and
--      intuitive, while also taking advantage of the capabilities of modern
--      terminals.
-+    meta = {
-+      homepage = "https://micro-editor.github.io";
-+      description = "Modern and intuitive terminal-based text editor";
-+      longDescription = ''
-+        micro is a terminal-based text editor that aims to be easy to use and
-+        intuitive, while also taking advantage of the capabilities of modern
-+        terminals.
- 
--      As its name indicates, micro aims to be somewhat of a successor to the
--      nano editor by being easy to install and use. It strives to be enjoyable
--      as a full-time editor for people who prefer to work in a terminal, or
--      those who regularly edit files over SSH.
-+        As its name indicates, micro aims to be somewhat of a successor to the
-+        nano editor by being easy to install and use. It strives to be enjoyable
-+        as a full-time editor for people who prefer to work in a terminal, or
-+        those who regularly edit files over SSH.
-     '';
--    license = lib.licenses.mit;
--    mainProgram = "micro";
--    maintainers = with lib.maintainers; [ AndersonTorres ];
-+      license = lib.licenses.mit;
-+      mainProgram = "micro";
-+      maintainers = with lib.maintainers; [ AndersonTorres ];
-+    };
-   };
--}
+diff --git a/pkgs/by-name/mi/micro/test-with-expect.nix b/pkgs/by-name/mi/micro/test-with-expect.nix
+deleted file mode 100644
+index 8192f88487eb..000000000000
+--- a/pkgs/by-name/mi/micro/test-with-expect.nix
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ micro, expect, runCommand, writeScript }:
+-
+-let expect-script = writeScript "expect-script" ''
+-  #!${expect}/bin/expect -f
+-
+-  spawn micro file.txt
+-  expect "file.txt"
+-
+-  send "Hello world!"
+-  expect "Hello world!"
+-
+-  # Send ctrl-q (exit)
+-  send "\021"
+-
+-  expect "Save changes to file.txt before closing?"
+-  send "y"
+-
+-  expect eof
+-''; in
+-runCommand "micro-test-expect"
+-{
+-  nativeBuildInputs = [ micro expect ];
+-  passthru = { inherit expect-script; };
+-} ''
+-  # Micro really wants a writable $HOME for its config directory.
+-  export HOME=$(pwd)
+-  expect -f ${expect-script}
+-  grep "Hello world!" file.txt
+-  touch $out
+-''
+diff --git a/pkgs/by-name/mi/micro/tests/_001-hello-expect/hello.tcl b/pkgs/by-name/mi/micro/tests/_001-hello-expect/hello.tcl
+new file mode 100644
+index 000000000000..d4280e4909b8
+--- /dev/null
++++ b/pkgs/by-name/mi/micro/tests/_001-hello-expect/hello.tcl
+@@ -0,0 +1,13 @@
++spawn micro file.txt
++expect "file.txt"
++
++send "Hello world!"
++expect "Hello world!"
++
++# ctrl-q (exit)
++send "\021"
++
++expect "Save changes to file.txt before closing?"
++send "y"
++
++expect eof
+diff --git a/pkgs/by-name/mi/micro/tests/_001-hello-expect/package.nix b/pkgs/by-name/mi/micro/tests/_001-hello-expect/package.nix
+new file mode 100644
+index 000000000000..26a23ab9b5df
+--- /dev/null
++++ b/pkgs/by-name/mi/micro/tests/_001-hello-expect/package.nix
+@@ -0,0 +1,26 @@
++{
++  expect,
++  micro,
++  runCommand,
++}:
++
++let
++  expect-script = builtins.path {
++    name = "hello.tcl";
++    path = ./hello.tcl;
++  };
 +in
-+self
++runCommand "micro-expect-hello-world"
++  {
++    nativeBuildInputs = [
++      expect
++      micro
++    ];
++  }
++  # Micro needs a writable $HOME for throwing its configuration
++  ''
++    export HOME=$(pwd)
++    expect -f ${expect-script}
++    grep "Hello world!" file.txt
++    cat file.txt > $out
++  ''
+diff --git a/pkgs/by-name/mi/micro/tests/version.nix b/pkgs/by-name/mi/micro/tests/version.nix
+new file mode 100644
+index 000000000000..14d63a3a450b
+--- /dev/null
++++ b/pkgs/by-name/mi/micro/tests/version.nix
+@@ -0,0 +1,6 @@
++{ micro, testers }:
++
++testers.testVersion {
++  package = micro;
++  command = "micro -version";
++}

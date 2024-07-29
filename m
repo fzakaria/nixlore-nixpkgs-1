@@ -1,42 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kkoniuszy" <kkoniuszy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] supersonic-wayland: 0.12.0 -> 0.13.0
-Date: Mon, 29 Jul 2024 07:02:45 +0000
-Message-ID: <330799.patch.d31361e61abc@nixpkgs.nixlore.dev>
-In-Reply-To: <330799@nixpkgs.nixlore.dev>
-References: <330799@nixpkgs.nixlore.dev>
+Subject: Re: bitwig-studio: vulkan fails to create a GPU accelerated window surface (Solution: Don't use AMDVLK)
+Date: Mon, 29 Jul 2024 07:06:00 +0000
+Message-ID: <330577.c2255100480@nixpkgs.nixlore.dev>
+In-Reply-To: <330577@nixpkgs.nixlore.dev>
+References: <330577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330799/commits/d31361e61abc8a19dfc49fa8d6114c740ccd6acd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330577#issuecomment-2255100480
+X-GitHub-Login: kkoniuszy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/su/supersonic/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hm, do you need the entire amdvlk package for LLMs? I think you can just install the AMD ROCm libraries, they should work fine with RADV. 
 
-diff --git a/pkgs/by-name/su/supersonic/package.nix b/pkgs/by-name/su/supersonic/package.nix
-index f789d28f90d8..52c6ad8ca080 100644
---- a/pkgs/by-name/su/supersonic/package.nix
-+++ b/pkgs/by-name/su/supersonic/package.nix
-@@ -20,16 +20,16 @@ assert waylandSupport -> stdenv.isLinux;
- 
- buildGoModule rec {
-   pname = "supersonic" + lib.optionalString waylandSupport "-wayland";
--  version = "0.12.0";
-+  version = "0.13.0";
- 
-   src = fetchFromGitHub {
-     owner = "dweymouth";
-     repo = "supersonic";
-     rev = "v${version}";
--    hash = "sha256-SbG5jzsR1ggGYbQ3kwrvKeGfkF+LlZwPV6L5/rKT49A=";
-+    hash = "sha256-2TxtrfrwqxPQx7PWiWyJLmHtq/SEb2agAImpdsDeBDk=";
-   };
- 
--  vendorHash = "sha256-N2HdXGdb0OEfczPmc40jdx1rxKj2vxcEjbn+6K6vHhU=";
-+  vendorHash = "sha256-bLQLRPu1Kvtx1+Lc8VpPAlOoGzYZo7dzEPwT0iauDWs=";
- 
-   nativeBuildInputs = [
-     copyDesktopItems
+Anyway, I guess the cleanest way would be using devshells for your AI-related projects. You can make a `flake.nix` that provides a shell with whatever packages you need and just run `nix develop` to enter it (or automate that with `direnv`). This way you wouldn't clutter your system with packages that could potentially cause issues such as amdvlk. Devshells are also convenient because you can use them to apply some workarounds – for example, you could set some environment variable to force amdvlk or whatever.

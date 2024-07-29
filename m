@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "lriesebos" <lriesebos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] openfortivpn-webview: init at 1.2.0
-Date: Sun, 28 Jul 2024 23:31:52 +0000
-Message-ID: <302409.rc1694359018@nixpkgs.nixlore.dev>
-In-Reply-To: <302409.patch.a45a079bbc27@nixpkgs.nixlore.dev>
-References: <302409@nixpkgs.nixlore.dev> <302409.patch.a45a079bbc27@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 02:45:47 +0000
+Message-ID: <302409.rc1694441874@nixpkgs.nixlore.dev>
+In-Reply-To: <302409.rc1694359018@nixpkgs.nixlore.dev>
+References: <302409@nixpkgs.nixlore.dev> <302409.rc1694359018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302409#discussion_r1694359018
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302409#discussion_r1694441874
+X-GitHub-Login: lriesebos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,9 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  pname = "openfortivpn-webview";
 
-```suggestion
-in
-buildNpmPackage {
-  pname = "openfortivpn-webview";
-  inherit version;
-```
+thanks for the suggestion, updated that accordingly! also noticed that RFC-166 formatting came through in the meanwhile, so got that reformatted too (after two retries).

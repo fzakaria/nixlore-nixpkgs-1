@@ -1,53 +1,117 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] emacs: move elpaBuild together with other builders
-Date: Mon, 29 Jul 2024 03:48:06 +0000
-Message-ID: <330763@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] emacs: move elpaBuild together with other builders
+Date: Mon, 29 Jul 2024 03:48:07 +0000
+Message-ID: <330763.patch.dfac396c77b1@nixpkgs.nixlore.dev>
+In-Reply-To: <330763@nixpkgs.nixlore.dev>
+References: <330763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330763/commits/dfac396c77b1cc31ca9d2aa7f5e7693c7e0e9676
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR causes 0 rebuilds.
-
-The 1 rebuild, `x86_64-linux	nixpkgs-manual`, detected by ofborg is a [false positive][1] and is not relevant to this PR.
-
-[1]: https://github.com/NixOS/nixpkgs/pull/311459#issuecomment-2256597719
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../editors/emacs/elisp-packages/elpa-devel-packages.nix | 9 ++-------
+ .../editors/emacs/elisp-packages/elpa-packages.nix       | 9 ++-------
+ pkgs/top-level/emacs-packages.nix                        | 8 ++++++--
+ 3 files changed, 10 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330763
-base-commit: cc6bdf03ef73ccfd5ce7f88679542ce0a5464f8d
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+index c6b398ad2997..a0fdf0e1cbc7 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-devel-packages.nix
+@@ -22,7 +22,7 @@ formats commits for you.
+ 
+ */
+ 
+-{ lib, stdenv, texinfo, writeText, gcc, pkgs, buildPackages }:
++{ lib, pkgs, buildPackages }:
+ 
+ self: let
+ 
+@@ -32,11 +32,6 @@ self: let
+     });
+   };
+ 
+-  elpaBuild = import ../build-support/elpa.nix {
+-    inherit lib stdenv texinfo writeText gcc;
+-    inherit (self) emacs;
+-  };
+-
+   # Use custom elpa url fetcher with fallback/uncompress
+   fetchurl = buildPackages.callPackage ./fetchelpa.nix { };
+ 
+@@ -99,6 +94,6 @@ self: let
+ 
+     elpaDevelPackages = super // overrides;
+ 
+-  in elpaDevelPackages // { inherit elpaBuild; });
++  in elpaDevelPackages);
+ 
+ in generateElpa { }
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+index aba33d0f13bf..8bffb346dedd 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/elpa-packages.nix
+@@ -22,7 +22,7 @@ formats commits for you.
+ 
+ */
+ 
+-{ lib, stdenv, texinfo, writeText, gcc, pkgs, buildPackages }:
++{ lib, pkgs, buildPackages }:
+ 
+ self: let
+ 
+@@ -32,11 +32,6 @@ self: let
+     });
+   };
+ 
+-  elpaBuild = import ../build-support/elpa.nix {
+-    inherit lib stdenv texinfo writeText gcc;
+-    inherit (self) emacs;
+-  };
+-
+   # Use custom elpa url fetcher with fallback/uncompress
+   fetchurl = buildPackages.callPackage ./fetchelpa.nix { };
+ 
+@@ -188,7 +183,7 @@ self: let
+ 
+     elpaPackages = super // overrides;
+ 
+-  in elpaPackages // { inherit elpaBuild; });
++  in elpaPackages);
+ 
+ in
+ generateElpa { }
+diff --git a/pkgs/top-level/emacs-packages.nix b/pkgs/top-level/emacs-packages.nix
+index 383ba5d73008..8231c1e10ebb 100644
+--- a/pkgs/top-level/emacs-packages.nix
++++ b/pkgs/top-level/emacs-packages.nix
+@@ -24,12 +24,12 @@
+ let
+ 
+   mkElpaDevelPackages = { pkgs, lib }: import ../applications/editors/emacs/elisp-packages/elpa-devel-packages.nix {
+-    inherit (pkgs) stdenv texinfo writeText gcc pkgs buildPackages;
++    inherit (pkgs) pkgs buildPackages;
+     inherit lib;
+   };
+ 
+   mkElpaPackages = { pkgs, lib }: import ../applications/editors/emacs/elisp-packages/elpa-packages.nix {
+-    inherit (pkgs) stdenv texinfo writeText gcc pkgs buildPackages;
++    inherit (pkgs) pkgs buildPackages;
+     inherit lib;
+   };
+ 
+@@ -81,6 +81,10 @@ in makeScope pkgs'.newScope (self: makeOverridable ({
+       inherit (self) emacs;
+     };
+ 
++    elpaBuild = pkgs.callPackage ../applications/editors/emacs/build-support/elpa.nix {
++      inherit (self) emacs;
++    };
++
+     melpaBuild = pkgs.callPackage ../applications/editors/emacs/build-support/melpa.nix {
+       inherit (self) emacs;
+     };

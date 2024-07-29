@@ -1,72 +1,55 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.mwtypes: 0.3.2 -> 0.4.0
-Date: Mon, 29 Jul 2024 07:19:29 +0000
-Message-ID: <330805.patch.3e86a007dc21@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.mwtypes: modernize
+Date: Mon, 29 Jul 2024 07:19:30 +0000
+Message-ID: <330805.patch.97c4ed5f317d@nixpkgs.nixlore.dev>
 In-Reply-To: <330805@nixpkgs.nixlore.dev>
 References: <330805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330805/commits/3e86a007dc21bdc6d97a7022bb9a3bd6d19d5c7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330805/commits/97c4ed5f317db13149f0ecb5ef35dcc61d47cbe5
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Drops the nose dependency with the new patch
 ---
- .../python-modules/mwtypes/default.nix        | 30 +++++++++++--------
- 1 file changed, 17 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/mwtypes/default.nix | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/mwtypes/default.nix b/pkgs/development/python-modules/mwtypes/default.nix
-index e91328689829..8b52efa2b626 100644
+index 8b52efa2b626..727d5e61821c 100644
 --- a/pkgs/development/python-modules/mwtypes/default.nix
 +++ b/pkgs/development/python-modules/mwtypes/default.nix
-@@ -3,31 +3,35 @@
-   buildPythonPackage,
-   fetchPypi,
+@@ -5,6 +5,7 @@
    jsonable,
--  nose,
    pytestCheckHook,
-+  fetchpatch2,
+   fetchpatch2,
++  setuptools,
  }:
  
  buildPythonPackage rec {
-   pname = "mwtypes";
--  version = "0.3.2";
--  format = "setuptools";
-+  version = "0.4.0";
-+  pyproject = true;
+@@ -26,7 +27,9 @@ buildPythonPackage rec {
+     })
+   ];
  
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-3BF2xZZWKcEj6FmzGa5hUdTjhVMemngWBMDUyjQ045k=";
-+    inherit version pname;
-+    hash = "sha256-PgcGUk/27cAIvzfLvRoVX2vHOCab59m+4bciDPmtlW8=";
-   };
- 
-+  patches = [
-+    # https://github.com/mediawiki-utilities/python-mwtypes/pull/6
-+    (fetchpatch2 {
-+      name = "nose-to-pytest.patch";
-+      url = "https://github.com/mediawiki-utilities/python-mwtypes/commit/58d7f59e4927aaa6278f84576794df713c673058.patch";
-+      hash = "sha256-jh1uEqqhIK2DyNvVN0XYGM7BXTmypnoC4VoB0V+9JmE=";
-+    })
-+  ];
+-  propagatedBuildInputs = [ jsonable ];
++  build-system = [ setuptools ];
 +
-   propagatedBuildInputs = [ jsonable ];
++  dependencies = [ jsonable ];
  
--  nativeCheckInputs = [
--    nose
--    pytestCheckHook
--  ];
-+  nativeCheckInputs = [ pytestCheckHook ];
+   nativeCheckInputs = [ pytestCheckHook ];
  
--  disabledTests = [
--    "test_normalize_path_bad_extension"
--    "test_open_file"
--  ];
-+  # Even with 7z included, this test does not pass
-+  disabledTests = [ "test_open_file" ];
+@@ -35,10 +38,10 @@ buildPythonPackage rec {
  
    pythonImportsCheck = [ "mwtypes" ];
  
+-  meta = with lib; {
++  meta = {
+     description = "Set of classes for working with MediaWiki data types";
+     homepage = "https://github.com/mediawiki-utilities/python-mwtypes";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ GaetanLepage ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ GaetanLepage ];
+   };
+ }

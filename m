@@ -1,20 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "eureka-cpu" <eureka-cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bring-api: 0.7.3 -> 0.8.1
-Date: Mon, 29 Jul 2024 04:07:23 +0000
-Message-ID: <330723.c2254902177@nixpkgs.nixlore.dev>
-In-Reply-To: <330723@nixpkgs.nixlore.dev>
-References: <330723@nixpkgs.nixlore.dev>
+Subject: Re: Issue with ALSA when enabled via PipeWire
+Date: Mon, 29 Jul 2024 04:12:01 +0000
+Message-ID: <330606.c2254906218@nixpkgs.nixlore.dev>
+In-Reply-To: <330606@nixpkgs.nixlore.dev>
+References: <330606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330723#issuecomment-2254902177
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330606#issuecomment-2254906218
+X-GitHub-Login: eureka-cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330723` at c2baace7 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built successfully:
-
-- python311Packages.bring-api
-- python312Packages.bring-api
+Seems to me the logical thing to do would be to add an option for pipewire `services.pipewire.alsa.enablePersistence` which would enable the `hardware.alsa.enablePersistence` option, and have the default set to `true`, since anyone enabling `alsa` through pipewire would expect the behaviour that `enablePersistence` provides, now that `sound.enable` is deprecated. The error when building that states `sound.enable` no longer does anything is also misleading and could be updated, since that module enabled `alsa-utils` and `services.alsa-store` as stated in the discourse issue.

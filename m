@@ -1,15 +1,15 @@
-From: "SebTM" <SebTM@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.05]_libcamera:_0.2.0_?= =?utf-8?q?=E2=86=92_0.3.0?=
-Date: Mon, 29 Jul 2024 11:57:15 +0000
-Message-ID: <330393.closed.1722254235@nixpkgs.nixlore.dev>
-In-Reply-To: <330393@nixpkgs.nixlore.dev>
-References: <330393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tree-sitter-grammars: add bqn
+Date: Mon, 29 Jul 2024 11:58:44 +0000
+Message-ID: <330326.merged.1722254324@nixpkgs.nixlore.dev>
+In-Reply-To: <330326@nixpkgs.nixlore.dev>
+References: <330326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330393
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330326
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 2bba36f6dfecfdb9e5b56a5996889f1faae6fd0c.

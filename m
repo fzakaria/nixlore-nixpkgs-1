@@ -1,19 +1,16 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] {qt5,qt6}.qtwebengine: add patches for FFmpeg 7
-Date: Mon, 29 Jul 2024 14:25:43 +0000
-Message-ID: <330648.r2205133733@nixpkgs.nixlore.dev>
-In-Reply-To: <330648@nixpkgs.nixlore.dev>
-References: <330648@nixpkgs.nixlore.dev>
+Subject: Re: python3-venv broken
+Date: Mon, 29 Jul 2024 14:27:22 +0000
+Message-ID: <330583.c2256095759@nixpkgs.nixlore.dev>
+In-Reply-To: <330583@nixpkgs.nixlore.dev>
+References: <330583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330648#pullrequestreview-2205133733
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330583#issuecomment-2256095759
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Openboard LGTM
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+We could fix this issue in nix by patching venv so it sets `PYTHONPATH` correctly in `activate` script.
+Though I feel like venv should do this by itself and maybe it would be better to fix it upstream?

@@ -1,52 +1,38 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.flocq:_4.1.4_=E2=86=92_4.2.0?=
-Date: Mon, 29 Jul 2024 15:37:35 +0000
-Message-ID: <330883@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_1/1]_coqPackages.flocq:_4.1.4_=E2=86=92_4.2.0?=
+Date: Mon, 29 Jul 2024 15:37:36 +0000
+Message-ID: <330883.patch.a20d3254c78b@nixpkgs.nixlore.dev>
+In-Reply-To: <330883@nixpkgs.nixlore.dev>
+References: <330883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330883
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330883/commits/a20d3254c78b48ea8a55321c92c2ebc7d9c3d978
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://gitlab.inria.fr/flocq/flocq/-/raw/flocq-4.2.0/NEWS.md
-Support for Coq 8.20.
-
-Tested there: https://github.com/coq-community/coq-nix-toolbox/pull/239
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/coq-modules/flocq/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330883
-base-commit: 2c9d7098712acf913c4d3f46f80ecbd7a38097f4
+diff --git a/pkgs/development/coq-modules/flocq/default.nix b/pkgs/development/coq-modules/flocq/default.nix
+index 34c79818642b..bb8c2ccb1bd5 100644
+--- a/pkgs/development/coq-modules/flocq/default.nix
++++ b/pkgs/development/coq-modules/flocq/default.nix
+@@ -7,13 +7,14 @@ mkCoqDerivation {
+   domain = "gitlab.inria.fr";
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
+-    { case = range "8.14" "8.19"; out = "4.1.4"; }
++    { case = range "8.14" "8.20"; out = "4.2.0"; }
+     { case = range "8.14" "8.18"; out = "4.1.3"; }
+     { case = range "8.14" "8.17"; out = "4.1.1"; }
+     { case = range "8.14" "8.16"; out = "4.1.0"; }
+     { case = range "8.7" "8.15"; out = "3.4.3"; }
+     { case = range "8.5" "8.8"; out = "2.6.1"; }
+   ] null;
++  release."4.2.0".sha256 = "sha256-uTeo4GCs6wTLN3sLKsj0xLlt1fUDYfozXtq6iooLUgM=";
+   release."4.1.4".sha256 = "sha256-Use6Mlx79yef1CkCPyGoOItsD69B9KR+mQArCtmre4s=";
+   release."4.1.3".sha256 = "sha256-os3cI885xNpxI+1p5rb8fSNnxKr7SFxqh83+3AM3t4I=";
+   release."4.1.1".sha256 = "sha256-FbClxlV0ZaxITe7s9SlNbpeMNDJli+Dfh2TMrjaMtHo=";

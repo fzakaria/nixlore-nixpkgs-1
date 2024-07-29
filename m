@@ -1,22 +1,18 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixpkgs-manual: use injected revision only
-Date: Mon, 29 Jul 2024 18:45:16 +0000
-Message-ID: <330915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixpkgs-manual: use injected revision only
+Date: Mon, 29 Jul 2024 18:45:17 +0000
+Message-ID: <330915.patch.587f64a26459@nixpkgs.nixlore.dev>
+In-Reply-To: <330915@nixpkgs.nixlore.dev>
+References: <330915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330915/commits/587f64a26459ffb7f2af0a7a0d454b4a6a76aec4
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation for change
-
-`nixpkgs-manual` is [listed as a rebuild](https://github.com/NixOS/nixpkgs/pull/311459#issuecomment-2254523011) on every single PR since I introduced it to the top-level packages in #311459. 
-
-## Description of change
-
-The existing derivation used `lib.trivial.revisionWithDefault` in its build phase. Due to that, the derivation will change with every Git commit, which then causes the manual to be rebuilt on every single PR or commit.
+`lib.trivial.revisionWithDefault` will change with every Git commit, which causes the manual to be rebuilt on every since PR.
 
 Using `nixpkgs.rev` (or the dummy value "master" if it's not present) means that the manual will contain the revision if built on Hydra, but will not otherwise.
 
@@ -27,22 +23,20 @@ Why?
 3. The `rev` attribute is what `lib.trivial.revisionWithDefault` would have returned.
 
 So, using `nixpkgs.rev or "master"` exclusively will cause the rebuilds on every commit to cease, but will allow "official" nixpkgs manual built on Hydra to continue to reference a specific commit.
-
-The line this PR replaces was introduced in be4d19ff1a9a327ae805fdb344470ed6450256fc by @pennae (#239636).
-
-https://github.com/NixOS/nixpkgs/blob/be4d19ff1a9a327ae805fdb344470ed6450256fc/doc/default.nix#L80
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- [x] Tested the look and feel of the Nixpkgs manual.
-- [x] Made another commit and saw zero rebuilds.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/330915
-base-commit: 179867eb14cfe33d75ab3b4f42f93c2b142aa551
+ doc/doc-support/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/doc/doc-support/package.nix b/doc/doc-support/package.nix
+index 602cef59677e..ca4694f3d11c 100644
+--- a/doc/doc-support/package.nix
++++ b/doc/doc-support/package.nix
+@@ -60,7 +60,7 @@ stdenvNoCC.mkDerivation (
+ 
+       nixos-render-docs manual html \
+         --manpage-urls ./manpage-urls.json \
+-        --revision ${lib.trivial.revisionWithDefault (nixpkgs.rev or "master")} \
++        --revision ${nixpkgs.rev or "master"} \
+         --stylesheet style.css \
+         --stylesheet highlightjs/mono-blue.css \
+         --script ./highlightjs/highlight.pack.js \

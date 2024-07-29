@@ -1,49 +1,42 @@
-From: "hmajid2301" <hmajid2301@users.noreply.github.com>
+From: "Haseeb Majid" <haseeb.majid@imaginecurve.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] optinix: 0.1.1 -> 0.1.3
-Date: Mon, 29 Jul 2024 22:07:58 +0000
-Message-ID: <330945@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] optinix: 0.1.1 -> 0.1.3
+Date: Mon, 29 Jul 2024 22:07:59 +0000
+Message-ID: <330945.patch.4862c55dff53@nixpkgs.nixlore.dev>
+In-Reply-To: <330945@nixpkgs.nixlore.dev>
+References: <330945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330945
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330945/commits/4862c55dff53ea6c6de60f072268d624eb836a30
 X-GitHub-Login: hmajid2301
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to version 0.1.3 which fixes a few small bugs, https://gitlab.com/hmajid2301/optinix/-/blob/main/CHANGELOG.md?ref_type=heads#013---13-07-2024. Including duplicate entries in the database.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/op/optinix/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330945
-base-commit: 980377fa5affb1bf4ad061aaf5881f7670627ae1
+diff --git a/pkgs/by-name/op/optinix/package.nix b/pkgs/by-name/op/optinix/package.nix
+index 18d21f17724b..d45a5ef7790e 100644
+--- a/pkgs/by-name/op/optinix/package.nix
++++ b/pkgs/by-name/op/optinix/package.nix
+@@ -6,16 +6,16 @@
+ }:
+ buildGoModule rec {
+   pname = "optinix";
+-  version = "0.1.1";
++  version = "0.1.3";
+ 
+   src = fetchFromGitLab {
+     owner = "hmajid2301";
+     repo = "optinix";
+     rev = "v${version}";
+-    hash = "sha256-bRHesc03jExIL29BCP93cMbx+BOT4sHCu58JjpmRaeA=";
++    hash = "sha256-Y+TCMKLLBcpGgbQbwt/F9PhcDoG9B156hHM9teD+vFA=";
+   };
+ 
+-  vendorHash = "sha256-uSFEhRWvJ83RGpekPJL9MOYJy2NfgVdZxuaNUMq3VaE=";
++  vendorHash = "sha256-kwAmp3pP2oEETztJ28fW1H6cMp0mCBiunVy41I8aeEk=";
+ 
+   nativeBuildInputs = [ installShellFiles ];
+ 

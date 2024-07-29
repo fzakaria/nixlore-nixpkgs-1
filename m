@@ -1,20 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] lightworks: 2023.2-146240 -> 2023.2-146752
-Date: Mon, 29 Jul 2024 21:33:17 +0000
-Message-ID: <325764.c2257048354@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 21:34:26 +0000
+Message-ID: <325764.merged.1722288866@nixpkgs.nixlore.dev>
 In-Reply-To: <325764@nixpkgs.nixlore.dev>
 References: <325764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325764#issuecomment-2257048354
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325764
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 325764` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- lightworks
-- nixpkgs-manual
+Merged into master as 92ba3be525a41009674225fdf16085cf1c0cd727.

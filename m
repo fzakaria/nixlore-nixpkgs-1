@@ -1,27 +1,25 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] llvmPackages: improve gcc compatibility
-Date: Mon, 29 Jul 2024 13:19:02 +0000
-Message-ID: <330316.rc1695221552@nixpkgs.nixlore.dev>
-In-Reply-To: <330316.rc1694914368@nixpkgs.nixlore.dev>
-References: <330316@nixpkgs.nixlore.dev> <330316.rc1694914368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Imhex darwin
+Date: Mon, 29 Jul 2024 13:42:12 +0000
+Message-ID: <330303.c2255985194@nixpkgs.nixlore.dev>
+In-Reply-To: <330303@nixpkgs.nixlore.dev>
+References: <330303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330316#discussion_r1695221552
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2255985194
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
-> @@ -436,10 +436,16 @@ let
-> [...]
-> +              "-Wno-unused-private-field"
-> +              "-Wno-implicit-function-declaration"
-> +            ];
->            nixSupport.cc-ldflags = lib.optionals (
->              !stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD
-> -          ) [ "-L${targetLlvmLibraries.libunwind}/lib" ];
-> +          ) [ "-L${targetLlvmLibraries.libunwind}/lib" ]
-> +            ++ lib.optional (lib.versionAtLeast metadata.release_version "17") "--undefined-version";
+> Thanks for chiming in on this @cafkafk, can you point me to a documented guideline or recommendation, e.g. in a README, regarding refactoring changes and commits in nixpkgs PRs? In my contributions I've come across what seemed different opinions and it'd be helpful to have a reference to check in the future and quote in reviews.
 
-These are actually marked as errors by default by Clang, we disable them so we can actually build packages and not have a million PR's.
+Consider it a combination of 
+
+> Create a commit for each logical unit.
+
+> If you have commits pkg-name: oh, forgot to insert whitespace: squash commits in this case. Use git rebase -i. See [Squashing Commits](https://git-scm.com/book/en/v2/Git-Tools-Rewriting-History#_squashing) for additional information.
+
+This is not just a nixpkgs thing, but a general good practice
+
+Also, it's not like this is blocking, since it's ultimately open to interpretation (and rules lawyering), I just personally wouldn't be comfortable merging it with redundant commits, and it's makes it kinda tedious to review :woman_shrugging:

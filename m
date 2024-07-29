@@ -1,17 +1,42 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "cfhammill" <cfhammill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python3Packages.triton*: 2.1.0 -> 3.0.0
-Date: Mon, 29 Jul 2024 14:26:27 +0000
-Message-ID: <328247.rc1695337128@nixpkgs.nixlore.dev>
-In-Reply-To: <328247.patch.5ed0e25be8c2@nixpkgs.nixlore.dev>
-References: <328247@nixpkgs.nixlore.dev> <328247.patch.5ed0e25be8c2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
+Date: Mon, 29 Jul 2024 14:27:36 +0000
+Message-ID: <328258.rc1695338939@nixpkgs.nixlore.dev>
+In-Reply-To: <328258.rc1692028420@nixpkgs.nixlore.dev>
+References: <328258@nixpkgs.nixlore.dev> <328258.rc1692028420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#discussion_r1695337128
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#discussion_r1695338939
+X-GitHub-Login: cfhammill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/triton/prefetch.sh b/pkgs/development/python-modules/triton/prefetch.sh
+> diff --git a/pkgs/development/python-modules/vllm/default.nix b/pkgs/development/python-modules/vllm/default.nix
+> @@ -123,29 +131,38 @@ buildPythonPackage rec {
+> [...]
+>      ++ lib.optionals cudaSupport [
+> -      pynvml
+>        cupy
+> +      pynvml
+>      ];
+>  
+> -  stdenv = if cudaSupport then cudaPackages.backendStdenv else stdenv_pkg;
+> +  dontUseCmakeConfigure = true;
 
-AFAIU this was used for updating the bin hashes before (@GaetanLepage correct me if I'm wrong). I don't see what alternative is being introduced or the explanation why it's no longer necessary
+looking at this list I still don't really see what's out of place, we have
+```
+pname
+version
+src
+stdenv
+<env var>
+postPatch
+preBuild
+*buildInputs
+dontUseCmakeConfigure
+relaxDeps
+importsCheck
+meta
+```
+is it that preBuild belongs before the (missing) buildPhase? So between dontUseCmakeConfigure and relaxDeps?

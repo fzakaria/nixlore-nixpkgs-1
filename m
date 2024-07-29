@@ -1,84 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.atpublic: 4.1.0 -> 5.0
-Date: Mon, 29 Jul 2024 19:14:03 +0000
-Message-ID: <330921.patch.c80e660d6a71@nixpkgs.nixlore.dev>
-In-Reply-To: <330921@nixpkgs.nixlore.dev>
-References: <330921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages.nvidiaPackages.production: 550.100 -> 550.107.02
+Date: Mon, 29 Jul 2024 19:14:15 +0000
+Message-ID: <330894.r2205787350@nixpkgs.nixlore.dev>
+In-Reply-To: <330894@nixpkgs.nixlore.dev>
+References: <330894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330921/commits/c80e660d6a7113b473b7c3bf62cc9697e403c839
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330894#pullrequestreview-2205787350
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/warsaw/public/-/compare/refs/tags/4.1.0...5.0
+Approved.
 
-Changelog: https://gitlab.com/warsaw/public/-/blob/5.0/docs/NEWS.rst
----
- .../python-modules/atpublic/default.nix       | 31 +++++++------------
- 1 file changed, 11 insertions(+), 20 deletions(-)
-
-diff --git a/pkgs/development/python-modules/atpublic/default.nix b/pkgs/development/python-modules/atpublic/default.nix
-index cf752f0a59c5..9789b8c47122 100644
---- a/pkgs/development/python-modules/atpublic/default.nix
-+++ b/pkgs/development/python-modules/atpublic/default.nix
-@@ -1,47 +1,38 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitLab,
-   pytestCheckHook,
-   pythonOlder,
-   hatchling,
-   sybil,
--  typing-extensions,
- }:
- 
- buildPythonPackage rec {
-   pname = "atpublic";
--  version = "4.1.0";
--  format = "pyproject";
-+  version = "5.0";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.8";
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-0cjNkxr3Rh9tGLxgYzg+hlTZ6e8Z1Y7m3AHoUVu/Vd8=";
-+  src = fetchFromGitLab {
-+    owner = "warsaw";
-+    repo = "public";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-cqum+4hREu0jO9iFoUUzfzn597BoMAhG+aanwnh8hb8=";
-   };
- 
--  nativeBuildInputs = [ hatchling ];
--
--  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [ typing-extensions ];
-+  build-system = [ hatchling ];
- 
-   nativeCheckInputs = [
-     pytestCheckHook
-     sybil
-   ];
- 
--  pytestFlagsArray = [
--    # TypeError: FixtureManager.getfixtureclosure() missing 1 required positional argument: 'ignore_args'
--    "--ignore=docs/using.rst"
--  ];
--
--  postPatch = ''
--    sed -i '/cov=public/d' pyproject.toml
--  '';
--
-   pythonImportsCheck = [ "public" ];
- 
-   meta = with lib; {
-+    changelog = "https://gitlab.com/warsaw/public/-/blob/${version}/docs/NEWS.rst";
-     description = "Python decorator and function which populates a module's __all__ and globals";
-     homepage = "https://public.readthedocs.io/";
-     longDescription = ''
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

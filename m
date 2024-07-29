@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "denisfalqueto" <denisfalqueto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/tsm-client: Fix multi-value dsm.sys options
-Date: Mon, 29 Jul 2024 13:02:59 +0000
-Message-ID: <328031.c2255879698@nixpkgs.nixlore.dev>
-In-Reply-To: <328031@nixpkgs.nixlore.dev>
-References: <328031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] beancount: 2.3.6 -> 3.0.0
+Date: Mon, 29 Jul 2024 18:17:43 +0000
+Message-ID: <328055.c2256609511@nixpkgs.nixlore.dev>
+In-Reply-To: <328055@nixpkgs.nixlore.dev>
+References: <328055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328031#issuecomment-2255879698
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328055#issuecomment-2256609511
+X-GitHub-Login: denisfalqueto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> They did release 3.0.0 but it is not stable? 😕
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1866
+From what I could gather, version 3.0 is stable for Beancount, but breaks Fava. Beancount was divided into subprojects, with beanbulp being the tool responsible for importing data abd Fava is not compatible with beangulp yet.

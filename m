@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] quill-cpp: init at 3.8.0
-Date: Sun, 28 Jul 2024 21:47:24 +0000
-Message-ID: <306840.closed.1722203244@nixpkgs.nixlore.dev>
-In-Reply-To: <306840@nixpkgs.nixlore.dev>
-References: <306840@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npm: add top-level attribute
+Date: Mon, 29 Jul 2024 19:35:10 +0000
+Message-ID: <306796.c2256749970@nixpkgs.nixlore.dev>
+In-Reply-To: <306796@nixpkgs.nixlore.dev>
+References: <306796@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306840
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306796#issuecomment-2256749970
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+No feedback in time and loosing interests into this. Closing.

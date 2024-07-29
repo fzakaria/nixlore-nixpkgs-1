@@ -1,50 +1,121 @@
-From: "acuteenvy" <acuteenvy@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tlrc: 1.9.2 -> 1.9.3
-Date: Mon, 29 Jul 2024 13:37:05 +0000
-Message-ID: <330863@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] linux/update-mainline: fix -rc version spelling, clean up a bit
+Date: Mon, 29 Jul 2024 13:37:06 +0000
+Message-ID: <330862.patch.d44b3f0e7585@nixpkgs.nixlore.dev>
+In-Reply-To: <330862@nixpkgs.nixlore.dev>
+References: <330862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330863
-X-GitHub-Login: acuteenvy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330862/commits/d44b3f0e75859effb3fd40c5d5c440f461f44411
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-tlrc: 1.9.2 -> 1.9.3
-https://github.com/tldr-pages/tlrc/releases/tag/v1.9.3
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../linux/kernel/update-mainline.py           | 40 +++++++++++--------
+ 1 file changed, 24 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330863
-base-commit: 955f06ba12ab74a4712fc38f1051d1ed90702337
+diff --git a/pkgs/os-specific/linux/kernel/update-mainline.py b/pkgs/os-specific/linux/kernel/update-mainline.py
+index 79ac283faab6..320d5065fefa 100755
+--- a/pkgs/os-specific/linux/kernel/update-mainline.py
++++ b/pkgs/os-specific/linux/kernel/update-mainline.py
+@@ -1,5 +1,6 @@
+ #!/usr/bin/env nix-shell
+ #!nix-shell -i python3 -p "python3.withPackages (ps: [ ps.beautifulsoup4 ps.lxml ps.packaging ])"
++from functools import cached_property
+ from itertools import groupby
+ import json
+ import os
+@@ -29,20 +30,33 @@ class KernelNature(Enum):
+ class KernelRelease:
+     nature: KernelNature
+     version: str
+-    branch: str
+     date: str
+     link: str
+     eol: bool = False
+ 
++    @cached_property
++    def parsed_version(self) -> Version:
++        return parse_version(self.version)
++
++    @cached_property
++    def branch(self) -> str:
++        version = self.parsed_version
++        # This is a testing kernel.
++        if version.is_prerelease:
++            return "testing"
++        else:
++            return f"{version.major}.{version.minor}"
++
+ 
+ def parse_release(release: Tag) -> KernelRelease | None:
+     columns: list[Tag] = list(release.find_all("td"))
+     try:
+         nature = KernelNature[columns[0].get_text().rstrip(":").upper()]
+     except KeyError:
++        # skip linux-next
+         return None
+ 
+-    version = parse_version(columns[1].get_text().rstrip(" [EOL]"))
++    version = columns[1].get_text().rstrip(" [EOL]")
+     date = columns[2].get_text()
+     link = columns[3].find("a")
+     if link is not None and isinstance(link, Tag):
+@@ -52,7 +66,6 @@ def parse_release(release: Tag) -> KernelRelease | None:
+ 
+     return KernelRelease(
+         nature=nature,
+-        branch=get_branch(version),
+         version=version,
+         date=date,
+         link=link,
+@@ -60,14 +73,6 @@ def parse_release(release: Tag) -> KernelRelease | None:
+     )
+ 
+ 
+-def get_branch(version: Version):
+-    # This is a testing kernel.
+-    if version.is_prerelease:
+-        return "testing"
+-    else:
+-        return f"{version.major}.{version.minor}"
+-
+-
+ def get_hash(kernel: KernelRelease):
+     if kernel.branch == "testing":
+         args = ["--unpack"]
+@@ -108,16 +113,19 @@ def main():
+         sys.exit(1)
+ 
+     releases = release_table.find_all("tr")
+-    parsed_releases = filter(None, [parse_release(release) for release in releases])
++    parsed_releases = [
++        parsed for release in releases
++        if (parsed := parse_release(release)) is not None
++    ]
+     all_kernels = json.load(VERSIONS_FILE.open())
+ 
+     oldest_branch = get_oldest_branch()
+ 
+-    for (branch, kernels) in groupby(parsed_releases, lambda kernel: get_branch(kernel.version)):
+-        kernel = max(kernels, key=lambda kernel: kernel.version)
++    for (branch, kernels) in groupby(parsed_releases, lambda kernel: kernel.branch):
++        kernel = max(kernels, key=lambda kernel: kernel.parsed_version)
+         nixpkgs_branch = branch.replace(".", "_")
+ 
+-        old_version = parse_version(all_kernels.get(branch, {}).get("version"))
++        old_version = all_kernels.get(branch, {}).get("version")
+         if old_version == kernel.version:
+             print(f"linux_{nixpkgs_branch}: {kernel.version} is latest, skipping...")
+             continue
+@@ -144,7 +152,7 @@ def main():
+         print(message, file=sys.stderr)
+ 
+         all_kernels[branch] = {
+-            "version": str(kernel.version),
++            "version": kernel.version,
+             "hash": get_hash(kernel),
+         }
+ 

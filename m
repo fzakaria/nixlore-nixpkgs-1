@@ -1,80 +1,30 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] mkShell: Control devShell and override prompt
-Date: Mon, 29 Jul 2024 08:32:58 +0000
-Message-ID: <330822.patch.ce7fbda708dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] shell.nix: Set name
+Date: Mon, 29 Jul 2024 08:32:59 +0000
+Message-ID: <330822.patch.3bc9864e0425@nixpkgs.nixlore.dev>
 In-Reply-To: <330822@nixpkgs.nixlore.dev>
 References: <330822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330822/commits/ce7fbda708dcadbeca7fb33f21c9c69a58686ebe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330822/commits/3bc9864e0425354742ae53e718743bee006d8b0c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/build-support/mkshell/default.nix | 30 ++++++++++++++++++++++++++
- 1 file changed, 30 insertions(+)
+ shell.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/build-support/mkshell/default.nix b/pkgs/build-support/mkshell/default.nix
-index ad34882b3891..9ce5a86d02b3 100644
---- a/pkgs/build-support/mkshell/default.nix
-+++ b/pkgs/build-support/mkshell/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   stdenv,
-   buildEnv,
-+  devShellTools,
- }:
- 
- # A special kind of derivation that is only meant to be consumed by the
-@@ -16,6 +17,7 @@
-   nativeBuildInputs ? [ ],
-   propagatedBuildInputs ? [ ],
-   propagatedNativeBuildInputs ? [ ],
-+  passthru ? { },
-   ...
- }@attrs:
- let
-@@ -42,6 +44,7 @@ let
+diff --git a/shell.nix b/shell.nix
+index 6de2ff12daac..265d45085aeb 100644
+--- a/shell.nix
++++ b/shell.nix
+@@ -28,6 +28,7 @@ let
  in
- 
- stdenv.mkDerivation (
-+  finalAttrs:
-   {
-     inherit name;
- 
-@@ -68,6 +71,33 @@ stdenv.mkDerivation (
-     '';
- 
-     preferLocalBuild = true;
-+
-+    passthru = {
-+      devShell =
-+        let
-+          inherit (finalAttrs.finalPackage) drvAttrs;
-+        in
-+        devShellTools.buildShellEnv {
-+          inherit drvAttrs;
-+
-+          # The default prefix is "build shell", but this shell is not derived
-+          # directly from a derivation, so we set a more generic title.
-+          promptPrefix = "nix";
-+
-+          # Change the default name
-+          promptName =
-+            if
-+              # name was passed originally
-+              attrs ? name
-+              # or with overrideAttrs
-+              || drvAttrs.name != "nix-shell"
-+            then
-+              null
-+            else
-+              "mkShell";
-+        };
-+    }
-+    // passthru;
-   }
-   // rest
- )
+ curPkgs
+ // pkgs.mkShellNoCC {
++  name = "nixpkgs";
+   inputsFrom = [
+     fmt.shell
+   ];

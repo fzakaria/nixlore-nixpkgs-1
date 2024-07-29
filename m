@@ -1,22 +1,27 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Linux 6.11-rc1 (and misc fixes)
-Date: Mon, 29 Jul 2024 15:41:36 +0000
-Message-ID: <330862.rc1695455826@nixpkgs.nixlore.dev>
-In-Reply-To: <330862.patch.d44b3f0e7585@nixpkgs.nixlore.dev>
-References: <330862@nixpkgs.nixlore.dev> <330862.patch.d44b3f0e7585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygatt: drop nose
+Date: Mon, 29 Jul 2024 15:42:21 +0000
+Message-ID: <330688.rc1695456876@nixpkgs.nixlore.dev>
+In-Reply-To: <330688.rc1694319907@nixpkgs.nixlore.dev>
+References: <330688@nixpkgs.nixlore.dev> <330688.rc1694319907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330862#discussion_r1695455826
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330688#discussion_r1695456876
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/kernel/update-mainline.py b/pkgs/os-specific/linux/kernel/update-mainline.py
-> @@ -98,6 +98,15 @@ def commit(message):
->      return subprocess.check_call(["git", "commit", "-m", message, VERSIONS_FILE])
->  
->  
-> +def to_nixpkgs_version(version: Version) -> str:
+> diff --git a/pkgs/development/python-modules/pygatt/default.nix b/pkgs/development/python-modules/pygatt/default.nix
+> @@ -2,51 +2,65 @@
+> [...]
+> +    # substituteInPlace setup.py \
+> +      # --replace-fail "'enum-compat'" "" \
+> +      # --replace-fail "'coverage >= 3.7.1'," "" \
+> +      # --replace-fail "'nose >= 1.3.7'" ""
+>      substituteInPlace tests/bgapi/test_bgapi.py \
+>         --replace-fail "assertEquals" "assertEqual"
+> +    substituteInPlace setup.py \
+> +      --replace-fail '"coverage == 5.5", ' ""
 
-I wonder if it might make more sense to preserve the upstream version, and just use the packaging version where necessary, rather than trying to round-trip the upstream version through packaging and back again?
+nope :<

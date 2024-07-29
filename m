@@ -1,27 +1,29 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Mon, 29 Jul 2024 11:02:16 +0000
-Message-ID: <330303.rc1695021805@nixpkgs.nixlore.dev>
-In-Reply-To: <330303.rc1694089099@nixpkgs.nixlore.dev>
-References: <330303@nixpkgs.nixlore.dev> <330303.rc1694089099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] memray: 1.11.0 -> 1.13.4
+Date: Mon, 29 Jul 2024 11:08:02 +0000
+Message-ID: <330489.rc1695028599@nixpkgs.nixlore.dev>
+In-Reply-To: <330489.rc1694770129@nixpkgs.nixlore.dev>
+References: <330489@nixpkgs.nixlore.dev> <330489.rc1694770129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#discussion_r1695021805
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330489#discussion_r1695028599
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
-> @@ -60,29 +78,41 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/tools/memray/default.nix b/pkgs/development/tools/memray/default.nix
+> @@ -3,19 +3,20 @@
 > [...]
-> +    (lib.cmakeBool "USE_SYSTEM_NLOHMANN_JSON" true)
-> +    (lib.cmakeBool "USE_SYSTEM_YARA" true)
->    ];
+>  , pkg-config
+> -, python3
+> +, elfutils
+> +, python311Packages
+>  }:
 >  
-> -  # rsync is used here so we can not copy the _schema.json files
->    postInstall = ''
->      mkdir -p $out/share/imhex
->      rsync -av --exclude="*_schema.json" ${patterns_src}/{constants,encodings,includes,magic,patterns} $out/share/imhex
+> -python3.pkgs.buildPythonApplication rec {
+> +python311Packages.buildPythonApplication rec {
 
-IMO `rsync` is fine here, it’s just a souped‐up `cp` in many ways and it doesn’t have many dependencies. No objections to replacing it with `find`, though.
+```
+error: tree-sitter0_21-0.21.3 not supported for interpreter python3.12
+```

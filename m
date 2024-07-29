@@ -1,15 +1,22 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pinpox" <pinpox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quill-log init at 6.0.0
-Date: Mon, 29 Jul 2024 14:40:24 +0000
-Message-ID: <316404.merged.1722264024@nixpkgs.nixlore.dev>
-In-Reply-To: <316404@nixpkgs.nixlore.dev>
-References: <316404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spoolman: init at 0.22.1
+Date: Mon, 29 Jul 2024 21:16:31 +0000
+Message-ID: <316110.rc1695974562@nixpkgs.nixlore.dev>
+In-Reply-To: <316110.rc1691678837@nixpkgs.nixlore.dev>
+References: <316110@nixpkgs.nixlore.dev> <316110.rc1691678837@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316404
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316110#discussion_r1695974562
+X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as fc5e08c73022f96cfeaefa2e087e8b713d47d201.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -19630,6 +19630,8 @@ with pkgs;
+>  
+>    spooles = callPackage ../development/libraries/science/math/spooles { };
+>  
+> +  spoolman-frontend = callPackage ../by-name/sp/spoolman/frontend.nix { };
+
+If I remember correctly, I took that from other existing packages.

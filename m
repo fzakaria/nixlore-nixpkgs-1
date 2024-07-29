@@ -1,17 +1,29 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: black/glitchy screen upon boot since https://github.com/NixOS/nixpkgs/pull/279789 with amd+nvidia GPUs in laptop
-Date: Mon, 29 Jul 2024 08:47:11 +0000
-Message-ID: <330379.c2255356643@nixpkgs.nixlore.dev>
-In-Reply-To: <330379@nixpkgs.nixlore.dev>
-References: <330379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: fix compiling with clang
+Date: Mon, 29 Jul 2024 08:52:22 +0000
+Message-ID: <330252.rc1694846473@nixpkgs.nixlore.dev>
+In-Reply-To: <330252.patch.f0c1ce4dc8d4@nixpkgs.nixlore.dev>
+References: <330252@nixpkgs.nixlore.dev> <330252.patch.f0c1ce4dc8d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330379#issuecomment-2255356643
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330252#discussion_r1694846473
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This does not sound like a boot failure but rather a GPU failure. Try sshing into your machine or navigating it blindly to verify whether it booted successfully otherwise. Also observe the journal from boot attempts made with the broken config and post the relevant sections.
+> diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
+> @@ -66,7 +67,9 @@ stdenv.mkDerivation rec {
+>      })
+>      # Fix detection of NEON (and armv6 build) :
+>      ./fix-neon-detection.patch
+> -  ];
+> +  ]
+> +    # CMake files require a bit of patching
+> +    ++ lib.optional (stdenv.cc.isClang && !stdenv.targetPlatform.isDarwin) ./fix-clang-asm.patch;
 
-cc @nazarewk @K900
+Where did this patch come from?
+
+Does upstream know about it?
+
+Please add that info in a comment.

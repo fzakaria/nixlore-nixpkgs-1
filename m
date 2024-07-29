@@ -1,55 +1,29 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.huggingface-hub: 0.24.2 -> 0.24.3
-Date: Mon, 29 Jul 2024 21:12:21 +0000
-Message-ID: <330938.patch.ea3cfd5ca7b0@nixpkgs.nixlore.dev>
-In-Reply-To: <330938@nixpkgs.nixlore.dev>
-References: <330938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] presenterm: 0.7.0 -> 0.8.0
+Date: Mon, 29 Jul 2024 21:18:30 +0000
+Message-ID: <330868.rc1695976510@nixpkgs.nixlore.dev>
+In-Reply-To: <330868.rc1695351301@nixpkgs.nixlore.dev>
+References: <330868@nixpkgs.nixlore.dev> <330868.rc1695351301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330938/commits/ea3cfd5ca7b0df10d4f496466382c0ad71dfedba
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330868#discussion_r1695976510
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/huggingface/huggingface_hub/compare/refs/tags/v0.24.2...v0.24.3
+> diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
+> @@ -2,46 +2,42 @@
+> [...]
+>    ];
+>  
+> -  cargoHash = "sha256-w1uXCH8Ybf78EPTIKrhPlPHAnNBp1iiBpFJHY98IPWY=";
+> +  cargoHash = "sha256-2aHJnGSuP0TEBMxF1zljbEyk1g6ECTpnByyH8jaj78s=";
+>  
+> -  # Crashes at runtime on darwin with:
+> -  # Library not loaded: .../out/lib/libsixel.1.dylib
+> -  buildFeatures = lib.optionals (!stdenv.isDarwin) [ "sixel" ];
 
-Changelog: https://github.com/huggingface/huggingface_hub/releases/tag/v0.24.3
----
- .../python-modules/huggingface-hub/default.nix            | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+All I'm trying to say but might not be saying it clearly is that originally `sixel` was turned on for all builds; I turned it off conditionally for Darwin (https://github.com/NixOS/nixpkgs/commit/e89f61f917a046375990f56a5f6a713314dd8098) to fix a crash. So undoing my change would mean unconditionally building with sixel support, not deleting the code entirely.
 
-diff --git a/pkgs/development/python-modules/huggingface-hub/default.nix b/pkgs/development/python-modules/huggingface-hub/default.nix
-index 4d9045e78668..2787f4a173f3 100644
---- a/pkgs/development/python-modules/huggingface-hub/default.nix
-+++ b/pkgs/development/python-modules/huggingface-hub/default.nix
-@@ -3,7 +3,11 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
-+
-+  # build-system
-   setuptools,
-+
-+  # dependencies
-   filelock,
-   fsspec,
-   packaging,
-@@ -15,7 +19,7 @@
- 
- buildPythonPackage rec {
-   pname = "huggingface-hub";
--  version = "0.24.2";
-+  version = "0.24.3";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -24,7 +28,7 @@ buildPythonPackage rec {
-     owner = "huggingface";
-     repo = "huggingface_hub";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tbv5ri37udhx9qhPhCRFe0GOc62n0e7uF0EjDpF2TIQ=";
-+    hash = "sha256-na4oZ9UDzUy96obe5ZSD+WUWnGVZPuxXMlP6IdExWyY=";
-   };
- 
-   build-system = [ setuptools ];
+If everyone agrees we should never build with sixel support, that's one thing, but the bug I fixed was related to always building with sixel, not never building with it.

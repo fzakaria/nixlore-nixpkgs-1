@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kodiPackages.pvr-iptvsimple: 21.8.4 -> 21.8.5
-Date: Mon, 29 Jul 2024 05:43:20 +0000
-Message-ID: <330781.patch.6ac8f5c13c75@nixpkgs.nixlore.dev>
-In-Reply-To: <330781@nixpkgs.nixlore.dev>
-References: <330781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: wrap llvmPackages when using LLVM with callPackage
+Date: Mon, 29 Jul 2024 05:44:32 +0000
+Message-ID: <330754.c2254991619@nixpkgs.nixlore.dev>
+In-Reply-To: <330754@nixpkgs.nixlore.dev>
+References: <330754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330781/commits/6ac8f5c13c75ec21e7b6b5ebd505d1c261cae82f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330754#issuecomment-2254991619
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/video/kodi/addons/pvr-iptvsimple/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> How did you test the eval?
 
-diff --git a/pkgs/applications/video/kodi/addons/pvr-iptvsimple/default.nix b/pkgs/applications/video/kodi/addons/pvr-iptvsimple/default.nix
-index 59f39a06fd71..b976c15371f2 100644
---- a/pkgs/applications/video/kodi/addons/pvr-iptvsimple/default.nix
-+++ b/pkgs/applications/video/kodi/addons/pvr-iptvsimple/default.nix
-@@ -6,13 +6,13 @@
- buildKodiBinaryAddon rec {
-   pname = "pvr-iptvsimple";
-   namespace = "pvr.iptvsimple";
--  version = "21.8.4";
-+  version = "21.8.5";
- 
-   src = fetchFromGitHub {
-     owner = "kodi-pvr";
-     repo = "pvr.iptvsimple";
-     rev = "${version}-${rel}";
--    sha256 = "sha256-uuqk1kJnioCaRWIkC5liPSVRQPpviuaE+wmE4rq6fJw=";
-+    sha256 = "sha256-UFEZZr7Z6GqnN8ZSA+JkdsiAlf7p5xPwDOcwLzJc9v8=";
-   };
- 
-   extraBuildInputs = [
+`nix repl`. I just looked at my repl history and it seemed I wrongfully assumed the fix worked fully because I am used to the Nixpkgs LLVM WS flake automatically using `pkgsLLVM` with `legacyPackages`. I can finish up this fix easily.

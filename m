@@ -1,29 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "schmittlauch" <schmittlauch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.finetuning-scheduler: init at 2.3.3
-Date: Sun, 28 Jul 2024 22:59:02 +0000
-Message-ID: <318695.rc1694353816@nixpkgs.nixlore.dev>
-In-Reply-To: <318695.patch.bde552884537@nixpkgs.nixlore.dev>
-References: <318695@nixpkgs.nixlore.dev> <318695.patch.bde552884537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Seafile: 10.0.1 -> 11.0.12
+Date: Mon, 29 Jul 2024 05:34:01 +0000
+Message-ID: <318727.rc1694585413@nixpkgs.nixlore.dev>
+In-Reply-To: <318727.rc1685354139@nixpkgs.nixlore.dev>
+References: <318727@nixpkgs.nixlore.dev> <318727.rc1685354139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318695#discussion_r1694353816
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318727#discussion_r1694585413
+X-GitHub-Login: schmittlauch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/finetuning-scheduler/default.nix b/pkgs/development/python-modules/finetuning-scheduler/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +    # slightly exceeds numerical tolerance on aarch64-linux:
-> +    "test_fts_frozen_bn_track_running_stats"
-> +  ];
-> +
-> +  pythonImportsCheck = [ "finetuning_scheduler" ];
-> +
-> +  meta = {
-> +    description = "A PyTorch Lightning extension for foundation model experimentation with flexible fine-tuning schedules";
+> diff --git a/nixos/modules/services/networking/seafile.nix b/nixos/modules/services/networking/seafile.nix
+> @@ -138,22 +245,52 @@ in
+>    ###### Implementation
+>  
+>    config = mkIf cfg.enable {
+> +    services.mysql = {
+> +      enable = true;
 
-```suggestion
-    description = "PyTorch Lightning extension for foundation model experimentation with flexible fine-tuning schedules";
-```
+As we're coming from a state were only sqlite was available for the NixOS module, all setups had DB and service itself on the same host anyways. So I would've been okay with leaving this for now and working on it later.
+But given that @melvyn2 is already working on it, that's a nice feature indeed.

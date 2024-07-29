@@ -1,64 +1,53 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.envs: modernize
-Date: Mon, 29 Jul 2024 03:35:28 +0000
-Message-ID: <330762.patch.5dc703c75cb7@nixpkgs.nixlore.dev>
-In-Reply-To: <330762@nixpkgs.nixlore.dev>
-References: <330762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] emacs: move elpaBuild together with other builders
+Date: Mon, 29 Jul 2024 03:48:06 +0000
+Message-ID: <330763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330762/commits/5dc703c75cb7652cd651a1f0b880cf6d83eb2cc5
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330763
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/envs/default.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/envs/default.nix b/pkgs/development/python-modules/envs/default.nix
-index 7656c5b56ec8..10fc95fbb13b 100644
---- a/pkgs/development/python-modules/envs/default.nix
-+++ b/pkgs/development/python-modules/envs/default.nix
-@@ -6,7 +6,6 @@
-   jinja2,
-   pytestCheckHook,
-   poetry-core,
--  pythonOlder,
-   terminaltables,
- }:
- 
-@@ -15,16 +14,14 @@ buildPythonPackage rec {
-   version = "1.4";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
--
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-nYQ1xphdHN1oKZ4ExY4r24rmz2ayWWqAeeb5qT8qA5g=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     click
-     jinja2
-     terminaltables
-@@ -38,11 +35,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "envs" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Easy access to environment variables from Python";
-     mainProgram = "envs";
-     homepage = "https://github.com/capless/envs";
--    license = licenses.asl20;
--    maintainers = with maintainers; [ peterhoeg ];
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ peterhoeg ];
-   };
- }
+This PR causes 0 rebuilds.
+
+The 1 rebuild, `x86_64-linux	nixpkgs-manual`, detected by ofborg is a [false positive][1] and is not relevant to this PR.
+
+[1]: https://github.com/NixOS/nixpkgs/pull/311459#issuecomment-2256597719
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330763
+base-commit: cc6bdf03ef73ccfd5ce7f88679542ce0a5464f8d

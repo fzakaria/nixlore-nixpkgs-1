@@ -1,15 +1,45 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pr-tracker: 1.4.0 -> 1.5.0
-Date: Mon, 29 Jul 2024 11:32:12 +0000
-Message-ID: <330824.merged.1722252732@nixpkgs.nixlore.dev>
-In-Reply-To: <330824@nixpkgs.nixlore.dev>
-References: <330824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.habanero: Drop nose dependency; modernize
+Date: Mon, 29 Jul 2024 11:32:49 +0000
+Message-ID: <330768.r2204679950@nixpkgs.nixlore.dev>
+In-Reply-To: <330768@nixpkgs.nixlore.dev>
+References: <330768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330824
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330768#pullrequestreview-2204679950
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 000bcb8c347a969067cfe51dccfdbaa44afa5654.
+Approved.
+
+Oh boy, I can’t wait to scroll down to the part of the diff where this was using nose!
+
+…
+
+Uh…
+
+Result of `nixpkgs-review pr 330768` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  17 packages built:
+
+- nixpkgs-manual
+- papis (python312Packages.papis)
+- papis.dist (python312Packages.papis.dist)
+- python311Packages.atomman
+- python311Packages.atomman.dist
+- python311Packages.habanero
+- python311Packages.habanero.dist
+- python311Packages.papis
+- python311Packages.papis.dist
+- python311Packages.potentials
+- python311Packages.potentials.dist
+- python312Packages.atomman
+- python312Packages.atomman.dist
+- python312Packages.habanero
+- python312Packages.habanero.dist
+- python312Packages.potentials
+- python312Packages.potentials.dist
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

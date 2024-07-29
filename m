@@ -1,15 +1,22 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] streamLayeredImage: add dynamic tagging of docker image
-Date: Mon, 29 Jul 2024 17:45:59 +0000
-Message-ID: <329425.merged.1722275159@nixpkgs.nixlore.dev>
-In-Reply-To: <329425@nixpkgs.nixlore.dev>
-References: <329425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gradle: fix update-deps.sh to use Nix bash
+Date: Mon, 29 Jul 2024 17:46:07 +0000
+Message-ID: <329272.rc1695633955@nixpkgs.nixlore.dev>
+In-Reply-To: <329272.rc1694966822@nixpkgs.nixlore.dev>
+References: <329272@nixpkgs.nixlore.dev> <329272.rc1694966822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329425
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329272#discussion_r1695633955
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca1657217d7c85884adaa8d8be89f85e19ba4bf7.
+> diff --git a/pkgs/tools/security/ghidra/extensions/gnudisassembler/default.nix b/pkgs/tools/security/ghidra/extensions/gnudisassembler/default.nix
+> @@ -48,6 +48,7 @@ buildGhidraExtension {
+>    buildInputs = [
+>      zlib
+>    ];
+> +  gradleBuildTask = "build";
+
+Done :)

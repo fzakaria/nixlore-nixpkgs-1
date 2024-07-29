@@ -1,54 +1,57 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] shell.nix: Enable e.g. `--arg nixpkgs ./.`
-Date: Mon, 29 Jul 2024 08:39:10 +0000
-Message-ID: <330823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] shell.nix: Enable e.g. --arg nixpkgs ./.
+Date: Mon, 29 Jul 2024 08:39:11 +0000
+Message-ID: <330823.patch.b07c44198798@nixpkgs.nixlore.dev>
+In-Reply-To: <330823@nixpkgs.nixlore.dev>
+References: <330823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330823/commits/b07c44198798fdd9f51c9ba34dc4811b857e56d4
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-This allows shell.nix to be run with the latest tools instead of the pinned ones when desired, which is probably not very often, but useful nonetheless.
-
-The diff is a bit weird looking. It's easier to think of it as moving the `pinnedNixpkgs` binding outside the function.
-
-- This was cherry-picked from #330822
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This allows shell.nix to be run with the latest tools instead of
+the pinned ones when desired, which is probably not very often,
+but useful nonetheless.
 ---
+ shell.nix | 20 ++++++++++++++------
+ 1 file changed, 14 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330823
-base-commit: b34ee7d48436cb46343de9daf5abdc3bcab0dec3
+diff --git a/shell.nix b/shell.nix
+index d9e94eb2816d..9913ff5dbc7d 100644
+--- a/shell.nix
++++ b/shell.nix
+@@ -4,17 +4,25 @@
+ # because every time you change any file and do another `nix develop`,
+ # it would create another copy of the entire ~500MB tree in the store.
+ # See https://github.com/NixOS/nix/pull/6530 for the future
+-{
+-  system ? builtins.currentSystem,
+-}:
++#
++# Note: We use a pinned Nixpkgs so that the tools are readily available even
++# when making changes that would otherwise require a new build of those tools.
++# If you'd like to test out changes to the tools themselves, you can pass
++#
++#     nix-shell --arg nixpkgs ./.
++#
+ let
+   pinnedNixpkgs = builtins.fromJSON (builtins.readFile ci/pinned-nixpkgs.json);
++in
++{
++  system ? builtins.currentSystem,
+ 
+-  nixpkgs = fetchTarball {
++  nixpkgs ? fetchTarball {
+     url = "https://github.com/NixOS/nixpkgs/archive/${pinnedNixpkgs.rev}.tar.gz";
+     sha256 = pinnedNixpkgs.sha256;
+-  };
+-
++  },
++}:
++let
+   pkgs = import nixpkgs {
+     inherit system;
+     config = {};

@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cmdpack: refactor build/installPhase, fix cross compilation
-Date: Sat, 27 Jul 2024 21:09:48 +0000
-Message-ID: <314620.merged.1722114588@nixpkgs.nixlore.dev>
-In-Reply-To: <314620@nixpkgs.nixlore.dev>
-References: <314620@nixpkgs.nixlore.dev>
+Subject: Re: Linux kernels - zen, lqx, xanmod and libre - ignore argsOverride
+Date: Mon, 29 Jul 2024 09:28:38 +0000
+Message-ID: <314591.c2255442132@nixpkgs.nixlore.dev>
+In-Reply-To: <314591@nixpkgs.nixlore.dev>
+References: <314591@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314620
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314591#issuecomment-2255442132
+X-GitHub-Login: AtaraxiaSjel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98ab87a16a0556675609baa698a6beb9ffa1fc2d.
+@Pandapip1 sorry for the late response. I created a new PR with this changes.

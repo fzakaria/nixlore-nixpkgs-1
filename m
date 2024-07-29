@@ -1,20 +1,24 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pavucontrol: 5.0 -> 6.0 and a refactor
-Date: Mon, 29 Jul 2024 14:50:12 +0000
-Message-ID: <330873.c2256151546@nixpkgs.nixlore.dev>
-In-Reply-To: <330873@nixpkgs.nixlore.dev>
-References: <330873@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [24.05] bs-platform: remove
+Date: Mon, 29 Jul 2024 14:52:42 +0000
+Message-ID: <330875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330873#issuecomment-2256151546
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330875
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330873` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Removed from nixpkgs at #330847
 
-  2 packages built:
+Package is broken at `release-24.05`. And removed from unstable.
+Currently uses build resources for no good reason.
 
-- blueberry
-- pavucontrol
+I know we shouldn't back-port removals, but I don't see a good reason for keeping this. It does not work as it is and no one will fix it (not the right call).
+
+I think, we should normalize this kind of situation. A package that is removed from unstable and broken at stable should be removed from stable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330875
+base-commit: fc2fc8149840a12fa4be275681fb8a93a86d7f42

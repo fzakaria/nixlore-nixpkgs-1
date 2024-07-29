@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: Typst preview
-Date: Mon, 29 Jul 2024 16:01:12 +0000
-Message-ID: <330827.closed.1722268872@nixpkgs.nixlore.dev>
-In-Reply-To: <330827@nixpkgs.nixlore.dev>
-References: <330827@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] satty: 0.13.0 -> 0.14.0
+Date: Mon, 29 Jul 2024 16:02:15 +0000
+Message-ID: <330784.r2205389555@nixpkgs.nixlore.dev>
+In-Reply-To: <330784@nixpkgs.nixlore.dev>
+References: <330784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330827
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330784#pullrequestreview-2205389555
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Approved.
+
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

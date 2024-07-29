@@ -1,121 +1,42 @@
-From: "K900" <me@0upti.me>
+From: "Lena" <126529524+acuteenvy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] linux/update-mainline: fix -rc version spelling, clean up a bit
+Subject: [PATCH 1/1] tlrc: 1.9.2 -> 1.9.3
 Date: Mon, 29 Jul 2024 13:37:06 +0000
-Message-ID: <330862.patch.d44b3f0e7585@nixpkgs.nixlore.dev>
-In-Reply-To: <330862@nixpkgs.nixlore.dev>
-References: <330862@nixpkgs.nixlore.dev>
+Message-ID: <330863.patch.f31b0cf680d3@nixpkgs.nixlore.dev>
+In-Reply-To: <330863@nixpkgs.nixlore.dev>
+References: <330863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330862/commits/d44b3f0e75859effb3fd40c5d5c440f461f44411
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330863/commits/f31b0cf680d3ab6e88c0f256f4add034e56f0bd1
+X-GitHub-Login: acuteenvy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../linux/kernel/update-mainline.py           | 40 +++++++++++--------
- 1 file changed, 24 insertions(+), 16 deletions(-)
+ pkgs/by-name/tl/tlrc/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/update-mainline.py b/pkgs/os-specific/linux/kernel/update-mainline.py
-index 79ac283faab6..320d5065fefa 100755
---- a/pkgs/os-specific/linux/kernel/update-mainline.py
-+++ b/pkgs/os-specific/linux/kernel/update-mainline.py
-@@ -1,5 +1,6 @@
- #!/usr/bin/env nix-shell
- #!nix-shell -i python3 -p "python3.withPackages (ps: [ ps.beautifulsoup4 ps.lxml ps.packaging ])"
-+from functools import cached_property
- from itertools import groupby
- import json
- import os
-@@ -29,20 +30,33 @@ class KernelNature(Enum):
- class KernelRelease:
-     nature: KernelNature
-     version: str
--    branch: str
-     date: str
-     link: str
-     eol: bool = False
+diff --git a/pkgs/by-name/tl/tlrc/package.nix b/pkgs/by-name/tl/tlrc/package.nix
+index 247f345bd7b1..4faeff53e378 100644
+--- a/pkgs/by-name/tl/tlrc/package.nix
++++ b/pkgs/by-name/tl/tlrc/package.nix
+@@ -6,16 +6,16 @@
  
-+    @cached_property
-+    def parsed_version(self) -> Version:
-+        return parse_version(self.version)
-+
-+    @cached_property
-+    def branch(self) -> str:
-+        version = self.parsed_version
-+        # This is a testing kernel.
-+        if version.is_prerelease:
-+            return "testing"
-+        else:
-+            return f"{version.major}.{version.minor}"
-+
+ rustPlatform.buildRustPackage rec {
+   pname = "tlrc";
+-  version = "1.9.2";
++  version = "1.9.3";
  
- def parse_release(release: Tag) -> KernelRelease | None:
-     columns: list[Tag] = list(release.find_all("td"))
-     try:
-         nature = KernelNature[columns[0].get_text().rstrip(":").upper()]
-     except KeyError:
-+        # skip linux-next
-         return None
+   src = fetchFromGitHub {
+     owner = "tldr-pages";
+     repo = "tlrc";
+     rev = "v${version}";
+-    hash = "sha256-JQx4vuXbsLrPAbmPlwPiPXJIpRufUzQN+R+Wqj4H8n4=";
++    hash = "sha256-3KS/KN6/RO+PxoxbCVryymnTyWcmfXuCoc9E+asdU/E=";
+   };
  
--    version = parse_version(columns[1].get_text().rstrip(" [EOL]"))
-+    version = columns[1].get_text().rstrip(" [EOL]")
-     date = columns[2].get_text()
-     link = columns[3].find("a")
-     if link is not None and isinstance(link, Tag):
-@@ -52,7 +66,6 @@ def parse_release(release: Tag) -> KernelRelease | None:
+-  cargoHash = "sha256-5caZTdpEog8xdCn+LOfW5UdbuWZmO8iggSstxvdjwb0=";
++  cargoHash = "sha256-9MnYSmMhLn31aHwooo8W/1Rp7N5P6Tar7Ft2iXRVnh0=";
  
-     return KernelRelease(
-         nature=nature,
--        branch=get_branch(version),
-         version=version,
-         date=date,
-         link=link,
-@@ -60,14 +73,6 @@ def parse_release(release: Tag) -> KernelRelease | None:
-     )
- 
- 
--def get_branch(version: Version):
--    # This is a testing kernel.
--    if version.is_prerelease:
--        return "testing"
--    else:
--        return f"{version.major}.{version.minor}"
--
--
- def get_hash(kernel: KernelRelease):
-     if kernel.branch == "testing":
-         args = ["--unpack"]
-@@ -108,16 +113,19 @@ def main():
-         sys.exit(1)
- 
-     releases = release_table.find_all("tr")
--    parsed_releases = filter(None, [parse_release(release) for release in releases])
-+    parsed_releases = [
-+        parsed for release in releases
-+        if (parsed := parse_release(release)) is not None
-+    ]
-     all_kernels = json.load(VERSIONS_FILE.open())
- 
-     oldest_branch = get_oldest_branch()
- 
--    for (branch, kernels) in groupby(parsed_releases, lambda kernel: get_branch(kernel.version)):
--        kernel = max(kernels, key=lambda kernel: kernel.version)
-+    for (branch, kernels) in groupby(parsed_releases, lambda kernel: kernel.branch):
-+        kernel = max(kernels, key=lambda kernel: kernel.parsed_version)
-         nixpkgs_branch = branch.replace(".", "_")
- 
--        old_version = parse_version(all_kernels.get(branch, {}).get("version"))
-+        old_version = all_kernels.get(branch, {}).get("version")
-         if old_version == kernel.version:
-             print(f"linux_{nixpkgs_branch}: {kernel.version} is latest, skipping...")
-             continue
-@@ -144,7 +152,7 @@ def main():
-         print(message, file=sys.stderr)
- 
-         all_kernels[branch] = {
--            "version": str(kernel.version),
-+            "version": kernel.version,
-             "hash": get_hash(kernel),
-         }
+   nativeBuildInputs = [ installShellFiles ];
  

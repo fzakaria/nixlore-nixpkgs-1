@@ -1,31 +1,22 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pytask: init at 0.5.1
-Date: Mon, 29 Jul 2024 00:27:49 +0000
-Message-ID: <321304.rc1694385107@nixpkgs.nixlore.dev>
-In-Reply-To: <321304.patch.aef583fa260c@nixpkgs.nixlore.dev>
-References: <321304@nixpkgs.nixlore.dev> <321304.patch.aef583fa260c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmlto: 0.0.28 -> 0.0.29
+Date: Mon, 29 Jul 2024 11:43:21 +0000
+Message-ID: <321117.rc1695069646@nixpkgs.nixlore.dev>
+In-Reply-To: <321117.rc1693626830@nixpkgs.nixlore.dev>
+References: <321117@nixpkgs.nixlore.dev> <321117.rc1693626830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321304#discussion_r1694385107
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321117#discussion_r1695069646
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pytask/default.nix b/pkgs/development/python-modules/pytask/default.nix
-> @@ -0,0 +1,87 @@
-> [...]
-> +  disabledTests = [
-> +    # This accesses the network
-> +    "test_download_file"
-> +  ];
-> +
-> +  meta = with lib; {
-> +    description = "Workflow management system that facilitates reproducible data analyses";
-> +    homepage = "https://github.com/pytask-dev/pytask";
+> diff --git a/pkgs/tools/typesetting/xmlto/default.nix b/pkgs/tools/typesetting/xmlto/default.nix
+> @@ -64,6 +52,7 @@ stdenv.mkDerivation (finalAttrs: {
+>    # `libxml2' provides `xmllint', needed at build-time and run-time.
+>    # `libxslt' provides `xsltproc', used by `xmlto' at run-time.
+>    nativeBuildInputs = [
+> +    autoreconfHook
 
-```suggestion
-    homepage = "https://github.com/pytask-dev/pytask";
-    changelog = "https://github.com/pytask-dev/pytask/releases/tag/v${version}";
-```
-Adding `meta.changelog` is useful for future updates.
+I didn't try it or locally but I would expect building git or gitFull would fail.

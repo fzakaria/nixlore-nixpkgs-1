@@ -1,59 +1,53 @@
-From: "decromo" <decromo@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: vesktop: opening links does't work for Firefox in Wayland.
-Date: Mon, 29 Jul 2024 18:50:52 +0000
-Message-ID: <330916@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
+Date: Mon, 29 Jul 2024 18:52:13 +0000
+Message-ID: <330917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330916
-X-GitHub-Login: decromo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Nothing happens when clicking on a link when using Firefox in a normal Wayland session. If Firefox is not running, it will not launch.
+## Description of changes
 
-### Steps To Reproduce
-1. Start a Wayland session;
-2. Have Firefox as your default browser;
-3. Click on any link in Vesktop. 
+CachyOS adds some patches to the Linux kernel to improve performance. The most prominent of these are the replacement CPU schedulers. More information is available at https://wiki.cachyos.org/kernel/kernel/.
 
-### Expected behavior
-Firefox would open the desired webpage.
+This PR implements the default [`linux-cachyos`](https://github.com/CachyOS/linux-cachyos/tree/3728444ae7d3ba1ac6b6fa7401089143597b5aba/linux-cachyos) and [`linux-cachyos-lts`](https://github.com/CachyOS/linux-cachyos/tree/3728444ae7d3ba1ac6b6fa7401089143597b5aba/linux-cachyos-lts) patch sets. This includes the [BORE scheduler](https://github.com/firelzrd/bore-scheduler).
 
-### Additional context
-- Clicking on links does not output any error, not unlike #78961; however that is about the official client and the specified fix does not apply for Vesktop.
-- Setting another browser works as expected (verified with `chromium`).
-- I am running _Firefox_ in Xwayland (`MOZ_ENABLE_WAYLAND=0` envvar). Running it natively in Wayland makes no difference.
-- Interestingly, running _Vesktop_ with `--ozone-platform=x11` resolves this issue: links open right away both on Xwayland Firefox and on Wayland Firefox; if Firefox wasn't running, it will also start up and open the desired webpage.
-- The Flatpak release of Vesktop does not suffer from this issue, hence why I thought it was an issue for `nixpkgs`.
-- My system is running KDE Plasma 6.1.3, links open fine in Firefox when xdg-open 'ed or when clicked on from any other application.
+Resolves https://github.com/NixOS/nixpkgs/issues/214819
 
-### Notify maintainers
-@getchoo
-@Scrumplex
-@vgskye
-@pluiedev
+## Things done
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.9.11-xanmod1, NixOS, 24.11 (Vicuna), 24.11.20240727.b73c222`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/qxf6anli54ij0q1sdlnlgx9hyl658a4v-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/330916
+GitHub: https://github.com/NixOS/nixpkgs/pull/330917
+base-commit: 09509386c77d44b4efa6832e3901d64dc91bd420

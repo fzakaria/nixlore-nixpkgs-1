@@ -1,15 +1,31 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "viniciusmuller" <viniciusmuller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] satty: 0.13.0 -> 0.14.0
-Date: Mon, 29 Jul 2024 16:05:25 +0000
-Message-ID: <330784.c2256321898@nixpkgs.nixlore.dev>
-In-Reply-To: <330784@nixpkgs.nixlore.dev>
-References: <330784@nixpkgs.nixlore.dev>
+Subject: Package request: YomiNinja
+Date: Mon, 29 Jul 2024 16:05:26 +0000
+Message-ID: <330887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330784#issuecomment-2256321898
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330887
+X-GitHub-Login: viniciusmuller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+**Project description**
+
+YomiNinja is an open source OCR and dictionary tool focused on japanese content.
+
+**Metadata**
+
+* homepage URL: https://github.com/matt-m-o/YomiNinja
+* source URL: https://github.com/matt-m-o/YomiNinja
+* license: GPL3.0
+* platforms: linux, darwin
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330887

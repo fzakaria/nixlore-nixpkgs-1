@@ -1,12 +1,12 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] stdenv: add meta.repository attribute
-Date: Mon, 29 Jul 2024 02:08:02 +0000
-Message-ID: <330756.patch.48f4245b34be@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] stdenv: set repository as an empty list by default
+Date: Mon, 29 Jul 2024 02:08:03 +0000
+Message-ID: <330756.patch.52e8b622c687@nixpkgs.nixlore.dev>
 In-Reply-To: <330756@nixpkgs.nixlore.dev>
 References: <330756@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330756/commits/48f4245b34be1c712ae6ce8a54969a257ff74d19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330756/commits/52e8b622c68783339e540a70c563eb7f738d9ff6
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,17 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 4 insertions(+)
 
 diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index 502343f01fb3..a8b43dbbfb4c 100644
+index a8b43dbbfb4c..03c0488151e3 100644
 --- a/pkgs/stdenv/generic/check-meta.nix
 +++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -318,6 +318,10 @@ let
-       (listOf licenseType)
-       licenseType
-     ];
-+    repository = union [
-+      (listOf str)
-+      str
-+    ];
-     sourceProvenance = listOf attrs;
-     maintainers = listOf (attrsOf any); # TODO use the maintainer type from lib/tests/maintainer-module.nix
-     priority = int;
+@@ -465,6 +465,10 @@ let
+       # Let's have a clean always accessible version here.
+       name = attrs.name or "${attrs.pname}-${attrs.version}";
+ 
++      # `repository` shall default to an empty list
++
++      repository = attrs.repository or [];
++
+       # If the packager hasn't specified `outputsToInstall`, choose a default,
+       # which is the name of `p.bin or p.out or p` along with `p.man` when
+       # present.

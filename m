@@ -1,18 +1,28 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] flashrom: 1.3.0 -> 1.4.0
-Date: Mon, 29 Jul 2024 16:26:00 +0000
-Message-ID: <330581.c2256379261@nixpkgs.nixlore.dev>
-In-Reply-To: <330581@nixpkgs.nixlore.dev>
-References: <330581@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] presenterm: 0.7.0 -> 0.8.0
+Date: Mon, 29 Jul 2024 16:26:29 +0000
+Message-ID: <330868.rc1695521217@nixpkgs.nixlore.dev>
+In-Reply-To: <330868.rc1695351301@nixpkgs.nixlore.dev>
+References: <330868@nixpkgs.nixlore.dev> <330868.rc1695351301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330581#issuecomment-2256379261
-X-GitHub-Login: edef1c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330868#discussion_r1695521217
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Somewhat of an editorial decision: The release notes for 1.4.0 state that Promontory chipsets are [unsupported](https://ticket.coreboot.org/issues/370), and that attempting to read flash on those systems may crash the system. The [patch](https://review.coreboot.org/c/flashrom/+/68824) that removes this (broken) support only made it into the 1.3.0 release, seemingly by mistake, and the relevant code has been essentially untouched since.
+> diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
+> @@ -2,46 +2,42 @@
+> [...]
+>    ];
+>  
+> -  cargoHash = "sha256-w1uXCH8Ybf78EPTIKrhPlPHAnNBp1iiBpFJHY98IPWY=";
+> +  cargoHash = "sha256-2aHJnGSuP0TEBMxF1zljbEyk1g6ECTpnByyH8jaj78s=";
+>  
+> -  # Crashes at runtime on darwin with:
+> -  # Library not loaded: .../out/lib/libsixel.1.dylib
+> -  buildFeatures = lib.optionals (!stdenv.isDarwin) [ "sixel" ];
 
-I'd rather not crash the systems of unsuspecting NixOS/nixpkgs users, so I've forward-ported the patch from 1.3.0.
-If anyone feels daring enough to re-enable this, they can drop the patch themselves.
+I was able to present a slideshow with images on the darwin builder.
+Images appear very blurred but I have not experimented any crash.

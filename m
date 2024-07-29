@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icestudio: init at unstable-2024-07-11
-Date: Mon, 29 Jul 2024 14:57:37 +0000
-Message-ID: <326358.c2256173249@nixpkgs.nixlore.dev>
-In-Reply-To: <326358@nixpkgs.nixlore.dev>
-References: <326358@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages: get rid of uses of nose
+Date: Mon, 29 Jul 2024 15:18:09 +0000
+Message-ID: <326513.c2256220241@nixpkgs.nixlore.dev>
+In-Reply-To: <326513@nixpkgs.nixlore.dev>
+References: <326513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326358#issuecomment-2256173249
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326513#issuecomment-2256220241
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> [lockfile](http://git.openstack.org/cgit/openstack/pylockfile) is no longer maintained.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4338
+
+Apache airflow depends on it tho:
+https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/apache-airflow/python-package.nix

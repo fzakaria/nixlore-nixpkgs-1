@@ -1,58 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aiohue: 4.7.1 -> 4.7.2
-Date: Mon, 29 Jul 2024 07:34:22 +0000
-Message-ID: <330811.patch.1c4a1d13aa44@nixpkgs.nixlore.dev>
-In-Reply-To: <330811@nixpkgs.nixlore.dev>
-References: <330811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wlroots_0_18: init at 0.18.0
+Date: Mon, 29 Jul 2024 07:39:10 +0000
+Message-ID: <330630.c2255216061@nixpkgs.nixlore.dev>
+In-Reply-To: <330630@nixpkgs.nixlore.dev>
+References: <330630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330811/commits/1c4a1d13aa4495cfd268747cd287410f862c69c0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330630#issuecomment-2255216061
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/home-assistant-libs/aiohue/releases/tag/4.7.2
----
- .../development/python-modules/aiohue/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+> I guess we need to fix wlroots version from swayfx & scenefx
 
-diff --git a/pkgs/development/python-modules/aiohue/default.nix b/pkgs/development/python-modules/aiohue/default.nix
-index 39468b2116a5..6ba83412a62b 100644
---- a/pkgs/development/python-modules/aiohue/default.nix
-+++ b/pkgs/development/python-modules/aiohue/default.nix
-@@ -14,26 +14,27 @@
- 
- buildPythonPackage rec {
-   pname = "aiohue";
--  version = "4.7.1";
-+  version = "4.7.2";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.10";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "home-assistant-libs";
--    repo = pname;
-+    repo = "aiohue";
-     rev = "refs/tags/${version}";
--    hash = "sha256-/9kATmBNhKXt2PWB1pRdMJr+QzP23ajQK+jA8BuJ7J4=";
-+    hash = "sha256-ZMrB09DXyjPlQ0hOSi+3aI2eSGDAFfhBDPfBsvNpaE4=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace 'version = "0.0.0"' 'version = "${version}"'
-+      --replace-fail 'version = "0.0.0"' 'version = "${version}"' \
-+      --replace-fail "--cov" ""
-   '';
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     awesomeversion
-     aiohttp
-     asyncio-throttle
+It seems that [move wlroots to aliases.nix](https://github.com/NixOS/nixpkgs/pull/252816) is still usefull, to avoid other packages use `wlroots` which is unstable

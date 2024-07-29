@@ -1,15 +1,15 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "Infinidoge" <Infinidoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] serie: init at 0.1.0
-Date: Mon, 29 Jul 2024 23:51:46 +0000
-Message-ID: <330843.c2257207684@nixpkgs.nixlore.dev>
-In-Reply-To: <330843@nixpkgs.nixlore.dev>
-References: <330843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] neocities: remove package duplication
+Date: Mon, 29 Jul 2024 23:55:48 +0000
+Message-ID: <330960.c2257211214@nixpkgs.nixlore.dev>
+In-Reply-To: <330960@nixpkgs.nixlore.dev>
+References: <330960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330843#issuecomment-2257207684
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330960#issuecomment-2257211214
+X-GitHub-Login: Infinidoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/lusingander/serie/releases/tag/v0.1.1 is out.
+I don't use Neocities anymore, so go ahead and remove the commit adding me as a maintainer

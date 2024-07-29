@@ -1,50 +1,51 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Guake package not producing executables (`No module named 'distutils'`)
-Date: Mon, 29 Jul 2024 18:34:49 +0000
-Message-ID: <330913@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] pixelorama: 0.11.4 -> 1.0.1
+Date: Mon, 29 Jul 2024 18:36:38 +0000
+Message-ID: <330914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330913
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330914
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `nix build "github:nixos/nixpkgs/nixpkgs-unstable#guake"`
-2. Observe lack of `./result/bin` directory with executables
+Update Pixelorama to new 1.0 release, which is based on Godot 4 now.
 
-In contrast this command works as expected: `nix build "github:nixos/nixpkgs/nixos-24.05#guake"`
+Fixes #330905
 
-### Expected behavior
+## Things done
 
-Create `bin` directory with executables to invoke Guake.
-
-### Screenshots
-Observe that nixpkgs 24.05 has `guake` and `guake-toggle` in the "Programs provided" section.
-
-https://github.com/user-attachments/assets/14a15290-8e73-489d-928f-e65bd54bfc9e
-
-And unstable does not despite both claiming to have version 3.10 of Guake:
-
-https://github.com/user-attachments/assets/fc6429c5-290d-4141-938e-2c033128d85c
-
-And both branches provide the same package definition.
-
-### Notify maintainers
-
-@msteen
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/330913
+GitHub: https://github.com/NixOS/nixpkgs/pull/330914
+base-commit: b3f91d1356bf1c68df5130925da5f500a4a674a6

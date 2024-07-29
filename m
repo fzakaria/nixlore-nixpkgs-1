@@ -1,32 +1,27 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] home-assistant: support bt_home_hub_5 component
-Date: Mon, 29 Jul 2024 20:59:21 +0000
-Message-ID: <330934.patch.d84b852b66b3@nixpkgs.nixlore.dev>
-In-Reply-To: <330934@nixpkgs.nixlore.dev>
-References: <330934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vscode-runner: init at 1.6.1
+Date: Mon, 29 Jul 2024 21:00:33 +0000
+Message-ID: <330659.rc1695934146@nixpkgs.nixlore.dev>
+In-Reply-To: <330659.rc1694320464@nixpkgs.nixlore.dev>
+References: <330659@nixpkgs.nixlore.dev> <330659.rc1694320464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330934/commits/d84b852b66b32b039b44913f9393e097cfd40278
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330659#discussion_r1695934146
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/vs/vscode-runner/package.nix b/pkgs/by-name/vs/vscode-runner/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +  dartEntryPoints = {
+> +    "bin/vscode_runner" = "bin/vscode_runner.dart";
+> +  };
+> +
+> +  preFixup = ''
+> +    wrapProgram $out/bin/vscode_runner \
+> +      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [ sqlite ]}
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 428025013e04..1409778d625e 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -556,7 +556,8 @@
-     "bswitch" = ps: with ps; [
-     ];
-     "bt_home_hub_5" = ps: with ps; [
--    ]; # missing inputs: bthomehub5-devicelist
-+      bthomehub5-devicelist
-+    ];
-     "bt_smarthub" = ps: with ps; [
-       btsmarthub-devicelist
-     ];
+it seems that it is not needed anymore, it should be legacy from first tests

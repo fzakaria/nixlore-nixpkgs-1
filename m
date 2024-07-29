@@ -1,15 +1,17 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages: get rid of uses of nose
-Date: Mon, 29 Jul 2024 05:30:41 +0000
-Message-ID: <326513.c2254978034@nixpkgs.nixlore.dev>
-In-Reply-To: <326513@nixpkgs.nixlore.dev>
-References: <326513@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python312Packages.powerline
+Date: Mon, 29 Jul 2024 06:29:50 +0000
+Message-ID: <326151.c2255046977@nixpkgs.nixlore.dev>
+In-Reply-To: <326151@nixpkgs.nixlore.dev>
+References: <326151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326513#issuecomment-2254978034
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326151#issuecomment-2255046977
+X-GitHub-Login: mudrii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-python3Packages.docker doesn't depend on nose, and hasn't for a while, should be good to check off.(edit: was in the original list at the top of this issue, not the one lower down)
+hopefully with last patch https://github.com/NixOS/nixpkgs/pull/330739/commits/b7983437f99c045611fafa18c061348e001b45f8
+
+Issue will be solved after a month

@@ -1,69 +1,48 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.inotify: modernize
-Date: Mon, 29 Jul 2024 04:56:13 +0000
-Message-ID: <330776.patch.96eb0d2cba97@nixpkgs.nixlore.dev>
-In-Reply-To: <330776@nixpkgs.nixlore.dev>
-References: <330776@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.jsonable: drop nose dependency; modernize
+Date: Mon, 29 Jul 2024 04:56:44 +0000
+Message-ID: <330777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330776/commits/96eb0d2cba97a76c482bc3937ec9871eb80f395d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330777
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/inotify/default.nix           | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+## Description of changes
+Part of #326513
 
-diff --git a/pkgs/development/python-modules/inotify/default.nix b/pkgs/development/python-modules/inotify/default.nix
-index 874bdd4550f3..b5e3fd5acff8 100644
---- a/pkgs/development/python-modules/inotify/default.nix
-+++ b/pkgs/development/python-modules/inotify/default.nix
-@@ -3,19 +3,19 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
-+  setuptools,
- }:
- 
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "inotify";
-   version = "unstable-2020-08-27";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "dsoprea";
-     repo = "PyInotify";
-     rev = "f77596ae965e47124f38d7bd6587365924dcd8f7";
--    sha256 = "X0gu4s1R/Kg+tmf6s8SdZBab2HisJl4FxfdwKktubVc=";
--    fetchSubmodules = false;
-+    hash = "sha256-X0gu4s1R/Kg+tmf6s8SdZBab2HisJl4FxfdwKktubVc=";
-   };
- 
-   postPatch = ''
-@@ -24,6 +24,8 @@ buildPythonPackage rec {
-       --replace-fail "assertEquals" "assertEqual" \
-   '';
- 
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   # Disable these tests as they're flaky.
-@@ -34,10 +36,10 @@ buildPythonPackage rec {
-     "test__renames"
-   ];
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/dsoprea/PyInotify";
-     description = "Monitor filesystems events on Linux platforms with inotify";
--    license = licenses.gpl2;
--    platforms = platforms.linux;
-+    license = lib.licenses.gpl2;
-+    platforms = lib.platforms.linux;
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330777
+base-commit: 18cb69fb9baa1c4e425b425aff44089d8c4fbb15

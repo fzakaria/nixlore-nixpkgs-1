@@ -1,17 +1,15 @@
-From: "EricLBuehler" <EricLBuehler@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mistral-rs: 0.1.18 -> 0.3.0
-Date: Sun, 28 Jul 2024 19:50:26 +0000
-Message-ID: <323788.c2254625906@nixpkgs.nixlore.dev>
-In-Reply-To: <323788@nixpkgs.nixlore.dev>
-References: <323788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] gepetto-viewer: init at 5.1.0
+Date: Mon, 29 Jul 2024 14:32:32 +0000
+Message-ID: <324018.c2256108962@nixpkgs.nixlore.dev>
+In-Reply-To: <324018@nixpkgs.nixlore.dev>
+References: <324018@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323788#issuecomment-2254625906
-X-GitHub-Login: EricLBuehler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018#issuecomment-2256108962
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So, it looks like this is kind of strange. I couldn't get it to work with `--no-default--features`...
-
-@andrei-ng do you know of a way to gate the `kaliedo` feature?
+Thanks ! I can now load and display meshes on aarch64-darwin, but this require #325214 to load those meshes from example-robot-data. Here is a branch to test that: https://github.com/nim65s/nixpkgs/tree/pin310%2Bgepetto-viewer

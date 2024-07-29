@@ -1,15 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: support bt_home_hub_5 component
-Date: Mon, 29 Jul 2024 21:31:26 +0000
-Message-ID: <330934.merged.1722288686@nixpkgs.nixlore.dev>
-In-Reply-To: <330934@nixpkgs.nixlore.dev>
-References: <330934@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] borgbackup: 1.2.8 -> 1.4.0
+Date: Mon, 29 Jul 2024 21:31:57 +0000
+Message-ID: <330941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330934
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330941
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 44fdef8ed49bd8fe63b8a05c730cc34effa6e366.
+Bot-based backport to `release-24.05`, triggered by a label in #324323.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330941
+base-commit: 89526a7d969e38fe8c30253170d44d0f131882de

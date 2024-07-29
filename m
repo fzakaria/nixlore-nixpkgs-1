@@ -1,72 +1,79 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.html-table-parser-python3: init at 0.3.1
-Date: Mon, 29 Jul 2024 20:59:19 +0000
-Message-ID: <330934.patch.e45bce4ecf9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.bthomehub5-devicelist: init at 0.1.1
+Date: Mon, 29 Jul 2024 20:59:20 +0000
+Message-ID: <330934.patch.c451d9d03127@nixpkgs.nixlore.dev>
 In-Reply-To: <330934@nixpkgs.nixlore.dev>
 References: <330934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330934/commits/e45bce4ecf9f8df8a51ab6b9d35b6df8d2537e86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330934/commits/c451d9d0312774abf03b3c548dc0c2f25f558d1e
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../html-table-parser-python3/default.nix     | 33 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 35 insertions(+)
- create mode 100644 pkgs/development/python-modules/html-table-parser-python3/default.nix
+ .../bthomehub5-devicelist/default.nix         | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bthomehub5-devicelist/default.nix
 
-diff --git a/pkgs/development/python-modules/html-table-parser-python3/default.nix b/pkgs/development/python-modules/html-table-parser-python3/default.nix
+diff --git a/pkgs/development/python-modules/bthomehub5-devicelist/default.nix b/pkgs/development/python-modules/bthomehub5-devicelist/default.nix
 new file mode 100644
-index 000000000000..c4f3f8fc46aa
+index 000000000000..2c4b9562c16b
 --- /dev/null
-+++ b/pkgs/development/python-modules/html-table-parser-python3/default.nix
-@@ -0,0 +1,33 @@
++++ b/pkgs/development/python-modules/bthomehub5-devicelist/default.nix
+@@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  poetry-core,
-+  pytestCheckHook,
++  fetchPypi,
++  setuptools,
++  html-table-parser-python3,
++  requests,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "html-table-parser-python3";
-+  version = "0.3.1";
++  pname = "bthomehub5-devicelist";
++  version = "0.1.1";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "schmijos";
-+    repo = "html-table-parser-python3";
-+    rev = "v${version}";
-+    hash = "sha256-okYl0T12wVld7GVbFQH2hgEVKXSScipJN/vYaiRVdGY=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-bWMwLbFGdMRcZLIVbOptWMOOFzVBm2KxQ9jwqvAU6zA=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  pythonRelaxDeps = [ "html-table-parser-python3" ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  build-system = [ setuptools ];
 +
-+  pythonImportsCheck = [ "html_table_parser" ];
++  dependencies = [
++    html-table-parser-python3
++    requests
++  ];
++
++  # No tests in the package
++  doCheck = false;
++
++  pythonImportsCheck = [ "bthomehub5_devicelist" ];
 +
 +  meta = {
-+    description = "Small and simple HTML table parser not requiring any external dependency.";
-+    homepage = "https://github.com/schmijos/html-table-parser-python3";
-+    license = lib.licenses.agpl3Only;
++    description = "Returns a list of devices currently connected to a BT Home Hub 5";
++    homepage = "https://github.com/ahobsonsayers/bthomehub5-devicelist";
++    license = lib.licenses.bsd2;
 +    maintainers = with lib.maintainers; [ pyrox0 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index fdaa7893edba..2768e314e40e 100644
+index 2768e314e40e..2d0631987b05 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -5642,6 +5642,8 @@ self: super: with self; {
+@@ -1849,6 +1849,8 @@ self: super: with self; {
  
-   html-sanitizer = callPackage ../development/python-modules/html-sanitizer { };
+   bthome-ble = callPackage ../development/python-modules/bthome-ble { };
  
-+  html-table-parser-python3 = callPackage ../development/python-modules/html-table-parser-python3 { };
++  bthomehub5-devicelist = callPackage ../development/python-modules/bthomehub5-devicelist { };
 +
-   html-tag-names = callPackage ../development/python-modules/html-tag-names { };
+   bt-proximity = callPackage ../development/python-modules/bt-proximity { };
  
-   html-text = callPackage ../development/python-modules/html-text { };
+   btrees = callPackage ../development/python-modules/btrees { };

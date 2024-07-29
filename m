@@ -1,13 +1,13 @@
-From: "Marin-Kitagawa" <Marin-Kitagawa@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Notesnook v3.0.8 -> v3.0.13
-Date: Mon, 29 Jul 2024 17:51:34 +0000
-Message-ID: <330464.rc1695640754@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 17:55:59 +0000
+Message-ID: <330464.rc1695645385@nixpkgs.nixlore.dev>
 In-Reply-To: <330464.rc1695366792@nixpkgs.nixlore.dev>
 References: <330464@nixpkgs.nixlore.dev> <330464.rc1695366792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330464#discussion_r1695640754
-X-GitHub-Login: Marin-Kitagawa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330464#discussion_r1695645385
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +
 
-Yeah done
+That's better but you also need to remove descriptions of squashed commits.

@@ -1,29 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: support bt_home_hub_5 component
-Date: Mon, 29 Jul 2024 21:08:30 +0000
-Message-ID: <330934.rc1695962673@nixpkgs.nixlore.dev>
-In-Reply-To: <330934.patch.e45bce4ecf9f@nixpkgs.nixlore.dev>
-References: <330934@nixpkgs.nixlore.dev> <330934.patch.e45bce4ecf9f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] presenterm: 0.7.0 -> 0.8.0
+Date: Mon, 29 Jul 2024 21:08:50 +0000
+Message-ID: <330868.rc1695963786@nixpkgs.nixlore.dev>
+In-Reply-To: <330868.rc1695351301@nixpkgs.nixlore.dev>
+References: <330868@nixpkgs.nixlore.dev> <330868.rc1695351301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330934#discussion_r1695962673
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330868#discussion_r1695963786
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/html-table-parser-python3/default.nix b/pkgs/development/python-modules/html-table-parser-python3/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
+> @@ -2,46 +2,42 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "schmijos";
-> +    repo = "html-table-parser-python3";
-> +    rev = "v${version}";
-> +    hash = "sha256-okYl0T12wVld7GVbFQH2hgEVKXSScipJN/vYaiRVdGY=";
-> +  };
-> +
-> +  nativeBuildInputs = [ poetry-core ];
+>    ];
+>  
+> -  cargoHash = "sha256-w1uXCH8Ybf78EPTIKrhPlPHAnNBp1iiBpFJHY98IPWY=";
+> +  cargoHash = "sha256-2aHJnGSuP0TEBMxF1zljbEyk1g6ECTpnByyH8jaj78s=";
+>  
+> -  # Crashes at runtime on darwin with:
+> -  # Library not loaded: .../out/lib/libsixel.1.dylib
+> -  buildFeatures = lib.optionals (!stdenv.isDarwin) [ "sixel" ];
 
-```suggestion
-  build-system = [ poetry-core ];
-```
+I guess my statement still stands, I just don’t know of a terminal that only supports sixel off hand.

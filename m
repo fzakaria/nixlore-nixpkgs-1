@@ -1,25 +1,15 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gradle: fix update-deps.sh to use Nix bash
-Date: Mon, 29 Jul 2024 10:15:44 +0000
-Message-ID: <329272.rc1694966822@nixpkgs.nixlore.dev>
-In-Reply-To: <329272.patch.5c354f19ea79@nixpkgs.nixlore.dev>
-References: <329272@nixpkgs.nixlore.dev> <329272.patch.5c354f19ea79@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.pyside6: allow optional dependencies for darwin
+Date: Mon, 29 Jul 2024 12:18:43 +0000
+Message-ID: <329238.c2255779578@nixpkgs.nixlore.dev>
+In-Reply-To: <329238@nixpkgs.nixlore.dev>
+References: <329238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329272#discussion_r1694966822
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329238#issuecomment-2255779578
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/ghidra/extensions/gnudisassembler/default.nix b/pkgs/tools/security/ghidra/extensions/gnudisassembler/default.nix
-> @@ -48,6 +48,7 @@ buildGhidraExtension {
->    buildInputs = [
->      zlib
->    ];
-> +  gradleBuildTask = "build";
-
-```suggestion
-  gradleBuildTask = "assemble";
-  doCheck = true;
-```
+Thanks. That’s looks like a shiboken issue, which would presumably be unrelated to whatever ld is doing.

@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "kkoniuszy" <kkoniuszy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.synologydsm-api: drop
-Date: Mon, 29 Jul 2024 22:02:24 +0000
-Message-ID: <330919.merged.1722290544@nixpkgs.nixlore.dev>
-In-Reply-To: <330919@nixpkgs.nixlore.dev>
-References: <330919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
+Date: Mon, 29 Jul 2024 22:07:24 +0000
+Message-ID: <330917.rc1696021196@nixpkgs.nixlore.dev>
+In-Reply-To: <330917.rc1695815322@nixpkgs.nixlore.dev>
+References: <330917@nixpkgs.nixlore.dev> <330917.rc1695815322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330919
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#discussion_r1696021196
+X-GitHub-Login: kkoniuszy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28f2c8682280f934f69ae1a8d346ff7367524d03.
+> diff --git a/pkgs/os-specific/linux/kernel/cachyos-kernels.nix b/pkgs/os-specific/linux/kernel/cachyos-kernels.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +
+> +      # CPU Scheduler
+> +      SCHED_CLASS_EXT = yes;
+> +      SCHED_BORE = yes;
+> +      MIN_BASE_SLICE_NS = 1000000;
+> +
+> +      # LLVM level
+> +      LTO_NONE = yes;
+
+It doesn't hurt to keep it

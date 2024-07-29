@@ -1,12 +1,12 @@
 From: "superherointj" <5861043+superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] azure-cli-extensions.aks-preview: 6.0.0b1 -> 7.0.0b2
-Date: Mon, 29 Jul 2024 13:38:42 +0000
-Message-ID: <330864.patch.c928625c6d18@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] azure-cli-extensions.amg: 1.3.5 -> 1.3.6
+Date: Mon, 29 Jul 2024 13:38:43 +0000
+Message-ID: <330864.patch.f447d7fc8e37@nixpkgs.nixlore.dev>
 In-Reply-To: <330864@nixpkgs.nixlore.dev>
 References: <330864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330864/commits/c928625c6d1889029da6137b7a2ae19e2b27013b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330864/commits/f447d7fc8e37d6311d93fe64078e7b614052b236
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,18 +17,18 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/az/azure-cli/extensions-generated.nix b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-index db3452e1be6a..d202f7367b56 100644
+index d202f7367b56..9cc9ea93855b 100644
 --- a/pkgs/by-name/az/azure-cli/extensions-generated.nix
 +++ b/pkgs/by-name/az/azure-cli/extensions-generated.nix
-@@ -59,9 +59,9 @@
+@@ -87,9 +87,9 @@
    };
-   aks-preview = mkAzExtension rec {
-     pname = "aks-preview";
--    version = "6.0.0b1";
-+    version = "7.0.0b2";
-     url = "https://azcliprod.blob.core.windows.net/cli-extensions/aks_preview-${version}-py2.py3-none-any.whl";
--    sha256 = "2e04cfef1cb404760006d73786c57259f8e5c92bc42b9eaca7314301ce0ba1a4";
-+    sha256 = "f2f8aba2abf4252b3e77c2d4245320c025e111d5374bb6c1a57631cd72c42e39";
-     description = "Provides a preview for upcoming AKS features";
+   amg = mkAzExtension rec {
+     pname = "amg";
+-    version = "1.3.5";
++    version = "1.3.6";
+     url = "https://azcliprod.blob.core.windows.net/cli-extensions/amg-${version}-py3-none-any.whl";
+-    sha256 = "5eb4615d05dd85021d7d00311fdc25645535fe69e07cea1eca68d58cfb7bd44e";
++    sha256 = "52fbff96d56e381e636f6b2e9f8be80ac7eef766153ba8225a183b73d2972f25";
+     description = "Microsoft Azure Command-Line Tools Azure Managed Grafana Extension";
    };
-   akshybrid = mkAzExtension rec {
+   amlfs = mkAzExtension rec {

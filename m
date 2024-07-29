@@ -1,56 +1,27 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "allout58" <allout58@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.pyexcel-xls: modernize
-Date: Mon, 29 Jul 2024 02:16:15 +0000
-Message-ID: <330758.patch.32d6a3c359b0@nixpkgs.nixlore.dev>
-In-Reply-To: <330758@nixpkgs.nixlore.dev>
-References: <330758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ersatztv: init at 0.8.7-beta; nixos/ersatztv init module
+Date: Mon, 29 Jul 2024 02:16:18 +0000
+Message-ID: <330706.rc1694428815@nixpkgs.nixlore.dev>
+In-Reply-To: <330706.rc1694322938@nixpkgs.nixlore.dev>
+References: <330706@nixpkgs.nixlore.dev> <330706.rc1694322938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330758/commits/32d6a3c359b0a0fa9077ad45c3245b312736cc05
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330706#discussion_r1694428815
+X-GitHub-Login: allout58
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pyexcel-xls/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/misc/ersatztv.nix b/nixos/modules/services/misc/ersatztv.nix
+> @@ -0,0 +1,126 @@
+> [...]
+> +      };
+> +    };
+> +
+> +    users.groups = mkIf (cfg.group == "ersatztv") { ersatztv = { }; };
+> +
+> +    networking.firewall = mkIf cfg.openFirewall {
+> +      # from https://ersatztv.org/docs/user-guide/install#manual-installation-2
+> +      allowedTCPPorts = [ 8409 ];
 
-diff --git a/pkgs/development/python-modules/pyexcel-xls/default.nix b/pkgs/development/python-modules/pyexcel-xls/default.nix
-index 2da479c3d0b4..c372ca08adf1 100644
---- a/pkgs/development/python-modules/pyexcel-xls/default.nix
-+++ b/pkgs/development/python-modules/pyexcel-xls/default.nix
-@@ -9,12 +9,13 @@
-   pyexcel,
-   pytestCheckHook,
-   pytest-cov,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "pyexcel-xls";
-   version = "0.7.0";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pyexcel";
-@@ -33,7 +34,9 @@ buildPythonPackage rec {
-     })
-   ];
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     pyexcel-io
-     xlrd
-     xlwt
-@@ -53,6 +56,6 @@ buildPythonPackage rec {
-     description = "Wrapper library to read, manipulate and write data in xls using xlrd and xlwt";
-     homepage = "http://docs.pyexcel.org/";
-     license = lib.licenses.bsd3;
--    maintainers = with lib.maintainers; [ ];
-+    maintainers = [ ];
-   };
- }
+Oh actually, it might not matter, it looks like it only looks for the config file in the same directory as the executable, I'm not sure that's possible with the way I understand NixOS to work...

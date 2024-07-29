@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] proton-ge-bin: GE-Proton9-10 -> GE-Proton9-11
-Date: Mon, 29 Jul 2024 11:42:05 +0000
-Message-ID: <330731.merged.1722253325@nixpkgs.nixlore.dev>
-In-Reply-To: <330731@nixpkgs.nixlore.dev>
-References: <330731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] google-cloud-sdk: 483.0.0 -> 485.0.0
+Date: Mon, 29 Jul 2024 11:43:09 +0000
+Message-ID: <330828.c2255710778@nixpkgs.nixlore.dev>
+In-Reply-To: <330828@nixpkgs.nixlore.dev>
+References: <330828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330731
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330828#issuecomment-2255710778
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b9df4ba0971a6b1a9e17c46a3a82cbe0a3ee61d.
+Thanks. Test on aarch64-darwin as well and builds fine.

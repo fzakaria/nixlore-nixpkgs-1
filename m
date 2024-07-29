@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] borgbackup: 1.2.8 -> 1.4.0
-Date: Mon, 29 Jul 2024 21:31:58 +0000
-Message-ID: <324323.c2257046667@nixpkgs.nixlore.dev>
-In-Reply-To: <324323@nixpkgs.nixlore.dev>
-References: <324323@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_lib/systems:_use_execline=E2=80=99s_exec_instea?= =?utf-8?q?d_of_runtimeShell?=
+Date: Mon, 29 Jul 2024 21:40:48 +0000
+Message-ID: <324071.r2206148261@nixpkgs.nixlore.dev>
+In-Reply-To: <324071@nixpkgs.nixlore.dev>
+References: <324071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324323#issuecomment-2257046667
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324071#pullrequestreview-2206148261
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #330941
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

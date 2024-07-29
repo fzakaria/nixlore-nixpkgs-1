@@ -1,17 +1,16 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL2: 2.30.4 -> 2.30.5
-Date: Mon, 29 Jul 2024 21:17:55 +0000
-Message-ID: <324512.c2257025714@nixpkgs.nixlore.dev>
-In-Reply-To: <324512@nixpkgs.nixlore.dev>
-References: <324512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] borgbackup: 1.2.8 -> 1.4.0
+Date: Mon, 29 Jul 2024 21:31:58 +0000
+Message-ID: <324323.c2257046667@nixpkgs.nixlore.dev>
+In-Reply-To: <324323@nixpkgs.nixlore.dev>
+References: <324323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324512#issuecomment-2257025714
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324323#issuecomment-2257046667
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4341
+Successfully created backport PR for `release-24.05`:
+- #330941

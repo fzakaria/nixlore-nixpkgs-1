@@ -1,15 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant: support bt_home_hub_5 component
-Date: Mon, 29 Jul 2024 21:24:51 +0000
-Message-ID: <330934.r2206094064@nixpkgs.nixlore.dev>
-In-Reply-To: <330934@nixpkgs.nixlore.dev>
-References: <330934@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] presenterm: 0.7.0 -> 0.8.0
+Date: Mon, 29 Jul 2024 21:25:22 +0000
+Message-ID: <330868.rc1695982864@nixpkgs.nixlore.dev>
+In-Reply-To: <330868.rc1695351301@nixpkgs.nixlore.dev>
+References: <330868@nixpkgs.nixlore.dev> <330868.rc1695351301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330934#pullrequestreview-2206094064
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330868#discussion_r1695982864
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not super in love with the quality of the upstreams, but here we go....
+> diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
+> @@ -2,46 +2,42 @@
+> [...]
+>    ];
+>  
+> -  cargoHash = "sha256-w1uXCH8Ybf78EPTIKrhPlPHAnNBp1iiBpFJHY98IPWY=";
+> +  cargoHash = "sha256-2aHJnGSuP0TEBMxF1zljbEyk1g6ECTpnByyH8jaj78s=";
+>  
+> -  # Crashes at runtime on darwin with:
+> -  # Library not loaded: .../out/lib/libsixel.1.dylib
+> -  buildFeatures = lib.optionals (!stdenv.isDarwin) [ "sixel" ];
+
+Oh right, I completely misread the code, my attempt was to try to re-enable sixel for all platforms (which is not what I have done).

@@ -1,15 +1,27 @@
-From: "lf-" <lf-@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nix-doc: fix build for Rust 1.79+
-Date: Mon, 29 Jul 2024 23:05:10 +0000
-Message-ID: <330923.merged.1722294310@nixpkgs.nixlore.dev>
-In-Reply-To: <330923@nixpkgs.nixlore.dev>
-References: <330923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
+Date: Mon, 29 Jul 2024 23:05:41 +0000
+Message-ID: <330917.rc1696061331@nixpkgs.nixlore.dev>
+In-Reply-To: <330917.rc1695847484@nixpkgs.nixlore.dev>
+References: <330917@nixpkgs.nixlore.dev> <330917.rc1695847484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330923
-X-GitHub-Login: lf-
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#discussion_r1696061331
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0a1650c3764c5587cb47c425ef8dace136c2e842.
+> diff --git a/pkgs/os-specific/linux/kernel/cachyos-kernels.nix b/pkgs/os-specific/linux/kernel/cachyos-kernels.nix
+> @@ -0,0 +1,155 @@
+> [...]
+> +      NO_HZ_IDLE = null;
+> +      CONTEXT_TRACKING_FORCE = null;
+> +      NO_HZ_FULL_NODEF = yes;
+> +      NO_HZ_FULL = yes;
+> +      NO_HZ = yes;
+> +      NO_HZ_COMMON = yes;
+> +      CONTEXT_TRACKING = yes;
+> +
+
+https://github.com/CachyOS/linux-cachyos/discussions/273

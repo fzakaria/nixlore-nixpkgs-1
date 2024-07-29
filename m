@@ -1,32 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.timm: 1.0.7 -> 1.0.8
-Date: Mon, 29 Jul 2024 06:28:49 +0000
-Message-ID: <330783.c2255045659@nixpkgs.nixlore.dev>
-In-Reply-To: <330783@nixpkgs.nixlore.dev>
-References: <330783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wlroots_0_18: init at 0.18.0
+Date: Mon, 29 Jul 2024 06:32:32 +0000
+Message-ID: <330630.r2204036535@nixpkgs.nixlore.dev>
+In-Reply-To: <330630@nixpkgs.nixlore.dev>
+References: <330630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330783#issuecomment-2255045659
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330630#pullrequestreview-2204036535
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  14 packages built:
-
-- python311Packages.effdet
-- python311Packages.effdet.dist
-- python311Packages.open-clip-torch
-- python311Packages.open-clip-torch.dist
-- python311Packages.timm
-- python311Packages.timm.dist
-- python312Packages.effdet
-- python312Packages.effdet.dist
-- python312Packages.open-clip-torch
-- python312Packages.open-clip-torch.dist
-- python312Packages.timm
-- python312Packages.timm.dist
-- rclip
-- rclip.dist
+I guess we need to fix wlroots version from swayfx & scenefx

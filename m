@@ -1,15 +1,15 @@
-From: "lavafroth" <lavafroth@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.paver/nose: remove nose and modernize
-Date: Mon, 29 Jul 2024 13:23:44 +0000
-Message-ID: <330858.c2255940268@nixpkgs.nixlore.dev>
-In-Reply-To: <330858@nixpkgs.nixlore.dev>
-References: <330858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] {openlp,python3Packages.sqlalchemy-migrate,python3Packages.tempita}: drop
+Date: Mon, 29 Jul 2024 13:26:05 +0000
+Message-ID: <330855.c2255946739@nixpkgs.nixlore.dev>
+In-Reply-To: <330855@nixpkgs.nixlore.dev>
+References: <330855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330858#issuecomment-2255940268
-X-GitHub-Login: lavafroth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330855#issuecomment-2255946739
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure if it's worth it. The commit version could be buggy for all we know.
+- https://github.com/NixOS/nixpkgs/issues/290642

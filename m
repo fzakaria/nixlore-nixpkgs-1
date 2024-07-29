@@ -1,29 +1,36 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "zh4ngx" <zh4ngx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wlroots_0_18: init at 0.18.0
-Date: Mon, 29 Jul 2024 03:55:21 +0000
-Message-ID: <330630.rc1694496851@nixpkgs.nixlore.dev>
-In-Reply-To: <330630.rc1694429280@nixpkgs.nixlore.dev>
-References: <330630@nixpkgs.nixlore.dev> <330630.rc1694429280@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_rio_0.1.1_=E2=86=92_0.1.6?=
+Date: Mon, 29 Jul 2024 03:59:28 +0000
+Message-ID: <330764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330630#discussion_r1694496851
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330764
+X-GitHub-Login: zh4ngx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-> @@ -137,5 +138,19 @@ rec {
-> [...]
-> +      ffmpeg
-> +      libliftoff
-> +      libdisplay-info
-> +      lcms2
-> +    ];
-> +  };
-> +
-> +  wlroots = wlroots_0_18;
+- Package name: rio
+- Latest released version: 0.1.6
 
-Yes, other packages should depend on `wlroots_0_*`
+- Current version on the unstable channel: 0.1.1
+- Current version on the stable/release channel: 0.0.39
 
-https://github.com/NixOS/nixpkgs/pull/245704#pullrequestreview-1553286765
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@TornaxO7 @otavio @oluceps
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330764

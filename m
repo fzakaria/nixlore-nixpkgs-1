@@ -1,43 +1,49 @@
-From: "Kacper Koniuszy" <120419423+kkoniuszy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wineWow64Packages.stagingFull: fix patch failure
-Date: Mon, 29 Jul 2024 17:12:37 +0000
-Message-ID: <330901.patch.fe0481e7d875@nixpkgs.nixlore.dev>
-In-Reply-To: <330901@nixpkgs.nixlore.dev>
-References: <330901@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Lovelace card upstreaming (atomic-calendar-revive, rmv-card, template-entity-row)
+Date: Mon, 29 Jul 2024 17:14:33 +0000
+Message-ID: <330902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330901/commits/fe0481e7d8755d09a257787a898f7c870dd10fa0
-X-GitHub-Login: kkoniuszy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330902
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The gitapply.sh script from wine-staging tries to use 'git apply' first.
-If git is not present, it will fall back to using the patch command.
+## Description of changes
 
-As of wine 9.13, at least one of the patches doesn't apply correctly with
-'patch', but it works with git. Adding gitMinimal to nativeBuildInputs
-fixes the build errors.
+A number of cards we use at the hackspace.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/emulators/wine/staging.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/emulators/wine/staging.nix b/pkgs/applications/emulators/wine/staging.nix
-index 56525d4fa067..4a9bfb6c3204 100644
---- a/pkgs/applications/emulators/wine/staging.nix
-+++ b/pkgs/applications/emulators/wine/staging.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, callPackage, autoconf, hexdump, perl, python3, wineUnstable }:
-+{ lib, stdenv, callPackage, autoconf, hexdump, perl, python3, wineUnstable, gitMinimal }:
- 
- with callPackage ./util.nix {};
- 
-@@ -9,7 +9,7 @@ in assert lib.versions.majorMinor wineUnstable.version == lib.versions.majorMino
- 
- (wineUnstable.override { wineRelease = "staging"; }).overrideAttrs (self: {
-   buildInputs = build-inputs ([ "perl" "autoconf" "gitMinimal" ] ++ lib.optional stdenv.isLinux "util-linux") self.buildInputs;
--  nativeBuildInputs = [ autoconf hexdump perl python3 ] ++ self.nativeBuildInputs;
-+  nativeBuildInputs = [ autoconf hexdump perl python3 gitMinimal ] ++ self.nativeBuildInputs;
- 
-   prePatch = self.prePatch or "" + ''
-     patchShebangs tools
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330902
+base-commit: fb89aa5757d11dcbf6a29e3051cc572183469ff4

@@ -1,24 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dxvk_2: 2.3.1 -> 2.4
-Date: Mon, 29 Jul 2024 13:09:24 +0000
-Message-ID: <326960.c2255897028@nixpkgs.nixlore.dev>
-In-Reply-To: <326960@nixpkgs.nixlore.dev>
-References: <326960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] newsflash: 3.3.0 -> 3.3.2
+Date: Mon, 29 Jul 2024 13:59:14 +0000
+Message-ID: <326698.rc1695293792@nixpkgs.nixlore.dev>
+In-Reply-To: <326698.patch.4ec6a07ad35b@nixpkgs.nixlore.dev>
+References: <326698@nixpkgs.nixlore.dev> <326698.patch.4ec6a07ad35b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326960#issuecomment-2255897028
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326698#discussion_r1695293792
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/applications/networking/feedreaders/newsflash/default.nix b/pkgs/applications/networking/feedreaders/newsflash/default.nix
+> @@ -28,44 +28,31 @@
+> [...]
+> -
+>    postPatch = ''
+>      patchShebangs build-aux/cargo.sh
+> +    meson rewrite kwargs set project / version '${finalAttrs.version}'
+>    '';
+>  
+> -  strictDeps = true;
+> +  # strictDeps = true;
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-326960-to-release-24.05 origin/release-24.05
-cd .worktree/backport-326960-to-release-24.05
-git switch --create backport-326960-to-release-24.05
-git cherry-pick -x bdb085d86877575d256d636e2a01ff75f75b5f65
-```
+Did you comment this out for testing? It looks like this still builds with it re-enabled.

@@ -1,76 +1,165 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stdenv: fix unbound NIX_LOG_FD in `nix develop`
-Date: Mon, 29 Jul 2024 09:16:42 +0000
-Message-ID: <330830@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stdenv: fix unbound NIX_LOG_FD in `nix develop`
+Date: Mon, 29 Jul 2024 09:16:43 +0000
+Message-ID: <330830.patch.bd872b4a778d@nixpkgs.nixlore.dev>
+In-Reply-To: <330830@nixpkgs.nixlore.dev>
+References: <330830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330830
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330830/commits/bd872b4a778d36c3f1fdd8dd123673c84b68fe36
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-When running `nix develop` for a package, Nix records the stdenv environment with NIX_LOG_FD set. That is, when the actual development shell runs, it uses the functions that attempt to log to NIX_LOG_FD, but this variable is not actually set.
+When running `nix develop` for a package, Nix records the stdenv
+environment with NIX_LOG_FD set. That is, when the actual development
+shell runs, it uses the functions that attempt to log to NIX_LOG_FD, but
+this variable is not actually set.
 
 As a workaround, check whether NIX_LOG_FD is set at runtime.
 
 Example (before this change):
 ```console
-$ nix develop --file . hello
+$ nix develop --file . bash
 $ echo "${NIX_LOG_FD-unset}"
 unset
 $ runPhase unpackPhase
 bash: "$NIX_LOG_FD": Bad file descriptor
 Running phase: unpackPhase
-unpacking source archive /nix/store/pa10z4ngm0g83kx9mssrqzz30s84vq7k-hello-2.12.1.tar.gz
+unpacking source archive /nix/store/v28dv6l0qk3j382kp40bksa1v6h7dx9p-bash-5.2.tar.gz
 bash: "$NIX_LOG_FD": Bad file descriptor
-source root is hello-2.12.1
+source root is bash-5.2
 bash: "$NIX_LOG_FD": Bad file descriptor
-setting SOURCE_DATE_EPOCH to timestamp 1653865426 of file hello-2.12.1/ChangeLog
+setting SOURCE_DATE_EPOCH to timestamp 1663942708 of file bash-5.2/y.tab.h
 ```
+
 After this change:
 ```console
-$ nix develop --file . hello
+$ nix develop --file . bash
 $ runPhase unpackPhase
 Running phase: unpackPhase
-unpacking source archive /nix/store/pa10z4ngm0g83kx9mssrqzz30s84vq7k-hello-2.12.1.tar.gz
-source root is hello-2.12.1
-setting SOURCE_DATE_EPOCH to timestamp 1653865426 of file hello-2.12.1/ChangeLog
+unpacking source archive /nix/store/v28dv6l0qk3j382kp40bksa1v6h7dx9p-bash-5.2.tar.gz
+source root is bash-5.2
+setting SOURCE_DATE_EPOCH to timestamp 1663942708 of file bash-5.2/y.tab.h
 ```
-Notice that `bash: "$NIX_LOG_FD": Bad file descriptor` lines are gone.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/stdenv/generic/setup.sh | 102 +++++++++++++++++------------------
+ 1 file changed, 48 insertions(+), 54 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330830
-base-commit: d9518581b75978dc4ad4f95780ce142f78f256b7
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index 40bf6554183c..c1de5b97d2d6 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -47,63 +47,57 @@ getAllOutputNames() {
+     fi
+ }
+ 
+-if [[ -n "${NIX_LOG_FD:-}" ]]; then
+-    # Logs arguments to $NIX_LOG_FD, if it exists, no-op if it does not.
+-    nixLog() {
+-        echo "$@" >&"$NIX_LOG_FD"
+-    }
++# Logs arguments to $NIX_LOG_FD, if it exists, no-op if it does not.
++nixLog() {
++    if [[ -z ${NIX_LOG_FD-} ]]; then
++        return
++    fi
++    echo "$@" >&"$NIX_LOG_FD"
++}
+ 
+-    # Log a hook, to be run before the hook is actually called.
+-    # logging for "implicit" hooks -- the ones specified directly
+-    # in derivation's arguments -- is done in _callImplicitHook instead.
+-    _logHook() {
+-        local hookKind="$1"
+-        local hookExpr="$2"
+-        shift 2
+-
+-        if declare -F "$hookExpr" > /dev/null 2>&1; then
+-            nixLog "calling '$hookKind' function hook '$hookExpr'" "$@"
+-        elif type -p "$hookExpr" > /dev/null; then
+-            nixLog "sourcing '$hookKind' script hook '$hookExpr'"
+-        elif [[ "$hookExpr" != "_callImplicitHook"* ]]; then
+-            # Here we have a string hook to eval.
+-            # Join lines onto one with literal \n characters unless NIX_DEBUG >= 2.
+-            local exprToOutput
+-            if (( "${NIX_DEBUG:-0}" >= 2 )); then
+-                exprToOutput="$hookExpr"
+-            else
+-                # We have `r'\n'.join([line.lstrip() for lines in text.split('\n')])` at home.
+-                local hookExprLine
+-                while IFS= read -r hookExprLine; do
+-                    # These lines often have indentation,
+-                    # so let's remove leading whitespace.
+-                    hookExprLine="${hookExprLine#"${hookExprLine%%[![:space:]]*}"}"
+-                    # If this line wasn't entirely whitespace,
+-                    # then add it to our output
+-                    if [[ -n "$hookExprLine" ]]; then
+-                        exprToOutput+="$hookExprLine\\n "
+-                    fi
+-                done <<< "$hookExpr"
++# Log a hook, to be run before the hook is actually called.
++# logging for "implicit" hooks -- the ones specified directly
++# in derivation's arguments -- is done in _callImplicitHook instead.
++_logHook() {
++    # Fast path in case nixLog is no-op.
++    if [[ -z ${NIX_LOG_FD-} ]]; then
++        return
++    fi
+ 
+-                # And then remove the final, unnecessary, \n
+-                exprToOutput="${exprToOutput%%\\n }"
+-            fi
+-            nixLog "evaling '$hookKind' string hook '$exprToOutput'"
+-        fi
+-    }
+-else
+-    nixLog() {
+-        # Stub.
+-        # Note: because bash syntax, this colon is load bearing. Removing it
+-        # will turn this function into a syntax error.
+-        :
+-    }
++    local hookKind="$1"
++    local hookExpr="$2"
++    shift 2
+ 
+-    _logHook() {
+-        # Load-bearing colon; same as above.
+-        :
+-    }
+-fi
++    if declare -F "$hookExpr" > /dev/null 2>&1; then
++        nixLog "calling '$hookKind' function hook '$hookExpr'" "$@"
++    elif type -p "$hookExpr" > /dev/null; then
++        nixLog "sourcing '$hookKind' script hook '$hookExpr'"
++    elif [[ "$hookExpr" != "_callImplicitHook"* ]]; then
++        # Here we have a string hook to eval.
++        # Join lines onto one with literal \n characters unless NIX_DEBUG >= 2.
++        local exprToOutput
++        if (( "${NIX_DEBUG:-0}" >= 2 )); then
++            exprToOutput="$hookExpr"
++        else
++            # We have `r'\n'.join([line.lstrip() for lines in text.split('\n')])` at home.
++            local hookExprLine
++            while IFS= read -r hookExprLine; do
++                # These lines often have indentation,
++                # so let's remove leading whitespace.
++                hookExprLine="${hookExprLine#"${hookExprLine%%[![:space:]]*}"}"
++                # If this line wasn't entirely whitespace,
++                # then add it to our output
++                if [[ -n "$hookExprLine" ]]; then
++                    exprToOutput+="$hookExprLine\\n "
++                fi
++            done <<< "$hookExpr"
++
++            # And then remove the final, unnecessary, \n
++            exprToOutput="${exprToOutput%%\\n }"
++        fi
++        nixLog "evaling '$hookKind' string hook '$exprToOutput'"
++    fi
++}
+ 
+ ######################################################################
+ # Hook handling.

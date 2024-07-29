@@ -1,22 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos-option: rewrite as a nix script
-Date: Mon, 29 Jul 2024 21:35:41 +0000
-Message-ID: <313497.c2257051496@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 21:49:19 +0000
+Message-ID: <313497.c2257069520@nixpkgs.nixlore.dev>
 In-Reply-To: <313497@nixpkgs.nixlore.dev>
 References: <313497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#issuecomment-2257051496
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#issuecomment-2257069520
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't build as-is:
-```
-Running phase: unpackPhase
-unpacking source archive /nix/store/8nj6x2dnjrn521168z292crbg540k2mk-nixos-option.sh
-calling 'unpackCmd' function hook '_defaultUnpack' /nix/store/8nj6x2dnjrn521168z292crbg540k2mk-nixos-option.sh
-do not know how to unpack source archive /nix/store/8nj6x2dnjrn521168z292crbg540k2mk-nixos-option.sh
-```
-Also is there really no better option than relying on resholve? It uses _python 2_ of all things...
+> Also is there really no better option than relying on resholve? It uses _python 2_ of all things...
+
+oh this is oil shell's fault. i thought they had forked Python 2 or something for their purposes. not quite certain but whatever they're up to it's strange.
+
+someone should probably rewrite the whole thing in haskell using shellcheck's parser instead or so, if that's not already happened.

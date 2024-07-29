@@ -1,15 +1,15 @@
-From: "delliottxyz" <delliottxyz@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ddns-updater: Add module and update script
-Date: Thu, 18 Jul 2024 06:11:53 +0000
-Message-ID: <304624.c2235702851@nixpkgs.nixlore.dev>
-In-Reply-To: <304624@nixpkgs.nixlore.dev>
-References: <304624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: improve usage of `lib.optional` and `lib.optionals`
+Date: Mon, 29 Jul 2024 19:50:21 +0000
+Message-ID: <304726.closed.1722282621@nixpkgs.nixlore.dev>
+In-Reply-To: <304726@nixpkgs.nixlore.dev>
+References: <304726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304624#issuecomment-2235702851
-X-GitHub-Login: delliottxyz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304726
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your work @NickCao !
+Closed without merging.

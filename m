@@ -1,17 +1,25 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] x265: fix compiling with clang
-Date: Mon, 29 Jul 2024 13:04:09 +0000
-Message-ID: <330252.c2255882712@nixpkgs.nixlore.dev>
-In-Reply-To: <330252@nixpkgs.nixlore.dev>
-References: <330252@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 13:04:28 +0000
+Message-ID: <330252.rc1695186454@nixpkgs.nixlore.dev>
+In-Reply-To: <330252.rc1694846473@nixpkgs.nixlore.dev>
+References: <330252@nixpkgs.nixlore.dev> <330252.rc1694846473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330252#issuecomment-2255882712
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330252#discussion_r1695186454
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm getting a bunch of
+> diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
+> @@ -66,7 +67,9 @@ stdenv.mkDerivation rec {
+>      })
+>      # Fix detection of NEON (and armv6 build) :
+>      ./fix-neon-detection.patch
+> -  ];
+> +  ]
+> +    # CMake files require a bit of patching
+> +    ++ lib.optional (stdenv.cc.isClang && !stdenv.targetPlatform.isDarwin) ./fix-clang-asm.patch;
 
-I'm not able to reproduce those errors.
+I made it

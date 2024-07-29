@@ -1,16 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] roslyn-ls: 4.10.0-2.24124.2 -> 4.12.0-1.24359.11
-Date: Mon, 29 Jul 2024 17:20:10 +0000
-Message-ID: <318497.c2256486906@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 17:33:23 +0000
+Message-ID: <318497.merged.1722274403@nixpkgs.nixlore.dev>
 In-Reply-To: <318497@nixpkgs.nixlore.dev>
 References: <318497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318497#issuecomment-2256486906
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318497
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@corngood now I am ok to merge, as darwin has just built 😄 
-I've tested it with a project that uses dotnet 8 and works fine.
+Merged into master as a8e896a9b93e8c176438e69ace18ae652d869a72.

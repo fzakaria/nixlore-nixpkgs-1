@@ -1,17 +1,24 @@
-From: "ilyx-me" <ilyx-me@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: black/glitchy screen upon boot since https://github.com/NixOS/nixpkgs/pull/279789 with amd+nvidia GPUs in laptop
-Date: Mon, 29 Jul 2024 02:41:55 +0000
-Message-ID: <330379.c2254832771@nixpkgs.nixlore.dev>
-In-Reply-To: <330379@nixpkgs.nixlore.dev>
-References: <330379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] mesa: fix building with llvm
+Date: Mon, 29 Jul 2024 03:15:26 +0000
+Message-ID: <330112.rc1694461758@nixpkgs.nixlore.dev>
+In-Reply-To: <330112.rc1694314744@nixpkgs.nixlore.dev>
+References: <330112@nixpkgs.nixlore.dev> <330112.rc1694314744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330379#issuecomment-2254832771
-X-GitHub-Login: ilyx-me
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112#discussion_r1694461758
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Could this be related to this discussion? I am getting a similar experience when updating my Nvidia system to 24.05 and when booting the official Gnome and KDE live images.
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -392,4 +394,6 @@ in stdenv.mkDerivation {
+>        substitutions.drivers = mesa.drivers;
+>      } ./llvmpipe-hook.sh;
+>    };
+> -}
+> +} // lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") {
+> +  NIX_LDFLAGS = "--undefined-version";
 
-https://discourse.nixos.org/t/nixos-24-05-graphical-installation-iso-crashes-after-selecting-a-boot-option/47614/16
+Should probably apply the patch unconditionally, so that we can tell when it breaks.

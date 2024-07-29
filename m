@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildLinux: structuralize passthru.tests and kernelTests
-Date: Sun, 28 Jul 2024 18:00:05 +0000
-Message-ID: <287659.c2254596279@nixpkgs.nixlore.dev>
-In-Reply-To: <287659@nixpkgs.nixlore.dev>
-References: <287659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] build-support/node: display an error message when the `name` field is missing
+Date: Mon, 29 Jul 2024 19:37:21 +0000
+Message-ID: <287894.c2256753473@nixpkgs.nixlore.dev>
+In-Reply-To: <287894@nixpkgs.nixlore.dev>
+References: <287894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287659#issuecomment-2254596279
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287894#issuecomment-2256753473
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4332
+No feedback in time and loosing interests into this. Closing.

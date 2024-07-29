@@ -1,54 +1,91 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "Naxdy" <naxdy@naxdy.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/xdg/portal: remove deprecated option `gtkUsePortal`
-Date: Mon, 29 Jul 2024 06:03:08 +0000
-Message-ID: <330787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/xdg/portal: remove deprecated option `gtkUsePortal`
+Date: Mon, 29 Jul 2024 06:03:09 +0000
+Message-ID: <330787.patch.632da757110b@nixpkgs.nixlore.dev>
+In-Reply-To: <330787@nixpkgs.nixlore.dev>
+References: <330787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330787/commits/632da757110b3670b387111b23ffed4abb9e53c4
 X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The option has been deprecated for over 2 years now, as it can cause issues in certain circumstances. See:
-
-- https://github.com/NixOS/nixpkgs/issues/135898
-- https://github.com/NixOS/nixpkgs/issues/155291#issuecomment-1166199585
-
-Since it just sets an env variable, I think it's not too much trouble to ask those still using it (which includes myself) to just manually set it using `environment.sessionVariables` instead.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2411.section.md   |  2 ++
+ nixos/modules/config/xdg/portal.nix           | 27 ++-----------------
+ 2 files changed, 4 insertions(+), 25 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330787
-base-commit: c841bb40af50238e17b96558aceb5ca8746fd1ea
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index a8007c9a0694..015382790894 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -257,6 +257,8 @@
+ - `ffmpeg_5` has been removed. Please use the unversioned `ffmpeg`,
+   pin a newer version, or if necessary pin `ffmpeg_4` for compatibility.
+ 
++- The `xdg.portal.gtkUsePortal` option has been removed, as it had been deprecated for over 2 years. Using the `GTK_USE_PORTAL` environment variable in this manner is not intended nor encouraged by the GTK developers, but can still be done manually via `environment.sessionVariables`.
++
+ ## Other Notable Changes {#sec-release-24.11-notable-changes}
+ 
+ <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+diff --git a/nixos/modules/config/xdg/portal.nix b/nixos/modules/config/xdg/portal.nix
+index 2368ca04a49e..ec4e13169fa3 100644
+--- a/nixos/modules/config/xdg/portal.nix
++++ b/nixos/modules/config/xdg/portal.nix
+@@ -6,6 +6,7 @@ let
+     mkIf
+     mkOption
+     mkRenamedOptionModule
++    mkRemovedOptionModule
+     teams
+     types;
+ 
+@@ -17,18 +18,7 @@ in
+ {
+   imports = [
+     (mkRenamedOptionModule [ "services" "flatpak" "extraPortals" ] [ "xdg" "portal" "extraPortals" ])
+-
+-    ({ config, lib, options, ... }:
+-      let
+-        from = [ "xdg" "portal" "gtkUsePortal" ];
+-        fromOpt = lib.getAttrFromPath from options;
+-      in
+-      {
+-        warnings = lib.mkIf config.xdg.portal.gtkUsePortal [
+-          "The option `${lib.showOption from}' defined in ${lib.showFiles fromOpt.files} has been deprecated. Setting the variable globally with `environment.sessionVariables' NixOS option can have unforeseen side-effects."
+-        ];
+-      }
+-    )
++    (mkRemovedOptionModule [ "xdg" "portal" "gtkUsePortal" ] "This option has been removed due to being unsupported and discouraged by the GTK developers.")
+   ];
+ 
+   meta = {
+@@ -54,18 +44,6 @@ in
+       '';
+     };
+ 
+-    gtkUsePortal = mkOption {
+-      type = types.bool;
+-      visible = false;
+-      default = false;
+-      description = ''
+-        Sets environment variable `GTK_USE_PORTAL` to `1`.
+-        This will force GTK-based programs ran outside Flatpak to respect and use XDG Desktop Portals
+-        for features like file chooser but it is an unsupported hack that can easily break things.
+-        Defaults to `false` to respect its opt-in nature.
+-      '';
+-    };
+-
+     xdgOpenUsePortal = mkOption {
+       type = types.bool;
+       default = false;
+@@ -154,7 +132,6 @@ in
+         ];
+ 
+         sessionVariables = {
+-          GTK_USE_PORTAL = mkIf cfg.gtkUsePortal "1";
+           NIXOS_XDG_OPEN_USE_PORTAL = mkIf cfg.xdgOpenUsePortal "1";
+           NIX_XDG_DESKTOP_PORTAL_DIR = "/run/current-system/sw/share/xdg-desktop-portal/portals";
+         };

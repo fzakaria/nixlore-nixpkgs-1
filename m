@@ -1,27 +1,33 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ophcrack-cli: refactor to use ophcrack
-Date: Mon, 29 Jul 2024 09:02:24 +0000
-Message-ID: <327030.rc1694860409@nixpkgs.nixlore.dev>
-In-Reply-To: <327030.rc1694665132@nixpkgs.nixlore.dev>
-References: <327030@nixpkgs.nixlore.dev> <327030.rc1694665132@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.12.7_=E2=86=92_2.13.2?=
+Date: Mon, 29 Jul 2024 10:27:57 +0000
+Message-ID: <326637.c2255564768@nixpkgs.nixlore.dev>
+In-Reply-To: <326637@nixpkgs.nixlore.dev>
+References: <326637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327030#discussion_r1694860409
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326637#issuecomment-2255564768
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/op/ophcrack-cli/package.nix b/pkgs/by-name/op/ophcrack-cli/package.nix
-> @@ -1,73 +1 @@
-> [...]
-> -    license = with licenses; [ gpl2Plus ];
-> -    maintainers = with maintainers; [ tochiaha ];
-> -    mainProgram = "ophcrack-cli";
-> -    platforms = platforms.all;
-> -  };
-> -}
-> -
-> +{ ophcrack }: ophcrack.override { enableGui = false; }
+> * [x]  libspatialite: it's missing zlib right now but mainly it's missing the libxml2 http API.
+>   ```
+>   [...]/libspatialite.so: undefined reference to `xmlNanoHTTPCleanup'
+>   ```
+>   
+>   
+>       
+>         
+>       
+>   
+>         
+>       
+>   
+>       
+>     
+>   /cc maintainers (subset for now): @dotlambda, @imincik
+>   [[staging-next] Fix libspatialite build #330337](https://github.com/NixOS/nixpkgs/pull/330337)
 
-I guess by-name check allows to migrate from by-name, which is good for this case
+Sorry, just returned from vacation. Thanks for fix.

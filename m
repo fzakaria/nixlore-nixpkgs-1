@@ -1,15 +1,15 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] helmfile-wrapped: use proxyVendor
-Date: Mon, 29 Jul 2024 19:47:39 +0000
-Message-ID: <329499.c2256769392@nixpkgs.nixlore.dev>
-In-Reply-To: <329499@nixpkgs.nixlore.dev>
-References: <329499@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytest-flake8: 1.2.0 -> 1.2.2 and mark broken
+Date: Mon, 29 Jul 2024 19:56:19 +0000
+Message-ID: <329366.merged.1722282979@nixpkgs.nixlore.dev>
+In-Reply-To: <329366@nixpkgs.nixlore.dev>
+References: <329366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329499#issuecomment-2256769392
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329366
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks!
+Merged into master as ff68beb4989933f22a58ade90457801c7e29c017.

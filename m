@@ -1,51 +1,42 @@
-From: "gcleroux" <gcleroux@users.noreply.github.com>
+From: =?utf-8?q?Guillaume_Cl=C3=A9roux?= <73357644+gcleroux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] caprine-bin: add wayland support
-Date: Mon, 29 Jul 2024 17:58:34 +0000
-Message-ID: <330909@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] caprine-bin: add wayland support
+Date: Mon, 29 Jul 2024 17:58:35 +0000
+Message-ID: <330909.patch.1d8c6d19334c@nixpkgs.nixlore.dev>
+In-Reply-To: <330909@nixpkgs.nixlore.dev>
+References: <330909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330909
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330909/commits/1d8c6d19334c0e59f6fc15de4d1e597945de463b
 X-GitHub-Login: gcleroux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adding wayland support with makeWrapper for appImage build.
-
-I tested the package to make sure the appImage will still work with Xorg, but users with wayland enabled through `NIXOS_OZONE_WL=1` will use the wayland backend.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Adding wayland support with makeWrapper for appImage build
 ---
+ .../instant-messengers/caprine-bin/build-from-appimage.nix   | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330909
-base-commit: 4089e292e56c928b9cc6a2700567f9ecf89f3b80
+diff --git a/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix b/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix
+index ed0e978c1524..31e7abd62dee 100644
+--- a/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix
++++ b/pkgs/applications/networking/instant-messengers/caprine-bin/build-from-appimage.nix
+@@ -4,6 +4,7 @@
+ , pname
+ , version
+ , sha256
++, makeWrapper
+ , metaCommon ? { }
+ }:
+ 
+@@ -27,6 +28,10 @@ in
+   '';
+ 
+   extraInstallCommands = ''
++    source "${makeWrapper}/nix-support/setup-hook"
++    wrapProgram $out/bin/caprine \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
++
+     mkdir -p $out/share
+     "${xorg.lndir}/bin/lndir" -silent "${extracted}/usr/share" "$out/share"
+     ln -s ${extracted}/caprine.png $out/share/icons/caprine.png

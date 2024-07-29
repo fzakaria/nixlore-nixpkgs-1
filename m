@@ -1,30 +1,37 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] sratoolkit: 2.11.3 -> 3.1.1, build from source
-Date: Mon, 29 Jul 2024 19:10:19 +0000
-Message-ID: <326174.c2256702199@nixpkgs.nixlore.dev>
-In-Reply-To: <326174@nixpkgs.nixlore.dev>
-References: <326174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] icestudio: init at unstable-2024-07-11
+Date: Mon, 29 Jul 2024 19:11:44 +0000
+Message-ID: <326358.rc1695740973@nixpkgs.nixlore.dev>
+In-Reply-To: <326358.patch.38cf715c4d96@nixpkgs.nixlore.dev>
+References: <326358@nixpkgs.nixlore.dev> <326358.patch.38cf715c4d96@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326174#issuecomment-2256702199
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326358#discussion_r1695740973
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> diff --git a/pkgs/by-name/ic/icestudio/package.nix b/pkgs/by-name/ic/icestudio/package.nix
+> @@ -0,0 +1,96 @@
+> [...]
+> +  pname = "icestudio";
+> +  npmDepsHash = "sha256-K90zgKHqNEvjjM20YaXa24J0dGA2MESNvzvsr31AR2Y=";
+> +  npmFlags = [
+> +    # Use the legacy dependency resolution, with less strict version requirements for transative dependencies
+> +    "--legacy-peer-deps"
+> +
+> +    # We want to avoid call the scripts/postInstall.sh until we copy the collection and app derivation we do that on installPhase.
+> +    "--ignore-scripts"
 
-Result of `nixpkgs-review pr 326174` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Wrapped comments are more readable:
 
-2 packages built:
+```suggestion
+    # Use the legacy dependency resolution, with less strict version
+    # requirements for transative dependencies
+    "--legacy-peer-deps"
 
-- ncbi-vdb
-- sratoolkit
-
-The following issues got detected with the above build packages.
-Please fix at least the ones listed with your changed packages:
-
-sratoolkit:
-
-warning: EvalError
-Cannot evaluate attribute ‘sratoolkit’ in ‘/nix/store/czvrsx8xjs9v14x3qy7v63djr1dlladz-nixpkgs’.
+    # We want to avoid call the scripts/postInstall.sh until we copy the
+    # collection and app derivation we do that on installPhase
+    "--ignore-scripts"
+```

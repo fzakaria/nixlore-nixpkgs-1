@@ -1,15 +1,15 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] roslyn-ls: 4.10.0-2.24124.2 -> 4.12.0-1.24359.11
-Date: Mon, 29 Jul 2024 17:33:23 +0000
-Message-ID: <318497.merged.1722274403@nixpkgs.nixlore.dev>
-In-Reply-To: <318497@nixpkgs.nixlore.dev>
-References: <318497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simplex-chat: init at 5.8.0
+Date: Mon, 29 Jul 2024 19:49:51 +0000
+Message-ID: <318351.closed.1722282591@nixpkgs.nixlore.dev>
+In-Reply-To: <318351@nixpkgs.nixlore.dev>
+References: <318351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318497
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318351
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8e896a9b93e8c176438e69ace18ae652d869a72.
+Closed without merging.

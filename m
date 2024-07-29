@@ -1,49 +1,125 @@
-From: "Marin-Kitagawa" <Marin-Kitagawa@users.noreply.github.com>
+From: "Marin Kitagawa" <49131888+Marin-Kitagawa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Joplin: v3.0.12 -> v3.0.14
-Date: Mon, 29 Jul 2024 16:09:29 +0000
-Message-ID: <330888@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] Joplin: v3.0.12 -> v3.0.14
+Date: Mon, 29 Jul 2024 16:09:30 +0000
+Message-ID: <330888.patch.e3c9b504cd78@nixpkgs.nixlore.dev>
+In-Reply-To: <330888@nixpkgs.nixlore.dev>
+References: <330888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330888/commits/e3c9b504cd783dc3e6f2c007e0471d9d91cdcac9
 X-GitHub-Login: Marin-Kitagawa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated Joplin from v3.0.14
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../misc/joplin-desktop/default.nix           | 66 +++++++++++++------
+ 1 file changed, 45 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330888
-base-commit: 8cf30df9384388c81f9c8c58f2371bb75c7c46a5
+diff --git a/pkgs/applications/misc/joplin-desktop/default.nix b/pkgs/applications/misc/joplin-desktop/default.nix
+index 55acb6ef0db2..f908c1616c9d 100644
+--- a/pkgs/applications/misc/joplin-desktop/default.nix
++++ b/pkgs/applications/misc/joplin-desktop/default.nix
+@@ -1,4 +1,11 @@
+-{ lib, stdenv, appimageTools, fetchurl, makeWrapper, undmg }:
++{
++  lib,
++  stdenv,
++  appimageTools,
++  fetchurl,
++  makeWrapper,
++  undmg,
++}:
+ 
+ let
+   pname = "joplin-desktop";
+@@ -7,24 +14,26 @@ let
+   inherit (stdenv.hostPlatform) system;
+   throwSystem = throw "Unsupported system: ${system}";
+ 
+-  suffix = {
+-    x86_64-linux = ".AppImage";
+-    x86_64-darwin = ".dmg";
+-    aarch64-darwin = "-arm64.dmg";
+-  }.${system} or throwSystem;
++  suffix =
++    {
++      x86_64-linux = ".AppImage";
++      x86_64-darwin = ".dmg";
++      aarch64-darwin = "-arm64.dmg";
++    }
++    .${system} or throwSystem;
+ 
+   src = fetchurl {
+     url = "https://github.com/laurent22/joplin/releases/download/v${version}/Joplin-${version}${suffix}";
+-    sha256 = {
+-      x86_64-linux = "sha256-u4wEchyljurmwVZsRnmUBITZUR6SxDxyGczZjXNsJkg=";
+-      x86_64-darwin = "sha256-KjNwAnJZGX/DvHDPw15vGlSbJ47s6YT59EalARt1mx4=";
+-      aarch64-darwin = "sha256-OYpsHPI+7riMVNAp2JpBlmdFdJUSNqNvBmeYHDw6yzY=";
+-    }.${system} or throwSystem;
++    sha256 =
++      {
++        x86_64-linux = "sha256-u4wEchyljurmwVZsRnmUBITZUR6SxDxyGczZjXNsJkg=";
++        x86_64-darwin = "sha256-KjNwAnJZGX/DvHDPw15vGlSbJ47s6YT59EalARt1mx4=";
++        aarch64-darwin = "sha256-OYpsHPI+7riMVNAp2JpBlmdFdJUSNqNvBmeYHDw6yzY=";
++      }
++      .${system} or throwSystem;
+   };
+ 
+-  appimageContents = appimageTools.extractType2 {
+-    inherit pname version src;
+-  };
++  appimageContents = appimageTools.extractType2 { inherit pname version src; };
+ 
+   meta = with lib; {
+     description = "An open source note taking and to-do application with synchronisation capabilities";
+@@ -38,12 +47,24 @@ let
+     '';
+     homepage = "https://joplinapp.org";
+     license = licenses.agpl3Plus;
+-    maintainers = with maintainers; [ hugoreeves qjoly ];
+-    platforms = [ "x86_64-linux" "x86_64-darwin" "aarch64-darwin"];
++    maintainers = with maintainers; [
++      hugoreeves
++      qjoly
++    ];
++    platforms = [
++      "x86_64-linux"
++      "x86_64-darwin"
++      "aarch64-darwin"
++    ];
+   };
+ 
+   linux = appimageTools.wrapType2 rec {
+-    inherit pname version src meta;
++    inherit
++      pname
++      version
++      src
++      meta
++      ;
+ 
+     profile = ''
+       export LC_ALL=C.UTF-8
+@@ -64,7 +85,12 @@ let
+   };
+ 
+   darwin = stdenv.mkDerivation {
+-    inherit pname version src meta;
++    inherit
++      pname
++      version
++      src
++      meta
++      ;
+ 
+     nativeBuildInputs = [ undmg ];
+ 
+@@ -76,6 +102,4 @@ let
+     '';
+   };
+ in
+-if stdenv.isDarwin
+-then darwin
+-else linux
++if stdenv.isDarwin then darwin else linux

@@ -1,49 +1,40 @@
-From: "Gliczy" <Gliczy@users.noreply.github.com>
+From: "jokatzke" <jokatzke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] serie: init at 0.1.0
-Date: Mon, 29 Jul 2024 15:19:42 +0000
-Message-ID: <330843.c2256223678@nixpkgs.nixlore.dev>
-In-Reply-To: <330843@nixpkgs.nixlore.dev>
-References: <330843@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.discum: init at 1.4.1
+Date: Mon, 29 Jul 2024 15:20:21 +0000
+Message-ID: <330881@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330843#issuecomment-2256223678
-X-GitHub-Login: Gliczy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330881
+X-GitHub-Login: jokatzke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't look right.
-Here's the result I'm getting after formatting:
+## Description of changes
 
-```nix
-{
-  lib,
-  fetchFromGitHub,
-  rustPlatform,
-}:
+Add https://github.com/Merubokkusu/Discord-S.C.U.M
 
-rustPlatform.buildRustPackage rec {
-  pname = "serie";
-  version = "0.1.0";
+## Things done
 
-  src = fetchFromGitHub {
-    owner = "lusingander";
-    repo = pname;
-    rev = "v${version}";
-    hash = "sha256-81DXu5SSL5TWtnIDBWCWlatRtEL00h4vOnRA0HuTInQ=";
-  };
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+  - [x] with `--sandbox` flag
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  cargoHash = "sha256-Vx3UGsWvudW33CFGU8rS+QCANxG7aXBf0zkYJxcUVps=";
+---
 
-  # requires a git repository
-  doCheck = false;
+Add a :+1: [reaction] to [pull requests you find important].
 
-  meta = with lib; {
-    description = "A rich git commit graph in your terminal, like magic";
-    homepage = "https://github.com/lusingander/serie";
-    license = with licenses; [ mit ];
-    maintainers = with maintainers; [ matthiasbeyer ];
-    mainProgram = "serie";
-  };
-}
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330881
+base-commit: 6f2cc8828aec0f470dd69581d95cb8d54439b707

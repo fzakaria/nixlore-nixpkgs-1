@@ -1,51 +1,61 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meson: 1.5.0 -> 1.5.1
-Date: Mon, 29 Jul 2024 09:26:02 +0000
-Message-ID: <330833.patch.332946ab2fc7@nixpkgs.nixlore.dev>
-In-Reply-To: <330833@nixpkgs.nixlore.dev>
-References: <330833@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] linux-packages: fix argsOverride
+Date: Mon, 29 Jul 2024 09:26:39 +0000
+Message-ID: <330834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330833/commits/332946ab2fc75123b65f7b0c5ec66a44da084462
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330834
+X-GitHub-Login: AtaraxiaSjel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/meson/package.nix | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
-index 60f4375569d7..4b1159472098 100644
---- a/pkgs/by-name/me/meson/package.nix
-+++ b/pkgs/by-name/me/meson/package.nix
-@@ -21,13 +21,13 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "meson";
--  version = "1.5.0";
-+  version = "1.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "mesonbuild";
-     repo = "meson";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Y//8fXBNdx+ikpvg+S5Bk2rN3UVS5qo2bnbTSVBb8b8=";
-+    hash = "sha256-BqsEO1a93a8d7/UH232buSPBt+WSNJbw1DGYA2nm9rs=";
-   };
- 
-   patches = [
-@@ -81,12 +81,6 @@ python3.pkgs.buildPythonApplication rec {
-       hash = "sha256-XkwNQ5eg/fVekhsFg/V2/S2LbIVGz3H0wsSFlUT3ZZE=";
-     })
- 
--    (fetchpatch {
--      name = "cross.patch";
--      url = "https://github.com/mesonbuild/meson/pull/13411.patch";
--      hash = "sha256-IHSV0Dfse0lzDtxh/+APc/dzGr/BUbR/WIOqDsm7/8Y=";
--    })
--
-     # Fix extraframework lookup on case-sensitive APFS.
-     # https://github.com/mesonbuild/meson/pull/13038
-     ./007-case-sensitive-fs.patch
+Fixes #314591.
+
+Some linux kernel variants such as zen, lqx, xanmod and libre can't be modified using `argsOverride`.
+
+For example:
+```
+nix-repl> (pkgs.linux_zen.override { argsOverride = { version = "1.2.3"; }; }).version
+"6.10.1"
+```
+After this PR:
+```
+nix-repl> (pkgs.linux_zen.override { argsOverride = { version = "1.2.3"; }; }).version         
+"1.2.3"
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330834
+base-commit: b3057d16848e6b333e0e3c5ba5e2d3ed8b85810c

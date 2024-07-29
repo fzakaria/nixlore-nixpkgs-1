@@ -1,18 +1,29 @@
-From: "Guekka" <Guekka@users.noreply.github.com>
+From: "ornicar" <ornicar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Create vcpkg builder
-Date: Mon, 29 Jul 2024 13:31:32 +0000
-Message-ID: <330859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] update fishnet to 2.9.3, use pre-compiled binaries
+Date: Mon, 29 Jul 2024 13:32:18 +0000
+Message-ID: <330860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330859
-X-GitHub-Login: Guekka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330860
+X-GitHub-Login: ornicar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-vcpkg is a C++ package manager. We recently created a Nix package for it, but it can only be used in Nix shells and not for packages.
+## Description of changes
 
-There were some discussions recently about creating a builder. Let's centralize the information here
+Update fishnet to latest version 2.9.3:
+https://github.com/lichess-org/fishnet/releases/tag/v2.9.3
+
+Also switch to pre-compiled binaries. Compiling fishnet and its stockfish flavours takes 6 minutes on a powerful PC.
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/330859
+GitHub: https://github.com/NixOS/nixpkgs/pull/330860
+base-commit: 7feaafb5f1dea9eb74186d8c40c2f6c095904429

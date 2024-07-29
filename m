@@ -1,49 +1,89 @@
-From: "DCsunset" <DCsunset@users.noreply.github.com>
+From: "DCsunset" <DCsunset@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nixos/gotify-server: support all config options and custom package
-Date: Mon, 29 Jul 2024 23:00:03 +0000
-Message-ID: <330956@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] nixos/gotify-server: clean up and reformat module
+Date: Mon, 29 Jul 2024 23:00:04 +0000
+Message-ID: <330956.patch.2079eeb882fa@nixpkgs.nixlore.dev>
+In-Reply-To: <330956@nixpkgs.nixlore.dev>
+References: <330956@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330956/commits/2079eeb882face7366c17486907ed45f25d913a0
 X-GitHub-Login: DCsunset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds support for all config options for gotify-server using environment variables and allows user to override the package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../services/web-apps/gotify-server.nix       | 48 ++++++++++---------
+ 1 file changed, 25 insertions(+), 23 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330956
-base-commit: 3f40c5c9877e86c59deaee22d6739232c705c86b
+diff --git a/nixos/modules/services/web-apps/gotify-server.nix b/nixos/modules/services/web-apps/gotify-server.nix
+index b700fd14ee52..ad1e35437fd8 100644
+--- a/nixos/modules/services/web-apps/gotify-server.nix
++++ b/nixos/modules/services/web-apps/gotify-server.nix
+@@ -1,33 +1,35 @@
+-{ pkgs, lib, config, ... }:
+-
+-with lib;
++{
++  pkgs,
++  lib,
++  config,
++  ...
++}:
+ 
+ let
+   cfg = config.services.gotify;
+-in {
+-  options = {
+-    services.gotify = {
+-      enable = mkEnableOption "Gotify webserver";
++in
++{
++  options.services.gotify = {
++    enable = lib.mkEnableOption "Gotify webserver";
+ 
+-      port = mkOption {
+-        type = types.port;
+-        description = ''
+-          Port the server listens to.
+-        '';
+-      };
++    port = lib.mkOption {
++      type = lib.types.port;
++      description = ''
++        Port the server listens to.
++      '';
++    };
+ 
+-      stateDirectoryName = mkOption {
+-        type = types.str;
+-        default = "gotify-server";
+-        description = ''
+-          The name of the directory below {file}`/var/lib` where
+-          gotify stores its runtime data.
+-        '';
+-      };
++    stateDirectoryName = lib.mkOption {
++      type = lib.types.str;
++      default = "gotify-server";
++      description = ''
++        The name of the directory below {file}`/var/lib` where
++        gotify stores its runtime data.
++      '';
+     };
+   };
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     systemd.services.gotify-server = {
+       wantedBy = [ "multi-user.target" ];
+       after = [ "network.target" ];
+@@ -41,7 +43,7 @@ in {
+         WorkingDirectory = "/var/lib/${cfg.stateDirectoryName}";
+         StateDirectory = cfg.stateDirectoryName;
+         Restart = "always";
+-        DynamicUser = "yes";
++        DynamicUser = true;
+         ExecStart = "${pkgs.gotify-server}/bin/server";
+       };
+     };

@@ -1,51 +1,31 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/i2pd: fix warning
-Date: Mon, 29 Jul 2024 20:37:39 +0000
-Message-ID: <330931@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/i2pd: fix warning
+Date: Mon, 29 Jul 2024 20:37:40 +0000
+Message-ID: <330931.patch.268299ad045b@nixpkgs.nixlore.dev>
+In-Reply-To: <330931@nixpkgs.nixlore.dev>
+References: <330931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330931
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330931/commits/268299ad045bd71e3339434ceab2de990b743f6d
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-> The second argument should be a string, but it's a ${builtins.typeOf text} instead, which is deprecated. Use `toString` to convert the value to a string first.
-
-Actually used `concatStringsSep` to avoid silly `toString` semantics potential.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/i2pd.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330931
-base-commit: f42637633a6170df4f7a970aa5212ed1a66f047f
+diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
+index aa059b1b7c90..9ad58f307db4 100644
+--- a/nixos/modules/services/networking/i2pd.nix
++++ b/nixos/modules/services/networking/i2pd.nix
+@@ -213,7 +213,7 @@ let
+         ++ (optionals (tun ? inPort) (optionalNullInt "inport" tun.inPort))
+         ++ (optionals (tun ? accessList) (optionalEmptyList "accesslist" tun.accessList));
+         in concatStringsSep "\n" inTunOpts))];
+-    in pkgs.writeText "i2pd-tunnels.conf" opts;
++    in pkgs.writeText "i2pd-tunnels.conf" (concatStringsSep "\n" opts);
+ 
+   i2pdFlags = concatStringsSep " " (
+     optional (cfg.address != null) ("--host=" + cfg.address) ++ [

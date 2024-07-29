@@ -1,15 +1,17 @@
-From: "xlambein" <xlambein@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wlr-which-key: 0.1.3 -> 1.0.1
-Date: Mon, 29 Jul 2024 08:42:53 +0000
-Message-ID: <330452.c2255348033@nixpkgs.nixlore.dev>
-In-Reply-To: <330452@nixpkgs.nixlore.dev>
-References: <330452@nixpkgs.nixlore.dev>
+Subject: Re: black/glitchy screen upon boot since https://github.com/NixOS/nixpkgs/pull/279789 with amd+nvidia GPUs in laptop
+Date: Mon, 29 Jul 2024 08:47:11 +0000
+Message-ID: <330379.c2255356643@nixpkgs.nixlore.dev>
+In-Reply-To: <330379@nixpkgs.nixlore.dev>
+References: <330379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330452#issuecomment-2255348033
-X-GitHub-Login: xlambein
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330379#issuecomment-2255356643
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-v1.0.1 was released shortly after, we'll probably want to upgrade to that one directly.
+This does not sound like a boot failure but rather a GPU failure. Try sshing into your machine or navigating it blindly to verify whether it booted successfully otherwise. Also observe the journal from boot attempts made with the broken config and post the relevant sections.
+
+cc @nazarewk @K900

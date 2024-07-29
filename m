@@ -1,15 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seclists: add archiveExtract option
-Date: Mon, 29 Jul 2024 17:25:29 +0000
-Message-ID: <329917.c2256496240@nixpkgs.nixlore.dev>
-In-Reply-To: <329917@nixpkgs.nixlore.dev>
-References: <329917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] phosh: 0.39.0 -> 0.41.0, feedbackd: 0.2.0 -> 0.4.1, squeekboard: 1.38.0 -> 1.41.0, gmobile: init at 0.2.1
+Date: Mon, 29 Jul 2024 17:36:22 +0000
+Message-ID: <329938.c2256532805@nixpkgs.nixlore.dev>
+In-Reply-To: <329938@nixpkgs.nixlore.dev>
+References: <329938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329917#issuecomment-2256496240
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329938#issuecomment-2256532805
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`Zip-Bombs` archives must be excluded because of their nature. Furthermore the ones in `File-Names` and `Zip-Traversal` it is better we don't extract them because, for example, at "Zip-Traversal", they could have a `../index.php` that will be extracted on a parent directory. These archives should be kept here as zipped. I will unzip the remaining ones.
+Been daily driving 0.40.0 on a PinePhone and haven't had any issues. Should be good to go.

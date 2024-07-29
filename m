@@ -1,15 +1,27 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "Rutherther" <Rutherther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Mon, 29 Jul 2024 07:06:45 +0000
-Message-ID: <330303.c2255101727@nixpkgs.nixlore.dev>
-In-Reply-To: <330303@nixpkgs.nixlore.dev>
-References: <330303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] dwl: 0.5 -> 0.6
+Date: Mon, 29 Jul 2024 07:17:41 +0000
+Message-ID: <330473.rc1694708588@nixpkgs.nixlore.dev>
+In-Reply-To: <330473.patch.37014e4ccf57@nixpkgs.nixlore.dev>
+References: <330473@nixpkgs.nixlore.dev> <330473.patch.37014e4ccf57@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2255101727
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330473#discussion_r1694708588
+X-GitHub-Login: Rutherther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@afh https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md - although some points are vague and you'll find people having various interpretations. (Worst case, if something's not written down and you have other opinion, don't be afraid to push back a bit)
+> diff --git a/pkgs/by-name/dw/dwl/package.nix b/pkgs/by-name/dw/dwl/package.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +  pixman,
+> +  pkg-config,
+> +  stdenv,
+> +  testers,
+> +  wayland,
+> +  wayland-protocols,
+> +  wayland-scanner,
+> +  wlroots,
+
+dwl 0.6 depends on wlroots 0.17, the default one will be bumped to 0.18 by #330630, so dwl won't build after both branches are merged.

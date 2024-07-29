@@ -1,27 +1,27 @@
-From: "allout58" <allout58@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] ersatztv: init at 0.8.7-beta; nixos/ersatztv init module
-Date: Mon, 29 Jul 2024 02:16:18 +0000
-Message-ID: <330706.rc1694428815@nixpkgs.nixlore.dev>
-In-Reply-To: <330706.rc1694322938@nixpkgs.nixlore.dev>
-References: <330706@nixpkgs.nixlore.dev> <330706.rc1694322938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wlroots_0_18: init at 0.18.0
+Date: Mon, 29 Jul 2024 02:17:23 +0000
+Message-ID: <330630.rc1694429280@nixpkgs.nixlore.dev>
+In-Reply-To: <330630.patch.febcfca9ce1f@nixpkgs.nixlore.dev>
+References: <330630@nixpkgs.nixlore.dev> <330630.patch.febcfca9ce1f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330706#discussion_r1694428815
-X-GitHub-Login: allout58
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330630#discussion_r1694429280
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ersatztv.nix b/nixos/modules/services/misc/ersatztv.nix
-> @@ -0,0 +1,126 @@
+> diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
+> @@ -137,5 +138,19 @@ rec {
 > [...]
-> +      };
-> +    };
+> +      ffmpeg
+> +      libliftoff
+> +      libdisplay-info
+> +      lcms2
+> +    ];
+> +  };
 > +
-> +    users.groups = mkIf (cfg.group == "ersatztv") { ersatztv = { }; };
-> +
-> +    networking.firewall = mkIf cfg.openFirewall {
-> +      # from https://ersatztv.org/docs/user-guide/install#manual-installation-2
-> +      allowedTCPPorts = [ 8409 ];
+> +  wlroots = wlroots_0_18;
 
-Oh actually, it might not matter, it looks like it only looks for the config file in the same directory as the executable, I'm not sure that's possible with the way I understand NixOS to work...
+Are you sure you want to change the default immediately?

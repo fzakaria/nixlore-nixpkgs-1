@@ -1,19 +1,15 @@
-From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] villain: init at 2.1.0
-Date: Mon, 29 Jul 2024 14:35:17 +0000
-Message-ID: <330857.c2256115762@nixpkgs.nixlore.dev>
-In-Reply-To: <330857@nixpkgs.nixlore.dev>
-References: <330857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bs-platform: remove
+Date: Mon, 29 Jul 2024 14:36:05 +0000
+Message-ID: <330847.merged.1722263765@nixpkgs.nixlore.dev>
+In-Reply-To: <330847@nixpkgs.nixlore.dev>
+References: <330847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330857#issuecomment-2256115762
-X-GitHub-Login: brianmcgillion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330847
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330857` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- villain
+Merged into master as d27ba659651a757a64307cce74f759b658adc9e8.

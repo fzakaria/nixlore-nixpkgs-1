@@ -1,38 +1,27 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "jbedo" <jbedo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rPackages.torch: use binary package for installation
-Date: Mon, 29 Jul 2024 01:23:52 +0000
-Message-ID: <328980.rc1694404645@nixpkgs.nixlore.dev>
-In-Reply-To: <328980.patch.3482c1135c52@nixpkgs.nixlore.dev>
-References: <328980@nixpkgs.nixlore.dev> <328980.patch.3482c1135c52@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 01:27:19 +0000
+Message-ID: <328980.rc1694406112@nixpkgs.nixlore.dev>
+In-Reply-To: <328980.rc1694403401@nixpkgs.nixlore.dev>
+References: <328980@nixpkgs.nixlore.dev> <328980.rc1694403401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328980#discussion_r1694404645
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328980#discussion_r1694406112
+X-GitHub-Login: jbedo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
-> @@ -11,6 +11,13 @@ let
+> diff --git a/doc/languages-frameworks/r.section.md b/doc/languages-frameworks/r.section.md
+> @@ -94,6 +94,43 @@ Executing `nix-shell` will then drop you into an environment equivalent to the
 > [...]
->    };
+>  re-enter the shell.
 >  
-> +  # Set the correct string to download either the binary for
-> +  # the cpu version of the torch package, or the
-> +  # the cuda-enabled version.
-> +  # To use gpu acceleration, set `config.cudaSupport = true;`
-> +  # when importing nixpkgs in your shell
-> +  accel = if pkgs.config.cudaSupport then "cu118" else "cpu";
+> +## torch with GPU acceleration {#torch-gpu-accel}
+> +
+> +The `torch` package included in `nixpkgs` is based on the binary packages by the
+> +mlverse team. By default, the CPU version of the package is installed. To enable
+> +GPU acceleration, set `config.cudaSupport` to true when importing `nixpkgs` in a
+> +`shell.nix`. You will also need to use `nixglhost`. Here is an example of such a
 
-Could we move this inside the torch `let` statement like this:
-
-```
-    torch = let
-       accel = if pkgs.config.cudaSupport then "cu118" else "cpu";
-       binary_sha = if pkgs.config.cudaSupport then
-         "sha256-a80sG89C0svZzkjNRpY0rTR2P1JdvKAbWDGIIghsv2Y=" else
-         "sha256-qUn8Rot6ME7iTvtNd52iw3ebqMnpLz7kwl/9GoPHD+I=";
-      in
-```
-
-Separating them will make maintenance a bit harder, and no other package is going to need the strings "cu118" vs "cpu".
+This should be the case, but I don't see any patching happening in this PR so likely it won't work on NixOS either. Should be possible to patch the binaries to operate without tricks on NixOs.

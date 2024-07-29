@@ -1,50 +1,101 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] docker-compose_1: drop
-Date: Mon, 29 Jul 2024 17:50:29 +0000
-Message-ID: <330907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] docker-compose_1: drop
+Date: Mon, 29 Jul 2024 17:50:30 +0000
+Message-ID: <330907.patch.ed607c1291fe@nixpkgs.nixlore.dev>
+In-Reply-To: <330907@nixpkgs.nixlore.dev>
+References: <330907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330907/commits/ed607c1291fe0666281fde6fe59c03884f89281f
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-`docker-compose_1` has been unmaintained for several years now, so there's no reason to continue maintaining it at this point. Users should migrate to compose v2, which is maintained in-tree as just `docker-compose`. Nothing in-tree depends on this, so it shouldn't break anything. I also don't think it's significant enough to add a release notes entry, but would be glad to if someone suggests I should.
-
-Also part of completing #326513, as it relies on nose.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+it's been unmaintained for several years now, so there's no reason to
+continue maintaining it at this point. Users should migrate to compose
+v2, which is maintained in-tree as just docker-compose
 ---
+ .../virtualization/docker/compose_1.nix       | 47 -------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  1 -
+ 3 files changed, 1 insertion(+), 48 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/docker/compose_1.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330907
-base-commit: 4089e292e56c928b9cc6a2700567f9ecf89f3b80
+diff --git a/pkgs/applications/virtualization/docker/compose_1.nix b/pkgs/applications/virtualization/docker/compose_1.nix
+deleted file mode 100644
+index ac5d726439ce..000000000000
+--- a/pkgs/applications/virtualization/docker/compose_1.nix
++++ /dev/null
+@@ -1,47 +0,0 @@
+-{ lib, buildPythonApplication, fetchPypi
+-, installShellFiles
+-, mock, pytest, nose
+-, pyyaml, colorama, docopt
+-, dockerpty, docker, jsonschema, requests
+-, six, texttable, websocket-client, cached-property
+-, paramiko, distro, python-dotenv
+-}:
+-
+-buildPythonApplication rec {
+-  version = "1.29.2";
+-  pname = "docker-compose";
+-
+-  src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-TIzZ0h0jdBJ5PRi9MxEASe6a+Nqz/iwhO70HM5WbCbc=";
+-  };
+-
+-  # lots of networking and other fails
+-  doCheck = false;
+-  nativeBuildInputs = [ installShellFiles ];
+-  nativeCheckInputs = [ mock pytest nose ];
+-  propagatedBuildInputs = [
+-    pyyaml colorama dockerpty docker
+-    jsonschema requests six texttable websocket-client
+-    docopt cached-property paramiko distro python-dotenv
+-  ];
+-
+-  postPatch = ''
+-    # Remove upper bound on requires, see also
+-    # https://github.com/docker/compose/issues/4431
+-    sed -i "s/, < .*',$/',/" setup.py
+-  '';
+-
+-  postInstall = ''
+-    installShellCompletion --bash contrib/completion/bash/docker-compose
+-    installShellCompletion --zsh contrib/completion/zsh/_docker-compose
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://docs.docker.com/compose/";
+-    description = "Multi-container orchestration for Docker";
+-    mainProgram = "docker-compose";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ Frostman ];
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a8f9e0a88946..a97ab1c0c949 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -326,6 +326,7 @@ mapAliases ({
+   dhcp = throw "dhcp (ISC DHCP) has been removed from nixpkgs, because it reached its end of life"; # Added 2023-04-04
+   dibbler = throw "dibbler was removed because it is not maintained anymore"; # Added 2024-05-14
+   dnnl = oneDNN; # Added 2020-04-22
++  docker-compose_1 = throw "'docker-compose_1' has been removed because it has been unmaintained since May 2021. Use docker-compose instead."; # Added 2024-07-29
+   docker-distribution = distribution; # Added 2023-12-26
+   docker-machine = throw "'docker-machine' has been removed, because the upstream project was archived"; # Added 2023-12-27
+   docker-machine-kvm = throw "'docker-machine-kvm' has been removed, because 'docker-machine' was archived upstream and removed"; # Added 2023-12-27
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 1c85f63b569e..bb300af363d8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -29860,7 +29860,6 @@ with pkgs;
+ 
+   docker-buildx = callPackage ../applications/virtualization/docker/buildx.nix { };
+   docker-compose = callPackage ../applications/virtualization/docker/compose.nix { };
+-  docker-compose_1 = python3Packages.callPackage ../applications/virtualization/docker/compose_1.nix { };
+   docker-sbom = callPackage ../applications/virtualization/docker/sbom.nix { };
+ 
+ 

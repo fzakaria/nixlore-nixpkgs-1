@@ -1,42 +1,17 @@
-From: "Haseeb Majid" <haseeb.majid@imaginecurve.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] optinix: 0.1.1 -> 0.1.3
-Date: Mon, 29 Jul 2024 22:07:59 +0000
-Message-ID: <330945.patch.4862c55dff53@nixpkgs.nixlore.dev>
-In-Reply-To: <330945@nixpkgs.nixlore.dev>
-References: <330945@nixpkgs.nixlore.dev>
+Subject: Re: [Discussion] How to use linter (`nixf`) to standardize the usage of `with`?
+Date: Mon, 29 Jul 2024 22:08:26 +0000
+Message-ID: <330563.c2257093877@nixpkgs.nixlore.dev>
+In-Reply-To: <330563@nixpkgs.nixlore.dev>
+References: <330563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330945/commits/4862c55dff53ea6c6de60f072268d624eb836a30
-X-GitHub-Login: hmajid2301
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330563#issuecomment-2257093877
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/op/optinix/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Overall, I believe that the `escaping-with` diagnostic can sometimes be overly pedantic. However, in other cases, it does help us detect errors in new pull requests. 
 
-diff --git a/pkgs/by-name/op/optinix/package.nix b/pkgs/by-name/op/optinix/package.nix
-index 18d21f17724b..d45a5ef7790e 100644
---- a/pkgs/by-name/op/optinix/package.nix
-+++ b/pkgs/by-name/op/optinix/package.nix
-@@ -6,16 +6,16 @@
- }:
- buildGoModule rec {
-   pname = "optinix";
--  version = "0.1.1";
-+  version = "0.1.3";
- 
-   src = fetchFromGitLab {
-     owner = "hmajid2301";
-     repo = "optinix";
-     rev = "v${version}";
--    hash = "sha256-bRHesc03jExIL29BCP93cMbx+BOT4sHCu58JjpmRaeA=";
-+    hash = "sha256-Y+TCMKLLBcpGgbQbwt/F9PhcDoG9B156hHM9teD+vFA=";
-   };
- 
--  vendorHash = "sha256-uSFEhRWvJ83RGpekPJL9MOYJy2NfgVdZxuaNUMq3VaE=";
-+  vendorHash = "sha256-kwAmp3pP2oEETztJ28fW1H6cMp0mCBiunVy41I8aeEk=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+Therefore, it might be beneficial to establish a set of rules that permit certain "acceptable" patterns. For instance, using `lib` and `pkgs` in `with xxx;` is widely accepted by the Nix community. We can almost always assume these bindings refer directly to `nixpkgs/lib` and `nixpkgs` itself.

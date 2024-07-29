@@ -1,25 +1,15 @@
-From: "aaronpkelly" <aaronpkelly@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: swift
-Date: Sun, 28 Jul 2024 22:50:59 +0000
-Message-ID: <327836.c2254676718@nixpkgs.nixlore.dev>
-In-Reply-To: <327836@nixpkgs.nixlore.dev>
-References: <327836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nodejs_22: 22.4.1 -> 22.5.1
+Date: Mon, 29 Jul 2024 08:01:59 +0000
+Message-ID: <327967.merged.1722240119@nixpkgs.nixlore.dev>
+In-Reply-To: <327967@nixpkgs.nixlore.dev>
+References: <327967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327836#issuecomment-2254676718
-X-GitHub-Login: aaronpkelly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327967
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello swift maintainers @dtzWill @trepetti @dduan @Trundle @stephank
-
-on the nixpkgs trunk branch, swift-unwrapped is currently failing to build on 3/4 platforms:
-- https://hydra.nixos.org/job/nixpkgs/trunk/swiftPackages.swift-unwrapped.aarch64-darwin ❌ 
-- https://hydra.nixos.org/job/nixpkgs/trunk/swiftPackages.swift-unwrapped.aarch64-linux ❌ 
-- https://hydra.nixos.org/job/nixpkgs/trunk/swiftPackages.swift-unwrapped.x86_64-darwin ❌ 
-- https://hydra.nixos.org/job/nixpkgs/trunk/swiftPackages.swift-unwrapped.x86_64-linux ✅ 
-
-two of the above platforms (aarch64-darwin, x86_64-darwin) have been broken for 1.5 months :(
-
-can you please take a look?
+Merged into staging as d9518581b75978dc4ad4f95780ce142f78f256b7.

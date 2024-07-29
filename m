@@ -1,17 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos-option: rewrite as a nix script
-Date: Mon, 29 Jul 2024 11:50:44 +0000
-Message-ID: <313497.rc1695078248@nixpkgs.nixlore.dev>
-In-Reply-To: <313497.rc1643321975@nixpkgs.nixlore.dev>
-References: <313497@nixpkgs.nixlore.dev> <313497.rc1643321975@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 11:58:06 +0000
+Message-ID: <313497.c2255738632@nixpkgs.nixlore.dev>
+In-Reply-To: <313497@nixpkgs.nixlore.dev>
+References: <313497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#discussion_r1695078248
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#issuecomment-2255738632
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-option/nixos-option.nix b/pkgs/tools/nix/nixos-option/nixos-option.nix
+> Compared to the cpp version of nixos-option, the nix script version is 3 times faster when showing options that display derivations like `programs.sway.package`:
 
-per the current CI checks, this should be formatted with that formatter now; please rebase on master, `nix-shell`, then `nixfmt <file>`
+Thanks for testing, but this may have some eval caching involved?

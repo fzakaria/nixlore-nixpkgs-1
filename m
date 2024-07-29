@@ -1,25 +1,32 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glslang: add dev and lib outputs to prevent cross comp issues
-Date: Mon, 29 Jul 2024 08:59:18 +0000
-Message-ID: <330065.rc1694856059@nixpkgs.nixlore.dev>
-In-Reply-To: <330065.patch.9b7f1a391316@nixpkgs.nixlore.dev>
-References: <330065@nixpkgs.nixlore.dev> <330065.patch.9b7f1a391316@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: fix compiling with clang
+Date: Mon, 29 Jul 2024 09:08:23 +0000
+Message-ID: <330252.r2204331718@nixpkgs.nixlore.dev>
+In-Reply-To: <330252@nixpkgs.nixlore.dev>
+References: <330252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330065#discussion_r1694856059
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330252#pullrequestreview-2204331718
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/glslang/default.nix b/pkgs/development/compilers/glslang/default.nix
-> @@ -33,13 +35,16 @@ stdenv.mkDerivation rec {
->  
->    # This is a dirty fix for lib/cmake/SPIRVTargets.cmake:51 which includes this directory
->    postInstall = ''
-> -    mkdir $out/include/External
-> +    mkdir -p $dev/lib $dev/include/External
-> +
-> +    mv $out/lib/pkgconfig $dev/lib/pkgconfig
+Changes requested.
 
-`moveToOutput`
+I'm getting a bunch of
+
+```
+x265> x86_64-unknown-linux-gnu-ld: error: undefined reference due to --no-allow-shlib-undefined: x265_pixel_sad_64x32_avx512                                                                        
+x265> >>> referenced by libx265.so.199                                                                                                                                                              
+```
+
+and
+
+```
+x265> x86_64-unknown-linux-gnu-ld: error: undefined symbol: x265_scanPosLast_x64                                                                                                                    
+x265> >>> referenced by asm-primitives.cpp                                                        
+x265> >>>               asm-primitives.cpp.o:(x265::setupAssemblyPrimitives(x265::EncoderPrimitives&, int)) in archive ../libx265.a                                                                 
+```
+
+errors in the end. Please verify this actually builds.

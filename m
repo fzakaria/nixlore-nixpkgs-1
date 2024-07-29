@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions: fix typo in README.md
-Date: Mon, 29 Jul 2024 14:32:02 +0000
-Message-ID: <330872.merged.1722263522@nixpkgs.nixlore.dev>
-In-Reply-To: <330872@nixpkgs.nixlore.dev>
-References: <330872@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bs-platform: remove
+Date: Mon, 29 Jul 2024 14:34:52 +0000
+Message-ID: <330847.c2256114781@nixpkgs.nixlore.dev>
+In-Reply-To: <330847@nixpkgs.nixlore.dev>
+References: <330847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330872
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330847#issuecomment-2256114781
+X-GitHub-Login: ulrikstrid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5627cbe0323cfa12c4d255ef3fba4a663715e85a.
+I agree, rescript and melange fill the same space and I think that rescript is a drop-in or has a smooth migration.

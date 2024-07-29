@@ -1,23 +1,25 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] mesa: fix building with llvm
-Date: Mon, 29 Jul 2024 03:16:16 +0000
-Message-ID: <330112.rc1694462505@nixpkgs.nixlore.dev>
-In-Reply-To: <330112.rc1693271606@nixpkgs.nixlore.dev>
-References: <330112@nixpkgs.nixlore.dev> <330112.rc1693271606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.conda-libmamba-solver: 24.1.0 -> 24.7.0
+Date: Mon, 29 Jul 2024 04:09:14 +0000
+Message-ID: <330552.c2254903885@nixpkgs.nixlore.dev>
+In-Reply-To: <330552@nixpkgs.nixlore.dev>
+References: <330552@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112#discussion_r1694462505
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330552#issuecomment-2254903885
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -171,6 +171,8 @@ in stdenv.mkDerivation {
->    # Needed to discover llvm-config for cross
->    preConfigure = ''
->      PATH=${llvmPackages.libllvm.dev}/bin:$PATH
-> +  '' + lib.optionalString (stdenv.targetPlatform.useLLVM or false) ''
-> +    export PKG_CONFIG_PATH_FOR_BUILD="${glslang}/lib/pkgconfig:$PKG_CONFIG_PATH_FOR_BUILD"
+Result of `nixpkgs-review pr 330552` at da272fc5 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-It shouldn't do that, we have spirv-tools as a separate package.
+  2 packages failed to build:
+
+- python311Packages.conda
+- python312Packages.conda
+
+  2 packages built successfully:
+
+- python311Packages.conda-libmamba-solver
+- python312Packages.conda-libmamba-solver

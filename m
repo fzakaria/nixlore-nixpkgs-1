@@ -1,15 +1,17 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] google-cloud-sdk: 483.0.0 -> 485.0.0
-Date: Mon, 29 Jul 2024 11:43:13 +0000
-Message-ID: <330828.merged.1722253393@nixpkgs.nixlore.dev>
-In-Reply-To: <330828@nixpkgs.nixlore.dev>
-References: <330828@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.inotify: drop nose dependency; modernize
+Date: Mon, 29 Jul 2024 11:48:11 +0000
+Message-ID: <330776.r2204707657@nixpkgs.nixlore.dev>
+In-Reply-To: <330776@nixpkgs.nixlore.dev>
+References: <330776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330828
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330776#pullrequestreview-2204707657
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f02e680e4eec794c1047f2f90185a0984a96da2.
+Looks like upstream is [pretty](https://github.com/dsoprea/PyInotify/issues) [dead](https://github.com/dsoprea/PyInotify/pulls). The only user of this in‐tree is `lxd-image-server`, which hasn’t been updated since it was first added, but it does have a NixOS module…
+
+@mkg20001 @aanderse Hi! Do you still use `lxd-image-server`? Is it still relevant in the Incus era?

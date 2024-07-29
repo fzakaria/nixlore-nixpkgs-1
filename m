@@ -1,27 +1,27 @@
-From: "kkoniuszy" <kkoniuszy@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
-Date: Mon, 29 Jul 2024 20:54:25 +0000
-Message-ID: <330917.rc1695911680@nixpkgs.nixlore.dev>
-In-Reply-To: <330917.patch.215f790d4be7@nixpkgs.nixlore.dev>
-References: <330917@nixpkgs.nixlore.dev> <330917.patch.215f790d4be7@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 20:56:12 +0000
+Message-ID: <330917.rc1695918778@nixpkgs.nixlore.dev>
+In-Reply-To: <330917.rc1695847484@nixpkgs.nixlore.dev>
+References: <330917@nixpkgs.nixlore.dev> <330917.rc1695847484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#discussion_r1695911680
-X-GitHub-Login: kkoniuszy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#discussion_r1695918778
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/os-specific/linux/kernel/cachyos-kernels.nix b/pkgs/os-specific/linux/kernel/cachyos-kernels.nix
-> @@ -0,0 +1,152 @@
+> @@ -0,0 +1,155 @@
 > [...]
+> +      NO_HZ_IDLE = null;
+> +      CONTEXT_TRACKING_FORCE = null;
+> +      NO_HZ_FULL_NODEF = yes;
+> +      NO_HZ_FULL = yes;
+> +      NO_HZ = yes;
+> +      NO_HZ_COMMON = yes;
+> +      CONTEXT_TRACKING = yes;
 > +
-> +      NR_CPUS = lib.mkOverride 60 (freeform "320");
-> +
-> +      # Tick type
-> +      HZ_PERIODIC = unset;
-> +      NO_HZ_IDLE = unset;
-> +      CONTEXT_TRACKING_FORCE = unset;
-> +      # NO_HZ_FULL_NODEF = yes; # `error: unused option: NO_HZ_FULL_NODEF`
 
-That `NO_HZ_FULL_NODEF` option doesn't exist anywhere in the kernel sources, you can just remove it.
+I don't see these in the script, are these an Arch default?

@@ -1,31 +1,52 @@
-From: "K900" <me@0upti.me>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/i2pd: fix warning
-Date: Mon, 29 Jul 2024 20:37:40 +0000
-Message-ID: <330931.patch.268299ad045b@nixpkgs.nixlore.dev>
-In-Reply-To: <330931@nixpkgs.nixlore.dev>
-References: <330931@nixpkgs.nixlore.dev>
+Subject: gnome.gnome-software: Failed to download screenshot
+Date: Mon, 29 Jul 2024 20:38:43 +0000
+Message-ID: <330932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330931/commits/268299ad045bd71e3339434ceab2de990b743f6d
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330932
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/i2pd.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+### Describe the bug
+A clear and concise description of what the bug is.
 
-diff --git a/nixos/modules/services/networking/i2pd.nix b/nixos/modules/services/networking/i2pd.nix
-index aa059b1b7c90..9ad58f307db4 100644
---- a/nixos/modules/services/networking/i2pd.nix
-+++ b/nixos/modules/services/networking/i2pd.nix
-@@ -213,7 +213,7 @@ let
-         ++ (optionals (tun ? inPort) (optionalNullInt "inport" tun.inPort))
-         ++ (optionals (tun ? accessList) (optionalEmptyList "accesslist" tun.accessList));
-         in concatStringsSep "\n" inTunOpts))];
--    in pkgs.writeText "i2pd-tunnels.conf" opts;
-+    in pkgs.writeText "i2pd-tunnels.conf" (concatStringsSep "\n" opts);
- 
-   i2pdFlags = concatStringsSep " " (
-     optional (cfg.address != null) ("--host=" + cfg.address) ++ [
+When opening the GNOME Software and selecting any app that has a screenshot it fails to load the screenshot and in the logs it says that TLS support is not available
+```
+jul 29 17:32:46 riverwood .gnome-software[3202943]: Failed to download screenshot: Suporte TLS não disponível
+```
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. nix run nixpkgs#gnome.gnome-software
+2. Open any app page
+3. Realize that screenshots are broken and journalctl has some `Failed to download screenshot` yellow messages
+
+### Expected behavior
+Screenshots loading properly
+
+### Screenshots
+![image](https://github.com/user-attachments/assets/4e7176b2-a15f-45db-b88c-f8185d4f884a)
+
+### Additional context
+Can be replicated in latest master
+
+### Notify maintainers
+@NixOS/gnome
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330932

@@ -1,27 +1,19 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pycdio: drop nose dependency
-Date: Mon, 29 Jul 2024 11:20:28 +0000
-Message-ID: <330695.rc1695044032@nixpkgs.nixlore.dev>
-In-Reply-To: <330695.rc1694343342@nixpkgs.nixlore.dev>
-References: <330695@nixpkgs.nixlore.dev> <330695.rc1694343342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.hkdf: drop
+Date: Mon, 29 Jul 2024 11:21:38 +0000
+Message-ID: <330769.r2204659264@nixpkgs.nixlore.dev>
+In-Reply-To: <330769@nixpkgs.nixlore.dev>
+References: <330769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330695#discussion_r1695044032
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330769#pullrequestreview-2204659264
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycdio/default.nix b/pkgs/development/python-modules/pycdio/default.nix
-> @@ -29,23 +32,33 @@ buildPythonPackage rec {
-> [...]
->      ./setup.py install_lib -d .
-> -    nosetests
-> +
-> +    substituteInPlace test/test-cdtext.py \
-> +      --replace-fail "assertEquals" "assertEqual"
->    '';
->  
-> +  pytestFlagsArray = [
+An HKDF implementation is probably one of the less concerning cryptography libraries to not be updated for a decade, but I still don’t feel great about this.
 
-I'm more in favor to keep them in `pytestFlagsArray` rather than trying to patch the filenames
+`autobahn` only requires it (and `spake2`) optionally for some dead cryptocurrency thing that we should probably drop, but `magic-wormhole` depends on this through `spake2`. It looks like `magic-wormhole` was [removed by Fedora](https://github.com/magic-wormhole/magic-wormhole/pull/468) along with `hkdf` and `spake2` in favour of the Rust version from the same upstream.
+
+I’m going to ask around about this, but it might be better just to drop this if we find the Rust version of Magic Wormhole to be an acceptable replacement.

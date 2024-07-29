@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Mon, 29 Jul 2024 04:58:39 +0000
-Message-ID: <324127.c2254946071@nixpkgs.nixlore.dev>
-In-Reply-To: <324127@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] opam: 2.1.5 -> 2.2.0
+Date: Mon, 29 Jul 2024 09:28:29 +0000
+Message-ID: <324381.c2255441779@nixpkgs.nixlore.dev>
+In-Reply-To: <324381@nixpkgs.nixlore.dev>
+References: <324381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#issuecomment-2254946071
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324381#issuecomment-2255441779
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You'll definitely have to disable machine-learning. Unsure if that'd be sufficient though, that cpu only supports SSE3
+See #329608

@@ -1,30 +1,54 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Discussion] How to use linter (`nixf`) to standardize the usage of `with`?
-Date: Mon, 29 Jul 2024 08:36:42 +0000
-Message-ID: <330563.c2255335506@nixpkgs.nixlore.dev>
-In-Reply-To: <330563@nixpkgs.nixlore.dev>
-References: <330563@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shell.nix: Enable e.g. `--arg nixpkgs ./.`
+Date: Mon, 29 Jul 2024 08:39:10 +0000
+Message-ID: <330823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330563#issuecomment-2255335506
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330823
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anecdotally, I let nixf-tidy loose on my nixos-config yesterday and refactored away all instances of ambiguous `with` references. Subjectively, I think my code is a lot better for it.
 
-Compare this example before:
+## Description of changes
 
-https://github.com/Atemu/nixos-config/blob/48a40cecdf2c1212a0e59384ae5bf4b1f6903e97/modules/btrfs/module.nix#L123-L127
+This allows shell.nix to be run with the latest tools instead of the pinned ones when desired, which is probably not very often, but useful nonetheless.
 
-vs. after:
+The diff is a bit weird looking. It's easier to think of it as moving the `pinnedNixpkgs` binding outside the function.
 
-https://github.com/Atemu/nixos-config/blob/3ef3385eebbf02b65fce1f3f3d68a1ed52ccf3e9/modules/btrfs/module.nix#L121-L127
+- This was cherry-picked from #330822
 
-Not relying on `with` forced me to write better code here and I think that's a good thing.
+## Things done
 
-I don't think strict `with` linters should be enabled in Nixpkgs by default though as there is wayy to much precedent for it and I don't see a *pressing* need to have people be forced to change this.  
-What we could do however is enforce it for new files and files that passed the check before, similar to the recently introduced formatting check.
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Enabling strict linter rules generally feels like the sort of thing that would require an RFC to me but OTOH I also feel like, if there are very good reasons for the rules, we should just try them out. If a significant amount of people take significant issue with that and/or have strong opinions on it, we can always remove the check again and only then bother with an RFC.
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/330823
+base-commit: b34ee7d48436cb46343de9daf5abdc3bcab0dec3

@@ -1,19 +1,20 @@
-From: "hayer969" <hayer969@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Remmina Weird Special Key Behavior
-Date: Mon, 29 Jul 2024 16:40:53 +0000
-Message-ID: <325928.c2256408186@nixpkgs.nixlore.dev>
-In-Reply-To: <325928@nixpkgs.nixlore.dev>
-References: <325928@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lightworks: 2023.2-146240 -> 2023.2-146752
+Date: Mon, 29 Jul 2024 21:33:17 +0000
+Message-ID: <325764.c2257048354@nixpkgs.nixlore.dev>
+In-Reply-To: <325764@nixpkgs.nixlore.dev>
+References: <325764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325928#issuecomment-2256408186
-X-GitHub-Login: hayer969
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325764#issuecomment-2257048354
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> same here with latest fedora and remmina versions...
+Result of `nixpkgs-review pr 325764` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Confirm on fedora silverblue and remmina from flatpak. RPM version couldn't check, didn't work because of `Failed to create OpenH264 decoder`
-But I reinstalled remmina from flatpak but from flathub (and not from default fedora repo)
-And it works now as expected.
+  2 packages built:
+
+- lightworks
+- nixpkgs-manual

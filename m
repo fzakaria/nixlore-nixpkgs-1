@@ -1,12 +1,12 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] todesk: init at 4.7.2.0
-Date: Mon, 29 Jul 2024 16:06:19 +0000
-Message-ID: <310474.rc1695495388@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 16:08:34 +0000
+Message-ID: <310474.rc1695498541@nixpkgs.nixlore.dev>
 In-Reply-To: <310474.patch.0295652d91b3@nixpkgs.nixlore.dev>
 References: <310474@nixpkgs.nixlore.dev> <310474.patch.0295652d91b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#discussion_r1695495388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#discussion_r1695498541
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,19 +15,17 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/to/todesk/package.nix b/pkgs/by-name/to/todesk/package.nix
 > @@ -0,0 +1,147 @@
 > [...]
-> +  libz,
-> +  libayatana-appindicator,
-> +}:
+> +    '';
 > +
-> +let
-> +  todesk-unwrapped = stdenv.mkDerivation (finalAttrs: {
-> +    pname = "todesk-unwrapped";
-> +    version = "4.7.2.0";
+> +  });
+> +
+> +in
+> +buildFHSEnv {
+> +  name = "todesk";
+> +  version = "4.7.2.0";
 
 ```suggestion
-let
-  version = "4.7.2.0"
-  todesk-unwrapped = stdenv.mkDerivation (finalAttrs: {
-    pname = "todesk-unwrapped";
-    version = version;
+buildFHSEnv {
+  inherit version;
+  name = "todesk";
 ```

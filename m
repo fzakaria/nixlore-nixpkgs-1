@@ -1,20 +1,19 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "pastly" <pastly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgvecto-rs: 0.2.1 -> 0.3.0
-Date: Mon, 29 Jul 2024 12:13:52 +0000
-Message-ID: <321617.c2255769428@nixpkgs.nixlore.dev>
-In-Reply-To: <321617@nixpkgs.nixlore.dev>
-References: <321617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] Re-add grab-site with updates to dependencies for python 3.12
+Date: Mon, 29 Jul 2024 15:11:46 +0000
+Message-ID: <321601.c2256205897@nixpkgs.nixlore.dev>
+In-Reply-To: <321601@nixpkgs.nixlore.dev>
+References: <321601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321617#issuecomment-2255769428
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321601#issuecomment-2256205897
+X-GitHub-Login: pastly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rust 1.79 seems to already be in master, but perhaps we should only merge this after Immich supports 0.3.0?
-See https://github.com/immich-app/immich/discussions/11091
+> @pastly thanks for working on this, do you want someone else to take this up, or was it accidentally closed, or did you intend to make a new PR for `master`?
 
-Especially relevant since https://github.com/NixOS/nixpkgs/pull/324127 requires this package.
+The process was discouraging and I've temporarily/permanently tabled the project I was working on using these packages. 
 
-EDIT: Keeping it as draft for now due to this.
+No plans to make a PR for master, but anyone else is welcome to do so.

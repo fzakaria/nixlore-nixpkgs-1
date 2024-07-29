@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "dlip" <dlip@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `Sourcing setup hook *default hook*` spam in writers/trivial builders
-Date: Mon, 29 Jul 2024 01:36:21 +0000
-Message-ID: <328229.c2254778304@nixpkgs.nixlore.dev>
-In-Reply-To: <328229@nixpkgs.nixlore.dev>
-References: <328229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] turbo: 1.13.2 -> 2.0.11; modernize; adopt
+Date: Mon, 29 Jul 2024 05:51:57 +0000
+Message-ID: <328295.rc1694603905@nixpkgs.nixlore.dev>
+In-Reply-To: <328295.patch.711d9f11ce6c@nixpkgs.nixlore.dev>
+References: <328295@nixpkgs.nixlore.dev> <328295.patch.711d9f11ce6c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328229#issuecomment-2254778304
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328295#discussion_r1694603905
+X-GitHub-Login: dlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I propose we only enable this when `NIX_DEBUG` is set until a better solution is found. Causing this degree of log spam is not acceptable for mere "passive viewing" improvements IMHO.
+> diff --git a/pkgs/by-name/tu/turbo-unwrapped/package.nix b/pkgs/by-name/tu/turbo-unwrapped/package.nix
+> @@ -0,0 +1,100 @@
+> [...]
+> +  env = {
+> +    # nightly features are used
+> +    RUSTC_BOOTSTRAP = 1;
+> +  };
+> +
+> +  passthru = {
+> +    # TODO: The repo's releases.atom doesn't seem to have any stable releases? This breaks updating for now :/
+> +    # updateScript = nix-update-script { };
+
+is this needed?

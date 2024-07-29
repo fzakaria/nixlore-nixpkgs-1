@@ -1,19 +1,24 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg-headless: enable additional encoders
-Date: Mon, 29 Jul 2024 01:37:46 +0000
-Message-ID: <330056.r2203681211@nixpkgs.nixlore.dev>
-In-Reply-To: <330056@nixpkgs.nixlore.dev>
-References: <330056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] mesa: fix building with llvm
+Date: Mon, 29 Jul 2024 02:01:54 +0000
+Message-ID: <330112.rc1694421407@nixpkgs.nixlore.dev>
+In-Reply-To: <330112.rc1694314744@nixpkgs.nixlore.dev>
+References: <330112@nixpkgs.nixlore.dev> <330112.rc1694314744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330056#pullrequestreview-2203681211
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330112#discussion_r1694421407
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+> @@ -392,4 +394,6 @@ in stdenv.mkDerivation {
+>        substitutions.drivers = mesa.drivers;
+>      } ./llvmpipe-hook.sh;
+>    };
+> -}
+> +} // lib.optionalAttrs (stdenv.cc.bintools.isLLVM && lib.versionAtLeast stdenv.cc.bintools.version "17") {
+> +  NIX_LDFLAGS = "--undefined-version";
 
-Could you add the PR message content to the commit message?
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Alright, switched to using the patch

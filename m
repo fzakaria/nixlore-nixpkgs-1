@@ -1,15 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] seclists: add archiveExtract option
-Date: Mon, 29 Jul 2024 21:30:02 +0000
-Message-ID: <329917.c2257043545@nixpkgs.nixlore.dev>
-In-Reply-To: <329917@nixpkgs.nixlore.dev>
-References: <329917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ssm-session-manager-plugin: fix executable name
+Date: Mon, 29 Jul 2024 21:55:44 +0000
+Message-ID: <329929.merged.1722290144@nixpkgs.nixlore.dev>
+In-Reply-To: <329929@nixpkgs.nixlore.dev>
+References: <329929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329917#issuecomment-2257043545
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329929
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Pamplemousse fixed.
+Merged into master as a457f213a1ee9d94466fcec675c88e0b65057200.

@@ -1,56 +1,69 @@
 From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.inotify: drop nose dependency
-Date: Mon, 29 Jul 2024 04:56:12 +0000
-Message-ID: <330776.patch.56418396999f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.inotify: modernize
+Date: Mon, 29 Jul 2024 04:56:13 +0000
+Message-ID: <330776.patch.96eb0d2cba97@nixpkgs.nixlore.dev>
 In-Reply-To: <330776@nixpkgs.nixlore.dev>
 References: <330776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330776/commits/56418396999f28b16be45da7a069ff424c31ca4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330776/commits/96eb0d2cba97a76c482bc3937ec9871eb80f395d
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/inotify/default.nix        | 19 +++++++++++++++----
- 1 file changed, 15 insertions(+), 4 deletions(-)
+ .../python-modules/inotify/default.nix           | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/development/python-modules/inotify/default.nix b/pkgs/development/python-modules/inotify/default.nix
-index 6e8e7f0aba67..874bdd4550f3 100644
+index 874bdd4550f3..b5e3fd5acff8 100644
 --- a/pkgs/development/python-modules/inotify/default.nix
 +++ b/pkgs/development/python-modules/inotify/default.nix
-@@ -2,7 +2,7 @@
-   lib,
+@@ -3,19 +3,19 @@
    buildPythonPackage,
    fetchFromGitHub,
--  nose,
-+  pytestCheckHook,
+   pytestCheckHook,
++  setuptools,
  }:
  
- buildPythonPackage rec {
-@@ -18,10 +18,21 @@ buildPythonPackage rec {
-     fetchSubmodules = false;
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "inotify";
+   version = "unstable-2020-08-27";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "dsoprea";
+     repo = "PyInotify";
+     rev = "f77596ae965e47124f38d7bd6587365924dcd8f7";
+-    sha256 = "X0gu4s1R/Kg+tmf6s8SdZBab2HisJl4FxfdwKktubVc=";
+-    fetchSubmodules = false;
++    hash = "sha256-X0gu4s1R/Kg+tmf6s8SdZBab2HisJl4FxfdwKktubVc=";
    };
  
--  nativeCheckInputs = [ nose ];
-+  postPatch = ''
-+    # Needed because assertEquals was removed in python 3.12
-+    substituteInPlace tests/test_inotify.py \
-+      --replace-fail "assertEquals" "assertEqual" \
-+  '';
+   postPatch = ''
+@@ -24,6 +24,8 @@ buildPythonPackage rec {
+       --replace-fail "assertEquals" "assertEqual" \
+   '';
  
--  # dunno what's wrong but the module works regardless
--  doCheck = false;
-+  nativeCheckInputs = [ pytestCheckHook ];
++  build-system = [ setuptools ];
 +
-+  # Disable these tests as they're flaky.
-+  # The returned list can be in a different order, which causes the tests to fail.
-+  disabledTests = [
-+    "test__automatic_new_watches_on_new_paths"
-+    "test__cycle"
-+    "test__renames"
-+  ];
+   nativeCheckInputs = [ pytestCheckHook ];
  
-   meta = with lib; {
+   # Disable these tests as they're flaky.
+@@ -34,10 +36,10 @@ buildPythonPackage rec {
+     "test__renames"
+   ];
+ 
+-  meta = with lib; {
++  meta = {
      homepage = "https://github.com/dsoprea/PyInotify";
+     description = "Monitor filesystems events on Linux platforms with inotify";
+-    license = licenses.gpl2;
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl2;
++    platforms = lib.platforms.linux;
+   };
+ }

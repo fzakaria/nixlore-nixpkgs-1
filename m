@@ -1,23 +1,29 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] todesk: init at 4.7.2.0
-Date: Mon, 29 Jul 2024 10:16:07 +0000
-Message-ID: <310474.c2255542470@nixpkgs.nixlore.dev>
-In-Reply-To: <310474@nixpkgs.nixlore.dev>
-References: <310474@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 16:03:41 +0000
+Message-ID: <310474.rc1695491014@nixpkgs.nixlore.dev>
+In-Reply-To: <310474.patch.0295652d91b3@nixpkgs.nixlore.dev>
+References: <310474@nixpkgs.nixlore.dev> <310474.patch.0295652d91b3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#issuecomment-2255542470
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310474#discussion_r1695491014
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@gador @SuperSandro2000  We recieve `Authorization required, but no authorization protocol specified` in service.
+> diff --git a/pkgs/by-name/to/todesk/package.nix b/pkgs/by-name/to/todesk/package.nix
+> @@ -0,0 +1,147 @@
+> [...]
+> +
+> +    installPhase = ''
+> +      runHook preInstall
+> +      mkdir "$out"
+> +      cp -r todesk-src/* "$out"
+> +      cp "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1" "$out/opt/todesk/bin/libappindicator3.so.1"
+> +      mv "$out/opt/todesk/bin" "$out/lib"
+> +      cp -r "$out/lib" "$out/bin"
 
-The service try to access Xauthority but I don't know how to allow rustdesk access it.
-
-This was solved and the problem was caused by missing ps tool.😅 It only work on root.
-
-As a solution, I prefer to give less capbility to the programs. But it just doesn't work on non-root user because of the problem mentioned here. As I know, we haven't got any ways to share Xauthority between the user.
-
-If anyone has a better solution, please ping me!
+```suggestion
+      mv "$out/opt/todesk/bin" "$out/bin"
+```

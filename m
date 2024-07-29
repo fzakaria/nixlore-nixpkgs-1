@@ -1,23 +1,50 @@
-From: "jankaifer" <jankaifer@users.noreply.github.com>
+From: "MrQubo" <MrQubo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [Package description] add information about packages that download unpatched binaries and need steam-run to function
-Date: Mon, 29 Jul 2024 17:15:43 +0000
-Message-ID: <330903@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild repl broken with channels
+Date: Mon, 29 Jul 2024 17:18:00 +0000
+Message-ID: <330904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330903
-X-GitHub-Login: jankaifer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330904
+X-GitHub-Login: MrQubo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the issue
+### Describe the bug
 
-When installing packages from nixpkgs, the packaged software can sometimes download its unpatched binaries. When a person is new to the nixpkgs ecosystem, it can take quite a lot of time to figure out what needs to be done to use them.
+`nixos-rebuild repl` doesn't work with channel configuration.
 
-I propose to add some boolean to the package definition like "usesUnpatchedBinaries" that could show some help in the nixpkgs search page [here](https://search.nixos.org/packages). It could be a simple link to documentation that will where it will be explained what unpatched binaries are and how to use tools like `steam-run` or `nix-ld`.
+### Steps To Reproduce
+1. `nixos-rebuild repl`
+Output:
+```console
+❯ nixos-rebuild repl
+building Nix...
+Welcome to Nix 2.18.5. Type :? for help.
 
-Original proposal can be found in issue about fnm [here](https://github.com/NixOS/nixpkgs/issues/202401#issuecomment-2254533705). Originally I thought the package is broken because it didn't work outside of the box. I only learned later I can use it with nix-ld.
+error: '<nixpkgs/nixos>' is not a valid URL
+```
+### Additional context
 
+Only with channels.
+
+### Notify maintainers
+
+@Profpatsch
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.32-hardened1, NixOS, 24.05 (Uakari), 24.05.3164.63d37ccd2d17`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(nix): `""`
+ - channels(root): `"home-manager-24.05.tar.gz, nixos-24.05, nixos-hardware, nixos-unstable, nur"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -26,4 +53,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/330903
+GitHub: https://github.com/NixOS/nixpkgs/issues/330904

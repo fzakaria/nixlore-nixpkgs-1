@@ -1,15 +1,27 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "allout58" <allout58@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: fix potential null value in versionOlder check
-Date: Mon, 29 Jul 2024 00:25:44 +0000
-Message-ID: <330748.r2203645378@nixpkgs.nixlore.dev>
-In-Reply-To: <330748@nixpkgs.nixlore.dev>
-References: <330748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] ersatztv: init at 0.8.7-beta; nixos/ersatztv init module
+Date: Mon, 29 Jul 2024 00:26:07 +0000
+Message-ID: <330706.rc1694384557@nixpkgs.nixlore.dev>
+In-Reply-To: <330706.rc1694354950@nixpkgs.nixlore.dev>
+References: <330706@nixpkgs.nixlore.dev> <330706.rc1694354950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330748#pullrequestreview-2203645378
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330706#discussion_r1694384557
+X-GitHub-Login: allout58
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-shouldn't this be changed in other places like [this](https://github.com/NixOS/nixpkgs/blob/22ba2abfc83bab8dd065fab84b06514e6e2237bd/nixos/modules/hardware/video/nvidia.nix#L330) assertion?
+> diff --git a/pkgs/by-name/er/ersatztv/package.nix b/pkgs/by-name/er/ersatztv/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "ErsatzTV";
+> +    repo = "ErsatzTV";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-G3yw9aYZABEyghCddpAoO71wrjVbWiVJALEMZSbr2Lg=";
+> +  };
+> +
+> +  propagatedBuildInputs = [ sqlite ];
+
+I'm not sure. I based this off the jellyfin package, and I know ErsatzTV uses SQLite too, so I left it in. I'm not super familiar with building in Nix, what exactly does propagating it do?

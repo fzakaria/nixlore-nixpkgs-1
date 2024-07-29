@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sketchybar-app-font: 2.0.19 -> 2.0.20
-Date: Mon, 29 Jul 2024 03:00:18 +0000
-Message-ID: <330592.c2254850327@nixpkgs.nixlore.dev>
-In-Reply-To: <330592@nixpkgs.nixlore.dev>
-References: <330592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyutilib: drop
+Date: Mon, 29 Jul 2024 03:10:45 +0000
+Message-ID: <330759.r2203861286@nixpkgs.nixlore.dev>
+In-Reply-To: <330759@nixpkgs.nixlore.dev>
+References: <330759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330592#issuecomment-2254850327
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330759#pullrequestreview-2203861286
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Changes requested.
+
+Please add an entry to `pkgs/top-level/python-aliases.nix`.

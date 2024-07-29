@@ -1,12 +1,12 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] pkgs/top-level/config.nix: add options.allowUnfreePredicate
-Date: Mon, 29 Jul 2024 01:51:45 +0000
-Message-ID: <330753.patch.598f2257d73e@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] pkgs/top-level/config.nix: add options.allowNonSourcePredicate
+Date: Mon, 29 Jul 2024 01:51:46 +0000
+Message-ID: <330753.patch.333370df4f9a@nixpkgs.nixlore.dev>
 In-Reply-To: <330753@nixpkgs.nixlore.dev>
 References: <330753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330753/commits/598f2257d73e6e18f0a59327bf4cafaf8b7cce3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330753/commits/333370df4f9ac611f82ee0451d0fe6ef7312b429
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,43 +14,46 @@ Content-Transfer-Encoding: 8bit
 
 ---
  pkgs/stdenv/generic/check-meta.nix |  2 +-
- pkgs/top-level/config.nix          | 13 +++++++++++++
- 2 files changed, 14 insertions(+), 1 deletion(-)
+ pkgs/top-level/config.nix          | 16 ++++++++++++++++
+ 2 files changed, 17 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-index 3f680254a729..25cd1fee3395 100644
+index 25cd1fee3395..c1e83827f7ac 100644
 --- a/pkgs/stdenv/generic/check-meta.nix
 +++ b/pkgs/stdenv/generic/check-meta.nix
-@@ -113,7 +113,7 @@ let
-   #   allowUnfree = false;
-   #   allowUnfreePredicate = (x: pkgs.lib.hasPrefix "vscode" x.name);
+@@ -145,7 +145,7 @@ let
+   #   allowNonSource = false;
+   #   allowNonSourcePredicate = with pkgs.lib.lists; pkg: !(any (p: !p.isSource && p != lib.sourceTypes.binaryFirmware) pkg.meta.sourceProvenance);
    # }
--  allowUnfreePredicate = config.allowUnfreePredicate or (x: false);
-+  inherit (config) allowUnfreePredicate;
+-  allowNonSourcePredicate = config.allowNonSourcePredicate or (x: false);
++  inherit (config) allowNonSourcePredicate;
  
-   # Check whether unfree packages are allowed and if not, whether the
-   # package has an unfree license and is not explicitly allowed by the
+   # Check whether non-source packages are allowed and if not, whether the
+   # package has non-source provenance and is not explicitly allowed by the
 diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index 9168753ecfac..819141a58d3d 100644
+index 819141a58d3d..f47e36f7ed98 100644
 --- a/pkgs/top-level/config.nix
 +++ b/pkgs/top-level/config.nix
-@@ -108,6 +108,19 @@ let
+@@ -130,6 +130,22 @@ let
        '';
      };
  
-+    allowUnfreePredicate = mkOption {
++    allowNonSourcePredicate = mkOption {
 +      type = types.functionTo types.bool;
 +      default = _: false;
 +      defaultText = literalExpression ''pkg: false'';
-+      example = literalExpression ''pkg: lib.hasPrefix "vscode" pkg.name'';
++      example = literalExpression ''
++        pkg:
++        (lib.all (
++          prov: prov.isSource || prov == lib.sourceTypes.binaryFirmware
++        ) pkg.meta.sourceProvenance);
++      '';
 +      description = ''
-+        A function that specifies whether a given unfree package may be permitted.
-+        Only takes effect if [`config.allowUnfree`](#opt-allowUnfree) is set to false.
-+
-+        See [Installing unfree packages](https://nixos.org/manual/nixpkgs/stable/#sec-allow-unfree) in the NixOS manual.
++        A function that specifies whether a given non-source package may be permitted.
++        Only takes effect if [`config.allowNonSource`](#opt-allowNonSource) is set to false.
 +      '';
 +    };
 +
-     allowNonSource = mkEnableOption "" // {
-       default = true;
-       defaultText = literalExpression ''true && builtins.getEnv "NIXPKGS_ALLOW_NONSOURCE" != "0"'';
+     allowBroken = mkOption {
+       type = types.bool;
+       default = false;

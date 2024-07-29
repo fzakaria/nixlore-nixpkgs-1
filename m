@@ -1,15 +1,19 @@
-From: "jervw" <jervw@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] plex-desktop: init at 1.96.0
-Date: Mon, 29 Jul 2024 03:07:08 +0000
-Message-ID: <323397.c2254855803@nixpkgs.nixlore.dev>
-In-Reply-To: <323397@nixpkgs.nixlore.dev>
-References: <323397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] imhex: 1.33.2 -> 1.35.3; fix RUNPATH and formatting
+Date: Mon, 29 Jul 2024 05:40:20 +0000
+Message-ID: <323501.r2203972489@nixpkgs.nixlore.dev>
+In-Reply-To: <323501@nixpkgs.nixlore.dev>
+References: <323501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323397#issuecomment-2254855803
-X-GitHub-Login: jervw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323501#pullrequestreview-2203972489
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been testing the package for nearly a week and have encountered two minor issues. First, CJK characters are not rendering at all. Second, I'm wondering if native Wayland support is possible. I haven't tested the upstream Snap or Flatpak packages to see if they currently support Wayland at all.
+Approved.
+
+Seems to run fine, let's get this out of the way so  #330303 can proceed
+
+Reviewed-by: cafkafk <cafkafk@users.noreply.github.com>

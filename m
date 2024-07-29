@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wpa_supplicant/hostapd: 2.10 -> 2.11
-Date: Sun, 28 Jul 2024 23:19:47 +0000
-Message-ID: <330386.merged.1722208787@nixpkgs.nixlore.dev>
-In-Reply-To: <330386@nixpkgs.nixlore.dev>
-References: <330386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.traittypes: unstable-2019-06-23 -> 0.2.1-unstable-2020-07-17
+Date: Mon, 29 Jul 2024 00:30:23 +0000
+Message-ID: <330236.r2203647206@nixpkgs.nixlore.dev>
+In-Reply-To: <330236@nixpkgs.nixlore.dev>
+References: <330236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330386
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330236#pullrequestreview-2203647206
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3df41f44dc94e7ca4b159a603b55b492961ae93.
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

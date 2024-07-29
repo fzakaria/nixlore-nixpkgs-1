@@ -1,45 +1,46 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mujoco: 3.1.6 -> 3.2.0
-Date: Mon, 29 Jul 2024 21:53:42 +0000
-Message-ID: <327508.c2257075157@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 21:59:49 +0000
+Message-ID: <327508.c2257082371@nixpkgs.nixlore.dev>
 In-Reply-To: <327508@nixpkgs.nixlore.dev>
 References: <327508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327508#issuecomment-2257075157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327508#issuecomment-2257082371
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327508` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 327508` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  162 packages marked as broken and skipped:
+  149 packages marked as broken and skipped:
 
-- python311Packages.arviz
-- python311Packages.arviz.dist
+- mujoco
 - python311Packages.bambi
 - python311Packages.bambi.dist
-- python311Packages.blackjax
-- python311Packages.blackjax.dist
-- python311Packages.chex
-- python311Packages.chex.dist
 - python311Packages.cleanlab
 - python311Packages.cleanlab.dist
-- python311Packages.corner
-- python311Packages.corner.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.distrax
+- python311Packages.distrax.dist
 - python311Packages.dm-control
 - python311Packages.dm-control.dist
-- python311Packages.dm-sonnet
-- python311Packages.dm-sonnet.dist
+- python311Packages.dm-haiku
+- python311Packages.dm-haiku.dist
 - python311Packages.edward
 - python311Packages.edward.dist
-- python311Packages.equinox
-- python311Packages.equinox.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
+- python311Packages.evosax
+- python311Packages.evosax.dist
 - python311Packages.fastai
 - python311Packages.fastai.dist
-- python311Packages.jaxopt
-- python311Packages.jaxopt.dist
+- python311Packages.flax
+- python311Packages.flax.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
 - python311Packages.k-diffusion
 - python311Packages.k-diffusion.dist
 - python311Packages.keras
@@ -118,15 +119,14 @@ Result of `nixpkgs-review pr 327508` run on x86_64-darwin [1](https://github.com
 - python311Packages.n3fit.dist
 - python311Packages.objax
 - python311Packages.objax.dist
-- python311Packages.optax
-- python311Packages.optax.dist
-- python311Packages.optax.testsout
 - python311Packages.private-gpt
 - python311Packages.private-gpt.dist
 - python311Packages.pymc
 - python311Packages.pymc.dist
 - python311Packages.pytensor
 - python311Packages.pytensor.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
 - python311Packages.shimmy
 - python311Packages.shimmy.dist
 - python311Packages.skrl
@@ -139,8 +139,6 @@ Result of `nixpkgs-review pr 327508` run on x86_64-darwin [1](https://github.com
 - python311Packages.spacy-transformers
 - python311Packages.spacy-transformers.dist
 - python311Packages.spacy.dist
-- python311Packages.tensorflow-datasets
-- python311Packages.tensorflow-datasets.dist
 - python311Packages.tensorflow-probability
 - python311Packages.tensorflow-probability.dist
 - python311Packages.textacy
@@ -151,45 +149,67 @@ Result of `nixpkgs-review pr 327508` run on x86_64-darwin [1](https://github.com
 - python311Packages.tf2onnx.dist
 - python311Packages.torchrl
 - python311Packages.torchrl.dist
+- python311Packages.treex
+- python311Packages.treex.dist
 - python311Packages.trfl
 - python311Packages.trfl.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
 - python311Packages.wandb
 - python311Packages.wandb.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.blackjax
-- python312Packages.blackjax.dist
-- python312Packages.chex
-- python312Packages.chex.dist
-- python312Packages.corner
-- python312Packages.corner.dist
 - python312Packages.dm-control
 - python312Packages.dm-control.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
-- python312Packages.jaxopt
-- python312Packages.jaxopt.dist
 - python312Packages.mujoco
 - python312Packages.mujoco.dist
-- python312Packages.optax
-- python312Packages.optax.dist
-- python312Packages.optax.testsout
 - python312Packages.shimmy
 - python312Packages.shimmy.dist
 - python312Packages.torchrl
 - python312Packages.torchrl.dist
 
-  12 packages built:
+  16 packages failed to build:
+
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.blackjax
+- python311Packages.blackjax.dist
+- python311Packages.corner
+- python311Packages.corner.dist
+- python311Packages.jaxopt
+- python311Packages.jaxopt.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+
+  26 packages built:
 
 - python311Packages.bsuite
 - python311Packages.bsuite.dist
+- python311Packages.chex
+- python311Packages.chex.dist
 - python311Packages.dm-env
 - python311Packages.dm-env.dist
 - python311Packages.dm-tree
 - python311Packages.dm-tree.dist
+- python311Packages.equinox
+- python311Packages.equinox.dist
+- python311Packages.optax
+- python311Packages.optax.dist
+- python311Packages.optax.testsout
 - python312Packages.bsuite
 - python312Packages.bsuite.dist
+- python312Packages.chex
+- python312Packages.chex.dist
 - python312Packages.dm-env
 - python312Packages.dm-env.dist
 - python312Packages.dm-tree
 - python312Packages.dm-tree.dist
+- python312Packages.equinox
+- python312Packages.equinox.dist
+- python312Packages.optax
+- python312Packages.optax.dist
+- python312Packages.optax.testsout

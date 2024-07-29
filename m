@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Linux 6.11-rc1 (and misc fixes)
-Date: Mon, 29 Jul 2024 15:32:03 +0000
-Message-ID: <330862.rc1695442180@nixpkgs.nixlore.dev>
-In-Reply-To: <330862.patch.d44b3f0e7585@nixpkgs.nixlore.dev>
-References: <330862@nixpkgs.nixlore.dev> <330862.patch.d44b3f0e7585@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 15:33:09 +0000
+Message-ID: <330862.rc1695443782@nixpkgs.nixlore.dev>
+In-Reply-To: <330862.rc1695442180@nixpkgs.nixlore.dev>
+References: <330862@nixpkgs.nixlore.dev> <330862.rc1695442180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330862#discussion_r1695442180
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330862#discussion_r1695443782
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +def to_nixpkgs_version(version: Version) -> str:
 
-Actually, calling this a "Nixpkgs version" is a bit weird — it's upstream's versioning scheme.
+Well it is the exact spelling used in nixpkgs

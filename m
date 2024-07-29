@@ -1,15 +1,20 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacsPackages.idris2-mode: updateScript
-Date: Mon, 29 Jul 2024 00:06:58 +0000
-Message-ID: <329673.merged.1722211618@nixpkgs.nixlore.dev>
-In-Reply-To: <329673@nixpkgs.nixlore.dev>
-References: <329673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] fava: 1.27.3 -> 1.28
+Date: Mon, 29 Jul 2024 06:24:09 +0000
+Message-ID: <330043.c2255039518@nixpkgs.nixlore.dev>
+In-Reply-To: <330043@nixpkgs.nixlore.dev>
+References: <330043@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329673
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330043#issuecomment-2255039518
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 22ba2abfc83bab8dd065fab84b06514e6e2237bd.
+Result of `nixpkgs-review pr 330043` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- fava
+- fava.dist

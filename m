@@ -1,25 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.conda-libmamba-solver: 24.1.0 -> 24.7.0
-Date: Mon, 29 Jul 2024 04:09:14 +0000
-Message-ID: <330552.c2254903885@nixpkgs.nixlore.dev>
-In-Reply-To: <330552@nixpkgs.nixlore.dev>
-References: <330552@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freebsd: 14.0 -> 14.1
+Date: Mon, 29 Jul 2024 04:24:28 +0000
+Message-ID: <330069.r2203907042@nixpkgs.nixlore.dev>
+In-Reply-To: <330069@nixpkgs.nixlore.dev>
+References: <330069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330552#issuecomment-2254903885
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330069#pullrequestreview-2203907042
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330552` at da272fc5 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages failed to build:
-
-- python311Packages.conda
-- python312Packages.conda
-
-  2 packages built successfully:
-
-- python311Packages.conda-libmamba-solver
-- python312Packages.conda-libmamba-solver
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

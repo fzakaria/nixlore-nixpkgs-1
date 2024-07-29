@@ -1,65 +1,31 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] pkgs/top-level/config.nix: add options.{allow,block}listedLicenses
-Date: Mon, 29 Jul 2024 01:51:52 +0000
-Message-ID: <330753.patch.87e58be23bba@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] pkgs/top-level/config.nix: pass nixf-tidy
+Date: Mon, 29 Jul 2024 01:51:53 +0000
+Message-ID: <330753.patch.d65c92e966c5@nixpkgs.nixlore.dev>
 In-Reply-To: <330753@nixpkgs.nixlore.dev>
 References: <330753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330753/commits/87e58be23bbaa84194509d57607cd6bb10393742
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330753/commits/d65c92e966c59368f03db211125ad47f8976d017
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/config.nix | 36 ++++++++++++++++++++++++++++++++++++
- 1 file changed, 36 insertions(+)
+ pkgs/stdenv/generic/check-meta.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index 51cede487cac..861a34d326c1 100644
---- a/pkgs/top-level/config.nix
-+++ b/pkgs/top-level/config.nix
-@@ -121,6 +121,42 @@ let
-       '';
-     };
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index cd304d87d2be..9bb24931d9ac 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -47,7 +47,7 @@ let
+   # import <nixpkgs> { config = { showDerivationWarnings = [ "maintainerless" ]; }; }
+   showWarnings = config.showDerivationWarnings;
  
-+    allowlistedLicenses = mkOption {
-+      type = types.listOf (types.lazyAttrsOf types.raw); # list of license attrsets
-+      default = [ ];
-+      example = literalExpression ''
-+        [
-+          lib.licenses.cc-by-nc-sa-20
-+          ({
-+            spdxId = "Abstyles";
-+            fullName = "Abstyles License";
-+          })
-+        ]
-+      '';
-+      description = ''
-+        Permits evaluation of a package, if the package:
-+          * only has free licenses or licenses in this allowlist, and
-+          * does not fail evaluation for some other reason.
-+      '';
-+    };
-+
-+    blocklistedLicenses = mkOption {
-+      type = types.listOf (types.lazyAttrsOf types.raw); # list of license attrsets
-+      default = [ ];
-+      example = literalExpression ''
-+        [
-+          lib.licenses.cc-by-nc-sa-20
-+          ({
-+            spdxId = "Abstyles";
-+            fullName = "Abstyles License";
-+          })
-+        ]
-+      '';
-+      description = ''
-+        Disallows evaluation of a package, if the package has a license in this blocklist.
-+      '';
-+    };
-+
-     allowNonSource = mkEnableOption "" // {
-       default = true;
-       defaultText = literalExpression ''true && builtins.getEnv "NIXPKGS_ALLOW_NONSOURCE" != "0"'';
+-  getNameWithVersion = attrs: attrs.name or ("${attrs.pname or "«name-missing»"}-${attrs.version or "«version-missing»"}");
++  getNameWithVersion = attrs: attrs.name or "${attrs.pname or "«name-missing»"}-${attrs.version or "«version-missing»"}";
+ 
+   allowUnfree = config.allowUnfree
+     || builtins.getEnv "NIXPKGS_ALLOW_UNFREE" == "1";

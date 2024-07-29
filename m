@@ -1,41 +1,43 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] mujoco: 3.1.6 -> 3.2.0
-Date: Mon, 29 Jul 2024 22:20:27 +0000
-Message-ID: <327508.c2257107764@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 22:27:08 +0000
+Message-ID: <327508.c2257115073@nixpkgs.nixlore.dev>
 In-Reply-To: <327508@nixpkgs.nixlore.dev>
 References: <327508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327508#issuecomment-2257107764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327508#issuecomment-2257115073
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 327508` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 327508` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  26 packages marked as broken and skipped:
+  28 packages marked as broken and skipped:
 
 - python311Packages.bambi
 - python311Packages.bambi.dist
-- python311Packages.llama-index
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
-- python311Packages.llama-index.dist
+- python311Packages.distrax
+- python311Packages.distrax.dist
+- python311Packages.dm-sonnet
+- python311Packages.dm-sonnet.dist
+- python311Packages.elegy
+- python311Packages.elegy.dist
 - python311Packages.mhcflurry
 - python311Packages.mhcflurry.dist
 - python311Packages.n3fit
 - python311Packages.n3fit.dist
 - python311Packages.objax
 - python311Packages.objax.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
+- python311Packages.rlax
+- python311Packages.rlax.dist
+- python311Packages.tensorflow-datasets
+- python311Packages.tensorflow-datasets.dist
 - python311Packages.tf2onnx
 - python311Packages.tf2onnx.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
+- python311Packages.treex
+- python311Packages.treex.dist
 - python311Packages.trfl
 - python311Packages.trfl.dist
 - python312Packages.shimmy
@@ -43,16 +45,26 @@ Result of `nixpkgs-review pr 327508` run on aarch64-linux [1](https://github.com
 - python312Packages.torchrl
 - python312Packages.torchrl.dist
 
-  6 packages failed to build:
+  16 packages failed to build:
 
 - python311Packages.k-diffusion
 - python311Packages.k-diffusion.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
 - python311Packages.llama-index-readers-file
 - python311Packages.llama-index-readers-file.dist
 - python311Packages.llama-index-readers-s3
 - python311Packages.llama-index-readers-s3.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
 
-  139 packages built:
+  151 packages built:
 
 - mujoco
 - python311Packages.arviz
@@ -67,18 +79,28 @@ Result of `nixpkgs-review pr 327508` run on aarch64-linux [1](https://github.com
 - python311Packages.cleanlab.dist
 - python311Packages.corner
 - python311Packages.corner.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
 - python311Packages.dm-control
 - python311Packages.dm-control.dist
 - python311Packages.dm-env
 - python311Packages.dm-env.dist
+- python311Packages.dm-haiku
+- python311Packages.dm-haiku.dist
 - python311Packages.dm-tree
 - python311Packages.dm-tree.dist
 - python311Packages.edward
 - python311Packages.edward.dist
 - python311Packages.equinox
 - python311Packages.equinox.dist
+- python311Packages.evosax
+- python311Packages.evosax.dist
 - python311Packages.fastai
 - python311Packages.fastai.dist
+- python311Packages.flax
+- python311Packages.flax.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
 - python311Packages.jaxopt
 - python311Packages.jaxopt.dist
 - python311Packages.keras
@@ -166,6 +188,8 @@ Result of `nixpkgs-review pr 327508` run on aarch64-linux [1](https://github.com
 - python311Packages.textacy.dist
 - python311Packages.textnets
 - python311Packages.textnets.dist
+- python311Packages.vqgan-jax
+- python311Packages.vqgan-jax.dist
 - python311Packages.wandb
 - python311Packages.wandb.dist
 - python312Packages.arviz

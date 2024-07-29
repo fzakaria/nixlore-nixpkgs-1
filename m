@@ -1,15 +1,15 @@
-From: "JonBoyleCoding" <JonBoyleCoding@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Update request: ALVR 20.6.1 -> 20.8.1
-Date: Sun, 21 Jul 2024 22:29:47 +0000
-Message-ID: <305232.c2241794904@nixpkgs.nixlore.dev>
-In-Reply-To: <305232@nixpkgs.nixlore.dev>
-References: <305232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] build-support/php: add more `passthru` attributes
+Date: Mon, 29 Jul 2024 19:35:47 +0000
+Message-ID: <305256.c2256751009@nixpkgs.nixlore.dev>
+In-Reply-To: <305256@nixpkgs.nixlore.dev>
+References: <305256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/305232#issuecomment-2241794904
-X-GitHub-Login: JonBoyleCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305256#issuecomment-2256751009
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah - I see there is a PR in draft #308097 - I'll try things out from there.
+No feedback in time and loosing interests into this. Closing.

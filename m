@@ -1,23 +1,17 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos-option: rewrite as a nix script
-Date: Mon, 29 Jul 2024 16:26:09 +0000
-Message-ID: <313497.c2256379709@nixpkgs.nixlore.dev>
-In-Reply-To: <313497@nixpkgs.nixlore.dev>
-References: <313497@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 17:14:01 +0000
+Message-ID: <313497.rc1695582327@nixpkgs.nixlore.dev>
+In-Reply-To: <313497.patch.bda9821b11c3@nixpkgs.nixlore.dev>
+References: <313497@nixpkgs.nixlore.dev> <313497.patch.bda9821b11c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#issuecomment-2256379709
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#discussion_r1695582327
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-So I finally decided to use `resholve.mkDerivation`.
+> diff --git a/pkgs/tools/nix/nixos-option/nixos-option.8 b/pkgs/tools/nix/nixos-option/nixos-option.8
 
-`substitute`'s params are a little bit ugly as they can't be gathered into a string, and look even worse after formatting, and it cannot resolve dependencies, so it will make the script a bit stiff to write.
-
-`writeShellApplication` looks good at first, as we can simply replace `@...@` with `lib.replaceStrings` after `lib.readFile`, but we cannot easily add the manpage together with it, unless we add another layer of `symlinkJoin`, which seems a bit dull. So I wanted to add a `extraInstallCommands` like appimage builder does, but then I thought there's a reason behind calling it "write". It's not for more complex derivations.
-
-`resholve.mkDerivation` is kinda good, as it automatically completes executables to absolute paths and throws errors when dependencies are missing, which is nice to avoid impurity. It's just that we need to call `shellcheck` explicitly, but this can be written as a hook in the future, so there is nothing to complain about.
-
-More opinions are welcomed!
+The manpage still has some room for improvements, and I haven't figured out how's specifying a non-flake directory working. The `NIXOS_CONFIG` can still be useful but seems not implemented? Maybe just add some simple processing in the script

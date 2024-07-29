@@ -1,27 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] wavebox: 10.124.17-2 -> 10.127.10-2
-Date: Sun, 28 Jul 2024 18:21:08 +0000
-Message-ID: <324822.rc1694296145@nixpkgs.nixlore.dev>
-In-Reply-To: <324822.rc1672184214@nixpkgs.nixlore.dev>
-References: <324822@nixpkgs.nixlore.dev> <324822.rc1672184214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] `devShellTools`: add environment functions
+Date: Mon, 29 Jul 2024 08:00:40 +0000
+Message-ID: <324789.merged.1722240040@nixpkgs.nixlore.dev>
+In-Reply-To: <324789@nixpkgs.nixlore.dev>
+References: <324789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324822#discussion_r1694296145
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324789
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/wavebox/default.nix b/pkgs/applications/networking/instant-messengers/wavebox/default.nix
-> @@ -1,94 +1,153 @@
-> [...]
-> +, pulseSupport ? true, libpulseaudio
-> +
-> +, gsettings-desktop-schemas
-> +
-> +# For video acceleration via VA-API (--enable-features=VaapiVideoDecoder)
-> +, libvaSupport ? true, libva
-> +
-> +# For Vulkan support (--enable-features=Vulkan)
-
-Can this be removed?
+Merged into master as c38f9ee11374b922074a74343d187ce13fb206b5.

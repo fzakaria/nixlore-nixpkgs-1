@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.conda-libmamba-solver: 24.1.0 -> 24.7.0
-Date: Mon, 29 Jul 2024 11:51:31 +0000
-Message-ID: <330552.merged.1722253891@nixpkgs.nixlore.dev>
-In-Reply-To: <330552@nixpkgs.nixlore.dev>
-References: <330552@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_[Backport_release-24.05]_libcamera:_0.2.0_?= =?utf-8?q?=E2=86=92_0.3.0?=
+Date: Mon, 29 Jul 2024 11:57:14 +0000
+Message-ID: <330393.c2255737029@nixpkgs.nixlore.dev>
+In-Reply-To: <330393@nixpkgs.nixlore.dev>
+References: <330393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330552
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330393#issuecomment-2255737029
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a713ad960b9161b93f999925477529a6970f1341.
+Thanks for letting me know didn't got notifications for the original MR 🙏🏻

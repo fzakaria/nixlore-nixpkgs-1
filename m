@@ -1,49 +1,82 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nomad-driver-containerd: init at 0.9.4
-Date: Mon, 29 Jul 2024 04:50:11 +0000
-Message-ID: <330775@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nomad-driver-containerd: init at 0.9.4
+Date: Mon, 29 Jul 2024 04:50:12 +0000
+Message-ID: <330775.patch.af58c6c62102@nixpkgs.nixlore.dev>
+In-Reply-To: <330775@nixpkgs.nixlore.dev>
+References: <330775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330775/commits/af58c6c6210263a23a4f9d3bcae68f6263545fb4
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Repo found here: https://github.com/Roblox/nomad-driver-containerd
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../no/nomad-driver-containerd/package.nix    | 57 +++++++++++++++++++
+ 1 file changed, 57 insertions(+)
+ create mode 100644 pkgs/by-name/no/nomad-driver-containerd/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330775
-base-commit: 18cb69fb9baa1c4e425b425aff44089d8c4fbb15
+diff --git a/pkgs/by-name/no/nomad-driver-containerd/package.nix b/pkgs/by-name/no/nomad-driver-containerd/package.nix
+new file mode 100644
+index 000000000000..bf50bd1aeb62
+--- /dev/null
++++ b/pkgs/by-name/no/nomad-driver-containerd/package.nix
+@@ -0,0 +1,57 @@
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  fetchpatch,
++  containerd,
++}:
++
++buildGoModule rec {
++  pname = "nomad-driver-containerd";
++  version = "0.9.4";
++
++  src = fetchFromGitHub {
++    owner = "Roblox";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "sha256-11K1ACk2hhEi+sAlI932eKpyy82Md7j1edRWH2JJ8sI=";
++  };
++
++  # bump deps to fix CVE that isn't in a tagged release yet
++  patches = [
++    (fetchpatch {
++      url = "https://github.com/Roblox/nomad-driver-containerd/commit/80b9be1353f701b9d47d874923a9e8ffed4dbd98.patch";
++      hash = "sha256-d4C/YwemmZQAt0fTAnQkJVKn8cK4kmxB+wQEHycdn9U=";
++    })
++    (fetchpatch {
++      url = "https://github.com/Roblox/nomad-driver-containerd/commit/cc0da224669a8f85a8b695288fe5ea748fb270c2.patch";
++      hash = "sha256-W8ZOKMkv1814cPNyqTaXUGhh44WfMizZNL4cNX+FOqg=";
++    })
++  ];
++
++  # replace version in file as it's defined using const, and thus cannot be overriden by ldflags
++  postPatch = ''
++    substituteInPlace containerd/driver.go --replace-warn 'PluginVersion = "v0.9.3"' 'PluginVersion = "v${version}"'
++  '';
++
++  CGO_ENABLED = "1";
++
++  vendorHash = "sha256-OO+a5AqhB0tf6lyodhYl9HUSaWvtXWwevRHYy1Q6VoU=";
++  subPackages = [ "." ];
++
++  buildInputs = [ containerd ];
++
++  ldflags = [
++    "-s"
++    "-w"
++  ];
++
++  meta = with lib; {
++    homepage = "https://www.github.com/Roblox/nomad-driver-containerd";
++    description = "Containerd task driver for Nomad";
++    mainProgram = "nomad-driver-containerd";
++    platforms = platforms.linux;
++    license = licenses.asl20;
++    maintainers = with maintainers; [ techknowlogick ];
++  };
++}

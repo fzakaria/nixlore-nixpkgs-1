@@ -1,27 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "mushrowan" <mushrowan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] newsflash: 3.3.0 -> 3.3.2
-Date: Mon, 29 Jul 2024 14:56:36 +0000
-Message-ID: <326698.rc1695386430@nixpkgs.nixlore.dev>
-In-Reply-To: <326698.rc1695293792@nixpkgs.nixlore.dev>
-References: <326698@nixpkgs.nixlore.dev> <326698.rc1695293792@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: adenum (python-ldap-3.4.4 not supported for interpreter python3.12)
+Date: Mon, 29 Jul 2024 17:51:43 +0000
+Message-ID: <326942.c2256564248@nixpkgs.nixlore.dev>
+In-Reply-To: <326942@nixpkgs.nixlore.dev>
+References: <326942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326698#discussion_r1695386430
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326942#issuecomment-2256564248
+X-GitHub-Login: mushrowan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/feedreaders/newsflash/default.nix b/pkgs/applications/networking/feedreaders/newsflash/default.nix
-> @@ -28,44 +28,31 @@
-> [...]
-> -
->    postPatch = ''
->      patchShebangs build-aux/cargo.sh
-> +    meson rewrite kwargs set project / version '${finalAttrs.version}'
->    '';
->  
-> -  strictDeps = true;
-> +  # strictDeps = true;
-
-Oh idk may be a mistake
+seems to be fixed regarding mealie, on nixpkgs unstable commit b73c2221a46c13557b1b3be9c2070cc42cf01eb3.

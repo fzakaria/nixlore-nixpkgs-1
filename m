@@ -1,46 +1,70 @@
 From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] pkgs/top-level/config.nix: add options.packageOverrides
-Date: Mon, 29 Jul 2024 01:51:47 +0000
-Message-ID: <330753.patch.0e7bb498f270@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] pkgs/top-level/config.nix: add options.{permittedInsecurePackages,allowInsecurePredicate}
+Date: Mon, 29 Jul 2024 01:51:48 +0000
+Message-ID: <330753.patch.139f90426bee@nixpkgs.nixlore.dev>
 In-Reply-To: <330753@nixpkgs.nixlore.dev>
 References: <330753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330753/commits/0e7bb498f270c7238db8b98b896df60aba314232
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330753/commits/139f90426bee573334d45822afad00bda37848d0
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/config.nix | 17 +++++++++++++++++
- 1 file changed, 17 insertions(+)
+ pkgs/stdenv/generic/check-meta.nix |  2 +-
+ pkgs/top-level/config.nix          | 27 +++++++++++++++++++++++++++
+ 2 files changed, 28 insertions(+), 1 deletion(-)
 
+diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+index c1e83827f7ac..be2713e6885c 100644
+--- a/pkgs/stdenv/generic/check-meta.nix
++++ b/pkgs/stdenv/generic/check-meta.nix
+@@ -123,7 +123,7 @@ let
+     !allowUnfree &&
+     !allowUnfreePredicate attrs;
+ 
+-  allowInsecureDefaultPredicate = x: builtins.elem (getNameWithVersion x) (config.permittedInsecurePackages or []);
++  allowInsecureDefaultPredicate = x: elem (getNameWithVersion x) config.permittedInsecurePackages;
+   allowInsecurePredicate = x: (config.allowInsecurePredicate or allowInsecureDefaultPredicate) x;
+ 
+   hasAllowedInsecure = attrs:
 diff --git a/pkgs/top-level/config.nix b/pkgs/top-level/config.nix
-index f47e36f7ed98..64ba911c0026 100644
+index 64ba911c0026..b848f82f2ae2 100644
 --- a/pkgs/top-level/config.nix
 +++ b/pkgs/top-level/config.nix
-@@ -182,6 +182,23 @@ let
-       feature = "build packages with ROCm support by default";
+@@ -170,6 +170,33 @@ let
+       '';
      };
  
-+    packageOverrides = mkOption {
-+      type = types.functionTo types.raw;
-+      default = lib.id;
-+      defaultText = literalExpression ''lib.id'';
-+      example = literalExpression ''
-+        pkgs: rec {
-+          foo = pkgs.foo.override { /* ... */ };
-+        };
-+      '';
++    permittedInsecurePackages = mkOption {
++      type = types.listOf types.str;
++      default = [ ];
 +      description = ''
-+        A function that takes the current nixpkgs instance (`pkgs`) as an argument
-+        and returns a modified set of packages.
++        List of insecure package names that are permitted.
++        Only takes effect if [`config.allowInsecurePredicate`](#opt-allowInsecurePredicate) is left as default
++        or is written to use the values in this option.
 +
-+        See [Modify packages via `packageOverrides`](#sec-modify-via-packageOverrides).
++        See [Installing insecure packages](#sec-allow-insecure).
 +      '';
 +    };
 +
-     showDerivationWarnings = mkOption {
-       type = types.listOf (types.enum [ "maintainerless" ]);
-       default = [ ];
++    allowInsecurePredicate = mkOption {
++      type = types.functionTo types.bool;
++      defaultText = literalExpression ''
++        pkg:
++        builtins.elem (pkg.name
++          or "''${pkg.pname or "«name-missing»"}-''${pkg.version or "«version-missing»"}"
++        ) config.permittedInsecurePackages
++      '';
++      description = ''
++        A function that specifies whether a given insecure package may be permitted.
++
++        See [Installing insecure packages](#sec-allow-insecure).
++      '';
++    };
++
+     cudaSupport = mkMassRebuild {
+       type = types.bool;
+       default = false;

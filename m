@@ -1,27 +1,39 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "pacjo" <pacjo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.http-ece: 1.2.0 -> 1.2.1; modernize
-Date: Mon, 29 Jul 2024 17:37:22 +0000
-Message-ID: <330771.rc1695622186@nixpkgs.nixlore.dev>
-In-Reply-To: <330771.rc1695066422@nixpkgs.nixlore.dev>
-References: <330771@nixpkgs.nixlore.dev> <330771.rc1695066422@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_pixelorama_0.11.4_=E2=86=92_1.0?=
+Date: Mon, 29 Jul 2024 17:39:34 +0000
+Message-ID: <330905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330771#discussion_r1695622186
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330905
+X-GitHub-Login: pacjo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/http-ece/default.nix b/pkgs/development/python-modules/http-ece/default.nix
-> @@ -18,25 +19,33 @@ buildPythonPackage rec {
-> [...]
->  
-> -  postPatch = ''
-> -    substituteInPlace setup.py \
-> -      --replace-fail '"nose",' "" \
-> -      --replace-fail '"coverage",' ""
-> -  '';
-> +  patches = [
-> +    (fetchpatch2 {
+https://github.com/Orama-Interactive/Pixelorama/releases/tag/v1.0
 
-It's https://github.com/web-push-libs/encrypted-content-encoding/pull/76, and since there's an active discussion currently with the maintainer about merging it, I'll mark this as draft, and if it gets merged I'll update the patch here(or just fetchfromgithub the commit instead)
+- Package name: Pixelorama
+- Latest released version: 1.0
+
+- Current version on the unstable channel: 0.11.4
+- Current version on the stable/release channel: 0.11.4
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@felschr
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330905

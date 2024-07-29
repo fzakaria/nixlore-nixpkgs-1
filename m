@@ -1,27 +1,27 @@
-From: "Tochiaha" <Tochiaha@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pcre2-py: init at 0.4.0
-Date: Mon, 29 Jul 2024 13:16:24 +0000
-Message-ID: <330193.rc1695215085@nixpkgs.nixlore.dev>
-In-Reply-To: <330193.rc1695204340@nixpkgs.nixlore.dev>
-References: <330193@nixpkgs.nixlore.dev> <330193.rc1695204340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: improve gcc compatibility
+Date: Mon, 29 Jul 2024 13:19:02 +0000
+Message-ID: <330316.rc1695221552@nixpkgs.nixlore.dev>
+In-Reply-To: <330316.rc1694914368@nixpkgs.nixlore.dev>
+References: <330316@nixpkgs.nixlore.dev> <330316.rc1694914368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330193#discussion_r1695215085
-X-GitHub-Login: Tochiaha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330316#discussion_r1695221552
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pcre2-py/default.nix b/pkgs/development/python-modules/pcre2-py/default.nix
-> @@ -0,0 +1,85 @@
+> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+> @@ -436,10 +436,16 @@ let
 > [...]
-> +  pyproject = true;
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "grtetrault";
-> +    repo = "pcre2.py";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-mivw+IITO6GTj3OnoE+nb4K2nZQRWk8OWWXIGnIYn/o=";
-> +    fetchSubmodules = true;
+> +              "-Wno-unused-private-field"
+> +              "-Wno-implicit-function-declaration"
+> +            ];
+>            nixSupport.cc-ldflags = lib.optionals (
+>              !stdenv.targetPlatform.isWasm && !stdenv.targetPlatform.isFreeBSD
+> -          ) [ "-L${targetLlvmLibraries.libunwind}/lib" ];
+> +          ) [ "-L${targetLlvmLibraries.libunwind}/lib" ]
+> +            ++ lib.optional (lib.versionAtLeast metadata.release_version "17") "--undefined-version";
 
-for this it needs python wrapped pcre2 https://github.com/ComplianceAsCode/content
+These are actually marked as errors by default by Clang, we disable them so we can actually build packages and not have a million PR's.

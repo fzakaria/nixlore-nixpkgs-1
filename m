@@ -1,55 +1,52 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] [24.05] docker: move default from 24.x to 25.x, docker_24 mark as vulnerable, docker_{25,26}: bump
-Date: Mon, 29 Jul 2024 13:35:42 +0000
-Message-ID: <330861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] docker: move default from 24.x to 25.x
+Date: Mon, 29 Jul 2024 13:35:43 +0000
+Message-ID: <330861.patch.dbef07c3e596@nixpkgs.nixlore.dev>
+In-Reply-To: <330861@nixpkgs.nixlore.dev>
+References: <330861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330861/commits/dbef07c3e596446ecd013aacc9f6d9651c799d75
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Manual backport of #330109.
+24.x is no longer maintained as of February 1, 2024[1].
+It did not (yet?) receive a fix for CVE-2024-41110.
 
-Docker version `24.x` is [no longer maintained](https://github.com/moby/moby/pull/46772#discussion_r1686464084) as of February 1, 2024.
-It did not (yet?) receive a fix for [CVE-2024-41110](https://github.com/moby/moby/security/advisories/GHSA-v23v-6jw2-98fq) .
+According to [1] 25.x will be the next LTS version, use that version to
+reduce risk of possible breakage.
 
-Here we bump the default to `25.x` for NixOS 24.05, to reduce the risk of breakage. `25.x` is supposedly [the future LTS version](https://github.com/moby/moby/pull/46772#discussion_r1686464084).
-
-Related to https://github.com/NixOS/nixpkgs/issues/328275.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1] https://github.com/moby/moby/pull/46772#discussion_r1686464084
 ---
+ nixos/doc/manual/release-notes/rl-2405.section.md | 2 ++
+ pkgs/top-level/all-packages.nix                   | 2 +-
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330861
-base-commit: 2cf7af75a82a13cda0510a2fde05c42a6fc52489
+diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+index 6ac5c9d45a58..0e7ab50d0f32 100644
+--- a/nixos/doc/manual/release-notes/rl-2405.section.md
++++ b/nixos/doc/manual/release-notes/rl-2405.section.md
+@@ -57,6 +57,8 @@ In addition to numerous new and upgraded packages, this release has the followin
+ 
+ - Plasma 6 is now available and can be installed with `services.desktopManager.plasma6.enable = true;`. Plasma 5 will likely be deprecated in the next release (24.11). Note that Plasma 6 runs as Wayland by default, and the X11 session needs to be explicitly selected if necessary.
+ 
++- Docker now defaults to 25.x, because version 24.x stopped receiving security updates and bug fixes after [February 1, 2024](https://github.com/moby/moby/pull/46772#discussion_r1686464084).
++
+ ## New Services {#sec-release-24.05-new-services}
+ 
+ <!-- Please keep entries alphabetically sorted. -->
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 759d7dab2f4a..61b0409c106f 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30261,7 +30261,7 @@ with pkgs;
+   inherit (callPackage ../applications/virtualization/docker {})
+     docker_24 docker_25 docker_26 docker_27;
+ 
+-  docker = docker_24;
++  docker = docker_25;
+   docker-client = docker.override { clientOnly = true; };
+ 
+   docker-gc = callPackage ../applications/virtualization/docker/gc.nix { };

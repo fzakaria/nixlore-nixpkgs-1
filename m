@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pavucontrol: 5.0 -> 6.0 and a refactor
-Date: Mon, 29 Jul 2024 15:34:50 +0000
-Message-ID: <330873.r2205314557@nixpkgs.nixlore.dev>
-In-Reply-To: <330873@nixpkgs.nixlore.dev>
-References: <330873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] serie: init at 0.1.0
+Date: Mon, 29 Jul 2024 15:35:49 +0000
+Message-ID: <330843.rc1695447660@nixpkgs.nixlore.dev>
+In-Reply-To: <330843.rc1695432541@nixpkgs.nixlore.dev>
+References: <330843@nixpkgs.nixlore.dev> <330843.rc1695432541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330873#pullrequestreview-2205314557
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330843#discussion_r1695447660
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Commits related to `meta` can be squashed
+> diff --git a/pkgs/by-name/se/serie/package.nix b/pkgs/by-name/se/serie/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "serie";
+> +  version = "0.1.0";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "lusingander";
+> +    repo = pname;
+
+You're absolutely right.

@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.fish-bd: init at 1.3.3
+Subject: Re: [PATCH 0/1] fishPlugins.plugin-sudope: init at 0-unstable-2021-04-11
 Date: Mon, 29 Jul 2024 19:28:16 +0000
-Message-ID: <318932.c2256735536@nixpkgs.nixlore.dev>
-In-Reply-To: <318932@nixpkgs.nixlore.dev>
-References: <318932@nixpkgs.nixlore.dev>
+Message-ID: <318936.c2256735558@nixpkgs.nixlore.dev>
+In-Reply-To: <318936@nixpkgs.nixlore.dev>
+References: <318936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318932#issuecomment-2256735536
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318936#issuecomment-2256735558
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

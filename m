@@ -1,21 +1,21 @@
-From: "drakon64" <drakon64@users.noreply.github.com>
+From: "kkoniuszy" <kkoniuszy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
-Date: Mon, 29 Jul 2024 19:20:34 +0000
-Message-ID: <330917.c2256721898@nixpkgs.nixlore.dev>
+Date: Mon, 29 Jul 2024 19:21:04 +0000
+Message-ID: <330917.c2256722989@nixpkgs.nixlore.dev>
 In-Reply-To: <330917@nixpkgs.nixlore.dev>
 References: <330917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#issuecomment-2256721898
-X-GitHub-Login: drakon64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#issuecomment-2256722989
+X-GitHub-Login: kkoniuszy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
->
->    (Package updates) Added a release notes entry if the change is major or breaking
->    (Module updates) Added a release notes entry if the change is significant
->    (Module addition) Added a release notes entry if adding a new NixOS module
+Just applying the patches is not enough. CachyOS kernels also have some config changes that are applied conditionally in the `PKGBUILD` depending on some configuration flags. 
 
-I've looked through the categories in the release notes and I'm not convinced this fits in any of them
+For example, it sets some options depending on the scheduler type: https://github.com/CachyOS/linux-cachyos/blob/9dbb31a8ae936730d4850af48dc892ea65876c81/linux-cachyos/PKGBUILD#L301-L310
+
+You would have to check which config changes get applied for e.g. the default config (sched_ext + bore) and replicate them here, passing similar configuration flags in `structuredExtraConfig`. 
+
+There are also changes in the kernel config file itself – they're mostly irrelevant config syncs from the Arch Linux default kernel, but there are sometimes notable changes such as this one: https://github.com/CachyOS/linux-cachyos/commit/ad001a5708e240e21a8a55785c58dcbd7aa72e1f. You'd also have to replicate that here to get a similar kernel.

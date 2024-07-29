@@ -1,15 +1,32 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Tarinaky" <Tarinaky@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: PySide6 rebuilds Qt WebEngine
-Date: Mon, 29 Jul 2024 00:29:18 +0000
-Message-ID: <330736.c2254732324@nixpkgs.nixlore.dev>
-In-Reply-To: <330736@nixpkgs.nixlore.dev>
-References: <330736@nixpkgs.nixlore.dev>
+Subject: Package request: box86
+Date: Mon, 29 Jul 2024 00:30:16 +0000
+Message-ID: <330750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330736#issuecomment-2254732324
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330750
+X-GitHub-Login: Tarinaky
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes sense. Hopefully we can hear back from the original PR author about whether this is truly necessary or not. Letting the two Pythons coexist in the same dependency tree *should* be a core strength of Nix…
+**Project description**
+
+Box86 lets you run x86 Linux programs (such as games) on non-x86 Linux systems, like ARM
+
+**Metadata**
+
+* homepage URL: https://box86.org/
+* source URL: https://github.com/ptitSeb/box86
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/330750

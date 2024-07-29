@@ -1,30 +1,19 @@
-From: "Robert Hensing" <robert@roberthensing.nl>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] shell.nix: Set name
-Date: Mon, 29 Jul 2024 08:32:59 +0000
-Message-ID: <330822.patch.3bc9864e0425@nixpkgs.nixlore.dev>
-In-Reply-To: <330822@nixpkgs.nixlore.dev>
-References: <330822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.habanero: Drop nose dependency; modernize
+Date: Mon, 29 Jul 2024 08:35:50 +0000
+Message-ID: <330768.r2204296144@nixpkgs.nixlore.dev>
+In-Reply-To: <330768@nixpkgs.nixlore.dev>
+References: <330768@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330822/commits/3bc9864e0425354742ae53e718743bee006d8b0c
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330768#pullrequestreview-2204296144
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- shell.nix | 1 +
- 1 file changed, 1 insertion(+)
+Approved.
 
-diff --git a/shell.nix b/shell.nix
-index 6de2ff12daac..265d45085aeb 100644
---- a/shell.nix
-+++ b/shell.nix
-@@ -28,6 +28,7 @@ let
- in
- curPkgs
- // pkgs.mkShellNoCC {
-+  name = "nixpkgs";
-   inputsFrom = [
-     fmt.shell
-   ];
+Wen you are doing modernization it would be cool if you also could also replace `repo = pname;` with `repo = "habanero;"`
+
+Reviewed-by: jopejoe1 <jopejoe1@users.noreply.github.com>

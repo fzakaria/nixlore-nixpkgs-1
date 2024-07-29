@@ -1,35 +1,49 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pwvucontrol: add johnrtitor as maintainer
-Date: Mon, 29 Jul 2024 15:18:42 +0000
-Message-ID: <330880.patch.0a69e1935a7a@nixpkgs.nixlore.dev>
-In-Reply-To: <330880@nixpkgs.nixlore.dev>
-References: <330880@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] serie: init at 0.1.0
+Date: Mon, 29 Jul 2024 15:19:42 +0000
+Message-ID: <330843.c2256223678@nixpkgs.nixlore.dev>
+In-Reply-To: <330843@nixpkgs.nixlore.dev>
+References: <330843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330880/commits/0a69e1935a7a6607466c4f214f3828fecc6731f1
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330843#issuecomment-2256223678
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/pwvucontrol/default.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+This doesn't look right.
+Here's the result I'm getting after formatting:
 
-diff --git a/pkgs/applications/audio/pwvucontrol/default.nix b/pkgs/applications/audio/pwvucontrol/default.nix
-index 80c0917e0ce8..2726f1bedcab 100644
---- a/pkgs/applications/audio/pwvucontrol/default.nix
-+++ b/pkgs/applications/audio/pwvucontrol/default.nix
-@@ -77,7 +77,11 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Pipewire Volume Control";
-     homepage = "https://github.com/saivert/pwvucontrol";
-     license = lib.licenses.gpl3Plus;
--    maintainers = with lib.maintainers; [ figsoda Guanran928 ];
-+    maintainers = with lib.maintainers; [
-+      figsoda
-+      Guanran928
-+      johnrtitor
-+    ];
-     mainProgram = "pwvucontrol";
-     platforms = lib.platforms.linux;
-   };
+```nix
+{
+  lib,
+  fetchFromGitHub,
+  rustPlatform,
+}:
+
+rustPlatform.buildRustPackage rec {
+  pname = "serie";
+  version = "0.1.0";
+
+  src = fetchFromGitHub {
+    owner = "lusingander";
+    repo = pname;
+    rev = "v${version}";
+    hash = "sha256-81DXu5SSL5TWtnIDBWCWlatRtEL00h4vOnRA0HuTInQ=";
+  };
+
+  cargoHash = "sha256-Vx3UGsWvudW33CFGU8rS+QCANxG7aXBf0zkYJxcUVps=";
+
+  # requires a git repository
+  doCheck = false;
+
+  meta = with lib; {
+    description = "A rich git commit graph in your terminal, like magic";
+    homepage = "https://github.com/lusingander/serie";
+    license = with licenses; [ mit ];
+    maintainers = with maintainers; [ matthiasbeyer ];
+    mainProgram = "serie";
+  };
+}
+```

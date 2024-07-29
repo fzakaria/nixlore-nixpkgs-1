@@ -1,71 +1,95 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.botorch: 0.11.1 -> 0.11.3
-Date: Mon, 29 Jul 2024 19:43:38 +0000
-Message-ID: <330924.patch.22e506be5754@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.ax-platform: 0.4.0 -> 0.4.1
+Date: Mon, 29 Jul 2024 19:43:39 +0000
+Message-ID: <330924.patch.b88ea493fc93@nixpkgs.nixlore.dev>
 In-Reply-To: <330924@nixpkgs.nixlore.dev>
 References: <330924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330924/commits/22e506be575421540e7a9f4d7af3773ac2d42c59
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330924/commits/b88ea493fc9387d64db96b0678f123361e752dde
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/botorch/compare/refs/tags/v0.11.1...v0.11.3
+Diff: https://github.com/facebook/ax/compare/refs/tags/0.4.0...0.4.1
 
-Changelog: https://github.com/pytorch/botorch/blob/v0.11.3/CHANGELOG.md
+Changelog: https://github.com/facebook/Ax/releases/tag/0.4.1
 ---
- pkgs/development/python-modules/botorch/default.nix | 13 +++++++------
- 1 file changed, 7 insertions(+), 6 deletions(-)
+ .../python-modules/ax-platform/default.nix    | 22 ++++++-------------
+ 1 file changed, 7 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/python-modules/botorch/default.nix b/pkgs/development/python-modules/botorch/default.nix
-index 9a5d003475aa..da41939cde90 100644
---- a/pkgs/development/python-modules/botorch/default.nix
-+++ b/pkgs/development/python-modules/botorch/default.nix
-@@ -8,7 +8,6 @@
-   pyro-ppl,
+diff --git a/pkgs/development/python-modules/ax-platform/default.nix b/pkgs/development/python-modules/ax-platform/default.nix
+index 079dcdaf3ebf..f0d274ef85ae 100644
+--- a/pkgs/development/python-modules/ax-platform/default.nix
++++ b/pkgs/development/python-modules/ax-platform/default.nix
+@@ -2,17 +2,14 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  ax-platform,
+   botorch,
+   ipywidgets,
+   jinja2,
+   pandas,
+   plotly,
+-  python,
    setuptools,
    setuptools-scm,
+   typeguard,
 -  wheel,
-   torch,
-   scipy,
-   pytestCheckHook,
-@@ -16,20 +15,19 @@
+   hypothesis,
+   mercurial,
+   pyfakefs,
+@@ -23,23 +20,22 @@
  
  buildPythonPackage rec {
-   pname = "botorch";
--  version = "0.11.1";
+   pname = "ax-platform";
+-  version = "0.4.0";
 -  format = "pyproject";
-+  version = "0.11.3";
++  version = "0.4.1";
 +  pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "pytorch";
--    repo = pname;
-+    repo = "botorch";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-YX/G46U09y/VZuWZhKY8zU0Y+bf0NKumzSGYUWvrq/0=";
-+    hash = "sha256-AtRU5KC8KlkxMCU0OUAHDFK7BsPO3TbRmmzDGV7+yVk=";
+     owner = "facebook";
+     repo = "ax";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-dj6Gig8N4oLtcZLwPl4QDHG/FwA2nFBtYxSARnWiJJU=";
++    hash = "sha256-ygMMMKY5XsoQGp9yUMFAQqkSUlXNBJCb8xgGE10db4U=";
    };
  
-   build-system = [
+-  nativeBuildInputs = [
++  build-system = [
      setuptools
      setuptools-scm
 -    wheel
    ];
  
-   dependencies = [
-@@ -48,9 +46,12 @@ buildPythonPackage rec {
+-  propagatedBuildInputs = [
++  dependencies = [
+     botorch
+     ipywidgets
+     jinja2
+@@ -51,7 +47,7 @@ buildPythonPackage rec {
  
-   nativeCheckInputs = [ pytestCheckHook ];
+   env.ALLOW_BOTORCH_LATEST = "1";
  
-+  disabledTests = [ "test_all_cases_covered" ];
-+
-   pythonImportsCheck = [ "botorch" ];
+-  checkInputs = [
++  nativeCheckInputs = [
+     hypothesis
+     mercurial
+     pyfakefs
+@@ -83,12 +79,8 @@ buildPythonPackage rec {
+   ];
+   pythonImportsCheck = [ "ax" ];
  
+-  # Many portions of the test suite fail under Python 3.12
+-  doCheck = lib.versions.majorMinor python.version != "3.12";
+-
+-  passthru.tests.check = ax-platform.overridePythonAttrs { doCheck = true; };
+-
    meta = with lib; {
-+    changelog = "https://github.com/pytorch/botorch/blob/${src.rev}/CHANGELOG.md";
-     description = "Bayesian Optimization in PyTorch";
-     homepage = "https://botorch.org";
++    changelog = "https://github.com/facebook/Ax/releases/tag/${version}";
+     description = "Ax is an accessible, general-purpose platform for understanding, managing, deploying, and automating adaptive experiments";
+     homepage = "https://ax.dev/";
      license = licenses.mit;

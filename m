@@ -1,45 +1,37 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Franz Pletz" <fpletz@fnordicwalking.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] viceroy: 0.10.1 -> 0.10.2
-Date: Tue, 30 Jul 2024 01:33:41 +0000
-Message-ID: <330985.patch.9e748e3b5103@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] iperf3: 3.16 -> 3.17.1
+Date: Tue, 30 Jul 2024 01:33:42 +0000
+Message-ID: <330985.patch.610555ad4ae6@nixpkgs.nixlore.dev>
 In-Reply-To: <330985@nixpkgs.nixlore.dev>
 References: <330985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/9e748e3b51030a0a30e4cb2a74d412e568d4e9b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/610555ad4ae680190d9d6f208597f0ed69c08178
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9b49c19908817acf0a99d41f1a110fcd57bd4c27)
+(cherry picked from commit dd3219954a6f441427dde730dd8f51cb9642b161)
 ---
- pkgs/development/tools/viceroy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/networking/iperf/3.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/viceroy/default.nix b/pkgs/development/tools/viceroy/default.nix
-index e2eb4ac2a4a5..973db805a092 100644
---- a/pkgs/development/tools/viceroy/default.nix
-+++ b/pkgs/development/tools/viceroy/default.nix
-@@ -2,18 +2,18 @@
+diff --git a/pkgs/tools/networking/iperf/3.nix b/pkgs/tools/networking/iperf/3.nix
+index ffb1d5c4627a..69f8e4249339 100644
+--- a/pkgs/tools/networking/iperf/3.nix
++++ b/pkgs/tools/networking/iperf/3.nix
+@@ -2,11 +2,11 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "viceroy";
--  version = "0.10.1";
-+  version = "0.10.2";
+ stdenv.mkDerivation rec {
+   pname = "iperf";
+-  version = "3.16";
++  version = "3.17.1";
  
-   src = fetchFromGitHub {
-     owner = "fastly";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-B6+ooPsKSsZNVyf9ObRM+iXYCsev3hztst4lU2z1p7A=";
-+    hash = "sha256-ZzzEKpD32mHn1qae002rtKNEmv2Spf3yvxpYZqHmx/I=";
+   src = fetchurl {
+     url = "https://downloads.es.net/pub/iperf/iperf-${version}.tar.gz";
+-    hash = "sha256-zHQMa76hBDmMw+RmvvxRWiWJbsheRKZi1fSnZ7nPcT4=";
++    hash = "sha256-hEBMqEMbWV6GxHPY8j2LsQKBAAHxX+r2EO/9OzGHiKo=";
    };
  
-   buildInputs = lib.optional stdenv.isDarwin Security;
- 
--  cargoHash = "sha256-vu/x5SAHUx/L/gBQ22spXHHpc39E+Eg7olFNRimVB2s=";
-+  cargoHash = "sha256-4Zmgp9QKyxCArQicYJ7/8Rn15wfnYVoiWAA919p3Njo=";
- 
-   cargoTestFlags = [
-     "--package viceroy-lib"
+   buildInputs = [ openssl ] ++ lib.optionals stdenv.isLinux [ lksctp-tools ];

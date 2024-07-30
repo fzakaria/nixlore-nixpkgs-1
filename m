@@ -1,70 +1,16 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "ahydronous" <ahydronous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: migrate to pytest-cov-stub
-Date: Tue, 30 Jul 2024 18:47:45 +0000
-Message-ID: <331138.c2258989557@nixpkgs.nixlore.dev>
-In-Reply-To: <331138@nixpkgs.nixlore.dev>
-References: <331138@nixpkgs.nixlore.dev>
+Subject: Re: Can't set custom fonts in NixOS 24.05 / Gnome 46 because Gnome can't locate the fonts
+Date: Tue, 30 Jul 2024 18:51:02 +0000
+Message-ID: <331103.c2258997244@nixpkgs.nixlore.dev>
+In-Reply-To: <331103@nixpkgs.nixlore.dev>
+References: <331103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331138#issuecomment-2258989557
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331103#issuecomment-2258997244
+X-GitHub-Login: ahydronous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331138` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  52 packages built:
-
-- python311Packages.aiojobs
-- python311Packages.aiojobs.dist
-- python311Packages.ambee
-- python311Packages.ambee.dist
-- python311Packages.anonip
-- python311Packages.anonip.dist
-- python311Packages.batchspawner
-- python311Packages.batchspawner.dist
-- python311Packages.birch
-- python311Packages.birch.dist
-- python311Packages.cachier
-- python311Packages.cachier.dist
-- python311Packages.cemm
-- python311Packages.cemm.dist
-- python311Packages.githubkit
-- python311Packages.githubkit.dist
-- python311Packages.hickle
-- python311Packages.hickle.dist
-- python311Packages.oauthenticator
-- python311Packages.oauthenticator.dist
-- python311Packages.pymarshal
-- python311Packages.pymarshal.dist
-- python311Packages.pytest-postgresql
-- python311Packages.pytest-postgresql.dist
-- python311Packages.toggl-cli
-- python311Packages.toggl-cli.dist
-- python312Packages.aiojobs
-- python312Packages.aiojobs.dist
-- python312Packages.ambee
-- python312Packages.ambee.dist
-- python312Packages.anonip
-- python312Packages.anonip.dist
-- python312Packages.batchspawner
-- python312Packages.batchspawner.dist
-- python312Packages.birch
-- python312Packages.birch.dist
-- python312Packages.cachier
-- python312Packages.cachier.dist
-- python312Packages.cemm
-- python312Packages.cemm.dist
-- python312Packages.githubkit
-- python312Packages.githubkit.dist
-- python312Packages.hickle
-- python312Packages.hickle.dist
-- python312Packages.oauthenticator
-- python312Packages.oauthenticator.dist
-- python312Packages.pymarshal
-- python312Packages.pymarshal.dist
-- python312Packages.pytest-postgresql
-- python312Packages.pytest-postgresql.dist
-- python312Packages.toggl-cli
-- python312Packages.toggl-cli.dist
+Thanks for clarifying!
+Now I'm not sure if this still classifies as a bug, or if it is just (yet another) breaking change by Gnome..

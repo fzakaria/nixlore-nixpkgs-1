@@ -1,18 +1,29 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "d-brasher" <d-brasher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] echidna: fix build on aarch64-darwin
-Date: Tue, 30 Jul 2024 21:03:25 +0000
-Message-ID: <331080.c2259205595@nixpkgs.nixlore.dev>
-In-Reply-To: <331080@nixpkgs.nixlore.dev>
-References: <331080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amd-ucodegen: init at 0-unstable-2017-06-07
+Date: Tue, 30 Jul 2024 21:05:39 +0000
+Message-ID: <331119.rc1697593700@nixpkgs.nixlore.dev>
+In-Reply-To: <331119.rc1697504644@nixpkgs.nixlore.dev>
+References: <331119@nixpkgs.nixlore.dev> <331119.rc1697504644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331080#issuecomment-2259205595
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331119#discussion_r1697593700
+X-GitHub-Login: d-brasher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> It seems it changed the indentation completely, was that intentional? I tried to run nixfmt, it seems accepting both versions (yours and the one before). If not necessary, I think we shouldn't create such a big formating change.
+> diff --git a/pkgs/by-name/am/amd-ucodegen/package.nix b/pkgs/by-name/am/amd-ucodegen/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    repo = "amd-ucodegen";
+> +    rev = "0d34b54e396ef300d0364817e763d2c7d1ffff02";
+> +    hash = "sha256-pgmxzd8tLqdQ8Kmmhl05C5tMlCByosSrwx2QpBu3UB0=";
+> +  };
+> +
+> +  strictDeps = true;
+> +
+> +  patches = [ ./validate-family-not-id.patch ];
 
-Well, I saw CI fail on nixfmt so ran the provided command which produced the second commit.
-I don't have an opinion myself either way.
+The fork is directly used for the [amd-zen-ucode-platomav](https://aur.archlinux.org/cgit/aur.git/tree/PKGBUILD?h=amd-zen-ucode-platomav) package in the Arch AUR (by the package maintainer themselves). 
+
+I don't really know if the fork is "maintained" or simply created ad-hoc.

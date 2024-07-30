@@ -1,15 +1,15 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresqlPackages.pgvecto-rs: 0.2.1 -> 0.3.0
-Date: Tue, 30 Jul 2024 00:17:05 +0000
-Message-ID: <321617.c2257231034@nixpkgs.nixlore.dev>
-In-Reply-To: <321617@nixpkgs.nixlore.dev>
-References: <321617@nixpkgs.nixlore.dev>
+Subject: Re: Mealie failing to launch with `PermissionError: [Errno 13] Permission denied: '/run/secrets'` after updating to 1.9.0
+Date: Tue, 30 Jul 2024 02:43:51 +0000
+Message-ID: <321623.c2257351685@nixpkgs.nixlore.dev>
+In-Reply-To: <321623@nixpkgs.nixlore.dev>
+References: <321623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321617#issuecomment-2257231034
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321623#issuecomment-2257351685
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've rebased this on master and it builds now. I had to do a small change to `buildPgrxExtension` since upstream removed the `pg_test` feature from their crate.
+Somebody opened a PR to get this fixed upstream: https://github.com/mealie-recipes/mealie/pull/3948

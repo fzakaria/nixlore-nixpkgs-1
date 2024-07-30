@@ -1,17 +1,17 @@
-From: "tu-maurice" <tu-maurice@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update fishnet to 2.9.3, use pre-compiled binaries
-Date: Tue, 30 Jul 2024 12:48:15 +0000
-Message-ID: <330860.c2258270716@nixpkgs.nixlore.dev>
-In-Reply-To: <330860@nixpkgs.nixlore.dev>
-References: <330860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {qt5,qt6}.qtwebengine: add patches for FFmpeg 7
+Date: Tue, 30 Jul 2024 12:49:00 +0000
+Message-ID: <330648.r2207596452@nixpkgs.nixlore.dev>
+In-Reply-To: <330648@nixpkgs.nixlore.dev>
+References: <330648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330860#issuecomment-2258270716
-X-GitHub-Login: tu-maurice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330648#pullrequestreview-2207596452
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd rather vote to keep fishnet source based, maybe you could provide it as fishnet-bin instead?
+Approved.
 
-Edit: like there's also "firefox" and "firefox-bin"
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

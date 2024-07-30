@@ -1,22 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snapper: fix build
-Date: Tue, 30 Jul 2024 17:12:46 +0000
-Message-ID: <331120.c2258829621@nixpkgs.nixlore.dev>
-In-Reply-To: <331120@nixpkgs.nixlore.dev>
-References: <331120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lan-mouse: 0.8.0 -> 0.9.1
+Date: Tue, 30 Jul 2024 17:15:03 +0000
+Message-ID: <331066.merged.1722359703@nixpkgs.nixlore.dev>
+In-Reply-To: <331066@nixpkgs.nixlore.dev>
+References: <331066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331120#issuecomment-2258829621
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331066
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331120` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- btrfs-assistant
-- snapper
-- snapper-gui
-- snapper-gui.dist
+Merged into master as cc470d92a2ccc408e5284474b27595ee90c397b0.

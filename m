@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.duckdb-engine: 0.13.0 -> 0.13.1
-Date: Tue, 30 Jul 2024 20:51:51 +0000
-Message-ID: <331000.merged.1722372711@nixpkgs.nixlore.dev>
-In-Reply-To: <331000@nixpkgs.nixlore.dev>
-References: <331000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] faiss.passthru.tests: unbreak eval
+Date: Tue, 30 Jul 2024 20:52:42 +0000
+Message-ID: <330687.c2259189726@nixpkgs.nixlore.dev>
+In-Reply-To: <330687@nixpkgs.nixlore.dev>
+References: <330687@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331000
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330687#issuecomment-2259189726
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as af46c32a8b1e4ef3f92e22d82bc1be984e900440.
+> Doe sit work for you? Fails the eval for me as:
+
+Nope, it's broken. Sorry, I thought I'd wait for Ofborg and then I lost pulse on this one. Back on it

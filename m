@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] path-of-building.data: 2.47.2 -> 2.47.3
-Date: Tue, 30 Jul 2024 07:44:23 +0000
-Message-ID: <331036.merged.1722325463@nixpkgs.nixlore.dev>
-In-Reply-To: <331036@nixpkgs.nixlore.dev>
-References: <331036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 1.5.0 -> 1.5.1
+Date: Tue, 30 Jul 2024 07:45:02 +0000
+Message-ID: <330833.c2257691279@nixpkgs.nixlore.dev>
+In-Reply-To: <330833@nixpkgs.nixlore.dev>
+References: <330833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331036
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330833#issuecomment-2257691279
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1eafe22c88bfc4fd391bd9e7832bedebb68cecbf.
+mpv failure on x86_64-linux is python websockets' tests being flaky as usual

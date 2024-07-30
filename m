@@ -1,15 +1,15 @@
-From: "srhb" <srhb@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cudaPackages: drop outdated aliases
-Date: Tue, 30 Jul 2024 07:26:32 +0000
-Message-ID: <331017.c2257658752@nixpkgs.nixlore.dev>
-In-Reply-To: <331017@nixpkgs.nixlore.dev>
-References: <331017@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] cups: add patch for CVE-2024-35235
+Date: Tue, 30 Jul 2024 07:27:15 +0000
+Message-ID: <330650.c2257659927@nixpkgs.nixlore.dev>
+In-Reply-To: <330650@nixpkgs.nixlore.dev>
+References: <330650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331017#issuecomment-2257658752
-X-GitHub-Login: srhb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330650#issuecomment-2257659927
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge Alright, how's this? I had to jump some hoops to allow the empty aliases infrastructure to pass CI checks, but nothing too bad I suppose.
+@risicle: why draft?

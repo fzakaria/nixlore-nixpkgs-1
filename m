@@ -1,35 +1,83 @@
-From: "MattKang" <2027430+MattKang@users.noreply.github.com>
+From: "mattkang" <2027430+mattkang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add mattkang
-Date: Tue, 30 Jul 2024 04:08:10 +0000
-Message-ID: <331006.patch.876b7e256419@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.mdformat-wikilink: init at 0.2.0
+Date: Tue, 30 Jul 2024 04:08:11 +0000
+Message-ID: <331006.patch.0034d8f39325@nixpkgs.nixlore.dev>
 In-Reply-To: <331006@nixpkgs.nixlore.dev>
 References: <331006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331006/commits/876b7e256419a1493bf34146073eaa315f7b95e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331006/commits/0034d8f393259017124b9f74b12702b1bc9e45bc
 X-GitHub-Login: mattkang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../mdformat-wikilink/default.nix             | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  1 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mdformat-wikilink/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 12f86d649603..5c224ebff586 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -12667,6 +12667,12 @@
-     githubId = 279868;
-     name = "Matti Kariluoma";
-   };
-+  mattkang = {
-+    email = "wavy-wisdom-volley@duck.com";
-+    github = "mattkang";
-+    githubId = 2027430;
-+    name = "Matthew Kang";
+diff --git a/pkgs/development/python-modules/mdformat-wikilink/default.nix b/pkgs/development/python-modules/mdformat-wikilink/default.nix
+new file mode 100644
+index 000000000000..0c3c119a632b
+--- /dev/null
++++ b/pkgs/development/python-modules/mdformat-wikilink/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  markdown-it-py,
++  mdformat,
++  pytestCheckHook,
++  pytest-cov-stub,
++}:
++
++buildPythonPackage rec {
++  pname = "mdformat-wikilink";
++  version = "0.2.0";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "tmr232";
++    repo = "mdformat-wikilink";
++    tag = "v${version}";
++    hash = "sha256-KOPh9iZfb3GCvslQeYBgqNaOyqtWi2llkaiWE7nmcJo=";
 +  };
-   mattpolzin = {
-     email = "matt.polzin@gmail.com";
-     github = "mattpolzin";
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    markdown-it-py
++    mdformat
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov-stub
++  ];
++
++  pythonImportsCheck = [ "mdformat_wikilink" ];
++
++  meta = {
++    description = "Mdformat plugin for ensuring that wiki-style links are preserved during formatting";
++    homepage = "https://github.com/tmr232/mdformat-wikilink";
++    changelog = "https://github.com/tmr232/mdformat-wikilink/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ mattkang ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7c4cc55a5389..b94d2dcd005b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7517,6 +7517,7 @@ self: super: with self; {
+   mdformat-simple-breaks = callPackage ../development/python-modules/mdformat-simple-breaks { };
+   mdformat-tables = callPackage ../development/python-modules/mdformat-tables { };
+   mdformat-toc = callPackage ../development/python-modules/mdformat-toc { };
++  mdformat-wikilink = callPackage ../development/python-modules/mdformat-wikilink { };
+ 
+   mdit-py-plugins = callPackage ../development/python-modules/mdit-py-plugins { };
+ 

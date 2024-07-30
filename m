@@ -1,17 +1,31 @@
-From: "malt3" <malt3@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_bazel=5F7_7.1.2_=E2=86=92_7.3.x?=
-Date: Tue, 30 Jul 2024 06:39:07 +0000
-Message-ID: <318833.c2257581133@nixpkgs.nixlore.dev>
-In-Reply-To: <318833@nixpkgs.nixlore.dev>
-References: <318833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.plugin-sudope: init at 0-unstable-2021-04-11
+Date: Tue, 30 Jul 2024 06:40:12 +0000
+Message-ID: <318936.rc1696393079@nixpkgs.nixlore.dev>
+In-Reply-To: <318936.patch.caacc20216aa@nixpkgs.nixlore.dev>
+References: <318936@nixpkgs.nixlore.dev> <318936.patch.caacc20216aa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318833#issuecomment-2257581133
-X-GitHub-Login: malt3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318936#discussion_r1696393079
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bazel 7.3 will have a fully functional vendoring command!
+> diff --git a/pkgs/shells/fish/plugins/plugin-sudope.nix b/pkgs/shells/fish/plugins/plugin-sudope.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  lib,
+> +  buildFishPlugin,
+> +  fetchFromGitHub,
+> +  unstableGitUpdater,
+> +}:
+> +buildFishPlugin {
+> +  pname = "plugin-sudope";
+> +  version = "unstable-2021-04-11";
 
-https://github.com/bazelbuild/bazel/releases/tag/7.3.0rc1
+Unstable versions should start with `0` (see [Package Naming](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-naming))
+
+```suggestion
+  version = "0-unstable-2021-04-11";
+```

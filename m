@@ -1,39 +1,29 @@
-From: "pcasaretto" <pcasaretto@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Tue, 30 Jul 2024 12:55:29 +0000
-Message-ID: <330303.c2258284771@nixpkgs.nixlore.dev>
-In-Reply-To: <330303@nixpkgs.nixlore.dev>
-References: <330303@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_python312Packages.python-etcd:_0.4.5_->_0.5.0-u?= =?utf-8?q?nstable-2023-10-31;_dr=E2=80=A6?=
+Date: Tue, 30 Jul 2024 13:06:15 +0000
+Message-ID: <330438.rc1696931819@nixpkgs.nixlore.dev>
+In-Reply-To: <330438.patch.e061d3e939d4@nixpkgs.nixlore.dev>
+References: <330438@nixpkgs.nixlore.dev> <330438.patch.e061d3e939d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2258284771
-X-GitHub-Login: pcasaretto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330438#discussion_r1696931819
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done! However, I'm feeling the need to refactor the code as there are too many conditional expressions.
-I've seen a couple of packages use callPackage to split the code in more files.
-I was thinking of taking a different approach and keep all the common attributes in the main file and then deep merging the attributes of a OS specific secondary file.
-Darwin for example would add `postPatch`, `makeWrapper` to `nativeBuildInputs`, etc.
-While linux would add `autoPatchelfHook`, its related attributes and customization of `postInstall`.
-WDYT?
+> diff --git a/pkgs/development/python-modules/python-etcd/default.nix b/pkgs/development/python-modules/python-etcd/default.nix
+> @@ -1,41 +1,48 @@
+> [...]
+> +    pytestCheckHook
+> +    etcd_3_4
+> +    mock
+> +    pyopenssl
+> +  ];
+>  
+> -  # Some issues with etcd not in path even though most tests passed
+> -  doCheck = false;
 
-*edit
+enabling tests broke aarch64 and this was merged before ofborg had a chance to make this visible. please consider being a bit more patient to avoid breakage.
 
-Here's a draft of what I came up with:
-
-```nix
-  osSpecificAttributes =
-    if stdenv.isLinux then
-      (import ./linux.nix) (inputs // { patterns_src = patterns_src; })
-    else if stdenv.isDarwin then
-      (import ./darwin.nix) (inputs // { patterns_src = patterns_src; })
-    else
-      throw "Unsupported system";
-
-in
-stdenv'.mkDerivation (
-  finalAttrs:
-  osSpecificAttributes ({
-```
+here's one solution, or we could try upgrading the etcd dependency. https://github.com/NixOS/nixpkgs/pull/331082

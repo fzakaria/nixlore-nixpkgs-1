@@ -1,165 +1,24 @@
 From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] dotnet: use unpacked packages in store
-Date: Tue, 30 Jul 2024 12:18:08 +0000
-Message-ID: <327651.c2258213530@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jul 2024 13:03:06 +0000
+Message-ID: <327651.c2258300752@nixpkgs.nixlore.dev>
 In-Reply-To: <327651@nixpkgs.nixlore.dev>
 References: <327651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327651#issuecomment-2258213530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327651#issuecomment-2258300752
 X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is actually breaking some tests, like `nexusmods-app.tests.help`:
 
-  147 packages built:
+```
+Unhandled exception. System.IO.FileNotFoundException: Could not load file or assembly 'Microsoft.Extensions.Hosting.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60'. The system cannot find the file specified.
 
-- ArchiSteamFarm
-- alttpr-opentracker
-- am2rlauncher
-- avalonia-ilspy
-- azure-functions-core-tools
-- beatsabermodmanager
-- bicep
-- bililiverecorder
-- blendfarm
-- boogie
-- btcpayserver
-- btcpayserver-altcoins
-- cavalier
-- celeste64
-- certdump
-- csharp-ls
-- csharpier
-- csharprepl
-- cyclonedx-cli
-- dafny
-- denaro
-- depotdownloader
-- discordchatexporter-cli
-- dotnet-aspnetcore
-- dotnet-aspnetcore_7
-- dotnet-aspnetcore_8
-- dotnet-outdated
-- dotnet-runtime
-- dotnet-runtime_7
-- dotnet-runtime_8
-- dotnet-sdk
-- dotnet-sdk_7
-- dotnet-sdk_8
-- dotnetCorePackages.aspnetcore_9_0
-- dotnetCorePackages.dotnet_8.aspnetcore
-- dotnetCorePackages.dotnet_8.runtime
-- dotnetCorePackages.dotnet_8.sdk
-- dotnetCorePackages.dotnet_8.sdk.artifacts
-- dotnetCorePackages.dotnet_8.sdk.packages
-- dotnetCorePackages.dotnet_8.vmr
-- dotnetCorePackages.dotnet_9.aspnetcore
-- dotnetCorePackages.dotnet_9.runtime
-- dotnetCorePackages.dotnet_9.sdk
-- dotnetCorePackages.dotnet_9.sdk.artifacts
-- dotnetCorePackages.dotnet_9.sdk.packages
-- dotnetCorePackages.dotnet_9.vmr
-- dotnetCorePackages.nugetPackageHook
-- dotnetCorePackages.patchNupkgs
-- dotnetCorePackages.runtime_9_0
-- dotnetCorePackages.sdk_6_0_1xx
-- dotnetCorePackages.sdk_7_0_1xx
-- dotnetCorePackages.sdk_7_0_3xx
-- dotnetCorePackages.sdk_8_0_1xx
-- dotnetCorePackages.sdk_9_0
-- eventstore
-- fable
-- famistudio
-- fantomas
-- formula
-- fsautocomplete
-- galaxy-buds-client
-- garnet
-- gh-gei
-- git-credential-manager
-- github-runner
-- gitversion
-- godot3-mono
-- godot3-mono-debug-server
-- godot3-mono-export-templates
-- godot3-mono-headless
-- godot3-mono-headless.dev
-- godot3-mono-headless.man
-- godot3-mono-server
-- godot3-mono.dev
-- godot3-mono.man
-- ilspycmd
-- inklecate
-- jackett
-- jellyfin
-- jetbrains.clion
-- jetbrains.rider
-- kavita
-- knossosnet
-- kryptor
-- libation
-- lidarr
-- lubelogger
-- lumafly
-- marksman
-- mqttmultimeter
-- msbuild
-- naps2
-- nbxplorer
-- netcoredbg
-- networkminer
-- nexusmods-app
-- nexusmods-app-unfree
-- nuget-to-nix
-- omnisharp-roslyn
-- openra
-- opentabletdriver
-- openutau
-- osu-lazer
-- pablodraw
-- parabolic
-- pbm
-- pinta
-- pre-commit
-- pre-commit.dist
-- prowlarr
-- ps3-disc-dumper
-- pupdate
-- python311Packages.asteroid-filterbanks
-- python311Packages.asteroid-filterbanks.dist
-- python311Packages.clr-loader
-- python311Packages.clr-loader.dist
-- python311Packages.pyannote-audio
-- python311Packages.pyannote-audio.dist
-- python311Packages.pythonnet
-- python311Packages.pythonnet.dist
-- python312Packages.asteroid-filterbanks
-- python312Packages.asteroid-filterbanks.dist
-- python312Packages.clr-loader
-- python312Packages.clr-loader.dist
-- python312Packages.pyannote-audio
-- python312Packages.pyannote-audio.dist
-- python312Packages.pythonnet
-- python312Packages.pythonnet.dist
-- radarr
-- readarr
-- retrospy
-- roslyn
-- roslyn-ls
-- ryujinx
-- scarab
-- slskd
-- sonarr
-- space-station-14-launcher
-- tagger
-- technitium-dns-server
-- tone
-- torrentstream
-- vintagestory
-- wasabibackend
-- whisper-ctranslate2
-- whisper-ctranslate2.dist
-- xivlauncher
+File name: 'Microsoft.Extensions.Hosting.Abstractions, Version=8.0.0.0, Culture=neutral, PublicKeyToken=adb9793829ddae60'
+/build/.attr-0l2nkwhif96f51f4amnlf414lhl4rv9vh8iffyp431v6s28gsr90: line 1:     5 Aborted                 (core dumped) /nix/store/riv0cmlbvkfydvglbgcc5iip6fdhjnm7-nexusmods-app-0.4.1/bin/NexusMods.App --help
+```
+
+Working on that now.

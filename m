@@ -1,47 +1,45 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/13] python312Packages.anonip: migrate to pytest-cov-stub
-Date: Tue, 30 Jul 2024 18:24:04 +0000
-Message-ID: <331138.patch.e35285ff7800@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/13] python312Packages.batchspawner: migrate to pytest-cov-stub
+Date: Tue, 30 Jul 2024 18:24:05 +0000
+Message-ID: <331138.patch.dff11779749b@nixpkgs.nixlore.dev>
 In-Reply-To: <331138@nixpkgs.nixlore.dev>
 References: <331138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331138/commits/e35285ff78001a16e180782b219b7b02b958f647
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331138/commits/dff11779749b668ada60b9fdfb4e3a9eeeb4fc73
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/anonip/default.nix | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/batchspawner/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/anonip/default.nix b/pkgs/development/python-modules/anonip/default.nix
-index b4aa2652bf0a..6982aa47b297 100644
---- a/pkgs/development/python-modules/anonip/default.nix
-+++ b/pkgs/development/python-modules/anonip/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
-+  pytest-cov-stub,
+diff --git a/pkgs/development/python-modules/batchspawner/default.nix b/pkgs/development/python-modules/batchspawner/default.nix
+index c9499f7c3473..b3320cc775f3 100644
+--- a/pkgs/development/python-modules/batchspawner/default.nix
++++ b/pkgs/development/python-modules/batchspawner/default.nix
+@@ -8,6 +8,7 @@
+   jupyterhub,
    pythonOlder,
+   pytest-asyncio,
++  pytest-cov-stub,
+   pytestCheckHook,
  }:
  
-@@ -20,12 +21,10 @@ buildPythonPackage rec {
-     sha256 = "0cssdcridadjzichz1vv1ng7jwphqkn8ihh83hpz9mcjmxyb94qc";
-   };
+@@ -35,13 +36,9 @@ buildPythonPackage rec {
+     jupyterhub
+   ];
  
--  nativeCheckInputs = [ pytestCheckHook ];
--
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace " --cov=anonip --cov-report=term-missing --no-cov-on-fail" ""
+-  preCheck = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "--cov=batchspawner" ""
 -  '';
-+  nativeCheckInputs = [
-+    pytestCheckHook
+-
+   nativeCheckInputs = [
+     pytest-asyncio
 +    pytest-cov-stub
-+  ];
- 
-   pytestFlagsArray = [ "tests.py" ];
+     pytestCheckHook
+   ];
  

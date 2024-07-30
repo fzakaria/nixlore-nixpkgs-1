@@ -1,17 +1,17 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL2: 2.30.4 -> 2.30.5
-Date: Tue, 30 Jul 2024 04:33:47 +0000
-Message-ID: <324512.r2206615718@nixpkgs.nixlore.dev>
-In-Reply-To: <324512@nixpkgs.nixlore.dev>
-References: <324512@nixpkgs.nixlore.dev>
+Subject: Re: Second monitor stops working after nvidia update
+Date: Tue, 30 Jul 2024 04:46:54 +0000
+Message-ID: <324252.c2257453221@nixpkgs.nixlore.dev>
+In-Reply-To: <324252@nixpkgs.nixlore.dev>
+References: <324252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324512#pullrequestreview-2206615718
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324252#issuecomment-2257453221
+X-GitHub-Login: SpiderUnderUrBed
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+https://imgur.com/a/FiAgvhK
 
-Reviewed-by: tobim <tobim@users.noreply.github.com>
+I have a different issue from when i last posted about this, any idea anyone?

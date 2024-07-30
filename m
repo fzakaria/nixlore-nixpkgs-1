@@ -1,32 +1,53 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] todoman: migrate to pytest-cov-stub
-Date: Tue, 30 Jul 2024 17:05:09 +0000
-Message-ID: <331129.patch.1147e0b3a142@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.strt: migrate to pytest-cov-stub
+Date: Tue, 30 Jul 2024 17:05:10 +0000
+Message-ID: <331129.patch.1e94f981f587@nixpkgs.nixlore.dev>
 In-Reply-To: <331129@nixpkgs.nixlore.dev>
 References: <331129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331129/commits/1147e0b3a1425eddb94325a5842cccdba39c0fb4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331129/commits/1e94f981f5872430fbb8f3297b20bcb889e1e9e2
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9fa22ab0f11c7e9210a8fc43be6a45985374df41)
+(cherry picked from commit f38a12b0c673b765044058417192331154200563)
 ---
- pkgs/applications/office/todoman/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/python-modules/strct/default.nix | 9 ++-------
+ 1 file changed, 2 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/office/todoman/default.nix b/pkgs/applications/office/todoman/default.nix
-index d53306e77904..24f912e2728a 100644
---- a/pkgs/applications/office/todoman/default.nix
-+++ b/pkgs/applications/office/todoman/default.nix
-@@ -46,7 +46,7 @@ python3.pkgs.buildPythonApplication rec {
-     hypothesis
+diff --git a/pkgs/development/python-modules/strct/default.nix b/pkgs/development/python-modules/strct/default.nix
+index f0a7a6bdf2dc..d1d24740e1f2 100644
+--- a/pkgs/development/python-modules/strct/default.nix
++++ b/pkgs/development/python-modules/strct/default.nix
+@@ -4,6 +4,7 @@
+   buildPythonPackage,
+   setuptools,
+   pytestCheckHook,
++  pytest-cov-stub,
+   sortedcontainers,
+ }:
+ 
+@@ -19,13 +20,6 @@ buildPythonPackage rec {
+     hash = "sha256-uPM2U+emZUCGqEhIeTBmaOu8eSfK4arqvv9bItBWpUs=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail  \
+-        '"--cov' \
+-        '#"--cov'
+-  '';
+-
+   # don't append .dev0 to version
+   env.RELEASING_PROCESS = "1";
+ 
+@@ -33,6 +27,7 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [
      pytestCheckHook
-     glibcLocales
--    pytest-cov
 +    pytest-cov-stub
+     sortedcontainers
    ];
  
-   LC_ALL = "en_US.UTF-8";

@@ -1,49 +1,50 @@
-From: "phiadaarr" <phiadaarr@users.noreply.github.com>
+From: "Philipp Arras" <c@philipp-arras.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.wat: 0.1.2 -> 0.3.0 and python3Packages.nuclear: 2.2.5 -> 2.3.1
-Date: Tue, 30 Jul 2024 11:27:25 +0000
-Message-ID: <331067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.nuclear: 2.2.5 -> 2.3.1
+Date: Tue, 30 Jul 2024 11:27:26 +0000
+Message-ID: <331067.patch.62bfaf2f8f99@nixpkgs.nixlore.dev>
+In-Reply-To: <331067@nixpkgs.nixlore.dev>
+References: <331067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331067/commits/62bfaf2f8f9906d645c05172b4ffd71e888010fc
 X-GitHub-Login: phiadaarr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update wat and nuclear together, since nuclear is the key dependency of wat.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/nuclear/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331067
-base-commit: 42e81cc7a766798c9da9dcca50763daf3a198f67
+diff --git a/pkgs/development/python-modules/nuclear/default.nix b/pkgs/development/python-modules/nuclear/default.nix
+index ac7d35419835..5daade948aa8 100644
+--- a/pkgs/development/python-modules/nuclear/default.nix
++++ b/pkgs/development/python-modules/nuclear/default.nix
+@@ -13,14 +13,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "nuclear";
+-  version = "2.2.5";
++  version = "2.3.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "igrek51";
+     repo = "nuclear";
+     rev = version;
+-    hash = "sha256-JuO7BKmlQE6bWKqy1QvX5U4A9YkKu/4ouTSJh9R7JGo=";
++    hash = "sha256-UeU803SYMBLSWXjuxtWP2R2dBumRom+qsj2ljTiYFm0=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -39,10 +39,6 @@ buildPythonPackage rec {
+     # Disabled because test tries to install bash in a non-NixOS way
+     "tests/autocomplete/test_bash_install.py"
+   ];
+-  disabledTests = [
+-    # Setting the time zone in nix sandbox does not work - to be investigated
+-    "test_context_logger"
+-  ];
+   pythonImportsCheck = [ "nuclear" ];
+ 
+   meta = with lib; {

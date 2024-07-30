@@ -1,17 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatcc: fix build on clang15 darwin
-Date: Tue, 30 Jul 2024 18:59:03 +0000
-Message-ID: <331130.c2259010464@nixpkgs.nixlore.dev>
-In-Reply-To: <331130@nixpkgs.nixlore.dev>
-References: <331130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] udiskie: add meta.mainProgram
+Date: Tue, 30 Jul 2024 19:00:24 +0000
+Message-ID: <331134.r2208460579@nixpkgs.nixlore.dev>
+In-Reply-To: <331134@nixpkgs.nixlore.dev>
+References: <331134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331130#issuecomment-2259010464
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331134#pullrequestreview-2208460579
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build flatcc
+Why? udiskie is the daemon, but udiskie-{u,}mount are the CLIs to interact with.
 
-@DontEatOreo ping pong
+I don't think this fits guidelines. Use `lib.getExe'` if you need a specific binary.

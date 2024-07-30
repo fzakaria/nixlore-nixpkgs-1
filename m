@@ -1,18 +1,19 @@
-From: "jys1670" <jys1670@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: php-simplexml-8.1.2
-Date: Tue, 30 Jul 2024 18:53:07 +0000
-Message-ID: <331126.c2259000730@nixpkgs.nixlore.dev>
-In-Reply-To: <331126@nixpkgs.nixlore.dev>
-References: <331126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cmd-polkit: fix meta.mainProgram
+Date: Tue, 30 Jul 2024 18:53:14 +0000
+Message-ID: <331140.r2208448203@nixpkgs.nixlore.dev>
+In-Reply-To: <331140@nixpkgs.nixlore.dev>
+References: <331140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331126#issuecomment-2259000730
-X-GitHub-Login: jys1670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331140#pullrequestreview-2208448203
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also causes an lsp-plugins build failure.
+Approved.
 
-this is fixed in master 
-https://github.com/NixOS/nixpkgs/pull/330895
+LGTM, will merge once eval passes
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

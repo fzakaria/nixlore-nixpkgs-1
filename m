@@ -1,22 +1,27 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.greatfet: add missing dependencies
-Date: Tue, 30 Jul 2024 11:51:46 +0000
-Message-ID: <331055.c2258164968@nixpkgs.nixlore.dev>
-In-Reply-To: <331055@nixpkgs.nixlore.dev>
-References: <331055@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jul 2024 11:52:06 +0000
+Message-ID: <331055.rc1696830140@nixpkgs.nixlore.dev>
+In-Reply-To: <331055.rc1696751603@nixpkgs.nixlore.dev>
+References: <331055@nixpkgs.nixlore.dev> <331055.rc1696751603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331055#issuecomment-2258164968
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331055#discussion_r1696830140
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331055` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/greatfet/default.nix b/pkgs/development/python-modules/greatfet/default.nix
+> @@ -1,34 +1,54 @@
+> [...]
+> +    tqdm
+>    ];
+>  
+> +  # Tests seem to require devices (or simulators) which are
+> +  # not available in the build sandbox.
+>    doCheck = false;
+>  
+>    preBuild = ''
 
-  4 packages built:
-
-- python311Packages.greatfet
-- python311Packages.greatfet.dist
-- python312Packages.greatfet
-- python312Packages.greatfet.dist
+No it doesn't.

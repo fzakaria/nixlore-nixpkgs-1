@@ -1,15 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs: format generated code for elisp packages
-Date: Tue, 30 Jul 2024 11:09:11 +0000
-Message-ID: <331053.merged.1722337751@nixpkgs.nixlore.dev>
-In-Reply-To: <331053@nixpkgs.nixlore.dev>
-References: <331053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sigtop: 0.11.0 -> 0.12.0
+Date: Tue, 30 Jul 2024 11:11:41 +0000
+Message-ID: <330962.merged.1722337901@nixpkgs.nixlore.dev>
+In-Reply-To: <330962@nixpkgs.nixlore.dev>
+References: <330962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331053
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330962
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7abe27c0cb01dbd31f59873906e5dc537c5fbeb0.
+Merged into master as 42e81cc7a766798c9da9dcca50763daf3a198f67.

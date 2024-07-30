@@ -1,36 +1,29 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "d-brasher" <d-brasher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deconz: 2.26.3 -> 2.27.6
-Date: Tue, 30 Jul 2024 21:30:54 +0000
-Message-ID: <331165.patch.fbc594f5f818@nixpkgs.nixlore.dev>
-In-Reply-To: <331165@nixpkgs.nixlore.dev>
-References: <331165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amd-ucodegen: init at 0-unstable-2017-06-07
+Date: Tue, 30 Jul 2024 21:45:38 +0000
+Message-ID: <331119.rc1697639618@nixpkgs.nixlore.dev>
+In-Reply-To: <331119.rc1697504644@nixpkgs.nixlore.dev>
+References: <331119@nixpkgs.nixlore.dev> <331119.rc1697504644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331165/commits/fbc594f5f81868db3e63a66244b6c3d735674244
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331119#discussion_r1697639618
+X-GitHub-Login: d-brasher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/deconz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/am/amd-ucodegen/package.nix b/pkgs/by-name/am/amd-ucodegen/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    repo = "amd-ucodegen";
+> +    rev = "0d34b54e396ef300d0364817e763d2c7d1ffff02";
+> +    hash = "sha256-pgmxzd8tLqdQ8Kmmhl05C5tMlCByosSrwx2QpBu3UB0=";
+> +  };
+> +
+> +  strictDeps = true;
+> +
+> +  patches = [ ./validate-family-not-id.patch ];
 
-diff --git a/pkgs/servers/deconz/default.nix b/pkgs/servers/deconz/default.nix
-index 110048f9de28..eb2189bcd3db 100644
---- a/pkgs/servers/deconz/default.nix
-+++ b/pkgs/servers/deconz/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "deconz";
--  version = "2.26.3";
-+  version = "2.27.6";
- 
-   src = fetchurl {
-     url = "https://deconz.dresden-elektronik.de/ubuntu/beta/deconz-${version}-qt5.deb";
--    sha256 = "sha256-BE/apFPutNdhlS1NWRHdVcVrt/16aFfZ6zRcjphIlZA=";
-+    sha256 = "sha256-cEEkXVNyTP922Xgr5ekR9DX0n1uHy1dw77mlnVDRR1U=";
-   };
- 
-   nativeBuildInputs = [ dpkg autoPatchelfHook makeWrapper wrapQtAppsHook ];
+Actually, we could directly fetch https://github.com/AndyLavr/amd-ucodegen/compare/0d34b54e396ef300d0364817e763d2c7d1ffff02...dobo90:amd-ucodegen:7a3c51e821df96910ecb05b22f3e4866b4fb85b2.patch  if we don't want to use the fork.
+
+(I just learnt about adding `.patch` at the end of a GitHub link).

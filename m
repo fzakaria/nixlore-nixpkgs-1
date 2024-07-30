@@ -1,15 +1,22 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [Discussion] Should "unused code" that are "useful" in a file be removed (or commented out)?
-Date: Tue, 30 Jul 2024 13:20:37 +0000
-Message-ID: <331085.c2258337142@nixpkgs.nixlore.dev>
-In-Reply-To: <331085@nixpkgs.nixlore.dev>
-References: <331085@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.optimum: fix by relaxing dependency
+Date: Tue, 30 Jul 2024 13:21:27 +0000
+Message-ID: <331084.c2258338932@nixpkgs.nixlore.dev>
+In-Reply-To: <331084@nixpkgs.nixlore.dev>
+References: <331084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331085#issuecomment-2258337142
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331084#issuecomment-2258338932
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note: nixf-tidy currently lacks ignoring flags (in comments), but this is a planned feature.
+Result of `nixpkgs-review pr 331084` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist

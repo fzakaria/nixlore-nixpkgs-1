@@ -1,19 +1,21 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] serie: init at 0.1.0
-Date: Tue, 30 Jul 2024 12:30:19 +0000
-Message-ID: <330843.c2258236522@nixpkgs.nixlore.dev>
-In-Reply-To: <330843@nixpkgs.nixlore.dev>
-References: <330843@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mealie: 1.9.0 -> 1.11.0 + replace relative paths from source with nix store dir
+Date: Tue, 30 Jul 2024 12:37:48 +0000
+Message-ID: <331029.r2207571167@nixpkgs.nixlore.dev>
+In-Reply-To: <331029@nixpkgs.nixlore.dev>
+References: <331029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330843#issuecomment-2258236522
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331029#pullrequestreview-2207571167
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330843` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+LGTM, wondering whether the choice of putting `alembic.ini` at the root of the package is idiomatic to nixpkgs.
 
-- serie
+I'll approve, but would recommend asking about that choice on Matrix/Discourse.
+
+Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>

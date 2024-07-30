@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotfiles: 0.6.4 -> 0.6.5
-Date: Tue, 30 Jul 2024 20:53:54 +0000
-Message-ID: <331061.merged.1722372834@nixpkgs.nixlore.dev>
-In-Reply-To: <331061@nixpkgs.nixlore.dev>
-References: <331061@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qogir-kde: 0-unstable-2024-06-28 -> 0-unstable-2024-07-29
+Date: Tue, 30 Jul 2024 20:54:11 +0000
+Message-ID: <331057.r2208675084@nixpkgs.nixlore.dev>
+In-Reply-To: <331057@nixpkgs.nixlore.dev>
+References: <331057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331061
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331057#pullrequestreview-2208675084
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ebde12050320cc8fda917883d5a7ab2815b93edf.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

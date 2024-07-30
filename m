@@ -1,17 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "kkoniuszy" <kkoniuszy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] update fishnet to 2.9.3, use pre-compiled binaries
-Date: Tue, 30 Jul 2024 12:51:27 +0000
-Message-ID: <330860.c2258277119@nixpkgs.nixlore.dev>
-In-Reply-To: <330860@nixpkgs.nixlore.dev>
-References: <330860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
+Date: Tue, 30 Jul 2024 12:52:15 +0000
+Message-ID: <330917.rc1696911338@nixpkgs.nixlore.dev>
+In-Reply-To: <330917.rc1696823924@nixpkgs.nixlore.dev>
+References: <330917@nixpkgs.nixlore.dev> <330917.rc1696823924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330860#issuecomment-2258277119
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#discussion_r1696911338
+X-GitHub-Login: kkoniuszy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Compiling fishnet and its stockfish flavours takes 6 minutes on a powerful PC.
+> diff --git a/pkgs/os-specific/linux/kernel/generic.nix b/pkgs/os-specific/linux/kernel/generic.nix
+> @@ -63,9 +63,11 @@ lib.makeOverridable ({ # The kernel source tarball.
+> [...]
+> -, isZen      ? false
+> -, isLibre    ? false
+> -, isHardened ? false
+> +, isZen       ? false
+> +, isLibre     ? false
+> +, isHardened  ? false
+> +, isCachy     ? false
+> +, isCachyMain ? false
 
-That's not to long. You know how long electron takes?
+> isCachyMain is needed to prevent some out-of-tree modules being built that are included in the CachyOS patches.
+
+You could just check the kernel version, if it has CONFIG_CACHY and is 6.6 it would be the current LTS.

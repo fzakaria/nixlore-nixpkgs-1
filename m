@@ -1,27 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "vdemeester" <vdemeester@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] datalad-gooey: init at unstable-2024-02-20
-Date: Tue, 30 Jul 2024 09:36:59 +0000
-Message-ID: <329403.rc1696658113@nixpkgs.nixlore.dev>
-In-Reply-To: <329403.rc1695573756@nixpkgs.nixlore.dev>
-References: <329403@nixpkgs.nixlore.dev> <329403.rc1695573756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cni: 1.2.2 -> 1.2.3
+Date: Tue, 30 Jul 2024 09:56:59 +0000
+Message-ID: <329293.c2257956823@nixpkgs.nixlore.dev>
+In-Reply-To: <329293@nixpkgs.nixlore.dev>
+References: <329293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329403#discussion_r1696658113
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329293#issuecomment-2257956823
+X-GitHub-Login: vdemeester
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/da/datalad-gooey/package.nix b/pkgs/by-name/da/datalad-gooey/package.nix
-> @@ -0,0 +1,63 @@
-> [...]
-> +  fetchFromGitHub,
-> +  darwin,
-> +  stdenv,
-> +  git-annex,
-> +  qt6,
-> +}:
-> +
-> +python3.pkgs.buildPythonApplication {
+Result of `nixpkgs-review pr 329293` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-done
+  1 package built:
+
+- cni

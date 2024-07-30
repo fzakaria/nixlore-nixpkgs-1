@@ -1,21 +1,23 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mealie: 1.9.0 -> 1.11.0 + replace relative paths from source with nix store dir
-Date: Tue, 30 Jul 2024 12:37:48 +0000
-Message-ID: <331029.r2207571167@nixpkgs.nixlore.dev>
-In-Reply-To: <331029@nixpkgs.nixlore.dev>
-References: <331029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] meson: 1.5.0 -> 1.5.1
+Date: Tue, 30 Jul 2024 12:41:58 +0000
+Message-ID: <330833.r2207580431@nixpkgs.nixlore.dev>
+In-Reply-To: <330833@nixpkgs.nixlore.dev>
+References: <330833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331029#pullrequestreview-2207571167
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330833#pullrequestreview-2207580431
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-LGTM, wondering whether the choice of putting `alembic.ini` at the root of the package is idiomatic to nixpkgs.
+Built on both `aarch64-darwin` and `x64-linux` with:
 
-I'll approve, but would recommend asking about that choice on Matrix/Discourse.
+```
+nix build "github:nixos/nixpkgs/refs/pull/330833/head#meson" --print-out-paths
+```
 
-Reviewed-by: ambroisie <ambroisie@users.noreply.github.com>
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

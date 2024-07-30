@@ -1,28 +1,28 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "hlad" <hlad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sequoia-sq
-Date: Tue, 30 Jul 2024 16:25:05 +0000
-Message-ID: <331093.c2258741286@nixpkgs.nixlore.dev>
-In-Reply-To: <331093@nixpkgs.nixlore.dev>
-References: <331093@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gajim: 1.9.2 -> 1.9.3
+Date: Tue, 30 Jul 2024 16:25:25 +0000
+Message-ID: <331113@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331093#issuecomment-2258741286
-X-GitHub-Login: SamLukeYes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331113
+X-GitHub-Login: hlad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> #331099
+## Description of changes
 
-The checkPhase still fails with this PR applied, but it is a different error:
-```
-command=`cd "/build/.tmp0lUbIe" && SQ_CERT_STORE="/build/.tmp0lUbIe/cert-store" SQ_KEY_STORE="/build/.tmp0lUbIe/key-store" "/build/source/target/x86_64-unknown-linux-gnu/release/sq" "key" "generate" "--userid" "Alice <alice@example.org>"`
-code=1
-stdout=""
-stderr=```
-Error: While creating /homeless-shelter/.local/share/sequoia/revocation-certificates
-Caused by:
-    Permission denied (os error 13)
-```
+[https://gajim.org/post/2024-07-29-gajim-1.9.3-released/](https://gajim.org/post/2024-07-29-gajim-1.9.3-released/)
+[https://dev.gajim.org/gajim/gajim/-/blob/1.9.3/ChangeLog](https://dev.gajim.org/gajim/gajim/-/blob/1.9.3/ChangeLog)
 
-https://garnix.io/commit/bfb245cba346be48e93a44e9553fbd43e6bbe721
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331113
+base-commit: 7feaafb5f1dea9eb74186d8c40c2f6c095904429

@@ -1,27 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.greatfet: add missing dependencies
-Date: Tue, 30 Jul 2024 11:31:31 +0000
-Message-ID: <331055.rc1696805412@nixpkgs.nixlore.dev>
-In-Reply-To: <331055.rc1696751603@nixpkgs.nixlore.dev>
-References: <331055@nixpkgs.nixlore.dev> <331055.rc1696751603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/i2pd: actually fix, clean up a little bit
+Date: Tue, 30 Jul 2024 11:31:33 +0000
+Message-ID: <331038.c2258131288@nixpkgs.nixlore.dev>
+In-Reply-To: <331038@nixpkgs.nixlore.dev>
+References: <331038@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331055#discussion_r1696805412
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331038#issuecomment-2258131288
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/greatfet/default.nix b/pkgs/development/python-modules/greatfet/default.nix
-> @@ -1,34 +1,54 @@
-> [...]
-> +    tqdm
->    ];
->  
-> +  # Tests seem to require devices (or simulators) which are
-> +  # not available in the build sandbox.
->    doCheck = false;
->  
->    preBuild = ''
-
-That disables access to `..`, which we need to write the version
+`opts` was a list of strings and lists intermixed, which worked with `toString` because Nix, and didn't work with `concatStringsSep` because I somehow tested it wrong.

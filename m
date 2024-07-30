@@ -1,15 +1,15 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cni: 1.2.2 -> 1.2.3
-Date: Tue, 30 Jul 2024 12:29:35 +0000
-Message-ID: <329293.merged.1722342575@nixpkgs.nixlore.dev>
-In-Reply-To: <329293@nixpkgs.nixlore.dev>
-References: <329293@nixpkgs.nixlore.dev>
+Subject: Re: FIDO2 LUKS using systemd-cryptenroll is broken
+Date: Tue, 30 Jul 2024 12:38:20 +0000
+Message-ID: <329135.c2258251107@nixpkgs.nixlore.dev>
+In-Reply-To: <329135@nixpkgs.nixlore.dev>
+References: <329135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329293
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329135#issuecomment-2258251107
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a01463182f6dc102c9dfd759347ef86dc5e2887b.
+Is there a chance we can add a NixOS test for this using https://www.qemu.org/docs/master/system/devices/usb-u2f.html#u2f-emulated, similar to how we test cryptenroll with a vTPM?

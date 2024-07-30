@@ -1,22 +1,38 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] emacs.pkgs.melpaPackages: Refactor internal melpaDerivation fetcher invocation
+Subject: [PATCH 1/1] zchunk: 1.4.0 -> 1.5.1
 Date: Tue, 30 Jul 2024 04:12:33 +0000
-Message-ID: <330993.rc1696260807@nixpkgs.nixlore.dev>
-In-Reply-To: <330993.patch.d70672d92b2e@nixpkgs.nixlore.dev>
-References: <330993@nixpkgs.nixlore.dev> <330993.patch.d70672d92b2e@nixpkgs.nixlore.dev>
+Message-ID: <331007.patch.bb4519a2e73a@nixpkgs.nixlore.dev>
+In-Reply-To: <331007@nixpkgs.nixlore.dev>
+References: <331007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330993#discussion_r1696260807
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331007/commits/bb4519a2e73a96ac61ecbe480af1d8ea43030f32
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/libgenerated.nix b/pkgs/applications/editors/emacs/elisp-packages/libgenerated.nix
-> @@ -1,6 +1,9 @@
->  lib: self:
->  
->  let
-> +  inherit (lib) elemAt;
+---
+ pkgs/development/libraries/zchunk/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-nit: the style of this file is to explicitly use `lib.foo`.
+diff --git a/pkgs/development/libraries/zchunk/default.nix b/pkgs/development/libraries/zchunk/default.nix
+index dd35961d085f..3c15fba74275 100644
+--- a/pkgs/development/libraries/zchunk/default.nix
++++ b/pkgs/development/libraries/zchunk/default.nix
+@@ -11,13 +11,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "zchunk";
+-  version = "1.4.0";
++  version = "1.5.1";
+ 
+   src = fetchFromGitHub {
+     owner = "zchunk";
+     repo = pname;
+     rev = version;
+-    hash = "sha256-GiZM8Jh+v0US8xr90rySY0Ud3eAAl8UqLi162zDR3qw=";
++    hash = "sha256-X8qywx55TUVEOfYJMV5ARwyUdMjmN4hTmJQ6Upq5zyI=";
+   };
+ 
+   nativeBuildInputs = [

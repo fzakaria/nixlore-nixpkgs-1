@@ -1,15 +1,19 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] step-ca: fix hash
-Date: Tue, 30 Jul 2024 20:20:45 +0000
-Message-ID: <330616.c2259142209@nixpkgs.nixlore.dev>
-In-Reply-To: <330616@nixpkgs.nixlore.dev>
-References: <330616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {qt5,qt6}.qtwebengine: add patches for FFmpeg 7
+Date: Tue, 30 Jul 2024 20:21:11 +0000
+Message-ID: <330648.r2208608973@nixpkgs.nixlore.dev>
+In-Reply-To: <330648@nixpkgs.nixlore.dev>
+References: <330648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330616#issuecomment-2259142209
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330648#pullrequestreview-2208608973
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I asked, and there was no re-tag. Also, https://github.com/NixOS/nixpkgs/pull/326657 happened after the latest release was created on GitHub, so there is relatively high confidence there is no re-tag.
+Approved.
+
+Diff LGTM and I trust that you have done sufficient QA.
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

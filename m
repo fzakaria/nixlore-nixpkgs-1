@@ -1,27 +1,19 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.wfuzz: fix build on Python 3.12
-Date: Tue, 30 Jul 2024 19:54:31 +0000
-Message-ID: <329970.rc1697503194@nixpkgs.nixlore.dev>
-In-Reply-To: <329970.rc1697479334@nixpkgs.nixlore.dev>
-References: <329970@nixpkgs.nixlore.dev> <329970.rc1697479334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-terminal-exec: 0.10.0 -> 0.10.1
+Date: Tue, 30 Jul 2024 19:59:37 +0000
+Message-ID: <329743.c2259108581@nixpkgs.nixlore.dev>
+In-Reply-To: <329743@nixpkgs.nixlore.dev>
+References: <329743@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329970#discussion_r1697503194
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329743#issuecomment-2259108581
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/wfuzz/default.nix b/pkgs/development/python-modules/wfuzz/default.nix
-> @@ -29,9 +30,22 @@ buildPythonPackage rec {
-> [...]
-> +
->    postPatch = ''
->      substituteInPlace setup.py \
->        --replace "pyparsing>=2.4*" "pyparsing>=2.4"
-> +
-> +    # fix distutils use for Python 3.12
-> +    substituteInPlace src/wfuzz/plugin_api/base.py \
-> +      --replace "from distutils import util" "from setuptools._distutils import util"
+Result of `nixpkgs-review pr 329743` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-done
+  1 package built:
+
+- xdg-terminal-exec

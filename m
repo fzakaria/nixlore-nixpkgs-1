@@ -1,50 +1,255 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cinny-desktop: use hashRouter
-Date: Tue, 30 Jul 2024 12:23:42 +0000
-Message-ID: <331078@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cinny-desktop: migrate to pkgs/by-name, add ryand56 to maintainers
+Date: Tue, 30 Jul 2024 12:23:43 +0000
+Message-ID: <331078.patch.7ee29406613d@nixpkgs.nixlore.dev>
+In-Reply-To: <331078@nixpkgs.nixlore.dev>
+References: <331078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331078
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331078/commits/7ee29406613df8f7d7336d4e1df11f1b651a8b97
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Since Cinny is now rewriting to olm.wasm, force this option to rewrite in the desktop client
-Fixes #329859
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../cinny-desktop/default.nix                 | 104 ------------------
+ pkgs/by-name/ci/cinny-desktop/package.nix     | 104 ++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |   2 -
+ 3 files changed, 104 insertions(+), 106 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix
+ create mode 100644 pkgs/by-name/ci/cinny-desktop/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331078
-base-commit: 1ad352fd9ea96cebc7862782fa8d0d295c68ff15
+diff --git a/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix b/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix
+deleted file mode 100644
+index a7742b91e0c7..000000000000
+--- a/pkgs/applications/networking/instant-messengers/cinny-desktop/default.nix
++++ /dev/null
+@@ -1,104 +0,0 @@
+-{ lib
+-, stdenv
+-, darwin
+-, fetchFromGitHub
+-, rust
+-, rustPlatform
+-, cargo-tauri
+-, cinny
+-, copyDesktopItems
+-, wrapGAppsHook3
+-, pkg-config
+-, openssl
+-, dbus
+-, glib
+-, glib-networking
+-, libayatana-appindicator
+-, webkitgtk
+-, makeDesktopItem
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "cinny-desktop";
+-  # We have to be using the same version as cinny-web or this isn't going to work.
+-  version = "4.0.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "cinnyapp";
+-    repo = "cinny-desktop";
+-    rev = "v${version}";
+-    hash = "sha256-05T/2e5+st+vGQuO8lRw6KWz3+Qiqd14dCPvayyz5mo=";
+-  };
+-
+-  sourceRoot = "${src.name}/src-tauri";
+-
+-  cargoHash = "sha256-bM+V37PJAob/DA2jy2g69zUY99ZyZBzgO6djadbdiJw=";
+-
+-  postPatch = let
+-    cinny' =
+-      assert lib.assertMsg (cinny.version == version) "cinny.version (${cinny.version}) != cinny-desktop.version (${version})";
+-      cinny;
+-  in ''
+-    substituteInPlace tauri.conf.json \
+-      --replace '"distDir": "../cinny/dist",' '"distDir": "${cinny'}",'
+-    substituteInPlace tauri.conf.json \
+-      --replace '"cd cinny && npm run build"' '""'
+-  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
+-    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
+-      --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
+-  '';
+-
+-  postBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    cargo tauri build --bundles app --target "${rust.envVars.rustHostPlatform}"
+-  '';
+-
+-  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    install -DT icons/128x128@2x.png $out/share/icons/hicolor/256x256@2/apps/cinny.png
+-    install -DT icons/128x128.png $out/share/icons/hicolor/128x128/apps/cinny.png
+-    install -DT icons/32x32.png $out/share/icons/hicolor/32x32/apps/cinny.png
+-  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mkdir -p "$out/Applications/"
+-    cp -r "target/${rust.envVars.rustHostPlatform}/release/bundle/macos/Cinny.app" "$out/Applications/"
+-    ln -sf "$out/Applications/Cinny.app/Contents/MacOS/Cinny" "$out/bin/cinny"
+-  '';
+-
+-  nativeBuildInputs = [
+-    copyDesktopItems
+-    wrapGAppsHook3
+-    pkg-config
+-    cargo-tauri
+-  ];
+-
+-  buildInputs = [
+-    openssl
+-    dbus
+-    glib
+-  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    glib-networking
+-    libayatana-appindicator
+-    webkitgtk
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.DarwinTools
+-    darwin.apple_sdk.frameworks.WebKit
+-  ];
+-
+-  desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
+-    (makeDesktopItem {
+-      name = "cinny";
+-      exec = "cinny";
+-      icon = "cinny";
+-      desktopName = "Cinny";
+-      comment = meta.description;
+-      categories = [ "Network" "InstantMessaging" ];
+-    })
+-  ];
+-
+-  meta = {
+-    description = "Yet another matrix client for desktop";
+-    homepage = "https://github.com/cinnyapp/cinny-desktop";
+-    maintainers = with lib.maintainers; [ qyriad ];
+-    license = lib.licenses.agpl3Only;
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-    mainProgram = "cinny";
+-  };
+-}
+diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
+new file mode 100644
+index 000000000000..80d21e621e3b
+--- /dev/null
++++ b/pkgs/by-name/ci/cinny-desktop/package.nix
+@@ -0,0 +1,104 @@
++{ lib
++, stdenv
++, darwin
++, fetchFromGitHub
++, rust
++, rustPlatform
++, cargo-tauri
++, cinny
++, copyDesktopItems
++, wrapGAppsHook3
++, pkg-config
++, openssl
++, dbus
++, glib
++, glib-networking
++, libayatana-appindicator
++, webkitgtk
++, makeDesktopItem
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "cinny-desktop";
++  # We have to be using the same version as cinny-web or this isn't going to work.
++  version = "4.0.3";
++
++  src = fetchFromGitHub {
++    owner = "cinnyapp";
++    repo = "cinny-desktop";
++    rev = "v${version}";
++    hash = "sha256-05T/2e5+st+vGQuO8lRw6KWz3+Qiqd14dCPvayyz5mo=";
++  };
++
++  sourceRoot = "${src.name}/src-tauri";
++
++  cargoHash = "sha256-bM+V37PJAob/DA2jy2g69zUY99ZyZBzgO6djadbdiJw=";
++
++  postPatch = let
++    cinny' =
++      assert lib.assertMsg (cinny.version == version) "cinny.version (${cinny.version}) != cinny-desktop.version (${version})";
++      cinny;
++  in ''
++    substituteInPlace tauri.conf.json \
++      --replace '"distDir": "../cinny/dist",' '"distDir": "${cinny'}",'
++    substituteInPlace tauri.conf.json \
++      --replace '"cd cinny && npm run build"' '""'
++  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
++    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
++      --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
++  '';
++
++  postBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
++    cargo tauri build --bundles app --target "${rust.envVars.rustHostPlatform}"
++  '';
++
++  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
++    install -DT icons/128x128@2x.png $out/share/icons/hicolor/256x256@2/apps/cinny.png
++    install -DT icons/128x128.png $out/share/icons/hicolor/128x128/apps/cinny.png
++    install -DT icons/32x32.png $out/share/icons/hicolor/32x32/apps/cinny.png
++  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
++    mkdir -p "$out/Applications/"
++    cp -r "target/${rust.envVars.rustHostPlatform}/release/bundle/macos/Cinny.app" "$out/Applications/"
++    ln -sf "$out/Applications/Cinny.app/Contents/MacOS/Cinny" "$out/bin/cinny"
++  '';
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    wrapGAppsHook3
++    pkg-config
++    cargo-tauri
++  ];
++
++  buildInputs = [
++    openssl
++    dbus
++    glib
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
++    glib-networking
++    libayatana-appindicator
++    webkitgtk
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    darwin.DarwinTools
++    darwin.apple_sdk.frameworks.WebKit
++  ];
++
++  desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
++    (makeDesktopItem {
++      name = "cinny";
++      exec = "cinny";
++      icon = "cinny";
++      desktopName = "Cinny";
++      comment = meta.description;
++      categories = [ "Network" "InstantMessaging" ];
++    })
++  ];
++
++  meta = {
++    description = "Yet another matrix client for desktop";
++    homepage = "https://github.com/cinnyapp/cinny-desktop";
++    maintainers = with lib.maintainers; [ qyriad ryand56 ];
++    license = lib.licenses.agpl3Only;
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    mainProgram = "cinny";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d1b1859ae0fd..41c7ff7c090d 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4468,8 +4468,6 @@ with pkgs;
+ 
+   cht-sh = callPackage ../tools/misc/cht.sh { };
+ 
+-  cinny-desktop = callPackage ../applications/networking/instant-messengers/cinny-desktop { };
+-
+   ckbcomp = callPackage ../tools/X11/ckbcomp { };
+ 
+   clac = callPackage ../tools/misc/clac { };

@@ -1,41 +1,43 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] bind: 9.18.27 -> 9.18.28
-Date: Tue, 30 Jul 2024 01:33:47 +0000
-Message-ID: <330985.patch.2faa9a190282@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] flyctl: 0.2.88 -> 0.2.94
+Date: Tue, 30 Jul 2024 01:33:48 +0000
+Message-ID: <330985.patch.64c16e0ef1d1@nixpkgs.nixlore.dev>
 In-Reply-To: <330985@nixpkgs.nixlore.dev>
 References: <330985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/2faa9a190282cb7012e4abf443906f2b80c5b817
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/64c16e0ef1d13cc716946b6ffab0e54a0ebec157
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://downloads.isc.org/isc/bind9/cur/9.18/CHANGES
-https://www.openwall.com/lists/oss-security/2024/07/23/1
-
-Fixes: CVE-2024-1975, CVE-2024-4076, CVE-2024-1737, CVE-2024-0760
-(cherry picked from commit bbb4e2f9e28148bc4d00f7f6e05bc54dfabe0264)
+(cherry picked from commit f51f7f3bd348d8786150b7b3611d4ecc89237038)
 ---
- pkgs/servers/dns/bind/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/web/flyctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/servers/dns/bind/default.nix b/pkgs/servers/dns/bind/default.nix
-index 7f3b8a4a169f..4690fa7693c6 100644
---- a/pkgs/servers/dns/bind/default.nix
-+++ b/pkgs/servers/dns/bind/default.nix
-@@ -24,11 +24,11 @@
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+index 58e17cd8a838..bc1ca7484287 100644
+--- a/pkgs/development/web/flyctl/default.nix
++++ b/pkgs/development/web/flyctl/default.nix
+@@ -2,16 +2,16 @@
  
- stdenv.mkDerivation rec {
-   pname = "bind";
--  version = "9.18.27";
-+  version = "9.18.28";
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.2.88";
++  version = "0.2.94";
  
-   src = fetchurl {
-     url = "https://downloads.isc.org/isc/bind9/${version}/${pname}-${version}.tar.xz";
--    hash = "sha256-6j89jPovaueMhyJ1HQCPVLwXo67Svj9zmet79fTNqPE=";
-+    hash = "sha256-58zpoWX3thnu/Egy8KjcFrAF0p44kK7WAIxQbqKGpec=";
+   src = fetchFromGitHub {
+     owner = "superfly";
+     repo = "flyctl";
+     rev = "v${version}";
+-    hash = "sha256-eGeYCMwl4m9I+KYfLdh/zYb6xnJxYAI4bbJrtfv2ioA=";
++    hash = "sha256-yw8c3afGmriEoewSA8gIcuVDfRUwXqG46fi36GCGQBM=";
    };
  
-   outputs = [ "out" "lib" "dev" "man" "dnsutils" "host" ];
+-  vendorHash = "sha256-c4hTDqJ7ss8iCf3FVuQHTe1Nsbzb7R6f2+evhzey1PE=";
++  vendorHash = "sha256-L5tQ45Dujnef31Fs05mK5u+6zaGyJi1HkipOvkmra/0=";
+ 
+   subPackages = [ "." ];
+ 

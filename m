@@ -1,48 +1,72 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] bcachefs-tools: 1.9.3 -> 1.9.4
-Date: Tue, 30 Jul 2024 01:33:02 +0000
-Message-ID: <330985.patch.c6f192bb4759@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] outline: 0.77.2 -> 0.78.0 and set updateScript
+Date: Tue, 30 Jul 2024 01:33:03 +0000
+Message-ID: <330985.patch.9b9690d7ae03@nixpkgs.nixlore.dev>
 In-Reply-To: <330985@nixpkgs.nixlore.dev>
 References: <330985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/c6f192bb4759095a0ead60f87c0e1021fae489b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/9b9690d7ae03f608301178f720bdfd9aff6d2958
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4ff96312ba8210120b0db86856a6297c375250f4)
+(cherry picked from commit cde84f1d5de80fc24514ee179751b4b6342dda86)
 ---
- pkgs/by-name/bc/bcachefs-tools/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/web-apps/outline/default.nix | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/bc/bcachefs-tools/package.nix b/pkgs/by-name/bc/bcachefs-tools/package.nix
-index 3f37b633f9ee..d755b2aaf785 100644
---- a/pkgs/by-name/bc/bcachefs-tools/package.nix
-+++ b/pkgs/by-name/bc/bcachefs-tools/package.nix
-@@ -28,13 +28,13 @@
+diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
+index 401d138c146d..309914a04aee 100644
+--- a/pkgs/servers/web-apps/outline/default.nix
++++ b/pkgs/servers/web-apps/outline/default.nix
+@@ -3,6 +3,7 @@
+ , fetchFromGitHub
+ , fetchYarnDeps
+ , makeWrapper
++, nix-update-script
+ , prefetch-yarn-deps
+ , fixup-yarn-lock
+ , nodejs
+@@ -12,13 +13,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "bcachefs-tools";
--  version = "1.9.3";
-+  version = "1.9.4";
+ stdenv.mkDerivation rec {
+   pname = "outline";
+-  version = "0.77.2";
++  version = "0.78.0";
  
    src = fetchFromGitHub {
-     owner = "koverstreet";
-     repo = "bcachefs-tools";
-     rev = "refs/tags/v${finalAttrs.version}";
--    hash = "sha256-vKRjxehwqbvvgq+EMHoF3KRiPIxay06MpZRjapBFdVU=";
-+    hash = "sha256-qPnlSl1s9QWkODqbrfzIVFLXtDVEmTOihBlDmvHoknY=";
+     owner = "outline";
+     repo = "outline";
+     rev = "v${version}";
+-    hash = "sha256-Ri2qN7nR79Y1tsUsga/92nS7EuP/nqaUG2FiYJQNAr4=";
++    hash = "sha256-I0ngEJfHWywJSYOloJbtuKzu95yJibo7hLFgkyT2Wz8=";
    };
  
-   nativeBuildInputs = [
-@@ -63,7 +63,7 @@ stdenv.mkDerivation (finalAttrs: {
+   nativeBuildInputs = [ makeWrapper prefetch-yarn-deps fixup-yarn-lock ];
+@@ -26,7 +27,7 @@ stdenv.mkDerivation rec {
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     src = finalAttrs.src;
--    hash = "sha256-JOfS3vCkqI5wvFWgGkw1PIfmzW9yuP/Zp/x98MPdbUQ=";
-+    hash = "sha256-ufzxFEgeOaOcZKEPx7kT64Pj2oz6m35exqXQlKxXGb4=";
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-wxXnvi58mBfAQiMSxhXWK7sYLvr8nfQ+u6kMYnRWI3s=";
++    hash = "sha256-TKAV49VJmR/SWTd2T2vHMnYq2j9fwimzYq1CCfRXk0Q=";
    };
  
-   makeFlags = [
+   configurePhase = ''
+@@ -70,8 +71,13 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  passthru.tests = {
+-    basic-functionality = nixosTests.outline;
++  passthru = {
++    tests = {
++      basic-functionality = nixosTests.outline;
++    };
++    updateScript = nix-update-script { };
++    # alias for nix-update to be able to find and update this attribute
++    offlineCache = yarnOfflineCache;
+   };
+ 
+   meta = with lib; {

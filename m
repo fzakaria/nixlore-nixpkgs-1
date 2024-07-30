@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.systemd: fix build
-Date: Tue, 30 Jul 2024 16:46:38 +0000
-Message-ID: <331063.merged.1722357998@nixpkgs.nixlore.dev>
-In-Reply-To: <331063@nixpkgs.nixlore.dev>
-References: <331063@nixpkgs.nixlore.dev>
+Subject: Re: ssm-session-manager-plugin is not being recognized
+Date: Tue, 30 Jul 2024 16:47:36 +0000
+Message-ID: <331117.c2258785216@nixpkgs.nixlore.dev>
+In-Reply-To: <331117@nixpkgs.nixlore.dev>
+References: <331117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331063
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331117#issuecomment-2258785216
+X-GitHub-Login: WolfangAukang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1257f92777bcc320e3390f04de2dc88102fbfc16.
+Fix is on #329929

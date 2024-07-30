@@ -1,19 +1,27 @@
-From: "drakon64" <drakon64@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
+Subject: Re: [PATCH 0/1] [24.05] mdbook-i18n-helpers: 0.3.4 -> 0.3.5
 Date: Tue, 30 Jul 2024 09:30:38 +0000
-Message-ID: <330917.c2257904322@nixpkgs.nixlore.dev>
-In-Reply-To: <330917@nixpkgs.nixlore.dev>
-References: <330917@nixpkgs.nixlore.dev>
+Message-ID: <331043.rc1696648518@nixpkgs.nixlore.dev>
+In-Reply-To: <331043.rc1696643661@nixpkgs.nixlore.dev>
+References: <331043@nixpkgs.nixlore.dev> <331043.rc1696643661@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#issuecomment-2257904322
-X-GitHub-Login: drakon64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331043#discussion_r1696648518
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wonder if this builds on `aarch64-linux` @ofborg build linuxPackages_cachyos.kernel
+> diff --git a/pkgs/tools/text/mdbook-i18n-helpers/default.nix b/pkgs/tools/text/mdbook-i18n-helpers/default.nix
+> @@ -5,17 +5,19 @@
+> [...]
+> -    # TODO fix once upstream uses semver for tags again
+> -    rev = "refs/tags/mdbook-i18n-helpers-${version}";
+> -    hash = "sha256-nIavOBWPyCmCLwPcDbjjG1sa71HObGnhms9sSCAR2iA=";
+> +    # Upstream forgot to bump the version in Cargo.lock in 0.3.5
+> +    # TODO use git tag again on next release
+> +    # https://github.com/google/mdbook-i18n-helpers/pull/216#issuecomment-2255799969
+> +    rev = "d80451f48af3f495ad78512865cbe5943928b96c";
+> +    hash = "sha256-JMVxSNhMLMfsP+cJkuRUWknZZM7Ji0RjbLqrgjHeg6g=";
 
-CachyOS doesn't officially support AArch64, I was planning to ask them about this.
-
-Even if it builds, I wouldn't want to package it if upstream isn't willing to support it.
+Yeah, we're all human :smile:

@@ -1,51 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] python312Packages.pystray: run tests with pytest
+Subject: [PATCH 2/8] sequoia-wot: add doronbehar to maintainers
 Date: Tue, 30 Jul 2024 15:08:06 +0000
-Message-ID: <331098.patch.2caf1cd781de@nixpkgs.nixlore.dev>
-In-Reply-To: <331098@nixpkgs.nixlore.dev>
-References: <331098@nixpkgs.nixlore.dev>
+Message-ID: <331099.patch.822739021d46@nixpkgs.nixlore.dev>
+In-Reply-To: <331099@nixpkgs.nixlore.dev>
+References: <331099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331098/commits/2caf1cd781deeefbdb61d267578250d3faa843fe
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331099/commits/822739021d465d6f7f36d11cc3b9422da6d199fc
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pystray/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+ pkgs/by-name/se/sequoia-wot/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pystray/default.nix b/pkgs/development/python-modules/pystray/default.nix
-index a448933fcc78..632356001c59 100644
---- a/pkgs/development/python-modules/pystray/default.nix
-+++ b/pkgs/development/python-modules/pystray/default.nix
-@@ -12,6 +12,7 @@
-   pygobject3,
-   gtk3,
-   libayatana-appindicator,
-+  pytest,
- }:
- 
- buildPythonPackage rec {
-@@ -54,12 +55,17 @@ buildPythonPackage rec {
-     libayatana-appindicator
-   ];
- 
--  nativeCheckInputs = [ xvfb-run ];
-+  nativeCheckInputs = [
-+    pytest
-+    xvfb-run
-+  ];
- 
-   checkPhase = ''
--    rm tests/icon_tests.py # test needs user input
-+    runHook preCheck
-+
-+    xvfb-run -s '-screen 0 800x600x24' pytest tests/menu_descriptor_tests.py
- 
--    xvfb-run -s '-screen 0 800x600x24' python setup.py test
-+    runHook postCheck
-   '';
- 
-   meta = with lib; {
+diff --git a/pkgs/by-name/se/sequoia-wot/package.nix b/pkgs/by-name/se/sequoia-wot/package.nix
+index 560b8a3de81b..00bc28f97541 100644
+--- a/pkgs/by-name/se/sequoia-wot/package.nix
++++ b/pkgs/by-name/se/sequoia-wot/package.nix
+@@ -84,7 +84,7 @@ rustPlatform.buildRustPackage rec {
+     description = "Rust CLI tool for authenticating bindings and exploring a web of trust";
+     homepage = "https://gitlab.com/sequoia-pgp/sequoia-wot";
+     license = lib.licenses.gpl2Only;
+-    maintainers = with lib.maintainers; [ Cryolitia ];
++    maintainers = with lib.maintainers; [ doronbehar Cryolitia ];
+     mainProgram = "sq-wot";
+   };
+ }

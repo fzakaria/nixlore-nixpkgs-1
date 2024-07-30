@@ -1,21 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] river: 0.3.4 -> 0.3.5
-Date: Tue, 30 Jul 2024 13:14:14 +0000
-Message-ID: <331076.c2258323884@nixpkgs.nixlore.dev>
-In-Reply-To: <331076@nixpkgs.nixlore.dev>
-References: <331076@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lan-mouse: 0.8.0 -> 0.9.1
+Date: Tue, 30 Jul 2024 13:15:10 +0000
+Message-ID: <331066.c2258325797@nixpkgs.nixlore.dev>
+In-Reply-To: <331066@nixpkgs.nixlore.dev>
+References: <331066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331076#issuecomment-2258323884
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331066#issuecomment-2258325797
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331076` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 331066` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  3 packages built:
+  1 package built:
 
-- river
-- river.man
-- rivercarro
+- lan-mouse

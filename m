@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "IldenH" <IldenH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: 1.5.0 -> 1.5.1
-Date: Tue, 30 Jul 2024 07:45:02 +0000
-Message-ID: <330833.c2257691279@nixpkgs.nixlore.dev>
-In-Reply-To: <330833@nixpkgs.nixlore.dev>
-References: <330833@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radio-cli: init at 2.3.1
+Date: Tue, 30 Jul 2024 07:46:24 +0000
+Message-ID: <330817.r2206912824@nixpkgs.nixlore.dev>
+In-Reply-To: <330817@nixpkgs.nixlore.dev>
+References: <330817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330833#issuecomment-2257691279
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330817#pullrequestreview-2206912824
+X-GitHub-Login: IldenH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-mpv failure on x86_64-linux is python websockets' tests being flaky as usual
+Approved.
+
+I don't know why ofborg is failing, but looks good to me.
+
+Reviewed-by: IldenH <IldenH@users.noreply.github.com>

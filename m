@@ -1,27 +1,20 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Pizmovc" <Pizmovc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.aerosandbox: init at 4.2.5; python312Packages.neurafoil: init at 0.2.3
-Date: Tue, 30 Jul 2024 13:44:53 +0000
-Message-ID: <326696.rc1696993748@nixpkgs.nixlore.dev>
-In-Reply-To: <326696@nixpkgs.nixlore.dev>
-References: <326696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nextcloud{28,29}Packages: update; revamp generation script
+Date: Tue, 30 Jul 2024 14:55:25 +0000
+Message-ID: <326947.c2258555972@nixpkgs.nixlore.dev>
+In-Reply-To: <326947@nixpkgs.nixlore.dev>
+References: <326947@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326696#discussion_r1696993748
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326947#issuecomment-2258555972
+X-GitHub-Login: Pizmovc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/casadi/default.nix b/pkgs/development/python-modules/casadi/default.nix
-> @@ -0,0 +1,37 @@
-> [...]
-> +  fetchPypi,
-> +  patchelf
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "casadi";
-> +  version = "3.6.5";
-> +  format = "wheel";
+I see two possibilities for moving this forward:
 
-casadi wheel is vendoring a ton of stuff. it would probably be better to build it from source.
+1. We fix all issues with the current script (usage of non-stable releases, nix not being included in the nix-shell, ???)
+2. We revert this MR and use a newer version of `nc4nix` which should've fixed the issue which preceded this PR
+
+I would prefer the second option, since it places less maintenance burden on us. What are your thoughts on this?

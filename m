@@ -1,17 +1,17 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsbabel: 1.8.0 -> 1.10.0
-Date: Tue, 30 Jul 2024 14:42:27 +0000
-Message-ID: <330900.c2258527578@nixpkgs.nixlore.dev>
-In-Reply-To: <330900@nixpkgs.nixlore.dev>
-References: <330900@nixpkgs.nixlore.dev>
+Subject: Re: Package request: aider
+Date: Tue, 30 Jul 2024 14:43:02 +0000
+Message-ID: <330726.c2258528800@nixpkgs.nixlore.dev>
+In-Reply-To: <330726@nixpkgs.nixlore.dev>
+References: <330726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330900#issuecomment-2258527578
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330726#issuecomment-2258528800
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Not sure why the GUI option was added in the first place. Maybe #174284 ?
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yes, qtwebengine was broken on darwin.
+https://discourse.nixos.org/t/50-packaging-bound-aider/49867/1

@@ -1,56 +1,108 @@
-From: "Anders Kaseorg" <andersk@mit.edu>
+From: "Artturin" <Artturin@artturin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] linuxPackages.openafs: Patch for Linux kernel 6.10
-Date: Tue, 30 Jul 2024 01:32:52 +0000
-Message-ID: <330985.patch.47fdeac7d515@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] Discord updates
+Date: Tue, 30 Jul 2024 01:32:53 +0000
+Message-ID: <330985.patch.7715fcde2164@nixpkgs.nixlore.dev>
 In-Reply-To: <330985@nixpkgs.nixlore.dev>
 References: <330985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/47fdeac7d515d02af1cafe3b09722b0ec54f9871
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/7715fcde2164141c0e43b9e3561b4622ca19eca9
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Anders Kaseorg <andersk@mit.edu>
-(cherry picked from commit 095980f50c0a8a08f2ff0f987ac68b3fa79c3ade)
----
- pkgs/servers/openafs/1.8/module.nix | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+discord: 0.0.59 -> 0.0.60
 
-diff --git a/pkgs/servers/openafs/1.8/module.nix b/pkgs/servers/openafs/1.8/module.nix
-index fdb4cbda2473..7060faf7890f 100644
---- a/pkgs/servers/openafs/1.8/module.nix
-+++ b/pkgs/servers/openafs/1.8/module.nix
-@@ -216,6 +216,31 @@ stdenv.mkDerivation {
-       url = "https://github.com/openafs/openafs/commit/308ee38a30549afd38ad1f83bb537fd6b43513a8.patch";
-       hash = "sha256-qePB+/9uelKAyjbfaK5tUzDcIbrSIYVrOBF7kimKPrE=";
-     })
-+    # Linux-6.10: Use filemap_alloc_folio when avail
-+    (fetchpatch {
-+      url = "https://github.com/openafs/openafs/commit/0f6a3a402f4a66114da9231032bd68cdc4dee7bc.patch";
-+      hash = "sha256-1D0mijyF4hbd+xCONT50cd6T9eCpeM8Li3nCI7HgLPA=";
-+    })
-+    # Linux-6.10: define a wrapper for vmalloc
-+    (fetchpatch {
-+      url = "https://github.com/openafs/openafs/commit/658942f2791fad5e33ec7542158c16dfc66eed39.patch";
-+      hash = "sha256-MhfAUX/eNOEkjO0cGVbnIdObMlGtLdCnnGfJECDwO+A=";
-+    })
-+    # Linux-6.10: remove includes for asm/ia32_unistd.h
-+    (fetchpatch {
-+      url = "https://github.com/openafs/openafs/commit/03b280649f5e22ed74c217d7c98c3416a2fa9052.patch";
-+      hash = "sha256-ZdXz2ziuflqz7zNzjepuGvwDAPM31FIzsoEa4iNdLmo=";
-+    })
-+    # afs: avoid empty-body warning
-+    (fetchpatch {
-+      url = "https://github.com/openafs/openafs/commit/d8b56f21994ce66d8daebb7d69e792f34c1a19ed.patch";
-+      hash = "sha256-10VUfZdZiOC8xSPM0nq8onqiv7X/Vv4/WwGlkqWkNkQ=";
-+    })
-+    # Linux 6.10: Move 'inline' before func return type
-+    (fetchpatch {
-+      url = "https://github.com/openafs/openafs/commit/7097eec17bc01bcfc12c4d299136b2d3b94ec3d7.patch";
-+      hash = "sha256-PZmqeXWJL3EQFD9250YfDwCY1rvSGVCbAhzyHP1pE0Q=";
-+    })
-   ];
- 
-   nativeBuildInputs = [ autoconf automake flex libtool_2 perl which bison ]
+discord-ptb: 0.0.93 -> 0.0.95
+
+discord-canary: 0.0.450 -> 0.0.453
+
+discord-development: 0.0.22 -> 0.0.23
+
+pkgsCross.aarch64-darwin.discord: 0.0.310 -> 0.0.311
+
+pkgsCross.aarch64-darwin.discord-ptb: 0.0.122 -> 0.0.124
+
+pkgsCross.aarch64-darwin.discord-canary: 0.0.559 -> 0.0.562
+
+pkgsCross.aarch64-darwin.discord-development: 0.0.44 -> 0.0.45
+
+(cherry picked from commit 7bcf0fa38c709daacfed5f34600e0839861aa3ca)
+---
+ .../instant-messengers/discord/default.nix    | 32 +++++++++----------
+ 1 file changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
+index c4b9e90613e7..31ff6c00e5d1 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/default.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
+@@ -2,52 +2,52 @@
+ let
+   versions =
+     if stdenv.isLinux then {
+-      stable = "0.0.59";
+-      ptb = "0.0.93";
+-      canary = "0.0.450";
+-      development = "0.0.22";
++      stable = "0.0.60";
++      ptb = "0.0.95";
++      canary = "0.0.453";
++      development = "0.0.23";
+     } else {
+-      stable = "0.0.310";
+-      ptb = "0.0.122";
+-      canary = "0.0.559";
+-      development = "0.0.44";
++      stable = "0.0.311";
++      ptb = "0.0.124";
++      canary = "0.0.562";
++      development = "0.0.45";
+     };
+   version = versions.${branch};
+   srcs = rec {
+     x86_64-linux = {
+       stable = fetchurl {
+         url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
+-        hash = "sha256-wv0HcbPlFRb8OTvnkCdb1MAuvl/7LHTUfE5UxpeSIPw=";
++        hash = "sha256-hu1+/z/ZtHoobjHF+pgNm040r4LQJUTnpZ06RNERFr8=";
+       };
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
+-        hash = "sha256-MO940dRAJ0J/fa8I+nU8483AH8PA7eIJ9ZUF15iqbgE=";
++        hash = "sha256-AtGfukiFT07i655wW4/9p6NHkjtgHlE9rSp6owXhT5k=";
+       };
+       canary = fetchurl {
+         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
+-        hash = "sha256-qKg27ysy3kUAPL5YrB2BKu5FCwXMfQZtDUT23Yge5No=";
++        hash = "sha256-yEU/3PfS1uQklVVcO7p/xAJTM3RPz88bSxMIajeDTUM=";
+       };
+       development = fetchurl {
+         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
+-        hash = "sha256-dSoi/YZra8SRbV1rvbtKkyHmhfTb+A6mja8zZ9Y5JNo=";
++        hash = "sha256-dLHfiWih2e0pFVglQgViZ3As+fCPIfWHIgl5Nv34Iug=";
+       };
+     };
+     x86_64-darwin = {
+       stable = fetchurl {
+         url = "https://dl.discordapp.net/apps/osx/${version}/Discord.dmg";
+-        hash = "sha256-zQ4/S2BpQDuU3ReKaNh31DRHS4S6FFUo6Y6YjGB1/mE=";
++        hash = "sha256-k/PEywycex/3Z+QRgM13vGoIf33vSeaZPbBwdETPsvE=";
+       };
+       ptb = fetchurl {
+         url = "https://dl-ptb.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
+-        hash = "sha256-DckRIoLKmAqUtdXUvvSKeNZUq/77Acy0Np0fPhQjUa4=";
++        hash = "sha256-6OVcvDo4fTpuT/dq8zphSITwuw4DMdFNCnCdi7wqvpQ=";
+       };
+       canary = fetchurl {
+         url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
+-        hash = "sha256-HrgWpmqyn4k3DDM/LE4JUN6DeJKklm7kzyry4ZiL7pA=";
++        hash = "sha256-MxV2RZkDbio78Od8lEvJHEoKEN4xxSSie8QuviCUjSk=";
+       };
+       development = fetchurl {
+         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+-        hash = "sha256-Ryk43s8peXIvifcrxeot2nIGpqOfpgWKmVEYQkuX4I0=";
++        hash = "sha256-KvomKLcDnHyRSGwKDxwb5AZbJqMwKpvP4BC0Sn7IVsk=";
+       };
+     };
+     aarch64-darwin = x86_64-darwin;

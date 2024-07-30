@@ -1,15 +1,17 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gnu-cobol: 3.1.2 -> 3.2
-Date: Tue, 30 Jul 2024 08:13:01 +0000
-Message-ID: <328342.merged.1722327181@nixpkgs.nixlore.dev>
-In-Reply-To: <328342@nixpkgs.nixlore.dev>
-References: <328342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_7-full: Enable xev{d,e} on Darwin systems
+Date: Tue, 30 Jul 2024 12:40:23 +0000
+Message-ID: <328428.c2258255052@nixpkgs.nixlore.dev>
+In-Reply-To: <328428@nixpkgs.nixlore.dev>
+References: <328428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328342
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328428#issuecomment-2258255052
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b9746eddab9a8ebc0ba3e8c1d119a6d938f0809.
+Not a huge fan of the negative assertion TBH. Though the inverse of `isx86 || isDarwin` is a bit less clear IMO.
+
+Kinda wish we could use `!xevd.meta.broken`.

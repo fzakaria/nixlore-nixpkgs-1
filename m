@@ -1,108 +1,17 @@
-From: "Peter Tri Ho" <mail@petertriho.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fish-lsp: init at 1.0.8-1
-Date: Tue, 30 Jul 2024 02:05:26 +0000
-Message-ID: <330996.patch.c6f9db473407@nixpkgs.nixlore.dev>
-In-Reply-To: <330996@nixpkgs.nixlore.dev>
-References: <330996@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmake: 2.9.3 -> 2.9.4
+Date: Tue, 30 Jul 2024 02:08:38 +0000
+Message-ID: <330974.r2206433876@nixpkgs.nixlore.dev>
+In-Reply-To: <330974@nixpkgs.nixlore.dev>
+References: <330974@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330996/commits/c6f9db47340726f296050a4c492e2896c9bf6915
-X-GitHub-Login: petertriho
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330974#pullrequestreview-2206433876
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/fi/fish-lsp/package.nix | 83 ++++++++++++++++++++++++++++
- 1 file changed, 83 insertions(+)
- create mode 100644 pkgs/by-name/fi/fish-lsp/package.nix
+Approved.
 
-diff --git a/pkgs/by-name/fi/fish-lsp/package.nix b/pkgs/by-name/fi/fish-lsp/package.nix
-new file mode 100644
-index 000000000000..b891bda1447e
---- /dev/null
-+++ b/pkgs/by-name/fi/fish-lsp/package.nix
-@@ -0,0 +1,83 @@
-+{
-+  fetchFromGitHub,
-+  fetchYarnDeps,
-+  fish,
-+  installShellFiles,
-+  lib,
-+  makeWrapper,
-+  nix-update-script,
-+  nodejs,
-+  npmHooks,
-+  stdenv,
-+  which,
-+  yarnBuildHook,
-+  yarnConfigHook,
-+}:
-+stdenv.mkDerivation rec {
-+  pname = "fish-lsp";
-+  version = "1.0.8-1";
-+
-+  src = fetchFromGitHub {
-+    owner = "ndonfris";
-+    repo = "fish-lsp";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-u125EZXQEouVbmJuoW3KNDNqLB5cS/TzblXraClcw6Q=";
-+  };
-+
-+  yarnOfflineCache = fetchYarnDeps {
-+    yarnLock = src + "/yarn.lock";
-+    hash = "sha256-hHw7DbeqaCapqx4dK5Y3sPut94ist9JOU8g9dd6gBdo=";
-+  };
-+
-+  nativeBuildInputs = [
-+    yarnBuildHook
-+    yarnConfigHook
-+    npmHooks.npmInstallHook
-+    nodejs
-+    installShellFiles
-+    makeWrapper
-+    fish
-+  ];
-+
-+  yarnBuildScript = "setup";
-+
-+  postBuild = ''
-+    yarn --offline compile
-+  '';
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/share/fish-lsp
-+    cp -r . $out/share/fish-lsp
-+
-+    makeWrapper ${lib.getExe nodejs} "$out/bin/fish-lsp" \
-+      --add-flags "$out/share/fish-lsp/out/cli.js" \
-+      --prefix PATH : "${
-+        lib.makeBinPath [
-+          fish
-+          which
-+        ]
-+      }"
-+
-+    ${lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-+      installShellCompletion --cmd fish-lsp \
-+        --fish <($out/bin/fish-lsp complete --fish)
-+    ''}
-+
-+    runHook postInstall
-+  '';
-+
-+  doDist = false;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "LSP implementation for the fish shell language";
-+    homepage = "https://github.com/ndonfris/fish-lsp";
-+    license = lib.licenses.mit;
-+    mainProgram = "fish-lsp";
-+    maintainers = with lib.maintainers; [ petertriho ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
+Reviewed-by: wineee <wineee@users.noreply.github.com>

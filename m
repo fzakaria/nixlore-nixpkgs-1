@@ -1,106 +1,27 @@
-From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.greatfet: add missing dependencies
-Date: Tue, 30 Jul 2024 10:04:44 +0000
-Message-ID: <331055.patch.68d8d204b5f6@nixpkgs.nixlore.dev>
-In-Reply-To: <331055@nixpkgs.nixlore.dev>
-References: <331055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: drop outdated aliases
+Date: Tue, 30 Jul 2024 10:05:09 +0000
+Message-ID: <331017.rc1696698201@nixpkgs.nixlore.dev>
+In-Reply-To: <331017.rc1696661983@nixpkgs.nixlore.dev>
+References: <331017@nixpkgs.nixlore.dev> <331017.rc1696661983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331055/commits/68d8d204b5f64fdbe1521dbb3604369fa965d88d
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331017#discussion_r1696698201
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/greatfet/default.nix       | 51 ++++++++++++++-----
- 1 file changed, 37 insertions(+), 14 deletions(-)
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -202,8 +202,14 @@ let
+> [...]
+> +    # effectiveMagma.cudaPackages, but it made it evaluation too strict. This
+> +    # was bad e.g. for cudaPackages' `aliases.nix`, forcing warnings upon
+> +    # everyone using torch even if the alias was never used.
+> +    "Magma cudaPackages does not match cudaPackages. To apply overrides consistently, use overlays" =
+> +      cudaSupport && (effectiveMagma.cudaPackages.cudaVersion != cudaPackages.cudaVersion);
+>      "Magma cudaPackages does not match cudaPackages" =
+> -      cudaSupport && (effectiveMagma.cudaPackages != cudaPackages);
+> +      cudaSupport && (effectiveMagma.cudaPackages.cudaVersion != cudaPackages.cudaVersion);
 
-diff --git a/pkgs/development/python-modules/greatfet/default.nix b/pkgs/development/python-modules/greatfet/default.nix
-index 147cd19164e2..9383ec903700 100644
---- a/pkgs/development/python-modules/greatfet/default.nix
-+++ b/pkgs/development/python-modules/greatfet/default.nix
-@@ -1,46 +1,69 @@
- {
--  lib,
--  fetchFromGitHub,
-   buildPythonPackage,
--  isPy3k,
-+  cmsis-svd,
-+  fetchFromGitHub,
-   future,
--  pyusb,
-   ipython,
-+  lib,
-+  prompt-toolkit,
-+  pyfwup,
-   pygreat,
-+  pythonOlder,
-+  pyusb,
-+  setuptools,
-+  tabulate,
-+  tqdm,
- }:
- 
- buildPythonPackage rec {
-   pname = "greatfet";
-   version = "2024.0.1";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
-     owner = "greatscottgadgets";
-     repo = "greatfet";
-     rev = "refs/tags/v${version}";
--    sha256 = "sha256-AKpaJZJTzMY3IQXLvVnLWh3IHeGp759z6tvaBl28BHQ=";
-+    hash = "sha256-AKpaJZJTzMY3IQXLvVnLWh3IHeGp759z6tvaBl28BHQ=";
-   };
- 
--  disabled = !isPy3k;
-+  sourceRoot = "${src.name}/host";
- 
--  propagatedBuildInputs = [
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail ', "setuptools-git-versioning<2"' "" \
-+      --replace-fail 'dynamic = ["version"]' 'version = "${version}"'
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    cmsis-svd
-     future
--    pyusb
-     ipython
-+    prompt-toolkit
-+    pyfwup
-     pygreat
-+    pyusb
-+    tabulate
-+    tqdm
-   ];
- 
-+  # Tests seem to require devices (or simulators) which are
-+  # not available in the build sandbox.
-   doCheck = false;
- 
--  preBuild = ''
--    cd host
--    echo "$version" > ../VERSION
--  '';
--
-   meta = {
-     description = "Hardware hacking with the greatfet";
-     homepage = "https://greatscottgadgets.com/greatfet";
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.all;
--    maintainers = with lib.maintainers; [ mog ];
-+    mainProgram = "gf";
-+    maintainers = with lib.maintainers; [
-+      mog
-+      msanft
-+    ];
-   };
- }
+:scream_cat: Sorry. Me trying to do two things at the same time. I think it's okay now, if I didn't anger nixfmt again.

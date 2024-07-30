@@ -1,10 +1,12 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ocamlPackages.tdigest: cleanup
-Date: Tue, 30 Jul 2024 08:14:04 +0000
-Message-ID: <331040@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ocamlPackages.tdigest: cleanup
+Date: Tue, 30 Jul 2024 08:14:05 +0000
+Message-ID: <331040.patch.05f9cdfe6891@nixpkgs.nixlore.dev>
+In-Reply-To: <331040@nixpkgs.nixlore.dev>
+References: <331040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331040/commits/05f9cdfe68911c86b6eb44ea27b1d90e72b17f17
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,41 +14,34 @@ Content-Transfer-Encoding: 8bit
 
 Remove unnecessary dependency on core and
 disable for OCaml < 4.14.
-
-## Description of changes
-
-This addresses issues introduced in #306869. cc @Niols
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/ocaml-modules/tdigest/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331040
-base-commit: 9b9746eddab9a8ebc0ba3e8c1d119a6d938f0809
+diff --git a/pkgs/development/ocaml-modules/tdigest/default.nix b/pkgs/development/ocaml-modules/tdigest/default.nix
+index 4dcf81d96521..88301c5ea715 100644
+--- a/pkgs/development/ocaml-modules/tdigest/default.nix
++++ b/pkgs/development/ocaml-modules/tdigest/default.nix
+@@ -1,6 +1,7 @@
+ { lib, fetchFromGitHub, nix-update-script
+ , buildDunePackage
+-, core
++, base
++, ppx_sexp_conv
+ }:
+ 
+ buildDunePackage rec {
+@@ -14,10 +15,11 @@ buildDunePackage rec {
+     sha256 = "sha256-Z2rOaiNGvVDbRwf5XfoNIcenQdrE3fxHnfzyi6Ki2Ic=";
+   };
+ 
+-  minimalOCamlVersion = "4.08";
++  minimalOCamlVersion = "4.14";
+ 
+   propagatedBuildInputs = [
+-    core
++    base
++    ppx_sexp_conv
+   ];
+ 
+   passthru.updateScript = nix-update-script { };

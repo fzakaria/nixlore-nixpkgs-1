@@ -1,80 +1,15 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.bayesian-optimization: 1.4.3 -> 1.5.1
-Date: Tue, 30 Jul 2024 15:38:16 +0000
-Message-ID: <331106.patch.07c5581f82cc@nixpkgs.nixlore.dev>
-In-Reply-To: <331106@nixpkgs.nixlore.dev>
-References: <331106@nixpkgs.nixlore.dev>
+Subject: Re: alpaca: Not using system GTK theme on NixOS
+Date: Tue, 30 Jul 2024 15:44:42 +0000
+Message-ID: <331087.c2258663523@nixpkgs.nixlore.dev>
+In-Reply-To: <331087@nixpkgs.nixlore.dev>
+References: <331087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331106/commits/07c5581f82ccbc9755ed01199992d788e0224d7f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331087#issuecomment-2258663523
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bayesian-optimization/BayesianOptimization/compare/refs/tags/v1.4.3...v1.5.1
-
-Changelog: https://github.com/bayesian-optimization/BayesianOptimization/releases/tag/v1.5.1
----
- .../bayesian-optimization/default.nix         | 25 +++++++++++++++----
- 1 file changed, 20 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bayesian-optimization/default.nix b/pkgs/development/python-modules/bayesian-optimization/default.nix
-index f8cfa8af8b4c..24b86e8f224b 100644
---- a/pkgs/development/python-modules/bayesian-optimization/default.nix
-+++ b/pkgs/development/python-modules/bayesian-optimization/default.nix
-@@ -3,34 +3,49 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  poetry-core,
-   scikit-learn,
-+  numpy,
-   scipy,
-   colorama,
-+  jupyter,
-+  matplotlib,
-+  nbconvert,
-+  nbformat,
-   pytestCheckHook,
-   pythonOlder,
- }:
- 
- buildPythonPackage rec {
-   pname = "bayesian-optimization";
--  version = "1.4.3";
--  format = "setuptools";
-+  version = "1.5.1";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "bayesian-optimization";
-     repo = "BayesianOptimization";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Bp/ZhVSW5lTGwnsd/doOXu++Gxw/51owCfMm96Qmgd4=";
-+    hash = "sha256-pDgvdQhlJ5aMRGdi2qXRXVCdJRvrOP/Nr0SSZyHH1WM=";
-   };
- 
-+  build-system = [ poetry-core ];
-+
-   propagatedBuildInputs = [
-     scikit-learn
-+    numpy
-     scipy
-     colorama
-   ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    jupyter
-+    matplotlib
-+    nbconvert
-+    nbformat
-+    pytestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "bayes_opt" ];
- 
+Yes, I've tried with `unset GTK_THEME`, and it behaves the same. But there are probably other applications that behave similarly, because I set this environment variable a long time ago for similar reasons. I will try to read its source code later. (this may also be caused by me setting XDG paths)

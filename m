@@ -1,15 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gasket: 1.0-18-unstable-2023-09-05 -> 1.0-18-unstable-2024-04-25
-Date: Tue, 30 Jul 2024 18:55:49 +0000
-Message-ID: <330392.merged.1722365749@nixpkgs.nixlore.dev>
-In-Reply-To: <330392@nixpkgs.nixlore.dev>
-References: <330392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libreoffice: Add meta.mainProgram
+Date: Tue, 30 Jul 2024 19:03:23 +0000
+Message-ID: <330210.c2259017575@nixpkgs.nixlore.dev>
+In-Reply-To: <330210@nixpkgs.nixlore.dev>
+References: <330210@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330392
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330210#issuecomment-2259017575
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6ee877839a631eaef4c8412301a00cfc2c1b427e.
+> Not 100% sure whether mainProgram is fully applicable to LibreOffice
+
+I don't think it is; revert PR in #331143.
+We should probably open the possibility of using `null` to explicitly indicate that mainProgram is inappropriate for a package.
+
+Btw, one can always use `lib.getExe'` to select specific binaries...

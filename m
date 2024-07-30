@@ -1,23 +1,24 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emacs: format generated code for elisp packages
+Subject: [PATCH 0/1] psst: unstable-2024-05-26 -> unstable-2024-07-29
 Date: Tue, 30 Jul 2024 09:58:35 +0000
-Message-ID: <331053@nixpkgs.nixlore.dev>
+Message-ID: <331054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331053
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331054
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ## Description of changes
-This should causes 0 rebuilds.
+
+[Required to build with Rust 1.80.0.](https://github.com/rust-lang/rust/issues/127343)
 
 ## Things done
 
 - Built on platform(s)
   - [ ] x86_64-linux
-  - [ ] aarch64-linux
+  - [x] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
@@ -34,7 +35,7 @@ This should causes 0 rebuilds.
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -44,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/331053
+GitHub: https://github.com/NixOS/nixpkgs/pull/331054
 base-commit: a4b56f9941b41ab6520767823dea941b6b9162eb

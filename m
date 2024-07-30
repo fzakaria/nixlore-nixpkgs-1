@@ -1,15 +1,15 @@
-From: "peterhoeg" <peterhoeg@users.noreply.github.com>
+From: "alexfmpe" <alexfmpe@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] strawberry-qt6: 1.0.23 -> 1.1.1
-Date: Tue, 30 Jul 2024 07:37:30 +0000
-Message-ID: <327145.c2257678323@nixpkgs.nixlore.dev>
-In-Reply-To: <327145@nixpkgs.nixlore.dev>
-References: <327145@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/77] haskellPackages: update stackage and hackage
+Date: Tue, 30 Jul 2024 12:58:01 +0000
+Message-ID: <327219.c2258289983@nixpkgs.nixlore.dev>
+In-Reply-To: <327219@nixpkgs.nixlore.dev>
+References: <327219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327145#issuecomment-2257678323
-X-GitHub-Login: peterhoeg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327219#issuecomment-2258289983
+X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build strawberry-qt6 strawberry-qt5
+`haskellPackages.ghcjs-dom-hello` now also builds on `aarch64-darwin` since the fix for https://github.com/NixOS/nixpkgs/issues/149692 has been merged into `haskell-updates`

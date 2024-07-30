@@ -1,35 +1,37 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/18] python312Packages.myst-parser: disable failing tests
+Subject: [PATCH 3/8] sequoia-sqv: small 'with lib;' removal
 Date: Tue, 30 Jul 2024 15:08:07 +0000
-Message-ID: <331098.patch.731ded674240@nixpkgs.nixlore.dev>
-In-Reply-To: <331098@nixpkgs.nixlore.dev>
-References: <331098@nixpkgs.nixlore.dev>
+Message-ID: <331099.patch.39ecfa62730a@nixpkgs.nixlore.dev>
+In-Reply-To: <331099@nixpkgs.nixlore.dev>
+References: <331099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331098/commits/731ded674240a852eeb0b69b7b6c2458f5ac2997
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331099/commits/39ecfa62730a4e4bc1253e2c6f2b1b9f0346238d
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/myst-parser/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/tools/security/sequoia-sqv/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/myst-parser/default.nix b/pkgs/development/python-modules/myst-parser/default.nix
-index c5b7736c113a..c17dfe1510e0 100644
---- a/pkgs/development/python-modules/myst-parser/default.nix
-+++ b/pkgs/development/python-modules/myst-parser/default.nix
-@@ -55,6 +55,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ] ++ markdown-it-py.optional-dependencies.linkify;
+diff --git a/pkgs/tools/security/sequoia-sqv/default.nix b/pkgs/tools/security/sequoia-sqv/default.nix
+index 7923b494c17e..d2c4a85c717e 100644
+--- a/pkgs/tools/security/sequoia-sqv/default.nix
++++ b/pkgs/tools/security/sequoia-sqv/default.nix
+@@ -50,11 +50,11 @@ rustPlatform.buildRustPackage rec {
  
-+  disabledTests = [
-+    # sphinx 7.4 compat
-+    "test_gettext"
-+    "test_gettext_additional_targets"
-+  ];
-+
-   pythonImportsCheck = [ "myst_parser" ];
+   passthru.updateScript = nix-update-script { };
  
-   pythonRelaxDeps = [ "docutils" ];
+-  meta = with lib; {
++  meta = {
+     description = "Command-line OpenPGP signature verification tool";
+     homepage = "https://docs.sequoia-pgp.org/sqv/";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ doronbehar ];
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ doronbehar ];
+     mainProgram = "sqv";
+   };
+ }

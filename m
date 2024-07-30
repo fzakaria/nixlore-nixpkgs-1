@@ -1,23 +1,19 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "nevivurn" <nevivurn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x265: fix compiling with clang
-Date: Tue, 30 Jul 2024 04:19:15 +0000
-Message-ID: <330252.rc1696267170@nixpkgs.nixlore.dev>
-In-Reply-To: <330252.rc1696054622@nixpkgs.nixlore.dev>
-References: <330252@nixpkgs.nixlore.dev> <330252.rc1696054622@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] prometheus-smartctl-exporter: fix path to smartctl
+Date: Tue, 30 Jul 2024 05:10:49 +0000
+Message-ID: <330359.r2206652647@nixpkgs.nixlore.dev>
+In-Reply-To: <330359@nixpkgs.nixlore.dev>
+References: <330359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330252#discussion_r1696267170
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330359#pullrequestreview-2206652647
+X-GitHub-Login: nevivurn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
-> @@ -66,7 +67,9 @@ stdenv.mkDerivation rec {
->      })
->      # Fix detection of NEON (and armv6 build) :
->      ./fix-neon-detection.patch
-> -  ];
-> +  ]
+Approved.
 
-see also: https://android.googlesource.com/platform/ndk/+/master/docs/ClangMigration.md#no
+NixOS module also tested working, sgtm
+
+Reviewed-by: nevivurn <nevivurn@users.noreply.github.com>

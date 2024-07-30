@@ -1,17 +1,27 @@
-From: "de11n" <de11n@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] patroni: 3.3.1 -> 3.3.2
-Date: Tue, 30 Jul 2024 15:32:34 +0000
-Message-ID: <331020.r2208036748@nixpkgs.nixlore.dev>
-In-Reply-To: <331020@nixpkgs.nixlore.dev>
-References: <331020@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] av1an: vapoursynth support
+Date: Tue, 30 Jul 2024 15:34:36 +0000
+Message-ID: <330994.rc1697177862@nixpkgs.nixlore.dev>
+In-Reply-To: <330994.rc1696312372@nixpkgs.nixlore.dev>
+References: <330994@nixpkgs.nixlore.dev> <330994.rc1696312372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331020#pullrequestreview-2208036748
-X-GitHub-Login: de11n
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330994#discussion_r1697177862
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/av/av1an/package.nix b/pkgs/by-name/av/av1an/package.nix
+> @@ -40,19 +43,24 @@ symlinkJoin {
+> [...]
+>          ++ lib.optional withX265 x265
+> -        ++ lib.optional withVmaf libvmaf;
+> +        ++ lib.optional withVmaf libvmaf
+> +        ++ lib.optional withMkvtoolnix mkvtoolnix-cli;
+>      in
+>      ''
+>        wrapProgram $out/bin/av1an \
+> +        --prefix LD_LIBRARY_PATH : ${vapoursynth}/lib \
 
-Reviewed-by: de11n <de11n@users.noreply.github.com>
+Hm I couldn't find a way around the LD_LIBRARY_PATH, patchelf didn't seem to help...

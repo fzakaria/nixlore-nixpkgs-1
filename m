@@ -1,53 +1,62 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.backports-strenum: 1.2.8 -> 1.3.1
-Date: Tue, 30 Jul 2024 15:13:05 +0000
-Message-ID: <331100.patch.66f63313539b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pyoverkiz: only depend on backports-strenum on Python < 3.11
+Date: Tue, 30 Jul 2024 15:13:06 +0000
+Message-ID: <331100.patch.b0d7dec1b5a2@nixpkgs.nixlore.dev>
 In-Reply-To: <331100@nixpkgs.nixlore.dev>
 References: <331100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331100/commits/66f63313539b5955d9286da21b37e79f6b1ecc83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331100/commits/b0d7dec1b5a2fac3dcd74cf0b777b1831295b9f6
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/clbarnes/backports.strenum/compare/refs/tags/v1.2.8...v1.3.1
 ---
- .../python-modules/backports-strenum/default.nix         | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+ .../python-modules/pyoverkiz/default.nix         | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/backports-strenum/default.nix b/pkgs/development/python-modules/backports-strenum/default.nix
-index 71312dd1677e..8c2df112478c 100644
---- a/pkgs/development/python-modules/backports-strenum/default.nix
-+++ b/pkgs/development/python-modules/backports-strenum/default.nix
-@@ -4,24 +4,25 @@
+diff --git a/pkgs/development/python-modules/pyoverkiz/default.nix b/pkgs/development/python-modules/pyoverkiz/default.nix
+index 929d98ef0b57..bca06fd41de6 100644
+--- a/pkgs/development/python-modules/pyoverkiz/default.nix
++++ b/pkgs/development/python-modules/pyoverkiz/default.nix
+@@ -7,6 +7,7 @@
+   boto3,
+   buildPythonPackage,
    fetchFromGitHub,
++  fetchpatch2,
    poetry-core,
-   pytestCheckHook,
-+  pythonAtLeast,
-   pythonOlder,
- }:
- 
- buildPythonPackage rec {
-   pname = "backports-strenum";
--  version = "1.2.8";
-+  version = "1.3.1";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.8" || pythonAtLeast "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "clbarnes";
-     repo = "backports.strenum";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-jbMR9VAGsMAJTP2VQyRr+RPYwWwk8hGAYs4KoZEWa7U=";
-+    hash = "sha256-j5tALFrLeZ8k+GwAaq0ocmcQWvdWkRUHbOVq5Du4mu0=";
+   pyhumps,
+   pytest-asyncio,
+@@ -29,10 +30,14 @@ buildPythonPackage rec {
+     hash = "sha256-HlDydPreHe/O+fqVwjkwQlQx0o9UxI/fwA+idB02Gng=";
    };
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail 'pyhumps = "^3.0.2,!=3.7.3"' 'pyhumps = "^3.0.2"'
+-  '';
++  patches = [
++    # https://github.com/iMicknl/python-overkiz-api/pull/1309
++    (fetchpatch2 {
++      url = "https://github.com/iMicknl/python-overkiz-api/commit/9e5bbec3fc88faac9dae0c0c001ed7582c4933e2.patch";
++      excludes = [ "poetry.lock" ];
++      hash = "sha256-KzagDvljkKoUJT+41o7Jv5OPLpPXQDeGmz3O/HOk1YQ=";
++    })
++  ];
  
-   nativeCheckInputs = [ pytestCheckHook ];
+   build-system = [ poetry-core ];
  
+@@ -40,11 +45,10 @@ buildPythonPackage rec {
+     aiohttp
+     attrs
+     backoff
+-    backports-strenum
+     boto3
+     pyhumps
+     warrant-lite
+-  ];
++  ] ++ lib.optionals (pythonOlder "3.11") [ backports-strenum ];
+ 
+   nativeCheckInputs = [
+     pytest-asyncio

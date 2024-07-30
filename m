@@ -1,19 +1,19 @@
-From: "hellwolf" <hellwolf@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] echidna: fix build on aarch64-darwin
-Date: Tue, 30 Jul 2024 20:50:37 +0000
-Message-ID: <331080.c2259186561@nixpkgs.nixlore.dev>
-In-Reply-To: <331080@nixpkgs.nixlore.dev>
-References: <331080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flatcc: fix build on clang15 darwin
+Date: Tue, 30 Jul 2024 20:51:31 +0000
+Message-ID: <331130.c2259188061@nixpkgs.nixlore.dev>
+In-Reply-To: <331130@nixpkgs.nixlore.dev>
+References: <331130@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331080#issuecomment-2259186561
-X-GitHub-Login: hellwolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331130#issuecomment-2259188061
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi,
+Result of `nixpkgs-review pr 331130` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for the update!
+  1 package built:
 
-It seems it changed the indentation completely, was that intentional? I tried to run `nixfmt`, it seems accepting both versions (yours and the one before). If not necessary, I think we shouldn't create such a big formating change.
+- flatcc

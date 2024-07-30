@@ -1,37 +1,33 @@
-From: "Lin Jian" <me@linj.tech>
+From: "RyanGibb" <RyanGibb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacs2nix: bump
-Date: Tue, 30 Jul 2024 07:10:50 +0000
-Message-ID: <331025.patch.e161375bd553@nixpkgs.nixlore.dev>
-In-Reply-To: <331025@nixpkgs.nixlore.dev>
-References: <331025@nixpkgs.nixlore.dev>
+Subject: emacsPackages.ement is broken
+Date: Tue, 30 Jul 2024 07:14:02 +0000
+Message-ID: <331026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331025/commits/e161375bd553e3face0e81c06f53ea0748ae71e5
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331026
+X-GitHub-Login: RyanGibb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This bump includes two[1] fixes[2].
+The first issue I noticed was Error running timer 'plz--respond': (void-function persist--defvar-1).
 
-[1]: https://github.com/nix-community/emacs2nix/commit/051cbe2724d77b8ae50badd4e5721c99deabdc68
-[2]: https://github.com/nix-community/emacs2nix/commit/7d5bf92ac8c341a2e5e82fa972bb9f1130cd0872
+Next, when calling ement-list-rooms I got the error Symbol's function definition is void: persist--defvar-1.
+
+I can see that I've succesfully logged in as ement-view-room autocompletion was showing me my rooms.
+
+See https://github.com/alphapapa/ement.el/issues/283 for context.
+
+### Notify maintainers
+
+@AndersonTorres
+
 ---
- pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix b/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
-index 6875030b2494..00270d110b9e 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
-@@ -4,8 +4,8 @@ let
-   src = pkgs.fetchFromGitHub {
-     owner = "nix-community";
-     repo = "emacs2nix";
--    rev = "e5389c3d7be9c3af135f022d86c61767d41c364f";
--    sha256 = "sha256-mueyrGXgbjvmXQqPRuLUJdJuB5dqiGGdzCQ74Ud+Z9Y=";
-+    rev = "cf706a3e7a4c56be2d4dc83cc453810dfa023967";
-+    hash = "sha256-jVbRcjNNKfuOIz76EMbrQxnKCN9d9C+szrk0zC8DaNE=";
-     fetchSubmodules = true;
-   };
- in
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331026

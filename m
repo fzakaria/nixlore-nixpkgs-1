@@ -1,19 +1,17 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flatcc: fix build on clang15 darwin
-Date: Tue, 30 Jul 2024 20:51:31 +0000
-Message-ID: <331130.c2259188061@nixpkgs.nixlore.dev>
-In-Reply-To: <331130@nixpkgs.nixlore.dev>
-References: <331130@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dotfiles: 0.6.4 -> 0.6.5
+Date: Tue, 30 Jul 2024 20:53:50 +0000
+Message-ID: <331061.r2208674506@nixpkgs.nixlore.dev>
+In-Reply-To: <331061@nixpkgs.nixlore.dev>
+References: <331061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331130#issuecomment-2259188061
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331061#pullrequestreview-2208674506
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331130` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- flatcc
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

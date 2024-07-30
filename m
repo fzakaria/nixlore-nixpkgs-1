@@ -1,27 +1,15 @@
-From: "spk" <spk@users.noreply.github.com>
+From: "clementpoiret" <clementpoiret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] platformsh: add updateScript
-Date: Tue, 30 Jul 2024 14:10:23 +0000
-Message-ID: <317185.rc1697037101@nixpkgs.nixlore.dev>
-In-Reply-To: <317185.rc1638809522@nixpkgs.nixlore.dev>
-References: <317185@nixpkgs.nixlore.dev> <317185.rc1638809522@nixpkgs.nixlore.dev>
+Subject: Re: `nixos-rebuild switch` (or `nixos-rebuild switch`) fails to start kanata when enabling `services.kanata` for the first time, a second run of `nixos-rebuild switch` succeeds
+Date: Tue, 30 Jul 2024 17:46:28 +0000
+Message-ID: <317282.c2258885628@nixpkgs.nixlore.dev>
+In-Reply-To: <317282@nixpkgs.nixlore.dev>
+References: <317282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317185#discussion_r1697037101
-X-GitHub-Login: spk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317282#issuecomment-2258885628
+X-GitHub-Login: clementpoiret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pl/platformsh/update.sh b/pkgs/by-name/pl/platformsh/update.sh
-> @@ -0,0 +1,16 @@
-> [...]
-> +old_version=$(nix-instantiate --eval -A platformsh.version | jq -e -r)
-> +
-> +if [[ $version == "$old_version" ]]; then
-> +    echo "New version same as old version, nothing to do." >&2
-> +    exit 0
-> +fi
-> +
-> +update-source-version platformsh "$version"
-
-I've tried to setup the update-source-version but got an error with darwin `update-source-version: error: Couldn't locate old source hash 'sha256-G5/T6ZPcvC7dvw82p2CEMEOb7GCTyCAB8xJ2lxV2UXk=' (or it appeared more than once) in '/home/spk/dev/nixpkgs/pkgs/by-name/pl/platformsh/package.nix'!` I think its because its the same package for both x86-64 and aarch64, how can I resolve this?
+Same issue on my nixos unstable config, thanks for the hardware.uinput.enable tip!

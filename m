@@ -1,40 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Migrate packages away from "python setup.py test"
-Date: Tue, 30 Jul 2024 20:54:48 +0000
-Message-ID: <331159@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amd-ucodegen: init at 0-unstable-2017-06-07
+Date: Tue, 30 Jul 2024 20:55:52 +0000
+Message-ID: <331119.rc1697578677@nixpkgs.nixlore.dev>
+In-Reply-To: <331119.rc1697504644@nixpkgs.nixlore.dev>
+References: <331119@nixpkgs.nixlore.dev> <331119.rc1697504644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331159
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331119#discussion_r1697578677
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest setuptools release has removed support for running tests through `python setup.py test`. Packages that explicitly call that command will start failing after #331098.
+> diff --git a/pkgs/by-name/am/amd-ucodegen/package.nix b/pkgs/by-name/am/amd-ucodegen/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    repo = "amd-ucodegen";
+> +    rev = "0d34b54e396ef300d0364817e763d2c7d1ffff02";
+> +    hash = "sha256-pgmxzd8tLqdQ8Kmmhl05C5tMlCByosSrwx2QpBu3UB0=";
+> +  };
+> +
+> +  strictDeps = true;
+> +
+> +  patches = [ ./validate-family-not-id.patch ];
 
-Check how upstream runs tests in 2024, ideally you can migrate to `pytestCheckHook` or `unittestCheckHook` instead.
-
-This change is scheduled for the next staging cycle, which I estimate to start in the next ten days..
-
-- mypaint @jtojnar 
-- pytrainer @dotlambda @rycee 
-  - https://github.com/NixOS/nixpkgs/pull/331928
-- python3Packages.apsw @gador 
-  - https://github.com/NixOS/nixpkgs/pull/331098
-- python3Packages.cron-descriptor @phaer
-  - https://github.com/NixOS/nixpkgs/pull/331241
-- python3Packages.f90nml @loicreynier 
-  - https://github.com/NixOS/nixpkgs/pull/331897
-- python3Packages.fipy @wd15
-- python3Packages.pystray @jojosch
-  - https://github.com/NixOS/nixpkgs/pull/331098
-- python3Packages.python-nvd3 @ivan-tkatchev
-  - https://github.com/NixOS/nixpkgs/pull/331903
-- python3Packages.salmon-mail @jluttine 
-- python3Packages.serpent @prusnak
-  - https://github.com/NixOS/nixpkgs/pull/331098
-- python3Packages.sqlalchemy-migrate @SuperSandro2000 @anthonyroussel @makefu 
-  - #330855
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/331159
+Oh, upstream is 7 years old... hmm then we should probably use the maintained fork.
+But yes, normally per https://github.com/NixOS/nixpkgs/tree/master/pkgs#patches we should add a comment in the nix file itself regarding the patch, and fetch it if possible.

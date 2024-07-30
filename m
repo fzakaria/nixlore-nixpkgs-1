@@ -1,19 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "t4ccer" <t4ccer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] aiken: init at 1.0.29-alpha
-Date: Sun, 28 Jul 2024 21:31:54 +0000
-Message-ID: <297914.c2254655781@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jul 2024 14:33:03 +0000
+Message-ID: <297914.c2258506218@nixpkgs.nixlore.dev>
 In-Reply-To: <297914@nixpkgs.nixlore.dev>
 References: <297914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297914#issuecomment-2254655781
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297914#issuecomment-2258506218
+X-GitHub-Login: t4ccer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 297914` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- aiken
+Should fix darwin build now and bumped the version as I was editing it anyway

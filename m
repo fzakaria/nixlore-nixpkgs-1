@@ -1,49 +1,44 @@
-From: "illustris" <rharikrishnan95@gmail.com>
+From: "Brendan Golden" <git_laptop@brendan.ie>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] nixos/proxmox-lxc: fix console access (#307163)
-Date: Tue, 30 Jul 2024 01:32:39 +0000
-Message-ID: <330985.patch.fe84f9915440@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] nixos/proxmox-lxc: allow importing module without activation, for used in mixed machine clusters
+Date: Tue, 30 Jul 2024 01:32:40 +0000
+Message-ID: <330985.patch.f879790bc1a0@nixpkgs.nixlore.dev>
 In-Reply-To: <330985@nixpkgs.nixlore.dev>
 References: <330985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/fe84f99154408d01fd275f54cdf13dd1ab7057fb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/f879790bc1a0341a4b0a9d0634a3c89cbcc2441d
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
-(cherry picked from commit da799551a49f67f3586f6205cb88a0de3d9c26c8)
+(cherry picked from commit c20f3b70abe262daa3eaad9c4a79cb0ddc70e9f2)
 ---
- nixos/modules/virtualisation/proxmox-lxc.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ nixos/modules/virtualisation/proxmox-lxc.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/nixos/modules/virtualisation/proxmox-lxc.nix b/nixos/modules/virtualisation/proxmox-lxc.nix
-index 9b9f99e5b817..ff1c0972166c 100644
+index 9b9f99e5b817..ae73f248c64b 100644
 --- a/nixos/modules/virtualisation/proxmox-lxc.nix
 +++ b/nixos/modules/virtualisation/proxmox-lxc.nix
-@@ -55,6 +55,8 @@ with lib;
-         loader.initScript.enable = true;
-       };
+@@ -4,6 +4,11 @@ with lib;
  
-+      console.enable = true;
-+
-       networking = mkIf (!cfg.manageNetwork) {
-         useDHCP = false;
-         useHostResolvConf = false;
-@@ -68,8 +70,13 @@ with lib;
-         startWhenNeeded = mkDefault true;
-       };
- 
--      systemd.mounts = mkIf (!cfg.privileged)
--        [{ where = "/sys/kernel/debug"; enable = false; }];
-+      systemd = {
-+        mounts = mkIf (!cfg.privileged) [{
-+          enable = false;
-+          where = "/sys/kernel/debug";
-+        }];
-+        services."getty@".unitConfig.ConditionPathExists = [ "" "/dev/%I" ];
-+      };
- 
-     };
- }
+ {
+   options.proxmoxLXC = {
++    enable = mkOption {
++      default = true;
++      type = types.bool;
++      description = lib.mdDoc "Whether to enable the Proxmox VE LXC module.";
++    };
+     privileged = mkOption {
+       type = types.bool;
+       default = false;
+@@ -35,7 +40,7 @@ with lib;
+     let
+       cfg = config.proxmoxLXC;
+     in
+-    {
++    mkIf cfg.enable {
+       system.build.tarball = pkgs.callPackage ../../lib/make-system-tarball.nix {
+         storeContents = [{
+           object = config.system.build.toplevel;

@@ -1,23 +1,17 @@
-From: "mmlb" <mmlb@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rust: Write config.toml not config
-Date: Tue, 30 Jul 2024 18:17:28 +0000
-Message-ID: <321095.rc1697386810@nixpkgs.nixlore.dev>
-In-Reply-To: <321095.rc1650131434@nixpkgs.nixlore.dev>
-References: <321095@nixpkgs.nixlore.dev> <321095.rc1650131434@nixpkgs.nixlore.dev>
+Subject: Re: Add high-level gsettings module
+Date: Tue, 30 Jul 2024 19:23:12 +0000
+Message-ID: <321438.c2259049425@nixpkgs.nixlore.dev>
+In-Reply-To: <321438@nixpkgs.nixlore.dev>
+References: <321438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321095#discussion_r1697386810
-X-GitHub-Login: mmlb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321438#issuecomment-2259049425
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/rust/hooks/cargo-setup-hook.sh b/pkgs/build-support/rust/hooks/cargo-setup-hook.sh
-> @@ -22,17 +22,17 @@ cargoSetupPostUnpackHook() {
->          mkdir .cargo
->      fi
->  
-> -    config="$cargoDepsCopy/.cargo/config";
-> +    config="$cargoDepsCopy/.cargo/config.toml";
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Actually this wasn't the problem, the patch that caused FOD changes was the `fetch-cargo-tarball` one!
+https://discourse.nixos.org/t/changing-gdm-gsettings-declaratively/49579/6

@@ -1,15 +1,26 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fastcore: 1.5.55 -> 1.6.1
-Date: Tue, 30 Jul 2024 07:33:16 +0000
-Message-ID: <330810.merged.1722324796@nixpkgs.nixlore.dev>
-In-Reply-To: <330810@nixpkgs.nixlore.dev>
-References: <330810@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/62] staging-next-24.05 iteration 3 - 2024-07-30
+Date: Tue, 30 Jul 2024 07:33:45 +0000
+Message-ID: <331031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330810
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331031
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74a92ab996542c0eb6c8a9815a417bbc61879277.
+- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
+- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-24.05/unstable#tabs-constituents
+- jobsets:
+  https://hydra.nixos.org/jobset/nixpkgs/staging-next-24.05
+  https://hydra.nixos.org/jobset/nixos/staging-next-24.05-small
+- nix-review reports: https://malob.github.io/nix-review-tools-reports/
+- previous staging-next-24.05 PR: https://github.com/NixOS/nixpkgs/pull/326357
+- - - 
+##### Significant breakages
+(will be edited based on progress)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331031
+base-commit: 20be2c9c669b5ff1751eeeb8e84247b3e3bf21ff

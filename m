@@ -1,15 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "romildo" <romildo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: fix unbound NIX_LOG_FD in `nix develop`
-Date: Tue, 30 Jul 2024 21:00:43 +0000
-Message-ID: <330830.c2259201458@nixpkgs.nixlore.dev>
-In-Reply-To: <330830@nixpkgs.nixlore.dev>
-References: <330830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mate.libmatekbd: build with meson, fix cross compilation
+Date: Tue, 30 Jul 2024 21:04:21 +0000
+Message-ID: <330713.rc1697590526@nixpkgs.nixlore.dev>
+In-Reply-To: <330713.rc1694343385@nixpkgs.nixlore.dev>
+References: <330713@nixpkgs.nixlore.dev> <330713.rc1694343385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330830#issuecomment-2259201458
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330713#discussion_r1697590526
+X-GitHub-Login: romildo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is it a side-effect of https://github.com/NixOS/nix/issues/8987 by chance?
+> diff --git a/pkgs/desktops/mate/libmatekbd/default.nix b/pkgs/desktops/mate/libmatekbd/default.nix
+> @@ -1,35 +1,47 @@
+> [...]
+> +    gtk3
+>      libxklavier
+>    ];
+>  
+> -  enableParallelBuilding = true;
+> -
+> -  passthru.updateScript = mateUpdateScript { inherit pname; };
+> +  passthru.updateScript = nix-update-script { };
+
+`gitUpdater` supports it.

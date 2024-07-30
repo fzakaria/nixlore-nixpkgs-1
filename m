@@ -1,15 +1,27 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "bertof" <bertof@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mealie: 1.9.0 -> 1.11.0 + replace relative paths from source with nix store dir
-Date: Tue, 30 Jul 2024 13:15:43 +0000
-Message-ID: <331029.c2258326889@nixpkgs.nixlore.dev>
-In-Reply-To: <331029@nixpkgs.nixlore.dev>
-References: <331029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] ndn-tools: 22.12 -> 24.07
+Date: Tue, 30 Jul 2024 13:18:23 +0000
+Message-ID: <330897.rc1696950964@nixpkgs.nixlore.dev>
+In-Reply-To: <330897.rc1696451765@nixpkgs.nixlore.dev>
+References: <330897@nixpkgs.nixlore.dev> <330897.rc1696451765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331029#issuecomment-2258326889
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330897#discussion_r1696950964
+X-GitHub-Login: bertof
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ambroisie I would 100% agree with you (that's why I used the `config/` subdir before), but mealie expects the config file to be at `$PROJECT_DIR/alembic.ini`, so either we move it and set the `ALEMBIC_CONFIG_FILE` var, or we leave it at the root of the sources..
+> diff --git a/pkgs/tools/networking/ndn-tools/default.nix b/pkgs/tools/networking/ndn-tools/default.nix
+> @@ -8,32 +8,22 @@
+> [...]
+> -      -    conf.check_cfg(package='libpcap', uselib_store='PCAP',
+> -      +    conf.check_cfg(package="", uselib_store='PCAP',
+> -    EOF
+> -  '';
+> -
+>    nativeBuildInputs = [ pkg-config sphinx wafHook ];
+> -  buildInputs = [ libpcap ndn-cxx openssl ];
+> +  buildInputs = [ dpkg libpcap ndn-cxx openssl ];
+
+DPKG removed

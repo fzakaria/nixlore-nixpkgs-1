@@ -1,73 +1,56 @@
-From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Multimonitor on wayland CRASHES (Nvidia/PRIME)
-Date: Tue, 30 Jul 2024 05:07:00 +0000
-Message-ID: <331013@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] linuxPackages_scx: init at 6.10
+Date: Tue, 30 Jul 2024 05:10:34 +0000
+Message-ID: <331014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331013
-X-GitHub-Login: SpiderUnderUrBed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331014
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
-Nixos unstable on wayland doesnt work, nor does it work on X but i assume its because of ongoing efforts to remove X that something became deprecated then unusable. The issue is that you can see the compositor (wayland) keeps on trying to establish a connection to the monitor with the video linked in this issue but it fails multiple times (like flickering), then after awhile it restarts into  sddm. This issue is on KDE and Gnome and i assume this is a issue with nixos and wayland, mainly on the nixos side as i have not seen reports about this issue on other distros.
+## Description of changes
 
-Note: this could be related to an issue with optimus and how it reacts with wayland, but i think this is still Nixos's domain as something might have been wrongly packaged
+Description:- `sched_ext` is a Linux kernel feature which enables implementing kernel thread schedulers in BPF and dynamically loading them.
+Homepage:- https://github.com/sched-ext/scx
+Kernel-source:- https://github.com/sched-ext/scx-kernel-releases
 
-https://imgur.com/a/EY3A8r7
+This is my first time packaging a kernel, so go easy on me :)
+I have mostly based this like how [bcachefs-kernel was packaged](https://github.com/NixOS/nixpkgs/blob/12c489d36b19907c6def5f73e420cd019857e2eb/pkgs/os-specific/linux/kernel/linux-testing-bcachefs.nix).
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Be on the unstable branch
-2.  (optional? this might be related, try nixos with a computer with optimus and possibly with nvidia)
-3. Try kde plasma on wayland with another monitor connected
+`scx` userspace tools should be inited as well, and I plan to do that in a later PR.
 
-### Expected behavior
-A clear and concise description of what you expected to happen.
+## Things done
 
-The monitor should connect to the laptop without trying and failing the connection over and over again and eventually crashing and going back to sddm. On wayland.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-https://imgur.com/a/EY3A8r7
-
-I already send the link:
-
-### Additional context
-Add any other context about the problem here.
-
-I made reports about this before:
-https://www.reddit.com/r/linuxquestions/comments/1dr4q1u/wayland_and_multimonitor_not_working_on_nixos/
-https://www.reddit.com/r/NixOS/comments/1dg1p4i/multimonitor_on_nixos_and_nvidia_broken_anyone/
-https://www.reddit.com/r/linuxquestions/comments/1dilqzk/multimonitor_on_kde_and_nvidia_broken/
-https://bugs.kde.org/show_bug.cgi?id=489592
-
-The issue might have changed over the time i used nixos but its still there regardless.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.1, NixOS, 24.11 (Vicuna), 24.11.20240727.b73c222`
- - multi-user?: `yes`
- - sandbox: `yes`
-warning: unknown setting 'access-token'
- - version: `nix-env (Nix) 2.18.5`
-warning: unknown setting 'access-token'
- - channels(root): `"nix-ld, nixos-21.11"`
- - nixpkgs: `/nix/store/qxf6anli54ij0q1sdlnlgx9hyl658a4v-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/331013
+GitHub: https://github.com/NixOS/nixpkgs/pull/331014
+base-commit: 70c834684aba20ad27de97742e0f375f175fd08e

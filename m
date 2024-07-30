@@ -1,22 +1,15 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vcpkg: support builtin-baseline without git
-Date: Tue, 30 Jul 2024 15:50:40 +0000
-Message-ID: <329939.rc1697201481@nixpkgs.nixlore.dev>
-In-Reply-To: <329939.rc1692718164@nixpkgs.nixlore.dev>
-References: <329939@nixpkgs.nixlore.dev> <329939.rc1692718164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] checkov: disable flaky test
+Date: Tue, 30 Jul 2024 17:00:48 +0000
+Message-ID: <329951.merged.1722358848@nixpkgs.nixlore.dev>
+In-Reply-To: <329951@nixpkgs.nixlore.dev>
+References: <329951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329939#discussion_r1697201481
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329951
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
-> @@ -41,6 +41,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->        ''}
->  
->        ln -s "$out/bin/vcpkg" "$out/share/vcpkg/vcpkg"
-> +      echo '{ "readonly": true, "usegitregistry": true, "deployment": "Git", "embeddedsha": "f7423ee180c4b7f40d43402c2feb3859161ef625" }' > "$out/share/vcpkg/vcpkg-bundle.json"
-
-@Jayman2000 Let me know if you prefer using fetchGit directly instead
+Merged into master as 1fb6e093be486ee6e7a06af66a6c143cc2d4292c.

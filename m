@@ -1,17 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs: show `pyproject = true;` instead of `format = "pyproject";`
-Date: Tue, 30 Jul 2024 20:23:19 +0000
-Message-ID: <330176.r2208613499@nixpkgs.nixlore.dev>
-In-Reply-To: <330176@nixpkgs.nixlore.dev>
-References: <330176@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] naja: init at 0-unstable-2024-07-21
+Date: Tue, 30 Jul 2024 20:58:20 +0000
+Message-ID: <330385.c2259197945@nixpkgs.nixlore.dev>
+In-Reply-To: <330385@nixpkgs.nixlore.dev>
+References: <330385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330176#pullrequestreview-2208613499
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330385#issuecomment-2259197945
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Applied changes from https://github.com/ngi-nix/ngipkgs/pull/323
 
-Reviewed-by: pbsds <pbsds@users.noreply.github.com>
+Thanks @OPNA2608 for the suggestions.

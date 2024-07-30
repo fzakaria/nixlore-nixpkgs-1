@@ -1,17 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dwl: 0.5 -> 0.6
-Date: Tue, 30 Jul 2024 15:46:26 +0000
-Message-ID: <330473.r2208069445@nixpkgs.nixlore.dev>
-In-Reply-To: <330473@nixpkgs.nixlore.dev>
-References: <330473@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgsLLVM: use target platform to fix cross
+Date: Tue, 30 Jul 2024 17:17:50 +0000
+Message-ID: <330227.merged.1722359870@nixpkgs.nixlore.dev>
+In-Reply-To: <330227@nixpkgs.nixlore.dev>
+References: <330227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330473#pullrequestreview-2208069445
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330227
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: wineee <wineee@users.noreply.github.com>
+Merged into master as 90f4da918f68e02b7a555447004868456e1fdf6d.

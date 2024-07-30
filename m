@@ -1,17 +1,32 @@
-From: "drakon64" <drakon64@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
-Date: Tue, 30 Jul 2024 06:31:40 +0000
-Message-ID: <330917.c2257571216@nixpkgs.nixlore.dev>
-In-Reply-To: <330917@nixpkgs.nixlore.dev>
-References: <330917@nixpkgs.nixlore.dev>
+Subject: Package request: ibackep
+Date: Tue, 30 Jul 2024 06:32:23 +0000
+Message-ID: <331022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#issuecomment-2257571216
-X-GitHub-Login: drakon64
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331022
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We could also simplify the derivation by using the same kernel sources as the rest of nixpkgs:
+**Project description**
 
-What would happen if the patches don't apply cleanly to a newer kernel?
+iBackep is a simple and lightweight GUI backup manager for the Apple iPhone and iPad built using Flet.
+
+**Metadata**
+
+* homepage URL: https://github.com/redromnon/iBackep
+* source URL: https://github.com/redromnon/iBackep
+* license: gpl3
+* platforms: unix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331022

@@ -1,22 +1,25 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] x265: fix compiling with clang
-Date: Tue, 30 Jul 2024 01:42:00 +0000
-Message-ID: <330252.c2257298687@nixpkgs.nixlore.dev>
-In-Reply-To: <330252@nixpkgs.nixlore.dev>
-References: <330252@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jul 2024 01:46:42 +0000
+Message-ID: <330252.rc1696162980@nixpkgs.nixlore.dev>
+In-Reply-To: <330252.rc1694846473@nixpkgs.nixlore.dev>
+References: <330252@nixpkgs.nixlore.dev> <330252.rc1694846473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330252#issuecomment-2257298687
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330252#discussion_r1696162980
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should work now for x86_64-linux, it was working for me because I use aarch64-linux.
+> diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
+> @@ -66,7 +67,9 @@ stdenv.mkDerivation rec {
+>      })
+>      # Fix detection of NEON (and armv6 build) :
+>      ./fix-neon-detection.patch
+> -  ];
+> +  ]
+> +    # CMake files require a bit of patching
+> +    ++ lib.optional (stdenv.cc.isClang && !stdenv.targetPlatform.isDarwin) ./fix-clang-asm.patch;
 
-> ```
-> x265> make[2]: *** No rule to make target 'common/CMakeFiles/common.dir/x86/pixel-a.asm.o', needed by 'libx265.a'.  Stop.     
-> x265> make[1]: *** [CMakeFiles/Makefile2:121: CMakeFiles/x265-static.dir/all] Error 2
-> ```
-
-I do not understand how this became a problem
+Found an upstream issue report https://bitbucket.org/multicoreware/x265_git/issues/550/new-aarch64-asm-code-does-not-build-with

@@ -1,48 +1,50 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/13] python312Packages.cemm: migrate to pytest-cov-stub
-Date: Tue, 30 Jul 2024 18:24:08 +0000
-Message-ID: <331138.patch.3c6148f55770@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/13] python312Packages.githubkit: migrate to pytest-cov-stub
+Date: Tue, 30 Jul 2024 18:24:09 +0000
+Message-ID: <331138.patch.27950cb6ffc0@nixpkgs.nixlore.dev>
 In-Reply-To: <331138@nixpkgs.nixlore.dev>
 References: <331138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331138/commits/3c6148f5577008c460aa4450a8e9fc3b2a8a5499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331138/commits/27950cb6ffc0ff6fa758380a973d96b1cbb59288
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/cemm/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/githubkit/default.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cemm/default.nix b/pkgs/development/python-modules/cemm/default.nix
-index 2b93befacbbd..83ff151d7c8b 100644
---- a/pkgs/development/python-modules/cemm/default.nix
-+++ b/pkgs/development/python-modules/cemm/default.nix
-@@ -7,6 +7,7 @@
-   fetchpatch,
+diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
+index b24eeacc4030..9a233f56a606 100644
+--- a/pkgs/development/python-modules/githubkit/default.nix
++++ b/pkgs/development/python-modules/githubkit/default.nix
+@@ -8,6 +8,7 @@
    poetry-core,
-   pytest-asyncio,
+   pydantic,
+   pyjwt,
 +  pytest-cov-stub,
+   pytest-xdist,
    pytestCheckHook,
    pythonOlder,
-   yarl,
-@@ -37,8 +38,7 @@ buildPythonPackage rec {
+@@ -28,11 +29,6 @@ buildPythonPackage rec {
+     hash = "sha256-bh01m/L1ubQGc4EoHw8If/6yF64M5CsifSwVezZjFDQ=";
+   };
  
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace '"0.0.0"' '"${version}"' \
--      --replace 'addopts = "--cov"' ""
-+      --replace '"0.0.0"' '"${version}"'
-   '';
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace-fail "--cov=githubkit --cov-append --cov-report=term-missing" ""
+-  '';
+-
+   pythonRelaxDeps = [ "hishel" ];
  
-   nativeBuildInputs = [ poetry-core ];
-@@ -53,6 +53,7 @@ buildPythonPackage rec {
+   build-system = [ poetry-core ];
+@@ -61,6 +57,7 @@ buildPythonPackage rec {
+ 
    nativeCheckInputs = [
-     aresponses
-     pytest-asyncio
-+    pytest-cov-stub
      pytestCheckHook
-   ];
++    pytest-cov-stub
+     pytest-xdist
+   ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
  

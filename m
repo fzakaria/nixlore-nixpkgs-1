@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.greatfet: add missing dependencies
-Date: Tue, 30 Jul 2024 14:04:54 +0000
-Message-ID: <331055.merged.1722348294@nixpkgs.nixlore.dev>
-In-Reply-To: <331055@nixpkgs.nixlore.dev>
-References: <331055@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Linux 6.11-rc1 (and misc fixes)
+Date: Tue, 30 Jul 2024 14:08:29 +0000
+Message-ID: <330862.merged.1722348509@nixpkgs.nixlore.dev>
+In-Reply-To: <330862@nixpkgs.nixlore.dev>
+References: <330862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331055
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330862
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2144bab1b45ad804777de949c8eca022bf582134.
+Merged into master as b6d7ec162c628c37f2519fc6b1476fd1ca9d9691.

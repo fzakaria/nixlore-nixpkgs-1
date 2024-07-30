@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: trivialBuild should retire in favor of melpaBuild
-Date: Sun, 21 Jul 2024 17:36:12 +0000
-Message-ID: <278925.c2241722127@nixpkgs.nixlore.dev>
-In-Reply-To: <278925@nixpkgs.nixlore.dev>
-References: <278925@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] mediawiki-dump-generator: init at unstable-2023-12-18
+Date: Tue, 30 Jul 2024 08:25:28 +0000
+Message-ID: <278911.c2257768704@nixpkgs.nixlore.dev>
+In-Reply-To: <278911@nixpkgs.nixlore.dev>
+References: <278911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278925#issuecomment-2241722127
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278911#issuecomment-2257768704
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wasn't clear. I was talking about `passthru.updateScript`.
+I am no longer using Nix. Someone else will have to take maintainership of the packages I've added if this ever gets merged

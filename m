@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pydantic: tests don't depend on faker
-Date: Tue, 30 Jul 2024 10:28:33 +0000
-Message-ID: <330948.merged.1722335313@nixpkgs.nixlore.dev>
-In-Reply-To: <330948@nixpkgs.nixlore.dev>
-References: <330948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wlroots_0_18: init at 0.18.0
+Date: Tue, 30 Jul 2024 10:31:22 +0000
+Message-ID: <330630.merged.1722335482@nixpkgs.nixlore.dev>
+In-Reply-To: <330630@nixpkgs.nixlore.dev>
+References: <330630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330948
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330630
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c6419db7ac8a0d30dac3c3bc38cc00cb083ab677.
+Merged into master as 3563397b2f10ffa1891e1a6ce99d13d960d73acd.

@@ -1,15 +1,16 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "konradmalik" <konradmalik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages: get rid of uses of nose
-Date: Mon, 29 Jul 2024 23:28:31 +0000
-Message-ID: <326513.c2257178199@nixpkgs.nixlore.dev>
-In-Reply-To: <326513@nixpkgs.nixlore.dev>
-References: <326513@nixpkgs.nixlore.dev>
+Subject: Re: .NET 6/7 are EOL
+Date: Tue, 30 Jul 2024 06:40:38 +0000
+Message-ID: <326335.c2257583256@nixpkgs.nixlore.dev>
+In-Reply-To: <326335@nixpkgs.nixlore.dev>
+References: <326335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326513#issuecomment-2257178199
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326335#issuecomment-2257583256
+X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-aws-google-auth may be dead: https://github.com/cevoaustralia/aws-google-auth/issues/284
+netcoredbg will stop relying on dotnet 7 with this PR: https://github.com/NixOS/nixpkgs/pull/329845
+roslyn-ls was upgraded with https://github.com/NixOS/nixpkgs/pull/318497

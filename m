@@ -1,15 +1,17 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lan-mouse: 0.8.0 -> 0.9.1
-Date: Tue, 30 Jul 2024 17:15:03 +0000
-Message-ID: <331066.merged.1722359703@nixpkgs.nixlore.dev>
-In-Reply-To: <331066@nixpkgs.nixlore.dev>
-References: <331066@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] teams: remove AndersonTorres from zig.members
+Date: Tue, 30 Jul 2024 17:17:46 +0000
+Message-ID: <331064.r2208264062@nixpkgs.nixlore.dev>
+In-Reply-To: <331064@nixpkgs.nixlore.dev>
+References: <331064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331066
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331064#pullrequestreview-2208264062
 X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cc470d92a2ccc408e5284474b27595ee90c397b0.
+Approved.
+
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

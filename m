@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_libxml2:_2.12.7_=E2=86=92_2.13.2?=
-Date: Tue, 30 Jul 2024 22:04:21 +0000
-Message-ID: <326637.c2259286422@nixpkgs.nixlore.dev>
-In-Reply-To: <326637@nixpkgs.nixlore.dev>
-References: <326637@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sdl3: init at 3.1.8
+Date: Tue, 30 Jul 2024 22:19:23 +0000
+Message-ID: <326699.c2259302804@nixpkgs.nixlore.dev>
+In-Reply-To: <326699@nixpkgs.nixlore.dev>
+References: <326699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326637#issuecomment-2259286422
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326699#issuecomment-2259302804
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-there is also postgis failure
- 
-https://github.com/NixOS/nixpkgs/pull/331166
+freebsd has the version at 3.1.2, and that version seems to be the case in te rev you've selected as well:
+
+https://github.com/libsdl-org/SDL/blob/730d5cf2f889b553852bd02b2d56dedf8690872a/include/SDL3/SDL_version.h#L41-L66

@@ -1,20 +1,25 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dooit: fix build, reformat
-Date: Tue, 30 Jul 2024 05:48:52 +0000
-Message-ID: <330518.c2257515938@nixpkgs.nixlore.dev>
-In-Reply-To: <330518@nixpkgs.nixlore.dev>
-References: <330518@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: fix compiling with clang
+Date: Tue, 30 Jul 2024 05:57:06 +0000
+Message-ID: <330252.rc1696351847@nixpkgs.nixlore.dev>
+In-Reply-To: <330252.rc1694846473@nixpkgs.nixlore.dev>
+References: <330252@nixpkgs.nixlore.dev> <330252.rc1694846473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330518#issuecomment-2257515938
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330252#discussion_r1696351847
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330518` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/libraries/x265/default.nix b/pkgs/development/libraries/x265/default.nix
+> @@ -66,7 +67,9 @@ stdenv.mkDerivation rec {
+>      })
+>      # Fix detection of NEON (and armv6 build) :
+>      ./fix-neon-detection.patch
+> -  ];
+> +  ]
+> +    # CMake files require a bit of patching
+> +    ++ lib.optional (stdenv.cc.isClang && !stdenv.targetPlatform.isDarwin) ./fix-clang-asm.patch;
 
-  2 packages built:
-
-- dooit
-- dooit.dist
+https://mailman.videolan.org/pipermail/x265-devel/2024-July/013734.html

@@ -1,21 +1,15 @@
-From: "ahydronous" <ahydronous@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: linuxKernels.packages.linux_bore
-Date: Mon, 29 Jul 2024 23:12:26 +0000
-Message-ID: <324859.c2257163186@nixpkgs.nixlore.dev>
-In-Reply-To: <324859@nixpkgs.nixlore.dev>
-References: <324859@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] xen: 4.15 -> {4.16,4.17,4.18,4.19}
+Date: Tue, 30 Jul 2024 15:49:11 +0000
+Message-ID: <324693.c2258672312@nixpkgs.nixlore.dev>
+In-Reply-To: <324693@nixpkgs.nixlore.dev>
+References: <324693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324859#issuecomment-2257163186
-X-GitHub-Login: ahydronous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324693#issuecomment-2258672312
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps also relevant for people running into this feature request, it has indirectly already been packaged by Chaotic-cx:
-https://github.com/chaotic-cx/nyx
-
-The relevant package being the CachyOS kernel: https://github.com/chaotic-cx/nyx/tree/main/pkgs/linux-cachyos
-
-The CachyOS kernel has other tweaks as well though.
-Could be worth its own feature request, since NixOS already packages the Zen kernel..
+This will currently fail to build due to #331107.

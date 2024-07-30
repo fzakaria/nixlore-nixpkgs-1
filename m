@@ -1,52 +1,47 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] mautrix-signal: 0.6.1 -> 0.6.3
-Date: Tue, 30 Jul 2024 01:33:13 +0000
-Message-ID: <330985.patch.5979c385d6b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] python311Packages.deltalake: fix build on darwin
+Date: Tue, 30 Jul 2024 01:33:14 +0000
+Message-ID: <330985.patch.d2c67b703fe7@nixpkgs.nixlore.dev>
 In-Reply-To: <330985@nixpkgs.nixlore.dev>
 References: <330985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/5979c385d6b434865aa7471a2c0235cf9fad30c5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/d2c67b703fe7745590ea7519c54f7a3d1c05a2ba
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLogs:
-* https://github.com/mautrix/signal/releases/tag/v0.6.2
-* https://github.com/mautrix/signal/releases/tag/v0.6.3
-
-(cherry picked from commit 0a658b9b900b5e938ed8e44c7c9c155f87e13505)
 ---
- pkgs/servers/mautrix-signal/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/deltalake/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/mautrix-signal/default.nix b/pkgs/servers/mautrix-signal/default.nix
-index 524897c1d51f..7f9641a74ca9 100644
---- a/pkgs/servers/mautrix-signal/default.nix
-+++ b/pkgs/servers/mautrix-signal/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "mautrix-signal";
--  version = "0.6.1";
-+  version = "0.6.3";
- 
-   src = fetchFromGitHub {
-     owner = "mautrix";
-     repo = "signal";
-     rev = "v${version}";
--    hash = "sha256-JybQhVej82aWcsGLKS/tCBUuy9rARSe4d+ivYEZ0ve4=";
-+    hash = "sha256-KBb/rLYM2ne4VD/bPy/lcXD0avCx3J74e3zDcmg+Dzs=";
-   };
- 
-   buildInputs = [
-@@ -18,7 +18,7 @@ buildGoModule rec {
-     libsignal-ffi
+diff --git a/pkgs/development/python-modules/deltalake/default.nix b/pkgs/development/python-modules/deltalake/default.nix
+index cc866d2de393..ef0dae99acb6 100644
+--- a/pkgs/development/python-modules/deltalake/default.nix
++++ b/pkgs/development/python-modules/deltalake/default.nix
+@@ -5,6 +5,9 @@
+ , pyarrow
+ , pyarrow-hotfix
+ , openssl
++, stdenv
++, darwin
++, libiconv
+ , pkg-config
+ , pytestCheckHook
+ , pytest-benchmark
+@@ -34,7 +37,13 @@ buildPythonPackage rec {
+     pyarrow-hotfix
    ];
  
--  vendorHash = "sha256-LHq/CH53/Jzh49qXdoqXURqTVbSitczw3yH3KU2BMpc=";
-+  vendorHash = "sha256-DDcz4O3RhV6OVI+qC/LkDW/UsE5jOAn5t/gmILxHx1s=";
+-  buildInputs = [ openssl ];
++  buildInputs = [
++    openssl
++  ] ++ lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.Security
++    darwin.apple_sdk.frameworks.SystemConfiguration
++    libiconv
++  ];
  
-   doCheck = false;
- 
+   nativeBuildInputs = [
+     pkg-config # openssl-sys needs this

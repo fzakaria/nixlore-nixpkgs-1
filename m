@@ -1,49 +1,65 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] [Backport release-24.05] dxvk_2: 2.3.1 -> 2.4
-Date: Tue, 30 Jul 2024 01:32:28 +0000
-Message-ID: <330985@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] koboldcpp: add postPatch for Darwin
+Date: Tue, 30 Jul 2024 01:32:29 +0000
+Message-ID: <330985.patch.8285d05c5512@nixpkgs.nixlore.dev>
+In-Reply-To: <330985@nixpkgs.nixlore.dev>
+References: <330985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/8285d05c551256b8cdd629b77a1683b02fb7deb8
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+- Add `postPatch` deleting an unused argument for Darwin
 
-Backport of https://github.com/NixOS/nixpkgs/pull/326960 to 24.05.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 4a10d41b5d72bb900e94f57d3ec27529aa38bc54)
 ---
+ pkgs/by-name/ko/koboldcpp/package.nix | 17 ++++++++++++++---
+ 1 file changed, 14 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/330985
-base-commit: dcd0434dc9efd8a12f3073d7c9879314f8586784
+diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+index 9b309d6ec735..bd6401bcec4c 100644
+--- a/pkgs/by-name/ko/koboldcpp/package.nix
++++ b/pkgs/by-name/ko/koboldcpp/package.nix
+@@ -36,9 +36,11 @@
+   # You can find list of x86_64 options here: https://gcc.gnu.org/onlinedocs/gcc/x86-Options.html
+   # For ARM here: https://gcc.gnu.org/onlinedocs/gcc/ARM-Options.html
+   # If you set "march" to "native", specify "mtune" as well; otherwise, it will be set to "generic". (credit to: https://lemire.me/blog/2018/07/25/it-is-more-complicated-than-i-thought-mtune-march-in-gcc/)
+-  # For example, if you have an AMD Ryzen CPU, you will set "march" to "x86-64" and "mtune" to "znver2"
+   march ? "",
++  # Apple Silicon Chips (M1, M2, M3 and so on DO NOT use mtune)
++  # For example, if you have an AMD Ryzen CPU, you will set "mtune" to "znver2"
+   mtune ? "",
++  mcpu ? "",
+ }:
+ 
+ let
+@@ -114,8 +116,11 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+ 
+   env.NIX_LDFLAGS = lib.concatStringsSep " " (finalAttrs.darwinLdFlags ++ finalAttrs.metalLdFlags);
+ 
+-  env.NIX_CFLAGS_COMPILE =
+-    lib.optionalString (march != "") "-march=${march}" + lib.optionalString (mtune != "") "-mtune=${mtune}";
++  env.NIX_CFLAGS_COMPILE = lib.concatStringsSep " " [
++    (lib.optionalString (march != "") "-march=${march}")
++    (lib.optionalString (mtune != "") "-mtune=${mtune}")
++    (lib.optionalString (mcpu != "") "-mcpu=${mcpu}")
++  ];
+ 
+   makeFlags = [
+     (makeBool "LLAMA_OPENBLAS" openblasSupport)
+@@ -143,6 +148,12 @@ effectiveStdenv.mkDerivation (finalAttrs: {
+     runHook postInstall
+   '';
+ 
++  # Remove an unused argument, mainly intended for Darwin to reduce warnings
++  postPatch = ''
++    substituteInPlace Makefile \
++      --replace-warn " -s " " "
++  '';
++
+   postFixup = ''
+     wrapPythonProgramsIn "$out/bin" "$pythonPath"
+     makeWrapper "$out/bin/koboldcpp.unwrapped" "$out/bin/koboldcpp" \

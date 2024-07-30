@@ -1,63 +1,47 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: mysql-workbench-8.0.38
-Date: Tue, 30 Jul 2024 16:43:43 +0000
-Message-ID: <331121@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tclvfs: init at 1.4-unstable-2023-11-23
+Date: Tue, 30 Jul 2024 16:45:49 +0000
+Message-ID: <331122@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331121
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331122
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. build mysql-workbench-8.0.38
+## Things done
 
-### Build log
-
-```
- > FAILED: tools/genwrap/genwrap
-       > : && /nix/store/62zpnw69ylcfhcpy1di8152zlzmbls91-gcc-wrapper-13.3.0/bin/g++ -O3 -DNDEBUG  tools/genwrap/CMakeFiles/genwrap.dir/genwrap.cpp.o -o tools/genwrap/genwrap  -Wl,-rpath,/build/mysql-workbench-community-8.0.38-src/build/backend/wbpublic:/build/mysql-workbench-community-8.0.38-src/build/library/mtemplate:/build/mysql-workbench-community-8.0.38-src/build/library/forms:/build/mysql-workbench-community-8.0.38-src/build/ext/scintilla/gtk:/build/mysql-workbench-community-8.0.38-src/build/frontend/linux/linux_utilities:/build/mysql-workbench-community-8.0.38-src/build/library/grt/src:/build/mysql-workbench-community-8.0.38-src/build/library/mysql.canvas/src:/build/mysql-workbench-community-8.0.38-src/build/library/base:/build/mysql-workbench-community-8.0.38-src/build/library/cdbc:/build/mysql-workbench-community-8.0.38-src/build/library/parsers  backend/wbpublic/libwbpublic.so.8.0.38  library/mtemplate/libmtemplate.so.8.0.38  /nix/store/j0gcrmxywvlkpvjm4vxv468w5bjdpwyz-libSM-1.2.4/lib/libSM.so  /nix/store/g1i1aj007vn5p39bk1km6sfl1g20vsyr-libICE-1.1.1/lib/libICE.so  /nix/store/94sinl3kmf4byyjgfpy4mmm9crwj8imc-libX11-1.8.9/lib/libX11.so  /nix/store/053wlpj13qsrvq01fmky8gjj4amz2wbj-libXext-1.3.6/lib/libXext.so  -L/nix/store/249lkgncykrn2q61b3xawnf3jfifjhr1-mysql-8.0.38/lib -lmysqlclient -lzstd -lssl -lcrypto -lresolv -lm  -L/nix/store/7sxl9ysz2rkm2ln1r505ah2jknkkfrps-vsqlite-0.3.13/lib -lvsqlitepp  library/grt/src/libgrt.so.8.0.38  /nix/store/amlkmz4vr2j0khjnwfdx25glbd0mcxjj-libxml2-2.13.2/lib/libxml2.so  -luuid  library/base/libwbbase.so.8.0.38  -L/nix/store/wc9bysi0qgb0rw3lfslj72czxqg5x31j-antlr-runtime-cpp-4.12.0/lib -lantlr4-runtime  -Wl,-rpath-link,/build/mysql-workbench-community-8.0.38-src/build/library/forms:/build/mysql-workbench-community-8.0.38-src/build/ext/scintilla/gtk:/build/mysql-workbench-community-8.0.38-src/build/frontend/linux/linux_utilities:/build/mysql-workbench-community-8.0.38-src/build/library/mysql.canvas/src:/build/mysql-workbench-community-8.0.38-src/build/library/cdbc:/build/mysql-workbench-community-8.0.38-src/build/library/parsers && :
-       > /nix/store/qsx2xqqm0lp6d8hi86r4y0rz5v9m62wn-binutils-2.42/bin/ld: /nix/store/gsa6jmsac2gqyfazlfncbj251q936wqi-libspatialite-5.1.0/lib/libspatialite.so.8: undefined reference to `xmlNanoHTTPCleanup@LIBXML2_2.4.30'
-       > collect2: error: ld returned 1 exit status
-       > [763/788] Linking CXX executable plugins/migration/wbcopytables-bin
-       > FAILED: plugins/migration/wbcopytables-bin
-       > : && /nix/store/62zpnw69ylcfhcpy1di8152zlzmbls91-gcc-wrapper-13.3.0/bin/g++ -O3 -DNDEBUG  plugins/migration/CMakeFiles/wbcopytables-bin.dir/copytable/copytable.cpp.o plugins/migration/CMakeFiles/wbcopytables-bin.dir/copytable/python_copy_data_source.cpp.o plugins/migration/CMakeFiles/wbcopytables-bin.dir/copytable/main.cpp.o plugins/migration/CMakeFiles/wbcopytables-bin.dir/copytable/converter.cpp.o -o plugins/migration/wbcopytables-bin  -Wl,-rpath,/build/mysql-workbench-community-8.0.38-src/build/backend/wbprivate:/build/mysql-workbench-community-8.0.38-src/build/backend/wbpublic:/build/mysql-workbench-community-8.0.38-src/build/library/ssh:/build/mysql-workbench-community-8.0.38-src/build/library/cdbc:/build/mysql-workbench-community-8.0.38-src/build/library/parsers:/build/mysql-workbench-community-8.0.38-src/build/library/forms:/build/mysql-workbench-community-8.0.38-src/build/ext/scintilla/gtk:/build/mysql-workbench-community-8.0.38-src/build/frontend/linux/linux_utilities:/build/mysql-workbench-community-8.0.38-src/build/library/grt/src:/build/mysql-workbench-community-8.0.38-src/build/library/mysql.canvas/src:/build/mysql-workbench-community-8.0.38-src/build/library/mtemplate:/build/mysql-workbench-community-8.0.38-src/build/library/base:  backend/wbprivate/libwbprivate.so.8.0.38  backend/wbpublic/libwbpublic.so.8.0.38  -lgmodule-2.0  -lglib-2.0  -L/nix/store/249lkgncykrn2q61b3xawnf3jfifjhr1-mysql-8.0.38/lib -lmysqlclient -lzstd -lssl -lcrypto -lresolv -lm  -L/nix/store/95ajbz6dzb20wfjgr0x3bqg762azzb7z-libiodbc-3.52.16/lib  -liodbc -liodbcinst  /nix/store/l014xp1qxdl6gim3zc0jv3mpxhbp346s-python3-3.12.4/lib/libpython3.12.so  /nix/store/amlkmz4vr2j0khjnwfdx25glbd0mcxjj-libxml2-2.13.2/lib/libxml2.so  -lzip  library/ssh/libwbssh.so.8.0.38  /nix/store/vr7vcfbwbb48h9cnd1m4w1z1yyxgyd2p-libssh-0.10.6/lib/libssh.so.4.9.6  /nix/store/8cjxwskigv1smh9hvd82hbr65p4fgjcl-gdal-3.9.1/lib/libgdal.so  -L/nix/store/7sxl9ysz2rkm2ln1r505ah2jknkkfrps-vsqlite-0.3.13/lib -lvsqlitepp  -L/nix/store/wc9bysi0qgb0rw3lfslj72czxqg5x31j-antlr-runtime-cpp-4.12.0/lib -lantlr4-runtime  library/base/libwbbase.so.8.0.38  -lglib-2.0  /nix/store/l014xp1qxdl6gim3zc0jv3mpxhbp346s-python3-3.12.4/lib/libpython3.12.so  /nix/store/amlkmz4vr2j0khjnwfdx25glbd0mcxjj-libxml2-2.13.2/lib/libxml2.so  -lzip  -Wl,-rpath-link,/build/mysql-workbench-community-8.0.38-src/build/library/cdbc:/build/mysql-workbench-community-8.0.38-src/build/library/parsers:/build/mysql-workbench-community-8.0.38-src/build/library/forms:/build/mysql-workbench-community-8.0.38-src/build/ext/scintilla/gtk:/build/mysql-workbench-community-8.0.38-src/build/frontend/linux/linux_utilities:/build/mysql-workbench-community-8.0.38-src/build/library/grt/src:/build/mysql-workbench-community-8.0.38-src/build/library/mysql.canvas/src:/build/mysql-workbench-community-8.0.38-src/build/library/mtemplate && :
-       > /nix/store/qsx2xqqm0lp6d8hi86r4y0rz5v9m62wn-binutils-2.42/bin/ld: /nix/store/gsa6jmsac2gqyfazlfncbj251q936wqi-libspatialite-5.1.0/lib/libspatialite.so.8: undefined reference to `xmlNanoHTTPCleanup@LIBXML2_2.4.30'
-       > collect2: error: ld returned 1 exit status
-```
-
-### Additional context
-
-Might be related to https://github.com/NixOS/nixpkgs/pull/330337/files or https://github.com/NixOS/nixpkgs/pull/326637/files
-
-### Notify maintainers
-
-@TomaSajt 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.1, NixOS, 24.11 (Vicuna), 24.11.20240727.b73c222`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.23.3`
- - channels(root): `""`
- - nixpkgs: `/nix/store/qxf6anli54ij0q1sdlnlgx9hyl658a4v-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/331121
+GitHub: https://github.com/NixOS/nixpkgs/pull/331122
+base-commit: 7feaafb5f1dea9eb74186d8c40c2f6c095904429

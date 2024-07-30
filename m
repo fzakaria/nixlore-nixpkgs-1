@@ -1,31 +1,15 @@
-From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] screego: fix package
-Date: Tue, 30 Jul 2024 11:59:33 +0000
-Message-ID: <331074.patch.029e043b7760@nixpkgs.nixlore.dev>
-In-Reply-To: <331074@nixpkgs.nixlore.dev>
-References: <331074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.3.0 -> 0.3.1
+Date: Tue, 30 Jul 2024 12:03:32 +0000
+Message-ID: <331058.merged.1722341012@nixpkgs.nixlore.dev>
+In-Reply-To: <331058@nixpkgs.nixlore.dev>
+References: <331058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331074/commits/029e043b77606e4fa4aa440f0b9f88a2214f4320
-X-GitHub-Login: pinpox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331058
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sc/screego/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/sc/screego/package.nix b/pkgs/by-name/sc/screego/package.nix
-index 90ac0304c4fc..923b6e58a509 100644
---- a/pkgs/by-name/sc/screego/package.nix
-+++ b/pkgs/by-name/sc/screego/package.nix
-@@ -60,7 +60,7 @@ buildGoModule rec {
-   ];
- 
-   postPatch = ''
--    mkdir -p ./ui/build
-+    mkdir -p ./ui
-     cp -r "${ui}" ./ui/build
-   '';
- 
+Merged into master as 2731b8ee0386f7d2ffff35a523b65a7e27fa6766.

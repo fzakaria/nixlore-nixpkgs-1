@@ -1,27 +1,35 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Jatsekku" <Jatsekku@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] weblate: init at 5.6.2, add module
-Date: Tue, 30 Jul 2024 22:08:41 +0000
-Message-ID: <325541.rc1697657830@nixpkgs.nixlore.dev>
-In-Reply-To: <325541.rc1695201039@nixpkgs.nixlore.dev>
-References: <325541@nixpkgs.nixlore.dev> <325541.rc1695201039@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: kikit
+Date: Tue, 30 Jul 2024 22:24:04 +0000
+Message-ID: <325220.c2259307539@nixpkgs.nixlore.dev>
+In-Reply-To: <325220@nixpkgs.nixlore.dev>
+References: <325220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1697657830
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325220#issuecomment-2259307539
+X-GitHub-Login: Jatsekku
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/web-apps/weblate.nix b/nixos/tests/web-apps/weblate.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +        #   submissionsOptions = {
-> +        #     smtpd_sasl_auth_enable = "yes";
-> +        #     smtpd_client_restrictions = "permit";
-> +        #   };
-> +        #   # sslKey = certs."${serverDomain}".key;
-> +        #   # sslCert = certs."${serverDomain}".cert;
-> +        # };
-> +
+I checked it again recently, and this time it seems that wx-python is causing the problem:
+```console
+[user@system:~]$ nix shell nixpkgs#kikit
+error:
+       … while evaluating the attribute 'drvPath'
 
-done
+         at /nix/store/qxf6anli54ij0q1sdlnlgx9hyl658a4v-source/lib/customisation.nix:365:7:
+
+          364|     in commonAttrs // {
+          365|       drvPath = assert condition; drv.drvPath;
+             |       ^
+          366|       outPath = assert condition; drv.outPath;
+
+       … while calling the 'derivationStrict' builtin
+
+         at /builtin/derivation.nix:9:12: (source not available)
+
+       (stack trace truncated; use '--show-trace' to show the full trace)
+
+       error: wxpython-4.2.1 not supported for interpreter python3.12
+```

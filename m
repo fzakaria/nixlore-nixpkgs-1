@@ -1,29 +1,27 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: remove shadow dependency
-Date: Mon, 29 Jul 2024 22:08:14 +0000
-Message-ID: <317786.rc1696021955@nixpkgs.nixlore.dev>
-In-Reply-To: <317786.patch.79581b82793b@nixpkgs.nixlore.dev>
-References: <317786@nixpkgs.nixlore.dev> <317786.patch.79581b82793b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add stdenv & CC support for Zig
+Date: Tue, 30 Jul 2024 04:53:09 +0000
+Message-ID: <318034.rc1696302330@nixpkgs.nixlore.dev>
+In-Reply-To: <318034.rc1694889223@nixpkgs.nixlore.dev>
+References: <318034@nixpkgs.nixlore.dev> <318034.rc1694889223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317786#discussion_r1696021955
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318034#discussion_r1696302330
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
-> @@ -11,6 +11,20 @@ let
+> diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
+> @@ -90,6 +90,14 @@ python3.pkgs.buildPythonApplication rec {
 > [...]
+>      # https://github.com/mesonbuild/meson/pull/13038
+>      ./007-case-sensitive-fs.patch
 > +
-> +  # Configure script expects tools from shadow but we are not actually using
-> +  # them. Instead of patching the build scripts, just add fake executables
-> +  # to native build inputs. These would fail the build if called from both POSIX
-> +  # shell and via native exec system call (albeit for different reasons).
-> +  # https://github.com/tpm2-software/tpm2-tss/blob/6c46325b466f35d40c2ed1043bfdfcfb8a367a34/configure.ac#L666-L675
-> +  # https://github.com/tpm2-software/tpm2-tss/blob/6c46325b466f35d40c2ed1043bfdfcfb8a367a34/Makefile.am#L880-L898
-> +  fakeShadow = runCommand "fake-shadow" { } ''
+> +    # Fix meson's detection for zig's linker
+> +    # https://github.com/mesonbuild/meson/pull/12293
+> +    (fetchpatch {
+> +      name = "linker-support-zig-cc.patch";
+> +      url = "https://github.com/mesonbuild/meson/pull/12293/commits/2baae244c995794d9addfe6ed924dfa72f01be82.patch";
 
-Looks to me like it will just [fail with a warning](https://github.com/tpm2-software/tpm2-tss/blob/6c46325b466f35d40c2ed1043bfdfcfb8a367a34/Makefile.am#L988), which we should be able to safely ignore. So we should just be able to remove shadow altogether. Maybe also patch the warning out to be explicit and avoid the noise.
-
-Or maybe even better, switch to sysusers.d.
+Yeah, will pull this patch into it's own file in #331011

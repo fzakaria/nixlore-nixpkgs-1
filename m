@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cemu: 2.0-88 -> 2.0-91
-Date: Tue, 30 Jul 2024 21:26:20 +0000
-Message-ID: <331016.c2259240757@nixpkgs.nixlore.dev>
-In-Reply-To: <331016@nixpkgs.nixlore.dev>
-References: <331016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wineWow64Packages.unstableFull: 9.12 -> 9.14
+Date: Tue, 30 Jul 2024 21:30:55 +0000
+Message-ID: <330901.merged.1722375055@nixpkgs.nixlore.dev>
+In-Reply-To: <330901@nixpkgs.nixlore.dev>
+References: <330901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331016#issuecomment-2259240757
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330901
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Merged into master as d8c09e3ff18ad95f0765fdfc21f4698dea7ab670.

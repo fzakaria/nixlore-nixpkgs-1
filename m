@@ -1,17 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] naja: init at 0-unstable-2024-07-21
-Date: Tue, 30 Jul 2024 20:58:20 +0000
-Message-ID: <330385.c2259197945@nixpkgs.nixlore.dev>
-In-Reply-To: <330385@nixpkgs.nixlore.dev>
-References: <330385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Imhex darwin
+Date: Tue, 30 Jul 2024 21:58:03 +0000
+Message-ID: <330303.rc1697649397@nixpkgs.nixlore.dev>
+In-Reply-To: <330303.patch.19c568f3871f@nixpkgs.nixlore.dev>
+References: <330303@nixpkgs.nixlore.dev> <330303.patch.19c568f3871f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330385#issuecomment-2259197945
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#discussion_r1697649397
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Applied changes from https://github.com/ngi-nix/ngipkgs/pull/323
+> diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
+> @@ -73,31 +86,48 @@ stdenv.mkDerivation rec {
+> [...]
+>    ];
+>  
+>    # autoPatchelfHook only searches for *.so and *.so.*, and won't find *.hexpluglib
+>    # however, we will append to RUNPATH ourselves
+> -  autoPatchelfIgnoreMissingDeps = [ "*.hexpluglib" ];
+> -  appendRunpaths = [
+> +  autoPatchelfIgnoreMissingDeps = lib.lists.optional stdenv.isLinux [ "*.hexpluglib" ];
+> +  appendRunpaths = lib.lists.optional stdenv.isLinux [
 
-Thanks @OPNA2608 for the suggestions.
+I haven't come across `lib.ists.optional` in my nixpkgs work so far and will need to read up on it. Mind providing some context as to why this was used here instead of just `lib.optionals`, @pcasaretto? 🙂

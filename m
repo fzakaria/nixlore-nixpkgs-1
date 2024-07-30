@@ -1,21 +1,27 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
-Date: Tue, 30 Jul 2024 13:50:19 +0000
-Message-ID: <330917.r2207754796@nixpkgs.nixlore.dev>
-In-Reply-To: <330917@nixpkgs.nixlore.dev>
-References: <330917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] zig: commonify & bootstrap
+Date: Tue, 30 Jul 2024 13:54:31 +0000
+Message-ID: <331011.rc1697010102@nixpkgs.nixlore.dev>
+In-Reply-To: <331011.rc1696448472@nixpkgs.nixlore.dev>
+References: <331011@nixpkgs.nixlore.dev> <331011.rc1696448472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#pullrequestreview-2207754796
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331011#discussion_r1697010102
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/me/meson/package.nix b/pkgs/by-name/me/meson/package.nix
+> @@ -90,15 +90,10 @@ python3.pkgs.buildPythonApplication rec {
+> [...]
+>      # https://github.com/mesonbuild/meson/pull/12293
+> -    (fetchpatch {
+> -      name = "linker-support-zig-cc.patch";
+> -      url = "https://github.com/mesonbuild/meson/pull/12293/commits/2baae244c995794d9addfe6ed924dfa72f01be82.patch";
+> -      hash = "sha256-dDOmSRBKl/gs7I3kmLXIyQk3zsOdlaYov72pPSel4+I=";
+> -    })
+> -  ];
+> +    ./linker-support-zig-cc.patch;
 
-Considering the comments from ptr1337 itself in https://github.com/CachyOS/linux-cachyos/discussions/273#discussioncomment-10191043 -- Going to leave a pre-approval here.
-
-But one thing I would like to bring to the table here: the possibility to replace `linux_zen` with Cachyos one, even as it is right now, this is way more tweaked than Nixpkgs' Zen. It's almost as a superset.
-
-Reviewed-by: PedroHLC <PedroHLC@users.noreply.github.com>
+Yeah, @tomberek and I talked yesterday about this patch. I only added it so meson projects would at least configure in `pkgsZig`. I understand the patch isn't exactly stable but there's not really any other way around the error which occurs without this patch. The problem looks like tests in meson fail because Zig doesn't support a flag which means we likely would have to implement the `-rpath-link` flag.

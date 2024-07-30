@@ -1,23 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] {qt5,qt6}.qtwebengine: add patches for FFmpeg 7
-Date: Tue, 30 Jul 2024 20:20:26 +0000
-Message-ID: <330648.rc1697532685@nixpkgs.nixlore.dev>
-In-Reply-To: <330648.patch.d2225a1ce36c@nixpkgs.nixlore.dev>
-References: <330648@nixpkgs.nixlore.dev> <330648.patch.d2225a1ce36c@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] step-ca: fix hash
+Date: Tue, 30 Jul 2024 20:20:45 +0000
+Message-ID: <330616.c2259142209@nixpkgs.nixlore.dev>
+In-Reply-To: <330616@nixpkgs.nixlore.dev>
+References: <330616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330648#discussion_r1697532685
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330616#issuecomment-2259142209
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-> @@ -907,7 +913,7 @@ stdenv.mkDerivation (finalAttrs: {
->      platforms = platforms.all;
->      # See https://github.com/NixOS/nixpkgs/pull/295344#issuecomment-1992263658
->      broken = stdenv.hostPlatform.isMinGW && stdenv.hostPlatform.is64bit;
-> -    maintainers = with maintainers; [ atemu jopejoe1 ];
-> +    maintainers = with maintainers; [ atemu jopejoe1 emily ];
-
-Thanks :)
+I asked, and there was no re-tag. Also, https://github.com/NixOS/nixpkgs/pull/326657 happened after the latest release was created on GitHub, so there is relatively high confidence there is no re-tag.

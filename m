@@ -1,39 +1,27 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nexusmods-app: add missing xdg-utils runtime dependency
-Date: Tue, 30 Jul 2024 19:51:34 +0000
-Message-ID: <331150.patch.631c290176cd@nixpkgs.nixlore.dev>
-In-Reply-To: <331150@nixpkgs.nixlore.dev>
-References: <331150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] amd-ucodegen: init at 0-unstable-2017-06-07
+Date: Tue, 30 Jul 2024 19:55:52 +0000
+Message-ID: <331119.rc1697504644@nixpkgs.nixlore.dev>
+In-Reply-To: <331119.patch.69aeeff2de81@nixpkgs.nixlore.dev>
+References: <331119@nixpkgs.nixlore.dev> <331119.patch.69aeeff2de81@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150/commits/631c290176cdb554b619a63704532f8013b8601e
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331119#discussion_r1697504644
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://nexus-mods.github.io/NexusMods.App/users/SystemRequirements/#linux-dependencies
----
- pkgs/by-name/ne/nexusmods-app/package.nix | 2 ++
- 1 file changed, 2 insertions(+)
+> diff --git a/pkgs/by-name/am/amd-ucodegen/package.nix b/pkgs/by-name/am/amd-ucodegen/package.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +    repo = "amd-ucodegen";
+> +    rev = "0d34b54e396ef300d0364817e763d2c7d1ffff02";
+> +    hash = "sha256-pgmxzd8tLqdQ8Kmmhl05C5tMlCByosSrwx2QpBu3UB0=";
+> +  };
+> +
+> +  strictDeps = true;
+> +
+> +  patches = [ ./validate-family-not-id.patch ];
 
-diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index 4a4cb96b5626..3c311548baa8 100644
---- a/pkgs/by-name/ne/nexusmods-app/package.nix
-+++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -9,6 +9,7 @@
-   imagemagick,
-   lib,
-   runCommand,
-+  xdg-utils,
-   pname ? "nexusmods-app",
- }:
- let
-@@ -96,6 +97,7 @@ buildDotnetModule (finalAttrs: {
-   runtimeInputs = [
-     _7zz
-     desktop-file-utils
-+    xdg-utils
-   ];
- 
-   executables = [ "NexusMods.App" ];
+Can you add a comment to this patch, per guidelines? Is this from a PR, if so, can we link to it? If not, where did the patch come from?

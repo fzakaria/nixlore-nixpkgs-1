@@ -1,45 +1,15 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/62] python312Packages.aiosmtpd: add some key reverse-dependencies to passthru.tests
-Date: Tue, 30 Jul 2024 07:34:23 +0000
-Message-ID: <331031.patch.9352cc44be78@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/62] Merge pull request #329966 from NixOS/backport-329755-to-staging-24.05
+Date: Tue, 30 Jul 2024 07:34:24 +0000
+Message-ID: <331031.patch.1e1565e34117@nixpkgs.nixlore.dev>
 In-Reply-To: <331031@nixpkgs.nixlore.dev>
 References: <331031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331031/commits/9352cc44be78d2932d45b5e2290421a279d930f5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331031/commits/1e1565e34117eeb7c9d566d4c04af38fab380e97
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7342b2ae4d72ef1f75a1c20050f5aeafe484ca98)
----
- pkgs/development/python-modules/aiosmtpd/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/pkgs/development/python-modules/aiosmtpd/default.nix b/pkgs/development/python-modules/aiosmtpd/default.nix
-index dfecf0b966af..ff9cb38cd6ba 100644
---- a/pkgs/development/python-modules/aiosmtpd/default.nix
-+++ b/pkgs/development/python-modules/aiosmtpd/default.nix
-@@ -9,6 +9,10 @@
-   pythonOlder,
-   setuptools,
-   typing-extensions,
-+
-+  # for passthru.tests
-+  django,
-+  aiosmtplib,
- }:
- 
- buildPythonPackage rec {
-@@ -49,6 +53,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "aiosmtpd" ];
- 
-+  passthru.tests = {
-+    inherit django aiosmtplib;
-+  };
-+
-   meta = with lib; {
-     description = "Asyncio based SMTP server";
-     mainProgram = "aiosmtpd";
+[nixlore: commit 1e1565e34117eeb7c9d566d4c04af38fab380e97 is a merge and has no patch of its own.]

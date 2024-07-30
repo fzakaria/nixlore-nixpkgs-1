@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deno: 1.45.2 -> 1.45.4
-Date: Tue, 30 Jul 2024 22:27:03 +0000
-Message-ID: <329346.c2259310410@nixpkgs.nixlore.dev>
-In-Reply-To: <329346@nixpkgs.nixlore.dev>
-References: <329346@nixpkgs.nixlore.dev>
+Subject: Re: FIDO2 LUKS using systemd-cryptenroll is broken
+Date: Tue, 30 Jul 2024 22:57:57 +0000
+Message-ID: <329135.c2259338042@nixpkgs.nixlore.dev>
+In-Reply-To: <329135@nixpkgs.nixlore.dev>
+References: <329135@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329346#issuecomment-2259310410
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329135#issuecomment-2259338042
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build deno deno.passthru.tests
+We already have a FIDO2 test using canokey-qemu to emulate a yubikey: `nixosTests.systemd-initrd-luks-fido2`. But that test isn't using a pin, and also doesn't emulate presence confirmation.

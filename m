@@ -1,32 +1,25 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ibackep
-Date: Tue, 30 Jul 2024 06:32:23 +0000
-Message-ID: <331022@nixpkgs.nixlore.dev>
+Subject: Package request: pipeline
+Date: Tue, 30 Jul 2024 06:32:38 +0000
+Message-ID: <331023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331022
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331023
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 **Project description**
 
-iBackep is a simple and lightweight GUI backup manager for the Apple iPhone and iPad built using Flet.
+Pipeline lets you watch and download videos from YouTube and PeerTube, all without needing to navigate through different websites.
 
 **Metadata**
 
-* homepage URL: https://github.com/redromnon/iBackep
-* source URL: https://github.com/redromnon/iBackep
-* license: gpl3
-* platforms: unix
+* homepage URL: https://gitlab.com/schmiddi-on-mobile/pipeline
+* source URL: https://gitlab.com/schmiddi-on-mobile/pipeline
+* license: gpl3+
+* platforms: linux
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/331022
+GitHub: https://github.com/NixOS/nixpkgs/issues/331023

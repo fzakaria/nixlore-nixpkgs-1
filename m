@@ -1,12 +1,12 @@
 From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rapidjson: 1.1.0 -> unstable-2024-04-09, rapidjson-unstable: drop
-Date: Tue, 30 Jul 2024 05:47:08 +0000
-Message-ID: <330698.c2257514159@nixpkgs.nixlore.dev>
-In-Reply-To: <330698@nixpkgs.nixlore.dev>
-References: <330698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ghostscript, logrotate, linux-perf: adopt
+Date: Tue, 30 Jul 2024 05:47:09 +0000
+Message-ID: <330674.c2257514169@nixpkgs.nixlore.dev>
+In-Reply-To: <330674@nixpkgs.nixlore.dev>
+References: <330674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330698#issuecomment-2257514159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330674#issuecomment-2257514169
 X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

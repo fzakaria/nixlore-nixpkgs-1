@@ -1,51 +1,93 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Adam Stephens" <adam@valkor.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] river: 0.3.4 -> 0.3.5
-Date: Tue, 30 Jul 2024 12:03:57 +0000
-Message-ID: <331076@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] river: 0.3.4 -> 0.3.5
+Date: Tue, 30 Jul 2024 12:03:58 +0000
+Message-ID: <331076.patch.85bb3a2fba65@nixpkgs.nixlore.dev>
+In-Reply-To: <331076@nixpkgs.nixlore.dev>
+References: <331076@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331076
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331076/commits/85bb3a2fba6562ef0683489075cb20f566123284
 X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
 depend on wlroots_0_18
 https://codeberg.org/river/river/releases/tag/v0.3.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ri/river/build.zig.zon.nix | 14 +++++++-------
+ pkgs/by-name/ri/river/package.nix       |  8 ++++----
+ 2 files changed, 11 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331076
-base-commit: 2731b8ee0386f7d2ffff35a523b65a7e27fa6766
+diff --git a/pkgs/by-name/ri/river/build.zig.zon.nix b/pkgs/by-name/ri/river/build.zig.zon.nix
+index 8f51e12020e8..aff981a246f6 100644
+--- a/pkgs/by-name/ri/river/build.zig.zon.nix
++++ b/pkgs/by-name/ri/river/build.zig.zon.nix
+@@ -3,6 +3,13 @@
+ { linkFarm, fetchzip }:
+ 
+ linkFarm "zig-packages" [
++  {
++    name = "12204d789e17c158971f69c7b900e8d8f288e7b9e42b2242f3adfbca57e8266d848f";
++    path = fetchzip {
++      url = "https://codeberg.org/ifreund/zig-wlroots/archive/v0.18.0.tar.gz";
++      hash = "sha256-KDOroHrrye4vlYKyAk8/6CF0+6nzJ/bbETZQhSbrSSk=";
++    };
++  }
+   {
+     name = "1220687c8c47a48ba285d26a05600f8700d37fc637e223ced3aa8324f3650bf52242";
+     path = fetchzip {
+@@ -17,13 +24,6 @@ linkFarm "zig-packages" [
+       hash = "sha256-zcfZEMnipWDPuptl9UN0PoaJDjy2EHc7Wwi4GQq3hkY=";
+     };
+   }
+-  {
+-    name = "1220bb5e5c802c517425bc1d8d8d43d7b7fe5eb81ce4c46b15ce829d67ddadc55418";
+-    path = fetchzip {
+-      url = "https://codeberg.org/ifreund/zig-wlroots/archive/v0.17.2.tar.gz";
+-      hash = "sha256-vS/tv7PAUR+BYgEGJHHGNKDxqgSCBsVFV+w9oeV5sJU=";
+-    };
+-  }
+   {
+     name = "1220c90b2228d65fd8427a837d31b0add83e9fade1dcfa539bb56fd06f1f8461605f";
+     path = fetchzip {
+diff --git a/pkgs/by-name/ri/river/package.nix b/pkgs/by-name/ri/river/package.nix
+index 59abccc41ec6..2291defb0c2e 100644
+--- a/pkgs/by-name/ri/river/package.nix
++++ b/pkgs/by-name/ri/river/package.nix
+@@ -13,7 +13,7 @@
+ , udev
+ , wayland
+ , wayland-protocols
+-, wlroots_0_17
++, wlroots_0_18
+ , xwayland
+ , zig_0_13
+ , withManpages ? true
+@@ -22,7 +22,7 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "river";
+-  version = "0.3.4";
++  version = "0.3.5";
+ 
+   outputs = [ "out" ] ++ lib.optionals withManpages [ "man" ];
+ 
+@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
+     repo = "river";
+     rev = "refs/tags/v${finalAttrs.version}";
+     fetchSubmodules = true;
+-    hash = "sha256-a8Xz9VZtwmyynYHL0vNDoWqZmvdRoBmNh2jcaIO72bE=";
++    hash = "sha256-NUKjQOT6UgNYCebeHMxOhX08r3493IOL3qHZivEcbAg=";
+   };
+ 
+   deps = callPackage ./build.zig.zon.nix { };
+@@ -53,7 +53,7 @@ stdenv.mkDerivation (finalAttrs: {
+     pixman
+     udev
+     wayland-protocols
+-    wlroots_0_17
++    wlroots_0_18
+   ] ++ lib.optional xwaylandSupport libX11;
+ 
+   dontConfigure = true;

@@ -1,13 +1,13 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] dotnet: use unpacked packages in store
-Date: Tue, 30 Jul 2024 15:23:40 +0000
-Message-ID: <327651.rc1697161129@nixpkgs.nixlore.dev>
-In-Reply-To: <327651.patch.da3659ad63e4@nixpkgs.nixlore.dev>
-References: <327651@nixpkgs.nixlore.dev> <327651.patch.da3659ad63e4@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jul 2024 16:27:31 +0000
+Message-ID: <327651.rc1697250926@nixpkgs.nixlore.dev>
+In-Reply-To: <327651.rc1697161129@nixpkgs.nixlore.dev>
+References: <327651@nixpkgs.nixlore.dev> <327651.rc1697161129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327651#discussion_r1697161129
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327651#discussion_r1697250926
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  # TODO: do something about this in buildDotnetModule
 > +  projectFile = "src/NexusMods.App/NexusMods.App.csproj";
 
-@l0b0 @MattSturgeon this reduces the output size significantly (~600->100MiB).  The tests still pass, but I'm wondering if there's anything we should be concerned about losing here.
+Thanks for the ping! We found in #318647 that we needed to use the csproj to avoid other issues too.
+
+I'm not very knowledgeable on dotnet, but I think the solutions are generated _from_ the project files anyway; so this should be fine.

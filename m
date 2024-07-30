@@ -1,36 +1,37 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/18] electrum-ltc: disable failing and stuck tests
+Subject: [PATCH 5/8] sequoia-sqop: small 'with lib;' removal
 Date: Tue, 30 Jul 2024 15:08:09 +0000
-Message-ID: <331098.patch.ce2c5f4ef56b@nixpkgs.nixlore.dev>
-In-Reply-To: <331098@nixpkgs.nixlore.dev>
-References: <331098@nixpkgs.nixlore.dev>
+Message-ID: <331099.patch.20b1291f06d5@nixpkgs.nixlore.dev>
+In-Reply-To: <331099@nixpkgs.nixlore.dev>
+References: <331099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331098/commits/ce2c5f4ef56b45d738a3a452418f9f63b435dffa
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331099/commits/20b1291f06d5867e75fa3ad59fbca7149255798f
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These tests have forced the hydra job for electrum-ltc to run into a
-timeout.
 ---
- pkgs/applications/misc/electrum/ltc.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/tools/security/sequoia-sqop/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/misc/electrum/ltc.nix b/pkgs/applications/misc/electrum/ltc.nix
-index d74f706cbf92..110a17aeeac9 100644
---- a/pkgs/applications/misc/electrum/ltc.nix
-+++ b/pkgs/applications/misc/electrum/ltc.nix
-@@ -138,6 +138,11 @@ python3.pkgs.buildPythonApplication {
-   disabledTests = [
-     "test_loop"  # test tries to bind 127.0.0.1 causing permission error
-     "test_is_ip_address"  # fails spuriously https://github.com/spesmilo/electrum/issues/7307
-+    # electrum_ltc.lnutil.RemoteMisbehaving: received commitment_signed without pending changes
-+    "test_reestablish_replay_messages_rev_then_sig"
-+    "test_reestablish_replay_messages_sig_then_rev"
-+    # stuck on hydra
-+    "test_reestablish_with_old_state"
-   ];
+diff --git a/pkgs/tools/security/sequoia-sqop/default.nix b/pkgs/tools/security/sequoia-sqop/default.nix
+index 2354a63d9737..ff62b5793f0e 100644
+--- a/pkgs/tools/security/sequoia-sqop/default.nix
++++ b/pkgs/tools/security/sequoia-sqop/default.nix
+@@ -48,11 +48,11 @@ rustPlatform.buildRustPackage rec {
  
-   postCheck = ''
+   passthru.updateScript = nix-update-script { };
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Implementation of the Stateless OpenPGP Command Line Interface using Sequoia";
+     homepage = "https://docs.sequoia-pgp.org/sqop/";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ doronbehar ];
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ doronbehar ];
+     mainProgram = "sqop";
+   };
+ }

@@ -1,38 +1,31 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/62] separateDebugInfo: tell rustc not to strip
-Date: Tue, 30 Jul 2024 07:34:34 +0000
-Message-ID: <331031.patch.339d39157cc7@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/62] nss: 3.101.1 -> 3.101.2
+Date: Tue, 30 Jul 2024 07:34:35 +0000
+Message-ID: <331031.patch.1daaa1f45d6f@nixpkgs.nixlore.dev>
 In-Reply-To: <331031@nixpkgs.nixlore.dev>
 References: <331031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331031/commits/339d39157cc73f8572e52dcd7458c556832aa5b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331031/commits/1daaa1f45d6f401ffa52e46b8332f66516c17003
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's no point generating debug info if the compiler immediately
-strips it before we get a chance to do anything with it.
-
-This is especially important since Cargo 1.77, which asks rustc to
-strip by default.
-
-(cherry picked from commit f03d6497cb9b93d850f8158184da54e4e6c55d1d)
+https://groups.google.com/a/mozilla.org/g/dev-tech-crypto/c/DFuJA6A3nLQ
+(cherry picked from commit 23de357949b5f9a3ac31aaa95b00a9b428108575)
 ---
- pkgs/build-support/setup-hooks/separate-debug-info.sh | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/nss/esr.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/setup-hooks/separate-debug-info.sh b/pkgs/build-support/setup-hooks/separate-debug-info.sh
-index 197e8a920b70..ebc773a49218 100644
---- a/pkgs/build-support/setup-hooks/separate-debug-info.sh
-+++ b/pkgs/build-support/setup-hooks/separate-debug-info.sh
-@@ -1,7 +1,7 @@
- export NIX_SET_BUILD_ID=1
- export NIX_LDFLAGS+=" --compress-debug-sections=zlib"
- export NIX_CFLAGS_COMPILE+=" -ggdb -Wa,--compress-debug-sections"
--export NIX_RUSTFLAGS+=" -g"
-+export NIX_RUSTFLAGS+=" -g -C strip=none"
- 
- fixupOutputHooks+=(_separateDebugInfo)
- 
+diff --git a/pkgs/development/libraries/nss/esr.nix b/pkgs/development/libraries/nss/esr.nix
+index 2473ee1dd4d8..f1b8c6df4acf 100644
+--- a/pkgs/development/libraries/nss/esr.nix
++++ b/pkgs/development/libraries/nss/esr.nix
+@@ -1,4 +1,4 @@
+ import ./generic.nix {
+-  version = "3.101.1";
+-  hash = "sha256-KcRiOUbdFnH618MFM6uxmRn+/Jn4QMHtv1BELXrCAX4=";
++  version = "3.101.2";
++  hash = "sha256-i5K47pzQYOiD4vFHBN6VeqXEdPBOM7U1oSK0qSi2M2Y=";
+ }

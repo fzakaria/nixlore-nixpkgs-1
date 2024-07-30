@@ -1,27 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bashdb: 5.0-1.1.2 -> 5.2-1.1.2
-Date: Tue, 30 Jul 2024 14:18:34 +0000
-Message-ID: <331015.rc1697054331@nixpkgs.nixlore.dev>
-In-Reply-To: <331015.patch.81e7cde24e05@nixpkgs.nixlore.dev>
-References: <331015@nixpkgs.nixlore.dev> <331015.patch.81e7cde24e05@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsbabel: 1.8.0 -> 1.10.0
+Date: Tue, 30 Jul 2024 14:19:21 +0000
+Message-ID: <330900.rc1697056128@nixpkgs.nixlore.dev>
+In-Reply-To: <330900.patch.1142fbb65841@nixpkgs.nixlore.dev>
+References: <330900@nixpkgs.nixlore.dev> <330900.patch.1142fbb65841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331015#discussion_r1697054331
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330900#discussion_r1697056128
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/bashdb/default.nix b/pkgs/development/tools/misc/bashdb/default.nix
-> @@ -1,43 +1,50 @@
+> diff --git a/pkgs/applications/misc/gpsbabel/default.nix b/pkgs/applications/misc/gpsbabel/default.nix
+> @@ -1,96 +1,107 @@
 > [...]
->  
-> +  buildInputs = [
-> +    bashInteractive
-> +    perl
-> +    texi2html
-> +  ];
-> +
-> +  # NOTE: disabled because of failing tests
+> -  ] ++ lib.optionals (withGUI && !withMapPreview) [
+> -    "CONFIG+=disable-mappreview"
+> +  cmakeFlags = [
+> +    "-DGPSBABEL_WITH_LIBUSB=pkgconfig"
+> +    "-DGPSBABEL_WITH_SHAPELIB=pkgconfig"
+> +    "-DGPSBABEL_WITH_ZLIB=pkgconfig"
+> +  ] ++ lib.optionals (!withMapPreview) [
+> +    "-DGPSBABEL_MAPPREVIEW=OFF"
 
-We can't easily disabled a few failing tests?
+```suggestion
+    (lib.cmakeFeature "GPSBABEL_WITH_LIBUSB" "pkgconfig")
+    (lib.cmakeFeature "GPSBABEL_WITH_SHAPELIB" "pkgconfig")
+    (lib.cmakeFeature "GPSBABEL_WITH_ZLIB" "pkgconfig")
+    (lib.cmakeBool "GPSBABEL_MAPPREVIEW" withMapPreview)
+```

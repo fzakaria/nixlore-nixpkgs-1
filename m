@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pikepdf: 9.0.0 -> 9.1.0
-Date: Mon, 29 Jul 2024 22:13:09 +0000
-Message-ID: <329365.c2257099597@nixpkgs.nixlore.dev>
-In-Reply-To: <329365@nixpkgs.nixlore.dev>
-References: <329365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deno: 1.45.2 -> 1.45.4
+Date: Tue, 30 Jul 2024 03:44:26 +0000
+Message-ID: <329346.c2257398712@nixpkgs.nixlore.dev>
+In-Reply-To: <329346@nixpkgs.nixlore.dev>
+References: <329346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329365#issuecomment-2257099597
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329346#issuecomment-2257398712
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4342

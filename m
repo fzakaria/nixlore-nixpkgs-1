@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: gitea does not include `git-upload-pack`
-Date: Tue, 30 Jul 2024 11:28:27 +0000
-Message-ID: <330885.c2258126056@nixpkgs.nixlore.dev>
-In-Reply-To: <330885@nixpkgs.nixlore.dev>
-References: <330885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.greatfet: add missing dependencies
+Date: Tue, 30 Jul 2024 11:31:31 +0000
+Message-ID: <331055.rc1696805412@nixpkgs.nixlore.dev>
+In-Reply-To: <331055.rc1696751603@nixpkgs.nixlore.dev>
+References: <331055@nixpkgs.nixlore.dev> <331055.rc1696751603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330885#issuecomment-2258126056
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331055#discussion_r1696805412
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We should probably add git to the systemd units path. Maybe git minimal is already enough?
+> diff --git a/pkgs/development/python-modules/greatfet/default.nix b/pkgs/development/python-modules/greatfet/default.nix
+> @@ -1,34 +1,54 @@
+> [...]
+> +    tqdm
+>    ];
+>  
+> +  # Tests seem to require devices (or simulators) which are
+> +  # not available in the build sandbox.
+>    doCheck = false;
+>  
+>    preBuild = ''
+
+That disables access to `..`, which we need to write the version

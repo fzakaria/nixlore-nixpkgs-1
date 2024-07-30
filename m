@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.wfuzz: fix build on Python 3.12
-Date: Tue, 30 Jul 2024 19:36:19 +0000
-Message-ID: <329970.rc1697479334@nixpkgs.nixlore.dev>
-In-Reply-To: <329970.patch.e2d06ea4f56b@nixpkgs.nixlore.dev>
-References: <329970@nixpkgs.nixlore.dev> <329970.patch.e2d06ea4f56b@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jul 2024 19:54:31 +0000
+Message-ID: <329970.rc1697503194@nixpkgs.nixlore.dev>
+In-Reply-To: <329970.rc1697479334@nixpkgs.nixlore.dev>
+References: <329970@nixpkgs.nixlore.dev> <329970.rc1697479334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329970#discussion_r1697479334
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329970#discussion_r1697503194
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    substituteInPlace src/wfuzz/plugin_api/base.py \
 > +      --replace "from distutils import util" "from setuptools._distutils import util"
 
-```suggestion
-      --replace-fail "from distutils import util" "from setuptools._distutils import util"
-```
+done

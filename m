@@ -1,50 +1,47 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/13] python312Packages.aiojobs: migrate to pytest-cov-stub
-Date: Tue, 30 Jul 2024 18:24:02 +0000
-Message-ID: <331138.patch.9ac12f46ed4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/13] python312Packages.ambee: migrate to pytest-cov-stub
+Date: Tue, 30 Jul 2024 18:24:03 +0000
+Message-ID: <331138.patch.c9a278be8d25@nixpkgs.nixlore.dev>
 In-Reply-To: <331138@nixpkgs.nixlore.dev>
 References: <331138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331138/commits/9ac12f46ed4d12ca5d1d2d6403778a33e0e58291
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331138/commits/c9a278be8d250d52999cc63fbc1a1f0ba5a79d1d
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiojobs/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/ambee/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiojobs/default.nix b/pkgs/development/python-modules/aiojobs/default.nix
-index a2d012e2a650..437e5a3ce0ce 100644
---- a/pkgs/development/python-modules/aiojobs/default.nix
-+++ b/pkgs/development/python-modules/aiojobs/default.nix
-@@ -6,6 +6,7 @@
-   fetchFromGitHub,
-   fetchpatch,
-   pytest-aiohttp,
+diff --git a/pkgs/development/python-modules/ambee/default.nix b/pkgs/development/python-modules/ambee/default.nix
+index ddd0b4e747ee..45dbce4ff1d4 100644
+--- a/pkgs/development/python-modules/ambee/default.nix
++++ b/pkgs/development/python-modules/ambee/default.nix
+@@ -8,6 +8,7 @@
+   yarl,
+   aresponses,
+   pytest-asyncio,
 +  pytest-cov-stub,
    pytestCheckHook,
-   pythonOlder,
-   setuptools,
-@@ -32,11 +33,6 @@ buildPythonPackage rec {
-     })
+ }:
+ 
+@@ -34,14 +35,14 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     aresponses
+     pytest-asyncio
++    pytest-cov-stub
+     pytestCheckHook
    ];
  
--  postPatch = ''
--    substituteInPlace pytest.ini \
--      --replace "--cov=aiojobs/ --cov=tests/ --cov-report term" ""
--  '';
--
-   nativeBuildInputs = [ setuptools ];
+   postPatch = ''
+     # Upstream doesn't set a version for the pyproject.toml
+     substituteInPlace pyproject.toml \
+-      --replace "0.0.0" "${version}" \
+-      --replace "--cov" ""
++      --replace "0.0.0" "${version}"
+   '';
  
-   propagatedBuildInputs = lib.optionals (pythonOlder "3.11") [ async-timeout ];
-@@ -48,6 +44,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     pytestCheckHook
-     pytest-aiohttp
-+    pytest-cov-stub
-   ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
- 
-   pythonImportsCheck = [ "aiojobs" ];
+   pythonImportsCheck = [ "ambee" ];

@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "landam" <landam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpsbabel: 1.8.0 -> 1.10.0
-Date: Tue, 30 Jul 2024 17:39:30 +0000
-Message-ID: <330900.rc1697342357@nixpkgs.nixlore.dev>
-In-Reply-To: <330900.rc1697340554@nixpkgs.nixlore.dev>
-References: <330900@nixpkgs.nixlore.dev> <330900.rc1697340554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grass: 8.3.2 -> 8.4.0
+Date: Tue, 30 Jul 2024 17:46:52 +0000
+Message-ID: <330558.c2258886299@nixpkgs.nixlore.dev>
+In-Reply-To: <330558@nixpkgs.nixlore.dev>
+References: <330558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330900#discussion_r1697342357
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330558#issuecomment-2258886299
+X-GitHub-Login: landam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/gpsbabel/default.nix b/pkgs/applications/misc/gpsbabel/default.nix
-> @@ -1,96 +1,106 @@
-> [...]
->  
->    # Floating point behavior on i686 causes nmea.test failures. Preventing
->    # extended precision fixes this problem.
->    env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isi686 "-ffloat-store";
->  
-> -  doCheck = true;
-> +  # FIXME fails due to timezone issues
-> +  doCheck = false;
-
-Try again with a different timezone.
+I was able to build GRASS 8.4.0 with #326291 and #331118 applied.

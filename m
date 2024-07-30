@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
-Date: Tue, 30 Jul 2024 09:38:39 +0000
-Message-ID: <330917.c2257920362@nixpkgs.nixlore.dev>
-In-Reply-To: <330917@nixpkgs.nixlore.dev>
-References: <330917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cudaPackages: drop outdated aliases
+Date: Tue, 30 Jul 2024 09:39:40 +0000
+Message-ID: <331017.rc1696661983@nixpkgs.nixlore.dev>
+In-Reply-To: <331017.patch.2a94466c639f@nixpkgs.nixlore.dev>
+References: <331017@nixpkgs.nixlore.dev> <331017.patch.2a94466c639f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#issuecomment-2257920362
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331017#discussion_r1696661983
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed, though we are only applying few patches here and with minimal config changes, not like exact copy of the cachy config that [chaotic nyx uses](https://github.com/chaotic-cx/nyx/blob/a383380ec33f66ef92c4e815260271f6ad7cf286/pkgs/linux-cachyos/config-nix/cachyos.x86_64-linux.nix).
+> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+> @@ -202,8 +202,14 @@ let
+> [...]
+> +    # effectiveMagma.cudaPackages, but it made it evaluation too strict. This
+> +    # was bad e.g. for cudaPackages' `aliases.nix`, forcing warnings upon
+> +    # everyone using torch even if the alias was never used.
+> +    "Magma cudaPackages does not match cudaPackages. To apply overrides consistently, use overlays" =
+> +      cudaSupport && (effectiveMagma.cudaPackages.cudaVersion != cudaPackages.cudaVersion);
+>      "Magma cudaPackages does not match cudaPackages" =
+> -      cudaSupport && (effectiveMagma.cudaPackages != cudaPackages);
+> +      cudaSupport && (effectiveMagma.cudaPackages.cudaVersion != cudaPackages.cudaVersion);
+
+I think we got two checks now:)

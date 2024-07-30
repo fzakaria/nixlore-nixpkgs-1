@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "bcdarwin" <bcdarwin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] psst: unstable-2024-05-26 -> unstable-2024-07-29
-Date: Tue, 30 Jul 2024 16:09:47 +0000
-Message-ID: <331054.c2258712844@nixpkgs.nixlore.dev>
-In-Reply-To: <331054@nixpkgs.nixlore.dev>
-References: <331054@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.neo: drop nose dependency
+Date: Tue, 30 Jul 2024 16:19:47 +0000
+Message-ID: <330882.r2208142204@nixpkgs.nixlore.dev>
+In-Reply-To: <330882@nixpkgs.nixlore.dev>
+References: <330882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331054#issuecomment-2258712844
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330882#pullrequestreview-2208142204
+X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg eval
+Approved.
+
+LGTM, thanks.
+
+Reviewed-by: bcdarwin <bcdarwin@users.noreply.github.com>

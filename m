@@ -1,19 +1,15 @@
-From: "msanft" <msanft@users.noreply.github.com>
+From: "natsukagami" <natsukagami@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.3.0 -> 0.3.1
-Date: Tue, 30 Jul 2024 11:47:49 +0000
-Message-ID: <331058.r2207461839@nixpkgs.nixlore.dev>
-In-Reply-To: <331058@nixpkgs.nixlore.dev>
-References: <331058@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: python3Packages.opentelemetry-instrumentation-asgi
+Date: Tue, 30 Jul 2024 11:50:06 +0000
+Message-ID: <331056.c2258162201@nixpkgs.nixlore.dev>
+In-Reply-To: <331056@nixpkgs.nixlore.dev>
+References: <331056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331058#pullrequestreview-2207461839
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331056#issuecomment-2258162201
+X-GitHub-Login: natsukagami
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-works
-
-Reviewed-by: msanft <msanft@users.noreply.github.com>
+I believe you wanted to mention @natsukium

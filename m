@@ -1,30 +1,44 @@
 From: "Alexander Sieg" <alex@xanderio.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] gitlab-elasticsearch-indexer: add cyberus team as maintainer
-Date: Tue, 30 Jul 2024 10:40:08 +0000
-Message-ID: <331059.patch.682bee28da45@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] nixos/outline: add cyberus team as maintainer
+Date: Tue, 30 Jul 2024 10:40:09 +0000
+Message-ID: <331059.patch.20b3a5458d7d@nixpkgs.nixlore.dev>
 In-Reply-To: <331059@nixpkgs.nixlore.dev>
 References: <331059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331059/commits/682bee28da45bfc3f441673e3060ba55b4e7f723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331059/commits/20b3a5458d7d1edcd39ff14c90400a11e3f37f76
 X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gitlab/gitlab-elasticsearch-indexer/default.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ nixos/modules/services/web-apps/plausible.nix | 2 +-
+ nixos/tests/outline.nix                       | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitlab/gitlab-elasticsearch-indexer/default.nix b/pkgs/applications/version-management/gitlab/gitlab-elasticsearch-indexer/default.nix
-index 463231b67fd0..e04809a59a83 100644
---- a/pkgs/applications/version-management/gitlab/gitlab-elasticsearch-indexer/default.nix
-+++ b/pkgs/applications/version-management/gitlab/gitlab-elasticsearch-indexer/default.nix
-@@ -21,6 +21,6 @@ buildGoModule rec {
-     description = "Indexes Git repositories into Elasticsearch for GitLab";
-     mainProgram = "gitlab-elasticsearch-indexer";
-     license = licenses.mit;
--    maintainers = with maintainers; [ xanderio yayayayaka ];
-+    maintainers = with maintainers; [ yayayayaka ] ++ teams.cyberus.members;
+diff --git a/nixos/modules/services/web-apps/plausible.nix b/nixos/modules/services/web-apps/plausible.nix
+index 1f909bbd67a3..188b80ca43a1 100644
+--- a/nixos/modules/services/web-apps/plausible.nix
++++ b/nixos/modules/services/web-apps/plausible.nix
+@@ -329,6 +329,6 @@ in {
+     ];
    };
+ 
+-  meta.maintainers = with maintainers; [ xanderio ];
++  meta.maintainers = teams.cyberus.members;
+   meta.doc = ./plausible.md;
  }
+diff --git a/nixos/tests/outline.nix b/nixos/tests/outline.nix
+index e45be37f5d3b..c7a34c5d6f85 100644
+--- a/nixos/tests/outline.nix
++++ b/nixos/tests/outline.nix
+@@ -13,7 +13,7 @@ in
+ {
+   name = "outline";
+ 
+-  meta.maintainers = with lib.maintainers; [ xanderio ];
++  meta.maintainers = lib.teams.cyberus.members;
+ 
+   nodes = {
+     outline = { pkgs, config, ... }: {

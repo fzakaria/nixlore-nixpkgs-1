@@ -1,48 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pykeepass: 4.1.0 -> 4.1.0-post1
-Date: Tue, 30 Jul 2024 02:41:22 +0000
-Message-ID: <331001.patch.7aee8976d6ab@nixpkgs.nixlore.dev>
-In-Reply-To: <331001@nixpkgs.nixlore.dev>
-References: <331001@nixpkgs.nixlore.dev>
+Subject: Re: (future) mesa: 24.2.0(-rc1) derivation/usage needs attention
+Date: Tue, 30 Jul 2024 02:49:39 +0000
+Message-ID: <330997.c2257356380@nixpkgs.nixlore.dev>
+In-Reply-To: <330997@nixpkgs.nixlore.dev>
+References: <330997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331001/commits/7aee8976d6abd429e3857c2bf3dc34d396ae4095
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330997#issuecomment-2257356380
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pykeepass/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+https://www.supergoodcode.com/long-road-to-DRIL/ explains what dril is meant to do
 
-diff --git a/pkgs/development/python-modules/pykeepass/default.nix b/pkgs/development/python-modules/pykeepass/default.nix
-index 417601c034dd..5e084b0e3316 100644
---- a/pkgs/development/python-modules/pykeepass/default.nix
-+++ b/pkgs/development/python-modules/pykeepass/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "pykeepass";
--  version = "4.1.0";
-+  version = "4.1.0-post1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "libkeepass";
-     repo = "pykeepass";
--    rev = "v${version}";
--    hash = "sha256-33bpkj2ADpxSqiTOVcawE5aJdqWHfcY9WrlQJdg3vHY=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-CsVwjv+9v+yzjywq9bppma+kkrlsXlvU8TsKmq466II=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -30,7 +30,6 @@ buildPythonPackage rec {
-     construct
-     lxml
-     pycryptodomex
--    setuptools
-   ];
- 
-   propagatedNativeBuildInputs = [ argon2-cffi ];
+Also, great news:
+
+> How many of you have gotten the error `DRI driver not from this Mesa build` when trying to use your custom Mesa build?
+>
+> With this MR, that error is going away. Permanently. Now you can have as many Mesa builds on your system as you want. No longer do you need to set `LIBGL_DRIVERS_PATH` for any reason.

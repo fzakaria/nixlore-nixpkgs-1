@@ -1,34 +1,36 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] libvirt: add patch for CVE-2024-4418
-Date: Tue, 30 Jul 2024 01:33:29 +0000
-Message-ID: <330985.patch.fc6882eb3c3a@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] k3s_1_28: 1.28.11+k3s1 -> 1.28.11+k3s2
+Date: Tue, 30 Jul 2024 01:33:30 +0000
+Message-ID: <330985.patch.1528cc8b8133@nixpkgs.nixlore.dev>
 In-Reply-To: <330985@nixpkgs.nixlore.dev>
 References: <330985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/fc6882eb3c3ad3e7729a35fb2bc7e9474e936681
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/1528cc8b81336a58f4df8ab0369869be57e14154
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+(cherry picked from commit 58cdb95f0c62a8dd961ed773a1c1027f4c6fca58)
 ---
- pkgs/development/libraries/libvirt/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../applications/networking/cluster/k3s/1_28/versions.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/libraries/libvirt/default.nix b/pkgs/development/libraries/libvirt/default.nix
-index 81dacdb493c9..2e6b56ffd649 100644
---- a/pkgs/development/libraries/libvirt/default.nix
-+++ b/pkgs/development/libraries/libvirt/default.nix
-@@ -137,6 +137,11 @@ stdenv.mkDerivation rec {
-       url = "https://gitlab.com/libvirt/libvirt/-/commit/c664015fe3a7bf59db26686e9ed69af011c6ebb8.patch";
-       hash = "sha256-Qi/gk7+NPz9s9OpWOnF8XW6A75C9BbVxBTE4KVwalo4=";
-     })
-+    (fetchpatch {
-+      name = "CVE-2024-4418.patch";
-+      url = "https://gitlab.com/libvirt/libvirt/-/commit/8074d64dc2eca846d6a61efe1a9b7428a0ce1dd1.patch";
-+      hash = "sha256-nGt8VM3QwJB1QQO+1c4CY1pQPdB4nTnjFSXkh27pRkU=";
-+    })
-   ] ++ lib.optionals enableZfs [
-     (substituteAll {
-       src = ./0002-substitute-zfs-and-zpool-commands.patch;
+diff --git a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
+index b75eb6296138..50be2b0ce4b7 100644
+--- a/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
++++ b/pkgs/applications/networking/cluster/k3s/1_28/versions.nix
+@@ -1,8 +1,8 @@
+ {
+-  k3sVersion = "1.28.11+k3s1";
+-  k3sCommit = "617b0e84f419e37ba995c6dec06ccfbb24bd649c";
+-  k3sRepoSha256 = "04pmg0qx1sidpkv72vllmnk82v4fg490gvppp79m3jc931v059w9";
+-  k3sVendorHash = "sha256-6uCzObYCIETT/aswsHR9hOzUPNZe8GJbLWfNqOKWyag=";
++  k3sVersion = "1.28.11+k3s2";
++  k3sCommit = "d076d9a78cb835279a04f12c816ff4404884862e";
++  k3sRepoSha256 = "1k1k3qmxc7n2h2i0g52ad4gnpq0qrvxnl7p2y0g9dss1ancgqwsd";
++  k3sVendorHash = "sha256-tzcMcsTmY8lG+9EyYkzYJm1YU/8tGpxpH7oZ4Jl/yNU=";
+   chartVersions = import ./chart-versions.nix;
+   k3sRootVersion = "0.12.2";
+   k3sRootSha256 = "1gjynvr350qni5mskgm7pcc7alss4gms4jmkiv453vs8mmma9c9k";

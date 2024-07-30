@@ -1,53 +1,85 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "ners" <ners@gmx.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qodana-cli: init at 2024.1.8
-Date: Tue, 30 Jul 2024 11:55:19 +0000
-Message-ID: <331073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qodana-cli: init at 2024.1.8
+Date: Tue, 30 Jul 2024 11:55:20 +0000
+Message-ID: <331073.patch.d3ec53a6d040@nixpkgs.nixlore.dev>
+In-Reply-To: <331073@nixpkgs.nixlore.dev>
+References: <331073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331073/commits/d3ec53a6d04012499591c8857de507f35a72a3cc
 X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Packages JetBrains' static analysis tool [qodana-cli](https://github.com/JetBrains/qodana-cli).
-
-The CLI tool itself is FOSS, but cannot currently be built from source, as noted in the comment.
-
-I've reached out to JetBrains to ask if they could make their clang repository public.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qo/qodana-cli/package.nix | 60 ++++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
+ create mode 100644 pkgs/by-name/qo/qodana-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331073
-base-commit: 255f5952988a566b0b549d0753e907d6b7d626f3
+diff --git a/pkgs/by-name/qo/qodana-cli/package.nix b/pkgs/by-name/qo/qodana-cli/package.nix
+new file mode 100644
+index 000000000000..d62b659790f1
+--- /dev/null
++++ b/pkgs/by-name/qo/qodana-cli/package.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++}:
++
++let
++  platforms = {
++    x86_64-linux = {
++      filename = "qodana_linux_x86_64";
++      hash = "sha256-5dMwLlwA1r3A9TD05IUoBbiKvGXzSUO8QqYb0z4L1cU=";
++    };
++    x86_64-darwin = {
++      filename = "qodana_darwin_x86_64";
++      hash = "sha256-j8vrpoAm8zoNJlsGS7tgfobId11Omq3gyr8bJiCtYBU=";
++    };
++    aarch64-linux = {
++      filename = "qodana_linux_arm64";
++      hash = "sha256-8bi6G+XcRTuofeT3XF+G5ZRFuxPeQH+AnORHWgSxpw0=";
++    };
++    aarch64-darwin = {
++      filename = "qodana_darwin_arm64";
++      hash = "sha256-uAFn9aT/LAVGcbmFqx3MTVnRSchv0RVZNVQ61NBceqc=";
++    };
++  };
++in
++stdenv.mkDerivation (finalAttrs: {
++  version = "2024.1.8";
++  pname = "qodana-cli";
++
++  # Qodana cannot currently be built from source because it uses a private git submodule
++  src =
++    let
++      p = platforms.${stdenv.hostPlatform.system};
++    in
++    fetchurl {
++      url = "https://github.com/JetBrains/qodana-cli/releases/download/v${finalAttrs.version}/${p.filename}";
++      hash = p.hash;
++    };
++
++  dontUnpack = true;
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    install -DTm755 $src $out/bin/qodana-cli
++
++    runHook postInstall
++  '';
++
++  meta = {
++    homepage = "https://github.com/JetBrains/qodana-cli";
++    description = "JetBrains Qodana’s official command line tool";
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    license = lib.licenses.asl20;
++    platforms = builtins.attrNames platforms;
++    maintainers = [ lib.maintainers.ners ];
++  };
++})

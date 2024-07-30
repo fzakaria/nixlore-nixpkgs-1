@@ -1,43 +1,60 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] sequoia-wot: 0.11.0 -> 0.12.0
-Date: Tue, 30 Jul 2024 15:08:10 +0000
-Message-ID: <331099.patch.d78a5e8eeeb7@nixpkgs.nixlore.dev>
-In-Reply-To: <331099@nixpkgs.nixlore.dev>
-References: <331099@nixpkgs.nixlore.dev>
+Subject: [PATCH 17/18] python312Packages.python-daemon: fix build
+Date: Tue, 30 Jul 2024 15:08:11 +0000
+Message-ID: <331098.patch.b9136e4d4ff2@nixpkgs.nixlore.dev>
+In-Reply-To: <331098@nixpkgs.nixlore.dev>
+References: <331098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331099/commits/d78a5e8eeeb7b31e1cb1edc805576d8617d76b86
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331098/commits/b9136e4d4ff2ec3cfa5e11f8dfa918b5547fb9b6
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/sequoia-pgp/sequoia-wot/-/compare/v0.11.0...v0.12.0
+Accessing packaging via setuptools.extern is dead.
 ---
- pkgs/by-name/se/sequoia-wot/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/python-daemon/default.nix       | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/se/sequoia-wot/package.nix b/pkgs/by-name/se/sequoia-wot/package.nix
-index 00bc28f97541..d95066972cb8 100644
---- a/pkgs/by-name/se/sequoia-wot/package.nix
-+++ b/pkgs/by-name/se/sequoia-wot/package.nix
-@@ -13,16 +13,16 @@
+diff --git a/pkgs/development/python-modules/python-daemon/default.nix b/pkgs/development/python-modules/python-daemon/default.nix
+index 2adf0060dfb6..e8e8e2c018f7 100644
+--- a/pkgs/development/python-modules/python-daemon/default.nix
++++ b/pkgs/development/python-modules/python-daemon/default.nix
+@@ -4,17 +4,18 @@
+   fetchPypi,
+   docutils,
+   lockfile,
++  packaging,
+   pytestCheckHook,
+   testscenarios,
+   testtools,
+-  twine,
++  setuptools,
+   pythonOlder,
  }:
- rustPlatform.buildRustPackage rec {
-   pname = "sequoia-wot";
--  version = "0.11.0";
-+  version = "0.12.0";
  
-   src = fetchFromGitLab {
-     owner = "sequoia-pgp";
-     repo = "sequoia-wot";
-     rev = "v${version}";
--    hash = "sha256-qSf2uESsMGUEvAiRefpwxHKyizbq5Sst3SpjKaMIWTQ=";
-+    hash = "sha256-Xbj1XLZQxyEYf/+R5e6EJMmL0C5ohfwZMZPVK5PwmUU=";
+ buildPythonPackage rec {
+   pname = "python-daemon";
+   version = "3.0.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -23,7 +24,14 @@ buildPythonPackage rec {
+     hash = "sha256-bFdFI3L36v9Ak0ocA60YJr9eeTVY6H/vSRMeZGS02uU=";
    };
  
--  cargoHash = "sha256-vGseKdHqyncScS57UF3SR3EVdUGKVMue8fnRftefSY0=";
-+  cargoHash = "sha256-BidSKnsIEEEU8UarbhqALcp44L0pes6O4m2mSEL1r4Q=";
+-  nativeBuildInputs = [ twine ];
++  postPatch = ''
++    sed -i "s/setuptools\.extern\.//g" version.py test_version.py
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++    packaging
++  ];
  
-   nativeBuildInputs = [
-     pkg-config
+   propagatedBuildInputs = [
+     docutils

@@ -1,27 +1,22 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] dwl: 0.5 -> 0.6
-Date: Tue, 30 Jul 2024 01:41:04 +0000
-Message-ID: <330473.rc1696159934@nixpkgs.nixlore.dev>
-In-Reply-To: <330473.rc1695586536@nixpkgs.nixlore.dev>
-References: <330473@nixpkgs.nixlore.dev> <330473.rc1695586536@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: fix compiling with clang
+Date: Tue, 30 Jul 2024 01:42:00 +0000
+Message-ID: <330252.c2257298687@nixpkgs.nixlore.dev>
+In-Reply-To: <330252@nixpkgs.nixlore.dev>
+References: <330252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330473#discussion_r1696159934
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330252#issuecomment-2257298687
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/dw/dwl/package.nix b/pkgs/by-name/dw/dwl/package.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +  # Configurable options
-> +  configH ?
-> +    if conf != null then lib.warn "conf parameter is deprecated; use configH instead" conf else null,
-> +  conf ? null,
-> +}:
-> +
-> +# If we set withCustomConfigH, let's not forget configH
-> +assert withCustomConfigH -> (configH != null || conf != null);
+Should work now for x86_64-linux, it was working for me because I use aarch64-linux.
 
-Done.
+> ```
+> x265> make[2]: *** No rule to make target 'common/CMakeFiles/common.dir/x86/pixel-a.asm.o', needed by 'libx265.a'.  Stop.     
+> x265> make[1]: *** [CMakeFiles/Makefile2:121: CMakeFiles/x265-static.dir/all] Error 2
+> ```
+
+I do not understand how this became a problem

@@ -1,17 +1,17 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
-Date: Tue, 30 Jul 2024 14:41:35 +0000
-Message-ID: <330917.r2207902407@nixpkgs.nixlore.dev>
-In-Reply-To: <330917@nixpkgs.nixlore.dev>
-References: <330917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gpsbabel: 1.8.0 -> 1.10.0
+Date: Tue, 30 Jul 2024 14:42:27 +0000
+Message-ID: <330900.c2258527578@nixpkgs.nixlore.dev>
+In-Reply-To: <330900@nixpkgs.nixlore.dev>
+References: <330900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#pullrequestreview-2207902407
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330900#issuecomment-2258527578
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Not sure why the GUI option was added in the first place. Maybe #174284 ?
 
-You'll need to squash commits following https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+Yes, qtwebengine was broken on darwin.

@@ -1,42 +1,28 @@
-From: "Ahwxorg" <Ahwxorg@users.noreply.github.com>
+From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_matrix-synapse_1.110.0_=E2=86=92_matrix-synapse?= =?utf-8?q?_1.112.0?=
-Date: Tue, 30 Jul 2024 16:23:44 +0000
-Message-ID: <331112@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sequoia-sq
+Date: Tue, 30 Jul 2024 16:25:05 +0000
+Message-ID: <331093.c2258741286@nixpkgs.nixlore.dev>
+In-Reply-To: <331093@nixpkgs.nixlore.dev>
+References: <331093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331112
-X-GitHub-Login: Ahwxorg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331093#issuecomment-2258741286
+X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: matrix-synapse
-- Latest released version: v1.112.0
+> #331099
 
-- Current version on the unstable channel: 1.111.0
-- Current version on the stable/release channel: 1.111.0
+The checkPhase still fails with this PR applied, but it is a different error:
+```
+command=`cd "/build/.tmp0lUbIe" && SQ_CERT_STORE="/build/.tmp0lUbIe/cert-store" SQ_KEY_STORE="/build/.tmp0lUbIe/key-store" "/build/source/target/x86_64-unknown-linux-gnu/release/sq" "key" "generate" "--userid" "Alice <alice@example.org>"`
+code=1
+stdout=""
+stderr=```
+Error: While creating /homeless-shelter/.local/share/sequoia/revocation-certificates
+Caused by:
+    Permission denied (os error 13)
+```
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@Ma27
-@mguentner
-@dali99
-@sumnerevans
-@NickCao
-@teutat3s
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/331112
+https://garnix.io/commit/bfb245cba346be48e93a44e9553fbd43e6bbe721

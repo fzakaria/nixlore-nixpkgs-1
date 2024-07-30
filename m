@@ -1,47 +1,55 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "Greg Hellings" <greg.hellings@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.grep-ast: init at 0.3.3
-Date: Tue, 30 Jul 2024 22:39:33 +0000
-Message-ID: <331173@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.tree-sitter0_21: remove Python 3.12 limit
+Date: Tue, 30 Jul 2024 22:39:34 +0000
+Message-ID: <331173.patch.f97a1c5460c3@nixpkgs.nixlore.dev>
+In-Reply-To: <331173@nixpkgs.nixlore.dev>
+References: <331173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331173
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331173/commits/f97a1c5460c3ac4286f68681054986166edc284c
 X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+distutils was removed from the standard library in Python 3.12, but it
+is required to propagate to tree-sitter0_21's dependent applications.
+Removing the limitation on the package and adding distutils to the
+dependencies allows this library to be useful in Python 3.12.
 ---
+ .../python-modules/tree-sitter0_21/default.nix            | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331173
-base-commit: 83a364ced9d5b8a6bdac897bbef6b91e70777b97
+diff --git a/pkgs/development/python-modules/tree-sitter0_21/default.nix b/pkgs/development/python-modules/tree-sitter0_21/default.nix
+index 665f7d6b56ce..2e0dde0da3a6 100644
+--- a/pkgs/development/python-modules/tree-sitter0_21/default.nix
++++ b/pkgs/development/python-modules/tree-sitter0_21/default.nix
+@@ -6,6 +6,7 @@
+   pythonOlder,
+   pythonAtLeast,
+   setuptools,
++  distutils,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -13,8 +14,7 @@ buildPythonPackage rec {
+   version = "0.21.3";
+   pyproject = true;
+ 
+-  # https://github.com/tree-sitter/py-tree-sitter/issues/209
+-  disabled = pythonAtLeast "3.12" || pythonOlder "3.7";
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "tree-sitter";
+@@ -30,6 +30,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "tree_sitter" ];
+ 
++  # Needed explicitly for Python >= 3.12 as tree-sitter provides
++  # calls to distutils functions to compile language files
++  dependencies = lib.optionals (pythonAtLeast "3.12") [ distutils ];
++
+   preCheck = ''
+     rm -r tree_sitter
+   '';

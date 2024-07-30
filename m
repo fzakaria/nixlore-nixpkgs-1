@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] miracle-wm: init at 0.3.0
-Date: Tue, 30 Jul 2024 09:26:48 +0000
-Message-ID: <318815.merged.1722331608@nixpkgs.nixlore.dev>
-In-Reply-To: <318815@nixpkgs.nixlore.dev>
-References: <318815@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fishPlugins.fish-bd: init at 1.3.3
+Date: Tue, 30 Jul 2024 18:25:52 +0000
+Message-ID: <318932.r2208387611@nixpkgs.nixlore.dev>
+In-Reply-To: <318932@nixpkgs.nixlore.dev>
+References: <318932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318815
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318932#pullrequestreview-2208387611
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 15aa26cee04922a443dcc2c368b9b49a1350e749.
+Approved.
+
+Reviewed-by: eljamm <eljamm@users.noreply.github.com>

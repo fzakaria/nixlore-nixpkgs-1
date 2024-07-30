@@ -1,28 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.shiny: init at 0.10.2
-Date: Tue, 30 Jul 2024 03:46:01 +0000
-Message-ID: <326910.rc1696233080@nixpkgs.nixlore.dev>
-In-Reply-To: <326910.patch.52764879d1ed@nixpkgs.nixlore.dev>
-References: <326910@nixpkgs.nixlore.dev> <326910.patch.52764879d1ed@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.aerosandbox: init at 4.2.5; python312Packages.neurafoil: init at 0.2.3
+Date: Tue, 30 Jul 2024 13:44:53 +0000
+Message-ID: <326696.rc1696993748@nixpkgs.nixlore.dev>
+In-Reply-To: <326696@nixpkgs.nixlore.dev>
+References: <326696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326910#discussion_r1696233080
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326696#discussion_r1696993748
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/shiny/default.nix b/pkgs/development/python-modules/shiny/default.nix
-> @@ -0,0 +1,79 @@
+> diff --git a/pkgs/development/python-modules/casadi/default.nix b/pkgs/development/python-modules/casadi/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
+> +  fetchPypi,
+> +  patchelf
+> +}:
 > +
-> +  pytestCheckHook,
-> +  pytest-asyncio,
-> +  pytest-playwright,
-> +  pytest-xdist,
-> +  pytest-timeout,
-> +  pytest-rerunfailures,
-> +  pytest-cov,
+> +buildPythonPackage rec {
+> +  pname = "casadi";
+> +  version = "3.6.5";
+> +  format = "wheel";
 
-```suggestion
-```
+casadi wheel is vendoring a ton of stuff. it would probably be better to build it from source.

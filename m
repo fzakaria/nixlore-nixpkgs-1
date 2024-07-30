@@ -1,96 +1,40 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.py-sucks: init at 0.9.10
-Date: Tue, 30 Jul 2024 16:58:39 +0000
-Message-ID: <331128.patch.e24d414594f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] home-assistant: support ecovacs component
+Date: Tue, 30 Jul 2024 16:58:40 +0000
+Message-ID: <331128.patch.effdf22c64a6@nixpkgs.nixlore.dev>
 In-Reply-To: <331128@nixpkgs.nixlore.dev>
 References: <331128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331128/commits/e24d414594f0ca0eb4236dec490d25d51df271d7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331128/commits/effdf22c64a628fa82251bc4e80afffac415c5c2
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py-sucks/default.nix       | 57 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-sucks/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/py-sucks/default.nix b/pkgs/development/python-modules/py-sucks/default.nix
-new file mode 100644
-index 000000000000..b7d8cf5208da
---- /dev/null
-+++ b/pkgs/development/python-modules/py-sucks/default.nix
-@@ -0,0 +1,57 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  click,
-+  pycountry-convert,
-+  pycryptodome,
-+  requests,
-+  sleekxmppfs,
-+  requests-mock,
-+  pytestCheckHook,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "py-sucks";
-+  version = "0.9.10";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "mib1185";
-+    repo = "py-sucks";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-MjlE5HdxChAgV/O7cD3foqkmKie7FgRRxvOcW+NAtfA=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    click
-+    pycountry-convert
-+    pycryptodome
-+    requests
-+    sleekxmppfs
-+  ];
-+
-+  pythonImportsCheck = [ "sucks" ];
-+
-+  nativeCheckInputs = [
-+    requests-mock
-+    pytestCheckHook
-+  ];
-+
-+  disabledTests = [
-+    # assumes $HOME is at a specific place
-+    "test_config_file_name"
-+  ];
-+
-+  meta = {
-+    changelog = "https://github.com/mib1185/py-sucks/releases/tag/v${version}";
-+    description = "Library for controlling certain robot vacuums";
-+    homepage = "https://github.com/mib1185/py-sucks";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "sucks";
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6a240a61de02..c1f038d2e0b4 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9260,6 +9260,8 @@ self: super: with self; {
- 
-   py-radix-sr = callPackage ../development/python-modules/py-radix-sr { };
- 
-+  py-sucks = callPackage ../development/python-modules/py-sucks { };
-+
-   nwdiag = callPackage ../development/python-modules/nwdiag { };
- 
-   oasatelematics = callPackage ../development/python-modules/oasatelematics { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 704801e3c524..a79c5553f5b3 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -1016,7 +1016,8 @@
+     ];
+     "ecovacs" = ps: with ps; [
+       deebot-client
+-    ]; # missing inputs: py-sucks
++      py-sucks
++    ];
+     "ecowitt" = ps: with ps; [
+       aioecowitt
+     ];
+@@ -5401,6 +5402,7 @@
+     "ecobee"
+     "ecoforest"
+     "econet"
++    "ecovacs"
+     "ecowitt"
+     "edl21"
+     "efergy"

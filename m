@@ -1,57 +1,57 @@
-From: "WolfangAukang" <WolfangAukang@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ssm-session-manager-plugin is not being recognized
-Date: Tue, 30 Jul 2024 16:37:49 +0000
-Message-ID: <331117@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] grass: fix build by using libxml2 with http support
+Date: Tue, 30 Jul 2024 16:37:58 +0000
+Message-ID: <331118@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331117
-X-GitHub-Login: WolfangAukang
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331118
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-Related PR: #318850
-SSM plugin is not recognized by awscli. Resulting binary has a different name (`sessionmanagerplugin-main`) than what's intended (`session-manager-plugin`)
+Fix grass build by using libxml2 with http support.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Try to establish a connection through SSM
-
-### Expected behavior
-Sucessful connection to server
-
-### Screenshots
+Without this patch, grass build fails on confusing
 ```
-SessionManagerPlugin is not found. Please refer to SessionManager Documentation here: http://docs.aws.amazon.com/console/systems-manager/session-manager-plugin-not-found
-Connection closed by UNKNOWN port 65535
+configure: error: *** Unable to locate suitable (>=1.7.1) PDAL library. 
 ```
-### Additional context
+error.
 
-### Notify maintainers
+## Things done
 
-@amarshall
-@martinbaillie (appears as mbaille)
-@katexochen (Who created https://github.com/NixOS/nixpkgs/commit/bbb49863d9b76d414a1da1d5ba5fa5b4aa4a64e8)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.43, NixOS, 24.11 (Vicuna), 24.11.20240728.038fb46`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.90.0`
- - nixpkgs: `/nix/store/56m6nvsymx61kw3pkdibnwwz7r4y4cmb-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+/cc @landam
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/331117
+GitHub: https://github.com/NixOS/nixpkgs/pull/331118
+base-commit: 7feaafb5f1dea9eb74186d8c40c2f6c095904429

@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.greatfet: add missing dependencies
-Date: Tue, 30 Jul 2024 10:49:13 +0000
-Message-ID: <331055.rc1696752082@nixpkgs.nixlore.dev>
-In-Reply-To: <331055.patch.68d8d204b5f6@nixpkgs.nixlore.dev>
-References: <331055@nixpkgs.nixlore.dev> <331055.patch.68d8d204b5f6@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jul 2024 10:49:52 +0000
+Message-ID: <331055.rc1696752920@nixpkgs.nixlore.dev>
+In-Reply-To: <331055.rc1696752082@nixpkgs.nixlore.dev>
+References: <331055@nixpkgs.nixlore.dev> <331055.rc1696752082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331055#discussion_r1696752082
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331055#discussion_r1696752920
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    setuptools
 > +    setuptools-git-versioning
 
-```suggestion
-```
-Let's patch that out because we set the version manually.
+It doesn't complain if it's not there. So I guess we can just leave it as is

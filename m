@@ -1,17 +1,27 @@
-From: "fmarl" <fmarl@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: 0-unstable-2024-07-14 -> 0-unstable-2024-07-27
-Date: Tue, 30 Jul 2024 07:29:18 +0000
-Message-ID: <331028.r2206872580@nixpkgs.nixlore.dev>
-In-Reply-To: <331028@nixpkgs.nixlore.dev>
-References: <331028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] ndn-tools: 22.12 -> 24.07
+Date: Tue, 30 Jul 2024 07:30:06 +0000
+Message-ID: <330897.rc1696460503@nixpkgs.nixlore.dev>
+In-Reply-To: <330897.patch.18258fbd151f@nixpkgs.nixlore.dev>
+References: <330897@nixpkgs.nixlore.dev> <330897.patch.18258fbd151f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331028#pullrequestreview-2206872580
-X-GitHub-Login: fmarl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330897#discussion_r1696460503
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/servers/nfd/default.nix b/pkgs/servers/nfd/default.nix
+> @@ -16,34 +17,34 @@
+> [...]
+> +  # checkPhase = ''
+> +  #   runHook preCheck
+> +  #   build/unit-tests-core
+> +  #   build/unit-tests-daemon # some tests fail
+> +  #   build/unit-tests-rib
+> +  #   build/unit-tests-tools
+> +  #   runHook postCheck
+> +  # '';
 
-Reviewed-by: fmarl <fmarl@users.noreply.github.com>
+It would be better to just remove this entirely. Keeping commented out code is unnecessary, and clutters the file, increasing cognitive load; git can always be used to restore it if you need to (that's what a VCS is for).

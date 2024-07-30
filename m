@@ -1,49 +1,78 @@
-From: "edef1c" <edef1c@users.noreply.github.com>
+From: "edef" <edef@edef.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flyctl: 0.2.94 -> 0.2.101
-Date: Tue, 30 Jul 2024 22:23:36 +0000
-Message-ID: <331172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flyctl: 0.2.94 -> 0.2.101
+Date: Tue, 30 Jul 2024 22:23:37 +0000
+Message-ID: <331172.patch.0bb48f173217@nixpkgs.nixlore.dev>
+In-Reply-To: <331172@nixpkgs.nixlore.dev>
+References: <331172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331172/commits/0bb48f173217968b6640e2e2c5016312e7cbdd10
 X-GitHub-Login: edef1c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/superfly/flyctl/compare/v0.2.94...v0.2.101 (not very useful, but upstream doesn't seem to have a real changelog)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Change-Id: Ic02269f63c2b43af18e0bd432d31621bcaf0d10e
 ---
+ pkgs/development/web/flyctl/default.nix              |  6 +++---
+ .../development/web/flyctl/disable-auto-update.patch | 12 ++++++------
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331172
-base-commit: 3f40c5c9877e86c59deaee22d6739232c705c86b
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+index bc1ca7484287..aeb4ee710079 100644
+--- a/pkgs/development/web/flyctl/default.nix
++++ b/pkgs/development/web/flyctl/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.2.94";
++  version = "0.2.101";
+ 
+   src = fetchFromGitHub {
+     owner = "superfly";
+     repo = "flyctl";
+     rev = "v${version}";
+-    hash = "sha256-yw8c3afGmriEoewSA8gIcuVDfRUwXqG46fi36GCGQBM=";
++    hash = "sha256-Ceep71qyQXX+UQzI7VP64WRk5wMF7QADxs3on75cBic=";
+   };
+ 
+-  vendorHash = "sha256-L5tQ45Dujnef31Fs05mK5u+6zaGyJi1HkipOvkmra/0=";
++  vendorHash = "sha256-l1Pt1eMgj/ZlOhV/yOVnJek9qm86n3iTKIQi3B3Kweo=";
+ 
+   subPackages = [ "." ];
+ 
+diff --git a/pkgs/development/web/flyctl/disable-auto-update.patch b/pkgs/development/web/flyctl/disable-auto-update.patch
+index d6c59755f881..3fe6048871e4 100644
+--- a/pkgs/development/web/flyctl/disable-auto-update.patch
++++ b/pkgs/development/web/flyctl/disable-auto-update.patch
+@@ -1,4 +1,4 @@
+-From 9c76dbff982b0fd8beaffae42a6e98bc1e67f089 Mon Sep 17 00:00:00 2001
++From a46bc88829282032ab1d68ef6d67d25421ab8d32 Mon Sep 17 00:00:00 2001
+ From: Gabriel Simmer <g@gmem.ca>
+ Date: Fri, 21 Jul 2023 08:16:52 +0100
+ Subject: [PATCH] Disable auto update
+@@ -8,18 +8,18 @@ Subject: [PATCH] Disable auto update
+  1 file changed, 1 insertion(+), 1 deletion(-)
+ 
+ diff --git a/internal/config/config.go b/internal/config/config.go
+-index 1914f8e0..958baf27 100644
++index 04583ca5..1b085b55 100644
+ --- a/internal/config/config.go
+ +++ b/internal/config/config.go
+-@@ -141,7 +141,7 @@ func (cfg *Config) ApplyFile(path string) (err error) {
+- 		AutoUpdate   bool   `yaml:"auto_update"`
++@@ -173,7 +173,7 @@ func (cfg *Config) applyFile(path string) (err error) {
++ 		SyntheticsAgent bool   `yaml:"synthetics_agent"`
+  	}
+  	w.SendMetrics = true
+ -	w.AutoUpdate = true
+ +	w.AutoUpdate = false
++ 	w.SyntheticsAgent = true
+  
+  	if err = unmarshal(path, &w); err == nil {
+- 		cfg.AccessToken = w.AccessToken
+ -- 
+-2.41.0
++2.45.2
+ 

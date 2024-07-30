@@ -1,66 +1,33 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "jficz" <jficz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.av: 12.2.0 -> 12.3.0
-Date: Tue, 30 Jul 2024 14:36:46 +0000
-Message-ID: <331090.patch.0668949c668d@nixpkgs.nixlore.dev>
-In-Reply-To: <331090@nixpkgs.nixlore.dev>
-References: <331090@nixpkgs.nixlore.dev>
+Subject: Package request: activepieces
+Date: Tue, 30 Jul 2024 14:39:29 +0000
+Message-ID: <331091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331090/commits/0668949c668db1b39f231b926186fbb852bd553b
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331091
+X-GitHub-Login: jficz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mikeboers/PyAV/compare/refs/tags/v12.2.0...v12.3.0
+**Project description**
 
-Changelog: https://github.com/PyAV-Org/PyAV/blob/v12.3.0/CHANGELOG.rst
+A no-code workflow automation tool with OSS core and some proprietary "enterprise" addons.
+
+
+**Metadata**
+
+* homepage URL: https://www.activepieces.com/
+* source URL: https://github.com/activepieces/activepieces
+* license: mit / commercial
+* platforms: linux
+
 ---
- pkgs/development/python-modules/av/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/av/default.nix b/pkgs/development/python-modules/av/default.nix
-index e50028415d8a..57fca04c0a4b 100644
---- a/pkgs/development/python-modules/av/default.nix
-+++ b/pkgs/development/python-modules/av/default.nix
-@@ -17,24 +17,25 @@
- 
- buildPythonPackage rec {
-   pname = "av";
--  version = "12.2.0";
-+  version = "12.3.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
--    owner = "mikeboers";
-+    owner = "PyAV-Org";
-     repo = "PyAV";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-yPVAtL71pL/ok3bli+r/IruCrmmhNyv98pr7z3m8sbo=";
-+    hash = "sha256-ezeYv55UzNnnYDjrMz5YS5g2pV6U/Fxx3e2bCoPP3eI=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     cython
--    pkg-config
-     setuptools
-   ];
- 
-+  nativeBuildInputs = [ pkg-config ];
-+
-   buildInputs = [ ffmpeg_6-headless ];
- 
-   preCheck =
-@@ -95,7 +96,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Pythonic bindings for FFmpeg/Libav";
-     mainProgram = "pyav";
--    homepage = "https://github.com/mikeboers/PyAV/";
-+    homepage = "https://github.com/PyAV-Org/PyAV";
-     changelog = "https://github.com/PyAV-Org/PyAV/blob/v${version}/CHANGELOG.rst";
-     license = licenses.bsd2;
-     maintainers = [ ];
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331091

@@ -1,38 +1,55 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] strace: 6.9 -> 6.10
-Date: Tue, 30 Jul 2024 01:33:10 +0000
-Message-ID: <330985.patch.5cdfca18d073@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] mautrix-telegram: 0.15.1 -> 0.15.2
+Date: Tue, 30 Jul 2024 01:33:11 +0000
+Message-ID: <330985.patch.ce69bd13ddda@nixpkgs.nixlore.dev>
 In-Reply-To: <330985@nixpkgs.nixlore.dev>
 References: <330985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/5cdfca18d073c9b5460b594a168aba6d42e797f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/ce69bd13dddad0c569dbd01b3764518c49d74759
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/strace/strace/releases/tag/v6.10
-(cherry picked from commit 09ea608f6483ca52470aa1cc7044f78a107df497)
+ChangeLog: https://github.com/mautrix/telegram/releases/tag/v0.15.2
+(cherry picked from commit 27ed6af04ce1eed9c3b1d9d94031ecf582d714fe)
 ---
- pkgs/development/tools/misc/strace/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/mautrix-telegram/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/strace/default.nix b/pkgs/development/tools/misc/strace/default.nix
-index e1cd72ea683a..c3d5ecd5cd20 100644
---- a/pkgs/development/tools/misc/strace/default.nix
-+++ b/pkgs/development/tools/misc/strace/default.nix
-@@ -2,11 +2,11 @@
+diff --git a/pkgs/servers/mautrix-telegram/default.nix b/pkgs/servers/mautrix-telegram/default.nix
+index 349c4e371ffc..59067fd51601 100644
+--- a/pkgs/servers/mautrix-telegram/default.nix
++++ b/pkgs/servers/mautrix-telegram/default.nix
+@@ -9,11 +9,11 @@ let
+   python = python3.override {
+     packageOverrides = self: super: {
+       tulir-telethon = self.telethon.overridePythonAttrs (oldAttrs: rec {
+-        version = "1.34.0a2";
++        version = "1.37.0a1";
+         pname = "tulir-telethon";
+         src = fetchPypi {
+           inherit pname version;
+-          hash = "sha256-+3mk+H0sQD3ssEPihE/PvWpYVZzkGQMXhFS64m7joJ8=";
++          hash = "sha256-FckMHqGaBsqvFbrEnDWqJAQG8j/euY2NooesnxV6Kcc=";
+         };
+         doCheck = false;
+       });
+@@ -22,14 +22,14 @@ let
+ in
+ python.pkgs.buildPythonPackage rec {
+   pname = "mautrix-telegram";
+-  version = "0.15.1";
++  version = "0.15.2";
+   disabled = python.pythonOlder "3.8";
  
- stdenv.mkDerivation rec {
-   pname = "strace";
--  version = "6.9";
-+  version = "6.10";
- 
-   src = fetchurl {
-     url = "https://strace.io/files/${version}/${pname}-${version}.tar.xz";
--    sha256 = "sha256-2hiemQqC48o6WkYxAS9+z9SJ2rRZhU2C2Mr2qGXBNWo=";
-+    hash = "sha256-dl7HGqHeL+NzY8HkDHt2afwdQMRLtdOLqOjNgsTtzwc=";
+   src = fetchFromGitHub {
+     owner = "mautrix";
+     repo = "telegram";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-9ZXyjfbDRwO0wRPMGstlLIKvztp2xAjoqpTwBYJji/4=";
++    hash = "sha256-uR0vhp7ONyjwMKbgM1iObpFRoQzyQzJLbw4i9P58jTs=";
    };
  
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
+   format = "setuptools";

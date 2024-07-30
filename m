@@ -1,17 +1,18 @@
-From: "uncenter" <uncenter@users.noreply.github.com>
+From: "nixupp" <nixupp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] serie: init at 0.1.0
-Date: Tue, 30 Jul 2024 13:27:06 +0000
-Message-ID: <330843.r2207691900@nixpkgs.nixlore.dev>
-In-Reply-To: <330843@nixpkgs.nixlore.dev>
-References: <330843@nixpkgs.nixlore.dev>
+Subject: Re: gitea does not include `git-upload-pack`
+Date: Tue, 30 Jul 2024 13:28:48 +0000
+Message-ID: <330885.c2258355042@nixpkgs.nixlore.dev>
+In-Reply-To: <330885@nixpkgs.nixlore.dev>
+References: <330885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330843#pullrequestreview-2207691900
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330885#issuecomment-2258355042
+X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I meant the gitea user.
 
-Reviewed-by: uncenter <uncenter@users.noreply.github.com>
+After rebuilding without the git package it works...
+IDK what's happening but I'm fine with that.

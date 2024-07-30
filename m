@@ -1,37 +1,36 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] sequoia-sqop: small 'with lib;' removal
-Date: Tue, 30 Jul 2024 15:08:09 +0000
-Message-ID: <331099.patch.20b1291f06d5@nixpkgs.nixlore.dev>
-In-Reply-To: <331099@nixpkgs.nixlore.dev>
-References: <331099@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/18] python312Packages.datasette: ignore deprecation warnings
+Date: Tue, 30 Jul 2024 15:08:10 +0000
+Message-ID: <331098.patch.87131d4b28bc@nixpkgs.nixlore.dev>
+In-Reply-To: <331098@nixpkgs.nixlore.dev>
+References: <331098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331099/commits/20b1291f06d5867e75fa3ad59fbca7149255798f
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331098/commits/87131d4b28bcfc84f31cafd951da4cbd8493febb
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/security/sequoia-sqop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/datasette/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/security/sequoia-sqop/default.nix b/pkgs/tools/security/sequoia-sqop/default.nix
-index 2354a63d9737..ff62b5793f0e 100644
---- a/pkgs/tools/security/sequoia-sqop/default.nix
-+++ b/pkgs/tools/security/sequoia-sqop/default.nix
-@@ -48,11 +48,11 @@ rustPlatform.buildRustPackage rec {
+diff --git a/pkgs/development/python-modules/datasette/default.nix b/pkgs/development/python-modules/datasette/default.nix
+index fd31d3bbf189..29cf78eeed88 100644
+--- a/pkgs/development/python-modules/datasette/default.nix
++++ b/pkgs/development/python-modules/datasette/default.nix
+@@ -79,7 +79,12 @@ buildPythonPackage rec {
+   # takes 30-180 mins to run entire test suite, not worth the CPU resources, slows down reviews
+   # with pytest-xdist, it still takes around 10 mins with 32 cores
+   # just run the csv tests, as this should give some indictation of correctness
+-  pytestFlagsArray = [ "tests/test_csv.py" ];
++  pytestFlagsArray = [
++    # datasette/app.py:14: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
++    "-W"
++    "ignore::DeprecationWarning"
++    "tests/test_csv.py"
++  ];
  
-   passthru.updateScript = nix-update-script { };
- 
--  meta = with lib; {
-+  meta = {
-     description = "Implementation of the Stateless OpenPGP Command Line Interface using Sequoia";
-     homepage = "https://docs.sequoia-pgp.org/sqop/";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ doronbehar ];
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ doronbehar ];
-     mainProgram = "sqop";
-   };
- }
+   disabledTests = [
+     "facet"

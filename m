@@ -1,13 +1,13 @@
-From: "dawidd6" <dawidd6@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/gdm: autologin unlocks keyring when possible
-Date: Tue, 30 Jul 2024 20:36:17 +0000
-Message-ID: <282317.rc1697554076@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jul 2024 22:48:47 +0000
+Message-ID: <282317.rc1697684828@nixpkgs.nixlore.dev>
 In-Reply-To: <282317.patch.097b63d4246a@nixpkgs.nixlore.dev>
 References: <282317@nixpkgs.nixlore.dev> <282317.patch.097b63d4246a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282317#discussion_r1697554076
-X-GitHub-Login: dawidd6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/282317#discussion_r1697684828
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +          auth       optional                    ${pkgs.gnome-keyring}/lib/security/pam_gnome_keyring.so
 > +        ''}
 
-I don't know. PR was open for half a year, anyone could review it. AFAIK similar configuration can be found in other distros.
+@Kreyren The LUKS password is not being added to their gnome-keyring. A PAM module is reading the LUKS password from the kernel keyring (which was added to the keyring by `systemd-cryptsetup`) and using it to unlock the gnome-keyring if possible. AFAIU, the user is never given access to the LUKS password.

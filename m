@@ -1,17 +1,15 @@
-From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Second monitor stops working after nvidia update
-Date: Tue, 30 Jul 2024 04:46:54 +0000
-Message-ID: <324252.c2257453221@nixpkgs.nixlore.dev>
-In-Reply-To: <324252@nixpkgs.nixlore.dev>
-References: <324252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] SDL2: 2.30.4 -> 2.30.5
+Date: Tue, 30 Jul 2024 07:34:20 +0000
+Message-ID: <324512.c2257672930@nixpkgs.nixlore.dev>
+In-Reply-To: <324512@nixpkgs.nixlore.dev>
+References: <324512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324252#issuecomment-2257453221
-X-GitHub-Login: SpiderUnderUrBed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324512#issuecomment-2257672930
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://imgur.com/a/FiAgvhK
-
-I have a different issue from when i last posted about this, any idea anyone?
+Should we also format this with nixfmt-rfc-style?

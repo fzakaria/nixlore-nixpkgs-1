@@ -1,50 +1,70 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [24.05] emacs: format generated code for elisp packages
-Date: Tue, 30 Jul 2024 11:12:28 +0000
-Message-ID: <331065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emacs: do formatting in the elisp update scripts
+Date: Tue, 30 Jul 2024 11:12:29 +0000
+Message-ID: <331065.patch.de77bad60520@nixpkgs.nixlore.dev>
+In-Reply-To: <331065@nixpkgs.nixlore.dev>
+References: <331065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331065/commits/de77bad60520fcb44d40d39cac885f0acb42cd05
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-manual backport of #331053 due to git conflicts of automatic backport
-
-This should cause 0 rebuilds.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit bb4d6cad3e0d34e3135b426e6de4f50854bbe60e)
 ---
+ pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix  | 1 +
+ pkgs/applications/editors/emacs/elisp-packages/update-elpa    | 4 +++-
+ .../editors/emacs/elisp-packages/update-elpa-devel            | 4 +++-
+ pkgs/applications/editors/emacs/elisp-packages/update-nongnu  | 4 +++-
+ 4 files changed, 10 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331065
-base-commit: 8b990cc2db3428cf9302c0a2659b93eb90d36f23
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix b/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
+index 6875030b2494..bc98b8c9b614 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/emacs2nix.nix
+@@ -13,6 +13,7 @@ pkgs.mkShell {
+ 
+   packages = [
+     pkgs.bash
++    pkgs.nixfmt-rfc-style
+   ];
+ 
+   EMACS2NIX = src;
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-elpa b/pkgs/applications/editors/emacs/elisp-packages/update-elpa
+index ba2964b2ead0..6cf3bafd24e1 100755
+--- a/pkgs/applications/editors/emacs/elisp-packages/update-elpa
++++ b/pkgs/applications/editors/emacs/elisp-packages/update-elpa
+@@ -1,4 +1,6 @@
+ #! /usr/bin/env nix-shell
+ #! nix-shell --show-trace ./emacs2nix.nix -i bash
+ 
+-exec elpa-packages.sh --names $EMACS2NIX/names.nix -o elpa-generated.nix
++output="elpa-generated.nix"
++elpa-packages.sh --names $EMACS2NIX/names.nix -o "$output"
++nixfmt "$output"
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-elpa-devel b/pkgs/applications/editors/emacs/elisp-packages/update-elpa-devel
+index b5af44424763..356d93167af8 100755
+--- a/pkgs/applications/editors/emacs/elisp-packages/update-elpa-devel
++++ b/pkgs/applications/editors/emacs/elisp-packages/update-elpa-devel
+@@ -1,4 +1,6 @@
+ #! /usr/bin/env nix-shell
+ #! nix-shell --show-trace ./emacs2nix.nix -i bash
+ 
+-exec elpa-devel-packages.sh --names $EMACS2NIX/names.nix -o elpa-devel-generated.nix
++output="elpa-devel-generated.nix"
++elpa-devel-packages.sh --names $EMACS2NIX/names.nix -o "$output"
++nixfmt "$output"
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/update-nongnu b/pkgs/applications/editors/emacs/elisp-packages/update-nongnu
+index dc43a86efbe3..9a4b20716c15 100755
+--- a/pkgs/applications/editors/emacs/elisp-packages/update-nongnu
++++ b/pkgs/applications/editors/emacs/elisp-packages/update-nongnu
+@@ -1,4 +1,6 @@
+ #! /usr/bin/env nix-shell
+ #! nix-shell --show-trace ./emacs2nix.nix -i bash
+ 
+-exec nongnu-packages.sh --names $EMACS2NIX/names.nix -o nongnu-generated.nix
++output="nongnu-generated.nix"
++nongnu-packages.sh --names $EMACS2NIX/names.nix -o "$output"
++nixfmt "$output"

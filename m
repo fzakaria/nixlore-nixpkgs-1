@@ -1,24 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] datalad: 1.0.2 -> 1.1.1, add tests
-Date: Tue, 30 Jul 2024 04:47:12 +0000
-Message-ID: <329398.c2257453472@nixpkgs.nixlore.dev>
-In-Reply-To: <329398@nixpkgs.nixlore.dev>
-References: <329398@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.camlp5:_8.02.01_=E2=86=92_8.03.00?=
+Date: Tue, 30 Jul 2024 04:57:22 +0000
+Message-ID: <329348.merged.1722315442@nixpkgs.nixlore.dev>
+In-Reply-To: <329348@nixpkgs.nixlore.dev>
+References: <329348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329398#issuecomment-2257453472
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329348
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329398` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- datalad
-- datalad.dist
-- python311Packages.heudiconv
-- python311Packages.heudiconv.dist
-- python312Packages.heudiconv
-- python312Packages.heudiconv.dist
+Merged into master as c1c9e35aec0036193ff3e78c9da1f35b42c31bf1.

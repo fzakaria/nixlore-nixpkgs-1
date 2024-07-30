@@ -1,27 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] av1an: vapoursynth support
-Date: Tue, 30 Jul 2024 15:34:36 +0000
-Message-ID: <330994.rc1697177862@nixpkgs.nixlore.dev>
-In-Reply-To: <330994.rc1696312372@nixpkgs.nixlore.dev>
-References: <330994@nixpkgs.nixlore.dev> <330994.rc1696312372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] bs-platform: remove
+Date: Tue, 30 Jul 2024 15:34:46 +0000
+Message-ID: <330875.merged.1722353686@nixpkgs.nixlore.dev>
+In-Reply-To: <330875@nixpkgs.nixlore.dev>
+References: <330875@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330994#discussion_r1697177862
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330875
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/av/av1an/package.nix b/pkgs/by-name/av/av1an/package.nix
-> @@ -40,19 +43,24 @@ symlinkJoin {
-> [...]
->          ++ lib.optional withX265 x265
-> -        ++ lib.optional withVmaf libvmaf;
-> +        ++ lib.optional withVmaf libvmaf
-> +        ++ lib.optional withMkvtoolnix mkvtoolnix-cli;
->      in
->      ''
->        wrapProgram $out/bin/av1an \
-> +        --prefix LD_LIBRARY_PATH : ${vapoursynth}/lib \
-
-Hm I couldn't find a way around the LD_LIBRARY_PATH, patchelf didn't seem to help...
+Merged into release-24.05 as 0bcabdb31c49ffe14d248b74be5233ead30083b6.

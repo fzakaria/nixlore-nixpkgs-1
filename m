@@ -1,50 +1,50 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] python312Packages.githubkit: migrate to pytest-cov-stub
-Date: Tue, 30 Jul 2024 18:24:09 +0000
-Message-ID: <331138.patch.27950cb6ffc0@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] python312Packages.hickle: migrate to pytest-cov-stub
+Date: Tue, 30 Jul 2024 18:24:10 +0000
+Message-ID: <331138.patch.21b691ff3546@nixpkgs.nixlore.dev>
 In-Reply-To: <331138@nixpkgs.nixlore.dev>
 References: <331138@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331138/commits/27950cb6ffc0ff6fa758380a973d96b1cbb59288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331138/commits/21b691ff35469761f24f7b5273389e99b20da70a
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/githubkit/default.nix | 7 ++-----
+ pkgs/development/python-modules/hickle/default.nix | 7 ++-----
  1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/githubkit/default.nix b/pkgs/development/python-modules/githubkit/default.nix
-index b24eeacc4030..9a233f56a606 100644
---- a/pkgs/development/python-modules/githubkit/default.nix
-+++ b/pkgs/development/python-modules/githubkit/default.nix
-@@ -8,6 +8,7 @@
-   poetry-core,
-   pydantic,
-   pyjwt,
-+  pytest-cov-stub,
-   pytest-xdist,
+diff --git a/pkgs/development/python-modules/hickle/default.nix b/pkgs/development/python-modules/hickle/default.nix
+index b4597cd0c0d4..4837f210b3f6 100644
+--- a/pkgs/development/python-modules/hickle/default.nix
++++ b/pkgs/development/python-modules/hickle/default.nix
+@@ -10,6 +10,7 @@
+   scipy,
+   pandas,
    pytestCheckHook,
-   pythonOlder,
-@@ -28,11 +29,6 @@ buildPythonPackage rec {
-     hash = "sha256-bh01m/L1ubQGc4EoHw8If/6yF64M5CsifSwVezZjFDQ=";
++  pytest-cov-stub,
+   setuptools,
+ }:
+ 
+@@ -25,11 +26,6 @@ buildPythonPackage rec {
+     hash = "sha256-An5RzK0nnRaBI6JEUl5shLrA22RgWzEbC9NJiRvgxT4=";
    };
  
 -  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "--cov=githubkit --cov-append --cov-report=term-missing" ""
+-    substituteInPlace tox.ini \
+-      --replace-fail "--cov=./hickle" ""
 -  '';
 -
-   pythonRelaxDeps = [ "hishel" ];
+   build-system = [ setuptools ];
  
-   build-system = [ poetry-core ];
-@@ -61,6 +57,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs = [
+   dependencies = [
+@@ -42,6 +38,7 @@ buildPythonPackage rec {
+     astropy
+     pandas
      pytestCheckHook
 +    pytest-cov-stub
-     pytest-xdist
-   ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+     scipy
+   ];
  

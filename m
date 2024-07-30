@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udiskie: add meta.mainProgram
-Date: Tue, 30 Jul 2024 19:00:24 +0000
-Message-ID: <331134.r2208460579@nixpkgs.nixlore.dev>
-In-Reply-To: <331134@nixpkgs.nixlore.dev>
-References: <331134@nixpkgs.nixlore.dev>
+Subject: Re: Can't set custom fonts in NixOS 24.05 / Gnome 46 because Gnome can't locate the fonts
+Date: Tue, 30 Jul 2024 19:00:27 +0000
+Message-ID: <331103.c2259012824@nixpkgs.nixlore.dev>
+In-Reply-To: <331103@nixpkgs.nixlore.dev>
+References: <331103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331134#pullrequestreview-2208460579
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331103#issuecomment-2259012824
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Why? udiskie is the daemon, but udiskie-{u,}mount are the CLIs to interact with.
-
-I don't think this fits guidelines. Use `lib.getExe'` if you need a specific binary.
+The issue here can be marked "resolved" then, if anything it should go to upstream

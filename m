@@ -1,24 +1,24 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.voluptuous-openapi: 0.0.4 -> 0.0.5
-Date: Tue, 30 Jul 2024 10:54:41 +0000
-Message-ID: <331062@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pkgsMusl.systemd: fix build
+Date: Tue, 30 Jul 2024 11:03:17 +0000
+Message-ID: <331063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331062
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331063
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/voluptuous-openapi/releases/tag/v0.0.5
-
 ## Description of changes
+
+Updated patches for 256.
 
 ## Things done
 
 - Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
 - For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
@@ -45,5 +45,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/331062
-base-commit: af89123070076133e9a150b24186496241c41f40
+GitHub: https://github.com/NixOS/nixpkgs/pull/331063
+base-commit: 3563397b2f10ffa1891e1a6ce99d13d960d73acd

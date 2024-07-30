@@ -1,19 +1,344 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neocities: remove package duplication
-Date: Tue, 30 Jul 2024 18:33:27 +0000
-Message-ID: <330960.c2258965860@nixpkgs.nixlore.dev>
-In-Reply-To: <330960@nixpkgs.nixlore.dev>
-References: <330960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
+Date: Tue, 30 Jul 2024 18:39:44 +0000
+Message-ID: <330917.c2258976439@nixpkgs.nixlore.dev>
+In-Reply-To: <330917@nixpkgs.nixlore.dev>
+References: <330917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330960#issuecomment-2258965860
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#issuecomment-2258976439
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Super small nit.
+Result of `nixpkgs-review pr 330917` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/neocities/neocities-ruby is both a cli and a library. It's currently not depended-on by anything in nixpkgs, but if it were, I'd prefer the `neocities` name. By virtue of adding `neocities` to `aliases.nix`, rather than `neocities-cli`, if another package in nixpkgs wants to depend on it, they have to use the `neocities-cli` name.
+  50 packages marked as broken and skipped:
 
-So I'd be in favor of moving the `neocities-cli` derivation over to `pkgs/by-name/ne/neocities` and making the `-cli` name the alias.
+- linuxKernel.packages.linux_cachyos.can-isotp
+- linuxKernel.packages.linux_cachyos.dddvb
+- linuxKernel.packages.linux_cachyos.intel-speed-select
+- linuxKernel.packages.linux_cachyos.ixgbevf
+- linuxKernel.packages.linux_cachyos.lkrg
+- linuxKernel.packages.linux_cachyos.mxu11x0
+- linuxKernel.packages.linux_cachyos.ndiswrapper
+- linuxKernel.packages.linux_cachyos.nvidiabl
+- linuxKernel.packages.linux_cachyos.phc-intel
+- linuxKernel.packages.linux_cachyos.r8125
+- linuxKernel.packages.linux_cachyos_latest.can-isotp
+- linuxKernel.packages.linux_cachyos_latest.dddvb
+- linuxKernel.packages.linux_cachyos_latest.drbd
+- linuxKernel.packages.linux_cachyos_latest.intel-speed-select
+- linuxKernel.packages.linux_cachyos_latest.ixgbevf
+- linuxKernel.packages.linux_cachyos_latest.lkrg
+- linuxKernel.packages.linux_cachyos_latest.mbp2018-bridge-drv
+- linuxKernel.packages.linux_cachyos_latest.mxu11x0
+- linuxKernel.packages.linux_cachyos_latest.ndiswrapper
+- linuxKernel.packages.linux_cachyos_latest.nvidiabl
+- linuxKernel.packages.linux_cachyos_latest.phc-intel
+- linuxKernel.packages.linux_cachyos_latest.r8125
+- linuxKernel.packages.linux_cachyos_latest.r8168
+- linuxKernel.packages.linux_cachyos_latest.rtl8188eus-aircrack
+- linuxKernel.packages.linux_cachyos_latest.rust-out-of-tree-module
+- linuxKernel.packages.linux_cachyos_latest.tbs
+- linuxKernel.packages.linux_cachyos_latest.v4l2loopback
+- linuxKernel.packages.linux_cachyos_latest.v4l2loopback.bin
+- linuxKernel.packages.linux_cachyos_latest.zfs
+- linuxKernel.packages.linux_cachyos_latest.zfs_2_1
+- linuxKernel.packages.linux_cachyos_stable.can-isotp
+- linuxKernel.packages.linux_cachyos_stable.dddvb
+- linuxKernel.packages.linux_cachyos_stable.drbd
+- linuxKernel.packages.linux_cachyos_stable.intel-speed-select
+- linuxKernel.packages.linux_cachyos_stable.ixgbevf
+- linuxKernel.packages.linux_cachyos_stable.lkrg
+- linuxKernel.packages.linux_cachyos_stable.mbp2018-bridge-drv
+- linuxKernel.packages.linux_cachyos_stable.mxu11x0
+- linuxKernel.packages.linux_cachyos_stable.ndiswrapper
+- linuxKernel.packages.linux_cachyos_stable.nvidiabl
+- linuxKernel.packages.linux_cachyos_stable.phc-intel
+- linuxKernel.packages.linux_cachyos_stable.r8125
+- linuxKernel.packages.linux_cachyos_stable.r8168
+- linuxKernel.packages.linux_cachyos_stable.rtl8188eus-aircrack
+- linuxKernel.packages.linux_cachyos_stable.rust-out-of-tree-module
+- linuxKernel.packages.linux_cachyos_stable.tbs
+- linuxKernel.packages.linux_cachyos_stable.v4l2loopback
+- linuxKernel.packages.linux_cachyos_stable.v4l2loopback.bin
+- linuxKernel.packages.linux_cachyos_stable.zfs
+- linuxKernel.packages.linux_cachyos_stable.zfs_2_1
+
+  37 packages failed to build:
+
+- linuxKernel.packages.linux_cachyos.hyperv-daemons
+- linuxKernel.packages.linux_cachyos.isgx
+- linuxKernel.packages.linux_cachyos.mba6x_bl
+- linuxKernel.packages.linux_cachyos.mbp2018-bridge-drv
+- linuxKernel.packages.linux_cachyos.shufflecake
+- linuxKernel.packages.linux_cachyos.shufflecake.bin
+- linuxKernel.packages.linux_cachyos.system76-acpi
+- linuxKernel.packages.linux_cachyos_latest.ax99100 (linuxKernel.packages.linux_cachyos_stable.ax99100)
+- linuxKernel.packages.linux_cachyos_latest.ddcci-driver (linuxKernel.packages.linux_cachyos_stable.ddcci-driver)
+- linuxKernel.packages.linux_cachyos_latest.gasket (linuxKernel.packages.linux_cachyos_stable.gasket)
+- linuxKernel.packages.linux_cachyos_latest.hyperv-daemons (linuxKernel.packages.linux_cachyos_stable.hyperv-daemons)
+- linuxKernel.packages.linux_cachyos_latest.hyperv-daemons.bin (linuxKernel.packages.linux_cachyos_stable.hyperv-daemons.bin)
+- linuxKernel.packages.linux_cachyos_latest.hyperv-daemons.lib (linuxKernel.packages.linux_cachyos_stable.hyperv-daemons.lib)
+- linuxKernel.packages.linux_cachyos_latest.ipu6-drivers (linuxKernel.packages.linux_cachyos_stable.ipu6-drivers)
+- linuxKernel.packages.linux_cachyos_latest.isgx (linuxKernel.packages.linux_cachyos_stable.isgx)
+- linuxKernel.packages.linux_cachyos_latest.ithc (linuxKernel.packages.linux_cachyos_stable.ithc)
+- linuxKernel.packages.linux_cachyos_latest.ivsc-driver (linuxKernel.packages.linux_cachyos_stable.ivsc-driver)
+- linuxKernel.packages.linux_cachyos_latest.kvdo (linuxKernel.packages.linux_cachyos_stable.kvdo)
+- linuxKernel.packages.linux_cachyos_latest.kvmfr (linuxKernel.packages.linux_cachyos_stable.kvmfr)
+- linuxKernel.packages.linux_cachyos_latest.lttng-modules (linuxKernel.packages.linux_cachyos_stable.lttng-modules)
+- linuxKernel.packages.linux_cachyos_latest.mba6x_bl (linuxKernel.packages.linux_cachyos_stable.mba6x_bl)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_legacy535 (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_legacy535)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_legacy535.bin (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_legacy535.bin)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_legacy535.firmware (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_legacy535.firmware)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_legacy535.lib32 (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_legacy535.lib32)
+- linuxKernel.packages.linux_cachyos_latest.rtl8189es (linuxKernel.packages.linux_cachyos_stable.rtl8189es)
+- linuxKernel.packages.linux_cachyos_latest.rtl8189fs (linuxKernel.packages.linux_cachyos_stable.rtl8189fs)
+- linuxKernel.packages.linux_cachyos_latest.rtl8192eu (linuxKernel.packages.linux_cachyos_stable.rtl8192eu)
+- linuxKernel.packages.linux_cachyos_latest.rtl8821au (linuxKernel.packages.linux_cachyos_stable.rtl8821au)
+- linuxKernel.packages.linux_cachyos_latest.rtw88 (linuxKernel.packages.linux_cachyos_stable.rtw88)
+- linuxKernel.packages.linux_cachyos_latest.shufflecake (linuxKernel.packages.linux_cachyos_stable.shufflecake)
+- linuxKernel.packages.linux_cachyos_latest.shufflecake.bin (linuxKernel.packages.linux_cachyos_stable.shufflecake.bin)
+- linuxKernel.packages.linux_cachyos_latest.system76-acpi (linuxKernel.packages.linux_cachyos_stable.system76-acpi)
+- linuxKernel.packages.linux_cachyos_latest.tuxedo-keyboard (linuxKernel.packages.linux_cachyos_stable.tuxedo-keyboard)
+- linuxKernel.packages.linux_cachyos_latest.vendor-reset (linuxKernel.packages.linux_cachyos_stable.vendor-reset)
+- linuxKernel.packages.linux_cachyos_latest.vmm_clock (linuxKernel.packages.linux_cachyos_stable.vmm_clock)
+- linuxKernel.packages.linux_cachyos_latest.vmware (linuxKernel.packages.linux_cachyos_stable.vmware)
+
+  233 packages built:
+
+- linuxKernel.kernels.linux_cachyos
+- linuxKernel.kernels.linux_cachyos.dev
+- linuxKernel.kernels.linux_cachyos_latest
+- linuxKernel.kernels.linux_cachyos_latest.dev
+- linuxKernel.packages.linux_cachyos.acpi_call
+- linuxKernel.packages.linux_cachyos.akvcam
+- linuxKernel.packages.linux_cachyos.apfs
+- linuxKernel.packages.linux_cachyos.asus-ec-sensors
+- linuxKernel.packages.linux_cachyos.asus-wmi-sensors
+- linuxKernel.packages.linux_cachyos.ax99100
+- linuxKernel.packages.linux_cachyos.batman_adv
+- linuxKernel.packages.linux_cachyos.bbswitch
+- linuxKernel.packages.linux_cachyos.broadcom_sta
+- linuxKernel.packages.linux_cachyos.ch9344
+- linuxKernel.packages.linux_cachyos.chipsec
+- linuxKernel.packages.linux_cachyos.chipsec.dist
+- linuxKernel.packages.linux_cachyos.cpupower
+- linuxKernel.packages.linux_cachyos.cryptodev
+- linuxKernel.packages.linux_cachyos.ddcci-driver
+- linuxKernel.packages.linux_cachyos.decklink
+- linuxKernel.packages.linux_cachyos.deepin-anything-module
+- linuxKernel.packages.linux_cachyos.digimend
+- linuxKernel.packages.linux_cachyos.dpdk-kmods
+- linuxKernel.packages.linux_cachyos.drbd
+- linuxKernel.packages.linux_cachyos.ena
+- linuxKernel.packages.linux_cachyos.evdi
+- linuxKernel.packages.linux_cachyos.facetimehd
+- linuxKernel.packages.linux_cachyos.fanout
+- linuxKernel.packages.linux_cachyos.framework-laptop-kmod
+- linuxKernel.packages.linux_cachyos.fwts-efi-runtime
+- linuxKernel.packages.linux_cachyos.gasket
+- linuxKernel.packages.linux_cachyos.gcadapter-oc-kmod
+- linuxKernel.packages.linux_cachyos.hid-ite8291r3
+- linuxKernel.packages.linux_cachyos.hid-t150
+- linuxKernel.packages.linux_cachyos.hid-tmff2
+- linuxKernel.packages.linux_cachyos.hpuefi-mod
+- linuxKernel.packages.linux_cachyos.hyperv-daemons.bin
+- linuxKernel.packages.linux_cachyos.hyperv-daemons.lib
+- linuxKernel.packages.linux_cachyos.ipu6-drivers
+- linuxKernel.packages.linux_cachyos.it87
+- linuxKernel.packages.linux_cachyos.ithc
+- linuxKernel.packages.linux_cachyos.ivsc-driver
+- linuxKernel.packages.linux_cachyos.jool
+- linuxKernel.packages.linux_cachyos.kvdo
+- linuxKernel.packages.linux_cachyos.kvmfr
+- linuxKernel.packages.linux_cachyos.lenovo-legion-module
+- linuxKernel.packages.linux_cachyos.linux-gpib
+- linuxKernel.packages.linux_cachyos.liquidtux
+- linuxKernel.packages.linux_cachyos.lttng-modules
+- linuxKernel.packages.linux_cachyos.mm-tools (linuxKernel.packages.linux_cachyos_latest.mm-tools ,linuxKernel.packages.linux_cachyos_stable.mm-tools)
+- linuxKernel.packages.linux_cachyos.mstflint_access
+- linuxKernel.packages.linux_cachyos.mwprocapture
+- linuxKernel.packages.linux_cachyos.nct6687d
+- linuxKernel.packages.linux_cachyos.netatop
+- linuxKernel.packages.linux_cachyos.new-lg4ff
+- linuxKernel.packages.linux_cachyos.nvidia_x11
+- linuxKernel.packages.linux_cachyos.nvidia_x11.bin
+- linuxKernel.packages.linux_cachyos.nvidia_x11.firmware
+- linuxKernel.packages.linux_cachyos.nvidia_x11.lib32
+- linuxKernel.packages.linux_cachyos.nvidia_x11_beta
+- linuxKernel.packages.linux_cachyos.nvidia_x11_beta.bin
+- linuxKernel.packages.linux_cachyos.nvidia_x11_beta.firmware
+- linuxKernel.packages.linux_cachyos.nvidia_x11_beta.lib32
+- linuxKernel.packages.linux_cachyos.nvidia_x11_beta_open
+- linuxKernel.packages.linux_cachyos.nvidia_x11_legacy535
+- linuxKernel.packages.linux_cachyos.nvidia_x11_legacy535.bin
+- linuxKernel.packages.linux_cachyos.nvidia_x11_legacy535.firmware
+- linuxKernel.packages.linux_cachyos.nvidia_x11_legacy535.lib32
+- linuxKernel.packages.linux_cachyos.nvidia_x11_production
+- linuxKernel.packages.linux_cachyos.nvidia_x11_production.bin
+- linuxKernel.packages.linux_cachyos.nvidia_x11_production.firmware
+- linuxKernel.packages.linux_cachyos.nvidia_x11_production.lib32
+- linuxKernel.packages.linux_cachyos.nvidia_x11_production_open
+- linuxKernel.packages.linux_cachyos.nvidia_x11_stable_open
+- linuxKernel.packages.linux_cachyos.nvidia_x11_vulkan_beta
+- linuxKernel.packages.linux_cachyos.nvidia_x11_vulkan_beta.bin
+- linuxKernel.packages.linux_cachyos.nvidia_x11_vulkan_beta.firmware
+- linuxKernel.packages.linux_cachyos.nvidia_x11_vulkan_beta.lib32
+- linuxKernel.packages.linux_cachyos.nvidia_x11_vulkan_beta_open
+- linuxKernel.packages.linux_cachyos.openafs
+- linuxKernel.packages.linux_cachyos.openrazer
+- linuxKernel.packages.linux_cachyos.opensnitch-ebpf
+- linuxKernel.packages.linux_cachyos.perf
+- linuxKernel.packages.linux_cachyos.perf.debug
+- linuxKernel.packages.linux_cachyos.ply
+- linuxKernel.packages.linux_cachyos.prl-tools
+- linuxKernel.packages.linux_cachyos.qc71_laptop
+- linuxKernel.packages.linux_cachyos.r8168
+- linuxKernel.packages.linux_cachyos.rr-zen_workaround
+- linuxKernel.packages.linux_cachyos.rtl8188eus-aircrack
+- linuxKernel.packages.linux_cachyos.rtl8189es
+- linuxKernel.packages.linux_cachyos.rtl8189fs
+- linuxKernel.packages.linux_cachyos.rtl8192eu
+- linuxKernel.packages.linux_cachyos.rtl8723ds
+- linuxKernel.packages.linux_cachyos.rtl8812au
+- linuxKernel.packages.linux_cachyos.rtl8814au
+- linuxKernel.packages.linux_cachyos.rtl8821au
+- linuxKernel.packages.linux_cachyos.rtl8821ce
+- linuxKernel.packages.linux_cachyos.rtl8821cu
+- linuxKernel.packages.linux_cachyos.rtl8852au
+- linuxKernel.packages.linux_cachyos.rtl8852bu
+- linuxKernel.packages.linux_cachyos.rtl88x2bu
+- linuxKernel.packages.linux_cachyos.rtl88xxau-aircrack
+- linuxKernel.packages.linux_cachyos.rtw88
+- linuxKernel.packages.linux_cachyos.ryzen-smu
+- linuxKernel.packages.linux_cachyos.sysdig
+- linuxKernel.packages.linux_cachyos.system76
+- linuxKernel.packages.linux_cachyos.system76-io
+- linuxKernel.packages.linux_cachyos.system76-power (linuxKernel.packages.linux_cachyos_latest.system76-power ,linuxKernel.packages.linux_cachyos_stable.system76-power)
+- linuxKernel.packages.linux_cachyos.system76-scheduler (linuxKernel.packages.linux_cachyos_latest.system76-scheduler ,linuxKernel.packages.linux_cachyos_stable.system76-scheduler)
+- linuxKernel.packages.linux_cachyos.systemtap
+- linuxKernel.packages.linux_cachyos.tbs
+- linuxKernel.packages.linux_cachyos.tmon
+- linuxKernel.packages.linux_cachyos.tp_smapi
+- linuxKernel.packages.linux_cachyos.trelay
+- linuxKernel.packages.linux_cachyos.turbostat
+- linuxKernel.packages.linux_cachyos.tuxedo-keyboard
+- linuxKernel.packages.linux_cachyos.usbip
+- linuxKernel.packages.linux_cachyos.v4l2loopback
+- linuxKernel.packages.linux_cachyos.v4l2loopback.bin
+- linuxKernel.packages.linux_cachyos.v86d
+- linuxKernel.packages.linux_cachyos.veikk-linux-driver
+- linuxKernel.packages.linux_cachyos.vendor-reset
+- linuxKernel.packages.linux_cachyos.vhba
+- linuxKernel.packages.linux_cachyos.virtio_vmmci
+- linuxKernel.packages.linux_cachyos.virtualbox
+- linuxKernel.packages.linux_cachyos.virtualboxGuestAdditions
+- linuxKernel.packages.linux_cachyos.vmm_clock
+- linuxKernel.packages.linux_cachyos.vmware
+- linuxKernel.packages.linux_cachyos.x86_energy_perf_policy
+- linuxKernel.packages.linux_cachyos.xone
+- linuxKernel.packages.linux_cachyos.xpadneo
+- linuxKernel.packages.linux_cachyos.zenpower
+- linuxKernel.packages.linux_cachyos.zfs
+- linuxKernel.packages.linux_cachyos.zfs_2_1
+- linuxKernel.packages.linux_cachyos.zfs_unstable
+- linuxKernel.packages.linux_cachyos_latest.acpi_call (linuxKernel.packages.linux_cachyos_stable.acpi_call)
+- linuxKernel.packages.linux_cachyos_latest.akvcam (linuxKernel.packages.linux_cachyos_stable.akvcam)
+- linuxKernel.packages.linux_cachyos_latest.apfs (linuxKernel.packages.linux_cachyos_stable.apfs)
+- linuxKernel.packages.linux_cachyos_latest.asus-ec-sensors (linuxKernel.packages.linux_cachyos_stable.asus-ec-sensors)
+- linuxKernel.packages.linux_cachyos_latest.asus-wmi-sensors (linuxKernel.packages.linux_cachyos_stable.asus-wmi-sensors)
+- linuxKernel.packages.linux_cachyos_latest.batman_adv (linuxKernel.packages.linux_cachyos_stable.batman_adv)
+- linuxKernel.packages.linux_cachyos_latest.bbswitch (linuxKernel.packages.linux_cachyos_stable.bbswitch)
+- linuxKernel.packages.linux_cachyos_latest.broadcom_sta (linuxKernel.packages.linux_cachyos_stable.broadcom_sta)
+- linuxKernel.packages.linux_cachyos_latest.ch9344 (linuxKernel.packages.linux_cachyos_stable.ch9344)
+- linuxKernel.packages.linux_cachyos_latest.chipsec (linuxKernel.packages.linux_cachyos_stable.chipsec)
+- linuxKernel.packages.linux_cachyos_latest.chipsec.dist (linuxKernel.packages.linux_cachyos_stable.chipsec.dist)
+- linuxKernel.packages.linux_cachyos_latest.cpupower (linuxKernel.packages.linux_cachyos_stable.cpupower)
+- linuxKernel.packages.linux_cachyos_latest.cryptodev (linuxKernel.packages.linux_cachyos_stable.cryptodev)
+- linuxKernel.packages.linux_cachyos_latest.decklink (linuxKernel.packages.linux_cachyos_stable.decklink)
+- linuxKernel.packages.linux_cachyos_latest.deepin-anything-module (linuxKernel.packages.linux_cachyos_stable.deepin-anything-module)
+- linuxKernel.packages.linux_cachyos_latest.digimend (linuxKernel.packages.linux_cachyos_stable.digimend)
+- linuxKernel.packages.linux_cachyos_latest.dpdk-kmods (linuxKernel.packages.linux_cachyos_stable.dpdk-kmods)
+- linuxKernel.packages.linux_cachyos_latest.ena (linuxKernel.packages.linux_cachyos_stable.ena)
+- linuxKernel.packages.linux_cachyos_latest.evdi (linuxKernel.packages.linux_cachyos_stable.evdi)
+- linuxKernel.packages.linux_cachyos_latest.facetimehd (linuxKernel.packages.linux_cachyos_stable.facetimehd)
+- linuxKernel.packages.linux_cachyos_latest.fanout (linuxKernel.packages.linux_cachyos_stable.fanout)
+- linuxKernel.packages.linux_cachyos_latest.framework-laptop-kmod (linuxKernel.packages.linux_cachyos_stable.framework-laptop-kmod)
+- linuxKernel.packages.linux_cachyos_latest.fwts-efi-runtime (linuxKernel.packages.linux_cachyos_stable.fwts-efi-runtime)
+- linuxKernel.packages.linux_cachyos_latest.gcadapter-oc-kmod (linuxKernel.packages.linux_cachyos_stable.gcadapter-oc-kmod)
+- linuxKernel.packages.linux_cachyos_latest.hid-ite8291r3 (linuxKernel.packages.linux_cachyos_stable.hid-ite8291r3)
+- linuxKernel.packages.linux_cachyos_latest.hid-t150 (linuxKernel.packages.linux_cachyos_stable.hid-t150)
+- linuxKernel.packages.linux_cachyos_latest.hid-tmff2 (linuxKernel.packages.linux_cachyos_stable.hid-tmff2)
+- linuxKernel.packages.linux_cachyos_latest.hpuefi-mod (linuxKernel.packages.linux_cachyos_stable.hpuefi-mod)
+- linuxKernel.packages.linux_cachyos_latest.it87 (linuxKernel.packages.linux_cachyos_stable.it87)
+- linuxKernel.packages.linux_cachyos_latest.jool (linuxKernel.packages.linux_cachyos_stable.jool)
+- linuxKernel.packages.linux_cachyos_latest.lenovo-legion-module (linuxKernel.packages.linux_cachyos_stable.lenovo-legion-module)
+- linuxKernel.packages.linux_cachyos_latest.linux-gpib (linuxKernel.packages.linux_cachyos_stable.linux-gpib)
+- linuxKernel.packages.linux_cachyos_latest.liquidtux (linuxKernel.packages.linux_cachyos_stable.liquidtux)
+- linuxKernel.packages.linux_cachyos_latest.mstflint_access (linuxKernel.packages.linux_cachyos_stable.mstflint_access)
+- linuxKernel.packages.linux_cachyos_latest.mwprocapture (linuxKernel.packages.linux_cachyos_stable.mwprocapture)
+- linuxKernel.packages.linux_cachyos_latest.nct6687d (linuxKernel.packages.linux_cachyos_stable.nct6687d)
+- linuxKernel.packages.linux_cachyos_latest.netatop (linuxKernel.packages.linux_cachyos_stable.netatop)
+- linuxKernel.packages.linux_cachyos_latest.new-lg4ff (linuxKernel.packages.linux_cachyos_stable.new-lg4ff)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11 (linuxKernel.packages.linux_cachyos_stable.nvidia_x11)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11.bin (linuxKernel.packages.linux_cachyos_stable.nvidia_x11.bin)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11.firmware (linuxKernel.packages.linux_cachyos_stable.nvidia_x11.firmware)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11.lib32 (linuxKernel.packages.linux_cachyos_stable.nvidia_x11.lib32)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_beta (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_beta)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_beta.bin (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_beta.bin)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_beta.firmware (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_beta.firmware)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_beta.lib32 (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_beta.lib32)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_beta_open (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_beta_open)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_production (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_production)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_production.bin (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_production.bin)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_production.firmware (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_production.firmware)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_production.lib32 (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_production.lib32)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_production_open (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_production_open)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_stable_open (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_stable_open)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_vulkan_beta (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_vulkan_beta)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_vulkan_beta.bin (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_vulkan_beta.bin)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_vulkan_beta.firmware (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_vulkan_beta.firmware)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_vulkan_beta.lib32 (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_vulkan_beta.lib32)
+- linuxKernel.packages.linux_cachyos_latest.nvidia_x11_vulkan_beta_open (linuxKernel.packages.linux_cachyos_stable.nvidia_x11_vulkan_beta_open)
+- linuxKernel.packages.linux_cachyos_latest.openafs (linuxKernel.packages.linux_cachyos_stable.openafs)
+- linuxKernel.packages.linux_cachyos_latest.openrazer (linuxKernel.packages.linux_cachyos_stable.openrazer)
+- linuxKernel.packages.linux_cachyos_latest.opensnitch-ebpf (linuxKernel.packages.linux_cachyos_stable.opensnitch-ebpf)
+- linuxKernel.packages.linux_cachyos_latest.perf (linuxKernel.packages.linux_cachyos_stable.perf)
+- linuxKernel.packages.linux_cachyos_latest.perf.debug (linuxKernel.packages.linux_cachyos_stable.perf.debug)
+- linuxKernel.packages.linux_cachyos_latest.ply (linuxKernel.packages.linux_cachyos_stable.ply)
+- linuxKernel.packages.linux_cachyos_latest.prl-tools (linuxKernel.packages.linux_cachyos_stable.prl-tools)
+- linuxKernel.packages.linux_cachyos_latest.qc71_laptop (linuxKernel.packages.linux_cachyos_stable.qc71_laptop)
+- linuxKernel.packages.linux_cachyos_latest.rr-zen_workaround (linuxKernel.packages.linux_cachyos_stable.rr-zen_workaround)
+- linuxKernel.packages.linux_cachyos_latest.rtl8723ds (linuxKernel.packages.linux_cachyos_stable.rtl8723ds)
+- linuxKernel.packages.linux_cachyos_latest.rtl8812au (linuxKernel.packages.linux_cachyos_stable.rtl8812au)
+- linuxKernel.packages.linux_cachyos_latest.rtl8814au (linuxKernel.packages.linux_cachyos_stable.rtl8814au)
+- linuxKernel.packages.linux_cachyos_latest.rtl8821ce (linuxKernel.packages.linux_cachyos_stable.rtl8821ce)
+- linuxKernel.packages.linux_cachyos_latest.rtl8821cu (linuxKernel.packages.linux_cachyos_stable.rtl8821cu)
+- linuxKernel.packages.linux_cachyos_latest.rtl8852au (linuxKernel.packages.linux_cachyos_stable.rtl8852au)
+- linuxKernel.packages.linux_cachyos_latest.rtl8852bu (linuxKernel.packages.linux_cachyos_stable.rtl8852bu)
+- linuxKernel.packages.linux_cachyos_latest.rtl88x2bu (linuxKernel.packages.linux_cachyos_stable.rtl88x2bu)
+- linuxKernel.packages.linux_cachyos_latest.rtl88xxau-aircrack (linuxKernel.packages.linux_cachyos_stable.rtl88xxau-aircrack)
+- linuxKernel.packages.linux_cachyos_latest.ryzen-smu (linuxKernel.packages.linux_cachyos_stable.ryzen-smu)
+- linuxKernel.packages.linux_cachyos_latest.sysdig (linuxKernel.packages.linux_cachyos_stable.sysdig)
+- linuxKernel.packages.linux_cachyos_latest.system76 (linuxKernel.packages.linux_cachyos_stable.system76)
+- linuxKernel.packages.linux_cachyos_latest.system76-io (linuxKernel.packages.linux_cachyos_stable.system76-io)
+- linuxKernel.packages.linux_cachyos_latest.systemtap (linuxKernel.packages.linux_cachyos_stable.systemtap)
+- linuxKernel.packages.linux_cachyos_latest.tmon (linuxKernel.packages.linux_cachyos_stable.tmon)
+- linuxKernel.packages.linux_cachyos_latest.tp_smapi (linuxKernel.packages.linux_cachyos_stable.tp_smapi)
+- linuxKernel.packages.linux_cachyos_latest.trelay (linuxKernel.packages.linux_cachyos_stable.trelay)
+- linuxKernel.packages.linux_cachyos_latest.turbostat (linuxKernel.packages.linux_cachyos_stable.turbostat)
+- linuxKernel.packages.linux_cachyos_latest.usbip (linuxKernel.packages.linux_cachyos_stable.usbip)
+- linuxKernel.packages.linux_cachyos_latest.v86d (linuxKernel.packages.linux_cachyos_stable.v86d)
+- linuxKernel.packages.linux_cachyos_latest.veikk-linux-driver (linuxKernel.packages.linux_cachyos_stable.veikk-linux-driver)
+- linuxKernel.packages.linux_cachyos_latest.vhba (linuxKernel.packages.linux_cachyos_stable.vhba)
+- linuxKernel.packages.linux_cachyos_latest.virtio_vmmci (linuxKernel.packages.linux_cachyos_stable.virtio_vmmci)
+- linuxKernel.packages.linux_cachyos_latest.virtualbox (linuxKernel.packages.linux_cachyos_stable.virtualbox)
+- linuxKernel.packages.linux_cachyos_latest.virtualboxGuestAdditions (linuxKernel.packages.linux_cachyos_stable.virtualboxGuestAdditions)
+- linuxKernel.packages.linux_cachyos_latest.x86_energy_perf_policy (linuxKernel.packages.linux_cachyos_stable.x86_energy_perf_policy)
+- linuxKernel.packages.linux_cachyos_latest.xone (linuxKernel.packages.linux_cachyos_stable.xone)
+- linuxKernel.packages.linux_cachyos_latest.xpadneo (linuxKernel.packages.linux_cachyos_stable.xpadneo)
+- linuxKernel.packages.linux_cachyos_latest.zenpower (linuxKernel.packages.linux_cachyos_stable.zenpower)
+- linuxKernel.packages.linux_cachyos_latest.zfs_unstable (linuxKernel.packages.linux_cachyos_stable.zfs_unstable)

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] protobufVersions: init, add protobuf_22
-Date: Fri, 26 Jul 2024 16:53:06 +0000
-Message-ID: <272830.c2253135340@nixpkgs.nixlore.dev>
-In-Reply-To: <272830@nixpkgs.nixlore.dev>
-References: <272830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] badlion-client: 3.15.0 -> 4.1.2
+Date: Tue, 30 Jul 2024 16:39:40 +0000
+Message-ID: <272828.c2258770916@nixpkgs.nixlore.dev>
+In-Reply-To: <272828@nixpkgs.nixlore.dev>
+References: <272828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272830#issuecomment-2253135340
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/272828#issuecomment-2258770916
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We don't want to collect all possible protobuf versions.
+done in https://github.com/NixOS/nixpkgs/pull/315505

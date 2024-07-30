@@ -1,56 +1,59 @@
-From: "jaredmontoya" <jaredmontoya@users.noreply.github.com>
+From: "emhamm" <emhamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: alpaca: Not using system GTK theme on NixOS
-Date: Tue, 30 Jul 2024 13:58:23 +0000
-Message-ID: <331087@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] cpplint: bump to latest head (2.0-unreleased)
+Date: Tue, 30 Jul 2024 14:02:17 +0000
+Message-ID: <331088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331087
-X-GitHub-Login: jaredmontoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331088
+X-GitHub-Login: emhamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Alpaca does not use system theme configuration. (probably has something to do with flatpak)
-Affected:
-- GTK4 theme
-- GTK4 polarity
-- Cursor theme
+At the moment cpplint is broken in nixpkgs, this fixes the build with python 3.12 as used in the master branch.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Have customized NixOS system, example: https://github.com/danth/stylix
-2. Set up and run nixpkgs#alpaca on nixos-unstable:
+Changelog of cpplint:
+https://github.com/cpplint/cpplint/blob/develop/CHANGELOG.rst
 
-### Expected behavior
-App follows system theme settings:
-- GTK4 Theme
-- GTK4 Polarity
-- Cursor theme
+Even though it is no release version yet, it does work a charm. Better than a broken version anyways.
 
-### Screenshots
-![Screenshot-20240730-155024](https://github.com/user-attachments/assets/2775f7b2-2143-498b-850e-ecf438e02831)
+cc @bhipple
 
-### Notify maintainers
-@Aleksanaa
+## Description of changes
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix run nixpkgs#nix-info -- -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.1, NixOS, 24.11 (Vicuna), 24.11.20240727.b73c222`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/qxf6anli54ij0q1sdlnlgx9hyl658a4v-source`
-```
+A **lot** has changed in the past 2 years(!):
+https://github.com/cpplint/cpplint/blob/develop/CHANGELOG.rst
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/331087
+GitHub: https://github.com/NixOS/nixpkgs/pull/331088
+base-commit: e18c970b1ae118ecb5697fcf0dd0da1243596eb3

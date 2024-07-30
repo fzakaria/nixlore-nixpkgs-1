@@ -1,17 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "vbrandl" <vbrandl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waveterm: init v0.7.6
-Date: Tue, 30 Jul 2024 15:55:04 +0000
-Message-ID: <330918.c2258683641@nixpkgs.nixlore.dev>
-In-Reply-To: <330918@nixpkgs.nixlore.dev>
-References: <330918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] psst: unstable-2024-05-26 -> unstable-2024-07-29
+Date: Tue, 30 Jul 2024 16:01:58 +0000
+Message-ID: <331054.r2208103604@nixpkgs.nixlore.dev>
+In-Reply-To: <331054@nixpkgs.nixlore.dev>
+References: <331054@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330918#issuecomment-2258683641
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331054#pullrequestreview-2208103604
+X-GitHub-Login: vbrandl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You need to actually modify https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix
+Approved.
 
-See https://github.com/NixOS/nixpkgs/commit/76a55aafc1bf1b1cce70749a99ac173ae745ffd4 as an example commit
+LGTM
+
+Reviewed-by: vbrandl <vbrandl@users.noreply.github.com>

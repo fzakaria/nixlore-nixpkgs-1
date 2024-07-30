@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: opencv: don't depend on ffmpeg_4
-Date: Fri, 26 Jul 2024 19:02:45 +0000
-Message-ID: <271854.closed.1722020565@nixpkgs.nixlore.dev>
-In-Reply-To: <271854@nixpkgs.nixlore.dev>
-References: <271854@nixpkgs.nixlore.dev>
+Subject: Re: Package request: `pkgs.emacsPackages.nongnuDevelPackages`
+Date: Tue, 30 Jul 2024 11:34:16 +0000
+Message-ID: <272051.closed.1722339256@nixpkgs.nixlore.dev>
+In-Reply-To: <272051@nixpkgs.nixlore.dev>
+References: <272051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/271854
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/272051
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

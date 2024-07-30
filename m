@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] natscli: 0.1.4 -> 0.1.5
+Subject: [PATCH 52/62] Merge staging-next-24.05 into staging-24.05
 Date: Tue, 30 Jul 2024 07:34:37 +0000
-Message-ID: <330968.merged.1722324877@nixpkgs.nixlore.dev>
-In-Reply-To: <330968@nixpkgs.nixlore.dev>
-References: <330968@nixpkgs.nixlore.dev>
+Message-ID: <331031.patch.7d2d89ad244b@nixpkgs.nixlore.dev>
+In-Reply-To: <331031@nixpkgs.nixlore.dev>
+References: <331031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330968
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331031/commits/7d2d89ad244b46f21fcac6e64b099c01dac28d6b
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98ea8b057463b0e4955b2b3ceed54d955827b520.
+[nixlore: commit 7d2d89ad244b46f21fcac6e64b099c01dac28d6b is a merge and has no patch of its own.]

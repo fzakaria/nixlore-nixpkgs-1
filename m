@@ -1,59 +1,47 @@
-From: "ghpzin" <ghpzin@gmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spidermonkey_{91,102}: fix build
-Date: Tue, 30 Jul 2024 16:47:56 +0000
-Message-ID: <331123.patch.2fbc05e81b1d@nixpkgs.nixlore.dev>
-In-Reply-To: <331123@nixpkgs.nixlore.dev>
-References: <331123@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tclmagick: init at 1.3.43
+Date: Tue, 30 Jul 2024 16:48:27 +0000
+Message-ID: <331124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331123/commits/2fbc05e81b1d792f7bc2d003e7cb1f02bc611909
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331124
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- fix previous patch to a more "stable" url
-- use python311 for 91 and 102
----
- .../interpreters/spidermonkey/common.nix           | 14 ++++++++++++--
- 1 file changed, 12 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/interpreters/spidermonkey/common.nix b/pkgs/development/interpreters/spidermonkey/common.nix
-index 46af4ec26bbe..8ce6cce575c9 100644
---- a/pkgs/development/interpreters/spidermonkey/common.nix
-+++ b/pkgs/development/interpreters/spidermonkey/common.nix
-@@ -14,6 +14,7 @@
- , pkg-config
- , python3
- , python39
-+, python311
- , rustc
- , which
- , zip
-@@ -68,7 +69,7 @@ stdenv.mkDerivation (finalAttrs: rec {
-   ] ++ lib.optionals (lib.versionAtLeast version "91" && lib.versionOlder version "102") [
-     # Fix 91 compatibility with python311
-     (fetchpatch {
--      url = "https://src.fedoraproject.org/rpms/mozjs91/raw/rawhide/f/0001-Python-Build-Use-r-instead-of-rU-file-read-modes.patch";
-+      url = "https://src.fedoraproject.org/rpms/mozjs91/raw/e3729167646775e60a3d8c602c0412e04f206baf/f/0001-Python-Build-Use-r-instead-of-rU-file-read-modes.patch";
-       hash = "sha256-WgDIBidB9XNQ/+HacK7jxWnjOF8PEUt5eB0+Aubtl48=";
-     })
-   ];
-@@ -79,7 +80,16 @@ stdenv.mkDerivation (finalAttrs: rec {
-     perl
-     pkg-config
-     # 78 requires python up to 3.9
--    (if lib.versionOlder version "91" then python39 else python3)
-+    # 91 does not build with python 3.12: ModuleNotFoundError: No module named 'six.moves'
-+    # 102 does not build with python 3.12: ModuleNotFoundError: No module named 'distutils'
-+    (
-+      if lib.versionOlder version "91" then
-+        python39
-+      else if lib.versionOlder version "115" then
-+        python311
-+      else
-+        python3
-+    )
-     rustc
-     rustc.llvmPackages.llvm # for llvm-objdump
-     which
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331124
+base-commit: 1257f92777bcc320e3390f04de2dc88102fbfc16

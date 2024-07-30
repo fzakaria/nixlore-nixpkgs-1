@@ -1,27 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] amd-ucodegen: init at 0-unstable-2017-06-07
-Date: Tue, 30 Jul 2024 19:55:52 +0000
-Message-ID: <331119.rc1697504644@nixpkgs.nixlore.dev>
-In-Reply-To: <331119.patch.69aeeff2de81@nixpkgs.nixlore.dev>
-References: <331119@nixpkgs.nixlore.dev> <331119.patch.69aeeff2de81@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plasma-panel-spacer-extended: init at 1.8.3
+Date: Tue, 30 Jul 2024 19:56:34 +0000
+Message-ID: <331149.c2259104078@nixpkgs.nixlore.dev>
+In-Reply-To: <331149@nixpkgs.nixlore.dev>
+References: <331149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331119#discussion_r1697504644
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331149#issuecomment-2259104078
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/am/amd-ucodegen/package.nix b/pkgs/by-name/am/amd-ucodegen/package.nix
-> @@ -0,0 +1,51 @@
-> [...]
-> +    repo = "amd-ucodegen";
-> +    rev = "0d34b54e396ef300d0364817e763d2c7d1ffff02";
-> +    hash = "sha256-pgmxzd8tLqdQ8Kmmhl05C5tMlCByosSrwx2QpBu3UB0=";
-> +  };
-> +
-> +  strictDeps = true;
-> +
-> +  patches = [ ./validate-family-not-id.patch ];
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Can you add a comment to this patch, per guidelines? Is this from a PR, if so, can we link to it? If not, where did the patch come from?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4344

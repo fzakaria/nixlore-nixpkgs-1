@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "drakon64" <drakon64@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Linux 6.11-rc1 (and misc fixes)
-Date: Tue, 30 Jul 2024 14:08:29 +0000
-Message-ID: <330862.merged.1722348509@nixpkgs.nixlore.dev>
-In-Reply-To: <330862@nixpkgs.nixlore.dev>
-References: <330862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
+Date: Tue, 30 Jul 2024 14:13:34 +0000
+Message-ID: <330917.c2258460313@nixpkgs.nixlore.dev>
+In-Reply-To: <330917@nixpkgs.nixlore.dev>
+References: <330917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330862
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#issuecomment-2258460313
+X-GitHub-Login: drakon64
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b6d7ec162c628c37f2519fc6b1476fd1ca9d9691.
+If there's no additional failures from `nixpkgs-review` I'll mark this as ready for review

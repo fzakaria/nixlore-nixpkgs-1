@@ -1,27 +1,23 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bashdb: 5.0-1.1.2 -> 5.2-1.1.2
-Date: Tue, 30 Jul 2024 14:39:50 +0000
-Message-ID: <331015.rc1697090456@nixpkgs.nixlore.dev>
-In-Reply-To: <331015.rc1697054331@nixpkgs.nixlore.dev>
-References: <331015@nixpkgs.nixlore.dev> <331015.rc1697054331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
+Date: Tue, 30 Jul 2024 14:40:40 +0000
+Message-ID: <330917.rc1697091935@nixpkgs.nixlore.dev>
+In-Reply-To: <330917.patch.215f790d4be7@nixpkgs.nixlore.dev>
+References: <330917@nixpkgs.nixlore.dev> <330917.patch.215f790d4be7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331015#discussion_r1697090456
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#discussion_r1697091935
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/tools/misc/bashdb/default.nix b/pkgs/development/tools/misc/bashdb/default.nix
-> @@ -1,43 +1,50 @@
-> [...]
+> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+> @@ -401,7 +413,7 @@ in {
 >  
-> +  buildInputs = [
-> +    bashInteractive
-> +    perl
-> +    texi2html
-> +  ];
-> +
-> +  # NOTE: disabled because of failing tests
+>      lkrg = callPackage ../os-specific/linux/lkrg {};
+>  
+> -    v4l2loopback = callPackage ../os-specific/linux/v4l2loopback { };
+> +    v4l2loopback = if !isCachyMain then callPackage ../os-specific/linux/v4l2loopback { } else null;
 
-Looks like any of the tests that are part of the configure.ac are found, but the prebuilt ones without the .in extension are not picked up.
+Instead of this, mark them as broken.

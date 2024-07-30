@@ -1,27 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos-option: rewrite as a nix script
-Date: Tue, 30 Jul 2024 10:52:07 +0000
-Message-ID: <313497.rc1696755650@nixpkgs.nixlore.dev>
-In-Reply-To: <313497.patch.1923fac7d0f1@nixpkgs.nixlore.dev>
-References: <313497@nixpkgs.nixlore.dev> <313497.patch.1923fac7d0f1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linuxPackages.nvidiaPackages.beta: 550.40.07 -> 555.42.02
+Date: Tue, 30 Jul 2024 16:41:31 +0000
+Message-ID: <313440.c2258774829@nixpkgs.nixlore.dev>
+In-Reply-To: <313440@nixpkgs.nixlore.dev>
+References: <313440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313497#discussion_r1696755650
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313440#issuecomment-2258774829
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/nix/nixos-option/nixos-option.sh b/pkgs/tools/nix/nixos-option/nixos-option.sh
-> @@ -0,0 +1,94 @@
-> [...]
-> +    flakeAttr="nixosConfigurations.\"$hostname\""
-> +  else
-> +    flakeAttr="nixosConfigurations.\"$flakeAttr\""
-> +  fi
-> +  nix_args+=(--arg nixos "(builtins.getFlake \"$flake\").$flakeAttr")
-> +fi
-> +
-> +if [[ -z $flake ]]; then
+> I was about to argue this is a release with new functionality (Wouldn't explicit sync count as "new functionality?"), but I'm guessing there's breaking changes and that's why it's blocked from stable?
 
-Still wrong, fix later
+Fundamentally the nvidia drivers are really hostile to runtime updates, since that involves updating the userspace parts while the kernel parts require a reboot (or module juggling) to update. Until we have a way to pin the nvidia userspace libraries it is unlikely updates will be backported to stable.

@@ -1,19 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "andrewbaxter" <andrewbaxter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] omnisharp-roslyn: 1.39.11 -> 1.39.12
-Date: Tue, 30 Jul 2024 06:21:57 +0000
-Message-ID: <331019.c2257557975@nixpkgs.nixlore.dev>
-In-Reply-To: <331019@nixpkgs.nixlore.dev>
-References: <331019@nixpkgs.nixlore.dev>
+Subject: Manual dhcpcd invocation
+Date: Tue, 30 Jul 2024 06:23:07 +0000
+Message-ID: <331021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331019#issuecomment-2257557975
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331021
+X-GitHub-Login: andrewbaxter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331019` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Issue description
 
-  1 package built:
+I have a system that depending on dynamic boot configuration may or may not use DHCP, so I don't want dhcp to start at boot.  Unless I enable `useDHCP` globally or for at least one interface, none of the `dhcpcd` configuration is generated.  Complicating matters, if I have `networkd` enabled this also enables `dhcp` via networkd, which can't be easily disabled separately from the rest of the network files matching the interface.
 
-- omnisharp-roslyn
+If `dhcpcd.enable` is set, would it be reasonable to generate the configuration files regardless of the state of `useDHCP`? Otherwise I need to duplicate a significant portion of code from `dhcpcd.nix`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331021

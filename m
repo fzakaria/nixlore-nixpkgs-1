@@ -1,21 +1,45 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caddy: add support for compiling with Caddy modules (plugins)
-Date: Tue, 30 Jul 2024 17:07:59 +0000
-Message-ID: <317881.c2258820148@nixpkgs.nixlore.dev>
-In-Reply-To: <317881@nixpkgs.nixlore.dev>
-References: <317881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] Add stdenv & CC support for Zig
+Date: Tue, 30 Jul 2024 20:37:01 +0000
+Message-ID: <318034.c2259165685@nixpkgs.nixlore.dev>
+In-Reply-To: <318034@nixpkgs.nixlore.dev>
+References: <318034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317881#issuecomment-2258820148
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318034#issuecomment-2259165685
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the thorough explanation ❤️
+This exposed a bunch of eval failures like `pkgsArocc.ArchiSteamFarm`:
+```
+$ nix build --no-link -f. pkgsArocc.ArchiSteamFarm
+error:
+       … while calling the 'derivationStrict' builtin
+         at <nix/derivation-internal.nix>:9:12:
+            8|
+            9|   strict = derivationStrict drvAttrs;
+             |            ^
+           10|
 
-I was not sure your comments were sufficiently addressed. But now you left some valid, valuable and actionable feedback on how this can be less of a footgun.
+       … while evaluating derivation 'ArchiSteamFarm-6.0.4.4'
+         whose name attribute is located at /home/slyfox/dev/git/nixpkgs-staging/pkgs/stdenv/generic/make-derivation.nix:336:7
 
-I agree with the reasoning, and don't want to leave this in a less maintainable state than before.
+       … while evaluating attribute 'nativeBuildInputs' of derivation 'ArchiSteamFarm-6.0.4.4'
+         at pkgs/stdenv/generic/make-derivation.nix:380:7:
+          379|       depsBuildBuild              = elemAt (elemAt dependencies 0) 0;
+          380|       nativeBuildInputs           = elemAt (elemAt dependencies 0) 1;
+             |       ^
+          381|       depsBuildTarget             = elemAt (elemAt dependencies 0) 2;
 
-I'm happy to offer some help on getting this into shape, @Nanotwerp let me know if you need some help.
+       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
+
+       error: attribute 'lib' missing
+       at pkgs/build-support/dotnet/build-dotnet-module/hooks/default.nix:24:11:
+           23|         libPath = lib.makeLibraryPath [
+           24|           stdenv.cc.cc.lib
+             |           ^
+           25|           stdenv.cc.libc
+       Did you mean zig?
+```

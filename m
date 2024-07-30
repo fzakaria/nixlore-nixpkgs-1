@@ -1,31 +1,27 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/deconz: mention RaspBee hardware
-Date: Tue, 30 Jul 2024 21:13:17 +0000
-Message-ID: <331162.patch.31f4450833de@nixpkgs.nixlore.dev>
-In-Reply-To: <331162@nixpkgs.nixlore.dev>
-References: <331162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywebcopy: init at 7.0.2
+Date: Tue, 30 Jul 2024 21:13:52 +0000
+Message-ID: <331157.rc1697603580@nixpkgs.nixlore.dev>
+In-Reply-To: <331157@nixpkgs.nixlore.dev>
+References: <331157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331162/commits/31f4450833de23a26f9d7bf45ed458f1ea8ed2e2
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331157#discussion_r1697603580
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/deconz.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/py/pywebcopy/package.nix b/pkgs/by-name/py/pywebcopy/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +}:
+> +
+> +python3.pkgs.buildPythonPackage rec {
+> +  pname = "pywebcopy";
+> +  version = "7.0.2";
+> +  pyproject = true;
+> +
+> +  src = fetchPypi {
 
-diff --git a/nixos/modules/services/networking/deconz.nix b/nixos/modules/services/networking/deconz.nix
-index 6dca499ee099..d8908470bb23 100644
---- a/nixos/modules/services/networking/deconz.nix
-+++ b/nixos/modules/services/networking/deconz.nix
-@@ -14,7 +14,7 @@ in
- {
-   options.services.deconz = {
- 
--    enable = lib.mkEnableOption "deCONZ, a Zigbee gateway for use with ConBee hardware (https://phoscon.de/)";
-+    enable = lib.mkEnableOption "deCONZ, a Zigbee gateway for use with ConBee/RaspBee hardware (https://phoscon.de/)";
- 
-     package = lib.mkOption {
-       type = lib.types.package;
+fetching from repo ( eg github) is preferred as published artifacts often don't include  tests

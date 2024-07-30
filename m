@@ -1,72 +1,15 @@
-From: "Alexander Sieg" <alex@xanderio.de>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 035/100] outline: 0.77.2 -> 0.78.0 and set updateScript
-Date: Tue, 30 Jul 2024 01:33:03 +0000
-Message-ID: <330985.patch.9b9690d7ae03@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_036/100]_Merge_pull_request_#321725_from_leona-ya/backpo?= =?utf-8?q?rt-321072-to-release-2=E2=80=A6?=
+Date: Tue, 30 Jul 2024 01:33:04 +0000
+Message-ID: <330985.patch.57ece127c3e8@nixpkgs.nixlore.dev>
 In-Reply-To: <330985@nixpkgs.nixlore.dev>
 References: <330985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/9b9690d7ae03f608301178f720bdfd9aff6d2958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/57ece127c3e8bb36d4680b5dab409c31d20a6fd4
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit cde84f1d5de80fc24514ee179751b4b6342dda86)
----
- pkgs/servers/web-apps/outline/default.nix | 16 +++++++++++-----
- 1 file changed, 11 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/servers/web-apps/outline/default.nix b/pkgs/servers/web-apps/outline/default.nix
-index 401d138c146d..309914a04aee 100644
---- a/pkgs/servers/web-apps/outline/default.nix
-+++ b/pkgs/servers/web-apps/outline/default.nix
-@@ -3,6 +3,7 @@
- , fetchFromGitHub
- , fetchYarnDeps
- , makeWrapper
-+, nix-update-script
- , prefetch-yarn-deps
- , fixup-yarn-lock
- , nodejs
-@@ -12,13 +13,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "outline";
--  version = "0.77.2";
-+  version = "0.78.0";
- 
-   src = fetchFromGitHub {
-     owner = "outline";
-     repo = "outline";
-     rev = "v${version}";
--    hash = "sha256-Ri2qN7nR79Y1tsUsga/92nS7EuP/nqaUG2FiYJQNAr4=";
-+    hash = "sha256-I0ngEJfHWywJSYOloJbtuKzu95yJibo7hLFgkyT2Wz8=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper prefetch-yarn-deps fixup-yarn-lock ];
-@@ -26,7 +27,7 @@ stdenv.mkDerivation rec {
- 
-   yarnOfflineCache = fetchYarnDeps {
-     yarnLock = "${src}/yarn.lock";
--    hash = "sha256-wxXnvi58mBfAQiMSxhXWK7sYLvr8nfQ+u6kMYnRWI3s=";
-+    hash = "sha256-TKAV49VJmR/SWTd2T2vHMnYq2j9fwimzYq1CCfRXk0Q=";
-   };
- 
-   configurePhase = ''
-@@ -70,8 +71,13 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
--  passthru.tests = {
--    basic-functionality = nixosTests.outline;
-+  passthru = {
-+    tests = {
-+      basic-functionality = nixosTests.outline;
-+    };
-+    updateScript = nix-update-script { };
-+    # alias for nix-update to be able to find and update this attribute
-+    offlineCache = yarnOfflineCache;
-   };
- 
-   meta = with lib; {
+[nixlore: commit 57ece127c3e8bb36d4680b5dab409c31d20a6fd4 is a merge and has no patch of its own.]

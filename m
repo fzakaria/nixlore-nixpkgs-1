@@ -1,20 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "TheBrainScrambler" <TheBrainScrambler@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.codesnap-nvim: 1.5.2 -> 1.6.0
-Date: Tue, 30 Jul 2024 08:27:32 +0000
-Message-ID: <331042.c2257772648@nixpkgs.nixlore.dev>
-In-Reply-To: <331042@nixpkgs.nixlore.dev>
-References: <331042@nixpkgs.nixlore.dev>
+Subject: Dropping trrntzip maintainership
+Date: Tue, 30 Jul 2024 08:27:58 +0000
+Message-ID: <331044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331042#issuecomment-2257772648
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331044
+X-GitHub-Login: TheBrainScrambler
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331042` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I am no longer using Nix, thus I am not maintaining trrntzip anymore
 
-  2 packages built:
-
-- vimPlugins.codesnap-nvim
-- vimPluginsUpdater
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331044

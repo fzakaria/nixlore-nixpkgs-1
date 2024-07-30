@@ -1,17 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ClockGen" <ClockGen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udiskie: add meta.mainProgram
-Date: Tue, 30 Jul 2024 17:46:55 +0000
-Message-ID: <331134.r2208316832@nixpkgs.nixlore.dev>
-In-Reply-To: <331134@nixpkgs.nixlore.dev>
-References: <331134@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: php-simplexml-8.1.2
+Date: Tue, 30 Jul 2024 17:46:57 +0000
+Message-ID: <331126.c2258886456@nixpkgs.nixlore.dev>
+In-Reply-To: <331126@nixpkgs.nixlore.dev>
+References: <331126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331134#pullrequestreview-2208316832
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331126#issuecomment-2258886456
+X-GitHub-Login: ClockGen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Also causes an lsp-plugins build failure.
+Gonna ping maintainers.
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+@aanderse 
+@drupol 
+@Ma27 
+@patka-123 
+@talyz

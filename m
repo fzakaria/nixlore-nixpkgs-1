@@ -1,22 +1,15 @@
-From: "ClockGen" <ClockGen@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: php-simplexml-8.1.2
-Date: Tue, 30 Jul 2024 17:46:57 +0000
-Message-ID: <331126.c2258886456@nixpkgs.nixlore.dev>
-In-Reply-To: <331126@nixpkgs.nixlore.dev>
-References: <331126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] python3Packages.pytest-cov-stub: init at 1.0.0
+Date: Tue, 30 Jul 2024 17:58:06 +0000
+Message-ID: <331129.c2258904524@nixpkgs.nixlore.dev>
+In-Reply-To: <331129@nixpkgs.nixlore.dev>
+References: <331129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331126#issuecomment-2258886456
-X-GitHub-Login: ClockGen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331129#issuecomment-2258904524
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also causes an lsp-plugins build failure.
-Gonna ping maintainers.
-
-@aanderse 
-@drupol 
-@Ma27 
-@patka-123 
-@talyz
+@ofborg build python311Packages.pytest-cov-stub

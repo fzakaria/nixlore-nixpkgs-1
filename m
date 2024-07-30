@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/i2pd: actually fix, clean up a little bit
-Date: Tue, 30 Jul 2024 11:31:33 +0000
-Message-ID: <331038.c2258131288@nixpkgs.nixlore.dev>
-In-Reply-To: <331038@nixpkgs.nixlore.dev>
-References: <331038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-packages: fix argsOverride
+Date: Tue, 30 Jul 2024 11:32:19 +0000
+Message-ID: <330834.r2207432905@nixpkgs.nixlore.dev>
+In-Reply-To: <330834@nixpkgs.nixlore.dev>
+References: <330834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331038#issuecomment-2258131288
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330834#pullrequestreview-2207432905
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`opts` was a list of strings and lists intermixed, which worked with `toString` because Nix, and didn't work with `concatStringsSep` because I somehow tested it wrong.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

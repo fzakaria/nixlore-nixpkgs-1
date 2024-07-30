@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] appstream: 1.0.2 -> 1.0.3
-Date: Fri, 26 Jul 2024 06:14:25 +0000
-Message-ID: <308180.c2252047783@nixpkgs.nixlore.dev>
-In-Reply-To: <308180@nixpkgs.nixlore.dev>
-References: <308180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixos/xkb: extract from xserver
+Date: Tue, 30 Jul 2024 14:34:36 +0000
+Message-ID: <308475.rc1697082016@nixpkgs.nixlore.dev>
+In-Reply-To: <308475.rc1685783129@nixpkgs.nixlore.dev>
+References: <308475@nixpkgs.nixlore.dev> <308475.rc1685783129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308180#issuecomment-2252047783
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308475#discussion_r1697082016
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, it doesn't. Looking into it.
+> diff --git a/nixos/modules/services/desktops/xkb.nix b/nixos/modules/services/desktops/xkb.nix
+> @@ -0,0 +1,68 @@
+> [...]
+> +    };
+> +
+> +    dir = lib.mkOption {
+> +      type = lib.types.path;
+> +      default = "${pkgs.xkeyboard_config}/etc/X11/xkb";
+> +      defaultText = lib.literalExpression ''"''${pkgs.xkeyboard_config}/etc/X11/xkb"'';
+> +      description = ''
+> +        Path used for -xkbdir xserver parameter.
+
+I think the description is just missleading.

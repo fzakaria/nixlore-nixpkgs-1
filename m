@@ -1,12 +1,12 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] x265: fix compiling with clang
-Date: Tue, 30 Jul 2024 06:02:33 +0000
-Message-ID: <330252.rc1696356356@nixpkgs.nixlore.dev>
+Date: Tue, 30 Jul 2024 06:03:46 +0000
+Message-ID: <330252.rc1696357292@nixpkgs.nixlore.dev>
 In-Reply-To: <330252.rc1694846473@nixpkgs.nixlore.dev>
 References: <330252@nixpkgs.nixlore.dev> <330252.rc1694846473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330252#discussion_r1696356356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330252#discussion_r1696357292
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -22,4 +22,4 @@ Content-Transfer-Encoding: 8bit
 > +    # CMake files require a bit of patching
 > +    ++ lib.optional (stdenv.cc.isClang && !stdenv.targetPlatform.isDarwin) ./fix-clang-asm.patch;
 
-I'm about to :upside_down_face:
+Done

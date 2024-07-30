@@ -1,34 +1,15 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] linux_xanmod_latest: 6.9.9 -> 6.9.10
-Date: Tue, 30 Jul 2024 01:32:56 +0000
-Message-ID: <330985.patch.6ada06b972b4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] [Backport release-24.05] dxvk_2: 2.3.1 -> 2.4
+Date: Tue, 30 Jul 2024 01:32:57 +0000
+Message-ID: <330985.closed.1722303177@nixpkgs.nixlore.dev>
 In-Reply-To: <330985@nixpkgs.nixlore.dev>
 References: <330985@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985/commits/6ada06b972b474fa1a53fd733a798525a1813d07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330985
 X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d19c4fb9eb828acd62a23a7c1c323872e0c8aa23)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 373f8a9a6154..8ba392f0848e 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -12,8 +12,8 @@ let
-   };
- 
-   mainVariant = {
--    version = "6.9.9";
--    hash = "sha256-ZEU1RIgJ0ckyITFWZndEzXYwnTF39OviLxL9S5dEea4=";
-+    version = "6.9.10";
-+    hash = "sha256-SHYuEIfpykFNa7bPI0G7DDmBHsXBWYVOxcIS3ShZ6Rw=";
-     variant = "main";
-   };
- 
+Closed without merging.

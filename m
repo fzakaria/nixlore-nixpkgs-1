@@ -1,58 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/18] python312Packages.apsw: test with pytest
-Date: Tue, 30 Jul 2024 15:07:58 +0000
-Message-ID: <331098.patch.114fc888e13b@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/18] python312Packages.serpent: test with pytest
+Date: Tue, 30 Jul 2024 15:07:59 +0000
+Message-ID: <331098.patch.26d355e6deff@nixpkgs.nixlore.dev>
 In-Reply-To: <331098@nixpkgs.nixlore.dev>
 References: <331098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331098/commits/114fc888e13b9f670d2b8d3748e640f67d38336c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331098/commits/26d355e6deff0207d3a66569a3175d5409cf8cd3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/apsw/default.nix           | 21 ++++++++++++-------
- 1 file changed, 14 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/serpent/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/apsw/default.nix b/pkgs/development/python-modules/apsw/default.nix
-index cf3879028869..e23aa93ccec7 100644
---- a/pkgs/development/python-modules/apsw/default.nix
-+++ b/pkgs/development/python-modules/apsw/default.nix
-@@ -2,8 +2,8 @@
+diff --git a/pkgs/development/python-modules/serpent/default.nix b/pkgs/development/python-modules/serpent/default.nix
+index 529eb8bfdfeb..f6ddf5540703 100644
+--- a/pkgs/development/python-modules/serpent/default.nix
++++ b/pkgs/development/python-modules/serpent/default.nix
+@@ -2,11 +2,11 @@
    lib,
    buildPythonPackage,
-   fetchFromGitHub,
+   fetchPypi,
 -  python,
-   pythonOlder,
+   isPy27,
+   enum34,
+   attrs,
+   pytz,
 +  pytestCheckHook,
-   setuptools,
-   sqlite,
  }:
-@@ -26,12 +26,19 @@ buildPythonPackage rec {
  
-   buildInputs = [ sqlite ];
- 
--  # Project uses custom test setup to exclude some tests by default, so using pytest
--  # requires more maintenance
--  # https://github.com/rogerbinns/apsw/issues/335
+ buildPythonPackage rec {
+@@ -24,10 +24,8 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     attrs
+     pytz
++    pytestCheckHook
+   ];
 -  checkPhase = ''
 -    ${python.interpreter} setup.py test
 -  '';
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  pytestFlagsArray = [ "apsw/tests.py" ];
-+
-+  disabledTests = [
-+    # we don't build the test extension
-+    "testLoadExtension"
-+    "testShell"
-+    "testVFS"
-+    "testVFSWithWAL"
-+    # no lines in errout.txt
-+    "testWriteUnraisable"
-+  ];
  
-   pythonImportsCheck = [ "apsw" ];
- 
+   meta = with lib; {
+     description = "Simple serialization library based on ast.literal_eval";

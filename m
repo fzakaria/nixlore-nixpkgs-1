@@ -1,51 +1,95 @@
-From: "chovine" <chovine@users.noreply.github.com>
+From: "Charles Hovine" <hovinecharles@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python312Packages.certbot-dns-linode: init at 2.11.0
-Date: Tue, 30 Jul 2024 19:40:33 +0000
-Message-ID: <331147@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python312Packages.certbot-dns-linode: init at 2.11.0
+Date: Tue, 30 Jul 2024 19:40:34 +0000
+Message-ID: <331147.patch.4c0822f195bf@nixpkgs.nixlore.dev>
+In-Reply-To: <331147@nixpkgs.nixlore.dev>
+References: <331147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331147/commits/4c0822f195bf45229d28654977c54310fb66018a
 X-GitHub-Login: chovine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add the [Linode DNS plugin for certbot](https://github.com/certbot/certbot/tree/master/certbot-dns-linode).
-
-The nix expression for this plugin is nearly identical to [certbot-dns-cloudflare](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/certbot-dns-cloudflare/default.nix).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../certbot-dns-linode/default.nix            | 41 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  3 +-
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 45 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/development/python-modules/certbot-dns-linode/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331147
-base-commit: a27dc908284c13c645336cc2fb1873d4794a2189
+diff --git a/pkgs/development/python-modules/certbot-dns-linode/default.nix b/pkgs/development/python-modules/certbot-dns-linode/default.nix
+new file mode 100644
+index 000000000000..1904267c7e7b
+--- /dev/null
++++ b/pkgs/development/python-modules/certbot-dns-linode/default.nix
+@@ -0,0 +1,41 @@
++{
++  buildPythonPackage,
++  setuptools,
++  acme,
++  certbot,
++  dns-lexicon,
++  pytestCheckHook,
++  pythonOlder,
++}:
++
++buildPythonPackage rec {
++  pname = "certbot-dns-linode";
++
++  inherit (certbot) src version;
++  disabled = pythonOlder "3.6";
++
++  sourceRoot = "${src.name}/certbot-dns-linode";
++
++  pyproject = true;
++  build-system = [ setuptools ];
++
++  dependencies = [
++    acme
++    certbot
++    dns-lexicon
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pytestFlagsArray = [
++    "-o cache_dir=$(mktemp -d)"
++
++    # Monitor https://github.com/certbot/certbot/issues/9606 for a solution
++    "-W"
++    "ignore::DeprecationWarning"
++  ];
++
++  meta = certbot.meta // {
++    description = "Linode DNS Authenticator plugin for Certbot";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 65b291f35ddc..f29d696728fc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8822,7 +8822,8 @@ with pkgs;
+   certbot = python3.pkgs.toPythonApplication python3.pkgs.certbot;
+ 
+   certbot-full = certbot.withPlugins (cp: with cp; [
+-    certbot-dns-cloudflare
++    # FIXME unbreak certbot-dns-cloudflare
++    certbot-dns-linode
+     certbot-dns-google
+     certbot-dns-ovh
+     certbot-dns-rfc2136
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 02b18c2abbbf..247f69c88797 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2170,6 +2170,8 @@ self: super: with self; {
+ 
+   certbot-dns-cloudflare = callPackage ../development/python-modules/certbot-dns-cloudflare { };
+ 
++  certbot-dns-linode = callPackage ../development/python-modules/certbot-dns-linode { };
++
+   certbot-dns-google = callPackage ../development/python-modules/certbot-dns-google { };
+ 
+   certbot-dns-inwx = callPackage ../development/python-modules/certbot-dns-inwx { };

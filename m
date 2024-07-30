@@ -1,27 +1,22 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.greatfet: add missing dependencies
-Date: Tue, 30 Jul 2024 11:17:12 +0000
-Message-ID: <331055.rc1696787112@nixpkgs.nixlore.dev>
-In-Reply-To: <331055.rc1696751603@nixpkgs.nixlore.dev>
-References: <331055@nixpkgs.nixlore.dev> <331055.rc1696751603@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages_scx: init at 6.10
+Date: Tue, 30 Jul 2024 11:20:17 +0000
+Message-ID: <331014.c2258112107@nixpkgs.nixlore.dev>
+In-Reply-To: <331014@nixpkgs.nixlore.dev>
+References: <331014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331055#discussion_r1696787112
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331014#issuecomment-2258112107
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/greatfet/default.nix b/pkgs/development/python-modules/greatfet/default.nix
-> @@ -1,34 +1,54 @@
-> [...]
-> +    tqdm
->    ];
->  
-> +  # Tests seem to require devices (or simulators) which are
-> +  # not available in the build sandbox.
->    doCheck = false;
->  
->    preBuild = ''
+> sched-ext is a promising upcoming linux-kernel feature that's probably going to be merged in next two or three linux-releases. (It was submitted for this linux-next cycle, but ultimately got stalled)
 
-You could also use `sourceRoot`.
+Why not waiting, then? FOMO?
+I love early-adopting things, however this is too early and, as pointed out above, too time-consuming for the current Nixpkgs staff.
+
+> Adding a kernel with the patchset applied will let us test the upcoming changes and prepare for the actual release.
+
+Not compelling. We can still wait the next releases of mainstream kernel, given that they will come with this feature.

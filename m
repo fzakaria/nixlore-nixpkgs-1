@@ -1,31 +1,53 @@
-From: "Randy Eckenrode" <randy@largeandhighquality.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] stdenv/darwin/make-bootstrap-tools.nix: add libcodedirectory.1.dylib
-Date: Tue, 30 Jul 2024 19:29:37 +0000
-Message-ID: <331145.patch.4b35b26dad10@nixpkgs.nixlore.dev>
-In-Reply-To: <331145@nixpkgs.nixlore.dev>
-References: <331145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wget: fix & re-enable tests
+Date: Tue, 30 Jul 2024 19:32:15 +0000
+Message-ID: <331146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331145/commits/4b35b26dad10bc2bb57c86ff17536a6e92e1ba3c
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331146
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`libcodedirectory.1.dylib` is needed by ld64 and several tools from cctools such as `codesign_allocate`.
----
- pkgs/stdenv/darwin/make-bootstrap-tools.nix | 1 +
- 1 file changed, 1 insertion(+)
+## Description of changes
 
-diff --git a/pkgs/stdenv/darwin/make-bootstrap-tools.nix b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-index 3d1894315ff1..95a083419286 100644
---- a/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-+++ b/pkgs/stdenv/darwin/make-bootstrap-tools.nix
-@@ -112,6 +112,7 @@ rec {
-       for i in as ld ar ranlib nm strip otool install_name_tool lipo codesign_allocate; do
-         cp ${getBin darwin.binutils-unwrapped}/bin/$i $out/bin
-       done
-+      cp -d ${getLib ld64}/lib/libcodedirectory*.dylib $out/lib
- 
-       # Copy coreutils, bash, etc.
-       cp ${getBin coreutils_}/bin/* $out/bin
+Mostly needed some `patchShebangs` work, but also refactored it to use the in-built conditional mechanisms of `doCheck`.
+
+CVE in the pipeline for `wget`, getting this straightened out in preparation in case we need to patch.
+
+Also tested `pkgsi686Linux`, `pkgsMusl`, variants.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [x] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331146
+base-commit: cb276443480ea124714ace4e972e6b3170d797ff

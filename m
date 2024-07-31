@@ -1,25 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "0n-s" <0n-s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: mpv: system-wide config is in Nix store
-Date: Wed, 31 Jul 2024 02:25:50 +0000
-Message-ID: <329258.c2259517647@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 05:07:37 +0000
+Message-ID: <329258.c2259667567@nixpkgs.nixlore.dev>
 In-Reply-To: <329258@nixpkgs.nixlore.dev>
 References: <329258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329258#issuecomment-2259517647
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329258#issuecomment-2259667567
+X-GitHub-Login: 0n-s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-From the source code of mpv:
+That is just the default path. Even NixOS's mpv package doesn't use that (again, see **FILES** section in mpv's manpage).
 
-https://github.com/mpv-player/mpv/blob/06470899dfd73069ee439ebe71b5c132de8fe54d/etc/mpv.conf#L10-L14
+The real issue is that mpv's build wants the system config directory to be writable so it can install its `encoding-profiles.conf` file. That's really all it is, I believe. So I think it can be approached by just patching the build script to not install to that directory & instead installing `encoding-profiles.conf` ourselves with something in `/etc/static`.
 
-```sh
-# Configuration files are read system-wide from /usr/local/etc/mpv.conf
-# and per-user from ~/.config/mpv/mpv.conf, where per-user settings override
-# system-wide settings, all of which are overridden by the command line.
-```
-
-I suspect it will not be possible from our side.
+EDIT: or alternatively convince mpv developers to bake that file into their binary? They already do it with their `input.conf`…

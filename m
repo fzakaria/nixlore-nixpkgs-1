@@ -1,226 +1,27 @@
-From: "Zane van Iperen" <zane@zanevaniperen.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fail2ban: backport openssh 9.8 fixes + move to by-name
-Date: Wed, 31 Jul 2024 09:22:28 +0000
-Message-ID: <331238.patch.df951077f387@nixpkgs.nixlore.dev>
-In-Reply-To: <331238@nixpkgs.nixlore.dev>
-References: <331238@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix nvidia container toolkit docker contamination
+Date: Wed, 31 Jul 2024 09:22:52 +0000
+Message-ID: <331071.rc1698195856@nixpkgs.nixlore.dev>
+In-Reply-To: <331071.patch.f7b4d57421d6@nixpkgs.nixlore.dev>
+References: <331071@nixpkgs.nixlore.dev> <331071.patch.f7b4d57421d6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331238/commits/df951077f38752dae14e7593fcb96e0d883802e9
-X-GitHub-Login: vs49688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331071#discussion_r1698195856
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See [1].
+> diff --git a/nixos/modules/virtualisation/docker.nix b/nixos/modules/virtualisation/docker.nix
+> @@ -256,7 +256,11 @@ in
+> [...]
+>          runtimes = mkIf cfg.enableNvidia {
+>            nvidia = {
+> -            path = "${pkgs.nvidia-docker}/bin/nvidia-container-runtime";
+> +            # Use the legacy nvidia-container-runtime wrapper to allow
+> +            # the `--runtime=nvidia` approach to expose
+> +            # GPU's. Starting with Docker > 25, CDI can be used
+> +            # instead, removing the need for runtime wrappers.
+> +            path = "${pkgs.nvidia-docker}/bin/nvidia-container-runtime.legacy";
 
-[1]: https://discourse.nixos.org/t/fail2ban-is-not-working-for-sshd-with-systemd-backend/48972/3?u=vs49688
----
- pkgs/by-name/fa/fail2ban/package.nix     | 96 ++++++++++++++++++++++++
- pkgs/tools/security/fail2ban/default.nix | 80 --------------------
- pkgs/top-level/all-packages.nix          |  2 -
- 3 files changed, 96 insertions(+), 82 deletions(-)
- create mode 100644 pkgs/by-name/fa/fail2ban/package.nix
- delete mode 100644 pkgs/tools/security/fail2ban/default.nix
-
-diff --git a/pkgs/by-name/fa/fail2ban/package.nix b/pkgs/by-name/fa/fail2ban/package.nix
-new file mode 100644
-index 000000000000..00ea39b40a2b
---- /dev/null
-+++ b/pkgs/by-name/fa/fail2ban/package.nix
-@@ -0,0 +1,96 @@
-+{ lib
-+, stdenv
-+, fetchFromGitHub
-+, fetchpatch
-+, python3
-+, installShellFiles
-+}:
-+
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "fail2ban";
-+  version = "1.1.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "fail2ban";
-+    repo = "fail2ban";
-+    rev = version;
-+    hash = "sha256-0xPNhbu6/p/cbHOr5Y+PXbMbt5q/S13S5100ZZSdylE=";
-+  };
-+
-+  outputs = [ "out" "man" ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  pythonPath = with python3.pkgs;
-+    lib.optionals stdenv.isLinux [
-+      systemd
-+      pyinotify
-+
-+      # https://github.com/fail2ban/fail2ban/issues/3787, remove it in the next release
-+      setuptools
-+    ];
-+
-+  preConfigure = ''
-+    for i in config/action.d/sendmail*.conf; do
-+      substituteInPlace $i \
-+        --replace /usr/sbin/sendmail sendmail
-+    done
-+
-+    substituteInPlace config/filter.d/dovecot.conf \
-+      --replace dovecot.service dovecot2.service
-+  '';
-+
-+  doCheck = false;
-+
-+  patches = [
-+    # Adjust sshd filter for OpenSSH 9.8 new daemon name - remove next release
-+    (fetchpatch {
-+      url = "https://github.com/fail2ban/fail2ban/commit/2fed408c05ac5206b490368d94599869bd6a056d.patch";
-+      hash = "sha256-uyrCdcBm0QyA97IpHzuGfiQbSSvhGH6YaQluG5jVIiI=";
-+    })
-+    # filter.d/sshd.conf: ungroup (unneeded for _daemon) - remove next release
-+    (fetchpatch {
-+      url = "https://github.com/fail2ban/fail2ban/commit/50ff131a0fd8f54fdeb14b48353f842ee8ae8c1a.patch";
-+      hash = "sha256-YGsUPfQRRDVqhBl7LogEfY0JqpLNkwPjihWIjfGdtnQ=";
-+    })
-+  ];
-+
-+  preInstall = ''
-+    substituteInPlace setup.py --replace /usr/share/doc/ share/doc/
-+
-+    # see https://github.com/NixOS/nixpkgs/issues/4968
-+    ${python3.pythonOnBuildForHost.interpreter} setup.py install_data --install-dir=$out --root=$out
-+  '';
-+
-+  postInstall =
-+    let
-+      sitePackages = "$out/${python3.sitePackages}";
-+    in
-+    ''
-+      install -m 644 -D -t "$out/lib/systemd/system" build/fail2ban.service
-+      # Replace binary paths
-+      sed -i "s#build/bdist.*/wheel/fail2ban.*/scripts/#$out/bin/#g" $out/lib/systemd/system/fail2ban.service
-+      # Delete creating the runtime directory, systemd does that
-+      sed -i "/ExecStartPre/d" $out/lib/systemd/system/fail2ban.service
-+
-+      # see https://github.com/NixOS/nixpkgs/issues/4968
-+      rm -r "${sitePackages}/etc"
-+
-+      installManPage man/*.[1-9]
-+
-+      # This is a symlink to the build python version created by `updatePyExec`, seemingly to assure the same python version is used?
-+      rm $out/bin/fail2ban-python
-+      ln -s ${python3.interpreter} $out/bin/fail2ban-python
-+
-+    '' + lib.optionalString stdenv.isLinux ''
-+      # see https://github.com/NixOS/nixpkgs/issues/4968
-+      rm -r "${sitePackages}/usr"
-+    '';
-+
-+  meta = with lib; {
-+    homepage = "https://www.fail2ban.org/";
-+    description = "Program that scans log files for repeated failing login attempts and bans IP addresses";
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ eelco lovek323 ];
-+  };
-+}
-diff --git a/pkgs/tools/security/fail2ban/default.nix b/pkgs/tools/security/fail2ban/default.nix
-deleted file mode 100644
-index 49f741617de3..000000000000
---- a/pkgs/tools/security/fail2ban/default.nix
-+++ /dev/null
-@@ -1,80 +0,0 @@
--{ lib, stdenv, fetchFromGitHub
--, python3
--, installShellFiles
--}:
--
--python3.pkgs.buildPythonApplication rec {
--  pname = "fail2ban";
--  version = "1.1.0";
--
--  src = fetchFromGitHub {
--    owner = "fail2ban";
--    repo = "fail2ban";
--    rev = version;
--    hash = "sha256-0xPNhbu6/p/cbHOr5Y+PXbMbt5q/S13S5100ZZSdylE=";
--  };
--
--  outputs = [ "out" "man" ];
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  pythonPath = with python3.pkgs;
--    lib.optionals stdenv.isLinux [
--      systemd
--      pyinotify
--
--      # https://github.com/fail2ban/fail2ban/issues/3787, remove it in the next release
--      setuptools
--    ];
--
--  preConfigure = ''
--    for i in config/action.d/sendmail*.conf; do
--      substituteInPlace $i \
--        --replace /usr/sbin/sendmail sendmail
--    done
--
--    substituteInPlace config/filter.d/dovecot.conf \
--      --replace dovecot.service dovecot2.service
--  '';
--
--  doCheck = false;
--
--  preInstall = ''
--    substituteInPlace setup.py --replace /usr/share/doc/ share/doc/
--
--    # see https://github.com/NixOS/nixpkgs/issues/4968
--    ${python3.pythonOnBuildForHost.interpreter} setup.py install_data --install-dir=$out --root=$out
--  '';
--
--  postInstall =
--    let
--      sitePackages = "$out/${python3.sitePackages}";
--    in
--    ''
--      install -m 644 -D -t "$out/lib/systemd/system" build/fail2ban.service
--      # Replace binary paths
--      sed -i "s#build/bdist.*/wheel/fail2ban.*/scripts/#$out/bin/#g" $out/lib/systemd/system/fail2ban.service
--      # Delete creating the runtime directory, systemd does that
--      sed -i "/ExecStartPre/d" $out/lib/systemd/system/fail2ban.service
--
--      # see https://github.com/NixOS/nixpkgs/issues/4968
--      rm -r "${sitePackages}/etc"
--
--      installManPage man/*.[1-9]
--
--      # This is a symlink to the build python version created by `updatePyExec`, seemingly to assure the same python version is used?
--      rm $out/bin/fail2ban-python
--      ln -s ${python3.interpreter} $out/bin/fail2ban-python
--
--    '' + lib.optionalString stdenv.isLinux ''
--      # see https://github.com/NixOS/nixpkgs/issues/4968
--      rm -r "${sitePackages}/usr"
--    '';
--
--  meta = with lib; {
--    homepage = "https://www.fail2ban.org/";
--    description = "Program that scans log files for repeated failing login attempts and bans IP addresses";
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ eelco lovek323 ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ed2192dd8e0f..68906c09dea8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -7720,8 +7720,6 @@ with pkgs;
- 
-   Fabric = with python3Packages; toPythonApplication fabric;
- 
--  fail2ban = callPackage ../tools/security/fail2ban { };
--
-   fakeroot = callPackage ../tools/system/fakeroot { };
- 
-   fakeroute = callPackage ../tools/networking/fakeroute { };
+getExe'

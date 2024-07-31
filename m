@@ -1,15 +1,36 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.opentelemetry-api: 1.25.0 -> 1.26.0; opentelemetry-instrumentation: 0.46b0 -> 0.47b0
-Date: Wed, 31 Jul 2024 11:57:21 +0000
-Message-ID: <330418.c2260350344@nixpkgs.nixlore.dev>
-In-Reply-To: <330418@nixpkgs.nixlore.dev>
-References: <330418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kontroll: init at 1.0.1
+Date: Wed, 31 Jul 2024 12:45:49 +0000
+Message-ID: <330295.rc1698449084@nixpkgs.nixlore.dev>
+In-Reply-To: <330295.patch.5f59cd75a2da@nixpkgs.nixlore.dev>
+References: <330295@nixpkgs.nixlore.dev> <330295.patch.5f59cd75a2da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330418#issuecomment-2260350344
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330295#discussion_r1698449084
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I wonder if this is fixing `open-webui`, see https://github.com/NixOS/nixpkgs/pull/320924#issuecomment-2260163670
+> diff --git a/pkgs/by-name/ko/kontroll/package.nix b/pkgs/by-name/ko/kontroll/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +
+> +  meta = with lib; {
+> +    description = "Kontroll demonstates how to control the Keymapp API, making it easy to control your ZSA keyboard from the command line and scripts";
+> +    homepage = "https://github.com/zsa/kontroll";
+> +    license = licenses.mit;
+> +    maintainers = with maintainers; [ davsanchez ];
+> +    mainProgram = "kontroll";
+> +  };
+
+- https://github.com/NixOS/nixpkgs/issues/208242
+```suggestion
+  meta = {
+    description = "Kontroll demonstates how to control the Keymapp API, making it easy to control your ZSA keyboard from the command line and scripts";
+    homepage = "https://github.com/zsa/kontroll";
+    license = lib.licenses.mit;
+    maintainers = with lib.maintainers; [ davsanchez ];
+    mainProgram = "kontroll";
+  };
+```

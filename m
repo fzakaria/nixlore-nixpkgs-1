@@ -1,115 +1,47 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openconnect: fix build on darwin
-Date: Wed, 31 Jul 2024 08:40:27 +0000
-Message-ID: <331214.c2259974031@nixpkgs.nixlore.dev>
-In-Reply-To: <331214@nixpkgs.nixlore.dev>
-References: <331214@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] librepo: 1.15.1 -> 1.18.0; dnf5: 5.1.15 -> 5.2.5.0
+Date: Wed, 31 Jul 2024 08:44:50 +0000
+Message-ID: <331228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331214#issuecomment-2259974031
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331228
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331214` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  88 packages marked as broken and skipped:
+## Things done
 
-- colloid-kde
-- colloid-kde.sddm
-- connman_dmenu
-- dbmonster
-- dbus-test-runner
-- dwl
-- dwl.man
-- graphite-kde-theme
-- grimblast
-- gruvbox-gtk-theme
-- kaffeine
-- labwc
-- labwc.man
-- latte-dock
-- layan-kde
-- libqtdbusmock
-- libqtdbustest
-- libsForQt5.alkimia
-- libsForQt5.bismuth
-- libsForQt5.kdelibs4support
-- libsForQt5.kdelibs4support.dev
-- libsForQt5.krohnkite
-- libsForQt5.kwin-dynamic-workspaces
-- libsForQt5.kwin-tiling
-- libsForQt5.kzones
-- libsForQt5.parachute
-- lightly-boehs
-- lightly-qt
-- linux-wifi-hotspot
-- lomiri.gmenuharness
-- mate.mate-power-manager
-- mate.mate-wayland-session
-- matrix-gtk-theme
-- mojave-gtk-theme
-- networkmanager_dmenu
-- nightfox-gtk-theme
-- nordic
-- nordic.sddm
-- plasma5Packages.alkimia
-- plasma5Packages.bismuth
-- plasma5Packages.kdelibs4support
-- plasma5Packages.kdelibs4support.dev
-- plasma5Packages.krohnkite
-- plasma5Packages.kwin-dynamic-workspaces
-- plasma5Packages.kwin-tiling
-- plasma5Packages.kzones
-- plasma5Packages.parachute
-- python311Packages.proton-vpn-killswitch-network-manager
-- python311Packages.proton-vpn-killswitch-network-manager.dist
-- python311Packages.proton-vpn-network-manager
-- python311Packages.proton-vpn-network-manager-openvpn
-- python311Packages.proton-vpn-network-manager-openvpn.dist
-- python311Packages.proton-vpn-network-manager.dist
-- python311Packages.qtile-extras
-- python311Packages.qtile-extras.dist
-- python312Packages.proton-vpn-killswitch-network-manager
-- python312Packages.proton-vpn-killswitch-network-manager.dist
-- python312Packages.proton-vpn-network-manager
-- python312Packages.proton-vpn-network-manager-openvpn
-- python312Packages.proton-vpn-network-manager-openvpn.dist
-- python312Packages.proton-vpn-network-manager.dist
-- python312Packages.qtile-extras
-- python312Packages.qtile-extras.dist
-- qogir-kde
-- rivercarro
-- scenefx
-- strongswanNM
-- sublime-music
-- sublime-music.dist
-- sway-contrib.grimshot
-- sway-contrib.grimshot.man
-- tokyonight-gtk-theme
-- utterly-nord-plasma
-- vimix-gtk-themes
-- waybox
-- wayfire
-- wayfirePlugins.firedecor
-- wayfirePlugins.focus-request
-- wayfirePlugins.wayfire-plugins-extra
-- wayfirePlugins.wayfire-shadows
-- wayfirePlugins.wcm
-- wayfirePlugins.wf-shell
-- wayfirePlugins.windecor
-- wayfirePlugins.wwp-switcher
-- whitesur-gtk-theme
-- whitesur-kde
-- wio
-- xfce.xfce4-weather-plugin
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-  6 packages built:
+---
 
-- gp-saml-gui
-- gp-saml-gui.dist
-- openconnect
-- openconnect.dev
-- openconnect_openssl
-- openconnect_openssl.dev
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331228
+base-commit: 6ab780da86eafd6e42f1f239bf70707f7b654c60

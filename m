@@ -1,47 +1,78 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "edef" <edef@edef.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] matrix-synapse: 1.111.0 -> 1.112.0
-Date: Wed, 31 Jul 2024 14:23:32 +0000
-Message-ID: <331306.patch.2e663d5b97d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] flyctl: 0.2.94 -> 0.2.101
+Date: Wed, 31 Jul 2024 14:23:33 +0000
+Message-ID: <331306.patch.0bb48f173217@nixpkgs.nixlore.dev>
 In-Reply-To: <331306@nixpkgs.nixlore.dev>
 References: <331306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331306/commits/2e663d5b97d9cc216c1f8ab1f8ddef5620ea9176
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331306/commits/0bb48f173217968b6640e2e2c5016312e7cbdd10
 X-GitHub-Login: joscha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/synapse/releases/tag/v1.112.0
+Change-Id: Ic02269f63c2b43af18e0bd432d31621bcaf0d10e
 ---
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/web/flyctl/default.nix              |  6 +++---
+ .../development/web/flyctl/disable-auto-update.patch | 12 ++++++------
+ 2 files changed, 9 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index ab7573c683e5..72d89fd0111d 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -17,20 +17,20 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.111.0";
-+  version = "1.112.0";
-   format = "pyproject";
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+index bc1ca7484287..aeb4ee710079 100644
+--- a/pkgs/development/web/flyctl/default.nix
++++ b/pkgs/development/web/flyctl/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.2.94";
++  version = "0.2.101";
  
    src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
+     owner = "superfly";
+     repo = "flyctl";
      rev = "v${version}";
--    hash = "sha256-CgoJJK2pqkHU8X6oisY19uN6zyjGL8W3irTsraFOYQM=";
-+    hash = "sha256-8iXw9C91kPWDlzo/3AA/iVCQqq47eGSORMTzEQTTS+8=";
+-    hash = "sha256-yw8c3afGmriEoewSA8gIcuVDfRUwXqG46fi36GCGQBM=";
++    hash = "sha256-Ceep71qyQXX+UQzI7VP64WRk5wMF7QADxs3on75cBic=";
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-uKyy2m3bvo6U++Qx6t7maeIp84QfMzslPGV1so4ZT3U=";
-+    hash = "sha256-hx/IMOxk4vUHXMMIcnxnC3RJcIvJL+IooZnf+m+VKSs=";
-   };
+-  vendorHash = "sha256-L5tQ45Dujnef31Fs05mK5u+6zaGyJi1HkipOvkmra/0=";
++  vendorHash = "sha256-l1Pt1eMgj/ZlOhV/yOVnJek9qm86n3iTKIQi3B3Kweo=";
  
-   postPatch = ''
+   subPackages = [ "." ];
+ 
+diff --git a/pkgs/development/web/flyctl/disable-auto-update.patch b/pkgs/development/web/flyctl/disable-auto-update.patch
+index d6c59755f881..3fe6048871e4 100644
+--- a/pkgs/development/web/flyctl/disable-auto-update.patch
++++ b/pkgs/development/web/flyctl/disable-auto-update.patch
+@@ -1,4 +1,4 @@
+-From 9c76dbff982b0fd8beaffae42a6e98bc1e67f089 Mon Sep 17 00:00:00 2001
++From a46bc88829282032ab1d68ef6d67d25421ab8d32 Mon Sep 17 00:00:00 2001
+ From: Gabriel Simmer <g@gmem.ca>
+ Date: Fri, 21 Jul 2023 08:16:52 +0100
+ Subject: [PATCH] Disable auto update
+@@ -8,18 +8,18 @@ Subject: [PATCH] Disable auto update
+  1 file changed, 1 insertion(+), 1 deletion(-)
+ 
+ diff --git a/internal/config/config.go b/internal/config/config.go
+-index 1914f8e0..958baf27 100644
++index 04583ca5..1b085b55 100644
+ --- a/internal/config/config.go
+ +++ b/internal/config/config.go
+-@@ -141,7 +141,7 @@ func (cfg *Config) ApplyFile(path string) (err error) {
+- 		AutoUpdate   bool   `yaml:"auto_update"`
++@@ -173,7 +173,7 @@ func (cfg *Config) applyFile(path string) (err error) {
++ 		SyntheticsAgent bool   `yaml:"synthetics_agent"`
+  	}
+  	w.SendMetrics = true
+ -	w.AutoUpdate = true
+ +	w.AutoUpdate = false
++ 	w.SyntheticsAgent = true
+  
+  	if err = unmarshal(path, &w); err == nil {
+- 		cfg.AccessToken = w.AccessToken
+ -- 
+-2.41.0
++2.45.2
+ 

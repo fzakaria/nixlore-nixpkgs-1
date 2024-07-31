@@ -1,42 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "poperigby" <poperigby@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] datalad-gooey: init at unstable-2024-02-20
-Date: Wed, 31 Jul 2024 17:27:41 +0000
-Message-ID: <329403.c2261011764@nixpkgs.nixlore.dev>
-In-Reply-To: <329403@nixpkgs.nixlore.dev>
-References: <329403@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_vkquake:_1.22.3_=E2=86=92_1.31.0?=
+Date: Wed, 31 Jul 2024 17:57:06 +0000
+Message-ID: <329327.c2261059869@nixpkgs.nixlore.dev>
+In-Reply-To: <329327@nixpkgs.nixlore.dev>
+References: <329327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329403#issuecomment-2261011764
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329327#issuecomment-2261059869
+X-GitHub-Login: poperigby
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 329403` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  24 packages built:
-
-- datalad (python312Packages.datalad)
-- datalad-gooey (python312Packages.datalad-gooey)
-- datalad-gooey.dist (python312Packages.datalad-gooey.dist)
-- datalad.dist (python312Packages.datalad.dist)
-- python311Packages.datalad
-- python311Packages.datalad-gooey
-- python311Packages.datalad-gooey.dist
-- python311Packages.datalad-next
-- python311Packages.datalad-next.dist
-- python311Packages.datalad.dist
-- python311Packages.datasalad
-- python311Packages.datasalad.dist
-- python311Packages.heudiconv
-- python311Packages.heudiconv.dist
-- python311Packages.outdated
-- python311Packages.outdated.dist
-- python312Packages.datalad-next
-- python312Packages.datalad-next.dist
-- python312Packages.datasalad
-- python312Packages.datasalad.dist
-- python312Packages.heudiconv
-- python312Packages.heudiconv.dist
-- python312Packages.outdated
-- python312Packages.outdated.dist
+@SuperSandro2000 Would it be good to move this to `pkgs/by-name`?

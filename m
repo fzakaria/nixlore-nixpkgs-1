@@ -1,15 +1,15 @@
-From: "Marin-Kitagawa" <Marin-Kitagawa@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Notesnook v3.0.8 -> v3.0.13
-Date: Wed, 31 Jul 2024 15:57:34 +0000
-Message-ID: <330464.c2260855103@nixpkgs.nixlore.dev>
-In-Reply-To: <330464@nixpkgs.nixlore.dev>
-References: <330464@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jdupes: 1.27.3 -> 1.28.0
+Date: Wed, 31 Jul 2024 16:46:23 +0000
+Message-ID: <330541.c2260944336@nixpkgs.nixlore.dev>
+In-Reply-To: <330541@nixpkgs.nixlore.dev>
+References: <330541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330464#issuecomment-2260855103
-X-GitHub-Login: Marin-Kitagawa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330541#issuecomment-2260944336
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @cig0 could you please review this?
+Looks like https://github.com/NixOS/nixpkgs/blob/2818172c0afad162d629198e76b2988ea439b4af/pkgs/development/python-modules/sure/default.nix#L50 broke eval

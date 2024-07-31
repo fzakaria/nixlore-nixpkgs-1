@@ -1,69 +1,88 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/14] superscs: init at 1.3.2
-Date: Wed, 31 Jul 2024 17:47:50 +0000
-Message-ID: <331343.patch.1c48fcff9c43@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/14] trlib: init at 0.4
+Date: Wed, 31 Jul 2024 17:47:51 +0000
+Message-ID: <331343.patch.59573a150243@nixpkgs.nixlore.dev>
 In-Reply-To: <331343@nixpkgs.nixlore.dev>
 References: <331343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331343/commits/1c48fcff9c43a00a965e044df8fe226a1a4f781d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331343/commits/59573a150243af7582b277e1c972d5f1e885bb48
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/su/superscs/package.nix | 44 ++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
- create mode 100644 pkgs/by-name/su/superscs/package.nix
+ pkgs/by-name/tr/trlib/package.nix  | 49 ++++++++++++++++++++++++++++++
+ pkgs/top-level/python-packages.nix |  2 ++
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/by-name/tr/trlib/package.nix
 
-diff --git a/pkgs/by-name/su/superscs/package.nix b/pkgs/by-name/su/superscs/package.nix
+diff --git a/pkgs/by-name/tr/trlib/package.nix b/pkgs/by-name/tr/trlib/package.nix
 new file mode 100644
-index 000000000000..f558bec8a208
+index 000000000000..a3770293dd02
 --- /dev/null
-+++ b/pkgs/by-name/su/superscs/package.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/tr/trlib/package.nix
+@@ -0,0 +1,49 @@
 +{
 +  blas,
-+  lapack,
-+  lib,
++  cmake,
 +  fetchFromGitHub,
++  fetchpatch,
++  lib,
++  pythonSupport ? false,
++  python3Packages,
 +  stdenv,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "superscs";
-+  version = "1.3.3";
++  pname = "trlib";
++  version = "0.4";
 +
 +  src = fetchFromGitHub {
-+    owner = "kul-optec";
-+    repo = "superscs";
-+    #rev = "v${finalAttrs.version}";
-+    # ref. https://github.com/kul-optec/superscs/pull/38
-+    rev = "500070e807f92347a7c6cbdc96739521a256b71e";
-+    hash = "sha256-Qu7RM6Ew4hEmoIXO0utDDVmjmNX3yt3FxWZXCQ/Xjp4=";
++    owner = "felixlen";
++    repo = "trlib";
++    rev = finalAttrs.version;
++    hash = "sha256-pD2MGsIQgMO4798Gp9oLprKhmV0lcjgtUHh1rvEjSIY=";
 +  };
 +
-+  postPatch = lib.optionalString stdenv.isDarwin ''
-+    substituteInPlace Makefile --replace-fail \
-+      ".so" \
-+      ".dylib"
-+  '';
-+
-+  buildInputs = [
-+    blas
-+    lapack
++  patches = [
++    # update use of distutils
++    # This PR was merged upstream, so the patch can be removed on next release
++    (fetchpatch {
++      name = "python312-support.patch";
++      url = "https://github.com/felixlen/trlib/pull/26/commits/6b72f3b2afebee4ae179bc760f93b16c60fd72d8.patch";
++      hash = "sha256-+6iiALFhMSiE44kpkDrhwrYt4miHlPkiffRZAgsM1Jo=";
++    })
 +  ];
 +
-+  makeFlags = [ "PREFIX=$(out)" ];
++  nativeBuildInputs = [ cmake ];
++  buildInputs =
++    [ blas ]
++    ++ lib.optionals pythonSupport [
++      python3Packages.cython
++      python3Packages.numpy
++    ];
 +
-+  doCheck = true;
++  cmakeFlags = [ (lib.cmakeBool "TRLIB_BUILD_PYTHON3" pythonSupport) ];
 +
 +  meta = {
-+    description = "Fast conic optimization in C";
-+    homepage = "https://github.com/kul-optec/superscs";
-+    changelog = "https://github.com/kul-optec/superscs/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    description = "Trust Region Subproblem Solver Library";
++    homepage = "https://github.com/felixlen/trlib";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ nim65s ];
 +  };
 +})
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index df111bfad8e2..adbe8fa74186 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15876,6 +15876,8 @@ self: super: with self; {
+ 
+   tritonclient = callPackage ../development/python-modules/tritonclient { };
+ 
++  trlib = toPythonModule (pkgs.trlib.override { pythonSupport = true; python3Packages = self;});
++
+   troposphere = callPackage ../development/python-modules/troposphere { };
+ 
+   trove-classifiers = callPackage ../development/python-modules/trove-classifiers { };

@@ -1,28 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Coder `postInstall` fails because it doesn't have `completion` sub command
-Date: Wed, 31 Jul 2024 21:41:39 +0000
-Message-ID: <328067.c2261509868@nixpkgs.nixlore.dev>
-In-Reply-To: <328067@nixpkgs.nixlore.dev>
-References: <328067@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_7-full: Enable xev{d,e} on Darwin systems
+Date: Wed, 31 Jul 2024 21:41:40 +0000
+Message-ID: <328428.c2261509900@nixpkgs.nixlore.dev>
+In-Reply-To: <328428@nixpkgs.nixlore.dev>
+References: <328428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328067#issuecomment-2261509868
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328428#issuecomment-2261509900
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Errors in commands used to generate shell completions were silently ignored for ages, but https://github.com/NixOS/nixpkgs/pull/289517 introduced a sanity check. So this part was probably always happening
-```
-Encountered an error running "coder", see "coder --help" for more information
-error: unrecognized subcommand "completion fish"
-Encountered an error running "coder", see "coder --help" for more information
-error: unrecognized subcommand "completion zsh"
-Encountered an error running "coder", see "coder --help" for more information
-error: unrecognized subcommand "completion bash"
-```
-but
-```
-installShellCompletion: error: installed shell completion file `/nix/store/bis68z1c920ph2fxz510kc01zyfkd931-coder-2.11.4/share/bash-completion/completions/coder.bash' does not exist or has zero size
-```
-is recent.
+> If there's no problem with using `meta.broken` for the default value we could consider adding it to all (or just some) of the features.
+
+I’d rather just have way fewer feature flags, honestly. We build three variants of increasing size and have additional flags for licensing concerns; the current level of customizability is way over‐the‐top.

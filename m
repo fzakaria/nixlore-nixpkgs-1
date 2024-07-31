@@ -1,44 +1,107 @@
 From: "j-brn" <me@jbrn.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] kvmfr: fix build for linux-6_10
-Date: Wed, 31 Jul 2024 06:08:41 +0000
-Message-ID: <331206.patch.83da4f513d88@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] looking-glass-client: replace patch file with fetchpatch
+Date: Wed, 31 Jul 2024 06:08:42 +0000
+Message-ID: <331206.patch.1b640cc0e446@nixpkgs.nixlore.dev>
 In-Reply-To: <331206@nixpkgs.nixlore.dev>
 References: <331206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331206/commits/83da4f513d8880707ef3886523539340f12b9426
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331206/commits/1b640cc0e4468628d180f7911efae0ba7b3c8580
 X-GitHub-Login: j-brn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/kvmfr/default.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ ...e-X11-config-directives-to-displayse.patch | 57 -------------------
+ .../looking-glass-client/default.nix          |  7 ++-
+ 2 files changed, 6 insertions(+), 58 deletions(-)
+ delete mode 100644 pkgs/applications/virtualization/looking-glass-client/0001-client-cmake-move-X11-config-directives-to-displayse.patch
 
-diff --git a/pkgs/os-specific/linux/kvmfr/default.nix b/pkgs/os-specific/linux/kvmfr/default.nix
-index 3224fc137db1..77739f06cc17 100644
---- a/pkgs/os-specific/linux/kvmfr/default.nix
-+++ b/pkgs/os-specific/linux/kvmfr/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, kernel, looking-glass-client }:
-+{ lib, stdenv, fetchpatch, kernel, looking-glass-client }:
+diff --git a/pkgs/applications/virtualization/looking-glass-client/0001-client-cmake-move-X11-config-directives-to-displayse.patch b/pkgs/applications/virtualization/looking-glass-client/0001-client-cmake-move-X11-config-directives-to-displayse.patch
+deleted file mode 100644
+index b044fb47c2e1..000000000000
+--- a/pkgs/applications/virtualization/looking-glass-client/0001-client-cmake-move-X11-config-directives-to-displayse.patch
++++ /dev/null
+@@ -1,57 +0,0 @@
+-From: Geoffrey McRae <geoff@hostfission.com>
+-Date: Wed, 13 Mar 2024 11:17:25 +1100
+-Subject: [PATCH] [client] cmake: move X11 config directives to
+- `displayservers`
+-
+----
+- client/CMakeLists.txt                | 7 -------
+- client/displayservers/CMakeLists.txt | 7 +++++++
+- 2 files changed, 7 insertions(+), 7 deletions(-)
+-
+-diff --git client/CMakeLists.txt client/CMakeLists.txt
+-index 3755adcf..eeeb3eb0 100644
+---- client/CMakeLists.txt
+-+++ client/CMakeLists.txt
+-@@ -42,19 +42,12 @@ add_feature_info(ENABLE_ASAN ENABLE_ASAN "AddressSanitizer support.")
+- option(ENABLE_UBSAN "Build with UndefinedBehaviorSanitizer" OFF)
+- add_feature_info(ENABLE_UBSAN ENABLE_UBSAN "UndefinedBehaviorSanitizer support.")
+-
+--option(ENABLE_X11 "Build with X11 support" ON)
+--add_feature_info(ENABLE_X11 ENABLE_X11 "X11 support.")
+--
+- option(ENABLE_PIPEWIRE "Build with PipeWire audio output support" ON)
+- add_feature_info(ENABLE_PIPEWIRE ENABLE_PIPEWIRE "PipeWire audio support.")
+-
+- option(ENABLE_PULSEAUDIO "Build with PulseAudio audio output support" ON)
+- add_feature_info(ENABLE_PULSEAUDIO ENABLE_PULSEAUDIO "PulseAudio audio support.")
+-
+--if (NOT ENABLE_X11 AND NOT ENABLE_WAYLAND)
+--  message(FATAL_ERROR "Either ENABLE_X11 or ENABLE_WAYLAND must be on")
+--endif()
+--
+- add_compile_options(
+-   "-Wall"
+-   "-Wextra"
+-diff --git client/displayservers/CMakeLists.txt client/displayservers/CMakeLists.txt
+-index 5b5f827a..e7c4b25a 100644
+---- client/displayservers/CMakeLists.txt
+-+++ client/displayservers/CMakeLists.txt
+-@@ -18,9 +18,16 @@ function(add_displayserver name)
+-   add_subdirectory(${name})
+- endfunction()
+-
+-+option(ENABLE_X11 "Build with X11 support" ON)
+-+add_feature_info(ENABLE_X11 ENABLE_X11 "X11 support.")
+-+
+- option(ENABLE_WAYLAND "Build with Wayland support" ON)
+- add_feature_info(ENABLE_WAYLAND ENABLE_WAYLAND "Wayland support.")
+-
+-+if (NOT ENABLE_X11 AND NOT ENABLE_WAYLAND)
+-+  message(FATAL_ERROR "Either ENABLE_X11 or ENABLE_WAYLAND must be on")
+-+endif()
+-+
+- # Add/remove displayservers here!
+- if (ENABLE_WAYLAND)
+-   add_displayserver(Wayland)
+---
+-2.43.1
+diff --git a/pkgs/applications/virtualization/looking-glass-client/default.nix b/pkgs/applications/virtualization/looking-glass-client/default.nix
+index 62e65aec3ad8..5c5976fc493b 100644
+--- a/pkgs/applications/virtualization/looking-glass-client/default.nix
++++ b/pkgs/applications/virtualization/looking-glass-client/default.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , lib
++, fetchpatch
+ , fetchFromGitHub
+ , makeDesktopItem
+ , pkg-config
+@@ -61,7 +62,11 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation {
-   pname = "kvmfr";
-@@ -9,6 +9,15 @@ stdenv.mkDerivation {
-   hardeningDisable = [ "pic" "format" ];
-   nativeBuildInputs = kernel.moduleBuildDependencies;
- 
-+  patches = [
-+    # fix build for linux-6_10
+   patches = [
+     # Fix failing cmake assertion when disabling X11 whithout explicitly enabling Wayland.
+-    ./0001-client-cmake-move-X11-config-directives-to-displayse.patch
 +    (fetchpatch {
-+      url = "https://github.com/gnif/LookingGlass/commit/7305ce36af211220419eeab302ff28793d515df2.patch";
-+      hash = "sha256-97nZsIH+jKCvSIPf1XPf3i8Wbr24almFZzMOhjhLOYk=";
++      url = "https://github.com/gnif/LookingGlass/commit/20972cfd9b940fddf9e7f3d2887a271d16398979.patch";
++      hash = "sha256-CqB8AmOZ4YxnEsQkyu/ZEaun6ywpSh4B7PM+MFJF0qU=";
 +      stripLen = 1;
 +    })
-+  ];
-+
-   makeFlags = [
-     "KVER=${kernel.modDirVersion}"
-     "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+   ];
+ 
+   nativeBuildInputs = [ cmake pkg-config ];

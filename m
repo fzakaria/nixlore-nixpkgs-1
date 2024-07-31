@@ -1,27 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.lox: init at 0.12.0
-Date: Wed, 31 Jul 2024 16:38:03 +0000
-Message-ID: <331174.rc1698806898@nixpkgs.nixlore.dev>
-In-Reply-To: <331174.rc1698379440@nixpkgs.nixlore.dev>
-References: <331174@nixpkgs.nixlore.dev> <331174.rc1698379440@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] epson-escpr2: 1.2.12 -> 1.2.13
+Date: Wed, 31 Jul 2024 16:48:41 +0000
+Message-ID: <331314.merged.1722444521@nixpkgs.nixlore.dev>
+In-Reply-To: <331314@nixpkgs.nixlore.dev>
+References: <331314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331174#discussion_r1698806898
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331314
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lox/default.nix b/pkgs/development/python-modules/lox/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  pytest-mock,
-> +  pytest-runner,
-> +  tqdm,
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "lox";
-> +  version = "0.12.0";
-
-Someone else might help giving a better, more precise explaination @natsukium
+Merged into release-24.05 as 7344d9632e39c2fcb6ee5ecbedb7c2e5e0a37e6b.

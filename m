@@ -1,15 +1,27 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/systemd: remove support for legacy cgroup hierachy
-Date: Wed, 31 Jul 2024 10:09:52 +0000
-Message-ID: <331248.c2260156218@nixpkgs.nixlore.dev>
-In-Reply-To: <331248@nixpkgs.nixlore.dev>
-References: <331248@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.cron-descriptor: update, add pypaHooks, drop "setup.py test"
+Date: Wed, 31 Jul 2024 10:10:57 +0000
+Message-ID: <331241.rc1698260891@nixpkgs.nixlore.dev>
+In-Reply-To: <331241.patch.8abc62ae0c06@nixpkgs.nixlore.dev>
+References: <331241@nixpkgs.nixlore.dev> <331241.patch.8abc62ae0c06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331248#issuecomment-2260156218
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331241#discussion_r1698260891
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @Artturin as this breaks some behaviour of the ananicy module and I can't really fix it? https://gitlab.com/ananicy-cpp/ananicy-cpp/-/issues/40
+> diff --git a/pkgs/development/python-modules/cron-descriptor/default.nix b/pkgs/development/python-modules/cron-descriptor/default.nix
+> @@ -1,32 +1,34 @@
+> [...]
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "cron_descriptor";
+> -  version = "1.4";
+> +  version = "1.4.3";
+> +  pyproject = true;
+> +  build-system = [ setuptools ];
+
+but not this

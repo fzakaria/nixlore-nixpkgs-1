@@ -1,23 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.qt6:_drop_in_favor_of_the_top-l?= =?utf-8?q?evel_attribute_to_redu=E2=80=A6?=
-Date: Wed, 31 Jul 2024 01:41:09 +0000
-Message-ID: <331181.c2259470788@nixpkgs.nixlore.dev>
-In-Reply-To: <331181@nixpkgs.nixlore.dev>
-References: <331181@nixpkgs.nixlore.dev>
+Subject: Re: Can't deploy nixos config due to systemd-boot
+Date: Wed, 31 Jul 2024 01:42:12 +0000
+Message-ID: <331170.c2259471605@nixpkgs.nixlore.dev>
+In-Reply-To: <331170@nixpkgs.nixlore.dev>
+References: <331170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331181#issuecomment-2259470788
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331170#issuecomment-2259471605
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331181` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- python311Packages.echo
-- python311Packages.echo.dist
-- python311Packages.glueviz
-- python311Packages.glueviz.dist
-- python311Packages.pyside6
+So, the issue appears to be that your `bootx64.efi` binary is using lower case. This isn't *supposed* to matter, since vfat is a case insensitive file system, but [this systemd issue](https://github.com/systemd/systemd/issues/33392) describes a regression caused by [this PR](https://github.com/systemd/systemd/pull/30418). A fix is waiting in https://github.com/systemd/systemd/pull/33400, which we decided to include in our 256 update in NixOS. But it appears to be incomplete. I think we should instead revert the original patch that caused the regression.

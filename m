@@ -1,33 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mlflow: add `setuptools` to `propagatedBuildInputs`
-Date: Wed, 31 Jul 2024 19:33:43 +0000
-Message-ID: <330747.c2261283872@nixpkgs.nixlore.dev>
-In-Reply-To: <330747@nixpkgs.nixlore.dev>
-References: <330747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygatt: drop nose
+Date: Wed, 31 Jul 2024 19:36:54 +0000
+Message-ID: <330688.rc1699012275@nixpkgs.nixlore.dev>
+In-Reply-To: <330688.r2210982026@nixpkgs.nixlore.dev>
+References: <330688@nixpkgs.nixlore.dev> <330688.r2210982026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330747#issuecomment-2261283872
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330688#discussion_r1699012275
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@RomeoV Please, fix the commit message to comply with:
+> diff --git a/pkgs/development/python-modules/pygatt/default.nix b/pkgs/development/python-modules/pygatt/default.nix
+> @@ -2,51 +2,54 @@
+> [...]
+>    buildPythonPackage,
+>    fetchFromGitHub,
+> +  fetchpatch2,
+>    mock,
+> -  nose,
+>    pexpect,
+>    pyserial,
+> +  enum-compat,
 
-https://github.com/NixOS/nixpkgs/tree/master/pkgs#commit-conventions
-
-Notice, the 'top-level' part should match how we build with `nix build`.
-
-For example: `python312Packages.mlflow: add setuptools to propagatedBuildInputs`
-
-Which Python version are you trying to fix specifically?
-
-With same changes you have proposed, at master, I was able to build (but I did not test):
-> .#python312Packages.mlflow
-> .#python311Packages.mlflow
-> .#python310Packages.mlflow
-
-Certify to rebase your commit onto master.
-
-- `python313Packages.mlflow` errors at `python313Packages.cython`: 
-  ![image](https://github.com/user-attachments/assets/6194f3f6-c2d7-4712-90a6-dcbb5ad66c98)
+This is for Python < 3.4. There was a reason why `pythonOlder` mentioned 3.5 on line 19.

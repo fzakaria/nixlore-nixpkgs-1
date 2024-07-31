@@ -1,41 +1,26 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] treewide: support structuredAttrs in setup hooks
-Date: Wed, 31 Jul 2024 20:04:14 +0000
-Message-ID: <318614.rc1699041604@nixpkgs.nixlore.dev>
-In-Reply-To: <318614.rc1698045026@nixpkgs.nixlore.dev>
-References: <318614@nixpkgs.nixlore.dev> <318614.rc1698045026@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 20:08:53 +0000
+Message-ID: <318614.rc1699047826@nixpkgs.nixlore.dev>
+In-Reply-To: <318614.rc1698067581@nixpkgs.nixlore.dev>
+References: <318614@nixpkgs.nixlore.dev> <318614.rc1698067581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614#discussion_r1699041604
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614#discussion_r1699047826
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -334,36 +334,44 @@ appendToVar() {
-> [...]
-> +        fi
-> +    done
-> +}
->  
-> +# Separates a list of things by $1 separator.
-> +# For arrays each item is separated, for strings whitespace is replaced.
-> +# To be used for partial support of structuredAttrs.
-> +separateBy() {
 
-> I'm not sure that either concatenation or the splitting are what IFS=, echo "${nameref[*]}" does, at least it's not what I see when I try it in repl?
+> AFAIU the way we'd use it is we'd replace conditionals such as
+> 
+> https://github.com/NixOS/nixpkgs/blob/e20e12a9c76a453974c3e1f9434cfe14569f3f01/pkgs/build-support/setup-hooks/auto-patchelf.sh#L59
+> 
+> https://github.com/NixOS/nixpkgs/blob/e20e12a9c76a453974c3e1f9434cfe14569f3f01/pkgs/build-support/setup-hooks/auto-patchelf.sh#L64
+> ...with the simpler `concatTo runtimeDependenciesArray runtimeDependencies` (et cetera).
 
-You'll need to do `IFS=, ; echo "${nameref[*]}"`.
+Right. The most important change here, at least for me, is the removal of the reference to `$__structuredAttrs`, i.e. the `if` around the lines you mentioned:
 
-Example:
-
-```
-bash-5.2$ arr=(a b c)
-bash-5.2$ IFS=, ; echo "${arr[*]}"
-a,b,c
-```
-
-> I'm not sure I understand what's happening here.
-
-I'll have to adjust the comments for sure and maybe also the name. I should probably just call it `intersperse` to match the nix function with the same name: https://nixos.org/manual/nixpkgs/stable/#function-library-lib.strings.intersperse
+https://github.com/NixOS/nixpkgs/blob/e20e12a9c76a453974c3e1f9434cfe14569f3f01/pkgs/build-support/setup-hooks/auto-patchelf.sh#L56-L66

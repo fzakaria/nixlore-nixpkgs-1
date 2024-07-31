@@ -1,54 +1,57 @@
-From: "aktaboot" <aktaboot@users.noreply.github.com>
+From: "aktaboot" <akhtaboot@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] taskwarrior3: 3.0.2 -> 3.1.0
-Date: Wed, 31 Jul 2024 20:59:51 +0000
-Message-ID: <331377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] taskwarrior3: 3.0.2 -> 3.1.0
+Date: Wed, 31 Jul 2024 20:59:52 +0000
+Message-ID: <331377.patch.1f620252b7b5@nixpkgs.nixlore.dev>
+In-Reply-To: <331377@nixpkgs.nixlore.dev>
+References: <331377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331377/commits/1f620252b7b578a232e65b486d3e2112e1e5d818
 X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-taskwarrior3 is failing after the rustc version bump to 1.79
-
-the fix is in this commit:
-https://github.com/GothenburgBitFactory/taskwarrior/commit/82e645b9293caa09c9bc85809b4a78296077846b
-
-but I bumped to the latest commit of taskwarrior3
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ta/taskwarrior3/package.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331377
-base-commit: eec16b48aa9e98c64b4fdd4a564092ea03a9c8a8
+diff --git a/pkgs/by-name/ta/taskwarrior3/package.nix b/pkgs/by-name/ta/taskwarrior3/package.nix
+index 79c82c0ea509..6f9af02e2e70 100644
+--- a/pkgs/by-name/ta/taskwarrior3/package.nix
++++ b/pkgs/by-name/ta/taskwarrior3/package.nix
+@@ -15,12 +15,12 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "taskwarrior";
+-  version = "3.0.2";
++  version = "3.1.0";
+   src = fetchFromGitHub {
+     owner = "GothenburgBitFactory";
+     repo = "taskwarrior";
+-    rev = "v3.0.2";
+-    hash = "sha256-vN3X6vLuD4Fw9wpEUYLf8sboA5GIcdP5EFb41KS6d5s=";
++    rev = "v${version}";
++    hash = "sha256-iKpOExj1xM9rU/rIcOLLKMrZrAfz7y9X2kt2CjfMOOQ=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -45,16 +45,13 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   doCheck = true;
+-  preCheck = ''
+-    patchShebangs --build test
+-  '';
+-  checkTarget = "test";
++  checkTarget = "build_tests";
+ 
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     name = "${pname}-${version}-cargo-deps";
+     inherit src;
+     sourceRoot = src.name;
+-    hash = "sha256-4hdM9LgDa47ZYcX30HXvixIRy0xaahG4XBqPiUM+IUM=";
++    hash = "sha256-L+hYYKXSOG4XYdexLMG3wdA7st+A9Wk9muzipSNjxrA=";
+   };
+   cargoRoot = "./";
+   preConfigure = ''

@@ -1,43 +1,24 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] switcheroo: add missing imagemagick dependency
-Date: Wed, 31 Jul 2024 17:02:05 +0000
-Message-ID: <331334.patch.7985734e0faf@nixpkgs.nixlore.dev>
-In-Reply-To: <331334@nixpkgs.nixlore.dev>
-References: <331334@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.python-etcd: disable tests on aarch64
+Date: Wed, 31 Jul 2024 17:03:53 +0000
+Message-ID: <331082.c2260973978@nixpkgs.nixlore.dev>
+In-Reply-To: <331082@nixpkgs.nixlore.dev>
+References: <331082@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331334/commits/7985734e0fafdba50aded28b956074699d7ad433
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331082#issuecomment-2260973978
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sw/switcheroo/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Result of `nixpkgs-review pr 331082` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/sw/switcheroo/package.nix b/pkgs/by-name/sw/switcheroo/package.nix
-index 632960d70bcc..459f4a93793f 100644
---- a/pkgs/by-name/sw/switcheroo/package.nix
-+++ b/pkgs/by-name/sw/switcheroo/package.nix
-@@ -6,6 +6,7 @@
- , fetchFromGitLab
- , glib
- , gtk4
-+, imagemagick
- , libadwaita
- , meson
- , ninja
-@@ -53,6 +54,12 @@ stdenv.mkDerivation (finalAttrs: {
-     darwin.apple_sdk.frameworks.Foundation
-   ];
- 
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix PATH : "${lib.makeBinPath [ imagemagick ]}"
-+    )
-+  '';
-+
-   # Workaround for the gettext-sys issue
-   # https://github.com/Koka/gettext-rs/issues/114
-   env.NIX_CFLAGS_COMPILE = lib.optionalString
+  6 packages built:
+
+- patroni
+- patroni.dist
+- python311Packages.python-etcd
+- python311Packages.python-etcd.dist
+- python312Packages.python-etcd
+- python312Packages.python-etcd.dist

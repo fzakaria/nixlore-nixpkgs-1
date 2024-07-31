@@ -1,17 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_7-full: Enable xev{d,e} on Darwin systems
-Date: Wed, 31 Jul 2024 22:25:10 +0000
-Message-ID: <328428.c2261560849@nixpkgs.nixlore.dev>
-In-Reply-To: <328428@nixpkgs.nixlore.dev>
-References: <328428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
+Date: Wed, 31 Jul 2024 22:28:22 +0000
+Message-ID: <328258.c2261564060@nixpkgs.nixlore.dev>
+In-Reply-To: <328258@nixpkgs.nixlore.dev>
+References: <328258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328428#issuecomment-2261560849
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258#issuecomment-2261564060
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’m genuinely curious as to how such fine‐grained configurability has proven helpful! The level of granularity for every single codec, which libraries to build, and whether to copy some `.txt` documentation seem far more than I can ever imagine finding use for, and combined with all the logic to try and ensure a sensible configuration they make the otherwise fairly pedestrian derivation *much* more intimidating to me, but you’ve been maintaining FFmpeg a lot longer than I have.
-
-(Also we should probably just merge this.)
+@cfhammill I just added the stuff I said was optional, idk why; the python 3.12 build... doesn't immediately fail (it's been running for 40' now) so I intend to leave it at that; I'll check on Ofborg tomorrow and probably just merge, but please do run some checks and skim over the extra stuff I pushed that it makes sense. I don't use vllm so I can't reason much about this

@@ -1,17 +1,25 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc: add documentation for `pkgs.{substitute,substituteAll,substituteAllFiles}`
-Date: Wed, 31 Jul 2024 15:41:52 +0000
-Message-ID: <326383.r2210504240@nixpkgs.nixlore.dev>
-In-Reply-To: <326383@nixpkgs.nixlore.dev>
-References: <326383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cobang: add support for aarch64-linux
+Date: Wed, 31 Jul 2024 16:13:55 +0000
+Message-ID: <326368.rc1698776075@nixpkgs.nixlore.dev>
+In-Reply-To: <326368.rc1674757660@nixpkgs.nixlore.dev>
+References: <326368@nixpkgs.nixlore.dev> <326368.rc1674757660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326383#pullrequestreview-2210504240
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326368#discussion_r1698776075
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/misc/cobang/default.nix b/pkgs/applications/misc/cobang/default.nix
+> @@ -99,6 +99,6 @@ buildPythonApplication rec {
+>      license = licenses.gpl3Only;
+>      maintainers = [ ];
+>      mainProgram = "cobang";
+> -    platforms = [ "x86_64-linux" ];
+> +    platforms = [ "x86_64-linux" "aarch64-linux" ];
 
-Sorry for being late to the party. @n8henrie great job putting out that information, thanks a lot! Some formal requests from my side to ensure maintainability (as that will likely fall onto someone like me) and reduce confusion (which a lot of beginners will hopefully benefit from). I hope it's not too much additional work -- ping me if you've run out of steam and I'll pick it up. Hope to merge this soon!
+> `lib.platform.linux`
+
+![image](https://github.com/user-attachments/assets/617a73ae-f5b2-40ab-b492-50b5c3bf47c7)

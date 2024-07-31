@@ -1,19 +1,15 @@
-From: "romildo" <romildo@users.noreply.github.com>
+From: "arianvp" <arianvp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xfce.thunar: Enable various optional features
-Date: Wed, 31 Jul 2024 10:15:12 +0000
-Message-ID: <331102.r2209759152@nixpkgs.nixlore.dev>
-In-Reply-To: <331102@nixpkgs.nixlore.dev>
-References: <331102@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/systemd: remove support for legacy cgroup hierachy
+Date: Wed, 31 Jul 2024 10:15:31 +0000
+Message-ID: <331248.c2260166994@nixpkgs.nixlore.dev>
+In-Reply-To: <331248@nixpkgs.nixlore.dev>
+References: <331248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331102#pullrequestreview-2209759152
-X-GitHub-Login: romildo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331248#issuecomment-2260166994
+X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM
-
-Reviewed-by: romildo <romildo@users.noreply.github.com>
+@GrahamcOfBorg test lxd

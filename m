@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_vkquake:_1.22.3_=E2=86=92_1.31.0?=
-Date: Wed, 31 Jul 2024 12:00:58 +0000
-Message-ID: <329327.rc1698390315@nixpkgs.nixlore.dev>
-In-Reply-To: <329327.patch.10b32454ad5f@nixpkgs.nixlore.dev>
-References: <329327@nixpkgs.nixlore.dev> <329327.patch.10b32454ad5f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] datalad-gooey: init at unstable-2024-02-20
+Date: Wed, 31 Jul 2024 12:35:27 +0000
+Message-ID: <329403.rc1698435023@nixpkgs.nixlore.dev>
+In-Reply-To: <329403.rc1695565231@nixpkgs.nixlore.dev>
+References: <329403@nixpkgs.nixlore.dev> <329403.rc1695565231@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329327#discussion_r1698390315
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329403#discussion_r1698435023
+X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/quakespasm/vulkan.nix b/pkgs/games/quakespasm/vulkan.nix
-> @@ -34,19 +56,16 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/development/python-modules/outdated/default.nix b/pkgs/development/python-modules/outdated/default.nix
+> @@ -0,0 +1,37 @@
 > [...]
->  
->    postFixup = ''
-> +    cp vkquake "$out/bin"
->      wrapProgram $out/bin/vkquake \
->        --prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib
->    '';
->  
-> -  enableParallelBuilding = true;
+> +
+> +  build-system = [ setuptools-scm ];
+> +
+> +  dependencies = [
+> +    littleutils
+> +    requests
+> +  ];
+> +
 
-Why did you disable this? does it no longer work?
+Ok, maybe then use `doCheck = false;`

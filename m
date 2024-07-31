@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pytrydan: 0.7.0 -> 0.8.0
-Date: Wed, 31 Jul 2024 09:14:20 +0000
-Message-ID: <331235.patch.0253c10e8936@nixpkgs.nixlore.dev>
-In-Reply-To: <331235@nixpkgs.nixlore.dev>
-References: <331235@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] Update Typodermic fonts to 2024-04
+Date: Wed, 31 Jul 2024 09:14:58 +0000
+Message-ID: <331236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331235/commits/0253c10e8936d5e279ebcb8ad41172b7e6575dc7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331236
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pytrydan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/pytrydan/default.nix b/pkgs/development/python-modules/pytrydan/default.nix
-index 87cac954c486..c8e56977e7ef 100644
---- a/pkgs/development/python-modules/pytrydan/default.nix
-+++ b/pkgs/development/python-modules/pytrydan/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytrydan";
--  version = "0.7.0";
-+  version = "0.8.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "dgomes";
-     repo = "pytrydan";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9TZZ4J3fIUGaeWYd5kP9eFABvL/95muD7sDevUaGprQ=";
-+    hash = "sha256-A9o+qNDIdOlgUsKgfwcyiJ1rKOOOybqaRSx9Xlgr6L4=";
-   };
- 
-   postPatch = ''
+Update the font packages.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331236
+base-commit: c841bb40af50238e17b96558aceb5ca8746fd1ea

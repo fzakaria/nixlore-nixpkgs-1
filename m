@@ -1,15 +1,20 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-markdown-preview: 1.5.0 -> 1.6.0
-Date: Wed, 31 Jul 2024 11:34:27 +0000
-Message-ID: <331210.merged.1722425667@nixpkgs.nixlore.dev>
-In-Reply-To: <331210@nixpkgs.nixlore.dev>
-References: <331210@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] koboldcpp: 1.70.1 -> 1.71.1
+Date: Wed, 31 Jul 2024 11:39:17 +0000
+Message-ID: <331268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331210
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331268
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 301c3bf4787e1743b3e036f1e456bc58d98415d7.
+Bot-based backport to `release-24.05`, triggered by a label in #331137.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331268
+base-commit: 5ea2431441275b3f8824075d22ae2091617b83d9

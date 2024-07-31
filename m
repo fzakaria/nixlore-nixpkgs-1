@@ -1,42 +1,19 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] checkov: 3.2.213 -> 3.2.216
-Date: Wed, 31 Jul 2024 19:49:41 +0000
-Message-ID: <331362.patch.227ca1c63a52@nixpkgs.nixlore.dev>
-In-Reply-To: <331362@nixpkgs.nixlore.dev>
-References: <331362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.145.1 -> 0.146.3
+Date: Wed, 31 Jul 2024 19:50:11 +0000
+Message-ID: <331354.c2261328521@nixpkgs.nixlore.dev>
+In-Reply-To: <331354@nixpkgs.nixlore.dev>
+References: <331354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331362/commits/227ca1c63a526934466db01e96ee6d988c376af4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331354#issuecomment-2261328521
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bridgecrewio/checkov/compare/refs/tags/3.2.213...3.2.216
+Result of `nixpkgs-review pr 331354` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/bridgecrewio/checkov/releases/tag/3.2.216
----
- pkgs/development/tools/analysis/checkov/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  1 package built:
 
-diff --git a/pkgs/development/tools/analysis/checkov/default.nix b/pkgs/development/tools/analysis/checkov/default.nix
-index 68671a7338e0..1ef243c87390 100644
---- a/pkgs/development/tools/analysis/checkov/default.nix
-+++ b/pkgs/development/tools/analysis/checkov/default.nix
-@@ -6,14 +6,14 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "checkov";
--  version = "3.2.213";
-+  version = "3.2.216";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "bridgecrewio";
-     repo = "checkov";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Wc0vfyQhftgp+rGTgpU4KkUIARaaP2/FOZXEYGkSG50=";
-+    hash = "sha256-EsEx5pT4sgOhpaCuS1f4+wmSo4w3BX7JzKbDvrhw9Z0=";
-   };
- 
-   patches = [ ./flake8-compat-5.x.patch ];
+- zed-editor

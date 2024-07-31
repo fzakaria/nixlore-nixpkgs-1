@@ -1,20 +1,39 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: =?utf-8?q?Stanis=C5=82aw_Pitucha?= <git@viraptor.info>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] x2vnc: set C standard
-Date: Wed, 31 Jul 2024 01:46:02 +0000
-Message-ID: <331184@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] x2vnc: set C standard
+Date: Wed, 31 Jul 2024 01:46:03 +0000
+Message-ID: <331184.patch.6c42ac102640@nixpkgs.nixlore.dev>
+In-Reply-To: <331184@nixpkgs.nixlore.dev>
+References: <331184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331184/commits/6c42ac102640198fd0f50e155ed95dcdd3a4cb71
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #317744.
+Use the older standard. New compilers can't handle the old source.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit 8d8a0e2a378479cab9f01ec7b3ac1c51f498ea20)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/331184
-base-commit: 2deb484b411cd1640ca2c34b440c2166049ccc49
+ pkgs/tools/X11/x2vnc/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/tools/X11/x2vnc/default.nix b/pkgs/tools/X11/x2vnc/default.nix
+index bb8525d30916..8debbae2d385 100644
+--- a/pkgs/tools/X11/x2vnc/default.nix
++++ b/pkgs/tools/X11/x2vnc/default.nix
+@@ -9,9 +9,11 @@ stdenv.mkDerivation rec {
+     sha256 = "00bh9j3m6snyd2fgnzhj5vlkj9ibh69gfny9bfzlxbnivb06s1yw";
+   };
+ 
++  env.NIX_CFLAGS_COMPILE = "-std=gnu89";
++
+   buildInputs = with xorg; [
+-      libX11 xorgproto libXext libXrandr
+-    ];
++    libX11 xorgproto libXext libXrandr
++  ];
+ 
+   hardeningDisable = [ "format" ];
+ 

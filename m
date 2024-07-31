@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jdupes: 1.27.3 -> 1.28.0
-Date: Wed, 31 Jul 2024 16:48:31 +0000
-Message-ID: <330541.merged.1722444511@nixpkgs.nixlore.dev>
-In-Reply-To: <330541@nixpkgs.nixlore.dev>
-References: <330541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/rathole: init module
+Date: Wed, 31 Jul 2024 16:53:16 +0000
+Message-ID: <330522.c2260955725@nixpkgs.nixlore.dev>
+In-Reply-To: <330522@nixpkgs.nixlore.dev>
+References: <330522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330541
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330522#issuecomment-2260955725
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 51df2b8f014ecd030c4fa8422dc31673c6214188.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4347

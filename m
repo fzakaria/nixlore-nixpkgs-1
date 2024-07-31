@@ -1,27 +1,15 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "joscha" <joscha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.lox: init at 0.12.0
+Subject: [PATCH 092/100] Merge pull request #329888 from r-ryantm/auto-update/tomcat-native
 Date: Wed, 31 Jul 2024 14:23:56 +0000
-Message-ID: <331174.rc1698609999@nixpkgs.nixlore.dev>
-In-Reply-To: <331174.rc1698379206@nixpkgs.nixlore.dev>
-References: <331174@nixpkgs.nixlore.dev> <331174.rc1698379206@nixpkgs.nixlore.dev>
+Message-ID: <331306.patch.ff1ba9e8465f@nixpkgs.nixlore.dev>
+In-Reply-To: <331306@nixpkgs.nixlore.dev>
+References: <331306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331174#discussion_r1698609999
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331306/commits/ff1ba9e8465f6ae7614a22946797c260ed5dfae9
+X-GitHub-Login: joscha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lox/default.nix b/pkgs/development/python-modules/lox/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "BrianPugh";
-> +    repo = "lox";
-> +    rev = "v${version}";
-> +    hash = "sha256-Iv3ZdfsvFLU6lhlH1n+eQ+KIrXESsnC1S2lVFnKFV08=";
-> +  };
-> +
-> +  propagatedBuildInputs = [ pathos ];
-
-What is the difference here? Is propagatedBuildInputs deprecated? Or is there a difference in meaning between them that causes this to be preferred?
+[nixlore: commit ff1ba9e8465f6ae7614a22946797c260ed5dfae9 is a merge and has no patch of its own.]

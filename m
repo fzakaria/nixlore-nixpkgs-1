@@ -1,54 +1,63 @@
 From: "Dennis Wuitz" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/22] python3Packages.retinaface: init at 0.0.17
-Date: Wed, 31 Jul 2024 00:43:41 +0000
-Message-ID: <331179.patch.e980e6aece27@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/22] python3Packages.deepface: init at 0.0.92
+Date: Wed, 31 Jul 2024 00:43:42 +0000
+Message-ID: <331179.patch.a462817648ff@nixpkgs.nixlore.dev>
 In-Reply-To: <331179@nixpkgs.nixlore.dev>
 References: <331179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331179/commits/e980e6aece27527d08d967178289bc86d3e8e135
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331179/commits/a462817648ff56aeaa43d375d8c40f92ea43f16c
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/retinaface/default.nix     | 70 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 72 insertions(+)
- create mode 100644 pkgs/development/python-modules/retinaface/default.nix
+ .../python-modules/deepface/default.nix       | 111 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 113 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deepface/default.nix
 
-diff --git a/pkgs/development/python-modules/retinaface/default.nix b/pkgs/development/python-modules/retinaface/default.nix
+diff --git a/pkgs/development/python-modules/deepface/default.nix b/pkgs/development/python-modules/deepface/default.nix
 new file mode 100644
-index 000000000000..fb5a1159823d
+index 000000000000..c93d479e8e5d
 --- /dev/null
-+++ b/pkgs/development/python-modules/retinaface/default.nix
-@@ -0,0 +1,70 @@
++++ b/pkgs/development/python-modules/deepface/default.nix
+@@ -0,0 +1,111 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  fire,
++  flask,
++  flask-cors,
 +  gdown,
++  gunicorn,
 +  keras,
++  mtcnn,
 +  numpy,
 +  opencv4,
++  pandas,
 +  pillow,
-+  pytestCheckHook,
 +  pythonOlder,
++  requests,
++  retinaface,
++  tensorflow,
++  tqdm,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "retinaface";
-+  version = "0.0.17";
++  pname = "deepface";
++  version = "0.0.92";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "serengil";
-+    repo = "retinaface";
++    repo = "deepface";
 +    rev = "v${version}";
-+    hash = "sha256-0s1CSGlK2bF1F2V/IuG2ZqD7CkNfHGvp1M5C3zDnuKs=";
++    hash = "sha256-Vjm8lfpGyJ7/1CUwIvxXxHqwmv0+iKewYV3vE08gpPQ=";
 +  };
 +
 +  postPatch = ''
@@ -57,53 +66,85 @@ index 000000000000..fb5a1159823d
 +      --replace-fail "data_files=[(\"\", [\"README.md\", \"requirements.txt\", \"package_info.json\"])]," ""
 +
 +    # https://github.com/tensorflow/tensorflow/issues/15736
-+    substituteInPlace retinaface/RetinaFace.py \
-+      --replace-fail "tensorflow." "tensorflow.python."
++    for x in \
++      deepface/basemodels/DeepID.py \
++      deepface/extendedmodels/Age.py \
++      deepface/extendedmodels/Race.py \
++      deepface/basemodels/FbDeepFace.py \
++      deepface/basemodels/Facenet.py \
++      deepface/models/FacialRecognition.py \
++      deepface/extendedmodels/Gender.py \
++      deepface/models/Demography.py \
++      deepface/extendedmodels/Emotion.py \
++      deepface/basemodels/ArcFace.py \
++      deepface/basemodels/GhostFaceNet.py \
++      deepface/basemodels/OpenFace.py \
++      deepface/basemodels/VGGFace.py
++    do
++      substituteInPlace $x \
++        --replace-fail "tensorflow.keras" "tensorflow.python.keras"
++    done
 +
-+    substituteInPlace retinaface/model/retinaface_model.py \
-+      --replace-fail "tensorflow." "tensorflow.python." \
++    substituteInPlace deepface/modules/preprocessing.py \
++      --replace-fail "tensorflow." ""
++
++    substituteInPlace deepface/basemodels/OpenFace.py \
++      --replace-fail ", BatchNormalization" "" \
++      --replace-fail "# pylint: disable=unnecessary-lambda" "from keras.layers import BatchNormalization"
++
++    substituteInPlace deepface/basemodels/ArcFace.py \
 +      --replace-fail "BatchNormalization," "" \
-+      --replace-fail "# configurations" "from keras.layers import BatchNormalization"
-+  '';
++      --replace-fail "# pylint: disable=too-few-public-methods" "from keras.layers import BatchNormalization"
 +
-+  checkPhase = ''
-+    # Require internet connection
-+    rm tests/test_actions.py
-+    rm tests/test_align_first.py
-+    rm tests/test_expand_face_area.py
-+    runHook pytestCheckPhase
++    substituteInPlace deepface/basemodels/GhostFaceNet.py \
++      --replace-fail "BatchNormalization," "" \
++      --replace-fail "# pylint: disable=line-too-long, too-few-public-methods, no-else-return, unsubscriptable-object, comparison-with-callable" "from keras.layers import BatchNormalization"
++
++    substituteInPlace deepface/basemodels/Facenet.py \
++      --replace-fail "from tensorflow.python.keras.layers import BatchNormalization" "from keras.layers import BatchNormalization" \
 +  '';
 +
 +  propagatedBuildInputs = [
++    fire
++    flask
++    flask-cors
 +    gdown
++    gunicorn
 +    keras
++    mtcnn
 +    numpy
 +    opencv4
++    pandas
 +    pillow
++    requests
++    retinaface
++    tensorflow
++    tqdm
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  # requires internet connection
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "retinaface" ];
++  pythonImportsCheck = [ "deepface" ];
 +
 +  meta = with lib; {
-+    description = "Deep Face Detection Library for Python";
-+    homepage = "https://github.com/serengil/retinaface";
-+    changelog = "https://github.com/serengil/retinaface/releases/tag/v${version}";
++    description = "A Lightweight Face Recognition and Facial Attribute Analysis (Age, Gender, Emotion and Race) Library for Python";
++    homepage = "https://github.com/serengil/deepface";
++    changelog = "https://github.com/serengil/deepface/releases/tag/v${version}";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ derdennisop ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5f4752562740..9f14f3dbf1fb 100644
+index 9f14f3dbf1fb..e85d8562990f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13596,6 +13596,8 @@ self: super: with self; {
+@@ -2963,6 +2963,8 @@ self: super: with self; {
  
-   rethinkdb = callPackage ../development/python-modules/rethinkdb { };
+   deepdish = callPackage ../development/python-modules/deepdish { };
  
-+  retinaface = callPackage ../development/python-modules/retinaface { };
++  deepface = callPackage ../development/python-modules/deepface { };
 +
-   retry = callPackage ../development/python-modules/retry { };
+   deepl = callPackage ../development/python-modules/deepl { };
  
-   retry-decorator = callPackage ../development/python-modules/retry-decorator { };
+   deepmerge = callPackage ../development/python-modules/deepmerge { };

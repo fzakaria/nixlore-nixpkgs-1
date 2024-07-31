@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "denisfalqueto" <denisfalqueto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xdg/portal: remove deprecated option `gtkUsePortal`
-Date: Wed, 31 Jul 2024 11:23:46 +0000
-Message-ID: <330787.merged.1722425026@nixpkgs.nixlore.dev>
-In-Reply-To: <330787@nixpkgs.nixlore.dev>
-References: <330787@nixpkgs.nixlore.dev>
+Subject: Re: dbeaver-bin fails to start in master branch
+Date: Wed, 31 Jul 2024 11:28:57 +0000
+Message-ID: <330889.c2260300038@nixpkgs.nixlore.dev>
+In-Reply-To: <330889@nixpkgs.nixlore.dev>
+References: <330889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330787
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330889#issuecomment-2260300038
+X-GitHub-Login: denisfalqueto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3a6a3f6f908b4fa87587f096bde7d1d9f23c454b.
+I've been hit by this today. I've noticed that dbeaver (or SWT underneath) says that it can't find swt-pi3 and it's trying to use swt-pi4 as fallback, but in my home dir there is this file:
+
+```bash
+$ ls ~/.swt/lib/linux/x86_64/
+libswt-pi3-gtk-4965r11.so
+```
+
+I've tried to remove `~/.swt` but it got recreated after running dbeaver again.
+
+Maybe this can help find the problem...

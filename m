@@ -1,48 +1,31 @@
-From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse: 1.111.0 -> 1.112.0
-Date: Wed, 31 Jul 2024 12:03:12 +0000
-Message-ID: <331274.patch.639d85b63243@nixpkgs.nixlore.dev>
-In-Reply-To: <331274@nixpkgs.nixlore.dev>
-References: <331274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nexusmods-app: 0.4.1 -> 0.6.1
+Date: Wed, 31 Jul 2024 12:03:55 +0000
+Message-ID: <331150.rc1698393891@nixpkgs.nixlore.dev>
+In-Reply-To: <331150.rc1698369465@nixpkgs.nixlore.dev>
+References: <331150@nixpkgs.nixlore.dev> <331150.rc1698369465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331274/commits/639d85b6324386c8b715f8aaaa05462dc0d66ad1
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#discussion_r1698393891
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/synapse/releases/tag/v1.112.0
-(cherry picked from commit 2e663d5b97d9cc216c1f8ab1f8ddef5620ea9176)
----
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -1,114 +1,167 @@
+> [...]
+> -    "--prefix PATH : ${lib.makeBinPath [desktop-file-utils]}"
+> -    "--set APPIMAGE $out/bin/${meta.mainProgram}" # Make associating with nxm links work on Linux
+> +    # Make associating with nxm links work on Linux
+> +    # TODO: is this still needed when we use INSTALLATION_METHOD_PACKAGE_MANAGER?
+> +    "--set APPIMAGE ${placeholder "out"}/bin/${meta.mainProgram}"
+>    ];
+> 
+> +  propagatedBuildInputs = [ (_7zz.override { inherit enableUnfree; }) ];
 
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index ab7573c683e5..72d89fd0111d 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -17,20 +17,20 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.111.0";
-+  version = "1.112.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-CgoJJK2pqkHU8X6oisY19uN6zyjGL8W3irTsraFOYQM=";
-+    hash = "sha256-8iXw9C91kPWDlzo/3AA/iVCQqq47eGSORMTzEQTTS+8=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-uKyy2m3bvo6U++Qx6t7maeIp84QfMzslPGV1so4ZT3U=";
-+    hash = "sha256-hx/IMOxk4vUHXMMIcnxnC3RJcIvJL+IooZnf+m+VKSs=";
-   };
- 
-   postPatch = ''
+We need 7zz at runtime, in the tests and (I believe) at buildtime. Is this the correct way to achieve that?
+
+> we might as well leave it up to the user to add it to PATH.
+
+Not sure what you mean here. Isn't the wrapper responsible for making runtime deps available?

@@ -1,27 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wlroots_0_18: init at 0.18.0
-Date: Wed, 31 Jul 2024 05:47:45 +0000
-Message-ID: <330630.rc1697932975@nixpkgs.nixlore.dev>
-In-Reply-To: <330630.rc1694429280@nixpkgs.nixlore.dev>
-References: <330630@nixpkgs.nixlore.dev> <330630.rc1694429280@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] reaper: 7.18 -> 7.19
+Date: Wed, 31 Jul 2024 05:54:03 +0000
+Message-ID: <331010.r2209231149@nixpkgs.nixlore.dev>
+In-Reply-To: <331010@nixpkgs.nixlore.dev>
+References: <331010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330630#discussion_r1697932975
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331010#pullrequestreview-2209231149
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
-> @@ -137,5 +138,19 @@ rec {
-> [...]
-> +      ffmpeg
-> +      libliftoff
-> +      libdisplay-info
-> +      lcms2
-> +    ];
-> +  };
-> +
-> +  wlroots = wlroots_0_18;
+Approved.
 
-Will change it to an alias in https://github.com/NixOS/nixpkgs/pull/252816
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

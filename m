@@ -1,13 +1,13 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] {nix,lix,stdenv}: log hook information only if NIX_DEBUG >= 1; provide means to set it
-Date: Wed, 31 Jul 2024 22:05:47 +0000
-Message-ID: <331383.rc1699155334@nixpkgs.nixlore.dev>
-In-Reply-To: <331383.patch.aa3d8776ad06@nixpkgs.nixlore.dev>
-References: <331383@nixpkgs.nixlore.dev> <331383.patch.aa3d8776ad06@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 22:09:35 +0000
+Message-ID: <331383.rc1699158099@nixpkgs.nixlore.dev>
+In-Reply-To: <331383.rc1699155334@nixpkgs.nixlore.dev>
+References: <331383@nixpkgs.nixlore.dev> <331383.rc1699155334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331383#discussion_r1699155334
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331383#discussion_r1699158099
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,6 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +    grep -r -l -Z -e 'env."NIX_LOG_FD".*"2"' src | \
 > +      xargs -0 sed -i '/NIX_LOG_FD.*2/a env["NIX_DEBUG"] = "${toString withNixDebug}";'
 
-The idea gets an ACK from me but this snippet must be refactored; it is unreadable.
-
-Ideally, we'd have this as a build-time (or even runtime) feature in Lix.
+I'm going to collect more feedback before investing the work to do that, especially if the idea itself gets mondo pushback from others. Having it work with upstream support definitely is "the right way", for sure.

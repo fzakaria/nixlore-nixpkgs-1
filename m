@@ -1,45 +1,36 @@
-From: "emmanuelrosa" <emmanuelrosa@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pykeepass: 4.1.0 -> 4.1.0-post1
-Date: Wed, 31 Jul 2024 18:41:14 +0000
-Message-ID: <331001.c2261175402@nixpkgs.nixlore.dev>
-In-Reply-To: <331001@nixpkgs.nixlore.dev>
-References: <331001@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mlflow: add `setuptools` to `propagatedBuildInputs`
+Date: Wed, 31 Jul 2024 18:41:40 +0000
+Message-ID: <330747.c2261176043@nixpkgs.nixlore.dev>
+In-Reply-To: <330747@nixpkgs.nixlore.dev>
+References: <330747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331001#issuecomment-2261175402
-X-GitHub-Login: emmanuelrosa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330747#issuecomment-2261176043
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This doesn't build because CURL can't download it:
+> I pulled `nixpkgs` master and am running the command you ran. Is there a way to skip the huge amount of time spent in
+> 
+> ```
+> building python3.12-twisted-24.3.0 (installCheckPhase):
+> ```
+> 
+> (and similar for a few other packages)? I have been waiting for ~20 mins already trying to build off of master...
 
-```
-❯ nixos-rebuild build --flake ./
-building the system configuration...
-error: builder for '/nix/store/1w0f9sx43mwjzi25v0f29vjlcqw7k04k-source.drv' failed with exit code 1;
-       last 10 log lines:
-       > sourcing setup hook '/nix/store/aazf105snicrlvyzzbdj85sx4179rpfp-set-source-date-epoch-to-latest.sh'
-       > sourcing setup hook '/nix/store/gps9qrh99j7g02840wv5x78ykmz30byp-strip.sh'
-       >
-       > trying https://github.com/libkeepass/pykeepass/archive/refs/tags/v4.1.0-post1.tar.gz
-       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
-       >                                  Dload  Upload   Total   Spent    Left  Speed
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
-       > curl: (22) The requested URL returned error: 404
-       > error: cannot download source from any mirror
-```
+You cannot skip tests. Or else, how are you going to know if you are breaking something?
+In fact, you also have to test downstream using `nixpkgs-review`.
 
-I tried nix-prefetch-url, but it also failed:
+If you are building something, it wasn't built before, or if it was built, the cache is no longer available. If a package isn't reproducible, there is a problem in that package that needs to be fixed.
 
-```
-nix-prefetch-url --type sha256 https://github.com/libkeepass/pykeepass/archive/refs/tags/v4.1.0-post1.tar.gz
-error: unable to download 'https://github.com/libkeepass/pykeepass/archive/refs/tags/v4.1.0-post1.tar.gz': HTTP error 404
+If your host can't handle builds, you can use any remote builder service or delegate to any other host or cluster you have. For example: https://nixbuild.net/
 
-       response body:
+Cache can speed up builds: https://www.cachix.org/
 
-       404: Not Found
-```
+Nix is very flexible. But you have to build/cache somewhere. The question is only where.
 
-I was able to download the file using CURL, with the same URL. I then used `nix-store --add-fixed` to add it, but Nix still attempts to download the tarball, therefore it fails.
+I suggest, you learn about [remote building and distributed builds](https://nix.dev/manual/nix/2.18/advanced-topics/distributed-builds) with Nix. This can speed up builds.
+
+Reviewers have to build and wait for builds also and check for far more things than you'd usually do yourself. Since they assume responsibility for your code and [commiters] are obliged to fix any breakage it causes. Any shortcut that pushes work into reviewers/commiters is counter-productive, since reviewers/committers are a greater bottleneck, instead of reviewing a correct PR and merging it ASAP, you'd only receive delayed feedback for avoidable problems and have to go through more delays before having your code merged. So, I suggest, you to not take shortcuts and test things properly to avoid wasting everyone's time.

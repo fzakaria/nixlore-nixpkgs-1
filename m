@@ -1,58 +1,49 @@
-From: "Andy3153" <Andy3153@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: BUG: Ananicy does not work anymore on nixos-unstable
-Date: Wed, 31 Jul 2024 15:13:34 +0000
-Message-ID: <331320@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/tests/systemd-boot: fix option bootCounting test evaluation
+Date: Wed, 31 Jul 2024 15:13:56 +0000
+Message-ID: <331321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331320
-X-GitHub-Login: Andy3153
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331321
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Neither the original `ananicy`, nor the `ananicy-cpp` programs support cgroupsv2 which only creates issues because systemd deprecated cgroupsv1. On boot, systemd itself throws the error `Refusing to run under cgroup v1, SYSTEMD_CGROUP_ENABLE_LEGACY_FORCE=1 not specified on kernel command line at boot after update`, and if that cmdline parameter is added my system boots slower.
+## Description of changes
 
-I think that these two programs and the subsequent module that enables them should be removed from nixpkgs at least until the programs migrate to cgroupsv2, or (bad idea) enable that kernel cmdline parameter if ananicy is enabled
+Option name was changed in #330017 but the test was not updated.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run NixOS unstable
-2. enable ananicy
+## Things done
 
-### Expected behavior
-Not applicable
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Screenshots
-Not applicable
-
-### Additional context
-- Initially I made an issue on NixOS Discourse where I didn't initially know what was at fault: https://discourse.nixos.org/t/getting-refusing-to-run-under-cgroup-v1-at-boot-after-update/49924
-- I created an issue on the Ananicy-Cpp GitLab repo regarding this issue: https://gitlab.com/ananicy-cpp/ananicy-cpp/-/issues/74
-- Original Ananicy program is archived so there wasn't any point in creating an issue in there.
-- I'll be happy to make a PR by myself for a solution to this, I just want some feedback and to say that this issue exists.
-
-### Notify maintainers
-@Artturin
-@JohnRTitor
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.1-zen1, NixOS, 24.11 (Vicuna), 24.11.20240728.52ec9ac`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/331320
+GitHub: https://github.com/NixOS/nixpkgs/pull/331321
+base-commit: 0c640e70c3ee43c814aa566764a35b3a0c290ee5

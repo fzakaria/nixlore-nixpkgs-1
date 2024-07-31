@@ -1,30 +1,43 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] translatelocally: enable wayland support
-Date: Wed, 31 Jul 2024 09:43:24 +0000
-Message-ID: <331242.patch.a3fd90d9d4e5@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] translatelocally: unstable-2023-09-20 -> 0-unstable-2024-05-12
+Date: Wed, 31 Jul 2024 09:43:25 +0000
+Message-ID: <331242.patch.aee6df3e613f@nixpkgs.nixlore.dev>
 In-Reply-To: <331242@nixpkgs.nixlore.dev>
 References: <331242@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331242/commits/a3fd90d9d4e51092564b1a2f8d59c8e5c2fb85a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331242/commits/aee6df3e613f2a34605659107d1ab4ba1b8f375d
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/translatelocally/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/applications/misc/translatelocally/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/applications/misc/translatelocally/default.nix b/pkgs/applications/misc/translatelocally/default.nix
-index c4fd6378ccef..8b634c482025 100644
+index 8b634c482025..2749a7ec1566 100644
 --- a/pkgs/applications/misc/translatelocally/default.nix
 +++ b/pkgs/applications/misc/translatelocally/default.nix
-@@ -42,6 +42,7 @@ in stdenv.mkDerivation (finalAttrs: {
-     qt6.qttools
-     qt6.qtbase
-     qt6.qtsvg
-+    qt6.qtwayland
-     libarchive
-     pcre2
-     protobuf
+@@ -4,17 +4,17 @@
+ }:
+ 
+ let
+-  rev = "a210037760ca3ca9016ca1831c97531318df70fe";
++  rev = "27771d884d3607cf6331da16b15e27aba819573d";
+ 
+ in stdenv.mkDerivation (finalAttrs: {
+   pname = "translatelocally";
+-  version = "unstable-2023-09-20";
++  version = "0-unstable-2024-05-12";
+ 
+   src = fetchFromGitHub {
+     owner = "XapaJIaMnu";
+     repo = "translateLocally";
+     inherit rev;
+-    hash = "sha256-T7cZdR09yDrPTwYxvDIaKTdV4mrB+gTHYVfch5BQ+PE=";
++    hash = "sha256-oPtiyONqkZ5xOIhDezk8mkmi9O8gNYwHo0gcqSa89qI=";
+     fetchSubmodules = true;
+   };
+ 

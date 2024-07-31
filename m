@@ -1,20 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] google-chrome: 127.0.6533.72 -> 127.0.6533.88
-Date: Wed, 31 Jul 2024 19:39:56 +0000
-Message-ID: <331348.c2261297094@nixpkgs.nixlore.dev>
-In-Reply-To: <331348@nixpkgs.nixlore.dev>
-References: <331348@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: limine
+Date: Wed, 31 Jul 2024 19:41:36 +0000
+Message-ID: <331357.c2261301244@nixpkgs.nixlore.dev>
+In-Reply-To: <331357@nixpkgs.nixlore.dev>
+References: <331357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331348#issuecomment-2261297094
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331357#issuecomment-2261301244
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331348` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- google-chrome
-- netflix
+please edit the issue name to feature `limine` instead of `PACKAGENAME`

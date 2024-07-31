@@ -1,29 +1,15 @@
-From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Wed, 31 Jul 2024 01:49:54 +0000
-Message-ID: <330303.rc1697791724@nixpkgs.nixlore.dev>
-In-Reply-To: <330303.rc1697649397@nixpkgs.nixlore.dev>
-References: <330303@nixpkgs.nixlore.dev> <330303.rc1697649397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] docs: show `pyproject = true;` instead of `format = "pyproject";`
+Date: Wed, 31 Jul 2024 02:09:20 +0000
+Message-ID: <330176.merged.1722391760@nixpkgs.nixlore.dev>
+In-Reply-To: <330176@nixpkgs.nixlore.dev>
+References: <330176@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#discussion_r1697791724
-X-GitHub-Login: fidgetingbits
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330176
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/imhex/package.nix b/pkgs/by-name/im/imhex/package.nix
-> @@ -73,31 +86,48 @@ stdenv.mkDerivation rec {
-> [...]
->    ];
->  
->    # autoPatchelfHook only searches for *.so and *.so.*, and won't find *.hexpluglib
->    # however, we will append to RUNPATH ourselves
-> -  autoPatchelfIgnoreMissingDeps = [ "*.hexpluglib" ];
-> -  appendRunpaths = [
-> +  autoPatchelfIgnoreMissingDeps = lib.lists.optional stdenv.isLinux [ "*.hexpluglib" ];
-> +  appendRunpaths = lib.lists.optional stdenv.isLinux [
-
-A lot of the functions are aliased into lib. You can use noogle.dev to check if a function is aliased, for example see the bottom list of aliases for optional:
-
-https://noogle.dev/f/lib/lists/optional
+Merged into master as fb3d86ee0d57c8cdfc363e2108c37af3887f01b4.

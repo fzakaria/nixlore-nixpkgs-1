@@ -1,72 +1,86 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] djangorestframework: 3.15.1 -> 3.15.2, add support for django 5
-Date: Wed, 31 Jul 2024 13:13:35 +0000
-Message-ID: <331288@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python3Packages.djangorestframework: disable pytz when django >= 5
+Date: Wed, 31 Jul 2024 13:13:36 +0000
+Message-ID: <331288.patch.1094ca551be1@nixpkgs.nixlore.dev>
+In-Reply-To: <331288@nixpkgs.nixlore.dev>
+References: <331288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331288/commits/1094ca551be1d7d3ab91b666b2944cccddd6875a
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The use of pytz is deprecated for Django >= 4
+and removed for Django >= 5.
+Building djangorestframework with django_5 and pytz caused test failures.
 
-The djangorestframework tests failed if built with `django_5`, which we'll need for NetBox 4.0
-
-While at it, I upgraded djangorestframework to 3.15.2
-
-See the commit messages for more details.
-
-Changelog for 3.15.2: https://www.django-rest-framework.org/community/release-notes/#3152
-
-My `test.nix` file to check with `django_5`:
-```nix
-let
-  pkgs = import ./. { };
-  py = pkgs.python3.override { packageOverrides = _final: prev: { django = prev.django_5; }; };
-in
-pkgs.releaseTools.aggregate {
-  name = "check";
-  constituents = with py.pkgs; [
-    djangorestframework
-    django-timezone-field
-    django-celery-beat
-  ];
-}
-```
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc @desiderius as maintainer
-
+And add pytz back in django-timezone-field as native check input
 ---
+ .../development/python-modules/django-filter/default.nix | 2 ++
+ .../python-modules/django-timezone-field/default.nix     | 2 ++
+ .../python-modules/djangorestframework/default.nix       | 9 ++-------
+ 3 files changed, 6 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331288
-base-commit: b8469764b0ed7e83229d4e762bfdb7510ffe4f69
+diff --git a/pkgs/development/python-modules/django-filter/default.nix b/pkgs/development/python-modules/django-filter/default.nix
+index 27ba6d8cf68f..f1d0f1a5aaeb 100644
+--- a/pkgs/development/python-modules/django-filter/default.nix
++++ b/pkgs/development/python-modules/django-filter/default.nix
+@@ -7,6 +7,7 @@
+   djangorestframework,
+   pytestCheckHook,
+   pytest-django,
++  pytz,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -29,6 +30,7 @@ buildPythonPackage rec {
+     djangorestframework
+     pytestCheckHook
+     pytest-django
++    pytz
+   ];
+ 
+   env.DJANGO_SETTINGS_MODULE = "tests.settings";
+diff --git a/pkgs/development/python-modules/django-timezone-field/default.nix b/pkgs/development/python-modules/django-timezone-field/default.nix
+index e53b0da04c4a..978ae2e8e39e 100644
+--- a/pkgs/development/python-modules/django-timezone-field/default.nix
++++ b/pkgs/development/python-modules/django-timezone-field/default.nix
+@@ -9,6 +9,7 @@
+   pytestCheckHook,
+   pytest-django,
+   pytest-lazy-fixture,
++  pytz,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -43,6 +44,7 @@ buildPythonPackage rec {
+     pytestCheckHook
+     pytest-django
+     pytest-lazy-fixture
++    pytz
+   ];
+ 
+   meta = with lib; {
+diff --git a/pkgs/development/python-modules/djangorestframework/default.nix b/pkgs/development/python-modules/djangorestframework/default.nix
+index 184307a5a2e4..2bd0f7acbd61 100644
+--- a/pkgs/development/python-modules/djangorestframework/default.nix
++++ b/pkgs/development/python-modules/djangorestframework/default.nix
+@@ -35,14 +35,9 @@ buildPythonPackage rec {
+     hash = "sha256-G914NvxRmKGkxrozoWNUIoI74YkYRbeNcQwIG4iSeXU=";
+   };
+ 
+-  build-system = [
+-    setuptools
+-  ];
++  build-system = [ setuptools ];
+ 
+-  dependencies = [
+-    django
+-    pytz
+-  ];
++  dependencies = [ django ] ++ (lib.optional (lib.versionOlder django.version "5.0.0") pytz);
+ 
+   nativeCheckInputs = [
+     pytest-django

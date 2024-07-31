@@ -1,27 +1,27 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] noto-serif: init at 2.013
-Date: Wed, 31 Jul 2024 17:34:09 +0000
-Message-ID: <331341.patch.603e3b9b4153@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] noto-sans-mono: init at 2.014
+Date: Wed, 31 Jul 2024 17:34:10 +0000
+Message-ID: <331341.patch.a484448d3812@nixpkgs.nixlore.dev>
 In-Reply-To: <331341@nixpkgs.nixlore.dev>
 References: <331341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331341/commits/603e3b9b41535de5f0939755ebeae57815bb9a13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331341/commits/a484448d3812a3a20f979a3d7dd1c60409edc4d5
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/noto-serif/package.nix | 42 ++++++++++++++++++++++++++
+ pkgs/by-name/no/noto-sans-mono/package.nix | 42 ++++++++++++++++++++++
  1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/no/noto-serif/package.nix
+ create mode 100644 pkgs/by-name/no/noto-sans-mono/package.nix
 
-diff --git a/pkgs/by-name/no/noto-serif/package.nix b/pkgs/by-name/no/noto-serif/package.nix
+diff --git a/pkgs/by-name/no/noto-sans-mono/package.nix b/pkgs/by-name/no/noto-sans-mono/package.nix
 new file mode 100644
-index 000000000000..8d9d2ef3140e
+index 000000000000..d258e1442a09
 --- /dev/null
-+++ b/pkgs/by-name/no/noto-serif/package.nix
++++ b/pkgs/by-name/no/noto-sans-mono/package.nix
 @@ -0,0 +1,42 @@
 +{
 +  lib,
@@ -33,16 +33,16 @@ index 000000000000..8d9d2ef3140e
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "noto-serif";
-+  version = "2.013";
++  pname = "noto-sans-mono";
++  version = "2.014";
 +
-+  strictdeps = true;
-+  __structuredattrs = true;
++  strictDeps = true;
++  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "notofonts";
 +    repo = "latin-greek-cyrillic";
-+    tag = "NotoSerif-v${finalAttrs.version}";
++    tag = "NotoSansMono-v${finalAttrs.version}";
 +    hash = "sha256-guiiPnvlJPA7g5MRFoffj91q3ETljh1bIJDV/vP7qww=";
 +  };
 +
@@ -53,13 +53,13 @@ index 000000000000..8d9d2ef3140e
 +    installFonts
 +  ];
 +
-+  fontName = "serif";
++  fontName = "sans-mono";
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "NotoSerif-v"; };
++  passthru.updateScript = gitUpdater { rev-prefix = "NotoSansMono-v"; };
 +
 +  meta = {
-+    description = "Modulated (“serif”) design for texts in the Latin, Cyrillic and Greek scripts";
-+    homepage = "https://fonts.google.com/noto/specimen/Noto+Serif";
++    description = "Monospaced, unmodulated (“sans serif”) design suitable for programming code and other uses where a fixed-width font is needed";
++    homepage = "https://fonts.google.com/noto/specimen/Noto+Sans+Mono";
 +    license = lib.licenses.ofl;
 +    platforms = lib.platforms.all;
 +    maintainers = [ lib.maintainers.jopejoe1 ];

@@ -1,27 +1,27 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.ofxtools: drop nose dependency
-Date: Wed, 31 Jul 2024 18:45:18 +0000
-Message-ID: <330866.rc1698956459@nixpkgs.nixlore.dev>
-In-Reply-To: <330866.rc1698943923@nixpkgs.nixlore.dev>
-References: <330866@nixpkgs.nixlore.dev> <330866.rc1698943923@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygatt: drop nose
+Date: Wed, 31 Jul 2024 18:46:57 +0000
+Message-ID: <330688.rc1698958239@nixpkgs.nixlore.dev>
+In-Reply-To: <330688.rc1698926163@nixpkgs.nixlore.dev>
+References: <330688@nixpkgs.nixlore.dev> <330688.rc1698926163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330866#discussion_r1698956459
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330688#discussion_r1698958239
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ofxtools/default.nix b/pkgs/development/python-modules/ofxtools/default.nix
-> @@ -21,11 +21,11 @@ buildPythonPackage rec {
+> diff --git a/pkgs/development/python-modules/pygatt/default.nix b/pkgs/development/python-modules/pygatt/default.nix
+> @@ -2,51 +2,56 @@
 > [...]
-> -  nativeCheckInputs = [ nose ];
-> +  nativeCheckInputs = [ pytestCheckHook ];
->    # override $HOME directory:
->    #   error: [Errno 13] Permission denied: '/homeless-shelter'
->    checkPhase = ''
-> -    HOME=$TMPDIR nosetests tests/*.py
-> +    HOME=$TMPDIR pytest tests/*.py
->    '';
+>  
+>  buildPythonPackage rec {
+>    pname = "pygatt";
+> -  version = "4.0.5";
+> +  version = "4.0.5-unstable-2021-09-13";
+>    pyproject = true;
+>  
+>    disabled = pythonOlder "3.5";
 
-Oh yeah, I tend to avoid moving the derivation too much, but this can be applied
+Right. GitHub is bad at showing diff context, sorry.

@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdal: fix libdir path in pkgconfig file
-Date: Wed, 31 Jul 2024 09:50:41 +0000
-Message-ID: <331092.c2260118019@nixpkgs.nixlore.dev>
-In-Reply-To: <331092@nixpkgs.nixlore.dev>
-References: <331092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openconnect: fix build on darwin
+Date: Wed, 31 Jul 2024 09:52:38 +0000
+Message-ID: <331214.merged.1722419558@nixpkgs.nixlore.dev>
+In-Reply-To: <331214@nixpkgs.nixlore.dev>
+References: <331214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331092#issuecomment-2260118019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331214
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also reminds me that we need a hook similar to cmake for this.
+Merged into master as 4048ba10fd1446f16fbb942291dbb8c200d2286d.

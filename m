@@ -1,21 +1,26 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.python-etcd: disable tests on aarch64
-Date: Wed, 31 Jul 2024 22:02:12 +0000
-Message-ID: <331082.c2261534516@nixpkgs.nixlore.dev>
-In-Reply-To: <331082@nixpkgs.nixlore.dev>
-References: <331082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] {nix,lix,stdenv}: log hook information only if NIX_DEBUG >= 1; provide means to set it
+Date: Wed, 31 Jul 2024 22:05:47 +0000
+Message-ID: <331383.rc1699155334@nixpkgs.nixlore.dev>
+In-Reply-To: <331383.patch.aa3d8776ad06@nixpkgs.nixlore.dev>
+References: <331383@nixpkgs.nixlore.dev> <331383.patch.aa3d8776ad06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331082#issuecomment-2261534516
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331383#discussion_r1699155334
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I wanted to check – do you know if this package mostly works on AArch64 despite the tests failing or is this just to get other builds unblocked?
+> diff --git a/pkgs/tools/package-management/lix/common.nix b/pkgs/tools/package-management/lix/common.nix
+> @@ -161,6 +164,9 @@ stdenv.mkDerivation {
+>  
+>    postPatch = ''
+>      patchShebangs --build tests
+> +  '' + lib.optionalString (withNixDebug != null) ''
+> +    grep -r -l -Z -e 'env."NIX_LOG_FD".*"2"' src | \
+> +      xargs -0 sed -i '/NIX_LOG_FD.*2/a env["NIX_DEBUG"] = "${toString withNixDebug}";'
 
-I expect this works, but I can’t confirm. From my brief research into etcd on aarch64 it seems that it should work fine on the older releases but was marked as unsupported for whatever reasons.
+The idea gets an ACK from me but this snippet must be refactored; it is unreadable.
 
-I only stumbled over the breakage because the patroni bump failed to build on aarch64-linux. 
-
-Thanks @emilazy. I completely understand the impatience with slow CI and often merge without waiting on Darwin myself.
+Ideally, we'd have this as a build-time (or even runtime) feature in Lix.

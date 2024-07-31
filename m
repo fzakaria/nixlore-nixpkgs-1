@@ -1,34 +1,16 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.numpyro: 0.15.1 -> 0.15.2
-Date: Wed, 31 Jul 2024 06:11:51 +0000
-Message-ID: <331205.c2259747311@nixpkgs.nixlore.dev>
-In-Reply-To: <331205@nixpkgs.nixlore.dev>
-References: <331205@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ncdns
+Date: Wed, 31 Jul 2024 06:16:06 +0000
+Message-ID: <331188.c2259752326@nixpkgs.nixlore.dev>
+In-Reply-To: <331188@nixpkgs.nixlore.dev>
+References: <331188@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331205#issuecomment-2259747311
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331188#issuecomment-2259752326
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331205` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  16 packages marked as broken and skipped:
-
-- python311Packages.arviz
-- python311Packages.arviz.dist
-- python311Packages.bambi
-- python311Packages.bambi.dist
-- python311Packages.corner
-- python311Packages.corner.dist
-- python311Packages.numpyro
-- python311Packages.numpyro.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
+The goModules derivation can't be built since go 1.17, see https://github.com/namecoin/ncdns/issues/156#issuecomment-1290519447.
+I don't think I can fix it.

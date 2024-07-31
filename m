@@ -1,45 +1,49 @@
-From: "Eric Bailey" <eric@ericb.me>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] revive: re-enable tests
-Date: Wed, 31 Jul 2024 18:42:21 +0000
-Message-ID: <331346.patch.bec48839d33e@nixpkgs.nixlore.dev>
-In-Reply-To: <331346@nixpkgs.nixlore.dev>
-References: <331346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] renoise: 3.4.3 -> 3.4.4
+Date: Wed, 31 Jul 2024 18:49:06 +0000
+Message-ID: <331347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331346/commits/bec48839d33e90fe0e969b2c8a46c4f11d122475
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331347
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems this was originally added in
-https://github.com/NixOS/nixpkgs/pull/176812 and @r-ryantm has misleadingly been
-bumping the version in the comment, too.
+## Description of changes
 
-The tests run fine for v1.3.9, at least.
+Simple version update due to the derivation fail to build because the 3.4.3 version URL does not exist anymore at the Renoise website
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/revive/default.nix | 11 -----------
- 1 file changed, 11 deletions(-)
 
-diff --git a/pkgs/development/tools/revive/default.nix b/pkgs/development/tools/revive/default.nix
-index a22fc7101e2e..1c181c0efbe0 100644
---- a/pkgs/development/tools/revive/default.nix
-+++ b/pkgs/development/tools/revive/default.nix
-@@ -42,17 +42,6 @@ buildGoModule rec {
-       --prefix PATH : ${lib.makeBinPath [ go ]}
-   '';
- 
--  # The following tests fail when built by nix:
--  #
--  # $ nix log /nix/store/build-revive.1.3.9.drv | grep FAIL
--  #
--  # --- FAIL: TestAll (0.01s)
--  # --- FAIL: TestTimeEqual (0.00s)
--  # --- FAIL: TestTimeNaming (0.00s)
--  # --- FAIL: TestUnhandledError (0.00s)
--  # --- FAIL: TestUnhandledErrorWithBlacklist (0.00s)
--  doCheck = false;
--
-   meta = with lib; {
-     description = "Fast, configurable, extensible, flexible, and beautiful linter for Go";
-     mainProgram = "revive";
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331347
+base-commit: a6100a4210d0e254efe740185292a48600d24cec

@@ -1,53 +1,226 @@
-From: "vs49688" <vs49688@users.noreply.github.com>
+From: "Zane van Iperen" <zane@zanevaniperen.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fail2ban: backport openssh 9.8 fixes + move to by-name
-Date: Wed, 31 Jul 2024 09:22:27 +0000
-Message-ID: <331238@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fail2ban: backport openssh 9.8 fixes + move to by-name
+Date: Wed, 31 Jul 2024 09:22:28 +0000
+Message-ID: <331238.patch.df951077f387@nixpkgs.nixlore.dev>
+In-Reply-To: <331238@nixpkgs.nixlore.dev>
+References: <331238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331238
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331238/commits/df951077f38752dae14e7593fcb96e0d883802e9
 X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+See [1].
 
-OpenSSH 9.8 broke fail2ban's regexes. Fix them, move the package to by-name, and reformat for good measure.
-
-https://discourse.nixos.org/t/fail2ban-is-not-working-for-sshd-with-systemd-backend/48972/3?u=vs49688
-
-I've been running this patch on my system for a while, with no issues.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1]: https://discourse.nixos.org/t/fail2ban-is-not-working-for-sshd-with-systemd-backend/48972/3?u=vs49688
 ---
+ pkgs/by-name/fa/fail2ban/package.nix     | 96 ++++++++++++++++++++++++
+ pkgs/tools/security/fail2ban/default.nix | 80 --------------------
+ pkgs/top-level/all-packages.nix          |  2 -
+ 3 files changed, 96 insertions(+), 82 deletions(-)
+ create mode 100644 pkgs/by-name/fa/fail2ban/package.nix
+ delete mode 100644 pkgs/tools/security/fail2ban/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331238
-base-commit: c841bb40af50238e17b96558aceb5ca8746fd1ea
+diff --git a/pkgs/by-name/fa/fail2ban/package.nix b/pkgs/by-name/fa/fail2ban/package.nix
+new file mode 100644
+index 000000000000..00ea39b40a2b
+--- /dev/null
++++ b/pkgs/by-name/fa/fail2ban/package.nix
+@@ -0,0 +1,96 @@
++{ lib
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, python3
++, installShellFiles
++}:
++
++python3.pkgs.buildPythonApplication rec {
++  pname = "fail2ban";
++  version = "1.1.0";
++
++  src = fetchFromGitHub {
++    owner = "fail2ban";
++    repo = "fail2ban";
++    rev = version;
++    hash = "sha256-0xPNhbu6/p/cbHOr5Y+PXbMbt5q/S13S5100ZZSdylE=";
++  };
++
++  outputs = [ "out" "man" ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  pythonPath = with python3.pkgs;
++    lib.optionals stdenv.isLinux [
++      systemd
++      pyinotify
++
++      # https://github.com/fail2ban/fail2ban/issues/3787, remove it in the next release
++      setuptools
++    ];
++
++  preConfigure = ''
++    for i in config/action.d/sendmail*.conf; do
++      substituteInPlace $i \
++        --replace /usr/sbin/sendmail sendmail
++    done
++
++    substituteInPlace config/filter.d/dovecot.conf \
++      --replace dovecot.service dovecot2.service
++  '';
++
++  doCheck = false;
++
++  patches = [
++    # Adjust sshd filter for OpenSSH 9.8 new daemon name - remove next release
++    (fetchpatch {
++      url = "https://github.com/fail2ban/fail2ban/commit/2fed408c05ac5206b490368d94599869bd6a056d.patch";
++      hash = "sha256-uyrCdcBm0QyA97IpHzuGfiQbSSvhGH6YaQluG5jVIiI=";
++    })
++    # filter.d/sshd.conf: ungroup (unneeded for _daemon) - remove next release
++    (fetchpatch {
++      url = "https://github.com/fail2ban/fail2ban/commit/50ff131a0fd8f54fdeb14b48353f842ee8ae8c1a.patch";
++      hash = "sha256-YGsUPfQRRDVqhBl7LogEfY0JqpLNkwPjihWIjfGdtnQ=";
++    })
++  ];
++
++  preInstall = ''
++    substituteInPlace setup.py --replace /usr/share/doc/ share/doc/
++
++    # see https://github.com/NixOS/nixpkgs/issues/4968
++    ${python3.pythonOnBuildForHost.interpreter} setup.py install_data --install-dir=$out --root=$out
++  '';
++
++  postInstall =
++    let
++      sitePackages = "$out/${python3.sitePackages}";
++    in
++    ''
++      install -m 644 -D -t "$out/lib/systemd/system" build/fail2ban.service
++      # Replace binary paths
++      sed -i "s#build/bdist.*/wheel/fail2ban.*/scripts/#$out/bin/#g" $out/lib/systemd/system/fail2ban.service
++      # Delete creating the runtime directory, systemd does that
++      sed -i "/ExecStartPre/d" $out/lib/systemd/system/fail2ban.service
++
++      # see https://github.com/NixOS/nixpkgs/issues/4968
++      rm -r "${sitePackages}/etc"
++
++      installManPage man/*.[1-9]
++
++      # This is a symlink to the build python version created by `updatePyExec`, seemingly to assure the same python version is used?
++      rm $out/bin/fail2ban-python
++      ln -s ${python3.interpreter} $out/bin/fail2ban-python
++
++    '' + lib.optionalString stdenv.isLinux ''
++      # see https://github.com/NixOS/nixpkgs/issues/4968
++      rm -r "${sitePackages}/usr"
++    '';
++
++  meta = with lib; {
++    homepage = "https://www.fail2ban.org/";
++    description = "Program that scans log files for repeated failing login attempts and bans IP addresses";
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ eelco lovek323 ];
++  };
++}
+diff --git a/pkgs/tools/security/fail2ban/default.nix b/pkgs/tools/security/fail2ban/default.nix
+deleted file mode 100644
+index 49f741617de3..000000000000
+--- a/pkgs/tools/security/fail2ban/default.nix
++++ /dev/null
+@@ -1,80 +0,0 @@
+-{ lib, stdenv, fetchFromGitHub
+-, python3
+-, installShellFiles
+-}:
+-
+-python3.pkgs.buildPythonApplication rec {
+-  pname = "fail2ban";
+-  version = "1.1.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "fail2ban";
+-    repo = "fail2ban";
+-    rev = version;
+-    hash = "sha256-0xPNhbu6/p/cbHOr5Y+PXbMbt5q/S13S5100ZZSdylE=";
+-  };
+-
+-  outputs = [ "out" "man" ];
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  pythonPath = with python3.pkgs;
+-    lib.optionals stdenv.isLinux [
+-      systemd
+-      pyinotify
+-
+-      # https://github.com/fail2ban/fail2ban/issues/3787, remove it in the next release
+-      setuptools
+-    ];
+-
+-  preConfigure = ''
+-    for i in config/action.d/sendmail*.conf; do
+-      substituteInPlace $i \
+-        --replace /usr/sbin/sendmail sendmail
+-    done
+-
+-    substituteInPlace config/filter.d/dovecot.conf \
+-      --replace dovecot.service dovecot2.service
+-  '';
+-
+-  doCheck = false;
+-
+-  preInstall = ''
+-    substituteInPlace setup.py --replace /usr/share/doc/ share/doc/
+-
+-    # see https://github.com/NixOS/nixpkgs/issues/4968
+-    ${python3.pythonOnBuildForHost.interpreter} setup.py install_data --install-dir=$out --root=$out
+-  '';
+-
+-  postInstall =
+-    let
+-      sitePackages = "$out/${python3.sitePackages}";
+-    in
+-    ''
+-      install -m 644 -D -t "$out/lib/systemd/system" build/fail2ban.service
+-      # Replace binary paths
+-      sed -i "s#build/bdist.*/wheel/fail2ban.*/scripts/#$out/bin/#g" $out/lib/systemd/system/fail2ban.service
+-      # Delete creating the runtime directory, systemd does that
+-      sed -i "/ExecStartPre/d" $out/lib/systemd/system/fail2ban.service
+-
+-      # see https://github.com/NixOS/nixpkgs/issues/4968
+-      rm -r "${sitePackages}/etc"
+-
+-      installManPage man/*.[1-9]
+-
+-      # This is a symlink to the build python version created by `updatePyExec`, seemingly to assure the same python version is used?
+-      rm $out/bin/fail2ban-python
+-      ln -s ${python3.interpreter} $out/bin/fail2ban-python
+-
+-    '' + lib.optionalString stdenv.isLinux ''
+-      # see https://github.com/NixOS/nixpkgs/issues/4968
+-      rm -r "${sitePackages}/usr"
+-    '';
+-
+-  meta = with lib; {
+-    homepage = "https://www.fail2ban.org/";
+-    description = "Program that scans log files for repeated failing login attempts and bans IP addresses";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ eelco lovek323 ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ed2192dd8e0f..68906c09dea8 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -7720,8 +7720,6 @@ with pkgs;
+ 
+   Fabric = with python3Packages; toPythonApplication fabric;
+ 
+-  fail2ban = callPackage ../tools/security/fail2ban { };
+-
+   fakeroot = callPackage ../tools/system/fakeroot { };
+ 
+   fakeroute = callPackage ../tools/networking/fakeroute { };

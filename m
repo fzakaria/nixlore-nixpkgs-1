@@ -1,38 +1,28 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] paperless-ngx: 2.11.0 -> 2.11.2
-Date: Wed, 31 Jul 2024 22:49:05 +0000
-Message-ID: <331389.patch.0eb0cd7db754@nixpkgs.nixlore.dev>
-In-Reply-To: <331389@nixpkgs.nixlore.dev>
-References: <331389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] revive: ensure go on PATH, re-enable tests
+Date: Wed, 31 Jul 2024 22:49:30 +0000
+Message-ID: <331346.rc1699184467@nixpkgs.nixlore.dev>
+In-Reply-To: <331346.patch.bec48839d33e@nixpkgs.nixlore.dev>
+References: <331346@nixpkgs.nixlore.dev> <331346.patch.bec48839d33e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331389/commits/0eb0cd7db754a51de7779c5cf56109807b207b5a
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331346#discussion_r1699184467
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/paperless-ngx/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/tools/revive/default.nix b/pkgs/development/tools/revive/default.nix
+> @@ -33,16 +33,15 @@ buildGoModule rec {
+> [...]
+> -  # --- FAIL: TestTimeNaming (0.00s)
+> -  # --- FAIL: TestUnhandledError (0.00s)
+> -  # --- FAIL: TestUnhandledErrorWithBlacklist (0.00s)
+> -  doCheck = false;
+> +  allowGoReference = true;
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+> +  buildInputs = [ go ];
 
-diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-index a42ee5337b65..0107627a72d1 100644
---- a/pkgs/applications/office/paperless-ngx/default.nix
-+++ b/pkgs/applications/office/paperless-ngx/default.nix
-@@ -24,13 +24,13 @@
- }:
- 
- let
--  version = "2.11.0";
-+  version = "2.11.2";
- 
-   src = fetchFromGitHub {
-     owner = "paperless-ngx";
-     repo = "paperless-ngx";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-lKPjvWc6FcEOwDgIUW8Eki8h8C19G618o1rhXnrlw/E=";
-+    hash = "sha256-2VmV8Z8TDacc4qZePG87ZgnBydLdm+anpmk8gFKbSLM=";
-   };
- 
-   # subpath installation is broken with uvicorn >= 0.26
+```suggestion
+```

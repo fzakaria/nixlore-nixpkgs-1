@@ -1,19 +1,29 @@
-From: "0n-s" <0n-s@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: mpv: system-wide config is in Nix store
-Date: Wed, 31 Jul 2024 05:07:37 +0000
-Message-ID: <329258.c2259667567@nixpkgs.nixlore.dev>
-In-Reply-To: <329258@nixpkgs.nixlore.dev>
-References: <329258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_19: init
+Date: Wed, 31 Jul 2024 05:23:25 +0000
+Message-ID: <329305.c2259695047@nixpkgs.nixlore.dev>
+In-Reply-To: <329305@nixpkgs.nixlore.dev>
+References: <329305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329258#issuecomment-2259667567
-X-GitHub-Login: 0n-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329305#issuecomment-2259695047
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is just the default path. Even NixOS's mpv package doesn't use that (again, see **FILES** section in mpv's manpage).
+Result of `nixpkgs-review pr 329305` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The real issue is that mpv's build wants the system config directory to be writable so it can install its `encoding-profiles.conf` file. That's really all it is, I believe. So I think it can be approached by just patching the build script to not install to that directory & instead installing `encoding-profiles.conf` ourselves with something in `/etc/static`.
+  11 packages built:
 
-EDIT: or alternatively convince mpv developers to bake that file into their binary? They already do it with their `input.conf`…
+- clang_19
+- lld_19
+- lld_19.dev
+- lld_19.lib
+- lldb_19
+- lldb_19.dev
+- lldb_19.lib
+- llvm_19
+- llvm_19.dev
+- llvm_19.lib
+- llvm_19.python

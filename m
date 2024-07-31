@@ -1,27 +1,17 @@
-From: "michaelglass" <michaelglass@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mydumper: 0.14.1-1 -> 0.16.9-1
-Date: Tue, 30 Jul 2024 21:09:46 +0000
-Message-ID: <325566.rc1697599781@nixpkgs.nixlore.dev>
-In-Reply-To: <325566.rc1697573170@nixpkgs.nixlore.dev>
-References: <325566@nixpkgs.nixlore.dev> <325566.rc1697573170@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lomiri.lomiri-camera-app: init at 4.0.6
+Date: Wed, 31 Jul 2024 11:58:47 +0000
+Message-ID: <325639.r2209960228@nixpkgs.nixlore.dev>
+In-Reply-To: <325639@nixpkgs.nixlore.dev>
+References: <325639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325566#discussion_r1697599781
-X-GitHub-Login: michaelglass
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325639#pullrequestreview-2209960228
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/backup/mydumper/default.nix b/pkgs/tools/backup/mydumper/default.nix
-> @@ -1,29 +1,57 @@
-> [...]
-> -    owner  = "mydumper";
-> -    repo = "mydumper";
-> -    rev = "refs/tags/v${version}";
-> -    hash = "sha256-qyJGnrBOElQ3s2VoOWfW1luacd33haanmzKidMBgCpc=";
-> +    owner = "
-> +    mydumper ";
-> +    repo = "
-> +    mydumper ";
+Approved.
 
-whoops, thanks
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

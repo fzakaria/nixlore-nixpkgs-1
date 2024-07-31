@@ -1,27 +1,29 @@
 From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] weblate: init at 5.6.2, add module
-Date: Wed, 31 Jul 2024 16:49:17 +0000
-Message-ID: <325541.rc1698820920@nixpkgs.nixlore.dev>
-In-Reply-To: <325541.rc1695223636@nixpkgs.nixlore.dev>
-References: <325541@nixpkgs.nixlore.dev> <325541.rc1695223636@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 16:50:33 +0000
+Message-ID: <325541.rc1698822492@nixpkgs.nixlore.dev>
+In-Reply-To: <325541.patch.e59da3448255@nixpkgs.nixlore.dev>
+References: <325541@nixpkgs.nixlore.dev> <325541.patch.e59da3448255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1698820920
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1698822492
 X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
-> @@ -0,0 +1,193 @@
+> diff --git a/pkgs/development/python-modules/pyicumessageformat/default.nix b/pkgs/development/python-modules/pyicumessageformat/default.nix
+> @@ -0,0 +1,32 @@
 > [...]
-> +  ];
+> +    pname = "pyicumessageformat";
+> +    inherit version;
+> +    hash = "sha256-s+l8DtEMKxA/DzpwGqZSlwDqCrZuDzsj3I5K7hgfyEA=";
+> +  };
 > +
-> +  # relax dependency constraint for mistletoe
-> +  # https://github.com/WeblateOrg/weblate/commit/50df46a25dda2b7b39de86d4c65ecd7a685f62e6
-> +  postPatch = ''
-> +    substituteInPlace pyproject.toml \
-> +      --replace '"mistletoe>=1.3.0,<1.4"' '"mistletoe>=1.3.0,<1.5"'
-> +  '';
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  pythonImportsCheck = [ pname ];
 
-I don't have a preference myself. Happy to leave it the way you have it now.
+```suggestion
+  pythonImportsCheck = [ "pyicumessageformat" ];
+```

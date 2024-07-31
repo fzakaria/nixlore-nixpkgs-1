@@ -1,15 +1,15 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] Merge branch 'master' into comp
-Date: Wed, 31 Jul 2024 00:46:04 +0000
-Message-ID: <331180.patch.450b3ad2d5cb@nixpkgs.nixlore.dev>
-In-Reply-To: <331180@nixpkgs.nixlore.dev>
-References: <331180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] synapse-admin: reuse yarn.lock from src
+Date: Wed, 31 Jul 2024 00:46:51 +0000
+Message-ID: <331160.c2259428934@nixpkgs.nixlore.dev>
+In-Reply-To: <331160@nixpkgs.nixlore.dev>
+References: <331160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331180/commits/450b3ad2d5cb13a654f01e08ab26c815ef41b43f
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331160#issuecomment-2259428934
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 450b3ad2d5cb13a654f01e08ab26c815ef41b43f is a merge and has no patch of its own.]
+does this not result in IFD?

@@ -1,19 +1,19 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bruno: 1.22.0 -> 1.23.0
-Date: Wed, 31 Jul 2024 17:20:21 +0000
-Message-ID: <331308.r2210735378@nixpkgs.nixlore.dev>
-In-Reply-To: <331308@nixpkgs.nixlore.dev>
-References: <331308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] protobuf_27: 27.2 -> 27.3
+Date: Wed, 31 Jul 2024 17:21:11 +0000
+Message-ID: <331338.c2261001559@nixpkgs.nixlore.dev>
+In-Reply-To: <331338@nixpkgs.nixlore.dev>
+References: <331338@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331308#pullrequestreview-2210735378
-X-GitHub-Login: gepbird
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331338#issuecomment-2261001559
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 331338` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tested on x86_64-linux, LGTM!
+  1 package built:
 
-Reviewed-by: gepbird <gepbird@users.noreply.github.com>
+- protobuf_27

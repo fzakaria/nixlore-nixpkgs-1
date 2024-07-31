@@ -1,55 +1,55 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "Mathew Polzin" <mpolzin@workwithopal.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cdo: 2.2.2 -> 2.4.2
-Date: Wed, 31 Jul 2024 12:52:37 +0000
-Message-ID: <331280@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cdo: 2.2.2 -> 2.4.2
+Date: Wed, 31 Jul 2024 12:52:38 +0000
+Message-ID: <331280.patch.4c9c4d551920@nixpkgs.nixlore.dev>
+In-Reply-To: <331280@nixpkgs.nixlore.dev>
+References: <331280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331280
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331280/commits/4c9c4d55192092b29ff606a5e1af85dce095c65e
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-In addition to the version bump, this PR adds a macro conditional upon being built on Darwin that fixes builds for some Darwin versions (in my case, I saw an error on x86 but not arm but the fix works on either).
-
-Changelogs:
-[2.3.0](https://code.mpimet.mpg.de/news/533)
-[2.4.0](https://code.mpimet.mpg.de/news/536)
-[2.4.1](https://code.mpimet.mpg.de/news/538)
-[2.4.2](https://code.mpimet.mpg.de/news/539)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Along with the update, set the TARGET_OS_MACCATALYST macro so that all
+Darwin platforms are equally prepared to avoid the clang warning turned error: 'TARGET_OS_MACCATALYST' is not defined, evaluates to 0.
 ---
+ pkgs/development/libraries/cdo/default.nix | 12 +++++++++---
+ 1 file changed, 9 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331280
-base-commit: 18453f372ad17f91f0ce37a9faf6a1efba332186
+diff --git a/pkgs/development/libraries/cdo/default.nix b/pkgs/development/libraries/cdo/default.nix
+index 18a6dc57434a..3de126d111ef 100644
+--- a/pkgs/development/libraries/cdo/default.nix
++++ b/pkgs/development/libraries/cdo/default.nix
+@@ -9,14 +9,14 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cdo";
+-  version = "2.2.2";
++  version = "2.4.2";
+ 
+   # Dependencies
+   buildInputs = [ curl netcdf hdf5 python3 ];
+ 
+   src = fetchurl {
+-    url = "https://code.mpimet.mpg.de/attachments/download/28882/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-QZx3MVJEAZr0GilsBQZvR0zMv5Tev6rp4hBtpRvHyTc=";
++    url = "https://code.mpimet.mpg.de/attachments/download/29481/${pname}-${version}.tar.gz";
++    sha256 = "sha256-TfH+K4+S9Uwn6585nt+rQNkyIAWmcyyhUk71wWJ6xOc=";
+   };
+ 
+  configureFlags = [
+@@ -28,6 +28,12 @@ stdenv.mkDerivation rec {
+    ++ lib.optional enable_all_static "--enable-all-static"
+    ++ lib.optional enable_cxx "--enable-cxx";
+ 
++  # address error: 'TARGET_OS_MACCATALYST' is not defined,
++  # evaluates to 0 [-Werror,-Wundef-prefix=TARGET_OS_]
++  # we don't want to appear to be a catalyst build;
++  # we are a TARGET_OS_MAC
++  env.NIX_CFLAGS_COMPILE = lib.optionalString stdenv.isDarwin "-DTARGET_OS_MACCATALYST=0";
++
+   meta = with lib; {
+     description = "Collection of command line Operators to manipulate and analyse Climate and NWP model Data";
+     mainProgram = "cdo";

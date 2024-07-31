@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "storvik" <storvik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Package.safe: drop
-Date: Wed, 31 Jul 2024 18:16:30 +0000
-Message-ID: <330404.merged.1722449790@nixpkgs.nixlore.dev>
-In-Reply-To: <330404@nixpkgs.nixlore.dev>
-References: <330404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libplctag: 2.6.0 -> 2.6.1
+Date: Wed, 31 Jul 2024 20:05:11 +0000
+Message-ID: <330345.r2211030362@nixpkgs.nixlore.dev>
+In-Reply-To: <330345@nixpkgs.nixlore.dev>
+References: <330345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330404
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330345#pullrequestreview-2211030362
+X-GitHub-Login: storvik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as abcd995edbb72b2c6def42d8365d8494616174da.
+Approved.
+
+Reviewed-by: storvik <storvik@users.noreply.github.com>

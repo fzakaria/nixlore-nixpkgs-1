@@ -1,23 +1,27 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neocities: remove package duplication
-Date: Wed, 31 Jul 2024 18:43:01 +0000
-Message-ID: <330960.rc1698954112@nixpkgs.nixlore.dev>
-In-Reply-To: <330960.rc1698425555@nixpkgs.nixlore.dev>
-References: <330960@nixpkgs.nixlore.dev> <330960.rc1698425555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.ofxtools: drop nose dependency
+Date: Wed, 31 Jul 2024 18:45:18 +0000
+Message-ID: <330866.rc1698956459@nixpkgs.nixlore.dev>
+In-Reply-To: <330866.rc1698943923@nixpkgs.nixlore.dev>
+References: <330866@nixpkgs.nixlore.dev> <330866.rc1698943923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330960#discussion_r1698954112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330866#discussion_r1698956459
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ne/neocities/package.nix b/pkgs/by-name/ne/neocities/package.nix
-> @@ -10,10 +11,12 @@ bundlerApp {
->    passthru.updateScript = bundlerUpdateScript "neocities";
->  
->    meta = with lib; {
-> -    description = "The Neocities CLI, written in Ruby";
-> +    description = "Neocities Gem - A CLI and library for using the Neocities web site API";
+> diff --git a/pkgs/development/python-modules/ofxtools/default.nix b/pkgs/development/python-modules/ofxtools/default.nix
+> @@ -21,11 +21,11 @@ buildPythonPackage rec {
+> [...]
+> -  nativeCheckInputs = [ nose ];
+> +  nativeCheckInputs = [ pytestCheckHook ];
+>    # override $HOME directory:
+>    #   error: [Errno 13] Permission denied: '/homeless-shelter'
+>    checkPhase = ''
+> -    HOME=$TMPDIR nosetests tests/*.py
+> +    HOME=$TMPDIR pytest tests/*.py
+>    '';
 
-I believe it is
+Oh yeah, I tend to avoid moving the derivation too much, but this can be applied

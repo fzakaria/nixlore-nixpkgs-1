@@ -1,13 +1,13 @@
-From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
+From: "hmenke" <hmenke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Bump fprintd-tod and libfprintd-tod
-Date: Wed, 31 Jul 2024 06:48:45 +0000
-Message-ID: <328139.rc1697988966@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 07:00:37 +0000
+Message-ID: <328139.rc1698001897@nixpkgs.nixlore.dev>
 In-Reply-To: <328139.rc1697158595@nixpkgs.nixlore.dev>
 References: <328139@nixpkgs.nixlore.dev> <328139.rc1697158595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328139#discussion_r1697988966
-X-GitHub-Login: ymatsiuk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328139#discussion_r1698001897
+X-GitHub-Login: hmenke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,41 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  version = "1.94.7+tod1";
 
-I just tested enrollment and it works for me:
-
-```
-~ ❯ sudo fprintd-delete ymatsiuk
-found 1 devices
-Device at /net/reactivated/Fprint/Device/0
-Using device /net/reactivated/Fprint/Device/0
-Fingerprints of user ymatsiuk deleted on Goodix Fingerprint Sensor 53xc
-~ ❯ sudo fprintd-list ymatsiuk
-found 1 devices
-Device at /net/reactivated/Fprint/Device/0
-Using device /net/reactivated/Fprint/Device/0
-User ymatsiuk has no fingers enrolled for Goodix Fingerprint Sensor 53xc.
-~ ❯ sudo fprintd-enroll ymatsiuk
-Using device /net/reactivated/Fprint/Device/0
-Enrolling right-index-finger finger.
-Enroll result: enroll-stage-passed
-Enroll result: enroll-stage-passed
-Enroll result: enroll-stage-passed
-Enroll result: enroll-stage-passed
-Enroll result: enroll-retry-scan
-Enroll result: enroll-stage-passed
-Enroll result: enroll-stage-passed
-Enroll result: enroll-stage-passed
-Enroll result: enroll-stage-passed
-Enroll result: enroll-stage-passed
-Enroll result: enroll-stage-passed
-Enroll result: enroll-stage-passed
-Enroll result: enroll-stage-passed
-Enroll result: enroll-completed
-~ took 15s ❯ sudo fprintd-verify ymatsiuk
-Using device /net/reactivated/Fprint/Device/0
-Listing enrolled fingers:
- - #0: right-index-finger
-Verify started!
-Verifying: right-index-finger
-Verify result: verify-match (done)
-```
+@boozedog Could you please test this on your machine?

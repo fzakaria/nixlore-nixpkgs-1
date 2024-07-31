@@ -1,119 +1,125 @@
 From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] gh-actions-cache: move to by-name
-Date: Wed, 31 Jul 2024 20:35:26 +0000
-Message-ID: <331374.patch.9ca377682729@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] gh-dash: move to by-name
+Date: Wed, 31 Jul 2024 20:35:27 +0000
+Message-ID: <331374.patch.5781e6b0049b@nixpkgs.nixlore.dev>
 In-Reply-To: <331374@nixpkgs.nixlore.dev>
 References: <331374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331374/commits/9ca37768272983b28ee60cd4815b3a6fe55c3825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331374/commits/5781e6b0049bf47e5d46196147842f3fcfa26c72
 X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gh/gh-actions-cache/package.nix | 36 ++++++++++++++++++++
- pkgs/tools/misc/gh-actions-cache/default.nix | 36 --------------------
- pkgs/top-level/all-packages.nix              |  2 --
- 3 files changed, 36 insertions(+), 38 deletions(-)
- create mode 100644 pkgs/by-name/gh/gh-actions-cache/package.nix
- delete mode 100644 pkgs/tools/misc/gh-actions-cache/default.nix
+ pkgs/by-name/gh/gh-dash/package.nix | 39 +++++++++++++++++++++++++++++
+ pkgs/tools/misc/gh-dash/default.nix | 39 -----------------------------
+ pkgs/top-level/all-packages.nix     |  2 --
+ 3 files changed, 39 insertions(+), 41 deletions(-)
+ create mode 100644 pkgs/by-name/gh/gh-dash/package.nix
+ delete mode 100644 pkgs/tools/misc/gh-dash/default.nix
 
-diff --git a/pkgs/by-name/gh/gh-actions-cache/package.nix b/pkgs/by-name/gh/gh-actions-cache/package.nix
+diff --git a/pkgs/by-name/gh/gh-dash/package.nix b/pkgs/by-name/gh/gh-dash/package.nix
 new file mode 100644
-index 000000000000..2575beabf82a
+index 000000000000..904a010e0b5e
 --- /dev/null
-+++ b/pkgs/by-name/gh/gh-actions-cache/package.nix
-@@ -0,0 +1,36 @@
++++ b/pkgs/by-name/gh/gh-dash/package.nix
+@@ -0,0 +1,39 @@
 +{ lib
 +, fetchFromGitHub
 +, buildGoModule
++, testers
++, gh-dash
 +}:
 +
 +buildGoModule rec {
-+  pname = "gh-actions-cache";
-+  version = "1.0.4";
++  pname = "gh-dash";
++  version = "4.5.0";
 +
 +  src = fetchFromGitHub {
-+    owner = "actions";
-+    repo = "gh-actions-cache";
++    owner = "dlvhdr";
++    repo = "gh-dash";
 +    rev = "v${version}";
-+    hash = "sha256-GVha3xxLTBTiKfAjGb2q9btsGYzWQivGLyZ4Gg0s/N0=";
++    hash = "sha256-zLKQbw9d20KKuK5j9RhZPLSDRrw5SQ8vycIEfRmUEzI=";
 +  };
 +
-+  vendorHash = "sha256-4/Zt+ga3abEPtR0FjWIsDpOiG1bfVtVuLuXP8aHbzqk=";
++  vendorHash = "sha256-JOd2czYWVgE1jBfeuoVRp+oE/asyk50o5Pf021jD5mY=";
 +
 +  ldflags = [
 +    "-s"
 +    "-w"
++    "-X github.com/dlvhdr/gh-dash/v4/cmd.Version=${version}"
 +  ];
 +
-+  # Needed for tests.
-+  # https://github.com/actions/gh-actions-cache/issues/53#issuecomment-1464954495
-+  env.GH_TOKEN = "dummy-token-to-facilitate-rest-client";
++  passthru.tests = {
++    version = testers.testVersion { package = gh-dash; };
++  };
 +
 +  meta = {
-+    description = "gh extension to manage GitHub Actions caches";
-+    homepage = "https://github.com/actions/gh-actions-cache";
-+    changelog = "https://github.com/actions/gh-actions-cache/releases/tag/${src.rev}";
++    changelog = "https://github.com/dlvhdr/gh-dash/releases/tag/${src.rev}";
++    description = "Github Cli extension to display a dashboard with pull requests and issues";
++    homepage = "https://github.com/dlvhdr/gh-dash";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ amesgen ];
-+    mainProgram = "gh-actions-cache";
++    mainProgram = "gh-dash";
 +  };
 +}
-diff --git a/pkgs/tools/misc/gh-actions-cache/default.nix b/pkgs/tools/misc/gh-actions-cache/default.nix
+diff --git a/pkgs/tools/misc/gh-dash/default.nix b/pkgs/tools/misc/gh-dash/default.nix
 deleted file mode 100644
-index 2575beabf82a..000000000000
---- a/pkgs/tools/misc/gh-actions-cache/default.nix
+index 904a010e0b5e..000000000000
+--- a/pkgs/tools/misc/gh-dash/default.nix
 +++ /dev/null
-@@ -1,36 +0,0 @@
+@@ -1,39 +0,0 @@
 -{ lib
 -, fetchFromGitHub
 -, buildGoModule
+-, testers
+-, gh-dash
 -}:
 -
 -buildGoModule rec {
--  pname = "gh-actions-cache";
--  version = "1.0.4";
+-  pname = "gh-dash";
+-  version = "4.5.0";
 -
 -  src = fetchFromGitHub {
--    owner = "actions";
--    repo = "gh-actions-cache";
+-    owner = "dlvhdr";
+-    repo = "gh-dash";
 -    rev = "v${version}";
--    hash = "sha256-GVha3xxLTBTiKfAjGb2q9btsGYzWQivGLyZ4Gg0s/N0=";
+-    hash = "sha256-zLKQbw9d20KKuK5j9RhZPLSDRrw5SQ8vycIEfRmUEzI=";
 -  };
 -
--  vendorHash = "sha256-4/Zt+ga3abEPtR0FjWIsDpOiG1bfVtVuLuXP8aHbzqk=";
+-  vendorHash = "sha256-JOd2czYWVgE1jBfeuoVRp+oE/asyk50o5Pf021jD5mY=";
 -
 -  ldflags = [
 -    "-s"
 -    "-w"
+-    "-X github.com/dlvhdr/gh-dash/v4/cmd.Version=${version}"
 -  ];
 -
--  # Needed for tests.
--  # https://github.com/actions/gh-actions-cache/issues/53#issuecomment-1464954495
--  env.GH_TOKEN = "dummy-token-to-facilitate-rest-client";
+-  passthru.tests = {
+-    version = testers.testVersion { package = gh-dash; };
+-  };
 -
 -  meta = {
--    description = "gh extension to manage GitHub Actions caches";
--    homepage = "https://github.com/actions/gh-actions-cache";
--    changelog = "https://github.com/actions/gh-actions-cache/releases/tag/${src.rev}";
+-    changelog = "https://github.com/dlvhdr/gh-dash/releases/tag/${src.rev}";
+-    description = "Github Cli extension to display a dashboard with pull requests and issues";
+-    homepage = "https://github.com/dlvhdr/gh-dash";
 -    license = lib.licenses.mit;
 -    maintainers = with lib.maintainers; [ amesgen ];
--    mainProgram = "gh-actions-cache";
+-    mainProgram = "gh-dash";
 -  };
 -}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 04fdab284479..43aa1cedfbcc 100644
+index 43aa1cedfbcc..7045414b4b86 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1783,8 +1783,6 @@ with pkgs;
- 
-   gfshare = callPackage ../tools/security/gfshare { };
- 
--  gh-actions-cache = callPackage ../tools/misc/gh-actions-cache { };
--
-   gh-cal = callPackage ../tools/misc/gh-cal {
+@@ -1787,8 +1787,6 @@ with pkgs;
      inherit (darwin.apple_sdk.frameworks) Security;
    };
+ 
+-  gh-dash = callPackage ../tools/misc/gh-dash { };
+-
+   gh-markdown-preview = callPackage ../tools/misc/gh-markdown-preview { };
+ 
+   ghostie = callPackage ../tools/misc/ghostie { };

@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.pygatt: drop nose
-Date: Wed, 31 Jul 2024 20:01:35 +0000
-Message-ID: <330688.rc1699038920@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 20:02:33 +0000
+Message-ID: <330688.rc1699039945@nixpkgs.nixlore.dev>
 In-Reply-To: <330688.rc1698926163@nixpkgs.nixlore.dev>
 References: <330688@nixpkgs.nixlore.dev> <330688.rc1698926163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330688#discussion_r1699038920
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330688#discussion_r1699039945
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >  
 >    disabled = pythonOlder "3.5";
 
-We don’t package any Python interpreter that supports a version older than 3.9. There’s no reason to keep this.
+I agree that we can and should drop disabled when the lower bounds exceed our supported range. It is effectively dead code at that point.

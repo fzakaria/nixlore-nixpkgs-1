@@ -1,165 +1,181 @@
 From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] scriv: move to by-name
-Date: Wed, 31 Jul 2024 20:35:30 +0000
-Message-ID: <331374.patch.a2a6e797ac0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] tandem-aligner: move to by-name
+Date: Wed, 31 Jul 2024 20:35:31 +0000
+Message-ID: <331374.patch.dd2019b0c0d3@nixpkgs.nixlore.dev>
 In-Reply-To: <331374@nixpkgs.nixlore.dev>
 References: <331374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331374/commits/a2a6e797ac0a5b136b93eb4437fd4f3ce4c787c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331374/commits/dd2019b0c0d3e2be73e386171886442c1b0fe456
 X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../version-management/scriv/default.nix      | 59 -------------------
- pkgs/by-name/sc/scriv/package.nix             | 59 +++++++++++++++++++
+ .../biology/tandem-aligner/default.nix        | 67 -------------------
+ pkgs/by-name/ta/tandem-aligner/package.nix    | 67 +++++++++++++++++++
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 59 insertions(+), 61 deletions(-)
- delete mode 100644 pkgs/applications/version-management/scriv/default.nix
- create mode 100644 pkgs/by-name/sc/scriv/package.nix
+ 3 files changed, 67 insertions(+), 69 deletions(-)
+ delete mode 100644 pkgs/applications/science/biology/tandem-aligner/default.nix
+ create mode 100644 pkgs/by-name/ta/tandem-aligner/package.nix
 
-diff --git a/pkgs/applications/version-management/scriv/default.nix b/pkgs/applications/version-management/scriv/default.nix
+diff --git a/pkgs/applications/science/biology/tandem-aligner/default.nix b/pkgs/applications/science/biology/tandem-aligner/default.nix
 deleted file mode 100644
-index 40038fa796dd..000000000000
---- a/pkgs/applications/version-management/scriv/default.nix
+index d44489debbb6..000000000000
+--- a/pkgs/applications/science/biology/tandem-aligner/default.nix
 +++ /dev/null
-@@ -1,59 +0,0 @@
+@@ -1,67 +0,0 @@
 -{ lib
--, python3
--, fetchPypi
--, pandoc
--, git
--, scriv
--, testers
+-, stdenv
+-, fetchFromGitHub
+-, fetchpatch
+-, cmake
+-, zlib
 -}:
 -
--python3.pkgs.buildPythonApplication rec {
--  pname = "scriv";
--  version = "1.5.1";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "TandemAligner";
+-  version = "0.1";
 -
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-MK6f+NFE+ODPOUxOHTeVQvGzgjdnZClVtU7EDcALMrY=";
+-  src = fetchFromGitHub {
+-    owner = "seryrzu";
+-    repo = "tandem_aligner";
+-    rev = "v${finalAttrs.version}";
+-    hash = "sha256-iMDj1HZ8LzmZckuAM3lbG3eSJSd/5JGVA6SBs7+AgX8=";
 -  };
 -
--  propagatedBuildInputs = with python3.pkgs; [
--    attrs
--    click
--    click-log
--    jinja2
--    markdown-it-py
--    requests
--  ] ++ lib.optionals (python3.pythonOlder "3.11") [
--    tomli
+-  patches = [
+-    (fetchpatch {
+-      # https://github.com/seryrzu/tandem_aligner/pull/4
+-      url = "https://github.com/seryrzu/tandem_aligner/commit/8b516c94f90aaa9cb84278aa811285d4204b03a9.patch";
+-      hash = "sha256-kD46SykXklG/avK0+sc61YKFw9Bes8ZgFAjVXmcpN8k=";
+-      stripLen = 1;
+-    })
 -  ];
 -
--  nativeCheckInputs = with python3.pkgs; [
--    pytestCheckHook
--    coverage
--    freezegun
--    pudb
--    pytest-mock
--    responses
--    pyyaml
+-  sourceRoot = "${finalAttrs.src.name}/tandem_aligner";
 -
--    pandoc
--    git
--  ];
--  disabledTests = [
--    # assumes we have checked out the full repo (including remotes)
--    "test_real_get_github_repos"
--  ];
+-  nativeBuildInputs = [ cmake ];
 -
--  passthru.tests = {
--    version = testers.testVersion { package = scriv; };
--  };
+-  buildInputs = [ zlib ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-    mkdir -p $out/bin
+-    cp src/projects/tandem_aligner/tandem_aligner $out/bin
+-    runHook postInstall
+-  '';
+-
+-  doCheck = true;
+-
+-  # adapted from target test_launch in Makefile
+-  checkPhase = ''
+-    runHook preCheck
+-    mkdir -p $TMPDIR/test_launch
+-    src/projects/tandem_aligner/tandem_aligner \
+-      --first $src/tandem_aligner/test_dataset/first.fasta \
+-      --second $src/tandem_aligner/test_dataset/second.fasta \
+-      -o $TMPDIR/test_launch \
+-      --debug
+-    grep -q "Thank you for using TandemAligner!" $TMPDIR/test_launch/tandem_aligner.log
+-    diff $TMPDIR/test_launch/cigar.txt $src/tandem_aligner/test_dataset/true_cigar.txt
+-    runHook postCheck
+-  '';
 -
 -  meta = {
--    description = "Command-line tool for helping developers maintain useful changelogs";
--    homepage = "https://github.com/nedbat/scriv";
--    changelog = "https://github.com/nedbat/scriv/releases/tag/${version}";
--    license = lib.licenses.asl20;
+-    description = "Parameter-free algorithm for sequence alignment";
+-    homepage = "https://github.com/seryrzu/tandem_aligner";
+-    changelog = "https://github.com/seryrzu/tandem_aligner/releases/tag/v${finalAttrs.version}";
+-    license = lib.licenses.bsd3;
 -    maintainers = with lib.maintainers; [ amesgen ];
--    mainProgram = "scriv";
+-    platforms = lib.platforms.linux;
+-    mainProgram = "tandem_aligner";
 -  };
--}
-diff --git a/pkgs/by-name/sc/scriv/package.nix b/pkgs/by-name/sc/scriv/package.nix
+-})
+diff --git a/pkgs/by-name/ta/tandem-aligner/package.nix b/pkgs/by-name/ta/tandem-aligner/package.nix
 new file mode 100644
-index 000000000000..40038fa796dd
+index 000000000000..d44489debbb6
 --- /dev/null
-+++ b/pkgs/by-name/sc/scriv/package.nix
-@@ -0,0 +1,59 @@
++++ b/pkgs/by-name/ta/tandem-aligner/package.nix
+@@ -0,0 +1,67 @@
 +{ lib
-+, python3
-+, fetchPypi
-+, pandoc
-+, git
-+, scriv
-+, testers
++, stdenv
++, fetchFromGitHub
++, fetchpatch
++, cmake
++, zlib
 +}:
 +
-+python3.pkgs.buildPythonApplication rec {
-+  pname = "scriv";
-+  version = "1.5.1";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "TandemAligner";
++  version = "0.1";
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-MK6f+NFE+ODPOUxOHTeVQvGzgjdnZClVtU7EDcALMrY=";
++  src = fetchFromGitHub {
++    owner = "seryrzu";
++    repo = "tandem_aligner";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-iMDj1HZ8LzmZckuAM3lbG3eSJSd/5JGVA6SBs7+AgX8=";
 +  };
 +
-+  propagatedBuildInputs = with python3.pkgs; [
-+    attrs
-+    click
-+    click-log
-+    jinja2
-+    markdown-it-py
-+    requests
-+  ] ++ lib.optionals (python3.pythonOlder "3.11") [
-+    tomli
++  patches = [
++    (fetchpatch {
++      # https://github.com/seryrzu/tandem_aligner/pull/4
++      url = "https://github.com/seryrzu/tandem_aligner/commit/8b516c94f90aaa9cb84278aa811285d4204b03a9.patch";
++      hash = "sha256-kD46SykXklG/avK0+sc61YKFw9Bes8ZgFAjVXmcpN8k=";
++      stripLen = 1;
++    })
 +  ];
 +
-+  nativeCheckInputs = with python3.pkgs; [
-+    pytestCheckHook
-+    coverage
-+    freezegun
-+    pudb
-+    pytest-mock
-+    responses
-+    pyyaml
++  sourceRoot = "${finalAttrs.src.name}/tandem_aligner";
 +
-+    pandoc
-+    git
-+  ];
-+  disabledTests = [
-+    # assumes we have checked out the full repo (including remotes)
-+    "test_real_get_github_repos"
-+  ];
++  nativeBuildInputs = [ cmake ];
 +
-+  passthru.tests = {
-+    version = testers.testVersion { package = scriv; };
-+  };
++  buildInputs = [ zlib ];
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin
++    cp src/projects/tandem_aligner/tandem_aligner $out/bin
++    runHook postInstall
++  '';
++
++  doCheck = true;
++
++  # adapted from target test_launch in Makefile
++  checkPhase = ''
++    runHook preCheck
++    mkdir -p $TMPDIR/test_launch
++    src/projects/tandem_aligner/tandem_aligner \
++      --first $src/tandem_aligner/test_dataset/first.fasta \
++      --second $src/tandem_aligner/test_dataset/second.fasta \
++      -o $TMPDIR/test_launch \
++      --debug
++    grep -q "Thank you for using TandemAligner!" $TMPDIR/test_launch/tandem_aligner.log
++    diff $TMPDIR/test_launch/cigar.txt $src/tandem_aligner/test_dataset/true_cigar.txt
++    runHook postCheck
++  '';
 +
 +  meta = {
-+    description = "Command-line tool for helping developers maintain useful changelogs";
-+    homepage = "https://github.com/nedbat/scriv";
-+    changelog = "https://github.com/nedbat/scriv/releases/tag/${version}";
-+    license = lib.licenses.asl20;
++    description = "Parameter-free algorithm for sequence alignment";
++    homepage = "https://github.com/seryrzu/tandem_aligner";
++    changelog = "https://github.com/seryrzu/tandem_aligner/releases/tag/v${finalAttrs.version}";
++    license = lib.licenses.bsd3;
 +    maintainers = with lib.maintainers; [ amesgen ];
-+    mainProgram = "scriv";
++    platforms = lib.platforms.linux;
++    mainProgram = "tandem_aligner";
 +  };
-+}
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index c47365e3d0a8..794f5f2be7c8 100644
+index 794f5f2be7c8..f9ba016f03b4 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -2983,8 +2983,6 @@ with pkgs;
+@@ -37266,8 +37266,6 @@ with pkgs;
  
-   sakura = callPackage ../applications/terminal-emulators/sakura { };
+   svaba = callPackage ../applications/science/biology/svaba { };
  
--  scriv = callPackage ../applications/version-management/scriv { };
+-  tandem-aligner = callPackage ../applications/science/biology/tandem-aligner { };
 -
-   st = callPackage ../applications/terminal-emulators/st {
-     conf = config.st.conf or null;
-     patches = config.st.patches or [];
+   tebreak = callPackage ../applications/science/biology/tebreak { };
+ 
+   treemix = callPackage ../applications/science/biology/treemix { };

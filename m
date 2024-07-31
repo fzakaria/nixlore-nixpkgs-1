@@ -1,53 +1,232 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "ibizaman" <ibizapeanut@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lib.recursiveCollect: init
-Date: Wed, 31 Jul 2024 20:43:10 +0000
-Message-ID: <331375@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lib.recursiveCollect: init
+Date: Wed, 31 Jul 2024 20:43:11 +0000
+Message-ID: <331375.patch.b32beea79aa8@nixpkgs.nixlore.dev>
+In-Reply-To: <331375@nixpkgs.nixlore.dev>
+References: <331375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331375/commits/b32beea79aa8b6a5613cb20138569a66682aeabc
 X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This new 'recursiveCollect' function is like 'collect' while additionally descending into lists.
 
-Compared to the existing 'collect' function, this one descends into lists too.
-
-This function will be used with user-provided freeform variables - arbitrary combinations of attrset, lists and values - in the upcoming secret management feature. The PR #328472 shows how it will be used.
-
-I purposely created a new function instead of updating the existing 'collect' one because to avoid changing the implementation of such a base function.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This function will be used with user-provided freeform variables - arbitrary combinations of
+attrset, lists and values - in the upcoming secret management feature. The PR #328472 shows how it
+will be used.
 ---
+ lib/attrsets.nix   | 76 +++++++++++++++++++++++++++++++++++++++++-----
+ lib/default.nix    |  2 +-
+ lib/tests/misc.nix | 59 +++++++++++++++++++++++++++++++++++
+ 3 files changed, 129 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331375
-base-commit: 1fc12028b7c100440e1126fbb37f48f127baadf3
+diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+index 8bb4ef972fd8..bc44d78de115 100644
+--- a/lib/attrsets.nix
++++ b/lib/attrsets.nix
+@@ -11,7 +11,7 @@ let
+ in
+ 
+ rec {
+-  inherit (builtins) attrNames listToAttrs hasAttr isAttrs getAttr removeAttrs intersectAttrs;
++  inherit (builtins) attrNames listToAttrs hasAttr isAttrs isList getAttr removeAttrs intersectAttrs;
+ 
+ 
+   /**
+@@ -826,10 +826,10 @@ rec {
+ 
+ 
+   /**
+-    Recursively collect sets that verify a given predicate named `pred`
+-    from the set `attrs`. The recursion is stopped when the predicate is
+-    verified.
++    Recursively collect sets that verify a given predicate named `pred` from the set arbitrary
++    nested set `attrs`. The recursion is stopped when the predicate is verified.
+ 
++    Does not descend into lists. For a version that does, see [`lib.attrsets.recursiveCollect`](#function-library-lib.attrsets.recursiveCollect)
+ 
+     # Inputs
+ 
+@@ -856,10 +856,16 @@ rec {
+     => [["b"] [1]]
+ 
+     collect (x: x ? outPath)
+-       { a = { outPath = "a/"; }; b = { outPath = "b/"; }; }
+-    => [{ outPath = "a/"; } { outPath = "b/"; }]
++      {
++        a = { outPath = "a/"; };
++        b.b = { outPath = "b/"; };
++        c = [ { outPath = "c/"; } ];
++      }
++    => [
++      { outPath = "a/"; }
++      { outPath = "b/"; }
++    ]
+     ```
+-
+     :::
+   */
+   collect =
+@@ -872,6 +878,62 @@ rec {
+     else
+       [];
+ 
++
++  /**
++    Recursively collect sets that verify a given predicate named `pred` from the arbitrary nesting of
++    sets and lists `attrs`. The recursion is stopped when the predicate is verified.
++
++    In other words, it behaves like [`lib.attrsets.collect`](#function-library-lib.attrsets.collect) but also recurses on lists.
++
++    # Inputs
++
++    `pred`
++
++    : Given an attribute's value, determine if recursion should stop.
++
++    `attrs`
++
++    : The arbitrary nesting of sets and lists to recursively collect from.
++
++    # Type
++
++    ```
++    collect :: (AttrSet -> Bool) -> AttrSet -> [x]
++    ```
++
++    # Examples
++    :::{.example}
++    ## `lib.attrsets.recursiveCollect` usage example
++
++    ```nix
++    collect (x: x ? outPath)
++      {
++        a = { outPath = "a/"; };
++        b.b = { outPath = "b/"; };
++        c = [
++          { outPath = "c/"; }
++        ];
++      }
++    => [
++      { outPath = "a/"; }
++      { outPath = "b/"; }
++      { outPath = "c/"; }
++    ]
++    ```
++    :::
++  */
++  recursiveCollect =
++  pred:
++  attrs:
++    if pred attrs then
++      [ attrs ]
++    else if isAttrs attrs then
++      concatMap (recursiveCollect pred) (attrValues attrs)
++    else if isList attrs then
++      concatMap (recursiveCollect pred) attrs
++    else
++      [];
++
+   /**
+     Return the cartesian product of attribute set value combinations.
+ 
+diff --git a/lib/default.nix b/lib/default.nix
+index 63a31101eee7..60bec4d6de6b 100644
+--- a/lib/default.nix
++++ b/lib/default.nix
+@@ -82,7 +82,7 @@ let
+       composeManyExtensions makeExtensible makeExtensibleWithCustomName;
+     inherit (self.attrsets) attrByPath hasAttrByPath setAttrByPath
+       getAttrFromPath attrVals attrNames attrValues getAttrs catAttrs filterAttrs
+-      filterAttrsRecursive foldlAttrs foldAttrs collect nameValuePair mapAttrs
++      filterAttrsRecursive foldlAttrs foldAttrs collect recursiveCollect nameValuePair mapAttrs
+       mapAttrs' mapAttrsToList attrsToList concatMapAttrs mapAttrsRecursive
+       mapAttrsRecursiveCond genAttrs isDerivation toDerivation optionalAttrs
+       zipAttrsWithNames zipAttrsWith zipAttrs recursiveUpdateUntil
+diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
+index d59f5586b82d..2d9381d0fc12 100644
+--- a/lib/tests/misc.nix
++++ b/lib/tests/misc.nix
+@@ -35,6 +35,8 @@ let
+     callPackageWith
+     cartesianProduct
+     cli
++    collect
++    recursiveCollect
+     composeExtensions
+     composeManyExtensions
+     concatLines
+@@ -61,6 +63,7 @@ let
+     getLicenseFromSpdxIdOr
+     groupBy
+     groupBy'
++    hasAttr
+     hasAttrByPath
+     hasInfix
+     id
+@@ -1217,6 +1220,62 @@ runTests {
+     attrsToList { someFunc= a: a + 1;}
+   );
+ 
++  testCollect = {
++    expr = collect (x: x ? "collect-me") {
++      a.collect-me = "a";
++      a.other-attr = "other";
++      b = "b";
++      c.c.collect-me = "c.c";
++      d = [ { a.collect-me = "d.0.a"; } ];
++    };
++    expected = [
++      { collect-me = "a";
++        other-attr = "other";
++      }
++      { collect-me = "c.c"; }
++    ];
++  };
++
++  testCollectDoc = {
++    expr = collect (x: x ? "outPath") {
++      a = { outPath = "a/"; };
++      b.b = { outPath = "b/"; };
++      c = [ { outPath = "c/"; } ];
++    };
++    expected = [
++      { outPath = "a/"; }
++      { outPath = "b/"; }
++    ];
++  };
++
++  testRecursiveCollect = {
++    expr = recursiveCollect (x: x ? "collect-me") {
++      a.collect-me = "a";
++      a.other-attr = "other";
++      b = "b";
++      c.c.collect-me = "c.c";
++      d = [ { a.collect-me = "d.0.a"; } ];
++    };
++    expected = [
++      { collect-me = "a"; other-attr = "other"; }
++      { collect-me = "c.c"; }
++      { collect-me = "d.0.a"; }
++    ];
++  };
++
++  testRecursiveCollectDoc = {
++    expr = recursiveCollect (x: x ? "outPath") {
++      a = { outPath = "a/"; };
++      b.b = { outPath = "b/"; };
++      c = [ { outPath = "c/"; } ];
++    };
++    expected = [
++      { outPath = "a/"; }
++      { outPath = "b/"; }
++      { outPath = "c/"; }
++    ];
++  };
++
+ # GENERATORS
+ # these tests assume attributes are converted to lists
+ # in alphabetical order

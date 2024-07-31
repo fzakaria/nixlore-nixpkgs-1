@@ -1,36 +1,60 @@
 From: "IldenH" <IldenH.1@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add IldenH
-Date: Wed, 31 Jul 2024 13:59:51 +0000
-Message-ID: <331298.patch.d4a6905a0e01@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] playit-agent: init at 0.15.13
+Date: Wed, 31 Jul 2024 13:59:52 +0000
+Message-ID: <331298.patch.11d10a013856@nixpkgs.nixlore.dev>
 In-Reply-To: <331298@nixpkgs.nixlore.dev>
 References: <331298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331298/commits/d4a6905a0e01d7cbf0317b3a6804c96f5941cee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331298/commits/11d10a013856fdc750d959215e53410e1a30cc1e
 X-GitHub-Login: IldenH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/pl/playit-agent/package.nix | 35 ++++++++++++++++++++++++
+ 1 file changed, 35 insertions(+)
+ create mode 100644 pkgs/by-name/pl/playit-agent/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 73e45ec4cf31..90b06ba36764 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -8606,6 +8606,13 @@
-     githubId = 7481521;
-     name = "Balázs Lengyel";
-   };
-+  IldenH = {
-+    name = "IldenH";
-+    email = "IldenH.1@proton.me";
-+    github = "IldenH";
-+    githubId = 84644748;
-+    keys = [ { fingerprint = "DE71 1AD8 7070 5765 BA19  132D 0978 4473 A85F A784"; } ];
+diff --git a/pkgs/by-name/pl/playit-agent/package.nix b/pkgs/by-name/pl/playit-agent/package.nix
+new file mode 100644
+index 000000000000..7527cd8647a9
+--- /dev/null
++++ b/pkgs/by-name/pl/playit-agent/package.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "playit-agent";
++  version = "0.15.13";
++
++  src = fetchFromGitHub {
++    owner = "playit-cloud";
++    repo = "playit-agent";
++    rev = "v${version}";
++    hash = "sha256-RRN0KAgFVXQGU6LdNWClBFlqO+Nl4SMNXDWfV0lOhAE=";
 +  };
-   ilian = {
-     email = "ilian@tuta.io";
-     github = "ilian";
++
++  cargoHash = "sha256-OholCFCRFjoSZ3bW4sCztbqEW6BX6vaVlDAcK4o7ZWs=";
++
++  # tests connect to a server
++  doCheck = false;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Global proxy that allows anyone to host a server without port forwarding";
++    homepage = "https://github.com/playit-cloud/playit-agent";
++    changelog = "https://github.com/playit-cloud/playit-agent/releases/tag/${src.rev}";
++    license = lib.licenses.bsd2;
++    maintainers = with lib.maintainers; [ IldenH ];
++    mainProgram = "playit-agent";
++    platforms = lib.platforms.linux;
++  };
++}

@@ -1,75 +1,75 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.motor: 3.4.0 -> 3.5.1
-Date: Wed, 31 Jul 2024 13:45:03 +0000
-Message-ID: <331293.patch.e4f405d002ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.pymongo: 4.7.3 -> 4.8.0
+Date: Wed, 31 Jul 2024 13:45:04 +0000
+Message-ID: <331293.patch.2fecb94326ee@nixpkgs.nixlore.dev>
 In-Reply-To: <331293@nixpkgs.nixlore.dev>
 References: <331293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331293/commits/e4f405d002ba79e048d5bc582608d54629cd01c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331293/commits/2fecb94326ee487375104a418bd33b72b72dfee1
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/motor/default.nix          | 23 ++++++++++++-------
- 1 file changed, 15 insertions(+), 8 deletions(-)
+ .../python-modules/pymongo/default.nix        | 24 +++++++++++++------
+ 1 file changed, 17 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/motor/default.nix b/pkgs/development/python-modules/motor/default.nix
-index fa9fc4da9e63..1a8aa99a3679 100644
---- a/pkgs/development/python-modules/motor/default.nix
-+++ b/pkgs/development/python-modules/motor/default.nix
-@@ -2,6 +2,8 @@
+diff --git a/pkgs/development/python-modules/pymongo/default.nix b/pkgs/development/python-modules/pymongo/default.nix
+index d7e1b35ed742..c64d22d66cb9 100644
+--- a/pkgs/development/python-modules/pymongo/default.nix
++++ b/pkgs/development/python-modules/pymongo/default.nix
+@@ -2,6 +2,9 @@
    lib,
    buildPythonPackage,
-   fetchFromGitHub,
+   fetchPypi,
 +  hatchling,
 +  hatch-requirements-txt,
-   mockupdb,
-   pymongo,
++  setuptools,
    pythonOlder,
-@@ -9,19 +11,24 @@
+   dnspython,
+ 
+@@ -16,17 +19,24 @@
  
  buildPythonPackage rec {
-   pname = "motor";
--  version = "3.4.0";
+   pname = "pymongo";
+-  version = "4.7.3";
 -  format = "setuptools";
-+  version = "3.5.1";
++  version = "4.8.0";
 +  pyproject = true;
  
    disabled = pythonOlder "3.7";
  
-   src = fetchFromGitHub {
-     owner = "mongodb";
--    repo = pname;
-+    repo = "motor";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Rj8eYZxmw/cn/vkhLunmHgxMMHIQe80Zhc2p0q3b/AY=";
-+    hash = "sha256-mg31FzMF0xEEhfLKAdF2pzEkULESFFGaXnE0uospXqE=";
+   src = fetchPypi {
+-    inherit pname version;
+-    hash = "sha256-Y1SmayKPLNOZvnQpaF+2jgfxkRCjZ5eC7LT9to2gODE=";
++    inherit version;
++    pname = "pymongo";
++    hash = "sha256-RU8ilYdXRNxw8YgeSy65nNrQCKM1dLyKrxIFMPZsDN4=";
    };
  
--  propagatedBuildInputs = [ pymongo ];
+-  propagatedBuildInputs = [ dnspython ];
 +  build-system = [
 +    hatchling
 +    hatch-requirements-txt
++    setuptools
 +  ];
 +
-+  dependencies = [ pymongo ];
++  dependencies = [ dnspython ];
  
-   nativeCheckInputs = [ mockupdb ];
- 
-@@ -30,10 +37,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "motor" ];
+   # Tests call a running mongodb instance
+   doCheck = false;
+@@ -44,10 +54,10 @@ buildPythonPackage rec {
+       ;
+   };
  
 -  meta = with lib; {
 +  meta = {
-     description = "Non-blocking MongoDB driver for Tornado or asyncio";
+     description = "Python driver for MongoDB";
+     homepage = "https://github.com/mongodb/mongo-python-driver";
 -    license = licenses.asl20;
 +    license = lib.licenses.asl20;
-     homepage = "https://github.com/mongodb/motor";
--    maintainers = with maintainers; [ globin ];
-+    maintainers = with lib.maintainers; [ globin ];
+     maintainers = [ ];
    };
  }

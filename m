@@ -1,50 +1,108 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Nick Cao" <nickcao@nichi.co>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_python3Packages.qt6:_drop_in_favor_of_the_top-level?= =?utf-8?q?_attribute_to_redu=E2=80=A6?=
-Date: Wed, 31 Jul 2024 01:19:23 +0000
-Message-ID: <331181@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.qt6: drop in favor of the top-level attribute to reduce rebuilds
+Date: Wed, 31 Jul 2024 01:19:24 +0000
+Message-ID: <331181.patch.e96697ee8fd4@nixpkgs.nixlore.dev>
+In-Reply-To: <331181@nixpkgs.nixlore.dev>
+References: <331181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331181
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331181/commits/e96697ee8fd4d2a01bc4afe736838f752de1b2cd
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-…ce rebuilds
-
-## Description of changes
-Closes https://github.com/NixOS/nixpkgs/issues/330736
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/qt-6/default.nix           | 3 +--
+ pkgs/development/python-modules/pyside6/default.nix   | 5 +++--
+ pkgs/development/python-modules/shiboken6/default.nix | 3 ++-
+ pkgs/top-level/python-packages.nix                    | 4 ----
+ 4 files changed, 6 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331181
-base-commit: ac63aa91609080ea542349b6f958e512196b8ba5
+diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
+index 83f9268624cc..ddb6a3935c2b 100644
+--- a/pkgs/development/libraries/qt-6/default.nix
++++ b/pkgs/development/libraries/qt-6/default.nix
+@@ -12,7 +12,6 @@
+ , darwin
+ , overrideSDK
+ , buildPackages
+-, python3
+ , config
+ }:
+ 
+@@ -26,7 +25,7 @@ let
+     let
+       callPackage = self.newScope ({
+         inherit (self) qtModule;
+-        inherit srcs python3;
++        inherit srcs;
+         stdenv =
+           if stdenv.isDarwin
+           then overrideSDK stdenv { darwinMinVersion = "11.0"; darwinSdkVersion = "11.0"; }
+diff --git a/pkgs/development/python-modules/pyside6/default.nix b/pkgs/development/python-modules/pyside6/default.nix
+index 2dc0078c369a..7edaf187f70a 100644
+--- a/pkgs/development/python-modules/pyside6/default.nix
++++ b/pkgs/development/python-modules/pyside6/default.nix
+@@ -6,6 +6,7 @@
+   ninja,
+   python,
+   pythonImportsCheckHook,
++  qt6,
+   moveBuildTree,
+   shiboken6,
+   llvmPackages,
+@@ -14,7 +15,7 @@
+   darwin,
+ }:
+ let
+-  packages = with python.pkgs.qt6; [
++  packages = with qt6; [
+     # required
+     python.pkgs.ninja
+     python.pkgs.packaging
+@@ -91,7 +92,7 @@ stdenv.mkDerivation (finalAttrs: {
+     if stdenv.isLinux then
+       # qtwebengine fails under darwin
+       # see https://github.com/NixOS/nixpkgs/pull/312987
+-      packages ++ [ python.pkgs.qt6.qtwebengine ]
++      packages ++ [ qt6.qtwebengine ]
+     else
+       with darwin.apple_sdk_11_0.frameworks;
+       [
+diff --git a/pkgs/development/python-modules/shiboken6/default.nix b/pkgs/development/python-modules/shiboken6/default.nix
+index e3d5490a6c36..2103a1bb285a 100644
+--- a/pkgs/development/python-modules/shiboken6/default.nix
++++ b/pkgs/development/python-modules/shiboken6/default.nix
+@@ -3,6 +3,7 @@
+   fetchurl,
+   llvmPackages,
+   python,
++  qt6,
+   cmake,
+   autoPatchelfHook,
+   stdenv,
+@@ -33,7 +34,7 @@ stdenv'.mkDerivation (finalAttrs: {
+   buildInputs = [
+     llvmPackages.llvm
+     llvmPackages.libclang
+-    python.pkgs.qt6.qtbase
++    qt6.qtbase
+     python.pkgs.ninja
+     python.pkgs.packaging
+     python.pkgs.setuptools
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9320c4ec1ff9..2e45eb7542c9 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -13442,10 +13442,6 @@ self: super: with self; {
+ 
+   qt5reactor = callPackage ../development/python-modules/qt5reactor { };
+ 
+-  qt6 = pkgs.qt6.override {
+-    python3 = self.python;
+-  };
+-
+   qtawesome = callPackage ../development/python-modules/qtawesome { };
+ 
+   qtconsole = callPackage ../development/python-modules/qtconsole { };

@@ -1,40 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] patroni: 3.3.0 -> 3.3.2
-Date: Wed, 31 Jul 2024 03:20:00 +0000
-Message-ID: <331191.patch.a784688ed3a2@nixpkgs.nixlore.dev>
-In-Reply-To: <331191@nixpkgs.nixlore.dev>
-References: <331191@nixpkgs.nixlore.dev>
+Subject: Re: [Discussion] Should "unused code" that are "useful" in a file be removed (or commented out)?
+Date: Wed, 31 Jul 2024 03:37:00 +0000
+Message-ID: <331085.c2259575507@nixpkgs.nixlore.dev>
+In-Reply-To: <331085@nixpkgs.nixlore.dev>
+References: <331085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331191/commits/a784688ed3a29215e485410772d8215d3b3c3ab0
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331085#issuecomment-2259575507
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 95199cb794e996c9d0b38a30a34bb2eafc5ae980)
----
- pkgs/servers/sql/patroni/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+So the fix here I guess is:
 
-diff --git a/pkgs/servers/sql/patroni/default.nix b/pkgs/servers/sql/patroni/default.nix
-index abf1ecbac053..844fbafec65c 100644
---- a/pkgs/servers/sql/patroni/default.nix
-+++ b/pkgs/servers/sql/patroni/default.nix
-@@ -6,13 +6,13 @@
- 
- pythonPackages.buildPythonApplication rec {
-   pname = "patroni";
--  version = "3.3.0";
-+  version = "3.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "zalando";
-     repo = pname;
--    rev = "v${version}";
--    sha256 = "sha256-gOjjE++hf3GOimvCxBR0jqqi3JNpbejLcWbLHpz2H4Q=";
-+    rev = "refs/tags/v${version}";
-+    sha256 = "sha256-7Tq7i6AH6tt9Uyx276rVBwvbxxETRyVKnhhTijW02sU=";
-   };
- 
-   propagatedBuildInputs = with pythonPackages; [
+1. Don't report unused `with` when suffixed by a empty list `[ ]` of set `{ }`, as they are obvious and are less likely to cause a problem, and if they cause a problem after some edits, we can still catch that in other checks such as escaping `with`.
+2. Don't report unused argument when using together with `@args` pattern, but do report unused argument if they have a default value in this case (the default value won't take effect, as noted above)
+3. Adding ignoring flags, this needs refactoring the parser so may need to wait a bit longer
+
+I would like to remind everyone that inclyc is currently unable to escape due to some serious matters, so there may not be any progress this week or next week. At present, CI is still working relatively well and can detect more than 10 incorrect writings a day, so the status quo should be maintained for the time being. For the few PRs that have errors due to 2 and 3, if there is nothing inappropriate, please remind them to ignore the errors first.

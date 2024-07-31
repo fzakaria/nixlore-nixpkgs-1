@@ -1,49 +1,92 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "Will Fancher" <elvishjerricco@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] systemd: 256.2 -> 256.4, bootctl update regression fix
-Date: Wed, 31 Jul 2024 02:09:17 +0000
-Message-ID: <331186@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/systemd-boot: Fix 'bootctl update' regression
+Date: Wed, 31 Jul 2024 02:09:18 +0000
+Message-ID: <331186.patch.424415e7564e@nixpkgs.nixlore.dev>
+In-Reply-To: <331186@nixpkgs.nixlore.dev>
+References: <331186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331186
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331186/commits/424415e7564eeb62350fae24a0c3c4c020708e30
 X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes https://github.com/NixOS/nixpkgs/issues/331170, see my comment there.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/systemd/systemd/issues/33392
 ---
+ nixos/tests/systemd-boot.nix               | 29 ++++++++++++++++------
+ pkgs/os-specific/linux/systemd/default.nix | 10 +++++---
+ 2 files changed, 27 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331186
-base-commit: 5efe6c1019263b21e76800f1fb292d3002a84e5d
+diff --git a/nixos/tests/systemd-boot.nix b/nixos/tests/systemd-boot.nix
+index 93efd128bfcb..79b3d8602e1d 100644
+--- a/nixos/tests/systemd-boot.nix
++++ b/nixos/tests/systemd-boot.nix
+@@ -227,18 +227,31 @@ rec {
+     testScript = ''
+       machine.succeed("mount -o remount,rw /boot")
+ 
+-      # Replace version inside sd-boot with something older. See magic[] string in systemd src/boot/efi/boot.c
+-      machine.succeed(
+-          """
+-        find /boot -iname '*boot*.efi' -print0 | \
+-        xargs -0 -I '{}' sed -i 's/#### LoaderInfo: systemd-boot .* ####/#### LoaderInfo: systemd-boot 000.0-1-notnixos ####/' '{}'
+-      """
+-      )
++      def switch():
++          # Replace version inside sd-boot with something older. See magic[] string in systemd src/boot/efi/boot.c
++          machine.succeed(
++            """
++            find /boot -iname '*boot*.efi' -print0 | \
++            xargs -0 -I '{}' sed -i 's/#### LoaderInfo: systemd-boot .* ####/#### LoaderInfo: systemd-boot 000.0-1-notnixos ####/' '{}'
++            """
++          )
++          return machine.succeed("/run/current-system/bin/switch-to-configuration boot 2>&1")
+ 
+-      output = machine.succeed("/run/current-system/bin/switch-to-configuration boot 2>&1")
++      output = switch()
+       assert "updating systemd-boot from 000.0-1-notnixos to " in output, "Couldn't find systemd-boot update message"
+       assert 'to "/boot/EFI/systemd/systemd-bootx64.efi"' in output, "systemd-boot not copied to to /boot/EFI/systemd/systemd-bootx64.efi"
+       assert 'to "/boot/EFI/BOOT/BOOTX64.EFI"' in output, "systemd-boot not copied to to /boot/EFI/BOOT/BOOTX64.EFI"
++
++      with subtest("Test that updating works with lowercase bootx64.efi"):
++          machine.succeed(
++              # Move to tmp file name first, otherwise mv complains the new location is the same
++              "mv /boot/EFI/BOOT/BOOTX64.EFI /boot/EFI/BOOT/bootx64.efi.new",
++              "mv /boot/EFI/BOOT/bootx64.efi.new /boot/EFI/BOOT/bootx64.efi",
++          )
++          output = switch()
++          assert "updating systemd-boot from 000.0-1-notnixos to " in output, "Couldn't find systemd-boot update message"
++          assert 'to "/boot/EFI/systemd/systemd-bootx64.efi"' in output, "systemd-boot not copied to to /boot/EFI/systemd/systemd-bootx64.efi"
++          assert 'to "/boot/EFI/BOOT/BOOTX64.EFI"' in output, "systemd-boot not copied to to /boot/EFI/BOOT/BOOTX64.EFI"
+     '';
+   };
+ 
+diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
+index aab2d44c99da..e3ac4101dbb5 100644
+--- a/pkgs/os-specific/linux/systemd/default.nix
++++ b/pkgs/os-specific/linux/systemd/default.nix
+@@ -7,6 +7,7 @@
+ , fetchFromGitHub
+ , fetchzip
+ , fetchpatch
++, fetchpatch2
+ , buildPackages
+ , makeBinaryWrapper
+ , ninja
+@@ -238,10 +239,11 @@ stdenv.mkDerivation (finalAttrs: {
+       hash = "sha256-OmuPDm3NykrDeNTA3NcYt9iTXEUFwKJ5apPP4KqtABg=";
+     })
+ 
+-    # https://github.com/systemd/systemd/pull/33400
+-    (fetchpatch {
+-      url = "https://github.com/systemd/systemd/compare/051d462b42fe6c27824046c15cd3c84fa5afe05b..5e2d802c018f0b6d5dd58745f64d6958fa261096.patch";
+-      hash = "sha256-drGAnx+ECixOjIP0DUSbCG/emUgoVips9WQL5ny3NKQ=";
++    # https://github.com/systemd/systemd/issues/33392
++    (fetchpatch2 {
++      url = "https://github.com/systemd/systemd/commit/f8b02a56febf14adf2474875a1b6625f1f346a6f.patch?full_index=1";
++      hash = "sha256-qRW92gPtACjk+ifptkw5mujhHlkCF56M3azGIjLiMKE=";
++      revert = true;
+     })
+   ] ++ lib.optional (stdenv.hostPlatform.isLinux && stdenv.hostPlatform.isGnu) [
+     ./0018-timesyncd-disable-NSCD-when-DNSSEC-validation-is-dis.patch

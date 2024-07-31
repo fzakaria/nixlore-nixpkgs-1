@@ -1,15 +1,27 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rapidjson: 1.1.0 -> unstable-2024-04-09, rapidjson-unstable: drop
-Date: Wed, 31 Jul 2024 05:07:21 +0000
-Message-ID: <330698.merged.1722402441@nixpkgs.nixlore.dev>
-In-Reply-To: <330698@nixpkgs.nixlore.dev>
-References: <330698@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wlroots_0_18: init at 0.18.0
+Date: Wed, 31 Jul 2024 05:47:45 +0000
+Message-ID: <330630.rc1697932975@nixpkgs.nixlore.dev>
+In-Reply-To: <330630.rc1694429280@nixpkgs.nixlore.dev>
+References: <330630@nixpkgs.nixlore.dev> <330630.rc1694429280@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330698
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330630#discussion_r1697932975
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 28ec6ee96427f14508fc01300008d4bfdf20593f.
+> diff --git a/pkgs/development/libraries/wlroots/default.nix b/pkgs/development/libraries/wlroots/default.nix
+> @@ -137,5 +138,19 @@ rec {
+> [...]
+> +      ffmpeg
+> +      libliftoff
+> +      libdisplay-info
+> +      lcms2
+> +    ];
+> +  };
+> +
+> +  wlroots = wlroots_0_18;
+
+Will change it to an alias in https://github.com/NixOS/nixpkgs/pull/252816

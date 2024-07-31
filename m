@@ -1,32 +1,29 @@
 From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.fastlite: 0.0.7
-Date: Wed, 31 Jul 2024 22:30:12 +0000
-Message-ID: <331387.patch.211f3b926830@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.fasthtml: 0.2.1
+Date: Wed, 31 Jul 2024 22:30:13 +0000
+Message-ID: <331387.patch.8bf11ecf2ce9@nixpkgs.nixlore.dev>
 In-Reply-To: <331387@nixpkgs.nixlore.dev>
 References: <331387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331387/commits/211f3b9268301ff731ee33aed8010c05aecd58b8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331387/commits/8bf11ecf2ce915ea6f9c2eebc3b9bf74252d31a3
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fastlite
-
-fastlite
 ---
- .../python-modules/fastlite/default.nix       | 40 +++++++++++++++++++
+ .../python-modules/fasthtml/default.nix       | 58 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/fastlite/default.nix
+ 2 files changed, 60 insertions(+)
+ create mode 100644 pkgs/development/python-modules/fasthtml/default.nix
 
-diff --git a/pkgs/development/python-modules/fastlite/default.nix b/pkgs/development/python-modules/fastlite/default.nix
+diff --git a/pkgs/development/python-modules/fasthtml/default.nix b/pkgs/development/python-modules/fasthtml/default.nix
 new file mode 100644
-index 000000000000..6776dae00bb0
+index 000000000000..56f223b52182
 --- /dev/null
-+++ b/pkgs/development/python-modules/fastlite/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/development/python-modules/fasthtml/default.nix
+@@ -0,0 +1,58 @@
 +{
 +  lib,
 +  buildPythonPackage,
@@ -34,49 +31,67 @@ index 000000000000..6776dae00bb0
 +  setuptools,
 +
 +  fastcore,
-+  sqlite-minutils,
++  python-dateutil,
++  starlette,
++  oauthlib,
++  itsdangerous,
++  uvicorn,
++  httpx,
++  fastlite,
++  python-multipart,
++  beautifulsoup4,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "fastlite";
-+  version = "0.0.7";
++  pname = "fasthtml";
++  version = "0.2.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "AnswerDotAI";
-+    repo = "fastlite";
++    repo = "fasthtml";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-g8A265F3aGKtc6iiWtQ7Y2192w5JXf5YG3jH3BYlMUI=";
++    hash = "sha256-+4QqFdn8IRgR2EYEDv7dCHErc3Nu37M4Vdbt2n3yaV4=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
 +    fastcore
-+    sqlite-minutils
++    python-dateutil
++    starlette
++    oauthlib
++    itsdangerous
++    uvicorn
++    httpx
++    fastlite
++    python-multipart
++    beautifulsoup4
 +  ];
 +
-+  pythonImportsCheck = [ "fastlite" ];
++  pythonRelaxDeps = [ "fastcore" ];
++
++  pythonImportsCheck = [ "fasthtml" ];
 +
 +  doCheck = false; # no tests
 +
 +  meta = {
-+    description = "Bit of extra usability for sqlite";
-+    homepage = "https://github.com/AnswerDotAI/fastlite";
++    description = "The fastest way to create an HTML app";
++    homepage = "https://fasthl.ml/";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ sigmanificient ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index cb16e97f07cf..3f8f9d4b8ba7 100644
+index 3f8f9d4b8ba7..273ecab278b9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4233,6 +4233,8 @@ self: super: with self; {
+@@ -4224,6 +4224,8 @@ self: super: with self; {
  
-   fastjsonschema = callPackage ../development/python-modules/fastjsonschema { };
+   faster-whisper = callPackage ../development/python-modules/faster-whisper { };
  
-+  fastlite = callPackage ../development/python-modules/fastlite { };
++  fasthtml = callPackage ../development/python-modules/fasthtml { };
 +
-   fastnlo-toolkit = toPythonModule (pkgs.fastnlo-toolkit.override {
-     withPython = true;
-     inherit (self) python;
+   fastimport = callPackage ../development/python-modules/fastimport { };
+ 
+   fastjet = toPythonModule (pkgs.fastjet.override {

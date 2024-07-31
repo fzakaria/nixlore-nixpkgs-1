@@ -1,131 +1,129 @@
 From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] gh-markdown-preview: move to by-name
-Date: Wed, 31 Jul 2024 20:35:28 +0000
-Message-ID: <331374.patch.0f05f31b4dea@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] latte-integrale: move to by-name
+Date: Wed, 31 Jul 2024 20:35:29 +0000
+Message-ID: <331374.patch.444a6ef66168@nixpkgs.nixlore.dev>
 In-Reply-To: <331374@nixpkgs.nixlore.dev>
 References: <331374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331374/commits/0f05f31b4dea7ee3461c162fbe6dde2f5b035027
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331374/commits/444a6ef6616838c19a9ac728eccb7f8ef48241bd
 X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gh/gh-markdown-preview/package.nix        | 42 +++++++++++++++++++
- .../misc/gh-markdown-preview/default.nix      | 42 -------------------
+ pkgs/by-name/la/latte-integrale/package.nix   | 41 +++++++++++++++++++
+ .../science/math/latte-integrale/default.nix  | 41 -------------------
  pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 42 insertions(+), 44 deletions(-)
- create mode 100644 pkgs/by-name/gh/gh-markdown-preview/package.nix
- delete mode 100644 pkgs/tools/misc/gh-markdown-preview/default.nix
+ 3 files changed, 41 insertions(+), 43 deletions(-)
+ create mode 100644 pkgs/by-name/la/latte-integrale/package.nix
+ delete mode 100644 pkgs/development/libraries/science/math/latte-integrale/default.nix
 
-diff --git a/pkgs/by-name/gh/gh-markdown-preview/package.nix b/pkgs/by-name/gh/gh-markdown-preview/package.nix
+diff --git a/pkgs/by-name/la/latte-integrale/package.nix b/pkgs/by-name/la/latte-integrale/package.nix
 new file mode 100644
-index 000000000000..a59865239885
+index 000000000000..7eb485974ff2
 --- /dev/null
-+++ b/pkgs/by-name/gh/gh-markdown-preview/package.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/by-name/la/latte-integrale/package.nix
+@@ -0,0 +1,41 @@
 +{ lib
-+, fetchFromGitHub
-+, buildGoModule
-+, gh-markdown-preview
-+, testers
++, stdenv
++, fetchurl
++, fetchpatch
++, gmp
++, ntl
++, cddlib
 +}:
 +
-+buildGoModule rec {
-+  pname = "gh-markdown-preview";
-+  version = "1.6.0";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "latte-integrale";
++  version = "1.7.6";
 +
-+  src = fetchFromGitHub {
-+    owner = "yusukebe";
-+    repo = "gh-markdown-preview";
-+    rev = "v${version}";
-+    hash = "sha256-WOdcivT9s1yFOF6oXMaIay4i/zOhlBLxCaID8H3hnJw=";
++  src = fetchurl {
++    url = "https://github.com/latte-int/latte/releases/download/version_${lib.replaceStrings ["."] ["_"] finalAttrs.version}/latte-int-${finalAttrs.version}.tar.gz";
++    sha256 = "sha256-AGwQ6+XVv9ybFZy6YmSkQyhh/nY84F/oIWJKt9P8IXA=";
 +  };
 +
-+  vendorHash = "sha256-O6Q9h5zcYAoKLjuzGu7f7UZY0Y5rL2INqFyJT2QZJ/E=";
-+
-+  ldflags = [
-+    "-s"
-+    "-w"
-+    "-X github.com/yusukebe/gh-markdown-preview/cmd.Version=${version}"
++  patches = [
++    # C++17 compat
++    (fetchpatch {
++      url = "https://github.com/latte-int/latte/commit/6dbf7f07d5c9e1f3afe793f782d191d4465088ae.patch";
++      excludes = [ "code/latte/sqlite/IntegrationDB.h" ];
++      sha256 = "sha256-i7c11y54OLuJ0m7PBnhEoAzJzxC842JU7A6TOtTz06k=";
++    })
 +  ];
 +
-+  # Tests need network
-+  doCheck = false;
-+
-+  passthru.tests = {
-+    version = testers.testVersion { package = gh-markdown-preview; };
-+  };
++  buildInputs = [
++    gmp
++    ntl
++    cddlib
++  ];
 +
 +  meta = {
-+    description = "gh extension to preview Markdown looking like on GitHub";
-+    homepage = "https://github.com/yusukebe/gh-markdown-preview";
-+    changelog = "https://github.com/yusukebe/gh-markdown-preview/releases/tag/${src.rev}";
-+    license = lib.licenses.mit;
++    description = "Software for counting lattice points and integration over convex polytopes";
++    homepage = "https://www.math.ucdavis.edu/~latte/";
++    license = lib.licenses.gpl2;
 +    maintainers = with lib.maintainers; [ amesgen ];
-+    mainProgram = "gh-markdown-preview";
++    platforms = lib.platforms.unix;
 +  };
-+}
-diff --git a/pkgs/tools/misc/gh-markdown-preview/default.nix b/pkgs/tools/misc/gh-markdown-preview/default.nix
++})
+diff --git a/pkgs/development/libraries/science/math/latte-integrale/default.nix b/pkgs/development/libraries/science/math/latte-integrale/default.nix
 deleted file mode 100644
-index a59865239885..000000000000
---- a/pkgs/tools/misc/gh-markdown-preview/default.nix
+index 7eb485974ff2..000000000000
+--- a/pkgs/development/libraries/science/math/latte-integrale/default.nix
 +++ /dev/null
-@@ -1,42 +0,0 @@
+@@ -1,41 +0,0 @@
 -{ lib
--, fetchFromGitHub
--, buildGoModule
--, gh-markdown-preview
--, testers
+-, stdenv
+-, fetchurl
+-, fetchpatch
+-, gmp
+-, ntl
+-, cddlib
 -}:
 -
--buildGoModule rec {
--  pname = "gh-markdown-preview";
--  version = "1.6.0";
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "latte-integrale";
+-  version = "1.7.6";
 -
--  src = fetchFromGitHub {
--    owner = "yusukebe";
--    repo = "gh-markdown-preview";
--    rev = "v${version}";
--    hash = "sha256-WOdcivT9s1yFOF6oXMaIay4i/zOhlBLxCaID8H3hnJw=";
+-  src = fetchurl {
+-    url = "https://github.com/latte-int/latte/releases/download/version_${lib.replaceStrings ["."] ["_"] finalAttrs.version}/latte-int-${finalAttrs.version}.tar.gz";
+-    sha256 = "sha256-AGwQ6+XVv9ybFZy6YmSkQyhh/nY84F/oIWJKt9P8IXA=";
 -  };
 -
--  vendorHash = "sha256-O6Q9h5zcYAoKLjuzGu7f7UZY0Y5rL2INqFyJT2QZJ/E=";
--
--  ldflags = [
--    "-s"
--    "-w"
--    "-X github.com/yusukebe/gh-markdown-preview/cmd.Version=${version}"
+-  patches = [
+-    # C++17 compat
+-    (fetchpatch {
+-      url = "https://github.com/latte-int/latte/commit/6dbf7f07d5c9e1f3afe793f782d191d4465088ae.patch";
+-      excludes = [ "code/latte/sqlite/IntegrationDB.h" ];
+-      sha256 = "sha256-i7c11y54OLuJ0m7PBnhEoAzJzxC842JU7A6TOtTz06k=";
+-    })
 -  ];
 -
--  # Tests need network
--  doCheck = false;
--
--  passthru.tests = {
--    version = testers.testVersion { package = gh-markdown-preview; };
--  };
+-  buildInputs = [
+-    gmp
+-    ntl
+-    cddlib
+-  ];
 -
 -  meta = {
--    description = "gh extension to preview Markdown looking like on GitHub";
--    homepage = "https://github.com/yusukebe/gh-markdown-preview";
--    changelog = "https://github.com/yusukebe/gh-markdown-preview/releases/tag/${src.rev}";
--    license = lib.licenses.mit;
+-    description = "Software for counting lattice points and integration over convex polytopes";
+-    homepage = "https://www.math.ucdavis.edu/~latte/";
+-    license = lib.licenses.gpl2;
 -    maintainers = with lib.maintainers; [ amesgen ];
--    mainProgram = "gh-markdown-preview";
+-    platforms = lib.platforms.unix;
 -  };
--}
+-})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7045414b4b86..95edf6d6994c 100644
+index 95edf6d6994c..c47365e3d0a8 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -1787,8 +1787,6 @@ with pkgs;
-     inherit (darwin.apple_sdk.frameworks) Security;
-   };
+@@ -37404,8 +37404,6 @@ with pkgs;
  
--  gh-markdown-preview = callPackage ../tools/misc/gh-markdown-preview { };
+   rankwidth = callPackage ../development/libraries/science/math/rankwidth { };
+ 
+-  latte-integrale = callPackage ../development/libraries/science/math/latte-integrale { };
 -
-   ghostie = callPackage ../tools/misc/ghostie { };
+   lcalc = callPackage ../development/libraries/science/math/lcalc { };
  
-   glooctl = callPackage ../applications/networking/cluster/glooctl { };
+   lrcalc = callPackage ../applications/science/math/lrcalc { };

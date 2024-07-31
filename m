@@ -1,31 +1,15 @@
-From: "Daru" <mica.tui@proton.me>
+From: "joscha" <joscha@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 025/100] cmd-polkit: fix meta.mainProgram binary
-Date: Wed, 31 Jul 2024 14:22:49 +0000
-Message-ID: <331306.patch.f3b5635d2566@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_026/100]_Merge_pull_request_#296691_from_helsinki-system?= =?utf-8?q?s/feat/restic-systemd-=E2=80=A6?=
+Date: Wed, 31 Jul 2024 14:22:50 +0000
+Message-ID: <331306.patch.d21a082a4d3a@nixpkgs.nixlore.dev>
 In-Reply-To: <331306@nixpkgs.nixlore.dev>
 References: <331306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331306/commits/f3b5635d2566f37ac8c4ceb75a01134f04a2eb60
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331306/commits/d21a082a4d3afb5f8c8df5234c581d26164c237c
 X-GitHub-Login: joscha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/cm/cmd-polkit/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/by-name/cm/cmd-polkit/package.nix b/pkgs/by-name/cm/cmd-polkit/package.nix
-index 0a0c813f919d..4ab3eb53d8ad 100644
---- a/pkgs/by-name/cm/cmd-polkit/package.nix
-+++ b/pkgs/by-name/cm/cmd-polkit/package.nix
-@@ -43,7 +43,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/OmarCastro/cmd-polkit/blob/${finalAttrs.src.rev}/CHANGELOG";
-     license = licenses.lgpl21Only;
-     maintainers = with maintainers; [ daru-san ];
--    mainProgram = "cmd-polkit";
-+    mainProgram = "cmd-polkit-agent";
-     platforms = platforms.linux;
-   };
- })
+[nixlore: commit d21a082a4d3afb5f8c8df5234c581d26164c237c is a merge and has no patch of its own.]

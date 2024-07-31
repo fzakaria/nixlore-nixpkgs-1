@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "dvaerum" <dvaerum@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tests/systemd-boot: fix option bootCounting test evaluation
-Date: Wed, 31 Jul 2024 15:57:54 +0000
-Message-ID: <331321.c2260855858@nixpkgs.nixlore.dev>
-In-Reply-To: <331321@nixpkgs.nixlore.dev>
-References: <331321@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] Added myself to the maintainer-list.nix
+Date: Wed, 31 Jul 2024 15:58:13 +0000
+Message-ID: <331326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331321#issuecomment-2260855858
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331326
+X-GitHub-Login: dvaerum
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test systemd-boot
+A want to add myself as maintainer of package, so I have added myself to the `maintainer-list.nix`
+
+I hope I am doing this correct
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331326
+base-commit: 4cb20719871d4c0e5f1edbca8b287d83e2ae88ca

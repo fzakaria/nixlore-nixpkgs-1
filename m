@@ -1,49 +1,207 @@
-From: "amesgen" <amesgen@users.noreply.github.com>
+From: "amesgen" <amesgen@amesgen.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] Move packages maintained by me to by-name
-Date: Wed, 31 Jul 2024 20:35:23 +0000
-Message-ID: <331374@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] bazecor: move to by-name
+Date: Wed, 31 Jul 2024 20:35:24 +0000
+Message-ID: <331374.patch.52ec421a000b@nixpkgs.nixlore.dev>
+In-Reply-To: <331374@nixpkgs.nixlore.dev>
+References: <331374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331374
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331374/commits/52ec421a000b621f2097e89944f07f1260c760bb
 X-GitHub-Login: amesgen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I originally didn't do this as an [automatic migration](https://github.com/NixOS/nixpkgs/pull/308863#pullrequestreview-2038896038) was announced, but that still might take some time, and moving by-name allows usage of the nice nixpkgs merge boot.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/bazecor/10-dygma.rules |  4 --
+ pkgs/applications/misc/bazecor/default.nix    | 68 -------------------
+ pkgs/by-name/ba/bazecor/10-dygma.rules        |  4 ++
+ pkgs/by-name/ba/bazecor/package.nix           | 68 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 5 files changed, 72 insertions(+), 74 deletions(-)
+ delete mode 100644 pkgs/applications/misc/bazecor/10-dygma.rules
+ delete mode 100644 pkgs/applications/misc/bazecor/default.nix
+ create mode 100644 pkgs/by-name/ba/bazecor/10-dygma.rules
+ create mode 100644 pkgs/by-name/ba/bazecor/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331374
-base-commit: 28f7b56aac8a97a2a33283b7cdc4e8de330c9b61
+diff --git a/pkgs/applications/misc/bazecor/10-dygma.rules b/pkgs/applications/misc/bazecor/10-dygma.rules
+deleted file mode 100644
+index 6805e68c0644..000000000000
+--- a/pkgs/applications/misc/bazecor/10-dygma.rules
++++ /dev/null
+@@ -1,4 +0,0 @@
+-SUBSYSTEMS=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="2201", MODE="0666"
+-SUBSYSTEMS=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="2200", MODE="0666"
+-SUBSYSTEMS=="usb", ATTRS{idVendor}=="35ef", MODE="0666"
+-KERNEL=="hidraw*", ATTRS{idVendor}=="35ef", MODE="0666"
+diff --git a/pkgs/applications/misc/bazecor/default.nix b/pkgs/applications/misc/bazecor/default.nix
+deleted file mode 100644
+index dc74c867c64f..000000000000
+--- a/pkgs/applications/misc/bazecor/default.nix
++++ /dev/null
+@@ -1,68 +0,0 @@
+-{
+-  lib,
+-  appimageTools,
+-  fetchurl,
+-  makeWrapper,
+-}:
+-let
+-  pname = "bazecor";
+-  version = "1.4.2";
+-  src = appimageTools.extract {
+-    inherit pname version;
+-    src = fetchurl {
+-      url = "https://github.com/Dygmalab/Bazecor/releases/download/v${version}/Bazecor-${version}-x64.AppImage";
+-      hash = "sha256-2/GX2p+YhN6XLXl8ORn5Vy5GYjPS1ZkKmSymeUjExLU=";
+-    };
+-
+-    # Workaround for https://github.com/Dygmalab/Bazecor/issues/370
+-    postExtract = ''
+-      substituteInPlace \
+-        $out/usr/lib/bazecor/resources/app/.webpack/main/index.js \
+-        --replace-fail \
+-          'checkUdev=()=>{try{if(c.default.existsSync(f))return c.default.readFileSync(f,"utf-8").trim()===d.trim()}catch(e){u.default.error(e)}return!1}' \
+-          'checkUdev=()=>{return 1}'
+-    '';
+-  };
+-in
+-appimageTools.wrapAppImage {
+-  inherit pname version src;
+-
+-  # also make sure to update the udev rules in ./10-dygma.rules; most recently
+-  # taken from
+-  # https://github.com/Dygmalab/Bazecor/blob/v1.3.11/src/main/utils/udev.ts#L6
+-
+-  extraPkgs = pkgs: [ pkgs.glib ];
+-
+-  # Also expose the udev rules here, so it can be used as:
+-  #   services.udev.packages = [ pkgs.bazecor ];
+-  # to allow non-root modifications to the keyboards.
+-
+-  extraInstallCommands = ''
+-    source "${makeWrapper}/nix-support/setup-hook"
+-    wrapProgram $out/bin/bazecor \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+-
+-    install -m 444 -D ${src}/Bazecor.desktop -t $out/share/applications
+-    install -m 444 -D ${src}/bazecor.png -t $out/share/pixmaps
+-
+-    mkdir -p $out/lib/udev/rules.d
+-    install -m 444 -D ${./10-dygma.rules} $out/lib/udev/rules.d/10-dygma.rules
+-
+-    substituteInPlace $out/share/applications/Bazecor.desktop \
+-      --replace-fail 'Exec=Bazecor' 'Exec=bazecor'
+-  '';
+-
+-  meta = {
+-    description = "Graphical configurator for Dygma Products";
+-    homepage = "https://github.com/Dygmalab/Bazecor";
+-    changelog = "https://github.com/Dygmalab/Bazecor/releases/tag/v${version}";
+-    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+-    license = lib.licenses.gpl3Only;
+-    maintainers = with lib.maintainers; [
+-      amesgen
+-      gcleroux
+-    ];
+-    platforms = [ "x86_64-linux" ];
+-    mainProgram = "bazecor";
+-  };
+-}
+diff --git a/pkgs/by-name/ba/bazecor/10-dygma.rules b/pkgs/by-name/ba/bazecor/10-dygma.rules
+new file mode 100644
+index 000000000000..6805e68c0644
+--- /dev/null
++++ b/pkgs/by-name/ba/bazecor/10-dygma.rules
+@@ -0,0 +1,4 @@
++SUBSYSTEMS=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="2201", MODE="0666"
++SUBSYSTEMS=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="2200", MODE="0666"
++SUBSYSTEMS=="usb", ATTRS{idVendor}=="35ef", MODE="0666"
++KERNEL=="hidraw*", ATTRS{idVendor}=="35ef", MODE="0666"
+diff --git a/pkgs/by-name/ba/bazecor/package.nix b/pkgs/by-name/ba/bazecor/package.nix
+new file mode 100644
+index 000000000000..dc74c867c64f
+--- /dev/null
++++ b/pkgs/by-name/ba/bazecor/package.nix
+@@ -0,0 +1,68 @@
++{
++  lib,
++  appimageTools,
++  fetchurl,
++  makeWrapper,
++}:
++let
++  pname = "bazecor";
++  version = "1.4.2";
++  src = appimageTools.extract {
++    inherit pname version;
++    src = fetchurl {
++      url = "https://github.com/Dygmalab/Bazecor/releases/download/v${version}/Bazecor-${version}-x64.AppImage";
++      hash = "sha256-2/GX2p+YhN6XLXl8ORn5Vy5GYjPS1ZkKmSymeUjExLU=";
++    };
++
++    # Workaround for https://github.com/Dygmalab/Bazecor/issues/370
++    postExtract = ''
++      substituteInPlace \
++        $out/usr/lib/bazecor/resources/app/.webpack/main/index.js \
++        --replace-fail \
++          'checkUdev=()=>{try{if(c.default.existsSync(f))return c.default.readFileSync(f,"utf-8").trim()===d.trim()}catch(e){u.default.error(e)}return!1}' \
++          'checkUdev=()=>{return 1}'
++    '';
++  };
++in
++appimageTools.wrapAppImage {
++  inherit pname version src;
++
++  # also make sure to update the udev rules in ./10-dygma.rules; most recently
++  # taken from
++  # https://github.com/Dygmalab/Bazecor/blob/v1.3.11/src/main/utils/udev.ts#L6
++
++  extraPkgs = pkgs: [ pkgs.glib ];
++
++  # Also expose the udev rules here, so it can be used as:
++  #   services.udev.packages = [ pkgs.bazecor ];
++  # to allow non-root modifications to the keyboards.
++
++  extraInstallCommands = ''
++    source "${makeWrapper}/nix-support/setup-hook"
++    wrapProgram $out/bin/bazecor \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
++
++    install -m 444 -D ${src}/Bazecor.desktop -t $out/share/applications
++    install -m 444 -D ${src}/bazecor.png -t $out/share/pixmaps
++
++    mkdir -p $out/lib/udev/rules.d
++    install -m 444 -D ${./10-dygma.rules} $out/lib/udev/rules.d/10-dygma.rules
++
++    substituteInPlace $out/share/applications/Bazecor.desktop \
++      --replace-fail 'Exec=Bazecor' 'Exec=bazecor'
++  '';
++
++  meta = {
++    description = "Graphical configurator for Dygma Products";
++    homepage = "https://github.com/Dygmalab/Bazecor";
++    changelog = "https://github.com/Dygmalab/Bazecor/releases/tag/v${version}";
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [
++      amesgen
++      gcleroux
++    ];
++    platforms = [ "x86_64-linux" ];
++    mainProgram = "bazecor";
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8c1fc93249ff..09ec5802f303 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -334,8 +334,6 @@ with pkgs;
+ 
+   bakelite = callPackage ../tools/backup/bakelite { };
+ 
+-  bazecor = callPackage ../applications/misc/bazecor { };
+-
+   bearer = callPackage ../development/tools/bearer { };
+ 
+   benthos = callPackage ../development/tools/benthos { };

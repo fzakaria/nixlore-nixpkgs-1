@@ -1,15 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] presenterm: 0.7.0 -> 0.8.0
-Date: Wed, 31 Jul 2024 12:58:33 +0000
-Message-ID: <330868.merged.1722430713@nixpkgs.nixlore.dev>
-In-Reply-To: <330868@nixpkgs.nixlore.dev>
-References: <330868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipeline: init at 1.15.0
+Date: Wed, 31 Jul 2024 13:02:51 +0000
+Message-ID: <331039.rc1698473163@nixpkgs.nixlore.dev>
+In-Reply-To: <331039.rc1698410761@nixpkgs.nixlore.dev>
+References: <331039@nixpkgs.nixlore.dev> <331039.rc1698410761@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330868
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331039#discussion_r1698473163
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f2cc8828aec0f470dd69581d95cb8d54439b707.
+> diff --git a/pkgs/by-name/pi/pipeline/package.nix b/pkgs/by-name/pi/pipeline/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    glib
+> +    pkg-config
+> +    desktop-file-utils
+> +    appstream
+> +    ninja
+> +    rustc
+> +    cargo
+> +    openssl
+
+upstream has a flake where it defines the build process.

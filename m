@@ -1,150 +1,96 @@
 From: "Dennis Wuitz" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/22] python3Packages.deepface: init at 0.0.92
-Date: Wed, 31 Jul 2024 00:43:42 +0000
-Message-ID: <331179.patch.a462817648ff@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/22] python3Packages.mtcnn: init at 0.1.1
+Date: Wed, 31 Jul 2024 00:43:43 +0000
+Message-ID: <331179.patch.f777d6bcaac9@nixpkgs.nixlore.dev>
 In-Reply-To: <331179@nixpkgs.nixlore.dev>
 References: <331179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331179/commits/a462817648ff56aeaa43d375d8c40f92ea43f16c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331179/commits/f777d6bcaac9a90ac348a82c47e1f4283485d80f
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/deepface/default.nix       | 111 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 113 insertions(+)
- create mode 100644 pkgs/development/python-modules/deepface/default.nix
+ .../python-modules/mtcnn/default.nix          | 57 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mtcnn/default.nix
 
-diff --git a/pkgs/development/python-modules/deepface/default.nix b/pkgs/development/python-modules/deepface/default.nix
+diff --git a/pkgs/development/python-modules/mtcnn/default.nix b/pkgs/development/python-modules/mtcnn/default.nix
 new file mode 100644
-index 000000000000..c93d479e8e5d
+index 000000000000..b3dbd42b801f
 --- /dev/null
-+++ b/pkgs/development/python-modules/deepface/default.nix
-@@ -0,0 +1,111 @@
++++ b/pkgs/development/python-modules/mtcnn/default.nix
+@@ -0,0 +1,57 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  fire,
-+  flask,
-+  flask-cors,
-+  gdown,
-+  gunicorn,
 +  keras,
-+  mtcnn,
-+  numpy,
 +  opencv4,
-+  pandas,
-+  pillow,
 +  pythonOlder,
-+  requests,
-+  retinaface,
-+  tensorflow,
-+  tqdm,
++  setuptools,
++  pytestCheckHook,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "deepface";
-+  version = "0.0.92";
-+  format = "setuptools";
++buildPythonPackage {
++  pname = "mtcnn";
++  version = "0.1.1";
++  pyproject = true;
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "serengil";
-+    repo = "deepface";
-+    rev = "v${version}";
-+    hash = "sha256-Vjm8lfpGyJ7/1CUwIvxXxHqwmv0+iKewYV3vE08gpPQ=";
++    owner = "ipazc";
++    repo = "mtcnn";
++    # No tags / releases; using commit: https://github.com/ipazc/mtcnn/commit/3208d443a8f01d317c65d7c97a03bc0a6143c41d
++    rev = "3208d443a8f01d317c65d7c97a03bc0a6143c41d";
++    hash = "sha256-GXUrLJ5XD6V2hT/gjyYSuh/CMMw2xIXKBsYFvQmbLYs=";
 +  };
 +
 +  postPatch = ''
-+    # prevent collisions
 +    substituteInPlace setup.py \
-+      --replace-fail "data_files=[(\"\", [\"README.md\", \"requirements.txt\", \"package_info.json\"])]," ""
++      --replace-fail "setup, setuptools" "setup, find_packages"\
++      --replace-fail "setuptools.find_packages" "find_packages"\
++      --replace-fail "opencv-python>=4.1.0" ""\
++      --replace-fail "keras>=2.0.0" ""\
++      --replace-fail "tests_require=['nose']," ""
 +
 +    # https://github.com/tensorflow/tensorflow/issues/15736
-+    for x in \
-+      deepface/basemodels/DeepID.py \
-+      deepface/extendedmodels/Age.py \
-+      deepface/extendedmodels/Race.py \
-+      deepface/basemodels/FbDeepFace.py \
-+      deepface/basemodels/Facenet.py \
-+      deepface/models/FacialRecognition.py \
-+      deepface/extendedmodels/Gender.py \
-+      deepface/models/Demography.py \
-+      deepface/extendedmodels/Emotion.py \
-+      deepface/basemodels/ArcFace.py \
-+      deepface/basemodels/GhostFaceNet.py \
-+      deepface/basemodels/OpenFace.py \
-+      deepface/basemodels/VGGFace.py
-+    do
-+      substituteInPlace $x \
-+        --replace-fail "tensorflow.keras" "tensorflow.python.keras"
-+    done
-+
-+    substituteInPlace deepface/modules/preprocessing.py \
++    substituteInPlace mtcnn/network/factory.py \
 +      --replace-fail "tensorflow." ""
-+
-+    substituteInPlace deepface/basemodels/OpenFace.py \
-+      --replace-fail ", BatchNormalization" "" \
-+      --replace-fail "# pylint: disable=unnecessary-lambda" "from keras.layers import BatchNormalization"
-+
-+    substituteInPlace deepface/basemodels/ArcFace.py \
-+      --replace-fail "BatchNormalization," "" \
-+      --replace-fail "# pylint: disable=too-few-public-methods" "from keras.layers import BatchNormalization"
-+
-+    substituteInPlace deepface/basemodels/GhostFaceNet.py \
-+      --replace-fail "BatchNormalization," "" \
-+      --replace-fail "# pylint: disable=line-too-long, too-few-public-methods, no-else-return, unsubscriptable-object, comparison-with-callable" "from keras.layers import BatchNormalization"
-+
-+    substituteInPlace deepface/basemodels/Facenet.py \
-+      --replace-fail "from tensorflow.python.keras.layers import BatchNormalization" "from keras.layers import BatchNormalization" \
 +  '';
 +
++  build-system = [ setuptools ];
++
 +  propagatedBuildInputs = [
-+    fire
-+    flask
-+    flask-cors
-+    gdown
-+    gunicorn
 +    keras
-+    mtcnn
-+    numpy
 +    opencv4
-+    pandas
-+    pillow
-+    requests
-+    retinaface
-+    tensorflow
-+    tqdm
 +  ];
 +
-+  # requires internet connection
-+  doCheck = false;
++  pythonImportsCheck = [ "mtcnn" ];
 +
-+  pythonImportsCheck = [ "deepface" ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  meta = with lib; {
-+    description = "A Lightweight Face Recognition and Facial Attribute Analysis (Age, Gender, Emotion and Race) Library for Python";
-+    homepage = "https://github.com/serengil/deepface";
-+    changelog = "https://github.com/serengil/deepface/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ derdennisop ];
++  meta = {
++    description = "MTCNN face detection implementation for TensorFlow, as a PIP package";
++    homepage = "https://github.com/ipazc/mtcnn";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ derdennisop ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9f14f3dbf1fb..e85d8562990f 100644
+index 80c03faf8f4b..85855ac32593 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -2963,6 +2963,8 @@ self: super: with self; {
+@@ -7989,6 +7989,8 @@ self: super: with self; {
  
-   deepdish = callPackage ../development/python-modules/deepdish { };
+   msrest = callPackage ../development/python-modules/msrest { };
  
-+  deepface = callPackage ../development/python-modules/deepface { };
++  mtcnn = callPackage ../development/python-modules/mtcnn { };
 +
-   deepl = callPackage ../development/python-modules/deepl { };
+   mt-940 = callPackage ../development/python-modules/mt-940 { };
  
-   deepmerge = callPackage ../development/python-modules/deepmerge { };
+   mullvad-api = callPackage ../development/python-modules/mullvad-api { };

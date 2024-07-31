@@ -1,17 +1,15 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kikit
-Date: Wed, 31 Jul 2024 13:00:12 +0000
-Message-ID: <325220.c2260469577@nixpkgs.nixlore.dev>
-In-Reply-To: <325220@nixpkgs.nixlore.dev>
-References: <325220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdiskinfo: init at 0.2
+Date: Wed, 31 Jul 2024 13:02:16 +0000
+Message-ID: <325304.c2260473937@nixpkgs.nixlore.dev>
+In-Reply-To: <325304@nixpkgs.nixlore.dev>
+References: <325304@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325220#issuecomment-2260469577
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325304#issuecomment-2260473937
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I checked it again recently, and this time it seems that wx-python is causing the problem:
-
-You can pin python to 3.11 as we did for example [for grass](https://github.com/NixOS/nixpkgs/pull/325731/commits/1e0e33c132dbc1ddb852a3bcb6a6429087060321)
+I think you applied the wrong formatter, did you used `nixfmt-rfc-style`?

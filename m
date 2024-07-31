@@ -1,27 +1,15 @@
-From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywebcopy: init at 7.0.2
-Date: Wed, 31 Jul 2024 11:30:17 +0000
-Message-ID: <331157.rc1698353724@nixpkgs.nixlore.dev>
-In-Reply-To: <331157.rc1698348027@nixpkgs.nixlore.dev>
-References: <331157@nixpkgs.nixlore.dev> <331157.rc1698348027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.streetsidesoftware.code-spell-checker: 4.0.4 -> 4.0.5
+Date: Wed, 31 Jul 2024 11:31:21 +0000
+Message-ID: <331222.merged.1722425481@nixpkgs.nixlore.dev>
+In-Reply-To: <331222@nixpkgs.nixlore.dev>
+References: <331222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331157#discussion_r1698353724
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331222
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pywebcopy/default.nix b/pkgs/development/python-modules/pywebcopy/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    owner = "rajatomar788";
-> +    repo = "pywebcopy";
-> +    rev = "v${version}";
-> +    hash = "sha256-XTPk3doF9dqImsLtTB03YKMWLzQrJpJtjNXe+691rZo=";
-> +  };
-> +
-> +  postPatch = ''
-> +    touch requirements.txt
-
-Fixed.
+Merged into master as 4b85d78d6c25ddb21d2e7b60e8d7b4b134a0e7f9.

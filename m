@@ -1,33 +1,54 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: 256.2 -> 256.4, bootctl update regression fix
-Date: Wed, 31 Jul 2024 02:11:46 +0000
-Message-ID: <331186.rc1697803593@nixpkgs.nixlore.dev>
-In-Reply-To: <331186.patch.89700ef3d9db@nixpkgs.nixlore.dev>
-References: <331186@nixpkgs.nixlore.dev> <331186.patch.89700ef3d9db@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] forgejo: refactor to support multiple versions, 7.0.5 -> 8.0.0, forgejo-lts: init at 7.0.6
+Date: Wed, 31 Jul 2024 02:13:19 +0000
+Message-ID: <331187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331186#discussion_r1697803593
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331187
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/systemd/default.nix b/pkgs/os-specific/linux/systemd/default.nix
-> @@ -231,17 +231,11 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -
-> -    # https://github.com/systemd/systemd/pull/33400
-> -    (fetchpatch {
-> -      url = "https://github.com/systemd/systemd/compare/051d462b42fe6c27824046c15cd3c84fa5afe05b..5e2d802c018f0b6d5dd58745f64d6958fa261096.patch";
-> -      hash = "sha256-drGAnx+ECixOjIP0DUSbCG/emUgoVips9WQL5ny3NKQ=";
-> +    # https://github.com/systemd/systemd/issues/33392
-> +    (fetchpatch2 {
-> +      url = "https://github.com/systemd/systemd/commit/f8b02a56febf14adf2474875a1b6625f1f346a6f.patch";
+## Description of changes
 
-```suggestion
-      url = "https://github.com/systemd/systemd/commit/f8b02a56febf14adf2474875a1b6625f1f346a6f.patch?full_index=1";
-```
+https://codeberg.org/forgejo/forgejo/releases/tag/v7.0.6
 
-(and hash ofc would change)
+https://codeberg.org/forgejo/forgejo/releases/tag/v8.0.0
 
-ref https://github.com/NixOS/nixpkgs/issues/257446#issuecomment-1736563091
+The general structure is copied from `incus` and `incus-lts`.
+@adamcstephens messaged me on Matrix shortly after the release announcement to coordinate, and we settled on something like this.
+
+Note that @adamcstephens did not take a look at this yet, so whoever reviews this, don't consider this to be set in stone or anything :)
+
+Please refer to the commit messages for details.
+
+Edit: It's getting late for me, so it's probably for the better not to spend a bunch on time on release notes just yet.
+I suppose we work on them once everyone agreed on the new structure and defaults. Maybe even in a follow-up PR^^
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331187
+base-commit: 710c0b2e0ae737ef6c2c60f871c8486ad148a30c

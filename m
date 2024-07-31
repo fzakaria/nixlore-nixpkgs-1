@@ -1,27 +1,27 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/21] noto-sans-math: init at 3.000
-Date: Wed, 31 Jul 2024 17:34:20 +0000
-Message-ID: <331341.patch.aa315256ca03@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/21] noto-sans-adlam: init at 3.002
+Date: Wed, 31 Jul 2024 17:34:21 +0000
+Message-ID: <331341.patch.8602a95a7679@nixpkgs.nixlore.dev>
 In-Reply-To: <331341@nixpkgs.nixlore.dev>
 References: <331341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331341/commits/aa315256ca0380460509a18164b1a9fa100e81b9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331341/commits/8602a95a7679aa95699c47fd7c931d7d23f687aa
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/noto-sans-math/package.nix | 42 ++++++++++++++++++++++
+ pkgs/by-name/no/noto-sans-adlam/package.nix | 42 +++++++++++++++++++++
  1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/no/noto-sans-math/package.nix
+ create mode 100644 pkgs/by-name/no/noto-sans-adlam/package.nix
 
-diff --git a/pkgs/by-name/no/noto-sans-math/package.nix b/pkgs/by-name/no/noto-sans-math/package.nix
+diff --git a/pkgs/by-name/no/noto-sans-adlam/package.nix b/pkgs/by-name/no/noto-sans-adlam/package.nix
 new file mode 100644
-index 000000000000..e201087dfafe
+index 000000000000..1d030c6eb4a8
 --- /dev/null
-+++ b/pkgs/by-name/no/noto-sans-math/package.nix
++++ b/pkgs/by-name/no/noto-sans-adlam/package.nix
 @@ -0,0 +1,42 @@
 +{
 +  lib,
@@ -33,17 +33,17 @@ index 000000000000..e201087dfafe
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "noto-sans-math";
-+  version = "3.000";
++  pname = "noto-sans-adlam";
++  version = "3.002";
 +
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "notofonts";
-+    repo = "math";
-+    tag = "NotoSansMath-v${finalAttrs.version}";
-+    hash = "sha256-cQV8/yerTYazp2n7kWCGNd89/3eQLNI/h978hd4eZYA=";
++    repo = "adlam";
++    tag = "NotoSansAdlam-v${finalAttrs.version}";
++    hash = "sha256-VI5mlCzRHCjzqENwepo3BPCLOzdBPmlBLx8+IyxUNS4=";
 +  };
 +
 +  env.GITHUB_REF = finalAttrs.src.rev;
@@ -53,13 +53,13 @@ index 000000000000..e201087dfafe
 +    installFonts
 +  ];
 +
-+  fontName = "sans-math";
++  fontName = "sans-adlam";
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "NotoSansMath-v"; };
++  passthru.updateScript = gitUpdater { rev-prefix = "NotoSansAdlam-v"; };
 +
 +  meta = {
-+    description = "Font that contains symbols for mathematical notation";
-+    homepage = "https://fonts.google.com/noto/specimen/Noto+Sans+Math";
++    description = "Joining (cursive) unmodulated (“sans serif”) design for texts in the African Adlam script";
++    homepage = "https://fonts.google.com/noto/specimen/Noto+Sans+Adlam";
 +    license = lib.licenses.ofl;
 +    platforms = lib.platforms.all;
 +    maintainers = [ lib.maintainers.jopejoe1 ];

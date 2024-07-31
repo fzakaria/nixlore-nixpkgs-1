@@ -1,13 +1,13 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atlauncher: build from source
-Date: Wed, 31 Jul 2024 06:51:52 +0000
-Message-ID: <327592.rc1697992117@nixpkgs.nixlore.dev>
-In-Reply-To: <327592.patch.c6ede05a87d8@nixpkgs.nixlore.dev>
-References: <327592@nixpkgs.nixlore.dev> <327592.patch.c6ede05a87d8@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 07:27:40 +0000
+Message-ID: <327592.rc1698032897@nixpkgs.nixlore.dev>
+In-Reply-To: <327592.rc1697992117@nixpkgs.nixlore.dev>
+References: <327592@nixpkgs.nixlore.dev> <327592.rc1697992117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327592#discussion_r1697992117
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327592#discussion_r1698032897
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -stdenvNoCC.mkDerivation (finalAttrs: {
 
-why get rid of finalAttrs? it would make version pinning much easier
+Can you educate me on that? The `let in` syntax is a personal preference of mine and I didn't see any notion against it yet.

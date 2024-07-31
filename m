@@ -1,15 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.145.1 -> 0.146.3
-Date: Wed, 31 Jul 2024 19:47:26 +0000
-Message-ID: <331354.c2261323985@nixpkgs.nixlore.dev>
-In-Reply-To: <331354@nixpkgs.nixlore.dev>
-References: <331354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mitogen: 0.3.7 -> 0.3.8
+Date: Wed, 31 Jul 2024 19:48:21 +0000
+Message-ID: <331203.r2211003356@nixpkgs.nixlore.dev>
+In-Reply-To: <331203@nixpkgs.nixlore.dev>
+References: <331203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331354#issuecomment-2261323985
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331203#pullrequestreview-2211003356
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-![image](https://github.com/user-attachments/assets/ec27310b-041c-43fe-9acb-c12133b465dc)
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jaq: 1.5.1 -> 1.6.0
-Date: Wed, 31 Jul 2024 11:42:32 +0000
-Message-ID: <331270.patch.42e1111aff03@nixpkgs.nixlore.dev>
-In-Reply-To: <331270@nixpkgs.nixlore.dev>
-References: <331270@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nexusmods-app: 0.4.1 -> 0.6.1
+Date: Wed, 31 Jul 2024 11:42:41 +0000
+Message-ID: <331150.rc1698368777@nixpkgs.nixlore.dev>
+In-Reply-To: <331150.patch.631c290176cd@nixpkgs.nixlore.dev>
+References: <331150@nixpkgs.nixlore.dev> <331150.patch.631c290176cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331270/commits/42e1111aff039355d057af5d239a5fdade9bf14b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#discussion_r1698368777
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/jaq/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -1,114 +1,167 @@
+> [...]
+>        associate-nxm = runCommand "${pname}-test-associate-nxm" { } ''
+> -        ${nexusmods-app}/bin/${nexusmods-app.meta.mainProgram} associate-nxm
+> +        ${nexusmods-app}/bin/${meta.mainProgram} associate-nxm
+>          touch $out
+>        '';
+>        list-tools = runCommand "${pname}-test-list-tools" { } ''
+> -        ${nexusmods-app}/bin/${nexusmods-app.meta.mainProgram} list-tools
+> +        ${nexusmods-app}/bin/${meta.mainProgram} list-tools
 
-diff --git a/pkgs/development/tools/jaq/default.nix b/pkgs/development/tools/jaq/default.nix
-index b8eeb18f5213..8304303d301f 100644
---- a/pkgs/development/tools/jaq/default.nix
-+++ b/pkgs/development/tools/jaq/default.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "jaq";
--  version = "1.5.1";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "01mf02";
-     repo = "jaq";
-     rev = "v${version}";
--    hash = "sha256-i/VCr12ThKkT8L2lvzWiPD2Ir1WLcbgGYVsUDRgzGLs=";
-+    hash = "sha256-VD10BO7bxTmD1A1AZsiEiYBsVhAKlXxdHNMmXqpvpKM=";
-   };
- 
--  cargoHash = "sha256-3F95yv4D2FLuT7+e0LJ0NQ8bjsirCF/qsO0V7WdJS5M=";
-+  cargoHash = "sha256-7MK0iLBpjvWE7UH5Tb3qIm2XnEVsAvBy34Ed4wHagZQ=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.apple_sdk.frameworks.Security
+metaMainprogram should not really be used like this. It falls under the same category as pname. Just write the bvinary name out.

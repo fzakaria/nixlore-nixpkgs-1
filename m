@@ -1,37 +1,25 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.mizani: 0.11.4 -> 0.12.0
-Date: Wed, 31 Jul 2024 14:33:16 +0000
-Message-ID: <331287.c2260669108@nixpkgs.nixlore.dev>
-In-Reply-To: <331287@nixpkgs.nixlore.dev>
-References: <331287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.grep-ast: init at 0.3.3
+Date: Wed, 31 Jul 2024 14:35:15 +0000
+Message-ID: <331173.rc1698628044@nixpkgs.nixlore.dev>
+In-Reply-To: <331173.rc1698605896@nixpkgs.nixlore.dev>
+References: <331173@nixpkgs.nixlore.dev> <331173.rc1698605896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331287#issuecomment-2260669108
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331173#discussion_r1698628044
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331287` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/tree-sitter0_21/default.nix b/pkgs/development/python-modules/tree-sitter0_21/default.nix
+> @@ -30,6 +31,10 @@ buildPythonPackage rec {
+>  
+>    pythonImportsCheck = [ "tree_sitter" ];
+>  
+> +  # Needed explicitly for Python >= 3.12 as tree-sitter provides
+> +  # calls to distutils functions to compile language files
+> +  propagatedBuildInputs = [ distutils ];
+> +
 
-  2 packages marked as broken and skipped:
-
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-
-  14 packages built:
-
-- python311Packages.bsuite
-- python311Packages.bsuite.dist
-- python311Packages.mizani
-- python311Packages.mizani.dist
-- python311Packages.plotnine
-- python311Packages.plotnine.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.bsuite
-- python312Packages.bsuite.dist
-- python312Packages.mizani
-- python312Packages.mizani.dist
-- python312Packages.plotnine
-- python312Packages.plotnine.dist
+distutils is required for tree-sitter 0.21 to work. It was removed from the core library in Python 3.12, so it's not really an optional dependency here.

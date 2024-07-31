@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.django-debug-toolbar: 4.4.2 -> 4.4.6
-Date: Wed, 31 Jul 2024 22:13:33 +0000
-Message-ID: <328092.merged.1722464013@nixpkgs.nixlore.dev>
-In-Reply-To: <328092@nixpkgs.nixlore.dev>
-References: <328092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg_7-full: Enable xev{d,e} on Darwin systems
+Date: Wed, 31 Jul 2024 22:24:34 +0000
+Message-ID: <328428.c2261560272@nixpkgs.nixlore.dev>
+In-Reply-To: <328428@nixpkgs.nixlore.dev>
+References: <328428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328092
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328428#issuecomment-2261560272
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e5d6012030598812b68c6059a3bd33e089f2d848.
+If defaulting the features to `? !xev{d,e}.meta.broken` is preferred I'm perfectly fine with updating this PR. Just let me know what direction is preferred : )

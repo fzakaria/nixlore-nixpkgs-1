@@ -1,15 +1,27 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] {qt5,qt6}.qtwebengine: add patches for FFmpeg 7
-Date: Wed, 31 Jul 2024 18:26:40 +0000
-Message-ID: <330648.c2261152577@nixpkgs.nixlore.dev>
-In-Reply-To: <330648@nixpkgs.nixlore.dev>
-References: <330648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygatt: drop nose
+Date: Wed, 31 Jul 2024 18:27:13 +0000
+Message-ID: <330688.rc1698936103@nixpkgs.nixlore.dev>
+In-Reply-To: <330688.rc1698925753@nixpkgs.nixlore.dev>
+References: <330688@nixpkgs.nixlore.dev> <330688.rc1698925753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330648#issuecomment-2261152577
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330688#discussion_r1698936103
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No, I have not looked into it at all yet. Feel free to.
+> diff --git a/pkgs/development/python-modules/pygatt/default.nix b/pkgs/development/python-modules/pygatt/default.nix
+> @@ -2,51 +2,56 @@
+> [...]
+> -    # Not support for Python < 3.4
+>      substituteInPlace setup.py \
+> -      --replace-fail "'enum-compat'" "" \
+> -      --replace-fail "'coverage >= 3.7.1'," "" \
+> -      --replace-fail "'nose >= 1.3.7'" ""
+> -    substituteInPlace tests/bgapi/test_bgapi.py \
+> -       --replace-fail "assertEquals" "assertEqual"
+> +      --replace-fail '"coverage == 5.5", ' ""
+
+nope sadly

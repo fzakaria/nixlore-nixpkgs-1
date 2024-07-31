@@ -1,64 +1,130 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nexusmods-app: refactor the unfree variant
-Date: Wed, 31 Jul 2024 19:25:00 +0000
-Message-ID: <331355@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] nexusmods-app: reformat
+Date: Wed, 31 Jul 2024 19:25:01 +0000
+Message-ID: <331355.patch.7166d5242f80@nixpkgs.nixlore.dev>
+In-Reply-To: <331355@nixpkgs.nixlore.dev>
+References: <331355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331355
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331355/commits/7166d5242f80a0ea5aff8dbbe04e92946be79e25
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Reformat with nixfmt
-- ~~Cherry picked some fixes by @corngood.
-  If #327651 is merged before this, they can be dropped in a rebase.~~
-- Removed the `enableUnfree` argument; instead users should override the `_7zz` argument.
-- Refactor **nexusmods-app-unfree**'s implementation to use `override` instead of `callPackage`
-- Set **nexusmods-app-unfree**'s `pname` using `overrideAttrs`
-- Add a long description, which varies depending on `_7zz.meta.unfree`
-  - This attempts to warn users that the free variant doesn't support RAR archive mods
-  - It also documents how to enable RAR support
-
-Merging this early should hopefully make #331150 easier to work on and review.
-
-See also: #327651 #331150
-Closes #321405
-
-cc @l0b0 @corngood @GGG-KILLER @erri120
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Format using nixfmt
+- Apply other minor formatting tweaks
+- Simplify `--filter` test flag definition
 ---
+ pkgs/by-name/ne/nexusmods-app/package.nix | 69 +++++++++++------------
+ 1 file changed, 33 insertions(+), 36 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331355
-base-commit: 7bf351fe7ee8b3bde921755dcc928c3c9f35ba56
+diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+index 6cb9dd5bc1ed..565f4f5d5f72 100644
+--- a/pkgs/by-name/ne/nexusmods-app/package.nix
++++ b/pkgs/by-name/ne/nexusmods-app/package.nix
+@@ -1,26 +1,24 @@
+-{ _7zz
+-, buildDotnetModule
+-, copyDesktopItems
+-, desktop-file-utils
+-, dotnetCorePackages
+-, fetchFromGitHub
+-, fontconfig
+-, lib
+-, libICE
+-, libSM
+-, libX11
+-, nexusmods-app
+-, runCommand
+-, enableUnfree ? false # Set to true to support RAR format mods
++{
++  _7zz,
++  buildDotnetModule,
++  copyDesktopItems,
++  desktop-file-utils,
++  dotnetCorePackages,
++  fetchFromGitHub,
++  fontconfig,
++  lib,
++  libICE,
++  libSM,
++  libX11,
++  nexusmods-app,
++  runCommand,
++  enableUnfree ? false, # Set to true to support RAR format mods
+ }:
+ let
+-  _7zzWithOptionalUnfreeRarSupport = _7zz.override {
+-    inherit enableUnfree;
+-  };
++  _7zzWithOptionalUnfreeRarSupport = _7zz.override { inherit enableUnfree; };
+ in
+ buildDotnetModule rec {
+   pname = "nexusmods-app";
+-
+   version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+@@ -39,9 +37,7 @@ buildDotnetModule rec {
+   projectFile = "src/NexusMods.App/NexusMods.App.csproj";
+   testProjectFile = "NexusMods.App.sln";
+ 
+-  nativeBuildInputs = [
+-    copyDesktopItems
+-  ];
++  nativeBuildInputs = [ copyDesktopItems ];
+ 
+   nugetDeps = ./deps.nix;
+ 
+@@ -61,7 +57,7 @@ buildDotnetModule rec {
+   '';
+ 
+   makeWrapperArgs = [
+-    "--prefix PATH : ${lib.makeBinPath [desktop-file-utils]}"
++    "--prefix PATH : ${lib.makeBinPath [ desktop-file-utils ]}"
+     "--set APPIMAGE $out/bin/${meta.mainProgram}" # Make associating with nxm links work on Linux
+   ];
+ 
+@@ -72,26 +68,27 @@ buildDotnetModule rec {
+     libX11
+   ];
+ 
+-  executables = [
+-    nexusmods-app.meta.mainProgram
+-  ];
++  executables = [ nexusmods-app.meta.mainProgram ];
+ 
+   doCheck = true;
+ 
+   dotnetTestFlags = [
+     "--environment=USER=nobody"
+-    (lib.strings.concatStrings [
++    (
+       "--filter="
+-      (lib.strings.concatStrings (lib.strings.intersperse "&" ([
+-        "Category!=Disabled"
+-        "FlakeyTest!=True"
+-        "RequiresNetworking!=True"
+-        "FullyQualifiedName!=NexusMods.UI.Tests.ImageCacheTests.Test_LoadAndCache_RemoteImage"
+-        "FullyQualifiedName!=NexusMods.UI.Tests.ImageCacheTests.Test_LoadAndCache_ImageStoredFile"
+-      ] ++ lib.optionals (! enableUnfree) [
+-        "FullyQualifiedName!=NexusMods.Games.FOMOD.Tests.FomodXmlInstallerTests.InstallsFilesSimple_UsingRar"
+-       ])))
+-    ])
++      + lib.strings.concatStringsSep "&" (
++        [
++          "Category!=Disabled"
++          "FlakeyTest!=True"
++          "RequiresNetworking!=True"
++          "FullyQualifiedName!=NexusMods.UI.Tests.ImageCacheTests.Test_LoadAndCache_RemoteImage"
++          "FullyQualifiedName!=NexusMods.UI.Tests.ImageCacheTests.Test_LoadAndCache_ImageStoredFile"
++        ]
++        ++ lib.optionals (!enableUnfree) [
++          "FullyQualifiedName!=NexusMods.Games.FOMOD.Tests.FomodXmlInstallerTests.InstallsFilesSimple_UsingRar"
++        ]
++      )
++    )
+   ];
+ 
+   passthru = {

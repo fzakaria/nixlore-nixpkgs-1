@@ -1,44 +1,47 @@
-From: "Arian van Putten" <arian.vanputten@gmail.com>
+From: "pallix" <pallix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] nixos/ananicy: force unified cgroup hierachy
-Date: Wed, 31 Jul 2024 10:01:06 +0000
-Message-ID: <331248.patch.85e4fc50dbb4@nixpkgs.nixlore.dev>
-In-Reply-To: <331248@nixpkgs.nixlore.dev>
-References: <331248@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gp-saml-gui: 20230507 -> 20240731
+Date: Wed, 31 Jul 2024 10:03:08 +0000
+Message-ID: <331249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331248/commits/85e4fc50dbb464bef483dcb421d2ee6f5ffcbcee
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331249
+X-GitHub-Login: pallix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This breaks the functionality of this module but I don't see a way around it
-as 256 dropped support.
+## Description of changes
 
-https://gitlab.com/ananicy-cpp/ananicy-cpp/-/issues/40
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- nixos/modules/services/misc/ananicy.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/nixos/modules/services/misc/ananicy.nix b/nixos/modules/services/misc/ananicy.nix
-index f7ab41fcce61..c38d3ed6e394 100644
---- a/nixos/modules/services/misc/ananicy.nix
-+++ b/nixos/modules/services/misc/ananicy.nix
-@@ -116,7 +116,7 @@ in
-       } // (if ((lib.getName cfg.package) == (lib.getName pkgs.ananicy-cpp)) then {
-         # https://gitlab.com/ananicy-cpp/ananicy-cpp/-/blob/master/src/config.cpp#L12
-         loglevel = mkOD "warn"; # default is info but its spammy
--        cgroup_realtime_workaround = mkOD config.systemd.enableUnifiedCgroupHierarchy;
-+        cgroup_realtime_workaround = true;
-         log_applied_rule = mkOD false;
-       } else {
-         # https://github.com/Nefelim4ag/Ananicy/blob/master/ananicy.d/ananicy.conf
-@@ -125,8 +125,6 @@ in
-       });
- 
-     systemd = {
--      # https://gitlab.com/ananicy-cpp/ananicy-cpp/#cgroups applies to both ananicy and -cpp
--      enableUnifiedCgroupHierarchy = mkDefault false;
-       packages = [ cfg.package ];
-       services."${servicename}" = {
-         wantedBy = [ "default.target" ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331249
+base-commit: 5d62805d747c130710e5cdca3702bb6f7c8ffe76

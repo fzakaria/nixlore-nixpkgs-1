@@ -1,19 +1,27 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] presenterm: 0.7.0 -> 0.8.0
-Date: Wed, 31 Jul 2024 12:16:56 +0000
-Message-ID: <330868.r2210003962@nixpkgs.nixlore.dev>
-In-Reply-To: <330868@nixpkgs.nixlore.dev>
-References: <330868@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipeline: init at 1.15.0
+Date: Wed, 31 Jul 2024 12:17:02 +0000
+Message-ID: <331039.rc1698410761@nixpkgs.nixlore.dev>
+In-Reply-To: <331039.patch.82ab14782892@nixpkgs.nixlore.dev>
+References: <331039@nixpkgs.nixlore.dev> <331039.patch.82ab14782892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330868#pullrequestreview-2210003962
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331039#discussion_r1698410761
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/pi/pipeline/package.nix b/pkgs/by-name/pi/pipeline/package.nix
+> @@ -0,0 +1,84 @@
+> [...]
+> +    glib
+> +    pkg-config
+> +    desktop-file-utils
+> +    appstream
+> +    ninja
+> +    rustc
+> +    cargo
+> +    openssl
 
-Built & tested on `aarch64-darwin`.
-
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+Why do we need openssl in nativeBuildInputs?

@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qxmpp: 1.7.1 -> 1.8.0
-Date: Wed, 31 Jul 2024 11:42:10 +0000
-Message-ID: <331269.patch.665498156521@nixpkgs.nixlore.dev>
-In-Reply-To: <331269@nixpkgs.nixlore.dev>
-References: <331269@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nexusmods-app: 0.4.1 -> 0.6.1
+Date: Wed, 31 Jul 2024 11:42:19 +0000
+Message-ID: <331150.rc1698368391@nixpkgs.nixlore.dev>
+In-Reply-To: <331150.patch.631c290176cd@nixpkgs.nixlore.dev>
+References: <331150@nixpkgs.nixlore.dev> <331150.patch.631c290176cd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331269/commits/6654981565213710fcb7626237de0bb8941e44b6
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#discussion_r1698368391
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/qxmpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -1,114 +1,167 @@
+> [...]
+>    };
+> 
+>    meta = {
+> -    description = "Game mod installer, creator and manager";
+> +    description =
+> +      "Game mod manager, "
+> +      + (if enableUnfree then "includes" else "use the unfree version if you need")
+> +      + " support for mods packaged in RAR files";
 
-diff --git a/pkgs/development/libraries/qxmpp/default.nix b/pkgs/development/libraries/qxmpp/default.nix
-index e4df5d8a1d0e..d8509d7be73d 100644
---- a/pkgs/development/libraries/qxmpp/default.nix
-+++ b/pkgs/development/libraries/qxmpp/default.nix
-@@ -12,13 +12,13 @@
- 
- mkDerivation rec {
-   pname = "qxmpp";
--  version = "1.7.1";
-+  version = "1.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "qxmpp-project";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-e9Uucf0iKR11X35nCPZvf8GuF4k5Ha4huStyylNk3+4=";
-+    sha256 = "sha256-QUIHowMl3YTDQlo58OHXXNaYLI4vuIozYbZnz4EQUmQ=";
-   };
- 
-   nativeBuildInputs = [
+Please just keep the simple description to keep things simple.

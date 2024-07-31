@@ -1,15 +1,31 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages: remove unused arguments
-Date: Wed, 31 Jul 2024 02:09:58 +0000
-Message-ID: <330312.merged.1722391798@nixpkgs.nixlore.dev>
-In-Reply-To: <330312@nixpkgs.nixlore.dev>
-References: <330312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: improve gcc compatibility
+Date: Wed, 31 Jul 2024 02:46:24 +0000
+Message-ID: <330316.rc1697822079@nixpkgs.nixlore.dev>
+In-Reply-To: <330316.patch.019d0919383f@nixpkgs.nixlore.dev>
+References: <330316@nixpkgs.nixlore.dev> <330316.patch.019d0919383f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330312
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330316#discussion_r1697822079
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 710c0b2e0ae737ef6c2c60f871c8486ad148a30c.
+> diff --git a/pkgs/development/compilers/llvm/common/default.nix b/pkgs/development/compilers/llvm/common/default.nix
+> @@ -436,10 +436,16 @@ let
+> [...]
+>                && stdenv.targetPlatform.useLLVM or false
+>              ) "-lunwind"
+> -            ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions";
+> +            ++ lib.optional stdenv.targetPlatform.isWasm "-fno-exceptions"
+> +            ++ lib.optional (lib.versionAtLeast metadata.release_version "17") [
+> +              "-Wno-unused-function"
+> +              "-Wno-unused-private-field"
+> +              "-Wno-implicit-function-declaration"
+
+```suggestion
+              "-Wno-error=unused-function"
+              "-Wno-error=unused-private-field"
+```
+Per-recommendation below.

@@ -1,15 +1,29 @@
-From: "ibizaman" <ibizaman@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Add function to generate a config file with out of band values
-Date: Wed, 31 Jul 2024 11:04:26 +0000
-Message-ID: <328472.c2260255594@nixpkgs.nixlore.dev>
-In-Reply-To: <328472@nixpkgs.nixlore.dev>
-References: <328472@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Bump fprintd-tod and libfprintd-tod
+Date: Wed, 31 Jul 2024 11:29:42 +0000
+Message-ID: <328139.rc1698353067@nixpkgs.nixlore.dev>
+In-Reply-To: <328139.patch.e8c592767784@nixpkgs.nixlore.dev>
+References: <328139@nixpkgs.nixlore.dev> <328139.patch.e8c592767784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328472#issuecomment-2260255594
-X-GitHub-Login: ibizaman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328139#discussion_r1698353067
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added a comment about how I made the tests here https://discourse.nixos.org/t/thoughts-about-uniform-secrets-integration-in-nixos-modules/49623/9?u=ibizaman
+> diff --git a/pkgs/development/libraries/libfprint-2-tod1-vfs0090/default.nix b/pkgs/development/libraries/libfprint-2-tod1-vfs0090/default.nix
+> @@ -1,21 +1,22 @@
+> [...]
+>  
+>    src = fetchFromGitLab {
+>      domain = "gitlab.freedesktop.org";
+>      owner = "3v1n0";
+>      repo = "libfprint-tod-vfs0090";
+> -    rev = "6084a1545589beec0c741200b18b0902cca225ba";
+> -    sha256 = "sha256-tSML/8USd/LuHF/YGLvNgykixF6VYtfE4SXzeV47840=";
+> +    rev = "${version}";
+
+```suggestion
+    rev = version;
+```

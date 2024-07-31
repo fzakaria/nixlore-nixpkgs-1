@@ -1,79 +1,65 @@
 From: "Matt Sturgeon" <matt@sturgeon.me.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] nexusmods-app: refactor "unfree" variant
-Date: Wed, 31 Jul 2024 19:25:03 +0000
-Message-ID: <331355.patch.1148136d3679@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nexusmods-app: add long description
+Date: Wed, 31 Jul 2024 19:25:04 +0000
+Message-ID: <331355.patch.07db828f9643@nixpkgs.nixlore.dev>
 In-Reply-To: <331355@nixpkgs.nixlore.dev>
 References: <331355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331355/commits/1148136d367925d1e72c453eeb8aa95ff0bec8c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331355/commits/07db828f9643680d2ee541e51f9db1094d9bc187
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `override` to pass a `_7zz` with RAR support to the package, instead
-of having an `enableUnfree` package argument.
-
-Use a different `pname` on the unfree package.
-
-Use `_7zz.meta.unfree` internally.
+Add a long description that documents whether or not RAR archive mods
+are supported and how to enable support.
 ---
- pkgs/by-name/ne/nexusmods-app/package.nix | 11 ++++-------
- pkgs/top-level/all-packages.nix           |  5 +++--
- 2 files changed, 7 insertions(+), 9 deletions(-)
+ pkgs/by-name/ne/nexusmods-app/package.nix | 28 ++++++++++++++++++++++-
+ 1 file changed, 27 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
-index 94274c9dbea1..2b9434f849d4 100644
+index 2b9434f849d4..875f17e876bb 100644
 --- a/pkgs/by-name/ne/nexusmods-app/package.nix
 +++ b/pkgs/by-name/ne/nexusmods-app/package.nix
-@@ -12,13 +12,10 @@
-   libX11,
-   nexusmods-app,
-   runCommand,
--  enableUnfree ? false, # Set to true to support RAR format mods
-+  pname ? "nexusmods-app",
- }:
--let
--  _7zzWithOptionalUnfreeRarSupport = _7zz.override { inherit enableUnfree; };
--in
- buildDotnetModule rec {
--  pname = "nexusmods-app";
-+  inherit pname;
-   version = "0.4.1";
- 
-   src = fetchFromGitHub {
-@@ -50,7 +47,7 @@ buildDotnetModule rec {
-   '';
- 
-   postPatch = ''
--    ln --force --symbolic "${lib.getExe _7zzWithOptionalUnfreeRarSupport}" src/ArchiveManagement/NexusMods.FileExtractor/runtimes/linux-x64/native/7zz
-+    ln --force --symbolic "${lib.getExe _7zz}" src/ArchiveManagement/NexusMods.FileExtractor/runtimes/linux-x64/native/7zz
- 
-     # for some reason these tests fail (intermittently?) with a zero timestamp
-     touch tests/NexusMods.UI.Tests/WorkspaceSystem/*.verified.png
-@@ -84,7 +81,7 @@ buildDotnetModule rec {
-           "FullyQualifiedName!=NexusMods.UI.Tests.ImageCacheTests.Test_LoadAndCache_RemoteImage"
-           "FullyQualifiedName!=NexusMods.UI.Tests.ImageCacheTests.Test_LoadAndCache_ImageStoredFile"
-         ]
--        ++ lib.optionals (!enableUnfree) [
-+        ++ lib.optionals (!_7zz.meta.unfree) [
-           "FullyQualifiedName!=NexusMods.Games.FOMOD.Tests.FomodXmlInstallerTests.InstallsFilesSimple_UsingRar"
-         ]
-       )
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 7c55c361b0fb..0e5704c46e80 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -18792,8 +18792,9 @@ with pkgs;
- 
-   nix-build-uncached = callPackage ../development/tools/misc/nix-build-uncached { };
- 
--  nexusmods-app-unfree = callPackage ../by-name/ne/nexusmods-app/package.nix {
--    enableUnfree = true;
-+  nexusmods-app-unfree = nexusmods-app.override {
-+    pname = "nexusmods-app-unfree";
-+    _7zz = _7zz-rar;
+@@ -121,7 +121,6 @@ buildDotnetModule rec {
    };
  
-   nmrpflash = callPackage ../development/embedded/nmrpflash { };
+   meta = {
+-    description = "Game mod installer, creator and manager";
+     mainProgram = "NexusMods.App";
+     homepage = "https://github.com/Nexus-Mods/NexusMods.App";
+     changelog = "https://github.com/Nexus-Mods/NexusMods.App/releases/tag/${src.rev}";
+@@ -131,5 +130,32 @@ buildDotnetModule rec {
+       MattSturgeon
+     ];
+     platforms = lib.platforms.linux;
++    description = "Game mod installer, creator and manager";
++    longDescription = ''
++      A mod installer, creator and manager for all your popular games.
++
++      Currently experimental and undergoing active development,
++      new releases may include breaking changes!
++
++      ${
++        if _7zz.meta.unfree then
++          ''
++            This "unfree" variant includes support for mods packaged as RAR archives.
++          ''
++        else
++          ''
++            It is strongly recommended that you use the "unfree" variant of this package,
++            which provides support for mods packaged as RAR archives.
++
++            You can also enable unrar support manually, by overriding the `_7zz` used:
++
++            ```nix
++            pkgs.nexusmods-app.override {
++              _7zz = pkgs._7zz-rar;
++            }
++            ```
++          ''
++      }
++    '';
+   };
+ }

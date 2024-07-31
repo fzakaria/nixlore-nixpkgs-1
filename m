@@ -1,17 +1,31 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixos/systemd: remove support for legacy cgroup hierachy
-Date: Wed, 31 Jul 2024 11:21:03 +0000
-Message-ID: <331248.rc1698342637@nixpkgs.nixlore.dev>
-In-Reply-To: <331248.rc1698340636@nixpkgs.nixlore.dev>
-References: <331248@nixpkgs.nixlore.dev> <331248.rc1698340636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywebcopy: init at 7.0.2
+Date: Wed, 31 Jul 2024 11:24:10 +0000
+Message-ID: <331157.rc1698346076@nixpkgs.nixlore.dev>
+In-Reply-To: <331157.patch.994f07afddb8@nixpkgs.nixlore.dev>
+References: <331157@nixpkgs.nixlore.dev> <331157.patch.994f07afddb8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331248#discussion_r1698342637
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331157#discussion_r1698346076
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ananicy.nix b/nixos/modules/services/misc/ananicy.nix
+> diff --git a/pkgs/development/python-modules/pywebcopy/default.nix b/pkgs/development/python-modules/pywebcopy/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  setuptools,
+> +  cachecontrol,
+> +  lxml-html-clean,
+> +  requests,
+> +  six,
+> +}:
+> +
+> +python3.pkgs.buildPythonPackage rec {
 
-If this doesn't work with any supported kernel configuration, the module should be removed IMHO.
+```suggestion
+buildPythonPackage rec {
+```
+
+that should also come from callPackage arguments

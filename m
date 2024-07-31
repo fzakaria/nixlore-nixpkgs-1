@@ -1,34 +1,31 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/72] haskellPackages.stan: remove override
-Date: Wed, 31 Jul 2024 21:22:28 +0000
-Message-ID: <331380.patch.9a0fdb1eb7fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/72] haskellPackages.hakyll-filestore: remove override
+Date: Wed, 31 Jul 2024 21:22:29 +0000
+Message-ID: <331380.patch.a3671063679a@nixpkgs.nixlore.dev>
 In-Reply-To: <331380@nixpkgs.nixlore.dev>
 References: <331380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331380/commits/9a0fdb1eb7fd16a02e6ca1025f344bdc147fb10e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331380/commits/a3671063679af637ca0ad34848128e42e3bf145f
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 2b46e9ae0d48..cdb2a0c5fbf5 100644
+index cdb2a0c5fbf5..6b5043c610b5 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1894,11 +1894,6 @@ self: super: {
-   # 2024-03-02: vty <5.39 - https://github.com/reflex-frp/reflex-ghci/pull/33
-   reflex-ghci = assert super.reflex-ghci.version == "0.2.0.1"; doJailbreak super.reflex-ghci;
+@@ -1516,8 +1516,6 @@ self: super: {
+   # https://bitbucket.org/rvlm/hakyll-contrib-hyphenation/src/master/
+   # Therefore we jailbreak it.
+   hakyll-contrib-hyphenation = doJailbreak super.hakyll-contrib-hyphenation;
+-  # 2021-10-04: too strict upper bound on Hakyll
+-  hakyll-filestore = doJailbreak super.hakyll-filestore;
  
--  # 2020-11-19: jailbreaking because of pretty-simple bound out of date
--  # https://github.com/kowainik/stan/issues/408
--  # Tests disabled because of: https://github.com/kowainik/stan/issues/409
--  stan = doJailbreak (dontCheck super.stan);
--
-   # Due to tests restricting base in 0.8.0.0 release
-   http-media = doJailbreak super.http-media;
- 
+   # The test suite depends on an impure cabal-install installation in
+   # $HOME, which we don't have in our build sandbox.

@@ -1,18 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitex: 0.10.1 -> 0.10.2
-Date: Wed, 31 Jul 2024 09:25:27 +0000
-Message-ID: <329896.c2260069566@nixpkgs.nixlore.dev>
-In-Reply-To: <329896@nixpkgs.nixlore.dev>
-References: <329896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.validators: 0.28.0 -> 0.33.0
+Date: Wed, 31 Jul 2024 10:06:21 +0000
+Message-ID: <329690.merged.1722420381@nixpkgs.nixlore.dev>
+In-Reply-To: <329690@nixpkgs.nixlore.dev>
+References: <329690@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329896#issuecomment-2260069566
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329690
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjheng merge failed:
-```
-403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
-```
+Merged into staging as 4bb17ce3ce59fa73b3edf050ed57c98cc40dad4d.

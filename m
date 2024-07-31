@@ -1,19 +1,19 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] cinny-desktop: use hashRouter
-Date: Wed, 31 Jul 2024 18:19:33 +0000
-Message-ID: <331078.r2210848609@nixpkgs.nixlore.dev>
-In-Reply-To: <331078@nixpkgs.nixlore.dev>
-References: <331078@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fh: 0.1.10 -> 0.1.16, fix build
+Date: Wed, 31 Jul 2024 18:22:00 +0000
+Message-ID: <331327.c2261144919@nixpkgs.nixlore.dev>
+In-Reply-To: <331327@nixpkgs.nixlore.dev>
+References: <331327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331078#pullrequestreview-2210848609
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331327#issuecomment-2261144919
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 331327` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I can confirm that it fixes the issue on aarch64-darwin, thank you!
+  1 package built:
 
-Reviewed-by: ofalvai <ofalvai@users.noreply.github.com>
+- fh

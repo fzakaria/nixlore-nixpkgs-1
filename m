@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "peterhoeg" <peterhoeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] lomiri.lomiri-camera-app: init at 4.0.6
-Date: Wed, 31 Jul 2024 11:59:40 +0000
-Message-ID: <325639.c2260354197@nixpkgs.nixlore.dev>
-In-Reply-To: <325639@nixpkgs.nixlore.dev>
-References: <325639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unar: 1.10.7 -> 1.10.8
+Date: Wed, 31 Jul 2024 18:24:31 +0000
+Message-ID: <325790.c2261149190@nixpkgs.nixlore.dev>
+In-Reply-To: <325790@nixpkgs.nixlore.dev>
+References: <325790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325639#issuecomment-2260354197
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325790#issuecomment-2261149190
+X-GitHub-Login: peterhoeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #331273
+> The unar and lsar commands still report themselves as 1.10.7 due to a hardcoded version number in the makefile, this is easily patched if needed.
+
+Yes please!

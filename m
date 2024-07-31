@@ -1,17 +1,27 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/11] volk: 3.0.0 -> 3.1.2
-Date: Wed, 31 Jul 2024 09:43:59 +0000
-Message-ID: <330477.rc1698225590@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 09:44:27 +0000
+Message-ID: <330477.rc1698226307@nixpkgs.nixlore.dev>
 In-Reply-To: <330477@nixpkgs.nixlore.dev>
 References: <330477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330477#discussion_r1698225590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330477#discussion_r1698226307
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/vo/volk2/package.nix b/pkgs/by-name/vo/volk2/package.nix
+> @@ -0,0 +1,64 @@
+> [...]
+> +  postInstall = lib.optionalString (!stdenv.isDarwin) ''
+> +    ${removeReferencesTo}/bin/remove-references-to -t ${stdenv.cc} $(readlink -f $out/lib/libvolk.so)
+> +  '';
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    python311
+> +    python311.pkgs.mako
 
-That file should be in the volk_2 directory
+Would be nice to comment why we can't use 3.12

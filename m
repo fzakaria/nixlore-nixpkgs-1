@@ -1,42 +1,54 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "rob-mur" <rob-mur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pykeepass: 4.1.0-post1 -> 4.1.0.post1
-Date: Wed, 31 Jul 2024 14:37:02 +0000
-Message-ID: <331310.patch.9926c3152975@nixpkgs.nixlore.dev>
-In-Reply-To: <331310@nixpkgs.nixlore.dev>
-References: <331310@nixpkgs.nixlore.dev>
+Subject: Build failure: Darktable 4.8.1
+Date: Wed, 31 Jul 2024 14:40:05 +0000
+Message-ID: <331311@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331310/commits/9926c31529759968eb1dcfe27d8a0f99d4a60030
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331311
+X-GitHub-Login: rob-mur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/libkeepass/pykeepass/compare/refs/tags/v4.1.0-post1...v4.1.0.post1
+### Steps To Reproduce
 
-Changelog: https://github.com/libkeepass/pykeepass/blob/refs/tags/v4.1.0.post1/CHANGELOG.rst
+Steps to reproduce the behavior:
+1. build darktable 4.8.1 on unstable using x86-linux system
+
+### Build log
+
+```
+[gist link](gist.github.com/rob-mur/85b860753f0abe41098fc5fa5bcba51e) as log is large
+```
+
+### Additional context
+
+None
+
+### Notify maintainers
+
+@flosse 
+@mrVanDalo 
+@paperdigits 
+@freyacodes 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.1, NixOS, 24.11 (Vicuna), 24.11.20240727.b73c222`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/qxf6anli54ij0q1sdlnlgx9hyl658a4v-source`
+
+
+```
+
 ---
- pkgs/development/python-modules/pykeepass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pykeepass/default.nix b/pkgs/development/python-modules/pykeepass/default.nix
-index 5e084b0e3316..b6bac1517114 100644
---- a/pkgs/development/python-modules/pykeepass/default.nix
-+++ b/pkgs/development/python-modules/pykeepass/default.nix
-@@ -13,14 +13,14 @@
- 
- buildPythonPackage rec {
-   pname = "pykeepass";
--  version = "4.1.0-post1";
-+  version = "4.1.0.post1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "libkeepass";
-     repo = "pykeepass";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-CsVwjv+9v+yzjywq9bppma+kkrlsXlvU8TsKmq466II=";
-+    hash = "sha256-64is/XoRF/kojqd4jQIAQi1od8TRhiv9uR+WNIGvP2A=";
-   };
- 
-   build-system = [ setuptools ];
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331311

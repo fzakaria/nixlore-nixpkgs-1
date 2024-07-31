@@ -1,263 +1,36 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] google-chrome: sort lists of dependencies somewhat alphabetically
-Date: Wed, 31 Jul 2024 19:03:41 +0000
-Message-ID: <331348.patch.fb0dede5f67d@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] google-chrome: add gtk4 to buildInputs
+Date: Wed, 31 Jul 2024 19:03:42 +0000
+Message-ID: <331348.patch.3df37db21c9b@nixpkgs.nixlore.dev>
 In-Reply-To: <331348@nixpkgs.nixlore.dev>
 References: <331348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331348/commits/fb0dede5f67da9d153221f30a09078a2a07ddb4c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331348/commits/3df37db21c9bb71cb30a16b77ac834f2c2931911
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/google-chrome/package.nix | 161 +++++++++++-----------
- 1 file changed, 80 insertions(+), 81 deletions(-)
+ pkgs/by-name/go/google-chrome/package.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-index 1911323a12d9..9d642eaf5008 100644
+index 9d642eaf5008..b8c660a90b78 100644
 --- a/pkgs/by-name/go/google-chrome/package.nix
 +++ b/pkgs/by-name/go/google-chrome/package.nix
-@@ -1,48 +1,48 @@
- {
-+  fetchurl,
-   lib,
--  stdenv,
--  patchelf,
-   makeWrapper,
--  fetchurl,
-+  patchelf,
-+  stdenv,
-   writeScript,
- 
-   # Linked dynamic libraries.
--  glib,
-+  alsa-lib,
-+  at-spi2-atk,
-+  at-spi2-core,
-+  atk,
-+  cairo,
-+  cups,
-+  dbus,
-+  expat,
-   fontconfig,
-   freetype,
--  pango,
--  cairo,
-+  gcc-unwrapped,
-+  gdk-pixbuf,
-+  glib,
-+  gtk3,
-+  gtk4,
-+  libdrm,
-+  libglvnd,
-+  libkrb5,
-   libX11,
--  libXi,
--  atk,
--  nss,
--  nspr,
-+  libxcb,
-+  libXcomposite,
-   libXcursor,
-+  libXdamage,
-   libXext,
-   libXfixes,
-+  libXi,
-+  libxkbcommon,
-+  libXrandr,
-   libXrender,
-   libXScrnSaver,
--  libXcomposite,
--  libxcb,
--  alsa-lib,
--  libXdamage,
--  libXtst,
--  libXrandr,
-   libxshmfence,
--  expat,
--  cups,
--  dbus,
--  gtk3,
--  gtk4,
--  gdk-pixbuf,
--  gcc-unwrapped,
--  at-spi2-atk,
--  at-spi2-core,
--  libkrb5,
--  libdrm,
--  libglvnd,
-+  libXtst,
-   mesa,
--  libxkbcommon,
-+  nspr,
-+  nss,
-+  pango,
-   pipewire,
-   wayland, # ozone/wayland
- 
-@@ -61,17 +61,17 @@
- 
-   # Additional dependencies according to other distros.
-   ## Ubuntu
--  liberation_ttf,
-   curl,
-+  liberation_ttf,
-   util-linux,
--  xdg-utils,
-   wget,
-+  xdg-utils,
-   ## Arch Linux.
-   flac,
-   harfbuzz,
-   icu,
--  libpng,
-   libopus,
-+  libpng,
-   snappy,
-   speechd-minimal,
-   ## Gentoo
-@@ -79,15 +79,15 @@
-   libcap,
- 
-   # Necessary for USB audio devices.
--  pulseSupport ? true,
-   libpulseaudio,
-+  pulseSupport ? true,
- 
--  gsettings-desktop-schemas,
-   adwaita-icon-theme,
-+  gsettings-desktop-schemas,
- 
-   # For video acceleration via VA-API (--enable-features=VaapiVideoDecoder)
--  libvaSupport ? true,
-   libva,
-+  libvaSupport ? true,
- 
-   # For Vulkan support (--enable-features=Vulkan)
-   addDriverRunpath,
-@@ -98,59 +98,59 @@ let
- 
-   deps =
-     [
--      glib
-+      alsa-lib
-+      at-spi2-atk
-+      at-spi2-core
-+      atk
-+      bzip2
-+      cairo
-+      coreutils
-+      cups
-+      curl
-+      dbus
-+      expat
-+      flac
-       fontconfig
-       freetype
--      pango
--      cairo
-+      gcc-unwrapped.lib
-+      gdk-pixbuf
-+      glib
-+      harfbuzz
-+      icu
-+      libcap
-+      libdrm
-+      liberation_ttf
-+      libexif
-+      libglvnd
-+      libkrb5
-+      libpng
-       libX11
--      libXi
--      atk
--      nss
--      nspr
-+      libxcb
-+      libXcomposite
-       libXcursor
-+      libXdamage
-       libXext
-       libXfixes
-+      libXi
-+      libxkbcommon
-+      libXrandr
-       libXrender
-       libXScrnSaver
--      libXcomposite
--      libxcb
--      alsa-lib
--      libXdamage
--      libXtst
--      libXrandr
-       libxshmfence
--      expat
--      cups
--      dbus
--      gdk-pixbuf
--      gcc-unwrapped.lib
--      systemd
--      libexif
--      pciutils
--      liberation_ttf
--      curl
--      util-linux
--      wget
--      flac
--      harfbuzz
--      icu
--      libpng
-+      libXtst
-+      mesa
-+      nspr
-+      nss
-       opusWithCustomModes
-+      pango
-+      pciutils
-+      pipewire
-       snappy
-       speechd-minimal
--      bzip2
--      libcap
--      at-spi2-atk
--      at-spi2-core
--      libkrb5
--      libdrm
--      libglvnd
--      mesa
--      coreutils
--      libxkbcommon
--      pipewire
-+      systemd
-+      util-linux
-       wayland
-+      wget
-     ]
-     ++ lib.optional pulseSupport libpulseaudio
-     ++ lib.optional libvaSupport libva
-@@ -170,17 +170,16 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   nativeBuildInputs = [
--    patchelf
+@@ -173,11 +173,13 @@ stdenv.mkDerivation (finalAttrs: {
      makeWrapper
-+    patchelf
+     patchelf
    ];
++
    buildInputs = [
--    # needed for GSETTINGS_SCHEMAS_PATH
--    gsettings-desktop-schemas
--    glib
--    gtk3
--
      # needed for XDG_ICON_DIRS
      adwaita-icon-theme
-+    glib
-+    gtk3
-+    # needed for GSETTINGS_SCHEMAS_PATH
-+    gsettings-desktop-schemas
+     glib
+     gtk3
++    gtk4
+     # needed for GSETTINGS_SCHEMAS_PATH
+     gsettings-desktop-schemas
    ];
- 
-   unpackPhase = ''

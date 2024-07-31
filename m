@@ -1,27 +1,40 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] presenterm: 0.7.0 -> 0.8.0
-Date: Wed, 31 Jul 2024 06:25:56 +0000
-Message-ID: <330868.rc1697965782@nixpkgs.nixlore.dev>
-In-Reply-To: <330868.rc1695351301@nixpkgs.nixlore.dev>
-References: <330868@nixpkgs.nixlore.dev> <330868.rc1695351301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] emacs: teach elisp builders the finalAttrs pattern
+Date: Wed, 31 Jul 2024 06:34:21 +0000
+Message-ID: <330589.rc1697973941@nixpkgs.nixlore.dev>
+In-Reply-To: <330589.patch.bdd773414192@nixpkgs.nixlore.dev>
+References: <330589@nixpkgs.nixlore.dev> <330589.patch.bdd773414192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330868#discussion_r1697965782
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330589#discussion_r1697973941
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/presenterm/package.nix b/pkgs/by-name/pr/presenterm/package.nix
-> @@ -2,46 +2,42 @@
+> diff --git a/pkgs/applications/editors/emacs/build-support/melpa.nix b/pkgs/applications/editors/emacs/build-support/melpa.nix
+> @@ -62,17 +64,17 @@ in
 > [...]
->    ];
+>  , ...
+>  }@args:
 >  
-> -  cargoHash = "sha256-w1uXCH8Ybf78EPTIKrhPlPHAnNBp1iiBpFJHY98IPWY=";
-> +  cargoHash = "sha256-2aHJnGSuP0TEBMxF1zljbEyk1g6ECTpnByyH8jaj78s=";
+> -genericBuild ({
+> +{
 >  
-> -  # Crashes at runtime on darwin with:
-> -  # Library not loaded: .../out/lib/libsixel.1.dylib
-> -  buildFeatures = lib.optionals (!stdenv.isDarwin) [ "sixel" ];
+>    elpa2nix = ./elpa2nix.el;
+>    melpa2nix = ./melpa2nix.el;
 
-Nevermind, it still crashes. I have reverted the patch.
+Should these two respect the value passed to `melpaBuild`?  I decide to ignore those values because I consider them as implementation detail of this build helper.
+
+```nix
+melpaBuild {
+  elpa2nix = ./some-custom-file.el
+  ...
+}
+```
+
+The same question applies to `packageBuild`, `melpaVersion`
+
+Any thoughts? @AndersonTorres 
+
+related: https://github.com/NixOS/nixpkgs/pull/330589#discussion_r1697791893

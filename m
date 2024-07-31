@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] koboldcpp: 1.70.1 -> 1.71.1
-Date: Wed, 31 Jul 2024 11:39:17 +0000
-Message-ID: <331268@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] koboldcpp: 1.70.1 -> 1.71.1
+Date: Wed, 31 Jul 2024 11:39:18 +0000
+Message-ID: <331137.c2260318010@nixpkgs.nixlore.dev>
+In-Reply-To: <331137@nixpkgs.nixlore.dev>
+References: <331137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331137#issuecomment-2260318010
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #331137.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331268
-base-commit: 5ea2431441275b3f8824075d22ae2091617b83d9
+Successfully created backport PR for `release-24.05`:
+- #331268

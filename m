@@ -1,22 +1,31 @@
-From: "joscha" <joscha@users.noreply.github.com>
+From: =?utf-8?q?V=C3=ADctor_Mart=C3=ADnez?= <knoopx@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] deno: 1.45.2 -> 1.45.4
-Date: Wed, 31 Jul 2024 14:22:24 +0000
-Message-ID: <331306@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] nixos/ollama: add missing nvidia device group name (#331125)
+Date: Wed, 31 Jul 2024 14:22:25 +0000
+Message-ID: <331306.patch.bbb542ea66ad@nixpkgs.nixlore.dev>
+In-Reply-To: <331306@nixpkgs.nixlore.dev>
+References: <331306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331306/commits/bbb542ea66ada974b20b6234f821f7f0aea2d3e5
 X-GitHub-Login: joscha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/denoland/deno/compare/v1.45.2...v1.45.4
-
-Updates [deno](https://github.com/denoland/deno/releases) from [1.45.2](https://github.com/denoland/deno/releases/tag/v1.45.2) to [1.45.4](https://github.com/denoland/deno/releases/tag/v1.45.4)
-Updates [librusty](https://github.com/denoland/rusty_v8) from 0.97.0 to 0.101.0
-
+Fixes: #331069
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/331306
-base-commit: 52ec9ac3b12395ad677e8b62106f0b98c1f8569d
+ nixos/modules/services/misc/ollama.nix | 1 +
+ 1 file changed, 1 insertion(+)
+
+diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+index 06c4869ec7bb..f8dbfe9c5692 100644
+--- a/nixos/modules/services/misc/ollama.nix
++++ b/nixos/modules/services/misc/ollama.nix
+@@ -215,6 +215,7 @@ in
+             # https://docs.nvidia.com/dgx/pdf/dgx-os-5-user-guide.pdf
+             "char-nvidiactl"
+             "char-nvidia-caps"
++            "char-nvidia-frontend"
+             "char-nvidia-uvm"
+             # ROCm
+             "char-drm"

@@ -1,17 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `nixos-rebuild switch` (or `nixos-rebuild switch`) fails to start kanata when enabling `services.kanata` for the first time, a second run of `nixos-rebuild switch` succeeds
-Date: Tue, 30 Jul 2024 22:10:10 +0000
-Message-ID: <317282.c2259292958@nixpkgs.nixlore.dev>
-In-Reply-To: <317282@nixpkgs.nixlore.dev>
-References: <317282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] platformsh: add updateScript
+Date: Wed, 31 Jul 2024 21:27:00 +0000
+Message-ID: <317185.merged.1722461220@nixpkgs.nixlore.dev>
+In-Reply-To: <317185@nixpkgs.nixlore.dev>
+References: <317185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317282#issuecomment-2259292958
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317185
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Is this a race condition?
-
-For people having this issue, do you enable kanata without a reboot using commands like `nixos-rebuild test` or `nixos-rebuild switch`?  And is `hardware.uinput.enable = false` before you enable kanata?  You can check the value of a NixOS option in the `nix repl`.
+Merged into master as 1e132729c0c24bddb6a8fbb1d8e45618497b781b.

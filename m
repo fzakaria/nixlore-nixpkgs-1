@@ -1,24 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "r3v2d0g" <r3v2d0g@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywebcopy: init at 7.0.2
-Date: Wed, 31 Jul 2024 09:54:19 +0000
-Message-ID: <331157.rc1698239839@nixpkgs.nixlore.dev>
-In-Reply-To: <331157.patch.994f07afddb8@nixpkgs.nixlore.dev>
-References: <331157@nixpkgs.nixlore.dev> <331157.patch.994f07afddb8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cargo-{guppy,hakari}: update
+Date: Wed, 31 Jul 2024 09:54:22 +0000
+Message-ID: <331244.c2260124791@nixpkgs.nixlore.dev>
+In-Reply-To: <331244@nixpkgs.nixlore.dev>
+References: <331244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331157#discussion_r1698239839
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331244#issuecomment-2260124791
+X-GitHub-Login: r3v2d0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pywebcopy/default.nix b/pkgs/development/python-modules/pywebcopy/default.nix
-> @@ -0,0 +1,43 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  python3,
-> +  python3Packages,
-> +  pytestCheckHook,
-
-You should add all dependencies such as setuptools,six,request etc here
+cc: @figsoda

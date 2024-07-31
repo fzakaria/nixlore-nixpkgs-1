@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] radiance: init at 5.4
-Date: Wed, 31 Jul 2024 10:31:46 +0000
-Message-ID: <307683.c2260196277@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 11:22:25 +0000
+Message-ID: <307683.merged.1722424945@nixpkgs.nixlore.dev>
 In-Reply-To: <307683@nixpkgs.nixlore.dev>
 References: <307683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307683#issuecomment-2260196277
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/307683
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1870
+Merged into master as 57d330a1b16ecf1ab04b6f948e7a4e4bf0c92c58.

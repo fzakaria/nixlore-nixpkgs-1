@@ -1,81 +1,46 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.mizani: 0.11.4 -> 0.12.0
-Date: Wed, 31 Jul 2024 13:09:14 +0000
-Message-ID: <331287.patch.a94e9174ce8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.plotnine: fix by relaxing mizani dependency
+Date: Wed, 31 Jul 2024 13:09:15 +0000
+Message-ID: <331287.patch.7af03a628323@nixpkgs.nixlore.dev>
 In-Reply-To: <331287@nixpkgs.nixlore.dev>
 References: <331287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331287/commits/a94e9174ce8fd1f9b35d1465356759e4c4135b9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331287/commits/7af03a6283235730b186062549dbdf3b89bb37e7
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/has2k1/mizani/compare/refs/tags/v0.11.4...v0.12.0
-
-Changelog: https://github.com/has2k1/mizani/releases/tag/v0.12.0
 ---
- .../python-modules/mizani/default.nix         | 24 ++++++++++++-------
- 1 file changed, 15 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/plotnine/default.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/mizani/default.nix b/pkgs/development/python-modules/mizani/default.nix
-index ecc1667175c2..9c58ad4d5527 100644
---- a/pkgs/development/python-modules/mizani/default.nix
-+++ b/pkgs/development/python-modules/mizani/default.nix
-@@ -1,28 +1,34 @@
- {
-   lib,
-   buildPythonPackage,
-+  pythonOlder,
-   fetchFromGitHub,
-+
-+  # build-system
-+  setuptools-scm,
-+
-+  # dependencies
-   matplotlib,
-   palettable,
-   pandas,
--  pytestCheckHook,
--  pythonOlder,
-   scipy,
--  setuptools-scm,
-+
-+  # checks
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-   pname = "mizani";
--  version = "0.11.4";
-+  version = "0.12.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.9";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "has2k1";
-     repo = "mizani";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-2XBvjlVSEjeNc7UlPZ00cNrWVuHh/FgDwkvWus7ndr4=";
-+    hash = "sha256-NQu1vzISMa0UnnSqU8ypp3pc3n6MUI1j5nYUPU14r9U=";
-   };
+diff --git a/pkgs/development/python-modules/plotnine/default.nix b/pkgs/development/python-modules/plotnine/default.nix
+index 6368f8c66785..f94ac77898f3 100644
+--- a/pkgs/development/python-modules/plotnine/default.nix
++++ b/pkgs/development/python-modules/plotnine/default.nix
+@@ -36,6 +36,8 @@ buildPythonPackage rec {
  
    build-system = [ setuptools-scm ];
-@@ -43,11 +49,11 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "mizani" ];
++  pythonRelaxDeps = [ "mizani" ];
++
+   dependencies = [
+     matplotlib
+     mizani
+@@ -105,11 +107,11 @@ buildPythonPackage rec {
+     "tests/test_lint_and_format.py"
+   ];
  
 -  meta = with lib; {
 +  meta = {
-     description = "Scales for Python";
-     homepage = "https://github.com/has2k1/mizani";
-     changelog = "https://github.com/has2k1/mizani/releases/tag/v${version}";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [ samuela ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ samuela ];
+     description = "Grammar of graphics for Python";
+     homepage = "https://plotnine.readthedocs.io/";
+     changelog = "https://github.com/has2k1/plotnine/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ onny ];
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ onny ];
    };
  }

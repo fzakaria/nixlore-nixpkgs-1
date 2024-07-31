@@ -1,75 +1,51 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg_4: 4.4.4 -> 4.4.5
-Date: Wed, 31 Jul 2024 19:20:17 +0000
-Message-ID: <331353.patch.e53cf6ca74e8@nixpkgs.nixlore.dev>
-In-Reply-To: <331353@nixpkgs.nixlore.dev>
-References: <331353@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] zed-editor: 0.145.1 -> 0.146.3
+Date: Wed, 31 Jul 2024 19:20:41 +0000
+Message-ID: <331354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331353/commits/e53cf6ca74e8faaa5081137eb367cda363444c07
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331354
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/default.nix |  4 +--
- pkgs/development/libraries/ffmpeg/generic.nix | 30 -------------------
- 2 files changed, 2 insertions(+), 32 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
-index a4869184bdc6..f17ef87dd820 100644
---- a/pkgs/development/libraries/ffmpeg/default.nix
-+++ b/pkgs/development/libraries/ffmpeg/default.nix
-@@ -18,8 +18,8 @@ let
-     );
- 
-   v4 = {
--    version = "4.4.4";
--    hash = "sha256-Q8bkuF/1uJfqttJJoObnnLX3BEduv+qxsvOrVhMvRjA=";
-+    version = "4.4.5";
-+    hash = "sha256-GrKNGYI8kO47Yoi82dMV30ymuXSjxo4gH+yB8jIUa2A=";
-   };
- 
-   v6 = {
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index c780ad1b545a..f89d76453bdb 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -403,36 +403,6 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   patches = []
--    ++ optionals (versionOlder version "5") [
--      (fetchpatch2 {
--        name = "libsvtav1-1.5.0-compat-compressed_ten_bit_format.patch";
--        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/031f1561cd286596cdb374da32f8aa816ce3b135";
--        hash = "sha256-agJgzIzrBTQBAypuCmGXXFo7vw6Iodw5Ny5O5QCKCn8=";
--      })
--      (fetchpatch2 {
--        # Backport fix for binutils-2.41.
--        name = "binutils-2.41.patch";
--        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/effadce6c756247ea8bae32dc13bb3e6f464f0eb";
--        hash = "sha256-vLSltvZVMcQ0CnkU0A29x6fJSywE8/aU+Mp9os8DZYY=";
--      })
--      # The upstream patch isn’t for ffmpeg 4, but it will apply with a few tweaks.
--      # Fixes a crash when built with clang 16 due to UB in ff_seek_frame_binary.
--      (fetchpatch2 {
--        name = "utils-fix_crash_in_ff_seek_frame_binary.patch";
--        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/ab792634197e364ca1bb194f9abe36836e42f12d";
--        hash = "sha256-vqqVACjbCcGL9Qvmg1QArSKqVmOqr8BEr+OxTBDt6mA=";
--        postFetch = ''
--          substituteInPlace "$out" \
--            --replace libavformat/seek.c libavformat/utils.c \
--            --replace 'const AVInputFormat *const ' 'const AVInputFormat *'
--        '';
--      })
--      (fetchpatch2 {
--        name = "CVE-2023-51794.patch";
--        url = "https://git.ffmpeg.org/gitweb/ffmpeg.git/patch/50f0f8c53c818f73fe2d752708e2fa9d2a2d8a07";
--        hash = "sha256-5G9lmKjMEa0+vqbA8EEiNIr6QG+PeEoIL+uZP4Hlo28=";
--      })
--    ]
-     ++ optionals (lib.versionAtLeast version "6.1" && lib.versionOlder version "6.2") [
-       (fetchpatch2 { # this can be removed post 6.1
-         name = "fix_build_failure_due_to_PropertyKey_EncoderID";
+Changelog: https://github.com/zed-industries/zed/releases/tag/v0.146.3
+
+cc @jansol @niklaskorz
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331354
+base-commit: b72a202286a7dfa41c999ac5d6532f81ce3a72ac

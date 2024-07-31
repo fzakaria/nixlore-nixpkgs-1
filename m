@@ -1,29 +1,62 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.lox: init at 0.12.0
-Date: Wed, 31 Jul 2024 11:52:03 +0000
-Message-ID: <331174.rc1698379659@nixpkgs.nixlore.dev>
-In-Reply-To: <331174.patch.73ed2b1a298e@nixpkgs.nixlore.dev>
-References: <331174@nixpkgs.nixlore.dev> <331174.patch.73ed2b1a298e@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 11:52:22 +0000
+Message-ID: <331174.c2260341566@nixpkgs.nixlore.dev>
+In-Reply-To: <331174@nixpkgs.nixlore.dev>
+References: <331174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331174#discussion_r1698379659
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331174#issuecomment-2260341566
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lox/default.nix b/pkgs/development/python-modules/lox/default.nix
-> @@ -0,0 +1,43 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "lox";
-> +  version = "0.12.0";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "BrianPugh";
-> +    repo = "lox";
-> +    rev = "v${version}";
+I gave a try and I got something different, though I don't know which one is best to use.
 
-```suggestion
-    rev = "refs/tags/v${version}";
+```diff
+diff --git a/pkgs/development/python-modules/lox/default.nix b/pkgs/development/python-modules/lox/default.nix
+index 02e58f703370..7f81c0cfc5d5 100644
+--- a/pkgs/development/python-modules/lox/default.nix
++++ b/pkgs/development/python-modules/lox/default.nix
+@@ -3,8 +3,10 @@
+   fetchFromGitHub,
+   lib,
+ 
++  setuptools,
++  setuptools-scm,
+   pathos,
+-  pip,
++  sphinx_rtd_theme,
+   pytestCheckHook,
+   pytest-benchmark,
+   pytest-mock,
+@@ -15,6 +17,7 @@
+ buildPythonPackage rec {
+   pname = "lox";
+   version = "0.12.0";
++  format = "setuptools";
+ 
+   src = fetchFromGitHub {
+     owner = "BrianPugh";
+@@ -23,9 +26,15 @@ buildPythonPackage rec {
+     hash = "sha256-Iv3ZdfsvFLU6lhlH1n+eQ+KIrXESsnC1S2lVFnKFV08=";
+   };
+ 
+-  propagatedBuildInputs = [ pathos ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
+ 
+-  buildInputs = [ pip ];
++  dependencies = [
++    pathos
++    sphinx_rtd_theme
++  ];
+ 
+   checkInputs = [
+     pytestCheckHook
+-- 
+2.45.2
 ```

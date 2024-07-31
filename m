@@ -1,55 +1,65 @@
 From: "Dennis Wuitz" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/22] python3Packages.retinaface: init at 0.0.17
-Date: Wed, 31 Jul 2024 00:43:44 +0000
-Message-ID: <331179.patch.035259cd780f@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/22] python3Packages.deepface: init at 0.0.92
+Date: Wed, 31 Jul 2024 00:43:45 +0000
+Message-ID: <331179.patch.f1692c46b4b7@nixpkgs.nixlore.dev>
 In-Reply-To: <331179@nixpkgs.nixlore.dev>
 References: <331179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331179/commits/035259cd780f0d5d420e3cde4652a0791c2bcc92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331179/commits/f1692c46b4b77c5ceaf83d5daeed404908a8594d
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/retinaface/default.nix     | 72 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 74 insertions(+)
- create mode 100644 pkgs/development/python-modules/retinaface/default.nix
+ .../python-modules/deepface/default.nix       | 120 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 122 insertions(+)
+ create mode 100644 pkgs/development/python-modules/deepface/default.nix
 
-diff --git a/pkgs/development/python-modules/retinaface/default.nix b/pkgs/development/python-modules/retinaface/default.nix
+diff --git a/pkgs/development/python-modules/deepface/default.nix b/pkgs/development/python-modules/deepface/default.nix
 new file mode 100644
-index 000000000000..0ff54253117d
+index 000000000000..0823e07377e5
 --- /dev/null
-+++ b/pkgs/development/python-modules/retinaface/default.nix
-@@ -0,0 +1,72 @@
++++ b/pkgs/development/python-modules/deepface/default.nix
+@@ -0,0 +1,120 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  fire,
++  flask,
++  flask-cors,
 +  gdown,
++  gunicorn,
 +  keras,
++  mtcnn,
 +  numpy,
 +  opencv4,
++  pandas,
 +  pillow,
-+  pytestCheckHook,
 +  pythonOlder,
++  requests,
++  retinaface,
 +  setuptools,
++  tensorflow,
++  tqdm,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "retinaface";
-+  version = "0.0.17";
++  pname = "deepface";
++  version = "0.0.92";
 +  pyproject = true;
++  build-system = [ setuptools ];
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
 +    owner = "serengil";
-+    repo = "retinaface";
++    repo = "deepface";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-0s1CSGlK2bF1F2V/IuG2ZqD7CkNfHGvp1M5C3zDnuKs=";
++    hash = "sha256-Vjm8lfpGyJ7/1CUwIvxXxHqwmv0+iKewYV3vE08gpPQ=";
 +  };
 +
 +  postPatch = ''
@@ -59,53 +69,91 @@ index 000000000000..0ff54253117d
 +      --replace-fail "install_requires=requirements," ""
 +
 +    # https://github.com/tensorflow/tensorflow/issues/15736
-+    substituteInPlace retinaface/RetinaFace.py \
-+      --replace-fail "tensorflow." "tensorflow.python."
++    for x in \
++      deepface/basemodels/DeepID.py \
++      deepface/extendedmodels/Age.py \
++      deepface/extendedmodels/Race.py \
++      deepface/basemodels/FbDeepFace.py \
++      deepface/basemodels/Facenet.py \
++      deepface/models/FacialRecognition.py \
++      deepface/extendedmodels/Gender.py \
++      deepface/models/Demography.py \
++      deepface/extendedmodels/Emotion.py \
++      deepface/basemodels/ArcFace.py \
++      deepface/basemodels/GhostFaceNet.py \
++      deepface/basemodels/OpenFace.py \
++      deepface/basemodels/VGGFace.py
++    do
++      substituteInPlace $x \
++        --replace-fail "tensorflow.keras" "tensorflow.python.keras"
++    done
 +
-+    substituteInPlace retinaface/model/retinaface_model.py \
-+      --replace-fail "tensorflow." "tensorflow.python." \
++    substituteInPlace deepface/modules/preprocessing.py \
++      --replace-fail "tensorflow." ""
++
++    substituteInPlace deepface/basemodels/OpenFace.py \
++      --replace-fail ", BatchNormalization" "" \
++      --replace-fail "# pylint: disable=unnecessary-lambda" "from keras.layers import BatchNormalization"
++
++    substituteInPlace deepface/basemodels/ArcFace.py \
 +      --replace-fail "BatchNormalization," "" \
-+      --replace-fail "# configurations" "from keras.layers import BatchNormalization"
++      --replace-fail "# pylint: disable=too-few-public-methods" "from keras.layers import BatchNormalization"
++
++    substituteInPlace deepface/basemodels/GhostFaceNet.py \
++      --replace-fail "BatchNormalization," "" \
++      --replace-fail "# pylint: disable=line-too-long, too-few-public-methods, no-else-return, unsubscriptable-object, comparison-with-callable" "from keras.layers import BatchNormalization"
++
++    substituteInPlace deepface/basemodels/Facenet.py \
++      --replace-fail "from tensorflow.python.keras.layers import BatchNormalization" "from keras.layers import BatchNormalization" \
++
++    # fix path
++    substituteInPlace deepface/detectors/OpenCv.py \
++      --replace-fail "opencv_home = cv2.__file__" "opencv_home = os.readlink(cv2.__file__)" \
++      --replace-fail "folders = opencv_home.split(os.path.sep)[0:-1]" "folders = opencv_home.split(os.path.sep)[0:-4]" \
++      --replace-fail "return path + \"/data/\"" "return path + \"/share/opencv4/haarcascades/\""
 +  '';
 +
-+  disabledTestPaths = [
-+    "tests/test_actions.py"
-+    "tests/test_align_first.py"
-+    "tests/test_expand_face_area.py"
-+  ];
-+
-+  build-system = [ setuptools ];
-+
 +  propagatedBuildInputs = [
++    fire
++    flask
++    flask-cors
 +    gdown
++    gunicorn
 +    keras
++    mtcnn
 +    numpy
 +    opencv4
++    pandas
 +    pillow
++    requests
++    retinaface
++    tensorflow
++    tqdm
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  # requires internet connection
++  doCheck = false;
 +
-+  pythonImportsCheck = [ "retinaface" ];
++  pythonImportsCheck = [ "deepface" ];
 +
 +  meta = {
-+    description = "Deep Face Detection Library for Python";
-+    homepage = "https://github.com/serengil/retinaface";
-+    changelog = "https://github.com/serengil/retinaface/releases/tag/v${version}";
++    description = "Lightweight Face Recognition and Facial Attribute Analysis (Age, Gender, Emotion and Race) Library for Python";
++    homepage = "https://github.com/serengil/deepface";
++    changelog = "https://github.com/serengil/deepface/releases/tag/v${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ derdennisop ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 85855ac32593..6f67952b719a 100644
+index 6f67952b719a..2a6fb51a97b9 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -13546,6 +13546,8 @@ self: super: with self; {
+@@ -2951,6 +2951,8 @@ self: super: with self; {
  
-   rethinkdb = callPackage ../development/python-modules/rethinkdb { };
+   deepdish = callPackage ../development/python-modules/deepdish { };
  
-+  retinaface = callPackage ../development/python-modules/retinaface { };
++  deepface = callPackage ../development/python-modules/deepface { };
 +
-   retry = callPackage ../development/python-modules/retry { };
+   deepl = callPackage ../development/python-modules/deepl { };
  
-   retry-decorator = callPackage ../development/python-modules/retry-decorator { };
+   deepmerge = callPackage ../development/python-modules/deepmerge { };

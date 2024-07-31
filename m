@@ -1,30 +1,33 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.rtree: add geospatial team to maintainers
-Date: Wed, 31 Jul 2024 12:45:38 +0000
-Message-ID: <331279.patch.a1d89d55031f@nixpkgs.nixlore.dev>
-In-Reply-To: <331279@nixpkgs.nixlore.dev>
-References: <331279@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nexusmods-app: 0.4.1 -> 0.6.1
+Date: Wed, 31 Jul 2024 12:46:18 +0000
+Message-ID: <331150.rc1698449715@nixpkgs.nixlore.dev>
+In-Reply-To: <331150.rc1698368391@nixpkgs.nixlore.dev>
+References: <331150@nixpkgs.nixlore.dev> <331150.rc1698368391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331279/commits/a1d89d55031f7d498a16b93866c0d97c97c3fd25
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331150#discussion_r1698449715
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/rtree/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -1,114 +1,167 @@
+> [...]
+>    };
+> 
+>    meta = {
+> -    description = "Game mod installer, creator and manager";
+> +    description =
+> +      "Game mod manager, "
+> +      + (if enableUnfree then "includes" else "use the unfree version if you need")
+> +      + " support for mods packaged in RAR files";
 
-diff --git a/pkgs/development/python-modules/rtree/default.nix b/pkgs/development/python-modules/rtree/default.nix
-index 296d141d564a..382998464285 100644
---- a/pkgs/development/python-modules/rtree/default.nix
-+++ b/pkgs/development/python-modules/rtree/default.nix
-@@ -49,6 +49,6 @@ buildPythonPackage rec {
-     homepage = "https://github.com/Toblerity/rtree";
-     changelog = "https://github.com/Toblerity/rtree/blob/${version}/CHANGES.rst";
-     license = licenses.mit;
--    maintainers = with maintainers; [ bgamari ];
-+    maintainers = with maintainers; teams.geospatial.members ++ [ bgamari ];
-   };
- }
+Sure thing (done), but I'd like to document _somewhere_ that users should usually use the "unfree" version.
+
+If they don't, then many mod archives will be unsupported. Upstream have already voiced concern over distributing a package without unrar support...
+
+Maybe this should kinda documentation should go on the wiki?
+
+Or maybe we should switch things up and have the "main" `nexusmods-app` be unfree while offering a free variant without unrar support?

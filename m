@@ -1,40 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "brianmcgillion" <brianmcgillion@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mitogen: 0.3.7 -> 0.3.8
-Date: Wed, 31 Jul 2024 05:56:57 +0000
-Message-ID: <331203.patch.6ff465ec1722@nixpkgs.nixlore.dev>
-In-Reply-To: <331203@nixpkgs.nixlore.dev>
-References: <331203@nixpkgs.nixlore.dev>
+Subject: Build failure: texinfo
+Date: Wed, 31 Jul 2024 05:58:57 +0000
+Message-ID: <331204@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331203/commits/6ff465ec1722cfac54c371be3a646a121cf06cd4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331204
+X-GitHub-Login: brianmcgillion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mitogen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/mitogen/default.nix b/pkgs/development/python-modules/mitogen/default.nix
-index a7de51b4f8cb..6eb309283df6 100644
---- a/pkgs/development/python-modules/mitogen/default.nix
-+++ b/pkgs/development/python-modules/mitogen/default.nix
-@@ -8,7 +8,7 @@
- 
- buildPythonPackage rec {
-   pname = "mitogen";
--  version = "0.3.7";
-+  version = "0.3.8";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
-     owner = "mitogen-hq";
-     repo = "mitogen";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-RcgAyBF5qNw8Hp//aq6UuvElhUjJXS+ySSXsSweyFXE=";
-+    hash = "sha256-6fuSmigLtNKrdOOSlmvPvzCIdFuvCuz/etNBXr5O0WQ=";
-   };
- 
-   build-system = [ setuptools ];
+Steps to reproduce the behavior:
+1. Attempt to cross-compile texinfo
+2. During configurePhase it will fail
+
+### Build log
+
+```
+configure:36441: error: in `/tmp/texinfo/texinfo-7.1':
+configure:36443: error: cannot run test program while cross compiling
+```
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@oxij @afh 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+❯ nix-info -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.2, NixOS, 24.11 (Vicuna), 24.11.20240728.52ec9ac`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos-22.05"`
+ - nixpkgs: `/nix/store/bcghcr9qwqmanpds017w75mcqda4fgab-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331204

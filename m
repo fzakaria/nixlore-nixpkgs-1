@@ -1,27 +1,27 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] noto-serif-ahom: init at 2.007s
-Date: Wed, 31 Jul 2024 17:34:23 +0000
-Message-ID: <331341.patch.8caca18cae7e@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] noto-sans-anatolian-hieroglyphs: init at 2.001
+Date: Wed, 31 Jul 2024 17:34:24 +0000
+Message-ID: <331341.patch.08768168c7e1@nixpkgs.nixlore.dev>
 In-Reply-To: <331341@nixpkgs.nixlore.dev>
 References: <331341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331341/commits/8caca18cae7e6b6cd215e127b28c552a2208ae8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331341/commits/08768168c7e10f79f2e43fb432c0c1f2980d73b9
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/no/noto-serif-ahom/package.nix | 42 +++++++++++++++++++++
+ .../package.nix                               | 42 +++++++++++++++++++
  1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/no/noto-serif-ahom/package.nix
+ create mode 100644 pkgs/by-name/no/noto-sans-anatolian-hieroglyphs/package.nix
 
-diff --git a/pkgs/by-name/no/noto-serif-ahom/package.nix b/pkgs/by-name/no/noto-serif-ahom/package.nix
+diff --git a/pkgs/by-name/no/noto-sans-anatolian-hieroglyphs/package.nix b/pkgs/by-name/no/noto-sans-anatolian-hieroglyphs/package.nix
 new file mode 100644
-index 000000000000..52d858405d31
+index 000000000000..3b21f0df0d12
 --- /dev/null
-+++ b/pkgs/by-name/no/noto-serif-ahom/package.nix
++++ b/pkgs/by-name/no/noto-sans-anatolian-hieroglyphs/package.nix
 @@ -0,0 +1,42 @@
 +{
 +  lib,
@@ -33,17 +33,17 @@ index 000000000000..52d858405d31
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "noto-serif-ahom";
-+  version = "2.007";
++  pname = "noto-sans-anatolian-hieroglyphs";
++  version = "2.001";
 +
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "notofonts";
-+    repo = "ahom";
-+    tag = "NotoSerifAhom-v${finalAttrs.version}";
-+    hash = "sha256-H9wHSAJPumoX7GK4bKDzDg/AJHkGX38FJTTRxcUXHE0=";
++    repo = "anatolian-hieroglyphs";
++    tag = "NotoSansAnatolianHieroglyphs-v${finalAttrs.version}";
++    hash = "sha256-OkAVkGpFZolQQs/zArSIxytnvZl7Kh/cwVnrpfB/J/Q=";
 +  };
 +
 +  env.GITHUB_REF = finalAttrs.src.rev;
@@ -53,13 +53,13 @@ index 000000000000..52d858405d31
 +    installFonts
 +  ];
 +
-+  fontName = "serif-ahom";
++  fontName = "sans-anatolian-hieroglyphs";
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "NotoSerifAhom-v"; };
++  passthru.updateScript = gitUpdater { rev-prefix = "NotoSansAnatolianHieroglyphs-v"; };
 +
 +  meta = {
-+    description = "Modulated (“serif”) design for texts in the Southeast Asian Ahom script";
-+    homepage = "https://fonts.google.com/noto/specimen/Noto+Serif+Ahom";
++    description = "Unmodulated (“sans serif”) design for texts in the historical Middle Eastern Anatolian hieroglyphs script";
++    homepage = "https://fonts.google.com/noto/specimen/Noto+Sans+Anatolian+Hieroglyphs";
 +    license = lib.licenses.ofl;
 +    platforms = lib.platforms.all;
 +    maintainers = [ lib.maintainers.jopejoe1 ];

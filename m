@@ -1,35 +1,34 @@
-From: "Eldritch Cookie" <eldritch.cookie@disroot.org>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/72] haskellPackages.avro: drop unnecessary patch
-Date: Wed, 31 Jul 2024 21:22:27 +0000
-Message-ID: <331380.patch.4df65bd96837@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/72] haskellPackages.stan: remove override
+Date: Wed, 31 Jul 2024 21:22:28 +0000
+Message-ID: <331380.patch.9a0fdb1eb7fd@nixpkgs.nixlore.dev>
 In-Reply-To: <331380@nixpkgs.nixlore.dev>
 References: <331380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331380/commits/4df65bd968372e15f072f810d5c27270d87ec102
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331380/commits/9a0fdb1eb7fd16a02e6ca1025f344bdc147fb10e
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 6 ------
- 1 file changed, 6 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 5 -----
+ 1 file changed, 5 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 2b46e9ae0d48..2767b3fb9568 100644
+index 2b46e9ae0d48..cdb2a0c5fbf5 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3095,12 +3095,6 @@ self: super: {
-   # Doesn't officially support hedgehog > 1.3 yet: https://github.com/coot/free-algebras/pull/33
-   free-algebras = doJailbreak super.free-algebras;
+@@ -1894,11 +1894,6 @@ self: super: {
+   # 2024-03-02: vty <5.39 - https://github.com/reflex-frp/reflex-ghci/pull/33
+   reflex-ghci = assert super.reflex-ghci.version == "0.2.0.1"; doJailbreak super.reflex-ghci;
  
--  # https://github.com/haskell-works/avro/pull/195
--  avro = appendPatch (pkgs.fetchpatch {
--    url = "https://github.com/haskell-works/avro/commit/5f6eb1ec8c8bac325d84b44757d4e2f8608d6939.patch";
--    sha256 = "sha256-1QEaoO8BTdvfFzMrybrf0v7cK0NbYrWOj4Mqexr+ylc=";
--  }) super.avro;
+-  # 2020-11-19: jailbreaking because of pretty-simple bound out of date
+-  # https://github.com/kowainik/stan/issues/408
+-  # Tests disabled because of: https://github.com/kowainik/stan/issues/409
+-  stan = doJailbreak (dontCheck super.stan);
 -
-   pdftotext = overrideCabal (drv: {
-       postPatch = ''
-         # Fixes https://todo.sr.ht/~geyaeb/haskell-pdftotext/6
+   # Due to tests restricting base in 0.8.0.0 release
+   http-media = doJailbreak super.http-media;
+ 

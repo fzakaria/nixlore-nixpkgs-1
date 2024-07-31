@@ -1,17 +1,24 @@
-From: "jtbx" <jtbx@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dmd: mark as broken on x86_64-darwin
-Date: Wed, 31 Jul 2024 22:43:33 +0000
-Message-ID: <331373.r2211246406@nixpkgs.nixlore.dev>
-In-Reply-To: <331373@nixpkgs.nixlore.dev>
-References: <331373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.mapDataRecursiveCond: init
+Date: Wed, 31 Jul 2024 22:45:26 +0000
+Message-ID: <331384.c2261582756@nixpkgs.nixlore.dev>
+In-Reply-To: <331384@nixpkgs.nixlore.dev>
+References: <331384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331373#pullrequestreview-2211246406
-X-GitHub-Login: jtbx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331384#issuecomment-2261582756
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I purposely created a new function instead of updating the existing 'mapAttrsRecursiveCond' one because to avoid changing the implementation of such a base function.
 
-Reviewed-by: jtbx <jtbx@users.noreply.github.com>
+It makes few to no sense.
+
+You are creating a function that supersedes a function that already exists.
+Your function covers - and should cover - the use cases of the existing function.
+You are even using a ~similar~ identical signature.
+Your function can or should replace the previous one.
+
+Why the duplication?

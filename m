@@ -1,69 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Majiir" <Majiir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mate.libmatekbd: build with meson, fix cross compilation
-Date: Wed, 31 Jul 2024 00:21:26 +0000
-Message-ID: <330713.c2259407838@nixpkgs.nixlore.dev>
-In-Reply-To: <330713@nixpkgs.nixlore.dev>
-References: <330713@nixpkgs.nixlore.dev>
+Subject: Re: PySide6 rebuilds Qt WebEngine
+Date: Wed, 31 Jul 2024 01:05:52 +0000
+Message-ID: <330736.c2259442999@nixpkgs.nixlore.dev>
+In-Reply-To: <330736@nixpkgs.nixlore.dev>
+References: <330736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330713#issuecomment-2259407838
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330736#issuecomment-2259442999
+X-GitHub-Login: Majiir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330713` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  51 packages built:
-
-- ayatana-indicator-display
-- ayatana-indicator-session
-- blueberry
-- cinnamon-common
-- cinnamon-gsettings-overrides
-- cinnamon-screensaver
-- cinnamon-session
-- hypnotix
-- lightdm-slick-greeter
-- mate.libmatekbd
-- mate.marco
-- mate.mate-applets
-- mate.mate-control-center
-- mate.mate-gsettings-overrides
-- mate.mate-indicator-applet
-- mate.mate-media
-- mate.mate-netbook
-- mate.mate-notification-daemon
-- mate.mate-panel
-- mate.mate-panel-with-applets
-- mate.mate-power-manager
-- mate.mate-screensaver
-- mate.mate-sensors-applet
-- mate.mate-session-manager
-- mate.mate-settings-daemon
-- mate.mate-settings-daemon-wrapped
-- mate.mate-tweak
-- mate.mate-tweak.dist
-- mate.mate-utils
-- mate.mate-wayland-session
-- nemo
-- nemo-fileroller
-- nemo-python
-- nemo-with-extensions
-- nemo.dev
-- pix
-- plata-theme
-- python311Packages.python-xapp
-- python312Packages.python-xapp
-- sticky
-- timeshift
-- timeshift-minimal
-- timeshift-unwrapped
-- warpinator
-- xapp
-- xapp.dev
-- xed-editor
-- xmonad_log_applet_mate
-- xplayer
-- xreader
-- xviewer
+On https://github.com/NixOS/nixpkgs/pull/247618 you can see that before I had made the `qt6` change, I had seen build failures for `python311Packages.pyside6` while `python310Packages.pyside6` built fine. I then found that in the 3.11 case, some propagated build inputs were missing from `PYTHONPATH`. (See [this Discourse thread](https://discourse.nixos.org/t/pythonpath-missing-dependencies-for-3-11-build/31620).) To be honest, I don't fully understand all the implications of this change. Sorry I can't be more help.

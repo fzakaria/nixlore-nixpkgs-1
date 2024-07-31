@@ -1,49 +1,26 @@
-From: =?utf-8?q?Miguel_Madrid-Menc=C3=ADa?= <miguel.madrid.mencia@gmail.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] frogmouth: Fix error: tree-sitter0_21-0.21.3 not supported for interpreter python3.12
-Date: Wed, 31 Jul 2024 10:33:55 +0000
-Message-ID: <331254.patch.6fcde600e02f@nixpkgs.nixlore.dev>
-In-Reply-To: <331254@nixpkgs.nixlore.dev>
-References: <331254@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix nvidia container toolkit docker contamination
+Date: Wed, 31 Jul 2024 10:34:30 +0000
+Message-ID: <331071.rc1698289245@nixpkgs.nixlore.dev>
+In-Reply-To: <331071.rc1698197884@nixpkgs.nixlore.dev>
+References: <331071@nixpkgs.nixlore.dev> <331071.rc1698197884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331254/commits/6fcde600e02f0e008b780244ffb8fcd884762e32
-X-GitHub-Login: mimame
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331071#discussion_r1698289245
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/frogmouth/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/by-name/nv/nvidia-container-toolkit/package.nix b/pkgs/by-name/nv/nvidia-container-toolkit/package.nix
+> @@ -56,6 +39,12 @@ buildGoModule rec {
+>      ./0001-Add-dlopen-discoverer.patch
+>    ];
+>  
+> +  subPackages = [
+> +    "cmd/nvidia-ctk"
+> +    "cmd/nvidia-container-runtime-hook"
+> +    "cmd/nvidia-container-runtime.legacy"
+> +  ];
 
-diff --git a/pkgs/tools/text/frogmouth/default.nix b/pkgs/tools/text/frogmouth/default.nix
-index 8a93e86be66c..5fc3ca44120b 100644
---- a/pkgs/tools/text/frogmouth/default.nix
-+++ b/pkgs/tools/text/frogmouth/default.nix
-@@ -1,8 +1,11 @@
--{ lib
--, python3
--, fetchFromGitHub
-+{
-+  lib,
-+  python311,
-+  fetchFromGitHub,
- }:
--
-+let
-+  python3 = python311;
-+in
- python3.pkgs.buildPythonApplication rec {
-   pname = "frogmouth";
-   version = "0.9.1";
-@@ -15,9 +18,7 @@ python3.pkgs.buildPythonApplication rec {
-     hash = "sha256-0fcCON/M9JklE7X9aRfzTkEFG4ckJqLoQlYCSrWHHGQ=";
-   };
- 
--  nativeBuildInputs = [
--    python3.pkgs.poetry-core
--  ];
-+  build-system = with python3.pkgs; [ poetry-core ];
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     httpx
+Sooo why do we take care to exclude them if upstream decided to put them in the same package?

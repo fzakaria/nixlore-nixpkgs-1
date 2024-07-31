@@ -1,31 +1,31 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] tests/armagetronad: increase memory allocation
-Date: Wed, 31 Jul 2024 14:22:46 +0000
-Message-ID: <331306.patch.da4c9eb47b5a@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] armagetronad: use libxml2 with HTTP support
+Date: Wed, 31 Jul 2024 14:22:47 +0000
+Message-ID: <331306.patch.8abfb83a312c@nixpkgs.nixlore.dev>
 In-Reply-To: <331306@nixpkgs.nixlore.dev>
 References: <331306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331306/commits/da4c9eb47b5af5e64bd10836b133cab71e731bcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331306/commits/8abfb83a312c4ded2efce4c4963532cb6a917175
 X-GitHub-Login: joscha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/tests/armagetronad.nix | 2 +-
+ pkgs/games/armagetronad/default.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/nixos/tests/armagetronad.nix b/nixos/tests/armagetronad.nix
-index ca93ce8fb6c5..0fe197860a54 100644
---- a/nixos/tests/armagetronad.nix
-+++ b/nixos/tests/armagetronad.nix
-@@ -13,7 +13,7 @@ let
+diff --git a/pkgs/games/armagetronad/default.nix b/pkgs/games/armagetronad/default.nix
+index 8f0203c1a360..1db364ce6fc8 100644
+--- a/pkgs/games/armagetronad/default.nix
++++ b/pkgs/games/armagetronad/default.nix
+@@ -131,7 +131,7 @@ let
+       ] ++ lib.optional dedicatedServer "--enable-dedicated"
+         ++ lib.optional (!dedicatedServer) "--enable-music";
  
-     { imports = [ ./common/user-account.nix ./common/x11.nix ];
-       hardware.graphics.enable = true;
--      virtualisation.memorySize = 256;
-+      virtualisation.memorySize = 384;
-       environment = {
-         systemPackages = [ pkgs.armagetronad ];
-         variables.XAUTHORITY = "/home/${user}/.Xauthority";
+-      buildInputs = [ libxml2 ]
++      buildInputs = lib.singleton (libxml2.override { enableHttp = true; })
+         ++ (resolvedParams.extraBuildInputs or []);
+ 
+       nativeBuildInputs = [ autoconf automake gnum4 pkg-config which python3 ]

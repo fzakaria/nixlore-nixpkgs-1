@@ -1,49 +1,135 @@
-From: "pinpox" <pinpox@users.noreply.github.com>
+From: "Pablo Ovelleiro Corral" <mail@pablo.tools>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/screego: init module
-Date: Wed, 31 Jul 2024 19:37:10 +0000
-Message-ID: <331358@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/screego: init module
+Date: Wed, 31 Jul 2024 19:37:11 +0000
+Message-ID: <331358.patch.c882d9b673e8@nixpkgs.nixlore.dev>
+In-Reply-To: <331358@nixpkgs.nixlore.dev>
+References: <331358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331358/commits/c882d9b673e8d6eb6a29b0954519c72871b91e08
 X-GitHub-Login: pinpox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Add module for screego.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Add module for screego
 ---
+ nixos/modules/module-list.nix               |  1 +
+ nixos/modules/services/web-apps/screego.nix | 96 +++++++++++++++++++++
+ 2 files changed, 97 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/screego.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331358
-base-commit: f1c85c2fb9136d00144d0e2d053d2aaeb7757057
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index e48a836a6abd..82a555be35c8 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1464,6 +1464,7 @@
+   ./services/web-apps/pretix.nix
+   ./services/web-apps/prosody-filer.nix
+   ./services/web-apps/rimgo.nix
++  ./services/web-apps/screego.nix
+   ./services/web-apps/sftpgo.nix
+   ./services/web-apps/suwayomi-server.nix
+   ./services/web-apps/rss-bridge.nix
+diff --git a/nixos/modules/services/web-apps/screego.nix b/nixos/modules/services/web-apps/screego.nix
+new file mode 100644
+index 000000000000..9258e63c5d47
+--- /dev/null
++++ b/nixos/modules/services/web-apps/screego.nix
+@@ -0,0 +1,96 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  inherit (lib) mkOption types mkIf;
++  cfg = config.services.screego;
++  defaultSettings = {
++    SCREEGO_SERVER_ADDRESS = "127.0.0.1:5050";
++    SCREEGO_TURN_ADDRESS = "0.0.0.0:3478";
++    SCREEGO_TURN_PORT_RANGE = "50000:55000";
++    SCREEGO_SESSION_TIMEOUT_SECONDS = "0";
++    SCREEGO_CLOSE_ROOM_WHEN_OWNER_LEAVES = "true";
++    SCREEGO_AUTH_MODE = "turn";
++    SCREEGO_LOG_LEVEL = "info";
++  };
++in
++{
++  meta.maintainers = with lib.maintainers; [ pinpox ];
++
++  options.services.screego = {
++
++    enable = lib.mkEnableOption "screego screen-sharing server for developers";
++
++    openFirewall = mkOption {
++      type = types.bool;
++      default = false;
++      description = ''
++        Open the firewall port(s).
++      '';
++    };
++
++    environmentFile = mkOption {
++      default = null;
++      description = ''
++        Environment file (see {manpage}`systemd.exec(5)` "EnvironmentFile="
++        section for the syntax) passed to the service. This option can be
++        used to safely include secrets in the configuration.
++      '';
++      example = "/run/secrets/screego-envfile";
++      type = with types; nullOr path;
++    };
++
++    settings = lib.mkOption {
++      type = types.attrsOf types.str;
++      description = ''
++        Screego settings passed as Nix attribute set, they will be merged with
++        the defaults. Settings will be passed as environment variables.
++
++        See https://screego.net/#/config for possible values
++      '';
++      default = defaultSettings;
++      example = {
++        SCREEGO_EXTERNAL_IP = "dns:example.com";
++      };
++    };
++  };
++
++  config =
++    let
++      # User-provided settings should be merged with default settings,
++      # overwriting where necessary
++      mergedConfig = defaultSettings // cfg.settings;
++      turnUDPPorts = lib.splitString ":" mergedConfig.SCREEGO_TURN_PORT_RANGE;
++      turnPort = lib.toInt (builtins.elemAt (lib.splitString ":" mergedConfig.SCREEGO_TURN_ADDRESS) 1);
++    in
++    mkIf (cfg.enable) {
++
++      networking.firewall = lib.mkIf cfg.openFirewall {
++        allowedTCPPorts = [ turnPort ];
++        allowedUDPPorts = [ turnPort ];
++        allowedUDPPortRanges = [
++          {
++            from = lib.toInt (builtins.elemAt turnUDPPorts 0);
++            to = lib.toInt (builtins.elemAt turnUDPPorts 1);
++          }
++        ];
++      };
++
++      systemd.services.screego = {
++        wantedBy = [ "multi-user.target" ];
++        after = [ "network.target" ];
++        description = "screego screen-sharing for developers";
++        environment = mergedConfig;
++        serviceConfig = {
++          DynamicUser = true;
++          ExecStart = "${lib.getExe pkgs.screego} serve";
++          Restart = "on-failure";
++          RestartSec = "5s";
++        } // lib.optionalAttrs (cfg.environmentFile != null) { EnvironmentFile = cfg.environmentFile; };
++      };
++    };
++}

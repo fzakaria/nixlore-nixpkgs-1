@@ -1,15 +1,29 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.111.0 -> 1.112.0
-Date: Wed, 31 Jul 2024 12:10:12 +0000
-Message-ID: <331168.c2260373347@nixpkgs.nixlore.dev>
-In-Reply-To: <331168@nixpkgs.nixlore.dev>
-References: <331168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] pythonPackages.cron-descriptor: update, add pypaHooks, drop "setup.py test"
+Date: Wed, 31 Jul 2024 12:11:10 +0000
+Message-ID: <331241.rc1698402833@nixpkgs.nixlore.dev>
+In-Reply-To: <331241.patch.8abc62ae0c06@nixpkgs.nixlore.dev>
+References: <331241@nixpkgs.nixlore.dev> <331241.patch.8abc62ae0c06@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331168#issuecomment-2260373347
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331241#discussion_r1698402833
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Even though it got already merged, I'll check now if worker-based setups are still OK.
+> diff --git a/pkgs/development/python-modules/cron-descriptor/default.nix b/pkgs/development/python-modules/cron-descriptor/default.nix
+> @@ -1,32 +1,35 @@
+> [...]
+>  
+> -  checkInputs = [ mock ];
+> +  build-system = [ setuptools ];
+>  
+> -  checkPhase = ''
+> -    ${python.interpreter} setup.py test
+> -  '';
+> +  checkInputs = [
+
+```suggestion
+  nativeCheckInputs = [
+```

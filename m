@@ -1,13 +1,13 @@
-From: "yurrriq" <yurrriq@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] revive: ensure go on PATH, re-enable tests
-Date: Wed, 31 Jul 2024 22:50:55 +0000
-Message-ID: <331346.rc1699185247@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 22:52:02 +0000
+Message-ID: <331346.rc1699185845@nixpkgs.nixlore.dev>
 In-Reply-To: <331346.rc1699184467@nixpkgs.nixlore.dev>
 References: <331346@nixpkgs.nixlore.dev> <331346.rc1699184467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331346#discussion_r1699185247
-X-GitHub-Login: yurrriq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331346#discussion_r1699185845
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ makeWrapper ];
 > +  buildInputs = [ go ];
 
-I guess the `wrapProgram` call handles it?
+Since you are already explicitly referencing go in `postFixup`, there's no need for it to be in `buildInputs`

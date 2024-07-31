@@ -1,42 +1,43 @@
 From: "Matthieu Le brazidec (r3v2d0g)" <r3v2d0g@jesus.gg>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] cargo-hakari: 0.9.33 -> 0.9.35
-Date: Wed, 31 Jul 2024 09:54:12 +0000
-Message-ID: <331244.patch.3b8a45a8da53@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] cargo-guppy: unstable-2024-07-29 -> unstable-2025-01-05
+Date: Wed, 31 Jul 2024 09:54:13 +0000
+Message-ID: <331244.patch.85b24c850977@nixpkgs.nixlore.dev>
 In-Reply-To: <331244@nixpkgs.nixlore.dev>
 References: <331244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331244/commits/3b8a45a8da53bb4b22689d6bfaa790a822d904d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331244/commits/85b24c850977afc6ded0a6d7aaf84bdb0226bbf7
 X-GitHub-Login: r3v2d0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ca/cargo-hakari/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/ca/cargo-guppy/package.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ca/cargo-hakari/package.nix b/pkgs/by-name/ca/cargo-hakari/package.nix
-index 1ed3c734bff1..542899cdc974 100644
---- a/pkgs/by-name/ca/cargo-hakari/package.nix
-+++ b/pkgs/by-name/ca/cargo-hakari/package.nix
-@@ -6,16 +6,16 @@
+diff --git a/pkgs/by-name/ca/cargo-guppy/package.nix b/pkgs/by-name/ca/cargo-guppy/package.nix
+index aa5eae15cc1e..64c7c1636507 100644
+--- a/pkgs/by-name/ca/cargo-guppy/package.nix
++++ b/pkgs/by-name/ca/cargo-guppy/package.nix
+@@ -10,16 +10,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-hakari";
--  version = "0.9.30";
-+  version = "0.9.35";
+   pname = "cargo-guppy";
+-  version = "unstable-2024-07-29";
++  version = "unstable-2025-01-05";
  
    src = fetchFromGitHub {
      owner = "guppy-rs";
      repo = "guppy";
-     rev = "cargo-hakari-${version}";
--    sha256 = "sha256-oJZiGXsOl00Bim/olYYSqt/p3j6dTw25IURcwdXYrAo=";
+-    rev = "37e651b65d0d2bbdbccf06376b4b968b1f9ff926";
+-    sha256 = "sha256-2CVdSXP1attUxP1ruRdMVb1vKGnr8da7kguWm0sDPcA=";
++    rev = "78b252665d044488086958e09c29bcd5580c4f41";
 +    sha256 = "sha256-+IjtK4kSm2vThgIxDsBLpoh0j9cDhhEqI6Hr2BmC7hc=";
    };
  
--  cargoHash = "sha256-V9QmaZYBXj26HJrP8gABwhhUPwBxnyLoO4O45lnPyew=";
-+  cargoHash = "sha256-xMgNk82U32AtMeZJ8v2M0faHLAPkXrdIJHwOJcqE9m8=";
+-  cargoHash = "sha256-jtBUCXLjZhEQF/D6xuSp/41ADkAxFcHaMAvWVTkqEPk=";
++  cargoHash = "sha256-u39EALYAtS04Bu2bPZsbrJahk8s3aVNdwsosivnTAIk=";
  
-   cargoBuildFlags = [
-     "-p"
+   nativeBuildInputs = [ pkg-config ];
+ 

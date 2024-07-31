@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vesktop: opening links does't work for Firefox in Wayland.
-Date: Wed, 31 Jul 2024 07:36:53 +0000
-Message-ID: <330916.c2259867787@nixpkgs.nixlore.dev>
-In-Reply-To: <330916@nixpkgs.nixlore.dev>
-References: <330916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grass: 8.3.2 -> 8.4.0
+Date: Wed, 31 Jul 2024 08:18:42 +0000
+Message-ID: <330558.merged.1722413922@nixpkgs.nixlore.dev>
+In-Reply-To: <330558@nixpkgs.nixlore.dev>
+References: <330558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330916#issuecomment-2259867787
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330558
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It might also be interesting to see if there is any log output when you try to reproduce this issue.
-
-I had a similar issue with Firefox using Steam before, as Steam's runtime was conflicting with some dynamically loaded library of Firefox, which was evident by starting Steam in a terminal.
+Merged into master as 6ab780da86eafd6e42f1f239bf70707f7b654c60.

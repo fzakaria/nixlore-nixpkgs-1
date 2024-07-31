@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "ibizaman" <ibizaman@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: insync
-Date: Wed, 31 Jul 2024 20:48:27 +0000
-Message-ID: <331139.closed.1722458907@nixpkgs.nixlore.dev>
-In-Reply-To: <331139@nixpkgs.nixlore.dev>
-References: <331139@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.recursiveCollect: init
+Date: Wed, 31 Jul 2024 20:51:02 +0000
+Message-ID: <331375.c2261440188@nixpkgs.nixlore.dev>
+In-Reply-To: <331375@nixpkgs.nixlore.dev>
+References: <331375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331139
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331375#issuecomment-2261440188
+X-GitHub-Login: ibizaman
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ofborg test misc

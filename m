@@ -1,24 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gtimelog: unstable-2023-10-05 -> 0.12.0
-Date: Wed, 31 Jul 2024 11:29:19 +0000
-Message-ID: <331219.rc1698352691@nixpkgs.nixlore.dev>
-In-Reply-To: <331219.patch.dd7198480710@nixpkgs.nixlore.dev>
-References: <331219@nixpkgs.nixlore.dev> <331219.patch.dd7198480710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywebcopy: init at 7.0.2
+Date: Wed, 31 Jul 2024 11:30:17 +0000
+Message-ID: <331157.rc1698353724@nixpkgs.nixlore.dev>
+In-Reply-To: <331157.rc1698348027@nixpkgs.nixlore.dev>
+References: <331157@nixpkgs.nixlore.dev> <331157.rc1698348027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331219#discussion_r1698352691
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331157#discussion_r1698353724
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gt/gtimelog/package.nix b/pkgs/by-name/gt/gtimelog/package.nix
-> @@ -4,14 +4,14 @@
->  
->  python3Packages.buildPythonApplication rec {
->    pname = "gtimelog";
-> -  version = "unstable-2023-10-05";
-> +  version = "0.12.0";
->    format = "setuptools";
+> diff --git a/pkgs/development/python-modules/pywebcopy/default.nix b/pkgs/development/python-modules/pywebcopy/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +    owner = "rajatomar788";
+> +    repo = "pywebcopy";
+> +    rev = "v${version}";
+> +    hash = "sha256-XTPk3doF9dqImsLtTB03YKMWLzQrJpJtjNXe+691rZo=";
+> +  };
+> +
+> +  postPatch = ''
+> +    touch requirements.txt
 
-While we are at it, can we change this to pyproject = true?
+Fixed.

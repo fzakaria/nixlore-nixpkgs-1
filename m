@@ -1,41 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Add stdenv & CC support for Zig
-Date: Wed, 31 Jul 2024 08:24:38 +0000
-Message-ID: <318034.c2259946676@nixpkgs.nixlore.dev>
-In-Reply-To: <318034@nixpkgs.nixlore.dev>
-References: <318034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] auto-editor: init at 25.3.0
+Date: Wed, 31 Jul 2024 09:45:38 +0000
+Message-ID: <317557.rc1698227944@nixpkgs.nixlore.dev>
+In-Reply-To: <317557.patch.4f2b5f378856@nixpkgs.nixlore.dev>
+References: <317557@nixpkgs.nixlore.dev> <317557.patch.4f2b5f378856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318034#issuecomment-2259946676
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317557#discussion_r1698227944
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`pkgsZig` seems to have a similar problem:
+> diff --git a/pkgs/by-name/au/auto-editor/package.nix b/pkgs/by-name/au/auto-editor/package.nix
+> @@ -0,0 +1,63 @@
+> [...]
+> +      yt_dlp = lib.getExe yt-dlp;
+> +    })
+> +  ];
+> +
+> +  postPatch = ''
+> +    # pyav is a fork of av, but has since been un-forked
+> +    substituteInPlace pyproject.toml \
+> +        --replace-fail '"pyav' '"av'
 
-```
-$ nix build --no-link -f. pkgsZig.ccacheWrapper
-error:
-       … while calling a functor (an attribute set with a '__functor' attribute)
-         at pkgs/top-level/all-packages.nix:17992:19:
-        17991|   # should be owned by user root, group nixbld with permissions 0770.
-        17992|   ccacheWrapper = makeOverridable ({ extraConfig, cc }:
-             |                   ^
-        17993|     cc.override {
-
-       … while evaluating a branch condition
-         at lib/customisation.nix:148:7:
-          147|     in
-          148|       if isAttrs result then
-             |       ^
-          149|         result // {
-
-       (stack trace truncated; use '--show-trace' to show the full, detailed trace)
-
-       error: function 'anonymous lambda' called with unexpected argument 'cc'
-       at pkgs/development/compilers/zig/cc.nix:1:1:
-            1| {
-             | ^
-            2|   lib,
-```
+I don't understand upstream: https://github.com/WyattBlue/auto-editor/pull/485

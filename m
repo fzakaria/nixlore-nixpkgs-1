@@ -1,27 +1,31 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] zap: changed to unix platform
-Date: Wed, 31 Jul 2024 12:40:05 +0000
-Message-ID: <310201.rc1698441278@nixpkgs.nixlore.dev>
-In-Reply-To: <310201.rc1643125878@nixpkgs.nixlore.dev>
-References: <310201@nixpkgs.nixlore.dev> <310201.rc1643125878@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 12:43:49 +0000
+Message-ID: <310201.rc1698446468@nixpkgs.nixlore.dev>
+In-Reply-To: <310201.patch.14e8a2449eda@nixpkgs.nixlore.dev>
+References: <310201@nixpkgs.nixlore.dev> <310201.patch.14e8a2449eda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310201#discussion_r1698441278
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310201#discussion_r1698446468
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/networking/zap/default.nix b/pkgs/tools/networking/zap/default.nix
-> @@ -1,46 +1,84 @@
+> @@ -1,46 +1,82 @@
 > [...]
-> +
-> +    # Copying config and adding version tag before first use to avoid permission
-> +    # issues if zap tries to copy config on it's own.
-> +    installPhase = ''
-> +      mkdir -p "$out/bin" "$out/share"
-> +      cp -pR . "$out/share/${pname}/"
-> +
-> +      cat >> "$out/bin/${pname}" << EOF
+> -
+>    meta = with lib; {
+>      homepage = "https://www.zaproxy.org/";
+> -    description = "Java application for web penetration testing";
+> +    description = "Open-source web application security scanner";
+>      maintainers = with maintainers; [ mog rafael ];
+> -    platforms = platforms.linux;
+> +    platforms = platforms.unix;
 
-Very much in favor of using `pkgs.writeShellScript` 💯 @augustomelo would you be willing to create another zap PR that modernizes the packages with the addition comments—like the one above—from this PRs review?
+This package seems to be distributed as Java binary byte code, am I correct? If yes setting `meta.sourceProvenance` accordingly would be helpful.
+```suggestion
+    platforms = platforms.unix;
+    sourceProvenance = with sourceTypes; [ binaryBytecode ];
+```

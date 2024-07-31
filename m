@@ -1,90 +1,102 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/14] scotch: also install libesmumps for mumps
-Date: Wed, 31 Jul 2024 17:47:57 +0000
-Message-ID: <331343.patch.7788dbb2e536@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/14] mumps: init at 5.7.3
+Date: Wed, 31 Jul 2024 17:47:58 +0000
+Message-ID: <331343.patch.05fb9b070f5e@nixpkgs.nixlore.dev>
 In-Reply-To: <331343@nixpkgs.nixlore.dev>
 References: <331343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331343/commits/7788dbb2e53677e9f4029960d909108b3dcc007a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331343/commits/05fb9b070f5eede965f8b6e867a7ace0eef824ad
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-while here, update packaging to CMake, and build on darwin
 ---
- pkgs/by-name/sc/scotch/package.nix | 39 +++++++++++++++---------------
- 1 file changed, 20 insertions(+), 19 deletions(-)
+ pkgs/by-name/mu/mumps/package.nix | 77 +++++++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/mu/mumps/package.nix
 
-diff --git a/pkgs/by-name/sc/scotch/package.nix b/pkgs/by-name/sc/scotch/package.nix
-index a76eb47c014f..8455b4d22648 100644
---- a/pkgs/by-name/sc/scotch/package.nix
-+++ b/pkgs/by-name/sc/scotch/package.nix
-@@ -1,24 +1,21 @@
- {
--  lib,
--  stdenv,
--  fetchFromGitLab,
-   bison,
--  mpi,
-+  bzip2,
-+  cmake,
-+  fetchFromGitLab,
-   flex,
+diff --git a/pkgs/by-name/mu/mumps/package.nix b/pkgs/by-name/mu/mumps/package.nix
+new file mode 100644
+index 000000000000..978ee246084a
+--- /dev/null
++++ b/pkgs/by-name/mu/mumps/package.nix
+@@ -0,0 +1,77 @@
++{
++  blas,
++  fetchzip,
++  fetchpatch,
 +  gfortran,
++  lapack,
 +  lib,
-+  mpi,
++  metis,
++  scotch,
 +  stdenv,
-   zlib,
-+  xz,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "scotch";
-   version = "7.0.4";
- 
--  buildInputs = [
--    bison
--    mpi
--    flex
--    zlib
--  ];
--
-   src = fetchFromGitLab {
-     domain = "gitlab.inria.fr";
-     owner = "scotch";
-@@ -27,14 +24,19 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-uaox4Q9pTF1r2BZjvnU2LE6XkZw3x9mGSKLdRVUobGU=";
-   };
- 
--  preConfigure = ''
--    cd src
--    ln -s Make.inc/Makefile.inc.x86-64_pc_linux2 Makefile.inc
--  '';
--
--  buildFlags = [ "scotch ptscotch" ];
-+  nativeBuildInputs = [
-+    cmake
-+    gfortran
++}:
++stdenv.mkDerivation (finalAttrs: {
++  name = "mumps";
++  version = "5.7.3";
++
++  src = fetchzip {
++    url = "https://mumps-solver.org/MUMPS_${finalAttrs.version}.tar.gz";
++    hash = "sha256-ZnIfAuvOBJDYqCtKGlWs0r39nG6X2lAVRuUmeIJenZw=";
++  };
++
++  patches = [
++    # Compatibility with coin-or-mumps version
++    (fetchpatch {
++      url = "https://raw.githubusercontent.com/coin-or-tools/ThirdParty-Mumps/bd0bdf9baa3f3677bd34fb36ce63b2b32cc6cc7d/mumps_mpi.patch";
++      hash = "sha256-70qZUKBVBpJOSRxYxng5Y6ct1fdCUQUGur3chDhGabQ=";
++    })
 +  ];
- 
--  installFlags = [ "prefix=\${out}" ];
++
++  postPatch = ''
++    # Compatibility with coin-or-mumps version
++    # https://github.com/coin-or-tools/ThirdParty-Mumps/blob/stable/3.0/get.Mumps#L66
++    cp libseq/mpi.h libseq/mumps_mpi.h
++  '';
++
++  configurePhase = ''
++    cp Make.inc/Makefile.debian.SEQ ./Makefile.inc
++  '';
++
++  makeFlags =
++    lib.optionals stdenv.isDarwin [
++      "SONAME="
++      "LIBEXT_SHARED=.dylib"
++    ]
++    ++ [
++      "LSCOTCHDIR=${scotch}/lib"
++      "ISCOTCH=-I${scotch}/include"
++      "LMETISDIR=${metis}/lib"
++      "IMETIS=-I${metis}/include"
++      "allshared"
++    ];
++
++  installPhase = ''
++    mkdir $out
++    cp -r include lib $out
++
++    # Add some compatibility with coin-or-mumps
++    ln -s $out/include $out/include/mumps
++    cp libseq/mumps_mpi.h $out/include
++  '';
++
++  nativeBuildInputs = [ gfortran ];
++
 +  buildInputs = [
-+    bison
-+    bzip2
-+    mpi
-+    flex
-+    xz
-+    zlib
++    blas
++    lapack
++    metis
++    scotch
 +  ];
- 
-   meta = {
-     description = "Graph and mesh/hypergraph partitioning, graph clustering, and sparse matrix ordering";
-@@ -45,6 +47,5 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "http://www.labri.fr/perso/pelegrin/scotch";
-     license = lib.licenses.cecill-c;
-     maintainers = [ lib.maintainers.bzizou ];
--    platforms = lib.platforms.linux;
-   };
- })
++
++  meta = {
++    description = "MUltifrontal Massively Parallel sparse direct Solver";
++    homepage = "http://mumps-solver.org/";
++    license = lib.licenses.cecill-c;
++    maintainers = with lib.maintainers; [ nim65s ];
++    broken = stdenv.isDarwin;
++  };
++})

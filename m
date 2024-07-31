@@ -1,27 +1,26 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "knoopx" <knoopx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.cron-descriptor: update, add pypaHooks, drop "setup.py test"
-Date: Wed, 31 Jul 2024 10:10:57 +0000
-Message-ID: <331241.rc1698260891@nixpkgs.nixlore.dev>
-In-Reply-To: <331241.patch.8abc62ae0c06@nixpkgs.nixlore.dev>
-References: <331241@nixpkgs.nixlore.dev> <331241.patch.8abc62ae0c06@nixpkgs.nixlore.dev>
+Subject: Re: ollama systemd service hardening is too agressive
+Date: Wed, 31 Jul 2024 10:12:01 +0000
+Message-ID: <331069.c2260160126@nixpkgs.nixlore.dev>
+In-Reply-To: <331069@nixpkgs.nixlore.dev>
+References: <331069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331241#discussion_r1698260891
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331069#issuecomment-2260160126
+X-GitHub-Login: knoopx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cron-descriptor/default.nix b/pkgs/development/python-modules/cron-descriptor/default.nix
-> @@ -1,32 +1,34 @@
-> [...]
->  }:
->  
->  buildPythonPackage rec {
->    pname = "cron_descriptor";
-> -  version = "1.4";
-> +  version = "1.4.3";
-> +  pyproject = true;
-> +  build-system = [ setuptools ];
+some additional findings, nvidia device group names are definitely driver version dependent, this is what I get on 555 (`nvidia-frontend` is gone):
 
-but not this
+```
+195 nvidia
+195 nvidia-modeset
+195 nvidiactl
+245 nvidia-uvm
+246 nvidia-nvswitch
+247 nvidia-nvlink
+248 nvidia-caps
+249 nvidia-caps-imex-channels
+```

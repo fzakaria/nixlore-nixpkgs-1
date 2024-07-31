@@ -1,50 +1,35 @@
 From: "Sarah Brofeldt" <sarah@qtr.dk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] cuda-modules: remove old aliases
-Date: Wed, 31 Jul 2024 14:22:28 +0000
-Message-ID: <331306.patch.bb429ba52d3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] torch: do not deep-compare cudaPackages
+Date: Wed, 31 Jul 2024 14:22:29 +0000
+Message-ID: <331306.patch.2a94466c639f@nixpkgs.nixlore.dev>
 In-Reply-To: <331306@nixpkgs.nixlore.dev>
 References: <331306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331306/commits/bb429ba52d3b1a99c20dd0a67af1e5868500cdaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331306/commits/2a94466c639f3a5f5413104c177b1bd7697b40e0
 X-GitHub-Login: joscha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/cuda-modules/aliases.nix | 22 +++++++++-------------
- 1 file changed, 9 insertions(+), 13 deletions(-)
+ pkgs/development/python-modules/torch/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/cuda-modules/aliases.nix b/pkgs/development/cuda-modules/aliases.nix
-index 7f28f2c76d47..4e25dc44ca9a 100644
---- a/pkgs/development/cuda-modules/aliases.nix
-+++ b/pkgs/development/cuda-modules/aliases.nix
-@@ -1,18 +1,14 @@
--# Packges which have been deprecated or removed from cudaPackages
-+# Packages which have been deprecated or removed from cudaPackages
- final: prev:
- let
-+  inherit (prev.lib) warn;
-+  inherit (builtins) mapAttrs;
-+
-   mkRenamed =
--    oldName: newName: newPkg:
--    final.lib.warn "cudaPackages.${oldName} is deprecated, use ${newName} instead" newPkg;
-+    oldName:
-+    { path, package }:
-+    warn "cudaPackages.${oldName} is deprecated, use ${path} instead" package;
+diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
+index ee7015abd8e6..feef28bbad33 100644
+--- a/pkgs/development/python-modules/torch/default.nix
++++ b/pkgs/development/python-modules/torch/default.nix
+@@ -202,8 +202,11 @@ let
+       ]);
+     "MPI cudatoolkit does not match cudaPackages.cudatoolkit" =
+       MPISupport && cudaSupport && (mpi.cudatoolkit != cudaPackages.cudatoolkit);
++    # This used to be a deep package set comparison between cudaPackages and
++    # effectiveMagma.cudaPackages, making torch too strict in cudaPackages.
++    # In particular, this triggered warnings from cuda's `aliases.nix`
+     "Magma cudaPackages does not match cudaPackages" =
+-      cudaSupport && (effectiveMagma.cudaPackages != cudaPackages);
++      cudaSupport && (effectiveMagma.cudaPackages.cudaVersion != cudaPackages.cudaVersion);
+     "Rocm support is currently broken because `rocmPackages.hipblaslt` is unpackaged. (2024-06-09)" = rocmSupport;
+   };
  in
--{
--
--  # Deprecated: an alias kept for compatibility. Consider removing after 24.05
--  autoFixElfFiles = mkRenamed "autoFixElfFiles" "pkgs.autoFixElfFiles" final.pkgs.autoFixElfFiles; # Added 2024-03-30
--  autoAddDriverRunpath =
--    mkRenamed "autoAddDriverRunpath" "pkgs.autoAddDriverRunpath"
--      final.pkgs.autoAddDriverRunpath; # Added 2024-03-30
--  autoAddOpenGLRunpathHook =
--    mkRenamed "autoAddOpenGLRunpathHook" "pkgs.autoAddDriverRunpathHook"
--      final.pkgs.autoAddDriverRunpath; # Added 2024-03-30
-+mapAttrs mkRenamed {
-+  # A comment to prevent empty { } from collapsing into a single line
- }

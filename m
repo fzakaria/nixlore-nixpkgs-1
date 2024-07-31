@@ -1,17 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywebcopy: init at 7.0.2
-Date: Wed, 31 Jul 2024 09:38:02 +0000
-Message-ID: <331157.r2209669502@nixpkgs.nixlore.dev>
-In-Reply-To: <331157@nixpkgs.nixlore.dev>
-References: <331157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-serve: 0.2-e4675e3 -> unstable-2024-04-08
+Date: Wed, 31 Jul 2024 09:38:14 +0000
+Message-ID: <331230.rc1698217498@nixpkgs.nixlore.dev>
+In-Reply-To: <331230.patch.06880ef5872f@nixpkgs.nixlore.dev>
+References: <331230@nixpkgs.nixlore.dev> <331230.patch.06880ef5872f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331157#pullrequestreview-2209669502
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331230#discussion_r1698217498
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/tools/package-management/nix-serve/default.nix b/pkgs/tools/package-management/nix-serve/default.nix
+> @@ -3,24 +3,24 @@
+> [...]
+> -  rev = "e4675e38ab54942e351c7686e40fabec822120b9";
+> -  sha256 = "1wm24p6pkxl1d7hrvf4ph6mwzawvqi22c60z9xzndn5xfyr4v0yr";
+>  in
+>  
+>  stdenv.mkDerivation {
+>    pname = "nix-serve";
+> -  version = "0.2-${lib.substring 0 7 rev}";
+> +  version = "unstable-2024-04-08";
 
-correct attribute name would be python3Packages.pywebcopy, please adjust commit message and PR title accordingly
+```suggestion
+  version = "0.2.0-unstable-2024-04-08";
+```

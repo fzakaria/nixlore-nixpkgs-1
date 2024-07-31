@@ -1,48 +1,143 @@
-From: "erik-sundin-git" <erik-sundin-git@users.noreply.github.com>
+From: "Erik" <asd@asd.se>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] Picom ftlabs
-Date: Wed, 31 Jul 2024 09:13:06 +0000
-Message-ID: <331233@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] init: The ft-labs fork of picom
+Date: Wed, 31 Jul 2024 09:13:07 +0000
+Message-ID: <331233.patch.ad47b35cf95a@nixpkgs.nixlore.dev>
+In-Reply-To: <331233@nixpkgs.nixlore.dev>
+References: <331233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331233/commits/ad47b35cf95ab1ecd54b674806b74b8e133f7930
 X-GitHub-Login: erik-sundin-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added the ftlabs fork of picom the x11 compositor.
-
-## Things done
-
-- Built on platform(s)
-  - [ x] x86_64-linux
-  - [ x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pi/picom-ftlabs/package.nix | 118 +++++++++++++++++++++++
+ 1 file changed, 118 insertions(+)
+ create mode 100644 pkgs/by-name/pi/picom-ftlabs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331233
-base-commit: c841bb40af50238e17b96558aceb5ca8746fd1ea
+diff --git a/pkgs/by-name/pi/picom-ftlabs/package.nix b/pkgs/by-name/pi/picom-ftlabs/package.nix
+new file mode 100644
+index 000000000000..2d3ad4dcb737
+--- /dev/null
++++ b/pkgs/by-name/pi/picom-ftlabs/package.nix
+@@ -0,0 +1,118 @@
++{
++  asciidoc,
++  dbus,
++  docbook_xml_dtd_45,
++  docbook_xsl,
++  fetchFromGitHub,
++  lib,
++  libconfig,
++  libdrm,
++  libev,
++  libGL,
++  libepoxy,
++  libX11,
++  libxcb,
++  libxdg_basedir,
++  libXext,
++  libxml2,
++  libxslt,
++  makeWrapper,
++  meson,
++  ninja,
++  pcre2,
++  pixman,
++  pkg-config,
++  stdenv,
++  uthash,
++  xcbutil,
++  xcbutilimage,
++  xcbutilrenderutil,
++  xorgproto,
++  xwininfo,
++  withDebug ? false,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "picom";
++  version = "11.2";
++
++  src = fetchFromGitHub {
++    owner = "FT-labs";
++    repo = "picom";
++    rev = "v${finalAttrs.version}";
++    hash = "";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    asciidoc
++    docbook_xml_dtd_45
++    docbook_xsl
++    makeWrapper
++    meson
++    ninja
++    pkg-config
++    uthash
++  ];
++
++  buildInputs = [
++    dbus
++    libconfig
++    libdrm
++    libev
++    libGL
++    libepoxy
++    libX11
++    libxcb
++    libxdg_basedir
++    libXext
++    libxml2
++    libxslt
++    pcre2
++    pixman
++    xcbutil
++    xcbutilimage
++    xcbutilrenderutil
++    xorgproto
++  ];
++
++  # Use "debugoptimized" instead of "debug" so perhaps picom works better in
++  # normal usage too, not just temporary debugging.
++  mesonBuildType =
++    if withDebug
++    then "debugoptimized"
++    else "release";
++  dontStrip = withDebug;
++
++  mesonFlags = [
++    "-Dwith_docs=true"
++  ];
++
++  installFlags = ["PREFIX=$(out)"];
++
++  # In debug mode, also copy src directory to store. If you then run `gdb picom`
++  # in the bin directory of picom store path, gdb finds the source files.
++  postInstall =
++    ''
++      wrapProgram $out/bin/picom-trans \
++        --prefix PATH : ${lib.makeBinPath [xwininfo]}
++    ''
++    + lib.optionalString withDebug ''
++      cp -r ../src $out/
++    '';
++
++  meta = with lib; {
++    description = "Fork of picom";
++    longDescription = ''
++           To launch with all animations as a background process you can use: picom --animations -b
++
++      To only have specific animations, enable them with cli flags (see picom --help) or add them to your picom config.
++      Fork of github.com/yshui/picom
++
++    '';
++    license = licenses.mit;
++    homepage = "https://github.com/FT-labs/picom";
++    maintainers = with maintainers; [ertes gepbird twey thiagokokada];
++    platforms = platforms.linux;
++    mainProgram = "picom";
++  };
++})

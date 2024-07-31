@@ -1,78 +1,40 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] stdenv: only log hooks if $NIX_DEBUG >= 1
-Date: Wed, 31 Jul 2024 21:47:58 +0000
-Message-ID: <331383.patch.2c4a89c74de2@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] nixpkgs-manual: document how to set the NIX_DEBUG environment variable
+Date: Wed, 31 Jul 2024 21:47:59 +0000
+Message-ID: <331383.patch.0dd63a668faf@nixpkgs.nixlore.dev>
 In-Reply-To: <331383@nixpkgs.nixlore.dev>
 References: <331383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331383/commits/2c4a89c74de2b05b368efac8893dca025327a941
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331383/commits/0dd63a668faf77130b60bcfb532f483c500f248c
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/generic/setup.sh | 20 +++++++++++++-------
- 1 file changed, 13 insertions(+), 7 deletions(-)
+ doc/stdenv/stdenv.chapter.md | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index c1de5b97d2d6..9ca24341e523 100644
---- a/pkgs/stdenv/generic/setup.sh
-+++ b/pkgs/stdenv/generic/setup.sh
-@@ -55,12 +55,18 @@ nixLog() {
-     echo "$@" >&"$NIX_LOG_FD"
- }
+diff --git a/doc/stdenv/stdenv.chapter.md b/doc/stdenv/stdenv.chapter.md
+index 35330305f189..f137425a2d54 100644
+--- a/doc/stdenv/stdenv.chapter.md
++++ b/doc/stdenv/stdenv.chapter.md
+@@ -434,6 +434,8 @@ The propagated equivalent of `depsTargetTarget`. This is prefixed for the same r
  
-+# Call `nixLog` if $NIX_DEBUG is set to 1 or more.
-+nixLogDebug() {
-+    if (( "${NIX_DEBUG:-0}" == 0 )); then return; fi
-+    nixLog "$@"
-+}
+ A number between 0 and 7 indicating how much information to log. If set to 1 or higher, `stdenv` will print moderate debugging information during the build. In particular, the `gcc` and `ld` wrapper scripts will print out the complete command line passed to the wrapped tools. If set to 6 or higher, the `stdenv` setup script will be run with `set -x` tracing. If set to 7 or higher, the `gcc` and `ld` wrapper scripts will also be run with `set -x` tracing.
+ 
++In order to set the `NIX_DEBUG` environment variable, Nix itself must be re-compiled so that it's set in the local derivation build environment. This ensures that the derivation's hash doesn't change because `NIX_DEBUG` has been set. Most Nix derivation have a `withNixDebug` attribute which can be overridden. Set the `nix.package` option to use this `NIX_DEBUG`-enabled Nix.
 +
- # Log a hook, to be run before the hook is actually called.
- # logging for "implicit" hooks -- the ones specified directly
- # in derivation's arguments -- is done in _callImplicitHook instead.
- _logHook() {
--    # Fast path in case nixLog is no-op.
--    if [[ -z ${NIX_LOG_FD-} ]]; then
-+    # Fast path in case nixLog is no-op or NIX_DEBUG is 0 or unset.
-+    if [[ -z ${NIX_LOG_FD-} ]] || (( "${NIX_DEBUG:-0}" == 0 )); then
-         return
-     fi
+ ### Attributes affecting build properties {#attributes-affecting-build-properties}
  
-@@ -153,13 +159,13 @@ _callImplicitHook() {
-     local def="$1"
-     local hookName="$2"
-     if declare -F "$hookName" > /dev/null; then
--        nixLog "calling implicit '$hookName' function hook"
-+        nixLogDebug "calling implicit '$hookName' function hook"
-         "$hookName"
-     elif type -p "$hookName" > /dev/null; then
--        nixLog "sourcing implicit '$hookName' script hook"
-+        nixLogDebug "sourcing implicit '$hookName' script hook"
-         source "$hookName"
-     elif [ -n "${!hookName:-}" ]; then
--        nixLog "evaling implicit '$hookName' string hook"
-+        nixLogDebug "evaling implicit '$hookName' string hook"
-         eval "${!hookName}"
-     else
-         return "$def"
-@@ -705,7 +711,7 @@ activatePackage() {
-     (( hostOffset <= targetOffset )) || exit 1
+ #### `enableParallelBuilding` {#var-stdenv-enableParallelBuilding}
+@@ -1421,7 +1423,7 @@ Both parameters take a list of flags as strings. The special `"all"` flag can be
  
-     if [ -f "$pkg" ]; then
--        nixLog "sourcing setup hook '$pkg'"
-+        nixLogDebug "sourcing setup hook '$pkg'"
-         source "$pkg"
-     fi
+ For more in-depth information on these hardening flags and hardening in general, refer to the [Debian Wiki](https://wiki.debian.org/Hardening), [Ubuntu Wiki](https://wiki.ubuntu.com/Security/Features), [Gentoo Wiki](https://wiki.gentoo.org/wiki/Project:Hardened), and the [Arch Wiki](https://wiki.archlinux.org/title/Security).
  
-@@ -729,7 +735,7 @@ activatePackage() {
-     fi
+-Note that support for some hardening flags varies by compiler, CPU architecture, target OS and libc. Combinations of these that don't support a particular hardening flag will silently ignore attempts to enable it. To see exactly which hardening flags are being employed in any invocation, the `NIX_DEBUG` environment variable can be used.
++Note that support for some hardening flags varies by compiler, CPU architecture, target OS and libc. Combinations of these that don't support a particular hardening flag will silently ignore attempts to enable it. To see exactly which hardening flags are being employed in any invocation, the [`NIX_DEBUG` environment variable](#var-stdenv-NIX_DEBUG) can be used.
  
-     if [[ -f "$pkg/nix-support/setup-hook" ]]; then
--        nixLog "sourcing setup hook '$pkg/nix-support/setup-hook'"
-+        nixLogDebug "sourcing setup hook '$pkg/nix-support/setup-hook'"
-         source "$pkg/nix-support/setup-hook"
-     fi
- }
+ ### Hardening flags enabled by default {#sec-hardening-flags-enabled-by-default}
+ 

@@ -1,18 +1,17 @@
-From: "quyse" <quyse@users.noreply.github.com>
+From: "pluiedev" <pluiedev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Audio system not working after an system upgrade on my thinkpad x1yoga gen5
-Date: Wed, 31 Jul 2024 06:49:53 +0000
-Message-ID: <330685.c2259797184@nixpkgs.nixlore.dev>
-In-Reply-To: <330685@nixpkgs.nixlore.dev>
-References: <330685@nixpkgs.nixlore.dev>
+Subject: Re: vesktop: opening links does't work for Firefox in Wayland.
+Date: Wed, 31 Jul 2024 07:00:02 +0000
+Message-ID: <330916.c2259812316@nixpkgs.nixlore.dev>
+In-Reply-To: <330916@nixpkgs.nixlore.dev>
+References: <330916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330685#issuecomment-2259797184
-X-GitHub-Login: quyse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330916#issuecomment-2259812316
+X-GitHub-Login: pluiedev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Based on the findings by @Yarny0 I found two patches which are in 6.10.y kernel-branch but not in the 6.6.43 release. By applying them to 6.6.43 in the current nixos-24.05 it seems work again.
-> boot.kernelPatches
+Can't reproduce. Do you have XDG configured properly? (e.g. `xdg-utils` is installed/`xdg-open` exists, XDG portal is set correctly, etc.)
 
-This fixed the issue for me, thanks!
+EDIT: Here's a working example on my machine: https://youtu.be/0rf_Hq3WDKw

@@ -1,8 +1,8 @@
 From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Python `mlflow` package: missing propagated build input `setuptools`
-Date: Wed, 31 Jul 2024 22:31:02 +0000
-Message-ID: <330746.closed.1722465062@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 22:31:03 +0000
+Message-ID: <330746.closed.1722465063@nixpkgs.nixlore.dev>
 In-Reply-To: <330746@nixpkgs.nixlore.dev>
 References: <330746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>

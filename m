@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/rathole: init module
-Date: Wed, 31 Jul 2024 16:53:16 +0000
-Message-ID: <330522.c2260955725@nixpkgs.nixlore.dev>
-In-Reply-To: <330522@nixpkgs.nixlore.dev>
-References: <330522@nixpkgs.nixlore.dev>
+Subject: Re: switcheroo: Error While Processing: "cannot generate command"
+Date: Wed, 31 Jul 2024 17:06:36 +0000
+Message-ID: <330390.c2260978657@nixpkgs.nixlore.dev>
+In-Reply-To: <330390@nixpkgs.nixlore.dev>
+References: <330390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330522#issuecomment-2260955725
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330390#issuecomment-2260978657
+X-GitHub-Login: michaelgrahamevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Oops, I had `imagemagick` in my path when I originally packaged and tested this. I have added it as a dependency in https://github.com/NixOS/nixpkgs/pull/331334 and tested it with `nix-shell --pure` this time.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4347
+Thank you for trying the flatpak and reporting it here first instead of upstream :slightly_smiling_face:

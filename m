@@ -1,17 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd: 256.2 -> 256.4, bootctl update regression fix
-Date: Wed, 31 Jul 2024 16:29:37 +0000
-Message-ID: <331186.r2210638841@nixpkgs.nixlore.dev>
-In-Reply-To: <331186@nixpkgs.nixlore.dev>
-References: <331186@nixpkgs.nixlore.dev>
+Subject: Re: BUG: Ananicy does not work anymore on nixos-unstable
+Date: Wed, 31 Jul 2024 16:31:22 +0000
+Message-ID: <331320.c2260919020@nixpkgs.nixlore.dev>
+In-Reply-To: <331320@nixpkgs.nixlore.dev>
+References: <331320@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331186#pullrequestreview-2210638841
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331320#issuecomment-2260919020
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: arianvp <arianvp@users.noreply.github.com>
+@Andy3153 Let us know if https://github.com/NixOS/nixpkgs/pull/331248 has solved the issue.

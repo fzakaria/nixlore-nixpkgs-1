@@ -1,57 +1,39 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python3Packages.jsonslicer: modernize
-Date: Wed, 31 Jul 2024 20:51:46 +0000
-Message-ID: <331376.patch.5030a3d7a254@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python3Packages.jsonslicer: 0.1.7 -> 0.1.8
+Date: Wed, 31 Jul 2024 20:51:47 +0000
+Message-ID: <331376.patch.49b919a7f57a@nixpkgs.nixlore.dev>
 In-Reply-To: <331376@nixpkgs.nixlore.dev>
 References: <331376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331376/commits/5030a3d7a254014f5e03245da4eb179bd154680e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331376/commits/49b919a7f57ab39719bec3795f0738f54bfd346e
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/jsonslicer/default.nix | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/jsonslicer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/python-modules/jsonslicer/default.nix b/pkgs/development/python-modules/jsonslicer/default.nix
-index da6f546f2c42..a56c80da2c28 100644
+index a56c80da2c28..8f5420d194c8 100644
 --- a/pkgs/development/python-modules/jsonslicer/default.nix
 +++ b/pkgs/development/python-modules/jsonslicer/default.nix
-@@ -2,6 +2,8 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  gitUpdater,
-+  setuptools,
-   pkg-config,
-   yajl,
- }:
-@@ -9,7 +11,7 @@
+@@ -10,14 +10,14 @@
+ 
  buildPythonPackage rec {
    pname = "jsonslicer";
-   version = "0.1.7";
--  format = "setuptools";
-+  pyproject = true;
+-  version = "0.1.7";
++  version = "0.1.8";
+   pyproject = true;
  
    src = fetchFromGitHub {
      owner = "AMDmi3";
-@@ -18,10 +20,15 @@ buildPythonPackage rec {
-     hash = "sha256-uKIe/nJLCTe8WFIMB7+g3c0Yv3addgZEKYaBI6EpBSY=";
+     repo = "jsonslicer";
+     rev = version;
+-    hash = "sha256-uKIe/nJLCTe8WFIMB7+g3c0Yv3addgZEKYaBI6EpBSY=";
++    hash = "sha256-nPifyqr+MaFqoCYFbFSSBDjvifpX0CFnHCdMCvhwYTA=";
    };
  
--  nativeBuildInputs = [ pkg-config ];
-+  build-system = [
-+    setuptools
-+    pkg-config
-+  ];
- 
-   buildInputs = [ yajl ];
- 
-+  passthru.updateScript = gitUpdater { };
-+
-   meta = with lib; {
-     description = "Stream JSON parser for Python";
-     homepage = "https://github.com/AMDmi3/jsonslicer";
+   build-system = [

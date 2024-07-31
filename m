@@ -1,13 +1,13 @@
-From: "GetPsyched" <GetPsyched@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] atlauncher: build from source
-Date: Wed, 31 Jul 2024 13:14:08 +0000
-Message-ID: <327592.rc1698489476@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 17:47:28 +0000
+Message-ID: <327592.rc1698885736@nixpkgs.nixlore.dev>
 In-Reply-To: <327592.rc1697992117@nixpkgs.nixlore.dev>
 References: <327592@nixpkgs.nixlore.dev> <327592.rc1697992117@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327592#discussion_r1698489476
-X-GitHub-Login: GetPsyched
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327592#discussion_r1698885736
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > -stdenvNoCC.mkDerivation (finalAttrs: {
 
-> Both `version` and `src` have to be overridden regardless of `finalAttrs` use
-
-Yeah, that's why I don't know why is `finalAttrs` preferred.
-
-Moreover, I am also leaning away from `finalAttrs` after reading this comment https://github.com/NixOS/nixpkgs/issues/320528#issuecomment-2175087036. I am aware that there is no conclusive evidence of this yet but it simply adds on to my existing bias.
+finalAttrs is calculated after all the overrides. Currently, version/src are used in installPhase and postInstall. With let/rec, you have to override version, src, installPhase, postInstall, and maybe meta, with finalAttrs you only have to override version/src

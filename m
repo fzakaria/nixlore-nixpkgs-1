@@ -1,88 +1,110 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] trlib: init at 0.4
-Date: Wed, 31 Jul 2024 17:47:51 +0000
-Message-ID: <331343.patch.59573a150243@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] sleqp: init at 1.0.2
+Date: Wed, 31 Jul 2024 17:47:52 +0000
+Message-ID: <331343.patch.2064b01da307@nixpkgs.nixlore.dev>
 In-Reply-To: <331343@nixpkgs.nixlore.dev>
 References: <331343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331343/commits/59573a150243af7582b277e1c972d5f1e885bb48
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331343/commits/2064b01da307387d0546511157dd023d3b3c0017
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/tr/trlib/package.nix  | 49 ++++++++++++++++++++++++++++++
- pkgs/top-level/python-packages.nix |  2 ++
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/by-name/tr/trlib/package.nix
+ pkgs/by-name/sl/sleqp/package.nix  | 71 ++++++++++++++++++++++++++++++
+ pkgs/top-level/python-packages.nix |  2 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/by-name/sl/sleqp/package.nix
 
-diff --git a/pkgs/by-name/tr/trlib/package.nix b/pkgs/by-name/tr/trlib/package.nix
+diff --git a/pkgs/by-name/sl/sleqp/package.nix b/pkgs/by-name/sl/sleqp/package.nix
 new file mode 100644
-index 000000000000..a3770293dd02
+index 000000000000..4ca9983ba2a7
 --- /dev/null
-+++ b/pkgs/by-name/tr/trlib/package.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/sl/sleqp/package.nix
+@@ -0,0 +1,71 @@
 +{
 +  blas,
++  check,
 +  cmake,
++  doxygen,
 +  fetchFromGitHub,
-+  fetchpatch,
++  highs,
++  lapack,
 +  lib,
++  pkg-config,
 +  pythonSupport ? false,
 +  python3Packages,
++  suitesparse,
 +  stdenv,
++  trlib,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "trlib";
-+  version = "0.4";
++  pname = "sleqp";
++  version = "1.0.2";
 +
 +  src = fetchFromGitHub {
-+    owner = "felixlen";
-+    repo = "trlib";
-+    rev = finalAttrs.version;
-+    hash = "sha256-pD2MGsIQgMO4798Gp9oLprKhmV0lcjgtUHh1rvEjSIY=";
++    owner = "chrhansk";
++    repo = "sleqp";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-ycO7s13LT/Gi01XFjTeZQCN+TiAVlp2zXjrlI7vfgTk=";
 +  };
 +
-+  patches = [
-+    # update use of distutils
-+    # This PR was merged upstream, so the patch can be removed on next release
-+    (fetchpatch {
-+      name = "python312-support.patch";
-+      url = "https://github.com/felixlen/trlib/pull/26/commits/6b72f3b2afebee4ae179bc760f93b16c60fd72d8.patch";
-+      hash = "sha256-+6iiALFhMSiE44kpkDrhwrYt4miHlPkiffRZAgsM1Jo=";
-+    })
-+  ];
++  postPatch = ''
++    substituteInPlace bindings/python/cmake/python_install.cmake.in \
++      --replace-fail "--no-deps" "--no-deps --no-cache-dir --no-build-isolation --prefix $out"
++  '';
 +
-+  nativeBuildInputs = [ cmake ];
++  nativeBuildInputs = [
++    doxygen
++    cmake
++    pkg-config
++  ];
 +  buildInputs =
-+    [ blas ]
++    [
++      blas
++      check
++      highs
++      lapack
++      suitesparse
++      trlib
++    ]
 +    ++ lib.optionals pythonSupport [
 +      python3Packages.cython
 +      python3Packages.numpy
++      python3Packages.pip
++      python3Packages.pytest
++      python3Packages.setuptools
++      python3Packages.scipy
++      python3Packages.tox
++      python3Packages.wheel
 +    ];
 +
-+  cmakeFlags = [ (lib.cmakeBool "TRLIB_BUILD_PYTHON3" pythonSupport) ];
++  cmakeFlags = [
++    (lib.cmakeBool "SLEQP_ENABLE_PYTHON" pythonSupport)
++    "-DSLEQP_LPS=HiGHS"
++  ];
 +
 +  meta = {
-+    description = "Trust Region Subproblem Solver Library";
-+    homepage = "https://github.com/felixlen/trlib";
-+    license = lib.licenses.mit;
++    description = "An active set-based NLP solver";
++    homepage = "https://github.com/chrhansk/sleqp";
++    changelog = "https://github.com/chrhansk/sleqp/blob/${finalAttrs.src.rev}/CHANGELOG.md";
++    license = lib.licenses.lgpl3Only;
 +    maintainers = with lib.maintainers; [ nim65s ];
 +  };
 +})
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index df111bfad8e2..adbe8fa74186 100644
+index adbe8fa74186..0c4088511f76 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -15876,6 +15876,8 @@ self: super: with self; {
+@@ -14436,6 +14436,8 @@ self: super: with self; {
  
-   tritonclient = callPackage ../development/python-modules/tritonclient { };
+   sleepyq = callPackage ../development/python-modules/sleepyq { };
  
-+  trlib = toPythonModule (pkgs.trlib.override { pythonSupport = true; python3Packages = self;});
++  sleqp = toPythonModule (pkgs.sleqp.override { pythonSupport = true; python3Packages = self; });
 +
-   troposphere = callPackage ../development/python-modules/troposphere { };
+   slicedimage = callPackage ../development/python-modules/slicedimage { };
  
-   trove-classifiers = callPackage ../development/python-modules/trove-classifiers { };
+   slicer = callPackage ../development/python-modules/slicer { };

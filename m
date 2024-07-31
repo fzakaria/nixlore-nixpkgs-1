@@ -1,91 +1,109 @@
 From: "Dennis Wuitz" <dennish@wuitz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/22] python3Packages.mtcnn: init at 0.1.1
-Date: Wed, 31 Jul 2024 00:43:40 +0000
-Message-ID: <331179.patch.1174e491bbf0@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/22] python3Packages.retinaface: init at 0.0.17
+Date: Wed, 31 Jul 2024 00:43:41 +0000
+Message-ID: <331179.patch.e980e6aece27@nixpkgs.nixlore.dev>
 In-Reply-To: <331179@nixpkgs.nixlore.dev>
 References: <331179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331179/commits/1174e491bbf086ce495b3d266408d3230d5afb8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331179/commits/e980e6aece27527d08d967178289bc86d3e8e135
 X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/mtcnn/default.nix          | 52 +++++++++++++++++++
+ .../python-modules/retinaface/default.nix     | 70 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 54 insertions(+)
- create mode 100644 pkgs/development/python-modules/mtcnn/default.nix
+ 2 files changed, 72 insertions(+)
+ create mode 100644 pkgs/development/python-modules/retinaface/default.nix
 
-diff --git a/pkgs/development/python-modules/mtcnn/default.nix b/pkgs/development/python-modules/mtcnn/default.nix
+diff --git a/pkgs/development/python-modules/retinaface/default.nix b/pkgs/development/python-modules/retinaface/default.nix
 new file mode 100644
-index 000000000000..acc805a7ba3f
+index 000000000000..fb5a1159823d
 --- /dev/null
-+++ b/pkgs/development/python-modules/mtcnn/default.nix
-@@ -0,0 +1,52 @@
++++ b/pkgs/development/python-modules/retinaface/default.nix
+@@ -0,0 +1,70 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  gdown,
 +  keras,
-+  nose3,
++  numpy,
 +  opencv4,
++  pillow,
++  pytestCheckHook,
 +  pythonOlder,
 +}:
 +
-+buildPythonPackage {
-+  pname = "mtcnn";
-+  version = "0.1.1";
++buildPythonPackage rec {
++  pname = "retinaface";
++  version = "0.0.17";
 +  format = "setuptools";
 +
 +  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "ipazc";
-+    repo = "mtcnn";
-+    # No tags / releases; using commit: https://github.com/ipazc/mtcnn/commit/3208d443a8f01d317c65d7c97a03bc0a6143c41d
-+    rev = "3208d443a8f01d317c65d7c97a03bc0a6143c41d";
-+    hash = "sha256-GXUrLJ5XD6V2hT/gjyYSuh/CMMw2xIXKBsYFvQmbLYs=";
++    owner = "serengil";
++    repo = "retinaface";
++    rev = "v${version}";
++    hash = "sha256-0s1CSGlK2bF1F2V/IuG2ZqD7CkNfHGvp1M5C3zDnuKs=";
 +  };
 +
 +  postPatch = ''
++    # prevent collisions
 +    substituteInPlace setup.py \
-+      --replace-fail "setup, setuptools" "setup, find_packages"\
-+      --replace-fail "setuptools.find_packages" "find_packages"\
-+      --replace-fail "opencv-python>=4.1.0" ""\
-+      --replace-fail "tests_require=['nose']," ""
++      --replace-fail "data_files=[(\"\", [\"README.md\", \"requirements.txt\", \"package_info.json\"])]," ""
 +
 +    # https://github.com/tensorflow/tensorflow/issues/15736
-+    substituteInPlace mtcnn/network/factory.py \
-+      --replace-fail "tensorflow." ""
++    substituteInPlace retinaface/RetinaFace.py \
++      --replace-fail "tensorflow." "tensorflow.python."
++
++    substituteInPlace retinaface/model/retinaface_model.py \
++      --replace-fail "tensorflow." "tensorflow.python." \
++      --replace-fail "BatchNormalization," "" \
++      --replace-fail "# configurations" "from keras.layers import BatchNormalization"
 +  '';
 +
-+  nativeCheckInputs = [ nose3 ];
++  checkPhase = ''
++    # Require internet connection
++    rm tests/test_actions.py
++    rm tests/test_align_first.py
++    rm tests/test_expand_face_area.py
++    runHook pytestCheckPhase
++  '';
++
 +  propagatedBuildInputs = [
++    gdown
 +    keras
++    numpy
 +    opencv4
++    pillow
 +  ];
 +
-+  pythonImportsCheck = [ "mtcnn" ];
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "retinaface" ];
 +
 +  meta = with lib; {
-+    description = "MTCNN face detection implementation for TensorFlow, as a PIP package";
-+    homepage = "https://github.com/ipazc/mtcnn";
++    description = "Deep Face Detection Library for Python";
++    homepage = "https://github.com/serengil/retinaface";
++    changelog = "https://github.com/serengil/retinaface/releases/tag/v${version}";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ derdennisop ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0e4c373f8616..5f4752562740 100644
+index 5f4752562740..9f14f3dbf1fb 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -8018,6 +8018,8 @@ self: super: with self; {
+@@ -13596,6 +13596,8 @@ self: super: with self; {
  
-   msrest = callPackage ../development/python-modules/msrest { };
+   rethinkdb = callPackage ../development/python-modules/rethinkdb { };
  
-+  mtcnn = callPackage ../development/python-modules/mtcnn { };
++  retinaface = callPackage ../development/python-modules/retinaface { };
 +
-   mt-940 = callPackage ../development/python-modules/mt-940 { };
+   retry = callPackage ../development/python-modules/retry { };
  
-   mullvad-api = callPackage ../development/python-modules/mullvad-api { };
+   retry-decorator = callPackage ../development/python-modules/retry-decorator { };

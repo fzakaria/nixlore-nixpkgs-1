@@ -1,13 +1,13 @@
-From: "pcasaretto" <pcasaretto@users.noreply.github.com>
+From: "fidgetingbits" <fidgetingbits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Wed, 31 Jul 2024 01:13:51 +0000
-Message-ID: <330303.rc1697771442@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 01:49:54 +0000
+Message-ID: <330303.rc1697791724@nixpkgs.nixlore.dev>
 In-Reply-To: <330303.rc1697649397@nixpkgs.nixlore.dev>
 References: <330303@nixpkgs.nixlore.dev> <330303.rc1697649397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#discussion_r1697771442
-X-GitHub-Login: pcasaretto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#discussion_r1697791724
+X-GitHub-Login: fidgetingbits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +  autoPatchelfIgnoreMissingDeps = lib.lists.optional stdenv.isLinux [ "*.hexpluglib" ];
 > +  appendRunpaths = lib.lists.optional stdenv.isLinux [
 
-It was incorrect. Thanks for catching that!`optional` would have inserted the list inside another list.
-However, I fail to understand how `optional` and `optionals` are accessible in the root `lib`.
-From the [documentation](https://teu5us.github.io/nix-lib.html#list-manipulation-functions) they seem to belong to the `lists`  subattribute.
+A lot of the functions are aliased into lib. You can use noogle.dev to check if a function is aliased, for example see the bottom list of aliases for optional:
+
+https://noogle.dev/f/lib/lists/optional

@@ -1,58 +1,43 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: "maralorn" <mail@maralorn.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/72] haskellPackages.feedback: Fix build
-Date: Wed, 31 Jul 2024 21:22:14 +0000
-Message-ID: <331380.patch.67fd96e28b45@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/72] haskellPackages.xnobar: Disable on darwin
+Date: Wed, 31 Jul 2024 21:22:15 +0000
+Message-ID: <331380.patch.eecbc8d24079@nixpkgs.nixlore.dev>
 In-Reply-To: <331380@nixpkgs.nixlore.dev>
 References: <331380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331380/commits/67fd96e28b45e57fd587ac70dec42d1bc847516b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331380/commits/eecbc8d2407910420ab04fe47713dd55fa338614
 X-GitHub-Login: maralorn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-common.nix     | 16 ++++++++++++++++
- .../haskell-modules/configuration-nix.nix        |  3 +++
- 2 files changed, 19 insertions(+)
+ .../haskell-modules/configuration-hackage2nix/main.yaml          | 1 +
+ pkgs/development/haskell-modules/hackage-packages.nix            | 1 +
+ 2 files changed, 2 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index da1ee6b9b27b..d593d138519c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3115,4 +3115,20 @@ self: super: {
-     doJailbreak
-   ];
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 1e8c0d9419c8..4cd419ab7e4f 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -780,6 +780,7 @@ unsupported-platforms:
+   xmobar:                                       [ platforms.darwin ]
+   xmonad-extras:                                [ platforms.darwin ]
+   xmonad-volume:                                [ platforms.darwin ]
++  xnobar:                                       [ platforms.darwin ]
+   kmonad:                                       [ platforms.darwin ]
  
-+  # 2024-08-09: Apply optparse-applicative compat fix from master branch
-+  # https://github.com/NorfairKing/feedback/commit/9368468934a4d8bd94709bdcb1116210b162bab8
-+  feedback = overrideCabal (drv: assert drv.version == "0.1.0.5"; {
-+    postPatch = drv.postPatch or "" + ''
-+      substituteInPlace src/Feedback/Loop/OptParse.hs \
-+        --replace-fail '(uncurry loopConfigLine)' '(pure . uncurry loopConfigLine)'
-+    '';
-+  }) (doDistribute (super.feedback.overrideScope (self: super: {
-+    # 2024-08-09: The stackage versions of safe-coloured-text* are old and broken
-+    safe-coloured-text = unmarkBroken self.safe-coloured-text_0_3_0_2;
-+    safe-coloured-text-gen = unmarkBroken self.safe-coloured-text-gen_0_0_0_3;
-+    safe-coloured-text-layout = unmarkBroken self.safe-coloured-text-layout_0_2_0_0;
-+    safe-coloured-text-layout-gen = unmarkBroken self.safe-coloured-text-layout-gen_0_0_0_1;
-+    safe-coloured-text-terminfo = unmarkBroken self.safe-coloured-text-terminfo_0_3_0_0;
-+  })));
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index b72a5ea67a25..a91c38b8ddae 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1345,6 +1345,9 @@ self: super: builtins.intersectAttrs super {
+ supported-platforms:
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 5fd30ee9f963..17f432fdc047 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -335938,6 +335938,7 @@ self: {
+        doHaddock = false;
+        description = "Text-based notification server for XMobar";
+        license = lib.licenses.bsd3;
++       badPlatforms = lib.platforms.darwin;
+      }) {};
  
-   halide-haskell = super.halide-haskell.override { Halide = pkgs.halide; };
- 
-+  feedback = self.generateOptparseApplicativeCompletions [ "feedback" ]
-+    (enableSeparateBinOutput super.feedback);
-+
-   # Sydtest has a brittle test suite that will only work with the exact
-   # versions that it ships with.
-   sydtest = dontCheck super.sydtest;
+   "xor" = callPackage

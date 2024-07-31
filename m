@@ -1,40 +1,115 @@
-From: "Adam Dinwoodie" <adam@dinwoodie.org>
+From: "siriobalmelli" <siriobalmelli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git: 2.45.2 -> 2.46.0
-Date: Wed, 31 Jul 2024 08:00:05 +0000
-Message-ID: <331223.patch.dd0e6df0ff54@nixpkgs.nixlore.dev>
-In-Reply-To: <331223@nixpkgs.nixlore.dev>
-References: <331223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openconnect: fix build on darwin
+Date: Wed, 31 Jul 2024 08:02:52 +0000
+Message-ID: <331214.c2259909435@nixpkgs.nixlore.dev>
+In-Reply-To: <331214@nixpkgs.nixlore.dev>
+References: <331214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331223/commits/dd0e6df0ff5446523b5a6473077550b978d32662
-X-GitHub-Login: me-and
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331214#issuecomment-2259909435
+X-GitHub-Login: siriobalmelli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/git/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 331214` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/version-management/git/default.nix b/pkgs/applications/version-management/git/default.nix
-index 66122420e9c7..0257cdb00122 100644
---- a/pkgs/applications/version-management/git/default.nix
-+++ b/pkgs/applications/version-management/git/default.nix
-@@ -29,7 +29,7 @@ assert sendEmailSupport -> perlSupport;
- assert svnSupport -> perlSupport;
- 
- let
--  version = "2.45.2";
-+  version = "2.46.0";
-   svn = subversionClient.override { perlBindings = perlSupport; };
-   gitwebPerlLibs = with perlPackages; [ CGI HTMLParser CGIFast FCGI FCGIProcManager HTMLTagCloud ];
- in
-@@ -42,7 +42,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://www.kernel.org/pub/software/scm/git/git-${version}.tar.xz";
--    hash = "sha256-Ub/ofrHAL+0UhAUYdTZe6rIpgx0w0M7F2JoU+eQOmts=";
-+    hash = "sha256-fxI0YqKLfKPr4mB0hfcWhVTCsQ38FVx+xGMAZmrCf5U=";
-   };
- 
-   outputs = [ "out" ] ++ lib.optional withManual "doc";
+  88 packages marked as broken and skipped:
+
+- colloid-kde
+- colloid-kde.sddm
+- connman_dmenu
+- dbmonster
+- dbus-test-runner
+- dwl
+- dwl.man
+- graphite-kde-theme
+- grimblast
+- gruvbox-gtk-theme
+- kaffeine
+- labwc
+- labwc.man
+- latte-dock
+- layan-kde
+- libqtdbusmock
+- libqtdbustest
+- libsForQt5.alkimia
+- libsForQt5.bismuth
+- libsForQt5.kdelibs4support
+- libsForQt5.kdelibs4support.dev
+- libsForQt5.krohnkite
+- libsForQt5.kwin-dynamic-workspaces
+- libsForQt5.kwin-tiling
+- libsForQt5.kzones
+- libsForQt5.parachute
+- lightly-boehs
+- lightly-qt
+- linux-wifi-hotspot
+- lomiri.gmenuharness
+- mate.mate-power-manager
+- mate.mate-wayland-session
+- matrix-gtk-theme
+- mojave-gtk-theme
+- networkmanager_dmenu
+- nightfox-gtk-theme
+- nordic
+- nordic.sddm
+- plasma5Packages.alkimia
+- plasma5Packages.bismuth
+- plasma5Packages.kdelibs4support
+- plasma5Packages.kdelibs4support.dev
+- plasma5Packages.krohnkite
+- plasma5Packages.kwin-dynamic-workspaces
+- plasma5Packages.kwin-tiling
+- plasma5Packages.kzones
+- plasma5Packages.parachute
+- python311Packages.proton-vpn-killswitch-network-manager
+- python311Packages.proton-vpn-killswitch-network-manager.dist
+- python311Packages.proton-vpn-network-manager
+- python311Packages.proton-vpn-network-manager-openvpn
+- python311Packages.proton-vpn-network-manager-openvpn.dist
+- python311Packages.proton-vpn-network-manager.dist
+- python311Packages.qtile-extras
+- python311Packages.qtile-extras.dist
+- python312Packages.proton-vpn-killswitch-network-manager
+- python312Packages.proton-vpn-killswitch-network-manager.dist
+- python312Packages.proton-vpn-network-manager
+- python312Packages.proton-vpn-network-manager-openvpn
+- python312Packages.proton-vpn-network-manager-openvpn.dist
+- python312Packages.proton-vpn-network-manager.dist
+- python312Packages.qtile-extras
+- python312Packages.qtile-extras.dist
+- qogir-kde
+- rivercarro
+- scenefx
+- strongswanNM
+- sublime-music
+- sublime-music.dist
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- tokyonight-gtk-theme
+- utterly-nord-plasma
+- vimix-gtk-themes
+- waybox
+- wayfire
+- wayfirePlugins.firedecor
+- wayfirePlugins.focus-request
+- wayfirePlugins.wayfire-plugins-extra
+- wayfirePlugins.wayfire-shadows
+- wayfirePlugins.wcm
+- wayfirePlugins.wf-shell
+- wayfirePlugins.windecor
+- wayfirePlugins.wwp-switcher
+- whitesur-gtk-theme
+- whitesur-kde
+- wio
+- xfce.xfce4-weather-plugin
+
+  6 packages built:
+
+- gp-saml-gui
+- gp-saml-gui.dist
+- openconnect
+- openconnect.dev
+- openconnect_openssl
+- openconnect_openssl.dev

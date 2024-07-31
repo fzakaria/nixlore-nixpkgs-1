@@ -1,17 +1,17 @@
-From: "michaelgrahamevans" <michaelgrahamevans@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: switcheroo: Error While Processing: "cannot generate command"
-Date: Wed, 31 Jul 2024 17:06:36 +0000
-Message-ID: <330390.c2260978657@nixpkgs.nixlore.dev>
-In-Reply-To: <330390@nixpkgs.nixlore.dev>
-References: <330390@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Package.safe: drop
+Date: Wed, 31 Jul 2024 18:16:24 +0000
+Message-ID: <330404.r2210842123@nixpkgs.nixlore.dev>
+In-Reply-To: <330404@nixpkgs.nixlore.dev>
+References: <330404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330390#issuecomment-2260978657
-X-GitHub-Login: michaelgrahamevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330404#pullrequestreview-2210842123
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oops, I had `imagemagick` in my path when I originally packaged and tested this. I have added it as a dependency in https://github.com/NixOS/nixpkgs/pull/331334 and tested it with `nix-shell --pure` this time.
+Approved.
 
-Thank you for trying the flatpak and reporting it here first instead of upstream :slightly_smiling_face:
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

@@ -1,33 +1,38 @@
 From: "Arian van Putten" <arian.vanputten@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] nixos/lxd: delegate cgroup to lxd
-Date: Wed, 31 Jul 2024 10:01:04 +0000
-Message-ID: <331248.patch.4e4b14e3f65c@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] nixos/benchexec: remove superfluous assertion for cgroups
+Date: Wed, 31 Jul 2024 10:01:05 +0000
+Message-ID: <331248.patch.def27f6680b6@nixpkgs.nixlore.dev>
 In-Reply-To: <331248@nixpkgs.nixlore.dev>
 References: <331248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331248/commits/4e4b14e3f65c63123e510308a583a31155a56e13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331248/commits/def27f6680b628c5189ebe2c366f3f03b8c6befd
 X-GitHub-Login: arianvp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just doing what arch does as well: https://gitlab.archlinux.org/archlinux/packaging/packages/lxd/-/blob/main/lxd.service?ref_type=heads
-
-Also container managers should always have this option set. See https://systemd.io/CONTAINER_INTERFACE/
 ---
- nixos/modules/virtualisation/lxd.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/programs/benchexec.nix | 9 +--------
+ 1 file changed, 1 insertion(+), 8 deletions(-)
 
-diff --git a/nixos/modules/virtualisation/lxd.nix b/nixos/modules/virtualisation/lxd.nix
-index 895662b0f414..277c09eb0170 100644
---- a/nixos/modules/virtualisation/lxd.nix
-+++ b/nixos/modules/virtualisation/lxd.nix
-@@ -210,6 +210,7 @@ in {
-         LimitNOFILE = "1048576";
-         LimitNPROC = "infinity";
-         TasksMax = "infinity";
-+        Delegate = true; # LXD needs to manage cgroups in its subtree
+diff --git a/nixos/modules/programs/benchexec.nix b/nixos/modules/programs/benchexec.nix
+index 652670c117ea..08ee67ca90ae 100644
+--- a/nixos/modules/programs/benchexec.nix
++++ b/nixos/modules/programs/benchexec.nix
+@@ -59,14 +59,7 @@ in
+         '';
+       })
+       (builtins.filter builtins.isInt cfg.users)
+-    ) ++ [
+-      {
+-        assertion = config.systemd.enableUnifiedCgroupHierarchy == true;
+-        message = ''
+-          The BenchExec module `${opt.enable}` only supports control groups 2 (`${options.systemd.enableUnifiedCgroupHierarchy} = true`).
+-        '';
+-      }
+-    ];
++    );
  
-         # By default, `lxd` loads configuration files from hard-coded
-         # `/usr/share/lxc/config` - since this is a no-go for us, we have to
+     environment.systemPackages = [ cfg.package ];
+ 

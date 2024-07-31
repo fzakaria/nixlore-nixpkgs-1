@@ -1,15 +1,15 @@
-From: "decromo" <decromo@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vesktop: opening links does't work for Firefox in Wayland.
-Date: Wed, 31 Jul 2024 15:21:53 +0000
-Message-ID: <330916.closed.1722439313@nixpkgs.nixlore.dev>
-In-Reply-To: <330916@nixpkgs.nixlore.dev>
-References: <330916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] emacs: teach elisp builders the finalAttrs pattern
+Date: Wed, 31 Jul 2024 15:44:54 +0000
+Message-ID: <330589.c2260829666@nixpkgs.nixlore.dev>
+In-Reply-To: <330589@nixpkgs.nixlore.dev>
+References: <330589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330916
-X-GitHub-Login: decromo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330589#issuecomment-2260829666
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@ShamrockLee on the unused code: it's tricky... indeed leaving the attributes in the argument gives a hint at the interface, but it's highly idiomatic about the Nix language, you kinda have to know to know how to read that. I'd prefer to be explicit in the doc comments and not block this on improving automation, which will take a while even if you may decide it's a good thing to accommodate.

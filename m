@@ -1,43 +1,194 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Winter" <winter@winter.cafe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] curl: 8.9.0 -> 8.9.1
-Date: Wed, 31 Jul 2024 12:09:18 +0000
-Message-ID: <331275.patch.512b6709a05c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] curl: rm unused patch file
+Date: Wed, 31 Jul 2024 12:09:19 +0000
+Message-ID: <331275.patch.dabe99de9e94@nixpkgs.nixlore.dev>
 In-Reply-To: <331275@nixpkgs.nixlore.dev>
 References: <331275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331275/commits/512b6709a05cf80d31173115309dd98a9446852b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331275/commits/dabe99de9e94332f1f371325fd3a2b0122194c2b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://curl.se/ch/8.9.1.html
-https://curl.se/docs/CVE-2024-7264.html
-
-Fixes: CVE-2024-7264
+Was missed in 89b8ad6898068a2c9b78a9936a0fd50833b4cc5a.
 ---
- pkgs/tools/networking/curl/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../curl/8.7.1-compression-fix.patch          | 168 ------------------
+ 1 file changed, 168 deletions(-)
+ delete mode 100644 pkgs/tools/networking/curl/8.7.1-compression-fix.patch
 
-diff --git a/pkgs/tools/networking/curl/default.nix b/pkgs/tools/networking/curl/default.nix
-index 06130e8add34..afa05aeb84be 100644
---- a/pkgs/tools/networking/curl/default.nix
-+++ b/pkgs/tools/networking/curl/default.nix
-@@ -49,14 +49,14 @@ assert !((lib.count (x: x) [ gnutlsSupport opensslSupport wolfsslSupport rustlsS
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "curl";
--  version = "8.9.0";
-+  version = "8.9.1";
- 
-   src = fetchurl {
-     urls = [
-       "https://curl.haxx.se/download/curl-${finalAttrs.version}.tar.xz"
-       "https://github.com/curl/curl/releases/download/curl-${builtins.replaceStrings [ "." ] [ "_" ] finalAttrs.version}/curl-${finalAttrs.version}.tar.xz"
-     ];
--    hash = "sha256-/wmyeRylbSX9XD86SSfc58ip3EGCIAxIfKiJ+6H91BI=";
-+    hash = "sha256-8pL2zAUdW7q/cl74XUMt/qzIcR3XF+qXYSrlkGQ4AeU=";
-   };
- 
-   # this could be accomplished by updateAutotoolsGnuConfigScriptsHook, but that causes infinite recursion
+diff --git a/pkgs/tools/networking/curl/8.7.1-compression-fix.patch b/pkgs/tools/networking/curl/8.7.1-compression-fix.patch
+deleted file mode 100644
+index 53747b54c461..000000000000
+--- a/pkgs/tools/networking/curl/8.7.1-compression-fix.patch
++++ /dev/null
+@@ -1,168 +0,0 @@
+-From b30d694a027eb771c02a3db0dee0ca03ccab7377 Mon Sep 17 00:00:00 2001
+-From: Stefan Eissing <stefan@eissing.org>
+-Date: Thu, 28 Mar 2024 11:08:15 +0100
+-Subject: [PATCH] content_encoding: brotli and others, pass through 0-length
+- writes
+-
+-- curl's transfer handling may write 0-length chunks at the end of the
+-  download with an EOS flag. (HTTP/2 does this commonly)
+-
+-- content encoders need to pass-through such a write and not count this
+-  as error in case they are finished decoding
+-
+-Fixes #13209
+-Fixes #13212
+-Closes #13219
+----
+- lib/content_encoding.c         | 10 +++++-----
+- tests/http/test_02_download.py | 13 +++++++++++++
+- tests/http/testenv/env.py      |  7 ++++++-
+- tests/http/testenv/httpd.py    | 20 ++++++++++++++++++++
+- 4 files changed, 44 insertions(+), 6 deletions(-)
+-
+-diff --git a/lib/content_encoding.c b/lib/content_encoding.c
+-index c1abf24e8c027c..8e926dd2ecd5ad 100644
+---- a/lib/content_encoding.c
+-+++ b/lib/content_encoding.c
+-@@ -300,7 +300,7 @@ static CURLcode deflate_do_write(struct Curl_easy *data,
+-   struct zlib_writer *zp = (struct zlib_writer *) writer;
+-   z_stream *z = &zp->z;     /* zlib state structure */
+- 
+--  if(!(type & CLIENTWRITE_BODY))
+-+  if(!(type & CLIENTWRITE_BODY) || !nbytes)
+-     return Curl_cwriter_write(data, writer->next, type, buf, nbytes);
+- 
+-   /* Set the compressed input when this function is called */
+-@@ -457,7 +457,7 @@ static CURLcode gzip_do_write(struct Curl_easy *data,
+-   struct zlib_writer *zp = (struct zlib_writer *) writer;
+-   z_stream *z = &zp->z;     /* zlib state structure */
+- 
+--  if(!(type & CLIENTWRITE_BODY))
+-+  if(!(type & CLIENTWRITE_BODY) || !nbytes)
+-     return Curl_cwriter_write(data, writer->next, type, buf, nbytes);
+- 
+-   if(zp->zlib_init == ZLIB_INIT_GZIP) {
+-@@ -669,7 +669,7 @@ static CURLcode brotli_do_write(struct Curl_easy *data,
+-   CURLcode result = CURLE_OK;
+-   BrotliDecoderResult r = BROTLI_DECODER_RESULT_NEEDS_MORE_OUTPUT;
+- 
+--  if(!(type & CLIENTWRITE_BODY))
+-+  if(!(type & CLIENTWRITE_BODY) || !nbytes)
+-     return Curl_cwriter_write(data, writer->next, type, buf, nbytes);
+- 
+-   if(!bp->br)
+-@@ -762,7 +762,7 @@ static CURLcode zstd_do_write(struct Curl_easy *data,
+-   ZSTD_outBuffer out;
+-   size_t errorCode;
+- 
+--  if(!(type & CLIENTWRITE_BODY))
+-+  if(!(type & CLIENTWRITE_BODY) || !nbytes)
+-     return Curl_cwriter_write(data, writer->next, type, buf, nbytes);
+- 
+-   if(!zp->decomp) {
+-@@ -916,7 +916,7 @@ static CURLcode error_do_write(struct Curl_easy *data,
+-   (void) buf;
+-   (void) nbytes;
+- 
+--  if(!(type & CLIENTWRITE_BODY))
+-+  if(!(type & CLIENTWRITE_BODY) || !nbytes)
+-     return Curl_cwriter_write(data, writer->next, type, buf, nbytes);
+- 
+-   failf(data, "Unrecognized content encoding type. "
+-diff --git a/tests/http/test_02_download.py b/tests/http/test_02_download.py
+-index 4db9c9d36e9ed5..395fc862f2f839 100644
+---- a/tests/http/test_02_download.py
+-+++ b/tests/http/test_02_download.py
+-@@ -394,6 +394,19 @@ def test_02_27_paused_no_cl(self, env: Env, httpd, nghttpx, repeat):
+-         r = client.run(args=[url])
+-         r.check_exit_code(0)
+- 
+-+    @pytest.mark.parametrize("proto", ['http/1.1', 'h2', 'h3'])
+-+    def test_02_28_get_compressed(self, env: Env, httpd, nghttpx, repeat, proto):
+-+        if proto == 'h3' and not env.have_h3():
+-+            pytest.skip("h3 not supported")
+-+        count = 1
+-+        urln = f'https://{env.authority_for(env.domain1brotli, proto)}/data-100k?[0-{count-1}]'
+-+        curl = CurlClient(env=env)
+-+        r = curl.http_download(urls=[urln], alpn_proto=proto, extra_args=[
+-+            '--compressed'
+-+        ])
+-+        r.check_exit_code(code=0)
+-+        r.check_response(count=count, http_status=200)
+-+
+-     def check_downloads(self, client, srcfile: str, count: int,
+-                         complete: bool = True):
+-         for i in range(count):
+-diff --git a/tests/http/testenv/env.py b/tests/http/testenv/env.py
+-index a207059dcd57c5..13c5d6bd46ee57 100644
+---- a/tests/http/testenv/env.py
+-+++ b/tests/http/testenv/env.py
+-@@ -129,10 +129,11 @@ def __init__(self):
+-         self.htdocs_dir = os.path.join(self.gen_dir, 'htdocs')
+-         self.tld = 'http.curl.se'
+-         self.domain1 = f"one.{self.tld}"
+-+        self.domain1brotli = f"brotli.one.{self.tld}"
+-         self.domain2 = f"two.{self.tld}"
+-         self.proxy_domain = f"proxy.{self.tld}"
+-         self.cert_specs = [
+--            CertificateSpec(domains=[self.domain1, 'localhost'], key_type='rsa2048'),
+-+            CertificateSpec(domains=[self.domain1, self.domain1brotli, 'localhost'], key_type='rsa2048'),
+-             CertificateSpec(domains=[self.domain2], key_type='rsa2048'),
+-             CertificateSpec(domains=[self.proxy_domain, '127.0.0.1'], key_type='rsa2048'),
+-             CertificateSpec(name="clientsX", sub_specs=[
+-@@ -376,6 +377,10 @@ def htdocs_dir(self) -> str:
+-     def domain1(self) -> str:
+-         return self.CONFIG.domain1
+- 
+-+    @property
+-+    def domain1brotli(self) -> str:
+-+        return self.CONFIG.domain1brotli
+-+
+-     @property
+-     def domain2(self) -> str:
+-         return self.CONFIG.domain2
+-diff --git a/tests/http/testenv/httpd.py b/tests/http/testenv/httpd.py
+-index c04c22699a62c4..b8615875a9a558 100644
+---- a/tests/http/testenv/httpd.py
+-+++ b/tests/http/testenv/httpd.py
+-@@ -50,6 +50,7 @@ class Httpd:
+-         'alias', 'env', 'filter', 'headers', 'mime', 'setenvif',
+-         'socache_shmcb',
+-         'rewrite', 'http2', 'ssl', 'proxy', 'proxy_http', 'proxy_connect',
+-+        'brotli',
+-         'mpm_event',
+-     ]
+-     COMMON_MODULES_DIRS = [
+-@@ -203,6 +204,7 @@ def _mkpath(self, path):
+- 
+-     def _write_config(self):
+-         domain1 = self.env.domain1
+-+        domain1brotli = self.env.domain1brotli
+-         creds1 = self.env.get_credentials(domain1)
+-         domain2 = self.env.domain2
+-         creds2 = self.env.get_credentials(domain2)
+-@@ -285,6 +287,24 @@ def _write_config(self):
+-                 f'</VirtualHost>',
+-                 f'',
+-             ])
+-+            # Alternate to domain1 with BROTLI compression
+-+            conf.extend([  # https host for domain1, h1 + h2
+-+                f'<VirtualHost *:{self.env.https_port}>',
+-+                f'    ServerName {domain1brotli}',
+-+                f'    Protocols h2 http/1.1',
+-+                f'    SSLEngine on',
+-+                f'    SSLCertificateFile {creds1.cert_file}',
+-+                f'    SSLCertificateKeyFile {creds1.pkey_file}',
+-+                f'    DocumentRoot "{self._docs_dir}"',
+-+                f'    SetOutputFilter BROTLI_COMPRESS',
+-+            ])
+-+            conf.extend(self._curltest_conf(domain1))
+-+            if domain1 in self._extra_configs:
+-+                conf.extend(self._extra_configs[domain1])
+-+            conf.extend([
+-+                f'</VirtualHost>',
+-+                f'',
+-+            ])
+-             conf.extend([  # https host for domain2, no h2
+-                 f'<VirtualHost *:{self.env.https_port}>',
+-                 f'    ServerName {domain2}',

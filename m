@@ -1,17 +1,15 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] staging-next 2024-07-20
-Date: Tue, 30 Jul 2024 19:29:50 +0000
-Message-ID: <328673.c2259060230@nixpkgs.nixlore.dev>
-In-Reply-To: <328673@nixpkgs.nixlore.dev>
-References: <328673@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] thunderbird-bin-unwrapped: 115.10.1 -> 115.13.0
+Date: Wed, 31 Jul 2024 00:01:10 +0000
+Message-ID: <328658.merged.1722384070@nixpkgs.nixlore.dev>
+In-Reply-To: <328658@nixpkgs.nixlore.dev>
+References: <328658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328673#issuecomment-2259060230
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328658
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Noticed quite late, but `nixpkgs-unstable` is blocked by darwin bootstrap tools: https://hydra.nixos.org/build/267920930/nixlog/1/tail Hopefully @reckenrode knows easily?
-
-Fixed by https://github.com/NixOS/nixpkgs/pull/331145.
+Merged into master as c8a944b72484faf7445e412adc23fff168c8eae0.

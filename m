@@ -1,12 +1,12 @@
 From: "Paul Meyer" <49727155+katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] librepo: 1.15.1 -> 1.18.0
-Date: Wed, 31 Jul 2024 08:44:51 +0000
-Message-ID: <331228.patch.0358591a761a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] dnf5: 5.1.15 -> 5.2.5.0
+Date: Wed, 31 Jul 2024 08:44:52 +0000
+Message-ID: <331228.patch.c3837ef025a3@nixpkgs.nixlore.dev>
 In-Reply-To: <331228@nixpkgs.nixlore.dev>
 References: <331228@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331228/commits/0358591a761a15ce52dd213fdaad11bf3740ca1f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331228/commits/c3837ef025a35877dec9f58de3dfe33d4d278a63
 X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,86 +14,153 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Paul Meyer <49727155+katexochen@users.noreply.github.com>
 ---
- .../package-management/librepo/default.nix    | 43 ++++++++++++-------
- 1 file changed, 28 insertions(+), 15 deletions(-)
+ .../tools/package-management/dnf5/default.nix | 106 ++++++++++--------
+ 1 file changed, 59 insertions(+), 47 deletions(-)
 
-diff --git a/pkgs/tools/package-management/librepo/default.nix b/pkgs/tools/package-management/librepo/default.nix
-index 1d43efe3f8af..4d263e3e1d89 100644
---- a/pkgs/tools/package-management/librepo/default.nix
-+++ b/pkgs/tools/package-management/librepo/default.nix
-@@ -1,33 +1,43 @@
--{ lib, stdenv
+diff --git a/pkgs/tools/package-management/dnf5/default.nix b/pkgs/tools/package-management/dnf5/default.nix
+index 81c4a10c08c9..b0cbba31bfce 100644
+--- a/pkgs/tools/package-management/dnf5/default.nix
++++ b/pkgs/tools/package-management/dnf5/default.nix
+@@ -1,59 +1,66 @@
+-{ lib
+-, stdenv
 -, fetchFromGitHub
 -, cmake
--, python
+-, createrepo_c
+-, doxygen
+-, gettext
+-, help2man
 -, pkg-config
+-, python3Packages
+-, cppunit
+-, fmt
+-, json_c
+-, libmodulemd
+-, librepo
+-, libsmartcols
+-, libsolv
 -, libxml2
--, glib
--, openssl
+-, libyaml
+-, pcre2
+-, rpm
+-, sdbus-cpp
+-, sphinx
+-, sqlite
+-, systemd
+-, testers
+-, toml11
 -, zchunk
--, curl
--, check
--, gpgme
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
 +  cmake,
-+  python,
-+  pkg-config,
-+  libxml2,
-+  glib,
-+  openssl,
-+  zchunk,
-+  curl,
-+  check,
-+  gpgme,
-+  libselinux,
-+  nix-update-script,
++  createrepo_c,
 +  doxygen,
++  gettext,
++  help2man,
++  pkg-config,
++  python3Packages,
++  cppunit,
++  fmt,
++  json_c,
++  libmodulemd,
++  librepo,
++  libsmartcols,
++  libsolv,
++  libxml2,
++  libyaml,
++  pcre2,
++  rpm,
++  sdbus-cpp,
++  sphinx,
++  sqlite,
++  systemd,
++  testers,
++  toml11,
++  zchunk,
++  nix-update-script,
  }:
  
- stdenv.mkDerivation rec {
--  version = "1.15.1";
-+  version = "1.18.0";
-   pname = "librepo";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "dnf5";
+-  version = "5.1.15";
++  version = "5.2.5.0";
  
--  outputs = [ "out" "dev" "py" ];
+-  outputs = [ "out" "man" ];
 +  outputs = [
 +    "out"
-+    "dev"
-+    "py"
++    "man"
 +  ];
  
    src = fetchFromGitHub {
      owner = "rpm-software-management";
-     repo = "librepo";
-     rev = version;
--    sha256 = "sha256-XVjVu+UTIDbrKHmfJ2zZBLp/h0cLCZFxv/XZ0Iy8VPI=";
-+    sha256 = "sha256-u9dE1TqqZp/cHIgqnRDgOT4gU7XNLnSnmAFJxLKnDSQ=";
+     repo = "dnf5";
+     rev = finalAttrs.version;
+-    hash = "sha256-IDF/jRnPpGbHk5bY7plkCO1x/i10H+HCcU88JI4EHvs=";
++    hash = "sha256-zH+TDtVMEsgKZR0EA+G8SB1PZyiTfhnG7n6lupeoWyI=";
    };
  
-   nativeBuildInputs = [
-     cmake
-     pkg-config
-+    doxygen
-   ];
+-  nativeBuildInputs = [
+-    cmake
+-    createrepo_c
+-    doxygen
+-    gettext
+-    help2man
+-    pkg-config
+-    sphinx
+-  ] ++ (with python3Packages; [
+-    breathe
+-    sphinx-autoapi
+-    sphinx-rtd-theme
+-  ]);
++  nativeBuildInputs =
++    [
++      cmake
++      createrepo_c
++      doxygen
++      gettext
++      help2man
++      pkg-config
++      sphinx
++    ]
++    ++ (with python3Packages; [
++      breathe
++      sphinx-autoapi
++      sphinx-rtd-theme
++    ]);
  
    buildInputs = [
-@@ -39,6 +49,7 @@ stdenv.mkDerivation rec {
-     check
-     gpgme
-     zchunk
-+    libselinux
-   ];
+     cppunit
+@@ -81,6 +88,7 @@ stdenv.mkDerivation (finalAttrs: {
+     "-DWITH_PERL5=OFF"
+     "-DWITH_PYTHON3=OFF"
+     "-DWITH_RUBY=OFF"
++    "-DWITH_SYSTEMD=OFF"
+     "-DWITH_PLUGIN_RHSM=OFF" # Red Hat Subscription Manager plugin
+     # the cmake package does not handle absolute CMAKE_INSTALL_INCLUDEDIR correctly
+     # (setting it to an absolute path causes include files to go to $out/$out/include,
+@@ -105,8 +113,9 @@ stdenv.mkDerivation (finalAttrs: {
  
-   # librepo/fastestmirror.h includes curl/curl.h, and pkg-config specfile refers to others in here
-@@ -54,6 +65,8 @@ stdenv.mkDerivation rec {
-     moveToOutput "lib/${python.libPrefix}" "$py"
-   '';
+   dontFixCmake = true;
  
-+  passthru.updateScript = nix-update-script { };
-+
+-  passthru.tests = {
+-    version = testers.testVersion { package = finalAttrs.finalPackage; };
++  passthru = {
++    tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
++    updateScript = nix-update-script { };
+   };
+ 
    meta = with lib; {
-     description = "Library providing C and Python (libcURL like) API for downloading linux repository metadata and packages";
-     homepage = "https://rpm-software-management.github.io/librepo/";
+@@ -114,7 +123,10 @@ stdenv.mkDerivation (finalAttrs: {
+     homepage = "https://github.com/rpm-software-management/dnf5";
+     changelog = "https://github.com/rpm-software-management/dnf5/releases/tag/${finalAttrs.version}";
+     license = licenses.gpl2Plus;
+-    maintainers = with lib.maintainers; [ malt3 katexochen ];
++    maintainers = with lib.maintainers; [
++      malt3
++      katexochen
++    ];
+     mainProgram = "dnf5";
+     platforms = platforms.linux ++ platforms.darwin;
+   };

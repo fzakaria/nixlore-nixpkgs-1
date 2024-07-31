@@ -1,19 +1,30 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "EzequielRamis" <EzequielRamis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ffmpeg_7-full: Enable xev{d,e} on Darwin systems
-Date: Wed, 31 Jul 2024 21:28:00 +0000
-Message-ID: <328428.c2261493076@nixpkgs.nixlore.dev>
-In-Reply-To: <328428@nixpkgs.nixlore.dev>
-References: <328428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tracy: 0.10 -> 0.11.1 + other changes
+Date: Wed, 31 Jul 2024 21:32:06 +0000
+Message-ID: <328253.rc1699129374@nixpkgs.nixlore.dev>
+In-Reply-To: <328253@nixpkgs.nixlore.dev>
+References: <328253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328428#issuecomment-2261493076
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328253#discussion_r1699129374
+X-GitHub-Login: EzequielRamis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@jopejoe1, I loved the idea of `availableOn` but it doesn't seem to look at `meta.broken` : /
+> diff --git a/pkgs/by-name/tr/tracy/default.nix b/pkgs/by-name/tr/tracy/default.nix
+> @@ -0,0 +1,131 @@
+> [...]
+> +    ++ lib.optionals (stdenv.isDarwin && lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11") [
+> +      darwin.apple_sdk.frameworks.UniformTypeIdentifiers
+> +    ];
+> +
+> +  cmakeFlags = [
+> +    "-DDOWNLOAD_CAPSTONE=off"
+> +    "-DTRACY_STATIC=off"
+> +  ] ++ lib.optional (stdenv.isLinux && !withWayland) "-DLEGACY=on";
 
-@Atemu, kinda assumed we either wanted explicit control over what features *should* not be broken or that it causes more evaluation than we want or something. I'll ask around to see if anyone knows of a problem with doing this.
-
-@emilazy, I'll mark this as ready for review as-is for now. If there's no problem with using `meta.broken` for the default value we could consider adding it to all (or just some) of the features. I'll try to get access to the community aarch64-linux to fix xev{d,e}, you nerdsniper -_-
+This flag let me open the native file selector on linux using GTK. Currently it fails.
+```nix
+++ lib.optional stdenv.isLinux "-DGTK_FILESELECTOR=ON";
+```

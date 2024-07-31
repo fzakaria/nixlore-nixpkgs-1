@@ -1,43 +1,42 @@
 From: "Matthieu Le brazidec (r3v2d0g)" <r3v2d0g@jesus.gg>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] cargo-guppy: unstable-2023-10-04 -> unstable-2024-07-29
-Date: Wed, 31 Jul 2024 09:54:09 +0000
-Message-ID: <331244.patch.75cfcc7a7cbd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] cargo-hakari: 0.9.28 -> 0.9.30
+Date: Wed, 31 Jul 2024 09:54:10 +0000
+Message-ID: <331244.patch.73989c315626@nixpkgs.nixlore.dev>
 In-Reply-To: <331244@nixpkgs.nixlore.dev>
 References: <331244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331244/commits/75cfcc7a7cbd4102e3db8f7bc38739b6564874b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331244/commits/73989c31562685dd6c5f12e9326c8d8caaa36922
 X-GitHub-Login: r3v2d0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/rust/cargo-guppy/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/tools/rust/cargo-hakari/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-guppy/default.nix b/pkgs/development/tools/rust/cargo-guppy/default.nix
-index 13bb3eaff1cf..b19a7c72795c 100644
---- a/pkgs/development/tools/rust/cargo-guppy/default.nix
-+++ b/pkgs/development/tools/rust/cargo-guppy/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/tools/rust/cargo-hakari/default.nix b/pkgs/development/tools/rust/cargo-hakari/default.nix
+index 6ae5123da7cf..e9edf5f8228e 100644
+--- a/pkgs/development/tools/rust/cargo-hakari/default.nix
++++ b/pkgs/development/tools/rust/cargo-hakari/default.nix
+@@ -2,16 +2,16 @@
  
  rustPlatform.buildRustPackage rec {
-   pname = "cargo-guppy";
--  version = "unstable-2023-10-04";
-+  version = "unstable-2024-07-29";
+   pname = "cargo-hakari";
+-  version = "0.9.28";
++  version = "0.9.30";
  
    src = fetchFromGitHub {
      owner = "guppy-rs";
      repo = "guppy";
--    rev = "837d0ae762b9ae79cc8ca5d629842e5ca34293b4";
--    sha256 = "sha256-LWU1yAD/f9w5m522vcKP9D2JusGkwzvfGSGstvFGUpk=";
-+    rev = "37e651b65d0d2bbdbccf06376b4b968b1f9ff926";
-+    sha256 = "sha256-2CVdSXP1attUxP1ruRdMVb1vKGnr8da7kguWm0sDPcA=";
+     rev = "cargo-hakari-${version}";
+-    sha256 = "sha256-mTemccM/C9M2kso9PNpd0UGEZJd/tBd1PjCpbDFFtNo=";
++    sha256 = "sha256-fwqMV8oTEYqS0Y/IXar1DSZ0Gns1qJ9oGhbdehScrgw=";
    };
  
--  cargoHash = "sha256-IyU5fJSFzef8P5v8ILufGcTP3+5Gm0PH4Cox2G5saHw=";
-+  cargoHash = "sha256-jtBUCXLjZhEQF/D6xuSp/41ADkAxFcHaMAvWVTkqEPk=";
+-  cargoHash = "sha256-UaSW9PZMUhqjvRM0/URHaOfofG5Ap3bvKgAHa+H+MFw=";
++  cargoHash = "sha256-DkPnQcoiytIYz780veSAhPnk70qkP3QvTJJ41csUThY=";
  
-   nativeBuildInputs = [ pkg-config ];
- 
+   cargoBuildFlags = [ "-p" "cargo-hakari" ];
+   cargoTestFlags = [ "-p" "cargo-hakari" ];

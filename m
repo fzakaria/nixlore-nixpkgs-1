@@ -1,52 +1,35 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] xfce.xfce4-screenshooter: 1.11.0 -> 1.11.1
-Date: Wed, 31 Jul 2024 14:10:45 +0000
-Message-ID: <331301.patch.ca36d45b9535@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] xfce.thunar: 4.18.10 -> 4.18.11
+Date: Wed, 31 Jul 2024 14:10:46 +0000
+Message-ID: <331301.patch.99900e157c39@nixpkgs.nixlore.dev>
 In-Reply-To: <331301@nixpkgs.nixlore.dev>
 References: <331301@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331301/commits/ca36d45b9535c5c98369a415fe30a1bd1815b380
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331301/commits/99900e157c395628cea80b1b6daa83cdf3559863
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/apps/xfce4-screenshooter/-/compare/xfce4-screenshooter-1.11.0...xfce4-screenshooter-1.11.1
+https://gitlab.xfce.org/xfce/thunar/-/compare/thunar-4.18.10...thunar-4.18.11
 ---
- .../xfce/applications/xfce4-screenshooter/default.nix       | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/desktops/xfce/core/thunar/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
-index d26723aefdfd..675e2b6891b4 100644
---- a/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfce4-screenshooter/default.nix
-@@ -7,7 +7,6 @@
- , libXext
- , libXfixes
- , libXtst
--, libxml2
- , libxfce4ui
- , libxfce4util
- , wayland
-@@ -23,10 +22,10 @@
- mkXfceDerivation {
-   category = "apps";
-   pname = "xfce4-screenshooter";
--  version = "1.11.0";
-+  version = "1.11.1";
-   odd-unstable = false;
+diff --git a/pkgs/desktops/xfce/core/thunar/default.nix b/pkgs/desktops/xfce/core/thunar/default.nix
+index 0bd778798aee..e7c5c30089c2 100644
+--- a/pkgs/desktops/xfce/core/thunar/default.nix
++++ b/pkgs/desktops/xfce/core/thunar/default.nix
+@@ -23,9 +23,9 @@
+ let unwrapped = mkXfceDerivation {
+   category = "xfce";
+   pname = "thunar";
+-  version = "4.18.10";
++  version = "4.18.11";
  
--  sha256 = "sha256-DMLGaDHmwDDHvOMev/QKvmDr6AQ6Qnzxf3YCbf0/nXg=";
-+  sha256 = "sha256-/N79YK233k9rVg5fGr27b8AZD9bCXllNQvrN4ghir/M=";
+-  sha256 = "sha256-jne+jETPmM6VksdwJAxruji/GKH42iftWm74Ok9qX44=";
++  sha256 = "sha256-B417gkrU9EG4ZsEdeuH8P2v4FqYUiTwqgKcO4cSi4SI=";
  
    nativeBuildInputs = [
-     wayland-scanner
-@@ -39,7 +38,6 @@ mkXfceDerivation {
-     libXext
-     libXfixes
-     libXtst
--    libxml2
-     libxfce4ui
-     libxfce4util
-     wayland
+     docbook_xsl

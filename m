@@ -1,65 +1,33 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "Konrad Malik" <konrad.malik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lua-language-server: remove -E flag
-Date: Wed, 31 Jul 2024 13:16:02 +0000
-Message-ID: <331289@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lua-language-server: remove -E flag
+Date: Wed, 31 Jul 2024 13:16:03 +0000
+Message-ID: <331289.patch.b70188c076c3@nixpkgs.nixlore.dev>
+In-Reply-To: <331289@nixpkgs.nixlore.dev>
+References: <331289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331289
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331289/commits/b70188c076c338c0412a0ad14187ebce09095e21
 X-GitHub-Login: konradmalik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue is affecting nixpkgs build of luals: https://github.com/LuaLS/lua-language-server/issues/2683
-
-The fix is to remove `-E` flag, but I'm not sure why it was added in the first place, so would be great if someone knowledgable could take a look here.
-
-I tested it after this change and seems to work fine.
-
-Before:
-```
-❯ lua-language-server --check .
-subprocess::spawn: (system:2)No such file or directory
-```
-After:
-```
-❯ ./result/bin/lua-language-server --check .
-Diagnosis completed, no problems found
-```
-Running without arguments still starts the server fine it seems.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/LuaLS/lua-language-server/issues/2683
 ---
+ .../tools/language-servers/lua-language-server/default.nix     | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331289
-base-commit: 2e62fe69178df754ecc07e4b6ae544b68f8e45a8
+diff --git a/pkgs/development/tools/language-servers/lua-language-server/default.nix b/pkgs/development/tools/language-servers/lua-language-server/default.nix
+index 8bdcd20cdb53..0f46e84df97f 100644
+--- a/pkgs/development/tools/language-servers/lua-language-server/default.nix
++++ b/pkgs/development/tools/language-servers/lua-language-server/default.nix
+@@ -75,8 +75,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+     makeWrapper "$out"/share/lua-language-server/bin/lua-language-server \
+       $out/bin/lua-language-server \
+-      --add-flags "-E $out/share/lua-language-server/main.lua \
+-      --logpath=\''${XDG_CACHE_HOME:-\$HOME/.cache}/lua-language-server/log \
++      --add-flags "--logpath=\''${XDG_CACHE_HOME:-\$HOME/.cache}/lua-language-server/log \
+       --metapath=\''${XDG_CACHE_HOME:-\$HOME/.cache}/lua-language-server/meta"
+ 
+     runHook postInstall

@@ -1,15 +1,17 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.iminuit: 2.26.0 -> 2.27.0
-Date: Wed, 31 Jul 2024 13:48:15 +0000
-Message-ID: <331234.merged.1722433695@nixpkgs.nixlore.dev>
-In-Reply-To: <331234@nixpkgs.nixlore.dev>
-References: <331234@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] keyviz: init at 2.0.0a2
+Date: Wed, 31 Jul 2024 13:49:00 +0000
+Message-ID: <331290.r2210230008@nixpkgs.nixlore.dev>
+In-Reply-To: <331290@nixpkgs.nixlore.dev>
+References: <331290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331234
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331290#pullrequestreview-2210230008
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 772f92db90637e4560a1d72f86099ccbce359cce.
+Approved.
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

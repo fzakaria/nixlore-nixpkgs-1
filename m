@@ -1,21 +1,19 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libfabric: 1.21.0 -> 1.22.0
-Date: Wed, 31 Jul 2024 12:59:14 +0000
-Message-ID: <330329.c2260467641@nixpkgs.nixlore.dev>
-In-Reply-To: <330329@nixpkgs.nixlore.dev>
-References: <330329@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.opentelemetry-api: 1.25.0 -> 1.26.0; opentelemetry-instrumentation: 0.46b0 -> 0.47b0
+Date: Wed, 31 Jul 2024 13:05:04 +0000
+Message-ID: <330418.r2210114725@nixpkgs.nixlore.dev>
+In-Reply-To: <330418@nixpkgs.nixlore.dev>
+References: <330418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330329#issuecomment-2260467641
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330418#pullrequestreview-2210114725
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330329` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  3 packages built:
+Diff LGTM. Of course the number of rebuilds is quite impressive, but I will let you do the call @natsukium.
 
-- libfabric
-- libfabric.dev
-- libfabric.man
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

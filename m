@@ -1,17 +1,17 @@
-From: "pluiedev" <pluiedev@users.noreply.github.com>
+From: "vs49688" <vs49688@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: vesktop: opening links does't work for Firefox in Wayland.
-Date: Wed, 31 Jul 2024 07:00:02 +0000
-Message-ID: <330916.c2259812316@nixpkgs.nixlore.dev>
-In-Reply-To: <330916@nixpkgs.nixlore.dev>
-References: <330916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] supersonic-wayland: 0.12.0 -> 0.13.0
+Date: Wed, 31 Jul 2024 07:10:35 +0000
+Message-ID: <330799.r2209353730@nixpkgs.nixlore.dev>
+In-Reply-To: <330799@nixpkgs.nixlore.dev>
+References: <330799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330916#issuecomment-2259812316
-X-GitHub-Login: pluiedev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330799#pullrequestreview-2209353730
+X-GitHub-Login: vs49688
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can't reproduce. Do you have XDG configured properly? (e.g. `xdg-utils` is installed/`xdg-open` exists, XDG portal is set correctly, etc.)
+Approved.
 
-EDIT: Here's a working example on my machine: https://youtu.be/0rf_Hq3WDKw
+Reviewed-by: vs49688 <vs49688@users.noreply.github.com>

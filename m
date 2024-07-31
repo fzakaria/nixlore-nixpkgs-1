@@ -1,27 +1,15 @@
 From: "samuela" <samuela@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.mizani: 0.11.4 -> 0.12.0
-Date: Wed, 31 Jul 2024 20:27:47 +0000
-Message-ID: <331287.rc1699067781@nixpkgs.nixlore.dev>
-In-Reply-To: <331287.rc1698700885@nixpkgs.nixlore.dev>
-References: <331287@nixpkgs.nixlore.dev> <331287.rc1698700885@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 20:28:21 +0000
+Message-ID: <331287.merged.1722457701@nixpkgs.nixlore.dev>
+In-Reply-To: <331287@nixpkgs.nixlore.dev>
+References: <331287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331287#discussion_r1699067781
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331287
 X-GitHub-Login: samuela
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mizani/default.nix b/pkgs/development/python-modules/mizani/default.nix
-> @@ -1,28 +1,34 @@
-> [...]
->  
->  buildPythonPackage rec {
->    pname = "mizani";
-> -  version = "0.11.4";
-> +  version = "0.12.0";
->    pyproject = true;
->  
-> -  disabled = pythonOlder "3.9";
-
-oh yeah weird ok, well all good by me then
+Merged into master as 29b77890e26dc5882f6c8c75c80ed462a58da348.

@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] zf: 0.9.1 -> 0.9.2
-Date: Wed, 31 Jul 2024 12:10:54 +0000
-Message-ID: <330890.merged.1722427854@nixpkgs.nixlore.dev>
-In-Reply-To: <330890@nixpkgs.nixlore.dev>
-References: <330890@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] presenterm: 0.7.0 -> 0.8.0
+Date: Wed, 31 Jul 2024 12:16:56 +0000
+Message-ID: <330868.r2210003962@nixpkgs.nixlore.dev>
+In-Reply-To: <330868@nixpkgs.nixlore.dev>
+References: <330868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330890
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330868#pullrequestreview-2210003962
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 077e145d2d36edcffbe767bf60f680fd11d7dcca.
+Approved.
+
+Built & tested on `aarch64-darwin`.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

@@ -1,15 +1,23 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-gvm: 24.6.0 -> 24.7.0
-Date: Wed, 31 Jul 2024 19:43:11 +0000
-Message-ID: <331246.merged.1722454991@nixpkgs.nixlore.dev>
-In-Reply-To: <331246@nixpkgs.nixlore.dev>
-References: <331246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: remove python311 fallback logic
+Date: Wed, 31 Jul 2024 19:43:58 +0000
+Message-ID: <331351.r2210996084@nixpkgs.nixlore.dev>
+In-Reply-To: <331351@nixpkgs.nixlore.dev>
+References: <331351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331246
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331351#pullrequestreview-2210996084
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 960194eca2d6032c6d7ee98a665bc2a44d1d1ffa.
+Approved.
+
+```
+'github:NixOS/nixpkgs/pull/331351/head#flexget' does not depend on 'github:NixOS/nixpkgs/pull/331351/head#python3Packages.nose'
+```
+
+Result of `nixpkgs-review pr 331351` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

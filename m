@@ -1,60 +1,15 @@
-From: "t4ccer" <t4ccer@users.noreply.github.com>
+From: "hellwolf" <hellwolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] opshin: 0.21.2 -> 0.22.0
-Date: Wed, 31 Jul 2024 17:17:41 +0000
-Message-ID: <331332.c2260996263@nixpkgs.nixlore.dev>
-In-Reply-To: <331332@nixpkgs.nixlore.dev>
-References: <331332@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: insync
+Date: Wed, 31 Jul 2024 17:17:47 +0000
+Message-ID: <331139.c2260996447@nixpkgs.nixlore.dev>
+In-Reply-To: <331139@nixpkgs.nixlore.dev>
+References: <331139@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331332#issuecomment-2260996263
-X-GitHub-Login: t4ccer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331139#issuecomment-2260996447
+X-GitHub-Login: hellwolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331332` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  42 packages built:
-
-- datalad
-- datalad.dist
-- opshin
-- opshin.dist
-- portmod
-- portmod.dist
-- python311Packages.baron
-- python311Packages.baron.dist
-- python311Packages.citeproc-py
-- python311Packages.citeproc-py.dist
-- python311Packages.duecredit
-- python311Packages.duecredit.dist
-- python311Packages.heudiconv
-- python311Packages.heudiconv.dist
-- python311Packages.pluthon
-- python311Packages.pluthon.dist
-- python311Packages.redbaron
-- python311Packages.redbaron.dist
-- python311Packages.rnc2rng
-- python311Packages.rnc2rng.dist
-- python311Packages.rply
-- python311Packages.rply.dist
-- python311Packages.uplc
-- python311Packages.uplc.dist
-- python312Packages.baron
-- python312Packages.baron.dist
-- python312Packages.citeproc-py
-- python312Packages.citeproc-py.dist
-- python312Packages.duecredit
-- python312Packages.duecredit.dist
-- python312Packages.heudiconv
-- python312Packages.heudiconv.dist
-- python312Packages.pluthon
-- python312Packages.pluthon.dist
-- python312Packages.redbaron
-- python312Packages.redbaron.dist
-- python312Packages.rnc2rng
-- python312Packages.rnc2rng.dist
-- python312Packages.rply
-- python312Packages.rply.dist
-- python312Packages.uplc
-- python312Packages.uplc.dist
+Please test and upvote: https://github.com/NixOS/nixpkgs/pull/331339

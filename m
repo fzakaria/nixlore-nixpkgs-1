@@ -1,38 +1,31 @@
 From: "Morgan Jones" <me@numin.it>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] armagetronad: add passthru.tests
-Date: Wed, 31 Jul 2024 14:22:45 +0000
-Message-ID: <331306.patch.105bb49c4ba2@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] tests/armagetronad: increase memory allocation
+Date: Wed, 31 Jul 2024 14:22:46 +0000
+Message-ID: <331306.patch.da4c9eb47b5a@nixpkgs.nixlore.dev>
 In-Reply-To: <331306@nixpkgs.nixlore.dev>
 References: <331306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331306/commits/105bb49c4ba26b5d806e842415b2f2279f8a31ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331306/commits/da4c9eb47b5af5e64bd10836b133cab71e731bcb
 X-GitHub-Login: joscha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/armagetronad/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/armagetronad.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/games/armagetronad/default.nix b/pkgs/games/armagetronad/default.nix
-index 2b954cfa6689..8f0203c1a360 100644
---- a/pkgs/games/armagetronad/default.nix
-+++ b/pkgs/games/armagetronad/default.nix
-@@ -23,6 +23,7 @@
- , protobuf
- , xvfb-run
- , gnugrep
-+, nixosTests
- , dedicatedServer ? false
- }:
+diff --git a/nixos/tests/armagetronad.nix b/nixos/tests/armagetronad.nix
+index ca93ce8fb6c5..0fe197860a54 100644
+--- a/nixos/tests/armagetronad.nix
++++ b/nixos/tests/armagetronad.nix
+@@ -13,7 +13,7 @@ let
  
-@@ -191,6 +192,7 @@ let
-           {
-             # Allow both a "dedicated" passthru and a passthru for all the options other than the latest version, which this is.
-             dedicated = mkArmagetron fn true;
-+            tests.armagetronad = nixosTests.armagetronad;
-           };
- 
-       meta = with lib; {
+     { imports = [ ./common/user-account.nix ./common/x11.nix ];
+       hardware.graphics.enable = true;
+-      virtualisation.memorySize = 256;
++      virtualisation.memorySize = 384;
+       environment = {
+         systemPackages = [ pkgs.armagetronad ];
+         variables.XAUTHORITY = "/home/${user}/.Xauthority";

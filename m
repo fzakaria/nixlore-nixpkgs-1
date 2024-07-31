@@ -1,17 +1,27 @@
-From: "RCoeurjoly" <RCoeurjoly@users.noreply.github.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] icestudio: init at unstable-2024-07-11
-Date: Wed, 31 Jul 2024 15:28:17 +0000
-Message-ID: <326358.c2260794804@nixpkgs.nixlore.dev>
-In-Reply-To: <326358@nixpkgs.nixlore.dev>
-References: <326358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc: add documentation for `pkgs.{substitute,substituteAll,substituteAllFiles}`
+Date: Wed, 31 Jul 2024 15:30:49 +0000
+Message-ID: <326383.rc1698717509@nixpkgs.nixlore.dev>
+In-Reply-To: <326383.rc1694997656@nixpkgs.nixlore.dev>
+References: <326383@nixpkgs.nixlore.dev> <326383.rc1694997656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326358#issuecomment-2260794804
-X-GitHub-Login: RCoeurjoly
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326383#discussion_r1698717509
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Looks good overall. Too bad I don't have an PFGA or I'd properly test it.
+> diff --git a/doc/packages/build-support.md b/doc/packages/build-support.md
+> @@ -0,0 +1,99 @@
+> [...]
+> +  ];
+> +}
+> +```
+> +
+> +## `pkgs.substituteAll` {#pkgs-substituteall}
+> +
+> +`pkgs.substituteAll` substitutes all instances of `@varName@` (`@`s included)
+> +in file file `src` with the value of the corresponding environment variable. As
 
-![FPGA board blinking with nix icestudio](https://github.com/user-attachments/assets/774b16d3-7714-46ee-b88c-f013c1a11bbf)
+Still there

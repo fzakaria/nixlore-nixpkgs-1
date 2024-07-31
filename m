@@ -1,15 +1,30 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-autoshare: init at 1.0.0b6
-Date: Wed, 31 Jul 2024 12:11:43 +0000
-Message-ID: <310093.c2260376226@nixpkgs.nixlore.dev>
-In-Reply-To: <310093@nixpkgs.nixlore.dev>
-References: <310093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] zap: changed to unix platform
+Date: Wed, 31 Jul 2024 12:26:46 +0000
+Message-ID: <310201.rc1698423679@nixpkgs.nixlore.dev>
+In-Reply-To: <310201.patch.14e8a2449eda@nixpkgs.nixlore.dev>
+References: <310201@nixpkgs.nixlore.dev> <310201.patch.14e8a2449eda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310093#issuecomment-2260376226
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310201#discussion_r1698423679
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash the commits.
+> diff --git a/pkgs/tools/networking/zap/default.nix b/pkgs/tools/networking/zap/default.nix
+> @@ -1,46 +1,82 @@
+> [...]
+> +
+> +  darwin = stdenv.mkDerivation {
+> +    inherit pname version meta;
+> +
+> +    src = if stdenv.isAarch64 then
+> +      sources.darwin-aarch64
+> +    else
+> +      sources.darwin-x86_64;
+
+This can be simplified as follows if the entries in `sources` use common platform names:
+```suggestion
+    src = sources.${system.stdenv};
+```

@@ -1,27 +1,29 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] python3Packages.mtcnn: init at 0.1.1; python3Packages.retinaface: init at 0.0.17; python3Packages.deepface: init at 0.0.92; python3Packages.tf-keras: fix dependencies
-Date: Wed, 31 Jul 2024 07:21:39 +0000
-Message-ID: <331179.rc1698025217@nixpkgs.nixlore.dev>
-In-Reply-To: <331179.patch.7a22485731a0@nixpkgs.nixlore.dev>
-References: <331179@nixpkgs.nixlore.dev> <331179.patch.7a22485731a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.av: 12.2.0 -> 12.3.0
+Date: Wed, 31 Jul 2024 07:22:48 +0000
+Message-ID: <331090.rc1698026564@nixpkgs.nixlore.dev>
+In-Reply-To: <331090.patch.0668949c668d@nixpkgs.nixlore.dev>
+References: <331090@nixpkgs.nixlore.dev> <331090.patch.0668949c668d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331179#discussion_r1698025217
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331090#discussion_r1698026564
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/retinaface/default.nix b/pkgs/development/python-modules/retinaface/default.nix
-> @@ -0,0 +1,70 @@
+> diff --git a/pkgs/development/python-modules/av/default.nix b/pkgs/development/python-modules/av/default.nix
+> @@ -17,24 +17,25 @@
 > [...]
-> +      --replace-fail "tensorflow." "tensorflow.python." \
-> +      --replace-fail "BatchNormalization," "" \
-> +      --replace-fail "# configurations" "from keras.layers import BatchNormalization"
-> +  '';
-> +
-> +  checkPhase = ''
-> +    # Require internet connection
-> +    rm tests/test_actions.py
+> +  version = "12.3.0";
+>    pyproject = true;
+>  
+> -  disabled = pythonOlder "3.7";
+> +  disabled = pythonOlder "3.8";
+>  
+>    src = fetchFromGitHub {
+>      owner = "mikeboers";
 
-Try use `disabledTestPaths`, or move to `preCheck`
+```suggestion
+    owner = "PyAV-Org";
+```

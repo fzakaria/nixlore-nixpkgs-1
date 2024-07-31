@@ -1,26 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tnias" <tnias@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.grep-ast: init at 0.3.3
-Date: Wed, 31 Jul 2024 20:39:03 +0000
-Message-ID: <331173.rc1699078645@nixpkgs.nixlore.dev>
-In-Reply-To: <331173.patch.f97a1c5460c3@nixpkgs.nixlore.dev>
-References: <331173@nixpkgs.nixlore.dev> <331173.patch.f97a1c5460c3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] forgejo: refactor to support multiple versions, 7.0.5 -> 8.0.0, forgejo-lts: init at 7.0.6
+Date: Wed, 31 Jul 2024 20:39:29 +0000
+Message-ID: <331187.c2261411797@nixpkgs.nixlore.dev>
+In-Reply-To: <331187@nixpkgs.nixlore.dev>
+References: <331187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331173#discussion_r1699078645
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331187#issuecomment-2261411797
+X-GitHub-Login: tnias
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/tree-sitter0_21/default.nix b/pkgs/development/python-modules/tree-sitter0_21/default.nix
-> @@ -30,6 +30,10 @@ buildPythonPackage rec {
->  
->    pythonImportsCheck = [ "tree_sitter" ];
->  
-> +  # Needed explicitly for Python >= 3.12 as tree-sitter provides
-> +  # calls to distutils functions to compile language files
-> +  propagatedBuildInputs = lib.optionals (pythonAtLeast "3.12") [ distutils ];
-
-```suggestion
-  dependencies = lib.optionals (pythonAtLeast "3.12") [ distutils ];
-```
+I rebased the changes on nixos-unstable (52ec9ac3b12395ad677e8b62106f0b98c1f8569d) and used that to migrated a setup from gitea 1.22.1 to forgejo 8.0.0. Everything seems to be running fine. Thanks :)

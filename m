@@ -1,15 +1,15 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] micro: adopt and rework
-Date: Wed, 31 Jul 2024 17:34:19 +0000
-Message-ID: <330755.merged.1722447259@nixpkgs.nixlore.dev>
-In-Reply-To: <330755@nixpkgs.nixlore.dev>
-References: <330755@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] {qt5,qt6}.qtwebengine: add patches for FFmpeg 7
+Date: Wed, 31 Jul 2024 17:36:28 +0000
+Message-ID: <330648.merged.1722447388@nixpkgs.nixlore.dev>
+In-Reply-To: <330648@nixpkgs.nixlore.dev>
+References: <330648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330755
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330648
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ed15c68791ac29e43ade8a4d28d8b7f6d5b33ba.
+Merged into master as bb597e6273855d7e7b86390eba36d5acf0d7f168.

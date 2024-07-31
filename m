@@ -1,52 +1,43 @@
-From: "r3v2d0g" <r3v2d0g@users.noreply.github.com>
+From: "Matthieu Le brazidec (r3v2d0g)" <r3v2d0g@jesus.gg>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] cargo-{guppy,hakari}: update
-Date: Wed, 31 Jul 2024 09:54:08 +0000
-Message-ID: <331244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cargo-guppy: unstable-2023-10-04 -> unstable-2024-07-29
+Date: Wed, 31 Jul 2024 09:54:09 +0000
+Message-ID: <331244.patch.75cfcc7a7cbd@nixpkgs.nixlore.dev>
+In-Reply-To: <331244@nixpkgs.nixlore.dev>
+References: <331244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331244/commits/75cfcc7a7cbd4102e3db8f7bc38739b6564874b6
 X-GitHub-Login: r3v2d0g
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Diff: https://github.com/guppy-rs/guppy/compare/cargo-hakari-0.9.33...cargo-hakari-0.9.35
-Changelog: https://github.com/guppy-rs/guppy/blob/cargo-hakari-0.9.35/tools/cargo-hakari/CHANGELOG.md
-
-Diff: https://github.com/guppy-rs/guppy/compare/837d0ae762b9ae79cc8ca5d629842e5ca34293b4...78b252665d044488086958e09c29bcd5580c4f41
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rust/cargo-guppy/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331244
-base-commit: 07587f91ebdefa26f1b74009150536b4bfe00968
+diff --git a/pkgs/development/tools/rust/cargo-guppy/default.nix b/pkgs/development/tools/rust/cargo-guppy/default.nix
+index 13bb3eaff1cf..b19a7c72795c 100644
+--- a/pkgs/development/tools/rust/cargo-guppy/default.nix
++++ b/pkgs/development/tools/rust/cargo-guppy/default.nix
+@@ -9,16 +9,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-guppy";
+-  version = "unstable-2023-10-04";
++  version = "unstable-2024-07-29";
+ 
+   src = fetchFromGitHub {
+     owner = "guppy-rs";
+     repo = "guppy";
+-    rev = "837d0ae762b9ae79cc8ca5d629842e5ca34293b4";
+-    sha256 = "sha256-LWU1yAD/f9w5m522vcKP9D2JusGkwzvfGSGstvFGUpk=";
++    rev = "37e651b65d0d2bbdbccf06376b4b968b1f9ff926";
++    sha256 = "sha256-2CVdSXP1attUxP1ruRdMVb1vKGnr8da7kguWm0sDPcA=";
+   };
+ 
+-  cargoHash = "sha256-IyU5fJSFzef8P5v8ILufGcTP3+5Gm0PH4Cox2G5saHw=";
++  cargoHash = "sha256-jtBUCXLjZhEQF/D6xuSp/41ADkAxFcHaMAvWVTkqEPk=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 

@@ -1,29 +1,28 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] pythonPackages.cron-descriptor: update, add pypaHooks, drop "setup.py test"
-Date: Wed, 31 Jul 2024 15:28:20 +0000
-Message-ID: <331241.rc1698713970@nixpkgs.nixlore.dev>
-In-Reply-To: <331241.rc1698260891@nixpkgs.nixlore.dev>
-References: <331241@nixpkgs.nixlore.dev> <331241.rc1698260891@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lox: init at 0.12.0
+Date: Wed, 31 Jul 2024 15:29:04 +0000
+Message-ID: <331174.rc1698715022@nixpkgs.nixlore.dev>
+In-Reply-To: <331174.rc1698379440@nixpkgs.nixlore.dev>
+References: <331174@nixpkgs.nixlore.dev> <331174.rc1698379440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331241#discussion_r1698713970
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331174#discussion_r1698715022
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cron-descriptor/default.nix b/pkgs/development/python-modules/cron-descriptor/default.nix
-> @@ -1,32 +1,34 @@
+> diff --git a/pkgs/development/python-modules/lox/default.nix b/pkgs/development/python-modules/lox/default.nix
+> @@ -0,0 +1,43 @@
 > [...]
->  }:
->  
->  buildPythonPackage rec {
->    pname = "cron_descriptor";
-> -  version = "1.4";
-> +  version = "1.4.3";
-> +  pyproject = true;
-> +  build-system = [ setuptools ];
+> +  pytest-mock,
+> +  pytest-runner,
+> +  tqdm,
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "lox";
+> +  version = "0.12.0";
 
-The order is pname, version, src, patchPhase, configurePhase, buildPhase, installPhase, fixupPhase, checkPhase, pythonImportsCheck, passthru, meta.
-
-I don't know, the examples in the doc are what refers to this. Writing down such nitty gritty details usually ends up in bikesheeking over things.
+you need to provide both `pyproject` and `build-system` for it to work
+setting `pyproject` just disable the legacy build, there no need for a `pyproject.toml` to be present (itmight be a bit confusing ik)

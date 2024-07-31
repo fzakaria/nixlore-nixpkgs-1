@@ -1,41 +1,54 @@
-From: "jansol" <jansol@users.noreply.github.com>
+From: "aktaboot" <aktaboot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.145.1 -> 0.146.3
-Date: Wed, 31 Jul 2024 20:54:10 +0000
-Message-ID: <331354.c2261444553@nixpkgs.nixlore.dev>
-In-Reply-To: <331354@nixpkgs.nixlore.dev>
-References: <331354@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] taskwarrior3: 3.0.2 -> 3.1.0
+Date: Wed, 31 Jul 2024 20:59:51 +0000
+Message-ID: <331377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331354#issuecomment-2261444553
-X-GitHub-Login: jansol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331377
+X-GitHub-Login: aktaboot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-error: builder for '/nix/store/96hi983c9qp54svjba3lkx9wbdbwszls-zed-0.146.3.drv' failed with exit code 101;
-       last 10 log lines:
-       > assertion failed: window_is_edited(window, cx)
-       > note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-       >
-       >
-       > failures:
-       >     zed::tests::test_window_edit_state_restoring_enabled
-       >
-       > test result: FAILED. 21 passed; 1 failed; 0 ignored; 0 measured; 1 filtered out; finished in 0.72s
-       >
-       > error: test failed, to rerun pass `--bin zed`
-       For full logs, run 'nix log /nix/store/96hi983c9qp54svjba3lkx9wbdbwszls-zed-0.146.3.drv'
-```
+## Description of changes
 
-```
----- zed::tests::test_window_edit_state_restoring_enabled stdout ----
-[2024-07-31T20:52:37Z ERROR client] Custom { kind: NotFound, error: PathError { path: "/homeless-shelter/.local/share/zed/logs/.tmpsgVt2m", err: Os { code: 2, kind: NotFound, message: "No such file or directory" } } }
-[2024-07-31T20:52:37Z ERROR theme] theme not found: One Light
-[2024-07-31T20:52:37Z ERROR theme] theme not found: One Light
-[2024-07-31T20:52:37Z ERROR workspace] No path or contents found for buffer
-[2024-07-31T20:52:37Z ERROR gpui] window not found
-thread 'zed::tests::test_window_edit_state_restoring_enabled' panicked at crates/zed/src/zed.rs:1534:9:
-assertion failed: window_is_edited(window, cx)
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-```
+taskwarrior3 is failing after the rustc version bump to 1.79
+
+the fix is in this commit:
+https://github.com/GothenburgBitFactory/taskwarrior/commit/82e645b9293caa09c9bc85809b4a78296077846b
+
+but I bumped to the latest commit of taskwarrior3
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331377
+base-commit: eec16b48aa9e98c64b4fdd4a564092ea03a9c8a8

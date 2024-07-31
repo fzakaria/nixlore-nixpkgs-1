@@ -1,15 +1,27 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] treewide: support structuredAttrs in setup hooks
-Date: Wed, 31 Jul 2024 20:29:13 +0000
-Message-ID: <318614.c2261395296@nixpkgs.nixlore.dev>
-In-Reply-To: <318614@nixpkgs.nixlore.dev>
-References: <318614@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 22:04:09 +0000
+Message-ID: <318614.rc1699154242@nixpkgs.nixlore.dev>
+In-Reply-To: <318614.rc1698045026@nixpkgs.nixlore.dev>
+References: <318614@nixpkgs.nixlore.dev> <318614.rc1698045026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614#issuecomment-2261395296
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614#discussion_r1699154242
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SomeoneSerge I addressed your comments in `fixup!` commits, please have a look whether that resolves your questions.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -334,36 +334,44 @@ appendToVar() {
+> [...]
+> +        fi
+> +    done
+> +}
+>  
+> +# Separates a list of things by $1 separator.
+> +# For arrays each item is separated, for strings whitespace is replaced.
+> +# To be used for partial support of structuredAttrs.
+> +separateBy() {
+
+`concatStringsSep` would be familiar from nix, `join` might be familiar to python users

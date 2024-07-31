@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [Backport release-24.05] apptainer, singularity: precede system-level bin paths in `defaultPath` and fix `singularity` image running
-Date: Wed, 31 Jul 2024 21:25:25 +0000
-Message-ID: <324426.rc1699123826@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 21:26:39 +0000
+Message-ID: <324426.rc1699124927@nixpkgs.nixlore.dev>
 In-Reply-To: <324426.rc1664867345@nixpkgs.nixlore.dev>
 References: <324426@nixpkgs.nixlore.dev> <324426.rc1664867345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324426#discussion_r1699123826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324426#discussion_r1699124927
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +- `apptainer` and `singularity` now prioritize system-wide `PATH` over those constructed from dependent packages when searching for third-party utilities. The `PATH` to search for third-party utilities, known as `defaultPath` inside Apptainer/Singularity source code, is now constructed from the following sources, ordered by their precedence:
 
-H'm I see how /run/wrapper/bin is correct, but I'm still dizzy as to why FHS isn't the last priority
+But ok this isn't exactly the question for backporting

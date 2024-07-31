@@ -1,27 +1,27 @@
 From: "jopejoe1" <jopejoe1@missing.ninja>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/21] noto-sans-symbols2: init at 2.008
-Date: Wed, 31 Jul 2024 17:34:19 +0000
-Message-ID: <331341.patch.3298a29ba72b@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/21] noto-sans-math: init at 3.000
+Date: Wed, 31 Jul 2024 17:34:20 +0000
+Message-ID: <331341.patch.aa315256ca03@nixpkgs.nixlore.dev>
 In-Reply-To: <331341@nixpkgs.nixlore.dev>
 References: <331341@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331341/commits/3298a29ba72b95d638d50f7acbcd84bb3d264a8d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331341/commits/aa315256ca0380460509a18164b1a9fa100e81b9
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/no/noto-sans-symbols2/package.nix | 42 +++++++++++++++++++
+ pkgs/by-name/no/noto-sans-math/package.nix | 42 ++++++++++++++++++++++
  1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/no/noto-sans-symbols2/package.nix
+ create mode 100644 pkgs/by-name/no/noto-sans-math/package.nix
 
-diff --git a/pkgs/by-name/no/noto-sans-symbols2/package.nix b/pkgs/by-name/no/noto-sans-symbols2/package.nix
+diff --git a/pkgs/by-name/no/noto-sans-math/package.nix b/pkgs/by-name/no/noto-sans-math/package.nix
 new file mode 100644
-index 000000000000..04e46a809b3d
+index 000000000000..e201087dfafe
 --- /dev/null
-+++ b/pkgs/by-name/no/noto-sans-symbols2/package.nix
++++ b/pkgs/by-name/no/noto-sans-math/package.nix
 @@ -0,0 +1,42 @@
 +{
 +  lib,
@@ -33,17 +33,17 @@ index 000000000000..04e46a809b3d
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "noto-sans-symbols2";
-+  version = "2.008";
++  pname = "noto-sans-math";
++  version = "3.000";
 +
 +  strictDeps = true;
 +  __structuredAttrs = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "notofonts";
-+    repo = "symbols";
-+    tag = "NotoSansSymbols2-v${finalAttrs.version}";
-+    hash = "sha256-ujZ3IJrWmkxKcmVl1FZuMF5ovbMkd2wcGU6DuJTo7Eg=";
++    repo = "math";
++    tag = "NotoSansMath-v${finalAttrs.version}";
++    hash = "sha256-cQV8/yerTYazp2n7kWCGNd89/3eQLNI/h978hd4eZYA=";
 +  };
 +
 +  env.GITHUB_REF = finalAttrs.src.rev;
@@ -53,13 +53,13 @@ index 000000000000..04e46a809b3d
 +    installFonts
 +  ];
 +
-+  fontName = "sans-symbols2";
++  fontName = "sans-math";
 +
-+  passthru.updateScript = gitUpdater { rev-prefix = "NotoSansSymbols2-v"; };
++  passthru.updateScript = gitUpdater { rev-prefix = "NotoSansMath-v"; };
 +
 +  meta = {
-+    description = "Unmodulated (“sans serif”) design for texts in Symbols and in Emoji symbols";
-+    homepage = "https://fonts.google.com/noto/specimen/Noto+Sans+Symbols+2";
++    description = "Font that contains symbols for mathematical notation";
++    homepage = "https://fonts.google.com/noto/specimen/Noto+Sans+Math";
 +    license = lib.licenses.ofl;
 +    platforms = lib.platforms.all;
 +    maintainers = [ lib.maintainers.jopejoe1 ];

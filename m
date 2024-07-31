@@ -1,48 +1,31 @@
 From: "phaer" <hello@phaer.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] cron-descriptor: use unittestCheckHook
-Date: Wed, 31 Jul 2024 09:41:24 +0000
-Message-ID: <331241.patch.7a2890b5f5dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] cron-descriptor: normalize pname
+Date: Wed, 31 Jul 2024 09:41:25 +0000
+Message-ID: <331241.patch.8abc62ae0c06@nixpkgs.nixlore.dev>
 In-Reply-To: <331241@nixpkgs.nixlore.dev>
 References: <331241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331241/commits/7a2890b5f5dc05dc45220649ec3a08cb3e47bbac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331241/commits/8abc62ae0c06d2fed583c685cee7d74c1173c72a
 X-GitHub-Login: phaer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/cron-descriptor/default.nix         | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/cron-descriptor/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/cron-descriptor/default.nix b/pkgs/development/python-modules/cron-descriptor/default.nix
-index 8259c4bc238a..1bdf20d76d98 100644
+index 1bdf20d76d98..acd22f975f46 100644
 --- a/pkgs/development/python-modules/cron-descriptor/default.nix
 +++ b/pkgs/development/python-modules/cron-descriptor/default.nix
-@@ -1,8 +1,8 @@
- {
-   lib,
--  python,
-   fetchFromGitHub,
-   buildPythonPackage,
-+  unittestCheckHook,
-   mock,
-   setuptools,
+@@ -8,7 +8,7 @@
  }:
-@@ -25,11 +25,11 @@ buildPythonPackage rec {
-   '';
  
-   build-system = [ setuptools ];
--  checkInputs = [ mock ];
- 
--  checkPhase = ''
--    ${python.interpreter} setup.py test
--  '';
-+  nativeCheckInputs = [
-+    mock
-+    unittestCheckHook
-+  ];
- 
-   pythonImportsCheck = [ "cron_descriptor" ];
+ buildPythonPackage rec {
+-  pname = "cron_descriptor";
++  pname = "cron-descriptor";
+   version = "1.4.3";
+   pyproject = true;
  

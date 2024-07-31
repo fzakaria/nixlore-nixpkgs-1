@@ -1,24 +1,36 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywebcopy: init at 7.0.2
-Date: Wed, 31 Jul 2024 11:16:50 +0000
-Message-ID: <331157.rc1698337649@nixpkgs.nixlore.dev>
-In-Reply-To: <331157.rc1698239839@nixpkgs.nixlore.dev>
-References: <331157@nixpkgs.nixlore.dev> <331157.rc1698239839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixos/systemd: remove support for legacy cgroup hierachy
+Date: Wed, 31 Jul 2024 11:18:08 +0000
+Message-ID: <331248.rc1698339150@nixpkgs.nixlore.dev>
+In-Reply-To: <331248.patch.eabd328ae3ed@nixpkgs.nixlore.dev>
+References: <331248@nixpkgs.nixlore.dev> <331248.patch.eabd328ae3ed@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331157#discussion_r1698337649
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331248#discussion_r1698339150
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pywebcopy/default.nix b/pkgs/development/python-modules/pywebcopy/default.nix
-> @@ -0,0 +1,43 @@
-> +{
-> +  lib,
-> +  fetchFromGitHub,
-> +  python3,
-> +  python3Packages,
-> +  pytestCheckHook,
+> diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+> @@ -96,6 +96,14 @@
+> [...]
+>  
+> +- the `systemd.enableUnifiedCgroupHierarchy` option has been removed.
+> +  In systemd 256 support for cgroup v1 ('legacy' and 'hybrid' hierarchies) is
+> +  now considered obsolete and systemd by default will refuse to boot under it.
+> +  To forcibly reenable cgroup v1 support, you can `set boot.kernelParams = [
+> +  "systemd.unified_cgroup_hierachy=0" "SYSTEMD_CGROUP_ENABLE_LEGACY_FORCE=1" ]`.
+> +  NixOS does not officially support this configuration and might cause your
+> +  system to be unbootable in future versions. You are on your own.
 
-python3Packages always points to python312Packages but if you build python311Packages.pywebcopy, you would mix python versions which breaks things.
+```suggestion
+- The `systemd.enableUnifiedCgroupHierarchy` option has been removed.
+  In systemd 256 support for cgroup v1 ('legacy' and 'hybrid' hierarchies) is
+  now considered obsolete and systemd by default will refuse to boot under it.
+  To forcibly reenable cgroup v1 support, you can
+  `set boot.kernelParams = [ "systemd.unified_cgroup_hierachy=0" "SYSTEMD_CGROUP_ENABLE_LEGACY_FORCE=1" ]`.
+  NixOS does not officially support this configuration and might cause your
+  system to be unbootable in future versions. You are on your own.
+```
+lets make it easy to grep for that message

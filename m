@@ -1,15 +1,22 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [Backport release-24.05] apptainer, singularity: precede system-level bin paths in `defaultPath` and fix `singularity` image running
-Date: Wed, 31 Jul 2024 18:11:27 +0000
-Message-ID: <324426.c2261111739@nixpkgs.nixlore.dev>
-In-Reply-To: <324426@nixpkgs.nixlore.dev>
-References: <324426@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 21:25:25 +0000
+Message-ID: <324426.rc1699123826@nixpkgs.nixlore.dev>
+In-Reply-To: <324426.rc1664867345@nixpkgs.nixlore.dev>
+References: <324426@nixpkgs.nixlore.dev> <324426.rc1664867345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324426#issuecomment-2261111739
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324426#discussion_r1699123826
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, @SomeoneSerge! Is there anything I could do to push this PR forward?
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -224,6 +224,19 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>  
+>  - `appimageTools.wrapAppImage` now creates the binary at `$out/bin/${pname}` rather than `$out/bin/${pname}-${version}`, which will break downstream workarounds.
+>  
+> +- `apptainer` and `singularity` now prioritize system-wide `PATH` over those constructed from dependent packages when searching for third-party utilities. The `PATH` to search for third-party utilities, known as `defaultPath` inside Apptainer/Singularity source code, is now constructed from the following sources, ordered by their precedence:
+
+H'm I see how /run/wrapper/bin is correct, but I'm still dizzy as to why FHS isn't the last priority

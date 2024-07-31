@@ -1,27 +1,25 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pywebcopy: init at 7.0.2
-Date: Wed, 31 Jul 2024 11:25:26 +0000
-Message-ID: <331157.rc1698348027@nixpkgs.nixlore.dev>
-In-Reply-To: <331157.patch.994f07afddb8@nixpkgs.nixlore.dev>
-References: <331157@nixpkgs.nixlore.dev> <331157.patch.994f07afddb8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] forgejo: refactor to support multiple versions, 7.0.5 -> 8.0.0, forgejo-lts: init at 7.0.6
+Date: Wed, 31 Jul 2024 11:25:52 +0000
+Message-ID: <331187.rc1698348647@nixpkgs.nixlore.dev>
+In-Reply-To: <331187.patch.e271e748c996@nixpkgs.nixlore.dev>
+References: <331187@nixpkgs.nixlore.dev> <331187.patch.e271e748c996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331157#discussion_r1698348027
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331187#discussion_r1698348647
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pywebcopy/default.nix b/pkgs/development/python-modules/pywebcopy/default.nix
-> @@ -0,0 +1,47 @@
-> [...]
-> +    owner = "rajatomar788";
-> +    repo = "pywebcopy";
-> +    rev = "v${version}";
-> +    hash = "sha256-XTPk3doF9dqImsLtTB03YKMWLzQrJpJtjNXe+691rZo=";
-> +  };
-> +
-> +  postPatch = ''
-> +    touch requirements.txt
+> diff --git a/nixos/modules/services/misc/forgejo.nix b/nixos/modules/services/misc/forgejo.nix
+> @@ -66,7 +66,7 @@ in
+>      services.forgejo = {
+>        enable = mkEnableOption "Forgejo, a software forge";
+>  
+> -      package = mkPackageOption pkgs "forgejo" { };
+> +      package = mkPackageOption pkgs "forgejo-lts" { };
 
-i think this is no longer necessary because github src contains requirements.txt
+```suggestion
+      package = mkPackageOption pkgs "Forgejo" { default = [ "forgejo-lts" ]; };
+```

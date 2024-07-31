@@ -1,52 +1,43 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] python312Packages.aiohttp-fast-url-dispatcher: 0.3.0 -> 0.3.1
-Date: Wed, 31 Jul 2024 14:32:41 +0000
-Message-ID: <331309.patch.d91deab7ae61@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/6] python312Packages.async-upnp-client: 0.39.0 -> 0.40.0
+Date: Wed, 31 Jul 2024 14:32:42 +0000
+Message-ID: <331309.patch.ac18ddb0f577@nixpkgs.nixlore.dev>
 In-Reply-To: <331309@nixpkgs.nixlore.dev>
 References: <331309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331309/commits/d91deab7ae6101a7a2cf97e37d38155290076829
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331309/commits/ac18ddb0f577d015f6c25803542cc457ccf79264
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/aiohttp-fast-url-dispatcher/compare/refs/tags/v0.3.0...v0.3.1
+Diff: https://github.com/StevenLooman/async_upnp_client/compare/refs/tags/0.39.0...0.40.0
 
-Changelog: https://github.com/bdraco/aiohttp-fast-url-dispatcher/blob/v0.3.1/CHANGELOG.md
+Changelog: https://github.com/StevenLooman/async_upnp_client/blob/0.40.0/CHANGES.rst
 ---
- .../python-modules/aiohttp-fast-url-dispatcher/default.nix  | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/async-upnp-client/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp-fast-url-dispatcher/default.nix b/pkgs/development/python-modules/aiohttp-fast-url-dispatcher/default.nix
-index e65e3fea31d7..60cf4e1ee4e8 100644
---- a/pkgs/development/python-modules/aiohttp-fast-url-dispatcher/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-fast-url-dispatcher/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
+index 7c87735f7472..18969f48233d 100644
+--- a/pkgs/development/python-modules/async-upnp-client/default.nix
++++ b/pkgs/development/python-modules/async-upnp-client/default.nix
+@@ -23,7 +23,7 @@
  
  buildPythonPackage rec {
-   pname = "aiohttp-fast-url-dispatcher";
--  version = "0.3.0";
-+  version = "0.3.1";
+   pname = "async-upnp-client";
+-  version = "0.39.0";
++  version = "0.40.0";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "bdraco";
-     repo = "aiohttp-fast-url-dispatcher";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-DZTW9CazcUY3hyxr0MbVfM/yJzUzwN43c2n07Sloxa8=";
-+    hash = "sha256-RBS17LhbaAOxFYGjmoEyrq2DCEHeZNpkITPDdCd7Jk0=";
+@@ -32,7 +32,7 @@ buildPythonPackage rec {
+     owner = "StevenLooman";
+     repo = "async_upnp_client";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-2A46/j6DkZ7rz/B64aBAp0NvRG5TBuL4VwMVS50+fQs=";
++    hash = "sha256-KaX1TNP6IP2wAijR2y9cqI+Pyc+Ygk3LqKwu5Yrv5LM=";
    };
  
-   postPatch = ''
-@@ -44,7 +44,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Faster URL dispatcher for aiohttp";
-     homepage = "https://github.com/bdraco/aiohttp-fast-url-dispatcher";
--    changelog = "https://github.com/bdraco/aiohttp-fast-url-dispatcher/blob/${version}/CHANGELOG.md";
-+    changelog = "https://github.com/bdraco/aiohttp-fast-url-dispatcher/blob/${src.rev}/CHANGELOG.md";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };
+   pythonRelaxDeps = [ "defusedxml" ];

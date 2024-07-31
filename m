@@ -1,17 +1,19 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: rke2: failing tests not noticed by ofborg
-Date: Wed, 31 Jul 2024 21:42:58 +0000
-Message-ID: <330638.c2261511518@nixpkgs.nixlore.dev>
-In-Reply-To: <330638@nixpkgs.nixlore.dev>
-References: <330638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nose2pytest: init at 1.0.12
+Date: Wed, 31 Jul 2024 21:48:37 +0000
+Message-ID: <330725.r2211190397@nixpkgs.nixlore.dev>
+In-Reply-To: <330725@nixpkgs.nixlore.dev>
+References: <330725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330638#issuecomment-2261511518
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330725#pullrequestreview-2211190397
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @rorosen I'm very new to contributing to `nixpkgs`. Is this what's causing the checks to hang on my PR #331006
+Approved.
 
-No, I think this is completely unrelated.
+Diff LGTM !
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

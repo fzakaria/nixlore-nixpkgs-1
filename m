@@ -1,12 +1,12 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] zap: changed to unix platform
-Date: Wed, 31 Jul 2024 12:26:46 +0000
-Message-ID: <310201.rc1698423679@nixpkgs.nixlore.dev>
+Date: Wed, 31 Jul 2024 12:27:48 +0000
+Message-ID: <310201.rc1698425244@nixpkgs.nixlore.dev>
 In-Reply-To: <310201.patch.14e8a2449eda@nixpkgs.nixlore.dev>
 References: <310201@nixpkgs.nixlore.dev> <310201.patch.14e8a2449eda@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310201#discussion_r1698423679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310201#discussion_r1698425244
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,16 +15,16 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/tools/networking/zap/default.nix b/pkgs/tools/networking/zap/default.nix
 > @@ -1,46 +1,82 @@
 > [...]
+> +      cp -a ZAP.app $out/Applications/
+> +    '';
+> +  };
 > +
-> +  darwin = stdenv.mkDerivation {
+> +  linux = stdenv.mkDerivation rec {
 > +    inherit pname version meta;
 > +
-> +    src = if stdenv.isAarch64 then
-> +      sources.darwin-aarch64
-> +    else
-> +      sources.darwin-x86_64;
+> +    src = sources.linux;
 
-This can be simplified as follows if the entries in `sources` use common platform names:
+I see a slight benefit of being consistent with darwin here, YMMV 🙂
 ```suggestion
     src = sources.${system.stdenv};
 ```

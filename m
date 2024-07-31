@@ -1,35 +1,38 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.ipytablewidgets: use relaxBuildSystemRequiresHook
-Date: Wed, 31 Jul 2024 15:02:20 +0000
-Message-ID: <331315.patch.50f0e9fbe16d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python312Packages.rubicon-objc: use relaxBuildSystemRequiresHook
+Date: Wed, 31 Jul 2024 15:02:21 +0000
+Message-ID: <331315.patch.f2ef46b30277@nixpkgs.nixlore.dev>
 In-Reply-To: <331315@nixpkgs.nixlore.dev>
 References: <331315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331315/commits/50f0e9fbe16dff84e7c8b9d895b8dcb8aec88f78
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331315/commits/f2ef46b302772c4591412087c0ddefcf9028298a
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/ipytablewidgets/default.nix | 6 +-----
- 1 file changed, 1 insertion(+), 5 deletions(-)
+ pkgs/development/python-modules/rubicon-objc/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/ipytablewidgets/default.nix b/pkgs/development/python-modules/ipytablewidgets/default.nix
-index 0f54bb310567..fc97005bdc32 100644
---- a/pkgs/development/python-modules/ipytablewidgets/default.nix
-+++ b/pkgs/development/python-modules/ipytablewidgets/default.nix
-@@ -31,11 +31,7 @@ buildPythonPackage rec {
-   # Opened https://github.com/progressivis/ipytablewidgets/issues/3 to ask if
-   # jupyterlab can be updated upstream. (From commits, it looks like it was
-   # set to this version on purpose.) In the meantime, the build still works.
--  #
+diff --git a/pkgs/development/python-modules/rubicon-objc/default.nix b/pkgs/development/python-modules/rubicon-objc/default.nix
+index f24e49364f0a..ec138062b283 100644
+--- a/pkgs/development/python-modules/rubicon-objc/default.nix
++++ b/pkgs/development/python-modules/rubicon-objc/default.nix
+@@ -23,11 +23,10 @@ buildPythonPackage rec {
+     hash = "sha256-jQ/q2yIXJp+X4ajcbEqxXuYtYeyZJ1xTBjSlzqLuRpg=";
+   };
+ 
 -  postPatch = ''
 -    substituteInPlace pyproject.toml \
--      --replace 'jupyterlab>=3.0.0,<3.7' 'jupyterlab>=3.0.0'
+-      --replace-fail "setuptools==69.5.1" "setuptools" \
+-      --replace-fail "setuptools_scm==8.0.4" "setuptools_scm"
 -  '';
-+  relaxBuildSystem = [ "jupyterlab" ];
++  relaxBuildSystem = [
++    "setuptools"
++    "setuptools_scm"
++  ];
  
-   nativeBuildInputs = [
-     jupyter-packaging
+   build-system = [
+     setuptools

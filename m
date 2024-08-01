@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.motor: 3.4.0 -> 3.5.1, python3Packages.pymongo: 4.7.3 -> 4.8.0
-Date: Thu, 01 Aug 2024 08:15:53 +0000
-Message-ID: <331293.c2262330740@nixpkgs.nixlore.dev>
-In-Reply-To: <331293@nixpkgs.nixlore.dev>
-References: <331293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.145.1 -> 0.146.3
+Date: Thu, 01 Aug 2024 08:20:19 +0000
+Message-ID: <331354.merged.1722500419@nixpkgs.nixlore.dev>
+In-Reply-To: <331354@nixpkgs.nixlore.dev>
+References: <331354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331293#issuecomment-2262330740
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331354
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage can you run tests on a Darwin ?
-
-Sure, it's ongoing. But it will take quite some time...
+Merged into master as a820fbf1f7fd23ec5dd772571b300f8526999be7.

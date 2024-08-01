@@ -1,40 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pymodbus: 3.6.9 -> 3.7.2
-Date: Thu, 01 Aug 2024 23:51:28 +0000
-Message-ID: <331639.patch.5a4773e8496f@nixpkgs.nixlore.dev>
-In-Reply-To: <331639@nixpkgs.nixlore.dev>
-References: <331639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] earlyoom: use upstream systemd service and add proper test
+Date: Thu, 01 Aug 2024 23:52:01 +0000
+Message-ID: <331580.rc1701019369@nixpkgs.nixlore.dev>
+In-Reply-To: <331580.patch.b22d47a1b878@nixpkgs.nixlore.dev>
+References: <331580@nixpkgs.nixlore.dev> <331580.patch.b22d47a1b878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331639/commits/5a4773e8496f3baf0799747be4189f52414af927
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331580#discussion_r1701019369
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pymodbus/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ea/earlyoom/package.nix b/pkgs/by-name/ea/earlyoom/package.nix
+> @@ -24,22 +23,22 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    installShellFiles
+> -    pandoc
+> -  ];
+> +  nativeBuildInputs = lib.optionals withManpage [ pandoc ];
+>  
+>    makeFlags = [
+>      "VERSION=${finalAttrs.version}"
+> +    "DESTDIR=${placeholder "out"}"
 
-diff --git a/pkgs/development/python-modules/pymodbus/default.nix b/pkgs/development/python-modules/pymodbus/default.nix
-index 38411beca94b..a03f17af6d82 100644
---- a/pkgs/development/python-modules/pymodbus/default.nix
-+++ b/pkgs/development/python-modules/pymodbus/default.nix
-@@ -20,7 +20,7 @@
- 
- buildPythonPackage rec {
-   pname = "pymodbus";
--  version = "3.6.9";
-+  version = "3.7.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "pymodbus-dev";
-     repo = "pymodbus";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ScqxDO0hif8p3C6+vvm7FgSEQjCXBwUPOc7Y/3OfkoI=";
-+    hash = "sha256-y+WNXYqKkr8WQUNSmcWNRjF6yWkxD+l6++K1fiBOHek=";
-   };
- 
-   postPatch = ''
+Why those extra lines?

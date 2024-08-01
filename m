@@ -1,15 +1,35 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] [Backport release-24.05] python3Packages.pytest-cov-stub: init at 1.0.0
-Date: Thu, 01 Aug 2024 12:47:53 +0000
-Message-ID: <331129.merged.1722516473@nixpkgs.nixlore.dev>
-In-Reply-To: <331129@nixpkgs.nixlore.dev>
-References: <331129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.gradio: 4.36.1 -> 4.40.0
+Date: Thu, 01 Aug 2024 12:50:02 +0000
+Message-ID: <331420.c2262960099@nixpkgs.nixlore.dev>
+In-Reply-To: <331420@nixpkgs.nixlore.dev>
+References: <331420@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331129
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331420#issuecomment-2262960099
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 4e07e481263f7205dcbac13b3a51bf18876c7fd4.
+Result of `nixpkgs-review pr 331420` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages failed to build:
+
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+
+  12 packages built:
+
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist

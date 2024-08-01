@@ -1,24 +1,49 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jadx: 1.4.7 -> 1.5.0
-Date: Thu, 01 Aug 2024 14:27:29 +0000
-Message-ID: <331397.c2263218531@nixpkgs.nixlore.dev>
-In-Reply-To: <331397@nixpkgs.nixlore.dev>
-References: <331397@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-maker: init at 1.3
+Date: Thu, 01 Aug 2024 14:29:34 +0000
+Message-ID: <331491.rc1700305266@nixpkgs.nixlore.dev>
+In-Reply-To: <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
+References: <331491@nixpkgs.nixlore.dev> <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331397#issuecomment-2263218531
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#discussion_r1700305266
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/by-name/ma/material-maker/package.nix b/pkgs/by-name/ma/material-maker/package.nix
+> @@ -0,0 +1,144 @@
+> [...]
+> +    cp -r ./src/material_maker_1_3_linux/nodes $out/libexec
+> +    chmod -R 755 $out/libexec/nodes
+> +
+> +    install -d -m 755 $out/bin
+> +    ln -s $out/libexec/material-maker $out/bin/material-maker
+> +
+> +    runHook postInstall
+> +  '';
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-331397-to-release-24.05 origin/release-24.05
-cd .worktree/backport-331397-to-release-24.05
-git switch --create backport-331397-to-release-24.05
-git cherry-pick -x 44619227fe5ba984b90d5f3bb2ffe6006d78957e 7dbeba27ae198dfe4865b9c8aa5356b0f7bc252f f98048899bf1d1087fffcd3e0a254f5cd75d84c3
+We can simplify copying the required directories using a for loop. I don't think it's really necessary to modify their permissions, though. Feel free to also set those if you think otherwise, though.
+
+Also, the icon exists in the source under `$src/doc/_static/icon.png` which we can just copy that over.
+
+```suggestion
+  installPhase = ''
+    runHook preInstall
+
+    install -D -m 755 $src/material_maker.x86_64 $out/libexec/material-maker
+    install -D -m 644 $src/material_maker.pck $out/libexec/material-maker.pck
+
+    for dir in examples library nodes doc environments meshes export; do
+      cp -R $src/$dir $out/libexec
+    done
+
+    install -D -m 644 $src/doc/_static/icon.png -t $out/share/icons/hicolor/256x256/apps/
+
+    mkdir -p $out/bin
+    ln -s $out/libexec/material-maker $out/bin/material-maker
+
+    runHook postInstall
+  '';
 ```

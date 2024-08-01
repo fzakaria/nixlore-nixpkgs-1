@@ -1,19 +1,19 @@
-From: "k3yss" <k3yss@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bend: 0.2.34 -> 0.2.36
-Date: Thu, 01 Aug 2024 22:40:06 +0000
-Message-ID: <331620.c2264138642@nixpkgs.nixlore.dev>
-In-Reply-To: <331620@nixpkgs.nixlore.dev>
-References: <331620@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: add nginx.virtualHost option
+Date: Thu, 01 Aug 2024 22:42:32 +0000
+Message-ID: <331618.r2214159963@nixpkgs.nixlore.dev>
+In-Reply-To: <331618@nixpkgs.nixlore.dev>
+References: <331618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331620#issuecomment-2264138642
-X-GitHub-Login: k3yss
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331618#pullrequestreview-2214159963
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331620` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Changes requested.
 
-  1 package built:
+I consider this to be an anti-pattern and I'd really like to see it gone everywhere in nixpkgs: https://github.com/NixOS/nixpkgs/issues/313412
 
-- bend
+The module system is there to be used. If you need a special vhost, use the nginx module (or override parts of it to be precise).

@@ -1,101 +1,68 @@
 From: "euxane" <euxane.trangirard@pacien.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] nixos/fcgiwrap: add deprecation notice and security warning
-Date: Thu, 01 Aug 2024 05:47:08 +0000
-Message-ID: <331465.patch.0cb1143443bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] nixos/smokeping: use isolated fcgiwrap instance
+Date: Thu, 01 Aug 2024 05:47:09 +0000
+Message-ID: <331465.patch.6a8e12421c0e@nixpkgs.nixlore.dev>
 In-Reply-To: <331465@nixpkgs.nixlore.dev>
 References: <331465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331465/commits/0cb1143443bdadeef1cd62f90219c2db5d898e1e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331465/commits/6a8e12421c0e3fa868f3e972b9093fc62788f642
 X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This deprecates the use of the global shared instance of fcgiwrap,
-due to its security issues (running as root by default, actually
-insecure control socket, allowing local remote escalation privileges,
-with no fix due to the multiple consumers).
+This makes the CGI part of smokeping run as the unprivileged
+"smokeping" user like the rest of the service (instead of root).
 
-A warning is added to encourage users to migrate to properly isolated
-instances (`services.fcgiwrap.instances.*`).
+This also sets proper permissions for the fcgiwrap control socket.
+
+Backport of:
+
+commit 4f2da6c9c17d75ba43fbe85d5243a57735a5e4eb
+    nixos/fcgiwrap: add option migration instruction errors
+    (partial: move to instances)
+commit c5dc3e203410bc3bfc77182cd8c6955b1bd64cfd
+    nixos/fcgiwrap: adapt consumer modules and tests
+commit 8101ae41f8cefce9e518a550881302c4f58a8c5b
+    nixos/fcgiwrap: adapt consumer modules and tests
+commit bf2ad6f48c95eea96768cc62dda7c6eb2097cbf4
+    nixos/fcgiwrap: adapt consumer modules and tests
 ---
- .../modules/services/web-servers/fcgiwrap.nix | 27 ++++++++++++++-----
- 1 file changed, 21 insertions(+), 6 deletions(-)
+ nixos/modules/services/networking/smokeping.nix | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/web-servers/fcgiwrap.nix b/nixos/modules/services/web-servers/fcgiwrap.nix
-index 3250e9c05ed6..aa0623c3328d 100644
---- a/nixos/modules/services/web-servers/fcgiwrap.nix
-+++ b/nixos/modules/services/web-servers/fcgiwrap.nix
-@@ -4,6 +4,12 @@ with lib;
- 
- let
-   cfg = config.services.fcgiwrap;
-+  deprecationNote = ''
-+
-+    This global instance option is deprecated in favour of per-instance
-+    options configured through `services.fcgiwrap.instances.*`.
-+  '';
-+
- in {
- 
-   options = {
-@@ -11,43 +17,52 @@ in {
-       enable = mkOption {
-         type = types.bool;
-         default = false;
--        description = "Whether to enable fcgiwrap, a server for running CGI applications over FastCGI.";
-+        description = "Whether to enable fcgiwrap, a server for running CGI applications over FastCGI." + deprecationNote;
+diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
+index 3fb3eac45cc8..9973c8cefbbc 100644
+--- a/nixos/modules/services/networking/smokeping.nix
++++ b/nixos/modules/services/networking/smokeping.nix
+@@ -328,6 +328,7 @@ in
        };
- 
-       preforkProcesses = mkOption {
-         type = types.int;
-         default = 1;
--        description = "Number of processes to prefork.";
-+        description = "Number of processes to prefork." + deprecationNote;
-       };
- 
-       socketType = mkOption {
-         type = types.enum [ "unix" "tcp" "tcp6" ];
-         default = "unix";
--        description = "Socket type: 'unix', 'tcp' or 'tcp6'.";
-+        description = "Socket type: 'unix', 'tcp' or 'tcp6'." + deprecationNote;
-       };
- 
-       socketAddress = mkOption {
-         type = types.str;
-         default = "/run/fcgiwrap.sock";
-         example = "1.2.3.4:5678";
--        description = "Socket address. In case of a UNIX socket, this should be its filesystem path.";
-+        description = "Socket address. In case of a UNIX socket, this should be its filesystem path." + deprecationNote;
-       };
- 
-       user = mkOption {
-         type = types.nullOr types.str;
-         default = null;
--        description = "User permissions for the socket.";
-+        description = "User permissions for the socket." + deprecationNote;
-       };
- 
-       group = mkOption {
-         type = types.nullOr types.str;
-         default = null;
--        description = "Group permissions for the socket.";
-+        description = "Group permissions for the socket." + deprecationNote;
-       };
+       preStart = ''
+         mkdir -m 0755 -p ${smokepingHome}/cache ${smokepingHome}/data
++        chown -R ${cfg.user}:${cfg.user} ${smokepingHome}/{cache,data}
+         ln -snf ${cfg.package}/htdocs/css ${smokepingHome}/css
+         ln -snf ${cfg.package}/htdocs/js ${smokepingHome}/js
+         ln -snf ${cgiHome} ${smokepingHome}/smokeping.fcgi
+@@ -337,7 +338,11 @@ in
      };
-   };
  
-   config = mkIf cfg.enable {
-+    warnings = [
-+      ''
-+        The fcgiwrap module is configured with a global shared instance.
-+        This has security implications: <TODO: advisory link>.
-+        Isolated instances should instead be configured through `services.fcgiwrap.instances.*'.
-+        The global options at `services.fcgiwrap.*` will be removed in NixOS 24.11.
-+      ''
-+    ];
-+
-     systemd.services.fcgiwrap = {
-       after = [ "nss-user-lookup.target" ];
-       wantedBy = optional (cfg.socketType != "unix") "multi-user.target";
+     # use nginx to serve the smokeping web service
+-    services.fcgiwrap.enable = mkIf cfg.webService true;
++    services.fcgiwrap.instances.smokeping = mkIf cfg.webService {
++      process.user = cfg.user;
++      process.group = cfg.user;
++      socket = { inherit (config.services.nginx) user group; };
++    };
+     services.nginx = mkIf cfg.webService {
+       enable = true;
+       virtualHosts."smokeping" = {
+@@ -349,7 +354,7 @@ in
+         locations."/smokeping.fcgi" = {
+           extraConfig = ''
+             include ${config.services.nginx.package}/conf/fastcgi_params;
+-            fastcgi_pass unix:${config.services.fcgiwrap.socketAddress};
++            fastcgi_pass unix:${config.services.fcgiwrap.instances.smokeping.socket.address};
+             fastcgi_param SCRIPT_FILENAME ${smokepingHome}/smokeping.fcgi;
+             fastcgi_param DOCUMENT_ROOT ${smokepingHome};
+           '';

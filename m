@@ -1,15 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cilium-cli: 0.16.13 -> 0.16.14
-Date: Thu, 01 Aug 2024 11:40:16 +0000
-Message-ID: <331427.merged.1722512416@nixpkgs.nixlore.dev>
-In-Reply-To: <331427@nixpkgs.nixlore.dev>
-References: <331427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tinytag: init at 1.10.1
+Date: Thu, 01 Aug 2024 11:47:04 +0000
+Message-ID: <331372.rc1700005939@nixpkgs.nixlore.dev>
+In-Reply-To: <331372.rc1699305149@nixpkgs.nixlore.dev>
+References: <331372@nixpkgs.nixlore.dev> <331372.rc1699305149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331427
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331372#discussion_r1700005939
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d67951898e81e3eda031547f43a950c67d80eca1.
+> diff --git a/pkgs/development/python-modules/tinytag/default.nix b/pkgs/development/python-modules/tinytag/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  preConfigure = ''
+> +    mkdir -p .github
+> +    touch .github/{README.md,LICENSE}
+> +  '';
+
+The build fails it thoses files aren't present

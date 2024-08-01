@@ -1,28 +1,28 @@
 From: "abalu" <abalu@greenkeypartners.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] prometheus-cpp-lite: Init at 2023-04-13
-Date: Thu, 01 Aug 2024 16:55:00 +0000
-Message-ID: <331556.patch.5c8515bee1df@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] hmac_sha256: Init at 2022-04-12
+Date: Thu, 01 Aug 2024 16:55:01 +0000
+Message-ID: <331556.patch.bef2add9cf73@nixpkgs.nixlore.dev>
 In-Reply-To: <331556@nixpkgs.nixlore.dev>
 References: <331556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331556/commits/5c8515bee1dfa6dd1192b700363ee4d294534d0e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331556/commits/bef2add9cf7374ca31227470500a3180184c70d6
 X-GitHub-Login: asishbalu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pr/prometheus-cpp-lite/package.nix        | 49 +++++++++++++++++++
- 1 file changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/pr/prometheus-cpp-lite/package.nix
+ pkgs/by-name/hm/hmac_sha256/package.nix | 38 +++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/hm/hmac_sha256/package.nix
 
-diff --git a/pkgs/by-name/pr/prometheus-cpp-lite/package.nix b/pkgs/by-name/pr/prometheus-cpp-lite/package.nix
+diff --git a/pkgs/by-name/hm/hmac_sha256/package.nix b/pkgs/by-name/hm/hmac_sha256/package.nix
 new file mode 100644
-index 000000000000..b859be07d592
+index 000000000000..52daf81fed6d
 --- /dev/null
-+++ b/pkgs/by-name/pr/prometheus-cpp-lite/package.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/by-name/hm/hmac_sha256/package.nix
+@@ -0,0 +1,38 @@
 +{
 +  lib,
 +  stdenv,
@@ -36,20 +36,13 @@ index 000000000000..b859be07d592
 +
 +stdenv.mkDerivation (finalAttrs: {
 +  pname = finalAttrs.src.repo;
-+  version = "2023-04-13";
-+
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/biaks/prometheus-cpp-lite/commit/1a9794155be9e76397ebd359baf9a8d1853d90b2.patch";
-+      hash = "sha256-DIAwpvYKuf3vjk0upnYKqrx+o2pgYzn7yaGNCjdMehs";
-+    })
-+  ];
++  version = "2022-04-12";
 +
 +  src = fetchFromGitHub {
-+    owner = "biaks";
-+    repo = "prometheus-cpp-lite";
-+    rev = "48d09c45ee6deb90e02579b03037740e1c01fd27";
-+    hash = "sha256-XplbP4wHxK9z8Q5fOnaiL7vzXBaZTJyo/tmXUJN/mb4=";
++    owner = "h5p9sl";
++    repo = "hmac_sha256";
++    rev = "9445307885b86fb997b10f49ada5bee47496950a";
++    hash = "sha256-6Zl5qfd22x5P1+ZlqIyH6w1dcnzOhxMJaARMa7yxShU=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -61,13 +54,9 @@ index 000000000000..b859be07d592
 +    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
 +  ];
 +
-+  doCheck = true;
-+
-+  enableParallelBuilding = true;
-+
 +  meta = {
 +    description = ''
-+      C++ header-only prometheus client library for quickly and easily adding metric (and profiling) functionality to C++ projects.
++      Minimal HMAC-SHA256 implementation in C / C++
 +    '';
 +    # TODO maintainer, nix@greenkeypartners.io?
 +  };

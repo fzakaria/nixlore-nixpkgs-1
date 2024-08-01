@@ -1,15 +1,15 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM crash
-Date: Wed, 31 Jul 2024 21:23:57 +0000
-Message-ID: <330027.c2261487938@nixpkgs.nixlore.dev>
-In-Reply-To: <330027@nixpkgs.nixlore.dev>
-References: <330027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kitex: 0.10.1 -> 0.10.2
+Date: Thu, 01 Aug 2024 03:01:06 +0000
+Message-ID: <329896.c2261866312@nixpkgs.nixlore.dev>
+In-Reply-To: <329896@nixpkgs.nixlore.dev>
+References: <329896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330027#issuecomment-2261487938
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329896#issuecomment-2261866312
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-file too short sounds to me like something is corrupted. Could you please [verify the path](https://nix.dev/manual/nix/2.18/command-ref/nix-store/verify-path)?
+@NixOS/nixpkgs-merge-bot merge

@@ -1,22 +1,49 @@
 From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: fix building with llvm
-Date: Thu, 01 Aug 2024 23:12:37 +0000
-Message-ID: <329817.r2214202805@nixpkgs.nixlore.dev>
-In-Reply-To: <329817@nixpkgs.nixlore.dev>
-References: <329817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lilypond: 2.24.3 -> 2.24.4
+Date: Thu, 01 Aug 2024 23:46:57 +0000
+Message-ID: <329816.r2214247416@nixpkgs.nixlore.dev>
+In-Reply-To: <329816@nixpkgs.nixlore.dev>
+References: <329816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329817#pullrequestreview-2214202805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329816#pullrequestreview-2214247416
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 329816` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-If I'm being honest, I don't fully understand why this fix has the desired impact on linking, but I confirmed the fix works by building `pkgsLLVM.busybox` on `x86_64-linux`.
+  2 packages marked as broken and skipped:
 
-I don't need someone to explain this, but I was curious and this is how far I got in digging.
-I do see that `clangNoLibcxx` is an alias for `clangWithLibcAndBasicRt` (bit confusing, one having "noLibcxx" in the name and the other having "WithLibc" in its name), and I think I gather that `clangWithLibcAndBasicRt` avoids either a linker flag telling the linker to use `libunwind` and/or avoids adding the location of the shared library for `libunwind` to the linker path.
+- spring
+- springLobby
 
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+  2 packages failed to build:
+
+- python312Packages.abjad
+- python312Packages.abjad.dist
+
+  18 packages built:
+
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- clevis
+- clevis.man
+- denemo
+- disorderfs
+- rep (kakounePlugins.rep)
+- lenmus
+- lilypond
+- lilypond-with-fonts
+- luksmeta
+- python311Packages.abjad
+- python311Packages.abjad.dist
+- solfege
+- tang
+- tang.man
+
+`python312Packages.abjad` fails to build on `master` as well. In fact, the version currently on `master` appears to quite explicitly not support Python 3.12. That's not relevant to this PR, though.
+> This is Abjad 3.19, which supports Python 3.10, 3.11.

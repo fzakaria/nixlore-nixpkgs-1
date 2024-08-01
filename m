@@ -1,15 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update pyside2/shiboken2 and sip4 to Python 3.12
-Date: Thu, 01 Aug 2024 08:09:31 +0000
-Message-ID: <327976.r2211932863@nixpkgs.nixlore.dev>
-In-Reply-To: <327976@nixpkgs.nixlore.dev>
-References: <327976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nostui: init 0.1.0
+Date: Thu, 01 Aug 2024 12:59:36 +0000
+Message-ID: <328039.c2262979416@nixpkgs.nixlore.dev>
+In-Reply-To: <328039@nixpkgs.nixlore.dev>
+References: <328039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327976#pullrequestreview-2211932863
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328039#issuecomment-2262979416
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 328039` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nostui

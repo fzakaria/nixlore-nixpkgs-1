@@ -1,12 +1,12 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] bash: 5.2p26 -> 5.2p32; add upstream fix for `pop_var_context` error
-Date: Thu, 01 Aug 2024 16:28:00 +0000
-Message-ID: <331540.rc1700478902@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2024 16:28:27 +0000
+Message-ID: <331540.rc1700479469@nixpkgs.nixlore.dev>
 In-Reply-To: <331540.patch.a76707e813b5@nixpkgs.nixlore.dev>
 References: <331540@nixpkgs.nixlore.dev> <331540.patch.a76707e813b5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331540#discussion_r1700478902
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331540#discussion_r1700479469
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -21,5 +21,6 @@ Content-Transfer-Encoding: 8bit
 > +(patch "028" "1hdacd6sssjshmry1sscdnxxfb2r51bvdyghlfjaqgc9l85phhk0")
 > +(patch "029" "11wrlb20w6v89b96krg0gwxipwhvrda6rq1y9f972m32gsrsqp0j")
 > +(patch "030" "13v9fqgim082dmvkslsr0hs793yzhsij2s91mjswsfhj1qip7zy3")
+> +(patch "031" "15d7rddj6spwc1fy997lxx6zvzq0zbxgf2h20mhi4wgp5nzbglf2")
 
-Bash-5.2 patch 30: fix bug with marking jobs terminated by signals as notified ([upstream commit](https://git.savannah.gnu.org/cgit/bash.git/commit/?id=6e45e752d6749e2fb5c267b388f4c450f4b13f95))
+Bash-5.2 patch 31: fix memory leak in optimized $(<file) expansion ([upstream commit](https://git.savannah.gnu.org/cgit/bash.git/commit/?id=471fd9a3f0dc1fb4694cef6429c60ef1c993e077))

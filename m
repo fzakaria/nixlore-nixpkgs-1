@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] thunderbird-bin-unwrapped: 115.10.1 -> 115.13.0
-Date: Thu, 01 Aug 2024 13:05:03 +0000
-Message-ID: <331178.c2262991128@nixpkgs.nixlore.dev>
-In-Reply-To: <331178@nixpkgs.nixlore.dev>
-References: <331178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] forgejo: refactor to support multiple versions, 7.0.5 -> 8.0.0, forgejo-lts: init at 7.0.6
+Date: Thu, 01 Aug 2024 13:07:21 +0000
+Message-ID: <331187.merged.1722517641@nixpkgs.nixlore.dev>
+In-Reply-To: <331187@nixpkgs.nixlore.dev>
+References: <331187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331178#issuecomment-2262991128
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331187
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build thunderbird-bin
+Merged into master as accd3aa0820c171b6d9901a44415f9091b06c8c7.

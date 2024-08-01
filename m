@@ -1,17 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] forgejo: refactor to support multiple versions, 7.0.5 -> 8.0.0, forgejo-lts: init at 7.0.6
-Date: Thu, 01 Aug 2024 02:33:59 +0000
-Message-ID: <331187.r2211449259@nixpkgs.nixlore.dev>
-In-Reply-To: <331187@nixpkgs.nixlore.dev>
-References: <331187@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: emacsPackages.jupyter + emacs-gtk
+Date: Thu, 01 Aug 2024 02:34:43 +0000
+Message-ID: <331349.c2261835388@nixpkgs.nixlore.dev>
+In-Reply-To: <331349@nixpkgs.nixlore.dev>
+References: <331349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331187#pullrequestreview-2211449259
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331349#issuecomment-2261835388
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: adamcstephens <adamcstephens@users.noreply.github.com>
+Boi, this was segmentation fault!

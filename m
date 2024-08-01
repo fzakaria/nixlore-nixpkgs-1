@@ -1,8 +1,8 @@
 From: "mudrii" <mudrii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Build failure: python312Packages.powerline
-Date: Thu, 01 Aug 2024 08:45:37 +0000
-Message-ID: <326151.closed.1722501937@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2024 08:45:50 +0000
+Message-ID: <326151.reopened.1722501950@nixpkgs.nixlore.dev>
 In-Reply-To: <326151@nixpkgs.nixlore.dev>
 References: <326151@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Reopened.

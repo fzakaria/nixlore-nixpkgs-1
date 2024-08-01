@@ -1,17 +1,15 @@
-From: "jshcmpbll" <jshcmpbll@users.noreply.github.com>
+From: "thibautbenjamin" <thibautbenjamin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] beeper: 3.107.2 -> 3.108.3
-Date: Thu, 01 Aug 2024 18:18:36 +0000
-Message-ID: <330238.r2213556065@nixpkgs.nixlore.dev>
-In-Reply-To: <330238@nixpkgs.nixlore.dev>
-References: <330238@nixpkgs.nixlore.dev>
+Subject: Re: black/glitchy screen upon boot since https://github.com/NixOS/nixpkgs/pull/279789 with amd+nvidia GPUs in laptop
+Date: Thu, 01 Aug 2024 19:44:35 +0000
+Message-ID: <330379.c2263846386@nixpkgs.nixlore.dev>
+In-Reply-To: <330379@nixpkgs.nixlore.dev>
+References: <330379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330238#pullrequestreview-2213556065
-X-GitHub-Login: jshcmpbll
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330379#issuecomment-2263846386
+X-GitHub-Login: thibautbenjamin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jshcmpbll <jshcmpbll@users.noreply.github.com>
+Thanks for your suggestion. I'll test that during the week-end when I have time

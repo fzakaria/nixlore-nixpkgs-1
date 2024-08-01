@@ -1,39 +1,70 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "diffoscope: disable another broken test"
+Subject: [PATCH 3/5] nc4nix: 0-unstable-2024-03-01 -> 0-unstable-2024-08-01
 Date: Thu, 01 Aug 2024 11:14:15 +0000
-Message-ID: <331487.r2212441925@nixpkgs.nixlore.dev>
-In-Reply-To: <331487@nixpkgs.nixlore.dev>
-References: <331487@nixpkgs.nixlore.dev>
+Message-ID: <331507.patch.73eb537d1763@nixpkgs.nixlore.dev>
+In-Reply-To: <331507@nixpkgs.nixlore.dev>
+References: <331507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331487#pullrequestreview-2212441925
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331507/commits/73eb537d17631266173c86d40af040c325c79498
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Nc4nix now generates SRI hashes instead of sha256 hashes.
+It also no longer unpacks the tarballs before hashing.
 
-Result of `nixpkgs-review pr 331487` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Co-authored-by: Pyrox <pyrox@pyrox.dev>
+---
+ pkgs/by-name/nc/nc4nix/package.nix | 27 +++++++++++++++------------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
 
-  6 packages built:
-
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-
-Result of `nixpkgs-review pr 331487` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- diffoscope
-- diffoscope.dist
-- diffoscope.man
-- diffoscopeMinimal
-- diffoscopeMinimal.dist
-- diffoscopeMinimal.man
-
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+diff --git a/pkgs/by-name/nc/nc4nix/package.nix b/pkgs/by-name/nc/nc4nix/package.nix
+index 4269d235ea26..cba2af827d1d 100644
+--- a/pkgs/by-name/nc/nc4nix/package.nix
++++ b/pkgs/by-name/nc/nc4nix/package.nix
+@@ -1,28 +1,31 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
++  unstableGitUpdater,
+ }:
+ 
+ buildGoModule {
+   pname = "nc4nix";
+-  version = "0-unstable-2024-03-01";
++  version = "0-unstable-2024-08-01";
+ 
+   src = fetchFromGitHub {
+     owner = "helsinki-systems";
+     repo = "nc4nix";
+-    rev = "ba37674c0dddf93e0a011dace92ec7f0ec834765";
+-    hash = "sha256-k12eeP2gojLCsJH1GGuiTmxz3ViPc0+oFBuptyh42Bw=";
++    rev = "827bb7244a3529e71c9474fe1f74aed51a4b08d5";
++    hash = "sha256-ToT+VvdXiUMmy0dNJAeyMlzMx87QhZPIwzxPXm2fR7s=";
+   };
+ 
+-  vendorHash = "sha256-ZXl4kMDY9ADkHUcLsl3uNpyErMzbgS+J65+uUeIXpSE=";
++  vendorHash = "sha256-qntRsv3KvAbV3lENjAHKkQOqh3uTo3gacfwase489tQ=";
+ 
+-  meta = with lib; {
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
+     description = "Packaging helper for Nextcloud apps";
+     mainProgram = "nc4nix";
+     homepage = "https://github.com/helsinki-systems/nc4nix";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ onny ];
+-    platforms = platforms.linux;
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ onny ];
++    platforms = lib.platforms.linux;
+   };
+ }
+-

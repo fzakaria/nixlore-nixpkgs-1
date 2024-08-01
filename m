@@ -1,30 +1,15 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] material-maker: init at 1.3
-Date: Thu, 01 Aug 2024 14:26:36 +0000
-Message-ID: <331491.rc1700300395@nixpkgs.nixlore.dev>
-In-Reply-To: <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
-References: <331491@nixpkgs.nixlore.dev> <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jadx: 1.4.7 -> 1.5.0
+Date: Thu, 01 Aug 2024 14:26:51 +0000
+Message-ID: <331397.merged.1722522411@nixpkgs.nixlore.dev>
+In-Reply-To: <331397@nixpkgs.nixlore.dev>
+References: <331397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#discussion_r1700300395
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331397
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/material-maker/package.nix b/pkgs/by-name/ma/material-maker/package.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +    })
-> +  ];
-> +
-> +  unpackPhase = ''
-> +    mkdir -p src
-> +    tar -xzvf $src -C src
-> +  '';
-> +
-
-We don't need this anymore since we can use `fetchzip`, which auto-unpacks the file.
-
-```suggestion
-```
+Merged into master as f98048899bf1d1087fffcd3e0a254f5cd75d84c3.

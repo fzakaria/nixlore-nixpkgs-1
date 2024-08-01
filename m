@@ -1,38 +1,44 @@
-From: "Pierre Roux" <pierre.roux@onera.fr>
+From: "itzwam" <itzwam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coqPackages.mathcomp: 1 -> 2
-Date: Thu, 01 Aug 2024 13:49:07 +0000
-Message-ID: <331530.patch.a06a5415bb10@nixpkgs.nixlore.dev>
-In-Reply-To: <331530@nixpkgs.nixlore.dev>
-References: <331530@nixpkgs.nixlore.dev>
+Subject: nixos/k3s: basic option example suggests an unusable option kubectl:verbosity
+Date: Thu, 01 Aug 2024 13:49:26 +0000
+Message-ID: <331531@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331530/commits/a06a5415bb107bb400d5887ab9a63a9d1f37bf10
-X-GitHub-Login: proux01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331531
+X-GitHub-Login: itzwam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/mathcomp/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Problem
 
-diff --git a/pkgs/development/coq-modules/mathcomp/default.nix b/pkgs/development/coq-modules/mathcomp/default.nix
-index 51accc11d249..32a3cac12fe7 100644
---- a/pkgs/development/coq-modules/mathcomp/default.nix
-+++ b/pkgs/development/coq-modules/mathcomp/default.nix
-@@ -20,12 +20,12 @@ let
-   withDoc = single && (args.withDoc or false);
-   defaultVersion = let inherit (lib.versions) range; in
-     lib.switch coq.coq-version [
-+      { case = range "8.17" "8.20"; out = "2.2.0"; }
-+      { case = range "8.17" "8.18"; out = "2.1.0"; }
-+      { case = range "8.17" "8.18"; out = "2.0.0"; }
-       { case = range "8.19" "8.20"; out = "1.19.0"; }
-       { case = range "8.17" "8.18"; out = "1.18.0"; }
-       { case = range "8.15" "8.18"; out = "1.17.0"; }
--      { case = range "8.16" "8.20"; out = "2.2.0"; }
--      { case = range "8.16" "8.18"; out = "2.1.0"; }
--      { case = range "8.16" "8.18"; out = "2.0.0"; }
-       { case = range "8.13" "8.18"; out = "1.16.0"; }
-       { case = range "8.14" "8.16"; out = "1.15.0"; }
-       { case = range "8.11" "8.15"; out = "1.14.0"; }
+K3s module example option (pkgs/applications/networking/cluster/k3s/docs/USAGE.md) is causing a crash because kubelet verbosity can no longer be updated post-initialization
+
+k3s does not start with the option "--kubelet-arg=v=4" defined
+
+## Proposal
+
+Suggest any other k3s option except this one
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331531

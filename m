@@ -1,15 +1,19 @@
-From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] analyzeMFT: init at 4.0.0
-Date: Thu, 01 Aug 2024 15:59:28 +0000
-Message-ID: <331325.c2263421470@nixpkgs.nixlore.dev>
-In-Reply-To: <331325@nixpkgs.nixlore.dev>
-References: <331325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] packer: 1.11.1 -> 1.11.2
+Date: Thu, 01 Aug 2024 16:02:29 +0000
+Message-ID: <331136.r2213245199@nixpkgs.nixlore.dev>
+In-Reply-To: <331136@nixpkgs.nixlore.dev>
+References: <331136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331325#issuecomment-2263421470
-X-GitHub-Login: MikeHorn-git
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331136#pullrequestreview-2213245199
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok thanks, how can I reproduce nixf-tidy (nixd lsp) on local ? To pass the "Check changed Nix files with nixf-tidy (experimental)" check.
+Approved.
+
+LGTM
+
+Reviewed-by: stigtsp <stigtsp@users.noreply.github.com>

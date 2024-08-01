@@ -1,50 +1,95 @@
-From: "LovingMelody" <LovingMelody@users.noreply.github.com>
+From: "Melody Renata" <me@lovingmelody.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lug-helper: init at 2.18
-Date: Thu, 01 Aug 2024 13:20:22 +0000
-Message-ID: <331526@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lug-helper: init at 2.18
+Date: Thu, 01 Aug 2024 13:20:23 +0000
+Message-ID: <331526.patch.1a3888a088a0@nixpkgs.nixlore.dev>
+In-Reply-To: <331526@nixpkgs.nixlore.dev>
+References: <331526@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331526
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331526/commits/1a3888a088a0c7f9ac092f592b0a48df0867ac00
 X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-lug-helper is a script designed to help you manage and optimize star citizen on linux.
-Source: https://github.com/starcitizen-lug/lug-helper/
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lu/lug-helper/package.nix | 70 ++++++++++++++++++++++++++
+ 1 file changed, 70 insertions(+)
+ create mode 100644 pkgs/by-name/lu/lug-helper/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331526
-base-commit: ab13423a4167ad7ab7095ca7cbac70dd6231d9ca
+diff --git a/pkgs/by-name/lu/lug-helper/package.nix b/pkgs/by-name/lu/lug-helper/package.nix
+new file mode 100644
+index 000000000000..7f6324d8162e
+--- /dev/null
++++ b/pkgs/by-name/lu/lug-helper/package.nix
+@@ -0,0 +1,70 @@
++{
++  stdenvNoCC,
++  lib,
++  makeDesktopItem,
++  makeWrapper,
++  copyDesktopItems,
++  coreutils,
++  findutils,
++  zenity,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++stdenvNoCC.mkDerivation (finalAttrs: {
++  name = "lug-helper";
++  version = "2.18";
++  src = fetchFromGitHub {
++    owner = "starcitizen-lug";
++    repo = "lug-helper";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-x6o9hNXadlZrww5+a9xZtNfRwxKuTO/O9M9iYvhMIYc=";
++  };
++
++  buildInputs = [
++    coreutils
++    findutils
++    zenity
++  ];
++
++  nativeBuildInputs = [
++    copyDesktopItems
++    makeWrapper
++  ];
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "lug-helper";
++      exec = "lug-helper";
++      icon = "lug-logo";
++      comment = "Star Citizen LUG Helper";
++      desktopName = "LUG Helper";
++      categories = [ "Utility" ];
++      mimeTypes = [ "application/x-lug-helper" ];
++    })
++  ];
++
++  postInstall = ''
++    install -Dm755 lug-helper.sh $out/bin/lug-helper
++    install -Dm644 lug-logo.png $out/share/pixmaps/lug-logo.png
++    install -Dm644 lib/* -t $out/share/lug-helper
++
++    wrapProgram $out/bin/lug-helper \
++      --prefix PATH : ${
++        lib.makeBinPath [
++          coreutils
++          findutils
++          zenity
++        ]
++      }
++
++  '';
++  passthru.updateScript = nix-update-script { };
++  meta = {
++    description = "Script to manage and optimize Star Citizen on Linux";
++    homepage = "https://github.com/starcitizen-lug/lug-helper";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ fuzen ];
++    platforms = lib.platforms.linux;
++    mainProgram = "lug-helper";
++  };
++})

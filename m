@@ -1,30 +1,17 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "sumnerevans" <sumnerevans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] material-maker: init at 1.3
-Date: Thu, 01 Aug 2024 14:30:31 +0000
-Message-ID: <331491.rc1700306712@nixpkgs.nixlore.dev>
-In-Reply-To: <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
-References: <331491@nixpkgs.nixlore.dev> <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: 1.111.0 -> 1.112.0
+Date: Thu, 01 Aug 2024 14:32:45 +0000
+Message-ID: <331168.c2263231030@nixpkgs.nixlore.dev>
+In-Reply-To: <331168@nixpkgs.nixlore.dev>
+References: <331168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#discussion_r1700306712
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331168#issuecomment-2263231030
+X-GitHub-Login: sumnerevans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/material-maker/package.nix b/pkgs/by-name/ma/material-maker/package.nix
-> @@ -0,0 +1,144 @@
-> [...]
-> +  '';
-> +
-> +  runtimeDependencies = map lib.getLib [
-> +    alsa-lib
-> +    libpulseaudio
-> +    udev
-> +  ];
-> +
+I'm using workers and it's running just fine.
 
-Don't think we really need this.
-
-```suggestion
-```
+![image](https://github.com/user-attachments/assets/d39cccec-11f0-4baf-8446-92c9e6c9f8ea)

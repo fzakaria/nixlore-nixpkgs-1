@@ -1,38 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iqtree: 2.3.5 -> 2.3.6
-Date: Thu, 01 Aug 2024 14:17:40 +0000
-Message-ID: <331537.patch.dd3fd18213ac@nixpkgs.nixlore.dev>
-In-Reply-To: <331537@nixpkgs.nixlore.dev>
-References: <331537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-maker: init at 1.3
+Date: Thu, 01 Aug 2024 14:18:09 +0000
+Message-ID: <331491.rc1700286888@nixpkgs.nixlore.dev>
+In-Reply-To: <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
+References: <331491@nixpkgs.nixlore.dev> <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331537/commits/dd3fd18213ac2f33fdd6e0a6a918112d777039d0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#discussion_r1700286888
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/science/biology/iqtree/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ma/material-maker/package.nix b/pkgs/by-name/ma/material-maker/package.nix
+> @@ -0,0 +1,144 @@
+> [...]
+> +  src =
+> +    if stdenv.isLinux then
+> +      fetchurl {
+> +        url = "https://github.com/RodZill4/material-maker/releases/download/1.3/material_maker_1_3_linux.tar.gz";
+> +        hash = "sha256-Y8+ZwXy3zqnsxqqaZeVgFSxLzmUkq+rBzbq8tEDc8/g=";
+> +      }
+> +    else
+> +      throw "unsupported platform";
 
-diff --git a/pkgs/applications/science/biology/iqtree/default.nix b/pkgs/applications/science/biology/iqtree/default.nix
-index 60827b8e3a68..a3ac4eb542f0 100644
---- a/pkgs/applications/science/biology/iqtree/default.nix
-+++ b/pkgs/applications/science/biology/iqtree/default.nix
-@@ -10,13 +10,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "iqtree";
--  version = "2.3.5";
-+  version = "2.3.6";
- 
-   src = fetchFromGitHub {
-     owner = "iqtree";
-     repo = "iqtree2";
-     rev = "v${version}";
--    hash = "sha256-ld+9vPJRVHMEe5/igqRr6RkISY2ipfGkJFHDOSZuAmg=";
-+    hash = "sha256-8d5zqZIevv3bnq7z7Iyo/x8i445y1RAFtRMeK8s/ieQ=";
-     fetchSubmodules = true;
-   };
- 
+Use `fetchzip` instead of `fetchurl` since it auto-unpacks it. Also, re-use the attributes like `pname`, `version` and `versionUnderscore` for the url
+
+```suggestion
+  pname = "material-maker";
+  inherit version;
+
+  src =
+    if stdenv.isLinux then
+      fetchzip {
+        url = "https://github.com/RodZill4/${pname}/releases/download/${version}/material_maker_${versionUnderscore}_linux.tar.gz";
+        hash = "sha256-WEu5gVfnswB5zYzu3leOL+hKOBzJbn48gHQKshlfOh4=";
+      }
+    else
+      throw "unsupported platform";
+```

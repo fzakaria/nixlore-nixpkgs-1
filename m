@@ -1,27 +1,22 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.lox: init at 0.12.0
-Date: Thu, 01 Aug 2024 15:43:00 +0000
-Message-ID: <331174.rc1700416010@nixpkgs.nixlore.dev>
-In-Reply-To: <331174.rc1699867216@nixpkgs.nixlore.dev>
-References: <331174@nixpkgs.nixlore.dev> <331174.rc1699867216@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3.bork:_8.0.0_=E2=86=92_9.0.0?=
+Date: Thu, 01 Aug 2024 15:43:08 +0000
+Message-ID: <331546.c2263388392@nixpkgs.nixlore.dev>
+In-Reply-To: <331546@nixpkgs.nixlore.dev>
+References: <331546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331174#discussion_r1700416010
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331546#issuecomment-2263388392
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/lox/default.nix b/pkgs/development/python-modules/lox/default.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  };
-> +
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [
-> +    pathos
-> +    sphinx-rtd-theme # upstream package lists this as a runtime dep
-> +  ];
+Result of `nixpkgs-review pr 331546` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Removed
+  4 packages built:
+
+- python311Packages.bork
+- python311Packages.bork.dist
+- python312Packages.bork
+- python312Packages.bork.dist

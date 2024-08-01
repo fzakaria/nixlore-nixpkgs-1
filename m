@@ -1,17 +1,17 @@
-From: "sumnerevans" <sumnerevans@users.noreply.github.com>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse: 1.111.0 -> 1.112.0
-Date: Thu, 01 Aug 2024 14:32:45 +0000
-Message-ID: <331168.c2263231030@nixpkgs.nixlore.dev>
-In-Reply-To: <331168@nixpkgs.nixlore.dev>
-References: <331168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nexusmods-app: refactor the unfree variant
+Date: Thu, 01 Aug 2024 14:34:54 +0000
+Message-ID: <331355.r2213033296@nixpkgs.nixlore.dev>
+In-Reply-To: <331355@nixpkgs.nixlore.dev>
+References: <331355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331168#issuecomment-2263231030
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331355#pullrequestreview-2213033296
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm using workers and it's running just fine.
+Approved.
 
-![image](https://github.com/user-attachments/assets/d39cccec-11f0-4baf-8446-92c9e6c9f8ea)
+Reviewed-by: corngood <corngood@users.noreply.github.com>

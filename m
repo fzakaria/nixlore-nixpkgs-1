@@ -1,8 +1,8 @@
 From: "jmbaur" <jmbaur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/systemd-boot: add support for devicetree entry
-Date: Thu, 01 Aug 2024 18:24:09 +0000
-Message-ID: <319422.closed.1722536649@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2024 18:24:30 +0000
+Message-ID: <319422.reopened.1722536670@nixpkgs.nixlore.dev>
 In-Reply-To: <319422@nixpkgs.nixlore.dev>
 References: <319422@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

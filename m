@@ -1,19 +1,39 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-component: 0.14.0 -> 0.15.0
+Subject: Re: [PATCH 0/1] Revert "diffoscope: disable another broken test"
 Date: Thu, 01 Aug 2024 11:14:15 +0000
-Message-ID: <331407.c2262782166@nixpkgs.nixlore.dev>
-In-Reply-To: <331407@nixpkgs.nixlore.dev>
-References: <331407@nixpkgs.nixlore.dev>
+Message-ID: <331487.r2212441925@nixpkgs.nixlore.dev>
+In-Reply-To: <331487@nixpkgs.nixlore.dev>
+References: <331487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331407#issuecomment-2262782166
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331487#pullrequestreview-2212441925
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331407` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Result of `nixpkgs-review pr 331487` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- cargo-component
+  6 packages built:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+
+Result of `nixpkgs-review pr 331487` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- diffoscope
+- diffoscope.dist
+- diffoscope.man
+- diffoscopeMinimal
+- diffoscopeMinimal.dist
+- diffoscopeMinimal.man
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

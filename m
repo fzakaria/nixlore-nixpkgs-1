@@ -1,50 +1,212 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "Guanran Wang" <guanran928@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cinny: add wrapper
-Date: Thu, 01 Aug 2024 21:32:58 +0000
-Message-ID: <331613@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cinny: add wrapper
+Date: Thu, 01 Aug 2024 21:32:59 +0000
+Message-ID: <331613.patch.e66af6ccbe7a@nixpkgs.nixlore.dev>
+In-Reply-To: <331613@nixpkgs.nixlore.dev>
+References: <331613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331613
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331613/commits/e66af6ccbe7a01e146316818896e4cffd5f11568
 X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Similar to element-web, to avoid rebuilding the entire thing when changing configuration.
-https://github.com/NixOS/nixpkgs/blob/f73ed219335199067ae839ae4db2a32af2b879ed/pkgs/applications/networking/instant-messengers/element/element-web-wrapper.nix#L1-L26
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/cinny/default.nix      | 67 -------------------
+ pkgs/by-name/ci/cinny-unwrapped/package.nix   | 58 ++++++++++++++++
+ pkgs/by-name/ci/cinny/package.nix             | 32 +++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 4 files changed, 90 insertions(+), 69 deletions(-)
+ delete mode 100644 pkgs/applications/networking/instant-messengers/cinny/default.nix
+ create mode 100644 pkgs/by-name/ci/cinny-unwrapped/package.nix
+ create mode 100644 pkgs/by-name/ci/cinny/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331613
-base-commit: 3b615c0507ebe117cb97d0fa5601c9cdf0d563c0
+diff --git a/pkgs/applications/networking/instant-messengers/cinny/default.nix b/pkgs/applications/networking/instant-messengers/cinny/default.nix
+deleted file mode 100644
+index f13c286acb57..000000000000
+--- a/pkgs/applications/networking/instant-messengers/cinny/default.nix
++++ /dev/null
+@@ -1,67 +0,0 @@
+-{ lib
+-, buildNpmPackage
+-, fetchFromGitHub
+-, writeText
+-, jq
+-, python3
+-, pkg-config
+-, pixman
+-, cairo
+-, pango
+-, stdenv
+-, darwin
+-, conf ? { }
+-}:
+-
+-let
+-  configOverrides = writeText "cinny-config-overrides.json" (builtins.toJSON conf);
+-in
+-buildNpmPackage rec {
+-  pname = "cinny";
+-  version = "4.0.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "cinnyapp";
+-    repo = "cinny";
+-    rev = "v${version}";
+-    hash = "sha256-5Tf1CgB/YAyGVpopHERQ8xNGwklB+f2l+yfgCKsR3I8=";
+-  };
+-
+-  npmDepsHash = "sha256-wtHFqnz5BtMUikdFZyTiLrw+e69WErowYBhu8cnEjkI=";
+-
+-  # Fix error: no member named 'aligned_alloc' in the global namespace
+-  env.NIX_CFLAGS_COMPILE = lib.optionalString (
+-    stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinSdkVersion "11.0"
+-  ) "-D_LIBCPP_HAS_NO_LIBRARY_ALIGNED_ALLOCATION=1";
+-
+-  nativeBuildInputs = [
+-    jq
+-    python3
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    pixman
+-    cairo
+-    pango
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    darwin.apple_sdk.frameworks.CoreText
+-  ];
+-
+-  installPhase = ''
+-    runHook preInstall
+-
+-    cp -r dist $out
+-    jq -s '.[0] * .[1]' "config.json" "${configOverrides}" > "$out/config.json"
+-
+-    runHook postInstall
+-  '';
+-
+-  meta = {
+-    description = "Yet another Matrix client for the web";
+-    homepage = "https://cinny.in/";
+-    maintainers = with lib.maintainers; [ abbe ];
+-    license = lib.licenses.agpl3Only;
+-    platforms = lib.platforms.all;
+-  };
+-}
+diff --git a/pkgs/by-name/ci/cinny-unwrapped/package.nix b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+new file mode 100644
+index 000000000000..42c4bf390493
+--- /dev/null
++++ b/pkgs/by-name/ci/cinny-unwrapped/package.nix
+@@ -0,0 +1,58 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  python3,
++  pkg-config,
++  pixman,
++  cairo,
++  pango,
++  stdenv,
++  darwin,
++}:
++
++buildNpmPackage rec {
++  pname = "cinny-unwrapped";
++  version = "4.0.3";
++
++  src = fetchFromGitHub {
++    owner = "cinnyapp";
++    repo = "cinny";
++    rev = "v${version}";
++    hash = "sha256-5Tf1CgB/YAyGVpopHERQ8xNGwklB+f2l+yfgCKsR3I8=";
++  };
++
++  npmDepsHash = "sha256-wtHFqnz5BtMUikdFZyTiLrw+e69WErowYBhu8cnEjkI=";
++
++  # Fix error: no member named 'aligned_alloc' in the global namespace
++  env.NIX_CFLAGS_COMPILE = lib.optionalString (
++    stdenv.isDarwin && lib.versionOlder stdenv.hostPlatform.darwinSdkVersion "11.0"
++  ) "-D_LIBCPP_HAS_NO_LIBRARY_ALIGNED_ALLOCATION=1";
++
++  nativeBuildInputs = [
++    python3
++    pkg-config
++  ];
++
++  buildInputs = [
++    pixman
++    cairo
++    pango
++  ] ++ lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.CoreText ];
++
++  installPhase = ''
++    runHook preInstall
++
++    cp -r dist $out
++
++    runHook postInstall
++  '';
++
++  meta = {
++    description = "Yet another Matrix client for the web";
++    homepage = "https://cinny.in/";
++    maintainers = with lib.maintainers; [ abbe ];
++    license = lib.licenses.agpl3Only;
++    platforms = lib.platforms.all;
++  };
++}
+diff --git a/pkgs/by-name/ci/cinny/package.nix b/pkgs/by-name/ci/cinny/package.nix
+new file mode 100644
+index 000000000000..df494780e81d
+--- /dev/null
++++ b/pkgs/by-name/ci/cinny/package.nix
+@@ -0,0 +1,32 @@
++{
++  cinny-unwrapped,
++  jq,
++  stdenvNoCC,
++  writeText,
++  conf ? { },
++}:
++let
++  configOverrides = writeText "cinny-config-overrides.json" (builtins.toJSON conf);
++in
++if (conf == { }) then
++  cinny-unwrapped
++else
++  stdenvNoCC.mkDerivation {
++    pname = "cinny";
++    inherit (cinny-unwrapped) version meta;
++
++    dontUnpack = true;
++
++    nativeBuildInputs = [ jq ];
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out
++      ln -s ${cinny-unwrapped}/* $out
++      rm $out/config.json
++      jq -s '.[0] * .[1]' "${cinny-unwrapped}/config.json" "${configOverrides}" > "$out/config.json"
++
++      runHook postInstall
++    '';
++  }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b03595240061..1782622b2569 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4484,8 +4484,6 @@ with pkgs;
+ 
+   cht-sh = callPackage ../tools/misc/cht.sh { };
+ 
+-  cinny = callPackage ../applications/networking/instant-messengers/cinny { };
+-
+   cinny-desktop = callPackage ../applications/networking/instant-messengers/cinny-desktop { };
+ 
+   ckbcomp = callPackage ../tools/X11/ckbcomp { };

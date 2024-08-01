@@ -1,29 +1,15 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] factor-lang: Restructure package for easier extension
-Date: Thu, 01 Aug 2024 16:21:01 +0000
-Message-ID: <287852.rc1700470349@nixpkgs.nixlore.dev>
-In-Reply-To: <287852.patch.ba8b6022112a@nixpkgs.nixlore.dev>
-References: <287852@nixpkgs.nixlore.dev> <287852.patch.ba8b6022112a@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2024 16:22:22 +0000
+Message-ID: <287852.r2212357176@nixpkgs.nixlore.dev>
+In-Reply-To: <287852@nixpkgs.nixlore.dev>
+References: <287852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#discussion_r1700470349
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/287852#pullrequestreview-2212357176
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/factor-lang/mk-factor-application.nix b/pkgs/development/compilers/factor-lang/mk-factor-application.nix
-> @@ -0,0 +1,122 @@
-> [...]
-> +      vocabName
-> +      deployScriptText
-> +      extraLibs
-> +      extraPaths
-> +      binName
-> +      factor-lang
-> +      ;
-> +    nativeBuildInputs = [ makeWrapper ];
-
-```suggestion
-    nativeBuildInputs = [ makeWrapper ] ++ attrs.nativeBuildInputs or [ ];
-```
+Some minor adjustments about arguments from `attrs`

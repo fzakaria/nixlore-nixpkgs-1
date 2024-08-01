@@ -1,15 +1,15 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] ghidra-extensions.ret-sync: init at unstable-2024-05-29
-Date: Wed, 31 Jul 2024 23:37:21 +0000
-Message-ID: <315672.r2211294146@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2024 11:16:40 +0000
+Message-ID: <315672.c2262786554@nixpkgs.nixlore.dev>
 In-Reply-To: <315672@nixpkgs.nixlore.dev>
 References: <315672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315672#pullrequestreview-2211294146
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315672#issuecomment-2262786554
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for your work!
+Just ran `nixpkgs-review pr 315672` and realized that this PR requires #329272 as the build script in its current form is not very usable

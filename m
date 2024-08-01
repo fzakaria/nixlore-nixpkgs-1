@@ -1,17 +1,17 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] upsun: 5.0.16 -> 5.0.21; add updateScript
-Date: Thu, 01 Aug 2024 09:06:32 +0000
-Message-ID: <331473.r2212136941@nixpkgs.nixlore.dev>
-In-Reply-To: <331473@nixpkgs.nixlore.dev>
-References: <331473@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/7] [Backport release-24.05] google-chrome: 127.0.6533.72 -> 127.0.6533.88
+Date: Thu, 01 Aug 2024 09:08:45 +0000
+Message-ID: <331485@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331473#pullrequestreview-2212136941
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331485
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Manual backport of #331348 after the automatic backport failed.
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331485
+base-commit: b27b762db686efc0b1b46d6db02487b6d6bb089c

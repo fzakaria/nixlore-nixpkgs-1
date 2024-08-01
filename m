@@ -1,19 +1,17 @@
-From: "x123" <x123@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] phraze: 0.3.12 -> 0.3.13
-Date: Thu, 01 Aug 2024 04:30:24 +0000
-Message-ID: <331142.r2211589916@nixpkgs.nixlore.dev>
-In-Reply-To: <331142@nixpkgs.nixlore.dev>
-References: <331142@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] simdutf: 5.3.0 -> 5.3.1
+Date: Thu, 01 Aug 2024 04:51:39 +0000
+Message-ID: <331435.r2211618202@nixpkgs.nixlore.dev>
+In-Reply-To: <331435@nixpkgs.nixlore.dev>
+References: <331435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331142#pullrequestreview-2211589916
-X-GitHub-Login: x123
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331435#pullrequestreview-2211618202
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-works for me :+1:
-
-Reviewed-by: x123 <x123@users.noreply.github.com>
+Reviewed-by: wineee <wineee@users.noreply.github.com>

@@ -1,17 +1,20 @@
-From: "Mathnerd314" <Mathnerd314@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] [WIP] noto-fonts: build from source
-Date: Thu, 01 Aug 2024 14:51:57 +0000
-Message-ID: <331341.c2263275537@nixpkgs.nixlore.dev>
-In-Reply-To: <331341@nixpkgs.nixlore.dev>
-References: <331341@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-maker: init at 1.3
+Date: Thu, 01 Aug 2024 14:52:33 +0000
+Message-ID: <331491.c2263276872@nixpkgs.nixlore.dev>
+In-Reply-To: <331491@nixpkgs.nixlore.dev>
+References: <331491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331341#issuecomment-2263275537
-X-GitHub-Login: Mathnerd314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#issuecomment-2263276872
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Definitely slower than just downloading font, but better than trusting random binary's from the internet.
+Since we're using `finalAttrs`, you'll have to precede every variable name that was defined inside the derivation with that. So:
 
-Well, to get into a long digression, they are from Google, so not "random". I sure wish I didn't have to trust binary drivers to use my phone either, but that's life. For me it is more about transparency in the toolchain. If you can't build it you can't reproduce it or make changes. Whereas, if there is a Nix script, I know pretty much exactly what I have to do: `nix-shell -A noto-fonts`.
+- ${version} -> ${version} (stays version because we defined it in the `let in` block
+- ${pname} -> ${finalAttrs.pname}
+- ${meta.description} -> ${finalAttrs.meta.description}
+- ...

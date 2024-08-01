@@ -1,21 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] forgejo: 7.0.5 -> 7.0.6
-Date: Thu, 01 Aug 2024 13:22:47 +0000
-Message-ID: <331525.r2212720323@nixpkgs.nixlore.dev>
-In-Reply-To: <331525@nixpkgs.nixlore.dev>
-References: <331525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pipewire: 1.2.1 -> 1.2.2
+Date: Thu, 01 Aug 2024 13:23:34 +0000
+Message-ID: <331488.merged.1722518614@nixpkgs.nixlore.dev>
+In-Reply-To: <331488@nixpkgs.nixlore.dev>
+References: <331488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331525#pullrequestreview-2212720323
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331488
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-The same hashes as https://github.com/NixOS/nixpkgs/blob/accd3aa0820c171b6d9901a44415f9091b06c8c7/pkgs/by-name/fo/forgejo/lts.nix, LGTM.
-
-Thanks :)
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Merged into staging as 93b4a3c567b491f154d6e0185aa0462ad3208e3f.

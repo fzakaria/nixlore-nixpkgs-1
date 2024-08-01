@@ -1,17 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] zap: changed to unix platform
-Date: Wed, 31 Jul 2024 12:43:53 +0000
-Message-ID: <310201.r2210019705@nixpkgs.nixlore.dev>
-In-Reply-To: <310201@nixpkgs.nixlore.dev>
-References: <310201@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-autoshare: init at 1.0.0b6
+Date: Thu, 01 Aug 2024 08:22:09 +0000
+Message-ID: <310093.c2262342534@nixpkgs.nixlore.dev>
+In-Reply-To: <310093@nixpkgs.nixlore.dev>
+References: <310093@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310201#pullrequestreview-2210019705
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310093#issuecomment-2262342534
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> Please squash the commits.
 
-Thanks for this, @augustomelo, apart from Linux specific modernisation comments, I think reworking the `sources` and how `src` is set from it, makes this package easier to maintain in the future. What do you think?
+Is it really needed? Can't you just click on "Squash and merge"? (That's what I do in the projects I maintain)

@@ -1,37 +1,57 @@
-From: "corngood" <corngood@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildDotnetModule: add `finalAttrs` support
-Date: Thu, 01 Aug 2024 01:34:30 +0000
-Message-ID: <331398.rc1699277302@nixpkgs.nixlore.dev>
-In-Reply-To: <331398.rc1699256436@nixpkgs.nixlore.dev>
-References: <331398@nixpkgs.nixlore.dev> <331398.rc1699256436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pretix: 2024.6.0 -> 2024.7.0
+Date: Thu, 01 Aug 2024 01:36:00 +0000
+Message-ID: <331406.c2261777304@nixpkgs.nixlore.dev>
+In-Reply-To: <331406@nixpkgs.nixlore.dev>
+References: <331406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331398#discussion_r1699277302
-X-GitHub-Login: corngood
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331406#issuecomment-2261777304
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
-> @@ -13,210 +13,221 @@
-> [...]
-> -})
-> +  fnOrAttrs:
-> +    stdenvNoCC.mkDerivation (finalAttrs:
-> +      let
-> +        _args =
-> +          if builtins.isFunction fnOrAttrs
-> +          then fnOrAttrs finalAttrs
-> +          else fnOrAttrs;
+Result of `nixpkgs-review pr 331406` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-That's what I thought you meant.  I was just double-checking because I think it really is only that one attr, and everything else makes it to stdenv (currently, but probably shouldn't).
+  1 package blacklisted:
 
-I _think_ `_args // finalAttrs` should be fine, and it feels more intuitive that way.  I've been looking for anything similar in other language infrastructure, but no luck so far.  Python just has:
+- nixos-install-tools
 
-```
-  # Derivations built with `buildPythonPackage` can already be overridden with `override`, `overrideAttrs`, and `overrideDerivation`.
-  # This function introduces `overridePythonAttrs` and it overrides the call to `buildPythonPackage`.
-  makeOverridablePythonPackage = f: lib.mirrorFunctionArgs f (origArgs:
-```
+  35 packages built:
 
-But overriding (`overrideDotnetAttrs`?) is a whole other can of worms.
+- authentik
+- easyocr (python312Packages.easyocr)
+- easyocr.dist (python312Packages.easyocr.dist)
+- irrd
+- irrd.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- pretix
+- pretix.dist
+- python311Packages.django-hijack
+- python311Packages.django-hijack.dist
+- python311Packages.easyocr
+- python311Packages.easyocr.dist
+- python311Packages.flask-security-too
+- python311Packages.flask-security-too.dist
+- python311Packages.python-bidi
+- python311Packages.python-bidi.dist
+- python311Packages.sentry-sdk_2
+- python311Packages.sentry-sdk_2.dist
+- python311Packages.webauthn
+- python311Packages.webauthn.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python312Packages.django-hijack
+- python312Packages.django-hijack.dist
+- python312Packages.flask-security-too
+- python312Packages.flask-security-too.dist
+- python312Packages.python-bidi
+- python312Packages.python-bidi.dist
+- python312Packages.sentry-sdk_2
+- python312Packages.sentry-sdk_2.dist
+- python312Packages.webauthn
+- python312Packages.webauthn.dist

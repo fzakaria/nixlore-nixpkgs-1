@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] treewide: support structuredAttrs in setup hooks
-Date: Thu, 01 Aug 2024 05:48:14 +0000
-Message-ID: <318614.rc1699461858@nixpkgs.nixlore.dev>
-In-Reply-To: <318614.rc1699160850@nixpkgs.nixlore.dev>
-References: <318614@nixpkgs.nixlore.dev> <318614.rc1699160850@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2024 05:53:05 +0000
+Message-ID: <318614.rc1699465316@nixpkgs.nixlore.dev>
+In-Reply-To: <318614.rc1699158851@nixpkgs.nixlore.dev>
+References: <318614@nixpkgs.nixlore.dev> <318614.rc1699158851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614#discussion_r1699461858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614#discussion_r1699465316
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,19 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
 > @@ -334,36 +334,49 @@ appendToVar() {
 > [...]
-> -        done
-> -    fi
-> +        fi
-> +    done
-> +}
->  
-> +# Place separator $1 between each element of a list and return the string.
-> +# For arrays each item is separated, for strings whitespace is replaced.
+>              local -n nameref="$name"
+> -            case "$name" in
+> -                *Array)
+> -                    # shellcheck disable=SC2206
+> -                    flagsArray+=( ${nameref+"${nameref[@]}"} ) ;;
+> +            case "${type#* }" in
+> +                # Deals with associative arrays by only taking the values,
+> +                # because that's the most sensible thing to do. Letting it
 
-> "each item is separated" - I really fail to read this one; I think/hope this just means that the array is joined on the separator, original items kept intact
+Hm... I see your point. But given that this function is used in a sub-shell for example like this:
 
-Yes, absolutely. We have a "separator", so "each item is separated" means... exactly what your example does. I could write "For arrays each item is joined", but is that really clearer? I'm not sure.
+```bash
+flagsArray+=("--tags" "$(intersperse "," mesonInstallTags)")
+```
+
+... I would rather not throw an error, because this would silently be caught by the subshell anyway.

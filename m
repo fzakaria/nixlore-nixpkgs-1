@@ -1,15 +1,17 @@
-From: "lassulus" <lassulus@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_movim:_0.25.1_=E2=86=92_0.26?=
-Date: Thu, 01 Aug 2024 09:39:13 +0000
-Message-ID: <330946.merged.1722505153@nixpkgs.nixlore.dev>
-In-Reply-To: <330946@nixpkgs.nixlore.dev>
-References: <330946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-packages: fix argsOverride
+Date: Thu, 01 Aug 2024 10:17:57 +0000
+Message-ID: <330834.c2262678851@nixpkgs.nixlore.dev>
+In-Reply-To: <330834@nixpkgs.nixlore.dev>
+References: <330834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330946
-X-GitHub-Login: lassulus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330834#issuecomment-2262678851
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 35ac2fed3eac0f718257d99f9fb03b9bff46f4fd.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4351

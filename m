@@ -1,12 +1,12 @@
 From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] [24.05] backport fcgiwrap instances fix for local privilege escalation issue
-Date: Thu, 01 Aug 2024 18:54:28 +0000
-Message-ID: <331465.rc1700671730@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2024 18:55:29 +0000
+Message-ID: <331465.rc1700673226@nixpkgs.nixlore.dev>
 In-Reply-To: <331465.rc1700547124@nixpkgs.nixlore.dev>
 References: <331465@nixpkgs.nixlore.dev> <331465.rc1700547124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331465#discussion_r1700671730
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331465#discussion_r1700673226
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > +        `services.cgit.${inst}` is configured to run as root.
 > +        This has security implications: <TODO: advisory link>.
 
-Hmmm, interesting. But note that this might be more severe than an eval failure, since in the case of an eval failure, the previously built system still continues running. What about making another dummy systemd service that fails? That way at least they monitor failing services, they'll be notified, without breaking anything.
+There really should be a proper notification channel for these kinds of things…

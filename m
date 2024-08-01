@@ -1,65 +1,45 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] stdenv: only log hooks if $NIX_DEBUG >= 4
-Date: Thu, 01 Aug 2024 17:17:09 +0000
-Message-ID: <331560@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] stdenv: set the phase in showPhaseHeader
+Date: Thu, 01 Aug 2024 17:17:10 +0000
+Message-ID: <331560.patch.bbb9f2f1c987@nixpkgs.nixlore.dev>
+In-Reply-To: <331560@nixpkgs.nixlore.dev>
+References: <331560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331560
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331560/commits/bbb9f2f1c98768a1ff623fbe730c71d4871646b5
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Motivation for change
-
-Make the logging output by default from the stdenv less verbose.
-
-## Description of changes
-
-- #328229 
-
-Due to feedback about the amount of logging output in the above issue, this PR moves the hook logging added in PRs #290081 and #310387 under `$NIX_DEBUG`, specifically at "talkative" level.
-
-As a part of this commit, `nixLog` is no more, replaced with these eight available logging functions:
-
-1. `nixErrorLog` (logs at $NIX_DEBUG>=0 level, which is always)
-2. `nixWarnLog` (logs at $NIX_DEBUG>=1 level)
-3. `nixNoticeLog` (logs at $NIX_DEBUG>=2 level)
-4. `nixInfoLog` (logs at $NIX_DEBUG>=3 level)
-5. `nixTalkativeLog` (logs at $NIX_DEBUG>=4 level)
-6. `nixChattyLog` (logs at $NIX_DEBUG>=5 level)
-7. `nixDebugLog` (logs at $NIX_DEBUG>=6 level)
-8. `nixVomitLog` (logs at $NIX_DEBUG>=7 level)
-
-All of these names are from [the Nix source code](https://github.com/NixOS/nix/blob/09199a40cd4ad058e2062ac3b75caed78d8b34c7/src/libutil/error.hh#L33-L42).
-
-Setting `$NIX_DEBUG` is left as an exercise for the reader.
-
-- https://github.com/NixOS/nixpkgs/pull/331794
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/331560
-base-commit: 3b5460f09373a7892ecb856b06b04a672b0fe880
+ pkgs/stdenv/generic/setup.sh | 9 +++++++--
+ 1 file changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index cc69434dc8c9..fc1f6b7d7478 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -1597,6 +1597,13 @@ distPhase() {
+ showPhaseHeader() {
+     local phase="$1"
+     echo "Running phase: $phase"
++
++    # The Nix structured logger allows derivations to update the phase as they're building,
++    # which shows up in the terminal UI. See `handleJSONLogMessage` in the Nix source.
++    if [[ -z ${NIX_LOG_FD-} ]]; then
++        return
++    fi
++    printf "@nix { \"action\": \"setPhase\", \"phase\": \"%s\" }\n" "$phase" >&"$NIX_LOG_FD"
+ }
+ 
+ 
+@@ -1629,8 +1636,6 @@ runPhase() {
+     if [[ "$curPhase" = installCheckPhase && -z "${doInstallCheck:-}" ]]; then return; fi
+     if [[ "$curPhase" = distPhase && -z "${doDist:-}" ]]; then return; fi
+ 
+-    nixLog "@nix { \"action\": \"setPhase\", \"phase\": \"$curPhase\" }"
+-
+     showPhaseHeader "$curPhase"
+     dumpVars
+ 

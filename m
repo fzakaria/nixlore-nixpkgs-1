@@ -1,53 +1,44 @@
-From: "leonschoorl" <leonschoorl@users.noreply.github.com>
+From: "Leon Schoorl" <leon@qbaylogic.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] texlive.bin: update src urls
-Date: Thu, 01 Aug 2024 14:56:21 +0000
-Message-ID: <331543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] texlive.bin: update src urls
+Date: Thu, 01 Aug 2024 14:56:22 +0000
+Message-ID: <331543.patch.9036ede9dc2d@nixpkgs.nixlore.dev>
+In-Reply-To: <331543@nixpkgs.nixlore.dev>
+References: <331543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331543/commits/9036ede9dc2db14809ea7fd0080d873cfb40a5cf
 X-GitHub-Login: leonschoorl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The old urls were broken.
-
-For luametatex the `?revision=67034&view=co` part of the old url was embedded in the name and from there in the nix store path.
-I've manually made it equal to the old name to avoid rebuilds.
-Seemed like a nice thing to do, but I don't know.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/typesetting/tex/texlive/bin.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331543
-base-commit: 849492e6e2fae04a8add2e2fe692503f96ad1587
+diff --git a/pkgs/tools/typesetting/tex/texlive/bin.nix b/pkgs/tools/typesetting/tex/texlive/bin.nix
+index 86ac35eb7809..d712b48b8cea 100644
+--- a/pkgs/tools/typesetting/tex/texlive/bin.nix
++++ b/pkgs/tools/typesetting/tex/texlive/bin.nix
+@@ -239,7 +239,7 @@ core-big = stdenv.mkDerivation {
+     # to the version vendored by texlive (2.1.0-beta3)
+     (fetchpatch {
+       name = "luajit-fix-aarch64-linux.patch";
+-      url = "https://raw.githubusercontent.com/void-linux/void-packages/master/srcpkgs/LuaJIT/patches/e9af1abec542e6f9851ff2368e7f196b6382a44c.patch";
++      url = "https://raw.githubusercontent.com/void-linux/void-packages/30253fbfc22cd93d97ec53df323778a3aab82754/srcpkgs/LuaJIT/patches/e9af1abec542e6f9851ff2368e7f196b6382a44c.patch";
+       hash = "sha256-ysSZmfpfCFMukfHmIqwofAZux1e2kEq/37lfqp7HoWo=";
+       stripLen = 1;
+       extraPrefix = "libs/luajit/LuaJIT-src/";
+@@ -320,7 +320,11 @@ context = stdenv.mkDerivation rec {
+   version = "2.10.08";
+ 
+   src = fetchurl {
+-    url = "https://tug.org/svn/texlive/trunk/Master/source/luametatex-${version}.tar.xz?revision=67034&view=co";
++    url = "https://tug.org/svn/texlive/trunk/Master/source/luametatex-${version}.tar.xz?pathrev=67034&view=co";
++    # keep the name the same, to avoid rebuilds now
++    name = "luametatex-${version}.tar.xz?revision=67034&view=co";
++    # when bumping the version this should probably be changed to:
++    # name = "luametatex-${version}.tar.xz";
+     hash = "sha256-3JeOUQ63jJOZWTxFCoyWjfcrspmdmC/yqgS1JaLfTWk=";
+   };
+ 

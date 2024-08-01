@@ -1,15 +1,32 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nextcloud: add nginx.virtualHost option
-Date: Thu, 01 Aug 2024 23:03:57 +0000
-Message-ID: <331618.c2264166766@nixpkgs.nixlore.dev>
-In-Reply-To: <331618@nixpkgs.nixlore.dev>
-References: <331618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gcc14: 14.1.0 -> 14.2.0
+Date: Thu, 01 Aug 2024 23:08:37 +0000
+Message-ID: <331603.c2264177128@nixpkgs.nixlore.dev>
+In-Reply-To: <331603@nixpkgs.nixlore.dev>
+References: <331603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331618#issuecomment-2264166766
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331603#issuecomment-2264177128
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Agreed with Ma27. I understand it was meant to be a simple PR, but I'm coming at it from the point of, I don't think most modules should really be touching nginx config, introducing both unnecessary coupling to nginx and duplication of code for every module that needs to reimplement the same options for parity.
+Result of `nixpkgs-review pr 331603` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  14 packages built:
+
+- fastStdenv
+- gcc14
+- gcc14.info
+- gcc14.man
+- gcc14Stdenv
+- gccgo14
+- gccgo14.info
+- gccgo14.man
+- gfortran14
+- gfortran14.info
+- gfortran14.man
+- gnat14
+- gnat14.info
+- gnat14.man

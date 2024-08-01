@@ -1,24 +1,30 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bash: 5.2p26 -> 5.2p32; add upstream fix for `pop_var_context` error
-Date: Thu, 01 Aug 2024 17:22:57 +0000
-Message-ID: <331540.c2263580617@nixpkgs.nixlore.dev>
-In-Reply-To: <331540@nixpkgs.nixlore.dev>
-References: <331540@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [24.05] backport fcgiwrap instances fix for local privilege escalation issue
+Date: Thu, 01 Aug 2024 17:23:20 +0000
+Message-ID: <331465.rc1700547124@nixpkgs.nixlore.dev>
+In-Reply-To: <331465.patch.8931f18bfaf7@nixpkgs.nixlore.dev>
+References: <331465@nixpkgs.nixlore.dev> <331465.patch.8931f18bfaf7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331540#issuecomment-2263580617
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331465#discussion_r1700547124
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `staging-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
+> @@ -165,29 +175,66 @@ in
+>        message = "Exactly one of services.cgit.${vhost}.scanPath or services.cgit.${vhost}.repos must be set.";
+>      }) cfgs;
+> 
+> -    services.fcgiwrap.enable = true;
+> +    warnings = flatten (flip mapAttrsToList cfgs (inst: cfg:
+> +      optional (cfg.user == "root") ''
+> +        `services.cgit.${inst}` is configured to run as root.
+> +        This has security implications: <TODO: advisory link>.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin staging-24.05
-git worktree add -d .worktree/backport-331540-to-staging-24.05 origin/staging-24.05
-cd .worktree/backport-331540-to-staging-24.05
-git switch --create backport-331540-to-staging-24.05
-git cherry-pick -x a76707e813b56ed367c0683ad7e2e4a06248c5d2 b62cfa99c3583b5c77490b0875390d0d813706a5
-```
+I'm not sure whether it's usual to post an advisory link in evaluation warnings, but it seems useful to me.
+
+Nevertheless, here's a draft for the advisory:
+https://gist.github.com/pacien/82119f8e1a6569c5b12bf0f75ecc3b9a
+I'd appreciate a review for it as well.

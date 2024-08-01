@@ -1,42 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-component: 0.14.0 -> 0.15.0
-Date: Thu, 01 Aug 2024 01:07:47 +0000
-Message-ID: <331407.patch.b1e27a864623@nixpkgs.nixlore.dev>
-In-Reply-To: <331407@nixpkgs.nixlore.dev>
-References: <331407@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python312Packages.django-hijack: 3.5.4 -> 3.6.0
+Date: Thu, 01 Aug 2024 01:07:48 +0000
+Message-ID: <331406.patch.aba20f38cb46@nixpkgs.nixlore.dev>
+In-Reply-To: <331406@nixpkgs.nixlore.dev>
+References: <331406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331407/commits/b1e27a8646234340ea2c8b4e3f73e9e2b2bca505
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331406/commits/aba20f38cb46572d4f821bd5ff212d95e6aaff5c
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/django-hijack/django-hijack/releases/tag/3.6.0
 ---
- pkgs/development/tools/rust/cargo-component/default.nix | 6 +++---
+ pkgs/development/python-modules/django-hijack/default.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-component/default.nix b/pkgs/development/tools/rust/cargo-component/default.nix
-index 4873085e372c..178b10b0be09 100644
---- a/pkgs/development/tools/rust/cargo-component/default.nix
-+++ b/pkgs/development/tools/rust/cargo-component/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/python-modules/django-hijack/default.nix b/pkgs/development/python-modules/django-hijack/default.nix
+index 6d29cacb8c54..5900e4a42ff5 100644
+--- a/pkgs/development/python-modules/django-hijack/default.nix
++++ b/pkgs/development/python-modules/django-hijack/default.nix
+@@ -21,14 +21,14 @@
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-component";
--  version = "0.14.0";
-+  version = "0.15.0";
+ buildPythonPackage rec {
+   pname = "django-hijack";
+-  version = "3.5.4";
++  version = "3.6.0";
+   pyproject = true;
  
    src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = "cargo-component";
-     rev = "v${version}";
--    hash = "sha256-+fCK+PnZHjXWMfk2g2d4ecVPM3l+tAnbrNAOSNogpko=";
-+    hash = "sha256-jdGNZg/LXOoudxVhJbFeWEC9L3s0HW1S4nhfsGR4mEI=";
+     owner = "django-hijack";
+     repo = "django-hijack";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-d8rKn4Hab7y/e/VLhVfr3A3TUhoDtjP7RhCj+o6IbyE=";
++    hash = "sha256-uece+tR3Nd32nfKn1gtcWqckN4z5iUP+C0dJxyDPXBA=";
    };
  
--  cargoHash = "sha256-8B/xpwxeJgNWfvTAQ4kXdvLK8amVNJeeDFBeJZNWbH0=";
-+  cargoHash = "sha256-YW++YcpQM1Al7qD+KoVJitfK41i59sLjb3edBge1cvA=";
+   postPatch = ''
+@@ -58,7 +58,7 @@ buildPythonPackage rec {
+   ];
  
-   nativeBuildInputs = [
-     pkg-config
+   preCheck = ''
+-    export DJANGO_SETTINGS_MODULE=hijack.tests.test_app.settings
++    export DJANGO_SETTINGS_MODULE=tests.test_app.settings
+   '';
+ 
+   # needed for npmDeps update

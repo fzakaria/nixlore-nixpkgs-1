@@ -1,15 +1,16 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pantheon.elementary-gtk-theme: 8.0.0 -> 8.1.0
-Date: Thu, 01 Aug 2024 13:35:59 +0000
-Message-ID: <331506.merged.1722519359@nixpkgs.nixlore.dev>
-In-Reply-To: <331506@nixpkgs.nixlore.dev>
-References: <331506@nixpkgs.nixlore.dev>
+Subject: Re: Package request: servo
+Date: Thu, 01 Aug 2024 13:36:09 +0000
+Message-ID: <331459.c2263068626@nixpkgs.nixlore.dev>
+In-Reply-To: <331459@nixpkgs.nixlore.dev>
+References: <331459@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331506
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331459#issuecomment-2263068626
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2f8663207b01c134160119223e5ce64ddca628b2.
+seems like there was a pr for this: #220648
+but would need some updates

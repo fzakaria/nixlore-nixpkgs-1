@@ -1,12 +1,12 @@
 From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.grep-ast: init at 0.3.3
-Date: Thu, 01 Aug 2024 03:49:04 +0000
-Message-ID: <331173.rc1699362062@nixpkgs.nixlore.dev>
-In-Reply-To: <331173.rc1699352479@nixpkgs.nixlore.dev>
-References: <331173@nixpkgs.nixlore.dev> <331173.rc1699352479@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2024 03:50:33 +0000
+Message-ID: <331173.rc1699362797@nixpkgs.nixlore.dev>
+In-Reply-To: <331173.rc1699352605@nixpkgs.nixlore.dev>
+References: <331173@nixpkgs.nixlore.dev> <331173.rc1699352605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331173#discussion_r1699362062
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331173#discussion_r1699362797
 X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,7 +15,6 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/grep-ast/default.nix b/pkgs/development/python-modules/grep-ast/default.nix
 > @@ -0,0 +1,31 @@
 > [...]
-> +    hash = "sha256-QriIfVcwHcVWNDaPjVSenEnJE9r7TRnJtUw922BPzPQ=";
 > +  };
 > +
 > +  dependencies = [
@@ -23,5 +22,6 @@ Content-Transfer-Encoding: 8bit
 > +    tree-sitter-languages
 > +  ];
 > +
+> +  meta = {
 
 Done

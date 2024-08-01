@@ -1,80 +1,85 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] python312Packages.drafthorse: init at 2.4.0
-Date: Thu, 01 Aug 2024 01:07:51 +0000
-Message-ID: <331406.patch.53e5eaef01a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] pretix.plugins.zugferd: init at 2.2.0
+Date: Thu, 01 Aug 2024 01:07:52 +0000
+Message-ID: <331406.patch.83d3dd1c4a62@nixpkgs.nixlore.dev>
 In-Reply-To: <331406@nixpkgs.nixlore.dev>
 References: <331406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331406/commits/53e5eaef01a65d80938fed04ae4c9216b2964159
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331406/commits/83d3dd1c4a62dec5d46349faec863b319e127eec
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pure-python ZUGFeRD implementation
+Annotate pretix' invoices with ZUGFeRD data
 ---
- .../python-modules/drafthorse/default.nix     | 40 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/drafthorse/default.nix
+ pkgs/by-name/pr/pretix/plugins/default.nix |  2 +
+ pkgs/by-name/pr/pretix/plugins/zugferd.nix | 47 ++++++++++++++++++++++
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/by-name/pr/pretix/plugins/zugferd.nix
 
-diff --git a/pkgs/development/python-modules/drafthorse/default.nix b/pkgs/development/python-modules/drafthorse/default.nix
+diff --git a/pkgs/by-name/pr/pretix/plugins/default.nix b/pkgs/by-name/pr/pretix/plugins/default.nix
+index 70e643705c00..a60316e521e4 100644
+--- a/pkgs/by-name/pr/pretix/plugins/default.nix
++++ b/pkgs/by-name/pr/pretix/plugins/default.nix
+@@ -10,4 +10,6 @@
+   reluctant-stripe = callPackage ./reluctant-stripe.nix { };
+ 
+   stretchgoals = callPackage ./stretchgoals.nix { };
++
++  zugferd = callPackage ./zugferd.nix { };
+ }
+diff --git a/pkgs/by-name/pr/pretix/plugins/zugferd.nix b/pkgs/by-name/pr/pretix/plugins/zugferd.nix
 new file mode 100644
-index 000000000000..4efde1b74bb8
+index 000000000000..3255eeb78bd3
 --- /dev/null
-+++ b/pkgs/development/python-modules/drafthorse/default.nix
-@@ -0,0 +1,40 @@
++++ b/pkgs/by-name/pr/pretix/plugins/zugferd.nix
+@@ -0,0 +1,47 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  pretix-plugin-build,
 +  setuptools,
-+  lxml,
-+  pypdf,
-+  pytestCheckHook,
++  drafthorse,
++  ghostscript_headless,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "drafthorse";
-+  version = "2.4.0";
++  pname = "pretix-zugferd";
++  version = "2.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "pretix";
-+    repo = "python-drafthorse";
-+    rev = version;
-+    hash = "sha256-3W5rQ0YhyhIoZ+KsaOjlEJOrcoejPoTIJaylK7DOwKc=";
++    repo = "pretix-zugferd";
++    rev = "v${version}";
++    hash = "sha256-ozFDNIA+0feHrHHvxcf+6Jh4L83svmPEE/rerd4Yim8=";
 +  };
 +
-+  build-system = [ setuptools ];
++  postPatch = ''
++    substituteInPlace pretix_zugferd/invoice.py \
++      --replace-fail 'fallback="gs"' 'fallback="${lib.getExe ghostscript_headless}"'
++  '';
 +
-+  dependencies = [
-+    lxml
-+    pypdf
++  pythonRelaxDeps = [ "drafthorse" ];
++
++  build-system = [
++    pretix-plugin-build
++    setuptools
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  dependencies = [ drafthorse ];
 +
-+  pythonImportsCheck = [ "drafthorse" ];
++  doCheck = false; # no tests
++
++  pythonImportsCheck = [ "pretix_zugferd" ];
 +
 +  meta = with lib; {
-+    description = "Pure-python ZUGFeRD implementation";
-+    homepage = "https://github.com/pretix/python-drafthorse";
++    description = "Annotate pretix' invoices with ZUGFeRD data";
++    homepage = "https://github.com/pretix/pretix-zugferd";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 69b4d2db6f37..b7cce422d313 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -3617,6 +3617,8 @@ self: super: with self; {
- 
-   dploot = callPackage ../development/python-modules/dploot { };
- 
-+  drafthorse = callPackage ../development/python-modules/drafthorse { };
-+
-   draftjs-exporter = callPackage ../development/python-modules/draftjs-exporter { };
- 
-   dragonfly = callPackage ../development/python-modules/dragonfly { };

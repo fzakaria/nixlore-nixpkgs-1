@@ -1,15 +1,15 @@
-From: "9999years" <9999years@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: libiconv-darwin (static)
-Date: Thu, 01 Aug 2024 18:10:47 +0000
-Message-ID: <320448.closed.1722535847@nixpkgs.nixlore.dev>
-In-Reply-To: <320448@nixpkgs.nixlore.dev>
-References: <320448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway-wallet: init at 5.17.0
+Date: Thu, 01 Aug 2024 21:19:13 +0000
+Message-ID: <320395.merged.1722547153@nixpkgs.nixlore.dev>
+In-Reply-To: <320395@nixpkgs.nixlore.dev>
+References: <320395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/320448
-X-GitHub-Login: 9999years
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320395
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Merged into master as 92d8f8739c6bd33c45db8dde6f966cafe011df88.

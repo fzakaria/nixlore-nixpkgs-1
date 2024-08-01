@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mandown: 1.9.0 -> 1.10.0
-Date: Thu, 01 Aug 2024 03:35:53 +0000
-Message-ID: <331439.patch.831451dd7eb7@nixpkgs.nixlore.dev>
-In-Reply-To: <331439@nixpkgs.nixlore.dev>
-References: <331439@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.grep-ast: init at 0.3.3
+Date: Thu, 01 Aug 2024 03:42:02 +0000
+Message-ID: <331173.rc1699358253@nixpkgs.nixlore.dev>
+In-Reply-To: <331173.rc1699353103@nixpkgs.nixlore.dev>
+References: <331173@nixpkgs.nixlore.dev> <331173.rc1699353103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331439/commits/831451dd7eb73996ff788854f10be3967e43296f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331173#discussion_r1699358253
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/mandown/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/tree-sitter0_21/default.nix b/pkgs/development/python-modules/tree-sitter0_21/default.nix
+> @@ -30,6 +30,10 @@ buildPythonPackage rec {
+>  
+>    pythonImportsCheck = [ "tree_sitter" ];
+>  
+> +  # Needed explicitly for Python >= 3.12 as tree-sitter provides
+> +  # calls to distutils functions to compile language files
+> +  dependencies = lib.optionals (pythonAtLeast "3.12") [ distutils ];
 
-diff --git a/pkgs/development/python-modules/mandown/default.nix b/pkgs/development/python-modules/mandown/default.nix
-index 41c059aa1da2..942643cc457c 100644
---- a/pkgs/development/python-modules/mandown/default.nix
-+++ b/pkgs/development/python-modules/mandown/default.nix
-@@ -19,14 +19,14 @@
- 
- buildPythonPackage rec {
-   pname = "mandown";
--  version = "1.9.0";
-+  version = "1.10.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "potatoeggy";
-     repo = "mandown";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-K5/ij0VzQJGj+VvASllaV8/YBCiu2Lv+JdeSHLYMV7I=";
-+    hash = "sha256-eMZXXOGe9jKf9bXEinIIu6w3i4SOkLnDWnxmT5G0RWA=";
-   };
- 
-   nativeBuildInputs = [
+Without distutils being propagated to downstream libraries, tree-sitter 0.21 does not work on Python 3.12. It isn't part of this package's build system, but rather part of the library's internal calls that other libraries using this one depend on. Removing it from dependencies and putting it in build-system would be incorrect and render this package non-functional again.

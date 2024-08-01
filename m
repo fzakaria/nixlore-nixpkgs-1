@@ -1,17 +1,19 @@
-From: "pitkling" <pitkling@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixos/espanso: fix wayland problems due to missing capabilities
-Date: Thu, 01 Aug 2024 15:51:53 +0000
-Message-ID: <328890.c2263406364@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2024 16:10:27 +0000
+Message-ID: <328890.c2263443960@nixpkgs.nixlore.dev>
 In-Reply-To: <328890@nixpkgs.nixlore.dev>
 References: <328890@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328890#issuecomment-2263406364
-X-GitHub-Login: pitkling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328890#issuecomment-2263443960
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@n8henrie FYI: I did refactor this quite a bit. It is now simply a single, new module `espanso-capdacoverride` that, if enabled, provides a new espanso package (in the config attribute `programs.espanso-capdacoverride.packageOverriden`) which can be used purely on a user-level (so, e.g., manually as a non-root user or as a user-level service via home-manager). It requires no changes to the original espanso package or the system service module at all, so the maintenance burden should be minimal.
+I've been thinking about this a fair amount but haven't come up with any better solutions. And to be frank, you seem much more knowledgeable than me about much of the details -- part of my hesitation is my poor familiarity with C and the C wrapper (simple as it may be).
 
-At the least, this should make it much easier if anyone wants to use this, even if this is not added to nixpkgs.
+Part of my wonders -- wouldn't it make sense for the wrapped package to be the default espanso on Linux? It seems like the `setcap` process is part of the recommended installation. I also use darwin quite a bit, and espanso works great with just a `cargo build`.
+
+If espanso *without* the wrapper doesn't work, wouldn't it be best to make the wrapped espanso the only option?

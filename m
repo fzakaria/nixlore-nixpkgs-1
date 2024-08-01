@@ -1,27 +1,27 @@
-From: "aurreland" <aurreland@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] material-maker: init at 1.3
-Date: Thu, 01 Aug 2024 15:44:58 +0000
-Message-ID: <331491.rc1700418520@nixpkgs.nixlore.dev>
-In-Reply-To: <331491.rc1700404045@nixpkgs.nixlore.dev>
-References: <331491@nixpkgs.nixlore.dev> <331491.rc1700404045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lox: init at 0.12.0
+Date: Thu, 01 Aug 2024 15:45:03 +0000
+Message-ID: <331174.rc1700418634@nixpkgs.nixlore.dev>
+In-Reply-To: <331174.rc1699873180@nixpkgs.nixlore.dev>
+References: <331174@nixpkgs.nixlore.dev> <331174.rc1699873180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#discussion_r1700418520
-X-GitHub-Login: aurreland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331174#discussion_r1700418634
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/material-maker/package.nix b/pkgs/by-name/ma/material-maker/package.nix
-> @@ -0,0 +1,117 @@
+> diff --git a/pkgs/development/python-modules/lox/default.nix b/pkgs/development/python-modules/lox/default.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +  meta = with lib; {
-> +    homepage = "https://www.materialmaker.org/";
-> +    description = "Tool based on Godot Engine that can be used to create textures procedurally and paint 3D models";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.x86_64-linux;
-> +    maintainers = with libmaintainers; [ aurreland ];
-> +    mainProgram = "material-maker";
-> +  };
+> +    sphinx-rtd-theme # upstream package lists this as a runtime dep
+> +  ];
+> +
+> +  nativeCheckInputs = [
+> +    pytestCheckHook
+> +    pytest-benchmark
+> +    pytest-mock
+> +    pytest-runner
 
-My bad, didnt pay attention
+Without pytest-runner the build phase fails to create the wheel.

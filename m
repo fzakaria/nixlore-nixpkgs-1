@@ -1,15 +1,19 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] forgejo: 7.0.5 -> 7.0.6
-Date: Thu, 01 Aug 2024 16:20:50 +0000
-Message-ID: <331525.merged.1722529250@nixpkgs.nixlore.dev>
-In-Reply-To: <331525@nixpkgs.nixlore.dev>
-References: <331525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.opentelemetry-instrumentation-psycopg2: init at 0.46b0
+Date: Thu, 01 Aug 2024 16:21:40 +0000
+Message-ID: <331536.r2213293385@nixpkgs.nixlore.dev>
+In-Reply-To: <331536@nixpkgs.nixlore.dev>
+References: <331536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331525
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331536#pullrequestreview-2213293385
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 6c65243d9984e3f43c3ac136f92e862384849bdb.
+Approved.
+
+LGTM, thank you!
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

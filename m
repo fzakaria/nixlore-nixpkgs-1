@@ -1,24 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] directx-shader-compiler: 1.8.2405 -> 1.8.2407
-Date: Thu, 01 Aug 2024 03:53:39 +0000
-Message-ID: <331415.c2261919913@nixpkgs.nixlore.dev>
-In-Reply-To: <331415@nixpkgs.nixlore.dev>
-References: <331415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.panphon: 0.20.0 -> 0.21.1
+Date: Thu, 01 Aug 2024 03:56:20 +0000
+Message-ID: <331194.merged.1722484580@nixpkgs.nixlore.dev>
+In-Reply-To: <331194@nixpkgs.nixlore.dev>
+References: <331194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331415#issuecomment-2261919913
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331194
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331415` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages failed to build:
-
-- amdvlk
-- directx-shader-compiler
-- directx-shader-compiler.dev
-- driversi686Linux.amdvlk
-- hyperspeedcube
-- rbdoom-3-bfg
+Merged into master as 502ba2151cd9b4a7594df373fa12b8fee243950a.

@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] python3Pakcages.pid: remove nose dependency
-Date: Wed, 31 Jul 2024 22:43:48 +0000
-Message-ID: <327372.c2261580380@nixpkgs.nixlore.dev>
-In-Reply-To: <327372@nixpkgs.nixlore.dev>
-References: <327372@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/20] openmpi: 4.1.6 -> 5.0.3
+Date: Thu, 01 Aug 2024 09:39:38 +0000
+Message-ID: <327438.c2262603485@nixpkgs.nixlore.dev>
+In-Reply-To: <327438@nixpkgs.nixlore.dev>
+References: <327438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327372#issuecomment-2261580380
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327438#issuecomment-2262603485
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just checking in on if you’re planning to update this?
+@doronbehar  I'll take a look at it next week. Sorry for the delay.

@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] [24.05] backport fcgiwrap instances fix for local privilege escalation issue
-Date: Thu, 01 Aug 2024 18:45:08 +0000
-Message-ID: <331465.rc1700658917@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2024 18:47:38 +0000
+Message-ID: <331465.rc1700661603@nixpkgs.nixlore.dev>
 In-Reply-To: <331465.rc1700547124@nixpkgs.nixlore.dev>
 References: <331465@nixpkgs.nixlore.dev> <331465.rc1700547124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331465#discussion_r1700658917
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331465#discussion_r1700661603
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,8 @@ Content-Transfer-Encoding: 8bit
 > +        `services.cgit.${inst}` is configured to run as root.
 > +        This has security implications: <TODO: advisory link>.
 
-There’s lots of circumstances where that would bite you. Packages *do* break unexpectedly. You need monitoring of failures to have security; Nix warnings, on the other hand, are rarely security‐relevant, and are trickier to automatically detect and monitor.
+> There’s lots of circumstances where that would bite you. Packages _do_ break unexpectedly. You need monitoring of failures to have security; Nix warnings, on the other hand, are rarely security‐relevant, and are trickier to automatically detect and monitor.
+
+I agree, you definitely should monitor your machines. But I think lots of people still don't.
+
+But it's true that warnings would be harder to detect, hmm…

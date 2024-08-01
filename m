@@ -1,24 +1,27 @@
-From: "jwiegley" <jwiegley@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Recent changes break emacs-macport build
-Date: Thu, 01 Aug 2024 18:54:55 +0000
-Message-ID: <331583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: only log hooks if $NIX_DEBUG >= 4
+Date: Thu, 01 Aug 2024 18:58:17 +0000
+Message-ID: <331560.rc1700678742@nixpkgs.nixlore.dev>
+In-Reply-To: <331560.rc1700562699@nixpkgs.nixlore.dev>
+References: <331560@nixpkgs.nixlore.dev> <331560.rc1700562699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331583
-X-GitHub-Login: jwiegley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331560#discussion_r1700678742
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-In the last few days (specifically, this range: https://github.com/NixOS/nixpkgs/compare/038fb464fcfa79b4f08131b07f2d8c9a6bcc4160...c3392ad349a5227f4a3464dce87bcc5046692fce, between commits `038fb464fcfa79b4f08131b07f2d8c9a6bcc4160` and `c3392ad349a5227f4a3464dce87bcc5046692fce`), something changed in either the Emacs or Darwin build environments that has caused the `emacs29-macport` build to fail.
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -47,12 +47,21 @@ getAllOutputNames() {
+> [...]
+>      fi
+> -    echo "$@" >&"$NIX_LOG_FD"
+> +
+> +    local level="$1"
+> +    shift
+> +
+> +    if (( "${NIX_DEBUG:-0}" >= "$level" )); then
+> +        echo "$@" >&"$NIX_LOG_FD"
 
-The first error in the build is this, followed by many others:
-```
-In file included from macappkit.m:41:
-./macappkit.h:355:1: error: duplicate interface definition for class 'NSTouchBarItem'
-@interface NSTouchBarItem : NSObject <NSCoding>
-^
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/331583
+Thanks. I've updated the review based on this feedback.

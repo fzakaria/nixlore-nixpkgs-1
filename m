@@ -1,15 +1,29 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] gajim: 1.9.2 -> 1.9.3
-Date: Thu, 01 Aug 2024 13:33:17 +0000
-Message-ID: <331527.merged.1722519197@nixpkgs.nixlore.dev>
-In-Reply-To: <331527@nixpkgs.nixlore.dev>
-References: <331527@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.linol:_0.5_=E2=86=92_0.6?=
+Date: Thu, 01 Aug 2024 13:35:39 +0000
+Message-ID: <331337.c2263067072@nixpkgs.nixlore.dev>
+In-Reply-To: <331337@nixpkgs.nixlore.dev>
+References: <331337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331527
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331337#issuecomment-2263067072
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 05405724efa137a0b899cce5ab4dde463b4fd30b.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 331337` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- ligo
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+ligo:
+
+warning: EvalError
+Cannot evaluate attribute ‘ligo’ in ‘/nix/store/x25s6g7qxarjsi4jsqcfk3yn3drps6sj-nixpkgs’.

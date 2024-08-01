@@ -1,17 +1,31 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.lox: init at 0.12.0
-Date: Thu, 01 Aug 2024 15:49:03 +0000
-Message-ID: <331174.c2263400796@nixpkgs.nixlore.dev>
-In-Reply-To: <331174@nixpkgs.nixlore.dev>
-References: <331174@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-maker: init at 1.3
+Date: Thu, 01 Aug 2024 15:49:33 +0000
+Message-ID: <331491.rc1700425255@nixpkgs.nixlore.dev>
+In-Reply-To: <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
+References: <331491@nixpkgs.nixlore.dev> <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331174#issuecomment-2263400796
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#discussion_r1700425255
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you please rename the PR to: `python3Packages.lox: init at 0.12.0` and also make sure there's only one commit in it so that the builds are automatically triggered by the CI ?
+> diff --git a/pkgs/by-name/ma/material-maker/package.nix b/pkgs/by-name/ma/material-maker/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    homepage = "https://www.materialmaker.org/";
+> +    description = "Tool based on Godot Engine that can be used to create textures procedurally and paint 3D models";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.x86_64-linux;
 
-As mentioned in [the packaging guidelines](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md?rgh-link-date=2024-08-01T09%3A34%3A04Z#contributing-guidelines-contributing-guidelines) for Python, the current naming scheme is correct. I have also squashed this down to a single commit.
+There is no `lib.platforms.x86_64-linux;`
+
+```suggestion
+    platforms = lib.intersectLists lib.platforms.linux lib.platforms.x86_64;
+```

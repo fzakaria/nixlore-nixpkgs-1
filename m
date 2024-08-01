@@ -1,50 +1,205 @@
-From: "ryand56" <ryand56@users.noreply.github.com>
+From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] scrcpy: 2.5 -> 2.6.1; migrate to pkgs/by-name
-Date: Thu, 01 Aug 2024 22:22:17 +0000
-Message-ID: <331622@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] scrcpy: 2.5 -> 2.6; migrate to pkgs/by-name
+Date: Thu, 01 Aug 2024 22:22:18 +0000
+Message-ID: <331622.patch.abbda0a91725@nixpkgs.nixlore.dev>
+In-Reply-To: <331622@nixpkgs.nixlore.dev>
+References: <331622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331622/commits/abbda0a917257bf07059ef0935a1336c8e2fb296
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/Genymobile/scrcpy/releases/tag/v2.6
-https://github.com/Genymobile/scrcpy/releases/tag/v2.6.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sc/scrcpy/package.nix | 79 ++++++++++++++++++++++++++++++
+ pkgs/misc/scrcpy/default.nix       | 79 ------------------------------
+ pkgs/top-level/all-packages.nix    |  2 -
+ 3 files changed, 79 insertions(+), 81 deletions(-)
+ create mode 100644 pkgs/by-name/sc/scrcpy/package.nix
+ delete mode 100644 pkgs/misc/scrcpy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331622
-base-commit: 9e8286163c34a45f70e4f09f069791947d0971e9
+diff --git a/pkgs/by-name/sc/scrcpy/package.nix b/pkgs/by-name/sc/scrcpy/package.nix
+new file mode 100644
+index 000000000000..080c6ea37512
+--- /dev/null
++++ b/pkgs/by-name/sc/scrcpy/package.nix
+@@ -0,0 +1,79 @@
++{ lib
++, stdenv
++, fetchurl
++, fetchFromGitHub
++, makeWrapper
++, meson
++, ninja
++, pkg-config
++, runtimeShell
++, installShellFiles
++
++, android-tools
++, ffmpeg
++, libusb1
++, SDL2
++}:
++
++let
++  version = "2.6";
++  prebuilt_server = fetchurl {
++    name = "scrcpy-server";
++    inherit version;
++    url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
++    hash = "sha256-e3I/95on8U5uuqqufvlUjEBlHJTmTReGErE633FY6y4=";
++  };
++in
++stdenv.mkDerivation rec {
++  pname = "scrcpy";
++  inherit version;
++
++  src = fetchFromGitHub {
++    owner = "Genymobile";
++    repo = "scrcpy";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-ROtdqWcpMZ+AtKr80QofSlDDaxSFEJQTrlt+8h67uPk=";
++  };
++
++  #   display.c: When run without a hardware accelerator, this allows the command to continue working rather than failing unexpectedly.
++  #   This can happen when running on non-NixOS because then scrcpy seems to have a hard time using the host OpenGL-supporting hardware.
++  #   It would be better to fix the OpenGL problem, but that seems much more intrusive.
++  postPatch = ''
++    substituteInPlace app/src/display.c \
++      --replace "SDL_RENDERER_ACCELERATED" "SDL_RENDERER_ACCELERATED || SDL_RENDERER_SOFTWARE"
++  '';
++
++  nativeBuildInputs = [ makeWrapper meson ninja pkg-config installShellFiles ];
++
++  buildInputs = [ ffmpeg SDL2 libusb1 ];
++
++  # Manually install the server jar to prevent Meson from "fixing" it
++  preConfigure = ''
++    echo -n > server/meson.build
++  '';
++
++  postInstall = ''
++    mkdir -p "$out/share/scrcpy"
++    ln -s "${prebuilt_server}" "$out/share/scrcpy/scrcpy-server"
++
++    # runtime dep on `adb` to push the server
++    wrapProgram "$out/bin/scrcpy" --prefix PATH : "${android-tools}/bin"
++  '' + lib.optionalString stdenv.isLinux ''
++    substituteInPlace $out/share/applications/scrcpy-console.desktop \
++      --replace "/bin/bash" "${runtimeShell}"
++  '';
++
++  meta = {
++    description = "Display and control Android devices over USB or TCP/IP";
++    homepage = "https://github.com/Genymobile/scrcpy";
++    changelog = "https://github.com/Genymobile/scrcpy/releases/tag/v${version}";
++    sourceProvenance = with lib.sourceTypes; [
++      fromSource
++      binaryBytecode # server
++    ];
++    license = lib.licenses.asl20;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ deltaevo ryand56 ];
++    mainProgram = "scrcpy";
++  };
++}
+diff --git a/pkgs/misc/scrcpy/default.nix b/pkgs/misc/scrcpy/default.nix
+deleted file mode 100644
+index 2f41aea56fad..000000000000
+--- a/pkgs/misc/scrcpy/default.nix
++++ /dev/null
+@@ -1,79 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, fetchFromGitHub
+-, makeWrapper
+-, meson
+-, ninja
+-, pkg-config
+-, runtimeShell
+-, installShellFiles
+-
+-, android-tools
+-, ffmpeg
+-, libusb1
+-, SDL2
+-}:
+-
+-let
+-  version = "2.5";
+-  prebuilt_server = fetchurl {
+-    name = "scrcpy-server";
+-    inherit version;
+-    url = "https://github.com/Genymobile/scrcpy/releases/download/v${version}/scrcpy-server-v${version}";
+-    hash = "sha256-FIixEF1q/1NIc6Jr9hDNKuoG7oZ916TZxrssCROW6xU=";
+-  };
+-in
+-stdenv.mkDerivation rec {
+-  pname = "scrcpy";
+-  inherit version;
+-
+-  src = fetchFromGitHub {
+-    owner = "Genymobile";
+-    repo = "scrcpy";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-VdZZ23tlWYvDgETfce7kYy/kdwDGBEBzB6UfplorAbE=";
+-  };
+-
+-  #   display.c: When run without a hardware accelerator, this allows the command to continue working rather than failing unexpectedly.
+-  #   This can happen when running on non-NixOS because then scrcpy seems to have a hard time using the host OpenGL-supporting hardware.
+-  #   It would be better to fix the OpenGL problem, but that seems much more intrusive.
+-  postPatch = ''
+-    substituteInPlace app/src/display.c \
+-      --replace "SDL_RENDERER_ACCELERATED" "SDL_RENDERER_ACCELERATED || SDL_RENDERER_SOFTWARE"
+-  '';
+-
+-  nativeBuildInputs = [ makeWrapper meson ninja pkg-config installShellFiles ];
+-
+-  buildInputs = [ ffmpeg SDL2 libusb1 ];
+-
+-  # Manually install the server jar to prevent Meson from "fixing" it
+-  preConfigure = ''
+-    echo -n > server/meson.build
+-  '';
+-
+-  postInstall = ''
+-    mkdir -p "$out/share/scrcpy"
+-    ln -s "${prebuilt_server}" "$out/share/scrcpy/scrcpy-server"
+-
+-    # runtime dep on `adb` to push the server
+-    wrapProgram "$out/bin/scrcpy" --prefix PATH : "${android-tools}/bin"
+-  '' + lib.optionalString stdenv.isLinux ''
+-    substituteInPlace $out/share/applications/scrcpy-console.desktop \
+-      --replace "/bin/bash" "${runtimeShell}"
+-  '';
+-
+-  meta = {
+-    description = "Display and control Android devices over USB or TCP/IP";
+-    homepage = "https://github.com/Genymobile/scrcpy";
+-    changelog = "https://github.com/Genymobile/scrcpy/releases/tag/v${version}";
+-    sourceProvenance = with lib.sourceTypes; [
+-      fromSource
+-      binaryBytecode # server
+-    ];
+-    license = lib.licenses.asl20;
+-    platforms = lib.platforms.unix;
+-    maintainers = with lib.maintainers; [ deltaevo ryand56 ];
+-    mainProgram = "scrcpy";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b03595240061..d208b6962b16 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -12499,8 +12499,6 @@ with pkgs;
+     inherit (darwin.apple_sdk.libs) utmp;
+   };
+ 
+-  scrcpy = callPackage ../misc/scrcpy { };
+-
+   screen-message = callPackage ../tools/X11/screen-message { };
+ 
+   screenkey = callPackage ../applications/video/screenkey { };

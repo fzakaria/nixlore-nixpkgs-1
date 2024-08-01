@@ -1,15 +1,25 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] sequoia-sq: 0.34.0 -> 0.37.0
-Date: Thu, 01 Aug 2024 11:27:26 +0000
-Message-ID: <331099.c2262805699@nixpkgs.nixlore.dev>
-In-Reply-To: <331099@nixpkgs.nixlore.dev>
-References: <331099@nixpkgs.nixlore.dev>
+Subject: Package request: ezytdl
+Date: Thu, 01 Aug 2024 11:27:46 +0000
+Message-ID: <331509@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331099#issuecomment-2262805699
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331509
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can I merge?
+**Project description**
+
+Advanced electron-based frontend for yt-dlp.
+
+**Metadata**
+
+* homepage URL: https://github.com/sylviiu/ezytdl
+* source URL: https://github.com/sylviiu/ezytdl
+* license: gpl3
+* platforms: linux, darwin, windows
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331509

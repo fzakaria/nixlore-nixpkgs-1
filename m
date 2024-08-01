@@ -1,15 +1,32 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "TRPB" <TRPB@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Xfce updates 2024-07-31
-Date: Thu, 01 Aug 2024 11:58:54 +0000
-Message-ID: <331301.merged.1722513534@nixpkgs.nixlore.dev>
-In-Reply-To: <331301@nixpkgs.nixlore.dev>
-References: <331301@nixpkgs.nixlore.dev>
+Subject: Package request: vapoursynth-havsfunc
+Date: Thu, 01 Aug 2024 12:04:07 +0000
+Message-ID: <331513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331301
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331513
+X-GitHub-Login: TRPB
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6212d8033f4fa94ac48fd5befca1403babaf1b06.
+**Project description**
+
+One of the most commonly used vapoursynth functions, QTGMC is part of this package, it would be nice to have it on nix. I don't understand python packaging well enough to try it myself and there are quite a few dependencies
+
+**Metadata**
+
+* homepage URL: https://github.com/HomeOfVapourSynthEvolution/havsfunc
+* source URL: https://github.com/HomeOfVapourSynthEvolution/havsfunc
+* license: unlicense
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331513

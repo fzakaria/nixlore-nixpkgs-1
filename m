@@ -1,15 +1,19 @@
-From: "CDaut" <CDaut@users.noreply.github.com>
+From: "matrss" <matrss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Maltego not launching
-Date: Thu, 01 Aug 2024 13:35:47 +0000
-Message-ID: <330846.c2263067505@nixpkgs.nixlore.dev>
-In-Reply-To: <330846@nixpkgs.nixlore.dev>
-References: <330846@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getoptions: 3.3.0 -> 3.3.1
+Date: Thu, 01 Aug 2024 13:40:19 +0000
+Message-ID: <330978.r2212820289@nixpkgs.nixlore.dev>
+In-Reply-To: <330978@nixpkgs.nixlore.dev>
+References: <330978@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330846#issuecomment-2263067505
-X-GitHub-Login: CDaut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330978#pullrequestreview-2212820289
+X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Do you happen to have KDE or another DE installed? For a friend of mine with KDE installed it worked.
+Changes requested.
+
+The updated version changed the Makefile target for tests, so this PR does not run the tests right now.
+
+See here for reference: https://github.com/ko1nksm/getoptions/commit/f1150fb1c8813b878b37075fa21846095f6be875

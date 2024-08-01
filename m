@@ -1,12 +1,12 @@
 From: "Litchi Pi" <litchi.pi@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/9] firefly-iii-data-importer: create nixos module to serve the data importer
-Date: Thu, 01 Aug 2024 13:10:26 +0000
-Message-ID: <331524.patch.781bae5d5d0f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/9] Add tests for firefly-iii-data-importer nixos module
+Date: Thu, 01 Aug 2024 13:10:27 +0000
+Message-ID: <331524.patch.baec8545051f@nixpkgs.nixlore.dev>
 In-Reply-To: <331524@nixpkgs.nixlore.dev>
 References: <331524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331524/commits/781bae5d5d0f9f086d66ed590b6ae89e96068d4e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331524/commits/baec8545051f0af7727be74e05c477b0d9d30776
 X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,72 +14,50 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Litchi Pi <litchi.pi@proton.me>
 ---
- .../web-apps/firefly-iii-data-importer.nix    | 59 +++++++++++++++++++
- 1 file changed, 59 insertions(+)
- create mode 100644 nixos/modules/services/web-apps/firefly-iii-data-importer.nix
+ nixos/tests/all-tests.nix                 |  1 +
+ nixos/tests/firefly-iii-data-importer.nix | 24 +++++++++++++++++++++++
+ 2 files changed, 25 insertions(+)
+ create mode 100644 nixos/tests/firefly-iii-data-importer.nix
 
-diff --git a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f52b731ec228..10026ef2c3ae 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -324,6 +324,7 @@ in {
+   filesender = handleTest ./filesender.nix {};
+   filesystems-overlayfs = runTest ./filesystems-overlayfs.nix;
+   firefly-iii = handleTest ./firefly-iii.nix {};
++  firefly-iii-data-importer = handleTest ./firefly-iii-data-importer.nix {};
+   firefox = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox; };
+   firefox-beta = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-beta; };
+   firefox-devedition = handleTest ./firefox.nix { firefoxPackage = pkgs.firefox-devedition; };
+diff --git a/nixos/tests/firefly-iii-data-importer.nix b/nixos/tests/firefly-iii-data-importer.nix
 new file mode 100644
-index 000000000000..a917a0f95d05
+index 000000000000..a7fb27dc2c46
 --- /dev/null
-+++ b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-@@ -0,0 +1,59 @@
-+{ config, lib, pkgs, ... }:
-+let
-+  cfg = config.services.firefly-iii.data-importer;
-+in
++++ b/nixos/tests/firefly-iii-data-importer.nix
+@@ -0,0 +1,24 @@
++import ./make-test-python.nix ({ pkgs, ...} :
++
 +{
-+  options.services.firefly-iii.data-importer = {
-+    enable = lib.mkEnableOption { description = "Firefly-iii Data importer service"; };
++  name = "firefly-iii-data-importer";
++  meta = with pkgs.lib.maintainers; {
++    maintainers = [ litchipi ];
++  };
 +
-+    listenAddress = lib.mkOption {
-+      type = lib.types.str;
-+      default = "0.0.0.0";
-+      description = "Address on which the service should listen.";
-+    };
-+
-+    port = lib.mkOption {
-+      type = lib.types.port;
-+      default = 9000;
-+      description = "Port on which to serve the Mealie service.";
-+    };
-+
-+    settings = lib.mkOption {
-+      type = with lib.types; attrsOf anything;
-+      default = {};
-+      description = ''
-+        Configuration of the Firefly-iii Data importer service.
-+
-+        See [the documentation](https://docs.firefly-iii.org/how-to/data-importer/how-to-configure/) for available options and default values.
-+      '';
-+      example = {
-+        FIREFLY_III_URL = "http://app.url:8000";
++  nodes = {
++    server = {
++      services.firefly-iii.data-importer = {
++        enable = true;
++        port = 9001;
 +      };
 +    };
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.firefly-iii-data-importer = {
-+      description = "Firefly-iii Data importer service";
-+
-+      after = [ "network-online.target" ];
-+      wants = [ "network-online.target" ];
-+      wantedBy = [ "multi-user.target" ];
-+
-+      environment = {
-+        STORAGE_PATH = "/var/lib/firefly-iii-data-importer";
-+      } // (builtins.mapAttrs (_: val: toString val) cfg.settings);
-+
-+      serviceConfig.StateDirectory = "firefly-iii-data-importer";
-+      serviceConfig.DynamicUser = true;
-+      script = ''
-+        # Initialize the storage directories
-+        cp -r ${pkgs.firefly-iii-data-importer}/storage/* $STORAGE_PATH/
-+        chmod -R 770 $STORAGE_PATH/
-+        ${lib.getExe pkgs.php83} -S ${cfg.listenAddress}:${builtins.toString cfg.port} -t ${pkgs.firefly-iii-data-importer}/public
-+      '';
-+    };
-+  };
-+
-+  meta.maintainers = with lib.maintainers; [ litchipi ];
-+}
++  testScript = ''
++    start_all()
++    server.wait_for_unit("firefly-iii-data-importer.service")
++    server.wait_for_open_port(9001)
++    server.succeed("curl --fail http://localhost:9001")
++  '';
++})

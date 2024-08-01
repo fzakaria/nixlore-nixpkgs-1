@@ -1,48 +1,47 @@
 From: "abalu" <abalu@greenkeypartners.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] hmac_sha256: Init at 2022-04-12
-Date: Thu, 01 Aug 2024 18:12:46 +0000
-Message-ID: <331575.patch.bef2add9cf73@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] expressive-vector-engine: Init at v2023.02.15
+Date: Thu, 01 Aug 2024 18:12:47 +0000
+Message-ID: <331575.patch.e7390bc946fd@nixpkgs.nixlore.dev>
 In-Reply-To: <331575@nixpkgs.nixlore.dev>
 References: <331575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331575/commits/bef2add9cf7374ca31227470500a3180184c70d6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331575/commits/e7390bc946fd00918e429f13a6cd47b1472cf198
 X-GitHub-Login: asishbalu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/hm/hmac_sha256/package.nix | 38 +++++++++++++++++++++++++
- 1 file changed, 38 insertions(+)
- create mode 100644 pkgs/by-name/hm/hmac_sha256/package.nix
+ .../ex/expressive-vector-engine/package.nix   | 41 +++++++++++++++++++
+ 1 file changed, 41 insertions(+)
+ create mode 100644 pkgs/by-name/ex/expressive-vector-engine/package.nix
 
-diff --git a/pkgs/by-name/hm/hmac_sha256/package.nix b/pkgs/by-name/hm/hmac_sha256/package.nix
+diff --git a/pkgs/by-name/ex/expressive-vector-engine/package.nix b/pkgs/by-name/ex/expressive-vector-engine/package.nix
 new file mode 100644
-index 000000000000..52daf81fed6d
+index 000000000000..20fef9965f04
 --- /dev/null
-+++ b/pkgs/by-name/hm/hmac_sha256/package.nix
-@@ -0,0 +1,38 @@
++++ b/pkgs/by-name/ex/expressive-vector-engine/package.nix
+@@ -0,0 +1,41 @@
 +{
 +  lib,
 +  stdenv,
 +
 +  fetchFromGitHub,
-+  fetchpatch,
 +
 +  cmake,
 +  ninja,
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = finalAttrs.src.repo;
-+  version = "2022-04-12";
++  pname = "expressive-vector-engine";
++  version = finalAttrs.src.rev;
 +
 +  src = fetchFromGitHub {
-+    owner = "h5p9sl";
-+    repo = "hmac_sha256";
-+    rev = "9445307885b86fb997b10f49ada5bee47496950a";
-+    hash = "sha256-6Zl5qfd22x5P1+ZlqIyH6w1dcnzOhxMJaARMa7yxShU=";
++    owner = "jfalcou";
++    repo = "eve";
++    rev = "v2023.02.15";
++    hash = "sha256-k7dDtLR9PoJp9SR0z4j6uNwm8JOJQiHXbr09kXtRJ7g=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -54,9 +53,13 @@ index 000000000000..52daf81fed6d
 +    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
 +  ];
 +
++  doCheck = false; #TODO
++
++  enableParallelBuilding = true;
++
 +  meta = {
 +    description = ''
-+      Minimal HMAC-SHA256 implementation in C / C++
++      Expressive Vector Engine - SIMD in C++ Goes Brrrr
 +    '';
 +    # TODO maintainer, nix@greenkeypartners.io?
 +  };

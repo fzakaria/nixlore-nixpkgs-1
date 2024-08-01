@@ -1,52 +1,60 @@
-From: "oddlama" <oddlama@users.noreply.github.com>
+From: "oddlama" <oddlama@oddlama.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] orca-slicer, bambu-studio, prusa-slicer: fix segfault on start
-Date: Thu, 01 Aug 2024 22:33:06 +0000
-Message-ID: <331624@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] orca-slicer, bambu-studio, prusa-slicer: fix segfault on start
+Date: Thu, 01 Aug 2024 22:33:07 +0000
+Message-ID: <331624.patch.e79f3ab7592f@nixpkgs.nixlore.dev>
+In-Reply-To: <331624@nixpkgs.nixlore.dev>
+References: <331624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331624/commits/e79f3ab7592f5525e26d5b55a9554ee66d7a1736
 X-GitHub-Login: oddlama
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-All of these slicers segfault when started if `__GLX_VENDOR_LIBRARY_NAME` is set. This PR unsets `__GLX_VENDOR_LIBRARY_NAME` in the wrapper to work around the issue. See related comments here:
-- #293854
-- #328235
-- #324086
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/bambu-studio/default.nix     | 3 +++
+ pkgs/applications/misc/bambu-studio/orca-slicer.nix | 2 ++
+ pkgs/applications/misc/prusa-slicer/default.nix     | 2 ++
+ 3 files changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331624
-base-commit: dd5fddabda11d491f416fdcb3ca5e215999ecdc6
+diff --git a/pkgs/applications/misc/bambu-studio/default.nix b/pkgs/applications/misc/bambu-studio/default.nix
+index 70812441d348..7d15c2718b68 100644
+--- a/pkgs/applications/misc/bambu-studio/default.nix
++++ b/pkgs/applications/misc/bambu-studio/default.nix
+@@ -168,6 +168,9 @@ stdenv.mkDerivation rec {
+       # Fixes intermittent crash
+       # The upstream setup links in glew statically
+       --prefix LD_PRELOAD : "${glew.out}/lib/libGLEW.so"
++
++      # Otherwise crashes the application for many people (see #293854, #328235)
++      --unset __GLX_VENDOR_LIBRARY_NAME
+     )
+   '';
+ 
+diff --git a/pkgs/applications/misc/bambu-studio/orca-slicer.nix b/pkgs/applications/misc/bambu-studio/orca-slicer.nix
+index 7428453a20cc..c8516ecbae4a 100644
+--- a/pkgs/applications/misc/bambu-studio/orca-slicer.nix
++++ b/pkgs/applications/misc/bambu-studio/orca-slicer.nix
+@@ -35,6 +35,8 @@ bambu-studio.overrideAttrs (
+       gappsWrapperArgs+=(
+         # Fixes blackscreen dialogs
+         --set WEBKIT_DISABLE_COMPOSITING_MODE 1
++        # Otherwise crashes the application for many people (see #293854, #328235)
++        --unset __GLX_VENDOR_LIBRARY_NAME
+       )
+     '';
+ 
+diff --git a/pkgs/applications/misc/prusa-slicer/default.nix b/pkgs/applications/misc/prusa-slicer/default.nix
+index 96fc551595b5..35b3da798f14 100644
+--- a/pkgs/applications/misc/prusa-slicer/default.nix
++++ b/pkgs/applications/misc/prusa-slicer/default.nix
+@@ -174,6 +174,8 @@ stdenv.mkDerivation (finalAttrs: {
+   preFixup = ''
+     gappsWrapperArgs+=(
+       --prefix LD_LIBRARY_PATH : "$out/lib"
++      # Otherwise crashes the application for many people (see #293854, #328235)
++      --unset __GLX_VENDOR_LIBRARY_NAME
+     )
+   '';
+ 

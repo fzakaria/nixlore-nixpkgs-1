@@ -1,33 +1,49 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nexusmods-app: refactor the unfree variant
-Date: Thu, 01 Aug 2024 11:51:57 +0000
-Message-ID: <331355.c2262848081@nixpkgs.nixlore.dev>
-In-Reply-To: <331355@nixpkgs.nixlore.dev>
-References: <331355@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python313: 3.13.0b4 -> 3.13.0rc1
+Date: Thu, 01 Aug 2024 11:53:31 +0000
+Message-ID: <331511@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331355#issuecomment-2262848081
-X-GitHub-Login: MattSturgeon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331511
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Removed the `enableUnfree` argument; instead users should override the `_7zz` argument.
-> 
-> What's the rationale for this? It feels like it leaks a bunch of details about what makes the package free vs. unfree into `all-packages.nix`. `enableUnfree` seems to be used in a few other places.
+https://docs.python.org/3.13/whatsnew/changelog.html#python-3-13-0rc1
 
-My thought process was that it's not really the `nexusmods-app` that is free/unfree, but rather its dependency.
+## Description of changes
 
-I haven't looked too hard, but I assume `enableUnfree` is normally used when the package itself has an optional unfree feature or multiple optional unfree dependencies?
+## Things done
 
-My assumption was that it'd be better to remove the abstraction, exposing the details to end-users who wanted to override the package themselves.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-I'm happy to add it back, since it is probably a simpler interface for end-users. Although saying that, `nexusmods-app-unfree` itself is _intended_ to be the "simple" interface.
+Add a :+1: [reaction] to [pull requests you find important].
 
-While I've been using the nix language and module systems for a bit, this is my first time _packaging_ something, so I appreciate all the feedback and guidance I can get!
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-If we add the `enableUnfree` argument back, should it be done in such a way that users can still provide an unfree `_7zz` without us then overriding its `enableUnfree` argument?
-
-e.g. `pkgs.nexusmods-app.override { _7zz = pkgs._7zz.override { enableUnfree = true; }; }` wouldn't work without this PR, because `nexusmods-app`'s `enableUnfree` argument would internally override `_7zz`'s back to false.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331511
+base-commit: d67951898e81e3eda031547f43a950c67d80eca1

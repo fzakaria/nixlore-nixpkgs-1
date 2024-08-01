@@ -1,38 +1,30 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3.homf: apply natsukium's suggestions
-Date: Thu, 01 Aug 2024 16:12:26 +0000
-Message-ID: <331550.patch.1e93b01c8e4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3.homf: add missing `meta.license` attribute
+Date: Thu, 01 Aug 2024 16:12:27 +0000
+Message-ID: <331550.patch.db150cf9939c@nixpkgs.nixlore.dev>
 In-Reply-To: <331550@nixpkgs.nixlore.dev>
 References: <331550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331550/commits/1e93b01c8e4f63306e5b6ca7546e1722257414cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331550/commits/db150cf9939c3974845db45d5a92209420559a05
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/homf/default.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ pkgs/development/python-modules/homf/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/homf/default.nix b/pkgs/development/python-modules/homf/default.nix
-index 2b3a3ee52942..3bf4e0e7d60a 100644
+index 3bf4e0e7d60a..2e411eedc7e8 100644
 --- a/pkgs/development/python-modules/homf/default.nix
 +++ b/pkgs/development/python-modules/homf/default.nix
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
- 
-   src = fetchFromGitHub {
-     owner = "duckinator";
--    repo = pname;
-+    repo = "homf";
-     rev = "refs/tags/v${version}";
-     hash = "sha256-PU5VjBIVSMupTBh/qvVuZSFWpBbJOylCR02lONn9/qw=";
-   };
-@@ -44,6 +44,5 @@ buildPythonPackage rec {
+@@ -43,6 +43,7 @@ buildPythonPackage rec {
+     description = "Asset download tool for GitHub Releases, PyPi, etc.";
      mainProgram = "homf";
      homepage = "https://github.com/duckinator/homf";
++    license = licenses.mit;
      maintainers = with maintainers; [ nicoo ];
--    platforms = platforms.all;
    };
  }

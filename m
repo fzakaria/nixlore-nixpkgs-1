@@ -1,95 +1,83 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] stdenv: log hooks at nixTalkativeLog level
-Date: Thu, 01 Aug 2024 17:17:12 +0000
-Message-ID: <331560.patch.465dbd2ddf61@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] stdenv: replace other $NIX_DEBUG log statements
+Date: Thu, 01 Aug 2024 17:17:13 +0000
+Message-ID: <331560.patch.e844424e4f9b@nixpkgs.nixlore.dev>
 In-Reply-To: <331560@nixpkgs.nixlore.dev>
 References: <331560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331560/commits/465dbd2ddf6197f006411a9ff632d9ed2e9c5e38
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331560/commits/e844424e4f9b8107ca0055c8a67f8a003ee2b2a1
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix filters out messages with level ≥ 4 by default as of this commit.
 ---
- pkgs/stdenv/generic/setup.sh | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/stdenv/generic/setup.sh | 31 ++++++++-----------------------
+ 1 file changed, 8 insertions(+), 23 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index a93f3c25ef7e..c248d0b3f958 100644
+index c248d0b3f958..afdfc4eec8de 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -123,7 +123,7 @@ nixVomitLog() {
- # logging for "implicit" hooks -- the ones specified directly
- # in derivation's arguments -- is done in _callImplicitHook instead.
- _logHook() {
--    # Fast path in case nixLog is no-op.
-+    # Fast path in case nixTalkativeLog is no-op.
-     if [[ -z ${NIX_LOG_FD-} ]]; then
-         return
-     fi
-@@ -133,14 +133,14 @@ _logHook() {
-     shift 2
- 
-     if declare -F "$hookExpr" > /dev/null 2>&1; then
--        nixLog "calling '$hookKind' function hook '$hookExpr'" "$@"
-+        nixTalkativeLog "calling '$hookKind' function hook '$hookExpr'" "$@"
-     elif type -p "$hookExpr" > /dev/null; then
--        nixLog "sourcing '$hookKind' script hook '$hookExpr'"
-+        nixTalkativeLog "sourcing '$hookKind' script hook '$hookExpr'"
-     elif [[ "$hookExpr" != "_callImplicitHook"* ]]; then
-         # Here we have a string hook to eval.
--        # Join lines onto one with literal \n characters unless NIX_DEBUG >= 2.
-+        # Join lines onto one with literal \n characters unless NIX_DEBUG >= 5.
-         local exprToOutput
--        if (( "${NIX_DEBUG:-0}" >= 2 )); then
-+        if [[ ${NIX_DEBUG:-0} -ge 5 ]]; then
-             exprToOutput="$hookExpr"
-         else
-             # We have `r'\n'.join([line.lstrip() for lines in text.split('\n')])` at home.
-@@ -159,7 +159,7 @@ _logHook() {
-             # And then remove the final, unnecessary, \n
-             exprToOutput="${exprToOutput%%\\n }"
-         fi
--        nixLog "evaling '$hookKind' string hook '$exprToOutput'"
-+        nixTalkativeLog "evaling '$hookKind' string hook '$exprToOutput'"
+@@ -55,14 +55,6 @@ getAllOutputNames() {
      fi
  }
  
-@@ -217,13 +217,13 @@ _callImplicitHook() {
-     local def="$1"
-     local hookName="$2"
-     if declare -F "$hookName" > /dev/null; then
--        nixLog "calling implicit '$hookName' function hook"
-+        nixTalkativeLog "calling implicit '$hookName' function hook"
-         "$hookName"
-     elif type -p "$hookName" > /dev/null; then
--        nixLog "sourcing implicit '$hookName' script hook"
-+        nixTalkativeLog "sourcing implicit '$hookName' script hook"
-         source "$hookName"
-     elif [ -n "${!hookName:-}" ]; then
--        nixLog "evaling implicit '$hookName' string hook"
-+        nixTalkativeLog "evaling implicit '$hookName' string hook"
-         eval "${!hookName}"
-     else
-         return "$def"
-@@ -769,7 +769,7 @@ activatePackage() {
-     (( hostOffset <= targetOffset )) || exit 1
+-# Logs arguments to $NIX_LOG_FD, if it exists, no-op if it does not.
+-nixLog() {
+-    if [[ -z ${NIX_LOG_FD-} ]]; then
+-        return
+-    fi
+-    echo "$@" >&"$NIX_LOG_FD"
+-}
+-
+ # All provided arguments are joined with a space then directed to $NIX_LOG_FD, if it's set.
+ # Corresponds to `Verbosity::lvlError` in the Nix source.
+ nixErrorLog() {
+@@ -539,10 +531,7 @@ done
  
-     if [ -f "$pkg" ]; then
--        nixLog "sourcing setup hook '$pkg'"
-+        nixTalkativeLog "sourcing setup hook '$pkg'"
-         source "$pkg"
-     fi
+ unset i
  
-@@ -793,7 +793,7 @@ activatePackage() {
-     fi
+-if (( "${NIX_DEBUG:-0}" >= 1 )); then
+-    echo "initial path: $PATH"
+-fi
+-
++nixWarnLog "initial path: $PATH"
  
-     if [[ -f "$pkg/nix-support/setup-hook" ]]; then
--        nixLog "sourcing setup hook '$pkg/nix-support/setup-hook'"
-+        nixTalkativeLog "sourcing setup hook '$pkg/nix-support/setup-hook'"
-         source "$pkg/nix-support/setup-hook"
-     fi
+ # Check that the pre-hook initialised SHELL.
+ if [ -z "${SHELL:-}" ]; then echo "SHELL not set"; exit 1; fi
+@@ -905,11 +894,10 @@ fi
+ PATH="${_PATH-}${_PATH:+${PATH:+:}}$PATH"
+ HOST_PATH="${_HOST_PATH-}${_HOST_PATH:+${HOST_PATH:+:}}$HOST_PATH"
+ export XDG_DATA_DIRS="${_XDG_DATA_DIRS-}${_XDG_DATA_DIRS:+${XDG_DATA_DIRS:+:}}${XDG_DATA_DIRS-}"
+-if (( "${NIX_DEBUG:-0}" >= 1 )); then
+-    echo "final path: $PATH"
+-    echo "final host path: $HOST_PATH"
+-    echo "final data dirs: $XDG_DATA_DIRS"
+-fi
++
++nixWarnLog "final path: $PATH"
++nixWarnLog "final host path: $HOST_PATH"
++nixWarnLog "final data dirs: $XDG_DATA_DIRS"
+ 
+ unset _PATH
+ unset _HOST_PATH
+@@ -1058,14 +1046,11 @@ substituteInPlace() {
+ }
+ 
+ _allFlags() {
+-    # export some local variables for the awk below
+-    # so some substitutions such as name don't have to be in the env attrset
+-    # when __structuredAttrs is enabled
++    # Export some local variables for the `awk` below so some substitutions (such as name)
++    # don't have to be in the env attrset when `__structuredAttrs` is enabled.
+     export system pname name version
+     while IFS='' read -r varName; do
+-        if (( "${NIX_DEBUG:-0}" >= 1 )); then
+-            printf "@%s@ -> %q\n" "${varName}" "${!varName}" >&2
+-        fi
++        nixWarnLog "@${varName}@" "->" "${!varName}"
+         args+=("--subst-var" "$varName")
+     done < <(awk 'BEGIN { for (v in ENVIRON) if (v ~ /^[a-z][a-zA-Z0-9_]*$/) print v }')
  }

@@ -1,28 +1,15 @@
-From: "htkarabulut" <htkarabulut@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.145.1 -> 0.146.3
-Date: Thu, 01 Aug 2024 03:11:42 +0000
-Message-ID: <331354.c2261876625@nixpkgs.nixlore.dev>
-In-Reply-To: <331354@nixpkgs.nixlore.dev>
-References: <331354@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] google-chrome: 127.0.6533.72 -> 127.0.6533.88
+Date: Thu, 01 Aug 2024 03:13:02 +0000
+Message-ID: <331348.merged.1722481982@nixpkgs.nixlore.dev>
+In-Reply-To: <331348@nixpkgs.nixlore.dev>
+References: <331348@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331354#issuecomment-2261876625
-X-GitHub-Login: htkarabulut
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331348
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think it builds successfully on me:
-```
-unitythemaker@blazingfast ~> nix build github:GaetanLepage/nixpkgs/zed#zed-editor
-unitythemaker@blazingfast ~> 
-```
-
-Also able to launch it:
-![image](https://github.com/user-attachments/assets/c528ead6-2545-4207-ab90-2f9cc11ed76a)
-```
-unitythemaker@blazingfast ~> cd result/
-unitythemaker@blazingfast ~/result> ls
-bin  libexec  share
-unitythemaker@blazingfast ~/result> bin/zed
-```
+Merged into master as 6b776a69845854fb1216c1099a5ab329fefc1d41.

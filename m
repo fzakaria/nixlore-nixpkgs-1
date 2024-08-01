@@ -1,102 +1,95 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] stdenv: introduce specific logging functions
-Date: Thu, 01 Aug 2024 17:17:11 +0000
-Message-ID: <331560.patch.624463391d94@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] stdenv: log hooks at nixTalkativeLog level
+Date: Thu, 01 Aug 2024 17:17:12 +0000
+Message-ID: <331560.patch.465dbd2ddf61@nixpkgs.nixlore.dev>
 In-Reply-To: <331560@nixpkgs.nixlore.dev>
 References: <331560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331560/commits/624463391d94d0fc505f50f26f02d95e3a72c60c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331560/commits/465dbd2ddf6197f006411a9ff632d9ed2e9c5e38
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Nix filters out messages with level ≥ 4 by default as of this commit.
 ---
- pkgs/stdenv/generic/setup.sh | 66 +++++++++++++++++++++++++++++++++++-
- 1 file changed, 65 insertions(+), 1 deletion(-)
+ pkgs/stdenv/generic/setup.sh | 22 +++++++++++-----------
+ 1 file changed, 11 insertions(+), 11 deletions(-)
 
 diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-index fc1f6b7d7478..a93f3c25ef7e 100644
+index a93f3c25ef7e..c248d0b3f958 100644
 --- a/pkgs/stdenv/generic/setup.sh
 +++ b/pkgs/stdenv/generic/setup.sh
-@@ -12,7 +12,15 @@ fi
- 
- shopt -s inherit_errexit
- 
--if (( "${NIX_DEBUG:-0}" >= 6 )); then
-+# $NIX_DEBUG must be a documented integer level, if set, so we can use it safely as an integer.
-+# See the `Verbosity` enum in the Nix source for these levels.
-+if ! [[ -z ${NIX_DEBUG-} || $NIX_DEBUG == [0-7] ]]; then
-+    printf 'The `NIX_DEBUG` environment variable has an unexpected value: %s\n' "${NIX_DEBUG}"
-+    echo "It can only be unset or an integer between 0 and 7."
-+    exit 1
-+fi
-+
-+if [[ ${NIX_DEBUG:-0} -ge 6 ]]; then
-     set -x
- fi
- 
-@@ -55,6 +63,62 @@ nixLog() {
-     echo "$@" >&"$NIX_LOG_FD"
- }
- 
-+# All provided arguments are joined with a space then directed to $NIX_LOG_FD, if it's set.
-+# Corresponds to `Verbosity::lvlError` in the Nix source.
-+nixErrorLog() {
-+    if [[ -z ${NIX_LOG_FD-} ]] || [[ ${NIX_DEBUG:-0} -lt 0 ]]; then return; fi
-+    printf "%s\n" "$*" >&"$NIX_LOG_FD"
-+}
-+
-+# All provided arguments are joined with a space then directed to $NIX_LOG_FD, if it's set.
-+# Corresponds to `Verbosity::lvlWarn` in the Nix source.
-+nixWarnLog() {
-+    if [[ -z ${NIX_LOG_FD-} ]] || [[ ${NIX_DEBUG:-0} -lt 1 ]]; then return; fi
-+    printf "%s\n" "$*" >&"$NIX_LOG_FD"
-+}
-+
-+# All provided arguments are joined with a space then directed to $NIX_LOG_FD, if it's set.
-+# Corresponds to `Verbosity::lvlNotice` in the Nix source.
-+nixNoticeLog() {
-+    if [[ -z ${NIX_LOG_FD-} ]] || [[ ${NIX_DEBUG:-0} -lt 2 ]]; then return; fi
-+    printf "%s\n" "$*" >&"$NIX_LOG_FD"
-+}
-+
-+# All provided arguments are joined with a space then directed to $NIX_LOG_FD, if it's set.
-+# Corresponds to `Verbosity::lvlInfo` in the Nix source.
-+nixInfoLog() {
-+    if [[ -z ${NIX_LOG_FD-} ]] || [[ ${NIX_DEBUG:-0} -lt 3 ]]; then return; fi
-+    printf "%s\n" "$*" >&"$NIX_LOG_FD"
-+}
-+
-+# All provided arguments are joined with a space then directed to $NIX_LOG_FD, if it's set.
-+# Corresponds to `Verbosity::lvlTalkative` in the Nix source.
-+nixTalkativeLog() {
-+    if [[ -z ${NIX_LOG_FD-} ]] || [[ ${NIX_DEBUG:-0} -lt 4 ]]; then return; fi
-+    printf "%s\n" "$*" >&"$NIX_LOG_FD"
-+}
-+
-+# All provided arguments are joined with a space then directed to $NIX_LOG_FD, if it's set.
-+# Corresponds to `Verbosity::lvlChatty` in the Nix source.
-+nixChattyLog() {
-+    if [[ -z ${NIX_LOG_FD-} ]] || [[ ${NIX_DEBUG:-0} -lt 5 ]]; then return; fi
-+    printf "%s\n" "$*" >&"$NIX_LOG_FD"
-+}
-+
-+# All provided arguments are joined with a space then directed to $NIX_LOG_FD, if it's set.
-+# Corresponds to `Verbosity::lvlDebug` in the Nix source.
-+nixDebugLog() {
-+    if [[ -z ${NIX_LOG_FD-} ]] || [[ ${NIX_DEBUG:-0} -lt 6 ]]; then return; fi
-+    printf "%s\n" "$*" >&"$NIX_LOG_FD"
-+}
-+
-+# All provided arguments are joined with a space then directed to $NIX_LOG_FD, if it's set.
-+# Corresponds to `Verbosity::lvlVomit` in the Nix source.
-+nixVomitLog() {
-+    if [[ -z ${NIX_LOG_FD-} ]] || [[ ${NIX_DEBUG:-0} -lt 7 ]]; then return; fi
-+    printf "%s\n" "$*" >&"$NIX_LOG_FD"
-+}
-+
- # Log a hook, to be run before the hook is actually called.
+@@ -123,7 +123,7 @@ nixVomitLog() {
  # logging for "implicit" hooks -- the ones specified directly
  # in derivation's arguments -- is done in _callImplicitHook instead.
+ _logHook() {
+-    # Fast path in case nixLog is no-op.
++    # Fast path in case nixTalkativeLog is no-op.
+     if [[ -z ${NIX_LOG_FD-} ]]; then
+         return
+     fi
+@@ -133,14 +133,14 @@ _logHook() {
+     shift 2
+ 
+     if declare -F "$hookExpr" > /dev/null 2>&1; then
+-        nixLog "calling '$hookKind' function hook '$hookExpr'" "$@"
++        nixTalkativeLog "calling '$hookKind' function hook '$hookExpr'" "$@"
+     elif type -p "$hookExpr" > /dev/null; then
+-        nixLog "sourcing '$hookKind' script hook '$hookExpr'"
++        nixTalkativeLog "sourcing '$hookKind' script hook '$hookExpr'"
+     elif [[ "$hookExpr" != "_callImplicitHook"* ]]; then
+         # Here we have a string hook to eval.
+-        # Join lines onto one with literal \n characters unless NIX_DEBUG >= 2.
++        # Join lines onto one with literal \n characters unless NIX_DEBUG >= 5.
+         local exprToOutput
+-        if (( "${NIX_DEBUG:-0}" >= 2 )); then
++        if [[ ${NIX_DEBUG:-0} -ge 5 ]]; then
+             exprToOutput="$hookExpr"
+         else
+             # We have `r'\n'.join([line.lstrip() for lines in text.split('\n')])` at home.
+@@ -159,7 +159,7 @@ _logHook() {
+             # And then remove the final, unnecessary, \n
+             exprToOutput="${exprToOutput%%\\n }"
+         fi
+-        nixLog "evaling '$hookKind' string hook '$exprToOutput'"
++        nixTalkativeLog "evaling '$hookKind' string hook '$exprToOutput'"
+     fi
+ }
+ 
+@@ -217,13 +217,13 @@ _callImplicitHook() {
+     local def="$1"
+     local hookName="$2"
+     if declare -F "$hookName" > /dev/null; then
+-        nixLog "calling implicit '$hookName' function hook"
++        nixTalkativeLog "calling implicit '$hookName' function hook"
+         "$hookName"
+     elif type -p "$hookName" > /dev/null; then
+-        nixLog "sourcing implicit '$hookName' script hook"
++        nixTalkativeLog "sourcing implicit '$hookName' script hook"
+         source "$hookName"
+     elif [ -n "${!hookName:-}" ]; then
+-        nixLog "evaling implicit '$hookName' string hook"
++        nixTalkativeLog "evaling implicit '$hookName' string hook"
+         eval "${!hookName}"
+     else
+         return "$def"
+@@ -769,7 +769,7 @@ activatePackage() {
+     (( hostOffset <= targetOffset )) || exit 1
+ 
+     if [ -f "$pkg" ]; then
+-        nixLog "sourcing setup hook '$pkg'"
++        nixTalkativeLog "sourcing setup hook '$pkg'"
+         source "$pkg"
+     fi
+ 
+@@ -793,7 +793,7 @@ activatePackage() {
+     fi
+ 
+     if [[ -f "$pkg/nix-support/setup-hook" ]]; then
+-        nixLog "sourcing setup hook '$pkg/nix-support/setup-hook'"
++        nixTalkativeLog "sourcing setup hook '$pkg/nix-support/setup-hook'"
+         source "$pkg/nix-support/setup-hook"
+     fi
+ }

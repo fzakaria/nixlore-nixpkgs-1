@@ -1,30 +1,29 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "d-brasher" <d-brasher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [24.05] backport fcgiwrap instances fix for local privilege escalation issue
-Date: Thu, 01 Aug 2024 19:58:27 +0000
-Message-ID: <331465.rc1700765414@nixpkgs.nixlore.dev>
-In-Reply-To: <331465.rc1700547124@nixpkgs.nixlore.dev>
-References: <331465@nixpkgs.nixlore.dev> <331465.rc1700547124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-maker: init at 1.3
+Date: Thu, 01 Aug 2024 19:59:00 +0000
+Message-ID: <331491.rc1700766536@nixpkgs.nixlore.dev>
+In-Reply-To: <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
+References: <331491@nixpkgs.nixlore.dev> <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331465#discussion_r1700765414
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#discussion_r1700766536
+X-GitHub-Login: d-brasher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/networking/cgit.nix b/nixos/modules/services/networking/cgit.nix
-> @@ -165,29 +175,66 @@ in
->        message = "Exactly one of services.cgit.${vhost}.scanPath or services.cgit.${vhost}.repos must be set.";
->      }) cfgs;
-> 
-> -    services.fcgiwrap.enable = true;
-> +    warnings = flatten (flip mapAttrsToList cfgs (inst: cfg:
-> +      optional (cfg.user == "root") ''
-> +        `services.cgit.${inst}` is configured to run as root.
-> +        This has security implications: <TODO: advisory link>.
+> diff --git a/pkgs/by-name/ma/material-maker/package.nix b/pkgs/by-name/ma/material-maker/package.nix
+> @@ -0,0 +1,116 @@
+> [...]
+> +      for dir in examples library nodes doc environments meshes export; do
+> +        cp -R $src/$dir $out/libexec
+> +      done
+> +
+> +      install -D -m 644 $src/doc/_static/icon.png -t $out/share/icons/hicolor/256x256/apps/
+> +
+> +      mkdir -p $out/bin
+> +      ln -s $out/libexec/material-maker $out/bin/material-maker
 
-Yeah, which is why I think having a proper security ML or something would be good for these exact cases.
+`$out/libexec` should be for “executable programs to be run by other programs rather than by users” 
 
-Right now we have to choose whether removing the vulnerability is more important than keeping the service running. In this instance, one of the affected services is zoneminder, which can be used to make automatic video-surveillance. Is a local privilege escalation more important than the user's video-surveillance?
-
-One thing I'm sure is that I don't like being in that position :sweat_smile:
+It feels like it's not the appropriate place to put all of these things, but on the other hands I don't have an idea for another place that does not feel "wrong"

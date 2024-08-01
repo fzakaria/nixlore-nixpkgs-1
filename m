@@ -1,12 +1,12 @@
 From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] treewide: support structuredAttrs in setup hooks
-Date: Thu, 01 Aug 2024 16:44:32 +0000
-Message-ID: <318614.rc1700502869@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2024 16:53:16 +0000
+Message-ID: <318614.rc1700512618@nixpkgs.nixlore.dev>
 In-Reply-To: <318614.rc1699158851@nixpkgs.nixlore.dev>
 References: <318614@nixpkgs.nixlore.dev> <318614.rc1699158851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614#discussion_r1700502869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614#discussion_r1700512618
 X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,23 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                # Deals with associative arrays by only taking the values,
 > +                # because that's the most sensible thing to do. Letting it
 
-> > silently be caught by the subshell anyway.
-> 
-> Even with `set -e`? Exits for me in the interactive shell
-
-Nope, not with command substitution, at least when you run another command directly:
-
-```
-$ echo "$(false)" ; echo $?
-
-0
-```
-
-If you just assign it to a variable, it's ok:
-
-```
-$ x="$(false)" ; echo $?
-1
-```
-
-So yeah, it will be possible to use it in a pattern that would throw on the error.
+I added two fixups to throw an error when using any of `concatTo` or `concatStringsSep` with an associative array.

@@ -1,15 +1,27 @@
 From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gruvbox-gtk-theme: drop dependency on gnome-shell, mutter and many more
-Date: Thu, 01 Aug 2024 13:01:23 +0000
-Message-ID: <331392.c2262983214@nixpkgs.nixlore.dev>
-In-Reply-To: <331392@nixpkgs.nixlore.dev>
-References: <331392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywebcopy: init at 7.0.2
+Date: Thu, 01 Aug 2024 13:02:08 +0000
+Message-ID: <331157.rc1700104592@nixpkgs.nixlore.dev>
+In-Reply-To: <331157.rc1699167913@nixpkgs.nixlore.dev>
+References: <331157@nixpkgs.nixlore.dev> <331157.rc1699167913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331392#issuecomment-2262983214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331157#discussion_r1700104592
 X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Probably just remove the `gnome` unused.
+> diff --git a/pkgs/development/python-modules/pywebcopy/default.nix b/pkgs/development/python-modules/pywebcopy/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +  dependencies = [
+> +    cachecontrol
+> +    lxml-html-clean
+> +    requests
+> +    six
+> +  ];
+> +
+> +  meta = {
+
+I would leave as-is

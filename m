@@ -1,17 +1,15 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mandown: 1.9.0 -> 1.10.0
-Date: Thu, 01 Aug 2024 07:54:41 +0000
-Message-ID: <331439.r2211917143@nixpkgs.nixlore.dev>
-In-Reply-To: <331439@nixpkgs.nixlore.dev>
-References: <331439@nixpkgs.nixlore.dev>
+Subject: Re: mkDerivation stdenv regression: folder named `doc` removes itself from $out. Breaking change or unintenionally?
+Date: Thu, 01 Aug 2024 07:54:54 +0000
+Message-ID: <331472.c2262291841@nixpkgs.nixlore.dev>
+In-Reply-To: <331472@nixpkgs.nixlore.dev>
+References: <331472@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331439#pullrequestreview-2211917143
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331472#issuecomment-2262291841
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+This is done by the `move-docs.sh` fixup hook. I don't see any recent change around that. Not sure why it was not triggered before.

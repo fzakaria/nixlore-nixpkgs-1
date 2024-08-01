@@ -1,53 +1,29 @@
-From: "Daniel Scherf" <munita.gavai@gmail.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mokuro: 0.1.8 -> 0.2.1
-Date: Thu, 01 Aug 2024 23:19:51 +0000
-Message-ID: <331635.patch.da6dfd6203f1@nixpkgs.nixlore.dev>
-In-Reply-To: <331635@nixpkgs.nixlore.dev>
-References: <331635@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: only log hooks if $NIX_DEBUG >= 4
+Date: Thu, 01 Aug 2024 23:36:38 +0000
+Message-ID: <331560.rc1701010465@nixpkgs.nixlore.dev>
+In-Reply-To: <331560.rc1700883791@nixpkgs.nixlore.dev>
+References: <331560@nixpkgs.nixlore.dev> <331560.rc1700883791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331635/commits/da6dfd6203f1cbade775a356f25bc684257e602b
-X-GitHub-Login: daspositioned
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331560#discussion_r1701010465
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mokuro/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -12,7 +12,7 @@ fi
+>  
+>  shopt -s inherit_errexit
+>  
+> -if (( "${NIX_DEBUG:-0}" >= 6 )); then
+> +if test "${NIX_DEBUG:-0}" -ge 6; then
 
-diff --git a/pkgs/by-name/mo/mokuro/package.nix b/pkgs/by-name/mo/mokuro/package.nix
-index 1fb6ca5443b4..7d8d44d6c5c3 100644
---- a/pkgs/by-name/mo/mokuro/package.nix
-+++ b/pkgs/by-name/mo/mokuro/package.nix
-@@ -6,26 +6,26 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "mokuro";
--  version = "0.1.8";
-+  version = "0.2.1";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "kha-white";
-     repo = "mokuro";
-     rev = "v${version}";
--    hash = "sha256-w+hhUt2fTl9zrca4xotK5eNhbfragYNC0u5WDwNGb7k=";
-+    hash = "sha256-+hcc3spbpktavqJ8q4kuQFpkm0PYIru6UdpkU7L8XI4=";
-     fetchSubmodules = true;
-   };
- 
-   postPatch = ''
--    substituteInPlace setup.py \
-+    substituteInPlace pyproject.toml \
-         --replace-fail 'opencv-python' 'opencv'
-   '';
- 
- 
-   pythonRelaxDeps = [ "torchvision" ];
- 
--  build-system = with python3Packages; [ setuptools ];
-+  build-system = with python3Packages; [ setuptools-scm ];
- 
-   dependencies = with python3Packages; [
-     fire
+>`[[ $x = *$y ]]` is not the same as `[[ $x = "*$y" ]]`
+
+Uh, yes, this is a feature (glob matching)? But yeah Bash and “Unix” shells in general have some rea-a-ally weird edge cases that I can’t explain sometimes, e.g. https://github.com/NixOS/nixpkgs/pull/328208#discussion_r1683566765.
+
+That said, I’m usually fine with anything as well, but I prefer the code base to be consistent, and unfortunately Bash (and its syntax) is deep-rooted in Nixpkgs’s stdenv, so we might as well use it to its full potential…
+
+FWIW in most cases `[[ … ]]` is identical to `[ … ]` (i.e. `test`) but is an expression instead of command.

@@ -1,57 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "corngood" <corngood@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] home-assistant-custom-components.frigate: 5.2.0 -> 5.3.0
-Date: Thu, 01 Aug 2024 01:14:38 +0000
-Message-ID: <331411.patch.21e8dda86eec@nixpkgs.nixlore.dev>
-In-Reply-To: <331411@nixpkgs.nixlore.dev>
-References: <331411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nexusmods-app: refactor the unfree variant
+Date: Thu, 01 Aug 2024 01:18:03 +0000
+Message-ID: <331355.c2261756255@nixpkgs.nixlore.dev>
+In-Reply-To: <331355@nixpkgs.nixlore.dev>
+References: <331355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331411/commits/21e8dda86eec192dec4ca9694854bd697eaaf266
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331355#issuecomment-2261756255
+X-GitHub-Login: corngood
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/blakeblackshear/frigate-hass-integration/releases/tag/v5.3.0
----
- .../custom-components/frigate/default.nix     | 19 +++++++++----------
- 1 file changed, 9 insertions(+), 10 deletions(-)
+> Removed the enableUnfree argument; instead users should override the _7zz argument.
 
-diff --git a/pkgs/servers/home-assistant/custom-components/frigate/default.nix b/pkgs/servers/home-assistant/custom-components/frigate/default.nix
-index b32706f3eaa1..e54cab3c6e4a 100644
---- a/pkgs/servers/home-assistant/custom-components/frigate/default.nix
-+++ b/pkgs/servers/home-assistant/custom-components/frigate/default.nix
-@@ -1,24 +1,23 @@
--{ lib
--, fetchFromGitHub
--, buildHomeAssistantComponent
--, pytz
-+{
-+  lib,
-+  fetchFromGitHub,
-+  buildHomeAssistantComponent,
-+  pytz,
- }:
- 
- buildHomeAssistantComponent rec {
--  owner = "presto8";
-+  owner = "blakeblackshear";
-   domain = "frigate";
--  version = "5.2.0";
-+  version = "5.3.0";
- 
-   src = fetchFromGitHub {
-     owner = "blakeblackshear";
-     repo = "frigate-hass-integration";
-     rev = "v${version}";
--    hash = "sha256-OWpOYNVzowdn0iZfJwhdMrAYeqDpNJvSwHpsJX9fDk4=";
-+    hash = "sha256-0eTEgRDgm4+Om2uqrt24Gj7dSdA6OJs/0oi5J5SHOyI=";
-   };
- 
--  propagatedBuildInputs = [
--    pytz
--  ];
-+  dependencies = [ pytz ];
- 
-   dontBuild = true;
- 
+What's the rationale for this?  It feels like it leaks a bunch of details about what makes the package free vs. unfree into `all-packages.nix`.  `enableUnfree` seems to be used in a few other places.

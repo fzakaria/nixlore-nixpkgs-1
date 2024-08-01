@@ -1,55 +1,47 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] nc4nix: 0-unstable-2024-03-01 -> 0-unstable-2024-08-01
-Date: Thu, 01 Aug 2024 11:14:12 +0000
-Message-ID: <331507@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] Revert "nextcloud{28,29}Packages: improve generation script"
+Date: Thu, 01 Aug 2024 11:14:13 +0000
+Message-ID: <331507.patch.1ad15c918a99@nixpkgs.nixlore.dev>
+In-Reply-To: <331507@nixpkgs.nixlore.dev>
+References: <331507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331507
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331507/commits/1ad15c918a99581f285f447956fa6e099ea0a889
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Here's a bit of a rationale for this change:
-In https://github.com/NixOS/nixpkgs/pull/193075 fetchNextcloudApp was changed to use fetchzip in order to aid reproducability and in https://github.com/helsinki-systems/nc4nix/pull/3 nc4nix followed suit.
-In https://github.com/helsinki-systems/nc4nix/commit/3c35a0efda57bb633a137463f46266ba3b04d3c0 nc4nix changed back to hashing the tarballs rather than their content. That's why https://github.com/NixOS/nixpkgs/pull/326442 left us in a broken state.
-The homebrewed bash script that replaced nc4nix in https://github.com/NixOS/nixpkgs/pull/326947 has its own problems (see that PR), so we should really be using nc4nix again.
-As explained in https://github.com/helsinki-systems/nc4nix/pull/3#issuecomment-2262812680 I doubt using fetchurl is still an issue (or ever was).
-Hence let's use nc4nix again and switch back to fetchurl and be happy :)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-closes https://github.com/NixOS/nixpkgs/pull/330967
-
+This reverts commit 0fde477b80d0686d821d728fe43a4a1b68d0438d.
 ---
+ pkgs/servers/nextcloud/packages/generate.sh | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331507
-base-commit: f98048899bf1d1087fffcd3e0a254f5cd75d84c3
+diff --git a/pkgs/servers/nextcloud/packages/generate.sh b/pkgs/servers/nextcloud/packages/generate.sh
+index 3ae55d829bc4..e2e6093652fe 100755
+--- a/pkgs/servers/nextcloud/packages/generate.sh
++++ b/pkgs/servers/nextcloud/packages/generate.sh
+@@ -1,13 +1,11 @@
+ #!/usr/bin/env nix-shell
+-#! nix-shell -i bash -p jq gnused curl
++#! nix-shell -I nixpkgs=../../../.. -i bash -p jq gnused curl
+ 
+ set -e
+ set -u
+ set -o pipefail
+ set -x
+ 
+-cd $(dirname -- "${BASH_SOURCE[0]}")
+-
+ export NEXTCLOUD_VERSIONS=$(nix-instantiate --eval -E 'import ./nc-versions.nix {}' -A e)
+ 
+ APPS=$(jq -r 'keys|.[]' nextcloud-apps.json | sed -z 's/\n/,/g;s/,$/\n/')
+@@ -32,7 +30,7 @@ for v in ${NEXTCLOUD_VERSIONS//,/ }; do
+             # Get all of our variables
+             VERSION=$(jq -r ".[] | select(.id == \"${a}\") | .releases[0].version" "$APPS_PER_VERSION")
+             URL=$(jq -r ".[] | select(.id == \"${a}\") | .releases[0].download" "$APPS_PER_VERSION")
+-            HASH=$(nix --extra-experimental-features nix-command store prefetch-file --json --hash-type sha256 --unpack "$URL" | jq -r .hash)
++            HASH=$(nix store prefetch-file --json --hash-type sha256 --unpack "$URL" | jq -r .hash)
+             HOMEPAGE=$(jq -r ".[] | select(.id == \"${a}\") | .website" "$APPS_PER_VERSION")
+             DESCRIPTION=$(jq ".[] | select(.id == \"${a}\") | .translations.en.description" "$APPS_PER_VERSION")
+             # Add all variables to the file

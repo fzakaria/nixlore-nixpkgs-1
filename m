@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.asgiref: 3.7.2 -> 3.8.1
-Date: Thu, 01 Aug 2024 15:12:20 +0000
-Message-ID: <329759.closed.1722525140@nixpkgs.nixlore.dev>
-In-Reply-To: <329759@nixpkgs.nixlore.dev>
-References: <329759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libxml2: 2.13.2 -> 2.13.3
+Date: Thu, 01 Aug 2024 20:05:53 +0000
+Message-ID: <329736.merged.1722542753@nixpkgs.nixlore.dev>
+In-Reply-To: <329736@nixpkgs.nixlore.dev>
+References: <329736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329759
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329736
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into staging as 4180718d7b42a30e62bfb7a9abd12272f1ea052b.

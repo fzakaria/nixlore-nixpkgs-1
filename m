@@ -1,15 +1,17 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] [Backport release-24.05] google-chrome: 127.0.6533.72 -> 127.0.6533.88
-Date: Thu, 01 Aug 2024 09:00:34 +0000
-Message-ID: <331482.closed.1722502834@nixpkgs.nixlore.dev>
-In-Reply-To: <331482@nixpkgs.nixlore.dev>
-References: <331482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] murex: 6.2.3000 -> 6.2.4000
+Date: Thu, 01 Aug 2024 09:01:20 +0000
+Message-ID: <331467.r2212111712@nixpkgs.nixlore.dev>
+In-Reply-To: <331467@nixpkgs.nixlore.dev>
+References: <331467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331482
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331467#pullrequestreview-2212111712
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

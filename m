@@ -1,199 +1,49 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "redyf" <redyf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yt-dlp: 2024.7.25 -> 2024.8.1
-Date: Thu, 01 Aug 2024 23:17:34 +0000
-Message-ID: <331571.c2264187252@nixpkgs.nixlore.dev>
-In-Reply-To: <331571@nixpkgs.nixlore.dev>
-References: <331571@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iosevka: 30.3.3 -> 31.0.0
+Date: Thu, 01 Aug 2024 23:17:37 +0000
+Message-ID: <331633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331571#issuecomment-2264187252
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331633
+X-GitHub-Login: redyf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331571` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+https://github.com/be5invis/Iosevka/releases/tag/v31.0.0
 
-  105 packages marked as broken and skipped:
+## Description of changes
 
-- archivebox
-- archivebox.dist
-- jellyfin-mpv-shim
-- jellyfin-mpv-shim.dist
-- libsForQt5.tokodon
-- liquidsoap
-- mpc-qt
-- plasma5Packages.tokodon
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.llama-index
-- python311Packages.llama-index-agent-openai
-- python311Packages.llama-index-agent-openai.dist
-- python311Packages.llama-index-cli
-- python311Packages.llama-index-cli.dist
-- python311Packages.llama-index-core
-- python311Packages.llama-index-core.dist
-- python311Packages.llama-index-embeddings-gemini
-- python311Packages.llama-index-embeddings-gemini.dist
-- python311Packages.llama-index-embeddings-google
-- python311Packages.llama-index-embeddings-google.dist
-- python311Packages.llama-index-embeddings-huggingface
-- python311Packages.llama-index-embeddings-huggingface.dist
-- python311Packages.llama-index-embeddings-ollama
-- python311Packages.llama-index-embeddings-ollama.dist
-- python311Packages.llama-index-embeddings-openai
-- python311Packages.llama-index-embeddings-openai.dist
-- python311Packages.llama-index-graph-stores-nebula
-- python311Packages.llama-index-graph-stores-nebula.dist
-- python311Packages.llama-index-graph-stores-neo4j
-- python311Packages.llama-index-graph-stores-neo4j.dist
-- python311Packages.llama-index-graph-stores-neptune
-- python311Packages.llama-index-graph-stores-neptune.dist
-- python311Packages.llama-index-indices-managed-llama-cloud
-- python311Packages.llama-index-indices-managed-llama-cloud.dist
-- python311Packages.llama-index-legacy
-- python311Packages.llama-index-legacy.dist
-- python311Packages.llama-index-llms-ollama
-- python311Packages.llama-index-llms-ollama.dist
-- python311Packages.llama-index-llms-openai
-- python311Packages.llama-index-llms-openai-like
-- python311Packages.llama-index-llms-openai-like.dist
-- python311Packages.llama-index-llms-openai.dist
-- python311Packages.llama-index-multi-modal-llms-openai
-- python311Packages.llama-index-multi-modal-llms-openai.dist
-- python311Packages.llama-index-program-openai
-- python311Packages.llama-index-program-openai.dist
-- python311Packages.llama-index-question-gen-openai
-- python311Packages.llama-index-question-gen-openai.dist
-- python311Packages.llama-index-readers-database
-- python311Packages.llama-index-readers-database.dist
-- python311Packages.llama-index-readers-file
-- python311Packages.llama-index-readers-file.dist
-- python311Packages.llama-index-readers-json
-- python311Packages.llama-index-readers-json.dist
-- python311Packages.llama-index-readers-llama-parse
-- python311Packages.llama-index-readers-llama-parse.dist
-- python311Packages.llama-index-readers-s3
-- python311Packages.llama-index-readers-s3.dist
-- python311Packages.llama-index-readers-twitter
-- python311Packages.llama-index-readers-twitter.dist
-- python311Packages.llama-index-readers-txtai
-- python311Packages.llama-index-readers-txtai.dist
-- python311Packages.llama-index-readers-weather
-- python311Packages.llama-index-readers-weather.dist
-- python311Packages.llama-index-vector-stores-chroma
-- python311Packages.llama-index-vector-stores-chroma.dist
-- python311Packages.llama-index-vector-stores-google
-- python311Packages.llama-index-vector-stores-google.dist
-- python311Packages.llama-index-vector-stores-postgres
-- python311Packages.llama-index-vector-stores-postgres.dist
-- python311Packages.llama-index-vector-stores-qdrant
-- python311Packages.llama-index-vector-stores-qdrant.dist
-- python311Packages.llama-index.dist
-- python311Packages.llama-parse
-- python311Packages.llama-parse.dist
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- sublime-music
-- sublime-music.dist
-- ytui-music
+## Things done
 
-  73 packages built:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- ani-cli
-- backgroundremover
-- backgroundremover.dist
-- botamusique
-- catt
-- catt.dist
-- cplay-ng
-- cplay-ng.dist
-- curseradio
-- curseradio.dist
-- dmlive
-- dra-cla
-- ff2mpv-go
-- gallery-dl
-- gallery-dl.dist
-- gonic
-- gtk-pipe-viewer
-- gtk-pipe-viewer.devdoc
-- hydrus
-- hydrus.doc
-- invidtui
-- klipperscreen
-- moodle-dl
-- moodle-dl.dist
-- mopidy-youtube
-- mopidy-youtube.dist
-- mov-cli
-- mov-cli.dist
-- mpvScripts.mpv-playlistmanager
-- parrot
-- persepolis
-- photoqt
-- pipe-viewer
-- pipe-viewer.devdoc
-- python311Packages.moviepy
-- python311Packages.moviepy.dist
-- python311Packages.mpv
-- python311Packages.mpv.dist
-- python311Packages.tubeup
-- python311Packages.tubeup.dist
-- python311Packages.yark
-- python311Packages.yark.dist
-- python311Packages.yt-dlp
-- python311Packages.yt-dlp-light
-- python311Packages.yt-dlp-light.dist
-- python311Packages.yt-dlp.dist
-- python312Packages.moviepy
-- python312Packages.moviepy.dist
-- python312Packages.mpv
-- python312Packages.mpv.dist
-- python312Packages.tubeup
-- python312Packages.tubeup.dist
-- python312Packages.yark
-- python312Packages.yark.dist
-- yt-dlp (python312Packages.yt-dlp)
-- yt-dlp-light (python312Packages.yt-dlp-light)
-- yt-dlp-light.dist (python312Packages.yt-dlp-light.dist)
-- yt-dlp.dist (python312Packages.yt-dlp.dist)
-- somafm-cli
-- spotdl
-- spotdl.dist
-- subtitleedit
-- tomato-c
-- wtwitch
-- yewtube
-- yewtube.dist
-- youtube-tui
-- ytcc
-- ytcc.dist
-- ytdownloader
-- ytfzf
-- ytmdl
-- ytmdl.dist
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331633
+base-commit: fcdc2b93639594f48bcf00d675fc015ccacf9b79

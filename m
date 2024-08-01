@@ -1,17 +1,15 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] datalad-gooey: init at unstable-2024-02-20
-Date: Wed, 31 Jul 2024 23:35:39 +0000
-Message-ID: <329403.r2211298170@nixpkgs.nixlore.dev>
-In-Reply-To: <329403@nixpkgs.nixlore.dev>
-References: <329403@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages_19: init
+Date: Thu, 01 Aug 2024 02:57:00 +0000
+Message-ID: <329305.merged.1722481020@nixpkgs.nixlore.dev>
+In-Reply-To: <329305@nixpkgs.nixlore.dev>
+References: <329305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329403#pullrequestreview-2211298170
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329305
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: renesat <renesat@users.noreply.github.com>
+Merged into master as 109e5635e0d4730b379f04f58395bcbfbe1b3f10.

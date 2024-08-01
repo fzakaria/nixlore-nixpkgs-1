@@ -1,19 +1,15 @@
-From: "eeedean" <eeedean@users.noreply.github.com>
+From: "lassulus" <lassulus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lmstudio: 0.2.27 -> 0.2.31
-Date: Thu, 01 Aug 2024 09:28:42 +0000
-Message-ID: <330770.c2262581738@nixpkgs.nixlore.dev>
-In-Reply-To: <330770@nixpkgs.nixlore.dev>
-References: <330770@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/2]_movim:_0.25.1_=E2=86=92_0.26?=
+Date: Thu, 01 Aug 2024 09:39:13 +0000
+Message-ID: <330946.merged.1722505153@nixpkgs.nixlore.dev>
+In-Reply-To: <330946@nixpkgs.nixlore.dev>
+References: <330946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330770#issuecomment-2262581738
-X-GitHub-Login: eeedean
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330946
+X-GitHub-Login: lassulus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Ah....it looks like we're stuck with 2 days in the Mac queue... :(
-
-That's always the case unfortunately. 
-
-If you want to get that change into your own config ASAP, you can always add your fork as an additional channel (using import) -- or as an input, if you're using flakes.
+Merged into master as 35ac2fed3eac0f718257d99f9fb03b9bff46f4fd.

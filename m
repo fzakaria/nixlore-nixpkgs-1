@@ -1,57 +1,52 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] audacity: unpin FFmpeg 6
-Date: Thu, 01 Aug 2024 18:02:01 +0000
-Message-ID: <331573@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] audacity: unpin FFmpeg 6
+Date: Thu, 01 Aug 2024 18:02:02 +0000
+Message-ID: <331573.patch.5be99f30e97e@nixpkgs.nixlore.dev>
+In-Reply-To: <331573@nixpkgs.nixlore.dev>
+References: <331573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331573
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331573/commits/5be99f30e97e5e8c3a76f67b458404dc1b7d07ca
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 From <https://support.audacityteam.org/basics/installing-ffmpeg>:
 
 > Audacity 3.5 and later also supports avformat-61.dll.
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- audacity
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/audacity/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331573
-base-commit: a19590dd697f7c4bc41660a052bfd366acc54f8d
+diff --git a/pkgs/applications/audio/audacity/default.nix b/pkgs/applications/audio/audacity/default.nix
+index 907399f90639..bdedb3b9579b 100644
+--- a/pkgs/applications/audio/audacity/default.nix
++++ b/pkgs/applications/audio/audacity/default.nix
+@@ -30,7 +30,7 @@
+ , libid3tag
+ , libopus
+ , libuuid
+-, ffmpeg_6
++, ffmpeg_7
+ , soundtouch
+ , pcre
+ , portaudio # given up fighting their portaudio.patch?
+@@ -95,7 +95,7 @@ stdenv.mkDerivation rec {
+ 
+   buildInputs = [
+     expat
+-    ffmpeg_6
++    ffmpeg_7
+     file
+     flac
+     gtk3
+@@ -179,7 +179,7 @@ stdenv.mkDerivation rec {
+   postFixup = lib.optionalString stdenv.isLinux ''
+     wrapProgram "$out/bin/audacity" \
+       "''${gappsWrapperArgs[@]}" \
+-      --prefix LD_LIBRARY_PATH : "$out/lib/audacity":${lib.makeLibraryPath [ ffmpeg_6 ]} \
++      --prefix LD_LIBRARY_PATH : "$out/lib/audacity":${lib.makeLibraryPath [ ffmpeg_7 ]} \
+       --suffix AUDACITY_MODULES_PATH : "$out/lib/audacity/modules" \
+       --suffix AUDACITY_PATH : "$out/share/audacity"
+   '' + lib.optionalString stdenv.isDarwin ''

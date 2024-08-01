@@ -1,13 +1,13 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] treewide: support structuredAttrs in setup hooks
-Date: Thu, 01 Aug 2024 05:53:05 +0000
-Message-ID: <318614.rc1699465316@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2024 06:39:33 +0000
+Message-ID: <318614.rc1699520261@nixpkgs.nixlore.dev>
 In-Reply-To: <318614.rc1699158851@nixpkgs.nixlore.dev>
 References: <318614@nixpkgs.nixlore.dev> <318614.rc1699158851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614#discussion_r1699465316
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614#discussion_r1699520261
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +                # Deals with associative arrays by only taking the values,
 > +                # because that's the most sensible thing to do. Letting it
 
-Hm... I see your point. But given that this function is used in a sub-shell for example like this:
+> silently be caught by the subshell anyway.
 
-```bash
-flagsArray+=("--tags" "$(intersperse "," mesonInstallTags)")
-```
-
-... I would rather not throw an error, because this would silently be caught by the subshell anyway.
+Even with `set -e`? Exits for me in the interactive shell

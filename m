@@ -1,26 +1,25 @@
 From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] [Backport release-24.05] apptainer, singularity: precede system-level bin paths in `defaultPath` and fix `singularity` image running
-Date: Thu, 01 Aug 2024 03:31:49 +0000
-Message-ID: <324426.rc1699353236@nixpkgs.nixlore.dev>
-In-Reply-To: <324426.rc1664867345@nixpkgs.nixlore.dev>
-References: <324426@nixpkgs.nixlore.dev> <324426.rc1664867345@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2024 03:58:52 +0000
+Message-ID: <324426.rc1699368783@nixpkgs.nixlore.dev>
+In-Reply-To: <324426.rc1699126247@nixpkgs.nixlore.dev>
+References: <324426@nixpkgs.nixlore.dev> <324426.rc1699126247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324426#discussion_r1699353236
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324426#discussion_r1699368783
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -224,6 +224,19 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
->  
->  - `appimageTools.wrapAppImage` now creates the binary at `$out/bin/${pname}` rather than `$out/bin/${pname}-${version}`, which will break downstream workarounds.
->  
-> +- `apptainer` and `singularity` now prioritize system-wide `PATH` over those constructed from dependent packages when searching for third-party utilities. The `PATH` to search for third-party utilities, known as `defaultPath` inside Apptainer/Singularity source code, is now constructed from the following sources, ordered by their precedence:
 
-> but I'm still dizzy as to why FHS isn't the last priority
+> The question for backporting is what are the interfaces we're changing (we're changing some priorities), how we justify that, and whom do we affect.
 
-That's indeed an unusual design choice for Nix packages.
+The most significant change would be the priorities of each source to form the PATH. Other interface changes (adding the `systemBinPaths` arguments and `programs.singularity.systemBinPaths` NixOS module option) are backward compatible.
 
-As Apptainer and SingularityCE rely more and more on system-level utilities and even the ones with SUID bit set, it becomes much easier to utilize them from the environment instead of inventing more arguments like `newuidmapPath` and `newgidmapPath` that unprivileged users need to override to get Apptainer/SingularityCE to function correctly.
+The compatibility layer for the `newuidmapPath` and `newgidmapPath` arguments is explained above. As for the NixOS module, `programs.singularity.enableFakeroot` no longer has the effect of setting `newuidmapPath` and `newgidmapPath`, as `"/run/wrappers/bin" is added to `programs.singularity.systemBinPaths` by default, making `--fakeroot` support available.
+
+> whom do we affect
+
+I could think of an edge case that an upset user wants only the `newuidmap` and `newgidmap` with the SUID bit set to be exposed to Apptainer/SingularityCE but not the whole `/run/wrappers/bin` or system-wide FHS PATH. Still, it doesn't sound reasonably practical to persuade such a level of isolation while sacrificing the functionality of Apptainer/SingularityCE.

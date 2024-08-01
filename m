@@ -1,38 +1,19 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Revert "diffoscope: disable another broken test"
-Date: Thu, 01 Aug 2024 09:14:21 +0000
-Message-ID: <331487.patch.b94f1f7a5ea9@nixpkgs.nixlore.dev>
-In-Reply-To: <331487@nixpkgs.nixlore.dev>
-References: <331487@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Set literal NIX_PATH in 'other distro' docs
+Date: Thu, 01 Aug 2024 09:29:09 +0000
+Message-ID: <331433.c2262582678@nixpkgs.nixlore.dev>
+In-Reply-To: <331433@nixpkgs.nixlore.dev>
+References: <331433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331487/commits/b94f1f7a5ea97b5d4b919e5d6a4687ab38252f82
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331433#issuecomment-2262582678
+X-GitHub-Login: fricklerhandwerk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 9eae9c20350ad5b133bdfd63d27a2029a5734a79.
+> From what I can tell, nix is no longer setting the `NIX_PATH` env var for non-NixOS Linux distros.
 
-No longer needed since commit adbceb5fab05025e3e8af539ee4cf157fb7ae7cf
-("diffoscope: 271 -> 273").
+I'm not sure what that means. `$NIX_PATH` was never set by default anywhere, but one can use it to override the search path set by `nix-path` in `nix.conf` or the `--nix-path` flag. There was a bug with the override logic that is now fixed in https://github.com/NixOS/nix/pull/11079
 
-Manually resolved conflict due to commit
-5cf0c470cb5d735a5c3aa82b4faf7d213d8c3958 ("diffoscope: apply nixfmt").
----
- pkgs/tools/misc/diffoscope/default.nix | 2 --
- 1 file changed, 2 deletions(-)
-
-diff --git a/pkgs/tools/misc/diffoscope/default.nix b/pkgs/tools/misc/diffoscope/default.nix
-index 8162a60d558c..a61e7329ebb1 100644
---- a/pkgs/tools/misc/diffoscope/default.nix
-+++ b/pkgs/tools/misc/diffoscope/default.nix
-@@ -270,8 +270,6 @@ python.pkgs.buildPythonApplication rec {
- 
-       # Fails because it fails to determine llvm version
-       "test_item3_deflate_llvm_bitcode"
--      # Fails ever since an update to imagemagick
--      "test_has_visuals"
-     ]
-     ++ lib.optionals stdenv.isDarwin [
-       # Disable flaky tests on Darwin
+But instead of hardcoding it to a legacy value that may eventually get replaced with the XDG-compliant location, why not set `NIX_PATH=channel:nixpkgs-unstable`? (Overall I'd rather politely supersede all of the impure-for-no-good-reason `<nixpkgs>` stuff `nixos-rebuild` does with explicit calls to `lib.evalModules` by the user, but that's a can of worms for a different time.)

@@ -1,15 +1,28 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "RoastBeefKazenzakis" <RoastBeefKazenzakis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh: 2.53.0 -> 2.54.0
-Date: Thu, 01 Aug 2024 20:55:21 +0000
-Message-ID: <331592.closed.1722545721@nixpkgs.nixlore.dev>
-In-Reply-To: <331592@nixpkgs.nixlore.dev>
-References: <331592@nixpkgs.nixlore.dev>
+Subject: Package request: Azure CLI Extension - storage-preview
+Date: Thu, 01 Aug 2024 20:57:37 +0000
+Message-ID: <331605@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331592
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331605
+X-GitHub-Login: RoastBeefKazenzakis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+**Project description**
+
+Microsoft Azure Command-Line Tools Storage-preview Extension
+
+**Metadata**
+
+* homepage URL: https://github.com/Azure/azure-cli-extensions
+* source URL: https://github.com/Azure/azure-cli-extensions
+* license: mit
+* platforms: unix, linux, windows
+
+---
+This package is distinct from the `azure-cli-extensions.storage-blob-preview` package that is already in 24.05 and unstable. It enables azcopy utility in the azure-cli, which is useful for interacting with large storage accounts in Azure.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331605

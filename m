@@ -1,32 +1,37 @@
 From: "Nishimara" <admin@abdulakh.fun>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] zapret: create blank config
-Date: Thu, 01 Aug 2024 12:54:58 +0000
-Message-ID: <331523.patch.936bc73caaba@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] zapret: 0-unstable-2024-07-16 -> 0-unstable-2024-08-01
+Date: Thu, 01 Aug 2024 12:54:59 +0000
+Message-ID: <331523.patch.798d1d109b6f@nixpkgs.nixlore.dev>
 In-Reply-To: <331523@nixpkgs.nixlore.dev>
 References: <331523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331523/commits/936bc73caaba88e3166d2cc92a5ec27209b452a9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331523/commits/798d1d109b6fca313327d4f0d27013a66b18f7d4
 X-GitHub-Login: Nishimara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/za/zapret/package.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ pkgs/by-name/za/zapret/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/za/zapret/package.nix b/pkgs/by-name/za/zapret/package.nix
-index 4bbc3e080523..ef272bc67f24 100644
+index ef272bc67f24..a3b32c82c5c3 100644
 --- a/pkgs/by-name/za/zapret/package.nix
 +++ b/pkgs/by-name/za/zapret/package.nix
-@@ -47,7 +47,8 @@ stdenv.mkDerivation {
+@@ -15,12 +15,12 @@
  
-     substituteInPlace $out/usr/share/zapret/init.d/sysv/functions \
-       --replace "ZAPRET_BASE=\$(readlink -f \"\$EXEDIR/../..\")" "ZAPRET_BASE=$out/usr/share/zapret" \
--      --replace ". \"\$ZAPRET_BASE/config\"" ""
-+
-+    touch $out/usr/share/zapret/config
+ stdenv.mkDerivation {
+   pname = "zapret";
+-  version = "0-unstable-2024-07-16";
++  version = "0-unstable-2024-08-01";
  
-     cp -r $src/docs/* $out/usr/share/docs
+   src = fetchFromGitHub {
+     owner = "bol-van";
+     repo = "zapret";
+-    rev = "9fcd8f830ebde2491719a5c698e22d1d5210e0fb";
++    rev = "9cf72b7c68f6a7c80dfddc6c1cf6d6db32718376";
+     sha256 = "sha256-8cqKCNYLLkZXlwrybKUPG6fLd7gmf8zV9tjWoTxAwIY=";
+   };
  

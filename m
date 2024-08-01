@@ -1,34 +1,51 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "hendrikheil" <hendrikheil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] stdenv: only log hooks if $NIX_DEBUG >= 4
-Date: Thu, 01 Aug 2024 20:39:52 +0000
-Message-ID: <331560.rc1700815456@nixpkgs.nixlore.dev>
-In-Reply-To: <331560.rc1700562699@nixpkgs.nixlore.dev>
-References: <331560@nixpkgs.nixlore.dev> <331560.rc1700562699@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.opentelemetry-instrumentation-logging: init at 0.46b0
+Date: Thu, 01 Aug 2024 20:40:48 +0000
+Message-ID: <331600@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331560#discussion_r1700815456
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331600
+X-GitHub-Login: hendrikheil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -47,12 +47,21 @@ getAllOutputNames() {
-> [...]
->      fi
-> -    echo "$@" >&"$NIX_LOG_FD"
-> +
-> +    local level="$1"
-> +    shift
-> +
-> +    if (( "${NIX_DEBUG:-0}" >= "$level" )); then
-> +        echo "$@" >&"$NIX_LOG_FD"
+## Description of changes
 
->By the way `(( … ))` is also cursed; it will evaluate things like `NIX_DEBUG=1+1`. I recommend using test (aka the more confusing `[`).
+Add python3Packages.opentelemetry-instrumentation-logging. Reusing the source, version and metadata from the already existing python3Packages.opentelemetry-instrumentation.
 
-I think we should instead assert early on that `NIX_DEBUG` cannot be any other undocumented value (see https://nixos.org/manual/nixpkgs/stable/#var-stdenv-NIX_DEBUG), i.e.
-```
-[[ -z ${NIX_DEBUG-} || $NIX_DEBUG == [0-7] ]]
-```
+https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-logging
 
-That is, `NIX_DEBUG` **must** be a documented integer level and we should be able to use it safely as an integer.
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331600
+base-commit: 5263b5bcb1ffcb8e820941f78d524b671941d526

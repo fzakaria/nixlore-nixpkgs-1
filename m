@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: provide debug symbols on darwin
-Date: Thu, 01 Aug 2024 19:26:29 +0000
-Message-ID: <327136.c2263809809@nixpkgs.nixlore.dev>
-In-Reply-To: <327136@nixpkgs.nixlore.dev>
-References: <327136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] klaus: patch for python 3.12
+Date: Thu, 01 Aug 2024 21:14:06 +0000
+Message-ID: <327203.merged.1722546846@nixpkgs.nixlore.dev>
+In-Reply-To: <327203@nixpkgs.nixlore.dev>
+References: <327203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327136#issuecomment-2263809809
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327203
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/how-to-change-rustflags-in-build-rust-package-list-string-merging-problem/49999/5
+Merged into master as 2b7e03cb325930b0bdb79fc41a7d7adb946bd34f.

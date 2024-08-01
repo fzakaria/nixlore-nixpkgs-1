@@ -1,48 +1,74 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python312Packages.sentry-sdk_2: 2.11.0 -> 2.12.0
-Date: Thu, 01 Aug 2024 01:07:45 +0000
-Message-ID: <331406.patch.042d01678115@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python312Packages.python-bidi: 0.4.2 -> 0.6.0
+Date: Thu, 01 Aug 2024 01:07:46 +0000
+Message-ID: <331406.patch.de2963ddfeba@nixpkgs.nixlore.dev>
 In-Reply-To: <331406@nixpkgs.nixlore.dev>
 References: <331406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331406/commits/042d01678115aebf5258362f84e106710d6ef15b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331406/commits/de2963ddfeba4055e3fc637c701c397cbcdbebd3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/getsentry/sentry-python/blob/2.12.0/CHANGELOG.md
+https://github.com/MeirKriheli/python-bidi/releases/tag/v0.5.0
+https://github.com/MeirKriheli/python-bidi/releases/tag/v0.5.1
+https://github.com/MeirKriheli/python-bidi/releases/tag/v0.5.2
+https://github.com/MeirKriheli/python-bidi/releases/tag/v0.6.0
 ---
- pkgs/development/python-modules/sentry-sdk/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../python-modules/python-bidi/default.nix    | 34 ++++++++++++++-----
+ 1 file changed, 26 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
-index 38200db6976f..cd522d2b06e6 100644
---- a/pkgs/development/python-modules/sentry-sdk/default.nix
-+++ b/pkgs/development/python-modules/sentry-sdk/default.nix
-@@ -63,14 +63,14 @@
+diff --git a/pkgs/development/python-modules/python-bidi/default.nix b/pkgs/development/python-modules/python-bidi/default.nix
+index c18f52714c3c..0c35e6579696 100644
+--- a/pkgs/development/python-modules/python-bidi/default.nix
++++ b/pkgs/development/python-modules/python-bidi/default.nix
+@@ -1,21 +1,39 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
+-  six,
++  fetchFromGitHub,
++  rustPlatform,
++  pytestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "sentry-sdk";
--  version = "2.11.0";
-+  version = "2.12.0";
-   pyproject = true;
+   pname = "python-bidi";
+-  version = "0.4.2";
+-  format = "setuptools";
++  version = "0.6.0";
++  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-python";
-     rev = version;
--    hash = "sha256-ajinOND8MC9Z69WPxF65wjOmJfU5CZUzTRWJwLLh/OQ=";
-+    hash = "sha256-34/QDus1KKCD2fe0ZTmgB1hTqMC7M6/fuuqKYRRsJ2E=";
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "U0f3HoKz6Zdtxlfwne0r/jm6jWd3yoGlssVsMBIcSW4=";
++  src = fetchFromGitHub {
++    owner = "MeirKriheli";
++    repo = "python-bidi";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-LrXt9qaXfy8Rn9HjU4YSTFT4WsqzwCgh0flcxXOTF6E=";
    };
  
-   postPatch = ''
-@@ -189,6 +189,7 @@ buildPythonPackage rec {
-     "test_auto_session_tracking_with_aggregates"
-     # timing sensitive
-     "test_profile_captured"
-+    "test_continuous_profiler_manual_start_and_stop"
-   ];
+-  propagatedBuildInputs = [ six ];
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-34R8T8cXiX1iRx/Zb51Eb/nf0wLpN38hz0VnsmzPzws=";
++  };
++
++  build-system = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  preCheck = ''
++    rm -rf bidi
++  '';
++
++  nativeCheckInputs = [ pytestCheckHook ];
  
-   pythonImportsCheck = [ "sentry_sdk" ];
+   meta = with lib; {
+     homepage = "https://github.com/MeirKriheli/python-bidi";

@@ -1,31 +1,19 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "Leptopoda" <Leptopoda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] postgresql: split -lib and -dev outputs cleanly
-Date: Tue, 30 Jul 2024 19:29:39 +0000
-Message-ID: <294504.rc1697472473@nixpkgs.nixlore.dev>
-In-Reply-To: <294504.rc1676169931@nixpkgs.nixlore.dev>
-References: <294504@nixpkgs.nixlore.dev> <294504.rc1676169931@nixpkgs.nixlore.dev>
+Subject: Re: applet-window-buttons: update for KDE 6
+Date: Thu, 01 Aug 2024 12:17:44 +0000
+Message-ID: <294478.c2262896976@nixpkgs.nixlore.dev>
+In-Reply-To: <294478@nixpkgs.nixlore.dev>
+References: <294478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294504#discussion_r1697472473
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/294478#issuecomment-2262896976
+X-GitHub-Login: Leptopoda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/patches/empty-pg-config-view-15+.patch b/pkgs/servers/sql/postgresql/patches/empty-pg-config-view-15+.patch
-> @@ -0,0 +1,54 @@
-> [...]
-> +---
-> +--- a/src/backend/utils/misc/pg_config.c
-> ++++ b/src/backend/utils/misc/pg_config.c
-> +@@ -32,20 +32,5 @@ pg_config(PG_FUNCTION_ARGS)
-> + 	/* initialize our tuplestore */
-> + 	InitMaterializedSRF(fcinfo, 0);
-> + 
-> +-	configdata = get_configdata(my_exec_path, &configdata_len);
+Ok it looks like a new package built directly from the fork has arised:
+https://github.com/NixOS/nixpkgs/blob/6212d8033f4fa94ac48fd5befca1403babaf1b06/pkgs/kde/third-party/applet-window-buttons6/default.nix
 
-> > I think with good documentation I'm fine and a more sophisticated solution can be added in further iterations if this is actually requested by people.
-> 
-> Yeah, agreed. I will have a look at writing something up in the next iteration.
-
-Added something in the release notes and the postgresql.md doc. @Ma27 let me know if you have ideas to expand on that.
+Maybe the old package should just be removed?
+I have no idea of the process so a friendly ping to the new and old maintainer @A1ca7raz and @dotlambda so we can find a solution.

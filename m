@@ -1,22 +1,27 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "aurreland" <aurreland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/3]_python3.bork:_8.0.0_=E2=86=92_9.0.0?=
-Date: Thu, 01 Aug 2024 15:44:06 +0000
-Message-ID: <331546.c2263390378@nixpkgs.nixlore.dev>
-In-Reply-To: <331546@nixpkgs.nixlore.dev>
-References: <331546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-maker: init at 1.3
+Date: Thu, 01 Aug 2024 15:44:58 +0000
+Message-ID: <331491.rc1700418520@nixpkgs.nixlore.dev>
+In-Reply-To: <331491.rc1700404045@nixpkgs.nixlore.dev>
+References: <331491@nixpkgs.nixlore.dev> <331491.rc1700404045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331546#issuecomment-2263390378
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#discussion_r1700418520
+X-GitHub-Login: aurreland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331546` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ma/material-maker/package.nix b/pkgs/by-name/ma/material-maker/package.nix
+> @@ -0,0 +1,117 @@
+> [...]
+> +  meta = with lib; {
+> +    homepage = "https://www.materialmaker.org/";
+> +    description = "Tool based on Godot Engine that can be used to create textures procedurally and paint 3D models";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.x86_64-linux;
+> +    maintainers = with libmaintainers; [ aurreland ];
+> +    mainProgram = "material-maker";
+> +  };
 
-  4 packages built:
-
-- python311Packages.bork
-- python311Packages.bork.dist
-- python312Packages.bork
-- python312Packages.bork.dist
+My bad, didnt pay attention

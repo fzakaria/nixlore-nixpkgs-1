@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pcasaretto" <pcasaretto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.opentelemetry-api: 1.25.0 -> 1.26.0; opentelemetry-instrumentation: 0.46b0 -> 0.47b0
-Date: Thu, 01 Aug 2024 13:30:06 +0000
-Message-ID: <330418.merged.1722519006@nixpkgs.nixlore.dev>
-In-Reply-To: <330418@nixpkgs.nixlore.dev>
-References: <330418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Imhex darwin
+Date: Thu, 01 Aug 2024 13:45:42 +0000
+Message-ID: <330303.c2263100254@nixpkgs.nixlore.dev>
+In-Reply-To: <330303@nixpkgs.nixlore.dev>
+References: <330303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330418
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2263100254
+X-GitHub-Login: pcasaretto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 313e229a864d799337f015a147e2fcd414d8f96a.
+Whenever you can @cafkafk, this is ready for your review.

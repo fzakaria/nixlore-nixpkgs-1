@@ -1,27 +1,19 @@
-From: "MinerSebas" <MinerSebas@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] firefly-iii-data-importer: create nixos module for the data importer
-Date: Thu, 01 Aug 2024 14:05:50 +0000
-Message-ID: <331524.rc1700267659@nixpkgs.nixlore.dev>
-In-Reply-To: <331524.patch.bbba240fbe00@nixpkgs.nixlore.dev>
-References: <331524@nixpkgs.nixlore.dev> <331524.patch.bbba240fbe00@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-maker: init at 1.3
+Date: Thu, 01 Aug 2024 14:07:12 +0000
+Message-ID: <331491.c2263172618@nixpkgs.nixlore.dev>
+In-Reply-To: <331491@nixpkgs.nixlore.dev>
+References: <331491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331524#discussion_r1700267659
-X-GitHub-Login: MinerSebas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#issuecomment-2263172618
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +        STORAGE_PATH = "/var/lib/firefly-iii-data-importer";
-> +      } // (builtins.mapAttrs (_: val: toString val) cfg.settings);
-> +
-> +      serviceConfig.StateDirectory = "firefly-iii-data-importer";
-> +      serviceConfig.DynamicUser = true;
-> +      script = ''
-> +        # Initialize the storage directories
-> +        cp -r ${pkgs.firefly-iii-data-importer}/storage/* $STORAGE_PATH/
+If it can be done, I don't see why we shouldn't package this for mac as well. We should refactor the current derivation first, though, then we'll look into doing that.
 
-Where is this package coming from? The master branch doesn't contain it and this PR also doesn't create it. Forget to add the commit?
+I'm currently in the process if reviewing this, so you can expect my suggestions shortly.
+
+By the way, perhaps it's best if you mark this PR as draft, since it's not ready to be merged.

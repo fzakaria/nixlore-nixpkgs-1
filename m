@@ -1,15 +1,15 @@
-From: "aurreland" <aurreland@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] material-maker: init at 1.3
-Date: Thu, 01 Aug 2024 18:02:07 +0000
-Message-ID: <331491.c2263654540@nixpkgs.nixlore.dev>
+Date: Thu, 01 Aug 2024 18:03:18 +0000
+Message-ID: <331491.c2263656569@nixpkgs.nixlore.dev>
 In-Reply-To: <331491@nixpkgs.nixlore.dev>
 References: <331491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#issuecomment-2263654540
-X-GitHub-Login: aurreland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#issuecomment-2263656569
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should be squashed now ?
+Wait, there is still an extra commit

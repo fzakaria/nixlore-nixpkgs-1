@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] workflows/*: ensure jobs have names
-Date: Thu, 01 Aug 2024 12:32:50 +0000
-Message-ID: <331437.merged.1722515570@nixpkgs.nixlore.dev>
-In-Reply-To: <331437@nixpkgs.nixlore.dev>
-References: <331437@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_Drop_end=E2=80=90of=E2=80=90life_JDK_and_JavaFX?= =?utf-8?q?_versions_16_to_20?=
+Date: Thu, 01 Aug 2024 12:35:06 +0000
+Message-ID: <331514.c2262930760@nixpkgs.nixlore.dev>
+In-Reply-To: <331514@nixpkgs.nixlore.dev>
+References: <331514@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331437
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331514#issuecomment-2262930760
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4efae7be95b39b67a16bb89eae80dcb37a75044e.
+@Aleksanaa @inclyc Any way to tell `nixf-tidy` “no, we want to keep this unused definition, it’ll be useful later”?

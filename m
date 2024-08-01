@@ -1,52 +1,48 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] pretix: 2024.6.0 -> 2024.7.0
-Date: Thu, 01 Aug 2024 01:07:44 +0000
-Message-ID: <331406@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python312Packages.sentry-sdk_2: 2.11.0 -> 2.12.0
+Date: Thu, 01 Aug 2024 01:07:45 +0000
+Message-ID: <331406.patch.042d01678115@nixpkgs.nixlore.dev>
+In-Reply-To: <331406@nixpkgs.nixlore.dev>
+References: <331406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331406
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331406/commits/042d01678115aebf5258362f84e106710d6ef15b
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://github.com/getsentry/sentry-python/blob/2.12.0/CHANGELOG.md
-https://github.com/django-hijack/django-hijack/releases/tag/3.6.0
-https://github.com/duo-labs/py_webauthn/blob/v2.2.0/CHANGELOG.md
-https://pretix.eu/about/en/blog/20240726-release-2024-7/
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/sentry-sdk/default.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331406
-base-commit: 6b776a69845854fb1216c1099a5ab329fefc1d41
+diff --git a/pkgs/development/python-modules/sentry-sdk/default.nix b/pkgs/development/python-modules/sentry-sdk/default.nix
+index 38200db6976f..cd522d2b06e6 100644
+--- a/pkgs/development/python-modules/sentry-sdk/default.nix
++++ b/pkgs/development/python-modules/sentry-sdk/default.nix
+@@ -63,14 +63,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "sentry-sdk";
+-  version = "2.11.0";
++  version = "2.12.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "getsentry";
+     repo = "sentry-python";
+     rev = version;
+-    hash = "sha256-ajinOND8MC9Z69WPxF65wjOmJfU5CZUzTRWJwLLh/OQ=";
++    hash = "sha256-34/QDus1KKCD2fe0ZTmgB1hTqMC7M6/fuuqKYRRsJ2E=";
+   };
+ 
+   postPatch = ''
+@@ -189,6 +189,7 @@ buildPythonPackage rec {
+     "test_auto_session_tracking_with_aggregates"
+     # timing sensitive
+     "test_profile_captured"
++    "test_continuous_profiler_manual_start_and_stop"
+   ];
+ 
+   pythonImportsCheck = [ "sentry_sdk" ];

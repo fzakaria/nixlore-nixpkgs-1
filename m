@@ -1,15 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "eeedean" <eeedean@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghostscript, logrotate, linux-perf: adopt
-Date: Thu, 01 Aug 2024 09:24:27 +0000
-Message-ID: <330674.merged.1722504267@nixpkgs.nixlore.dev>
-In-Reply-To: <330674@nixpkgs.nixlore.dev>
-References: <330674@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lmstudio: 0.2.27 -> 0.2.31
+Date: Thu, 01 Aug 2024 09:28:42 +0000
+Message-ID: <330770.c2262581738@nixpkgs.nixlore.dev>
+In-Reply-To: <330770@nixpkgs.nixlore.dev>
+References: <330770@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330674
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330770#issuecomment-2262581738
+X-GitHub-Login: eeedean
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1149f210e77145c56a5c06d4f09a30d89c8ce35b.
+> Ah....it looks like we're stuck with 2 days in the Mac queue... :(
+
+That's always the case unfortunately. 
+
+If you want to get that change into your own config ASAP, you can always add your fork as an additional channel (using import) -- or as an input, if you're using flakes.

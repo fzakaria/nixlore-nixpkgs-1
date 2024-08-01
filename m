@@ -1,18 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kitex: 0.10.1 -> 0.10.2
-Date: Thu, 01 Aug 2024 03:01:14 +0000
-Message-ID: <329896.c2261866541@nixpkgs.nixlore.dev>
-In-Reply-To: <329896@nixpkgs.nixlore.dev>
-References: <329896@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_ocamlPackages.qcheck:_0.21.2_=E2=86=92_0.22?=
+Date: Thu, 01 Aug 2024 04:32:23 +0000
+Message-ID: <329825.merged.1722486743@nixpkgs.nixlore.dev>
+In-Reply-To: <329825@nixpkgs.nixlore.dev>
+References: <329825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329896#issuecomment-2261866541
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329825
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@aaronjheng merge failed:
-```
-403 Forbidden: {"message":"Resource not accessible by integration","documentation_url":"https://docs.github.com/rest/pulls/pulls#merge-a-pull-request","status":"403"}
-```
+Merged into master as 14e03ba0f50946226be66f57547c16cf5b323587.

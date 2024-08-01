@@ -1,49 +1,58 @@
-From: "max-privatevoid" <max-privatevoid@users.noreply.github.com>
+From: "Max" <max@privatevoid.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] s3ql: 5.1.3 -> 5.2.1
-Date: Thu, 01 Aug 2024 22:50:01 +0000
-Message-ID: <331627@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] s3ql: 5.1.3 -> 5.2.1
+Date: Thu, 01 Aug 2024 22:50:02 +0000
+Message-ID: <331627.patch.ab8e7df7502f@nixpkgs.nixlore.dev>
+In-Reply-To: <331627@nixpkgs.nixlore.dev>
+References: <331627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331627
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331627/commits/ab8e7df7502fede509280324e98f5e3b8c26a9a1
 X-GitHub-Login: max-privatevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Also added an update script.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/s3ql/default.nix | 12 ++++++++++--
+ 1 file changed, 10 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331627
-base-commit: 759d375844088b1c904b917d6e3e67274d69eb81
+diff --git a/pkgs/tools/backup/s3ql/default.nix b/pkgs/tools/backup/s3ql/default.nix
+index bc6ea1876767..1583048f961c 100644
+--- a/pkgs/tools/backup/s3ql/default.nix
++++ b/pkgs/tools/backup/s3ql/default.nix
+@@ -4,18 +4,19 @@
+   python3,
+   sqlite,
+   which,
++  nix-update-script,
+ }:
+ 
+ python3.pkgs.buildPythonApplication rec {
+   pname = "s3ql";
+-  version = "5.1.3";
++  version = "5.2.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "s3ql";
+     repo = "s3ql";
+     rev = "refs/tags/s3ql-${version}";
+-    hash = "sha256-8vGW0Kl6hDTY+9mTnm2S659PZ/9gl90d2tXxKIIFimo=";
++    hash = "sha256-85J0ymGe9V6f95Ycdq84dY+UiybhPdFXZzuIBb1nD5c=";
+   };
+ 
+   build-system = with python3.pkgs; [ setuptools ];
+@@ -52,6 +53,13 @@ python3.pkgs.buildPythonApplication rec {
+ 
+   pytestFlagsArray = [ "tests/" ];
+ 
++  passthru.updateScript = nix-update-script {
++    extraArgs = [
++      "--version-regex"
++      "s3ql-([0-9.]+)"
++    ];
++  };
++
+   meta = with lib; {
+     description = "Full-featured file system for online data storage";
+     homepage = "https://github.com/s3ql/s3ql/";

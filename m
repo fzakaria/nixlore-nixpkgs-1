@@ -1,51 +1,81 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wl-screenrec: 0.1.3 -> 0.1.4-unstable-2024-07-28
-Date: Thu, 01 Aug 2024 22:56:10 +0000
-Message-ID: <331628@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wl-screenrec: 0.1.3 -> 0.1.4-unstable-2024-07-28
+Date: Thu, 01 Aug 2024 22:56:11 +0000
+Message-ID: <331628.patch.d9b57ba729bc@nixpkgs.nixlore.dev>
+In-Reply-To: <331628@nixpkgs.nixlore.dev>
+References: <331628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331628
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331628/commits/d9b57ba729bcaf22b9a8168ebaec94b645806e77
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Includes support for FFmpeg 7. We can’t use the release tag because of a Cargo build issue; see <https://github.com/russelltg/wl-screenrec/issues/77>. Hopefully there’ll be a new release tag soon.
+Includes support for FFmpeg 7. We can’t use
+the release tag because of a Cargo build issue; see
+<https://github.com/russelltg/wl-screenrec/issues/77>. Hopefully
+there’ll be a new release tag soon.
 
 Diff: <https://github.com/russelltg/wl-screenrec/compare/v0.1.3...b817accf1d4f2373cb6f466f760de35e5b8626bd>
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/wayland/wl-screenrec/default.nix | 12 ++++++------
+ pkgs/top-level/all-packages.nix             |  4 +---
+ 2 files changed, 7 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331628
-base-commit: ecf7c683c21655a2c90bec49ce726aa6615a7d28
+diff --git a/pkgs/tools/wayland/wl-screenrec/default.nix b/pkgs/tools/wayland/wl-screenrec/default.nix
+index 2836d7fed2bb..2ffdbf95de1a 100644
+--- a/pkgs/tools/wayland/wl-screenrec/default.nix
++++ b/pkgs/tools/wayland/wl-screenrec/default.nix
+@@ -3,22 +3,22 @@
+ , fetchFromGitHub
+ , pkg-config
+ , libdrm
+-, ffmpeg
++, ffmpeg_7
+ , wayland
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wl-screenrec";
+-  version = "0.1.3";
++  version = "0.1.4-unstable-2024-07-28";
+ 
+   src = fetchFromGitHub {
+     owner = "russelltg";
+     repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-ThPZPV1GyMFRu94O9WwUpXbR4gnIML26K7TyIfXZlcI=";
++    rev = "b817accf1d4f2373cb6f466f760de35e5b8626bd";
++    hash = "sha256-07O2YM9dOHWzriM2+uiBWjEt2hKAuXtRtnKBuzb02Us=";
+   };
+ 
+-  cargoHash = "sha256-DtlVsUFKNKXcwqNvGvqkSKUE+kRHX8wajL4fR0c9ZuQ=";
++  cargoHash = "sha256-AYirjrnk8SGTXk5IjzCep2AQJYPbgHAOOf47MUDYj4k=";
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -28,7 +28,7 @@ rustPlatform.buildRustPackage rec {
+   buildInputs = [
+     wayland
+     libdrm
+-    ffmpeg
++    ffmpeg_7
+   ];
+ 
+   doCheck = false; # tests use host compositor, etc
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index b210c70cadb0..7bae99f18e38 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4654,9 +4654,7 @@ with pkgs;
+ 
+   wl-mirror = callPackage ../tools/wayland/wl-mirror { };
+ 
+-  wl-screenrec = callPackage ../tools/wayland/wl-screenrec {
+-    ffmpeg = ffmpeg_6;
+-  };
++  wl-screenrec = callPackage ../tools/wayland/wl-screenrec { };
+ 
+   wleave = callPackage ../tools/wayland/wleave { };
+ 

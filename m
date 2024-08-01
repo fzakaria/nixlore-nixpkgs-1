@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pywaze: 1.0.2 -> 1.1.0
-Date: Thu, 01 Aug 2024 23:11:08 +0000
-Message-ID: <331631.patch.c5e72a3ce5c4@nixpkgs.nixlore.dev>
-In-Reply-To: <331631@nixpkgs.nixlore.dev>
-References: <331631@nixpkgs.nixlore.dev>
+Subject: Warning during kernel build
+Date: Thu, 01 Aug 2024 23:13:48 +0000
+Message-ID: <331632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331631/commits/c5e72a3ce5c45281287d2828387c5afb072de6d1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331632
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pywaze/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+When building 6.10.2, I got a massive amount of warnings like this:
 
-diff --git a/pkgs/development/python-modules/pywaze/default.nix b/pkgs/development/python-modules/pywaze/default.nix
-index ed985d23323d..081db245b8c2 100644
---- a/pkgs/development/python-modules/pywaze/default.nix
-+++ b/pkgs/development/python-modules/pywaze/default.nix
-@@ -12,16 +12,16 @@
- 
- buildPythonPackage rec {
-   pname = "pywaze";
--  version = "1.0.2";
-+  version = "1.1.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "eifinger";
-     repo = "pywaze";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-fShfnfYhUtthwHSFYIFj2cWE9dZXakTrfqiR3AL2nb8=";
-+    hash = "sha256-XE+VdxUjq8KBSIU6rUlBweKEkZD3gqJuy9J4u9JVy7Q=";
-   };
- 
-   postPatch = ''
+```
+LD [M]  arch/x86/events/amd/amd-uncore.ko
+cc1: warning: /nix/store/4aa0bwr93jdh1bj0l2pjzfmzyw869wg2-linux-6.10.2.tar.xz: not a directory
+```
+
+I'm not sure if this is an upstream issue or something we do in nixpkgs, I can try a kernel build outside nix to check, but I won't be able to do that before another week, so I already wanted to post this here.
+
+Ping @K900 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331632

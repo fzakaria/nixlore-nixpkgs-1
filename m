@@ -1,49 +1,94 @@
-From: "DCsunset" <DCsunset@users.noreply.github.com>
+From: "DCsunset" <DCsunset@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] step-cli: install shell completion
-Date: Thu, 01 Aug 2024 22:56:13 +0000
-Message-ID: <331629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] step-cli: format package.nix with nixfmt
+Date: Thu, 01 Aug 2024 22:56:14 +0000
+Message-ID: <331629.patch.fc7a83f8b62e@nixpkgs.nixlore.dev>
+In-Reply-To: <331629@nixpkgs.nixlore.dev>
+References: <331629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331629/commits/fc7a83f8b62e90de5679e993d4d49ca014ea013d
 X-GitHub-Login: DCsunset
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR formats the code using `nixfmt` and installs shell completion for bash, zsh, and fish.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/step-cli/package.nix | 61 ++++++++++++++--------------
+ 1 file changed, 31 insertions(+), 30 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331629
-base-commit: c6a4f2c6cd5c9a62f86eeb8ef6ea7bdfb0113200
+diff --git a/pkgs/by-name/st/step-cli/package.nix b/pkgs/by-name/st/step-cli/package.nix
+index d0d4aacce489..ce3793463590 100644
+--- a/pkgs/by-name/st/step-cli/package.nix
++++ b/pkgs/by-name/st/step-cli/package.nix
+@@ -2,40 +2,41 @@
+   lib,
+   buildGoModule,
+   fetchFromGitHub,
+-}: let
++}:
++let
+   version = "0.27.2";
+ in
+-  buildGoModule {
+-    pname = "step-cli";
+-    inherit version;
++buildGoModule {
++  pname = "step-cli";
++  inherit version;
+ 
+-    src = fetchFromGitHub {
+-      owner = "smallstep";
+-      repo = "cli";
+-      rev = "refs/tags/v${version}";
+-      hash = "sha256-9w7rUtlLa1kl9oVboWZWj4eoZh+pPdGsEEQDWYdEMns=";
+-    };
++  src = fetchFromGitHub {
++    owner = "smallstep";
++    repo = "cli";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-9w7rUtlLa1kl9oVboWZWj4eoZh+pPdGsEEQDWYdEMns=";
++  };
+ 
+-    ldflags = [
+-      "-w"
+-      "-s"
+-      "-X=main.Version=${version}"
+-    ];
++  ldflags = [
++    "-w"
++    "-s"
++    "-X=main.Version=${version}"
++  ];
+ 
+-    preCheck = ''
+-      # Tries to connect to smallstep.com
+-      rm command/certificate/remote_test.go
+-    '';
++  preCheck = ''
++    # Tries to connect to smallstep.com
++    rm command/certificate/remote_test.go
++  '';
+ 
+-    vendorHash = "sha256-GD9TAvWqE3nvgVpoy/4CkkdVxliNMy+GNBXJtGSNVqo=";
++  vendorHash = "sha256-GD9TAvWqE3nvgVpoy/4CkkdVxliNMy+GNBXJtGSNVqo=";
+ 
+-    meta = {
+-      description = "Zero trust swiss army knife for working with X509, OAuth, JWT, OATH OTP, etc";
+-      homepage = "https://smallstep.com/cli/";
+-      changelog = "https://github.com/smallstep/cli/blob/v${version}/CHANGELOG.md";
+-      license = lib.licenses.asl20;
+-      maintainers = with lib.maintainers; [isabelroses];
+-      platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-      mainProgram = "step";
+-    };
+-  }
++  meta = {
++    description = "Zero trust swiss army knife for working with X509, OAuth, JWT, OATH OTP, etc";
++    homepage = "https://smallstep.com/cli/";
++    changelog = "https://github.com/smallstep/cli/blob/v${version}/CHANGELOG.md";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ isabelroses ];
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    mainProgram = "step";
++  };
++}

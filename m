@@ -1,32 +1,31 @@
-From: "d-brasher" <d-brasher@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] material-maker: init at 1.3
-Date: Thu, 01 Aug 2024 20:40:48 +0000
-Message-ID: <331491.rc1700816385@nixpkgs.nixlore.dev>
-In-Reply-To: <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
-References: <331491@nixpkgs.nixlore.dev> <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nexusmods-app: refactor the unfree variant
+Date: Thu, 01 Aug 2024 20:46:02 +0000
+Message-ID: <331355.rc1700822678@nixpkgs.nixlore.dev>
+In-Reply-To: <331355.rc1700780524@nixpkgs.nixlore.dev>
+References: <331355@nixpkgs.nixlore.dev> <331355.rc1700780524@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#discussion_r1700816385
-X-GitHub-Login: d-brasher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331355#discussion_r1700822678
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ma/material-maker/package.nix b/pkgs/by-name/ma/material-maker/package.nix
-> @@ -0,0 +1,116 @@
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -1,26 +1,21 @@
 > [...]
-> +    + lib.optionalString stdenv.isDarwin ''
-> +      mkdir -p $out/Applications
-> +      cp -R *.app $out/Applications
-> +    ''
-> +    + ''
-> +      runHook postInstall
-> +    '';
-> +
+> +  fetchFromGitHub,
+> +  fontconfig,
+> +  libICE,
+> +  libSM,
+> +  libX11,
+> +  nexusmods-app,
+> +  runCommand,
+> +  pname ? "nexusmods-app",
 
-```suggestion
+> I also prefer how the former is intrinsically clear about its purpose.
 
-passthru.updateScript = nix-update-script { };
-```
+I prefer how the latter is more clear about the thing I care about. But of course people care about different things. :grin:
 
-To semi-automate update of this package. (I haven't tested if it works tho)
+I still prefer the original design, but I'll let other reviewers decide.

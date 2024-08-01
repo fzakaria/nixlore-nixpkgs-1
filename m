@@ -1,72 +1,49 @@
-From: "abalu" <abalu@greenkeypartners.io>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] Add expressive vector engine
-Date: Thu, 01 Aug 2024 17:48:45 +0000
-Message-ID: <331570.patch.97053262cd22@nixpkgs.nixlore.dev>
-In-Reply-To: <331570@nixpkgs.nixlore.dev>
-References: <331570@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yt-dlp: 2024.7.25 -> 2024.8.1
+Date: Thu, 01 Aug 2024 17:52:21 +0000
+Message-ID: <331571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331570/commits/97053262cd226b1aba9595bf1142c831488773fe
-X-GitHub-Login: asishbalu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331571
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ex/expressive-vector-engine/package.nix   | 47 +++++++++++++++++++
- 1 file changed, 47 insertions(+)
- create mode 100644 pkgs/by-name/ex/expressive-vector-engine/package.nix
+Changelog: https://github.com/yt-dlp/yt-dlp/releases/tag/2024.8.1
 
-diff --git a/pkgs/by-name/ex/expressive-vector-engine/package.nix b/pkgs/by-name/ex/expressive-vector-engine/package.nix
-new file mode 100644
-index 000000000000..8cacb8881c9c
---- /dev/null
-+++ b/pkgs/by-name/ex/expressive-vector-engine/package.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  stdenv,
-+
-+  fetchFromGitHub,
-+
-+  cmake,
-+  ninja,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "expressive-vector-engine";
-+  version = "2024-07-23";
-+
-+  src = fetchFromGitHub {
-+    owner = "jfalcou";
-+    repo = "eve";
-+    rev = "df1cac9ccc510ce9841501fbbe6a166a6e7ad5ae";
-+    hash = "sha256-prtzUc1hlskQPv7FI5B0PEEVsq3nolYM48DjNO+bwxU=";
-+  };
-+
-+  outputs = [ "out" "dev" ];
-+
-+  nativeBuildInputs = [
-+    cmake
-+    ninja
-+  ];
-+
-+  cmakeFlags = [
-+    (lib.cmakeBool "BUILD_SHARED_LIBS" (!stdenv.hostPlatform.isStatic))
-+  ];
-+
-+  doCheck = false; #TODO
-+
-+  enableParallelBuilding = true;
-+
-+  postInstall = ''
-+    moveToOutput "lib/*/*.cmake" "$dev"
-+  '';
-+
-+  meta = {
-+    description = ''
-+      Expressive Vector Engine - SIMD in C++ Goes Brrrr
-+    '';
-+    # TODO maintainer, nix@greenkeypartners.io?
-+  };
-+})
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331571
+base-commit: a19590dd697f7c4bc41660a052bfd366acc54f8d

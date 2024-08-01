@@ -1,49 +1,97 @@
-From: "torgeirsh" <torgeirsh@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [24.05] haskellPackages.avro: unbreak with upstream patch
-Date: Thu, 01 Aug 2024 08:51:48 +0000
-Message-ID: <331483@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.avro: unbreak with upstream patch
+Date: Thu, 01 Aug 2024 08:51:49 +0000
+Message-ID: <331483.patch.6d2033ee8cfd@nixpkgs.nixlore.dev>
+In-Reply-To: <331483@nixpkgs.nixlore.dev>
+References: <331483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331483
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331483/commits/6d2033ee8cfdff04343601f361aed024b9e8dc4f
 X-GitHub-Login: torgeirsh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Backport https://github.com/NixOS/nixpkgs/pull/328772.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/haskell-modules/configuration-common.nix   | 6 ++++++
+ .../haskell-modules/configuration-hackage2nix/broken.yaml   | 1 -
+ .../configuration-hackage2nix/transitive-broken.yaml        | 2 --
+ pkgs/development/haskell-modules/hackage-packages.nix       | 4 ----
+ 4 files changed, 6 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331483
-base-commit: b27b762db686efc0b1b46d6db02487b6d6bb089c
+diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
+index 98766bbb959d..55717a89bf9f 100644
+--- a/pkgs/development/haskell-modules/configuration-common.nix
++++ b/pkgs/development/haskell-modules/configuration-common.nix
+@@ -3125,4 +3125,10 @@ self: super: {
+     hash = "sha256-tFOWpjGmZANC7H82QapZ36raaNWuZ6F3BgjxnfTXpMs=";
+   }) super.proto3-wire;
+ 
++  # https://github.com/haskell-works/avro/pull/195
++  avro = appendPatch (pkgs.fetchpatch {
++    url = "https://github.com/haskell-works/avro/commit/5f6eb1ec8c8bac325d84b44757d4e2f8608d6939.patch";
++    sha256 = "sha256-1QEaoO8BTdvfFzMrybrf0v7cK0NbYrWOj4Mqexr+ylc=";
++  }) super.avro;
++
+ } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+index 642c0f6d2f80..4e7670ecf7c6 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
+@@ -311,7 +311,6 @@ broken-packages:
+   - avatar-generator # failure in job https://hydra.nixos.org/build/233214253 at 2023-09-02
+   - aviation-units # failure in job https://hydra.nixos.org/build/233245762 at 2023-09-02
+   - avl-static # failure in job https://hydra.nixos.org/build/233199062 at 2023-09-02
+-  - avro # failure in job https://hydra.nixos.org/build/252731168 at 2024-03-16
+   - avro-piper # failure in job https://hydra.nixos.org/build/233197510 at 2023-09-02
+   - avr-shake # failure in job https://hydra.nixos.org/build/233223187 at 2023-09-02
+   - avwx # failure in job https://hydra.nixos.org/build/233258167 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+index b048efbfb545..5a3f0fb4ee17 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/transitive-broken.yaml
+@@ -2266,7 +2266,6 @@ dont-distribute-packages:
+  - hw-json-lens
+  - hw-json-simple-cursor
+  - hw-json-standard-cursor
+- - hw-kafka-avro
+  - hw-polysemy
+  - hw-uri
+  - hworker-ses
+@@ -2521,7 +2520,6 @@ dont-distribute-packages:
+  - lang
+  - language-Modula2
+  - language-ats
+- - language-avro
+  - language-boogie
+  - language-ecmascript-analysis
+  - language-eiffel
+diff --git a/pkgs/development/haskell-modules/hackage-packages.nix b/pkgs/development/haskell-modules/hackage-packages.nix
+index 65af29820ef1..9454015aae7b 100644
+--- a/pkgs/development/haskell-modules/hackage-packages.nix
++++ b/pkgs/development/haskell-modules/hackage-packages.nix
+@@ -43751,8 +43751,6 @@ self: {
+        ];
+        description = "Avro serialization support for Haskell";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+-       broken = true;
+      }) {};
+ 
+   "avro-piper" = callPackage
+@@ -167382,7 +167380,6 @@ self: {
+        testHaskellDepends = [ base hedgehog hspec hw-hspec-hedgehog ];
+        description = "Avro support for Kafka infrastructure";
+        license = lib.licenses.bsd3;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "hw-kafka-client" = callPackage
+@@ -185392,7 +185389,6 @@ self: {
+        ];
+        description = "Language definition and parser for AVRO files";
+        license = lib.licenses.asl20;
+-       hydraPlatforms = lib.platforms.none;
+      }) {};
+ 
+   "language-bash" = callPackage

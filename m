@@ -1,85 +1,31 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] pretix.plugins.zugferd: init at 2.2.0
-Date: Thu, 01 Aug 2024 01:07:52 +0000
-Message-ID: <331406.patch.83d3dd1c4a62@nixpkgs.nixlore.dev>
-In-Reply-To: <331406@nixpkgs.nixlore.dev>
-References: <331406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDotnetModule: add `finalAttrs` support
+Date: Thu, 01 Aug 2024 01:10:29 +0000
+Message-ID: <331398.rc1699262132@nixpkgs.nixlore.dev>
+In-Reply-To: <331398.rc1699256436@nixpkgs.nixlore.dev>
+References: <331398@nixpkgs.nixlore.dev> <331398.rc1699256436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331406/commits/83d3dd1c4a62dec5d46349faec863b319e127eec
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331398#discussion_r1699262132
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Annotate pretix' invoices with ZUGFeRD data
----
- pkgs/by-name/pr/pretix/plugins/default.nix |  2 +
- pkgs/by-name/pr/pretix/plugins/zugferd.nix | 47 ++++++++++++++++++++++
- 2 files changed, 49 insertions(+)
- create mode 100644 pkgs/by-name/pr/pretix/plugins/zugferd.nix
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+> @@ -13,210 +13,221 @@
+> [...]
+> -})
+> +  fnOrAttrs:
+> +    stdenvNoCC.mkDerivation (finalAttrs:
+> +      let
+> +        _args =
+> +          if builtins.isFunction fnOrAttrs
+> +          then fnOrAttrs finalAttrs
+> +          else fnOrAttrs;
 
-diff --git a/pkgs/by-name/pr/pretix/plugins/default.nix b/pkgs/by-name/pr/pretix/plugins/default.nix
-index 70e643705c00..a60316e521e4 100644
---- a/pkgs/by-name/pr/pretix/plugins/default.nix
-+++ b/pkgs/by-name/pr/pretix/plugins/default.nix
-@@ -10,4 +10,6 @@
-   reluctant-stripe = callPackage ./reluctant-stripe.nix { };
- 
-   stretchgoals = callPackage ./stretchgoals.nix { };
-+
-+  zugferd = callPackage ./zugferd.nix { };
- }
-diff --git a/pkgs/by-name/pr/pretix/plugins/zugferd.nix b/pkgs/by-name/pr/pretix/plugins/zugferd.nix
-new file mode 100644
-index 000000000000..3255eeb78bd3
---- /dev/null
-+++ b/pkgs/by-name/pr/pretix/plugins/zugferd.nix
-@@ -0,0 +1,47 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  pretix-plugin-build,
-+  setuptools,
-+  drafthorse,
-+  ghostscript_headless,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pretix-zugferd";
-+  version = "2.2.0";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "pretix";
-+    repo = "pretix-zugferd";
-+    rev = "v${version}";
-+    hash = "sha256-ozFDNIA+0feHrHHvxcf+6Jh4L83svmPEE/rerd4Yim8=";
-+  };
-+
-+  postPatch = ''
-+    substituteInPlace pretix_zugferd/invoice.py \
-+      --replace-fail 'fallback="gs"' 'fallback="${lib.getExe ghostscript_headless}"'
-+  '';
-+
-+  pythonRelaxDeps = [ "drafthorse" ];
-+
-+  build-system = [
-+    pretix-plugin-build
-+    setuptools
-+  ];
-+
-+  dependencies = [ drafthorse ];
-+
-+  doCheck = false; # no tests
-+
-+  pythonImportsCheck = [ "pretix_zugferd" ];
-+
-+  meta = with lib; {
-+    description = "Annotate pretix' invoices with ZUGFeRD data";
-+    homepage = "https://github.com/pretix/pretix-zugferd";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ hexa ];
-+  };
-+}
+Sorry, I should probably be asleep so I'm struggling to make myself clear! :zzz: 
+
+I mean that package maintainers would probably expect attrs that are passed to `buildDotnetModule` but not known to `mkDerivation` to be present in the `finalAttrs` they see in their package. Even if they're not present in the _underlying_ `finalAttrs` provided by `mkDerivation`?
+
+I guess if we're only removing `"nugetDeps"` and if `mkDerivation` includes any arbitrary/unknown attrs in `finalAttrs` then this may be a non-issue currently though?

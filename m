@@ -1,17 +1,25 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python312Packages.opentelemetry-api: 1.25.0 -> 1.26.0; opentelemetry-instrumentation: 0.46b0 -> 0.47b0
-Date: Thu, 01 Aug 2024 00:59:44 +0000
-Message-ID: <330418.c2261739544@nixpkgs.nixlore.dev>
-In-Reply-To: <330418@nixpkgs.nixlore.dev>
-References: <330418@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libabigail: 2.1 -> 2.5
+Date: Thu, 01 Aug 2024 00:59:45 +0000
+Message-ID: <330073.c2261739550@nixpkgs.nixlore.dev>
+In-Reply-To: <330073@nixpkgs.nixlore.dev>
+References: <330073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330418#issuecomment-2261739544
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330073#issuecomment-2261739550
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The number of rebuilds has increased due to the home-assistant test and aiobotocore type stubs, but both are light and I will merge them into master.
-However, I have yet to see the reason of the failures due to this update.
-You can see the logs from my nixpkgs-review results, so please check when you have time.
+Result of `nixpkgs-review pr 330073` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- gvm-libs
+- libabigail
+- libabigail.bin
+- libabigail.dev
+- openvas-scanner
+- pg-gvm
+- radcli

@@ -1,19 +1,17 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] firefly-iii-data-importer: create nixos module for the data importer
-Date: Thu, 01 Aug 2024 15:26:15 +0000
-Message-ID: <331524.rc1700392598@nixpkgs.nixlore.dev>
-In-Reply-To: <331524.rc1700271851@nixpkgs.nixlore.dev>
-References: <331524@nixpkgs.nixlore.dev> <331524.rc1700271851@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.opentelemetry-instrumentation-psycopg2: init at 0.46b0
+Date: Thu, 01 Aug 2024 15:27:31 +0000
+Message-ID: <331536.r2213164577@nixpkgs.nixlore.dev>
+In-Reply-To: <331536@nixpkgs.nixlore.dev>
+References: <331536@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331524#discussion_r1700392598
-X-GitHub-Login: litchipi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331536#pullrequestreview-2213164577
+X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
-> @@ -0,0 +1,58 @@
-> +{ config, lib, pkgs, ... }:
+Approved.
 
-Yup forgot about that indeed, thanks
+Reviewed-by: de11n <de11n@users.noreply.github.com>

@@ -1,27 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] python3Packages.mtcnn: init at 0.1.1; python3Packages.retinaface: init at 0.0.17; python3Packages.deepface: init at 0.0.92; python3Packages.tf-keras: fix dependencies
-Date: Thu, 01 Aug 2024 11:12:09 +0000
-Message-ID: <331179.rc1699967760@nixpkgs.nixlore.dev>
-In-Reply-To: <331179.patch.7a22485731a0@nixpkgs.nixlore.dev>
-References: <331179@nixpkgs.nixlore.dev> <331179.patch.7a22485731a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-modules: 0.16.6 -> 0.16.8
+Date: Thu, 01 Aug 2024 11:12:12 +0000
+Message-ID: <331502.merged.1722510732@nixpkgs.nixlore.dev>
+In-Reply-To: <331502@nixpkgs.nixlore.dev>
+References: <331502@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331179#discussion_r1699967760
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331502
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/mtcnn/default.nix b/pkgs/development/python-modules/mtcnn/default.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +  pytestCheckHook,
-> +}:
-> +
-> +buildPythonPackage {
-> +  pname = "mtcnn";
-> +  version = "0.1.1";
-> +  pyproject = true;
-> +  build-system = [ setuptools ];
-
-This should go after `postPatch` and before `dependencies`.
+Merged into master as 5adeff301895949ddf0b08b3c435734b1d2a431b.

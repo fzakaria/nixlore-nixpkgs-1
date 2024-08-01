@@ -1,27 +1,21 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nc4nix: 0-unstable-2024-03-01 -> 0-unstable-2024-08-01
-Date: Thu, 01 Aug 2024 11:24:17 +0000
-Message-ID: <331507.rc1699981393@nixpkgs.nixlore.dev>
-In-Reply-To: <331507.rc1699972198@nixpkgs.nixlore.dev>
-References: <331507@nixpkgs.nixlore.dev> <331507.rc1699972198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] sequoia-sq: 0.34.0 -> 0.37.0
+Date: Thu, 01 Aug 2024 11:24:38 +0000
+Message-ID: <331099.c2262800754@nixpkgs.nixlore.dev>
+In-Reply-To: <331099@nixpkgs.nixlore.dev>
+References: <331099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331507#discussion_r1699981393
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331099#issuecomment-2262800754
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/generate.sh b/pkgs/servers/nextcloud/packages/generate.sh
-> @@ -1,64 +1,14 @@
-> [...]
-> -"hash": "$HASH",
-> -"url": "$URL",
-> -"version": "$VERSION",
-> -"description": $DESCRIPTION,
-> -"homepage": "$HOMEPAGE"
-> -},
-> -EOF
-> +APPS=`cat nextcloud-apps.json | jq -r 'keys|.[]' | sed -z 's/\n/,/g;s/,$/\n/'`
+Result of `nixpkgs-review pr 331099` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I didn't touch this file except for reverting previous commits. Let's not make extra changes.
+  3 packages built:
+
+- sequoia-sq
+- sequoia-sqv
+- sequoia-wot

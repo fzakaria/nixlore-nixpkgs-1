@@ -1,39 +1,35 @@
-From: "Aaron Jheng" <wentworth@outlook.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] txtpbfmt: 0-unstable-2024-04-16 -> 0-unstable-2024-06-11
-Date: Thu, 01 Aug 2024 11:07:14 +0000
-Message-ID: <331505.patch.00a6ef358ae4@nixpkgs.nixlore.dev>
-In-Reply-To: <331505@nixpkgs.nixlore.dev>
-References: <331505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-maker: init at 1.3
+Date: Thu, 01 Aug 2024 11:08:08 +0000
+Message-ID: <331491.rc1699963455@nixpkgs.nixlore.dev>
+In-Reply-To: <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
+References: <331491@nixpkgs.nixlore.dev> <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331505/commits/00a6ef358ae4a46735955626cd7a707ab82be707
-X-GitHub-Login: aaronjheng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#discussion_r1699963455
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tx/txtpbfmt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ma/material-maker/package.nix b/pkgs/by-name/ma/material-maker/package.nix
+> @@ -0,0 +1,140 @@
+> [...]
+> +  libXfixes,
+> +  libXi,
+> +  libXinerama,
+> +  libXrandr,
+> +  libXrender,
+> +  zlib,
+> +  udev,
+> +}:
 
-diff --git a/pkgs/by-name/tx/txtpbfmt/package.nix b/pkgs/by-name/tx/txtpbfmt/package.nix
-index d08fe67330a2..88c04d5803f8 100644
---- a/pkgs/by-name/tx/txtpbfmt/package.nix
-+++ b/pkgs/by-name/tx/txtpbfmt/package.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule {
-   pname = "txtpbfmt";
--  version = "0-unstable-2024-04-16";
-+  version = "0-unstable-2024-06-11";
- 
-   src = fetchFromGitHub {
-     owner = "protocolbuffers";
-     repo = "txtpbfmt";
--    rev = "1e18ef0a7fdc4d28b9223d2d50b4b2be7024519e";
--    hash = "sha256-L96aEAlPvdBXxAbH8IszQK0r7ouICmFrkHtTJe/dD+E=";
-+    rev = "dedd929c1c222fd4d895cda0e1c87b940262b1f5";
-+    hash = "sha256-L9btIjcQ3XMPzUrizoSEJ/Zj2xWphFAka3qtzm2mxP4=";
-   };
- 
-   vendorHash = "sha256-IdD+R8plU4/e9fQaGSM5hJxyMECb6hED0Qg8afwHKbY=";
+For fetching the source, we need a variable for the version, but with an underscore instead of a dot:
+
+```suggestion
+}:
+let
+  version = "1.3";
+  versionUnderscore = "${lib.replaceStrings [ "." ] [ "_" ] version}";
+in
+```

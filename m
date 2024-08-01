@@ -1,51 +1,144 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] python311Packages.python-{watcherclient,zaqarclient,zunclient}: init
-Date: Thu, 01 Aug 2024 21:23:28 +0000
-Message-ID: <331610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] python311Packages.python-zaqarclient: init at 2.7.0
+Date: Thu, 01 Aug 2024 21:23:29 +0000
+Message-ID: <331610.patch.c4ff89b0002b@nixpkgs.nixlore.dev>
+In-Reply-To: <331610@nixpkgs.nixlore.dev>
+References: <331610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331610/commits/c4ff89b0002b9da9e7d97aeaa2774590f6922f41
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-* https://opendev.org/openstack/python-watcherclient
-* https://opendev.org/openstack/python-zaqarclient
-* https://opendev.org/openstack/python-zunclient
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://opendev.org/openstack/python-zaqarclient
+https://docs.openstack.org/python-zaqarclient/latest/
 ---
+ .../python-openstackclient/default.nix        |  2 +
+ .../python-zaqarclient/default.nix            | 82 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 86 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-zaqarclient/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331610
-base-commit: 81f25b10831114a4f3a7c1c1206a678b3f6bc7d4
+diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
+index 3a1a3a56ae95..d54b7d906d2f 100644
+--- a/pkgs/development/python-modules/python-openstackclient/default.nix
++++ b/pkgs/development/python-modules/python-openstackclient/default.nix
+@@ -17,6 +17,7 @@
+   python-mistralclient,
+   python-neutronclient,
+   python-openstackclient,
++  python-zaqarclient,
+   requests-mock,
+   requests,
+   setuptools,
+@@ -79,6 +80,7 @@ buildPythonPackage rec {
+         python-manilaclient
+         python-mistralclient
+         python-neutronclient
++        python-zaqarclient
+       ];
+     };
+     tests.version = testers.testVersion {
+diff --git a/pkgs/development/python-modules/python-zaqarclient/default.nix b/pkgs/development/python-modules/python-zaqarclient/default.nix
+new file mode 100644
+index 000000000000..ee8c99b6b642
+--- /dev/null
++++ b/pkgs/development/python-modules/python-zaqarclient/default.nix
+@@ -0,0 +1,82 @@
++{
++  lib,
++  buildPythonPackage,
++  ddt,
++  fetchFromGitHub,
++  jsonschema,
++  keystoneauth1,
++  openstackdocstheme,
++  osc-lib,
++  oslo-i18n,
++  oslo-log,
++  oslo-utils,
++  pbr,
++  pythonOlder,
++  requests-mock,
++  requests,
++  setuptools,
++  sphinxHook,
++  stestr,
++  stevedore,
++}:
++
++buildPythonPackage rec {
++  pname = "python-zaqarclient";
++  version = "2.7.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "openstack";
++    repo = "python-zaqarclient";
++    rev = "refs/tags/${version}";
++    hash = "sha256-WphTlqhrwxg5g88NH1W4b3uLAxLImnS34hDrlJjWeEU=";
++  };
++
++  env.PBR_VERSION = version;
++
++  build-system = [
++    pbr
++    setuptools
++  ];
++
++  nativeBuildInputs = [
++    openstackdocstheme
++    sphinxHook
++  ];
++
++  sphinxBuilders = [ "man" ];
++
++  dependencies = [
++    jsonschema
++    keystoneauth1
++    osc-lib
++    oslo-i18n
++    oslo-log
++    oslo-utils
++    requests
++    stevedore
++  ];
++
++  nativeCheckInputs = [
++    ddt
++    requests-mock
++    stestr
++  ];
++
++  checkPhase = ''
++    runHook preCheck
++    stestr run
++    runHook postCheck
++  '';
++
++  pythonImportsCheck = [ "zaqarclient" ];
++
++  meta = {
++    homepage = "https://opendev.org/openstack/python-zaqarclient";
++    description = "Client library for OpenStack Zaqar API";
++    license = lib.licenses.asl20;
++    maintainers = lib.teams.openstack.members;
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fb1c6cdddf59..07bbb8a3f241 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12856,6 +12856,8 @@ self: super: with self; {
+ 
+   python-xz = callPackage ../development/python-modules/python-xz { };
+ 
++  python-zaqarclient = callPackage ../development/python-modules/python-zaqarclient { };
++
+   python-zbar = callPackage ../development/python-modules/python-zbar { };
+ 
+   pythran = callPackage ../development/python-modules/pythran {

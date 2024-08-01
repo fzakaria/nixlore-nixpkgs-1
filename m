@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] imagemagick: 7.1.1-35 -> 7.1.1-36
-Date: Thu, 01 Aug 2024 21:43:07 +0000
-Message-ID: <331379.c2264063388@nixpkgs.nixlore.dev>
-In-Reply-To: <331379@nixpkgs.nixlore.dev>
-References: <331379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nexusmods-app: refactor the unfree variant
+Date: Thu, 01 Aug 2024 21:47:23 +0000
+Message-ID: <331355.rc1700905697@nixpkgs.nixlore.dev>
+In-Reply-To: <331355.rc1700781567@nixpkgs.nixlore.dev>
+References: <331355@nixpkgs.nixlore.dev> <331355.rc1700781567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331379#issuecomment-2264063388
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331355#discussion_r1700905697
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #331617
+> diff --git a/pkgs/by-name/ne/nexusmods-app/package.nix b/pkgs/by-name/ne/nexusmods-app/package.nix
+> @@ -1,26 +1,21 @@
+> [...]
+> -, libICE
+> -, libSM
+> -, libX11
+> -, nexusmods-app
+> -, runCommand
+> -, enableUnfree ? false # Set to true to support RAR format mods
+> +{
+> +  lib,
+
+I'll fix this tomorrow, heading to sleep now.
+
+Thanks for your feedback!

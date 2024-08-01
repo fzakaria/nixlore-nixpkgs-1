@@ -1,27 +1,27 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] weblate: init at 5.6.2, add module
-Date: Thu, 01 Aug 2024 12:35:09 +0000
-Message-ID: <325541.rc1700065302@nixpkgs.nixlore.dev>
-In-Reply-To: <325541.rc1695249386@nixpkgs.nixlore.dev>
-References: <325541@nixpkgs.nixlore.dev> <325541.rc1695249386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miru: added passthru.updateScript
+Date: Thu, 01 Aug 2024 12:44:05 +0000
+Message-ID: <325352.rc1700076609@nixpkgs.nixlore.dev>
+In-Reply-To: <325352.rc1689983892@nixpkgs.nixlore.dev>
+References: <325352@nixpkgs.nixlore.dev> <325352.rc1689983892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1700065302
-X-GitHub-Login: erictapen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325352#discussion_r1700076609
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/phply/default.nix b/pkgs/development/python-modules/phply/default.nix
-> @@ -0,0 +1,31 @@
+> diff --git a/pkgs/by-name/mi/miru/update.sh b/pkgs/by-name/mi/miru/update.sh
+> @@ -0,0 +1,52 @@
 > [...]
-> +    sha256 = "sha256-Cyd3TShfUHo0RYBaBfj7KZj1bXCScPeLiSCLZbDYSRc=";
-> +  };
 > +
-> +  dependencies = [ ply ];
+> +set -euo pipefail
 > +
-> +  nativeCheckInputs = [ pytestCheckHook ];
-> +
-> +  pythonImportsCheck = [ "phply" ];
+> +ROOT="$(dirname "$(readlink -f "$0")")"
+> +if [[ ! "$(basename $ROOT)" == "miru" || ! -f "$ROOT/package.nix" ]]; then
+> +    echo "error: Not in the miru folder" >&2
+> +    exit 1
+> +fi
 
-Thanks, done.
+please note the `-u`, which will call the `passthru.updateScript`

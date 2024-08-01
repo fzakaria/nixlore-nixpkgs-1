@@ -1,40 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicy-parser-generator: 1.10.1 -> 1.11.0
-Date: Thu, 01 Aug 2024 00:54:29 +0000
-Message-ID: <331405.patch.d8ef8e007626@nixpkgs.nixlore.dev>
-In-Reply-To: <331405@nixpkgs.nixlore.dev>
-References: <331405@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] buildDotnetModule: add `finalAttrs` support
+Date: Thu, 01 Aug 2024 00:58:41 +0000
+Message-ID: <331398.rc1699256436@nixpkgs.nixlore.dev>
+In-Reply-To: <331398.patch.79d26048de8e@nixpkgs.nixlore.dev>
+References: <331398@nixpkgs.nixlore.dev> <331398.patch.79d26048de8e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331405/commits/d8ef8e007626da114673bd73c4eb7bc4de87a9df
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331398#discussion_r1699256436
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/parsing/spicy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/dotnet/build-dotnet-module/default.nix b/pkgs/build-support/dotnet/build-dotnet-module/default.nix
+> @@ -13,210 +13,221 @@
+> [...]
+> -})
+> +  fnOrAttrs:
+> +    stdenvNoCC.mkDerivation (finalAttrs:
+> +      let
+> +        _args =
+> +          if builtins.isFunction fnOrAttrs
+> +          then fnOrAttrs finalAttrs
+> +          else fnOrAttrs;
 
-diff --git a/pkgs/development/tools/parsing/spicy/default.nix b/pkgs/development/tools/parsing/spicy/default.nix
-index f9ef5f37df24..0cb424fdca64 100644
---- a/pkgs/development/tools/parsing/spicy/default.nix
-+++ b/pkgs/development/tools/parsing/spicy/default.nix
-@@ -11,7 +11,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "spicy";
--  version = "1.10.1";
-+  version = "1.11.0";
- 
-   strictDeps = true;
- 
-@@ -19,7 +19,7 @@ stdenv.mkDerivation rec {
-     owner = "zeek";
-     repo = "spicy";
-     rev = "v${version}";
--    hash = "sha256-D7DWZDZH3/PFggMxsr+x5S1B6SV5E8xpJoXfGcDelKs=";
-+    hash = "sha256-zndqNd4CTzXuDkkc6uzjwKdUnypnV/4NppcVJ0N3S1U=";
-     fetchSubmodules = true;
-   };
- 
+Would it make sense for the `finalAttrs` passed to the supplied fn to be different from the `finalAttrs` from the underlying `mkDerivation`?
+
+To put this another way, is it confusing for the dotnet-specific arguments to _not_ be present in the `finalAttrs` seen by calling packages?
+
+I wonder if this should be doing something like `fnOrAttrs (_args // finalAttrs)`, although I'm not sure that would be lazy enough to avoid infinite recursion...

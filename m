@@ -1,21 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glsl_analyzer: 1.4.5 -> 1.5.1
-Date: Thu, 01 Aug 2024 08:46:06 +0000
-Message-ID: <331369.c2262409718@nixpkgs.nixlore.dev>
-In-Reply-To: <331369@nixpkgs.nixlore.dev>
-References: <331369@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/6] [Backport release-24.05] google-chrome: 127.0.6533.72 -> 127.0.6533.88
+Date: Thu, 01 Aug 2024 08:50:54 +0000
+Message-ID: <331482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331369#issuecomment-2262409718
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331482
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+## Description of changes
 
-Result of `nixpkgs-review pr 331369` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Manual backport of #331348 after the automatic backport failed.
 
-1 package built:
-
-- glsl_analyzer
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331482
+base-commit: b27b762db686efc0b1b46d6db02487b6d6bb089c

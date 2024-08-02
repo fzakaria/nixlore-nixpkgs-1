@@ -1,83 +1,81 @@
-From: "Hendrik Heil" <hendrik@heil.sh>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.opentelemetry-instrumentation-sqlalchemy: init at 0.46b0
-Date: Fri, 02 Aug 2024 07:59:25 +0000
-Message-ID: <331707.patch.a4d02aded21f@nixpkgs.nixlore.dev>
-In-Reply-To: <331707@nixpkgs.nixlore.dev>
-References: <331707@nixpkgs.nixlore.dev>
+Subject: Make `python312Packages.pip-tools` functional also outside of a python development environment?
+Date: Fri, 02 Aug 2024 08:00:29 +0000
+Message-ID: <331708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331707/commits/a4d02aded21f697ada6daf6e2ab4ed7cbd916d36
-X-GitHub-Login: hendrikheil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331708
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../default.nix                               | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
+## Issue description
 
-diff --git a/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix b/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
-new file mode 100644
-index 000000000000..3905c2a28363
---- /dev/null
-+++ b/pkgs/development/python-modules/opentelemetry-instrumentation-sqlalchemy/default.nix
-@@ -0,0 +1,44 @@
-+{
-+  buildPythonPackage,
-+  pythonOlder,
-+  pytestCheckHook,
-+  hatchling,
-+  sqlalchemy_1_4,
-+  aiosqlite,
-+  opentelemetry-api,
-+  opentelemetry-instrumentation,
-+  opentelemetry-semantic-conventions,
-+  opentelemetry-test-utils,
-+}:
-+
-+buildPythonPackage {
-+  inherit (opentelemetry-instrumentation) version src;
-+  pname = "opentelemetry-instrumentation-sqlalchemy";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.8";
-+
-+  sourceRoot = "${opentelemetry-instrumentation.src.name}/instrumentation/opentelemetry-instrumentation-sqlalchemy";
-+
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    sqlalchemy_1_4
-+    opentelemetry-api
-+    opentelemetry-instrumentation
-+    opentelemetry-semantic-conventions
-+  ];
-+
-+  nativeCheckInputs = [
-+    opentelemetry-test-utils
-+    pytestCheckHook
-+    aiosqlite
-+  ];
-+
-+  pythonImportsCheck = [ "opentelemetry.instrumentation.sqlalchemy" ];
-+
-+  meta = opentelemetry-instrumentation.meta // {
-+    homepage = "https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-sqlalchemy";
-+    description = "OpenTelemetry SQLAlchemy instrumentation";
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0896d469ea2a..b08c24ab0d6f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9506,6 +9506,8 @@ self: super: with self; {
- 
-   opentelemetry-instrumentation-psycopg2 = callPackage ../development/python-modules/opentelemetry-instrumentation-psycopg2 { };
- 
-+  opentelemetry-instrumentation-sqlalchemy = callPackage ../development/python-modules/opentelemetry-instrumentation-sqlalchemy { };
-+
-   opentelemetry-instrumentation-wsgi = callPackage ../development/python-modules/opentelemetry-instrumentation-wsgi { };
- 
-   opentelemetry-proto = callPackage ../development/python-modules/opentelemetry-proto { };
+So today I wanted to try something with `python312Packages.pip-tools` - without adding it to my flake development environment - just run a `pip-compile` command and that's it. Then I noticed that it is not functional as a standalone package, but only when the environment's `python` includes the `pip` tool which is not included by default in Nixpkgs' Python environments.
+
+### Steps to reproduce
+```sh
+nix shell nixpkgs#python312Packages.pip-tools --command pip-compile
+```
+Fails with:
+```
+Traceback (most recent call last):
+  File "/nix/store/hxsgpgig41wn3cmkmh0hmxfligp9f6cg-python3.12-pip-tools-7.4.1/bin/.pip-compile-wrapped", line 9, in <module>
+    sys.exit(cli())
+             ^^^^^
+  File "/nix/store/km5k1j2wffwn6wbyxnibd0w0yl2rcabw-python3.12-click-8.1.7/lib/python3.12/site-packages/click/core.py", line 1157, in __call__
+    return self.main(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/km5k1j2wffwn6wbyxnibd0w0yl2rcabw-python3.12-click-8.1.7/lib/python3.12/site-packages/click/core.py", line 1078, in main
+    rv = self.invoke(ctx)
+         ^^^^^^^^^^^^^^^^
+  File "/nix/store/km5k1j2wffwn6wbyxnibd0w0yl2rcabw-python3.12-click-8.1.7/lib/python3.12/site-packages/click/core.py", line 1434, in invoke
+    return ctx.invoke(self.callback, **ctx.params)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/km5k1j2wffwn6wbyxnibd0w0yl2rcabw-python3.12-click-8.1.7/lib/python3.12/site-packages/click/core.py", line 783, in invoke
+    return __callback(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/km5k1j2wffwn6wbyxnibd0w0yl2rcabw-python3.12-click-8.1.7/lib/python3.12/site-packages/click/decorators.py", line 33, in new_func
+    return f(get_current_context(), *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hxsgpgig41wn3cmkmh0hmxfligp9f6cg-python3.12-pip-tools-7.4.1/lib/python3.12/site-packages/piptools/scripts/compile.py", line 365, in cli
+    metadata = build_project_metadata(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/nix/store/hxsgpgig41wn3cmkmh0hmxfligp9f6cg-python3.12-pip-tools-7.4.1/lib/python3.12/site-packages/piptools/build.py", line 68, in build_project_metadata
+    with _create_project_builder(src_dir, isolated=isolated, quiet=quiet) as builder:
+  File "/nix/store/z7xxy35k7620hs6fn6la5fg2lgklv72l-python3-3.12.4/lib/python3.12/contextlib.py", line 137, in __enter__
+    return next(self.gen)
+           ^^^^^^^^^^^^^^
+  File "/nix/store/hxsgpgig41wn3cmkmh0hmxfligp9f6cg-python3.12-pip-tools-7.4.1/lib/python3.12/site-packages/piptools/build.py", line 104, in _create_project_builder
+    env.install(builder.build_system_requires)
+  File "/nix/store/8ra1diy7mbnpq2zvn4ppp38ngmkbpd85-python3.12-build-1.2.1/lib/python3.12/site-packages/build/env.py", line 136, in install
+    self._env_backend.install_requirements(requirements)
+  File "/nix/store/8ra1diy7mbnpq2zvn4ppp38ngmkbpd85-python3.12-build-1.2.1/lib/python3.12/site-packages/build/env.py", line 265, in install_requirements
+    run_subprocess(cmd)
+  File "/nix/store/8ra1diy7mbnpq2zvn4ppp38ngmkbpd85-python3.12-build-1.2.1/lib/python3.12/site-packages/build/_ctx.py", line 71, in run_subprocess
+    subprocess.run(cmd, capture_output=True, check=True, env=env)
+  File "/nix/store/z7xxy35k7620hs6fn6la5fg2lgklv72l-python3-3.12.4/lib/python3.12/subprocess.py", line 571, in run
+    raise CalledProcessError(retcode, process.args,
+subprocess.CalledProcessError: Command '['/nix/store/z7xxy35k7620hs6fn6la5fg2lgklv72l-python3-3.12.4/bin/python3.12', '-m', 'pip', '--python', '/tmp/build-env-6k1whgdi/bin/python', 'install', '--use-pep517', '--no-warn-script-location', '--no-compile', '-r', '/tmp/build-reqs-zm_l6f61.txt']' returned non-zero exit status 1.
+```
+Because the above `python` doesn't include the `-m` module `pip`. OTH:
+```sh
+nix shell \
+  --impure \
+  --expr '
+    (builtins.getFlake "nixpkgs").legacyPackages.${builtins.currentSystem}.python3.withPackages(
+      ps: [ ps.pip-tools ]
+    )
+  ' --command python -m piptools compile
+```
+Works, but it is not trivial to construct this command, and to interpret the error above and to figure out this is the natural workaround.
+
+## Proposed solution
+
+Perhaps we should add a top-level `pip-tools` attribute that will be a `python.withPackages` environment that includes `pip-tools`, and it will launch a `python -m piptools` and the rest of the arguments will be passed to this command? I want to hear your thoughts before implementing this:
+
+Maintainer: @zimbatm (author of https://github.com/NixOS/nixpkgs/pull/184326 : @SCOTT-HAMILTON )
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331708

@@ -1,37 +1,38 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] albert: use substituteInPlace instead of sed
-Date: Fri, 02 Aug 2024 09:11:56 +0000
-Message-ID: <331719.patch.532ba73a97a8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] albert: 0.24.3 -> 0.25.0
+Date: Fri, 02 Aug 2024 09:11:57 +0000
+Message-ID: <331719.patch.d563ec9a5d66@nixpkgs.nixlore.dev>
 In-Reply-To: <331719@nixpkgs.nixlore.dev>
 References: <331719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331719/commits/532ba73a97a88f0fcad8d86dc7fef9f50f9b4e33
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331719/commits/d563ec9a5d66c8bdf4979da30df577a61ef91d21
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is more robust and automatic to check if the file still exists in
-the same location and if we can still replace the string.
 ---
- pkgs/applications/misc/albert/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/applications/misc/albert/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
-index a3ddd48990ef..b0c10117baa9 100644
+index b0c10117baa9..ba33c8baa85b 100644
 --- a/pkgs/applications/misc/albert/default.nix
 +++ b/pkgs/applications/misc/albert/default.nix
-@@ -58,10 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
-   postPatch = ''
-     find -type f -name CMakeLists.txt -exec sed -i {} -e '/INSTALL_RPATH/d' \;
+@@ -21,13 +21,13 @@
  
--    # WARN: This is necessary for albert to detect the package libraries.
--    # Please check if the file below has changed upstream before updating.
--    sed -i src/app/qtpluginprovider.cpp \
--      -e "/QStringList install_paths;/a    install_paths << QFileInfo(\"$out/lib\").canonicalFilePath();"
-+    substituteInPlace src/app/qtpluginprovider.cpp \
-+      --replace-fail "QStringList install_paths;" "QStringList install_paths;${"\n"}install_paths << QFileInfo(\"$out/lib\").canonicalFilePath();"
-   '';
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "albert";
+-  version = "0.24.3";
++  version = "0.25.0";
  
-   postFixup = ''
+   src = fetchFromGitHub {
+     owner = "albertlauncher";
+     repo = "albert";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-9vR6G/9FSy1mqZCo19Mf0RuvW63DbnhEzp/h0p6eXqs=";
++    hash = "sha256-eowsQhaS9RGfsw157HahENuWUWtwkwyPNSFw135MW0c=";
+     fetchSubmodules = true;
+   };
+ 

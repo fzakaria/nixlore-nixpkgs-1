@@ -1,27 +1,17 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] turbo: 1.13.2 -> 2.0.11; modernize; adopt
-Date: Fri, 02 Aug 2024 07:43:34 +0000
-Message-ID: <328295.rc1701438358@nixpkgs.nixlore.dev>
-In-Reply-To: <328295.rc1694603905@nixpkgs.nixlore.dev>
-References: <328295@nixpkgs.nixlore.dev> <328295.rc1694603905@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2024 07:46:59 +0000
+Message-ID: <328295.c2264780494@nixpkgs.nixlore.dev>
+In-Reply-To: <328295@nixpkgs.nixlore.dev>
+References: <328295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328295#discussion_r1701438358
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328295#issuecomment-2264780494
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tu/turbo-unwrapped/package.nix b/pkgs/by-name/tu/turbo-unwrapped/package.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +  env = {
-> +    # nightly features are used
-> +    RUSTC_BOOTSTRAP = 1;
-> +  };
-> +
-> +  passthru = {
-> +    # TODO: The repo's releases.atom doesn't seem to have any stable releases? This breaks updating for now :/
-> +    # updateScript = nix-update-script { };
+> Is this just me or are Vercel moving the tag?
 
-Not really, but it'd be nice in the future -- as it allows for the use of things like `./maintainers/scripts/update.nix`
+This doesn't seem to be the case. Fetching the source on Linux again works as expected on my end, and it appears to happen in these [ofborg](https://logs.ofborg.org/?key=nixos/nixpkgs.328295&attempt_id=4019d092-6cea-4bc0-85d4-162df17c244b) [runs](https://logs.ofborg.org/?key=nixos/nixpkgs.328295&attempt_id=3f54acb5-3a3c-4407-bf3d-d90e4a8ed68e). Maybe there's some non-determinism on MacOS that causes the output to differ...? I'm really at a loss here

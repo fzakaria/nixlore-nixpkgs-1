@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "iFreilicht" <iFreilicht@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.plantuml-markdown: 3.9.8 -> 3.10.0
-Date: Fri, 02 Aug 2024 06:00:01 +0000
-Message-ID: <331669.merged.1722578401@nixpkgs.nixlore.dev>
-In-Reply-To: <331669@nixpkgs.nixlore.dev>
-References: <331669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nextcloud: add nginx.virtualHost option
+Date: Fri, 02 Aug 2024 06:00:33 +0000
+Message-ID: <331618.c2264622675@nixpkgs.nixlore.dev>
+In-Reply-To: <331618@nixpkgs.nixlore.dev>
+References: <331618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331669
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331618#issuecomment-2264622675
+X-GitHub-Login: iFreilicht
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 60c4380e3253bfd84612270bbc400a8d5f015f06.
+I see, it seems your proposal to remove this pattern has general support, and I agree with the reasoning.

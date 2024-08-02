@@ -1,57 +1,105 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] stirling-pdf: 0.25.1 -> 0.26.1
-Date: Fri, 02 Aug 2024 00:05:19 +0000
-Message-ID: <331642@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] stirling-pdf: 0.25.1 -> 0.26.1
+Date: Fri, 02 Aug 2024 00:05:20 +0000
+Message-ID: <331642.patch.db33d1e689ea@nixpkgs.nixlore.dev>
+In-Reply-To: <331642@nixpkgs.nixlore.dev>
+References: <331642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331642/commits/db33d1e689ea5af55825df4ce1c03eba7bc0c4ff
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Releases since 0.25.1:
-https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v0.25.2
-https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v0.25.3
-https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v0.26.0
-https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v0.26.1
-
-This PR bumps the version of the `stirling-pdf` package.
-
-I had to add `jdk` to the build-time inputs, since one of the tests was using the `java -version` command to test if it's able to properly call commands.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/st/stirling-pdf/deps.json   | 14 +++++---------
+ pkgs/by-name/st/stirling-pdf/package.nix | 12 ++++++++----
+ 2 files changed, 13 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331642
-base-commit: bb2d05ba7624904584934daeb72bb29801c69b90
+diff --git a/pkgs/by-name/st/stirling-pdf/deps.json b/pkgs/by-name/st/stirling-pdf/deps.json
+index fb37c93baae8..30b8b7fe3293 100644
+--- a/pkgs/by-name/st/stirling-pdf/deps.json
++++ b/pkgs/by-name/st/stirling-pdf/deps.json
+@@ -636,9 +636,9 @@
+    "jar": "sha256-7urpF5FxRKaKdB1MDf9mqlxcX9hVk/8he87T/Iyng7g=",
+    "pom": "sha256-1dgfzCiMDYxxHDAgB8raSqmiJu0aES1LqmTLHWMiFws="
+   },
+-  "commons-io#commons-io/2.15.1": {
+-   "jar": "sha256-pYrxLuG2jP0uuwwnyu8WTwhDgaAOyBpIzCdf1+pU4VQ=",
+-   "pom": "sha256-Fxoa+CtnWetXQLO4gJrKgBE96vEVMDby9ERZAd/T+R0="
++  "commons-io#commons-io/2.16.1": {
++   "jar": "sha256-9B97qs1xaJZEes6XWGIfYsHGsKkdiazuSI2ib8R3yE8=",
++   "pom": "sha256-V3fSkiUceJXASkxXAVaD7Ds1OhJIbJs+cXjpsLPDj/8="
+   },
+   "commons-logging#commons-logging/1.0.4": {
+    "jar": "sha256-6Ur0l0k4TBH1qlDo0PX+Z5vncSlbUgMDONMoQ8mANR4=",
+@@ -921,8 +921,8 @@
+   "org/apache/commons#commons-parent/64": {
+    "pom": "sha256-bxljiZToNXtO1zRpb5kgV++q+hI1ZzmYEzKZeY4szds="
+   },
+-  "org/apache/commons#commons-parent/65": {
+-   "pom": "sha256-bPNJX8LmrJE6K38uA/tZCPs/Ip+wbTNY3EVnjVrz424="
++  "org/apache/commons#commons-parent/69": {
++   "pom": "sha256-1Q2pw5vcqCPWGNG0oDtz8ZZJf8uGFv0NpyfIYjWSqbs="
+   },
+   "org/apache/commons#commons-text/1.11.0": {
+    "jar": "sha256-Ks8woHCxkWPVpIDq5BGigTQehwAg41NMbV1MhHJznjA=",
+@@ -1296,10 +1296,6 @@
+    "module": "sha256-6z7mEnYIAQaUqJgFbnQH0RcpYAOrpfXbgB30MLmIf88=",
+    "pom": "sha256-4AbdiJT5/Ht1/DK7Ev5e2L5lZn1bRU+Z4uC4xbuNMLM="
+   },
+-  "org/junit#junit-bom/5.10.1": {
+-   "module": "sha256-IbCvz//i7LN3D16wCuehn+rulOdx+jkYFzhQ2ueAZ7c=",
+-   "pom": "sha256-IcSwKG9LIAaVd/9LIJeKhcEArIpGtvHIZy+6qzN7w/I="
+-  },
+   "org/junit#junit-bom/5.10.2": {
+    "module": "sha256-3iOxFLPkEZqP5usXvtWjhSgWaYus5nBxV51tkn67CAo=",
+    "pom": "sha256-Fp3ZBKSw9lIM/+ZYzGIpK/6fPBSpifqSEgckzeQ6mWg="
+diff --git a/pkgs/by-name/st/stirling-pdf/package.nix b/pkgs/by-name/st/stirling-pdf/package.nix
+index 2695e3d58010..f1bea01c79d5 100644
+--- a/pkgs/by-name/st/stirling-pdf/package.nix
++++ b/pkgs/by-name/st/stirling-pdf/package.nix
+@@ -12,13 +12,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "stirling-pdf";
+-  version = "0.25.1";
++  version = "0.26.1";
+ 
+   src = fetchFromGitHub {
+     owner = "Stirling-Tools";
+     repo = "Stirling-PDF";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-DgQLn4+uBAF8/c3G6ckkq/0gtJEE9GPHd1d/xB6omlA=";
++    hash = "sha256-msxP2n8Varc7/h9RVwYRBuD253JZu6/p7zQC1lmNmqc=";
+   };
+ 
+   patches = [
+@@ -35,12 +35,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   # disable spotless because it tries to fetch files not in deps.json
+   # and also because it slows down the build process
+-  gradleFlags = [ "-x" "spotlessApply" ];
++  gradleFlags = [
++    "-x"
++    "spotlessApply"
++  ];
+ 
+   doCheck = true;
+ 
+   nativeBuildInputs = [
+     gradle
++    gradle.jdk # one of the tests also require that the `java` command is available on the command line
+     makeWrapper
+   ];
+ 
+@@ -55,7 +59,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   meta = {
+-    changelog = "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/${finalAttrs.src.rev}";
++    changelog = "https://github.com/Stirling-Tools/Stirling-PDF/releases/tag/v${finalAttrs.version}";
+     description = "Locally hosted web application that allows you to perform various operations on PDF files";
+     homepage = "https://github.com/Stirling-Tools/Stirling-PDF";
+     license = lib.licenses.gpl3Only;

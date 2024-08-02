@@ -1,61 +1,44 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] primecount: nixfmt-rfc-style
-Date: Fri, 02 Aug 2024 16:38:13 +0000
-Message-ID: <331815.patch.edaa1e6b492f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] primecount: updateScript + tests
+Date: Fri, 02 Aug 2024 16:38:14 +0000
+Message-ID: <331815.patch.7e62438a95cf@nixpkgs.nixlore.dev>
 In-Reply-To: <331815@nixpkgs.nixlore.dev>
 References: <331815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331815/commits/edaa1e6b492f6fc3b75a8441e666ff504dceb8db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331815/commits/7e62438a95cf2adf12d535ad6675566b7f23049d
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/pr/primecount/package.nix | 26 ++++++++++++++------------
- 1 file changed, 14 insertions(+), 12 deletions(-)
+ pkgs/by-name/pr/primecount/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
 diff --git a/pkgs/by-name/pr/primecount/package.nix b/pkgs/by-name/pr/primecount/package.nix
-index d2b117138e73..251452f2f3b5 100644
+index 251452f2f3b5..db337c8902db 100644
 --- a/pkgs/by-name/pr/primecount/package.nix
 +++ b/pkgs/by-name/pr/primecount/package.nix
-@@ -1,8 +1,9 @@
--{ lib
--, cmake
--, fetchFromGitHub
--, primesieve
--, stdenv
-+{
-+  lib,
-+  cmake,
-+  fetchFromGitHub,
-+  primesieve,
-+  stdenv,
+@@ -2,6 +2,7 @@
+   lib,
+   cmake,
+   fetchFromGitHub,
++  gitUpdater,
+   primesieve,
+   stdenv,
  }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -16,15 +17,16 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-VjsJjG2pSnDMVg3lY3cmpdnASeqClPjHUGY5wqupf2w=";
-   };
- 
--  outputs = [ "out" "dev" "lib" "man" ];
--
--  nativeBuildInputs = [
--    cmake
-+  outputs = [
-+    "out"
-+    "dev"
-+    "lib"
-+    "man"
+@@ -38,6 +39,13 @@ stdenv.mkDerivation (finalAttrs: {
+     (lib.cmakeBool "BUILD_TESTS" true)
    ];
  
--  buildInputs = [
--    primesieve
--  ];
-+  nativeBuildInputs = [ cmake ];
++  passthru = {
++    tests = {
++      inherit primesieve; # dependency
++    };
++    updateScript = gitUpdater { rev-prefix = "v"; };
++  };
 +
-+  buildInputs = [ primesieve ];
- 
-   strictDeps = true;
- 
+   meta = {
+     homepage = "https://github.com/kimwalisch/primecount";
+     description = "Fast prime counting function implementations";

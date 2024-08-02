@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
-Date: Fri, 02 Aug 2024 14:16:48 +0000
-Message-ID: <330917.rc1701911618@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2024 14:17:19 +0000
+Message-ID: <330917.rc1701912267@nixpkgs.nixlore.dev>
 In-Reply-To: <330917.rc1701845713@nixpkgs.nixlore.dev>
 References: <330917@nixpkgs.nixlore.dev> <330917.rc1701845713@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#discussion_r1701911618
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#discussion_r1701912267
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > +          description = variantDescription;
 > +          broken = stdenv.isAarch64;
 
-setting `broken` is fine for now.
+`platforms = [ "x86_64-linux" ];` should do it. It will then show:
+
+![image](https://github.com/user-attachments/assets/4b32eafe-2cb1-43da-a455-45e9ec1a1576)

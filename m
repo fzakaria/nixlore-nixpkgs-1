@@ -1,15 +1,15 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "colemickens" <colemickens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gk-cli: init at 2.1.1
-Date: Fri, 02 Aug 2024 21:51:50 +0000
-Message-ID: <331862.c2266187663@nixpkgs.nixlore.dev>
-In-Reply-To: <331862@nixpkgs.nixlore.dev>
-References: <331862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wl-screenrec: 0.1.3 -> 0.1.4-unstable-2024-07-28
+Date: Fri, 02 Aug 2024 21:53:25 +0000
+Message-ID: <331628.c2266189041@nixpkgs.nixlore.dev>
+In-Reply-To: <331628@nixpkgs.nixlore.dev>
+References: <331628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331862#issuecomment-2266187663
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331628#issuecomment-2266189041
+X-GitHub-Login: colemickens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@nicolas-goudry you're the last maintainer to have modified GitKraken, perhaps you'd be interested in reviewing this PR
+lol ofborg, I already approved! Looks like it's just waiting on darwin, I'm going to merge it.

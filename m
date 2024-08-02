@@ -1,15 +1,19 @@
 From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nats: Implemented configuration verification
-Date: Fri, 02 Aug 2024 06:37:49 +0000
-Message-ID: <322035.merged.1722580669@nixpkgs.nixlore.dev>
-In-Reply-To: <322035@nixpkgs.nixlore.dev>
-References: <322035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nyxt bundled dependencies
+Date: Fri, 02 Aug 2024 06:41:17 +0000
+Message-ID: <321845.c2264673932@nixpkgs.nixlore.dev>
+In-Reply-To: <321845@nixpkgs.nixlore.dev>
+References: <321845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321845#issuecomment-2264673932
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7d297227461a2fae0110af648da27a9fae213161.
+Result of `nixpkgs-review pr 321845` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- nyxt

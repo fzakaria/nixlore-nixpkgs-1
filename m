@@ -1,38 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.patch-ng: 1.17.4 -> 1.18.0
-Date: Fri, 02 Aug 2024 15:06:36 +0000
-Message-ID: <331796.patch.8d8ab8cabf3a@nixpkgs.nixlore.dev>
-In-Reply-To: <331796@nixpkgs.nixlore.dev>
-References: <331796@nixpkgs.nixlore.dev>
+Subject: DNSproxy as Quic server scenario
+Date: Fri, 02 Aug 2024 15:10:17 +0000
+Message-ID: <331797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331796/commits/8d8ab8cabf3a297c2904e6297701bcaa93a73bb3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331797
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/patch-ng/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Describe the bug
+In first look using Dynamic Users is a good choice, but if we look into details, it's getting problematic.
+For example I want to serve Quic using dnsproxy, so I need an cert and key file to be provided.
+How can I store these files safely on the system in that scenario to be available for a Dynamic User? :=)
 
-diff --git a/pkgs/development/python-modules/patch-ng/default.nix b/pkgs/development/python-modules/patch-ng/default.nix
-index 77b0b02fa0c8..1298fa3a1e26 100644
---- a/pkgs/development/python-modules/patch-ng/default.nix
-+++ b/pkgs/development/python-modules/patch-ng/default.nix
-@@ -5,13 +5,13 @@
- }:
- 
- buildPythonPackage rec {
--  version = "1.17.4"; # note: `conan` package may require a hardcoded one
-+  version = "1.18.0"; # note: `conan` package may require a hardcoded one
-   format = "setuptools";
-   pname = "patch-ng";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "1kja1nn08w0k8k6j4kad48k581hh9drvjjb8x60v9j13sxdvqyk2";
-+    sha256 = "sha256-2gZ2KNbV/Z3FpV6rN5UdRr2VZhtyGfqzZLcRNmq8xpA=";
-   };
- 
-   meta = with lib; {
+### Notify maintainers
+
+@diogotcorreia
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331797

@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] llvmPackages_{13,14,15,16,17,18,git}: commonify the default.nix
-Date: Fri, 02 Aug 2024 08:13:47 +0000
-Message-ID: <325175.rc1701476286@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2024 08:15:49 +0000
+Message-ID: <325175.rc1701479213@nixpkgs.nixlore.dev>
 In-Reply-To: <325175.rc1667750989@nixpkgs.nixlore.dev>
 References: <325175@nixpkgs.nixlore.dev> <325175.rc1667750989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325175#discussion_r1701476286
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325175#discussion_r1701479213
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    targetLlvm = targetPackages.llvmPackages_git.llvm or llvmPackages_git.llvm;
 > -  });
 
-This was in aliases.nix on purpose — if packages in Nixpkgs start relying on it, it blocks us from keeping it up to date, and the point of llvmPackages_git is to always be up to date.  Could you please move it back?
+(For the same reason, e.g. linuxPackages_latest is in aliases.nix on purpose, because when it wasn't it created tension between keeping it up to date and keeping dependent packages working.)

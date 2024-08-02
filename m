@@ -1,30 +1,21 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] fyne: init at 2.5.0
-Date: Fri, 02 Aug 2024 16:56:14 +0000
-Message-ID: <303010.rc1702101590@nixpkgs.nixlore.dev>
-In-Reply-To: <303010.patch.87798077cfdc@nixpkgs.nixlore.dev>
-References: <303010@nixpkgs.nixlore.dev> <303010.patch.87798077cfdc@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2024 16:58:39 +0000
+Message-ID: <303010.r2216029810@nixpkgs.nixlore.dev>
+In-Reply-To: <303010@nixpkgs.nixlore.dev>
+References: <303010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303010#discussion_r1702101590
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303010#pullrequestreview-2216029810
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fy/fyne/package.nix b/pkgs/by-name/fy/fyne/package.nix
-> @@ -0,0 +1,62 @@
-> [...]
-> +      ]
-> +    ));
-> +
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    homepage = "https://fyne.io";
-> +    description = "GUI library and tools for golang";
+Approved.
 
-The [project repo](https://github.com/fyne-io/fyne) describes itself as follows. Not sure if this is much of an improvement or not…
-```suggestion
-    description = "Cross platform GUI toolkit in Go";
-```
+Thanks for putting in all the hard work @greg-hellings and everyone else involved, very much appreciated!
+
+Please find below a suggestion for a potential minor improvement regarding the `meta.description`. Feel free keep it as is 🙂
+
+Reviewed-by: afh <afh@users.noreply.github.com>

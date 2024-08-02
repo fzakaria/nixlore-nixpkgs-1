@@ -1,30 +1,29 @@
-From: "d-brasher" <d-brasher@users.noreply.github.com>
+From: "litchipi" <litchipi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] analyzeMFT: init at 4.0.0
-Date: Fri, 02 Aug 2024 12:55:48 +0000
-Message-ID: <331325.rc1701811937@nixpkgs.nixlore.dev>
-In-Reply-To: <331325.patch.7734552579fe@nixpkgs.nixlore.dev>
-References: <331325@nixpkgs.nixlore.dev> <331325.patch.7734552579fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] firefly-iii-data-importer: create nixos module for the data importer
+Date: Fri, 02 Aug 2024 13:09:10 +0000
+Message-ID: <331524.rc1701827519@nixpkgs.nixlore.dev>
+In-Reply-To: <331524.rc1701145165@nixpkgs.nixlore.dev>
+References: <331524@nixpkgs.nixlore.dev> <331524.rc1701145165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331325#discussion_r1701811937
-X-GitHub-Login: d-brasher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331524#discussion_r1701827519
+X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/security/analyzeMFT/default.nix b/pkgs/tools/security/analyzeMFT/default.nix
-> @@ -0,0 +1,26 @@
+> diff --git a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
+> @@ -0,0 +1,64 @@
 > [...]
-> +  };
 > +
-> +  meta = {
-> +    description = "Tool to parse the MFT file from an NTFS filesystem";
-> +    homepage = "https://github.com/rowingdude/analyzeMFT";
-> +    license = lib.licenses.mit;
-> +    platforms = lib.platforms.all;
-> +    maintainers = with lib.maintainers; [ MikeHorn-git ];
+> +      serviceConfig.StateDirectory = "firefly-iii-data-importer";
+> +      serviceConfig.DynamicUser = true;
+> +      script = ''
+> +        # Initialize the storage directories
+> +        cp -r ${pkgs.firefly-iii-data-importer}/storage/* $STORAGE_PATH/
+> +        chmod -R 770 $STORAGE_PATH/
+> +        ${lib.getExe pkgs.php83} -S ${cfg.listenAddress}:${builtins.toString cfg.port} -t ${pkgs.firefly-iii-data-importer}/public
 
-```suggestion
-    maintainers = with lib.maintainers; [ mikehorn ];
-```
-In order to be consisted with `maintainer-list.nix`
+I tried this, it creates a very very complex setup for such a tool.
+The PHP builtin server is problematic as it's singlethreaded, but for the use case of such a service it's not really a problem ?
+I got something, but it just makes it overly complicated imo

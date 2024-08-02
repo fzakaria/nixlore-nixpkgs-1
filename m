@@ -1,51 +1,50 @@
-From: "Yuriy Taraday" <yuriy.taraday@tweag.io>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lima-bin: Fix completion generation
-Date: Fri, 02 Aug 2024 14:16:36 +0000
-Message-ID: <331782.patch.a58bfa1150d1@nixpkgs.nixlore.dev>
-In-Reply-To: <331782@nixpkgs.nixlore.dev>
-References: <331782@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libation: 11.3.6 -> 11.3.14.2
+Date: Fri, 02 Aug 2024 14:19:11 +0000
+Message-ID: <331783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331782/commits/a58bfa1150d1675664747c70b2d5677e2fa32ce7
-X-GitHub-Login: YorikSar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331783
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It was running unpatched binary which was failing and thus generating
-empty output. After https://github.com/NixOS/nixpkgs/pull/289517
-installShellCompletion errors out because of this, which lead to broken
-build.
+## Description of changes
 
-Move installShellCompletion call to after autoPatchelfHook in
-fixupPhase.
+Release logs:
+https://github.com/rmcrackan/Libation/releases
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/applications/virtualization/lima/bin.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/lima/bin.nix b/pkgs/applications/virtualization/lima/bin.nix
-index ba26d9e6041d..7549f0c1528b 100644
---- a/pkgs/applications/virtualization/lima/bin.nix
-+++ b/pkgs/applications/virtualization/lima/bin.nix
-@@ -57,10 +57,17 @@ stdenvNoCC.mkDerivation {
-     chmod +x $out/bin/limactl
-     wrapProgram $out/bin/limactl \
-       --prefix PATH : ${lib.makeBinPath [ qemu ]}
--    installShellCompletion --cmd limactl \
--      --bash <($out/bin/limactl completion bash) \
--      --fish <($out/bin/limactl completion fish) \
--      --zsh <($out/bin/limactl completion zsh)
-+
-+    # the shell completion only works with a patched $out/bin/limactl and so
-+    # needs to run after the autoPatchelfHook is executed in postFixup.
-+    doShellCompletion() {
-+      installShellCompletion --cmd limactl \
-+        --bash <($out/bin/limactl completion bash) \
-+        --fish <($out/bin/limactl completion fish) \
-+        --zsh <($out/bin/limactl completion zsh)
-+    }
-+    postFixupHooks+=(doShellCompletion)
-+
-     runHook postInstall
-   '';
- 
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331783
+base-commit: de4490e5ebb3616f74cfed2078b04d1a4ba4f569

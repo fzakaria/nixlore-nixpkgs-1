@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.textx: 3.0.0 -> 4.0.1
-Date: Fri, 02 Aug 2024 10:35:35 +0000
-Message-ID: <330047.merged.1722594935@nixpkgs.nixlore.dev>
-In-Reply-To: <330047@nixpkgs.nixlore.dev>
-References: <330047@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: pkgsLLVM.llvmPackages_19.compiler-rt
+Date: Fri, 02 Aug 2024 12:12:32 +0000
+Message-ID: <329838.c2265223365@nixpkgs.nixlore.dev>
+In-Reply-To: <329838@nixpkgs.nixlore.dev>
+References: <329838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330047
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329838#issuecomment-2265223365
+X-GitHub-Login: Nanotwerp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 66b8919af92ce24d2d590f7bf3af187b6a8e5758.
+cc @RossComputerGuy [This issue](https://github.com/llvm/llvm-project/issues/99747) may be helpful.

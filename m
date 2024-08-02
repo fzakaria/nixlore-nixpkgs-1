@@ -1,34 +1,29 @@
-From: "John Titor" <50095635+JohnRTitor@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] linux-wifi-hotspot: add johnrtitor as maintainer
-Date: Fri, 02 Aug 2024 07:23:10 +0000
-Message-ID: <331704.patch.a0f9d3e70915@nixpkgs.nixlore.dev>
-In-Reply-To: <331704@nixpkgs.nixlore.dev>
-References: <331704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kubectl-sniff:init at 1.6.2
+Date: Fri, 02 Aug 2024 07:26:46 +0000
+Message-ID: <331587.rc1701415226@nixpkgs.nixlore.dev>
+In-Reply-To: <331587.patch.3f817ed40380@nixpkgs.nixlore.dev>
+References: <331587@nixpkgs.nixlore.dev> <331587.patch.3f817ed40380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331704/commits/a0f9d3e709152fdf5f1d83323f300fc2ee446853
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331587#discussion_r1701415226
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/linux-wifi-hotspot/package.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/applications/networking/cluster/ksniff/default.nix b/pkgs/applications/networking/cluster/ksniff/default.nix
+> @@ -0,0 +1,51 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Kubernetes CLI plugin for live capture of network traffic between pods";
+> +    homepage = "https://github.com/eldadru/ksniff";
+> +    license = lib.licenses.mit;
+> +    maintainers = with lib.maintainers; [ behoof4mind ];
+> +    platforms = lib.platforms; linux ++ darwin;
 
-diff --git a/pkgs/by-name/li/linux-wifi-hotspot/package.nix b/pkgs/by-name/li/linux-wifi-hotspot/package.nix
-index 0251dbaaf8ea..d4e1d9f74725 100644
---- a/pkgs/by-name/li/linux-wifi-hotspot/package.nix
-+++ b/pkgs/by-name/li/linux-wifi-hotspot/package.nix
-@@ -98,7 +98,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Feature-rich wifi hotspot creator for Linux which provides both GUI and command-line interface";
-     homepage = "https://github.com/lakinduakash/linux-wifi-hotspot";
-     license = licenses.bsd2;
--    maintainers = with maintainers; [ onny ];
-+    maintainers = with maintainers; [
-+      johnrtitor
-+      onny
-+    ];
-     platforms = platforms.unix;
-   };
- 
+```suggestion
+    platforms = with lib.platforms; linux ++ darwin;
+```

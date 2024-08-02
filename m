@@ -1,49 +1,52 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] restic-integrity: update to new git forge, 1.2.1 -> 1.2.2
-Date: Fri, 02 Aug 2024 15:37:04 +0000
-Message-ID: <331803@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] restic-integrity: update src to fetch from git.nwex.de
+Date: Fri, 02 Aug 2024 15:37:05 +0000
+Message-ID: <331803.patch.0bfd3491dd9c@nixpkgs.nixlore.dev>
+In-Reply-To: <331803@nixpkgs.nixlore.dev>
+References: <331803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331803
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331803/commits/0bfd3491dd9c4dbb171e903f684f7f89b2f01e08
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+the repository moved from gitlab.upi.li to git.nwex.de.
 
-Manual backport of #320863 since the old source repository is dead now and an automatic backport didn't apply cleanly due to treewide changes to the description.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit b320638f61b8a3762d61604cc29a0e38f7dc04e1)
 ---
+ pkgs/applications/backup/restic-integrity/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331803
-base-commit: f35679d2fb9086e1ff014ed222f5161b031bac92
+diff --git a/pkgs/applications/backup/restic-integrity/default.nix b/pkgs/applications/backup/restic-integrity/default.nix
+index 9065f7f486c0..a318a83bef88 100644
+--- a/pkgs/applications/backup/restic-integrity/default.nix
++++ b/pkgs/applications/backup/restic-integrity/default.nix
+@@ -1,13 +1,14 @@
+ { lib
+ , rustPlatform
+-, fetchFromGitLab
++, fetchFromGitea
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "restic-integrity";
+   version = "1.2.1";
+-  src = fetchFromGitLab {
+-    domain = "gitlab.upi.li";
++
++  src = fetchFromGitea {
++    domain = "git.nwex.de";
+     owner = "networkException";
+     repo = "restic-integrity";
+     rev = version;
+@@ -18,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   meta = with lib; {
+     description = "A CLI tool to check the integrity of a restic repository without unlocking it";
+-    homepage = "https://gitlab.upi.li/networkException/restic-integrity";
++    homepage = "https://git.nwex.de/networkException/restic-integrity";
+     license = with licenses; [ bsd2 ];
+     maintainers = with maintainers; [ janik ];
+     mainProgram = "restic-integrity";

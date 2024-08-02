@@ -1,73 +1,38 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] toml11: rework
-Date: Fri, 02 Aug 2024 01:32:29 +0000
-Message-ID: <331649.patch.bc2063600751@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] toml11: 3.7.1 -> 4.2.0
+Date: Fri, 02 Aug 2024 01:32:30 +0000
+Message-ID: <331649.patch.9ef696dc5327@nixpkgs.nixlore.dev>
 In-Reply-To: <331649@nixpkgs.nixlore.dev>
 References: <331649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331649/commits/bc2063600751e6693fe0f7e29bd67db0973c811b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331649/commits/9ef696dc53278801e16fd24dd6ce5b04d7ee8ea7
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- ninja
-- strictDeps
-- add updateScript
 ---
- pkgs/by-name/to/toml11/package.nix | 28 ++++++++++++++++++++--------
- 1 file changed, 20 insertions(+), 8 deletions(-)
+ pkgs/by-name/to/toml11/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/to/toml11/package.nix b/pkgs/by-name/to/toml11/package.nix
-index 2747dd4ee399..2a2b6d79b54f 100644
+index 2a2b6d79b54f..448e36e87861 100644
 --- a/pkgs/by-name/to/toml11/package.nix
 +++ b/pkgs/by-name/to/toml11/package.nix
-@@ -1,7 +1,10 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, cmake
-+{
-+  lib,
-+  cmake,
-+  fetchFromGitHub,
-+  gitUpdater,
-+  ninja,
-+  stdenv,
- }:
+@@ -9,13 +9,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-@@ -17,9 +20,18 @@ stdenv.mkDerivation (finalAttrs: {
+   pname = "toml11";
+-  version = "3.7.1";
++  version = "4.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "ToruNiina";
+     repo = "toml11";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-HnhXBvIjo1JXhp+hUQvjs83t5IBVbNN6o3ZGhB4WESQ=";
++    hash = "sha256-NUuEgTpq86rDcsQnpG0IsSmgLT0cXhd1y32gT57QPAw=";
+   };
  
    nativeBuildInputs = [
-     cmake
-+    ninja
-   ];
- 
--  meta = with lib; {
-+  strictDeps = true;
-+
-+  passthru = {
-+    updateScript = gitUpdater {
-+      rev-prefix = "v";
-+    };
-+  };
-+
-+  meta = {
-     homepage = "https://github.com/ToruNiina/toml11";
-     description = "TOML for Modern C++";
-     longDescription = ''
-@@ -39,9 +51,9 @@ stdenv.mkDerivation (finalAttrs: {
-       - It correctly handles UTF-8 sequences, with or without BOM, both on posix
-         and Windows.
-     '';
--    license = licenses.mit;
--    maintainers = with maintainers; [ AndersonTorres ];
--    platforms = platforms.unix ++ platforms.windows;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = with lib.platforms; unix ++ windows;
-   };
- })
- # TODO [ AndersonTorres ]: tests

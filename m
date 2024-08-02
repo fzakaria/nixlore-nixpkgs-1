@@ -1,37 +1,38 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] primesieve: remove extra maintainers AndersonTorres and abbradar
-Date: Fri, 02 Aug 2024 16:38:15 +0000
-Message-ID: <331815.patch.0cbd10a94898@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] primecount: 7.13 -> 7.14
+Date: Fri, 02 Aug 2024 16:38:16 +0000
+Message-ID: <331815.patch.e300b2ba660e@nixpkgs.nixlore.dev>
 In-Reply-To: <331815@nixpkgs.nixlore.dev>
 References: <331815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331815/commits/0cbd10a948988a22f544cf783a486a80637b2149
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331815/commits/e300b2ba660ea9589c34a139eee564514c3b22e5
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Because abbradar is retired.
 ---
- pkgs/by-name/pr/primesieve/package.nix | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+ pkgs/by-name/pr/primecount/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pr/primesieve/package.nix b/pkgs/by-name/pr/primesieve/package.nix
-index 89032f34910a..e9e1d647cd83 100644
---- a/pkgs/by-name/pr/primesieve/package.nix
-+++ b/pkgs/by-name/pr/primesieve/package.nix
-@@ -50,12 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/kimwalisch/primesieve/blob/${finalAttrs.src.rev}/ChangeLog";
-     license = lib.licenses.bsd2;
-     mainProgram = "primesieve";
--    maintainers =
--      lib.teams.sage.members
--      ++ (with lib.maintainers; [
--        abbradar
--        AndersonTorres
--      ]);
-+    maintainers = lib.teams.sage.members;
-     platforms = lib.platforms.unix;
+diff --git a/pkgs/by-name/pr/primecount/package.nix b/pkgs/by-name/pr/primecount/package.nix
+index db337c8902db..7a66f379965f 100644
+--- a/pkgs/by-name/pr/primecount/package.nix
++++ b/pkgs/by-name/pr/primecount/package.nix
+@@ -9,13 +9,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "primecount";
+-  version = "7.13";
++  version = "7.14";
+ 
+   src = fetchFromGitHub {
+     owner = "kimwalisch";
+     repo = "primecount";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-VjsJjG2pSnDMVg3lY3cmpdnASeqClPjHUGY5wqupf2w=";
++    hash = "sha256-N4eENwYuf8ZR1JQyFtoWl6H3ITpGZVaOMEU3gx0f9yQ=";
    };
- })
+ 
+   outputs = [

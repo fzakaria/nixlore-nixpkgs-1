@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: 15 -> 16 for 24.11+
-Date: Fri, 02 Aug 2024 07:09:50 +0000
-Message-ID: <329611.merged.1722582590@nixpkgs.nixlore.dev>
-In-Reply-To: <329611@nixpkgs.nixlore.dev>
-References: <329611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastapi-cli: refactor to use python3Packages.fastapi-cli
+Date: Fri, 02 Aug 2024 07:29:36 +0000
+Message-ID: <329742.merged.1722583776@nixpkgs.nixlore.dev>
+In-Reply-To: <329742@nixpkgs.nixlore.dev>
+References: <329742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329611
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329742
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 7b01c5da3c8242c7f5ea836c5250f220efc424ba.
+Merged into master as 054a3e437e5e61c57df7362228bc5e7745c4b663.

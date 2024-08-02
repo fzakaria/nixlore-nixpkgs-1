@@ -1,51 +1,61 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] undmg: 1.1.0 -> 1.1.0-unstable-2024-08-02
-Date: Fri, 02 Aug 2024 18:01:29 +0000
-Message-ID: <331826@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] undmg: format
+Date: Fri, 02 Aug 2024 18:01:30 +0000
+Message-ID: <331826.patch.53774f102625@nixpkgs.nixlore.dev>
+In-Reply-To: <331826@nixpkgs.nixlore.dev>
+References: <331826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331826
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331826/commits/53774f1026255aa65c31be8cd09e21dda128cfd6
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The main reason for this PR is the addition of `ULMO/LZMA` support, which will allow more Darwin programs to be packaged with `undmg`
-
-I tested it with Google Chrome and [Shottr](https://shottr.cc/) which use `ULMO/LZMA`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/archivers/undmg/default.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331826
-base-commit: 90e1179cc676416fe5e9d9f43d13e86168269b01
+diff --git a/pkgs/tools/archivers/undmg/default.nix b/pkgs/tools/archivers/undmg/default.nix
+index 9fe61d594416..9c28024b56e6 100644
+--- a/pkgs/tools/archivers/undmg/default.nix
++++ b/pkgs/tools/archivers/undmg/default.nix
+@@ -1,4 +1,12 @@
+-{ lib, stdenv, fetchFromGitHub, zlib, bzip2, lzfse, pkg-config }:
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  zlib,
++  bzip2,
++  lzfse,
++  pkg-config,
++}:
+ 
+ stdenv.mkDerivation rec {
+   version = "1.1.0";
+@@ -13,7 +21,11 @@ stdenv.mkDerivation rec {
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ zlib bzip2 lzfse ];
++  buildInputs = [
++    zlib
++    bzip2
++    lzfse
++  ];
+ 
+   setupHook = ./setup-hook.sh;
+ 
+@@ -24,7 +36,10 @@ stdenv.mkDerivation rec {
+     description = "Extract a DMG file";
+     license = licenses.gpl3;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ matthewbauer lnl7 ];
++    maintainers = with maintainers; [
++      matthewbauer
++      lnl7
++    ];
+     mainProgram = "undmg";
+   };
+ }

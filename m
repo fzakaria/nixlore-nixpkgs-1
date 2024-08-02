@@ -1,15 +1,30 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "d-brasher" <d-brasher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] buildkite-agent: 3.59.0 -> 3.76.1
-Date: Fri, 02 Aug 2024 12:29:56 +0000
-Message-ID: <331340.c2265250887@nixpkgs.nixlore.dev>
-In-Reply-To: <331340@nixpkgs.nixlore.dev>
-References: <331340@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] analyzeMFT: init at 4.0.0
+Date: Fri, 02 Aug 2024 12:55:48 +0000
+Message-ID: <331325.rc1701811937@nixpkgs.nixlore.dev>
+In-Reply-To: <331325.patch.7734552579fe@nixpkgs.nixlore.dev>
+References: <331325@nixpkgs.nixlore.dev> <331325.patch.7734552579fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331340#issuecomment-2265250887
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331325#discussion_r1701811937
+X-GitHub-Login: d-brasher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I added the `PrivateTmp` workaround, and documented the change in the release notes, alongside with instructions on how to return to the old behaviour.
+> diff --git a/pkgs/tools/security/analyzeMFT/default.nix b/pkgs/tools/security/analyzeMFT/default.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +  };
+> +
+> +  meta = {
+> +    description = "Tool to parse the MFT file from an NTFS filesystem";
+> +    homepage = "https://github.com/rowingdude/analyzeMFT";
+> +    license = lib.licenses.mit;
+> +    platforms = lib.platforms.all;
+> +    maintainers = with lib.maintainers; [ MikeHorn-git ];
+
+```suggestion
+    maintainers = with lib.maintainers; [ mikehorn ];
+```
+In order to be consisted with `maintainer-list.nix`

@@ -1,15 +1,15 @@
-From: "thefossguy" <thefossguy@users.noreply.github.com>
+From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add nixos-needsreboot to NixOS
-Date: Wed, 31 Jul 2024 03:57:10 +0000
-Message-ID: <303764.closed.1722398230@nixpkgs.nixlore.dev>
-In-Reply-To: <303764@nixpkgs.nixlore.dev>
-References: <303764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] pkgs/top-level: make package sets composable
+Date: Fri, 02 Aug 2024 19:08:54 +0000
+Message-ID: <303849.c2265982386@nixpkgs.nixlore.dev>
+In-Reply-To: <303849@nixpkgs.nixlore.dev>
+References: <303849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303764
-X-GitHub-Login: thefossguy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303849#issuecomment-2265982386
+X-GitHub-Login: wolfgangwalther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+eval is broken after the latest rebase, will mark as draft until I can fix this.

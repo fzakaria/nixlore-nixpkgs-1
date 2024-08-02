@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "denisfalqueto" <denisfalqueto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/gdm: make gdm-password pam config in line with upstream
-Date: Fri, 02 Aug 2024 10:43:59 +0000
-Message-ID: <330721.closed.1722595439@nixpkgs.nixlore.dev>
-In-Reply-To: <330721@nixpkgs.nixlore.dev>
-References: <330721@nixpkgs.nixlore.dev>
+Subject: Re: dbeaver-bin fails to start in master branch
+Date: Fri, 02 Aug 2024 12:32:03 +0000
+Message-ID: <330889.c2265257760@nixpkgs.nixlore.dev>
+In-Reply-To: <330889@nixpkgs.nixlore.dev>
+References: <330889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330721
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330889#issuecomment-2265257760
+X-GitHub-Login: denisfalqueto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> Same issue here. Has anyone found a temporary workaround?
+
+I've switched to the flatpak version (works on Linux...)

@@ -1,17 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] guake: use python311
-Date: Fri, 02 Aug 2024 00:56:42 +0000
-Message-ID: <331621.r2214308172@nixpkgs.nixlore.dev>
-In-Reply-To: <331621@nixpkgs.nixlore.dev>
-References: <331621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] processing: fix build
+Date: Fri, 02 Aug 2024 01:01:01 +0000
+Message-ID: <331640.rc1701057532@nixpkgs.nixlore.dev>
+In-Reply-To: <331640.patch.0dbf5b7b90b8@nixpkgs.nixlore.dev>
+References: <331640@nixpkgs.nixlore.dev> <331640.patch.0dbf5b7b90b8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331621#pullrequestreview-2214308172
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331640#discussion_r1701057532
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/applications/graphics/processing/default.nix b/pkgs/applications/graphics/processing/default.nix
+> @@ -108,7 +139,10 @@ stdenv.mkDerivation rec {
+>    meta = with lib; {
+>      description = "Language and IDE for electronic arts";
+>      homepage = "https://processing.org";
+> -    license = with licenses; [ gpl2Only lgpl21Only ];
+> +    license = with licenses; [
 
-Reword the commit message according to contributing guidelines
+Consider adding `sourceProvenance` here as well. Look through the tree for examples.

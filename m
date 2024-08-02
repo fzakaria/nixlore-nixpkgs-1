@@ -1,13 +1,13 @@
-From: "PedroHLC" <PedroHLC@users.noreply.github.com>
+From: "kkoniuszy" <kkoniuszy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux-cachyos: init at 6.6.43/6.10.2
-Date: Fri, 02 Aug 2024 13:24:12 +0000
-Message-ID: <330917.rc1701845713@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2024 13:24:29 +0000
+Message-ID: <330917.rc1701846049@nixpkgs.nixlore.dev>
 In-Reply-To: <330917.patch.215f790d4be7@nixpkgs.nixlore.dev>
 References: <330917@nixpkgs.nixlore.dev> <330917.patch.215f790d4be7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#discussion_r1701845713
-X-GitHub-Login: PedroHLC
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330917#discussion_r1701846049
+X-GitHub-Login: kkoniuszy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/os-specific/linux/kernel/cachyos-kernels.nix b/pkgs/os-specific/linux/kernel/cachyos-kernels.nix
 > @@ -0,0 +1,312 @@
 > [...]
-> +
-> +        structuredExtraConfig = config;
-> +
-> +        extraMeta = {
-> +          branch = lib.versions.majorMinor version;
-> +          maintainers = with lib.maintainers; [ drakon64 ];
-> +          description = variantDescription;
-> +          broken = stdenv.isAarch64;
+> +      PREEMPT_RCU = yes;
+> +      RCU_EXPERT = yes;
+> +      TREE_SRCU = yes;
+> +      TASKS_RCU_GENERIC = yes;
+> +      FORCE_TASKS_RCU = unset;
+> +      NEED_TASKS_RCU = yes;
+> +      TASKS_RCU = yes;
+> +      FORCE_TASKS_RUDE_RCU = unset;
 
-Instead of setting it as `meta.broken`, remove it from `meta.platforms`.
+`FORCE_TASKS_RUDE_RCU` is off by default anyway

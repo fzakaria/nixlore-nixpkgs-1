@@ -1,54 +1,26 @@
-From: =?utf-8?b?S3Jpc3RvZmZlciBLLiBGw7hsbGVzZGFs?= <kristoffer.follesdal@eviny.no>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] databrics-sql-cli: Relax dependencies
-Date: Fri, 02 Aug 2024 10:39:11 +0000
-Message-ID: <331732.patch.d9fd652e81a8@nixpkgs.nixlore.dev>
-In-Reply-To: <331732@nixpkgs.nixlore.dev>
-References: <331732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nix 2.24.1; nixVersions.latest: 2.23.3 -> 2.24.1
+Date: Fri, 02 Aug 2024 10:40:42 +0000
+Message-ID: <331720.rc1701676399@nixpkgs.nixlore.dev>
+In-Reply-To: <331720.rc1701665392@nixpkgs.nixlore.dev>
+References: <331720@nixpkgs.nixlore.dev> <331720.rc1701665392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331732/commits/d9fd652e81a8140eecd165f9a0dcce2a6c3d5178
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331720#discussion_r1701676399
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/misc/databricks-sql-cli/default.nix | 12 +++++++++---
- 1 file changed, 9 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
+> @@ -184,6 +184,12 @@ in lib.makeExtensible (self: ({
+>      self_attribute_name = "nix_2_23";
+>    };
+>  
+> +  nix_2_24 = common {
+> +    version = "2.24.1";
+> +    hash = "sha256-3yFEvUDPB7GlCMI9I5VV+HXMVOT38h3lnw01nIXU2F4=";
+> +    self_attribute_name = "nix_2_24";
+> +  };
 
-diff --git a/pkgs/applications/misc/databricks-sql-cli/default.nix b/pkgs/applications/misc/databricks-sql-cli/default.nix
-index ae118501f47d..ab51f7f1d1af 100644
---- a/pkgs/applications/misc/databricks-sql-cli/default.nix
-+++ b/pkgs/applications/misc/databricks-sql-cli/default.nix
-@@ -2,6 +2,7 @@
- , fetchFromGitHub
- , fetchpatch
- , python3
-+, pythonRelaxDepsHook
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-@@ -24,15 +25,20 @@ python3.pkgs.buildPythonApplication rec {
-     })
-   ];
- 
-+  pythonRelaxDeps = [
-+    "pandas"
-+    "databricks-sql-connector"
-+    "sqlparse"
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace 'python = ">=3.7.1,<4.0"' 'python = ">=3.8,<4.0"' \
--      --replace 'pandas = "1.3.4"' 'pandas = "~1.5"'
-   '';
- 
--  nativeBuildInputs = with python3.pkgs; [
-+  nativeBuildInputs = (with python3.pkgs; [
-     poetry-core
--  ];
-+  ]) ++ [ pythonRelaxDepsHook ];
- 
-   propagatedBuildInputs = with python3.pkgs; [
-     cli-helpers
+Thanks. Added.

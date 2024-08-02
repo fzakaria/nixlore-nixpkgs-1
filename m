@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] handbrake: 1.8.0 -> 1.8.1
-Date: Fri, 02 Aug 2024 06:33:13 +0000
-Message-ID: <323384.merged.1722580393@nixpkgs.nixlore.dev>
-In-Reply-To: <323384@nixpkgs.nixlore.dev>
-References: <323384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] pnpm.fetchDeps: Add workspace and custom pnpm config commands support
+Date: Fri, 02 Aug 2024 07:07:05 +0000
+Message-ID: <323493.c2264714968@nixpkgs.nixlore.dev>
+In-Reply-To: <323493@nixpkgs.nixlore.dev>
+References: <323493@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323384
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323493#issuecomment-2264714968
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cea41e28aedb2e0e773c5c83f05626f40c926d85.
+Thanks @thenbe for notifying. Now (after https://github.com/NixOS/nixpkgs/pull/325837 is merged) this is rebased. I will merge this after CI is green.

@@ -1,21 +1,26 @@
-From: "PhDyellow" <PhDyellow@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] rPackages.torch: use binary package for installation
-Date: Fri, 02 Aug 2024 21:56:38 +0000
-Message-ID: <328980.rc1702357059@nixpkgs.nixlore.dev>
-In-Reply-To: <328980.rc1698377506@nixpkgs.nixlore.dev>
-References: <328980@nixpkgs.nixlore.dev> <328980.rc1698377506@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] {stdenv,ninja}: add support for `NIX_LOAD_LIMIT`
+Date: Fri, 02 Aug 2024 22:13:29 +0000
+Message-ID: <328677.rc1702365140@nixpkgs.nixlore.dev>
+In-Reply-To: <328677.patch.f76f312b9c4f@nixpkgs.nixlore.dev>
+References: <328677@nixpkgs.nixlore.dev> <328677.patch.f76f312b9c4f@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328980#discussion_r1702357059
-X-GitHub-Login: PhDyellow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328677#discussion_r1702365140
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/r-modules/default.nix b/pkgs/development/r-modules/default.nix
+> diff --git a/pkgs/by-name/ni/ninja/setup-hook.sh b/pkgs/by-name/ni/ninja/setup-hook.sh
+> @@ -10,6 +10,7 @@ ninjaBuildPhase() {
+>  
+>      local flagsArray=(
+>          -j$buildCores
+> +        ${NIX_LOAD_LIMIT:+-l${NIX_LOAD_LIMIT}}
 
-> Would a wrapper do the trick? Wrap the binary to use nixglhost ootb?
+From `ninja --help`:
 
-If wrapping `liblantern` and `libtorch` worked, that sounds fine to me, but I am not sure we should wrap `R` in `nixglhost` by default on NixOS. I don't know whether it would cause any problems, it just seems excessive.
-
-You could have a look at how I patched the binaries over at #273536. The important parts are the various `patchelf` commands and `pkgs.cudaPackages.autoAddOpenGLRunpathHook`.
+```
+-l N     do not start new jobs if the load average is greater than N
+```

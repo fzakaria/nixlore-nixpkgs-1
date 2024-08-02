@@ -1,19 +1,15 @@
 From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] wavebox: 10.124.17-2 -> 10.127.10-2
-Date: Fri, 02 Aug 2024 19:15:34 +0000
-Message-ID: <324822.c2265991463@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2024 19:27:29 +0000
+Message-ID: <324822.merged.1722626849@nixpkgs.nixlore.dev>
 In-Reply-To: <324822@nixpkgs.nixlore.dev>
 References: <324822@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324822#issuecomment-2265991463
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324822
 X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 324822` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- wavebox
+Merged into master as a18c10b8c1dd6eeea5eaf413625de34044eb2356.

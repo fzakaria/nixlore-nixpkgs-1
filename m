@@ -1,34 +1,54 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] redux: add fallback src url
-Date: Fri, 02 Aug 2024 12:09:34 +0000
-Message-ID: <331758.patch.b7c074bff1dc@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] redux: add update script
+Date: Fri, 02 Aug 2024 12:09:35 +0000
+Message-ID: <331758.patch.fe1603eb33d8@nixpkgs.nixlore.dev>
 In-Reply-To: <331758@nixpkgs.nixlore.dev>
 References: <331758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331758/commits/b7c074bff1dc47b6a5c8d29c71c99f1e3ed68aa2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331758/commits/fe1603eb33d854e51f0470ebf9add787cc753f49
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/redux/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/applications/audio/redux/default.nix | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
 diff --git a/pkgs/applications/audio/redux/default.nix b/pkgs/applications/audio/redux/default.nix
-index d0a6d9393031..7b64df369bd0 100644
+index 7b64df369bd0..15daf2824257 100644
 --- a/pkgs/applications/audio/redux/default.nix
 +++ b/pkgs/applications/audio/redux/default.nix
-@@ -20,7 +20,10 @@ stdenv.mkDerivation rec {
+@@ -1,6 +1,7 @@
+ { lib
+ , stdenv
+ , fetchurl
++, writeScript
+ , libX11
+ , libXext
+ , alsa-lib
+@@ -48,6 +49,23 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
  
-   src = if releasePath != null then releasePath
-     else fetchurl {
--      url = "https://files.renoise.com/demo/Renoise_Redux_${lib.replaceStrings ["."] ["_"] version}_Demo_Linux_x86_64.tar.gz";
-+      urls = [
-+        "https://files.renoise.com/demo/Renoise_Redux_${lib.replaceStrings ["."] ["_"] version}_Demo_Linux_x86_64.tar.gz"
-+        "https://files.renoise.com/demo/archive/Renoise_Redux_${lib.replaceStrings ["."] ["_"] version}_Demo_Linux_x86_64.tar.gz"
-+      ];
-       sha256 = "sha256-wafOeNvVIHc8pOHoNQcCwV8+OwnuevJo1EcRQKRX4YA=";
-     };
- 
++
++  passthru.updateScript = writeScript "update-redux" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -I nixpkgs=./. -i bash -p curl htmlq common-updater-scripts
++    set -euo pipefail
++
++    new_version="$(
++      curl 'https://files.renoise.com/demo/' \
++        | htmlq a --text \
++        | grep -E '^Renoise_Redux_([0-9]+_?)+_Demo_Linux_x86_64\.tar\.gz$' \
++        | grep -Eo '[0-9]+(_[0-9]+)*' \
++        | head -n1 \
++        | tr _ .
++    )"
++    update-source-version redux "$new_version" --system="x86_64-linux"
++  '';
++
+   meta = with lib; {
+     description = "Sample-based instrument, with a powerful phrase sequencer";
+     homepage = "https://www.renoise.com/products/redux";

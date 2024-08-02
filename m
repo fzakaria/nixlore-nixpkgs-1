@@ -1,36 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Rutherther" <Rutherther@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.swanstation: unstable-2024-07-15 -> unstable-2024-07-24
-Date: Fri, 02 Aug 2024 09:52:22 +0000
-Message-ID: <331728.patch.e09e81ff278d@nixpkgs.nixlore.dev>
-In-Reply-To: <331728@nixpkgs.nixlore.dev>
-References: <331728@nixpkgs.nixlore.dev>
+Subject: nixos-rebuild: logs confusing errors in chrooted environment
+Date: Fri, 02 Aug 2024 09:52:46 +0000
+Message-ID: <331729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331728/commits/e09e81ff278d3cf070872e190a56023d4a4b86cf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331729
+X-GitHub-Login: Rutherther
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+When `nixos-rebuild` is ran inside of a chrooted environment, it logs errors because systemd is not running. This error does not actually prevent the command from completion, but as it's often last messages in the output, it leads to confusion. People think the command failed.
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 5879f15afa46..a0a53716d681 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -814,10 +814,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "swanstation",
--            "rev": "b17b0e4348b3e21f67f84568b12a26a95d0631dc",
--            "hash": "sha256-Q+sDPXclfKnPFmMjgxtlY6/iK6ZnegwQ3uNoqUhDkoo="
-+            "rev": "37cd87e14ca09ac1b558e5b2c7db4ad256865bbb",
-+            "hash": "sha256-dNIxlTPoY4S6VMtTN22ti3DE4aU/8XN/XhAo3DMNR/E="
-         },
--        "version": "unstable-2024-07-15"
-+        "version": "unstable-2024-07-24"
-     },
-     "tgbdual": {
-         "fetcher": "fetchFromGitHub",
+This was introduced by adding `systemd-run` inside of #258571.
+
+### Steps To Reproduce
+1. Chroot into a nixos installation with nixos-enter
+2. Run nixos-rebuild boot (note you might have to also execute `unset SUDO_USER` before, as there is another PAM related issue, when the `SUDO_USER` is set, and sudo doesn't work in chroot. This happens regularly to users who use the nixos installation ISOs now)
+3. Get this at the end of the log:
+```
+System has not been booted with systemd as init system (PID 1). Can't operate.
+Failed to connect to bus: Host is down
+```
+Alternatively, if you use a bootloader that logs something, such as grub, you will also get updating grub menu message: `updating GRUB 2 menu...`
+
+If ran with verbose, you can also observe, correctly
+```
+Skipping systemd-run to switch configuration since it is not working in target host.
+```
+
+If users checked the error code, they would discover it is zero. But not many users do that, and expect errors to mean the script failed.
+
+### Expected behavior
+I would expect a message after the errors that says the errors are actually fine, that they were properly handled by the `nixos-rebuild` logic.
+
+CC @thiagokokada
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331729

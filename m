@@ -1,42 +1,49 @@
-From: "Mathew Polzin" <matt.polzin@gmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pythonPackages.abjad: mark disabled for Python 3.12
-Date: Fri, 02 Aug 2024 00:06:44 +0000
-Message-ID: <331643.patch.64a5d5594136@nixpkgs.nixlore.dev>
-In-Reply-To: <331643@nixpkgs.nixlore.dev>
-References: <331643@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pls: 0.0.1-beta.6 -> 0.0.1-beta.7
+Date: Fri, 02 Aug 2024 00:09:16 +0000
+Message-ID: <331644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331643/commits/64a5d55941360967cd3991381c7b566e59faeb46
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331644
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-See upstream issue https://github.com/Abjad/abjad/issues/1574
----
- pkgs/development/python-modules/abjad/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/abjad/default.nix b/pkgs/development/python-modules/abjad/default.nix
-index b0998b8c0693..a6af83806afe 100644
---- a/pkgs/development/python-modules/abjad/default.nix
-+++ b/pkgs/development/python-modules/abjad/default.nix
-@@ -6,6 +6,7 @@
-   roman,
-   uqbar,
-   pythonOlder,
-+  pythonAtLeast,
-   pytestCheckHook,
-   lilypond,
-   typing-extensions,
-@@ -16,7 +17,9 @@ buildPythonPackage rec {
-   version = "3.19";
-   format = "setuptools";
- 
--  disabled = pythonOlder "3.10";
-+  # see issue upstream indicating Python 3.12 support will come
-+  # with version 3.20: https://github.com/Abjad/abjad/issues/1574
-+  disabled = pythonOlder "3.10" || pythonAtLeast "3.12";
- 
-   src = fetchPypi {
-     inherit pname version;
+https://github.com/pls-rs/pls/releases/tag/v0.0.1-beta.7
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331644
+base-commit: 3262d0013690c39f9783e830c4b94b10773062a0

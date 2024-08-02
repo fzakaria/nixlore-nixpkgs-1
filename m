@@ -1,15 +1,22 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hadolint-sarif: 0.5.0 -> 0.6.0
-Date: Fri, 02 Aug 2024 13:38:58 +0000
-Message-ID: <331495.merged.1722605938@nixpkgs.nixlore.dev>
-In-Reply-To: <331495@nixpkgs.nixlore.dev>
-References: <331495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.grep-ast: init at 0.3.3
+Date: Fri, 02 Aug 2024 13:52:57 +0000
+Message-ID: <331173.c2265452111@nixpkgs.nixlore.dev>
+In-Reply-To: <331173@nixpkgs.nixlore.dev>
+References: <331173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331495
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331173#issuecomment-2265452111
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 8f3018de97f0b078911e217be698a67c83557b5a.
+> > > Please read the contributing guide to learn how to write commit log messages.
+> > 
+> > 
+> > I have read them many times. What are you objecting to in the message?
+> 
+> You did it correctly here: [#331174 (commits)](https://github.com/NixOS/nixpkgs/pull/331174/commits) why one would want to make it different here?
+
+Ah, I see the discrepancy. That should be fixed up.

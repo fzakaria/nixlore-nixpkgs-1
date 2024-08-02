@@ -1,18 +1,18 @@
 From: "smaret" <smaret@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.reproject: 0.13.1 -> 0.14.0
-Date: Fri, 02 Aug 2024 20:37:40 +0000
-Message-ID: <330410.c2266115766@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2024 20:40:32 +0000
+Message-ID: <330410.c2266118733@nixpkgs.nixlore.dev>
 In-Reply-To: <330410@nixpkgs.nixlore.dev>
 References: <330410@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330410#issuecomment-2266115766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330410#issuecomment-2266118733
 X-GitHub-Login: smaret
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330410` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 330410` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   20 packages built:
 

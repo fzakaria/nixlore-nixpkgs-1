@@ -1,17 +1,21 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recent changes break emacs-macport build
-Date: Fri, 02 Aug 2024 09:49:17 +0000
-Message-ID: <331583.c2264998147@nixpkgs.nixlore.dev>
-In-Reply-To: <331583@nixpkgs.nixlore.dev>
-References: <331583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] micromdm: init at 1.12.1
+Date: Fri, 02 Aug 2024 09:49:58 +0000
+Message-ID: <331678.c2264999361@nixpkgs.nixlore.dev>
+In-Reply-To: <331678@nixpkgs.nixlore.dev>
+References: <331678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331583#issuecomment-2264998147
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331678#issuecomment-2264999361
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't have issues on m1/m3 macs, so it could be a failure on x86 arch. Indeed, this upgrade that runs on x86 darwin failed for me: https://github.com/knl/dotskel/pull/875
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-On hydra, I found this build as the first one to break: https://hydra.nixos.org/build/267539199
+Result of `nixpkgs-review pr 331678` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- micromdm

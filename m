@@ -1,20 +1,15 @@
-From: "mhwombat" <mhwombat@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: recoll: build is failing
-Date: Fri, 02 Aug 2024 16:39:12 +0000
-Message-ID: <331807.c2265768514@nixpkgs.nixlore.dev>
-In-Reply-To: <331807@nixpkgs.nixlore.dev>
-References: <331807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.sphinx: 7.4.7 -> 8.1.3
+Date: Fri, 02 Aug 2024 16:40:31 +0000
+Message-ID: <331753.c2265770702@nixpkgs.nixlore.dev>
+In-Reply-To: <331753@nixpkgs.nixlore.dev>
+References: <331753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331807#issuecomment-2265768514
-X-GitHub-Login: mhwombat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331753#issuecomment-2265770702
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ehmry I'm using the older version. I'll switch to unstable, which is what I normally run.
-
-```
-❯ recoll -v
-Recoll 1.36.0 + Xapian 1.4.24
-```
+https://github.com/breathe-doc/breathe/issues/991

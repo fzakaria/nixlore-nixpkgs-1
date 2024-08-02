@@ -1,15 +1,15 @@
-From: "crabdancing" <crabdancing@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Improve NixOS error messages for systemd.services config
-Date: Fri, 19 Jul 2024 22:23:50 +0000
-Message-ID: <275296.reopened.1721427830@nixpkgs.nixlore.dev>
-In-Reply-To: <275296@nixpkgs.nixlore.dev>
-References: <275296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] translatelocally-models: update model list
+Date: Fri, 02 Aug 2024 14:56:55 +0000
+Message-ID: <275319.c2265589662@nixpkgs.nixlore.dev>
+In-Reply-To: <275319@nixpkgs.nixlore.dev>
+References: <275319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/275296
-X-GitHub-Login: crabdancing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/275319#issuecomment-2265589662
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Superseded by https://github.com/NixOS/nixpkgs/pull/331242

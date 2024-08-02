@@ -1,35 +1,57 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/6] renoise: add fallback src url
-Date: Fri, 02 Aug 2024 12:09:37 +0000
-Message-ID: <331758.patch.833b18db03c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/6] renoise: add update script
+Date: Fri, 02 Aug 2024 12:09:38 +0000
+Message-ID: <331758.patch.886068298f6a@nixpkgs.nixlore.dev>
 In-Reply-To: <331758@nixpkgs.nixlore.dev>
 References: <331758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331758/commits/833b18db03c2d282dafa4932d6896a6e2c39fa2c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331758/commits/886068298f6a318d8bdcc3707972f5b78c56b589
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/audio/renoise/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/applications/audio/renoise/default.nix | 22 +++++++++++++++++++++
+ 1 file changed, 22 insertions(+)
 
 diff --git a/pkgs/applications/audio/renoise/default.nix b/pkgs/applications/audio/renoise/default.nix
-index a56d43876fb0..249a6201a275 100644
+index 249a6201a275..4f219bb0bd16 100644
 --- a/pkgs/applications/audio/renoise/default.nix
 +++ b/pkgs/applications/audio/renoise/default.nix
-@@ -42,8 +42,10 @@ in stdenv.mkDerivation rec {
-       platform = platforms.${stdenv.system} or (throw "unsupported system ${stdenv.hostPlatform.system}");
-       urlVersion = lib.replaceStrings [ "." ] [ "_" ] version;
-     in fetchurl {
--      url =
--        "https://files.renoise.com/demo/Renoise_${urlVersion}_Demo_Linux_${platform.archSuffix}.tar.gz";
-+      urls = [
-+        "https://files.renoise.com/demo/Renoise_${urlVersion}_Demo_Linux_${platform.archSuffix}.tar.gz"
-+        "https://files.renoise.com/demo/archive/Renoise_${urlVersion}_Demo_Linux_${platform.archSuffix}.tar.gz"
-+      ];
-       hash = platform.hash;
-     };
+@@ -1,5 +1,6 @@
+ { lib
+ , stdenv
++, writeScript
+ , alsa-lib
+ , fetchurl
+ , libjack2
+@@ -105,6 +106,27 @@ in stdenv.mkDerivation rec {
+       --replace Exec=renoise Exec=$out/bin/renoise
+   '';
  
++  passthru.updateScript = writeScript "update-renoise" ''
++    #!/usr/bin/env nix-shell
++    #!nix-shell -I nixpkgs=./. -i bash -p curl htmlq common-updater-scripts
++    set -euo pipefail
++
++    new_version="$(
++      curl 'https://files.renoise.com/demo/' \
++        | htmlq a --text \
++        | grep -E '^Renoise_([0-9]+_?)+_Demo_Linux_x86_64\.tar\.gz$' \
++        | grep -Eo '[0-9]+(_[0-9]+)*' \
++        | head -n1 \
++        | tr _ .
++    )"
++    hash_x86_64="$(nix-prefetch-url "https://files.renoise.com/demo/Renoise_$(echo "$new_version" | tr . _)_Demo_Linux_x86_64.tar.gz")"
++    hash_arm64="$( nix-prefetch-url "https://files.renoise.com/demo/Renoise_$(echo "$new_version" | tr . _)_Demo_Linux_arm64.tar.gz")"
++    sri_x86_64="$(nix --extra-experimental-features nix-command hash to-sri --type sha256 "$hash_x86_64")"
++    sri_arm64="$( nix --extra-experimental-features nix-command hash to-sri --type sha256 "$hash_arm64")"
++    update-source-version renoise "$new_version" "$sri_x86_64" --system="x86_64-linux"  --ignore-same-version
++    update-source-version renoise "$new_version" "$sri_arm64"  --system="aarch64-linux" --ignore-same-version
++  '';
++
+   meta = {
+     description = "Modern tracker-based DAW";
+     homepage = "https://www.renoise.com/";

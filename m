@@ -1,17 +1,17 @@
-From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
+From: "heyimnova" <heyimnova@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] quickgui: 1.2.8 -> 1.2.10
-Date: Fri, 02 Aug 2024 16:42:00 +0000
-Message-ID: <323381.r2216004752@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2024 17:05:02 +0000
+Message-ID: <323381.r2216042898@nixpkgs.nixlore.dev>
 In-Reply-To: <323381@nixpkgs.nixlore.dev>
 References: <323381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323381#pullrequestreview-2216004752
-X-GitHub-Login: ToasterUwU
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323381#pullrequestreview-2216042898
+X-GitHub-Login: heyimnova
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: ToasterUwU <ToasterUwU@users.noreply.github.com>
+Reviewed-by: heyimnova <heyimnova@users.noreply.github.com>

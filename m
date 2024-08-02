@@ -1,59 +1,369 @@
-From: "jlbribeiro" <jlbribeiro@users.noreply.github.com>
+From: =?utf-8?q?Jos=C3=A9_Ribeiro?= <work@jlbribeiro.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] feishin: 0.7.1 -> 0.7.3
-Date: Fri, 02 Aug 2024 23:02:25 +0000
-Message-ID: <331868@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] feishin: move to pkgs/by-name
+Date: Fri, 02 Aug 2024 23:02:26 +0000
+Message-ID: <331868.patch.2c19ea977c9f@nixpkgs.nixlore.dev>
+In-Reply-To: <331868@nixpkgs.nixlore.dev>
+References: <331868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331868
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331868/commits/2c19ea977c9ff46115aa3ab59c7dffce0826d144
 X-GitHub-Login: jlbribeiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-**Diff:** https://github.com/jeffvli/feishin/compare/v0.7.1...v0.7.3
-**Changelog:**
-- https://github.com/jeffvli/feishin/releases/tag/v0.7.2
-- https://github.com/jeffvli/feishin/releases/tag/v0.7.3
-
-Feishin now depends on Electron **v31** (https://github.com/jeffvli/feishin/commit/fd893224b37268defb6377a477304cf7eaea2fbe), which is **not** packaged yet: https://github.com/NixOS/nixpkgs/issues/325428
-I tested the package and it seems to work fine with `electron_30`; we had upgraded Electron version to v30 in #319470 (to address #319252) before being supported by upstream (https://github.com/jeffvli/feishin/issues/643).
-
-Will upgrade to `electron_31` as soon as https://github.com/NixOS/nixpkgs/issues/325428 is fixed.
-
-Additionally, this moves `feishin` to `pkgs/by-name` and removes its entry from `pkgs/top-level/all-packages.nix`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/feishin/default.nix | 161 --------------------
+ pkgs/by-name/fe/feishin/package.nix         | 161 ++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |   2 -
+ 3 files changed, 161 insertions(+), 163 deletions(-)
+ delete mode 100644 pkgs/applications/audio/feishin/default.nix
+ create mode 100644 pkgs/by-name/fe/feishin/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331868
-base-commit: 2d53b6bb55208418412c3a9a1dd441f3fa0461d4
+diff --git a/pkgs/applications/audio/feishin/default.nix b/pkgs/applications/audio/feishin/default.nix
+deleted file mode 100644
+index 98a0c5edebce..000000000000
+--- a/pkgs/applications/audio/feishin/default.nix
++++ /dev/null
+@@ -1,161 +0,0 @@
+-{
+-  lib,
+-  stdenv,
+-  buildNpmPackage,
+-  fetchFromGitHub,
+-  electron_30,
+-  darwin,
+-  copyDesktopItems,
+-  makeDesktopItem,
+-  ...
+-}:
+-let
+-  pname = "feishin";
+-  version = "0.7.1";
+-
+-  src = fetchFromGitHub {
+-    owner = "jeffvli";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-eNGHrSF/MgRHh0CVc0l8denZIbAnPXwFCZJZcvF+Xtc=";
+-  };
+-
+-  electron = electron_30;
+-in
+-buildNpmPackage {
+-  inherit pname version;
+-
+-  inherit src;
+-  npmDepsHash = "sha256-7oh5bl5APAvzb/TxHMUP/saRWLwuP9xqGvn7/RDhFk8=";
+-
+-  npmFlags = [ "--legacy-peer-deps" ];
+-  makeCacheWritable = true;
+-
+-  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+-
+-  nativeBuildInputs =
+-    lib.optionals (stdenv.isLinux) [ copyDesktopItems ]
+-    ++ lib.optionals stdenv.isDarwin [ darwin.autoSignDarwinBinariesHook ];
+-
+-  postPatch =
+-    ''
+-      # release/app dependencies are installed on preConfigure
+-      substituteInPlace package.json \
+-        --replace-fail "electron-builder install-app-deps &&" ""
+-
+-      # Don't check for updates.
+-      substituteInPlace src/main/main.ts \
+-        --replace-fail "autoUpdater.checkForUpdatesAndNotify();" ""
+-    ''
+-    + lib.optionalString stdenv.isLinux ''
+-      # https://github.com/electron/electron/issues/31121
+-      substituteInPlace src/main/main.ts \
+-        --replace-fail "process.resourcesPath" "'$out/share/feishin/resources'"
+-    '';
+-
+-  preConfigure =
+-    let
+-      releaseAppDeps = buildNpmPackage {
+-        pname = "${pname}-release-app";
+-        inherit version;
+-
+-        src = "${src}/release/app";
+-        npmDepsHash = "sha256-NgWPr3mctn7f6X2JFsbdNNHkN84RRlLAywqfbyahCQw=";
+-
+-        npmFlags = [ "--ignore-scripts" ];
+-        dontNpmBuild = true;
+-
+-        env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
+-      };
+-      releaseNodeModules = "${releaseAppDeps}/lib/node_modules/feishin/node_modules";
+-    in
+-    ''
+-      for release_module_path in "${releaseNodeModules}"/*; do
+-        rm -rf node_modules/"$(basename "$release_module_path")"
+-        ln -s "$release_module_path" node_modules/
+-      done
+-    '';
+-
+-  postBuild =
+-    lib.optionalString stdenv.isDarwin ''
+-      # electron-builder appears to build directly on top of Electron.app, by overwriting the files in the bundle.
+-      cp -r ${electron}/Applications/Electron.app ./
+-      find ./Electron.app -name 'Info.plist' | xargs -d '\n' chmod +rw
+-
+-      # Disable code signing during build on macOS.
+-      # https://github.com/electron-userland/electron-builder/blob/fa6fc16/docs/code-signing.md#how-to-disable-code-signing-during-the-build-process-on-macos
+-      export CSC_IDENTITY_AUTO_DISCOVERY=false
+-      sed -i "/afterSign/d" package.json
+-    ''
+-    + ''
+-      npm exec electron-builder -- \
+-        --dir \
+-        -c.electronDist=${if stdenv.isDarwin then "./" else "${electron}/libexec/electron"} \
+-        -c.electronVersion=${electron.version} \
+-        -c.npmRebuild=false
+-    '';
+-
+-  installPhase =
+-    ''
+-      runHook preInstall
+-    ''
+-    + lib.optionalString stdenv.isDarwin ''
+-      mkdir -p $out/{Applications,bin}
+-      cp -r release/build/**/Feishin.app $out/Applications/
+-      makeWrapper $out/Applications/Feishin.app/Contents/MacOS/Feishin $out/bin/feishin
+-    ''
+-    + lib.optionalString stdenv.isLinux ''
+-      mkdir -p $out/share/feishin
+-      pushd release/build/*/
+-      cp -r locales resources{,.pak} $out/share/feishin
+-      popd
+-
+-      # Code relies on checking app.isPackaged, which returns false if the executable is electron.
+-      # Set ELECTRON_FORCE_IS_PACKAGED=1.
+-      # https://github.com/electron/electron/issues/35153#issuecomment-1202718531
+-      makeWrapper ${lib.getExe electron} $out/bin/feishin \
+-        --add-flags $out/share/feishin/resources/app.asar \
+-        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+-        --set ELECTRON_FORCE_IS_PACKAGED=1 \
+-        --inherit-argv0
+-
+-      for size in 32 64 128 256 512 1024; do
+-        mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+-        ln -s \
+-          $out/share/feishin/resources/assets/icons/"$size"x"$size".png \
+-          $out/share/icons/hicolor/"$size"x"$size"/apps/${pname}.png
+-      done
+-    ''
+-    + ''
+-      runHook postInstall
+-    '';
+-
+-  desktopItems = [
+-    (makeDesktopItem {
+-      name = "feishin";
+-      desktopName = "Feishin";
+-      comment = "Full-featured Subsonic/Jellyfin compatible desktop music player";
+-      icon = pname;
+-      exec = "feishin %u";
+-      categories = [
+-        "Audio"
+-        "AudioVideo"
+-      ];
+-      mimeTypes = [ "x-scheme-handler/feishin" ];
+-    })
+-  ];
+-
+-  meta = with lib; {
+-    description = "Full-featured Subsonic/Jellyfin compatible desktop music player";
+-    homepage = "https://github.com/jeffvli/feishin";
+-    changelog = "https://github.com/jeffvli/feishin/releases/tag/v${version}";
+-    sourceProvenance = with sourceTypes; [ fromSource ];
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.unix;
+-    mainProgram = "feishin";
+-    maintainers = with maintainers; [
+-      onny
+-      jlbribeiro
+-    ];
+-  };
+-}
+diff --git a/pkgs/by-name/fe/feishin/package.nix b/pkgs/by-name/fe/feishin/package.nix
+new file mode 100644
+index 000000000000..98a0c5edebce
+--- /dev/null
++++ b/pkgs/by-name/fe/feishin/package.nix
+@@ -0,0 +1,161 @@
++{
++  lib,
++  stdenv,
++  buildNpmPackage,
++  fetchFromGitHub,
++  electron_30,
++  darwin,
++  copyDesktopItems,
++  makeDesktopItem,
++  ...
++}:
++let
++  pname = "feishin";
++  version = "0.7.1";
++
++  src = fetchFromGitHub {
++    owner = "jeffvli";
++    repo = pname;
++    rev = "v${version}";
++    hash = "sha256-eNGHrSF/MgRHh0CVc0l8denZIbAnPXwFCZJZcvF+Xtc=";
++  };
++
++  electron = electron_30;
++in
++buildNpmPackage {
++  inherit pname version;
++
++  inherit src;
++  npmDepsHash = "sha256-7oh5bl5APAvzb/TxHMUP/saRWLwuP9xqGvn7/RDhFk8=";
++
++  npmFlags = [ "--legacy-peer-deps" ];
++  makeCacheWritable = true;
++
++  env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++
++  nativeBuildInputs =
++    lib.optionals (stdenv.isLinux) [ copyDesktopItems ]
++    ++ lib.optionals stdenv.isDarwin [ darwin.autoSignDarwinBinariesHook ];
++
++  postPatch =
++    ''
++      # release/app dependencies are installed on preConfigure
++      substituteInPlace package.json \
++        --replace-fail "electron-builder install-app-deps &&" ""
++
++      # Don't check for updates.
++      substituteInPlace src/main/main.ts \
++        --replace-fail "autoUpdater.checkForUpdatesAndNotify();" ""
++    ''
++    + lib.optionalString stdenv.isLinux ''
++      # https://github.com/electron/electron/issues/31121
++      substituteInPlace src/main/main.ts \
++        --replace-fail "process.resourcesPath" "'$out/share/feishin/resources'"
++    '';
++
++  preConfigure =
++    let
++      releaseAppDeps = buildNpmPackage {
++        pname = "${pname}-release-app";
++        inherit version;
++
++        src = "${src}/release/app";
++        npmDepsHash = "sha256-NgWPr3mctn7f6X2JFsbdNNHkN84RRlLAywqfbyahCQw=";
++
++        npmFlags = [ "--ignore-scripts" ];
++        dontNpmBuild = true;
++
++        env.ELECTRON_SKIP_BINARY_DOWNLOAD = "1";
++      };
++      releaseNodeModules = "${releaseAppDeps}/lib/node_modules/feishin/node_modules";
++    in
++    ''
++      for release_module_path in "${releaseNodeModules}"/*; do
++        rm -rf node_modules/"$(basename "$release_module_path")"
++        ln -s "$release_module_path" node_modules/
++      done
++    '';
++
++  postBuild =
++    lib.optionalString stdenv.isDarwin ''
++      # electron-builder appears to build directly on top of Electron.app, by overwriting the files in the bundle.
++      cp -r ${electron}/Applications/Electron.app ./
++      find ./Electron.app -name 'Info.plist' | xargs -d '\n' chmod +rw
++
++      # Disable code signing during build on macOS.
++      # https://github.com/electron-userland/electron-builder/blob/fa6fc16/docs/code-signing.md#how-to-disable-code-signing-during-the-build-process-on-macos
++      export CSC_IDENTITY_AUTO_DISCOVERY=false
++      sed -i "/afterSign/d" package.json
++    ''
++    + ''
++      npm exec electron-builder -- \
++        --dir \
++        -c.electronDist=${if stdenv.isDarwin then "./" else "${electron}/libexec/electron"} \
++        -c.electronVersion=${electron.version} \
++        -c.npmRebuild=false
++    '';
++
++  installPhase =
++    ''
++      runHook preInstall
++    ''
++    + lib.optionalString stdenv.isDarwin ''
++      mkdir -p $out/{Applications,bin}
++      cp -r release/build/**/Feishin.app $out/Applications/
++      makeWrapper $out/Applications/Feishin.app/Contents/MacOS/Feishin $out/bin/feishin
++    ''
++    + lib.optionalString stdenv.isLinux ''
++      mkdir -p $out/share/feishin
++      pushd release/build/*/
++      cp -r locales resources{,.pak} $out/share/feishin
++      popd
++
++      # Code relies on checking app.isPackaged, which returns false if the executable is electron.
++      # Set ELECTRON_FORCE_IS_PACKAGED=1.
++      # https://github.com/electron/electron/issues/35153#issuecomment-1202718531
++      makeWrapper ${lib.getExe electron} $out/bin/feishin \
++        --add-flags $out/share/feishin/resources/app.asar \
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
++        --set ELECTRON_FORCE_IS_PACKAGED=1 \
++        --inherit-argv0
++
++      for size in 32 64 128 256 512 1024; do
++        mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
++        ln -s \
++          $out/share/feishin/resources/assets/icons/"$size"x"$size".png \
++          $out/share/icons/hicolor/"$size"x"$size"/apps/${pname}.png
++      done
++    ''
++    + ''
++      runHook postInstall
++    '';
++
++  desktopItems = [
++    (makeDesktopItem {
++      name = "feishin";
++      desktopName = "Feishin";
++      comment = "Full-featured Subsonic/Jellyfin compatible desktop music player";
++      icon = pname;
++      exec = "feishin %u";
++      categories = [
++        "Audio"
++        "AudioVideo"
++      ];
++      mimeTypes = [ "x-scheme-handler/feishin" ];
++    })
++  ];
++
++  meta = with lib; {
++    description = "Full-featured Subsonic/Jellyfin compatible desktop music player";
++    homepage = "https://github.com/jeffvli/feishin";
++    changelog = "https://github.com/jeffvli/feishin/releases/tag/v${version}";
++    sourceProvenance = with sourceTypes; [ fromSource ];
++    license = licenses.gpl3Plus;
++    platforms = platforms.unix;
++    mainProgram = "feishin";
++    maintainers = with maintainers; [
++      onny
++      jlbribeiro
++    ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 553bb6794a9d..a529941abd26 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -30466,8 +30466,6 @@ with pkgs;
+     imlib2 = imlib2Full;
+   };
+ 
+-  feishin = callPackage ../applications/audio/feishin { };
+-
+   feishu = callPackage ../applications/networking/instant-messengers/feishu { };
+ 
+   filezilla = darwin.apple_sdk_11_0.callPackage ../applications/networking/ftp/filezilla {

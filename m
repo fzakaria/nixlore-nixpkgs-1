@@ -1,47 +1,39 @@
-From: "ineol" <ineol@users.noreply.github.com>
+From: =?utf-8?q?L=C3=A9o_Stefanesco?= <leo.lveb@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] coqPackages.autosubst: 1.8 -> 1.9
-Date: Fri, 02 Aug 2024 14:35:20 +0000
-Message-ID: <331787@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] coqPackages.autosubst: 1.8 -> 1.9
+Date: Fri, 02 Aug 2024 14:35:21 +0000
+Message-ID: <331787.patch.799c9e3ae23a@nixpkgs.nixlore.dev>
+In-Reply-To: <331787@nixpkgs.nixlore.dev>
+References: <331787@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331787/commits/799c9e3ae23ab9932e15e14dcf61b0bcbb7ca913
 X-GitHub-Login: ineol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/coq-modules/autosubst/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331787
-base-commit: 778a8d30c80b16c9e262910a984ffa6fc6dc5af0
+diff --git a/pkgs/development/coq-modules/autosubst/default.nix b/pkgs/development/coq-modules/autosubst/default.nix
+index 6f1f89ee6243..82e40e03e4a5 100644
+--- a/pkgs/development/coq-modules/autosubst/default.nix
++++ b/pkgs/development/coq-modules/autosubst/default.nix
+@@ -5,13 +5,13 @@ mkCoqDerivation {
+ 
+   release."1.7".rev    = "v1.7";
+   release."1.7".sha256 = "sha256-qoyteQ5W2Noxf12uACOVeHhPLvgmTzrvEo6Ts+FKTGI=";
+-  release."1.8".rev    = "v1.8";
+-  release."1.8".sha256 = "sha256-n0lD8D+tjqkDDjFiE4CggxczOPS5TkEnxpB3zEwWZ2I=";
++  release."1.9".rev    = "v1.9";
++  release."1.9".sha256 = "sha256-XiLZjMc+1iwRGOstfLm/WQRF6FTdX6oJr5urn3wmLlA=";
+ 
+   inherit version;
+   defaultVersion = with lib.versions; lib.switch coq.coq-version [
+     { case = range "8.10" "8.13"; out = "1.7"; }
+-    { case = range "8.14" "8.18"; out = "1.8"; }
++    { case = range "8.14" "8.20"; out = "1.9"; }
+   ] null;
+ 
+   propagatedBuildInputs = [ mathcomp-ssreflect ];

@@ -1,87 +1,51 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.awkward: 2.6.6 -> 2.6.7
-Date: Fri, 02 Aug 2024 21:47:12 +0000
-Message-ID: <331861.patch.5ab29098a22b@nixpkgs.nixlore.dev>
-In-Reply-To: <331861@nixpkgs.nixlore.dev>
-References: <331861@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gk-cli: init at 2.1.1
+Date: Fri, 02 Aug 2024 21:49:27 +0000
+Message-ID: <331862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331861/commits/5ab29098a22b464d2dfbd3e4e6ad77912d4a299a
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331862
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/scikit-hep/awkward/compare/refs/tags/v2.6.6...v2.6.7
+## Description of changes
 
-Changelog: https://github.com/scikit-hep/awkward/releases/tag/v2.6.7
+GitKraken CLI is the ultimate CLI for Git collaboration
+https://www.gitkraken.com
+https://github.com/gitkraken/gk-cli
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/awkward/default.nix        | 22 ++++++++++++-------
- 1 file changed, 14 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/awkward/default.nix b/pkgs/development/python-modules/awkward/default.nix
-index 1bd2e6974214..4bcfc343458d 100644
---- a/pkgs/development/python-modules/awkward/default.nix
-+++ b/pkgs/development/python-modules/awkward/default.nix
-@@ -1,19 +1,22 @@
- {
-   lib,
--  fsspec,
--  stdenv,
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
-+
-+  # build-system
-   hatch-fancy-pypi-readme,
-   hatchling,
-+
-+  # dependencies
-   awkward-cpp,
--  importlib-metadata,
-+  fsspec,
-   numpy,
-   packaging,
-   typing-extensions,
--  jax,
--  jaxlib,
-+  importlib-metadata,
-+
-+  # checks
-   numba,
-   setuptools,
-   numexpr,
-@@ -21,11 +24,15 @@
-   pyarrow,
-   pytest-xdist,
-   pytestCheckHook,
-+  jax,
-+  jaxlib,
-+
-+  stdenv,
- }:
- 
- buildPythonPackage rec {
-   pname = "awkward";
--  version = "2.6.6";
-+  version = "2.6.7";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -34,7 +41,7 @@ buildPythonPackage rec {
-     owner = "scikit-hep";
-     repo = "awkward";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-5Jg+Ki1vJ4Rz22TbqTvVtb5YLvkvP8EOQ7cmTmI6gQU=";
-+    hash = "sha256-6Q2eXriMYmfrgv69ytxvyrxK9HPMX8AIZ3ZStZUMGIk=";
-   };
- 
-   build-system = [
-@@ -46,7 +53,6 @@ buildPythonPackage rec {
-     [
-       awkward-cpp
-       fsspec
--      importlib-metadata
-       numpy
-       packaging
-     ]
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331862
+base-commit: 92d9df3af6b892b94fdb54b2027dab9ef1fa6f6c

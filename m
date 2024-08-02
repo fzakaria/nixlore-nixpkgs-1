@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.motor: 3.4.0 -> 3.5.1, python3Packages.pymongo: 4.7.3 -> 4.8.0
-Date: Fri, 02 Aug 2024 10:05:19 +0000
-Message-ID: <331293.c2265028490@nixpkgs.nixlore.dev>
-In-Reply-To: <331293@nixpkgs.nixlore.dev>
-References: <331293@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [24.05] backport fcgiwrap instances fix for local privilege escalation issue
+Date: Fri, 02 Aug 2024 10:10:28 +0000
+Message-ID: <331465.c2265037145@nixpkgs.nixlore.dev>
+In-Reply-To: <331465@nixpkgs.nixlore.dev>
+References: <331465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331293#issuecomment-2265028490
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331465#issuecomment-2265037145
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, the build has crashed after several hours...
+> I just added a `chown` in the existing `preStart` script, so that gets taken care of automatically.
+
+Do you think that's something that should go to unstable? I could help with forward-porting that ...

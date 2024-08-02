@@ -1,15 +1,17 @@
-From: "SFrijters" <SFrijters@users.noreply.github.com>
+From: "lunik1" <lunik1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] step-cli: install shell completion
-Date: Fri, 02 Aug 2024 08:42:40 +0000
-Message-ID: <331629.r2215031645@nixpkgs.nixlore.dev>
-In-Reply-To: <331629@nixpkgs.nixlore.dev>
-References: <331629@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iosevka: 30.3.3 -> 31.0.0
+Date: Fri, 02 Aug 2024 08:43:34 +0000
+Message-ID: <331633.r2215033596@nixpkgs.nixlore.dev>
+In-Reply-To: <331633@nixpkgs.nixlore.dev>
+References: <331633@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331629#pullrequestreview-2215031645
-X-GitHub-Login: SFrijters
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331633#pullrequestreview-2215033596
+X-GitHub-Login: lunik1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Approved.
+
+Reviewed-by: lunik1 <lunik1@users.noreply.github.com>

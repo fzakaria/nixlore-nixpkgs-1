@@ -1,51 +1,151 @@
-From: "pinage404" <pinage404@users.noreply.github.com>
+From: "pinage404" <pinage404@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gk-cli: init at 2.1.1
-Date: Fri, 02 Aug 2024 21:49:27 +0000
-Message-ID: <331862@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gk-cli: init at 2.1.1
+Date: Fri, 02 Aug 2024 21:49:28 +0000
+Message-ID: <331862.patch.fce0006a278d@nixpkgs.nixlore.dev>
+In-Reply-To: <331862@nixpkgs.nixlore.dev>
+References: <331862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331862
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331862/commits/fce0006a278d543348dc48768399a55f0ff0f66a
 X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-GitKraken CLI is the ultimate CLI for Git collaboration
-https://www.gitkraken.com
-https://github.com/gitkraken/gk-cli
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/gk/gk-cli/package.nix | 126 +++++++++++++++++++++++++++++
+ 1 file changed, 126 insertions(+)
+ create mode 100644 pkgs/by-name/gk/gk-cli/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331862
-base-commit: 92d9df3af6b892b94fdb54b2027dab9ef1fa6f6c
+diff --git a/pkgs/by-name/gk/gk-cli/package.nix b/pkgs/by-name/gk/gk-cli/package.nix
+new file mode 100644
+index 000000000000..c1bf583c4120
+--- /dev/null
++++ b/pkgs/by-name/gk/gk-cli/package.nix
+@@ -0,0 +1,126 @@
++{
++  lib,
++  stdenv,
++  fetchzip,
++  coreutils,
++  installShellFiles,
++  makeWrapper,
++  writeShellScript,
++  curl,
++  jq,
++  common-updater-scripts,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "gk-cli";
++  version = "2.1.1";
++
++  src = (
++    finalAttrs.passthru.sources.${stdenv.system}
++      or (throw "gk-cli ${finalAttrs.version} unsupported system: ${stdenv.system}")
++  );
++
++  nativeBuildInputs = [
++    installShellFiles
++    makeWrapper
++  ];
++
++  installPhase = ''
++    runHook preInstall
++
++    install -Dm555 gk -t $out/bin/
++
++    installShellCompletion --bash ./**/gk.bash
++    installShellCompletion --fish ./**/gk.fish
++    installShellCompletion --zsh ./**/_gk
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    wrapProgram $out/bin/gk \
++      --prefix PATH : "${lib.makeBinPath [ coreutils ]}"
++  '';
++
++  passthru = {
++    sources =
++      let
++        base_url = "https://github.com/gitkraken/gk-cli/releases/download/v${finalAttrs.version}/gk_${finalAttrs.version}_";
++      in
++      {
++        armv6l-linux = fetchzip {
++          url = "${base_url}Linux_arm6.zip";
++          hash = "sha256-1e+TeZLSYZjlyHV+KzasysAiWREy6ayuvmllmfZ3f90=";
++          stripRoot = false;
++        };
++        armv7l-linux = fetchzip {
++          url = "${base_url}Linux_arm7.zip";
++          hash = "sha256-phhfxDgfzHTVA5OexY6aTUNIuW/+3tn0Q2+el3Tu9Os=";
++          stripRoot = false;
++        };
++        aarch64-linux = fetchzip {
++          url = "${base_url}Linux_arm64.zip";
++          hash = "sha256-VvhbgvxCZBeJVYjjM/n6vr+xzQdolkZngzaU4Te3DbI=";
++          stripRoot = false;
++        };
++        x86_32-linux = fetchzip {
++          url = "${base_url}Linux_i386.zip";
++          hash = "sha256-pTUNXRqWKPyyKMzJl+pIStVKpepcSX1ZdAxN39q2eZc=";
++          stripRoot = false;
++        };
++        x86_64-linux = fetchzip {
++          url = "${base_url}Linux_x86_64.zip";
++          hash = "sha256-bs/p15HaWV+XWuERmmih9n2lhI0OZivu97gnFiMCrzQ=";
++          stripRoot = false;
++        };
++        aarch64-darwin = fetchzip {
++          url = "${base_url}macOS_arm64.zip";
++          hash = "sha256-BD9hefbkXbNzjdeoOqQ4RMgzIXdBt/3z1T0H55sTsP0=";
++          stripRoot = false;
++        };
++        x86_64-darwin = fetchzip {
++          url = "${base_url}macOS_x86_64.zip";
++          hash = "sha256-6L0eghJwCLZKDh2G/IKv9g1whSWLQbpj+AozumUkm2M=";
++          stripRoot = false;
++        };
++        i686-windows = fetchzip {
++          url = "${base_url}Windows_i386.zip";
++          hash = "sha256-ZxTOhJbPUjIoDwWIHrEKBBAd3LedJRwoolSZi0h79k8=";
++          stripRoot = false;
++        };
++        x86_64-windows = fetchzip {
++          url = "${base_url}Windows_x86_64.zip";
++          hash = "sha256-DWBzXQj1+/PKQzvI/R7gkLQz0rLz2h9x+nkPOXOtcyk=";
++          stripRoot = false;
++        };
++      };
++    updateScript = writeShellScript "update-gk-cli" ''
++      set -o errexit
++      export PATH="${
++        lib.makeBinPath [
++          curl
++          jq
++          common-updater-scripts
++        ]
++      }"
++      NEW_VERSION=$(curl --silent https://api.github.com/repos/gitkraken/gk-cli/releases/latest | jq '.tag_name | ltrimstr("v")' --raw-output)
++      if [[ "${finalAttrs.version}" = "$NEW_VERSION" ]]; then
++          echo "The new version same as the old version."
++          exit 0
++      fi
++      for platform in ${lib.escapeShellArgs finalAttrs.meta.platforms}; do
++        update-source-version "gk-cli" "$NEW_VERSION" --ignore-same-version --source-key="passthru.sources.$platform"
++      done
++    '';
++  };
++
++  meta = {
++    description = "CLI for Git collaboration across multiple repos and services";
++    homepage = "https://www.gitkraken.com";
++    license = lib.licenses.unfree;
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++    maintainers = [ lib.maintainers.pinage404 ];
++    mainProgram = "gk";
++    platforms = builtins.attrNames finalAttrs.passthru.sources;
++  };
++})

@@ -1,19 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] obs-studio-plugins.obs-pipewire-audio-capture: 1.1.3 -> 1.1.5
-Date: Fri, 02 Aug 2024 20:16:02 +0000
-Message-ID: <328267.c2266083253@nixpkgs.nixlore.dev>
-In-Reply-To: <328267@nixpkgs.nixlore.dev>
-References: <328267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python3Packages.vllm: 0.3.3->0.5.2
+Date: Fri, 02 Aug 2024 23:13:24 +0000
+Message-ID: <328258.merged.1722640404@nixpkgs.nixlore.dev>
+In-Reply-To: <328258@nixpkgs.nixlore.dev>
+References: <328258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328267#issuecomment-2266083253
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328258
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> As a result of this commit upstream:
-> 
->     * [dimtpap/obs-pipewire-audio-capture@6750b73](https://github.com/dimtpap/obs-pipewire-audio-capture/commit/6750b73bb0ab70548640883b8ba48e01b52b072d)
-
-They are using GNUInstallDirs wrong: https://github.com/dimtpap/obs-pipewire-audio-capture/pull/69
+Merged into master as 90e1179cc676416fe5e9d9f43d13e86168269b01.

@@ -1,20 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mmj2023" <mmj2023@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbqa: fix by adding distutils dependency
-Date: Fri, 02 Aug 2024 21:09:22 +0000
-Message-ID: <331853.c2266148007@nixpkgs.nixlore.dev>
-In-Reply-To: <331853@nixpkgs.nixlore.dev>
-References: <331853@nixpkgs.nixlore.dev>
+Subject: Package request: Mailsy
+Date: Fri, 02 Aug 2024 21:09:33 +0000
+Message-ID: <331854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331853#issuecomment-2266148007
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331854
+X-GitHub-Login: mmj2023
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331853` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  2 packages built:
+Quickly generates a disposable email via the `mail.tm` api
+**Metadata**
 
-- nbqa
-- nbqa.dist
+* homepage URL: https://fig.io/manual/mailsy
+* source URL: https://github.com/BalliAsghar/Mailsy
+* license: mit
+* platforms: unix, linux, darwin, windows.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331854

@@ -1,53 +1,156 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rustic: rename from rustic-rs
-Date: Fri, 02 Aug 2024 12:07:05 +0000
-Message-ID: <331757@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rustic-rs: move to by-name
+Date: Fri, 02 Aug 2024 12:07:06 +0000
+Message-ID: <331757.patch.3f190aaad8bd@nixpkgs.nixlore.dev>
+In-Reply-To: <331757@nixpkgs.nixlore.dev>
+References: <331757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331757
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331757/commits/3f190aaad8bd2014bac2f2733ce763a6052edaec
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-As far as I can tell, the name of the software is "rustic".  [Every other distro calls it "rustic".][1]  The crate is presumably called "rustic-rs" because "rustic" is already taken on crates.io, which is not a problem in Nixpkgs.
-
-I've added "rustic-rs" as an alias, so the old name will continue working.
-
-[1]: https://repology.org/project/rustic/versions
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is necessary for CI to allow the package to be renamed.
 ---
+ pkgs/by-name/ru/rustic-rs/package.nix   | 54 +++++++++++++++++++++++++
+ pkgs/tools/backup/rustic-rs/default.nix | 54 -------------------------
+ pkgs/top-level/all-packages.nix         |  2 +-
+ 3 files changed, 55 insertions(+), 55 deletions(-)
+ create mode 100644 pkgs/by-name/ru/rustic-rs/package.nix
+ delete mode 100644 pkgs/tools/backup/rustic-rs/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331757
-base-commit: 4877ea239f4d02410c3516101faf35a81af0c30e
+diff --git a/pkgs/by-name/ru/rustic-rs/package.nix b/pkgs/by-name/ru/rustic-rs/package.nix
+new file mode 100644
+index 000000000000..b5cae0b17c68
+--- /dev/null
++++ b/pkgs/by-name/ru/rustic-rs/package.nix
+@@ -0,0 +1,54 @@
++{ lib
++, fetchFromGitHub
++, rustPlatform
++, stdenv
++, Security
++, SystemConfiguration
++, installShellFiles
++, nix-update-script
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "rustic-rs";
++  version = "0.7.0";
++
++  src = fetchFromGitHub {
++    owner = "rustic-rs";
++    repo = "rustic";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-jUAmboJTzX4oJZy9rFiPRbm94bVpZGa0SaqotoCU/Ss=";
++  };
++
++  cargoHash = "sha256-iZuWlYDGGziwb49BfKdt9Ahs6oQ0Ij2iiT0tvL7ZIVk=";
++
++  # At the time of writing, upstream defaults to "self-update" and "webdav".
++  # "self-update" is a self-updater, which we don't want in nixpkgs.
++  buildNoDefaultFeatures = true;
++  buildFeatures = [
++    "webdav"
++  ];
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  buildInputs = lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
++
++  postInstall = ''
++    for shell in {ba,fi,z}sh; do
++      $out/bin/rustic completions $shell > rustic.$shell
++    done
++
++    installShellCompletion rustic.{ba,fi,z}sh
++  '';
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    homepage = "https://github.com/rustic-rs/rustic";
++    changelog = "https://github.com/rustic-rs/rustic/blob/${src.rev}/CHANGELOG.md";
++    description = "fast, encrypted, deduplicated backups powered by pure Rust";
++    mainProgram = "rustic";
++    platforms = lib.platforms.linux ++ lib.platforms.darwin;
++    license = [ lib.licenses.mit lib.licenses.asl20 ];
++    maintainers = [ lib.maintainers.nobbz ];
++  };
++}
+diff --git a/pkgs/tools/backup/rustic-rs/default.nix b/pkgs/tools/backup/rustic-rs/default.nix
+deleted file mode 100644
+index b5cae0b17c68..000000000000
+--- a/pkgs/tools/backup/rustic-rs/default.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, rustPlatform
+-, stdenv
+-, Security
+-, SystemConfiguration
+-, installShellFiles
+-, nix-update-script
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "rustic-rs";
+-  version = "0.7.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "rustic-rs";
+-    repo = "rustic";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-jUAmboJTzX4oJZy9rFiPRbm94bVpZGa0SaqotoCU/Ss=";
+-  };
+-
+-  cargoHash = "sha256-iZuWlYDGGziwb49BfKdt9Ahs6oQ0Ij2iiT0tvL7ZIVk=";
+-
+-  # At the time of writing, upstream defaults to "self-update" and "webdav".
+-  # "self-update" is a self-updater, which we don't want in nixpkgs.
+-  buildNoDefaultFeatures = true;
+-  buildFeatures = [
+-    "webdav"
+-  ];
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  buildInputs = lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
+-
+-  postInstall = ''
+-    for shell in {ba,fi,z}sh; do
+-      $out/bin/rustic completions $shell > rustic.$shell
+-    done
+-
+-    installShellCompletion rustic.{ba,fi,z}sh
+-  '';
+-
+-  passthru.updateScript = nix-update-script { };
+-
+-  meta = {
+-    homepage = "https://github.com/rustic-rs/rustic";
+-    changelog = "https://github.com/rustic-rs/rustic/blob/${src.rev}/CHANGELOG.md";
+-    description = "fast, encrypted, deduplicated backups powered by pure Rust";
+-    mainProgram = "rustic";
+-    platforms = lib.platforms.linux ++ lib.platforms.darwin;
+-    license = [ lib.licenses.mit lib.licenses.asl20 ];
+-    maintainers = [ lib.maintainers.nobbz ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 83d119d7c6a3..fad4471f0579 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -26095,7 +26095,7 @@ with pkgs;
+ 
+   roon-server = callPackage ../servers/roon-server { };
+ 
+-  rustic-rs = callPackage ../tools/backup/rustic-rs {
++  rustic-rs = callPackage ../by-name/ru/rustic-rs/package.nix {
+     inherit (darwin.apple_sdk.frameworks) Security SystemConfiguration;
+   };
+ 

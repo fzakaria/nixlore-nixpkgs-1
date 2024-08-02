@@ -1,21 +1,53 @@
-From: "Rutherther" <Rutherther@users.noreply.github.com>
+From: "MinerSebas" <MinerSebas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos-rebuild: ignore SUDO_USER
-Date: Fri, 02 Aug 2024 11:31:22 +0000
-Message-ID: <331741.r2215383955@nixpkgs.nixlore.dev>
-In-Reply-To: <331741@nixpkgs.nixlore.dev>
-References: <331741@nixpkgs.nixlore.dev>
+Subject: Build failure: nix-du
+Date: Fri, 02 Aug 2024 11:32:47 +0000
+Message-ID: <331748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331741#pullrequestreview-2215383955
-X-GitHub-Login: Rutherther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331748
+X-GitHub-Login: MinerSebas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Steps To Reproduce
 
-The current behavior, of using `SUDO_USER` to trigger remote activation with sudo, is confusing, and causes at least two bugs:
-1. you have to `unset SUDO_USER` after `sudo nixos-enter` to properly rebuild your system
-2. `sudo -u user` causes sudo switch to root, as pointed out by `yorickvP` in https://github.com/NixOS/nixpkgs/commit/ab10bac1b177832b5e6b883ba95bf35f87229267#r37483056
+Steps to reproduce the behavior:
+1. build nix-du on unstable
 
-Reviewed-by: Rutherther <Rutherther@users.noreply.github.com>
+### Build log
+
+https://gist.github.com/MinerSebas/c86ddfca4672b2fa411636fb0c25f77c
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@symphorien 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+ sebastian@obelix  ~  nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.42, NixOS, 24.11 (Vicuna), 24.11.20240731.9f918d6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/7v6l2v247fmdgfpbs3w91mf6rinai4yk-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331748

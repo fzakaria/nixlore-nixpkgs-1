@@ -1,32 +1,27 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] earlyoom: use upstream systemd service and add proper test
-Date: Fri, 02 Aug 2024 00:50:03 +0000
-Message-ID: <331580.rc1701052683@nixpkgs.nixlore.dev>
-In-Reply-To: <331580.rc1701019955@nixpkgs.nixlore.dev>
-References: <331580@nixpkgs.nixlore.dev> <331580.rc1701019955@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mokuro: 0.1.8 -> 0.2.1
+Date: Fri, 02 Aug 2024 00:55:38 +0000
+Message-ID: <331635.rc1701055091@nixpkgs.nixlore.dev>
+In-Reply-To: <331635.patch.da6dfd6203f1@nixpkgs.nixlore.dev>
+References: <331635@nixpkgs.nixlore.dev> <331635.patch.da6dfd6203f1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331580#discussion_r1701052683
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331635#discussion_r1701055091
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ea/earlyoom/package.nix b/pkgs/by-name/ea/earlyoom/package.nix
-> @@ -24,22 +23,22 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/mo/mokuro/package.nix b/pkgs/by-name/mo/mokuro/package.nix
+> @@ -6,26 +6,26 @@
 > [...]
-> -  installPhase = ''
-> -    runHook preInstall
-> -    install -D earlyoom $out/bin/earlyoom
-> -  '' + lib.optionalString withManpage ''
-> -    installManPage earlyoom.1
-> -  '' + ''
-> -    runHook postInstall
-> +  postInstall = lib.optional withManpage ''
+>          --replace-fail 'opencv-python' 'opencv'
+>    '';
+>  
+>  
+>    pythonRelaxDeps = [ "torchvision" ];
+>  
+> -  build-system = with python3Packages; [ setuptools ];
+> +  build-system = with python3Packages; [ setuptools_scm ];
 
-> Why?
-
-Why what?
-- If you mean why `optional withManpage`, it's because the `$man` output only exists when `withManpage` is enabled.
-- If you mean why this `postInstall` script, it's to move man page (installed to `$out` by default) to separated output.
-- If you mean why not manually install everything like the previous `installPhase`, I answered it in the previous reply.
+`setuptools_scm` was not declared. Fix.

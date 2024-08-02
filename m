@@ -1,15 +1,19 @@
-From: "aurreland" <aurreland@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] material-maker: init at 1.3
-Date: Fri, 02 Aug 2024 05:01:34 +0000
-Message-ID: <331491.c2264558305@nixpkgs.nixlore.dev>
-In-Reply-To: <331491@nixpkgs.nixlore.dev>
-References: <331491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jpexs: 18.4.1 -> 20.1.0
+Date: Fri, 02 Aug 2024 05:52:36 +0000
+Message-ID: <331554.c2264613306@nixpkgs.nixlore.dev>
+In-Reply-To: <331554@nixpkgs.nixlore.dev>
+References: <331554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#issuecomment-2264558305
-X-GitHub-Login: aurreland
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331554#issuecomment-2264613306
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should i add an unpack phase if darwin or put all in the install phase
+Result of `nixpkgs-review pr 331554` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- jpexs

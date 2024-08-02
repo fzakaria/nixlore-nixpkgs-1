@@ -1,19 +1,15 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eslint_d: 13.1.2 -> 14.0.3
-Date: Fri, 02 Aug 2024 16:32:04 +0000
-Message-ID: <331812.c2265756458@nixpkgs.nixlore.dev>
-In-Reply-To: <331812@nixpkgs.nixlore.dev>
-References: <331812@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stalwart-mail: 0.8.5 -> 0.9.0
+Date: Fri, 02 Aug 2024 16:35:17 +0000
+Message-ID: <331700.closed.1722616517@nixpkgs.nixlore.dev>
+In-Reply-To: <331700@nixpkgs.nixlore.dev>
+References: <331700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331812#issuecomment-2265756458
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331700
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331812` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- eslint_d
+Closed without merging.

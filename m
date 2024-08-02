@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] friction-graphics: init at 1.0.0-rc.3
-Date: Thu, 01 Aug 2024 20:47:57 +0000
-Message-ID: <322957.rc1700826350@nixpkgs.nixlore.dev>
-In-Reply-To: <322957.patch.786876dc1e45@nixpkgs.nixlore.dev>
-References: <322957@nixpkgs.nixlore.dev> <322957.patch.786876dc1e45@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wayneko: init at 0-unstable-2024-03-29
+Date: Fri, 02 Aug 2024 18:55:19 +0000
+Message-ID: <322642.merged.1722624919@nixpkgs.nixlore.dev>
+In-Reply-To: <322642@nixpkgs.nixlore.dev>
+References: <322642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322957#discussion_r1700826350
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322642
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/friction-graphics/package.nix b/pkgs/by-name/fr/friction-graphics/package.nix
-> @@ -0,0 +1,105 @@
-> [...]
-> +    icu
-> +    libGL
-> +    libjpeg_turbo
-> +    libpng
-> +    libsForQt5.qscintilla
-> +    libunwind
-> +    libwebp
-> +    ninja
-
-ninja goes to nativeBuildInputs
+Merged into master as 4ef69f3c928509225b1be972238d638129bb363e.

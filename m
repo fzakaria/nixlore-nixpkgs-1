@@ -1,27 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nc4nix: 0-unstable-2024-03-01 -> 0-unstable-2024-08-01
-Date: Fri, 02 Aug 2024 07:25:06 +0000
-Message-ID: <331507.rc1701413412@nixpkgs.nixlore.dev>
-In-Reply-To: <331507.rc1699972198@nixpkgs.nixlore.dev>
-References: <331507@nixpkgs.nixlore.dev> <331507.rc1699972198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] upsun: 5.0.16 -> 5.0.21; add updateScript
+Date: Fri, 02 Aug 2024 07:26:19 +0000
+Message-ID: <331473.r2214864123@nixpkgs.nixlore.dev>
+In-Reply-To: <331473@nixpkgs.nixlore.dev>
+References: <331473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331507#discussion_r1701413412
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331473#pullrequestreview-2214864123
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/generate.sh b/pkgs/servers/nextcloud/packages/generate.sh
-> @@ -1,64 +1,14 @@
-> [...]
-> -"hash": "$HASH",
-> -"url": "$URL",
-> -"version": "$VERSION",
-> -"description": $DESCRIPTION,
-> -"homepage": "$HOMEPAGE"
-> -},
-> -EOF
-> +APPS=`cat nextcloud-apps.json | jq -r 'keys|.[]' | sed -z 's/\n/,/g;s/,$/\n/'`
+I once did a similar mechanism for another derivation and my PR was somehow rejected.
 
-Agreed.
+I think @jtojnar may give you more info.

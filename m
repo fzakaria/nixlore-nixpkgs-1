@@ -1,73 +1,83 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/11] python3Packages.django-mptt: 0.13.4 -> 0.16
-Date: Fri, 02 Aug 2024 11:42:03 +0000
-Message-ID: <331750.patch.bfcf52beea44@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/11] python3Packages.django-htmx: init at 1.19.0
+Date: Fri, 02 Aug 2024 11:42:04 +0000
+Message-ID: <331750.patch.bda93d1d8265@nixpkgs.nixlore.dev>
 In-Reply-To: <331750@nixpkgs.nixlore.dev>
 References: <331750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331750/commits/bfcf52beea442a8367101061228a61ed39aaf7c8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331750/commits/bda93d1d8265902a0592fe9571bf7097ed936e38
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This fixes an issue with Django 5
-
-pytest checks were removed due to a dependency on model_mommy,
-which is deprecated.
 ---
- .../python-modules/django-mptt/default.nix    | 23 +++++++++----------
- 1 file changed, 11 insertions(+), 12 deletions(-)
+ .../python-modules/django-htmx/default.nix    | 44 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/django-htmx/default.nix
 
-diff --git a/pkgs/development/python-modules/django-mptt/default.nix b/pkgs/development/python-modules/django-mptt/default.nix
-index 419bb9c8eebc..404b6df1bc90 100644
---- a/pkgs/development/python-modules/django-mptt/default.nix
-+++ b/pkgs/development/python-modules/django-mptt/default.nix
-@@ -2,35 +2,34 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  hatchling,
-   django,
-   django-js-asset,
--  python,
- }:
- 
- buildPythonPackage rec {
-   pname = "django-mptt";
--  version = "0.13.4";
--  format = "setuptools";
-+  version = "0.16";
+diff --git a/pkgs/development/python-modules/django-htmx/default.nix b/pkgs/development/python-modules/django-htmx/default.nix
+new file mode 100644
+index 000000000000..0e60a5ae5aef
+--- /dev/null
++++ b/pkgs/development/python-modules/django-htmx/default.nix
+@@ -0,0 +1,44 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  asgiref,
++  django,
++  pytestCheckHook,
++  pytest-django,
++}:
++
++buildPythonPackage rec {
++  pname = "django-htmx";
++  version = "1.19.0";
 +  pyproject = true;
- 
-   src = fetchFromGitHub {
--    owner = pname;
--    repo = pname;
-+    owner = "django-mptt";
-+    repo = "django-mptt";
-     rev = version;
--    sha256 = "12y3chxhqxk2yxin055f0f45nabj0s8hil12hw0lwzlbax6k9ss6";
-+    hash = "sha256-vWnXKWzaa5AWoNaIc8NA1B2mnzKXRliQmi5VdrRMadE=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ hatchling ];
++
++  src = fetchFromGitHub {
++    owner = "adamchainz";
++    repo = "django-htmx";
++    rev = version;
++    hash = "sha256-nSutErUkFafKjBswhC+Lrn39MgCbCrzttAx1a+qt1so=";
++  };
++
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-     django
-     django-js-asset
-   ];
++    asgiref
++    django
++  ];
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-django
++  ];
++
++  pythonImportsCheck = [ "django_htmx" ];
++
++  meta = {
++    description = "Extensions for using Django with htmx";
++    homepage = "https://github.com/adamchainz/django-htmx";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ minijackson ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 327e7019a472..e8538d7fdab8 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -3408,6 +3408,8 @@ self: super: with self; {
  
-   pythonImportsCheck = [ "mptt" ];
+   django-hijack = callPackage ../development/python-modules/django-hijack { };
  
--  checkPhase = ''
--    runHook preCheck
--    ${python.interpreter} tests/manage.py test
--    runHook postCheck
--  '';
-+  # No pytest checks, since they depend on model_mommy, which is deprecated
-+  doCheck = false;
++  django-htmx = callPackage ../development/python-modules/django-htmx { };
++
+   django-i18nfield = callPackage ../development/python-modules/django-i18nfield { };
  
-   meta = with lib; {
-     description = "Utilities for implementing a modified pre-order traversal tree in Django";
+   django-import-export = callPackage ../development/python-modules/django-import-export { };

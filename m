@@ -1,22 +1,23 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.torhchrl: skip failing test
-Date: Fri, 02 Aug 2024 06:08:32 +0000
-Message-ID: <331684.c2264631718@nixpkgs.nixlore.dev>
-In-Reply-To: <331684@nixpkgs.nixlore.dev>
-References: <331684@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] woodpecker: fix typo in shebang and missing text in warning
+Date: Fri, 02 Aug 2024 06:09:24 +0000
+Message-ID: <331601.c2264632799@nixpkgs.nixlore.dev>
+In-Reply-To: <331601@nixpkgs.nixlore.dev>
+References: <331601@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331684#issuecomment-2264631718
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331601#issuecomment-2264632799
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331684` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-  4 packages marked as broken and skipped:
+Result of `nixpkgs-review pr 331601` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
+3 packages built:
+
+- woodpecker-agent
+- woodpecker-cli
+- woodpecker-server

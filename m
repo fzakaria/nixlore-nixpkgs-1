@@ -1,17 +1,15 @@
-From: "siph" <siph@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] oxker: 0.6.4 -> 0.7.0
-Date: Fri, 02 Aug 2024 15:11:34 +0000
-Message-ID: <331659.r2215823756@nixpkgs.nixlore.dev>
-In-Reply-To: <331659@nixpkgs.nixlore.dev>
-References: <331659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sse-starlette: 2.1.2 -> 2.1.3
+Date: Fri, 02 Aug 2024 15:11:41 +0000
+Message-ID: <331625.merged.1722611501@nixpkgs.nixlore.dev>
+In-Reply-To: <331625@nixpkgs.nixlore.dev>
+References: <331625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331659#pullrequestreview-2215823756
-X-GitHub-Login: siph
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331625
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: siph <siph@users.noreply.github.com>
+Merged into master as 9d368ac923f5e577d2583ac6aeb3bb40306e7aa7.

@@ -1,19 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emscripten: pin to LLVM 19
-Date: Fri, 02 Aug 2024 08:04:54 +0000
-Message-ID: <331709.r2214954581@nixpkgs.nixlore.dev>
-In-Reply-To: <331709@nixpkgs.nixlore.dev>
-References: <331709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rye: 0.37.0 -> 0.38.0
+Date: Fri, 02 Aug 2024 08:07:32 +0000
+Message-ID: <331685.c2264815158@nixpkgs.nixlore.dev>
+In-Reply-To: <331685@nixpkgs.nixlore.dev>
+References: <331685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331709#pullrequestreview-2214954581
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331685#issuecomment-2264815158
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 331685` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Probably good not to have it using _git anyway.
+  1 package built:
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+- rye

@@ -1,94 +1,78 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] vkd3d-proton: migrate to by-name
-Date: Fri, 02 Aug 2024 14:36:08 +0000
-Message-ID: <331789.patch.02a0acfd655f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] vkd3d-proton: huge refactor
+Date: Fri, 02 Aug 2024 14:36:09 +0000
+Message-ID: <331789.patch.dced6710d631@nixpkgs.nixlore.dev>
 In-Reply-To: <331789@nixpkgs.nixlore.dev>
 References: <331789@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331789/commits/02a0acfd655ff647f1a80fa1930e8b3c032798c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331789/commits/dced6710d631d01c801e3af91645287cb1727b98
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- detach sources acquisition to `sources.nix`
+
+  Because it is a bit complex:
+  - fetchSubmodules
+    - maybe they should be manually fetched?
+  - the build scripts call Git commands
+
+  Also, passthru them.
+
+- split outputs
+- strictDeps
+- no nested with
+- change maintainer to AndersonTorres
+
+  Since expipiplus1 is inactive.
 ---
- pkgs/by-name/vk/vkd3d-proton/package.nix      | 41 +++++++++++++++++++
- .../libraries/vkd3d-proton/default.nix        | 41 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 41 insertions(+), 43 deletions(-)
- create mode 100644 pkgs/by-name/vk/vkd3d-proton/package.nix
- delete mode 100644 pkgs/development/libraries/vkd3d-proton/default.nix
+ pkgs/by-name/vk/vkd3d-proton/package.nix | 64 +++++++++++++-----------
+ pkgs/by-name/vk/vkd3d-proton/sources.nix | 40 +++++++++++++++
+ 2 files changed, 75 insertions(+), 29 deletions(-)
+ create mode 100644 pkgs/by-name/vk/vkd3d-proton/sources.nix
 
 diff --git a/pkgs/by-name/vk/vkd3d-proton/package.nix b/pkgs/by-name/vk/vkd3d-proton/package.nix
-new file mode 100644
-index 000000000000..e930d19ba423
---- /dev/null
+index e930d19ba423..a8d1aa7f1071 100644
+--- a/pkgs/by-name/vk/vkd3d-proton/package.nix
 +++ b/pkgs/by-name/vk/vkd3d-proton/package.nix
-@@ -0,0 +1,41 @@
-+{ lib, stdenv, fetchFromGitHub, meson, ninja, wine, glslang }:
-+
-+let
-+  # these are both embedded in the output files
-+  rev = "83308675078e9ea263fa8c37af95afdd15b3ab71";
-+  # git describe --tags
-+  shortRev = builtins.substring 0 8 rev;
-+  realVersion = "v2.8-302-g${shortRev}";
-+in
-+
-+stdenv.mkDerivation rec {
-+  pname = "vkd3d-proton";
-+  version = "unstable-2023-04-21";
-+
-+  nativeBuildInputs = [ meson ninja wine glslang ];
-+
-+  src = fetchFromGitHub {
-+    owner = "HansKristian-Work";
-+    repo = pname;
-+    inherit rev;
-+    hash = "sha256-iLpVvYmWhqy0rbbyJoT+kxzIqp68Vsb/TkihGtQQucU=";
-+    fetchSubmodules = true;
-+  };
-+
-+  prePatch = ''
-+    substituteInPlace meson.build \
-+      --replace "vkd3d_build = vcs_tag(" \
-+                "vkd3d_build = vcs_tag( fallback : '${shortRev}'", \
-+      --replace "vkd3d_version = vcs_tag(" \
-+                "vkd3d_version = vcs_tag( fallback : '${realVersion}'",
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/HansKristian-Work/vkd3d-proton";
-+    description =
-+      "A fork of VKD3D, which aims to implement the full Direct3D 12 API on top of Vulkan";
-+    license = licenses.lgpl21;
-+    maintainers = with maintainers; [ expipiplus1 ];
-+    platforms = platforms.all;
-+  };
-+}
-diff --git a/pkgs/development/libraries/vkd3d-proton/default.nix b/pkgs/development/libraries/vkd3d-proton/default.nix
-deleted file mode 100644
-index e930d19ba423..000000000000
---- a/pkgs/development/libraries/vkd3d-proton/default.nix
-+++ /dev/null
-@@ -1,41 +0,0 @@
+@@ -1,41 +1,47 @@
 -{ lib, stdenv, fetchFromGitHub, meson, ninja, wine, glslang }:
--
--let
++{
++  lib,
++  callPackage,
++  glslang,
++  meson,
++  ninja,
++  stdenv,
++  wine,
++}:
+ 
+ let
 -  # these are both embedded in the output files
 -  rev = "83308675078e9ea263fa8c37af95afdd15b3ab71";
 -  # git describe --tags
 -  shortRev = builtins.substring 0 8 rev;
 -  realVersion = "v2.8-302-g${shortRev}";
--in
--
++  sources = callPackage ./sources.nix { };
+ in
++stdenv.mkDerivation (finalAttrs: {
++  inherit (sources.vkd3d-proton) pname version src;
+ 
 -stdenv.mkDerivation rec {
 -  pname = "vkd3d-proton";
 -  version = "unstable-2023-04-21";
--
++  outputs = [ "out" "dev" ];
+ 
 -  nativeBuildInputs = [ meson ninja wine glslang ];
--
++  nativeBuildInputs = [
++    glslang
++    meson
++    ninja
++    wine
++  ];
+ 
 -  src = fetchFromGitHub {
 -    owner = "HansKristian-Work";
 -    repo = pname;
@@ -96,34 +80,83 @@ index e930d19ba423..000000000000
 -    hash = "sha256-iLpVvYmWhqy0rbbyJoT+kxzIqp68Vsb/TkihGtQQucU=";
 -    fetchSubmodules = true;
 -  };
--
++  strictDeps = true;
+ 
 -  prePatch = ''
--    substituteInPlace meson.build \
++  postPatch = ''
+     substituteInPlace meson.build \
 -      --replace "vkd3d_build = vcs_tag(" \
 -                "vkd3d_build = vcs_tag( fallback : '${shortRev}'", \
 -      --replace "vkd3d_version = vcs_tag(" \
 -                "vkd3d_version = vcs_tag( fallback : '${realVersion}'",
--  '';
--
++      --replace-fail "vkd3d_build = vcs_tag(" \
++                     "vkd3d_build = vcs_tag( fallback : '$(cat .nixpkgs-auxfiles/vkd3d_build)'", \
++      --replace-fail "vkd3d_version = vcs_tag(" \
++                     "vkd3d_version = vcs_tag( fallback : '$(cat .nixpkgs-auxfiles/vkd3d_version)'",
+   '';
+ 
 -  meta = with lib; {
--    homepage = "https://github.com/HansKristian-Work/vkd3d-proton";
++  passthru = {
++    inherit sources;
++  };
++
++  meta = {
+     homepage = "https://github.com/HansKristian-Work/vkd3d-proton";
 -    description =
 -      "A fork of VKD3D, which aims to implement the full Direct3D 12 API on top of Vulkan";
 -    license = licenses.lgpl21;
 -    maintainers = with maintainers; [ expipiplus1 ];
 -    platforms = platforms.all;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ee98649d944a..41b40791ca70 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -24365,8 +24365,6 @@ with pkgs;
-     hdf5 = hdf5.override { usev110Api = true; };
++    description = "A fork of VKD3D, which aims to implement the full Direct3D 12 API on top of Vulkan";
++    license = with lib.licenses; [ lgpl21Plus ];
++    maintainers = with lib.maintainers; [ AndersonTorres ];
++    inherit (wine.meta) platforms;
    };
- 
--  vkd3d-proton = callPackage ../development/libraries/vkd3d-proton {};
--
-   vkdisplayinfo = callPackage ../tools/graphics/vkdisplayinfo { };
- 
-   vkdt = callPackage ../applications/graphics/vkdt { };
+-}
++})
+diff --git a/pkgs/by-name/vk/vkd3d-proton/sources.nix b/pkgs/by-name/vk/vkd3d-proton/sources.nix
+new file mode 100644
+index 000000000000..91a56dcb1335
+--- /dev/null
++++ b/pkgs/by-name/vk/vkd3d-proton/sources.nix
+@@ -0,0 +1,40 @@
++{
++  fetchFromGitHub,
++}:
++
++{
++  vkd3d-proton = let
++    self = {
++      pname = "vkd3d-proton";
++      version = "2.8-unstable-2023-04-21";
++
++      src = fetchFromGitHub {
++        owner = "HansKristian-Work";
++        repo = "vkd3d-proton";
++        rev = "83308675078e9ea263fa8c37af95afdd15b3ab71";
++        fetchSubmodules = true;
++        #
++        # Some files are filled by using Git commands; it requires deepClone.
++        # More info at `checkout_ref` function in nix-prefetch-git.
++        # However, `.git` is a bit nondeterministic (and Git itself makes no
++        # guarrantees whatsoever).
++        # Then, in order to enhance reproducibility, what we will do here is:
++        #
++        # - Execute the desired Git commands;
++        # - Save the obtained info into files;
++        # - Remove `.git` afterwards.
++        #
++        deepClone = true;
++        postFetch = ''
++          cd $out
++          mkdir -p .nixpkgs-auxfiles/
++          git describe --always --exclude='*' --abbrev=15 --dirty=0 > .nixpkgs-auxfiles/vkd3d_build
++          git describe --always --tags --dirty=+ > .nixpkgs-auxfiles/vkd3d_version
++          find $out -name .git -print0 | xargs -0 rm -fr
++        '';
++        hash = "sha256-KAa7iidME3iVGLvGmCysU3Vnl14Et8Es/5n6m6E+jHU=";
++      };
++    };
++  in
++    self;
++}

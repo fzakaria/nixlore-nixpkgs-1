@@ -1,54 +1,19 @@
-From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iproute2: fix static build again
-Date: Fri, 02 Aug 2024 06:57:07 +0000
-Message-ID: <331699.patch.571e1a8251ee@nixpkgs.nixlore.dev>
-In-Reply-To: <331699@nixpkgs.nixlore.dev>
-References: <331699@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] biome: 1.8.1 -> 1.8.3
+Date: Fri, 02 Aug 2024 06:57:47 +0000
+Message-ID: <331677.c2264697960@nixpkgs.nixlore.dev>
+In-Reply-To: <331677@nixpkgs.nixlore.dev>
+References: <331677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331699/commits/571e1a8251ee7d617445d910a93326076a770d45
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331677#issuecomment-2264697960
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/iproute/default.nix | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 331677` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/iproute/default.nix b/pkgs/os-specific/linux/iproute/default.nix
-index d14b6210f257..56a5e24e1b81 100644
---- a/pkgs/os-specific/linux/iproute/default.nix
-+++ b/pkgs/os-specific/linux/iproute/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl
- , buildPackages, bison, flex, pkg-config
- , db, iptables, elfutils, libmnl ,libbpf
--, gitUpdater
-+, gitUpdater, pkgsStatic
- }:
- 
- stdenv.mkDerivation rec {
-@@ -47,9 +47,11 @@ stdenv.mkDerivation rec {
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ]; # netem requires $HOSTCC
-   nativeBuildInputs = [ bison flex pkg-config ];
--  buildInputs = [ db iptables libmnl libbpf ]
-+  buildInputs = [ db iptables libmnl  ]
-     # needed to uploaded bpf programs
--    ++ lib.optionals (!stdenv.hostPlatform.isStatic) [ elfutils ];
-+    ++ lib.optionals (!stdenv.hostPlatform.isStatic) [
-+      elfutils libbpf
-+  ];
- 
-   enableParallelBuilding = true;
- 
-@@ -58,6 +60,8 @@ stdenv.mkDerivation rec {
-     url = "https://git.kernel.org/pub/scm/network/iproute2/iproute2.git";
-     rev-prefix = "v";
-   };
-+  # needed for nixos-anywhere
-+  passthru.tests.static = pkgsStatic.iproute2;
- 
-   meta = with lib; {
-     homepage = "https://wiki.linuxfoundation.org/networking/iproute2";
+  1 package built:
+
+- biome

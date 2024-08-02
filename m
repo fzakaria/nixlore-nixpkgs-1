@@ -1,22 +1,38 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.vector: clean and fix
-Date: Fri, 02 Aug 2024 22:53:28 +0000
-Message-ID: <331865.c2266234479@nixpkgs.nixlore.dev>
-In-Reply-To: <331865@nixpkgs.nixlore.dev>
-References: <331865@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] xen: documentation and build fixes
+Date: Fri, 02 Aug 2024 23:01:00 +0000
+Message-ID: <331867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331865#issuecomment-2266234479
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331867
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331865` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  4 packages built:
+- Fixes typos and inaccuracies in the comments and README that escaped reviews in #324693.
+- Adds `ImageMagick` to the build dependencies, in order to build the full HTML docs in the `$doc` output, thus fixing the Hydra build.
+- Fixes the `meta.longDescription` logic so it no longer tells people to use `qemu_xen` for a Xen that was built with the internal QEMU.
 
-- python311Packages.vector
-- python311Packages.vector.dist
-- python312Packages.vector
-- python312Packages.vector.dist
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+- [x] Tested, as applicable:
+  - `pkg-config` test passes successfully.
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`.
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331867
+base-commit: fa4b81d8e9ad1f7b35c9f2cdb41318e3487eaf9a

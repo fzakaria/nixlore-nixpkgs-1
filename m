@@ -1,52 +1,52 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Alexis Hildebrandt" <afh@surryhill.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] pebble: 2.4.0 -> 2.6.0
-Date: Fri, 02 Aug 2024 09:34:31 +0000
-Message-ID: <331721@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] pebble: fix version info
+Date: Fri, 02 Aug 2024 09:34:32 +0000
+Message-ID: <331721.patch.20f6559fda57@nixpkgs.nixlore.dev>
+In-Reply-To: <331721@nixpkgs.nixlore.dev>
+References: <331721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331721
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331721/commits/20f6559fda57a87c8bfcce81b9d38595dff90864
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This is a follow up PR for #322331, which was prematurely merged and reverted in #331718.
-
-Open tasks that beed to be addressed prior merging:
-- [x] Fix tests (see #346023, kudos to @m1cr0man)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/pebble/default.nix | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331721
-base-commit: 98ef8c0167c42c661cab33b0d31538f531534710
+diff --git a/pkgs/tools/admin/pebble/default.nix b/pkgs/tools/admin/pebble/default.nix
+index 384cc0f3d928..6a644e0448da 100644
+--- a/pkgs/tools/admin/pebble/default.nix
++++ b/pkgs/tools/admin/pebble/default.nix
+@@ -1,5 +1,4 @@
+ { lib
+-, stdenv
+ , buildGoModule
+ , fetchFromGitHub
+ , nixosTests
+@@ -18,6 +17,11 @@ buildGoModule rec {
+ 
+   vendorHash = null;
+ 
++  ldflags = [
++    "-s" "-w"
++    "-X main.version=${version}"
++  ];
++
+   passthru.tests = {
+     smoke-test = nixosTests.acme;
+   };
+@@ -26,8 +30,10 @@ buildGoModule rec {
+     # ca/ca.go:374:67: 9223372038 (untyped int constant) overflows uint
+     broken = stdenv.hostPlatform.is32bit;
+     homepage = "https://github.com/letsencrypt/pebble";
+-    description = "Miniature version of Boulder, Pebble is a small RFC 8555 ACME test server not suited for a production CA";
++    description = "Small RFC 8555 ACME test server";
++    longDescription = "Miniature version of Boulder, Pebble is a small RFC 8555 ACME test server not suited for a production CA";
+     license = [ lib.licenses.mpl20 ];
++    mainProgram = "pebble";
+     maintainers = lib.teams.acme.members;
+   };
+ }

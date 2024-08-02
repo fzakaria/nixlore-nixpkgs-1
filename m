@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "minijackson" <minijackson@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] meson: fix extraframework dependencies on case-sensitive APFS
-Date: Fri, 26 Jul 2024 22:19:43 +0000
-Message-ID: <301366.merged.1722032383@nixpkgs.nixlore.dev>
-In-Reply-To: <301366@nixpkgs.nixlore.dev>
-References: <301366@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.netbox-qrcode: init at 0.0.11
+Date: Fri, 02 Aug 2024 11:47:43 +0000
+Message-ID: <301273.c2265186458@nixpkgs.nixlore.dev>
+In-Reply-To: <301273@nixpkgs.nixlore.dev>
+References: <301273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301366
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301273#issuecomment-2265186458
+X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as d90a5b9a1366b2bb7a6261c11d976302273f0c8a.
+Note that I've opened #331750 recently, so depending on which gets merged first, one of us will have to upgrade netbox-qrcode to 0.13.

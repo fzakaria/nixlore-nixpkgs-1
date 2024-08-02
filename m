@@ -1,15 +1,30 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] darwin.apple_sdk_12_3: init at 12.3
-Date: Fri, 02 Aug 2024 06:09:04 +0000
-Message-ID: <326406.c2264632397@nixpkgs.nixlore.dev>
-In-Reply-To: <326406@nixpkgs.nixlore.dev>
-References: <326406@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avml: init at 0.14.0
+Date: Fri, 02 Aug 2024 06:09:09 +0000
+Message-ID: <326359.rc1701327555@nixpkgs.nixlore.dev>
+In-Reply-To: <326359.patch.aa1fde65aff7@nixpkgs.nixlore.dev>
+References: <326359@nixpkgs.nixlore.dev> <326359.patch.aa1fde65aff7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326406#issuecomment-2264632397
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326359#discussion_r1701327555
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@reckenrode thanks. I've read through your article and through the code example. However I am not sure how to apply that to `buildPythonPackage`. My understanding is that I'll need `stdenv.mkDerivation` to use `overrideSDK`, right?
+> diff --git a/pkgs/by-name/av/avml/package.nix b/pkgs/by-name/av/avml/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +  };
+> +
+> +  cargoHash = "sha256-gcpjrxnQDyO92OW6LZVc4x73TmTtQoaEYhmGmqhz8ng=";
+> +
+> +  nativeBuildInputs = [ perl ];
+> +
+> +  passthru.tests.version = testers.testVersion { package = avml; };
+> +
+
+```suggestion
+  passthru.updateScript = nix-update-script { };
+
+```

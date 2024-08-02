@@ -1,116 +1,339 @@
 From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] firefly-iii-data-importer: init at 1.5.4
-Date: Fri, 02 Aug 2024 17:36:53 +0000
-Message-ID: <331823.patch.06e2f97745d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] nixos/firefly-iii-data-importer: init
+Date: Fri, 02 Aug 2024 17:36:54 +0000
+Message-ID: <331823.patch.7257425b0c50@nixpkgs.nixlore.dev>
 In-Reply-To: <331823@nixpkgs.nixlore.dev>
 References: <331823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331823/commits/06e2f97745d6affc319e8446b81ba0adc61aead4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331823/commits/7257425b0c50cd2e503672bd318b28b6105e52a2
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../fi/firefly-iii-data-importer/package.nix  | 91 +++++++++++++++++++
- 1 file changed, 91 insertions(+)
- create mode 100644 pkgs/by-name/fi/firefly-iii-data-importer/package.nix
+ nixos/modules/module-list.nix                 |   1 +
+ .../web-apps/firefly-iii-data-importer.nix    | 301 ++++++++++++++++++
+ 2 files changed, 302 insertions(+)
+ create mode 100644 nixos/modules/services/web-apps/firefly-iii-data-importer.nix
 
-diff --git a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 436aa850cd52..f7632665c2b3 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -1395,6 +1395,7 @@
+   ./services/web-apps/ethercalc.nix
+   ./services/web-apps/filesender.nix
+   ./services/web-apps/firefly-iii.nix
++  ./services/web-apps/firefly-iii-data-importer.nix
+   ./services/web-apps/flarum.nix
+   ./services/web-apps/fluidd.nix
+   ./services/web-apps/freshrss.nix
+diff --git a/nixos/modules/services/web-apps/firefly-iii-data-importer.nix b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
 new file mode 100644
-index 000000000000..d647783f7381
+index 000000000000..5d1712a506d8
 --- /dev/null
-+++ b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
-@@ -0,0 +1,91 @@
++++ b/nixos/modules/services/web-apps/firefly-iii-data-importer.nix
+@@ -0,0 +1,301 @@
 +{
++  pkgs,
++  config,
 +  lib,
-+  fetchFromGitHub,
-+  stdenvNoCC,
-+  nodejs,
-+  fetchNpmDeps,
-+  buildPackages,
-+  php83,
-+  nixosTests,
-+  nix-update-script,
-+  dataDir ? "/var/lib/firefly-iii-data-importer",
++  ...
 +}:
 +
 +let
-+  pname = "firefly-iii-data-importer";
-+  version = "1.5.4";
++  cfg = config.services.firefly-iii-data-importer;
 +
-+  src = fetchFromGitHub {
-+    owner = "firefly-iii";
-+    repo = "data-importer";
-+    rev = "v${version}";
-+    hash = "sha256-XnPdoNtUoJpOpKVzQlFirh7u824H4xKAe2VRXfGIKeg=";
++  user = cfg.user;
++  group = cfg.group;
++
++  defaultUser = "firefly-iii-data-importer";
++  defaultGroup = "firefly-iii-data-importer";
++
++  artisan = "${cfg.package}/artisan";
++
++  env-file-values = lib.attrsets.mapAttrs' (
++    n: v: lib.attrsets.nameValuePair (lib.strings.removeSuffix "_FILE" n) v
++  ) (lib.attrsets.filterAttrs (n: v: lib.strings.hasSuffix "_FILE" n) cfg.settings);
++  env-nonfile-values = lib.attrsets.filterAttrs (n: v: !lib.strings.hasSuffix "_FILE" n) cfg.settings;
++
++  data-importer-maintenance = pkgs.writeShellScript "data-importer-maintenance.sh" ''
++    set -a
++    ${lib.strings.toShellVars env-nonfile-values}
++    ${lib.strings.concatLines (
++      lib.attrsets.mapAttrsToList (n: v: "${n}=\"$(< ${v})\"") env-file-values
++    )}
++    set +a
++    ${artisan} package:discover
++    ${artisan} cache:clear
++    ${artisan} config:cache
++  '';
++
++  commonServiceConfig = {
++    Type = "oneshot";
++    User = user;
++    Group = group;
++    StateDirectory = "firefly-iii-data-importer";
++    ReadWritePaths = [ cfg.dataDir ];
++    WorkingDirectory = cfg.package;
++    PrivateTmp = true;
++    PrivateDevices = true;
++    CapabilityBoundingSet = "";
++    AmbientCapabilities = "";
++    ProtectSystem = "strict";
++    ProtectKernelTunables = true;
++    ProtectKernelModules = true;
++    ProtectControlGroups = true;
++    ProtectClock = true;
++    ProtectHostname = true;
++    ProtectHome = "tmpfs";
++    ProtectKernelLogs = true;
++    ProtectProc = "invisible";
++    ProcSubset = "pid";
++    PrivateNetwork = false;
++    RestrictAddressFamilies = "AF_INET AF_INET6 AF_UNIX";
++    SystemCallArchitectures = "native";
++    SystemCallFilter = [
++      "@system-service @resources"
++      "~@obsolete @privileged"
++    ];
++    RestrictSUIDSGID = true;
++    RemoveIPC = true;
++    NoNewPrivileges = true;
++    RestrictRealtime = true;
++    RestrictNamespaces = true;
++    LockPersonality = true;
++    PrivateUsers = true;
 +  };
++
 +in
++{
 +
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  inherit pname src version;
++  options.services.firefly-iii-data-importer = {
++    enable = lib.mkEnableOption "Firefly III Data Importer";
 +
-+  buildInputs = [ php83 ];
++    user = lib.mkOption {
++      type = lib.types.str;
++      default = defaultUser;
++      description = "User account under which firefly-iii-data-importer runs.";
++    };
 +
-+  nativeBuildInputs = [
-+    nodejs
-+    nodejs.python
-+    buildPackages.npmHooks.npmConfigHook
-+    php83.composerHooks.composerInstallHook
-+    php83.packages.composer-local-repo-plugin
-+  ];
++    group = lib.mkOption {
++      type = lib.types.str;
++      default = if cfg.enableNginx then "nginx" else defaultGroup;
++      defaultText = "If `services.firefly-iii-data-importer.enableNginx` is true then `nginx` else ${defaultGroup}";
++      description = ''
++        Group under which firefly-iii-data-importer runs. It is best to set this to the group
++        of whatever webserver is being used as the frontend.
++      '';
++    };
 +
-+  composerNoDev = true;
-+  composerNoPlugins = true;
-+  composerNoScripts = true;
-+  composerStrictValidation = true;
-+  strictDeps = true;
++    dataDir = lib.mkOption {
++      type = lib.types.path;
++      default = "/var/lib/firefly-iii-data-importer";
++      description = ''
++        The place where firefly-iii data importer stores its state.
++      '';
++    };
 +
-+  vendorHash = "sha256-EjEco8zBR787eQuPhNsRScfuPQ6eS6TIJmMJOcmZA+Q=";
++    package = lib.mkOption {
++      type = lib.types.package;
++      default = pkgs.firefly-iii-data-importer;
++      defaultText = lib.literalExpression "pkgs.firefly-iii-data-importer";
++      description = ''
++        The firefly-iii-data-importer package served by php-fpm and the webserver of choice.
++        This option can be used to point the webserver to the correct root. It
++        may also be used to set the package to a different version, say a
++        development version.
++      '';
++      apply =
++        firefly-iii-data-importer:
++        firefly-iii-data-importer.override (prev: {
++          dataDir = cfg.dataDir;
++        });
++    };
 +
-+  npmDeps = fetchNpmDeps {
-+    inherit src;
-+    name = "${pname}-npm-deps";
-+    hash = "sha256-VP1wM0+ca17aQU4FJ9gSbT2Np/sxb8wZ4pCJ6FV1V7w=";
++    enableNginx = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = ''
++        Whether to enable nginx or not. If enabled, an nginx virtual host will
++        be created for access to firefly-iii data importer. If not enabled, then you may use
++        `''${config.services.firefly-iii-data-importer.package}` as your document root in
++        whichever webserver you wish to setup.
++      '';
++    };
++
++    virtualHost = lib.mkOption {
++      type = lib.types.str;
++      default = "localhost";
++      description = ''
++        The hostname at which you wish firefly-iii-data-importer to be served. If you have
++        enabled nginx using `services.firefly-iii-data-importer.enableNginx` then this will
++        be used.
++      '';
++    };
++
++    poolConfig = lib.mkOption {
++      type = lib.types.attrsOf (
++        lib.types.oneOf [
++          lib.types.str
++          lib.types.int
++          lib.types.bool
++        ]
++      );
++      default = { };
++      defaultText = lib.literalExpression ''
++        {
++          "pm" = "dynamic";
++          "pm.max_children" = 32;
++          "pm.start_servers" = 2;
++          "pm.min_spare_servers" = 2;
++          "pm.max_spare_servers" = 4;
++          "pm.max_requests" = 500;
++        }
++      '';
++      description = ''
++        Options for the Firefly III Data Importer PHP pool. See the documentation on <literal>php-fpm.conf</literal>
++        for details on configuration directives.
++      '';
++    };
++
++    settings = lib.mkOption {
++      default = { };
++      description = ''
++        Options for firefly-iii data importer configuration. Refer to
++        <https://github.com/firefly-iii/data-importer/blob/main/.env.example> for
++        details on supported values. All <option>_FILE values supported by
++        upstream are supported here.
++
++        APP_URL will be the same as `services.firefly-iii-data-importer.virtualHost` if the
++        former is unset in `services.firefly-iii-data-importer.settings`.
++      '';
++      example = lib.literalExpression ''
++        {
++          APP_ENV = "local";
++          LOG_CHANNEL = "syslog";
++          FIREFLY_III_ACCESS_TOKEN= = "/var/secrets/firefly-iii-access-token.txt";
++        }
++      '';
++      type = lib.types.submodule {
++        freeformType = lib.types.attrsOf (
++          lib.types.oneOf [
++            lib.types.str
++            lib.types.int
++            lib.types.bool
++          ]
++        );
++      };
++    };
 +  };
 +
-+  composerRepository = php83.mkComposerRepository {
-+    inherit (finalAttrs)
-+      pname
-+      src
-+      vendorHash
-+      version
-+      ;
-+    composerNoDev = true;
-+    composerNoPlugins = true;
-+    composerNoScripts = true;
-+    composerStrictValidation = true;
++  config = lib.mkIf cfg.enable {
++    services.phpfpm.pools.firefly-iii-data-importer = {
++      inherit user group;
++      phpPackage = cfg.package.phpPackage;
++      phpOptions = ''
++        log_errors = on
++      '';
++      settings = {
++        "listen.mode" = "0660";
++        "listen.owner" = user;
++        "listen.group" = group;
++        "pm" = lib.mkDefault "dynamic";
++        "pm.max_children" = lib.mkDefault 32;
++        "pm.start_servers" = lib.mkDefault 2;
++        "pm.min_spare_servers" = lib.mkDefault 2;
++        "pm.max_spare_servers" = lib.mkDefault 4;
++        "pm.max_requests" = lib.mkDefault 500;
++      } // cfg.poolConfig;
++    };
++
++    systemd.services.firefly-iii-data-importer-setup = {
++      requiredBy = [ "phpfpm-firefly-iii-data-importer.service" ];
++      before = [ "phpfpm-firefly-iii-data-importer.service" ];
++      serviceConfig = {
++        ExecStart = data-importer-maintenance;
++        RemainAfterExit = true;
++      } // commonServiceConfig;
++      unitConfig.JoinsNamespaceOf = "phpfpm-firefly-iii-data-importer.service";
++      restartTriggers = [ cfg.package ];
++    };
++
++    services.nginx = lib.mkIf cfg.enableNginx {
++      enable = true;
++      recommendedTlsSettings = lib.mkDefault true;
++      recommendedOptimisation = lib.mkDefault true;
++      recommendedGzipSettings = lib.mkDefault true;
++      virtualHosts.${cfg.virtualHost} = {
++        root = "${cfg.package}/public";
++        locations = {
++          "/" = {
++            tryFiles = "$uri $uri/ /index.php?$query_string";
++            index = "index.php";
++            extraConfig = ''
++              sendfile off;
++            '';
++          };
++          "~ \.php$" = {
++            extraConfig = ''
++              include ${config.services.nginx.package}/conf/fastcgi_params ;
++              fastcgi_param SCRIPT_FILENAME $request_filename;
++              fastcgi_param modHeadersAvailable true;
++              fastcgi_pass unix:${config.services.phpfpm.pools.firefly-iii-data-importer.socket};
++            '';
++          };
++        };
++      };
++    };
++
++    systemd.tmpfiles.settings."10-firefly-iii-data-importer" =
++      lib.attrsets.genAttrs
++        [
++          "${cfg.dataDir}/storage"
++          "${cfg.dataDir}/storage/app"
++          "${cfg.dataDir}/storage/app/public"
++          "${cfg.dataDir}/storage/configurations"
++          "${cfg.dataDir}/storage/conversion-routines"
++          "${cfg.dataDir}/storage/debugbar"
++          "${cfg.dataDir}/storage/framework"
++          "${cfg.dataDir}/storage/framework/cache"
++          "${cfg.dataDir}/storage/framework/sessions"
++          "${cfg.dataDir}/storage/framework/testing"
++          "${cfg.dataDir}/storage/framework/views"
++          "${cfg.dataDir}/storage/jobs"
++          "${cfg.dataDir}/storage/logs"
++          "${cfg.dataDir}/storage/submission-routines"
++          "${cfg.dataDir}/storage/uploads"
++          "${cfg.dataDir}/cache"
++        ]
++        (n: {
++          d = {
++            group = group;
++            mode = "0710";
++            user = user;
++          };
++        })
++      // {
++        "${cfg.dataDir}".d = {
++          group = group;
++          mode = "0700";
++          user = user;
++        };
++      };
++
++    users = {
++      users = lib.mkIf (user == defaultUser) {
++        ${defaultUser} = {
++          description = "Firefly-iii Data Importer service user";
++          inherit group;
++          isSystemUser = true;
++          home = cfg.dataDir;
++        };
++      };
++      groups = lib.mkIf (group == defaultGroup) { ${defaultGroup} = { }; };
++    };
 +  };
-+
-+  preInstall = ''
-+    npm run build --workspace=v2
-+  '';
-+
-+  passthru = {
-+    phpPackage = php83;
-+    tests = nixosTests.firefly-iii-data-importer;
-+    updateScript = nix-update-script { };
-+  };
-+
-+  postInstall = ''
-+    rm -R $out/share/php/firefly-iii-data-importer/{storage,bootstrap/cache,node_modules}
-+    mv $out/share/php/firefly-iii-data-importer/* $out/
-+    rm -R $out/share
-+    ln -s ${dataDir}/storage $out/storage
-+    ln -s ${dataDir}/cache $out/bootstrap/cache
-+  '';
-+
-+  meta = {
-+    changelog = "https://github.com/firefly-iii/data-importer/releases/tag/v${version}";
-+    description = "Firefly III Data Importer can import data into Firefly III.";
-+    homepage = "https://github.com/firefly-iii/data-importer";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = [ lib.maintainers.savyajha ];
-+  };
-+})
++}

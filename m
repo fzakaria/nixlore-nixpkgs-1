@@ -1,90 +1,77 @@
 From: "TomaSajt" <62384384+TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.nutils-poly: init at 1.0.1
-Date: Fri, 02 Aug 2024 20:19:15 +0000
-Message-ID: <331845.patch.de5c1ae42241@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.nutils: unbreak by adding missing deps
+Date: Fri, 02 Aug 2024 20:19:16 +0000
+Message-ID: <331845.patch.d43931f37741@nixpkgs.nixlore.dev>
 In-Reply-To: <331845@nixpkgs.nixlore.dev>
 References: <331845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331845/commits/de5c1ae42241e0f42a45df64fdc6aeff4b72d8ea
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331845/commits/d43931f377413a5369a323f7441d941735b0b5c4
 X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/nutils-poly/default.nix    | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/nutils-poly/default.nix
+ .../python-modules/nutils/default.nix         | 26 ++++++++++++-------
+ 1 file changed, 17 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nutils-poly/default.nix b/pkgs/development/python-modules/nutils-poly/default.nix
-new file mode 100644
-index 000000000000..3acda2fe55f1
---- /dev/null
-+++ b/pkgs/development/python-modules/nutils-poly/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  stdenv,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  libiconv,
+diff --git a/pkgs/development/python-modules/nutils/default.nix b/pkgs/development/python-modules/nutils/default.nix
+index a4ca753766b7..4495a40118be 100644
+--- a/pkgs/development/python-modules/nutils/default.nix
++++ b/pkgs/development/python-modules/nutils/default.nix
+@@ -2,11 +2,14 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  numpy,
+-  treelog,
+-  stringly,
+   flit-core,
++  appdirs,
+   bottombar,
 +  numpy,
-+  unittestCheckHook,
-+  pythonOlder,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "nutils-poly";
-+  version = "1.0.1";
++  nutils-poly,
++  psutil,
++  stringly,
++  treelog,
+   pytestCheckHook,
+   pythonOlder,
+ }:
+@@ -14,9 +17,9 @@
+ buildPythonPackage rec {
+   pname = "nutils";
+   version = "8.7";
+-  format = "pyproject";
 +  pyproject = true;
-+
+ 
+-  disabled = pythonOlder "3.7";
 +  disabled = pythonOlder "3.8";
-+
-+  src = fetchFromGitHub {
-+    owner = "nutils";
-+    repo = "poly-py";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-dxFv4Az3uz6Du5dk5KZJ+unVbt3aZjxXliAQZhmBWDM=";
-+  };
-+
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    name = "${pname}-${version}";
-+    inherit src;
-+    hash = "sha256-+fnKvlSwM197rsyusFH7rs1W6livxel45UGbi1sB05k=";
-+  };
-+
-+  nativeBuildInputs = [ rustPlatform.cargoSetupHook ];
-+
-+  buildInputs = lib.optionals stdenv.isDarwin [ libiconv ];
-+
-+  build-system = [ rustPlatform.maturinBuildHook ];
-+
-+  dependencies = [ numpy ];
-+
-+  nativeCheckInputs = [ unittestCheckHook ];
-+
-+  pythonImportsCheck = [ "nutils_poly" ];
-+
-+  meta = {
-+    description = "Low-level functions for evaluating and manipulating polynomials";
-+    homepage = "https://github.com/nutils/poly-py";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ tomasajt ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 251571df44b8..8fd075e125e3 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -9222,6 +9222,8 @@ self: super: with self; {
  
-   nutils = callPackage ../development/python-modules/nutils { };
+   src = fetchFromGitHub {
+     owner = "evalf";
+@@ -25,15 +28,20 @@ buildPythonPackage rec {
+     hash = "sha256-wxouS0FXrdIhm6nTVBuzkwHceJnZ7f7k8nMFxFsZchE=";
+   };
  
-+  nutils-poly = callPackage ../development/python-modules/nutils-poly { };
+-  nativeBuildInputs = [ flit-core ];
++  build-system = [ flit-core ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
++    appdirs
++    bottombar
+     numpy
+-    treelog
++    nutils-poly
++    psutil
+     stringly
+-    bottombar
++    treelog
+   ];
+ 
++  pythonRelaxDeps = [ "psutil" ];
 +
-   nvchecker = callPackage ../development/python-modules/nvchecker { };
+   nativeCheckInputs = [ pytestCheckHook ];
  
-   nvdlib = callPackage ../development/python-modules/nvdlib { };
+   pythonImportsCheck = [ "nutils" ];

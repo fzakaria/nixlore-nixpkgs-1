@@ -1,42 +1,31 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/10] python311Packages.naked: remove hardcoded /build
-Date: Fri, 02 Aug 2024 21:19:27 +0000
-Message-ID: <331855.patch.2bec472be920@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/10] python311Packages.openai-triton-cuda: remove hardcoded /build
+Date: Fri, 02 Aug 2024 21:19:28 +0000
+Message-ID: <331855.patch.51a8c236fee9@nixpkgs.nixlore.dev>
 In-Reply-To: <331855@nixpkgs.nixlore.dev>
 References: <331855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331855/commits/2bec472be92021842423c3e55118d6b13b9f411b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331855/commits/51a8c236fee9caac68eb80b4f0d8f244696658bf
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/naked/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/triton/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/naked/default.nix b/pkgs/development/python-modules/naked/default.nix
-index 9c0c35b0b0e7..adabd6c6f5aa 100644
---- a/pkgs/development/python-modules/naked/default.nix
-+++ b/pkgs/development/python-modules/naked/default.nix
-@@ -1,5 +1,6 @@
- {
-   buildPythonPackage,
-+  python,
-   fetchFromGitHub,
-   lib,
-   requests,
-@@ -25,8 +26,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+index 771f57f77535..98585b850e91 100644
+--- a/pkgs/development/python-modules/triton/default.nix
++++ b/pkgs/development/python-modules/triton/default.nix
+@@ -178,7 +178,7 @@ buildPythonPackage rec {
  
-   postPatch = ''
-     # fix hardcoded absolute paths
--    substituteInPlace **/*.* \
--      --replace /Users/ces/Desktop/code/naked /build/source
-+    substituteInPlace tests/test_SYSTEM*.py \
-+      --replace-fail /Users/ces/Desktop/code/naked/tests/ "$PWD"/tests/
-+    substituteInPlace lib/Naked/toolshed/c/*.c \
-+      --replace-fail /Users/ces/Desktop/code/naked/lib/ $out/${python.sitePackages}/
-   '';
+   preCheck = ''
+     # build/temp* refers to build_ext.build_temp (looked up in the build logs)
+-    (cd /build/source/python/build/temp* ; ctest)
++    (cd ./build/temp* ; ctest)
  
-   nativeBuildInputs = [
+     # For pytestCheckHook
+     cd test/unit

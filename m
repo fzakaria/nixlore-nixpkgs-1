@@ -1,15 +1,53 @@
-From: "Parsifa1" <Parsifa1@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fix: add `direct-headers` lib in `fastfetch` for Nixos-wsl's GPU output
-Date: Fri, 02 Aug 2024 22:19:23 +0000
-Message-ID: <331842.closed.1722637163@nixpkgs.nixlore.dev>
-In-Reply-To: <331842@nixpkgs.nixlore.dev>
-References: <331842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.awkward: 2.6.6 -> 2.6.7
+Date: Fri, 02 Aug 2024 22:21:33 +0000
+Message-ID: <331861.c2266210937@nixpkgs.nixlore.dev>
+In-Reply-To: <331861@nixpkgs.nixlore.dev>
+References: <331861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331842
-X-GitHub-Login: Parsifa1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331861#issuecomment-2266210937
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Result of `nixpkgs-review pr 331861` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages failed to build:
+
+- python311Packages.vector
+- python311Packages.vector.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+
+  28 packages built:
+
+- python311Packages.awkward
+- python311Packages.awkward-cpp
+- python311Packages.awkward-cpp.dist
+- python311Packages.awkward.dist
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python311Packages.correctionlib
+- python311Packages.correctionlib.dist
+- python311Packages.dask-awkward
+- python311Packages.dask-awkward.dist
+- python311Packages.mplhep
+- python311Packages.mplhep.dist
+- python311Packages.uproot
+- python311Packages.uproot.dist
+- python312Packages.awkward
+- python312Packages.awkward-cpp
+- python312Packages.awkward-cpp.dist
+- python312Packages.awkward.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist
+- python312Packages.correctionlib
+- python312Packages.correctionlib.dist
+- python312Packages.dask-awkward
+- python312Packages.dask-awkward.dist
+- python312Packages.mplhep
+- python312Packages.mplhep.dist
+- python312Packages.uproot
+- python312Packages.uproot.dist

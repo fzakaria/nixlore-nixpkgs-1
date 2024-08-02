@@ -1,15 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpodder2go: init at 0.2.0
-Date: Fri, 02 Aug 2024 03:36:37 +0000
-Message-ID: <331658.c2264452884@nixpkgs.nixlore.dev>
-In-Reply-To: <331658@nixpkgs.nixlore.dev>
-References: <331658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mokuro: 0.1.8 -> 0.2.1
+Date: Fri, 02 Aug 2024 03:43:07 +0000
+Message-ID: <331635.c2264462989@nixpkgs.nixlore.dev>
+In-Reply-To: <331635@nixpkgs.nixlore.dev>
+References: <331635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331658#issuecomment-2264452884
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331635#issuecomment-2264462989
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@foehammer127  Will this support aarch64-linux? I can test it for you.
+> I'm not entirely sure if this would be considered a breaking change since it fundamentally changes how the app works
+
+Then by definition yes, it's breaking, not backportable.

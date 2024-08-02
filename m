@@ -1,118 +1,73 @@
 From: "Minijackson" <minijackson@riseup.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/11] python3Packages.strawberry-django: init at 0.47.1
-Date: Fri, 02 Aug 2024 11:42:02 +0000
-Message-ID: <331750.patch.4b9f89c0d1ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/11] python3Packages.django-mptt: 0.13.4 -> 0.16
+Date: Fri, 02 Aug 2024 11:42:03 +0000
+Message-ID: <331750.patch.bfcf52beea44@nixpkgs.nixlore.dev>
 In-Reply-To: <331750@nixpkgs.nixlore.dev>
 References: <331750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331750/commits/4b9f89c0d1edfb0913ff11e8e3798c685c830819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331750/commits/bfcf52beea442a8367101061228a61ed39aaf7c8
 X-GitHub-Login: minijackson
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../strawberry-django/default.nix             | 79 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 81 insertions(+)
- create mode 100644 pkgs/development/python-modules/strawberry-django/default.nix
+This fixes an issue with Django 5
 
-diff --git a/pkgs/development/python-modules/strawberry-django/default.nix b/pkgs/development/python-modules/strawberry-django/default.nix
-new file mode 100644
-index 000000000000..ea6326714e57
---- /dev/null
-+++ b/pkgs/development/python-modules/strawberry-django/default.nix
-@@ -0,0 +1,79 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  poetry-core,
-+  setuptools,
-+  asgiref,
-+  django,
-+  strawberry-graphql,
-+  django-debug-toolbar,
-+  django-choices-field,
-+
-+  # check inputs
-+  pytestCheckHook,
-+  django-guardian,
-+  django-mptt,
-+  django-polymorphic,
-+  factory-boy,
-+  pillow,
-+  psycopg2,
-+  pytest-cov-stub,
-+  pytest-django,
-+  pytest-mock,
-+  pytest-snapshot,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "strawberry-django";
-+  version = "0.47.1";
+pytest checks were removed due to a dependency on model_mommy,
+which is deprecated.
+---
+ .../python-modules/django-mptt/default.nix    | 23 +++++++++----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/django-mptt/default.nix b/pkgs/development/python-modules/django-mptt/default.nix
+index 419bb9c8eebc..404b6df1bc90 100644
+--- a/pkgs/development/python-modules/django-mptt/default.nix
++++ b/pkgs/development/python-modules/django-mptt/default.nix
+@@ -2,35 +2,34 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  hatchling,
+   django,
+   django-js-asset,
+-  python,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "django-mptt";
+-  version = "0.13.4";
+-  format = "setuptools";
++  version = "0.16";
 +  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "strawberry-graphql";
-+    repo = "strawberry-django";
-+    rev = "v${version}";
-+    hash = "sha256-N7/EJ1AQ2xUJCEX6/xtyH1o/CuDzlvrUtpoDLq+H1WU=";
-+  };
-+
-+  build-system = [
-+    poetry-core
-+    setuptools
-+  ];
+ 
+   src = fetchFromGitHub {
+-    owner = pname;
+-    repo = pname;
++    owner = "django-mptt";
++    repo = "django-mptt";
+     rev = version;
+-    sha256 = "12y3chxhqxk2yxin055f0f45nabj0s8hil12hw0lwzlbax6k9ss6";
++    hash = "sha256-vWnXKWzaa5AWoNaIc8NA1B2mnzKXRliQmi5VdrRMadE=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    asgiref
-+    django
-+    strawberry-graphql
-+  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+
-+    django-guardian
-+    django-mptt
-+    django-polymorphic
-+    factory-boy
-+    pillow
-+    psycopg2
-+    pytest-cov-stub
-+    pytest-django
-+    pytest-mock
-+    pytest-snapshot
-+  ] ++ optional-dependencies.debug-toolbar ++ optional-dependencies.enum;
-+
-+  pythonImportsCheck = [ "strawberry_django" ];
-+
-+  optional-dependencies = {
-+    debug-toolbar = [ django-debug-toolbar ];
-+    enum = [ django-choices-field ];
-+  };
-+
-+  meta = {
-+    description = "Strawberry GraphQL Django extension";
-+    homepage = "https://github.com/strawberry-graphql/strawberry-django";
-+    changelog = "https://github.com/strawberry-graphql/strawberry-django/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ minijackson ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 33c8099475be..327e7019a472 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -15087,6 +15087,8 @@ self: super: with self; {
+     django
+     django-js-asset
+   ];
  
-   strawberry-graphql = callPackage ../development/python-modules/strawberry-graphql { };
+   pythonImportsCheck = [ "mptt" ];
  
-+  strawberry-django = callPackage ../development/python-modules/strawberry-django { };
-+
-   strct = callPackage ../development/python-modules/strct { };
+-  checkPhase = ''
+-    runHook preCheck
+-    ${python.interpreter} tests/manage.py test
+-    runHook postCheck
+-  '';
++  # No pytest checks, since they depend on model_mommy, which is deprecated
++  doCheck = false;
  
-   streamcontroller-plugin-tools = callPackage ../development/python-modules/streamcontroller-plugin-tools { };
+   meta = with lib; {
+     description = "Utilities for implementing a modified pre-order traversal tree in Django";

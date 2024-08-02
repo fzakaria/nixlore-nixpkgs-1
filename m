@@ -1,17 +1,27 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nph: init at 0.6.0
-Date: Fri, 02 Aug 2024 14:48:09 +0000
-Message-ID: <331761.rc1701955405@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2024 14:48:30 +0000
+Message-ID: <331761.rc1701955867@nixpkgs.nixlore.dev>
 In-Reply-To: <331761.patch.d632bcd61e92@nixpkgs.nixlore.dev>
 References: <331761@nixpkgs.nixlore.dev> <331761.patch.d632bcd61e92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331761#discussion_r1701955405
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331761#discussion_r1701955867
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/by-name/np/nph/package.nix b/pkgs/by-name/np/nph/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +    repo = "nph";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-9t5VeGsxyytGdu7+Uv/J+x6bmeB5+eQapbyp30iPxqs=";
+> +  };
+> +
+> +  lockFile = ./lock.json;
+> +
+> +  checkPhase = ''
 
-Please nixfmt this
+preserve pre/post phase hooks

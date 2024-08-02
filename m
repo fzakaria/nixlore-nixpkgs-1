@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "9ary" <9ary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xonsh: fix wrapper, 0.17.0 -> 0.18.2
-Date: Fri, 02 Aug 2024 13:27:05 +0000
-Message-ID: <325813.c2265405520@nixpkgs.nixlore.dev>
-In-Reply-To: <325813@nixpkgs.nixlore.dev>
-References: <325813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unar: 1.10.7 -> 1.10.8
+Date: Fri, 02 Aug 2024 14:57:17 +0000
+Message-ID: <325790.c2265590294@nixpkgs.nixlore.dev>
+In-Reply-To: <325790@nixpkgs.nixlore.dev>
+References: <325790@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325813#issuecomment-2265405520
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325790#issuecomment-2265590294
+X-GitHub-Login: 9ary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Yes please!
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4355
+Done, and rebased.

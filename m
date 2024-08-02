@@ -1,27 +1,35 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fastapi-cli: refactor to use python3Packages.fastapi-cli
-Date: Fri, 02 Aug 2024 07:34:15 +0000
-Message-ID: <329742.rc1701425710@nixpkgs.nixlore.dev>
-In-Reply-To: <329742.rc1690518362@nixpkgs.nixlore.dev>
-References: <329742@nixpkgs.nixlore.dev> <329742.rc1690518362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.textx: 3.0.0 -> 4.0.1
+Date: Fri, 02 Aug 2024 10:35:10 +0000
+Message-ID: <330047.c2265079300@nixpkgs.nixlore.dev>
+In-Reply-To: <330047@nixpkgs.nixlore.dev>
+References: <330047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329742#discussion_r1701425710
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330047#issuecomment-2265079300
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fa/fastapi-cli/package.nix b/pkgs/by-name/fa/fastapi-cli/package.nix
-> @@ -1,42 +1,4 @@
-> [...]
-> -    homepage = "https://github.com/tiangolo/fastapi-cli";
-> -    license = lib.licenses.mit;
-> -    maintainers = with lib.maintainers; [ drupol ];
-> -    mainProgram = "fastapi-cli";
-> -  };
-> -}
-> +with python3.pkgs;
-> +toPythonApplication fastapi-cli
+Result of `nixpkgs-review pr 330047` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Most uses of `toPythonApplication` are in `all-packages.nix`. I'd assume that having to parse more files makes eval slower.
+  17 packages built:
+
+- nixpkgs-manual
+- python311Packages.osxphotos
+- python311Packages.osxphotos.dist
+- python311Packages.strpdatetime
+- python311Packages.strpdatetime.dist
+- python311Packages.textx
+- python311Packages.textx.dist
+- python311Packages.textx.testout
+- python312Packages.osxphotos
+- python312Packages.osxphotos.dist
+- python312Packages.strpdatetime
+- python312Packages.strpdatetime.dist
+- python312Packages.textx
+- python312Packages.textx.dist
+- python312Packages.textx.testout
+- strictdoc
+- strictdoc.dist

@@ -1,15 +1,20 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgsMusl.python3Packages.twisted: fix build
-Date: Fri, 02 Aug 2024 19:27:35 +0000
-Message-ID: <331793.c2266015740@nixpkgs.nixlore.dev>
-In-Reply-To: <331793@nixpkgs.nixlore.dev>
-References: <331793@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] wavebox: 10.124.17-2 -> 10.127.10-2
+Date: Fri, 02 Aug 2024 19:28:01 +0000
+Message-ID: <331836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331793#issuecomment-2266015740
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331836
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, something is still wrong :(
+Bot-based backport to `release-24.05`, triggered by a label in #324822.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331836
+base-commit: 15ed5d4537fd46399513bb040bf98415c825281b

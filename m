@@ -1,37 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.play: unstable-2024-07-19 -> unstable-2024-07-29
-Date: Fri, 02 Aug 2024 06:10:52 +0000
-Message-ID: <331686.patch.08aff56c8004@nixpkgs.nixlore.dev>
-In-Reply-To: <331686@nixpkgs.nixlore.dev>
-References: <331686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] snyk: 1.1292.1 -> 1.1292.2
+Date: Fri, 02 Aug 2024 06:13:23 +0000
+Message-ID: <331641.c2264637733@nixpkgs.nixlore.dev>
+In-Reply-To: <331641@nixpkgs.nixlore.dev>
+References: <331641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331686/commits/08aff56c8004a09e378121f875d59ca621fa7017
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331641#issuecomment-2264637733
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 5879f15afa46..78fdb3228ae9 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -652,11 +652,11 @@
-         "src": {
-             "owner": "jpd002",
-             "repo": "Play-",
--            "rev": "fea21169c4d1fd6aa19f8a5c2ef960af2a3be554",
--            "hash": "sha256-GoLETeWLvtP+DMGkFL/nDhjt85P0pgr1/NTNif1PCCo=",
-+            "rev": "06517ef014305c8579f38fa7574ef3685181d037",
-+            "hash": "sha256-b9lsxVRjkV85OzPE5569ZbeShji2kudbcz3amd9aXnA=",
-             "fetchSubmodules": true
-         },
--        "version": "unstable-2024-07-19"
-+        "version": "unstable-2024-07-29"
-     },
-     "ppsspp": {
-         "fetcher": "fetchFromGitHub",
+Result of `nixpkgs-review pr 331641` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- snyk
+
+The following issues got detected with the above build packages.
+Please fix at least the ones listed with your changed packages:
+
+snyk:
+
+Package is missing maintainers.
+If the package is using runCommand please make sure to inherit or list one or more maintainers.
+
+warning: EvalError
+Cannot evaluate attribute ‘snyk’ in ‘/nix/store/y6ldaiynbswb59jsvpjfy8h80y53p59q-nixpkgs’.

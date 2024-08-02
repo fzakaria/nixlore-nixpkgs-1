@@ -1,27 +1,27 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.botorch: disable stuck tests on x86_64-linux
-Date: Fri, 02 Aug 2024 23:53:59 +0000
-Message-ID: <331857.rc1702405293@nixpkgs.nixlore.dev>
-In-Reply-To: <331857.rc1702393091@nixpkgs.nixlore.dev>
-References: <331857@nixpkgs.nixlore.dev> <331857.rc1702393091@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gk-cli: init at 2.1.1
+Date: Fri, 02 Aug 2024 23:55:19 +0000
+Message-ID: <331862.rc1702405799@nixpkgs.nixlore.dev>
+In-Reply-To: <331862.rc1702391458@nixpkgs.nixlore.dev>
+References: <331862@nixpkgs.nixlore.dev> <331862.rc1702391458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331857#discussion_r1702405293
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331862#discussion_r1702405799
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/botorch/default.nix b/pkgs/development/python-modules/botorch/default.nix
-> @@ -46,7 +47,18 @@ buildPythonPackage rec {
+> diff --git a/pkgs/by-name/gk/gk-cli/package.nix b/pkgs/by-name/gk/gk-cli/package.nix
+> @@ -0,0 +1,50 @@
 > [...]
-> +  ];
 > +
-> +  disabledTests =
-> +    [ "test_all_cases_covered" ]
-> +    ++ lib.optionals (stdenv.buildPlatform.system == "x86_64-linux") [
-> +      # stuck tests on hydra
-> +      "test_moo_predictive_entropy_search"
-> +    ];
+> +  meta = {
+> +    description = "GitKraken CLI is the ultimate CLI for Git collaboration";
+> +    homepage = "https://www.gitkraken.com";
+> +    license = lib.licenses.unfree;
+> +    maintainers = [ lib.maintainers.pinage404 ];
+> +    mainProgram = "gk";
+> +    platforms = [ "x86_64-linux" ];
 
-I agree with `big-parallel`, not so much with `benchmark`. Requiring benchmark will essentially pin it to t2a.cunat.cz, which is the only machine with that feature.
+Is it ok to merge this one first, then do another PR to add the others platforms ?

@@ -1,44 +1,37 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] primecount: updateScript + tests
-Date: Fri, 02 Aug 2024 16:38:14 +0000
-Message-ID: <331815.patch.7e62438a95cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] primesieve: remove extra maintainers AndersonTorres and abbradar
+Date: Fri, 02 Aug 2024 16:38:15 +0000
+Message-ID: <331815.patch.0cbd10a94898@nixpkgs.nixlore.dev>
 In-Reply-To: <331815@nixpkgs.nixlore.dev>
 References: <331815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331815/commits/7e62438a95cf2adf12d535ad6675566b7f23049d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331815/commits/0cbd10a948988a22f544cf783a486a80637b2149
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Because abbradar is retired.
 ---
- pkgs/by-name/pr/primecount/package.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/by-name/pr/primesieve/package.nix | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/pkgs/by-name/pr/primecount/package.nix b/pkgs/by-name/pr/primecount/package.nix
-index 251452f2f3b5..db337c8902db 100644
---- a/pkgs/by-name/pr/primecount/package.nix
-+++ b/pkgs/by-name/pr/primecount/package.nix
-@@ -2,6 +2,7 @@
-   lib,
-   cmake,
-   fetchFromGitHub,
-+  gitUpdater,
-   primesieve,
-   stdenv,
- }:
-@@ -38,6 +39,13 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.cmakeBool "BUILD_TESTS" true)
-   ];
- 
-+  passthru = {
-+    tests = {
-+      inherit primesieve; # dependency
-+    };
-+    updateScript = gitUpdater { rev-prefix = "v"; };
-+  };
-+
-   meta = {
-     homepage = "https://github.com/kimwalisch/primecount";
-     description = "Fast prime counting function implementations";
+diff --git a/pkgs/by-name/pr/primesieve/package.nix b/pkgs/by-name/pr/primesieve/package.nix
+index 89032f34910a..e9e1d647cd83 100644
+--- a/pkgs/by-name/pr/primesieve/package.nix
++++ b/pkgs/by-name/pr/primesieve/package.nix
+@@ -50,12 +50,7 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/kimwalisch/primesieve/blob/${finalAttrs.src.rev}/ChangeLog";
+     license = lib.licenses.bsd2;
+     mainProgram = "primesieve";
+-    maintainers =
+-      lib.teams.sage.members
+-      ++ (with lib.maintainers; [
+-        abbradar
+-        AndersonTorres
+-      ]);
++    maintainers = lib.teams.sage.members;
+     platforms = lib.platforms.unix;
+   };
+ })

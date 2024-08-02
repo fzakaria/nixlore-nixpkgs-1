@@ -1,15 +1,24 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Fri, 02 Aug 2024 01:54:33 +0000
-Message-ID: <330303.c2264347137@nixpkgs.nixlore.dev>
-In-Reply-To: <330303@nixpkgs.nixlore.dev>
-References: <330303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildah-unwrapped: 1.36.0 -> 1.37.0
+Date: Fri, 02 Aug 2024 05:40:23 +0000
+Message-ID: <330334.c2264599435@nixpkgs.nixlore.dev>
+In-Reply-To: <330334@nixpkgs.nixlore.dev>
+References: <330334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2264347137
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330334#issuecomment-2264599435
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alternatively could raise that as a PR upstream and `fetchpatch` in the build, but I think the current way is ok too - they're responsive, so I hope they'll fix it soon and we can drop it in the next version.
+Result of `nixpkgs-review pr 330334` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- buildah
+- buildah-unwrapped
+- buildah-unwrapped.man
+- buildah.man
+- krunvm
+- nixpkgs-manual

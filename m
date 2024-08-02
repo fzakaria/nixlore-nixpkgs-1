@@ -1,19 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "pengiie" <pengiie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] {stdenv,ninja}: add support for `NIX_LOAD_LIMIT`
-Date: Fri, 02 Aug 2024 22:19:15 +0000
-Message-ID: <328677.r2216473362@nixpkgs.nixlore.dev>
-In-Reply-To: <328677@nixpkgs.nixlore.dev>
-References: <328677@nixpkgs.nixlore.dev>
+Subject: Re: Graphical freeze on boot
+Date: Fri, 02 Aug 2024 22:36:37 +0000
+Message-ID: <328972.c2266221280@nixpkgs.nixlore.dev>
+In-Reply-To: <328972@nixpkgs.nixlore.dev>
+References: <328972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328677#pullrequestreview-2216473362
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328972#issuecomment-2266221280
+X-GitHub-Login: pengiie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I also encountered the same issue where my computer finishes booting, but the screen stays frozen before it reaches the TTY login. I also cannot switch TTYs.
 
-Looks pretty straightforward to me after getting a primer on Bash `:+` syntax and looking up what `-l` does for ninja and make.
-
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+I'm on a desktop GTX 1070 with my main monitor connected with DP and the second one HDMI. The workaround mentioned here to use the old behavior does fix the issue for me. The before and after of journalctl matches the same output as the original post, I'm using Nvidia drivers `555.58.02`.

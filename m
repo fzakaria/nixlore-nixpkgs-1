@@ -1,19 +1,17 @@
-From: "sedlund" <sedlund@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbw: 1.11.1 -> 1.12.0
-Date: Fri, 02 Aug 2024 16:45:54 +0000
-Message-ID: <330788.c2265779196@nixpkgs.nixlore.dev>
-In-Reply-To: <330788@nixpkgs.nixlore.dev>
-References: <330788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linuxPackages_scx: init at 6.10
+Date: Fri, 02 Aug 2024 17:07:26 +0000
+Message-ID: <331014.c2265812792@nixpkgs.nixlore.dev>
+In-Reply-To: <331014@nixpkgs.nixlore.dev>
+References: <331014@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330788#issuecomment-2265779196
-X-GitHub-Login: sedlund
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331014#issuecomment-2265812792
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-1.12.1 is out.
+cachyos's kernel (#330917) [already includes scx support](https://discuss.cachyos.org/t/tutorial-using-sched-ext-and-its-schedulers/158), we don't need another duplicate either, consider this the 5th 👎 
 
-This is an important update as bitwarden has changed the encryption to per key.  Prior versions of rbw will not work. 
-
-This will need to be backported to 24.05
+out-of-tree solutions were provided above

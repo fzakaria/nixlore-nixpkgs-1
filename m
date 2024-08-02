@@ -1,19 +1,20 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] anytype: 0.41.1 -> 0.42.0
-Date: Fri, 02 Aug 2024 13:59:44 +0000
-Message-ID: <331663.r2215656618@nixpkgs.nixlore.dev>
-In-Reply-To: <331663@nixpkgs.nixlore.dev>
-References: <331663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.3.5 -> 0.3.9
+Date: Fri, 02 Aug 2024 14:04:06 +0000
+Message-ID: <331585.c2265472669@nixpkgs.nixlore.dev>
+In-Reply-To: <331585@nixpkgs.nixlore.dev>
+References: <331585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331663#pullrequestreview-2215656618
-X-GitHub-Login: Adda0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331585#issuecomment-2265472669
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I encountered mismatched hashes when using version 0.3.1
+> Do you know any solutions :(
 
-Works fine. There will be a new release someday next week, most probably, which should come with additional bug fixes for the release. Might be reasonable to wait another week and merge the *less buggy* version.
+I apologize for letting this through; it appears that upstream ollama changed the `v0.3.1` tag (which _is_ bad practice), breaking the build. I'll be more careful in the future.
 
-Reviewed-by: Adda0 <Adda0@users.noreply.github.com>
+I've created pull request #331780 to fix it.

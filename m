@@ -1,17 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbqa: fix by adding distutils dependency
-Date: Fri, 02 Aug 2024 21:27:21 +0000
-Message-ID: <331853.r2216421774@nixpkgs.nixlore.dev>
-In-Reply-To: <331853@nixpkgs.nixlore.dev>
-References: <331853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.botorch: disable stuck tests on x86_64-linux
+Date: Fri, 02 Aug 2024 21:29:34 +0000
+Message-ID: <331857.c2266166675@nixpkgs.nixlore.dev>
+In-Reply-To: <331857@nixpkgs.nixlore.dev>
+References: <331857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331853#pullrequestreview-2216421774
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331857#issuecomment-2266166675
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-`distutils` is a test only dependency.
+Should probably increase test verbosity to find the tests where it gets stuck at.

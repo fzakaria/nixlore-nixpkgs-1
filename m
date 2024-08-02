@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "cnemo-cenic" <cnemo-cenic@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] art: init at 1.22.1
-Date: Thu, 01 Aug 2024 17:37:26 +0000
-Message-ID: <325162.merged.1722533846@nixpkgs.nixlore.dev>
-In-Reply-To: <325162@nixpkgs.nixlore.dev>
-References: <325162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pulumi: 3.99.0 -> 3.122.0
+Date: Fri, 02 Aug 2024 01:01:36 +0000
+Message-ID: <325527.c2264297863@nixpkgs.nixlore.dev>
+In-Reply-To: <325527@nixpkgs.nixlore.dev>
+References: <325527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325162
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325527#issuecomment-2264297863
+X-GitHub-Login: cnemo-cenic
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11b7f431e7a8b00ce96357d5b412ba26afd4bd36.
+Has anyone tested the withPackages part of this package? It stopped working with this upgrade.

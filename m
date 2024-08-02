@@ -1,53 +1,101 @@
-From: "imincik" <imincik@users.noreply.github.com>
+From: "Ivan Mincik" <ivan.mincik@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] mapserver: 8.0.1 -> 8.2.1
-Date: Fri, 02 Aug 2024 10:09:41 +0000
-Message-ID: <331731@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] mapserver: 8.0.1 -> 8.2.1
+Date: Fri, 02 Aug 2024 10:09:42 +0000
+Message-ID: <331731.patch.5ae993741dff@nixpkgs.nixlore.dev>
+In-Reply-To: <331731@nixpkgs.nixlore.dev>
+References: <331731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331731
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331731/commits/5ae993741dff16be3bdfe226af5502f49f45acd3
 X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update mapserver to the latest minor version and apply code formatter.
-
-- mapserver: 8.0.1 -> 8.2.1
-- mapserver: code formatting
-- mapserver: migrate to by-name
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/geospatial/mapserver/default.nix | 11 ++----
+ .../mapserver/fix-build-w-libxml2-12.patch    | 39 -------------------
+ 2 files changed, 3 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/servers/geospatial/mapserver/fix-build-w-libxml2-12.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331731
-base-commit: e18c970b1ae118ecb5697fcf0dd0da1243596eb3
+diff --git a/pkgs/servers/geospatial/mapserver/default.nix b/pkgs/servers/geospatial/mapserver/default.nix
+index 922f0864b841..b8a1cde7a7ca 100644
+--- a/pkgs/servers/geospatial/mapserver/default.nix
++++ b/pkgs/servers/geospatial/mapserver/default.nix
+@@ -6,20 +6,15 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "mapserver";
+-  version = "8.0.1";
++  version = "8.2.1";
+ 
+   src = fetchFromGitHub {
+     owner = "MapServer";
+     repo = "MapServer";
+     rev = "rel-${lib.replaceStrings [ "." ] [ "-" ] version}";
+-    sha256 = "sha256-fAf4kOe/6bQW0i46+EZbD/6iWI2Bjkn2no6XeR/+mg4=";
++    sha256 = "sha256-kZEDC89yoQP0ma5avp6r+Hz8JMpErGlBVQkhlHO6UFw=";
+   };
+ 
+-  patches = [
+-    # drop this patch for version 8.0.2
+-    ./fix-build-w-libxml2-12.patch
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     pkg-config
+@@ -38,7 +33,7 @@ stdenv.mkDerivation rec {
+     libjpeg
+     libpng
+     librsvg
+-    libxml2
++    (libxml2.override { enableHttp = true; })
+     postgresql
+     proj
+     protobufc
+diff --git a/pkgs/servers/geospatial/mapserver/fix-build-w-libxml2-12.patch b/pkgs/servers/geospatial/mapserver/fix-build-w-libxml2-12.patch
+deleted file mode 100644
+index e33a7f7bc44c..000000000000
+--- a/pkgs/servers/geospatial/mapserver/fix-build-w-libxml2-12.patch
++++ /dev/null
+@@ -1,39 +0,0 @@
+-diff --git a/mapows.c b/mapows.c
+-index f141a7b..5a94ecb 100644
+---- a/mapows.c
+-+++ b/mapows.c
+-@@ -168,7 +168,7 @@ static int msOWSPreParseRequest(cgiRequestObj *request,
+- #endif
+-     if (ows_request->document == NULL
+-         || (root = xmlDocGetRootElement(ows_request->document)) == NULL) {
+--      xmlErrorPtr error = xmlGetLastError();
+-+      const xmlError *error = xmlGetLastError();
+-       msSetError(MS_OWSERR, "XML parsing error: %s",
+-                  "msOWSPreParseRequest()", error->message);
+-       return MS_FAILURE;
+-diff --git a/mapwcs.cpp b/mapwcs.cpp
+-index 70e63b8..19afa79 100644
+---- a/mapwcs.cpp
+-+++ b/mapwcs.cpp
+-@@ -362,7 +362,7 @@ static int msWCSParseRequest(cgiRequestObj *request, wcsParamsObj *params, mapOb
+-     /* parse to DOM-Structure and get root element */
+-     if((doc = xmlParseMemory(request->postrequest, strlen(request->postrequest)))
+-         == NULL) {
+--      xmlErrorPtr error = xmlGetLastError();
+-+      const xmlError *error = xmlGetLastError();
+-       msSetError(MS_WCSERR, "XML parsing error: %s",
+-                  "msWCSParseRequest()", error->message);
+-       return MS_FAILURE;
+-diff --git a/mapwcs20.cpp b/mapwcs20.cpp
+-index b35e803..2431bdc 100644
+---- a/mapwcs20.cpp
+-+++ b/mapwcs20.cpp
+-@@ -1446,7 +1446,7 @@ int msWCSParseRequest20(mapObj *map,
+- 
+-     /* parse to DOM-Structure and get root element */
+-     if(doc == NULL) {
+--      xmlErrorPtr error = xmlGetLastError();
+-+      const xmlError *error = xmlGetLastError();
+-       msSetError(MS_WCSERR, "XML parsing error: %s",
+-                  "msWCSParseRequest20()", error->message);
+-       return MS_FAILURE;

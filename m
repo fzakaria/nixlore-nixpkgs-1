@@ -1,17 +1,16 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "mfrw" <mfrw@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cudaPackages.cuda: add 12.4, add 12.5
-Date: Fri, 02 Aug 2024 11:27:06 +0000
-Message-ID: <328984.rc1701722052@nixpkgs.nixlore.dev>
-In-Reply-To: <328984.patch.32fda54dd307@nixpkgs.nixlore.dev>
-References: <328984@nixpkgs.nixlore.dev> <328984.patch.32fda54dd307@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] arti: 1.2.4 -> 1.2.5
+Date: Fri, 02 Aug 2024 16:21:40 +0000
+Message-ID: <328642.r2215970672@nixpkgs.nixlore.dev>
+In-Reply-To: <328642@nixpkgs.nixlore.dev>
+References: <328642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328984#discussion_r1701722052
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328642#pullrequestreview-2215970672
+X-GitHub-Login: mfrw
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/cuda-modules/cuda/extension.nix b/pkgs/development/cuda-modules/cuda/extension.nix
-
-@DerDennisOP note the ofborg status
+Closed in favour of:
+- https://github.com/NixOS/nixpkgs/pull/331811

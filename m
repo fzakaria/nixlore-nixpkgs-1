@@ -1,20 +1,27 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] veloren: init at 0.16.0
-Date: Thu, 01 Aug 2024 16:55:49 +0000
-Message-ID: <267239.r2213350905@nixpkgs.nixlore.dev>
-In-Reply-To: <267239@nixpkgs.nixlore.dev>
-References: <267239@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2024 09:29:25 +0000
+Message-ID: <267239.rc1701586965@nixpkgs.nixlore.dev>
+In-Reply-To: <267239.rc1700504251@nixpkgs.nixlore.dev>
+References: <267239@nixpkgs.nixlore.dev> <267239.rc1700504251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267239#pullrequestreview-2213350905
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267239#discussion_r1701586965
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
+> @@ -0,0 +1,127 @@
+> [...]
+> +  '');
+> +in
+> +
+> +rustPlatform.buildRustPackage {
+> +  pname = "veloren";
+> +  inherit src version;
+> +
+> +  cargoLock.lockFile = ./Cargo.lock;
 
-Some minor concerns. Additionally:
-* It looks like [0.16.0](https://gitlab.com/veloren/veloren/-/releases/v0.16.0) has been released. Can you update the package to this version?
-* Could you reformat the package with `nixfmt-rfc-style`?
-* Could you rebase this onto the latest master, since it's been a while since this was opened?
+No idea, probably I just didn't think of this.

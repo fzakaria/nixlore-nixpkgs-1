@@ -1,27 +1,26 @@
-From: "d-brasher" <d-brasher@users.noreply.github.com>
+From: "pacien" <pacien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] analyzeMFT: init at 4.0.0
-Date: Fri, 02 Aug 2024 18:30:34 +0000
-Message-ID: <331325.c2265929823@nixpkgs.nixlore.dev>
-In-Reply-To: <331325@nixpkgs.nixlore.dev>
-References: <331325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] [24.05] backport fcgiwrap instances fix for local privilege escalation issue
+Date: Fri, 02 Aug 2024 18:41:17 +0000
+Message-ID: <331465.c2265944696@nixpkgs.nixlore.dev>
+In-Reply-To: <331465@nixpkgs.nixlore.dev>
+References: <331465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331325#issuecomment-2265929823
-X-GitHub-Login: d-brasher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331465#issuecomment-2265944696
+X-GitHub-Login: pacien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I looked deeper into the upstream repo and I and I am quite confused:
+Quoting Herwig Hochleitner (2024-08-02 12:10:50)
+> > I just added a `chown` in the existing `preStart` script, so that gets taken
+> > care of automatically.
+> 
+> Do you think that's something that should go to unstable? I could help with
+> forward-porting that ...
 
-- `README` on `master` branch says:
-  > Current version: 2.1 Beta/Testing Version: 3.0
-- `CHANGES` on `master` branch only mentions _2.x_ versions
-- I could not find any trace of 3.x anywhere
-- The tagged versions are `v4.0` `v2.1.0` and `v2.0.4`, but only `v2.1.0` has a proper release
-- `v4.0` has a completely different `CHANGES` file
-- [PyPI](https://pypi.org/project/analyzeMFT/#history) has `2.0.19` as the latest version
-
-On top of that, _setuptoolsCheckPhase_ for `v4.0` fail in CI (and locally) for a (probable) circular import. 
-
-Not sure how to proceed at this point.
+I think that, ideally, the smokeping module on master should instead be updated
+to put the cache files in the proper FHS directory managed by systemd with
+`CacheDirectory` (something like `/var/cache/smokeping`). But that could
+require more work and is out of the scope of the current PR, and should
+probably be discussed with the maintainers of that particular module.

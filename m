@@ -1,15 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: vapoursynth-havsfunc
-Date: Fri, 02 Aug 2024 19:12:15 +0000
-Message-ID: <331513.c2265987026@nixpkgs.nixlore.dev>
-In-Reply-To: <331513@nixpkgs.nixlore.dev>
-References: <331513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] txtpbfmt: 0-unstable-2024-04-16 -> 0-unstable-2024-06-11
+Date: Fri, 02 Aug 2024 19:35:55 +0000
+Message-ID: <331505.r2216282917@nixpkgs.nixlore.dev>
+In-Reply-To: <331505@nixpkgs.nixlore.dev>
+References: <331505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331513#issuecomment-2265987026
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331505#pullrequestreview-2216282917
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Started a draft pr with what i made so far #331833
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

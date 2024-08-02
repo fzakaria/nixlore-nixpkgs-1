@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode: 1.91.1 -> 1.92.0
-Date: Fri, 02 Aug 2024 04:54:46 +0000
-Message-ID: <331611.c2264551546@nixpkgs.nixlore.dev>
-In-Reply-To: <331611@nixpkgs.nixlore.dev>
-References: <331611@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpodder2go: init at 0.2.0
+Date: Fri, 02 Aug 2024 04:55:49 +0000
+Message-ID: <331658.c2264552421@nixpkgs.nixlore.dev>
+In-Reply-To: <331658@nixpkgs.nixlore.dev>
+References: <331658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331611#issuecomment-2264551546
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331658#issuecomment-2264552421
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-331611-to-release-24.05 origin/release-24.05
-cd .worktree/backport-331611-to-release-24.05
-git switch --create backport-331611-to-release-24.05
-git cherry-pick -x 9eb2dbb737084d854b62992cf817277584b7e84d
-```
+Not needed. Go builder sets it.

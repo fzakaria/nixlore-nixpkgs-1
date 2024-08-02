@@ -1,71 +1,47 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nuget-to-nix silently fails, making updating dotnet packages impossible
-Date: Fri, 02 Aug 2024 01:04:54 +0000
-Message-ID: <331648@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] toml11: 3.7.1 -> 4.2.0
+Date: Fri, 02 Aug 2024 01:32:27 +0000
+Message-ID: <331649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331648
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331649
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-The changes made in https://github.com/NixOS/nixpkgs/pull/327651 cause `nuget-to-nix` fail on my system.
-Please do check that it also fails for you.
+## Things done
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. try to regenerate any dotnet package's deps:
-  e.g. run `$(NIXPKGS_ALLOW_UNFREE=1 nix-build -A osu-lazer.fetch-deps)`
-3. see that it stops after saying `Writing lockfile...` (which is not the final thing it shoud output)
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Expected behavior
-The lockfile gets generated
-
-### Cause
-This probably didn't happen to the people testing out if this worked, so I'm wondering what I might be doing differently.
-
-AFAICT the issue was with the call to `curl`. The command returns an exit code of `23`, but it still outputs the result to the console.
-
-The issue was probably this:
-https://stackoverflow.com/questions/16703647/why-does-curl-return-error-23-failed-writing-body
-
-I have a fix that works for me:
-```patch
-diff --git a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-index 2754bfc32d7b..205e788f487f 100755
---- a/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-+++ b/pkgs/build-support/dotnet/nuget-to-nix/nuget-to-nix.sh
-@@ -33,9 +33,8 @@ for index in "${sources[@]}"; do
-
-     remote_sources+=($index)
-
--    base_address=$(
--    curl --compressed --netrc -fsL "$index" | \
--      jq -r '.resources[] | select(."@type" == "PackageBaseAddress/3.0.0")."@id"')
-+    json=$(curl --compressed --netrc -fsL "$index" || true)
-+    base_address=$(echo "$json" | jq -r '.resources[] | select(."@type" == "PackageBaseAddress/3.0.0")."@id"')
-     if [[ ! "$base_address" == */ ]]; then
-       base_address="$base_address/"
-     fi
-```
-### Notify maintainers
-@corngood
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/331648
+GitHub: https://github.com/NixOS/nixpkgs/pull/331649
+base-commit: 96973a69f3545bb51eb97cbd4cb7850770b036ac

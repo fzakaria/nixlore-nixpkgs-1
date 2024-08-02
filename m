@@ -1,22 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "emilytrau" <emilytrau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] switcheroo: add missing imagemagick dependency
-Date: Fri, 02 Aug 2024 03:38:58 +0000
-Message-ID: <331334.rc1701166136@nixpkgs.nixlore.dev>
-In-Reply-To: <331334.patch.7985734e0faf@nixpkgs.nixlore.dev>
-References: <331334@nixpkgs.nixlore.dev> <331334.patch.7985734e0faf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] jadx: 1.4.7 -> 1.5.0
+Date: Fri, 02 Aug 2024 04:02:38 +0000
+Message-ID: <331397.c2264485835@nixpkgs.nixlore.dev>
+In-Reply-To: <331397@nixpkgs.nixlore.dev>
+References: <331397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331334#discussion_r1701166136
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331397#issuecomment-2264485835
+X-GitHub-Login: emilytrau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sw/switcheroo/package.nix b/pkgs/by-name/sw/switcheroo/package.nix
-> @@ -48,11 +49,18 @@ stdenv.mkDerivation (finalAttrs: {
->    buildInputs = [
->      glib
->      gtk4
-> +    imagemagick
-
-does this program also link against imagemagick libraries?
+Seems like CI didn't pass on linux targets. Looking into it.

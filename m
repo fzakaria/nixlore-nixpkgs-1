@@ -1,17 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.05] apptainer, singularity: precede system-level bin paths in `defaultPath` and fix `singularity` image running
-Date: Thu, 01 Aug 2024 07:38:56 +0000
-Message-ID: <324426.rc1699587776@nixpkgs.nixlore.dev>
-In-Reply-To: <324426.rc1699126247@nixpkgs.nixlore.dev>
-References: <324426@nixpkgs.nixlore.dev> <324426.rc1699126247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] gdbm: rewrite and update
+Date: Fri, 02 Aug 2024 00:52:21 +0000
+Message-ID: <324436.c2264290493@nixpkgs.nixlore.dev>
+In-Reply-To: <324436@nixpkgs.nixlore.dev>
+References: <324436@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324426#discussion_r1699587776
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324436#issuecomment-2264290493
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Ok I suppose this has to be, because `PATH` is going to be the only way FHS distributions expose their own setuid executables. What I don't like is `PATH` is less deterministic, it's not just used for explicit overrides
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1874

@@ -1,15 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.strings: add `trim`
-Date: Thu, 25 Jul 2024 23:18:48 +0000
-Message-ID: <315411.c2251556648@nixpkgs.nixlore.dev>
-In-Reply-To: <315411@nixpkgs.nixlore.dev>
-References: <315411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ntp: 4.2.8p17 -> 4.2.8p18
+Date: Fri, 02 Aug 2024 14:12:35 +0000
+Message-ID: <315471.c2265488881@nixpkgs.nixlore.dev>
+In-Reply-To: <315471@nixpkgs.nixlore.dev>
+References: <315471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315411#issuecomment-2251556648
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315471#issuecomment-2265488881
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Small follow-up: https://github.com/NixOS/nixpkgs/pull/330034
+Result of `nixpkgs-review pr 315471` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- ntp

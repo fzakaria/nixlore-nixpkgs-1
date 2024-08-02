@@ -1,36 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.bsnes: unstable-2024-07-19 -> unstable-2024-07-26
-Date: Fri, 02 Aug 2024 08:38:14 +0000
-Message-ID: <331715.patch.4c77c39e127a@nixpkgs.nixlore.dev>
-In-Reply-To: <331715@nixpkgs.nixlore.dev>
-References: <331715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] step-cli: install shell completion
+Date: Fri, 02 Aug 2024 08:42:36 +0000
+Message-ID: <331629.rc1701513131@nixpkgs.nixlore.dev>
+In-Reply-To: <331629.patch.81343957e651@nixpkgs.nixlore.dev>
+References: <331629@nixpkgs.nixlore.dev> <331629.patch.81343957e651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331715/commits/4c77c39e127a1edb38d39f066ea736785df64a05
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331629#discussion_r1701513131
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/st/step-cli/package.nix b/pkgs/by-name/st/step-cli/package.nix
+> @@ -2,40 +2,51 @@
+> [...]
+> -      maintainers = with lib.maintainers; [isabelroses];
+> -      platforms = lib.platforms.linux ++ lib.platforms.darwin;
+> -      mainProgram = "step";
+> -    };
+> -  }
+> +  nativeBuildInputs = [ installShellFiles ];
+> +
+> +  postInstall = ''
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 5879f15afa46..7f0b29d5d4e5 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -165,10 +165,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "bsnes-libretro",
--            "rev": "5c0115612ea84fefeebf7219c32006cd32b575ec",
--            "hash": "sha256-veOlN2OV6Xxl+GmH7T/DdTVCmEiSgK72QHgT9TGu89w="
-+            "rev": "d63ec98054477d4be3398d108b6ec0a7b162349a",
-+            "hash": "sha256-XONLqioPLJJkZMQ5e2wz0N2vMwZxsPG5FYkDeZgk+JU="
-         },
--        "version": "unstable-2024-07-19"
-+        "version": "unstable-2024-07-26"
-     },
-     "bsnes-hd": {
-         "fetcher": "fetchFromGitHub",
+This will break cross compilation (e.g. `nix build .#pkgsCross.aarch64-multiplatform.step-cli -L`).
+Could you add `lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)` to guard against that (and add `stdenv` to the derivation inputs)?
+See also https://nixos.org/manual/nixpkgs/unstable/#installshellfiles .

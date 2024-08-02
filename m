@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: pkgsCross.gnu64.stdenv.cc
-Date: Tue, 30 Jul 2024 19:58:55 +0000
-Message-ID: <314113.c2259107611@nixpkgs.nixlore.dev>
-In-Reply-To: <314113@nixpkgs.nixlore.dev>
-References: <314113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] overrideSDK: handle propagated lists of inputs
+Date: Fri, 02 Aug 2024 21:53:47 +0000
+Message-ID: <314167.r2216459671@nixpkgs.nixlore.dev>
+In-Reply-To: <314167@nixpkgs.nixlore.dev>
+References: <314167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/314113#issuecomment-2259107611
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314167#pullrequestreview-2216459671
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't remember.
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

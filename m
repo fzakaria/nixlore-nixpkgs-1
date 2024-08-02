@@ -1,16 +1,16 @@
-From: "d-brasher" <d-brasher@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] analyzeMFT: init at 4.0.0
-Date: Fri, 02 Aug 2024 10:21:33 +0000
-Message-ID: <331325.c2265058214@nixpkgs.nixlore.dev>
-In-Reply-To: <331325@nixpkgs.nixlore.dev>
-References: <331325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-webui: 0.3.10 -> 0.3.11
+Date: Fri, 02 Aug 2024 10:37:30 +0000
+Message-ID: <331504.c2265083596@nixpkgs.nixlore.dev>
+In-Reply-To: <331504@nixpkgs.nixlore.dev>
+References: <331504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331325#issuecomment-2265058214
-X-GitHub-Login: d-brasher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331504#issuecomment-2265083596
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To fix the CI, you should add yourself to [`maintainer-list.nix`](https://github.com/NixOS/nixpkgs/blob/master/maintainers/maintainer-list.nix`)
-See https://github.com/NixOS/nixpkgs/blob/master/maintainers/README.md
+Yeah I made this yesterday: https://github.com/NixOS/nixpkgs/pull/331590 but @mweinelt told me it was not a good idea.
+I tried to bisect the issue in `opentelemetry-instrumentation-asgi` but I ended up modifying all the `opentelemetry` packages, and it was really a pain to understand what was going on... I gave up.

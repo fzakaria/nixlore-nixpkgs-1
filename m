@@ -1,15 +1,27 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: 0.3.10 -> 0.3.11
-Date: Fri, 02 Aug 2024 09:52:30 +0000
-Message-ID: <331504.c2265003770@nixpkgs.nixlore.dev>
-In-Reply-To: <331504@nixpkgs.nixlore.dev>
-References: <331504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.tinytag: init at 1.10.1
+Date: Fri, 02 Aug 2024 09:57:26 +0000
+Message-ID: <331372.rc1701626256@nixpkgs.nixlore.dev>
+In-Reply-To: <331372.rc1699305149@nixpkgs.nixlore.dev>
+References: <331372@nixpkgs.nixlore.dev> <331372.rc1699305149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331504#issuecomment-2265003770
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331372#discussion_r1701626256
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps we should wait for upstream [opentelemetry-instrumentation-asgi](https://github.com/open-telemetry/opentelemetry-python-contrib/tree/main/instrumentation/opentelemetry-instrumentation-asgi) to support `asgiref 3.8.1`
+> diff --git a/pkgs/development/python-modules/tinytag/default.nix b/pkgs/development/python-modules/tinytag/default.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  };
+> +
+> +  build-system = [ setuptools ];
+> +
+> +  preConfigure = ''
+> +    mkdir -p .github
+> +    touch .github/{README.md,LICENSE}
+> +  '';
+
+Hmm that definitively not that case for `tinytag`, I think i got confused with `library`, which I was working on (tinytag is a dep of library)

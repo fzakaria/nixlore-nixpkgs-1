@@ -1,22 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Parsifa1" <Parsifa1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nextcloudPackages: update
-Date: Fri, 02 Aug 2024 09:03:37 +0000
-Message-ID: <331711.rc1701547904@nixpkgs.nixlore.dev>
-In-Reply-To: <331711.patch.4e0cc1ba6197@nixpkgs.nixlore.dev>
-References: <331711@nixpkgs.nixlore.dev> <331711.patch.4e0cc1ba6197@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.3.5 -> 0.3.9
+Date: Fri, 02 Aug 2024 09:04:09 +0000
+Message-ID: <331585.c2264916039@nixpkgs.nixlore.dev>
+In-Reply-To: <331585@nixpkgs.nixlore.dev>
+References: <331585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331711#discussion_r1701547904
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331585#issuecomment-2264916039
+X-GitHub-Login: Parsifa1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/28.json b/pkgs/servers/nextcloud/packages/28.json
-> @@ -119,16 +119,6 @@
->        "agpl"
->      ]
->    },
-> -  "integration_paperless": {
+I encountered mismatched hashes when using version 0.3.1
 
-Why was this removed?
+![image](https://github.com/user-attachments/assets/66190750-3428-4b14-aec9-6f7e6413aa84)
+
+Do you know any solutions :(

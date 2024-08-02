@@ -1,90 +1,53 @@
-From: "eqfae" <eqfae@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: mpv vaapi support
-Date: Fri, 02 Aug 2024 12:06:27 +0000
-Message-ID: <331756@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] rustic: rename from rustic-rs
+Date: Fri, 02 Aug 2024 12:07:05 +0000
+Message-ID: <331757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331756
-X-GitHub-Login: eqfae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331757
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-A clear and concise description of what the bug is.
-不能使用vaapi 只能vaapi-copy
-![screenshot-2024-08-02--19:39:54](https://github.com/user-attachments/assets/39de42a5-38cc-4fae-bc7c-6985598b9f4d)
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Setting hwdec=vaapi in mpv.conf will
-```
-[   0.369][d][dyn_menu] commit menu items: menu-data
-[   0.370][v][vo/gpu-next] Assuming 165.000000 FPS for display sync.
-[   0.370][v][vd] Container reported FPS: 23.976024
-[   0.370][v][vd] Codec list:
-[   0.370][v][vd]     hevc - HEVC (High Efficiency Video Coding)
-[   0.370][v][vd]     hevc_v4l2m2m (hevc) - V4L2 mem2mem HEVC decoder wrapper
-[   0.370][v][vd]     hevc_cuvid (hevc) - Nvidia CUVID HEVC decoder
-[   0.370][v][vd] Opening decoder hevc
-[   0.370][v][vd] Looking at hwdec hevc-vaapi...
-[   0.370][v][vo/gpu-next] Loading hwdec drivers for format: 'vaapi'
-[   0.370][v][vo/gpu-next] Loading hwdec driver 'vaapi'
-[   0.370][v][vo/gpu-next/vaapi] libplacebo dmabuf interop requires support for PL_HANDLE_DMA_BUF import.
-[   0.370][v][vo/gpu-next/vaapi] VAAPI hwdec only works with OpenGL or Vulkan backends.
-[   0.370][v][vo/gpu-next] Loading failed.
-[   0.370][v][vd] Could not create device.
-[   0.370][v][vd] Using software decoding.
-[   0.371][v][vd] Detected 12 logical cores.
-```
-Poor -copy performance Loses frames in high bitrate videos.
+As far as I can tell, the name of the software is "rustic".  [Every other distro calls it "rustic".][1]  The crate is presumably called "rustic-rs" because "rustic" is already taken on crates.io, which is not a problem in Nixpkgs.
 
-2.
-mpv.conf
-```
-hwdec=vaapi
-gpu-context=wayland
-```
-```
-[   0.000][d][file] resize stream to 131072 bytes, drop 0 bytes
-[   0.000][d][file] Stream opened successfully.
-[   0.000][e][cplayer] Error parsing option gpu-api (option parameter could not be parsed)
-[   0.000][e][cplayer] /home/xt/.config/mpv/mpv.conf:15: setting option gpu-api='d3d11' failed.
-[   0.000][e][cplayer] Error parsing option window-corners (option not found)
-[   0.000][e][cplayer] /home/xt/.config/mpv/mpv.conf:70: setting option window-corners='roundsmall' failed.
-[   0.000][v][cplayer] Applying profile 'default'...
-```
-### Expected behavior
-Play using vaapi
+I've added "rustic-rs" as an alias, so the old name will continue working.
 
-### Screenshots
-If applicable, add screenshots to help explain your problem.
+[1]: https://repology.org/project/rustic/versions
 
-### Additional context
-I have used alpine mpv's, they are vaapi and the context is shown as wayland instead of waylandvk
+## Things done
 
-### Notify maintainers
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.43, NixOS, 24.11 (Vicuna), 24.11.20240731.9f918d6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/store/7v6l2v247fmdgfpbs3w91mf6rinai4yk-source`
-
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/331756
+GitHub: https://github.com/NixOS/nixpkgs/pull/331757
+base-commit: 4877ea239f4d02410c3516101faf35a81af0c30e

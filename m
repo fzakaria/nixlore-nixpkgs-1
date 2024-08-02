@@ -1,23 +1,40 @@
-From: "Nanotwerp" <Nanotwerp@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caddy: add support for compiling with Caddy modules (plugins)
-Date: Fri, 02 Aug 2024 03:06:33 +0000
-Message-ID: <317881.c2264425539@nixpkgs.nixlore.dev>
-In-Reply-To: <317881@nixpkgs.nixlore.dev>
-References: <317881@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tpm2-tss: remove shadow dependency
+Date: Fri, 02 Aug 2024 14:55:03 +0000
+Message-ID: <317786.rc1701963935@nixpkgs.nixlore.dev>
+In-Reply-To: <317786.rc1696021955@nixpkgs.nixlore.dev>
+References: <317786@nixpkgs.nixlore.dev> <317786.rc1696021955@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317881#issuecomment-2264425539
-X-GitHub-Login: Nanotwerp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317786#discussion_r1701963935
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the thorough explanation ❤️
-> 
-> I was not sure your comments were sufficiently addressed. But now you left some valid, valuable and actionable feedback on how this can be less of a footgun.
-> 
-> I agree with the reasoning, and don't want to leave this in a less maintainable state than before.
-> 
-> I'm happy to offer some help on getting this into shape, @Nanotwerp let me know if you need some help.
+> diff --git a/pkgs/development/libraries/tpm2-tss/default.nix b/pkgs/development/libraries/tpm2-tss/default.nix
+> @@ -11,6 +11,20 @@ let
+> [...]
+> +
+> +  # Configure script expects tools from shadow but we are not actually using
+> +  # them. Instead of patching the build scripts, just add fake executables
+> +  # to native build inputs. These would fail the build if called from both POSIX
+> +  # shell and via native exec system call (albeit for different reasons).
+> +  # https://github.com/tpm2-software/tpm2-tss/blob/6c46325b466f35d40c2ed1043bfdfcfb8a367a34/configure.ac#L666-L675
+> +  # https://github.com/tpm2-software/tpm2-tss/blob/6c46325b466f35d40c2ed1043bfdfcfb8a367a34/Makefile.am#L880-L898
+> +  fakeShadow = runCommand "fake-shadow" { } ''
 
-Thank you so much for offering your help. I'll probably need all the help I can get!
+Actually, we do indeed run `install-dirs` and get the warning because of the Nix sandbox.
+```console
+$ nix log nixpkgs/nixos-24.05#tpm2-tss | fgrep -C3 'Failed to create the tss user and group'
+call make_tss_user_and_group
+groupadd: Permission denied.
+groupadd: cannot lock /etc/group; try again later.
+WARNING Failed to create the tss user and group
+(call make_fapi_dirs) && (call set_fapi_permissions)
+chown: invalid user: 'tss:tss'
+WARNING Failed to create the FAPI directories with the correct permissions
+```
+
+I’ve update the PR to patch configure.ac so we print a warning instead of aborting configure phase 😅
+I’m not sure why I didn’t do that from the beginning.

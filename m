@@ -1,15 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avbroot: init at 3.4.1
-Date: Wed, 31 Jul 2024 16:50:23 +0000
-Message-ID: <322223.merged.1722444623@nixpkgs.nixlore.dev>
-In-Reply-To: <322223@nixpkgs.nixlore.dev>
-References: <322223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pebble: 2.4.0 -> 2.6.0 and fix version info
+Date: Fri, 02 Aug 2024 05:48:30 +0000
+Message-ID: <322331.c2264608548@nixpkgs.nixlore.dev>
+In-Reply-To: <322331@nixpkgs.nixlore.dev>
+References: <322331@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322223
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322331#issuecomment-2264608548
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5f36c515d36db240c3555dc209ab662693609576.
+Result of `nixpkgs-review pr 322331` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- pebble

@@ -1,31 +1,50 @@
 From: "Felipe Silva" <git@felipeqq2.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] doc: 24.11: document `isync` version bump
-Date: Fri, 02 Aug 2024 16:27:21 +0000
-Message-ID: <331813.patch.442e5e1e722c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] isync: use `finalAttrs` pattern
+Date: Fri, 02 Aug 2024 16:27:22 +0000
+Message-ID: <331813.patch.0d0de679ced9@nixpkgs.nixlore.dev>
 In-Reply-To: <331813@nixpkgs.nixlore.dev>
 References: <331813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331813/commits/442e5e1e722ca2b4c684f2c29e48b1ca475eee83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331813/commits/0d0de679ced9018eac617479e7ac014bc19ee440
 X-GitHub-Login: felipeqq2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/doc/manual/release-notes/rl-2411.section.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/tools/networking/isync/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 32c3dc2f5428..6659fddf4cee 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -465,6 +465,8 @@
- - Minimal installer ISOs are no longer built on the small channel.
-   Please obtain installer images from the full release channels.
+diff --git a/pkgs/tools/networking/isync/default.nix b/pkgs/tools/networking/isync/default.nix
+index b2933ab2e475..a3e035c30030 100644
+--- a/pkgs/tools/networking/isync/default.nix
++++ b/pkgs/tools/networking/isync/default.nix
+@@ -6,17 +6,17 @@
+ , withCyrusSaslXoauth2 ? false, cyrus-sasl-xoauth2, makeWrapper
+ }:
  
-+- The `isync` package has been updated to version `1.5.0`, which introduces some breaking changes. See the [compatibility concerns](https://sourceforge.net/projects/isync/files/isync/1.5.0/) for more details.
-+
- ## Other Notable Changes {#sec-release-24.11-notable-changes}
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "isync";
+   version = "1.5.0";
  
- <!-- To avoid merge conflicts, consider adding your item at an arbitrary place in the list instead. -->
+   src = fetchurl {
+-    url = "mirror://sourceforge/isync/${pname}-${version}.tar.gz";
+-    sha256 = "oMgeEJOHvyedoWFFMQM5nneUav7PXFH5QTxedzVX940=";
++    url = "mirror://sourceforge/isync/isync-${finalAttrs.version}.tar.gz";
++    hash = "sha256-oMgeEJOHvyedoWFFMQM5nneUav7PXFH5QTxedzVX940=";
+   };
+ 
+-
+   # Fixes "Fatal: buffer too small" error
++  # see https://sourceforge.net/p/isync/mailman/isync-devel/thread/87fsevvebj.fsf%40steelpick.2x.cz/
+   env.NIX_CFLAGS_COMPILE = "-DQPRINTF_BUFF=4000";
+ 
+   nativeBuildInputs = [ pkg-config perl ]
+@@ -44,4 +44,4 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [ primeos ];
+     mainProgram = "mbsync";
+   };
+-}
++})

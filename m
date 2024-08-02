@@ -1,49 +1,52 @@
-From: "shlevy" <shlevy@users.noreply.github.com>
+From: "Shea Levy" <slevy@anduril.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ipu6: Don't build out-of-tree driver for kernels that have it
-Date: Fri, 02 Aug 2024 11:30:25 +0000
-Message-ID: <331747@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ipu6: Don't build out-of-tree driver for kernels that have it
+Date: Fri, 02 Aug 2024 11:30:26 +0000
+Message-ID: <331747.patch.3bfeae1428ea@nixpkgs.nixlore.dev>
+In-Reply-To: <331747@nixpkgs.nixlore.dev>
+References: <331747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331747
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331747/commits/3bfeae1428eac1e60a304268bf7dc218f152b145
 X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The ipu6 drivers are in-tree as of Linux 6.10, so we can stop building them for newer kernels
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/hardware/video/webcam/ipu6.nix | 6 +++---
+ pkgs/top-level/linux-kernels.nix             | 5 ++++-
+ 2 files changed, 7 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331747
-base-commit: 12d5a77609efda92f21dd9fbc6701ff6a3ad103a
+diff --git a/nixos/modules/hardware/video/webcam/ipu6.nix b/nixos/modules/hardware/video/webcam/ipu6.nix
+index de47fe3f6b5a..ae54e24ee2da 100644
+--- a/nixos/modules/hardware/video/webcam/ipu6.nix
++++ b/nixos/modules/hardware/video/webcam/ipu6.nix
+@@ -26,9 +26,9 @@ in
+ 
+   config = mkIf cfg.enable {
+ 
+-    boot.extraModulePackages = with config.boot.kernelPackages; [
+-      ipu6-drivers
+-    ];
++    # Module is upstream as of 6.10
++    boot.extraModulePackages = with config.boot.kernelPackages;
++      optional (kernelOlder "6.10") ipu6-drivers;
+ 
+     hardware.firmware = with pkgs; [
+       ipu6-camera-bins
+diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
+index 2854d32ef167..8f160bbc4297 100644
+--- a/pkgs/top-level/linux-kernels.nix
++++ b/pkgs/top-level/linux-kernels.nix
+@@ -377,7 +377,10 @@ in {
+ 
+     intel-speed-select = if lib.versionAtLeast kernel.version "5.3" then callPackage ../os-specific/linux/intel-speed-select { } else null;
+ 
+-    ipu6-drivers = callPackage ../os-specific/linux/ipu6-drivers {};
++    ipu6-drivers =
++      if kernelOlder "6.10"
++      then callPackage ../os-specific/linux/ipu6-drivers {}
++      else null;
+ 
+     ivsc-driver = callPackage ../os-specific/linux/ivsc-driver {};
+ 

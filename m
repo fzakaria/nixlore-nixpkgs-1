@@ -1,15 +1,19 @@
-From: "v4rakh" <v4rakh@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can't login to sync in LibreWolf
-Date: Thu, 01 Aug 2024 07:07:15 +0000
-Message-ID: <304575.c2262209045@nixpkgs.nixlore.dev>
-In-Reply-To: <304575@nixpkgs.nixlore.dev>
-References: <304575@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lldap-cli: init at 0-unstable-2024-05-15
+Date: Fri, 02 Aug 2024 06:30:28 +0000
+Message-ID: <304721.r2214756664@nixpkgs.nixlore.dev>
+In-Reply-To: <304721@nixpkgs.nixlore.dev>
+References: <304721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304575#issuecomment-2262209045
-X-GitHub-Login: v4rakh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304721#pullrequestreview-2214756664
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can confirm that it's not working here as well. Restarting or reopening doesn't make it work either. :-(
+Changes requested.
+
+The commit log message should be the same as the PR title.
+
+Also, there's a merge conflict...

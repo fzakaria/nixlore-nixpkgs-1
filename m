@@ -1,17 +1,17 @@
-From: "pcasaretto" <pcasaretto@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Imhex darwin
-Date: Fri, 02 Aug 2024 00:00:50 +0000
-Message-ID: <330303.c2264241209@nixpkgs.nixlore.dev>
-In-Reply-To: <330303@nixpkgs.nixlore.dev>
-References: <330303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune: add philiptaron as maintainer to most kakoune-related things
+Date: Fri, 02 Aug 2024 01:07:30 +0000
+Message-ID: <330192.c2264302471@nixpkgs.nixlore.dev>
+In-Reply-To: <330192@nixpkgs.nixlore.dev>
+References: <330192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330303#issuecomment-2264241209
-X-GitHub-Login: pcasaretto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330192#issuecomment-2264302471
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Using `nix-build -A imhex --system x86_64-darwin` I'm able to replicate locally.
-Thanks for the heads up viraptor!
-I'm on it.
+> Would be good to add yourself to the [codeowner](https://github.com/NixOS/nixpkgs/blob/master/.github/CODEOWNERS) of `pkgs/applications/editors/kakoune`, but it's up to you
+
+In the interim, I ascended. Added.

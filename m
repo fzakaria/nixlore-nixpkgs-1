@@ -1,15 +1,29 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "MikeHorn-git" <MikeHorn-git@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wg-quick: add generatePrivateKeyFile option
-Date: Fri, 02 Aug 2024 20:07:27 +0000
-Message-ID: <331253.merged.1722629247@nixpkgs.nixlore.dev>
-In-Reply-To: <331253@nixpkgs.nixlore.dev>
-References: <331253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] analyzeMFT: init at 4.0.0
+Date: Fri, 02 Aug 2024 20:24:50 +0000
+Message-ID: <331325.c2266098540@nixpkgs.nixlore.dev>
+In-Reply-To: <331325@nixpkgs.nixlore.dev>
+References: <331325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331253
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331325#issuecomment-2266098540
+X-GitHub-Login: MikeHorn-git
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 57d30c7a61d8fb3d8964a1f60c37f8f9c0b34a9c.
+> I looked deeper into the upstream repo and I and I am quite confused:
+> 
+> * `README` on `master` branch says:
+>   > Current version: 2.1 Beta/Testing Version: 3.0
+> * `CHANGES` on `master` branch only mentions _2.x_ versions
+> * I could not find any trace of 3.x anywhere
+> * The tagged versions are `v4.0` `v2.1.0` and `v2.0.4`, but only `v2.1.0` has a proper release
+> * `v4.0` has a completely different `CHANGES` file
+> * [PyPI](https://pypi.org/project/analyzeMFT/#history) has `2.0.19` as the latest version
+> 
+> On top of that, _setuptoolsCheckPhase_ for `v4.0` fail in CI (and locally) for a (probable) circular import.
+> 
+> Not sure how to proceed at this point.
+
+Ok, weird situation.

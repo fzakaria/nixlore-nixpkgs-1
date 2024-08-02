@@ -1,55 +1,15 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] undmg: 1.1.0 -> 1.1.0-unstable-2024-08-02
-Date: Fri, 02 Aug 2024 18:01:32 +0000
-Message-ID: <331826.patch.dcd8a19b7c87@nixpkgs.nixlore.dev>
-In-Reply-To: <331826@nixpkgs.nixlore.dev>
-References: <331826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] restic-integrity: 1.3.0 -> 1.3.1
+Date: Fri, 02 Aug 2024 18:05:29 +0000
+Message-ID: <331801.merged.1722621929@nixpkgs.nixlore.dev>
+In-Reply-To: <331801@nixpkgs.nixlore.dev>
+References: <331801@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331826/commits/dcd8a19b7c8734e15f90252729810de02daef25e
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331801
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/matthewbauer/undmg/compare/v1.1.0...0d92602b694f810fa4b137d87c743f345b303a14
----
- pkgs/tools/archivers/undmg/default.nix | 10 ++++++----
- 1 file changed, 6 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/tools/archivers/undmg/default.nix b/pkgs/tools/archivers/undmg/default.nix
-index 4d6127826a0f..a2b0bf006c83 100644
---- a/pkgs/tools/archivers/undmg/default.nix
-+++ b/pkgs/tools/archivers/undmg/default.nix
-@@ -5,18 +5,19 @@
-   zlib,
-   bzip2,
-   lzfse,
-+  xz,
-   pkg-config,
- }:
- 
--stdenv.mkDerivation rec {
--  version = "1.1.0";
-+stdenv.mkDerivation {
-   pname = "undmg";
-+  version = "1.1.0-unstable-2024-08-02";
- 
-   src = fetchFromGitHub {
-     owner = "matthewbauer";
-     repo = "undmg";
--    rev = "v${version}";
--    sha256 = "0rb4h89jrl04vwf6p679ipa4mp95hzmc1ca11wqbanv3xd1kcpxm";
-+    rev = "0d92602b694f810fa4b137d87c743f345b303a14";
-+    hash = "sha256-eLxI3enf8EAgQePXvWxw8kOMr7KP2Q1Rsxy++v16zQI=";
-   };
- 
-   nativeBuildInputs = [ pkg-config ];
-@@ -25,6 +26,7 @@ stdenv.mkDerivation rec {
-     zlib
-     bzip2
-     lzfse
-+    xz
-   ];
- 
-   setupHook = ./setup-hook.sh;
+Merged into master as 4c5e7676bad63a10c585f6558ed9da0424299ba2.

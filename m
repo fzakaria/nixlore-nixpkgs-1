@@ -1,43 +1,46 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "xanderio" <xanderio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] renoise: 3.4.3 -> 3.4.4
-Date: Fri, 02 Aug 2024 12:09:39 +0000
-Message-ID: <331758.patch.3e25b41f0d0f@nixpkgs.nixlore.dev>
-In-Reply-To: <331758@nixpkgs.nixlore.dev>
-References: <331758@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] netbox: 3.7.8 -> 4.1.3
+Date: Fri, 02 Aug 2024 12:10:16 +0000
+Message-ID: <331750.c2265219765@nixpkgs.nixlore.dev>
+In-Reply-To: <331750@nixpkgs.nixlore.dev>
+References: <331750@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331758/commits/3e25b41f0d0fc0efe4e528fb1121dae620dc98e5
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331750#issuecomment-2265219765
+X-GitHub-Login: xanderio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/renoise/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 331750` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/audio/renoise/default.nix b/pkgs/applications/audio/renoise/default.nix
-index 4f219bb0bd16..7e178728c2dd 100644
---- a/pkgs/applications/audio/renoise/default.nix
-+++ b/pkgs/applications/audio/renoise/default.nix
-@@ -24,17 +24,17 @@ let
-   platforms = {
-     x86_64-linux = {
-       archSuffix = "x86_64";
--      hash = "sha256-Etz6NaeLMysSkcQGC3g+IqUy9QrONCrbkyej63uLflo=";
-+      hash = "sha256-b+YXBVnxu54HfC/tWapcs/ZYzwBOJswYbEbEU3SVNss=";
-     };
-     aarch64-linux = {
-       archSuffix = "arm64";
--      hash = "sha256-PVpgxhJU8RY6QepydqImQnisWBjbrsuW4j49Xot3C6Y=";
-+      hash = "sha256-l54FAtT+Rj4Mv3GuOF0/9WuKdJowgbZDZYo7VCh6Flg=";
-     };
-   };
- 
- in stdenv.mkDerivation rec {
-   pname = "renoise";
--  version = "3.4.3";
-+  version = "3.4.4";
- 
-   src = if releasePath != null then
-     releasePath
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  5 packages failed to build:
+
+- netbox
+- python311Packages.netbox-reorder-rack
+- python311Packages.netbox-reorder-rack.dist
+- python312Packages.netbox-reorder-rack
+- python312Packages.netbox-reorder-rack.dist
+
+  16 packages built:
+
+- python311Packages.django-choices-field
+- python311Packages.django-choices-field.dist
+- python311Packages.django-htmx
+- python311Packages.django-htmx.dist
+- python311Packages.django-mptt
+- python311Packages.django-mptt.dist
+- python311Packages.strawberry-django
+- python311Packages.strawberry-django.dist
+- python312Packages.django-choices-field
+- python312Packages.django-choices-field.dist
+- python312Packages.django-htmx
+- python312Packages.django-htmx.dist
+- python312Packages.django-mptt
+- python312Packages.django-mptt.dist
+- python312Packages.strawberry-django
+- python312Packages.strawberry-django.dist

@@ -1,30 +1,20 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avml: init at 0.14.0
-Date: Fri, 02 Aug 2024 06:09:09 +0000
-Message-ID: <326359.rc1701327555@nixpkgs.nixlore.dev>
-In-Reply-To: <326359.patch.aa1fde65aff7@nixpkgs.nixlore.dev>
-References: <326359@nixpkgs.nixlore.dev> <326359.patch.aa1fde65aff7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] _2ship2harkinian: 1.0.1 -> 1.0.2, reorganize
+Date: Fri, 02 Aug 2024 06:36:16 +0000
+Message-ID: <326400.c2264667492@nixpkgs.nixlore.dev>
+In-Reply-To: <326400@nixpkgs.nixlore.dev>
+References: <326400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326359#discussion_r1701327555
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326400#issuecomment-2264667492
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/av/avml/package.nix b/pkgs/by-name/av/avml/package.nix
-> @@ -0,0 +1,35 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-gcpjrxnQDyO92OW6LZVc4x73TmTtQoaEYhmGmqhz8ng=";
-> +
-> +  nativeBuildInputs = [ perl ];
-> +
-> +  passthru.tests.version = testers.testVersion { package = avml; };
-> +
+Result of `nixpkgs-review pr 326400` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-  passthru.updateScript = nix-update-script { };
+  2 packages built:
 
-```
+- _2ship2harkinian
+- nixpkgs-manual

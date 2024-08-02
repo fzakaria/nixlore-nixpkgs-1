@@ -1,49 +1,116 @@
-From: "savyajha" <savyajha@users.noreply.github.com>
+From: "Savyasachee Jha" <genghizkhan91@hawkradius.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] firefly-iii-data-importer: init at 1.5.4
-Date: Fri, 02 Aug 2024 17:36:52 +0000
-Message-ID: <331823@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] firefly-iii-data-importer: init at 1.5.4
+Date: Fri, 02 Aug 2024 17:36:53 +0000
+Message-ID: <331823.patch.06e2f97745d6@nixpkgs.nixlore.dev>
+In-Reply-To: <331823@nixpkgs.nixlore.dev>
+References: <331823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331823
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331823/commits/06e2f97745d6affc319e8446b81ba0adc61aead4
 X-GitHub-Login: savyajha
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added [Firefly III Data Importer](https://github.com/firefly-iii/data-importer). Closes [#32942](https://github.com/NixOS/nixpkgs/issues/329422)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../fi/firefly-iii-data-importer/package.nix  | 91 +++++++++++++++++++
+ 1 file changed, 91 insertions(+)
+ create mode 100644 pkgs/by-name/fi/firefly-iii-data-importer/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331823
-base-commit: fee9bd7e3702b7a9b7a712baa2556f7d99778b37
+diff --git a/pkgs/by-name/fi/firefly-iii-data-importer/package.nix b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
+new file mode 100644
+index 000000000000..d647783f7381
+--- /dev/null
++++ b/pkgs/by-name/fi/firefly-iii-data-importer/package.nix
+@@ -0,0 +1,91 @@
++{
++  lib,
++  fetchFromGitHub,
++  stdenvNoCC,
++  nodejs,
++  fetchNpmDeps,
++  buildPackages,
++  php83,
++  nixosTests,
++  nix-update-script,
++  dataDir ? "/var/lib/firefly-iii-data-importer",
++}:
++
++let
++  pname = "firefly-iii-data-importer";
++  version = "1.5.4";
++
++  src = fetchFromGitHub {
++    owner = "firefly-iii";
++    repo = "data-importer";
++    rev = "v${version}";
++    hash = "sha256-XnPdoNtUoJpOpKVzQlFirh7u824H4xKAe2VRXfGIKeg=";
++  };
++in
++
++stdenvNoCC.mkDerivation (finalAttrs: {
++  inherit pname src version;
++
++  buildInputs = [ php83 ];
++
++  nativeBuildInputs = [
++    nodejs
++    nodejs.python
++    buildPackages.npmHooks.npmConfigHook
++    php83.composerHooks.composerInstallHook
++    php83.packages.composer-local-repo-plugin
++  ];
++
++  composerNoDev = true;
++  composerNoPlugins = true;
++  composerNoScripts = true;
++  composerStrictValidation = true;
++  strictDeps = true;
++
++  vendorHash = "sha256-EjEco8zBR787eQuPhNsRScfuPQ6eS6TIJmMJOcmZA+Q=";
++
++  npmDeps = fetchNpmDeps {
++    inherit src;
++    name = "${pname}-npm-deps";
++    hash = "sha256-VP1wM0+ca17aQU4FJ9gSbT2Np/sxb8wZ4pCJ6FV1V7w=";
++  };
++
++  composerRepository = php83.mkComposerRepository {
++    inherit (finalAttrs)
++      pname
++      src
++      vendorHash
++      version
++      ;
++    composerNoDev = true;
++    composerNoPlugins = true;
++    composerNoScripts = true;
++    composerStrictValidation = true;
++  };
++
++  preInstall = ''
++    npm run build --workspace=v2
++  '';
++
++  passthru = {
++    phpPackage = php83;
++    tests = nixosTests.firefly-iii-data-importer;
++    updateScript = nix-update-script { };
++  };
++
++  postInstall = ''
++    rm -R $out/share/php/firefly-iii-data-importer/{storage,bootstrap/cache,node_modules}
++    mv $out/share/php/firefly-iii-data-importer/* $out/
++    rm -R $out/share
++    ln -s ${dataDir}/storage $out/storage
++    ln -s ${dataDir}/cache $out/bootstrap/cache
++  '';
++
++  meta = {
++    changelog = "https://github.com/firefly-iii/data-importer/releases/tag/v${version}";
++    description = "Firefly III Data Importer can import data into Firefly III.";
++    homepage = "https://github.com/firefly-iii/data-importer";
++    license = lib.licenses.agpl3Only;
++    maintainers = [ lib.maintainers.savyajha ];
++  };
++})

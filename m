@@ -1,19 +1,17 @@
 From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] skrive: init at 0.10.0
-Date: Fri, 02 Aug 2024 08:31:19 +0000
-Message-ID: <285894.c2264856056@nixpkgs.nixlore.dev>
+Date: Fri, 02 Aug 2024 08:32:17 +0000
+Message-ID: <285894.r2215010406@nixpkgs.nixlore.dev>
 In-Reply-To: <285894@nixpkgs.nixlore.dev>
 References: <285894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285894#issuecomment-2264856056
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285894#pullrequestreview-2215010406
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 285894` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- skrive
+Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>

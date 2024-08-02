@@ -1,35 +1,17 @@
-From: "Aleksana" <alexander.huang.y@gmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixosTests.pixelfed: remove unused function argument
-Date: Fri, 02 Aug 2024 14:41:17 +0000
-Message-ID: <331790.patch.a2424528a569@nixpkgs.nixlore.dev>
-In-Reply-To: <331790@nixpkgs.nixlore.dev>
-References: <331790@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nph: init at 0.6.0
+Date: Fri, 02 Aug 2024 14:48:09 +0000
+Message-ID: <331761.rc1701955405@nixpkgs.nixlore.dev>
+In-Reply-To: <331761.patch.d632bcd61e92@nixpkgs.nixlore.dev>
+References: <331761@nixpkgs.nixlore.dev> <331761.patch.d632bcd61e92@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331790/commits/a2424528a569987f39d38742454c09d2f4f6aa6f
-X-GitHub-Login: RaitoBezarius
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331761#discussion_r1701955405
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/web-apps/pixelfed/standard.nix | 5 ++---
- 1 file changed, 2 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/np/nph/package.nix b/pkgs/by-name/np/nph/package.nix
 
-diff --git a/nixos/tests/web-apps/pixelfed/standard.nix b/nixos/tests/web-apps/pixelfed/standard.nix
-index 3e56dda8f07c..c575ee0b0f76 100644
---- a/nixos/tests/web-apps/pixelfed/standard.nix
-+++ b/nixos/tests/web-apps/pixelfed/standard.nix
-@@ -1,5 +1,4 @@
--import ../../make-test-python.nix ({pkgs, ...}:
--{
-+import ../../make-test-python.nix {
-   name = "pixelfed-standard";
-   meta.maintainers = [ ];
- 
-@@ -35,4 +34,4 @@ import ../../make-test-python.nix ({pkgs, ...}:
-     # server.succeed("pixelfed-manage passport:client --personal")
-     # server.succeed("curl -H 'Host: pixefed.local' -H 'Accept: application/json' -H 'Authorization: Bearer secret' -F'status'='test' http://localhost/api/v1/statuses")
-   '';
--})
-+}
+Please nixfmt this

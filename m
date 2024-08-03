@@ -1,32 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lug-helper: init at 2.18
-Date: Sat, 03 Aug 2024 14:57:31 +0000
-Message-ID: <331526.rc1702802515@nixpkgs.nixlore.dev>
-In-Reply-To: <331526.patch.1a3888a088a0@nixpkgs.nixlore.dev>
-References: <331526@nixpkgs.nixlore.dev> <331526.patch.1a3888a088a0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] humioctl: 0.35.1 -> 0.36.0
+Date: Sat, 03 Aug 2024 14:58:11 +0000
+Message-ID: <331426.r2217069633@nixpkgs.nixlore.dev>
+In-Reply-To: <331426@nixpkgs.nixlore.dev>
+References: <331426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331526#discussion_r1702802515
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331426#pullrequestreview-2217069633
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/lu/lug-helper/package.nix b/pkgs/by-name/lu/lug-helper/package.nix
-> @@ -0,0 +1,81 @@
-> [...]
-> +    findutils
-> +    zenity
-> +  ];
-> +  nativeBuildInputs = [
-> +    copyDesktopItems
-> +    makeWrapper
-> +  ];
-> +  desktopItems = [
+Approved.
 
-nit
-```suggestion
-  ];
-
-  desktopItems = [
-```
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

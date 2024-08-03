@@ -1,15 +1,29 @@
-From: "maralorn" <maralorn@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] haskell.compiler.*: calculate tool path using common function
-Date: Fri, 02 Aug 2024 17:06:53 +0000
-Message-ID: <319398.merged.1722618413@nixpkgs.nixlore.dev>
-In-Reply-To: <319398@nixpkgs.nixlore.dev>
-References: <319398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Add sphinx immaterial theme at version 0.11.11
+Date: Sat, 03 Aug 2024 12:38:01 +0000
+Message-ID: <319350.rc1702745390@nixpkgs.nixlore.dev>
+In-Reply-To: <319350@nixpkgs.nixlore.dev>
+References: <319350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319398
-X-GitHub-Login: maralorn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319350#discussion_r1702745390
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 930c6cf5da5433b1c7774baf1696447bfd211ace.
+> diff --git a/pkgs/development/python-modules/sphinx-immaterial/default.nix b/pkgs/development/python-modules/sphinx-immaterial/default.nix
+> @@ -0,0 +1,67 @@
+> [...]
+> +  env.npmDeps = fetchNpmDeps {
+> +    name = "sphinx-immaterial-npm-deps";
+> +    src = "${src}";
+> +    hash = "sha256-NUKCAsn3Y9/gDkez5NgnCMKoQm45JSvR/oAepChDAJg=";
+> +  };
+> +
+> +  meta = with lib; {
+> +    description = "This theme is an adaptation of the popular mkdocs-material theme for the Sphinx documentation tool";
+
+```suggestion
+    description = "Adaptation of the popular mkdocs-material theme for the Sphinx documentation tool";
+```

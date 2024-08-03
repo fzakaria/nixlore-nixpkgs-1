@@ -1,27 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neatvnc: 0.8.0 -> 0.8.1
-Date: Sat, 03 Aug 2024 16:49:28 +0000
-Message-ID: <332004.rc1702842216@nixpkgs.nixlore.dev>
-In-Reply-To: <332004.rc1702817969@nixpkgs.nixlore.dev>
-References: <332004@nixpkgs.nixlore.dev> <332004.rc1702817969@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] febio: 3.6 -> 4.7; febio-studio: 1.6.1 -> 2.7
+Date: Sat, 03 Aug 2024 16:50:21 +0000
+Message-ID: <331864.rc1702842751@nixpkgs.nixlore.dev>
+In-Reply-To: <331864.patch.aa4aae33c517@nixpkgs.nixlore.dev>
+References: <331864@nixpkgs.nixlore.dev> <331864.patch.aa4aae33c517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332004#discussion_r1702842216
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331864#discussion_r1702842751
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/window-managers/weston/default.nix b/pkgs/applications/window-managers/weston/default.nix
-> @@ -27,10 +27,10 @@ stdenv.mkDerivation rec {
+> diff --git a/pkgs/by-name/fe/febio-studio/package.nix b/pkgs/by-name/fe/febio-studio/package.nix
+> @@ -0,0 +1,89 @@
 > [...]
-> 
->    postPatch = ''
-> -    # raise neatvnc version bound to 0.8.0
-> +    # raise neatvnc version bound to < 0.9.0
->      # https://gitlab.freedesktop.org/wayland/weston/-/issues/890
->      substituteInPlace libweston/backend-vnc/meson.build \
-> -      --replace-fail "'neatvnc', version: ['>= 0.7.0', '< 0.8.0']" "'neatvnc', version: ['>= 0.7.0', '<= 0.8.0']"
-> +      --replace-fail "'neatvnc', version: ['>= 0.7.0', '< 0.8.0']" "'neatvnc', version: ['>= 0.7.0', '< 0.9.0']"
+> +  overrideSDK,
+> +  fetchFromGitHub,
+> +  cmake,
+> +  ninja,
+> +  zlib,
+> +  libGLU,
+> +  qt6Packages,
+> +  febio,
 
-Not yet in a release version.
+Confirmed that this derivation builds with `febio = febio.override { mklSupport = false; }`

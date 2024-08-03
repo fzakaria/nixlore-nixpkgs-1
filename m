@@ -1,15 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srm-cuarzo: 0.6.3-1 -> 0.7.0-1
-Date: Sat, 03 Aug 2024 14:54:36 +0000
-Message-ID: <331490.merged.1722696876@nixpkgs.nixlore.dev>
-In-Reply-To: <331490@nixpkgs.nixlore.dev>
-References: <331490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lug-helper: init at 2.18
+Date: Sat, 03 Aug 2024 14:55:41 +0000
+Message-ID: <331526.rc1702802205@nixpkgs.nixlore.dev>
+In-Reply-To: <331526.patch.1a3888a088a0@nixpkgs.nixlore.dev>
+References: <331526@nixpkgs.nixlore.dev> <331526.patch.1a3888a088a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331490
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331526#discussion_r1702802205
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cfe36755a9082c1b2f2009b02c3bf4b10349c749.
+> diff --git a/pkgs/by-name/lu/lug-helper/package.nix b/pkgs/by-name/lu/lug-helper/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +  bash,
+> +  coreutils,
+> +  findutils,
+> +  gnome,
+> +  zenity ? gnome.zenity,
+> +  fetchFromGitHub,
+> +  nix-update-script,
+> +  ...
+
+```suggestion
+```

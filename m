@@ -1,27 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] febio: 3.6 -> 4.7; febio-studio: 1.6.1 -> 2.7
-Date: Sat, 03 Aug 2024 16:38:42 +0000
-Message-ID: <331864.rc1702830023@nixpkgs.nixlore.dev>
-In-Reply-To: <331864.patch.64435f505fa3@nixpkgs.nixlore.dev>
-References: <331864@nixpkgs.nixlore.dev> <331864.patch.64435f505fa3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: add patch for hanging on shutdown
+Date: Sat, 03 Aug 2024 16:39:12 +0000
+Message-ID: <332011.c2266988693@nixpkgs.nixlore.dev>
+In-Reply-To: <332011@nixpkgs.nixlore.dev>
+References: <332011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331864#discussion_r1702830023
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332011#issuecomment-2266988693
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/febio/package.nix b/pkgs/by-name/fe/febio/package.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +    repo = "FEBio";
-> +    rev = "v${finalAttrs.version}";
-> +    hash = "sha256-RRdIOyXg4jYW76ABfJdMfVtCYMLYFdvyOI98nHXCof8=";
-> +  };
-> +
-> +  patches = [
-> +    # Fix library searching and installation
-> +    (substituteAll {
+> @bjornfor Done.
 
-Unrelated: #237216, #301350
+I meant the git commit message. (Run `git commit --amend && git push --force`)

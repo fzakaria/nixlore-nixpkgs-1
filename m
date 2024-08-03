@@ -1,54 +1,78 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/smokeping: do homedir management with systemd.tmpfiles
-Date: Sat, 03 Aug 2024 18:35:33 +0000
-Message-ID: <332050@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/smokeping: do homedir management with systemd.tmpfiles
+Date: Sat, 03 Aug 2024 18:35:34 +0000
+Message-ID: <332050.patch.befd3c309257@nixpkgs.nixlore.dev>
+In-Reply-To: <332050@nixpkgs.nixlore.dev>
+References: <332050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332050
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332050/commits/befd3c3092570f1d8fda65166dd00d756b15e2b3
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-There was a fix as part of https://github.com/NixOS/nixpkgs/pull/331465/files#diff-5dc9e8441124c077c1f7b0b5fd2a123f4633c6f55e448d007b2438afaf9793d8R331 to adapt smokeping state directory owners, in case of changes.
-
-This "forward port" does this with `systemd.tmpfiles`, as well as tightens up security somewhat.
-
 - ensures that everything in /var/lib/smokeping belongs to the service
-- add nginx user to smokeping group, instead of allowing world to cd into somkeping homedir
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- add nginx user to smokeping group, instead of allowing world to cd
+  into somkeping homedir
 ---
+ .../modules/services/networking/smokeping.nix | 28 +++++++++++++------
+ 1 file changed, 20 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332050
-base-commit: 22a6c4f19ddb00ae87aef53479b7fc09ae25960a
+diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
+index 2e572a3d071a..d9c314f5ec64 100644
+--- a/nixos/modules/services/networking/smokeping.nix
++++ b/nixos/modules/services/networking/smokeping.nix
+@@ -313,11 +313,16 @@ in
+       group = cfg.user;
+       description = "smokeping daemon user";
+       home = smokepingHome;
+-      createHome = true;
+-      # When `cfg.webService` is enabled, `nginx` requires read permissions on the home directory.
+-      homeMode = "711";
+     };
++
++    users.users.${config.services.nginx.user} = mkIf cfg.webService {
++      extraGroups = [
++        cfg.user ## user == group in this module
++      ];
++    };
++
+     users.groups.${cfg.user} = { };
++
+     systemd.services.smokeping = {
+       reloadTriggers = [ configPath ];
+       requiredBy = [ "multi-user.target" ];
+@@ -327,15 +332,23 @@ in
+         ExecStart = "${cfg.package}/bin/smokeping --config=/etc/smokeping.conf --nodaemon";
+       };
+       preStart = ''
+-        mkdir -m 0755 -p ${smokepingHome}/cache ${smokepingHome}/data
+-        ln -snf ${cfg.package}/htdocs/css ${smokepingHome}/css
+-        ln -snf ${cfg.package}/htdocs/js ${smokepingHome}/js
+-        ln -snf ${cgiHome} ${smokepingHome}/smokeping.fcgi
+         ${cfg.package}/bin/smokeping --check --config=${configPath}
+         ${cfg.package}/bin/smokeping --static --config=${configPath}
+       '';
+     };
+ 
++    systemd.tmpfiles.rules = [
++      # create cache and data directories
++      "d ${smokepingHome}/cache 0750 ${cfg.user} ${cfg.user}"
++      "d ${smokepingHome}/data 0750 ${cfg.user} ${cfg.user}"
++      # create symlings
++      "L+ ${smokepingHome}/css - - - - ${cfg.package}/htdocs/css"
++      "L+ ${smokepingHome}/js - - - - ${cfg.package}/htdocs/js"
++      "L+ ${smokepingHome}/smokeping.fcgi - - - - ${cgiHome}"
++      # recursively adjust access mode and ownership (in case config change)
++      "Z ${smokepingHome} 0750 ${cfg.user} ${cfg.user}"
++    ];
++
+     # use nginx to serve the smokeping web service
+     services.fcgiwrap.instances.smokeping = mkIf cfg.webService {
+       process.user = cfg.user;
+@@ -367,4 +380,3 @@ in
+     nh2
+   ];
+ }
+-

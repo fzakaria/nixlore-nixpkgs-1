@@ -1,50 +1,15 @@
-From: "Jason Yundt" <jason@jasonyundt.email>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] perlPackages.mimeConstruct: add passthru.binlore
-Date: Sat, 03 Aug 2024 23:39:15 +0000
-Message-ID: <332103.patch.9c3540c0ed9c@nixpkgs.nixlore.dev>
-In-Reply-To: <332103@nixpkgs.nixlore.dev>
-References: <332103@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add pbsbot
+Date: Sat, 03 Aug 2024 23:44:01 +0000
+Message-ID: <332098.c2267201453@nixpkgs.nixlore.dev>
+In-Reply-To: <332098@nixpkgs.nixlore.dev>
+References: <332098@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332103/commits/9c3540c0ed9ceed7ade932a0856e7d362609e427
-X-GitHub-Login: Jayman2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332098#issuecomment-2267201453
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Consider this Nix expression:
-
-  let
-    pkgs = import /path/to/nixpkgs { };
-  in
-
-  pkgs.resholve.writeScript "mime-construct-binlore-test" {
-    inputs = [ pkgs.perlPackages.mimeConstruct ];
-    interpreter = "${pkgs.lib.getExe pkgs.bash}";
-  } ''
-    mime-construct --version
-  ''
-
-Before this change, that expression would fail to build because resholve
-thought that mime-construct might be able to execute its arguments. This
-commit fixes that problem.
----
- pkgs/top-level/perl-packages.nix | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 56bfd093fdd4..adf403e6be0b 100644
---- a/pkgs/top-level/perl-packages.nix
-+++ b/pkgs/top-level/perl-packages.nix
-@@ -15794,6 +15794,11 @@ with self; {
-       description = "Construct and optionally mail MIME messages";
-       license = with lib.licenses; [ gpl2Plus ];
-     };
-+    # Nothing in mime-construct --help or mime-construct’s man page mentions
-+    # anything about mime-construct executing its arguments.
-+    passthru.binlore.out = pkgs.binlore.synthesize self.perlPackages.mimeConstruct ''
-+      execer cannot bin/mime-construct
-+    '';
-   };
- 
-   MIMEEncWords = buildPerlPackage {
+Maybe you could just inline `{ github = …; githubId = …; }` into `team-list.nix` to avoid adding it to the main maintainers list? I don’t know if that’d work with the automation or not.

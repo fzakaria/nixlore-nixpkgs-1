@@ -1,19 +1,15 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/development: remove unused arguments
-Date: Sat, 03 Aug 2024 17:49:16 +0000
-Message-ID: <331886.r2217157587@nixpkgs.nixlore.dev>
-In-Reply-To: <331886@nixpkgs.nixlore.dev>
-References: <331886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nix 2.24.1; nixVersions.latest: 2.23.3 -> 2.24.1
+Date: Sat, 03 Aug 2024 17:50:31 +0000
+Message-ID: <331720.c2267085362@nixpkgs.nixlore.dev>
+In-Reply-To: <331720@nixpkgs.nixlore.dev>
+References: <331720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331886#pullrequestreview-2217157587
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331720#issuecomment-2267085362
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Rust side looks good.
-
-Reviewed-by: winterqt <winterqt@users.noreply.github.com>
+@oxalica `nil` fails to build due to `nix __dump-builtins` returning an error now. It was removed in https://github.com/NixOS/nix/pull/8330.

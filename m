@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_09/11]_gnome-builder:_46.2_=E2=86=92_46.3?=
-Date: Sat, 03 Aug 2024 10:14:01 +0000
-Message-ID: <331957.patch.b56b289f6185@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_10/11]_gnome.gnome-music:_46.0_=E2=86=92_46.1?=
+Date: Sat, 03 Aug 2024 10:14:02 +0000
+Message-ID: <331957.patch.637051873183@nixpkgs.nixlore.dev>
 In-Reply-To: <331957@nixpkgs.nixlore.dev>
 References: <331957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331957/commits/b56b289f6185ba05c72cfc2c2ebf5aeb31b5f785
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331957/commits/637051873183ce529d60308e8606ac5ed0837c9b
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-builder/-/compare/46.2...46.3
+https://gitlab.gnome.org/GNOME/gnome-music/-/compare/46.0...46.1
 ---
- pkgs/applications/editors/gnome-builder/default.nix | 4 ++--
+ pkgs/desktops/gnome/apps/gnome-music/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
-index 9bcbbe32d1c1..769d5c68cbf7 100644
---- a/pkgs/applications/editors/gnome-builder/default.nix
-+++ b/pkgs/applications/editors/gnome-builder/default.nix
-@@ -42,13 +42,13 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-music/default.nix b/pkgs/desktops/gnome/apps/gnome-music/default.nix
+index 7def9a535d86..8808d5f32186 100644
+--- a/pkgs/desktops/gnome/apps/gnome-music/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-music/default.nix
+@@ -30,13 +30,13 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-builder";
--  version = "46.2";
-+  version = "46.3";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gnome-music";
+-  version = "46.0";
++  version = "46.1";
  
-   outputs = [ "out" "devdoc" ];
+   format = "other";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-builder/${lib.versions.major finalAttrs.version}/gnome-builder-${finalAttrs.version}.tar.xz";
--    hash = "sha256-DIV7iQA7JHh/Kx0qrhLSdaB0xmhLSIA7SMACdtk3GWM=";
-+    hash = "sha256-EvJ8DipKcxb59+IYWd9r8bd1cNKWb5V6QzBvaZ7FRhI=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-pFDVzgFokvavL4q3H8fDlDguIse2ILqSpuFc9mvF7F8=";
++    hash = "sha256-Eb4tbCib5NxDOwxPtZo9rDvtAcf1oorualRBl6NTv/0=";
    };
  
-   patches = [
+   nativeBuildInputs = [

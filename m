@@ -1,68 +1,37 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] freetube: 0.21.1 -> 0.21.2
-Date: Sat, 03 Aug 2024 12:41:30 +0000
-Message-ID: <331979.patch.9dfceba6277e@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] freetube: 0.21.2 -> 0.21.3
+Date: Sat, 03 Aug 2024 12:41:31 +0000
+Message-ID: <331979.patch.5d114e06d040@nixpkgs.nixlore.dev>
 In-Reply-To: <331979@nixpkgs.nixlore.dev>
 References: <331979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331979/commits/9dfceba6277e3704157bd9f0a7468af8ca9f3992
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331979/commits/5d114e06d040f771a7840a20c8e8ffe2f38214e7
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8f509ee7483fb84985e5e26f2286650ca372872e)
-
-(Resolved conflict in default.nix.)
+(cherry picked from commit 8a5184b51f449368db552406a762eccd5079a959)
 ---
- pkgs/applications/video/freetube/default.nix | 25 ++++++++++++++------
- 1 file changed, 18 insertions(+), 7 deletions(-)
+ pkgs/applications/video/freetube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/video/freetube/default.nix b/pkgs/applications/video/freetube/default.nix
-index 34b04d3c680c..7b55601f40dd 100644
+index 7b55601f40dd..4e5be53dda57 100644
 --- a/pkgs/applications/video/freetube/default.nix
 +++ b/pkgs/applications/video/freetube/default.nix
-@@ -1,12 +1,20 @@
--{ stdenv, lib, fetchurl, appimageTools, makeWrapper, electron, nixosTests }:
-+{
-+  stdenv,
-+  lib,
-+  fetchurl,
-+  appimageTools,
-+  makeWrapper,
-+  electron,
-+  nixosTests,
-+}:
+@@ -10,11 +10,11 @@
  
  stdenv.mkDerivation rec {
    pname = "freetube";
--  version = "0.21.1";
-+  version = "0.21.2";
+-  version = "0.21.2";
++  version = "0.21.3";
  
    src = fetchurl {
      url = "https://github.com/FreeTubeApp/FreeTube/releases/download/v${version}-beta/freetube_${version}_amd64.AppImage";
--    sha256 = "sha256-HAtOWa/2j8xIICz8BQcG9X4t5Wu+VjlpWUGcTVteeME=";
-+    hash = "sha256-Mk8qHDiUs2Nd8APMR8q1wZhTtxyzRhBAeXew9ogC3nk=";
+-    hash = "sha256-Mk8qHDiUs2Nd8APMR8q1wZhTtxyzRhBAeXew9ogC3nk=";
++    hash = "sha256-sg/ycFo4roOJ2sW4naRCE6dwGXVQFzF8uwAZQkS2EY4=";
    };
  
    passthru.tests = nixosTests.freetube;
-@@ -43,11 +51,14 @@ stdenv.mkDerivation rec {
-       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
-   '';
- 
--  meta = with lib; {
--    description = "An Open Source YouTube app for privacy";
-+  meta = {
-+    description = "Open Source YouTube app for privacy";
-     homepage = "https://freetubeapp.io/";
--    license = licenses.agpl3Only;
--    maintainers = with maintainers; [ ryneeverett alyaeanyx ];
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [
-+      ryneeverett
-+      alyaeanyx
-+    ];
-     inherit (electron.meta) platforms;
-     mainProgram = "freetube";
-   };

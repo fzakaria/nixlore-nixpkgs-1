@@ -1,23 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: fix building with llvm
-Date: Sat, 03 Aug 2024 02:18:01 +0000
-Message-ID: <330785.rc1702435045@nixpkgs.nixlore.dev>
-In-Reply-To: <330785.rc1694860030@nixpkgs.nixlore.dev>
-References: <330785@nixpkgs.nixlore.dev> <330785.rc1694860030@nixpkgs.nixlore.dev>
+Subject: Re: Package request: ibackep
+Date: Sat, 03 Aug 2024 03:23:15 +0000
+Message-ID: <331022.c2266350759@nixpkgs.nixlore.dev>
+In-Reply-To: <331022@nixpkgs.nixlore.dev>
+References: <331022@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330785#discussion_r1702435045
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331022#issuecomment-2266350759
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -176,6 +181,8 @@ in stdenv.mkDerivation {
->    # Needed to discover llvm-config for cross
->    preConfigure = ''
->      PATH=${llvmPackages.libllvm.dev}/bin:$PATH
-> +  '' + lib.optionalString (stdenv.targetPlatform.useLLVM or false) ''
-> +    export PKG_CONFIG_PATH_FOR_BUILD="${glslang}/lib/pkgconfig:$PKG_CONFIG_PATH_FOR_BUILD"
-
-Because pkg-config is preferring the `PKG_CONFIG_PATH_FOR_BUILD` which has the `glslang` from `buildPackages`.
+The use of `pyinstaller` as the only way to build the ackage on the repo is discouraging. There isn't any `setup.py` or `pyproject.toml` so i'm not seeing how to port it to nixpkgs unfortunately

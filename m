@@ -1,15 +1,23 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.f90nml: Migrate away from setup.py test; modernize
-Date: Sat, 03 Aug 2024 11:41:47 +0000
-Message-ID: <331897.merged.1722685307@nixpkgs.nixlore.dev>
-In-Reply-To: <331897@nixpkgs.nixlore.dev>
-References: <331897@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_6_8,linux_6_9: remove
+Date: Sat, 03 Aug 2024 11:41:48 +0000
+Message-ID: <331717.rc1702716756@nixpkgs.nixlore.dev>
+In-Reply-To: <331717.rc1702673763@nixpkgs.nixlore.dev>
+References: <331717@nixpkgs.nixlore.dev> <331717.rc1702673763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331897
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331717#discussion_r1702716756
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dcdca3c560e89589960ffb7dea0c5dd2448d93dc.
+> diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
+> @@ -17,7 +17,7 @@ callPackage ./generic.nix args {
+>    # check the release notes for compatible kernels
+>    kernelCompatible = kernel.kernelOlder "6.11";
+>  
+> -  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_9;
+> +  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_6;
+
+oh right! thanks

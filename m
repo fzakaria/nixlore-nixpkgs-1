@@ -1,42 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webdav: 4.2.0 -> 5.1.0
-Date: Sat, 03 Aug 2024 17:11:09 +0000
-Message-ID: <332028.patch.bd9880a4d575@nixpkgs.nixlore.dev>
-In-Reply-To: <332028@nixpkgs.nixlore.dev>
-References: <332028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] febio: 3.6 -> 4.7; febio-studio: 1.6.1 -> 2.7
+Date: Sat, 03 Aug 2024 17:11:26 +0000
+Message-ID: <331864.rc1702848918@nixpkgs.nixlore.dev>
+In-Reply-To: <331864.rc1702830023@nixpkgs.nixlore.dev>
+References: <331864@nixpkgs.nixlore.dev> <331864.rc1702830023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332028/commits/bd9880a4d5755217c19278968b83212a191932a1
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331864#discussion_r1702848918
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/webdav/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/fe/febio/package.nix b/pkgs/by-name/fe/febio/package.nix
+> @@ -0,0 +1,72 @@
+> [...]
+> +    repo = "FEBio";
+> +    rev = "v${finalAttrs.version}";
+> +    hash = "sha256-RRdIOyXg4jYW76ABfJdMfVtCYMLYFdvyOI98nHXCof8=";
+> +  };
+> +
+> +  patches = [
+> +    # Fix library searching and installation
+> +    (substituteAll {
 
-diff --git a/pkgs/servers/webdav/default.nix b/pkgs/servers/webdav/default.nix
-index bcc80dd5ba53..9349b9abfe7b 100644
---- a/pkgs/servers/webdav/default.nix
-+++ b/pkgs/servers/webdav/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "webdav";
--  version = "4.2.0";
-+  version = "5.1.0";
- 
-   src = fetchFromGitHub {
-     owner = "hacdias";
-     repo = "webdav";
-     rev = "v${version}";
--    sha256 = "sha256-4rgDO1vItmmCRXRiO24MPa9IPzrsfzCWLH6hl6oKkxk=";
-+    sha256 = "sha256-6hDMu3IgyQeRSxo1z3TAjrEH/XwdfHvoLVjyVwa0LdU=";
-   };
- 
--  vendorHash = "sha256-az+EasmKitFPWD5JfKaSKZGok/n/dPmIv90RiL750KY=";
-+  vendorHash = "sha256-LQePicQUm55c0lzVCF6au2v3BfXvGIJHNn2SpTQEjpU=";
- 
-   meta = with lib; {
-     description = "Simple WebDAV server";
+Thanks for the pointers! https://github.com/NixOS/nixpkgs/pull/301350 looks interesting. This is just inherited from the previous version of the derivation, though.

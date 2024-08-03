@@ -1,15 +1,15 @@
-From: "toonn" <toonn@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] freshBootstrapTools: refactor to use callPackage style for Darwin
-Date: Sat, 03 Aug 2024 12:03:48 +0000
-Message-ID: <330481.merged.1722686628@nixpkgs.nixlore.dev>
-In-Reply-To: <330481@nixpkgs.nixlore.dev>
-References: <330481@nixpkgs.nixlore.dev>
+Subject: Re: switcheroo: Error While Processing: "cannot generate command"
+Date: Sat, 03 Aug 2024 14:27:31 +0000
+Message-ID: <330390.closed.1722695251@nixpkgs.nixlore.dev>
+In-Reply-To: <330390@nixpkgs.nixlore.dev>
+References: <330390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330481
-X-GitHub-Login: toonn
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330390
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9857d6401c2f97f236b260df06e86b6238d20f2f.
+Closed.

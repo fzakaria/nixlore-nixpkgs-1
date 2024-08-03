@@ -1,17 +1,19 @@
-From: "winterqt" <winterqt@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "nixos/podman: use given package for dockerCompat"
-Date: Sat, 03 Aug 2024 17:30:20 +0000
-Message-ID: <332032.c2267080492@nixpkgs.nixlore.dev>
-In-Reply-To: <332032@nixpkgs.nixlore.dev>
-References: <332032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/development: remove unused arguments
+Date: Sat, 03 Aug 2024 17:32:18 +0000
+Message-ID: <331886.r2217155055@nixpkgs.nixlore.dev>
+In-Reply-To: <331886@nixpkgs.nixlore.dev>
+References: <331886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332032#issuecomment-2267080492
-X-GitHub-Login: winterqt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331886#pullrequestreview-2217155055
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There.
+Approved.
 
-@ofborg test podman
+LLVM side looks good
+
+Reviewed-by: RossComputerGuy <RossComputerGuy@users.noreply.github.com>

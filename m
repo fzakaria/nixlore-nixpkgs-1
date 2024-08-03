@@ -1,27 +1,19 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] febio: 3.6 -> 4.7; febio-studio: 1.6.1 -> 2.7
-Date: Sat, 03 Aug 2024 17:03:32 +0000
-Message-ID: <331864.rc1702848041@nixpkgs.nixlore.dev>
-In-Reply-To: <331864.patch.aa4aae33c517@nixpkgs.nixlore.dev>
-References: <331864@nixpkgs.nixlore.dev> <331864.patch.aa4aae33c517@nixpkgs.nixlore.dev>
+Date: Sat, 03 Aug 2024 17:04:15 +0000
+Message-ID: <331864.r2217117960@nixpkgs.nixlore.dev>
+In-Reply-To: <331864@nixpkgs.nixlore.dev>
+References: <331864@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331864#discussion_r1702848041
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331864#pullrequestreview-2217117960
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/febio-studio/package.nix b/pkgs/by-name/fe/febio-studio/package.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +  libssh,
-> +  tetgenSupport ? true,
-> +  tetgen,
-> +  ffmpegSupport ? true,
-> +  ffmpeg_7,
-> +  dicomSupport ? false,
-> +  dcmtk,
-> +  withModelRepo ? true,
+Approved.
 
-confirmed that this builds with `withModelRepo` set to false
+Gave a thorough build check.
+
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

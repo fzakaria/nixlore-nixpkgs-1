@@ -1,15 +1,29 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stalwart-mail: 0.8.5 -> 0.9.0
-Date: Sat, 03 Aug 2024 00:19:00 +0000
-Message-ID: <331781.c2266294384@nixpkgs.nixlore.dev>
-In-Reply-To: <331781@nixpkgs.nixlore.dev>
-References: <331781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] quba: init at 1.4.0
+Date: Sat, 03 Aug 2024 00:20:03 +0000
+Message-ID: <331572.rc1702416249@nixpkgs.nixlore.dev>
+In-Reply-To: <331572.patch.368f21fed1bd@nixpkgs.nixlore.dev>
+References: <331572@nixpkgs.nixlore.dev> <331572.patch.368f21fed1bd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331781#issuecomment-2266294384
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331572#discussion_r1702416249
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/by-name/qu/quba/package.nix b/pkgs/by-name/qu/quba/package.nix
+> @@ -0,0 +1,39 @@
+> [...]
+> +    install -m 444 -D ${appimageContents}/${pname}.desktop -t $out/share/applications
+> +    substituteInPlace $out/share/applications/${pname}.desktop \
+> +      --replace 'Exec=AppRun' 'Exec=${pname}'
+> +    cp -r ${appimageContents}/usr/share/icons $out/share
+> +  '';
+> +
+> +  meta = with lib; {
+> +    description = "Viewer for electronic invoices ";
+
+```suggestion
+    description = "Viewer for electronic invoices";
+```

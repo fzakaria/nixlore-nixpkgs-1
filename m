@@ -1,21 +1,19 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] writeClosure: add `paths` pre-instantiation filtering and sorting
-Date: Fri, 02 Aug 2024 23:08:14 +0000
-Message-ID: <300722.c2266244125@nixpkgs.nixlore.dev>
+Date: Sat, 03 Aug 2024 00:43:47 +0000
+Message-ID: <300722.c2266304570@nixpkgs.nixlore.dev>
 In-Reply-To: <300722@nixpkgs.nixlore.dev>
 References: <300722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300722#issuecomment-2266244125
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300722#issuecomment-2266304570
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> AFAIK, evaluation is independent from realization (build) as long as "import from derivation" (IFD) is not used.
+> However, I still don't like the idea of sorting by hashes (squinting an eye, this should be equivalent to a random shuffle, when perturbing any inputs). I'd rather sort by names first and then by hashes, just to have stable layouts.
 
-Indeed. I guess I was just blabbering something without giving it any actually thought.
+It turns out that the order of the paths taken by `exportReferencesGraph` doesn't affect the output content, as `exportReferencesGraph` sorts the printed paths by hashes. However, it could affect the traceback log in terms of evaluation errors.
 
-Looking back, `sort` and `filter` do introduce an extra synchronization point when computing e.g. `outPath`, but this is mostly irrelevant.
-
-However, I still don't like the idea of sorting by hashes (squinting an eye, this should be equivalent to a random shuffle, when perturbing any inputs). I'd rather sort by names first and then by hashes, just to have stable layouts.
+If we want to change the output order, we'll need to add custom sorting to the `jq` command pipe.

@@ -1,37 +1,23 @@
-From: "kilianar" <mail@kilianar.de>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] calibre: 7.15.0 -> 7.16.0
-Date: Sat, 03 Aug 2024 11:05:46 +0000
-Message-ID: <331963.patch.d8a7e169ea32@nixpkgs.nixlore.dev>
-In-Reply-To: <331963@nixpkgs.nixlore.dev>
-References: <331963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: remove hardcoded /build
+Date: Sat, 03 Aug 2024 11:13:34 +0000
+Message-ID: <331855.rc1702703482@nixpkgs.nixlore.dev>
+In-Reply-To: <331855.patch.51a8c236fee9@nixpkgs.nixlore.dev>
+References: <331855@nixpkgs.nixlore.dev> <331855.patch.51a8c236fee9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331963/commits/d8a7e169ea3274632ddb9221d1f72b6d57b324ff
-X-GitHub-Login: kilianar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331855#discussion_r1702703482
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/kovidgoyal/calibre/releases/tag/v7.16.0
----
- pkgs/applications/misc/calibre/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+> @@ -178,7 +178,7 @@ buildPythonPackage rec {
+>  
+>    preCheck = ''
+>      # build/temp* refers to build_ext.build_temp (looked up in the build logs)
+> -    (cd /build/source/python/build/temp* ; ctest)
+> +    (cd ./build/temp* ; ctest)
 
-diff --git a/pkgs/applications/misc/calibre/default.nix b/pkgs/applications/misc/calibre/default.nix
-index 4b1c2657ab29..61a0b3b3e81a 100644
---- a/pkgs/applications/misc/calibre/default.nix
-+++ b/pkgs/applications/misc/calibre/default.nix
-@@ -33,11 +33,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "calibre";
--  version = "7.15.0";
-+  version = "7.16.0";
- 
-   src = fetchurl {
-     url = "https://download.calibre-ebook.com/${finalAttrs.version}/calibre-${finalAttrs.version}.tar.xz";
--    hash = "sha256-03CRYdi5dX3+S+o4wDehsFzI36AGLAF5e/TtfmYmBis=";
-+    hash = "sha256-EWQfaoTwO9BdZQgJQrxfj6b8tmtukvlW5hFo/USjNhU=";
-   };
- 
-   patches = [
+Have you verified that this actually works on locations other than /build and isn't just relative to `/`?

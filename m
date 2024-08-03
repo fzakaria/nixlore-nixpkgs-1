@@ -1,35 +1,25 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "emanuelb" <emanuelb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gh-copilot: add auto-updating
-Date: Fri, 02 Aug 2024 20:51:45 +0000
-Message-ID: <310681.rc1702308883@nixpkgs.nixlore.dev>
-In-Reply-To: <310681.rc1597240118@nixpkgs.nixlore.dev>
-References: <310681@nixpkgs.nixlore.dev> <310681.rc1597240118@nixpkgs.nixlore.dev>
+Subject: Re: libvirt: not reproductible because of LC_UUID
+Date: Sat, 03 Aug 2024 07:57:05 +0000
+Message-ID: <310964.c2266628867@nixpkgs.nixlore.dev>
+In-Reply-To: <310964@nixpkgs.nixlore.dev>
+References: <310964@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310681#discussion_r1702308883
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310964#issuecomment-2266628867
+X-GitHub-Login: emanuelb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gh/gh-copilot/update.sh b/pkgs/by-name/gh/gh-copilot/update.sh
-> @@ -0,0 +1,43 @@
-> [...]
-> +  src = fetchurl { url = \"$URL\"; };
-> +}
-> +"
-> +}
-> +
-> +replace_sha() {
-> +  # https://stackoverflow.com/a/38470458/22235705
-> +  sed -rziE "s@($1[^\n]*\n[^\n]*hash = )\"sha256-.{44}\";@\1\"$2\";@" "$NIX_DRV"
+Regarding upstream diffoscope:
 
-Well, if the idea of your script is to pick the previous line when the current line satisfies some condition  (namely, having the string "hash"), then you need a placeholder variable that saves that previous line.
+Can you upload both the artifacts `virt-ssh-helper` so it will be possible to run diffoscope on them and reproduce the issue, so Ill open it upstream if it still relevant and there is other option to see the diff besides using `otool` which is already supported when available (MACOS only) as can be seen in: https://salsa.debian.org/reproducible-builds/diffoscope/-/blob/master/diffoscope/comparators/macho.py#L92-134
 
-Or, thinking in reverse:
-- save the current line (`$0` in Awk lingo) in a variable, say `previousLine = $0`;
-- Loop:
-  - If the current line matches a regex, then you have the previous line to work
-  - else, get back to loop
+In addition when `llvm-objdump` and `llvm-readobj` tools are available which exists on linux via `llvm` package, they can be used for the comparison as well, which was implemented in PR: https://salsa.debian.org/reproducible-builds/diffoscope/-/merge_requests/82
 
-I will try to come with some code later.
+in https://salsa.debian.org/reproducible-builds/diffoscope/-/issues/112 I also suggested to use `scanmacho` as well in the comparison which wasn't implemented.
+
+Regarding the `LC_UUID` diff:
+
+it might be possible to avoid its generation with `no_uuid` flag for llvm, also worth to test if the files are identical after running `llvm-strip`

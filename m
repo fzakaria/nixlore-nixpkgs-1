@@ -1,43 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] yggdrasil: 0.5.5 -> 0.5.6
-Date: Sat, 03 Aug 2024 08:50:39 +0000
-Message-ID: <331945.patch.d89f2aa59d22@nixpkgs.nixlore.dev>
-In-Reply-To: <331945@nixpkgs.nixlore.dev>
-References: <331945@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlPackages.postgis: enable tests
+Date: Sat, 03 Aug 2024 08:54:38 +0000
+Message-ID: <331876.rc1702634772@nixpkgs.nixlore.dev>
+In-Reply-To: <331876.rc1702629609@nixpkgs.nixlore.dev>
+References: <331876@nixpkgs.nixlore.dev> <331876.rc1702629609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331945/commits/d89f2aa59d224f70e891d20fdf922fcd1080d954
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331876#discussion_r1702634772
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9188748d07d5ceb68592ca326d2d45a91309f722)
----
- pkgs/by-name/yg/yggdrasil/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
+> @@ -58,7 +62,23 @@ stdenv.mkDerivation rec {
+> [...]
+> +      --replace-fail '$(REGRESS_INSTALLDIR)/share/contrib/postgis/*.sql' "$PWD/regress/00-regress-install$out/share/postgresql/contrib/postgis/*.sql"
+> +    substituteInPlace doc/postgis-out.xml --replace-fail "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" "${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd"
+> +    initdb db_dir
+> +    pg_ctl -D db_dir -o "-k /tmp" start
+> +  '';
+> +
+> +  postCheck = ''
+> +    pg_ctl -D db_dir stop
 
-diff --git a/pkgs/by-name/yg/yggdrasil/package.nix b/pkgs/by-name/yg/yggdrasil/package.nix
-index 70e352e73092..747328170622 100644
---- a/pkgs/by-name/yg/yggdrasil/package.nix
-+++ b/pkgs/by-name/yg/yggdrasil/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "yggdrasil";
--  version = "0.5.5";
-+  version = "0.5.6";
- 
-   src = fetchFromGitHub {
-     owner = "yggdrasil-network";
-     repo = "yggdrasil-go";
-     rev = "v${version}";
--    sha256 = "sha256-ZInSgHjur2C+G6h/VcYtlCt0YLWwMIrz84UkDBbR73s=";
-+    sha256 = "sha256-LiQKAkFN9JRdl7P3TMIzEeRxKBysidFWMWGGW8jEm/E=";
-   };
- 
--  vendorHash = "sha256-Ar0mWVFgLP1eYeKalaazZLKaLMXoe2bOGYkruzaKW88=";
-+  vendorHash = "sha256-Bfq8AjOljSg/mWHUwTSKwslukW3aZXOFi4KigUsIogc=";
- 
-   subPackages = [ "cmd/genkeys" "cmd/yggdrasil" "cmd/yggdrasilctl" ];
- 
+good question, lets unpin postgres to reproduce the failure, you can do it, but i will do it as well for educational purposes

@@ -1,30 +1,22 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] pretalx: relax whitenoise
-Date: Sat, 03 Aug 2024 19:27:57 +0000
-Message-ID: <332063.patch.4f52beaa9e4d@nixpkgs.nixlore.dev>
-In-Reply-To: <332063@nixpkgs.nixlore.dev>
-References: <332063@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyexploitdb: 0.2.27 -> 0.2.28
+Date: Sat, 03 Aug 2024 19:31:45 +0000
+Message-ID: <332062.c2267112819@nixpkgs.nixlore.dev>
+In-Reply-To: <332062@nixpkgs.nixlore.dev>
+References: <332062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332063/commits/4f52beaa9e4d3d7d7fa87a9fa2db2b1068269c8b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332062#issuecomment-2267112819
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/pretalx/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Result of `nixpkgs-review pr 332062` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
-index e3838cdb7d8f..02af5de36b4d 100644
---- a/pkgs/by-name/pr/pretalx/package.nix
-+++ b/pkgs/by-name/pr/pretalx/package.nix
-@@ -111,6 +111,7 @@ python.pkgs.buildPythonApplication rec {
-     "reportlab"
-     "requests"
-     "rules"
-+    "whitenoise"
-   ];
- 
-   propagatedBuildInputs = with python.pkgs; [
+  4 packages built:
+
+- python311Packages.pyexploitdb
+- python311Packages.pyexploitdb.dist
+- python312Packages.pyexploitdb
+- python312Packages.pyexploitdb.dist

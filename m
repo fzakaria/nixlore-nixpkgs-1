@@ -1,27 +1,39 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] get-graphql-schema: remove usage of mkYarnPackage
-Date: Sat, 03 Aug 2024 16:12:38 +0000
-Message-ID: <331912.rc1702814190@nixpkgs.nixlore.dev>
-In-Reply-To: <331912.rc1702655666@nixpkgs.nixlore.dev>
-References: <331912@nixpkgs.nixlore.dev> <331912.rc1702655666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.sphinx-autoapi: 3.2.0 -> 3.2.1
+Date: Sat, 03 Aug 2024 16:12:44 +0000
+Message-ID: <331769.c2266916504@nixpkgs.nixlore.dev>
+In-Reply-To: <331769@nixpkgs.nixlore.dev>
+References: <331769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331912#discussion_r1702814190
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331769#issuecomment-2266916504
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/get-graphql-schema/package.nix b/pkgs/by-name/ge/get-graphql-schema/package.nix
-> @@ -15,23 +19,18 @@
-> [...]
-> -  postFixup = ''
-> -    substituteInPlace $out/libexec/get-graphql-schema/deps/get-graphql-schema/dist/index.js \
-> -      --replace-fail "#!/usr/bin/env node" "#!${lib.getExe nodejs_22}"
-> -    chmod +x $out/bin/get-graphql-schema
-> -  '';
->    meta = {
->      description = "Command line tool for generating a changelog from git tags and commit history";
->      homepage = "https://github.com/cookpete/auto-changelog";
+Result of `nixpkgs-review pr 331769` at 34ecbdef run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Yes they are, I must have mis-copied them while doing this for the auto-changelog package. Will fix this, thanks for noticing.
+  2 packages marked as broken and skipped:
+
+- dnf5
+- dnf5.man
+
+  16 packages built successfully:
+
+- khard
+- lbdb
+- python311Packages.sphinx-autoapi
+- python311Packages.sphinx-hoverxref
+- python311Packages.sphinx-hoverxref.doc
+- python311Packages.sphinx-notfound-page
+- python311Packages.sphinx-notfound-page.doc
+- python311Packages.sphinx-version-warning
+- python311Packages.sphinx-version-warning.doc
+- python312Packages.sphinx-autoapi
+- python312Packages.sphinx-hoverxref
+- python312Packages.sphinx-hoverxref.doc
+- python312Packages.sphinx-notfound-page
+- python312Packages.sphinx-notfound-page.doc
+- python312Packages.sphinx-version-warning
+- python312Packages.sphinx-version-warning.doc

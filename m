@@ -1,17 +1,29 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] nixos/modules/services/logging: Remove top-level with lib;
-Date: Fri, 02 Aug 2024 19:38:35 +0000
-Message-ID: <325936.c2266030101@nixpkgs.nixlore.dev>
-In-Reply-To: <325936@nixpkgs.nixlore.dev>
-References: <325936@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluesnarfer: init at 0.1
+Date: Sat, 03 Aug 2024 01:12:55 +0000
+Message-ID: <325626.rc1702425151@nixpkgs.nixlore.dev>
+In-Reply-To: <325626.patch.9dbce0c3b66c@nixpkgs.nixlore.dev>
+References: <325626@nixpkgs.nixlore.dev> <325626.patch.9dbce0c3b66c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325936#issuecomment-2266030101
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325626#discussion_r1702425151
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/bl/bluesnarfer/package.nix b/pkgs/by-name/bl/bluesnarfer/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  installPhase = ''
+> +    runHook preInstall
+> +    install -Dm755 bluesnarfer $out/bin/bluesnarfer
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "A bluetooth bluesnarfing Utility";
 
-https://discourse.nixos.org/t/prs-ready-for-review/1016/164
+```suggestion
+    description = "bluetooth bluesnarfing utility";
+```

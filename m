@@ -1,15 +1,25 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "keysmashes" <keysmashes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] netbird: 0.28.4 -> 0.28.6
-Date: Sat, 03 Aug 2024 18:47:48 +0000
-Message-ID: <329252.c2267099456@nixpkgs.nixlore.dev>
-In-Reply-To: <329252@nixpkgs.nixlore.dev>
-References: <329252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fflogs: 8.6.0 -> 8.12.0
+Date: Sat, 03 Aug 2024 20:14:13 +0000
+Message-ID: <329132.r2217184380@nixpkgs.nixlore.dev>
+In-Reply-To: <329132@nixpkgs.nixlore.dev>
+References: <329132@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329252#issuecomment-2267099456
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329132#pullrequestreview-2217184380
+X-GitHub-Login: keysmashes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You don't need to close the PR. The bot will update it periodically. Also please create your own PR to update the package if the bot is not fast enough for your liking.
+Approved.
+
+Result of `nixpkgs-review pr 329132` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- fflogs
+
+@NixOS/nixpkgs-merge-bot merge
+
+Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>

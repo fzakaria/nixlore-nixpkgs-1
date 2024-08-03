@@ -1,161 +1,73 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] freshBootstrapTools.test: extract a package
-Date: Sat, 03 Aug 2024 00:42:58 +0000
-Message-ID: <331878.patch.67a5dcdc4124@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] freshBootstrapTools.build: put bootstrapFiles into stdenv-bootstrap-tools.nix
+Date: Sat, 03 Aug 2024 00:42:59 +0000
+Message-ID: <331878.patch.fd5887f5d07b@nixpkgs.nixlore.dev>
 In-Reply-To: <331878@nixpkgs.nixlore.dev>
 References: <331878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331878/commits/67a5dcdc4124b886759baf3ed5c813c206cdc713
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331878/commits/fd5887f5d07b63e3913ec4e5659e8885249c1030
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/linux/make-bootstrap-tools.nix | 54 +---------------
- pkgs/stdenv/linux/test-bootstrap-tools.nix | 71 ++++++++++++++++++++++
- 2 files changed, 74 insertions(+), 51 deletions(-)
- create mode 100644 pkgs/stdenv/linux/test-bootstrap-tools.nix
+ pkgs/stdenv/linux/make-bootstrap-tools.nix   |  6 +-----
+ pkgs/stdenv/linux/stdenv-bootstrap-tools.nix | 15 +++++++++++++--
+ 2 files changed, 14 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/stdenv/linux/make-bootstrap-tools.nix b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-index 57b8f9cd4d91..6bf42fe0f9ca 100644
+index 6bf42fe0f9ca..1dafc924454b 100644
 --- a/pkgs/stdenv/linux/make-bootstrap-tools.nix
 +++ b/pkgs/stdenv/linux/make-bootstrap-tools.nix
-@@ -74,56 +74,8 @@ in with pkgs; rec {
-     }
-     else throw "unsupported libc";
- 
--  test = derivation {
--    name = "test-bootstrap-tools";
--    inherit (stdenv.hostPlatform) system; # We cannot "cross test"
--    builder = bootstrapFiles.busybox;
--    args = [ "ash" "-e" "-c" "eval \"$buildCommand\"" ];
--
--    buildCommand = ''
--      export PATH=${bootstrapTools}/bin
--
--      ls -l
--      mkdir $out
--      mkdir $out/bin
--      sed --version
--      find --version
--      diff --version
--      patch --version
--      make --version
--      awk --version
--      grep --version
--      gcc --version
--
--    '' + lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
--      rtld=$(echo ${bootstrapTools}/lib/${builtins.unsafeDiscardStringContext /* only basename */ (builtins.baseNameOf binutils.dynamicLinker)})
--      libc_includes=${bootstrapTools}/include-glibc
--    '' + lib.optionalString (stdenv.hostPlatform.libc == "musl") ''
--      rtld=$(echo ${bootstrapTools}/lib/ld-musl*.so.?)
--      libc_includes=${bootstrapTools}/include-libc
--    '' + ''
--      # path to version-specific libraries, like libstdc++.so
--      cxx_libs=$(echo ${bootstrapTools}/lib/gcc/*/*)
--      export CPP="cpp -idirafter $libc_includes -B${bootstrapTools}"
--      export  CC="gcc -idirafter $libc_includes -B${bootstrapTools} -Wl,-dynamic-linker,$rtld -Wl,-rpath,${bootstrapTools}/lib -Wl,-rpath,$cxx_libs"
--      export CXX="g++ -idirafter $libc_includes -B${bootstrapTools} -Wl,-dynamic-linker,$rtld -Wl,-rpath,${bootstrapTools}/lib -Wl,-rpath,$cxx_libs"
--
--      echo '#include <stdio.h>' >> foo.c
--      echo '#include <limits.h>' >> foo.c
--      echo 'int main() { printf("Hello World\\n"); return 0; }' >> foo.c
--      $CC -o $out/bin/foo foo.c
--      $out/bin/foo
--
--      echo '#include <iostream>' >> bar.cc
--      echo 'int main() { std::cout << "Hello World\\n"; }' >> bar.cc
--      $CXX -v -o $out/bin/bar bar.cc
--      $out/bin/bar
--
--      tar xvf ${hello.src}
--      cd hello-*
--      ./configure --prefix=$out
--      make
--      make install
--    '';
-+  test = callPackage ./test-bootstrap-tools.nix {
-+    inherit bootstrapTools;
-+    inherit (bootstrapFiles) busybox;
+@@ -47,11 +47,7 @@ in with pkgs; rec {
+     inherit bootBinutils coreutilsMinimal tarMinimal busyboxMinimal bootGCC libc patchelf;
    };
- }
-diff --git a/pkgs/stdenv/linux/test-bootstrap-tools.nix b/pkgs/stdenv/linux/test-bootstrap-tools.nix
-new file mode 100644
-index 000000000000..e199e5159195
---- /dev/null
-+++ b/pkgs/stdenv/linux/test-bootstrap-tools.nix
-@@ -0,0 +1,71 @@
-+{
-+  lib,
-+  stdenv,
-+  binutils,
-+  busybox,
-+  bootstrapTools,
-+  hello,
-+}:
+ 
+-  bootstrapFiles = {
+-    # Make them their own store paths to test that busybox still works when the binary is named /nix/store/HASH-busybox
+-    busybox = runCommand "busybox" {} "cp ${build}/on-server/busybox $out";
+-    bootstrapTools = runCommand "bootstrap-tools.tar.xz" {} "cp ${build}/on-server/bootstrap-tools.tar.xz $out";
+-  };
++  inherit (build) bootstrapFiles;
+ 
+   bootstrapTools =
+     let extraAttrs = lib.optionalAttrs
+diff --git a/pkgs/stdenv/linux/stdenv-bootstrap-tools.nix b/pkgs/stdenv/linux/stdenv-bootstrap-tools.nix
+index a1bad3ee31d3..894c70389267 100644
+--- a/pkgs/stdenv/linux/stdenv-bootstrap-tools.nix
++++ b/pkgs/stdenv/linux/stdenv-bootstrap-tools.nix
+@@ -23,6 +23,7 @@
+   mpfr,
+   patch,
+   patchelf,
++  runCommand,
+   tarMinimal,
+   zlib,
+ }:
+@@ -30,7 +31,7 @@ let
+   # ${libc.src}/sysdeps/unix/sysv/linux/loongarch/lp64/libnsl.abilist does not exist!
+   withLibnsl = !stdenv.hostPlatform.isLoongArch64;
+ in
+-stdenv.mkDerivation {
++stdenv.mkDerivation (finalAttrs: {
+   name = "stdenv-bootstrap-tools";
+ 
+   meta = {
+@@ -208,4 +209,14 @@ stdenv.mkDerivation {
+   # that we can safely copy them out of the store and to other
+   # locations in the store.
+   allowedReferences = [ ];
+-}
 +
-+builtins.derivation {
-+  name = "test-bootstrap-tools";
-+  inherit (stdenv.hostPlatform) system; # We cannot "cross test"
-+  builder = busybox;
-+  args = [
-+    "ash"
-+    "-e"
-+    "-c"
-+    "eval \"$buildCommand\""
-+  ];
-+
-+  buildCommand =
-+    ''
-+      export PATH=${bootstrapTools}/bin
-+
-+      ls -l
-+      mkdir $out
-+      mkdir $out/bin
-+      sed --version
-+      find --version
-+      diff --version
-+      patch --version
-+      make --version
-+      awk --version
-+      grep --version
-+      gcc --version
-+
-+    ''
-+    + lib.optionalString (stdenv.hostPlatform.libc == "glibc") ''
-+      rtld=$(echo ${bootstrapTools}/lib/${builtins.unsafeDiscardStringContext # only basename
-+        (builtins.baseNameOf binutils.dynamicLinker)})
-+      libc_includes=${bootstrapTools}/include-glibc
-+    ''
-+    + lib.optionalString (stdenv.hostPlatform.libc == "musl") ''
-+      rtld=$(echo ${bootstrapTools}/lib/ld-musl*.so.?)
-+      libc_includes=${bootstrapTools}/include-libc
-+    ''
-+    + ''
-+      # path to version-specific libraries, like libstdc++.so
-+      cxx_libs=$(echo ${bootstrapTools}/lib/gcc/*/*)
-+      export CPP="cpp -idirafter $libc_includes -B${bootstrapTools}"
-+      export  CC="gcc -idirafter $libc_includes -B${bootstrapTools} -Wl,-dynamic-linker,$rtld -Wl,-rpath,${bootstrapTools}/lib -Wl,-rpath,$cxx_libs"
-+      export CXX="g++ -idirafter $libc_includes -B${bootstrapTools} -Wl,-dynamic-linker,$rtld -Wl,-rpath,${bootstrapTools}/lib -Wl,-rpath,$cxx_libs"
-+
-+      echo '#include <stdio.h>' >> foo.c
-+      echo '#include <limits.h>' >> foo.c
-+      echo 'int main() { printf("Hello World\\n"); return 0; }' >> foo.c
-+      $CC -o $out/bin/foo foo.c
-+      $out/bin/foo
-+
-+      echo '#include <iostream>' >> bar.cc
-+      echo 'int main() { std::cout << "Hello World\\n"; }' >> bar.cc
-+      $CXX -v -o $out/bin/bar bar.cc
-+      $out/bin/bar
-+
-+      tar xvf ${hello.src}
-+      cd hello-*
-+      ./configure --prefix=$out
-+      make
-+      make install
-+    '';
-+}
++  passthru = {
++    bootstrapFiles = {
++      # Make them their own store paths to test that busybox still works when the binary is named /nix/store/HASH-busybox
++      busybox = runCommand "busybox" { } "cp ${finalAttrs.finalPackage}/on-server/busybox $out";
++      bootstrapTools =
++        runCommand "bootstrap-tools.tar.xz" { }
++          "cp ${finalAttrs.finalPackage}/on-server/bootstrap-tools.tar.xz $out";
++    };
++  };
++})

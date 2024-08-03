@@ -1,19 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "peti" <peti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] neatvnc: 0.8.0 -> 0.8.1
-Date: Sat, 03 Aug 2024 19:55:29 +0000
-Message-ID: <332004.r2217176086@nixpkgs.nixlore.dev>
-In-Reply-To: <332004@nixpkgs.nixlore.dev>
-References: <332004@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maude: 3.3.1 -> 3.4
+Date: Sat, 03 Aug 2024 20:01:11 +0000
+Message-ID: <331988.r2217179697@nixpkgs.nixlore.dev>
+In-Reply-To: <331988@nixpkgs.nixlore.dev>
+References: <331988@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332004#pullrequestreview-2217176086
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331988#pullrequestreview-2217179697
+X-GitHub-Login: peti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Thanks for taking care of Weston too!
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Reviewed-by: peti <peti@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/30] deepin desktop environment: update
-Date: Sat, 03 Aug 2024 15:02:59 +0000
-Message-ID: <330182.c2266762056@nixpkgs.nixlore.dev>
-In-Reply-To: <330182@nixpkgs.nixlore.dev>
-References: <330182@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zotify: init at 0.6.13
+Date: Sat, 03 Aug 2024 15:10:16 +0000
+Message-ID: <330286.r2217071365@nixpkgs.nixlore.dev>
+In-Reply-To: <330286@nixpkgs.nixlore.dev>
+References: <330286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330182#issuecomment-2266762056
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330286#pullrequestreview-2217071365
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test deepin
+Approved.
+
+Reviewed-by: Aleksanaa <Aleksanaa@users.noreply.github.com>

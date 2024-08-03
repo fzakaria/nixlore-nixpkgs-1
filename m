@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sphinx-design: 0.6.0 -> 0.6.1
-Date: Sat, 03 Aug 2024 16:08:56 +0000
-Message-ID: <331814.merged.1722701336@nixpkgs.nixlore.dev>
-In-Reply-To: <331814@nixpkgs.nixlore.dev>
-References: <331814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gk-cli: init at 2.1.1
+Date: Sat, 03 Aug 2024 16:09:39 +0000
+Message-ID: <331862.c2266909065@nixpkgs.nixlore.dev>
+In-Reply-To: <331862@nixpkgs.nixlore.dev>
+References: <331862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331814
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331862#issuecomment-2266909065
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eb3d6adb36255356c1a9bf4ab5e77e1c3a060fe1.
+Do you know how to know which kind of ARM is it ? https://github.com/NixOS/nixpkgs/pull/331862/files/4917e236f39de7b862ec5de8a04377d1834e132c#diff-51de84afcd16b445944983b2e84cf1bf32b0e09fadc1863a9448383fdb5aa66eR52

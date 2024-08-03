@@ -1,42 +1,22 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.mitmproxy: 10.4.0 -> 10.4.2
-Date: Sat, 03 Aug 2024 17:44:48 +0000
-Message-ID: <332034.patch.ebb4b4df05d8@nixpkgs.nixlore.dev>
-In-Reply-To: <332034@nixpkgs.nixlore.dev>
-References: <332034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/using/overrides: manage package option expectations
+Date: Sat, 03 Aug 2024 17:48:37 +0000
+Message-ID: <331951.rc1702853333@nixpkgs.nixlore.dev>
+In-Reply-To: <331951.rc1702816508@nixpkgs.nixlore.dev>
+References: <331951@nixpkgs.nixlore.dev> <331951.rc1702816508@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332034/commits/ebb4b4df05d80a501b1ae0fb7e239d94f7d927bf
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331951#discussion_r1702853333
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/mitmproxy/mitmproxy/releases/tag/v10.4.1
-Changelog: https://github.com/mitmproxy/mitmproxy/releases/tag/v10.4.2
----
- pkgs/development/python-modules/mitmproxy/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/doc/using/overrides.chapter.md b/doc/using/overrides.chapter.md
+> @@ -40,6 +40,8 @@ import pkgs.path { overlays = [ (self: super: {
+>  
+>  In the first example, `pkgs.foo` is the result of a function call with some default arguments, usually a derivation. Using `pkgs.foo.override` will call the same function with the given new arguments.
+>  
+> +Many packages, like the `foo` example above, provide package options with default values in their arguments, to facilitate overriding. Because it's not usually feasible to test that packages build with all combinations of options, you might find that a package doesn't build if you override options to non-default values. Package maintainers are not expected to fix arbitrary combinations of options, so if you want to use non-default package options and find that it doesn't work, don't be surprised if you're asked to fix it yourself.
 
-diff --git a/pkgs/development/python-modules/mitmproxy/default.nix b/pkgs/development/python-modules/mitmproxy/default.nix
-index 3df81ce29ce4..b50216ece8ad 100644
---- a/pkgs/development/python-modules/mitmproxy/default.nix
-+++ b/pkgs/development/python-modules/mitmproxy/default.nix
-@@ -45,7 +45,7 @@
- 
- buildPythonPackage rec {
-   pname = "mitmproxy";
--  version = "10.4.0";
-+  version = "10.4.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -54,7 +54,7 @@ buildPythonPackage rec {
-     owner = "mitmproxy";
-     repo = "mitmproxy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-W+m7PVphj4sP5+Um7dtPbdnaZ+edZn/fcE4XJGX1E6M=";
-+    hash = "sha256-1OMVgV6dFKoG/upv+RWbYqftqejeQLBlsycuy2+Na6E=";
-   };
- 
- 
+I'm not sure your suggestion conveys what I think it's important to convey — this came out of a conversation I had on Matrix with @k900 about avoiding having package options at all, in case it prompts too many issues about obscure combinations of options not working.  So just telling people to submit fixes doesn't really help avoid that.

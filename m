@@ -1,39 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.jupytext: 1.16.3 -> 1.16.4
-Date: Sat, 03 Aug 2024 18:38:18 +0000
-Message-ID: <332052.patch.611196a5b098@nixpkgs.nixlore.dev>
-In-Reply-To: <332052@nixpkgs.nixlore.dev>
-References: <332052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/smokeping: do homedir management with systemd.tmpfiles
+Date: Sat, 03 Aug 2024 18:38:57 +0000
+Message-ID: <332050.rc1702859441@nixpkgs.nixlore.dev>
+In-Reply-To: <332050.patch.befd3c309257@nixpkgs.nixlore.dev>
+References: <332050@nixpkgs.nixlore.dev> <332050.patch.befd3c309257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332052/commits/611196a5b0982efed912541b5ffde7e3c5d7b2cd
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332050#discussion_r1702859441
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/jupytext/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/networking/smokeping.nix b/nixos/modules/services/networking/smokeping.nix
+> @@ -327,15 +332,23 @@ in
+> [...]
+> +      "d ${smokepingHome}/cache 0750 ${cfg.user} ${cfg.user}"
+> +      "d ${smokepingHome}/data 0750 ${cfg.user} ${cfg.user}"
+> +      # create symlings
+> +      "L+ ${smokepingHome}/css - - - - ${cfg.package}/htdocs/css"
+> +      "L+ ${smokepingHome}/js - - - - ${cfg.package}/htdocs/js"
+> +      "L+ ${smokepingHome}/smokeping.fcgi - - - - ${cgiHome}"
+> +      # recursively adjust access mode and ownership (in case config change)
+> +      "Z ${smokepingHome} 0750 ${cfg.user} ${cfg.user}"
 
-diff --git a/pkgs/development/python-modules/jupytext/default.nix b/pkgs/development/python-modules/jupytext/default.nix
-index 77e41807355f..4708b5363141 100644
---- a/pkgs/development/python-modules/jupytext/default.nix
-+++ b/pkgs/development/python-modules/jupytext/default.nix
-@@ -20,14 +20,14 @@
- 
- buildPythonPackage rec {
-   pname = "jupytext";
--  version = "1.16.3";
-+  version = "1.16.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-HrrJkEYd2fR3/3/uyeMAP6GsyJ88FroBtz95/XbwGpg=";
-+    hash = "sha256-KOM/RvLOekH7nWd6SiyVMnKFV5tkyhBEN8S56x5BdOk=";
-   };
- 
-   build-system = [
+`0750` is actually tighter security than the `0711` that was there before, because everything under that was `0755`.
+
+The world-access is replaced with `nginx` being added to the smokeping group.

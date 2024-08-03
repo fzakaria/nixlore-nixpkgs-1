@@ -1,69 +1,49 @@
-From: "Alexis Hildebrandt" <afh@surryhill.net>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nawk: reformat using nixfmt
-Date: Sat, 03 Aug 2024 21:48:58 +0000
-Message-ID: <332084.patch.25f283f361f8@nixpkgs.nixlore.dev>
-In-Reply-To: <332084@nixpkgs.nixlore.dev>
-References: <332084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] techmino: 0.17.17 -> 0.17.21
+Date: Sat, 03 Aug 2024 21:49:20 +0000
+Message-ID: <332085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332084/commits/25f283f361f860c6f09b361bd1b33398b4993fa8
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332085
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/na/nawk/package.nix | 28 ++++++++++++++++------------
- 1 file changed, 16 insertions(+), 12 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/na/nawk/package.nix b/pkgs/by-name/na/nawk/package.nix
-index 8fb83ce48d23..cb8766c8c6b0 100644
---- a/pkgs/by-name/na/nawk/package.nix
-+++ b/pkgs/by-name/na/nawk/package.nix
-@@ -1,9 +1,10 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, bison
--, buildPackages
--, installShellFiles
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  bison,
-+  buildPackages,
-+  installShellFiles,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -19,12 +20,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
- 
--  nativeBuildInputs = [
--    bison
--    installShellFiles
--  ];
-+  nativeBuildInputs = [ bison installShellFiles ];
- 
--  outputs = [ "out" "man" ];
-+  outputs = [
-+    "out"
-+    "man"
-+  ];
- 
-   makeFlags = [
-     "CC=${stdenv.cc.targetPrefix}cc"
-@@ -50,7 +51,10 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/onetrueawk/awk/blob/${finalAttrs.src.rev}/ChangeLog";
-     license = lib.licenses.mit;
-     mainProgram = "nawk";
--    maintainers = with lib.maintainers; [ AndersonTorres konimex ];
-+    maintainers = with lib.maintainers; [
-+      AndersonTorres
-+      konimex
-+    ];
-     platforms = lib.platforms.all;
-   };
- })
+Add update script and run it once
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332085
+base-commit: fa4b81d8e9ad1f7b35c9f2cdb41318e3487eaf9a

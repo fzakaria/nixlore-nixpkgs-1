@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "woffs" <woffs@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] teleport: darwin unbroken
-Date: Sat, 03 Aug 2024 09:42:35 +0000
-Message-ID: <331557.merged.1722678155@nixpkgs.nixlore.dev>
-In-Reply-To: <331557@nixpkgs.nixlore.dev>
-References: <331557@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] yggdrasil: 0.5.5 -> 0.5.6
+Date: Sat, 03 Aug 2024 09:47:33 +0000
+Message-ID: <331945.c2266657173@nixpkgs.nixlore.dev>
+In-Reply-To: <331945@nixpkgs.nixlore.dev>
+References: <331945@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331557
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331945#issuecomment-2266657173
+X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 90ee91b6d6bee695707a3b6af6e6d475da07fdee.
+Thanks for merging!

@@ -1,19 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/development: remove unused arguments
-Date: Sat, 03 Aug 2024 18:09:16 +0000
-Message-ID: <331886.r2217164622@nixpkgs.nixlore.dev>
-In-Reply-To: <331886@nixpkgs.nixlore.dev>
-References: <331886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.scancode-toolkit: 32.2.0 -> 32.2.1
+Date: Sat, 03 Aug 2024 18:10:29 +0000
+Message-ID: <331961.r2217164819@nixpkgs.nixlore.dev>
+In-Reply-To: <331961@nixpkgs.nixlore.dev>
+References: <331961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331886#pullrequestreview-2217164622
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331961#pullrequestreview-2217164819
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-PHP: all good.
+Change looks good to me.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

@@ -1,12 +1,12 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] llvmPackages_{13,14,15,16,17,18,git}: commonify the default.nix
-Date: Sat, 03 Aug 2024 01:21:03 +0000
-Message-ID: <325175.rc1702426413@nixpkgs.nixlore.dev>
+Date: Sat, 03 Aug 2024 01:26:09 +0000
+Message-ID: <325175.rc1702427678@nixpkgs.nixlore.dev>
 In-Reply-To: <325175.rc1667750989@nixpkgs.nixlore.dev>
 References: <325175@nixpkgs.nixlore.dev> <325175.rc1667750989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325175#discussion_r1702426413
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325175#discussion_r1702427678
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -    targetLlvm = targetPackages.llvmPackages_git.llvm or llvmPackages_git.llvm;
 > -  });
 
-> linuxPackages_latest is in aliases.nix on purpose
-
-Where is `linuxPackages_latest` in `aliases.nix`? I don't see it in there.
+Moved back into aliases.nix in #331880

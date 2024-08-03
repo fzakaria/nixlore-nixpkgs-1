@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colloid-icon-theme: new scheme variants
-Date: Sat, 03 Aug 2024 19:50:29 +0000
-Message-ID: <328286.merged.1722714629@nixpkgs.nixlore.dev>
-In-Reply-To: <328286@nixpkgs.nixlore.dev>
-References: <328286@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] kakounePlugins.hop-kak: init at 0.2.0
+Date: Sat, 03 Aug 2024 23:20:05 +0000
+Message-ID: <328538.c2267190830@nixpkgs.nixlore.dev>
+In-Reply-To: <328538@nixpkgs.nixlore.dev>
+References: <328538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328286
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328538#issuecomment-2267190830
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08d1e990b3a430a0501ed6251cdf92b5233c2ab3.
+Did something happen to upstream? I'm not able to access it. I was about to merge but it, uh, currently doesn't build.

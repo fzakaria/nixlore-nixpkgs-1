@@ -1,21 +1,19 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gk-cli: init at 2.1.1
-Date: Sat, 03 Aug 2024 07:14:22 +0000
-Message-ID: <331862.r2216965998@nixpkgs.nixlore.dev>
-In-Reply-To: <331862@nixpkgs.nixlore.dev>
-References: <331862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] feishin: 0.7.1 -> 0.7.3
+Date: Sat, 03 Aug 2024 07:18:07 +0000
+Message-ID: <331868.c2266606703@nixpkgs.nixlore.dev>
+In-Reply-To: <331868@nixpkgs.nixlore.dev>
+References: <331868@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331862#pullrequestreview-2216965998
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331868#issuecomment-2266606703
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Result of `nixpkgs-review pr 331868` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for accepting the suggestions, @pinage404, much appreciated 👍 
+  1 package built:
 
-Please find below a few more hopefully helpful comments and suggestions to help drive this forward 🙂
-
-Please ask me to clarify in cases where I haven't provided enough context or my explanation for the change is unclear or too terse.
+- feishin

@@ -1,18 +1,19 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "dasj19" <dasj19@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nuget-to-nix silently fails, making updating dotnet packages impossible
-Date: Sat, 03 Aug 2024 20:49:23 +0000
-Message-ID: <331648.c2267146514@nixpkgs.nixlore.dev>
-In-Reply-To: <331648@nixpkgs.nixlore.dev>
-References: <331648@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: unpin FFmpeg 6
+Date: Sat, 03 Aug 2024 20:56:27 +0000
+Message-ID: <331573.r2217194474@nixpkgs.nixlore.dev>
+In-Reply-To: <331573@nixpkgs.nixlore.dev>
+References: <331573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331648#issuecomment-2267146514
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331573#pullrequestreview-2217194474
+X-GitHub-Login: dasj19
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Not sure about recent changes (including linked PR), but I remember having similar experience while running `fetch-deps` script a while ago (around April 2024).
-It stopped at that same point with `Writing lock file...`
-If you restart - it may finish successfully or stop at that same point again.
-So by restarting it over and over it finished eventually.
+Approved.
+
+Changes look good, and I built audacity locally with: `nixpkgs-review pr 331573`
+
+Reviewed-by: dasj19 <dasj19@users.noreply.github.com>

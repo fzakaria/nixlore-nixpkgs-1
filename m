@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rycee" <rycee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gk-cli: init at 2.1.1
-Date: Sat, 03 Aug 2024 21:17:34 +0000
-Message-ID: <331862.c2267159761@nixpkgs.nixlore.dev>
-In-Reply-To: <331862@nixpkgs.nixlore.dev>
-References: <331862@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_josm:_19128_=E2=86=92_19160?=
+Date: Sat, 03 Aug 2024 21:19:30 +0000
+Message-ID: <332040.merged.1722719970@nixpkgs.nixlore.dev>
+In-Reply-To: <332040@nixpkgs.nixlore.dev>
+References: <332040@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331862#issuecomment-2267159761
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332040
+X-GitHub-Login: rycee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1877
+Merged into master as 83a364ced9d5b8a6bdac897bbef6b91e70777b97.

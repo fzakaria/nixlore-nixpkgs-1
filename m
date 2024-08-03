@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "tfc" <tfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tracking issue: Removal of uneeded argument
-Date: Sat, 03 Aug 2024 17:01:01 +0000
-Message-ID: <313981.c2267052929@nixpkgs.nixlore.dev>
-In-Reply-To: <313981@nixpkgs.nixlore.dev>
-References: <313981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.soundcard init at 0.4.3
+Date: Sat, 03 Aug 2024 18:44:35 +0000
+Message-ID: <313995.merged.1722710675@nixpkgs.nixlore.dev>
+In-Reply-To: <313995@nixpkgs.nixlore.dev>
+References: <313995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313981#issuecomment-2267052929
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313995
+X-GitHub-Login: tfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/we-added-a-linter-to-nixpkgs-checking-workflows/49722/24
+Merged into master as 82acc93ba6cf84992b4813d48c263a9fa2c79986.

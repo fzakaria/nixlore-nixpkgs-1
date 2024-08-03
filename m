@@ -1,15 +1,15 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powershell: 7.4.3 -> 7.4.4
-Date: Sat, 03 Aug 2024 17:28:35 +0000
-Message-ID: <330262.merged.1722706115@nixpkgs.nixlore.dev>
-In-Reply-To: <330262@nixpkgs.nixlore.dev>
-References: <330262@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] volk: 3.0.0 -> 3.1.2
+Date: Sat, 03 Aug 2024 18:58:56 +0000
+Message-ID: <330477.merged.1722711536@nixpkgs.nixlore.dev>
+In-Reply-To: <330477@nixpkgs.nixlore.dev>
+References: <330477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330262
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330477
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d42813c774dc2fe5a6b81884047fbcf6cb9163f2.
+Merged into master as 79860d126bec281cb98107121c88bc9a2af21bf2.

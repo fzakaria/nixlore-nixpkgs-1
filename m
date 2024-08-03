@@ -1,51 +1,70 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] opensa: init at 20230905
-Date: Sat, 03 Aug 2024 09:28:37 +0000
-Message-ID: <331953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] opensa: init at 20230905
+Date: Sat, 03 Aug 2024 09:28:38 +0000
+Message-ID: <331953.patch.43403ab814ee@nixpkgs.nixlore.dev>
+In-Reply-To: <331953@nixpkgs.nixlore.dev>
+References: <331953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331953/commits/43403ab814ee8856ee7d6ddd59ed2863e195f007
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is far from working: I know nothing about dotnet.
-
-but this would fix #239764
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+fix #239764
 ---
+ pkgs/by-name/op/opensa/package.nix | 44 ++++++++++++++++++++++++++++++
+ 1 file changed, 44 insertions(+)
+ create mode 100644 pkgs/by-name/op/opensa/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331953
-base-commit: 523e0c0310a8e92500818632603fe118fb8b2acd
+diff --git a/pkgs/by-name/op/opensa/package.nix b/pkgs/by-name/op/opensa/package.nix
+new file mode 100644
+index 000000000000..c121a7795777
+--- /dev/null
++++ b/pkgs/by-name/op/opensa/package.nix
+@@ -0,0 +1,44 @@
++{
++  breakpointHook,
++  curl,
++  dotnet-sdk,
++  fetchFromGitHub,
++  lib,
++  openra,
++  python3,
++  stdenv,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "open-sa";
++  version = "20230905";
++
++  src = fetchFromGitHub {
++    owner = "Dzierzan";
++    repo = "OpenSA";
++    rev = finalAttrs.version;
++    hash = "sha256-dLy8cUowUwsuxLMMnV/C0SlzqGsX1f4mpXYLykCF6xE=";
++  };
++
++  configurePhase = ''
++    echo "AUTOMATIC_ENGINE_MANAGEMENT=False" > user.config
++    echo "ENGINE_VERSION={DEV_VERSION}" >> user.config
++    echo "ENGINE_DIRECTORY=${openra.src}" >> user.config
++  '';
++
++  buildInputs = [ openra.nugetDeps ];
++
++  nativeBuildInputs = [
++    dotnet-sdk
++    curl
++    breakpointHook
++    python3
++  ];
++
++  meta = {
++    description = "This repository contains Swarm Assault remake project based on the OpenRA Mod SDK";
++    homepage = "https://github.com/Dzierzan/OpenSA";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ nim65s ];
++    mainProgram = "open-sa";
++  };
++})

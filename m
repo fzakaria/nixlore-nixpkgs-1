@@ -1,39 +1,24 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.sphinx-autoapi: 3.2.0 -> 3.2.1
-Date: Sat, 03 Aug 2024 16:12:44 +0000
-Message-ID: <331769.c2266916504@nixpkgs.nixlore.dev>
-In-Reply-To: <331769@nixpkgs.nixlore.dev>
-References: <331769@nixpkgs.nixlore.dev>
+Subject: Re: DNSproxy as Quic server scenario
+Date: Sat, 03 Aug 2024 16:13:46 +0000
+Message-ID: <331797.c2266919014@nixpkgs.nixlore.dev>
+In-Reply-To: <331797@nixpkgs.nixlore.dev>
+References: <331797@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331769#issuecomment-2266916504
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331797#issuecomment-2266919014
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331769` at 34ecbdef run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+I think it should be possible to use [systemd credentials](https://systemd.io/CREDENTIALS/) to achieve this while keeping the dynamic user.
+What options do you need for the QUIC server, is it `--tls-crt` and `--tls-key`?
 
-  2 packages marked as broken and skipped:
-
-- dnf5
-- dnf5.man
-
-  16 packages built successfully:
-
-- khard
-- lbdb
-- python311Packages.sphinx-autoapi
-- python311Packages.sphinx-hoverxref
-- python311Packages.sphinx-hoverxref.doc
-- python311Packages.sphinx-notfound-page
-- python311Packages.sphinx-notfound-page.doc
-- python311Packages.sphinx-version-warning
-- python311Packages.sphinx-version-warning.doc
-- python312Packages.sphinx-autoapi
-- python312Packages.sphinx-hoverxref
-- python312Packages.sphinx-hoverxref.doc
-- python312Packages.sphinx-notfound-page
-- python312Packages.sphinx-notfound-page.doc
-- python312Packages.sphinx-version-warning
-- python312Packages.sphinx-version-warning.doc
+I think I can make a new option (I need to test to make sure it is doable) like
+```nix
+services.dnsproxy.secretFlags = {
+    tls-crt = "/path/to/cert";
+    tls-key = "/path/to/key";
+};
+```

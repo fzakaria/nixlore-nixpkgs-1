@@ -1,17 +1,15 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Set literal NIX_PATH in 'other distro' docs
-Date: Sat, 03 Aug 2024 16:13:41 +0000
-Message-ID: <331433.c2266918822@nixpkgs.nixlore.dev>
-In-Reply-To: <331433@nixpkgs.nixlore.dev>
-References: <331433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/22] python3Packages.mtcnn: init at 0.1.1; python3Packages.retinaface: init at 0.0.17; python3Packages.deepface: init at 0.0.92; python3Packages.tf-keras: fix dependencies
+Date: Sat, 03 Aug 2024 16:23:08 +0000
+Message-ID: <331179.c2266940760@nixpkgs.nixlore.dev>
+In-Reply-To: <331179@nixpkgs.nixlore.dev>
+References: <331179@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331433#issuecomment-2266918822
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331179#issuecomment-2266940760
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hm, weird. While Nix documentation is certainly still not complete on all that stuff, what works for sure is `-I nixpkgs=channel:nixpkgs-unstable`. Parsing those formats should the same code path for `NIX_PATH`, but maybe I missed something.
-
-If you have the time, I recommend taking a stroll through the Nix codebase. A meaningful entry point is the `initStore()` procedure, and the `NIX_PATH` stuff happens in the `EvalState`, `EvalSettings` and `Args` classes.
+@GaetanLepage @Sigmanificient  why is there no tensorflow.keras? Can you help me on this?

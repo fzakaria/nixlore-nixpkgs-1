@@ -1,27 +1,15 @@
-From: "matthiasdotsh" <matthiasdotsh@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.soundcard init at 0.4.3
-Date: Fri, 02 Aug 2024 18:54:38 +0000
-Message-ID: <313995.rc1702210351@nixpkgs.nixlore.dev>
-In-Reply-To: <313995.rc1702179016@nixpkgs.nixlore.dev>
-References: <313995@nixpkgs.nixlore.dev> <313995.rc1702179016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart-mail: package und use upstream systemd unit
+Date: Sat, 03 Aug 2024 07:19:48 +0000
+Message-ID: <313634.c2266607781@nixpkgs.nixlore.dev>
+In-Reply-To: <313634@nixpkgs.nixlore.dev>
+References: <313634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313995#discussion_r1702210351
-X-GitHub-Login: matthiasdotsh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313634#issuecomment-2266607781
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/soundcard/default.nix b/pkgs/development/python-modules/soundcard/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +  # doesn't work because there are not many soundcards in the
-> +  # sandbox. See VM-test
-> +  # pythonImportsCheck = [ "soundcard" ];
-> +
-> +  passthru.tests.vm-with-soundcard = testers.runNixOSTest ./test.nix;
-> +
-> +  meta = with lib; {
-> +    description = "A Pure-Python Real-Time Audio Library";
-
-Thank you, I wasn't aware of that.
+That would be nice, maybe toggle AF_UNIX depending on the configuration, if Postgresql is used? Would you like to open a pull request for it?

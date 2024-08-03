@@ -1,30 +1,57 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "ElrohirGT" <ElrohirGT@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] readline: 8.2p10 -> 8.2p13
-Date: Sat, 03 Aug 2024 20:37:38 +0000
-Message-ID: <332072.patch.b1ae8aa3fbf7@nixpkgs.nixlore.dev>
-In-Reply-To: <332072@nixpkgs.nixlore.dev>
-References: <332072@nixpkgs.nixlore.dev>
+Subject: Enabling submodules for self doesn't work when referencing github repo from `nix run`
+Date: Sat, 03 Aug 2024 20:41:27 +0000
+Message-ID: <332073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332072/commits/b1ae8aa3fbf7a98d815422c2768c805b197f42f8
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332073
+X-GitHub-Login: ElrohirGT
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/readline/readline-8.2-patches.nix | 3 +++
- 1 file changed, 3 insertions(+)
+### Describe the bug
+I'm trying to make available a rust program I made using nix and flakes. The problem is when I'm inside a local copy of the repo I can enable submodules but when I try to run the same command using the github reference, it fails with the same error it gave me at the very beginning when submodules where not enabled. (See https://github.com/NixOS/nix/issues/4423 for more information on submodules and flakes).
 
-diff --git a/pkgs/development/libraries/readline/readline-8.2-patches.nix b/pkgs/development/libraries/readline/readline-8.2-patches.nix
-index 77d5c495bac1..37f9aeb8f7f7 100644
---- a/pkgs/development/libraries/readline/readline-8.2-patches.nix
-+++ b/pkgs/development/libraries/readline/readline-8.2-patches.nix
-@@ -11,4 +11,7 @@ patch: [
- (patch "008" "0smjjzhwxi2ibpdisnk53lh1pzgka6rhlqyh3662xy69v34ysxx1")
- (patch "009" "05m1fwbs7mbs3pz3pg87gbbayandrrcgaqawzliqb6g1jbk8b61x")
- (patch "010" "0k3vyrjs2g6y2cfs03l2gp37fhxgqpiwvxb1c7z4q88cbb32x3km")
-+(patch "011" "1msdahvz56l9m5m69a87zp2c7qrfv0dxwd09rj1697isgy83s0g0")
-+(patch "012" "1lybzig73pqpcbw79im0kn6299lkcbnh24yigygn5jm2sj7dz2kc")
-+(patch "013" "1a48lyrhvn6nbj5qhradfpbbs3md5maz7wb32yvaghvfgnak990y")
- ]
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. `git clone --recurse-submodules -j8 https://github.com/ElrohirGT/Gr-ficasComputador`
+2. `cd Gr-ficasComputador`
+3. `nix run '.?submodules=1#hornystein'`
+4. The 3rd command will probably fail in the compilation step of the program, this is fine. Is expected. What it I didn't expect was that when I try to run the same command without cloning the repo first, `nix run 'github:ElrohirGT/Gr-ficasComputador?submodules=1#hornystein'` it fails with:
+https://github.com/user-attachments/assets/cf80ffcd-6a05-432f-aaf5-49cb2da4bca5
+
+Which is exactly the same error I was getting before finding out you need to enable submodules in your flake command.
+
+### Expected behavior
+I expected the command `nix run '.?submodules=1#hornystein'` and `nix run 'github:ElrohirGT/Gr-ficasComputador?submodules=1#hornystein'` to be exactly the same in behaviour just that one uses the flake in . and the other downloads it.
+
+### Screenshots
+If applicable, add screenshots to help explain your problem.
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"aarch64-darwin"`
+ - host os: `Darwin 23.5.0, macOS 14.5`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.2`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/332073

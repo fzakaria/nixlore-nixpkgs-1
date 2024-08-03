@@ -1,15 +1,32 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gcsfuse: 2.3.2 -> 2.4.0
+Subject: Re: [PATCH 0/1] lug-helper: init at 2.18
 Date: Sat, 03 Aug 2024 14:57:21 +0000
-Message-ID: <331458.merged.1722697041@nixpkgs.nixlore.dev>
-In-Reply-To: <331458@nixpkgs.nixlore.dev>
-References: <331458@nixpkgs.nixlore.dev>
+Message-ID: <331526.rc1702802478@nixpkgs.nixlore.dev>
+In-Reply-To: <331526.patch.1a3888a088a0@nixpkgs.nixlore.dev>
+References: <331526@nixpkgs.nixlore.dev> <331526.patch.1a3888a088a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331458
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331526#discussion_r1702802478
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 021536ff84e70254b3873fe8d4e12b351f6b5067.
+> diff --git a/pkgs/by-name/lu/lug-helper/package.nix b/pkgs/by-name/lu/lug-helper/package.nix
+> @@ -0,0 +1,81 @@
+> [...]
+> +
+> +  buildInputs = [
+> +    bash
+> +    coreutils
+> +    findutils
+> +    zenity
+> +  ];
+> +  nativeBuildInputs = [
+
+nit
+```suggestion
+  ];
+
+  nativeBuildInputs = [
+```

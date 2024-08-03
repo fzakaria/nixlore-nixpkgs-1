@@ -1,15 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.strawberry-graphql: 0.236.0 -> 0.237.3
-Date: Sat, 03 Aug 2024 16:19:36 +0000
-Message-ID: <331916.merged.1722701976@nixpkgs.nixlore.dev>
-In-Reply-To: <331916@nixpkgs.nixlore.dev>
-References: <331916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] attract-mode: 2.6.2 -> 2.7.0-unstable-2024-08-02
+Date: Sat, 03 Aug 2024 16:19:54 +0000
+Message-ID: <331636.r2217092383@nixpkgs.nixlore.dev>
+In-Reply-To: <331636@nixpkgs.nixlore.dev>
+References: <331636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331916
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331636#pullrequestreview-2217092383
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26d22260e075f88d2e5821bd0f519a3642351354.
+Changes requested.
+
+LGTM % the update to now-merged PR.

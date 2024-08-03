@@ -1,29 +1,32 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "1nv0k32" <1nv0k32@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spoof-dpi: init at 0.10.4
-Date: Sat, 03 Aug 2024 12:54:27 +0000
-Message-ID: <331972.rc1702753516@nixpkgs.nixlore.dev>
-In-Reply-To: <331972.patch.b0dddd994ce5@nixpkgs.nixlore.dev>
-References: <331972@nixpkgs.nixlore.dev> <331972.patch.b0dddd994ce5@nixpkgs.nixlore.dev>
+Subject: Package request: alpaca-proxy
+Date: Sat, 03 Aug 2024 12:56:36 +0000
+Message-ID: <331982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331972#discussion_r1702753516
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331982
+X-GitHub-Login: 1nv0k32
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sp/spoof-dpi/package.nix b/pkgs/by-name/sp/spoof-dpi/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +buildGoModule rec {
-> +  pname = "spoof-dpi";
-> +  version = "0.10.4";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "xvzc";
-> +    repo = "SpoofDPI";
-> +    rev = "v${version}";
+**Project description**
 
-```suggestion
-    rev = "refs/tags/v${version}";
-```
+It's a forward proxy with PAC file support.
+
+**Metadata**
+
+* homepage URL: https://github.com/samuong/alpaca
+* source URL: https://github.com/samuong/alpaca
+* license: apache version 2.0
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331982

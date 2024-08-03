@@ -1,15 +1,15 @@
-From: "nbCloud91" <nbCloud91@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Recoll GUI: cannot open query results
-Date: Sat, 03 Aug 2024 05:51:52 +0000
-Message-ID: <304490.c2266422194@nixpkgs.nixlore.dev>
-In-Reply-To: <304490@nixpkgs.nixlore.dev>
-References: <304490@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] syncyomi: init at 1.1.1
+Date: Sat, 03 Aug 2024 12:30:19 +0000
+Message-ID: <304470.merged.1722688219@nixpkgs.nixlore.dev>
+In-Reply-To: <304470@nixpkgs.nixlore.dev>
+References: <304470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304490#issuecomment-2266422194
-X-GitHub-Login: nbCloud91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304470
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think this particular issue is resolved and thus can be closed?
+Merged into master as 9c658f47e67345811acccd8b9ae27be01781eb22.

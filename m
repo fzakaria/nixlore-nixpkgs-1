@@ -1,47 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "franzmondlichtmann" <franzmondlichtmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] telepresence2: 2.19.0 -> 2.19.1
-Date: Sat, 03 Aug 2024 05:39:31 +0000
-Message-ID: <331926.patch.c19698cb744e@nixpkgs.nixlore.dev>
-In-Reply-To: <331926@nixpkgs.nixlore.dev>
-References: <331926@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_protonvpn-gui_4.3.0_=E2=86=92_4.3.3?=
+Date: Sat, 03 Aug 2024 05:41:14 +0000
+Message-ID: <331927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331926/commits/c19698cb744ed60e447b2cab4667fd294488cb0e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331927
+X-GitHub-Login: franzmondlichtmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/telepresence2/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Protonvpn-gui has issues with connecting to a vpn server, in the sense that I need to manually enter a private key to unlock the vpn server. Entering a private key manually is not needed and not recommended from proton vpn official developers. I hope that a new version update will fix this problem.
 
-diff --git a/pkgs/tools/networking/telepresence2/default.nix b/pkgs/tools/networking/telepresence2/default.nix
-index 8dfcf19e5274..47c9f6dc1bca 100644
---- a/pkgs/tools/networking/telepresence2/default.nix
-+++ b/pkgs/tools/networking/telepresence2/default.nix
-@@ -27,13 +27,13 @@ let
- in
- buildGoModule rec {
-   pname = "telepresence2";
--  version = "2.19.0";
-+  version = "2.19.1";
- 
-   src = fetchFromGitHub {
-     owner = "telepresenceio";
-     repo = "telepresence";
-     rev = "v${version}";
--    hash = "sha256-hszaYU0bKd6gtQE57YaorAIZ4IKqoa2+PAgENUCBoVA=";
-+    hash = "sha256-gOoIvPvCc4wcTNhfsOGqYsvM2eibtDcvp986Dkx099A=";
-   };
- 
-   propagatedBuildInputs = [
-@@ -47,7 +47,7 @@ buildGoModule rec {
-     export CGO_ENABLED=0
-   '';
- 
--  vendorHash = "sha256-MMI44rfOk8BXxyxhb/OLKjwwe0Zc6UY3xkCbbBL4MS8=";
-+  vendorHash = "sha256-3FJ7doC+KIkSY3DZ7ObtlOtDZy0MsPp+Oh9zX1xmhKI=";
- 
-   ldflags = [
-     "-s" "-w" "-X=github.com/telepresenceio/telepresence/v2/pkg/version.Version=${src.rev}"
+- Package name: protonvpn-gui
+- Latest released version:  4.3.3 stable
+
+- Current version on the unstable channel: 4.3.0
+- Current version on the stable/release channel: 4.3.0
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@WolfangAukang
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/331927

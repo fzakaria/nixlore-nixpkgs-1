@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.bracex: 2.4 -> 2.5
-Date: Sat, 03 Aug 2024 14:28:14 +0000
-Message-ID: <332000.patch.e73ca083b976@nixpkgs.nixlore.dev>
-In-Reply-To: <332000@nixpkgs.nixlore.dev>
-References: <332000@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: remove hardcoded /build
+Date: Sat, 03 Aug 2024 14:28:26 +0000
+Message-ID: <331855.rc1702791364@nixpkgs.nixlore.dev>
+In-Reply-To: <331855.rc1702703482@nixpkgs.nixlore.dev>
+References: <331855@nixpkgs.nixlore.dev> <331855.rc1702703482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332000/commits/e73ca083b976cc12dacb9c1dc579e0e75e9cfa52
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331855#discussion_r1702791364
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/bracex/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+> @@ -178,7 +178,7 @@ buildPythonPackage rec {
+>  
+>    preCheck = ''
+>      # build/temp* refers to build_ext.build_temp (looked up in the build logs)
+> -    (cd /build/source/python/build/temp* ; ctest)
+> +    (cd ./build/temp* ; ctest)
 
-diff --git a/pkgs/development/python-modules/bracex/default.nix b/pkgs/development/python-modules/bracex/default.nix
-index 547adcd099a8..8149d1ad60f3 100644
---- a/pkgs/development/python-modules/bracex/default.nix
-+++ b/pkgs/development/python-modules/bracex/default.nix
-@@ -9,13 +9,13 @@
- 
- buildPythonPackage rec {
-   pname = "bracex";
--  version = "2.4";
-+  version = "2.5";
-   format = "pyproject";
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-on6vHfQs9WH+1Yt6jz/fEp0eoWqB4frdHReYm8Y4S+s=";
-+    hash = "sha256-ByXaUEXo036pWSqzYU2LVh4iw8X945ZGmb5nLgcqthE=";
-   };
- 
-   nativeBuildInputs = [ hatchling ];
+i based it on 
+
+https://github.com/NixOS/nixpkgs/blob/58df299b0de456c0019c3fd465eca1556f2045fe/pkgs/development/python-modules/triton/default.nix#L156

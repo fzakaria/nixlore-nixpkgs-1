@@ -1,23 +1,25 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_6_8,linux_6_9: remove
-Date: Sat, 03 Aug 2024 11:37:38 +0000
-Message-ID: <331717.rc1702714552@nixpkgs.nixlore.dev>
-In-Reply-To: <331717.rc1702673763@nixpkgs.nixlore.dev>
-References: <331717@nixpkgs.nixlore.dev> <331717.rc1702673763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mediawiki: Add phpPackage option
+Date: Sat, 03 Aug 2024 11:37:58 +0000
+Message-ID: <331887.rc1702714706@nixpkgs.nixlore.dev>
+In-Reply-To: <331887.patch.4051d5da8e8c@nixpkgs.nixlore.dev>
+References: <331887@nixpkgs.nixlore.dev> <331887.patch.4051d5da8e8c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331717#discussion_r1702714552
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331887#discussion_r1702714706
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/zfs/unstable.nix b/pkgs/os-specific/linux/zfs/unstable.nix
-> @@ -17,7 +17,7 @@ callPackage ./generic.nix args {
->    # check the release notes for compatible kernels
->    kernelCompatible = kernel.kernelOlder "6.11";
+> diff --git a/nixos/modules/services/web-apps/mediawiki.nix b/nixos/modules/services/web-apps/mediawiki.nix
+> @@ -205,6 +204,12 @@ in
 >  
-> -  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_9;
-> +  latestCompatibleLinuxPackages = linuxKernel.packages.linux_6_6;
+>        package = mkPackageOption pkgs "mediawiki" { };
+>  
+> +      # https://www.mediawiki.org/wiki/Compatibility
+> +      phpPackage = (mkPackageOption pkgs "php" { }) // {
+> +        default = if versionAtLeast cfg.package.version "1.42.0" then pkgs.php82 else pkgs.php81;
+> +        defaultText = literalExpression ''if versionAtLeast cfg.package.version "1.42.0" then pkgs.php82 else pkgs.php81'';
 
-Below are apparently a few 6.10 compat patches in `unstable.nix` that were approved by upstream.
+cfg here should be replaced by config.services.mediawiki

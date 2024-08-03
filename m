@@ -1,17 +1,15 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: add patch for hanging on shutdown
-Date: Sat, 03 Aug 2024 16:39:12 +0000
-Message-ID: <332011.c2266988693@nixpkgs.nixlore.dev>
-In-Reply-To: <332011@nixpkgs.nixlore.dev>
-References: <332011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.nutils: unbreak by adding missing deps; python312Packages.nutils-poly: init
+Date: Sat, 03 Aug 2024 16:40:23 +0000
+Message-ID: <331845.c2266992587@nixpkgs.nixlore.dev>
+In-Reply-To: <331845@nixpkgs.nixlore.dev>
+References: <331845@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332011#issuecomment-2266988693
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331845#issuecomment-2266992587
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @bjornfor Done.
-
-I meant the git commit message. (Run `git commit --amend && git push --force`)
+I pushed a change, hopefully it fixes the error on darwin

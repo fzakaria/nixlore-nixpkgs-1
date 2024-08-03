@@ -1,147 +1,49 @@
-From: "techknowlogick" <techknowlogick@gitea.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] railway: move to pkgs/by-name
-Date: Sat, 03 Aug 2024 04:31:13 +0000
-Message-ID: <331918.patch.9246489a8af4@nixpkgs.nixlore.dev>
-In-Reply-To: <331918@nixpkgs.nixlore.dev>
-References: <331918@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqlite-utils: 3.36 -> 3.37
+Date: Sat, 03 Aug 2024 04:37:29 +0000
+Message-ID: <331919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331918/commits/9246489a8af4a093f60460ce0e07e63072edcdfd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331919
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ra/railway/package.nix        | 49 ++++++++++++++++++++++
- pkgs/development/tools/railway/default.nix | 49 ----------------------
- pkgs/top-level/all-packages.nix            |  4 --
- 3 files changed, 49 insertions(+), 53 deletions(-)
- create mode 100644 pkgs/by-name/ra/railway/package.nix
- delete mode 100644 pkgs/development/tools/railway/default.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ra/railway/package.nix b/pkgs/by-name/ra/railway/package.nix
-new file mode 100644
-index 000000000000..5656ed8457ae
---- /dev/null
-+++ b/pkgs/by-name/ra/railway/package.nix
-@@ -0,0 +1,49 @@
-+{
-+  lib,
-+  darwin,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  openssl,
-+  stdenv,
-+}:
-+let
-+  inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
-+in
-+rustPlatform.buildRustPackage rec {
-+  pname = "railway";
-+  version = "3.11.2";
-+
-+  src = fetchFromGitHub {
-+    owner = "railwayapp";
-+    repo = "cli";
-+    rev = "v${version}";
-+    hash = "sha256-uYe/8FwiMFwxpKF3wz+EOz7OUjYV37RUG7kf1ZCZX1c=";
-+  };
-+
-+  cargoHash = "sha256-3CjKI3lIIa2H8F9Kc34NZr0D99D0aypFNwh+YPN/EZQ=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  buildInputs =
-+    [ openssl ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      CoreServices
-+      Security
-+      SystemConfiguration
-+    ];
-+
-+  OPENSSL_NO_VENDOR = 1;
-+
-+  meta = with lib; {
-+    mainProgram = "railway";
-+    description = "Railway.app CLI";
-+    homepage = "https://github.com/railwayapp/cli";
-+    changelog = "https://github.com/railwayapp/cli/releases/tag/v${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [
-+      Crafter
-+      techknowlogick
-+    ];
-+  };
-+}
-diff --git a/pkgs/development/tools/railway/default.nix b/pkgs/development/tools/railway/default.nix
-deleted file mode 100644
-index a7bf54716aaa..000000000000
---- a/pkgs/development/tools/railway/default.nix
-+++ /dev/null
-@@ -1,49 +0,0 @@
--{
--  lib,
--  rustPlatform,
--  fetchFromGitHub,
--  pkg-config,
--  openssl,
--  stdenv,
--  CoreServices,
--  Security,
--  SystemConfiguration,
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "railway";
--  version = "3.11.2";
--
--  src = fetchFromGitHub {
--    owner = "railwayapp";
--    repo = "cli";
--    rev = "v${version}";
--    hash = "sha256-uYe/8FwiMFwxpKF3wz+EOz7OUjYV37RUG7kf1ZCZX1c=";
--  };
--
--  cargoHash = "sha256-3CjKI3lIIa2H8F9Kc34NZr0D99D0aypFNwh+YPN/EZQ=";
--
--  nativeBuildInputs = [ pkg-config ];
--
--  buildInputs =
--    [ openssl ]
--    ++ lib.optionals stdenv.isDarwin [
--      CoreServices
--      Security
--      SystemConfiguration
--    ];
--
--  OPENSSL_NO_VENDOR = 1;
--
--  meta = with lib; {
--    mainProgram = "railway";
--    description = "Railway.app CLI";
--    homepage = "https://github.com/railwayapp/cli";
--    changelog = "https://github.com/railwayapp/cli/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [
--      Crafter
--      techknowlogick
--    ];
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 553bb6794a9d..c495cf3f1d2b 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -12045,10 +12045,6 @@ with pkgs;
- 
-   raider = callPackage ../applications/misc/raider { };
- 
--  railway = callPackage ../development/tools/railway {
--    inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
--  };
--
-   quota = if stdenv.isLinux then linuxquota else unixtools.quota;
- 
-   qvge = libsForQt5.callPackage ../applications/graphics/qvge { };
+changed to fetchfromgithub because `https://pypi.io/packages/source/s/sqlite-utils/sqlite-utils-3.37.tar.gz` 404s.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331919
+base-commit: 186194d87c5f7196f16eb92e19668c352e9ab199

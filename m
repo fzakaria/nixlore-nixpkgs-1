@@ -1,39 +1,40 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_10/11]_gnome.gnome-music:_46.0_=E2=86=92_46.1?=
-Date: Sat, 03 Aug 2024 10:14:02 +0000
-Message-ID: <331957.patch.637051873183@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_11/11]_libshumate:_1.2.2_=E2=86=92_1.2.3?=
+Date: Sat, 03 Aug 2024 10:14:03 +0000
+Message-ID: <331957.patch.5adfa811afa0@nixpkgs.nixlore.dev>
 In-Reply-To: <331957@nixpkgs.nixlore.dev>
 References: <331957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331957/commits/637051873183ce529d60308e8606ac5ed0837c9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331957/commits/5adfa811afa06876b3653beedf7a5bad88ae8c38
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-music/-/compare/46.0...46.1
+https://gitlab.gnome.org/GNOME/libshumate/-/compare/1.2.2...1.2.3
 ---
- pkgs/desktops/gnome/apps/gnome-music/default.nix | 4 ++--
+ pkgs/development/libraries/libshumate/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/apps/gnome-music/default.nix b/pkgs/desktops/gnome/apps/gnome-music/default.nix
-index 7def9a535d86..8808d5f32186 100644
---- a/pkgs/desktops/gnome/apps/gnome-music/default.nix
-+++ b/pkgs/desktops/gnome/apps/gnome-music/default.nix
-@@ -30,13 +30,13 @@
+diff --git a/pkgs/development/libraries/libshumate/default.nix b/pkgs/development/libraries/libshumate/default.nix
+index d0e6e95ad0c7..17783999b53c 100644
+--- a/pkgs/development/libraries/libshumate/default.nix
++++ b/pkgs/development/libraries/libshumate/default.nix
+@@ -22,14 +22,14 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "gnome-music";
--  version = "46.0";
-+  version = "46.1";
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "libshumate";
+-  version = "1.2.2";
++  version = "1.2.3";
  
-   format = "other";
+   outputs = [ "out" "dev" "devdoc" ];
+   outputBin = "devdoc"; # demo app
  
    src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-pFDVzgFokvavL4q3H8fDlDguIse2ILqSpuFc9mvF7F8=";
-+    hash = "sha256-Eb4tbCib5NxDOwxPtZo9rDvtAcf1oorualRBl6NTv/0=";
+     url = "mirror://gnome/sources/libshumate/${lib.versions.majorMinor finalAttrs.version}/libshumate-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-b1h1effy1gs40/RyfrGo0v6snL3AGOU/9fdyqGCPpEs=";
++    hash = "sha256-TMbNc/bYcVX2J2arY+WqzEc72aDONZBpMqz8g56WTAw=";
    };
  
-   nativeBuildInputs = [
+   depsBuildBuild = [

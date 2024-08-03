@@ -1,23 +1,15 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_6_8,linux_6_9: remove
-Date: Sat, 03 Aug 2024 14:28:58 +0000
-Message-ID: <331717.rc1702791670@nixpkgs.nixlore.dev>
-In-Reply-To: <331717.rc1702759450@nixpkgs.nixlore.dev>
-References: <331717@nixpkgs.nixlore.dev> <331717.rc1702759450@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Linux kernel updates 2024-08-03
+Date: Sat, 03 Aug 2024 14:31:15 +0000
+Message-ID: <331938.merged.1722695475@nixpkgs.nixlore.dev>
+In-Reply-To: <331938@nixpkgs.nixlore.dev>
+References: <331938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331717#discussion_r1702791670
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331938
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/linux-kernels.nix b/pkgs/top-level/linux-kernels.nix
-> @@ -279,8 +257,6 @@ in {
->      linux_5_15_hardened = hardenedKernelFor kernels.linux_5_15 { };
->      linux_6_1_hardened = hardenedKernelFor kernels.linux_6_1 { };
->      linux_6_6_hardened = hardenedKernelFor kernels.linux_6_6 { };
-> -    linux_6_8_hardened = hardenedKernelFor kernels.linux_6_8 { };
-> -    linux_6_9_hardened = hardenedKernelFor kernels.linux_6_9 { };
-
-No worries, fixed!
+Merged into master as ac1932a7b1251ec7c8ca2b61196b79bd721011d1.

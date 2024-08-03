@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] qemu: add user space emulator only variant
-Date: Sat, 03 Aug 2024 14:36:57 +0000
-Message-ID: <314998.rc1702794539@nixpkgs.nixlore.dev>
+Date: Sat, 03 Aug 2024 14:56:59 +0000
+Message-ID: <314998.rc1702802390@nixpkgs.nixlore.dev>
 In-Reply-To: <314998.rc1701944214@nixpkgs.nixlore.dev>
 References: <314998@nixpkgs.nixlore.dev> <314998.rc1701944214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314998#discussion_r1702794539
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314998#discussion_r1702802390
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                      "riscv32-linux" "riscv64-linux"
 > +                    ] else null)
 
-I agree that this is nicer.  I'll have a quick look at Hexagon.
+Hexagon builds fine for me on aarch64-linux?

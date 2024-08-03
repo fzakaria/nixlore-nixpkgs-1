@@ -1,57 +1,47 @@
-From: "ElrohirGT" <ElrohirGT@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Enabling submodules for self doesn't work when referencing github repo from `nix run`
-Date: Sat, 03 Aug 2024 20:41:27 +0000
-Message-ID: <332073@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pdf4tcl: init at 0.9.4
+Date: Sat, 03 Aug 2024 20:56:32 +0000
+Message-ID: <332074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332073
-X-GitHub-Login: ElrohirGT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332074
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I'm trying to make available a rust program I made using nix and flakes. The problem is when I'm inside a local copy of the repo I can enable submodules but when I try to run the same command using the github reference, it fails with the same error it gave me at the very beginning when submodules where not enabled. (See https://github.com/NixOS/nix/issues/4423 for more information on submodules and flakes).
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `git clone --recurse-submodules -j8 https://github.com/ElrohirGT/Gr-ficasComputador`
-2. `cd Gr-ficasComputador`
-3. `nix run '.?submodules=1#hornystein'`
-4. The 3rd command will probably fail in the compilation step of the program, this is fine. Is expected. What it I didn't expect was that when I try to run the same command without cloning the repo first, `nix run 'github:ElrohirGT/Gr-ficasComputador?submodules=1#hornystein'` it fails with:
-https://github.com/user-attachments/assets/cf80ffcd-6a05-432f-aaf5-49cb2da4bca5
+## Things done
 
-Which is exactly the same error I was getting before finding out you need to enable submodules in your flake command.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Expected behavior
-I expected the command `nix run '.?submodules=1#hornystein'` and `nix run 'github:ElrohirGT/Gr-ficasComputador?submodules=1#hornystein'` to be exactly the same in behaviour just that one uses the flake in . and the other downloads it.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"aarch64-darwin"`
- - host os: `Darwin 23.5.0, macOS 14.5`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.18.2`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/332073
+GitHub: https://github.com/NixOS/nixpkgs/pull/332074
+base-commit: 556410f4f8ca36eb56486d67e7467e20ec4d8e84

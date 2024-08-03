@@ -1,51 +1,121 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.torchmetrics: 1.4.0.post0 -> 1.4.1 + cleaning
-Date: Sat, 03 Aug 2024 11:42:32 +0000
-Message-ID: <331968@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.torchmetrics: 1.4.0.post0 -> 1.4.1 + cleaning
+Date: Sat, 03 Aug 2024 11:42:33 +0000
+Message-ID: <331968.patch.e495b302820f@nixpkgs.nixlore.dev>
+In-Reply-To: <331968@nixpkgs.nixlore.dev>
+References: <331968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331968
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331968/commits/e495b302820f1a06e935f6179eef0e7960f1bd50
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff:
+https://github.com/Lightning-AI/torchmetrics/compare/refs/tags/v1.4.0.post0...v1.4.1
 
-Changelog: https://github.com/Lightning-AI/torchmetrics/releases/tag/v1.4.1
-
-cc @SomeoneSerge
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog:
+https://github.com/Lightning-AI/torchmetrics/releases/tag/v1.4.1
 ---
+ .../python-modules/torchmetrics/default.nix   | 40 +++++++++++--------
+ 1 file changed, 23 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331968
-base-commit: 68978e252770aeca58e9a0306a165a6734130ccc
+diff --git a/pkgs/development/python-modules/torchmetrics/default.nix b/pkgs/development/python-modules/torchmetrics/default.nix
+index b0e0e46a303c..a98c7178fe71 100644
+--- a/pkgs/development/python-modules/torchmetrics/default.nix
++++ b/pkgs/development/python-modules/torchmetrics/default.nix
+@@ -1,28 +1,35 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchFromGitHub,
+   pythonOlder,
++  fetchFromGitHub,
++
++  # dependencies
+   numpy,
+   lightning-utilities,
+-  cloudpickle,
+-  scikit-learn,
+-  scikit-image,
+   packaging,
+   pretty-errors,
+-  psutil,
+-  py-deprecate,
++
++  # buildInputs
+   torch,
++
++  # checks
++  cloudpickle,
++  psutil,
+   pytestCheckHook,
+-  torchmetrics,
+-  pytorch-lightning,
+   pytest-doctestplus,
+   pytest-xdist,
++  pytorch-lightning,
++  scikit-image,
++  scikit-learn,
++
++  # passthru
++  torchmetrics,
+ }:
+ 
+ let
+   pname = "torchmetrics";
+-  version = "1.4.0.post0";
++  version = "1.4.1";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -34,7 +41,7 @@ buildPythonPackage {
+     owner = "Lightning-AI";
+     repo = "torchmetrics";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-tQqlLfdk8rSJqwR3rC7kqnM+pLFYZSPHfI7RmIi2Iq4=";
++    hash = "sha256-NOxj1vVY9ynCS/Pf6V+ONNx50jjKqfkhzYbc60Sf4Qw=";
+   };
+ 
+   dependencies = [
+@@ -42,21 +49,20 @@ buildPythonPackage {
+     lightning-utilities
+     packaging
+     pretty-errors
+-    py-deprecate
+   ];
+ 
+   # Let the user bring their own instance
+   buildInputs = [ torch ];
+ 
+   nativeCheckInputs = [
+-    pytorch-lightning
+-    scikit-learn
+-    scikit-image
+     cloudpickle
+     psutil
+     pytestCheckHook
+     pytest-doctestplus
+     pytest-xdist
++    pytorch-lightning
++    scikit-image
++    scikit-learn
+   ];
+ 
+   # A cyclic dependency in: integrations/test_lightning.py
+@@ -86,11 +92,11 @@ buildPythonPackage {
+ 
+   pythonImportsCheck = [ "torchmetrics" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Machine learning metrics for distributed, scalable PyTorch applications (used in pytorch-lightning)";
+     homepage = "https://lightning.ai/docs/torchmetrics/";
+     changelog = "https://github.com/Lightning-AI/torchmetrics/releases/tag/v${version}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ SomeoneSerge ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ SomeoneSerge ];
+   };
+ }

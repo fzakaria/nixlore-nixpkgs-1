@@ -1,17 +1,17 @@
-From: "heyimnova" <heyimnova@users.noreply.github.com>
+From: "toonn" <toonn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] quickgui: 1.2.8 -> 1.2.10
-Date: Fri, 02 Aug 2024 17:05:02 +0000
-Message-ID: <323381.r2216042898@nixpkgs.nixlore.dev>
-In-Reply-To: <323381@nixpkgs.nixlore.dev>
-References: <323381@nixpkgs.nixlore.dev>
+Subject: Re: Another call for Darwin maintainers
+Date: Sat, 03 Aug 2024 10:29:06 +0000
+Message-ID: <323144.c2266668219@nixpkgs.nixlore.dev>
+In-Reply-To: <323144@nixpkgs.nixlore.dev>
+References: <323144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323381#pullrequestreview-2216042898
-X-GitHub-Login: heyimnova
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2266668219
+X-GitHub-Login: toonn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+@jwiegley, invited. Welcome to the team!
 
-Reviewed-by: heyimnova <heyimnova@users.noreply.github.com>
+(I made heavy use of your Nix setup for Haskell when I started out, thank you! <3)

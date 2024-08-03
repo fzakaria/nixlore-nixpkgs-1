@@ -1,15 +1,15 @@
-From: "vringar" <vringar@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ghidra-extensions.ret-sync: init at unstable-2024-05-29
-Date: Thu, 01 Aug 2024 11:16:40 +0000
-Message-ID: <315672.c2262786554@nixpkgs.nixlore.dev>
-In-Reply-To: <315672@nixpkgs.nixlore.dev>
-References: <315672@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] live-server: init at 1.2.1
+Date: Sat, 03 Aug 2024 19:13:47 +0000
+Message-ID: <315940.c2267106979@nixpkgs.nixlore.dev>
+In-Reply-To: <315940@nixpkgs.nixlore.dev>
+References: <315940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315672#issuecomment-2262786554
-X-GitHub-Login: vringar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315940#issuecomment-2267106979
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just ran `nixpkgs-review pr 315672` and realized that this PR requires #329272 as the build script in its current form is not very usable
+Big thanks for @philiptaron on https://github.com/NixOS/nixpkgs/pull/330279 for contributing a better (and maintained) alternative to this `live-server` project (Luckily both projects share the same attribute path, so a merge conflict was observed).

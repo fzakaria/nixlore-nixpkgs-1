@@ -1,19 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] febio: 3.6 -> 4.7; febio-studio: 1.6.1 -> 2.7
-Date: Sat, 03 Aug 2024 17:04:15 +0000
-Message-ID: <331864.r2217117960@nixpkgs.nixlore.dev>
-In-Reply-To: <331864@nixpkgs.nixlore.dev>
-References: <331864@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] switcheroo: add missing imagemagick dependency
+Date: Sat, 03 Aug 2024 17:04:35 +0000
+Message-ID: <332027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331864#pullrequestreview-2217117960
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332027
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #331334.
 
-Gave a thorough build check.
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332027
+base-commit: 71bc87260cff4aad71e402f996a768f94faf0587

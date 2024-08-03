@@ -1,15 +1,15 @@
-From: "SpiderUnderUrBed" <SpiderUnderUrBed@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Second monitor stops working after nvidia update
-Date: Fri, 02 Aug 2024 08:41:48 +0000
-Message-ID: <324252.c2264874594@nixpkgs.nixlore.dev>
-In-Reply-To: <324252@nixpkgs.nixlore.dev>
-References: <324252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.python-ulid: 2.2.0 -> 2.7.0
+Date: Sat, 03 Aug 2024 00:43:11 +0000
+Message-ID: <324498.merged.1722645791@nixpkgs.nixlore.dev>
+In-Reply-To: <324498@nixpkgs.nixlore.dev>
+References: <324498@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324252#issuecomment-2264874594
-X-GitHub-Login: SpiderUnderUrBed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324498
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#331013 Anyone else getting this issue?
+Merged into python-updates as 21ebd36bf2fcb63609771af3adad10bfab0ca93e.

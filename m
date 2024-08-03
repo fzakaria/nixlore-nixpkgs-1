@@ -1,15 +1,19 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "BashBandito" <BashBandito@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] activemq: 5.18.3 -> 6.1.2
-Date: Fri, 12 Jul 2024 00:07:30 +0000
-Message-ID: <268365.merged.1720742850@nixpkgs.nixlore.dev>
-In-Reply-To: <268365@nixpkgs.nixlore.dev>
-References: <268365@nixpkgs.nixlore.dev>
+Subject: Re: Betterbird not minimizing to system tray
+Date: Sat, 03 Aug 2024 05:33:28 +0000
+Message-ID: <268383.c2266385830@nixpkgs.nixlore.dev>
+In-Reply-To: <268383@nixpkgs.nixlore.dev>
+References: <268383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268365
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268383#issuecomment-2266385830
+X-GitHub-Login: BashBandito
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7f2e256524774fc7cf79d74e60955483d7b8b4b0.
+I also have this issue and noticed more with both betterbird packages.
+
+- System tray icon doesn't work
+- Cannot run betterbird independently of and simultaneously with Thunderbird
+- betterbird-unwrapped package doesn't produce an app icon.

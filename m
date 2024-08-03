@@ -1,56 +1,62 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij2000@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] tdl: 0.17.1 -> 0.17.3
-Date: Sat, 03 Aug 2024 06:01:40 +0000
-Message-ID: <331930@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] tdl: 0.17.1 -> 0.17.3
+Date: Sat, 03 Aug 2024 06:01:41 +0000
+Message-ID: <331930.patch.fbf37bf31e91@nixpkgs.nixlore.dev>
+In-Reply-To: <331930@nixpkgs.nixlore.dev>
+References: <331930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331930/commits/fbf37bf31e9165fd3eab02202bd7d66e0b07f2b9
 X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-- bumped tdl to 0.17.3, changes https://github.com/iyear/tdl/compare/v0.17.1...v0.17.3
-- explicitly builds only the main package (the other subpackages are unnecessary and are failing due to a replace directive)
+nixfmt-rfc-style fmt
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-  ```
-  $ nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"
-  1 package built:
-  tdl
-  ```
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc: @Ligthiago
-
+Signed-off-by: phanirithvij <phanirithvij2000@gmail.com>
 ---
+ pkgs/by-name/td/tdl/package.nix | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331930
-base-commit: 99220b7a17085327d1fab027a0d2e0e0429295be
+diff --git a/pkgs/by-name/td/tdl/package.nix b/pkgs/by-name/td/tdl/package.nix
+index 69e11b61d5b0..937fb0282441 100644
+--- a/pkgs/by-name/td/tdl/package.nix
++++ b/pkgs/by-name/td/tdl/package.nix
+@@ -1,19 +1,20 @@
+-{ lib
+-, buildGoModule
+-, fetchFromGitHub
++{
++  lib,
++  buildGoModule,
++  fetchFromGitHub,
+ }:
+ buildGoModule rec {
+   pname = "tdl";
+-  version = "0.17.1";
++  version = "0.17.3";
+ 
+   src = fetchFromGitHub {
+     owner = "iyear";
+     repo = "tdl";
+     rev = "v${version}";
+-    hash = "sha256-qyoZqd6VLiq8L4p4ubKIM6HWJdn7SaQDQN9kIArbnls=";
++    hash = "sha256-PX6Ja7o7K/iq7hqn0g9jZHPPRp97sHau1Xd37m8RD2A=";
+   };
+ 
+-  vendorHash = "sha256-Xfd98qce/xThwF+dssNznny8FgrORGsAhDALfW9bWEQ=";
++  vendorHash = "sha256-NNTIigd8Gm+7jJzhizaRHc4jLwO7QKhFh4ce0lrYBh4=";
+ 
+   ldflags = [
+     "-s"
+@@ -21,6 +22,9 @@ buildGoModule rec {
+     "-X=github.com/iyear/tdl/pkg/consts.Version=${version}"
+   ];
+ 
++  # Filter out the main executable
++  subPackages = [ "." ];
++
+   # Requires network access
+   doCheck = false;
+ 

@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] goxel: 0.15.0 -> 0.15.1
-Date: Sat, 03 Aug 2024 18:28:42 +0000
-Message-ID: <332046@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goxel: 0.15.0 -> 0.15.1
+Date: Sat, 03 Aug 2024 18:28:43 +0000
+Message-ID: <331949.c2267095246@nixpkgs.nixlore.dev>
+In-Reply-To: <331949@nixpkgs.nixlore.dev>
+References: <331949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332046
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331949#issuecomment-2267095246
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #331949.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332046
-base-commit: 71bc87260cff4aad71e402f996a768f94faf0587
+Successfully created backport PR for `release-24.05`:
+- #332046

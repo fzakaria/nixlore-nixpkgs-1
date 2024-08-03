@@ -1,29 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "jsqu4re" <jsqu4re@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add sphinx immaterial theme at version 0.11.11
-Date: Sat, 03 Aug 2024 12:38:51 +0000
-Message-ID: <319350.rc1702745821@nixpkgs.nixlore.dev>
+Date: Sat, 03 Aug 2024 17:32:33 +0000
+Message-ID: <319350.c2267081072@nixpkgs.nixlore.dev>
 In-Reply-To: <319350@nixpkgs.nixlore.dev>
 References: <319350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319350#discussion_r1702745821
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319350#issuecomment-2267081072
+X-GitHub-Login: jsqu4re
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinx-immaterial/default.nix b/pkgs/development/python-modules/sphinx-immaterial/default.nix
-> @@ -0,0 +1,67 @@
-> [...]
-> +  src = fetchFromGitHub {
-> +    owner = "jbms";
-> +    repo = "sphinx-immaterial";
-> +    rev = "v${version}";
-> +    sha256 = "sha256-Wcc3Bkp9i3L9gxNVZO/+8rvAGzH6I+XRO8kzbVYbT4k=";
-> +  };
-> +
-> +  propagatedBuildInputs = [
-
-```suggestion
-  dependencies = [
-```
+Thanks for the review! I ll check the changes, test a bit and update the PR to the newest version

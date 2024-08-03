@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nginxModules.vod: 1.32 -> 1.33
-Date: Sat, 03 Aug 2024 01:56:20 +0000
-Message-ID: <331428.merged.1722650180@nixpkgs.nixlore.dev>
-In-Reply-To: <331428@nixpkgs.nixlore.dev>
-References: <331428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_xanmod, linux_xanmod_latest: 2024-07-28
+Date: Sat, 03 Aug 2024 02:12:32 +0000
+Message-ID: <331144.c2266332336@nixpkgs.nixlore.dev>
+In-Reply-To: <331144@nixpkgs.nixlore.dev>
+References: <331144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331428
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331144#issuecomment-2266332336
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9cb6d0342ec8056d11e48b0b3969ba3fe6766f91.
+Got lost in gaming rather than actually merging this when trying it out again, sorry for the delay :'D

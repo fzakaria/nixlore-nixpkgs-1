@@ -1,124 +1,48 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diagnostic-languageserver: migrate from mkYarnPackage
-Date: Sat, 03 Aug 2024 04:00:58 +0000
-Message-ID: <331910.patch.e8a6875398a7@nixpkgs.nixlore.dev>
-In-Reply-To: <331910@nixpkgs.nixlore.dev>
-References: <331910@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] auto-changelog: remove usage of mkYarnPackage
+Date: Sat, 03 Aug 2024 04:01:28 +0000
+Message-ID: <331911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331910/commits/e8a6875398a763309440b241867a30accb9a9564
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331911
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../di/diagnostic-languageserver/package.json | 33 ------------------
- .../di/diagnostic-languageserver/package.nix  | 34 +++++++++++--------
- 2 files changed, 19 insertions(+), 48 deletions(-)
- delete mode 100644 pkgs/by-name/di/diagnostic-languageserver/package.json
+## Description of changes
+Part of #324246
 
-diff --git a/pkgs/by-name/di/diagnostic-languageserver/package.json b/pkgs/by-name/di/diagnostic-languageserver/package.json
-deleted file mode 100644
-index 17483d559a2f..000000000000
---- a/pkgs/by-name/di/diagnostic-languageserver/package.json
-+++ /dev/null
-@@ -1,33 +0,0 @@
--{
--  "name": "diagnostic-languageserver",
--  "version": "1.15.0",
--  "description": "diagnostic language server",
--  "main": "./lib/index.js",
--  "repository": "git@github.com:iamcco/diagnostic-languageserver.git",
--  "author": "iamcco <ooiss@qq.com>",
--  "license": "MIT",
--  "scripts": {
--    "build": "tsc -p ./",
--    "watch": "tsc -w -p ./"
--  },
--  "bin": {
--    "diagnostic-languageserver": "./bin/index.js"
--  },
--  "dependencies": {
--    "commander": "^5.1.0",
--    "find-up": "^4.1.0",
--    "lodash": "^4.17.15",
--    "rxjs": "^6.5.5",
--    "tempy": "^0.7.1",
--    "tslib": "^1.11.2",
--    "vscode-languageserver": "^6.1.1",
--    "vscode-languageserver-textdocument": "^1.0.1",
--    "vscode-uri": "^2.1.1"
--  },
--  "devDependencies": {
--    "@types/lodash": "^4.14.150",
--    "@types/node": "^11.11.3",
--    "ignore": "^5.1.8",
--    "typescript": "^3.8.3"
--  }
--}
-diff --git a/pkgs/by-name/di/diagnostic-languageserver/package.nix b/pkgs/by-name/di/diagnostic-languageserver/package.nix
-index 81d99c83ac9f..85f35db24ec9 100644
---- a/pkgs/by-name/di/diagnostic-languageserver/package.nix
-+++ b/pkgs/by-name/di/diagnostic-languageserver/package.nix
-@@ -1,41 +1,45 @@
- {
-   lib,
--  mkYarnPackage,
-+  stdenv,
-   fetchYarnDeps,
-   fetchFromGitHub,
--  nix-update-script
--}: mkYarnPackage rec {
-+  nix-update-script,
-+  yarnConfigHook,
-+  yarnBuildHook,
-+  npmHooks,
-+  nodejs,
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "diagnostic-languageserver";
-   version = "1.15.0";
- 
-   src = fetchFromGitHub {
-     owner = "iamcco";
-     repo = "diagnostic-languageserver";
--    rev = "v${version}";
-+    rev = "v${finalAttrs.version}";
-     hash = "sha256-EFkvxMvtA5L6ZiDxrZxGnNAphNn/P3ra6ZrslplScZg=";
-   };
- 
--  packageJSON = ./package.json;
--  offlineCache = fetchYarnDeps {
--    yarnLock = "${src}/yarn.lock";
-+  yarnOfflineCache = fetchYarnDeps {
-+    yarnLock = "${finalAttrs.src}/yarn.lock";
-     hash = "sha256-T8ppt8EDljtMhGp9i0VleU2Nw3tJexE2ufT6C4EtAz0=";
-   };
- 
--  buildPhase = ''
--    runHook preBuild
--    yarn --offline build
--    runHook postBuild
--  '';
--  doDist = false;
-+  nativeBuildInputs = [
-+    yarnConfigHook
-+    yarnBuildHook
-+    npmHooks.npmInstallHook
-+    nodejs
-+  ];
- 
-   passthru.updateScript = nix-update-script { };
- 
-   meta = {
-     description = "General purpose Language Server that integrate with linter to support diagnostic features";
-     homepage = "https://github.com/iamcco/diagnostic-languageserver";
--    changelog = "https://github.com/iamcco/diagnostic-languageserver/releases/tag/v${version}";
-+    changelog = "https://github.com/iamcco/diagnostic-languageserver/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.mit;
-     mainProgram = "diagnostic-languageserver";
-     maintainers = with lib.maintainers; [ pyrox0 ];
-   };
--}
-+})
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/331911
+base-commit: e32d4c5654399d6bf0f724b9114fb76363bdd660

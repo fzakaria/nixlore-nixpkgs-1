@@ -1,17 +1,29 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Linux kernel updates 2024-08-03
-Date: Sat, 03 Aug 2024 19:00:30 +0000
-Message-ID: <331938.c2267102286@nixpkgs.nixlore.dev>
-In-Reply-To: <331938@nixpkgs.nixlore.dev>
-References: <331938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] diagnostic-languageserver: migrate from mkYarnPackage
+Date: Sat, 03 Aug 2024 19:03:28 +0000
+Message-ID: <331910.rc1702862167@nixpkgs.nixlore.dev>
+In-Reply-To: <331910.patch.e8a6875398a7@nixpkgs.nixlore.dev>
+References: <331910@nixpkgs.nixlore.dev> <331910.patch.e8a6875398a7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331938#issuecomment-2267102286
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331910#discussion_r1702862167
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Noticed a lot of `cc1: warning: /nix/store/3kck86kxnqggi7610zf0wl7xxj49zs9a-linux-6.10.3.tar.xz: not a directory` spamming the log when building linux_6_10. Anything wrong?
+> diff --git a/pkgs/by-name/di/diagnostic-languageserver/package.nix b/pkgs/by-name/di/diagnostic-languageserver/package.nix
+> @@ -1,10 +1,15 @@
+> [...]
+> -}: mkYarnPackage rec {
+> +  nix-update-script,
+> +  yarnConfigHook,
+> +  yarnBuildHook,
+> +  npmHooks,
+> +  nodejs,
+> +}:
+> +stdenv.mkDerivation rec {
 
-Edit: also present on all 6.10+ versions.
+```suggestion
+stdenv.mkDerivation (finalAttrs: {
+```

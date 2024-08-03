@@ -1,52 +1,45 @@
-From: "pogoba" <pogoba@users.noreply.github.com>
+From: "Pogobanane" <aenderboy@gmx.de>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/1]_gitlab-shell:_rename_bin/{install,_check}_to_gitlab?= =?utf-8?q?-shell-{install,_c=E2=80=A6?=
-Date: Sat, 03 Aug 2024 11:41:53 +0000
-Message-ID: <331967@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gitlab-shell: rename bin/{install, check} to gitlab-shell-{install, check}
+Date: Sat, 03 Aug 2024 11:41:54 +0000
+Message-ID: <331967.patch.c2ff229e5606@nixpkgs.nixlore.dev>
+In-Reply-To: <331967@nixpkgs.nixlore.dev>
+References: <331967@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331967
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331967/commits/c2ff229e560645ca22853c5fd60d55e905da63c3
 X-GitHub-Login: pogoba
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-gitlab-shell/bin/install shadows coreutils/bin/install. Hence we should rename gitlab-shells install to `gitlab-shell-install`. For consistency i did the same for the `update` binary, even if there are not a lot of conflicts for it in nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [x] [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-Tests via `nix-build --check -A nixosTests.gitlab` succeed.
-
 ---
+ nixos/modules/services/misc/gitlab.nix                          | 2 +-
+ .../version-management/gitlab/gitlab-shell/default.nix          | 2 ++
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331967
-base-commit: dcdca3c560e89589960ffb7dea0c5dd2448d93dc
+diff --git a/nixos/modules/services/misc/gitlab.nix b/nixos/modules/services/misc/gitlab.nix
+index 1f47dba411ac..9fd6014f2c71 100644
+--- a/nixos/modules/services/misc/gitlab.nix
++++ b/nixos/modules/services/misc/gitlab.nix
+@@ -1338,7 +1338,7 @@ in {
+           ln -sf ${cableYml} ${cfg.statePath}/config/cable.yml
+           ln -sf ${resqueYml} ${cfg.statePath}/config/resque.yml
+ 
+-          ${cfg.packages.gitlab-shell}/bin/install
++          ${cfg.packages.gitlab-shell}/bin/gitlab-shell-install
+ 
+           ${optionalString cfg.smtp.enable ''
+               install -m u=rw ${smtpSettings} ${cfg.statePath}/config/initializers/smtp_settings.rb
+diff --git a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+index ff0c06abe0dc..eaaba0d4bd32 100644
+--- a/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
++++ b/pkgs/applications/version-management/gitlab/gitlab-shell/default.nix
+@@ -22,6 +22,8 @@ buildGoModule rec {
+ 
+   postInstall = ''
+     cp -r "$NIX_BUILD_TOP/source"/bin/* $out/bin
++    mv $out/bin/install $out/bin/gitlab-shell-install
++    mv $out/bin/check $out/bin/gitlab-shell-check
+     cp -r "$NIX_BUILD_TOP/source"/{support,VERSION} $out/
+   '';
+   doCheck = false;

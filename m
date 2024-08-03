@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] freesasa: init at 2.1.2; python312Packages.freesasa: init at 2.2.1
-Date: Sat, 03 Aug 2024 01:10:56 +0000
-Message-ID: <330184.r2216567028@nixpkgs.nixlore.dev>
-In-Reply-To: <330184@nixpkgs.nixlore.dev>
-References: <330184@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslang: add dev and lib outputs to prevent cross comp issues
+Date: Sat, 03 Aug 2024 02:11:18 +0000
+Message-ID: <330065.c2266331946@nixpkgs.nixlore.dev>
+In-Reply-To: <330065@nixpkgs.nixlore.dev>
+References: <330065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330184#pullrequestreview-2216567028
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330065#issuecomment-2266331946
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+Drafting until the situation in https://github.com/NixOS/nixpkgs/pull/330785 is cleared up.

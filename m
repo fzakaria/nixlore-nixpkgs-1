@@ -1,51 +1,82 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/2]_python312Packages.azure-mgmt-servicefabricmanagedcl?= =?utf-8?q?usters:_1.0.0_->_2=E2=80=A6?=
-Date: Sat, 03 Aug 2024 16:28:38 +0000
-Message-ID: <332024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.azure-mgmt-servicefabricmanagedclusters: 1.0.0 -> 2.0.0
+Date: Sat, 03 Aug 2024 16:28:39 +0000
+Message-ID: <332024.patch.40d5c92d3629@nixpkgs.nixlore.dev>
+In-Reply-To: <332024@nixpkgs.nixlore.dev>
+References: <332024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332024/commits/40d5c92d362928dc4aebf5d5a14a277e51e77095
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-….0.0
-
 Changelog: https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-servicefabricmanagedclusters_2.0.0/sdk/servicefabricmanagedclusters/azure-mgmt-servicefabricmanagedclusters/CHANGELOG.md
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../default.nix                               | 32 +++++++++++--------
+ 1 file changed, 18 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332024
-base-commit: 03dfa4c1da21801992e8d6cb8ab49289923a88bc
+diff --git a/pkgs/development/python-modules/azure-mgmt-servicefabricmanagedclusters/default.nix b/pkgs/development/python-modules/azure-mgmt-servicefabricmanagedclusters/default.nix
+index f506c38f2f84..a39b2f3ed329 100644
+--- a/pkgs/development/python-modules/azure-mgmt-servicefabricmanagedclusters/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-servicefabricmanagedclusters/default.nix
+@@ -1,40 +1,44 @@
+ {
+   lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  msrest,
+-  msrestazure,
+   azure-common,
+   azure-mgmt-core,
++  buildPythonPackage,
++  fetchPypi,
++  isodate,
++  pythonOlder,
++  setuptools,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "azure-mgmt-servicefabricmanagedclusters";
+-  version = "1.0.0";
+-  format = "setuptools";
++  version = "2.0.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    extension = "zip";
+-    hash = "sha256-EJyjolHrt92zWg+IKWFKTapwZaFrwTtSyEIu5/mZXOg=";
++    hash = "sha256-Bw+pMc0H9Gk8t4vaaOgwSMZ/zqzUJHGZ7keH+ylZnVw=";
+   };
+ 
+-  propagatedBuildInputs = [
+-    msrest
+-    msrestazure
++  build-system = [ setuptools ];
++
++  dependencies = [
++    isodate
+     azure-common
+     azure-mgmt-core
+   ];
+ 
+   pythonNamespaces = [ "azure.mgmt" ];
+ 
+-  # has no tests
++  # Module has tests in mono-repo
+   doCheck = false;
+ 
+   meta = with lib; {
+     description = "This is the Microsoft Azure Service Fabric Cluster Management Client Library";
+-    homepage = "https://github.com/Azure/azure-sdk-for-python";
++    homepage = "https://github.com/Azure/azure-sdk-for-python/tree/main/sdk/servicefabricmanagedclusters/azure-mgmt-servicefabricmanagedclusters";
++    changelog = "https://github.com/Azure/azure-sdk-for-python/blob/azure-mgmt-servicefabricmanagedclusters_${version}/sdk/servicefabricmanagedclusters/azure-mgmt-servicefabricmanagedclusters/CHANGELOG.md";
+     license = licenses.mit;
+-    maintainers = [ ];
++    maintainers = with maintainers; [ ];
+   };
+ }

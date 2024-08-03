@@ -1,8 +1,8 @@
 From: "Vcele" <Vcele@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] proxtx-clipper: init at unstable-2024-02-17
-Date: Sat, 03 Aug 2024 16:01:34 +0000
-Message-ID: <324571.closed.1722700894@nixpkgs.nixlore.dev>
+Date: Sat, 03 Aug 2024 16:03:46 +0000
+Message-ID: <324571.reopened.1722701026@nixpkgs.nixlore.dev>
 In-Reply-To: <324571@nixpkgs.nixlore.dev>
 References: <324571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

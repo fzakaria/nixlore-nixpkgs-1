@@ -1,17 +1,62 @@
-From: "Craftzman7" <Craftzman7@users.noreply.github.com>
+From: "pulpo" <pulpo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] railway: 3.11.1 -> 3.11.2
-Date: Sat, 03 Aug 2024 14:53:46 +0000
-Message-ID: <331918.r2217069064@nixpkgs.nixlore.dev>
-In-Reply-To: <331918@nixpkgs.nixlore.dev>
-References: <331918@nixpkgs.nixlore.dev>
+Subject: Build failure: python312Packages.pykeepass
+Date: Sat, 03 Aug 2024 14:54:00 +0000
+Message-ID: <332010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331918#pullrequestreview-2217069064
-X-GitHub-Login: Craftzman7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332010
+X-GitHub-Login: pulpo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Steps To Reproduce
 
-Reviewed-by: Craftzman7 <Craftzman7@users.noreply.github.com>
+Steps to reproduce the behavior:
+1. build *python312Packages.pykeepass*
+
+### Build log
+```
+error: builder for '/nix/store/1w0f9sx43mwjzi25v0f29vjlcqw7k04k-source.drv' failed with exit code 1;
+       last 10 log lines:
+       > sourcing setup hook '/nix/store/aazf105snicrlvyzzbdj85sx4179rpfp-set-source-date-epoch-to-latest.sh'
+       > sourcing setup hook '/nix/store/gps9qrh99j7g02840wv5x78ykmz30byp-strip.sh'
+       >
+       > trying https://github.com/libkeepass/pykeepass/archive/refs/tags/v4.1.0-post1.tar.gz
+       >   % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+       >                                  Dload  Upload   Total   Spent    Left  Speed
+       >   0     0    0     0    0     0      0      0 --:--:-- --:--:-- --:--:--     0
+       >   0     0    0     0    0     0      0      0 --:--:--  0:00:02 --:--:--     0
+       > curl: (22) The requested URL returned error: 404
+       > error: cannot download source from any mirror
+       For full logs, run 'nix log /nix/store/1w0f9sx43mwjzi25v0f29vjlcqw7k04k-source.drv'.
+error: 1 dependencies of derivation '/nix/store/jscd98zw883yy47rkamf0y3rgqwkzfk7-python3.12-pykeepass-4.1.0-post1.drv' failed to build
+```
+### Additional context
+
+pykeepass launched a new release 4 days ago, location of .tar.gz files changed.
+
+### Notify maintainers
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.9.8-zen1, NixOS, 24.11 (Vicuna), 24.11.20240727.b73c222`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos-24.05"`
+ - nixpkgs: `/nix/store/qxf6anli54ij0q1sdlnlgx9hyl658a4v-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/332010

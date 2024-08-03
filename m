@@ -1,51 +1,65 @@
-From: "surfaceflinger" <surfaceflinger@users.noreply.github.com>
+From: "nat" <nat@nekopon.pl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lunar-client: 3.2.11 -> 3.2.12
-Date: Sat, 03 Aug 2024 12:58:52 +0000
-Message-ID: <331984@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lunar-client: 3.2.11 -> 3.2.12
+Date: Sat, 03 Aug 2024 12:58:53 +0000
+Message-ID: <331984.patch.d87479afa92d@nixpkgs.nixlore.dev>
+In-Reply-To: <331984@nixpkgs.nixlore.dev>
+References: <331984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331984
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331984/commits/d87479afa92d7c5fe306a4e4d8784ad020daf114
 X-GitHub-Login: surfaceflinger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated to 3.2.12
-
-Files inside AppImage were renamed from launcher to lunarclient
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lu/lunar-client/package.nix | 19 +++++++++----------
+ 1 file changed, 9 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331984
-base-commit: 993e359f3644187d55f0ba8e3688a24d1edde8f2
+diff --git a/pkgs/by-name/lu/lunar-client/package.nix b/pkgs/by-name/lu/lunar-client/package.nix
+index f09541a3f57d..0aa9b9699fb4 100644
+--- a/pkgs/by-name/lu/lunar-client/package.nix
++++ b/pkgs/by-name/lu/lunar-client/package.nix
+@@ -5,25 +5,24 @@
+ }:
+ 
+ appimageTools.wrapType2 rec {
+-  pname = "lunar-client";
+-  version = "3.2.11";
++  pname = "lunarclient";
++  version = "3.2.12";
+ 
+   src = fetchurl {
+     url = "https://launcherupdates.lunarclientcdn.com/Lunar%20Client-${version}.AppImage";
+-    hash = "sha512-qRucW9x4LMmTb8pw0zY1EKXkPfjdahCi2PN/bfdB8CYA4wZp0bfZNaGtPpI/BKPlnR/nfpypEdnHsoqlL9KiCg==";
++    hash = "sha512-dqFFi5Vri5oEbyDdzKiWPF1mbSf0Qv2MBuEqF/rIs1aYMNjCQDu2CqTrhLtctu2VXxKlgzaqktFWKs9WMZayZA==";
+   };
+ 
+   extraInstallCommands =
+     let contents = appimageTools.extract { inherit pname version src; };
+     in ''
+       source "${makeWrapper}/nix-support/setup-hook"
+-      wrapProgram $out/bin/lunar-client \
++      wrapProgram $out/bin/lunarclient \
+         --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}"
+-      install -Dm444 ${contents}/launcher.desktop $out/share/applications/lunar-client.desktop
+-      install -Dm444 ${contents}/launcher.png $out/share/pixmaps/lunar-client.png
+-      substituteInPlace $out/share/applications/lunar-client.desktop \
+-        --replace 'Exec=AppRun --no-sandbox %U' 'Exec=lunar-client' \
+-        --replace 'Icon=launcher' 'Icon=lunar-client'
++      install -Dm444 ${contents}/lunarclient.desktop -t $out/share/applications/
++      install -Dm444 ${contents}/lunarclient.png -t $out/share/pixmaps/
++      substituteInPlace $out/share/applications/lunarclient.desktop \
++        --replace-fail 'Exec=AppRun --no-sandbox %U' 'Exec=lunarclient' \
+     '';
+ 
+   passthru.updateScript = ./update.sh;
+@@ -32,7 +31,7 @@ appimageTools.wrapType2 rec {
+     description = "Free Minecraft client with mods, cosmetics, and performance boost";
+     homepage = "https://www.lunarclient.com/";
+     license = with licenses; [ unfree ];
+-    mainProgram = "lunar-client";
++    mainProgram = "lunarclient";
+     maintainers = with maintainers; [ Technical27 surfaceflinger ];
+     platforms = [ "x86_64-linux" ];
+   };

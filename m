@@ -1,21 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-agent: 0.41.1 -> 0.42.0
-Date: Sat, 03 Aug 2024 14:11:45 +0000
-Message-ID: <331906.r2217062189@nixpkgs.nixlore.dev>
-In-Reply-To: <331906@nixpkgs.nixlore.dev>
-References: <331906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] apx-gui: 1.0.2 -> 1.0.3
+Date: Sat, 03 Aug 2024 14:12:09 +0000
+Message-ID: <331948.r2217062245@nixpkgs.nixlore.dev>
+In-Reply-To: <331948@nixpkgs.nixlore.dev>
+References: <331948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331906#pullrequestreview-2217062189
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331948#pullrequestreview-2217062245
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Builds, runs and both this and the upstream diffs lgtm
-
-https://github.com/grafana/agent/compare/v0.42.0...v0.41.1
-
-Reviewed-by: emilylange <emilylange@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

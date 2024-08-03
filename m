@@ -1,51 +1,102 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.yalexs: 6.4.2 -> 6.4.3
-Date: Sat, 03 Aug 2024 19:43:57 +0000
-Message-ID: <332065@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.freenub: init at 0.1.0
+Date: Sat, 03 Aug 2024 19:43:58 +0000
+Message-ID: <332065.patch.c096cef82f0a@nixpkgs.nixlore.dev>
+In-Reply-To: <332065@nixpkgs.nixlore.dev>
+References: <332065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332065/commits/c096cef82f0aeed0641a0ed2cb8b259498e045f1
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/bdraco/yalexs/compare/refs/tags/v6.4.2...v6.4.3
+Fork of pubnub
 
-Changelog: https://github.com/bdraco/yalexs/releases/tag/v6.4.3
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/bdraco/freenub
 ---
+ .../python-modules/freenub/default.nix        | 60 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 62 insertions(+)
+ create mode 100644 pkgs/development/python-modules/freenub/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332065
-base-commit: 1daf761b4514b1691f5b2a3ee799a0809f216806
+diff --git a/pkgs/development/python-modules/freenub/default.nix b/pkgs/development/python-modules/freenub/default.nix
+new file mode 100644
+index 000000000000..fec4d3180bc4
+--- /dev/null
++++ b/pkgs/development/python-modules/freenub/default.nix
+@@ -0,0 +1,60 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  poetry-core,
++  aiohttp,
++  cbor2,
++  pycryptodomex,
++  busypie,
++  pytest-asyncio,
++  pytest-vcr,
++  pytestCheckHook,
++  requests,
++  pythonOlder,
++}:
++
++buildPythonPackage rec {
++  pname = "freenub";
++  version = "0.1.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  src = fetchFromGitHub {
++    owner = "bdraco";
++    repo = "freenub";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-UkW/7KUQ4uCu3cxDSL+kw0gjKjs4KnmxRIOLVP4hwyA=";
++  };
++
++  postPatch = ''
++    sed -i "/--cov/d" pyproject.toml
++  '';
++
++  build-system = [ poetry-core ];
++
++  dependencies = [
++    aiohttp
++    cbor2
++    pycryptodomex
++    requests
++  ];
++
++  nativeCheckInputs = [
++    busypie
++    pytest-asyncio
++    pytest-vcr
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "pubnub" ];
++
++  meta = with lib; {
++    description = "Fork of pubnub";
++    homepage = "https://github.com/bdraco/freenub";
++    changelog = "https://github.com/bdraco/freenub/blob/${version}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 0fd0de0df609..f22815913e25 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4597,6 +4597,8 @@ self: super: with self; {
+ 
+   free-proxy = callPackage ../development/python-modules/free-proxy { };
+ 
++  freenub = callPackage ../development/python-modules/freenub { };
++
+   skia-pathops = callPackage ../development/python-modules/skia-pathops {
+     inherit (pkgs.darwin.apple_sdk.frameworks) ApplicationServices OpenGL;
+   };

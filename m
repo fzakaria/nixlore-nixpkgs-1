@@ -1,12 +1,12 @@
 From: "jsqu4re" <jsqu4re@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] Add sphinx immaterial theme at version 0.11.11
-Date: Sat, 03 Aug 2024 18:11:34 +0000
-Message-ID: <319350.rc1702856331@nixpkgs.nixlore.dev>
-In-Reply-To: <319350.rc1702745560@nixpkgs.nixlore.dev>
-References: <319350@nixpkgs.nixlore.dev> <319350.rc1702745560@nixpkgs.nixlore.dev>
+Date: Sat, 03 Aug 2024 18:11:40 +0000
+Message-ID: <319350.rc1702856338@nixpkgs.nixlore.dev>
+In-Reply-To: <319350.rc1702745645@nixpkgs.nixlore.dev>
+References: <319350@nixpkgs.nixlore.dev> <319350.rc1702745645@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319350#discussion_r1702856331
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319350#discussion_r1702856338
 X-GitHub-Login: jsqu4re
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/sphinx-immaterial/default.nix b/pkgs/development/python-modules/sphinx-immaterial/default.nix
 > @@ -0,0 +1,67 @@
 > [...]
+> +  version = "0.11.11";
+> +  format = "pyproject";
 > +
-> +  env.npmDeps = fetchNpmDeps {
-> +    name = "sphinx-immaterial-npm-deps";
-> +    src = "${src}";
-> +    hash = "sha256-NUKCAsn3Y9/gDkez5NgnCMKoQm45JSvR/oAepChDAJg=";
-> +  };
-> +
-> +  meta = with lib; {
+> +  src = fetchFromGitHub {
+> +    owner = "jbms";
+> +    repo = "sphinx-immaterial";
+> +    rev = "v${version}";
+> +    sha256 = "sha256-Wcc3Bkp9i3L9gxNVZO/+8rvAGzH6I+XRO8kzbVYbT4k=";
 
 done

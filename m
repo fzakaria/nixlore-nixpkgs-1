@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lief: 0.15.0 -> 0.15.1
-Date: Sat, 03 Aug 2024 08:59:51 +0000
-Message-ID: <331946.patch.d465c58549dc@nixpkgs.nixlore.dev>
-In-Reply-To: <331946@nixpkgs.nixlore.dev>
-References: <331946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] postgresqlPackages.postgis: enable tests
+Date: Sat, 03 Aug 2024 08:59:53 +0000
+Message-ID: <331876.rc1702637325@nixpkgs.nixlore.dev>
+In-Reply-To: <331876.rc1702629609@nixpkgs.nixlore.dev>
+References: <331876@nixpkgs.nixlore.dev> <331876.rc1702629609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331946/commits/d465c58549dc48721728bc20d4be00ccc8cf1e59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331876#discussion_r1702637325
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/lief/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
+> @@ -58,7 +62,23 @@ stdenv.mkDerivation rec {
+> [...]
+> +      --replace-fail '$(REGRESS_INSTALLDIR)/share/contrib/postgis/*.sql' "$PWD/regress/00-regress-install$out/share/postgresql/contrib/postgis/*.sql"
+> +    substituteInPlace doc/postgis-out.xml --replace-fail "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" "${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd"
+> +    initdb db_dir
+> +    pg_ctl -D db_dir -o "-k /tmp" start
+> +  '';
+> +
+> +  postCheck = ''
+> +    pg_ctl -D db_dir stop
 
-diff --git a/pkgs/development/libraries/lief/default.nix b/pkgs/development/libraries/lief/default.nix
-index 3e64ea356084..1f7e8fdf2c49 100644
---- a/pkgs/development/libraries/lief/default.nix
-+++ b/pkgs/development/libraries/lief/default.nix
-@@ -11,13 +11,13 @@ let
- in
- stdenv.mkDerivation rec {
-   pname = "lief";
--  version = "0.15.0";
-+  version = "0.15.1";
- 
-   src = fetchFromGitHub {
-     owner = "lief-project";
-     repo = "LIEF";
-     rev = version;
--    sha256 = "sha256-YpED7Bm+WjO+N0h08VhiRWXOVWscBTK3lcf6BIjcZ9Y=";
-+    sha256 = "sha256-2W/p6p7YXqSNaVs8yPAnLQhbBVIQWEbUVnhx9edV5gI=";
-   };
- 
-   outputs = [ "out" "py" ];
+unpinning postgres produces expected failure
+
+```
+2024-08-03 08:57:11.054 UTC [9345] ERROR:  could not load library "/build/postgis-3.4.2/regress/00-regress-install/nix/store/s8rilmq4irbivy6f5g6yvd21fc9bjw8c-postgis-3.4.2/lib/postgis_raster-3.so": /nix/store/gsa6jmsac2gqyfazlfncbj251q936wqi-libspatialite-5.1.0/lib/libspatialite.so.8: undefined symbol: xmlNanoHTTPCleanup, version LIBXML2_2.4.30
+```
+no postgres is running afterwards, I assume all sandbox processes ( cgroup??? ) gets cleaned 
+```
+ps aux | grep post
+kirillvr   21385  0.0  0.0   6736  1536 pts/0    S+   18:58   0:00 grep post
+```

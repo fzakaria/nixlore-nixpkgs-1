@@ -1,15 +1,24 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/cloudflare-dyndns: introduce package option
-Date: Sat, 03 Aug 2024 07:10:25 +0000
-Message-ID: <328365.merged.1722669025@nixpkgs.nixlore.dev>
-In-Reply-To: <328365@nixpkgs.nixlore.dev>
-References: <328365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] rPackages: migrate code generation to use JSON
+Date: Sat, 03 Aug 2024 10:11:50 +0000
+Message-ID: <328272.rc1702672385@nixpkgs.nixlore.dev>
+In-Reply-To: <328272.patch.e352a923ef76@nixpkgs.nixlore.dev>
+References: <328272@nixpkgs.nixlore.dev> <328272.patch.e352a923ef76@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328365
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#discussion_r1702672385
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 48966eacad26db1fa97bcd51b272c9f9d1eaebbb.
+> diff --git a/pkgs/development/r-modules/generate-r-packages.R b/pkgs/development/r-modules/generate-r-packages.R
+> @@ -2,7 +2,10 @@
+>  library(data.table)
+>  library(parallel)
+>  library(BiocManager)
+> -cl <- makeCluster(10)
+> +library(jsonlite)
+> +
+
+Could we perhaps put a comment here either explaining how to use the script, or pointing to the documentation?

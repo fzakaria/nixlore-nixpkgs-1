@@ -1,27 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.postgis: enable tests
-Date: Sat, 03 Aug 2024 21:30:22 +0000
-Message-ID: <331876.rc1702913453@nixpkgs.nixlore.dev>
-In-Reply-To: <331876.rc1702629609@nixpkgs.nixlore.dev>
-References: <331876@nixpkgs.nixlore.dev> <331876.rc1702629609@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audacity: unpin FFmpeg 6
+Date: Sat, 03 Aug 2024 22:04:11 +0000
+Message-ID: <331573.r2217220625@nixpkgs.nixlore.dev>
+In-Reply-To: <331573@nixpkgs.nixlore.dev>
+References: <331573@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331876#discussion_r1702913453
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331573#pullrequestreview-2217220625
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/sql/postgresql/ext/postgis.nix b/pkgs/servers/sql/postgresql/ext/postgis.nix
-> @@ -58,7 +62,23 @@ stdenv.mkDerivation rec {
-> [...]
-> +      --replace-fail '$(REGRESS_INSTALLDIR)/share/contrib/postgis/*.sql' "$PWD/regress/00-regress-install$out/share/postgresql/contrib/postgis/*.sql"
-> +    substituteInPlace doc/postgis-out.xml --replace-fail "http://www.oasis-open.org/docbook/xml/4.5/docbookx.dtd" "${docbook_xml_dtd_45}/xml/dtd/docbook/docbookx.dtd"
-> +    initdb db_dir
-> +    pg_ctl -D db_dir -o "-k /tmp" start
-> +  '';
-> +
-> +  postCheck = ''
-> +    pg_ctl -D db_dir stop
+Approved.
 
-changed to use `postgresqlTestHook`, makes it much cleaner, thank you for suggestion !
+Reviewed-by: wegank <wegank@users.noreply.github.com>

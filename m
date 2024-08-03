@@ -1,21 +1,31 @@
-From: "Sntx626" <Sntx626@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] portmaster: init at 1.6.18; nixos/portmaster: init module
-Date: Wed, 31 Jul 2024 19:24:06 +0000
-Message-ID: <264454.c2261264823@nixpkgs.nixlore.dev>
-In-Reply-To: <264454@nixpkgs.nixlore.dev>
-References: <264454@nixpkgs.nixlore.dev>
+Date: Sat, 03 Aug 2024 17:25:38 +0000
+Message-ID: <264454.rc1702850460@nixpkgs.nixlore.dev>
+In-Reply-To: <264454.patch.614c4028226b@nixpkgs.nixlore.dev>
+References: <264454@nixpkgs.nixlore.dev> <264454.patch.614c4028226b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454#issuecomment-2261264823
-X-GitHub-Login: Sntx626
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/264454#discussion_r1702850460
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, that's most of it done. Thanks to the people involved.
+> diff --git a/pkgs/by-name/po/portmaster/package.nix b/pkgs/by-name/po/portmaster/package.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  postPatch = ''
+> +    substituteInPlace service/updates/main.go --replace 'DisableSoftwareAutoUpdate = false' 'DisableSoftwareAutoUpdate = true'
+> +  '';
+> +
+> +  # integration tests require root access
+> +  doCheck = false;
+> +
+> +  meta = with lib; {
 
-The last thing we're missing now is  a failed CI check that should be resolved by [this PR](https://github.com/nyabinary/nixpkgs/pull/6).
-@nyabinary would you merge that as well please?
+- #208242
 
-Sadly it's a bit cumbersome to contribute to PRs on GitHub.
-(If anyone know of a more elegant way, please let me know)
+```suggestion
+  meta = {
+```

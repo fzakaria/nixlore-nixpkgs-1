@@ -1,31 +1,19 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] earlyoom: use upstream systemd service and add proper test
-Date: Sat, 03 Aug 2024 02:16:41 +0000
-Message-ID: <331580.rc1702434928@nixpkgs.nixlore.dev>
-In-Reply-To: <331580.rc1701019369@nixpkgs.nixlore.dev>
-References: <331580@nixpkgs.nixlore.dev> <331580.rc1701019369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests: pass thru pkgs when available
+Date: Sat, 03 Aug 2024 02:18:50 +0000
+Message-ID: <331873.r2216582661@nixpkgs.nixlore.dev>
+In-Reply-To: <331873@nixpkgs.nixlore.dev>
+References: <331873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331580#discussion_r1702434928
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331873#pullrequestreview-2216582661
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ea/earlyoom/package.nix b/pkgs/by-name/ea/earlyoom/package.nix
-> @@ -24,22 +23,22 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
-> -    installShellFiles
-> -    pandoc
-> -  ];
-> +  nativeBuildInputs = lib.optionals withManpage [ pandoc ];
->  
->    makeFlags = [
->      "VERSION=${finalAttrs.version}"
-> +    "DESTDIR=${placeholder "out"}"
+Approved.
 
-Let me open a PR obviating this: 
+@infinisil please review as this changes how pkgs is injected into module evaluation
 
-https://github.com/rfjakob/earlyoom/pull/322
-
-https://github.com/rfjakob/earlyoom/commit/c5a1799a5ff4b3fd3132d50a510e8c126933cf4a.patch
+Reviewed-by: tomberek <tomberek@users.noreply.github.com>

@@ -1,15 +1,27 @@
-From: "ww-daniel-mora" <ww-daniel-mora@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: FIDO2 fails on firefox
-Date: Mon, 29 Jul 2024 18:16:48 +0000
-Message-ID: <292134.c2256607948@nixpkgs.nixlore.dev>
-In-Reply-To: <292134@nixpkgs.nixlore.dev>
-References: <292134@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init compressDrv and compressDrvWeb
+Date: Sat, 03 Aug 2024 12:38:01 +0000
+Message-ID: <292324.rc1702745386@nixpkgs.nixlore.dev>
+In-Reply-To: <292324.rc1685503309@nixpkgs.nixlore.dev>
+References: <292324@nixpkgs.nixlore.dev> <292324.rc1685503309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/292134#issuecomment-2256607948
-X-GitHub-Login: ww-daniel-mora
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292324#discussion_r1702745386
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm getting the same behavior with Firefox on a debian based system but only with Github. Google sites will let me register the security key with the Firefox browser, as will a test site webauthn.io
+> diff --git a/pkgs/build-support/compress-drv/web.nix b/pkgs/build-support/compress-drv/web.nix
+> @@ -0,0 +1,111 @@
+> [...]
+> +    The compressor program that will be executed to get the `COMPRESSOR`
+> +    extension. Must have {}, which will be substituted with the file name.
+> +
+> +    Examples (defaults as of writing):
+> +
+> +      compressor-gz = "${zopfli}/bin/zopfli --keep {}";
+> +      compressor-br = "${brotli}/bin/brotli --keep --no-copy-stat {}";
+> +*/
+
+cc @NixOS/documentation-team any suggestions?

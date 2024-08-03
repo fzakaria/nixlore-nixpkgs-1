@@ -1,12 +1,12 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqlite: 8.26.7 -> 8.26.8
-Date: Sat, 03 Aug 2024 14:16:55 +0000
-Message-ID: <331989.r2217062908@nixpkgs.nixlore.dev>
-In-Reply-To: <331989@nixpkgs.nixlore.dev>
-References: <331989@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubelogin-oidc: 1.28.1 -> 1.28.2
+Date: Sat, 03 Aug 2024 14:17:21 +0000
+Message-ID: <331986.r2217062967@nixpkgs.nixlore.dev>
+In-Reply-To: <331986@nixpkgs.nixlore.dev>
+References: <331986@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331989#pullrequestreview-2217062908
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331986#pullrequestreview-2217062967
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

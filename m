@@ -1,16 +1,29 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] wavebox: 10.124.17-2 -> 10.127.10-2
-Date: Fri, 02 Aug 2024 19:28:02 +0000
-Message-ID: <324822.c2266016266@nixpkgs.nixlore.dev>
-In-Reply-To: <324822@nixpkgs.nixlore.dev>
-References: <324822@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] proxtx-clipper: init at unstable-2024-02-17
+Date: Sat, 03 Aug 2024 15:12:37 +0000
+Message-ID: <324571.rc1702804397@nixpkgs.nixlore.dev>
+In-Reply-To: <324571.patch.b578a04cbf21@nixpkgs.nixlore.dev>
+References: <324571@nixpkgs.nixlore.dev> <324571.patch.b578a04cbf21@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324822#issuecomment-2266016266
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324571#discussion_r1702804397
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #331836
+> diff --git a/pkgs/applications/audio/proxtx-clipper/default.nix b/pkgs/applications/audio/proxtx-clipper/default.nix
+> @@ -0,0 +1,53 @@
+> [...]
+> +, pkg-config
+> +, stdenv
+> +, darwin
+> +}:
+> +
+> +rustPlatform.buildRustPackage {
+> +  pname = "proxtx-clipper";
+> +  version = "unstable-2024-02-17";
+
+```suggestion
+  version = "0-unstable-2024-02-17";
+```

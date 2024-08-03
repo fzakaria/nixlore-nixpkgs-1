@@ -1,19 +1,28 @@
-From: "zebreus" <zebreus@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.exiv2: 0.16.3 -> 0.17.0
-Date: Sat, 03 Aug 2024 14:40:14 +0000
-Message-ID: <331893.r2217066697@nixpkgs.nixlore.dev>
-In-Reply-To: <331893@nixpkgs.nixlore.dev>
-References: <331893@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.nutils: unbreak by adding missing deps; python312Packages.nutils-poly: init
+Date: Sat, 03 Aug 2024 14:41:53 +0000
+Message-ID: <331845.rc1702796401@nixpkgs.nixlore.dev>
+In-Reply-To: <331845.patch.de5c1ae42241@nixpkgs.nixlore.dev>
+References: <331845@nixpkgs.nixlore.dev> <331845.patch.de5c1ae42241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331893#pullrequestreview-2217066697
-X-GitHub-Login: zebreus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331845#discussion_r1702796401
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/nutils-poly/default.nix b/pkgs/development/python-modules/nutils-poly/default.nix
+> @@ -0,0 +1,47 @@
+> [...]
+> +  nativeCheckInputs = [ unittestCheckHook ];
+> +
+> +  pythonImportsCheck = [ "nutils_poly" ];
+> +
+> +  meta = {
+> +    description = "Low-level functions for evaluating and manipulating polynomials";
+> +    homepage = "https://github.com/nutils/poly-py";
+> +    license = lib.licenses.mit;
 
-The updated version builds and works. The photini build fails for different reasons which will get fixed by #332006
-
-Reviewed-by: zebreus <zebreus@users.noreply.github.com>
+It looks like this package doesn't have a license.
+Could you ask upstream to set the license?

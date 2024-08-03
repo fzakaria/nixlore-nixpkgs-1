@@ -1,15 +1,15 @@
 From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.requests: fix ca loading regression in 2.32.3
-Date: Sat, 03 Aug 2024 01:53:19 +0000
-Message-ID: <329453.merged.1722649999@nixpkgs.nixlore.dev>
-In-Reply-To: <329453@nixpkgs.nixlore.dev>
-References: <329453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] home-assistant-custom-components.mass: enable tests
+Date: Sat, 03 Aug 2024 01:55:34 +0000
+Message-ID: <329277.merged.1722650134@nixpkgs.nixlore.dev>
+In-Reply-To: <329277@nixpkgs.nixlore.dev>
+References: <329277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329277
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into python-updates as ca808c8086f09bbdb993bc4808faaf82a7e1905c.
+Merged into master as 047daefcd0d8483319615cc6b33e1ac00a81938d.

@@ -1,12 +1,12 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] STC: init at 4.2
-Date: Sat, 03 Aug 2024 01:00:56 +0000
-Message-ID: <323686.rc1702423549@nixpkgs.nixlore.dev>
+Date: Sat, 03 Aug 2024 01:01:24 +0000
+Message-ID: <323686.rc1702423648@nixpkgs.nixlore.dev>
 In-Reply-To: <323686.patch.b741cbd05bb9@nixpkgs.nixlore.dev>
 References: <323686@nixpkgs.nixlore.dev> <323686.patch.b741cbd05bb9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323686#discussion_r1702423549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323686#discussion_r1702423648
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,10 +18,10 @@ Content-Transfer-Encoding: 8bit
 > +
 > +stdenv.mkDerivation rec {
 > +  pname = "STC";
+> +  version = "v4.2";
 
-*The pname and the version attribute must not contain uppercase letters*
-> https://github.com/NixOS/nixpkgs/tree/master/pkgs/README.md
+*The version attribute must start with a digit e.g., "0.3.1rc2"*
 
 ```suggestion
-  pname = "stc";
+  version = "4.2";
 ```

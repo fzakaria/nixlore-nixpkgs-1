@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] eg25-manager: init at 0.4.6
-Date: Sat, 03 Aug 2024 16:23:27 +0000
-Message-ID: <330260.merged.1722702207@nixpkgs.nixlore.dev>
-In-Reply-To: <330260@nixpkgs.nixlore.dev>
-References: <330260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powershell: 7.4.3 -> 7.4.4
+Date: Sat, 03 Aug 2024 17:28:16 +0000
+Message-ID: <330262.c2267079901@nixpkgs.nixlore.dev>
+In-Reply-To: <330262@nixpkgs.nixlore.dev>
+References: <330262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330260
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330262#issuecomment-2267079901
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03dfa4c1da21801992e8d6cb8ab49289923a88bc.
+@NixOS/nixpkgs-merge-bot merge

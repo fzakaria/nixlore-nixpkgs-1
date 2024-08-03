@@ -1,15 +1,15 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.{torch,torch-bin}: 2.3.1 -> 2.4.0
-Date: Sat, 03 Aug 2024 08:18:39 +0000
-Message-ID: <329836.c2266635115@nixpkgs.nixlore.dev>
-In-Reply-To: <329836@nixpkgs.nixlore.dev>
-References: <329836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python3Packages.mlflow: added setuptools dependency
+Date: Sat, 03 Aug 2024 10:26:40 +0000
+Message-ID: <329925.c2266667705@nixpkgs.nixlore.dev>
+In-Reply-To: <329925@nixpkgs.nixlore.dev>
+References: <329925@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329836#issuecomment-2266635115
-X-GitHub-Login: danieldk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329925#issuecomment-2266667705
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`torch-bin` also fails because it needs CuDNN 9. Confirmed that `torch-bin` works with https://github.com/NixOS/nixpkgs/pull/331942.
+Please squash.

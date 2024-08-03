@@ -1,21 +1,17 @@
-From: "d-brasher" <d-brasher@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_josm:_19128_=E2=86=92_19160?=
-Date: Sat, 03 Aug 2024 18:32:05 +0000
-Message-ID: <332040.c2267096149@nixpkgs.nixlore.dev>
-In-Reply-To: <332040@nixpkgs.nixlore.dev>
-References: <332040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tmux: add patch for hanging on shutdown
+Date: Sat, 03 Aug 2024 18:33:20 +0000
+Message-ID: <332011.c2267096417@nixpkgs.nixlore.dev>
+In-Reply-To: <332011@nixpkgs.nixlore.dev>
+References: <332011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332040#issuecomment-2267096149
-X-GitHub-Login: d-brasher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332011#issuecomment-2267096417
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332040` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> tmux: add patch for hanging on boot
 
-  1 package built:
-
-- josm
-
-Also tested basic package functionality
+The upstream patch and the patch comment says "shutdown" though, not "boot". Fix?

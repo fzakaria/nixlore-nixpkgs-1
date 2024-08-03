@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sql-formatter: 15.4.2 -> 15.4.3, migrate from nodePackages
-Date: Sat, 03 Aug 2024 18:05:06 +0000
-Message-ID: <323304.c2267089208@nixpkgs.nixlore.dev>
-In-Reply-To: <323304@nixpkgs.nixlore.dev>
-References: <323304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] quickgui: 1.2.8 -> 1.2.10
+Date: Sat, 03 Aug 2024 21:24:41 +0000
+Message-ID: <323381.c2267163358@nixpkgs.nixlore.dev>
+In-Reply-To: <323381@nixpkgs.nixlore.dev>
+References: <323381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323304#issuecomment-2267089208
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323381#issuecomment-2267163358
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build sql-formatter
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1878

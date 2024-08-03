@@ -1,15 +1,27 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nushellPlugins.query: fix build
-Date: Sat, 03 Aug 2024 17:01:55 +0000
-Message-ID: <331970.merged.1722704515@nixpkgs.nixlore.dev>
-In-Reply-To: <331970@nixpkgs.nixlore.dev>
-References: <331970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] febio: 3.6 -> 4.7; febio-studio: 1.6.1 -> 2.7
+Date: Sat, 03 Aug 2024 17:03:32 +0000
+Message-ID: <331864.rc1702848041@nixpkgs.nixlore.dev>
+In-Reply-To: <331864.patch.aa4aae33c517@nixpkgs.nixlore.dev>
+References: <331864@nixpkgs.nixlore.dev> <331864.patch.aa4aae33c517@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331970
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331864#discussion_r1702848041
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 37648eae0c25ec6801bba0b30012fc18be539566.
+> diff --git a/pkgs/by-name/fe/febio-studio/package.nix b/pkgs/by-name/fe/febio-studio/package.nix
+> @@ -0,0 +1,89 @@
+> [...]
+> +  libssh,
+> +  tetgenSupport ? true,
+> +  tetgen,
+> +  ffmpegSupport ? true,
+> +  ffmpeg_7,
+> +  dicomSupport ? false,
+> +  dcmtk,
+> +  withModelRepo ? true,
+
+confirmed that this builds with `withModelRepo` set to false

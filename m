@@ -1,15 +1,27 @@
-From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
+From: "d-brasher" <d-brasher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/22] python3Packages.mtcnn: init at 0.1.1; python3Packages.retinaface: init at 0.0.17; python3Packages.deepface: init at 0.0.92; python3Packages.tf-keras: fix dependencies
-Date: Sat, 03 Aug 2024 19:50:57 +0000
-Message-ID: <331179.c2267117410@nixpkgs.nixlore.dev>
-In-Reply-To: <331179@nixpkgs.nixlore.dev>
-References: <331179@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-maker: init at 1.3
+Date: Sat, 03 Aug 2024 20:10:09 +0000
+Message-ID: <331491.rc1702876776@nixpkgs.nixlore.dev>
+In-Reply-To: <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
+References: <331491@nixpkgs.nixlore.dev> <331491.patch.2ff37bd463d4@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331179#issuecomment-2267117410
-X-GitHub-Login: DerDennisOP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#discussion_r1702876776
+X-GitHub-Login: d-brasher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Going back to draft, till tensorflow is fixed.
+> diff --git a/pkgs/by-name/ma/material-maker/package.nix b/pkgs/by-name/ma/material-maker/package.nix
+> @@ -0,0 +1,161 @@
+> [...]
+> +      "paint"
+> +      "3d"
+> +    ];
+> +  };
+> +
+> +  unpackPhase = lib.mkIf stdenvNoCC.isDarwin ''
+> +    7z x $src
+> +  '';
+
+Build fails here. Isn't this supposed to be removed?

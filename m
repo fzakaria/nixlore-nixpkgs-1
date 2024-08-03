@@ -1,49 +1,74 @@
-From: "danieldk" <danieldk@users.noreply.github.com>
+From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] cudaPackages.cudnn_9_3: init at 9.3.0.75
-Date: Sat, 03 Aug 2024 08:17:25 +0000
-Message-ID: <331942@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] cudaPackages.cudnn_9_3: init at 9.3.0.75
+Date: Sat, 03 Aug 2024 08:17:26 +0000
+Message-ID: <331942.patch.ff4478e450b4@nixpkgs.nixlore.dev>
+In-Reply-To: <331942@nixpkgs.nixlore.dev>
+References: <331942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331942
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331942/commits/ff4478e450b486f4f89655ea0bb1d9b1ff4b5418
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add CuDNN 9.3, which is needed for some other packages like torch-bin 2.4.0.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/cuda-modules/cudnn/fixup.nix   | 17 ++++++++++++-----
+ .../development/cuda-modules/cudnn/releases.nix | 15 +++++++++++++++
+ 2 files changed, 27 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/331942
-base-commit: a138aeb0e28e96c8fcd4a8aa6acb61aca1ee1852
+diff --git a/pkgs/development/cuda-modules/cudnn/fixup.nix b/pkgs/development/cuda-modules/cudnn/fixup.nix
+index 26c8ec63f13e..054bb17e6830 100644
+--- a/pkgs/development/cuda-modules/cudnn/fixup.nix
++++ b/pkgs/development/cuda-modules/cudnn/fixup.nix
+@@ -38,12 +38,19 @@ finalAttrs: prevAttrs: {
+     ++ lists.optionals finalAttrs.passthru.useCudatoolkitRunfile [ final.cudatoolkit ]
+     ++ lists.optionals (!finalAttrs.passthru.useCudatoolkitRunfile) [ final.libcublas.lib ];
+ 
+-  # Tell autoPatchelf about runtime dependencies.
++  # Tell autoPatchelf about runtime dependencies. *_infer* libraries only
++  # exist in CuDNN 8.
+   # NOTE: Versions from CUDNN releases have four components.
+-  postFixup = strings.optionalString (strings.versionAtLeast finalAttrs.version "8.0.5.0") ''
+-    ${meta.getExe' patchelf "patchelf"} $lib/lib/libcudnn.so --add-needed libcudnn_cnn_infer.so
+-    ${meta.getExe' patchelf "patchelf"} $lib/lib/libcudnn_ops_infer.so --add-needed libcublas.so --add-needed libcublasLt.so
+-  '';
++  postFixup =
++    strings.optionalString
++      (
++        strings.versionAtLeast finalAttrs.version "8.0.5.0"
++        && strings.versionOlder finalAttrs.version "9.0.0.0"
++      )
++      ''
++        ${meta.getExe' patchelf "patchelf"} $lib/lib/libcudnn.so --add-needed libcudnn_cnn_infer.so
++        ${meta.getExe' patchelf "patchelf"} $lib/lib/libcudnn_ops_infer.so --add-needed libcublas.so --add-needed libcublasLt.so
++      '';
+ 
+   passthru.useCudatoolkitRunfile = strings.versionOlder cudaVersion "11.3.999";
+ 
+diff --git a/pkgs/development/cuda-modules/cudnn/releases.nix b/pkgs/development/cuda-modules/cudnn/releases.nix
+index a0e9d8083b7a..26acaf4a3640 100644
+--- a/pkgs/development/cuda-modules/cudnn/releases.nix
++++ b/pkgs/development/cuda-modules/cudnn/releases.nix
+@@ -257,6 +257,21 @@
+         url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-8.9.7.29_cuda12-archive.tar.xz";
+         hash = "sha256-R1MzYlx+QqevPKCy91BqEG4wyTsaoAgc2cE++24h47s=";
+       }
++      {
++        version = "9.3.0.75";
++        minCudaVersion = "12.0";
++        maxCudaVersion = "12.6";
++        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-9.3.0.75_cuda12-archive.tar.xz";
++        hash = "sha256-PW7xCqBtyTOaR34rBX4IX/hQC73ueeQsfhNlXJ7/LCY=";
++      }
++      {
++        version = "9.3.0.75";
++        minCudaVersion = "11.8";
++        maxCudaVersion = "11.8";
++        url = "https://developer.download.nvidia.com/compute/cudnn/redist/cudnn/linux-x86_64/cudnn-linux-x86_64-9.3.0.75_cuda11-archive.tar.xz";
++        hash = "sha256-Bp2ghM02jzn7gw1MTpMYAwZPtl52b0z33y2ko0aiup8";
++      }
++
+     ];
+   };
+ }

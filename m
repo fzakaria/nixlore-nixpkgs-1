@@ -1,17 +1,29 @@
-From: "ElrohirGT" <ElrohirGT@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] waveterm: init v0.7.6
-Date: Fri, 02 Aug 2024 21:06:26 +0000
-Message-ID: <330918.c2266145431@nixpkgs.nixlore.dev>
-In-Reply-To: <330918@nixpkgs.nixlore.dev>
-References: <330918@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ugit: init at 5.8
+Date: Sat, 03 Aug 2024 00:16:22 +0000
+Message-ID: <330925.rc1702415477@nixpkgs.nixlore.dev>
+In-Reply-To: <330925.patch.9f1bc42ec8c3@nixpkgs.nixlore.dev>
+References: <330925@nixpkgs.nixlore.dev> <330925.patch.9f1bc42ec8c3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330918#issuecomment-2266145431
-X-GitHub-Login: ElrohirGT
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330925#discussion_r1702415477
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Can't we just do `if stdenvNoCC.isDarwin then info.darwin.version else info.linux.version` for `meta`? So it becomes
+> diff --git a/pkgs/by-name/ug/ugit/package.nix b/pkgs/by-name/ug/ugit/package.nix
+> @@ -0,0 +1,76 @@
+> [...]
+> +
+> +stdenvNoCC.mkDerivation (finalAttrs: {
+> +  pname = "ugit";
+> +  version = "5.8";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "Bhupesh-V";
+> +    repo = finalAttrs.pname;
 
-I'm on board with this change, don't really have any complaints about it.
+```suggestion
+    repo = "ugit";
+```

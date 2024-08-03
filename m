@@ -1,27 +1,27 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.nutils: unbreak by adding missing deps; python312Packages.nutils-poly: init
-Date: Sat, 03 Aug 2024 16:18:48 +0000
-Message-ID: <331845.rc1702815907@nixpkgs.nixlore.dev>
-In-Reply-To: <331845.rc1702796401@nixpkgs.nixlore.dev>
-References: <331845@nixpkgs.nixlore.dev> <331845.rc1702796401@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] attract-mode: 2.6.2 -> 2.7.0-unstable-2024-08-02
+Date: Sat, 03 Aug 2024 16:19:13 +0000
+Message-ID: <331636.rc1702815966@nixpkgs.nixlore.dev>
+In-Reply-To: <331636.patch.2e7de3ff64f5@nixpkgs.nixlore.dev>
+References: <331636@nixpkgs.nixlore.dev> <331636.patch.2e7de3ff64f5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331845#discussion_r1702815907
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331636#discussion_r1702815966
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/nutils-poly/default.nix b/pkgs/development/python-modules/nutils-poly/default.nix
-> @@ -0,0 +1,47 @@
+> diff --git a/pkgs/by-name/at/attract-mode/package.nix b/pkgs/by-name/at/attract-mode/package.nix
+> @@ -0,0 +1,86 @@
 > [...]
-> +  nativeCheckInputs = [ unittestCheckHook ];
+> +    repo = "attract";
+> +    rev = "6ab07d2e23a447b8cf56e927a3fe707322820024";
+> +    hash = "sha256-1RmwNebFUvnbUtPNxTAFlnZK/2DCmJWAYZtP1y9xepU=";
+> +  };
 > +
-> +  pythonImportsCheck = [ "nutils_poly" ];
-> +
-> +  meta = {
-> +    description = "Low-level functions for evaluating and manipulating polynomials";
-> +    homepage = "https://github.com/nutils/poly-py";
-> +    license = lib.licenses.mit;
+> +  patches = [
+> +    # Build Objective-C++ files with the C++ compiler
+> +    # https://github.com/mickelson/attract/pull/757
 
-Thanks for letting me know. LGTM.
+Now merged; can drop patch and just update to that revision.

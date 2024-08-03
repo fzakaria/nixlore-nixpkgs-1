@@ -1,32 +1,19 @@
-From: "1nv0k32" <1nv0k32@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: alpaca-proxy
-Date: Sat, 03 Aug 2024 12:56:36 +0000
-Message-ID: <331982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxPackages: clarify comment about downstream kernels
+Date: Sat, 03 Aug 2024 12:57:38 +0000
+Message-ID: <331799.r2217051342@nixpkgs.nixlore.dev>
+In-Reply-To: <331799@nixpkgs.nixlore.dev>
+References: <331799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331982
-X-GitHub-Login: 1nv0k32
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331799#pullrequestreview-2217051342
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-It's a forward proxy with PAC file support.
+Strong :+1:
 
-**Metadata**
-
-* homepage URL: https://github.com/samuong/alpaca
-* source URL: https://github.com/samuong/alpaca
-* license: apache version 2.0
-* platforms: linux, darwin
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/331982
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

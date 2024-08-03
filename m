@@ -1,19 +1,20 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tmux: add patch for hanging on shutdown
-Date: Sat, 03 Aug 2024 18:28:41 +0000
-Message-ID: <332011.r2217166737@nixpkgs.nixlore.dev>
-In-Reply-To: <332011@nixpkgs.nixlore.dev>
-References: <332011@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] goxel: 0.15.0 -> 0.15.1
+Date: Sat, 03 Aug 2024 18:28:42 +0000
+Message-ID: <332046@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332011#pullrequestreview-2217166737
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332046
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #331949.
 
-LGTM, didn't test. (I read the upstream patch.)
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332046
+base-commit: 71bc87260cff4aad71e402f996a768f94faf0587

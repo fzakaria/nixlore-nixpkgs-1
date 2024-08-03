@@ -1,27 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] febio: 3.6 -> 4.7; febio-studio: 1.6.1 -> 2.7
-Date: Sat, 03 Aug 2024 16:56:14 +0000
-Message-ID: <331864.rc1702847242@nixpkgs.nixlore.dev>
-In-Reply-To: <331864.patch.aa4aae33c517@nixpkgs.nixlore.dev>
-References: <331864@nixpkgs.nixlore.dev> <331864.patch.aa4aae33c517@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.openai: 1.37.0 -> 1.38.0
+Date: Sat, 03 Aug 2024 16:57:47 +0000
+Message-ID: <331849.merged.1722704267@nixpkgs.nixlore.dev>
+In-Reply-To: <331849@nixpkgs.nixlore.dev>
+References: <331849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331864#discussion_r1702847242
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331849
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fe/febio-studio/package.nix b/pkgs/by-name/fe/febio-studio/package.nix
-> @@ -0,0 +1,89 @@
-> [...]
-> +  sshSupport ? true,
-> +  openssl,
-> +  libssh,
-> +  tetgenSupport ? true,
-> +  tetgen,
-> +  ffmpegSupport ? true,
-> +  ffmpeg_7,
-> +  dicomSupport ? false,
-
-confirmed that this builds with `dicomSupport` set to true
+Merged into master as 62ba8496c4559ab2d940f9cab78a8708db7af980.

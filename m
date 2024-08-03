@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "aurreland" <aurreland@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.ale-py: 0.9.0 -> 0.9.1
-Date: Sat, 03 Aug 2024 17:27:02 +0000
-Message-ID: <331510.rc1702850631@nixpkgs.nixlore.dev>
-In-Reply-To: <331510.rc1702793711@nixpkgs.nixlore.dev>
-References: <331510@nixpkgs.nixlore.dev> <331510.rc1702793711@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-maker: init at 1.3
+Date: Sat, 03 Aug 2024 17:30:20 +0000
+Message-ID: <331491.c2267080487@nixpkgs.nixlore.dev>
+In-Reply-To: <331491@nixpkgs.nixlore.dev>
+References: <331491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331510#discussion_r1702850631
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#issuecomment-2267080487
+X-GitHub-Login: aurreland
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/ale-py/cmake-pybind11.patch b/pkgs/development/python-modules/ale-py/cmake-pybind11.patch
-
-Sure, done !
+I don't see the comment you are pointing and is your correction ok as it doesn't pass nixfmt ?

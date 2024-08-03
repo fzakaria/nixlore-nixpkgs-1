@@ -1,33 +1,44 @@
 From: =?utf-8?q?Dani=C3=ABl_de_Kok?= <me@danieldk.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] cudaPackages.cudnn: replace use of `getExe'` by `getExe`
-Date: Sat, 03 Aug 2024 08:17:27 +0000
-Message-ID: <331942.patch.3772ad92a310@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python3Packages.cupy: use CuDNN 8
+Date: Sat, 03 Aug 2024 08:17:28 +0000
+Message-ID: <331942.patch.45892b6ec142@nixpkgs.nixlore.dev>
 In-Reply-To: <331942@nixpkgs.nixlore.dev>
 References: <331942@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331942/commits/3772ad92a310298c362f3094ec2b575119eb8a6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331942/commits/45892b6ec142eaf300d777926983a433b5842c88
 X-GitHub-Login: danieldk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+CuDNN 9 is not supported:
+https://github.com/cupy/cupy/issues/8215
 ---
- pkgs/development/cuda-modules/cudnn/fixup.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/cupy/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/cuda-modules/cudnn/fixup.nix b/pkgs/development/cuda-modules/cudnn/fixup.nix
-index 054bb17e6830..183f38cfd4cf 100644
---- a/pkgs/development/cuda-modules/cudnn/fixup.nix
-+++ b/pkgs/development/cuda-modules/cudnn/fixup.nix
-@@ -48,8 +48,8 @@ finalAttrs: prevAttrs: {
-         && strings.versionOlder finalAttrs.version "9.0.0.0"
-       )
-       ''
--        ${meta.getExe' patchelf "patchelf"} $lib/lib/libcudnn.so --add-needed libcudnn_cnn_infer.so
--        ${meta.getExe' patchelf "patchelf"} $lib/lib/libcudnn_ops_infer.so --add-needed libcublas.so --add-needed libcublasLt.so
-+        ${meta.getExe patchelf} $lib/lib/libcudnn.so --add-needed libcudnn_cnn_infer.so
-+        ${meta.getExe patchelf} $lib/lib/libcudnn_ops_infer.so --add-needed libcublas.so --add-needed libcublasLt.so
-       '';
+diff --git a/pkgs/development/python-modules/cupy/default.nix b/pkgs/development/python-modules/cupy/default.nix
+index 8435c1e988dd..6abfb273fcb5 100644
+--- a/pkgs/development/python-modules/cupy/default.nix
++++ b/pkgs/development/python-modules/cupy/default.nix
+@@ -17,7 +17,7 @@
+ }:
  
-   passthru.useCudatoolkitRunfile = strings.versionOlder cudaVersion "11.3.999";
+ let
+-  inherit (cudaPackages) cudnn cutensor nccl;
++  inherit (cudaPackages) cudnn_8_9 cutensor nccl;
+   outpaths = with cudaPackages; [
+       cuda_cccl # <nv/target>
+       cuda_cudart
+@@ -83,7 +83,9 @@ buildPythonPackage rec {
+ 
+   buildInputs = [
+     cudatoolkit-joined
+-    cudnn
++    # CuDNN 9 is not supported:
++    # https://github.com/cupy/cupy/issues/8215
++    cudnn_8_9
+     cutensor
+     nccl
+   ];

@@ -1,15 +1,16 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.nutils: unbreak by adding missing deps; python312Packages.nutils-poly: init
-Date: Sat, 03 Aug 2024 16:40:23 +0000
-Message-ID: <331845.c2266992587@nixpkgs.nixlore.dev>
-In-Reply-To: <331845@nixpkgs.nixlore.dev>
-References: <331845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.diagrams-as-code: init at 0.0.4
+Date: Sat, 03 Aug 2024 16:40:58 +0000
+Message-ID: <332017.c2266994675@nixpkgs.nixlore.dev>
+In-Reply-To: <332017@nixpkgs.nixlore.dev>
+References: <332017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331845#issuecomment-2266992587
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332017#issuecomment-2266994675
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I pushed a change, hopefully it fixes the error on darwin
+Great! But `runCommand` makes tests more simple.
+https://github.com/NixOS/nixpkgs/tree/master/pkgs#writing-inline-package-tests

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "MatthewCash" <MatthewCash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rqlite: 8.26.7 -> 8.26.8
-Date: Sun, 04 Aug 2024 00:20:25 +0000
-Message-ID: <331989.merged.1722730825@nixpkgs.nixlore.dev>
-In-Reply-To: <331989@nixpkgs.nixlore.dev>
-References: <331989@nixpkgs.nixlore.dev>
+Subject: Re: Betterbird conflicts with Thunderbird when both running simultaneously
+Date: Sun, 04 Aug 2024 00:20:38 +0000
+Message-ID: <331914.c2267212175@nixpkgs.nixlore.dev>
+In-Reply-To: <331914@nixpkgs.nixlore.dev>
+References: <331914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331989
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331914#issuecomment-2267212175
+X-GitHub-Login: MatthewCash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f3834de3782b82bfc666abf664f946d0e7d1f116.
+Yes! Use the `-P` flag to choose the profile by name without the profile manager, I do this to manage multiple Firefox profiles and it works great.

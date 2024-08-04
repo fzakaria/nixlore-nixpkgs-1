@@ -1,16 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] alpaca-proxy: init at 2.0.9
-Date: Sun, 04 Aug 2024 20:58:56 +0000
-Message-ID: <332058.c2267666575@nixpkgs.nixlore.dev>
-In-Reply-To: <332058@nixpkgs.nixlore.dev>
-References: <332058@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] halo: 2.17.2 -> 2.18.0
+Date: Sun, 04 Aug 2024 21:00:08 +0000
+Message-ID: <332315.merged.1722805208@nixpkgs.nixlore.dev>
+In-Reply-To: <332315@nixpkgs.nixlore.dev>
+References: <332315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332058#issuecomment-2267666575
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332315
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the contribution and welcome to nixpkgs, @1nv0k32 🥳 
-and thanks @drupol for merging this already 💯
+Merged into master as c40d09b401d392667c976d43114e9baa1b24f6f7.

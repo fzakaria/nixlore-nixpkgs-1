@@ -1,36 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ledger-live-desktop: 2.84.0 -> 2.84.1
-Date: Sun, 04 Aug 2024 11:19:17 +0000
-Message-ID: <332219.patch.53bdde4918ab@nixpkgs.nixlore.dev>
-In-Reply-To: <332219@nixpkgs.nixlore.dev>
-References: <332219@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/18] lomiri.*: OTA-5
+Date: Sun, 04 Aug 2024 11:19:23 +0000
+Message-ID: <332220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332219/commits/53bdde4918abe5915e3a13a5e701f866143ac003
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332220
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/ledger-live-desktop/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/blockchains/ledger-live-desktop/default.nix b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-index fc1b2d298866..ce40616c5e40 100644
---- a/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-+++ b/pkgs/applications/blockchains/ledger-live-desktop/default.nix
-@@ -2,11 +2,11 @@
- 
- let
-   pname = "ledger-live-desktop";
--  version = "2.84.0";
-+  version = "2.84.1";
- 
-   src = fetchurl {
-     url = "https://download.live.ledger.com/${pname}-${version}-linux-x86_64.AppImage";
--    hash = "sha256-VqPiFcquR1AbtH3oZJ5l+/KmvFUGCdBrwZuPAJ+26nw=";
-+    hash = "sha256-V/bOCddc7UhmN8zlHmKj+H4v+ZZ/qn8jRj0jH4EtwMI=";
-   };
- 
-   appimageContents = appimageTools.extractType2 {
+Updates that were pushed for OTA-5: https://ubports.com/en/blog/ubports-news-1/post/ubuntu-touch-ota-5-focal-release-3933
+
+- lomiri-clock-app: 4.0.3 -> 4.0.4
+- lomiri-system-settings-security-privacy: Drop
+  Absorbed into new LSS release.
+- lomiri-system-settings: 1.1.0 -> 1.2.0, nixfmt
+- nixos/ayatana-indicators: new systemd target, nixfmt
+  Lomiri now uses `lomiri-indicators.target` instead of `ayatana-indicators.target`, because it has Ayatana-like indicators that should only be brought up under Lomiri. Services specify the target they would like to be brought up with.
+  Short-term solution: Duplicate `ayatana-indicators.target` with the new name. Long-term, the indicators should get passthru values indicating which target they want to follow.
+- lomiri: 0.2.1 -> 0.3.0, nixfmt
+- lomiri-session: 0.2 -> 0.3, nixfmt
+- tests/lomiri: Fix polkit agent test, nixfmt
+  We're starting to time out waiting for OCR on the polkit notification. Just assume that it's there, send password, and expect success.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332220
+base-commit: 5544b2785f7ddbda8210178efc0a57656be22191

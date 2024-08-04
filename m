@@ -1,26 +1,15 @@
-From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] serie: fixed rust check failures, added version test
-Date: Sun, 04 Aug 2024 02:40:45 +0000
-Message-ID: <332134.rc1702983463@nixpkgs.nixlore.dev>
-In-Reply-To: <332134.rc1702977619@nixpkgs.nixlore.dev>
-References: <332134@nixpkgs.nixlore.dev> <332134.rc1702977619@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go: propagate the apple sdk
+Date: Sun, 04 Aug 2024 02:41:30 +0000
+Message-ID: <332146.c2267261934@nixpkgs.nixlore.dev>
+In-Reply-To: <332146@nixpkgs.nixlore.dev>
+References: <332146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332134#discussion_r1702983463
-X-GitHub-Login: JeremiahSecrist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332146#issuecomment-2267261934
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/se/serie/package.nix b/pkgs/by-name/se/serie/package.nix
-> @@ -27,8 +30,9 @@ rustPlatform.buildRustPackage rec {
->      ]
->    );
->  
-> -  # requires a git repository
-> -  doCheck = false;
-> +  nativeBuildInputs = [ gitMinimal ];
-
-> For the entire build and not just checks?
-
-for end user runtime and just checks
+It might be best to hold off on this for now unless there's a pressing need, as the upcoming SDK rework is likely to change this interface again (to something much simpler, thankfully).

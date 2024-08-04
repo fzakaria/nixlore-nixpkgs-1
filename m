@@ -1,13 +1,13 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "motiejus" <motiejus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] init compressDrv and compressDrvWeb
-Date: Sat, 03 Aug 2024 13:55:17 +0000
-Message-ID: <292324.rc1702779232@nixpkgs.nixlore.dev>
-In-Reply-To: <292324.patch.bbd0655ae828@nixpkgs.nixlore.dev>
-References: <292324@nixpkgs.nixlore.dev> <292324.patch.bbd0655ae828@nixpkgs.nixlore.dev>
+Date: Sun, 04 Aug 2024 07:10:34 +0000
+Message-ID: <292324.rc1703088117@nixpkgs.nixlore.dev>
+In-Reply-To: <292324.rc1702779232@nixpkgs.nixlore.dev>
+References: <292324@nixpkgs.nixlore.dev> <292324.rc1702779232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292324#discussion_r1702779232
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/292324#discussion_r1703088117
+X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,8 +19,4 @@ Content-Transfer-Encoding: 8bit
 > +
 > +  Inputs:
 
-There is some convention that we agreed, you can find it examples here:
-
-https://github.com/NixOS/nixpkgs/blob/master/lib/attrsets.nix
-
-Alternatively our readme.md in /doc describes it https://github.com/NixOS/nixpkgs/blob/master/doc/README.md#documentation-conventions
+Updated.

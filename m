@@ -1,15 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] asm-lsp: 0.7.3 -> 0.7.4
-Date: Sun, 04 Aug 2024 13:36:23 +0000
-Message-ID: <332232.c2267546370@nixpkgs.nixlore.dev>
-In-Reply-To: <332232@nixpkgs.nixlore.dev>
-References: <332232@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnmic: 0.38.0 -> 0.38.1
+Date: Sun, 04 Aug 2024 13:36:26 +0000
+Message-ID: <332056.merged.1722778586@nixpkgs.nixlore.dev>
+In-Reply-To: <332056@nixpkgs.nixlore.dev>
+References: <332056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332232#issuecomment-2267546370
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332056
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you merge bot :)
+Merged into master as 0ba3bd4c55fb799daf67cad96e0cf6c3003d43a5.

@@ -1,15 +1,15 @@
-From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audible-cli: 0.3.1 -> 0.3.2b3
-Date: Sun, 04 Aug 2024 10:06:53 +0000
-Message-ID: <332200.closed.1722766013@nixpkgs.nixlore.dev>
-In-Reply-To: <332200@nixpkgs.nixlore.dev>
-References: <332200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxManualConfig: remove "$src is not a directory" logspam
+Date: Sun, 04 Aug 2024 10:08:22 +0000
+Message-ID: <332180.merged.1722766102@nixpkgs.nixlore.dev>
+In-Reply-To: <332180@nixpkgs.nixlore.dev>
+References: <332180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332200
-X-GitHub-Login: jvanbruegge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332180
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as dbd9fc2f9d4f9895bbcdbcb26afc0db077e171b8.

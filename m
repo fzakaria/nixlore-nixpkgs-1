@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] live-server: init at 1.2.1
-Date: Sat, 03 Aug 2024 21:03:28 +0000
-Message-ID: <315940.c2267149164@nixpkgs.nixlore.dev>
-In-Reply-To: <315940@nixpkgs.nixlore.dev>
-References: <315940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] domino-chain: init at 1.1
+Date: Sun, 04 Aug 2024 12:25:04 +0000
+Message-ID: <315862.c2267525191@nixpkgs.nixlore.dev>
+In-Reply-To: <315862@nixpkgs.nixlore.dev>
+References: <315862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315940#issuecomment-2267149164
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315862#issuecomment-2267525191
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didn't see this PR before now -- would have pinged it if I had. Thanks for the words above @doronbehar.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4360

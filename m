@@ -1,17 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "D3vil0p3r" <D3vil0p3r@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ladybird: fix compilation by adding no longer propagated libraries
-Date: Sun, 04 Aug 2024 18:25:42 +0000
-Message-ID: <331105.c2267628795@nixpkgs.nixlore.dev>
-In-Reply-To: <331105@nixpkgs.nixlore.dev>
-References: <331105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywebcopy: init at 7.0.2
+Date: Sun, 04 Aug 2024 18:28:53 +0000
+Message-ID: <331157.c2267629635@nixpkgs.nixlore.dev>
+In-Reply-To: <331157@nixpkgs.nixlore.dev>
+References: <331157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331105#issuecomment-2267628795
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331157#issuecomment-2267629635
+X-GitHub-Login: D3vil0p3r
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> There is already a fix on the way on staging which fixes the underlying issue and all other similar changes for reverted.
-
-Then shouldn't we merge this in the meantime? Staging cycles take quite a while. What's the relevant staging pr by the way? I can't find it
+@SuperSandro2000 can you review it?

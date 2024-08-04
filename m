@@ -1,15 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Linux kernel updates 2024-08-03
-Date: Sun, 04 Aug 2024 07:05:57 +0000
-Message-ID: <331938.c2267377175@nixpkgs.nixlore.dev>
-In-Reply-To: <331938@nixpkgs.nixlore.dev>
-References: <331938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.diagrams-as-code: init at 0.0.4
+Date: Sun, 04 Aug 2024 07:10:25 +0000
+Message-ID: <332017.rc1703088102@nixpkgs.nixlore.dev>
+In-Reply-To: <332017.r2217454539@nixpkgs.nixlore.dev>
+References: <332017@nixpkgs.nixlore.dev> <332017.r2217454539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331938#issuecomment-2267377175
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332017#discussion_r1703088102
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/issues/331632
+> diff --git a/pkgs/development/python-modules/diagrams-as-code/default.nix b/pkgs/development/python-modules/diagrams-as-code/default.nix
+
+Could you remove this file?

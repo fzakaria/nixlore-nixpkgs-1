@@ -1,44 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ymeister" <ymeister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cel-go: 0.20.1 -> 0.21.0
-Date: Sun, 04 Aug 2024 00:54:26 +0000
-Message-ID: <332122.patch.7d4f7c2b9167@nixpkgs.nixlore.dev>
-In-Reply-To: <332122@nixpkgs.nixlore.dev>
-References: <332122@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.os-string: mark os-string as GHC-9.10 Core library
+Date: Sun, 04 Aug 2024 00:54:49 +0000
+Message-ID: <332123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332122/commits/7d4f7c2b916714a62fb3586e0b182c572a0a292f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332123
+X-GitHub-Login: ymeister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/cel-go/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/interpreters/cel-go/default.nix b/pkgs/development/interpreters/cel-go/default.nix
-index ad95711e6dfa..3da3e1be2d62 100644
---- a/pkgs/development/interpreters/cel-go/default.nix
-+++ b/pkgs/development/interpreters/cel-go/default.nix
-@@ -5,18 +5,18 @@
- 
- buildGoModule rec {
-   pname = "cel-go";
--  version = "0.20.1";
-+  version = "0.21.0";
- 
-   src = fetchFromGitHub {
-     owner = "google";
-     repo = "cel-go";
-     rev = "v${version}";
--    hash = "sha256-RN3Eqdf1Zon0gSsP3jGxydVEa0NL5filAei4+xPFNv8=";
-+    hash = "sha256-t451e3Pkkt4pmBvS0DBSHOVg7P8ipJd28XyiQ6P/QIQ=";
-   };
- 
-   modRoot = "repl";
- 
--  vendorHash = "sha256-jNlzsx1QII9UBHQDU7nSzkNLtfbuce4O1AcPaFqtj9c=";
-+  vendorHash = "sha256-t/GEbpnqpLQ79ETqS9TAgy+2z9FoifAmkHbfKUxDBZA=";
- 
-   subPackages = [
-     "main"
+`os-string` became part of GHC Core libraries in 9.10 - https://gitlab.haskell.org/ghc/ghc/-/tree/ghc-9.10.1-release/libraries?ref_type=tags .
+Without it marked as such, it causes indirect dependency on multiple versions.
+Example `hashable-1.4.7.0`:
+```
+    This package indirectly depends on multiple versions of the same package. This is very likely to cause a compile failure.
+      package filepath (filepath-1.5.2.0-inplace) requires os-string-2.0.2-inplace
+      package hashable (hashable-1.4.7.0) requires os-string-2.0.2.2-Kefn0a7sWMV12dRa14fuvx
+```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332123
+base-commit: 06898472523363a9f54cc2de90c2de4c3807d799

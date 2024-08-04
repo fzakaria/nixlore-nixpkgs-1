@@ -1,36 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] inform6: 6.42-r2 -> 6.42-r4
-Date: Sun, 04 Aug 2024 02:16:12 +0000
-Message-ID: <332144.patch.796c71895cd2@nixpkgs.nixlore.dev>
-In-Reply-To: <332144@nixpkgs.nixlore.dev>
-References: <332144@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsLLVM.alsa-firmware
+Date: Sun, 04 Aug 2024 02:18:26 +0000
+Message-ID: <332145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332144/commits/796c71895cd2374312a73768a5d92da16150c829
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332145
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/compilers/inform6/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/compilers/inform6/default.nix b/pkgs/development/compilers/inform6/default.nix
-index e717d9af7ae8..1b95978b0f52 100644
---- a/pkgs/development/compilers/inform6/default.nix
-+++ b/pkgs/development/compilers/inform6/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "inform6";
--  version = "6.42-r2";
-+  version = "6.42-r4";
- 
-   src = fetchurl  {
-     url = "https://ifarchive.org/if-archive/infocom/compilers/inform6/source/inform-${version}.tar.gz";
--    sha256 = "sha256-zNm7z2nJlxaHRcZ7Ad8t1jZW999o9WFHrEnqlOJLdk0=";
-+    sha256 = "sha256-R/GzexNpHCmAmiXzCZwEv117Ka4p2R+P7eQPW9C1NXU=";
-   };
- 
-   buildInputs = [ perl ];
+Steps to reproduce the behavior:
+1. build `pkgsLLVM.alsa-firmware`
+
+### Build log
+```
+Running phase: configurePhase
+calling 'preConfigure' function hook '_multioutConfig'
+fixing libtool script ./ltmain.sh
+patching script interpreter paths in ./configure
+./configure: interpreter directive changed from "#! /bin/sh" to "/nix/store/mmhpq6dhbhs5a3nwk4qw80varw8xzrwl-bash-5.2p26/bin/sh"
+configure flags: --disable-dependency-tracking --prefix=/nix/store/9g72gw3kbkcrqwydf5r7nd23rj66nng6-alsa-firmware-1.2.4 --with-hotplug-dir=\$\(out\)/lib/firmware --build=aarch64-unknown-linux-gnu --host=aarch64-unknown-linux-gnu
+checking for aarch64-unknown-linux-gnu-gcc... aarch64-unknown-linux-gnu-gcc
+checking whether the C compiler works... no
+configure: error: in '/build/alsa-firmware-1.2.4':
+configure: error: C compiler cannot create executables
+See 'config.log' for more details
+```
+### Additional context
+
+Discovered by https://github.com/RossComputerGuy/nixpkgs-llvm-ws/runs/28310158078
+
+### Notify maintainers
+
+@L-as
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/332145

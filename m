@@ -1,44 +1,36 @@
-From: "berquist" <berquist@users.noreply.github.com>
+From: "Eric Berquist" <eric.berquist@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.numpy-groupies: init at 0.11.2
-Date: Sun, 04 Aug 2024 03:45:28 +0000
-Message-ID: <332158@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add berquist
+Date: Sun, 04 Aug 2024 03:45:29 +0000
+Message-ID: <332158.patch.46cdf5fb12b5@nixpkgs.nixlore.dev>
+In-Reply-To: <332158@nixpkgs.nixlore.dev>
+References: <332158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332158
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332158/commits/46cdf5fb12b5519935384a3188b0092fa4de982a
 X-GitHub-Login: berquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This Python package is a dependency of a dependency for https://github.com/scverse/anndata, a part of https://github.com/NixOS/nixpkgs/issues/313389.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-  - no dependents
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-  - no binary files
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/332158
-base-commit: c7b65ce75069e7706a147183e7302d865e328924
+ maintainers/maintainer-list.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index fb83381fd0ea..dfdc5e6ee0eb 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2545,6 +2545,13 @@
+     githubId = 410028;
+     name = "Tobias Bergkvist";
+   };
++  berquist = {
++    name = "Eric Berquist";
++    email = "eric.berquist@gmail.com";
++    github = "berquist";
++    githubId = 727571;
++    keys = [ { fingerprint = "AAD4 3B70 A504 9675 CFC8  B101 BAFD 205D 5FA2 B329"; } ];
++  };
+   berryp = {
+     email = "berryphillips@gmail.com";
+     github = "berryp";

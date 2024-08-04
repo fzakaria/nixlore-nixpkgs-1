@@ -1,19 +1,15 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/21] [WIP] noto-fonts: build from source
-Date: Sun, 04 Aug 2024 17:57:46 +0000
-Message-ID: <331341.rc1703325452@nixpkgs.nixlore.dev>
-In-Reply-To: <331341.rc1699120351@nixpkgs.nixlore.dev>
-References: <331341@nixpkgs.nixlore.dev> <331341.rc1699120351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.grep-ast: init at 0.3.3
+Date: Sun, 04 Aug 2024 18:11:51 +0000
+Message-ID: <331173.c2267625306@nixpkgs.nixlore.dev>
+In-Reply-To: <331173@nixpkgs.nixlore.dev>
+References: <331173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331341#discussion_r1703325452
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331173#issuecomment-2267625306
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sk/skia/package.nix b/pkgs/by-name/sk/skia/package.nix
-
-I tried compiling ladybird with that change, and it still worked, I don't know any other package that currently uses our variant of skia and not a vendored one.
-
-But properly going to drop the skia stuff from this pr as it is not strictly necessary for building these fonts and currently doesn't work for skia-python correctly due to some undefined symbols.
+If there is an easy way to make them build then the fix would be very welcome in this PR. But this can be a slippery slope and become quickly a rabbit hole as one failure could lead to another and so on and on. Usually it's much faster to fix existing failures later and do the work step by step. In a best case scenario with a simple update.

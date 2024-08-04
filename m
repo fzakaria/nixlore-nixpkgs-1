@@ -1,81 +1,167 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/18] lomiri.lomiri-clock-app: 4.0.3 -> 4.0.4
-Date: Sun, 04 Aug 2024 11:19:24 +0000
-Message-ID: <332220.patch.549ee0d6507f@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/18] lomiri.lomiri-system-settings-security-privacy: Drop
+Date: Sun, 04 Aug 2024 11:19:25 +0000
+Message-ID: <332220.patch.0fd176963ff0@nixpkgs.nixlore.dev>
 In-Reply-To: <332220@nixpkgs.nixlore.dev>
 References: <332220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332220/commits/549ee0d6507f301d35663a78f9eeeb5b8d374402
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332220/commits/0fd176963ff06e038e348bcd94ffb0bbd39d9934
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../applications/lomiri-clock-app/default.nix | 22 +++++--------------
- 1 file changed, 5 insertions(+), 17 deletions(-)
+Has been merged into LSS, wrapper infra stays around for when further plugins get packaged.
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri-clock-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-clock-app/default.nix
-index 6c9fbc474ebd..6403ed165c29 100644
---- a/pkgs/desktops/lomiri/applications/lomiri-clock-app/default.nix
-+++ b/pkgs/desktops/lomiri/applications/lomiri-clock-app/default.nix
-@@ -27,26 +27,18 @@
+Added an alias for lomiri-system-settings-security-privacy -> lomiri-system-settings-unwrapped.
+---
+ ...omiri-system-settings-security-privacy.nix | 94 -------------------
+ .../lomiri-system-settings/wrapper.nix        |  3 +-
+ pkgs/desktops/lomiri/default.nix              |  8 +-
+ 3 files changed, 6 insertions(+), 99 deletions(-)
+ delete mode 100644 pkgs/desktops/lomiri/applications/lomiri-system-settings/plugins/lomiri-system-settings-security-privacy.nix
+
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-system-settings/plugins/lomiri-system-settings-security-privacy.nix b/pkgs/desktops/lomiri/applications/lomiri-system-settings/plugins/lomiri-system-settings-security-privacy.nix
+deleted file mode 100644
+index 798e37f91d67..000000000000
+--- a/pkgs/desktops/lomiri/applications/lomiri-system-settings/plugins/lomiri-system-settings-security-privacy.nix
++++ /dev/null
+@@ -1,94 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchFromGitLab
+-, biometryd
+-, cmake
+-, libqtdbusmock
+-, libqtdbustest
+-, lomiri-system-settings-unwrapped
+-, pkg-config
+-, polkit
+-, python3
+-, qtbase
+-, qtdeclarative
+-, trust-store
+-, xvfb-run
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "lomiri-system-settings-security-privacy";
+-  version = "1.0.2";
+-
+-  src = fetchFromGitLab {
+-    owner = "ubports";
+-    repo = "development/core/lomiri-system-settings-security-privacy";
+-    rev = finalAttrs.version;
+-    hash = "sha256-d7OgxV362gJ3t5N+DEFgwyK+m6Ij6juRPuxfmbCg68Y=";
+-  };
+-
+-  postPatch = ''
+-    # CMake pkg_get_variable cannot replace prefix variable yet
+-    for pcvar in plugin_manifest_dir plugin_private_module_dir plugin_qml_dir; do
+-      pcvarname=$(echo $pcvar | tr '[:lower:]' '[:upper:]')
+-      substituteInPlace CMakeLists.txt \
+-        --replace-fail "pkg_get_variable($pcvarname LomiriSystemSettings $pcvar)" "set($pcvarname $(pkg-config LomiriSystemSettings --define-variable=prefix=$out --define-variable=libdir=$out/lib --variable=$pcvar))"
+-    done
+-
+-    # Compatibility with newer libqofono
+-    substituteInPlace plugins/security-privacy/{Ofono,PageComponent,SimPin}.qml \
+-      --replace-fail 'import MeeGo.QOfono' 'import QOfono'
+-  '';
+-
+-  strictDeps = true;
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    python3
+-    qtdeclarative
+-  ];
+-
+-  buildInputs = [
+-    lomiri-system-settings-unwrapped
+-    polkit
+-    qtbase
+-    qtdeclarative
+-    trust-store
+-  ];
+-
+-  # QML components and schemas the wrapper needs
+-  propagatedBuildInputs = [
+-    biometryd
+-  ];
+-
+-  nativeCheckInputs = [
+-    xvfb-run
+-  ];
+-
+-  checkInputs = [
+-    libqtdbusmock
+-    libqtdbustest
+-  ];
+-
+-  # Plugin library & modules for LSS
+-  dontWrapQtApps = true;
+-
+-  cmakeFlags = [
+-    (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
+-  ];
+-
+-  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+-
+-  preCheck = ''
+-    export QT_PLUGIN_PATH=${lib.getBin qtbase}/${qtbase.qtPluginPrefix}
+-  '';
+-
+-  meta = with lib; {
+-    description = "Security and privacy settings plugin for Lomiri system settings";
+-    homepage = "https://gitlab.com/ubports/development/core/lomiri-system-settings-security-privacy";
+-    changelog = "https://gitlab.com/ubports/development/core/lomiri-system-settings-security-privacy/-/blob/${finalAttrs.version}/ChangeLog";
+-    license = licenses.gpl3Only;
+-    maintainers = teams.lomiri.members;
+-    platforms = platforms.linux;
+-  };
+-})
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-system-settings/wrapper.nix b/pkgs/desktops/lomiri/applications/lomiri-system-settings/wrapper.nix
+index 682001b62eea..c81194aa3b69 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri-system-settings/wrapper.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri-system-settings/wrapper.nix
+@@ -4,10 +4,9 @@
+ , glib
+ , lndir
+ , lomiri-system-settings-unwrapped
+-, lomiri-system-settings-security-privacy
+ , wrapGAppsHook3
+ , wrapQtAppsHook
+-, plugins ? [ lomiri-system-settings-security-privacy ]
++, plugins ? [ ]
+ }:
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "lomiri-clock-app";
--  version = "4.0.3";
-+  version = "4.0.4";
- 
-   src = fetchFromGitLab {
-     owner = "ubports";
-     repo = "development/apps/lomiri-clock-app";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-q/hdnwHO97bhL0W3VsdHwjPvGs6GhWbDiVLCx4NiR50=";
-+    hash = "sha256-IWNLMYrebYQe5otNwZtRUs4YGPo/5OFic3Nh2pWxROs=";
+ stdenvNoCC.mkDerivation (finalAttrs: {
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+index 59cd0d9d2d9c..af6652878c97 100644
+--- a/pkgs/desktops/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/default.nix
+@@ -1,4 +1,5 @@
+-{ lib
++{ config
++, lib
+ , pkgs
+ , libsForQt5
+ }:
+@@ -14,7 +15,6 @@ let
+     lomiri-clock-app = callPackage ./applications/lomiri-clock-app { };
+     lomiri-filemanager-app = callPackage ./applications/lomiri-filemanager-app { };
+     lomiri-system-settings-unwrapped = callPackage ./applications/lomiri-system-settings { };
+-    lomiri-system-settings-security-privacy = callPackage ./applications/lomiri-system-settings/plugins/lomiri-system-settings-security-privacy.nix { };
+     lomiri-system-settings = callPackage ./applications/lomiri-system-settings/wrapper.nix { };
+     lomiri-terminal-app = callPackage ./applications/lomiri-terminal-app { };
+     morph-browser = callPackage ./applications/morph-browser { };
+@@ -62,4 +62,6 @@ let
+     telephony-service = callPackage ./services/telephony-service { };
    };
- 
-   patches = [
--    # Fix dispatching to clock app via LUD
--    # Remove when version > 4.0.3
--    (fetchpatch {
--      name = "0001-lomiri-clock-app-Fix-non-click-lomiri-url-dispatcher-support.patch";
--      url = "https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/commit/493888b41489b360415d1a0d0e431754afdee2b0.patch";
--      hash = "sha256-sI7YDrWjV0bSAq0vdSvNcWCLhmEEb10T7jd2kYfSfZU=";
--    })
--
-     # Fix GNUInstallDirs variables usage
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/merge_requests/215 merged & in release
-+    # Remove when version > 4.0.4
-     (fetchpatch {
-       name = "0002-lomiri-clock-app-Fix-GNUInstallDirs-variable-concatenations-in-CMake.patch";
-       url = "https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/commit/33c62d0382f69462de0567628d7a6ef162944e12.patch";
-@@ -54,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
-     })
- 
-     # Fix installation of splash icon
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/merge_requests/216 merged & in release
-+    # Remove when version > 4.0.4
-     (fetchpatch {
-       name = "0003-lomiri-clock-app-Fix-splash-file-installation-in-non-clock-mode.patch";
-       url = "https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/commit/97fd6fd91ee787dfe107bd36bc895f2ff234b5e3.patch";
-@@ -85,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
-     })
- 
-     # Don't ignore PATH when looking for qmltestrunner, saves us a patch for hardcoded fallback
--    # Remove when https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/merge_requests/218 merged & in release
-+    # Remove when version > 4.0.4
-     (fetchpatch {
-       name = "0008-lomiri-clock-app-tests-Drop-NO_DEFAULT_PATH.patch";
-       url = "https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/commit/190ef47e2efaaf139920d0556e0522f95479ea95.patch";
-@@ -102,10 +94,6 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   postPatch = ''
--    # Part of 493888b41489b360415d1a0d0e431754afdee2b0 patch, but neither fetchpatch nor fetchpatch2 can handle a rename-only change to a file
--    # Remove when version > 4.0.3
--    mv clock.ubports_clock.url-dispatcher lomiri-clock-app.url-dispatcher
--
-     # QT_IMPORTS_DIR returned by qmake -query is broken
-     substituteInPlace CMakeLists.txt \
-       --replace-fail 'qmake -query QT_INSTALL_QML' 'echo ''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}' \
+ in
+-  lib.makeScope libsForQt5.newScope packages
++  lib.makeScope libsForQt5.newScope packages // lib.optionalAttrs config.allowAliases {
++    lomiri-system-settings-security-privacy = lib.warn "`lomiri-system-settings-security-privacy` upstream was merged into `lomiri-system-settings`. Please use `pkgs.lomiri.lomiri-system-settings-unwrapped` if you need to directly access the plugins that belonged to this project." pkgs.lomiri.lomiri-system-settings-unwrapped; # Added on 2024-08-08
++  }

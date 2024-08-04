@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Gliczy" <Gliczy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gr-framework: 0.73.6 -> 0.73.7
-Date: Sun, 04 Aug 2024 19:46:42 +0000
-Message-ID: <329215.merged.1722800802@nixpkgs.nixlore.dev>
-In-Reply-To: <329215@nixpkgs.nixlore.dev>
-References: <329215@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_vkquake:_1.22.3_=E2=86=92_1.31.0?=
+Date: Sun, 04 Aug 2024 20:16:29 +0000
+Message-ID: <329327.c2267656742@nixpkgs.nixlore.dev>
+In-Reply-To: <329327@nixpkgs.nixlore.dev>
+References: <329327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329215
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329327#issuecomment-2267656742
+X-GitHub-Login: Gliczy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c6cef55b29f658aa0eb578357b912a91f0838f23.
+The title for the commit adding you to the maintainers list should be `maintainers: add poperigby`.

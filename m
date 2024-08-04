@@ -1,27 +1,27 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] armcord: package from source
-Date: Sun, 04 Aug 2024 20:59:09 +0000
-Message-ID: <330251.rc1703395171@nixpkgs.nixlore.dev>
-In-Reply-To: <330251.rc1702627727@nixpkgs.nixlore.dev>
-References: <330251@nixpkgs.nixlore.dev> <330251.rc1702627727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cavalcade: init at 0.8
+Date: Sun, 04 Aug 2024 21:17:54 +0000
+Message-ID: <330067.rc1703398196@nixpkgs.nixlore.dev>
+In-Reply-To: <330067.patch.f1e0916d3008@nixpkgs.nixlore.dev>
+References: <330067@nixpkgs.nixlore.dev> <330067.patch.f1e0916d3008@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330251#discussion_r1703395171
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330067#discussion_r1703398196
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/instant-messengers/armcord/default.nix b/pkgs/applications/networking/instant-messengers/armcord/default.nix
-> @@ -1,141 +1,83 @@
+> diff --git a/pkgs/by-name/ca/cavalcade/package.nix b/pkgs/by-name/ca/cavalcade/package.nix
+> @@ -0,0 +1,72 @@
 > [...]
->      runHook postInstall
->    '';
->  
+> +
 > +  desktopItems = [
 > +    (makeDesktopItem {
-> +      name = "armcord";
-> +      desktopName = "ArmCord";
-> +      exec = "${placeholder "out"}/bin/armcord %U";
+> +      name = "Cavalcade";
+> +      type = "Application";
+> +      exec = "cavalcade";
+> +      icon = fetchurl {
+> +        url = "https://raw.githubusercontent.com/worron/cavalcade/devel/desktop/cavalcade.svg";
 
-I fixed this in a new PR I made, thanks for the info :}
+I assume `devel` is not a stable target and may break the hash. Please fix the url with a commit id instead

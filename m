@@ -1,53 +1,115 @@
-From: "xzfc" <xzfc@users.noreply.github.com>
+From: "Albert Safin" <xzfcpw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] libcutl: 0.10.0 -> 0.11.0, move to by-name, modernize, adopt
-Date: Sun, 04 Aug 2024 14:39:00 +0000
-Message-ID: <332257@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] libcutl: move to by-name
+Date: Sun, 04 Aug 2024 14:39:01 +0000
+Message-ID: <332257.patch.ac33384e6ba5@nixpkgs.nixlore.dev>
+In-Reply-To: <332257@nixpkgs.nixlore.dev>
+References: <332257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332257
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332257/commits/ac33384e6ba5623f59c8ad509da604ca4a9e7def
 X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-New release. It's not listed on the project page for some reason, but it's tagged in git, and already [packaged by Arch](https://gitlab.archlinux.org/archlinux/packaging/packages/libcutl/-/commit/882a87db3db47cbb0a20e0f40bf7d902e00ac42e).
-
-- Breaking change: `#include <cutl/…>` should be replaced with `#include <libcutl/…>`. ([source](https://git.codesynthesis.com/cgit/libcutl/libcutl/commit/?id=8e761289a2446367267c6c0d9a26e734f0f78306))
-
-- The [old changelog](https://git.codesynthesis.com/cgit/libcutl/libcutl/plain/NEWS) file redirects to a new location.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/li/libcutl/package.nix           | 34 +++++++++++++++++++
+ .../development/libraries/libcutl/default.nix | 34 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 34 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/by-name/li/libcutl/package.nix
+ delete mode 100644 pkgs/development/libraries/libcutl/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332257
-base-commit: e16b22c5daf92824b83b5bd2697bfee42bdb53b2
+diff --git a/pkgs/by-name/li/libcutl/package.nix b/pkgs/by-name/li/libcutl/package.nix
+new file mode 100644
+index 000000000000..f514d3c00a68
+--- /dev/null
++++ b/pkgs/by-name/li/libcutl/package.nix
+@@ -0,0 +1,34 @@
++{ lib, gccStdenv, fetchurl, xercesc }:
++
++let
++  stdenv = gccStdenv;
++in
++stdenv.mkDerivation rec {
++  pname = "libcutl";
++  version = "1.10.0";
++
++  meta = with lib; {
++    description = "C++ utility library from Code Synthesis";
++    longDescription = ''
++        libcutl is a C++ utility library.
++        It contains a collection of generic and independent components such as
++        meta-programming tests, smart pointers, containers, compiler building blocks, etc.
++    '';
++    homepage = "https://codesynthesis.com/projects/libcutl/";
++    changelog = "https://git.codesynthesis.com/cgit/libcutl/libcutl/plain/NEWS?h=${version}";
++    platforms = platforms.all;
++    maintainers = [ ];
++    license = licenses.mit;
++  };
++
++  majmin = builtins.head ( builtins.match "([[:digit:]]\\.[[:digit:]]+).*" "${version}" );
++  src = fetchurl {
++    url = "https://codesynthesis.com/download/${pname}/${majmin}/${pname}-${version}.tar.bz2";
++    sha256 = "070j2x02m4gm1fn7gnymrkbdxflgzxwl7m96aryv8wp3f3366l8j";
++  };
++
++  buildInputs = [ xercesc ];
++  enableParallelBuilding = true;
++
++  env.NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
++}
+diff --git a/pkgs/development/libraries/libcutl/default.nix b/pkgs/development/libraries/libcutl/default.nix
+deleted file mode 100644
+index f514d3c00a68..000000000000
+--- a/pkgs/development/libraries/libcutl/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ lib, gccStdenv, fetchurl, xercesc }:
+-
+-let
+-  stdenv = gccStdenv;
+-in
+-stdenv.mkDerivation rec {
+-  pname = "libcutl";
+-  version = "1.10.0";
+-
+-  meta = with lib; {
+-    description = "C++ utility library from Code Synthesis";
+-    longDescription = ''
+-        libcutl is a C++ utility library.
+-        It contains a collection of generic and independent components such as
+-        meta-programming tests, smart pointers, containers, compiler building blocks, etc.
+-    '';
+-    homepage = "https://codesynthesis.com/projects/libcutl/";
+-    changelog = "https://git.codesynthesis.com/cgit/libcutl/libcutl/plain/NEWS?h=${version}";
+-    platforms = platforms.all;
+-    maintainers = [ ];
+-    license = licenses.mit;
+-  };
+-
+-  majmin = builtins.head ( builtins.match "([[:digit:]]\\.[[:digit:]]+).*" "${version}" );
+-  src = fetchurl {
+-    url = "https://codesynthesis.com/download/${pname}/${majmin}/${pname}-${version}.tar.bz2";
+-    sha256 = "070j2x02m4gm1fn7gnymrkbdxflgzxwl7m96aryv8wp3f3366l8j";
+-  };
+-
+-  buildInputs = [ xercesc ];
+-  enableParallelBuilding = true;
+-
+-  env.NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 8c1fc93249ff..68e6765cf2c6 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -21520,8 +21520,6 @@ with pkgs;
+ 
+   libcue = callPackage ../development/libraries/libcue { };
+ 
+-  libcutl = callPackage ../development/libraries/libcutl { };
+-
+   libcxxrt = callPackage ../development/libraries/libcxxrt {
+     stdenv = if stdenv.hostPlatform.useLLVM or false
+              then overrideCC stdenv buildPackages.llvmPackages.tools.clangNoLibcxx

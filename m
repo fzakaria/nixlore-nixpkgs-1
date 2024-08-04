@@ -1,15 +1,23 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "d-brasher" <d-brasher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.fasthtml: 0.2.1; python312Packages.fastlite: 0.0.7; python312Packages.sqlite-minutils: init 3.36.0.post4-unstable-2024-07-22
-Date: Sun, 04 Aug 2024 14:27:22 +0000
-Message-ID: <331387.c2267562925@nixpkgs.nixlore.dev>
-In-Reply-To: <331387@nixpkgs.nixlore.dev>
-References: <331387@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-maker: init at 1.3
+Date: Sun, 04 Aug 2024 14:40:38 +0000
+Message-ID: <331491.c2267566938@nixpkgs.nixlore.dev>
+In-Reply-To: <331491@nixpkgs.nixlore.dev>
+References: <331491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331387#issuecomment-2267562925
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#issuecomment-2267566938
+X-GitHub-Login: d-brasher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-yeah, it's not fully ready :sweat_smile:, let me mark as draft
+Result of `nixpkgs-review pr 331491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- material-maker
+- material-maker.doc
+- material-maker.examples
+
+Also tested basic app functionality.

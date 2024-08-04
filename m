@@ -1,27 +1,18 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] castor: 0.14.0 -> 0.17.1
-Date: Sun, 04 Aug 2024 14:13:14 +0000
-Message-ID: <332192.rc1703222611@nixpkgs.nixlore.dev>
-In-Reply-To: <332192.rc1703139730@nixpkgs.nixlore.dev>
-References: <332192@nixpkgs.nixlore.dev> <332192.rc1703139730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages: fix wasm with common opts
+Date: Sun, 04 Aug 2024 14:13:45 +0000
+Message-ID: <332170.c2267558682@nixpkgs.nixlore.dev>
+In-Reply-To: <332170@nixpkgs.nixlore.dev>
+References: <332170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332192#discussion_r1703222611
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332170#issuecomment-2267558682
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
-> @@ -10,28 +9,23 @@
-> [...]
-> -
-> -  vendorHash = "sha256-HfEjwlkozeuT4LDnYwiCu7T0spcf4GLhkd7Kc1VRnro=";
-> +  vendorHash = "sha256-E2NMWuUQXQ96NbKrcFnFGlxWR0tkd56MXk1bCL0N/sE=";
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
-> +  postPatch = ''
-> +    patchShebangs bin/castor
-
-Here is the hydra log: https://hydra.nixos.org/build/264938630/nixlog/4 for one of the previous runs. It doesn't seem fixup is run.
+Thank you! Every is fine now:
+Version 15379 -> 15380:
+  firefox-unwrapped: -73.1 KiB
+  nixos-system-a7: 24.11.20240804.f099c76 → 24.11.20240804.e16b22c

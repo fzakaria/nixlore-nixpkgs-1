@@ -1,70 +1,135 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tvheadend: 4.2.8 -> 4.3-unstable-2024-08-04
-Date: Sun, 04 Aug 2024 14:48:08 +0000
-Message-ID: <332259@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tvheadend: 4.2.8 -> 4.3-unstable-2024-08-04
+Date: Sun, 04 Aug 2024 14:48:09 +0000
+Message-ID: <332259.patch.d070f93c023f@nixpkgs.nixlore.dev>
+In-Reply-To: <332259@nixpkgs.nixlore.dev>
+References: <332259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332259
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332259/commits/d070f93c023f6b7727c197f895561a06e0fb36cc
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 Includes fixes for FFmpeg 7 and compiler warnings. Per their site:
 
-> The latest 'stable' release (v4.2.8) was released in January 2019 and is now showing its age. As there are no plans for another v4.2 maintenance release and there is no direct upgrade path from v4.2 to v4.3/v4.4 we recommend all new installs use the current v4.3 'development' releases. These have been in a reliable state for several years and will soon become the new v4.4 stable release (eta in Q1/2024).
+> The latest 'stable' release (v4.2.8) was released in January 2019
+> and is now showing its age. As there are no plans for another v4.2
+> maintenance release and there is no direct upgrade path from v4.2
+> to v4.3/v4.4 we recommend all new installs use the current v4.3
+> 'development' releases. These have been in a reliable state for
+> several years and will soon become the new v4.4 stable release (eta
+> in Q1/2024).
 
-It’s not Q1 2024 any more, but let’s take their word for it and drop another FFmpeg 4 pin. RPM Fusion, Gentoo, and OpenWrt all ship the v4.3 development release.
-
+It’s not Q1 2024 any more, but let’s take their word for it and
+drop another FFmpeg 4 pin. RPM Fusion, Gentoo, and OpenWrt all ship
+the v4.3 development release.
 ---
+ pkgs/servers/tvheadend/default.nix | 43 ++++++++++++------------------
+ 1 file changed, 17 insertions(+), 26 deletions(-)
 
-I’m marking this as a draft because of the “no direct upgrade path from v4.2 to v4.3/v4.4” text from the site. I don’t use this software, so I’m not exactly sure what the implications are here. Perhaps there have been backwards‐incompatible changes in the application state? @melias122 opened a PR to add this version in https://github.com/NixOS/nixpkgs/pull/168620 and said that “Updating to latest master (aka v4.3) will break configs of most people using v4.2”. I’m wondering if we could perhaps add some logic in the NixOS module to migrate people’s configurations if this is a blocker. There is a source file [`src/config.c`](https://github.com/tvheadend/tvheadend/blob/078a822cf548b37bc474475fa57e48e9604090ee/src/config.c#L1118) which seems to have a lot of migration functions up to `config_migrate_v24`, but it seems that last one is from 8 years ago, so that probably won’t help us.
-
-The fact that another major repository like RPM Fusion is shipping the development version exclusively makes me assume that the migration ought not to be that bad, but I’d really like feedback from someone who actually uses this as to whether the NixOS service still works and doesn’t eat pre‐existing data.
-
-We’d have to decide what to do here when the final v4.4 comes out anyway, especially given that upstream has stated that v4.2 will not receive any more maintenance, so given that upstream recommends new users install v4.3 I think we should figure out what to do now. Unfortunately, it seems like this package has received little non‐automated, non‐treewide attention for years.
-
-cc @simonvandel (maintainer of the package)
-cc @pyle (has an open PR to add options to the NixOS module https://github.com/NixOS/nixpkgs/pull/302304)
-cc @Yarny0 (has contributed to `dtv-scan-tables` which is used exclusively by this package)
-cc @mweinelt (did a refactor of the package in 2022; sorry if that was just drive‐by)
-cc @peterhoeg (did a manual version bump in 2017)
-
-Sorry for the tenuous review pings, this package really hasn’t had many changes that weren’t automated version bumps or people just diving in to fix build issues in many years…
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-   - It runs, but I don’t have the hardware or know‐how to use it…
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332259
-base-commit: dc2c1f13f4b61cdac87c1bb24d6b681a5f5802ec
+diff --git a/pkgs/servers/tvheadend/default.nix b/pkgs/servers/tvheadend/default.nix
+index 499a046663ae..bdb2748f990a 100644
+--- a/pkgs/servers/tvheadend/default.nix
++++ b/pkgs/servers/tvheadend/default.nix
+@@ -14,7 +14,7 @@
+ , bzip2
+ , dbus
+ , dtv-scan-tables
+-, ffmpeg_4
++, ffmpeg_7
+ , gettext
+ , gnutar
+ , gzip
+@@ -22,10 +22,15 @@
+ , openssl
+ , uriparser
+ , zlib
++, libdvbcsa
++, x264
++, x265
++, libvpx
++, libopus
+ }:
+ 
+ let
+-  version = "4.2.8";
++  version = "4.3-unstable-2024-08-04";
+ in stdenv.mkDerivation {
+   pname = "tvheadend";
+   inherit version;
+@@ -33,8 +38,8 @@ in stdenv.mkDerivation {
+   src = fetchFromGitHub {
+     owner = "tvheadend";
+     repo = "tvheadend";
+-    rev = "v${version}";
+-    sha256 = "1xq059r2bplaa0nd0wkhw80jfwd962x0h5hgd7fz2yp6largw34m";
++    rev = "078a822cf548b37bc474475fa57e48e9604090ee";
++    hash = "sha256-3uCFPGBe5xCxsX7LU9HAwAtB51V2Iet1Uxin7cYhwoI=";
+   };
+ 
+   outputs = [
+@@ -42,17 +47,6 @@ in stdenv.mkDerivation {
+     "man"
+   ];
+ 
+-  patches = [
+-    # Pull upstream fix for -fno-common toolchain
+-    #   https://github.com/tvheadend/tvheadend/pull/1342
+-    # TODO: can be removed with 4.3 release.
+-    (fetchpatch {
+-      name = "fno-common.patch";
+-      url = "https://github.com/tvheadend/tvheadend/commit/bd92f1389f1aacdd08e913b0383a0ca9dc223153.patch";
+-      sha256 = "17bsx6mnv4pjiayvx1d57dphva0kvlppvnmmaym06dh4524pnly1";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     makeWrapper
+     pkg-config
+@@ -64,25 +58,22 @@ in stdenv.mkDerivation {
+     avahi
+     bzip2
+     dbus
+-    ffmpeg_4 # depends on libav
++    ffmpeg_7
+     gettext
+     gzip
+     libiconv
+     openssl
+     uriparser
+     zlib
++    libdvbcsa
++    x264
++    x265
++    libvpx
++    libopus
+   ];
+ 
+   enableParallelBuilding = true;
+ 
+-  env.NIX_CFLAGS_COMPILE = toString ([
+-    "-Wno-error=format-truncation"
+-    "-Wno-error=stringop-truncation"
+-  ] ++ lib.optionals (stdenv.cc.isGNU && lib.versionAtLeast stdenv.cc.version "12") [
+-    # Needed with GCC 12 but unrecognized with GCC 9
+-    "-Wno-error=use-after-free"
+-  ]);
+-
+   configureFlags = [
+     # disable dvbscan, as having it enabled causes a network download which
+     # cannot happen during build.  We now include the dtv-scan-tables ourselves
+@@ -103,10 +94,10 @@ in stdenv.mkDerivation {
+ 
+   preConfigure = ''
+     substituteInPlace src/config.c \
+-      --replace /usr/bin/tar ${gnutar}/bin/tar
++      --replace-fail /usr/bin/tar ${gnutar}/bin/tar
+ 
+     substituteInPlace src/input/mpegts/scanfile.c \
+-      --replace /usr/share/dvb ${dtv-scan-tables}/share/dvbv5
++      --replace-fail /usr/share/dvb ${dtv-scan-tables}/share/dvbv5
+ 
+     # the version detection script `support/version` reads this file if it
+     # exists, so let's just use that

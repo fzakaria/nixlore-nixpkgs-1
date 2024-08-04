@@ -1,17 +1,15 @@
-From: "ggPeti" <ggPeti@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] musly: add patches for FFmpeg 7, C++17, and external deps; kissfft: build with CMake; libresample: 0.1.3 -> 0.1.4-unstable-2024-08-23
-Date: Sun, 04 Aug 2024 06:51:13 +0000
-Message-ID: <332035.r2217449911@nixpkgs.nixlore.dev>
-In-Reply-To: <332035@nixpkgs.nixlore.dev>
-References: <332035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/top-level/aliases.nix: move llvmPackages_git back in
+Date: Sun, 04 Aug 2024 06:59:35 +0000
+Message-ID: <331880.c2267375504@nixpkgs.nixlore.dev>
+In-Reply-To: <331880@nixpkgs.nixlore.dev>
+References: <331880@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332035#pullrequestreview-2217449911
-X-GitHub-Login: ggPeti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331880#issuecomment-2267375504
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ggPeti <ggPeti@users.noreply.github.com>
+Thanks!

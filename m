@@ -1,15 +1,17 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bluemap: 3.21 -> 5.3
-Date: Sun, 04 Aug 2024 13:31:15 +0000
-Message-ID: <320653.closed.1722778275@nixpkgs.nixlore.dev>
-In-Reply-To: <320653@nixpkgs.nixlore.dev>
-References: <320653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] xrgears: unstable-2021-06-19 -> 1.0.1-unstable-2024-07-09
+Date: Sun, 04 Aug 2024 19:39:31 +0000
+Message-ID: <320650.c2267647183@nixpkgs.nixlore.dev>
+In-Reply-To: <320650@nixpkgs.nixlore.dev>
+References: <320650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320653
-X-GitHub-Login: h7x4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320650#issuecomment-2267647183
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1883

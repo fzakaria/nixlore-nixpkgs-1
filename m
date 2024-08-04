@@ -1,28 +1,17 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tproxy: init at 0.8.1
-Date: Sun, 04 Aug 2024 15:00:14 +0000
-Message-ID: <297045.rc1703246299@nixpkgs.nixlore.dev>
-In-Reply-To: <297045.rc1703227333@nixpkgs.nixlore.dev>
-References: <297045@nixpkgs.nixlore.dev> <297045.rc1703227333@nixpkgs.nixlore.dev>
+Date: Sun, 04 Aug 2024 16:10:06 +0000
+Message-ID: <297045.r2217780949@nixpkgs.nixlore.dev>
+In-Reply-To: <297045@nixpkgs.nixlore.dev>
+References: <297045@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297045#discussion_r1703246299
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297045#pullrequestreview-2217780949
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tp/tproxy/package.nix b/pkgs/by-name/tp/tproxy/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "CLI tool to proxy and analyze TCP connections";
-> +    homepage = "https://github.com/kevwan/tproxy";
-> +    changelog = "https://github.com/kevwan/tproxy/releases/tag/v${version}";
+Approved.
 
-It's the same as 4915 other packages. If someone actually wants to change it, it really should be documented properly / publicly - this feels like a wrong place as a one-off.
-It can be mass-changed once there's consensus.
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

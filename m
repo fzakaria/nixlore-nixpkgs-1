@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "1adept" <1adept@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] castor: 0.14.0 -> 0.17.1
-Date: Sun, 04 Aug 2024 15:19:27 +0000
-Message-ID: <332192.rc1703255607@nixpkgs.nixlore.dev>
-In-Reply-To: <332192.rc1703139730@nixpkgs.nixlore.dev>
-References: <332192@nixpkgs.nixlore.dev> <332192.rc1703139730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 1.32.0 -> 1.34.0
+Date: Sun, 04 Aug 2024 15:21:36 +0000
+Message-ID: <332212.c2267578913@nixpkgs.nixlore.dev>
+In-Reply-To: <332212@nixpkgs.nixlore.dev>
+References: <332212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332192#discussion_r1703255607
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332212#issuecomment-2267578913
+X-GitHub-Login: 1adept
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
-> @@ -10,28 +9,23 @@
-> [...]
-> -
-> -  vendorHash = "sha256-HfEjwlkozeuT4LDnYwiCu7T0spcf4GLhkd7Kc1VRnro=";
-> +  vendorHash = "sha256-E2NMWuUQXQ96NbKrcFnFGlxWR0tkd56MXk1bCL0N/sE=";
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
-> +  postPatch = ''
-> +    patchShebangs bin/castor
+> Commit message is still wrong.
 
-Maybe we should investigate a bit more and find the root cause of this ?
+Thank you

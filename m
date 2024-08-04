@@ -1,13 +1,13 @@
-From: "DCsunset" <DCsunset@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tproxy: init at 0.8.1
-Date: Sun, 04 Aug 2024 14:33:57 +0000
-Message-ID: <297045.rc1703232662@nixpkgs.nixlore.dev>
+Date: Sun, 04 Aug 2024 15:00:14 +0000
+Message-ID: <297045.rc1703246299@nixpkgs.nixlore.dev>
 In-Reply-To: <297045.rc1703227333@nixpkgs.nixlore.dev>
 References: <297045@nixpkgs.nixlore.dev> <297045.rc1703227333@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297045#discussion_r1703232662
-X-GitHub-Login: DCsunset
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297045#discussion_r1703246299
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,5 @@ Content-Transfer-Encoding: 8bit
 > +    homepage = "https://github.com/kevwan/tproxy";
 > +    changelog = "https://github.com/kevwan/tproxy/releases/tag/v${version}";
 
-I see. Should I remove the changelog attribute then?
+It's the same as 4915 other packages. If someone actually wants to change it, it really should be documented properly / publicly - this feels like a wrong place as a one-off.
+It can be mass-changed once there's consensus.

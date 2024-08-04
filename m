@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gping: 1.17.1 -> 1.17.3
-Date: Sun, 04 Aug 2024 13:38:06 +0000
-Message-ID: <331997.merged.1722778686@nixpkgs.nixlore.dev>
-In-Reply-To: <331997@nixpkgs.nixlore.dev>
-References: <331997@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] skaffold: 2.13.0 -> 2.13.1
+Date: Sun, 04 Aug 2024 13:38:22 +0000
+Message-ID: <331994.r2217753577@nixpkgs.nixlore.dev>
+In-Reply-To: <331994@nixpkgs.nixlore.dev>
+References: <331994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331997
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331994#pullrequestreview-2217753577
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96055e0e84bc74356e7739040e7659bb36b9239c.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

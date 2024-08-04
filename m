@@ -1,207 +1,231 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] staruml: moved to by-name
-Date: Sun, 04 Aug 2024 06:10:54 +0000
-Message-ID: <332171.patch.1faf483a6d09@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] figma-linux: moved to by-name
+Date: Sun, 04 Aug 2024 06:10:55 +0000
+Message-ID: <332171.patch.2536bd783e82@nixpkgs.nixlore.dev>
 In-Reply-To: <332171@nixpkgs.nixlore.dev>
 References: <332171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332171/commits/1faf483a6d09b134d81104d3171e0ac9ae3d6ae5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332171/commits/2536bd783e82d22e9baada424a9918baf1e9a486
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/st/staruml/package.nix | 80 +++++++++++++++++++++++++++++
- pkgs/tools/misc/staruml/default.nix | 80 -----------------------------
- pkgs/top-level/all-packages.nix     |  2 -
- 3 files changed, 80 insertions(+), 82 deletions(-)
- create mode 100644 pkgs/by-name/st/staruml/package.nix
- delete mode 100644 pkgs/tools/misc/staruml/default.nix
+ .../graphics/figma-linux/default.nix          | 92 -------------------
+ pkgs/by-name/fi/figma-linux/package.nix       | 92 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 92 insertions(+), 94 deletions(-)
+ delete mode 100644 pkgs/applications/graphics/figma-linux/default.nix
+ create mode 100644 pkgs/by-name/fi/figma-linux/package.nix
 
-diff --git a/pkgs/by-name/st/staruml/package.nix b/pkgs/by-name/st/staruml/package.nix
-new file mode 100644
-index 000000000000..634bdf0eb474
---- /dev/null
-+++ b/pkgs/by-name/st/staruml/package.nix
-@@ -0,0 +1,80 @@
-+{ stdenv, lib, fetchurl
-+, dpkg, wrapGAppsHook3
-+, hicolor-icon-theme
-+, gtk3, glib, systemd
-+, xorg, nss, nspr
-+, atk, at-spi2-atk, dbus
-+, gdk-pixbuf, pango, cairo
-+, expat, libdrm, mesa
-+, alsa-lib, at-spi2-core, cups
-+, libxkbcommon }:
-+
-+let
-+  LD_LIBRARY_PATH = lib.makeLibraryPath [
-+    glib gtk3 xorg.libXdamage
-+    xorg.libX11 xorg.libxcb xorg.libXcomposite
-+    xorg.libXcursor xorg.libXext xorg.libXfixes
-+    xorg.libXi xorg.libXrender xorg.libXtst
-+    xorg.libxshmfence libxkbcommon nss
-+    nspr atk at-spi2-atk
-+    dbus gdk-pixbuf pango cairo
-+    xorg.libXrandr expat libdrm
-+    mesa alsa-lib at-spi2-core
-+    cups
-+  ];
-+in
-+stdenv.mkDerivation (finalAttrs: {
-+  version = "6.2.2";
-+  pname = "staruml";
-+
-+  src = fetchurl {
-+      url = "https://files.staruml.io/releases-v6/StarUML_${finalAttrs.version}_amd64.deb";
-+      sha256 = "sha256-1zxrT7phXeQYNbWHWMyPuHiUglrPSMPP0bfAcfvt8dM=";
-+    };
-+
-+  nativeBuildInputs = [ wrapGAppsHook3 dpkg ];
-+  buildInputs = [ glib hicolor-icon-theme ];
-+
-+  unpackPhase = ''
-+    mkdir pkg
-+    dpkg-deb -x $src pkg
-+    sourceRoot=pkg
-+  '';
-+
-+  installPhase = ''
-+    mkdir -p $out/bin
-+    mv opt $out
-+
-+    mv usr/share $out
-+    rm -rf $out/share/doc
-+
-+    substituteInPlace $out/share/applications/staruml.desktop \
-+      --replace "/opt/StarUML/staruml" "$out/bin/staruml"
-+
-+    mkdir -p $out/lib
-+    ln -s ${stdenv.cc.cc.lib}/lib/libstdc++.so.6 $out/lib/
-+    ln -s ${lib.getLib systemd}/lib/libudev.so.1 $out/lib/libudev.so.0
-+
-+    patchelf \
-+      --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
-+      $out/opt/StarUML/staruml
-+
-+    ln -s $out/opt/StarUML/staruml $out/bin/staruml
-+  '';
-+
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix LD_LIBRARY_PATH ':' $out/lib:${LD_LIBRARY_PATH}
-+    )
-+  '';
-+
-+  meta = with lib; {
-+    description = "Sophisticated software modeler";
-+    homepage = "https://staruml.io/";
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    license = licenses.unfree;
-+    maintainers = with maintainers; [ kashw2 ];
-+    platforms = [ "x86_64-linux" ];
-+    mainProgram = "staruml";
-+  };
-+})
-diff --git a/pkgs/tools/misc/staruml/default.nix b/pkgs/tools/misc/staruml/default.nix
+diff --git a/pkgs/applications/graphics/figma-linux/default.nix b/pkgs/applications/graphics/figma-linux/default.nix
 deleted file mode 100644
-index 634bdf0eb474..000000000000
---- a/pkgs/tools/misc/staruml/default.nix
+index 159dcd85b801..000000000000
+--- a/pkgs/applications/graphics/figma-linux/default.nix
 +++ /dev/null
-@@ -1,80 +0,0 @@
--{ stdenv, lib, fetchurl
--, dpkg, wrapGAppsHook3
--, hicolor-icon-theme
--, gtk3, glib, systemd
--, xorg, nss, nspr
--, atk, at-spi2-atk, dbus
--, gdk-pixbuf, pango, cairo
--, expat, libdrm, mesa
--, alsa-lib, at-spi2-core, cups
--, libxkbcommon }:
--
--let
--  LD_LIBRARY_PATH = lib.makeLibraryPath [
--    glib gtk3 xorg.libXdamage
--    xorg.libX11 xorg.libxcb xorg.libXcomposite
--    xorg.libXcursor xorg.libXext xorg.libXfixes
--    xorg.libXi xorg.libXrender xorg.libXtst
--    xorg.libxshmfence libxkbcommon nss
--    nspr atk at-spi2-atk
--    dbus gdk-pixbuf pango cairo
--    xorg.libXrandr expat libdrm
--    mesa alsa-lib at-spi2-core
--    cups
--  ];
--in
+@@ -1,92 +0,0 @@
+-{ pkgs
+-, lib
+-, stdenv
+-, fetchurl
+-, autoPatchelfHook
+-, dpkg
+-, makeWrapper
+-, wrapGAppsHook3
+-, ...
+-}:
 -stdenv.mkDerivation (finalAttrs: {
--  version = "6.2.2";
--  pname = "staruml";
+-  pname = "figma-linux";
+-  version = "0.11.4";
 -
 -  src = fetchurl {
--      url = "https://files.staruml.io/releases-v6/StarUML_${finalAttrs.version}_amd64.deb";
--      sha256 = "sha256-1zxrT7phXeQYNbWHWMyPuHiUglrPSMPP0bfAcfvt8dM=";
--    };
+-    url = "https://github.com/Figma-Linux/figma-linux/releases/download/v${finalAttrs.version}/figma-linux_${finalAttrs.version}_linux_amd64.deb";
+-    hash = "sha256-ukUsNgWOtIRe54vsmRdI62syjIPwSsgNV7kITCw0YUQ=";
+-  };
 -
--  nativeBuildInputs = [ wrapGAppsHook3 dpkg ];
--  buildInputs = [ glib hicolor-icon-theme ];
+-  nativeBuildInputs = [
+-    autoPatchelfHook
+-    dpkg
+-    makeWrapper
+-    wrapGAppsHook3
+-  ];
 -
--  unpackPhase = ''
--    mkdir pkg
--    dpkg-deb -x $src pkg
--    sourceRoot=pkg
--  '';
+-  buildInputs = with pkgs;[
+-    alsa-lib
+-    at-spi2-atk
+-    cairo
+-    cups.lib
+-    dbus.lib
+-    expat
+-    gdk-pixbuf
+-    glib
+-    gtk3
+-    libdrm
+-    libxkbcommon
+-    mesa
+-    nspr
+-    nss
+-    pango
+-  ] ++ (with pkgs.xorg; [
+-    libX11
+-    libXcomposite
+-    libXdamage
+-    libXext
+-    libXfixes
+-    libXrandr
+-    libxcb
+-    libxshmfence
+-  ]);
+-
+-  runtimeDependencies = with pkgs; [ eudev ];
+-
+-  unpackCmd = "dpkg -x $src .";
+-
+-  sourceRoot = ".";
+-
+-  # Instead of double wrapping the binary, simply pass the `gappsWrapperArgs`
+-  # to `makeWrapper` directly
+-  dontWrapGApps = true;
 -
 -  installPhase = ''
--    mkdir -p $out/bin
--    mv opt $out
+-    runHook preInstall
 -
--    mv usr/share $out
--    rm -rf $out/share/doc
+-    mkdir -p $out/lib && cp -r opt/figma-linux/* $_
+-    mkdir -p $out/bin && ln -s $out/lib/figma-linux $_/figma-linux
 -
--    substituteInPlace $out/share/applications/staruml.desktop \
--      --replace "/opt/StarUML/staruml" "$out/bin/staruml"
+-    cp -r usr/* $out
 -
--    mkdir -p $out/lib
--    ln -s ${stdenv.cc.cc.lib}/lib/libstdc++.so.6 $out/lib/
--    ln -s ${lib.getLib systemd}/lib/libudev.so.1 $out/lib/libudev.so.0
+-    wrapProgramShell $out/bin/figma-linux \
+-      "''${gappsWrapperArgs[@]}" \
+-      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
 -
--    patchelf \
--      --interpreter "$(cat $NIX_CC/nix-support/dynamic-linker)" \
--      $out/opt/StarUML/staruml
--
--    ln -s $out/opt/StarUML/staruml $out/bin/staruml
+-    runHook postInstall
 -  '';
 -
--  preFixup = ''
--    gappsWrapperArgs+=(
--      --prefix LD_LIBRARY_PATH ':' $out/lib:${LD_LIBRARY_PATH}
--    )
+-  postFixup = ''
+-    substituteInPlace $out/share/applications/figma-linux.desktop \
+-          --replace "Exec=/opt/figma-linux/figma-linux" "Exec=$out/bin/${finalAttrs.pname}"
 -  '';
 -
 -  meta = with lib; {
--    description = "Sophisticated software modeler";
--    homepage = "https://staruml.io/";
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    license = licenses.unfree;
--    maintainers = with maintainers; [ kashw2 ];
+-    description = "Unofficial Electron-based Figma desktop app for Linux";
+-    homepage = "https://github.com/Figma-Linux/figma-linux";
 -    platforms = [ "x86_64-linux" ];
--    mainProgram = "staruml";
+-    license = licenses.gpl2Plus;
+-    maintainers = with maintainers; [ ercao kashw2 ];
+-    mainProgram = "figma-linux";
 -  };
 -})
+diff --git a/pkgs/by-name/fi/figma-linux/package.nix b/pkgs/by-name/fi/figma-linux/package.nix
+new file mode 100644
+index 000000000000..159dcd85b801
+--- /dev/null
++++ b/pkgs/by-name/fi/figma-linux/package.nix
+@@ -0,0 +1,92 @@
++{ pkgs
++, lib
++, stdenv
++, fetchurl
++, autoPatchelfHook
++, dpkg
++, makeWrapper
++, wrapGAppsHook3
++, ...
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "figma-linux";
++  version = "0.11.4";
++
++  src = fetchurl {
++    url = "https://github.com/Figma-Linux/figma-linux/releases/download/v${finalAttrs.version}/figma-linux_${finalAttrs.version}_linux_amd64.deb";
++    hash = "sha256-ukUsNgWOtIRe54vsmRdI62syjIPwSsgNV7kITCw0YUQ=";
++  };
++
++  nativeBuildInputs = [
++    autoPatchelfHook
++    dpkg
++    makeWrapper
++    wrapGAppsHook3
++  ];
++
++  buildInputs = with pkgs;[
++    alsa-lib
++    at-spi2-atk
++    cairo
++    cups.lib
++    dbus.lib
++    expat
++    gdk-pixbuf
++    glib
++    gtk3
++    libdrm
++    libxkbcommon
++    mesa
++    nspr
++    nss
++    pango
++  ] ++ (with pkgs.xorg; [
++    libX11
++    libXcomposite
++    libXdamage
++    libXext
++    libXfixes
++    libXrandr
++    libxcb
++    libxshmfence
++  ]);
++
++  runtimeDependencies = with pkgs; [ eudev ];
++
++  unpackCmd = "dpkg -x $src .";
++
++  sourceRoot = ".";
++
++  # Instead of double wrapping the binary, simply pass the `gappsWrapperArgs`
++  # to `makeWrapper` directly
++  dontWrapGApps = true;
++
++  installPhase = ''
++    runHook preInstall
++
++    mkdir -p $out/lib && cp -r opt/figma-linux/* $_
++    mkdir -p $out/bin && ln -s $out/lib/figma-linux $_/figma-linux
++
++    cp -r usr/* $out
++
++    wrapProgramShell $out/bin/figma-linux \
++      "''${gappsWrapperArgs[@]}" \
++      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
++
++    runHook postInstall
++  '';
++
++  postFixup = ''
++    substituteInPlace $out/share/applications/figma-linux.desktop \
++          --replace "Exec=/opt/figma-linux/figma-linux" "Exec=$out/bin/${finalAttrs.pname}"
++  '';
++
++  meta = with lib; {
++    description = "Unofficial Electron-based Figma desktop app for Linux";
++    homepage = "https://github.com/Figma-Linux/figma-linux";
++    platforms = [ "x86_64-linux" ];
++    license = licenses.gpl2Plus;
++    maintainers = with maintainers; [ ercao kashw2 ];
++    mainProgram = "figma-linux";
++  };
++})
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 146daf3109aa..07c5899e87b9 100644
+index 07c5899e87b9..a7adc76055ac 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -12773,8 +12773,6 @@ with pkgs;
+@@ -622,8 +622,6 @@ with pkgs;
  
-   stricat = callPackage ../tools/security/stricat { };
+   figma-agent = callPackage ../applications/graphics/figma-agent { };
  
--  staruml = callPackage ../tools/misc/staruml { };
+-  figma-linux = callPackage ../applications/graphics/figma-linux { };
 -
-   stone-phaser = callPackage ../applications/audio/stone-phaser { };
+   firefly-desktop = callPackage ../applications/misc/firefly-desktop { };
  
-   systrayhelper = callPackage ../tools/misc/systrayhelper { };
+   frece = callPackage ../development/tools/frece { };

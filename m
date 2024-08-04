@@ -1,47 +1,51 @@
-From: "arathunku" <m@forys.de>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terramate: 0.9.0 -> 0.10.0
-Date: Sun, 04 Aug 2024 05:55:58 +0000
-Message-ID: <332169.patch.ee3d03610238@nixpkgs.nixlore.dev>
-In-Reply-To: <332169@nixpkgs.nixlore.dev>
-References: <332169@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] llvmPackages: fix wasm with common opts
+Date: Sun, 04 Aug 2024 06:09:01 +0000
+Message-ID: <332170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332169/commits/ee3d036102388342fb0bee12ff395c96f8e1a7db
-X-GitHub-Login: arathunku
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332170
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- [v0.10.0 release](https://github.com/terramate-io/terramate/releases/tag/v0.10.0)
-- [v0.9.4 release](https://github.com/terramate-io/terramate/releases/tag/v0.9.4)
-- [v0.9.3 release](https://github.com/terramate-io/terramate/releases/tag/v0.9.3)
-- [v0.9.2 release](https://github.com/terramate-io/terramate/releases/tag/v0.9.2)
-- [v0.9.1 release](https://github.com/terramate-io/terramate/releases/tag/v0.9.1)
----
- pkgs/development/tools/misc/terramate/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/tools/misc/terramate/default.nix b/pkgs/development/tools/misc/terramate/default.nix
-index 2c9c8f5de207..90bf025f814f 100644
---- a/pkgs/development/tools/misc/terramate/default.nix
-+++ b/pkgs/development/tools/misc/terramate/default.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "terramate";
--  version = "0.9.0";
-+  version = "0.10.0";
- 
-   src = fetchFromGitHub {
-     owner = "terramate-io";
-     repo = "terramate";
-     rev = "v${version}";
--    hash = "sha256-052pw091okx564tzN3Ookw2xZmW12svI49Ll5MIWMu0=";
-+    hash = "sha256-SAMtEo84P5sxQ3JFU4evt2ycL1tg2yrLoWipWi4KObE=";
-   };
- 
--  vendorHash = "sha256-lJL8THy0wXrKTSPdnBxollgZkaHMhvw3MbuiacyR6GE=";
-+  vendorHash = "sha256-TOntPPtynr333rX0wlb2pIeEwcNzyWP3wFqPoMz6LK0=";
- 
-   # required for version info
-   nativeBuildInputs = [ git ];
+CC @spiage
+
+Fixes things using WASM like Firefox.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332170
+base-commit: 68f51c7bbba1a6bdc79c28d4201032189228f21e

@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] regclient: 0.7.0 -> 0.7.1
+Subject: [PATCH 1/1] regbot: 0.7.0 -> 0.7.1
 Date: Sun, 04 Aug 2024 03:46:40 +0000
-Message-ID: <332159.patch.74da3a712853@nixpkgs.nixlore.dev>
-In-Reply-To: <332159@nixpkgs.nixlore.dev>
-References: <332159@nixpkgs.nixlore.dev>
+Message-ID: <332160.patch.6d984502a2cc@nixpkgs.nixlore.dev>
+In-Reply-To: <332160@nixpkgs.nixlore.dev>
+References: <332160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332159/commits/74da3a712853d683696eea2fb7a97da0705c5745
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332160/commits/6d984502a2cc25d673c8282010e1c1985142d500
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

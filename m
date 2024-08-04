@@ -1,27 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "spiage" <spiage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] castor: 0.14.0 -> 0.17.1
-Date: Sun, 04 Aug 2024 13:50:17 +0000
-Message-ID: <332192.rc1703211234@nixpkgs.nixlore.dev>
-In-Reply-To: <332192.rc1703139730@nixpkgs.nixlore.dev>
-References: <332192@nixpkgs.nixlore.dev> <332192.rc1703139730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] llvmPackages: fix wasm with common opts
+Date: Sun, 04 Aug 2024 13:55:30 +0000
+Message-ID: <332170.c2267552259@nixpkgs.nixlore.dev>
+In-Reply-To: <332170@nixpkgs.nixlore.dev>
+References: <332170@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332192#discussion_r1703211234
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332170#issuecomment-2267552259
+X-GitHub-Login: spiage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
-> @@ -10,28 +9,23 @@
-> [...]
-> -
-> -  vendorHash = "sha256-HfEjwlkozeuT4LDnYwiCu7T0spcf4GLhkd7Kc1VRnro=";
-> +  vendorHash = "sha256-E2NMWuUQXQ96NbKrcFnFGlxWR0tkd56MXk1bCL0N/sE=";
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
-> +  postPatch = ''
-> +    patchShebangs bin/castor
-
-But isn't this supposed to be automatically done in the `fixup` phase?
+@vcunat could you please help me? How can I stop these two tests? Or can only @RossComputerGuy do this?

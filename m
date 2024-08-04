@@ -1,70 +1,79 @@
 From: "emily" <ek@kyouma.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] vapoursynth-nnedi3: init at v12
-Date: Sun, 04 Aug 2024 16:22:46 +0000
-Message-ID: <332285.patch.78b5722e3e3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] vapoursynth-znedi3: init at unstable-2023-07-09
+Date: Sun, 04 Aug 2024 16:22:47 +0000
+Message-ID: <332285.patch.c15cc06900fd@nixpkgs.nixlore.dev>
 In-Reply-To: <332285@nixpkgs.nixlore.dev>
 References: <332285@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332285/commits/78b5722e3e3b9ad077f24a6bc962daa2aaf273d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332285/commits/c15cc06900fd451b46fd2e6ae548ca0722ae466f
 X-GitHub-Login: snaakey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../by-name/va/vapoursynth-nnedi3/package.nix | 45 +++++++++++++++++++
- 1 file changed, 45 insertions(+)
- create mode 100644 pkgs/by-name/va/vapoursynth-nnedi3/package.nix
+ .../by-name/va/vapoursynth-znedi3/package.nix | 54 +++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/va/vapoursynth-znedi3/package.nix
 
-diff --git a/pkgs/by-name/va/vapoursynth-nnedi3/package.nix b/pkgs/by-name/va/vapoursynth-nnedi3/package.nix
+diff --git a/pkgs/by-name/va/vapoursynth-znedi3/package.nix b/pkgs/by-name/va/vapoursynth-znedi3/package.nix
 new file mode 100644
-index 000000000000..1fe4b8597d72
+index 000000000000..cd5b7f90fa29
 --- /dev/null
-+++ b/pkgs/by-name/va/vapoursynth-nnedi3/package.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/by-name/va/vapoursynth-znedi3/package.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  autoreconfHook,
-+  pkg-config,
 +  vapoursynth,
-+  yasm,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "vapoursynth-nnedi3";
-+  version = "12";
++stdenv.mkDerivation {
++  pname = "vapoursynth-znedi3";
++  version = "unstable-2023-07-09";
 +
 +  src = fetchFromGitHub {
-+    owner = "dubhater";
-+    repo = "vapoursynth-nnedi3";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-jd/PCXhbCZGMsoXjekbeqMSRVBJAy4INdpkTbZFjVO0=";
++    fetchSubmodules = true;
++    owner = "sekrit-twc";
++    repo = "znedi3";
++    rev = "68dc130bc37615fd912d1dc1068261f00f54b146";
++    hash = "sha256-QC+hMMfp6XwW4PqsN6sip1Y7ttiYn/xuxq/pUg/trog=";
 +  };
 +
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    pkg-config
-+  ];
++  buildInputs = [ vapoursynth ];
 +
-+  buildInputs = [
-+    vapoursynth
-+    yasm
-+  ];
++  postPatch = ''
++    rm -rf vsxx/vapoursynth
++    ln -s ${vapoursynth}/include/vapoursynth vsxx/vapoursynth
++  '';
 +
-+  configureFlags = [ "--libdir=$(out)/lib/vapoursynth" ];
++  makeFlags =
++    [ "CPPFLAGS=-DNNEDI3_WEIGHTS_PATH='\"$(out)/share/nnedi3/nnedi3_weights.bin\"'" ]
++    ++ lib.optionals stdenv.hostPlatform.isx86 [
++      "X86=1"
++      "X86_AVX512=1"
++    ];
 +
-+  postInstall = ''
-+    rm -f $out/lib/vapoursynth/*.la
++  installPhase = ''
++    runHook preInstall
++
++    install -D -t $out/lib/vapoursynth vsznedi3${stdenv.hostPlatform.extensions.sharedLibrary}
++    install -D -m644 -t $out/share/nnedi3 nnedi3_weights.bin
++
++    runHook postInstall
 +  '';
 +
 +  meta = {
++    inherit (vapoursynth.meta) platforms;
 +    description = "Filter for VapourSynth";
-+    homepage = "https://github.com/dubhater/vapoursynth-nnedi3";
-+    license = with lib.licenses; [ gpl2Plus ];
++    homepage = "https://github.com/sekrit-twc/znedi3";
++    license = with lib.licenses; [
++      gpl2Plus
++      wtfpl
++      lgpl21
++    ];
 +    maintainers = with lib.maintainers; [ snaki ];
-+    platforms = with lib.platforms; x86_64 ++ aarch64;
 +  };
-+})
++}

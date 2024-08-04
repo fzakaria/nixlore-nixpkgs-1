@@ -1,40 +1,56 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/17] python311Packages.llama-index-llms-openai: 0.1.22 -> 0.1.27
-Date: Sun, 04 Aug 2024 14:43:18 +0000
-Message-ID: <332258.patch.db3a69adc353@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/17] python311Packages.llama-index-llms-ollama: 0.1.5 -> 0.2.2
+Date: Sun, 04 Aug 2024 14:43:19 +0000
+Message-ID: <332258.patch.2dcc4092d478@nixpkgs.nixlore.dev>
 In-Reply-To: <332258@nixpkgs.nixlore.dev>
 References: <332258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332258/commits/db3a69adc3532d4af2d6983351fb853a2443a948
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332258/commits/2dcc4092d478fd046037d3a87a99729619312f98
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/llama-index-llms-openai/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/llama-index-llms-ollama/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/llama-index-llms-openai/default.nix b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-index 3c3a3ff12b5c..5a10557cc9cc 100644
---- a/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-+++ b/pkgs/development/python-modules/llama-index-llms-openai/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/llama-index-llms-ollama/default.nix b/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
+index d8680ab104a1..998759b62920 100644
+--- a/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
++++ b/pkgs/development/python-modules/llama-index-llms-ollama/default.nix
+@@ -3,13 +3,14 @@
+   buildPythonPackage,
+   fetchPypi,
+   llama-index-core,
++  ollama,
+   poetry-core,
+   pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "llama-index-llms-openai";
--  version = "0.1.22";
-+  version = "0.1.27";
+   pname = "llama-index-llms-ollama";
+-  version = "0.1.5";
++  version = "0.2.2";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -17,7 +17,7 @@ buildPythonPackage rec {
+@@ -17,12 +18,15 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "llama_index_llms_openai";
+     pname = "llama_index_llms_ollama";
      inherit version;
--    hash = "sha256-cpvy6nBDUXRl4dWFCJUSt32LPOkiM6Z8E41dYhBh7VY=";
-+    hash = "sha256-N8LRFZtWYH06gH2QJg7iW08AIIbWJRxycq+8U/JRRgM=";
+-    hash = "sha256-dWl9lshg2H6AzOkMnqQly9I2kYRY4P6q7gNZcGi6mEQ=";
++    hash = "sha256-DH8ZLLi3aHB71RVLl+KkEoRzLWIHDrdhkN7hJelSReo=";
    };
  
    build-system = [ poetry-core ];
+ 
+-  dependencies = [ llama-index-core ];
++  dependencies = [
++    llama-index-core
++    ollama
++  ];
+ 
+   # Tests are only available in the mono repo
+   doCheck = false;

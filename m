@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] diagnostic-languageserver: migrate from mkYarnPackage
-Date: Sun, 04 Aug 2024 04:59:52 +0000
-Message-ID: <331910.merged.1722747592@nixpkgs.nixlore.dev>
-In-Reply-To: <331910@nixpkgs.nixlore.dev>
-References: <331910@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] helm-ls: 0.0.19 -> 0.0.20
+Date: Sun, 04 Aug 2024 05:04:11 +0000
+Message-ID: <332007.c2267337542@nixpkgs.nixlore.dev>
+In-Reply-To: <332007@nixpkgs.nixlore.dev>
+References: <332007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331910
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332007#issuecomment-2267337542
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 75f326405e9f172420c4ed9b363bd73c915337b9.
+Checked upstream changes LGTM

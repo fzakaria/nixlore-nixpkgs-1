@@ -1,20 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] memray: 1.11.0 -> 1.13.4
-Date: Sun, 04 Aug 2024 19:46:55 +0000
-Message-ID: <330489.c2267649018@nixpkgs.nixlore.dev>
-In-Reply-To: <330489@nixpkgs.nixlore.dev>
-References: <330489@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.discordpy: refactor
+Date: Sun, 04 Aug 2024 19:52:45 +0000
+Message-ID: <330347.rc1703372145@nixpkgs.nixlore.dev>
+In-Reply-To: <330347.rc1693914373@nixpkgs.nixlore.dev>
+References: <330347@nixpkgs.nixlore.dev> <330347.rc1693914373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330489#issuecomment-2267649018
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330347#discussion_r1703372145
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330489` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
+> @@ -6,62 +6,62 @@
+> [...]
+> -    '';
+> +  patchPhase = lib.optionalString withVoice ''
+> +    substituteInPlace "discord/opus.py" \
+> +      --replace-fail "ctypes.util.find_library('opus')" "'${libopus}/lib/libopus${stdenv.hostPlatform.extensions.sharedLibrary}'"
+> +
+> +    substituteInPlace "discord/player.py" \
+> +      --replace-fail "executable: str = 'ffmpeg'" "executable: str = '${lib.getExe ffmpeg}'"
+> +  '';
 
-  2 packages built:
-
-- memray
-- memray.dist
+it'll work if ffmpeg is available in PATH. but propagating things that go in `bin` is not common

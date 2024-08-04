@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fakeredis: 2.23.3 -> 2.23.4
-Date: Sun, 04 Aug 2024 18:39:52 +0000
-Message-ID: <331477.merged.1722796792@nixpkgs.nixlore.dev>
-In-Reply-To: <331477@nixpkgs.nixlore.dev>
-References: <331477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] [WIP] noto-fonts: build from source
+Date: Sun, 04 Aug 2024 18:49:12 +0000
+Message-ID: <331341.rc1703346731@nixpkgs.nixlore.dev>
+In-Reply-To: <331341.rc1699120351@nixpkgs.nixlore.dev>
+References: <331341@nixpkgs.nixlore.dev> <331341.rc1699120351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331477
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331341#discussion_r1703346731
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 06c284fa755e92e3cf25a0a0864d8dd0b1dd0cb5.
+> diff --git a/pkgs/by-name/sk/skia/package.nix b/pkgs/by-name/sk/skia/package.nix
+
+We can always append to the include dir to cflags like we do with harfbuzz for skia, so I'm not really set to what i did in that commit.

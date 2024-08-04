@@ -1,45 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wasm-tools: 1.214.0 -> 1.215.0
-Date: Sun, 04 Aug 2024 00:22:03 +0000
-Message-ID: <332113.patch.90928184b6ca@nixpkgs.nixlore.dev>
-In-Reply-To: <332113@nixpkgs.nixlore.dev>
-References: <332113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pscale: 0.205.0 -> 0.207.0
+Date: Sun, 04 Aug 2024 00:23:18 +0000
+Message-ID: <332092.r2217260838@nixpkgs.nixlore.dev>
+In-Reply-To: <332092@nixpkgs.nixlore.dev>
+References: <332092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332113/commits/90928184b6cafe9cf1c13ada7355c28ecc517633
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332092#pullrequestreview-2217260838
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/misc/wasm-tools/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/misc/wasm-tools/default.nix b/pkgs/tools/misc/wasm-tools/default.nix
-index f0ec6169ca57..aada6a3e1fb1 100644
---- a/pkgs/tools/misc/wasm-tools/default.nix
-+++ b/pkgs/tools/misc/wasm-tools/default.nix
-@@ -5,19 +5,19 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "wasm-tools";
--  version = "1.214.0";
-+  version = "1.215.0";
- 
-   src = fetchFromGitHub {
-     owner = "bytecodealliance";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-YVb1SXwksmhvK6FqsKoT9SB6CglcW6A2/Zt6GXvioF4=";
-+    hash = "sha256-a6r1GQ5p1JHk/4Aprg6ZhxBgJzRSsDvDDFru64o3uBU=";
-     fetchSubmodules = true;
-   };
- 
-   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
-   auditable = false;
--  cargoHash = "sha256-Mdjsng49/LdNzxZMz5py0thHQ8e786uKuI63rPor3g0=";
-+  cargoHash = "sha256-VKhTDl1M8aQKqdpGSEhhfKJhSsnD256/XCCkIPeUMPc=";
-   cargoBuildFlags = [ "--package" "wasm-tools" ];
-   cargoTestFlags = [ "--all" ];
- 
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

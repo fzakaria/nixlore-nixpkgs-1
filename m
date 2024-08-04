@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: migrate to pytest-cov-stub
-Date: Sun, 04 Aug 2024 20:49:25 +0000
-Message-ID: <331138.c2267664356@nixpkgs.nixlore.dev>
-In-Reply-To: <331138@nixpkgs.nixlore.dev>
-References: <331138@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jpexs: 18.4.1 -> 20.1.0
+Date: Sun, 04 Aug 2024 20:56:30 +0000
+Message-ID: <331554.c2267666085@nixpkgs.nixlore.dev>
+In-Reply-To: <331554@nixpkgs.nixlore.dev>
+References: <331554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331138#issuecomment-2267664356
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331554#issuecomment-2267666085
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-We could maybe add a setup hook that appends `pytest-cov` to `relaxPythonDeps`, but `relaxPythonDepsHook` is only added to the build if `relaxPythonDeps` is populated at eval time
+You can track the progress of your pull request here: https://nixpkgs-tracker.ocfox.me/?pr=331554
+
+You'll have access to the new version if you're following `nixos-unstable` and update your system when the branch name changes from red to green.

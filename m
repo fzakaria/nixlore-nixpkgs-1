@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ida-free: add openssl dependency to libida64
-Date: Sun, 04 Aug 2024 09:02:52 +0000
-Message-ID: <331654.merged.1722762172@nixpkgs.nixlore.dev>
-In-Reply-To: <331654@nixpkgs.nixlore.dev>
-References: <331654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Nix 2.24.1; nixVersions.latest: 2.23.3 -> 2.24.1
+Date: Sun, 04 Aug 2024 09:42:51 +0000
+Message-ID: <331720.c2267467745@nixpkgs.nixlore.dev>
+In-Reply-To: <331720@nixpkgs.nixlore.dev>
+References: <331720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331720#issuecomment-2267467745
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 08ee1ede8429ac7646306b09db0ce0dd32554a94.
+(Still the same question) @Ericson2314 @tomberek Should we try to build with meson in this release?

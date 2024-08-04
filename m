@@ -1,57 +1,41 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.zigpy: 0.65.0 -> 0.65.2
-Date: Sun, 04 Aug 2024 19:03:15 +0000
-Message-ID: <332318.patch.a83ade0bf90a@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.zha-quirks: 0.0.117 -> 0.0.118
+Date: Sun, 04 Aug 2024 19:03:16 +0000
+Message-ID: <332318.patch.db97f638f494@nixpkgs.nixlore.dev>
 In-Reply-To: <332318@nixpkgs.nixlore.dev>
 References: <332318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332318/commits/a83ade0bf90ae1dbb186d2529822d381670a458a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332318/commits/db97f638f49467f7e55b4ca76ce55a614736a2d9
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/zigpy/zigpy/releases/tag/0.65.2
+Changelog: https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.118
 ---
- pkgs/development/python-modules/zigpy/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/zha-quirks/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/zigpy/default.nix b/pkgs/development/python-modules/zigpy/default.nix
-index db54562417f0..c6df4fb89f42 100644
---- a/pkgs/development/python-modules/zigpy/default.nix
-+++ b/pkgs/development/python-modules/zigpy/default.nix
-@@ -11,6 +11,7 @@
-   cryptography,
-   fetchFromGitHub,
-   freezegun,
-+  frozendict,
-   importlib-resources,
-   jsonschema,
-   pycryptodome,
-@@ -26,7 +27,7 @@
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index 171a725cf0e8..6d96954257ce 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -12,7 +12,7 @@
  
  buildPythonPackage rec {
-   pname = "zigpy";
--  version = "0.65.0";
-+  version = "0.65.2";
+   pname = "zha-quirks";
+-  version = "0.0.117";
++  version = "0.0.118";
    pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -35,7 +36,7 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.12";
+@@ -21,7 +21,7 @@ buildPythonPackage rec {
      owner = "zigpy";
-     repo = "zigpy";
+     repo = "zha-device-handlers";
      rev = "refs/tags/${version}";
--    hash = "sha256-CyVmMDZ+8B3SYRR6JKFeI/dyQbJk70/slm3hRV1f3ig=";
-+    hash = "sha256-rNqo4NtIdg9MoOKde26/RUcfX/VYiVkNj97v/RJcB4E=";
+-    hash = "sha256-uk1G8X5TLuA4spTrd+077wggCooqvqJZh3NIwC4/BFM=";
++    hash = "sha256-LudwIENP1KCX7+HwyklCUdAu5mRLDcnMEZBzbRH2FM0=";
    };
  
    postPatch = ''
-@@ -53,6 +54,7 @@ buildPythonPackage rec {
-       aiosqlite
-       crccheck
-       cryptography
-+      frozendict
-       jsonschema
-       pyserial-asyncio
-       typing-extensions

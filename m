@@ -1,22 +1,15 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] discord: add darwin to disable-breaking-updates.py
-Date: Sun, 04 Aug 2024 20:32:47 +0000
-Message-ID: <332324.c2267660534@nixpkgs.nixlore.dev>
-In-Reply-To: <332324@nixpkgs.nixlore.dev>
-References: <332324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] metasploit: 6.4.18 -> 6.4.20
+Date: Sun, 04 Aug 2024 20:35:28 +0000
+Message-ID: <332250.merged.1722803728@nixpkgs.nixlore.dev>
+In-Reply-To: <332250@nixpkgs.nixlore.dev>
+References: <332250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332324#issuecomment-2267660534
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332250
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332324` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- discord
-- discord-canary
-- discord-development
-- discord-ptb
+Merged into master as ff3a4bcf7fb79731f29d23f3187355ef0c0f0aab.

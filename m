@@ -1,46 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] thunderbird: 115.13.0 -> 128.0.1esr
-Date: Sun, 04 Aug 2024 18:19:44 +0000
-Message-ID: <332308.patch.6fcf6083a097@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] firefox-esr: 115.13.0esr -> 128.0esr
+Date: Sun, 04 Aug 2024 18:19:45 +0000
+Message-ID: <332308.patch.6d2276c3ece0@nixpkgs.nixlore.dev>
 In-Reply-To: <332308@nixpkgs.nixlore.dev>
 References: <332308@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332308/commits/6fcf6083a0970d46cb4dc0886b2dec5528335df4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332308/commits/6d2276c3ece0b9a1e21d05490cd25b409de52ffa
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Migrate to the new ESR track. People who experience issues can pin
-thunderbird-115 for until the end of september.
+Upgrades Firefox ESR to the new 128 release track. The 115 series will
+remain available until the end of september.
 ---
- .../networking/mailreaders/thunderbird/packages.nix             | 2 +-
- pkgs/top-level/all-packages.nix                                 | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+ pkgs/top-level/all-packages.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-index 1dce8f5304be..ecfc00f958b2 100644
---- a/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-+++ b/pkgs/applications/networking/mailreaders/thunderbird/packages.nix
-@@ -47,7 +47,7 @@ let
-   };
- 
- in rec {
--  thunderbird = thunderbird-115;
-+  thunderbird = thunderbird-128;
- 
-   thunderbird-115 = common {
-     version = "115.13.0";
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 150c5785dcc0..82f36e8782f4 100644
+index 82f36e8782f4..019190baa258 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -34103,6 +34103,7 @@ with pkgs;
-   thunderbird-unwrapped = thunderbirdPackages.thunderbird;
-   thunderbird = wrapThunderbird thunderbird-unwrapped { };
+@@ -30428,7 +30428,7 @@ with pkgs;
+   firefox-devedition-unwrapped = firefoxPackages.firefox-devedition;
+   firefox-esr-115-unwrapped = firefoxPackages.firefox-esr-115;
+   firefox-esr-128-unwrapped = firefoxPackages.firefox-esr-128;
+-  firefox-esr-unwrapped = firefoxPackages.firefox-esr-115;
++  firefox-esr-unwrapped = firefoxPackages.firefox-esr-128;
  
-+  thunderbird-115 = wrapThunderbird thunderbirdPackages.thunderbird-115 { };
-   thunderbird-128 = wrapThunderbird thunderbirdPackages.thunderbird-128 { };
+   firefox = wrapFirefox firefox-unwrapped { };
+   firefox-beta = wrapFirefox firefox-beta-unwrapped {
+@@ -30458,7 +30458,7 @@ with pkgs;
+     wmClass = "firefox-esr";
+     icon = "firefox-esr";
+   };
+-  firefox-esr = firefox-esr-115;
++  firefox-esr = firefox-esr-128;
  
-   thunderbird-bin = wrapThunderbird thunderbird-bin-unwrapped {
+   firefox-bin-unwrapped = callPackage ../applications/networking/browsers/firefox-bin {
+     channel = "release";

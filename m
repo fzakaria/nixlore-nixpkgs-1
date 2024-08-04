@@ -1,15 +1,15 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] bluemap: 3.21 -> 5.4
-Date: Sun, 04 Aug 2024 23:58:06 +0000
-Message-ID: <332245.r2217835445@nixpkgs.nixlore.dev>
-In-Reply-To: <332245@nixpkgs.nixlore.dev>
-References: <332245@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] singularity-tools: format expression
+Date: Sun, 04 Aug 2024 23:58:21 +0000
+Message-ID: <332168.merged.1722815901@nixpkgs.nixlore.dev>
+In-Reply-To: <332168@nixpkgs.nixlore.dev>
+References: <332168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332245#pullrequestreview-2217835445
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332168
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Merged into master as 976c81ad91e495449dcb6b7946ab8d81dd17fb35.

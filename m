@@ -1,32 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "MaeIsBad" <MaeIsBad@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sphinxcontrib-moderncmakedomain init at 3.29.0
-Date: Thu, 01 Aug 2024 21:09:41 +0000
-Message-ID: <305426.rc1700868841@nixpkgs.nixlore.dev>
-In-Reply-To: <305426.patch.c2a6507f0591@nixpkgs.nixlore.dev>
-References: <305426@nixpkgs.nixlore.dev> <305426.patch.c2a6507f0591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vendor-reset: unstable-2021-02-16 -> unstable-2024-04-16
+Date: Sun, 04 Aug 2024 15:40:17 +0000
+Message-ID: <305306.r2217774618@nixpkgs.nixlore.dev>
+In-Reply-To: <305306@nixpkgs.nixlore.dev>
+References: <305306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305426#discussion_r1700868841
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305306#pullrequestreview-2217774618
+X-GitHub-Login: MaeIsBad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sphinxcontrib-moderncmakedomain/default.nix b/pkgs/development/python-modules/sphinxcontrib-moderncmakedomain/default.nix
-> @@ -0,0 +1,46 @@
-> [...]
-> +  ];
-> +
-> +  checkPhase = ''
-> +    runHook preCheck
-> +    pytest tests/
-> +    runHook postCheck
-> +  '';
-> +
+Approved.
 
-```suggestion
-    pytestCheckHook
-    sphinx
-  ];
+I have been using this patch for over a month with nixos-unstable, linux 6.10.2 without any issues
 
-```
+Reviewed-by: MaeIsBad <MaeIsBad@users.noreply.github.com>

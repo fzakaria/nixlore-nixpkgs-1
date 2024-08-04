@@ -1,37 +1,15 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] roundcube: 1.6.7 -> 1.6.8, fix CVE-2024-42009 & CVE-2024-42008 & CVE-2024-42010
-Date: Sun, 04 Aug 2024 15:15:45 +0000
-Message-ID: <332266.patch.3fbb4e9c4260@nixpkgs.nixlore.dev>
-In-Reply-To: <332266@nixpkgs.nixlore.dev>
-References: <332266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] just: 1.32.0 -> 1.34.0
+Date: Sun, 04 Aug 2024 15:16:58 +0000
+Message-ID: <332212.c2267577697@nixpkgs.nixlore.dev>
+In-Reply-To: <332212@nixpkgs.nixlore.dev>
+References: <332212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332266/commits/3fbb4e9c42602fb3aeb08d4a8b2edd6d5dc9187a
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332212#issuecomment-2267577697
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ChangeLog: https://github.com/roundcube/roundcubemail/releases/tag/1.6.8
----
- pkgs/servers/roundcube/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
-index a092473a6a77..6ec9c8c378f2 100644
---- a/pkgs/servers/roundcube/default.nix
-+++ b/pkgs/servers/roundcube/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "roundcube";
--  version = "1.6.7";
-+  version = "1.6.8";
- 
-   src = fetchurl {
-     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
--    sha256 = "sha256-z1JRXmWygYywL9eiAsdmNnuMVNi3/qJ92pyBqnzh06Y=";
-+    sha256 = "sha256-hGi+AgSnNMV0re9L4BV4x9xPq5wv40ADvzQaK9IO/So=";
-   };
- 
-   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];
+Commit message is still wrong.

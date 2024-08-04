@@ -1,197 +1,49 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] glibcLocales: format
-Date: Sun, 04 Aug 2024 05:52:35 +0000
-Message-ID: <332167.patch.ead097db7f84@nixpkgs.nixlore.dev>
-In-Reply-To: <332167@nixpkgs.nixlore.dev>
-References: <332167@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] singularity-tools: format expression
+Date: Sun, 04 Aug 2024 05:52:48 +0000
+Message-ID: <332168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332167/commits/ead097db7f84c48357a37d131d5fed3ae868db9e
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332168
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/glibc/locales.nix | 157 ++++++++++---------
- 1 file changed, 84 insertions(+), 73 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/glibc/locales.nix b/pkgs/development/libraries/glibc/locales.nix
-index 6edbb6837b58..d47af97f191f 100644
---- a/pkgs/development/libraries/glibc/locales.nix
-+++ b/pkgs/development/libraries/glibc/locales.nix
-@@ -1,90 +1,101 @@
--/* This function builds just the `lib/locale/locale-archive' file from
--   Glibc and nothing else.  If `allLocales' is true, all supported
--   locales are included; otherwise, just the locales listed in
--   `locales'.  See localedata/SUPPORTED in the Glibc source tree for
--   the list of all supported locales:
--   https://sourceware.org/git/?p=glibc.git;a=blob;f=localedata/SUPPORTED
-+/*
-+  This function builds just the `lib/locale/locale-archive' file from
-+  Glibc and nothing else.  If `allLocales' is true, all supported
-+  locales are included; otherwise, just the locales listed in
-+  `locales'.  See localedata/SUPPORTED in the Glibc source tree for
-+  the list of all supported locales:
-+  https://sourceware.org/git/?p=glibc.git;a=blob;f=localedata/SUPPORTED
- */
- 
--{ lib, stdenv, buildPackages, callPackage, writeText, glibc
--, allLocales ? true, locales ? [ "en_US.UTF-8/UTF-8" ]
--, linuxHeaders, withLinuxHeaders ? !stdenv.cc.isGNU
-+{
-+  lib,
-+  stdenv,
-+  buildPackages,
-+  callPackage,
-+  writeText,
-+  glibc,
-+  allLocales ? true,
-+  locales ? [ "en_US.UTF-8/UTF-8" ],
-+  linuxHeaders,
-+  withLinuxHeaders ? !stdenv.cc.isGNU,
- }:
- 
--(callPackage ./common.nix ({ inherit stdenv; } // lib.optionalAttrs withLinuxHeaders {
--  inherit linuxHeaders;
--}) {
--  pname = "glibc-locales";
--  extraNativeBuildInputs = [ glibc ];
--  inherit withLinuxHeaders;
--}).overrideAttrs(finalAttrs: previousAttrs: {
-+(callPackage ./common.nix
-+  ({ inherit stdenv; } // lib.optionalAttrs withLinuxHeaders { inherit linuxHeaders; })
-+  {
-+    pname = "glibc-locales";
-+    extraNativeBuildInputs = [ glibc ];
-+    inherit withLinuxHeaders;
-+  }
-+).overrideAttrs
-+  (
-+    finalAttrs: previousAttrs: {
- 
--  builder = ./locales-builder.sh;
-+      builder = ./locales-builder.sh;
- 
--  outputs = [ "out" ];
-+      outputs = [ "out" ];
- 
--  LOCALEDEF_FLAGS = [
--    (if stdenv.hostPlatform.isLittleEndian
--    then "--little-endian"
--    else "--big-endian")
--  ];
-+      LOCALEDEF_FLAGS = [
-+        (if stdenv.hostPlatform.isLittleEndian then "--little-endian" else "--big-endian")
-+      ];
- 
--  preBuild = (previousAttrs.preBuild or "") + ''
--      # Awful hack: `localedef' doesn't allow the path to `locale-archive'
--      # to be overriden, but you *can* specify a prefix, i.e. it will use
--      # <prefix>/<path-to-glibc>/lib/locale/locale-archive.  So we use
--      # $TMPDIR as a prefix, meaning that the locale-archive is placed in
--      # $TMPDIR/nix/store/...-glibc-.../lib/locale/locale-archive.
--      LOCALEDEF_FLAGS+=" --prefix=$TMPDIR"
-+      preBuild =
-+        (previousAttrs.preBuild or "")
-+        + ''
-+          # Awful hack: `localedef' doesn't allow the path to `locale-archive'
-+          # to be overriden, but you *can* specify a prefix, i.e. it will use
-+          # <prefix>/<path-to-glibc>/lib/locale/locale-archive.  So we use
-+          # $TMPDIR as a prefix, meaning that the locale-archive is placed in
-+          # $TMPDIR/nix/store/...-glibc-.../lib/locale/locale-archive.
-+          LOCALEDEF_FLAGS+=" --prefix=$TMPDIR"
- 
--      mkdir -p $TMPDIR/"${buildPackages.glibc.out}/lib/locale"
-+          mkdir -p $TMPDIR/"${buildPackages.glibc.out}/lib/locale"
- 
--      echo 'C.UTF-8/UTF-8 \' >> ../glibc-2*/localedata/SUPPORTED
-+          echo 'C.UTF-8/UTF-8 \' >> ../glibc-2*/localedata/SUPPORTED
- 
--      # Hack to allow building of the locales (needed since glibc-2.12)
--      sed -i -e 's,^$(rtld-prefix) $(common-objpfx)locale/localedef,localedef $(LOCALEDEF_FLAGS),' ../glibc-2*/localedata/Makefile
--    ''
--      + lib.optionalString (!allLocales) ''
--      # Check that all locales to be built are supported
--      echo -n '${lib.concatMapStrings (s: s + " \\\n") locales}' \
--        | sort -u > locales-to-build.txt
--      cat ../glibc-2*/localedata/SUPPORTED | grep ' \\' \
--        | sort -u > locales-supported.txt
--      comm -13 locales-supported.txt locales-to-build.txt \
--        > locales-unsupported.txt
--      if [[ $(wc -c locales-unsupported.txt) != "0 locales-unsupported.txt" ]]; then
--        cat locales-supported.txt
--        echo "Error: unsupported locales detected:"
--        cat locales-unsupported.txt
--        echo "You should choose from the list above the error."
--        false
--      fi
-+          # Hack to allow building of the locales (needed since glibc-2.12)
-+          sed -i -e 's,^$(rtld-prefix) $(common-objpfx)locale/localedef,localedef $(LOCALEDEF_FLAGS),' ../glibc-2*/localedata/Makefile
-+        ''
-+        + lib.optionalString (!allLocales) ''
-+          # Check that all locales to be built are supported
-+          echo -n '${lib.concatMapStrings (s: s + " \\\n") locales}' \
-+            | sort -u > locales-to-build.txt
-+          cat ../glibc-2*/localedata/SUPPORTED | grep ' \\' \
-+            | sort -u > locales-supported.txt
-+          comm -13 locales-supported.txt locales-to-build.txt \
-+            > locales-unsupported.txt
-+          if [[ $(wc -c locales-unsupported.txt) != "0 locales-unsupported.txt" ]]; then
-+            cat locales-supported.txt
-+            echo "Error: unsupported locales detected:"
-+            cat locales-unsupported.txt
-+            echo "You should choose from the list above the error."
-+            false
-+          fi
- 
--      echo SUPPORTED-LOCALES='${toString locales}' > ../glibc-2*/localedata/SUPPORTED
--    '';
-+          echo SUPPORTED-LOCALES='${toString locales}' > ../glibc-2*/localedata/SUPPORTED
-+        '';
- 
--  # Current `nixpkgs` way of building locales is not compatible with
--  # parallel install. `locale-archive` is updated in parallel with
--  # multiple `localedef` processes and causes non-deterministic result:
--  #   https://github.com/NixOS/nixpkgs/issues/245360
--  enableParallelBuilding = false;
-+      # Current `nixpkgs` way of building locales is not compatible with
-+      # parallel install. `locale-archive` is updated in parallel with
-+      # multiple `localedef` processes and causes non-deterministic result:
-+      #   https://github.com/NixOS/nixpkgs/issues/245360
-+      enableParallelBuilding = false;
- 
--  makeFlags = (previousAttrs.makeFlags or []) ++ [
--    "localedata/install-locales"
--    "localedir=${builtins.placeholder "out"}/lib/locale"
--  ];
-+      makeFlags = (previousAttrs.makeFlags or [ ]) ++ [
-+        "localedata/install-locales"
-+        "localedir=${builtins.placeholder "out"}/lib/locale"
-+      ];
- 
--  installPhase =
--    ''
--      mkdir -p "$out/lib/locale" "$out/share/i18n"
--      cp -v "$TMPDIR/$NIX_STORE/"*"/lib/locale/locale-archive" "$out/lib/locale"
--      cp -v ../glibc-2*/localedata/SUPPORTED "$out/share/i18n/SUPPORTED"
--    '';
-+      installPhase = ''
-+        mkdir -p "$out/lib/locale" "$out/share/i18n"
-+        cp -v "$TMPDIR/$NIX_STORE/"*"/lib/locale/locale-archive" "$out/lib/locale"
-+        cp -v ../glibc-2*/localedata/SUPPORTED "$out/share/i18n/SUPPORTED"
-+      '';
- 
--  setupHook = writeText "locales-setup-hook.sh"
--    ''
--      export LOCALE_ARCHIVE=@out@/lib/locale/locale-archive
--    '';
-+      setupHook = writeText "locales-setup-hook.sh" ''
-+        export LOCALE_ARCHIVE=@out@/lib/locale/locale-archive
-+      '';
- 
--  meta.description = "Locale information for the GNU C Library";
--})
-+      meta.description = "Locale information for the GNU C Library";
-+    }
-+  )
+Format the `singularity-tools` expression and reorder the input arguments.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux (no rebuild)
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable: (`apptainer.tests`, `singularity.tests`)
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332168
+base-commit: 8d04d99e7d97e004f76928583f05a9100d455148

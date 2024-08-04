@@ -1,40 +1,128 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] xen-guest-agent: 0.3.0 -> 0.4.0-unstable-2024-05-31
-Date: Sun, 04 Aug 2024 17:55:09 +0000
-Message-ID: <332306@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] xen-guest-agent: move to by-name
+Date: Sun, 04 Aug 2024 17:55:10 +0000
+Message-ID: <332306.patch.836907c45e45@nixpkgs.nixlore.dev>
+In-Reply-To: <332306@nixpkgs.nixlore.dev>
+References: <332306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332306
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332306/commits/836907c45e454913f4f3d369208eaab7b7981600
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- Moves package to `by-name`.
-- Formats `xen-guest-agent/default.nix` with `nixfmt-rfc-style`.
-- Updates `xen-guest-agent` to [0.4.0](https://gitlab.com/xen-project/xen-guest-agent/-/releases/0.4.0) + commit [`03aaadbe`](https://gitlab.com/xen-project/xen-guest-agent/-/commit/03aaadbe030f303b1503e172ee2abb6d0cab7ac6) which includes a crate update to fix compilation on Rust 1.80.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-- [x] Tested, as applicable:
-  - No automated tests, as `xen-guest-agent` must be ran inside a Xen domU.
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review pr 332306"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [x] (Package updates) Change is minor, so no changelog.
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
+ pkgs/by-name/xe/xen-guest-agent/package.nix   | 40 +++++++++++++++++++
+ .../xen-guest-agent/default.nix               | 40 -------------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 40 insertions(+), 42 deletions(-)
+ create mode 100644 pkgs/by-name/xe/xen-guest-agent/package.nix
+ delete mode 100644 pkgs/tools/virtualization/xen-guest-agent/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332306
-base-commit: d58a8f4fd9c3bfb205fbe985e82329c2c8a71c27
+diff --git a/pkgs/by-name/xe/xen-guest-agent/package.nix b/pkgs/by-name/xe/xen-guest-agent/package.nix
+new file mode 100644
+index 000000000000..1b9f637bf61a
+--- /dev/null
++++ b/pkgs/by-name/xe/xen-guest-agent/package.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  fetchFromGitLab,
++  rustPlatform,
++  llvmPackages,
++  xen-slim,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "xen-guest-agent";
++  version = "0.3.0";
++
++  src = fetchFromGitLab {
++    owner = "xen-project";
++    repo = pname;
++    rev = version;
++    hash = "sha256-Csio24ofj+p0j/R0av/28P/KCNXhmcF+r8xGJEfoHjQ=";
++  };
++
++  cargoHash = "sha256-XWDDzSu88zCIwMuvkFjCb98DzXHvW2IP9u3EbpAMIgw=";
++
++  env = {
++    LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
++    BINDGEN_EXTRA_CLANG_ARGS = "-isystem ${xen-slim.dev}/include";
++    RUSTFLAGS = "-L ${xen-slim.out}/lib";
++  };
++
++  nativeBuildInputs = [llvmPackages.clang xen-slim.out];
++
++  postFixup = ''
++    patchelf $out/bin/xen-guest-agent --add-rpath ${xen-slim.out}/lib
++  '';
++
++  meta = with lib; {
++    description = "Xen agent running in Linux/BSDs (POSIX) VMs";
++    homepage = "https://gitlab.com/xen-project/xen-guest-agent";
++    license = licenses.agpl3Only;
++    platforms = platforms.unix;
++    maintainers = with maintainers; [matdibu];
++  };
++}
+diff --git a/pkgs/tools/virtualization/xen-guest-agent/default.nix b/pkgs/tools/virtualization/xen-guest-agent/default.nix
+deleted file mode 100644
+index 1b9f637bf61a..000000000000
+--- a/pkgs/tools/virtualization/xen-guest-agent/default.nix
++++ /dev/null
+@@ -1,40 +0,0 @@
+-{
+-  lib,
+-  fetchFromGitLab,
+-  rustPlatform,
+-  llvmPackages,
+-  xen-slim,
+-}:
+-rustPlatform.buildRustPackage rec {
+-  pname = "xen-guest-agent";
+-  version = "0.3.0";
+-
+-  src = fetchFromGitLab {
+-    owner = "xen-project";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-Csio24ofj+p0j/R0av/28P/KCNXhmcF+r8xGJEfoHjQ=";
+-  };
+-
+-  cargoHash = "sha256-XWDDzSu88zCIwMuvkFjCb98DzXHvW2IP9u3EbpAMIgw=";
+-
+-  env = {
+-    LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
+-    BINDGEN_EXTRA_CLANG_ARGS = "-isystem ${xen-slim.dev}/include";
+-    RUSTFLAGS = "-L ${xen-slim.out}/lib";
+-  };
+-
+-  nativeBuildInputs = [llvmPackages.clang xen-slim.out];
+-
+-  postFixup = ''
+-    patchelf $out/bin/xen-guest-agent --add-rpath ${xen-slim.out}/lib
+-  '';
+-
+-  meta = with lib; {
+-    description = "Xen agent running in Linux/BSDs (POSIX) VMs";
+-    homepage = "https://gitlab.com/xen-project/xen-guest-agent";
+-    license = licenses.agpl3Only;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [matdibu];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6c2d43976886..6abe6e4b3ecd 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -14339,8 +14339,6 @@ with pkgs;
+ 
+   xe-guest-utilities = callPackage ../tools/virtualization/xe-guest-utilities { };
+ 
+-  xen-guest-agent = callPackage ../tools/virtualization/xen-guest-agent { };
+-
+   xflux = callPackage ../tools/misc/xflux { };
+   xflux-gui = python3Packages.callPackage ../tools/misc/xflux/gui.nix { };
+ 

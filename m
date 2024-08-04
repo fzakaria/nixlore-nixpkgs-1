@@ -1,183 +1,231 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] infracost: moved to by-name
-Date: Sun, 04 Aug 2024 06:10:56 +0000
-Message-ID: <332171.patch.66ae511fb5b9@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] obsidian: moved to by-name
+Date: Sun, 04 Aug 2024 06:10:57 +0000
+Message-ID: <332171.patch.41778ac4e949@nixpkgs.nixlore.dev>
 In-Reply-To: <332171@nixpkgs.nixlore.dev>
 References: <332171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332171/commits/66ae511fb5b9c9bf00f2f8c93f3582de13dc23c1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332171/commits/41778ac4e94983d5cd8277988740012daa7daf71
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/in/infracost/package.nix | 68 +++++++++++++++++++++++++++
- pkgs/tools/misc/infracost/default.nix | 68 ---------------------------
- pkgs/top-level/all-packages.nix       |  2 -
- 3 files changed, 68 insertions(+), 70 deletions(-)
- create mode 100644 pkgs/by-name/in/infracost/package.nix
- delete mode 100644 pkgs/tools/misc/infracost/default.nix
+ pkgs/applications/misc/obsidian/default.nix | 92 ---------------------
+ pkgs/by-name/ob/obsidian/package.nix        | 92 +++++++++++++++++++++
+ pkgs/top-level/all-packages.nix             |  2 -
+ 3 files changed, 92 insertions(+), 94 deletions(-)
+ delete mode 100644 pkgs/applications/misc/obsidian/default.nix
+ create mode 100644 pkgs/by-name/ob/obsidian/package.nix
 
-diff --git a/pkgs/by-name/in/infracost/package.nix b/pkgs/by-name/in/infracost/package.nix
-new file mode 100644
-index 000000000000..58842ba6b55d
---- /dev/null
-+++ b/pkgs/by-name/in/infracost/package.nix
-@@ -0,0 +1,68 @@
-+{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
-+
-+buildGoModule rec {
-+  pname = "infracost";
-+  version = "0.10.38";
-+
-+  src = fetchFromGitHub {
-+    owner = "infracost";
-+    rev = "v${version}";
-+    repo = "infracost";
-+    sha256 = "sha256-cnZ7ASYm1IhlqskWMEWzaAG6XKEex7P3akjmYUjHSzc=";
-+  };
-+  vendorHash = "sha256-bLSj4/+7h0uHdR956VL4iLqRddKV5Ac+FIL1zJxPCW8=";
-+
-+  ldflags = [ "-s" "-w" "-X github.com/infracost/infracost/internal/version.Version=v${version}" ];
-+
-+  subPackages = [ "cmd/infracost" ];
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  preCheck = ''
-+    # Feed in all tests for testing
-+    # This is because subPackages above limits what is built to just what we
-+    # want but also limits the tests
-+    unset subPackages
-+
-+    # remove tests that require networking
-+    rm cmd/infracost/{breakdown,comment,diff,hcl,run,upload}_test.go
-+    rm cmd/infracost/comment_{azure_repos,bitbucket,github,gitlab}_test.go
-+  '';
-+
-+  checkFlags = [
-+    "-short"
-+  ];
-+
-+  postInstall = ''
-+    export INFRACOST_SKIP_UPDATE_CHECK=true
-+    installShellCompletion --cmd infracost \
-+      --bash <($out/bin/infracost completion --shell bash) \
-+      --fish <($out/bin/infracost completion --shell fish) \
-+      --zsh <($out/bin/infracost completion --shell zsh)
-+  '';
-+
-+  doInstallCheck = true;
-+  installCheckPhase = ''
-+    runHook preInstallCheck
-+
-+    export INFRACOST_SKIP_UPDATE_CHECK=true
-+    $out/bin/infracost --help
-+    $out/bin/infracost --version | grep "v${version}"
-+
-+    runHook postInstallCheck
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://infracost.io";
-+    changelog = "https://github.com/infracost/infracost/releases/tag/v${version}";
-+    description = "Cloud cost estimates for Terraform in your CLI and pull requests";
-+    longDescription = ''
-+      Infracost shows hourly and monthly cost estimates for a Terraform project.
-+      This helps developers, DevOps et al. quickly see the cost breakdown and
-+      compare different deployment options upfront.
-+    '';
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ davegallant jk kashw2 ];
-+    mainProgram = "infracost";
-+  };
-+}
-diff --git a/pkgs/tools/misc/infracost/default.nix b/pkgs/tools/misc/infracost/default.nix
+diff --git a/pkgs/applications/misc/obsidian/default.nix b/pkgs/applications/misc/obsidian/default.nix
 deleted file mode 100644
-index 58842ba6b55d..000000000000
---- a/pkgs/tools/misc/infracost/default.nix
+index e8ffe9f3b877..000000000000
+--- a/pkgs/applications/misc/obsidian/default.nix
 +++ /dev/null
-@@ -1,68 +0,0 @@
--{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
--
--buildGoModule rec {
--  pname = "infracost";
--  version = "0.10.38";
--
--  src = fetchFromGitHub {
--    owner = "infracost";
--    rev = "v${version}";
--    repo = "infracost";
--    sha256 = "sha256-cnZ7ASYm1IhlqskWMEWzaAG6XKEex7P3akjmYUjHSzc=";
--  };
--  vendorHash = "sha256-bLSj4/+7h0uHdR956VL4iLqRddKV5Ac+FIL1zJxPCW8=";
--
--  ldflags = [ "-s" "-w" "-X github.com/infracost/infracost/internal/version.Version=v${version}" ];
--
--  subPackages = [ "cmd/infracost" ];
--
--  nativeBuildInputs = [ installShellFiles ];
--
--  preCheck = ''
--    # Feed in all tests for testing
--    # This is because subPackages above limits what is built to just what we
--    # want but also limits the tests
--    unset subPackages
--
--    # remove tests that require networking
--    rm cmd/infracost/{breakdown,comment,diff,hcl,run,upload}_test.go
--    rm cmd/infracost/comment_{azure_repos,bitbucket,github,gitlab}_test.go
--  '';
--
--  checkFlags = [
--    "-short"
--  ];
--
--  postInstall = ''
--    export INFRACOST_SKIP_UPDATE_CHECK=true
--    installShellCompletion --cmd infracost \
--      --bash <($out/bin/infracost completion --shell bash) \
--      --fish <($out/bin/infracost completion --shell fish) \
--      --zsh <($out/bin/infracost completion --shell zsh)
--  '';
--
--  doInstallCheck = true;
--  installCheckPhase = ''
--    runHook preInstallCheck
--
--    export INFRACOST_SKIP_UPDATE_CHECK=true
--    $out/bin/infracost --help
--    $out/bin/infracost --version | grep "v${version}"
--
--    runHook postInstallCheck
--  '';
--
+@@ -1,92 +0,0 @@
+-{ stdenv
+-, fetchurl
+-, lib
+-, makeWrapper
+-, electron
+-, makeDesktopItem
+-, imagemagick
+-, writeScript
+-, undmg
+-, unzip
+-, commandLineArgs ? ""
+-}:
+-let
+-  pname = "obsidian";
+-  version = "1.6.7";
+-  appname = "Obsidian";
 -  meta = with lib; {
--    homepage = "https://infracost.io";
--    changelog = "https://github.com/infracost/infracost/releases/tag/v${version}";
--    description = "Cloud cost estimates for Terraform in your CLI and pull requests";
--    longDescription = ''
--      Infracost shows hourly and monthly cost estimates for a Terraform project.
--      This helps developers, DevOps et al. quickly see the cost breakdown and
--      compare different deployment options upfront.
--    '';
--    license = licenses.asl20;
--    maintainers = with maintainers; [ davegallant jk kashw2 ];
--    mainProgram = "infracost";
+-    description = "Powerful knowledge base that works on top of a local folder of plain text Markdown files";
+-    homepage = "https://obsidian.md";
+-    downloadPage = "https://github.com/obsidianmd/obsidian-releases/releases";
+-    mainProgram = "obsidian";
+-    license = licenses.obsidian;
+-    maintainers = with maintainers; [ atila conradmearns zaninime qbit kashw2 w-lfchen ];
 -  };
--}
+-
+-  filename = if stdenv.hostPlatform.isDarwin then "Obsidian-${version}.dmg" else "obsidian-${version}.tar.gz";
+-  src = fetchurl {
+-    url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/${filename}";
+-    hash = if stdenv.hostPlatform.isDarwin then "sha256-rFXmhlxXlVz5nCrXMmfYGaxe4/wnBRdFxsfiwiIDHgw=" else "sha256-ok1fedN8+OXBisFpVXbKRW2OhE4o9MC9lJmtMMST6V8=";
+-  };
+-
+-  icon = fetchurl {
+-    url = "https://obsidian.md/images/obsidian-logo-gradient.svg";
+-    hash = "sha256-EZsBuWyZ9zYJh0LDKfRAMTtnY70q6iLK/ggXlplDEoA=";
+-  };
+-
+-  desktopItem = makeDesktopItem {
+-    name = "obsidian";
+-    desktopName = "Obsidian";
+-    comment = "Knowledge base";
+-    icon = "obsidian";
+-    exec = "obsidian %u";
+-    categories = [ "Office" ];
+-    mimeTypes = [ "x-scheme-handler/obsidian" ];
+-  };
+-
+-  linux = stdenv.mkDerivation {
+-    inherit pname version src desktopItem icon;
+-    meta = meta // { platforms = [ "x86_64-linux" "aarch64-linux" ]; };
+-    nativeBuildInputs = [ makeWrapper imagemagick ];
+-    installPhase = ''
+-      runHook preInstall
+-      mkdir -p $out/bin
+-      makeWrapper ${electron}/bin/electron $out/bin/obsidian \
+-        --add-flags $out/share/obsidian/app.asar \
+-        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland}}" \
+-        --add-flags ${lib.escapeShellArg commandLineArgs}
+-      install -m 444 -D resources/app.asar $out/share/obsidian/app.asar
+-      install -m 444 -D resources/obsidian.asar $out/share/obsidian/obsidian.asar
+-      install -m 444 -D "${desktopItem}/share/applications/"* \
+-        -t $out/share/applications/
+-      for size in 16 24 32 48 64 128 256 512; do
+-        mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
+-        convert -background none -resize "$size"x"$size" ${icon} $out/share/icons/hicolor/"$size"x"$size"/apps/obsidian.png
+-      done
+-      runHook postInstall
+-    '';
+-
+-    passthru.updateScript = writeScript "updater" ''
+-      #!/usr/bin/env nix-shell
+-      #!nix-shell -i bash -p curl jq common-updater-scripts
+-      set -eu -o pipefail
+-      latestVersion="$(curl -sS https://raw.githubusercontent.com/obsidianmd/obsidian-releases/master/desktop-releases.json | jq -r '.latestVersion')"
+-      update-source-version obsidian "$latestVersion"
+-    '';
+-  };
+-
+-  darwin = stdenv.mkDerivation {
+-    inherit pname version src appname;
+-    meta = meta // { platforms = [ "x86_64-darwin" "aarch64-darwin" ]; };
+-    sourceRoot = "${appname}.app";
+-    nativeBuildInputs = [ makeWrapper undmg unzip ];
+-    installPhase = ''
+-      runHook preInstall
+-      mkdir -p $out/{Applications/${appname}.app,bin}
+-      cp -R . $out/Applications/${appname}.app
+-      makeWrapper $out/Applications/${appname}.app/Contents/MacOS/${appname} $out/bin/${pname}
+-      runHook postInstall
+-    '';
+-  };
+-in
+-if stdenv.hostPlatform.isDarwin then darwin else linux
+diff --git a/pkgs/by-name/ob/obsidian/package.nix b/pkgs/by-name/ob/obsidian/package.nix
+new file mode 100644
+index 000000000000..e8ffe9f3b877
+--- /dev/null
++++ b/pkgs/by-name/ob/obsidian/package.nix
+@@ -0,0 +1,92 @@
++{ stdenv
++, fetchurl
++, lib
++, makeWrapper
++, electron
++, makeDesktopItem
++, imagemagick
++, writeScript
++, undmg
++, unzip
++, commandLineArgs ? ""
++}:
++let
++  pname = "obsidian";
++  version = "1.6.7";
++  appname = "Obsidian";
++  meta = with lib; {
++    description = "Powerful knowledge base that works on top of a local folder of plain text Markdown files";
++    homepage = "https://obsidian.md";
++    downloadPage = "https://github.com/obsidianmd/obsidian-releases/releases";
++    mainProgram = "obsidian";
++    license = licenses.obsidian;
++    maintainers = with maintainers; [ atila conradmearns zaninime qbit kashw2 w-lfchen ];
++  };
++
++  filename = if stdenv.hostPlatform.isDarwin then "Obsidian-${version}.dmg" else "obsidian-${version}.tar.gz";
++  src = fetchurl {
++    url = "https://github.com/obsidianmd/obsidian-releases/releases/download/v${version}/${filename}";
++    hash = if stdenv.hostPlatform.isDarwin then "sha256-rFXmhlxXlVz5nCrXMmfYGaxe4/wnBRdFxsfiwiIDHgw=" else "sha256-ok1fedN8+OXBisFpVXbKRW2OhE4o9MC9lJmtMMST6V8=";
++  };
++
++  icon = fetchurl {
++    url = "https://obsidian.md/images/obsidian-logo-gradient.svg";
++    hash = "sha256-EZsBuWyZ9zYJh0LDKfRAMTtnY70q6iLK/ggXlplDEoA=";
++  };
++
++  desktopItem = makeDesktopItem {
++    name = "obsidian";
++    desktopName = "Obsidian";
++    comment = "Knowledge base";
++    icon = "obsidian";
++    exec = "obsidian %u";
++    categories = [ "Office" ];
++    mimeTypes = [ "x-scheme-handler/obsidian" ];
++  };
++
++  linux = stdenv.mkDerivation {
++    inherit pname version src desktopItem icon;
++    meta = meta // { platforms = [ "x86_64-linux" "aarch64-linux" ]; };
++    nativeBuildInputs = [ makeWrapper imagemagick ];
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out/bin
++      makeWrapper ${electron}/bin/electron $out/bin/obsidian \
++        --add-flags $out/share/obsidian/app.asar \
++        --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform=wayland}}" \
++        --add-flags ${lib.escapeShellArg commandLineArgs}
++      install -m 444 -D resources/app.asar $out/share/obsidian/app.asar
++      install -m 444 -D resources/obsidian.asar $out/share/obsidian/obsidian.asar
++      install -m 444 -D "${desktopItem}/share/applications/"* \
++        -t $out/share/applications/
++      for size in 16 24 32 48 64 128 256 512; do
++        mkdir -p $out/share/icons/hicolor/"$size"x"$size"/apps
++        convert -background none -resize "$size"x"$size" ${icon} $out/share/icons/hicolor/"$size"x"$size"/apps/obsidian.png
++      done
++      runHook postInstall
++    '';
++
++    passthru.updateScript = writeScript "updater" ''
++      #!/usr/bin/env nix-shell
++      #!nix-shell -i bash -p curl jq common-updater-scripts
++      set -eu -o pipefail
++      latestVersion="$(curl -sS https://raw.githubusercontent.com/obsidianmd/obsidian-releases/master/desktop-releases.json | jq -r '.latestVersion')"
++      update-source-version obsidian "$latestVersion"
++    '';
++  };
++
++  darwin = stdenv.mkDerivation {
++    inherit pname version src appname;
++    meta = meta // { platforms = [ "x86_64-darwin" "aarch64-darwin" ]; };
++    sourceRoot = "${appname}.app";
++    nativeBuildInputs = [ makeWrapper undmg unzip ];
++    installPhase = ''
++      runHook preInstall
++      mkdir -p $out/{Applications/${appname}.app,bin}
++      cp -R . $out/Applications/${appname}.app
++      makeWrapper $out/Applications/${appname}.app/Contents/MacOS/${appname} $out/bin/${pname}
++      runHook postInstall
++    '';
++  };
++in
++if stdenv.hostPlatform.isDarwin then darwin else linux
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index a7adc76055ac..692e1b503513 100644
+index 692e1b503513..584334753fec 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -16868,8 +16868,6 @@ with pkgs;
+@@ -31912,8 +31912,6 @@ with pkgs;
+   obs-studio-plugins = recurseIntoAttrs (callPackage ../applications/video/obs-studio/plugins {});
+   wrapOBS = callPackage ../applications/video/obs-studio/wrapper.nix { };
  
-   inav-blackbox-tools = callPackage ../tools/misc/inav-blackbox-tools { };
- 
--  infracost = callPackage ../tools/misc/infracost { };
+-  obsidian = callPackage ../applications/misc/obsidian { };
 -
-   msp430GccSupport = callPackage ../development/misc/msp430/gcc-support.nix { };
+   octoprint = callPackage ../applications/misc/octoprint { };
  
-   msp430Newlib = callPackage ../development/misc/msp430/newlib.nix { };
+   oculante = callPackage ../applications/graphics/oculante { };

@@ -1,51 +1,67 @@
-From: "rafameou" <rafameou@users.noreply.github.com>
+From: "Rafael Mazzutti" <rafaelmazz22@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] crystal-dock: init at 2.2
-Date: Sun, 04 Aug 2024 00:52:46 +0000
-Message-ID: <332121@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] crystal-dock: init at 2.2
+Date: Sun, 04 Aug 2024 00:52:47 +0000
+Message-ID: <332121.patch.613cb4e8a553@nixpkgs.nixlore.dev>
+In-Reply-To: <332121@nixpkgs.nixlore.dev>
+References: <332121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332121
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332121/commits/613cb4e8a5536dc0234d99c01dbd96c84a2e70b2
 X-GitHub-Login: rafameou
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Homepage: https://github.com/dangvd/crystal-dock https://github.com/dangvd/crystal-dock/releases/tag/v2.2
-Description: Crystal Dock is a cool dock (desktop panel) for Linux desktop, with the focus on attractive user interface, being simple and easy to use and customize, and cross-desktop support.
-Note: This is the continuation of KSmoothDock (already in nixpkgs) by the same author, it supports wayland and is built on Qt6, currently it only supports Plasma 6 with Wayland. For some reason it doesn't run well on nix shell or nix run, but it will work fine if added in environment/home packages directly.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cr/crystal-dock/package.nix | 42 ++++++++++++++++++++++++
+ 1 file changed, 42 insertions(+)
+ create mode 100644 pkgs/by-name/cr/crystal-dock/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332121
-base-commit: d8446a509575053ceaf511d234545801f69e98ad
+diff --git a/pkgs/by-name/cr/crystal-dock/package.nix b/pkgs/by-name/cr/crystal-dock/package.nix
+new file mode 100644
+index 000000000000..e0b3be7ae7fc
+--- /dev/null
++++ b/pkgs/by-name/cr/crystal-dock/package.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  kdePackages,
++  qt6,
++}:
++stdenv.mkDerivation (finalAttrs: {
++  pname = "crystal-dock";
++  version = "2.2";
++
++  src = fetchFromGitHub {
++    owner = "dangvd";
++    repo = "crystal-dock";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-c5Kae2cZ/DoJ972VT4kQWNUr2cF6Noy3nPIChWok/BA=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    kdePackages.extra-cmake-modules
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    kdePackages.layer-shell-qt
++    qt6.qtbase
++    qt6.qtwayland
++  ];
++
++  cmakeDir = "../src";
++
++  meta = with lib; {
++    description = "Dock (desktop panel) for Linux desktop";
++    mainProgram = "crystal-dock";
++    license = licenses.gpl3Only;
++    homepage = "https://github.com/dangvd/crystal-dock";
++    maintainers = with maintainers; [ rafameou ];
++    platforms = platforms.linux;
++  };
++})

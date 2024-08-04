@@ -1,15 +1,17 @@
-From: "clansty" <clansty@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ada-url: init at 2.7.7
-Date: Sun, 04 Aug 2024 12:40:40 +0000
-Message-ID: <297294.c2267529554@nixpkgs.nixlore.dev>
-In-Reply-To: <297294@nixpkgs.nixlore.dev>
-References: <297294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add nixos/ly module and package update
+Date: Sun, 04 Aug 2024 20:30:43 +0000
+Message-ID: <297434.c2267660002@nixpkgs.nixlore.dev>
+In-Reply-To: <297434@nixpkgs.nixlore.dev>
+References: <297434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297294#issuecomment-2267529554
-X-GitHub-Login: clansty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#issuecomment-2267660002
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The latest telegram-desktop seems wont build without this package
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4365

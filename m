@@ -1,38 +1,39 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Cinnamon updates 2024-08-04
-Date: Sun, 04 Aug 2024 13:30:24 +0000
-Message-ID: <332244@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] cinnamon-common: 6.2.7 -> 6.2.8
+Date: Sun, 04 Aug 2024 13:30:25 +0000
+Message-ID: <332244.patch.e43af80c7dfd@nixpkgs.nixlore.dev>
+In-Reply-To: <332244@nixpkgs.nixlore.dev>
+References: <332244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332244
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332244/commits/e43af80c7dfd4fcfa836d0a1caad5e6a78ff0441
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/linuxmint/cinnamon/compare/6.2.7...6.2.8
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/332244
-base-commit: 13c2d45404402a780e6b5b3395221ee32c32c1d4
+ pkgs/by-name/ci/cinnamon-common/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/by-name/ci/cinnamon-common/package.nix b/pkgs/by-name/ci/cinnamon-common/package.nix
+index ffca0b823085..377d9e8d1ff6 100644
+--- a/pkgs/by-name/ci/cinnamon-common/package.nix
++++ b/pkgs/by-name/ci/cinnamon-common/package.nix
+@@ -71,13 +71,13 @@ let
+ in
+ stdenv.mkDerivation rec {
+   pname = "cinnamon-common";
+-  version = "6.2.7";
++  version = "6.2.8";
+ 
+   src = fetchFromGitHub {
+     owner = "linuxmint";
+     repo = "cinnamon";
+     rev = version;
+-    hash = "sha256-j9Jk/mG/EYQUyVCBMJ7B4ZFiSSb3fl+TgQ+wvSSpcwo=";
++    hash = "sha256-d1r+ouomcmiqTMHL/iHNL1kUJZvy35e2Qpv5j3bHDAA=";
+   };
+ 
+   patches = [

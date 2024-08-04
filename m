@@ -1,193 +1,61 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/18] lomiri.lomiri-system-settings-unwrapped: nixfmt
-Date: Sun, 04 Aug 2024 11:19:29 +0000
-Message-ID: <332220.patch.b56927219445@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/18] nixos/ayatana-indicators: Add systemd target for Lomiri
+Date: Sun, 04 Aug 2024 11:19:30 +0000
+Message-ID: <332220.patch.25625d78e4ec@nixpkgs.nixlore.dev>
 In-Reply-To: <332220@nixpkgs.nixlore.dev>
 References: <332220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332220/commits/b569272194453dc5dd57684b8cc11f0de2de7fc1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332220/commits/25625d78e4ecde0d12bb5f458d7a055475429c8d
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../lomiri-system-settings/default.nix        | 133 ++++++++++--------
- 1 file changed, 71 insertions(+), 62 deletions(-)
+Lomiri now uses a separate systemd user target for all indicators that should start under Lomiri, because some Ayatana-like indicators do not make sense on non-Lomiri desktops.
 
-diff --git a/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix b/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix
-index 19a379114172..115d1d01abfc 100644
---- a/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix
-+++ b/pkgs/desktops/lomiri/applications/lomiri-system-settings/default.nix
-@@ -1,47 +1,48 @@
--{ stdenv
--, lib
--, fetchFromGitLab
--, gitUpdater
--, testers
--, accountsservice
--, ayatana-indicator-datetime
--, biometryd
--, cmake
--, cmake-extras
--, content-hub
--, dbus
--, deviceinfo
--, geonames
--, gettext
--, glib
--, gnome-desktop
--, gsettings-qt
--, gtk3
--, icu
--, intltool
--, json-glib
--, libqofono
--, libqtdbustest
--, libqtdbusmock
--, lomiri-indicator-network
--, lomiri-schemas
--, lomiri-settings-components
--, lomiri-ui-toolkit
--, maliit-keyboard
--, pkg-config
--, polkit
--, python3
--, qmenumodel
--, qtbase
--, qtdeclarative
--, qtmultimedia
--, trust-store
--, ubports-click
--, upower
--, validatePkgConfig
--, wrapGAppsHook3
--, wrapQtAppsHook
--, xvfb-run
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitLab,
-+  gitUpdater,
-+  testers,
-+  accountsservice,
-+  ayatana-indicator-datetime,
-+  biometryd,
-+  cmake,
-+  cmake-extras,
-+  content-hub,
-+  dbus,
-+  deviceinfo,
-+  geonames,
-+  gettext,
-+  glib,
-+  gnome-desktop,
-+  gsettings-qt,
-+  gtk3,
-+  icu,
-+  intltool,
-+  json-glib,
-+  libqofono,
-+  libqtdbustest,
-+  libqtdbusmock,
-+  lomiri-indicator-network,
-+  lomiri-schemas,
-+  lomiri-settings-components,
-+  lomiri-ui-toolkit,
-+  maliit-keyboard,
-+  pkg-config,
-+  polkit,
-+  python3,
-+  qmenumodel,
-+  qtbase,
-+  qtdeclarative,
-+  qtmultimedia,
-+  trust-store,
-+  ubports-click,
-+  upower,
-+  validatePkgConfig,
-+  wrapGAppsHook3,
-+  wrapQtAppsHook,
-+  xvfb-run,
- }:
+Probably temporary, as we should instead encode this data from every indicator's service file into some passthru attribute.
+---
+ .../services/desktops/ayatana-indicators.nix  | 27 ++++++++++---------
+ 1 file changed, 15 insertions(+), 12 deletions(-)
+
+diff --git a/nixos/modules/services/desktops/ayatana-indicators.nix b/nixos/modules/services/desktops/ayatana-indicators.nix
+index 613a2f03ea05..0761d1107cc9 100644
+--- a/nixos/modules/services/desktops/ayatana-indicators.nix
++++ b/nixos/modules/services/desktops/ayatana-indicators.nix
+@@ -38,20 +38,23 @@ in
+     };
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -60,9 +61,7 @@ stdenv.mkDerivation (finalAttrs: {
-     "dev"
-   ];
- 
--  patches = [
--    ./2000-Support-wrapping-for-Nixpkgs.patch
--  ];
-+  patches = [ ./2000-Support-wrapping-for-Nixpkgs.patch ];
- 
-   postPatch = ''
-     substituteInPlace CMakeLists.txt \
-@@ -137,9 +136,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   nativeCheckInputs = [
-     dbus
--    (python3.withPackages (ps: with ps; [
--      python-dbusmock
--    ]))
-+    (python3.withPackages (ps: with ps; [ python-dbusmock ]))
-     xvfb-run
-   ];
- 
-@@ -154,14 +151,19 @@ stdenv.mkDerivation (finalAttrs: {
-   cmakeFlags = [
-     (lib.cmakeBool "ENABLE_LIBDEVICEINFO" true)
-     (lib.cmakeBool "ENABLE_TESTS" finalAttrs.finalPackage.doCheck)
--    (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" (lib.concatStringsSep ";" [
--      # Exclude tests
--      "-E" (lib.strings.escapeShellArg "(${lib.concatStringsSep "|" [
--        # Hits OpenGL context issue inside lomiri-ui-toolkit, see derivation of that on details
--        "^testmouse"
--        "^tst_notifications"
--      ]})")
--    ]))
-+    (lib.cmakeFeature "CMAKE_CTEST_ARGUMENTS" (
-+      lib.concatStringsSep ";" [
-+        # Exclude tests
-+        "-E"
-+        (lib.strings.escapeShellArg "(${
-+          lib.concatStringsSep "|" [
-+            # Hits OpenGL context issue inside lomiri-ui-toolkit, see derivation of that on details
-+            "^testmouse"
-+            "^tst_notifications"
-+          ]
-+        })")
-+      ]
-+    ))
-   ];
- 
-   # The linking for this normally ignores missing symbols, which is inconvenient for figuring out why subpages may be
-@@ -175,7 +177,16 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   preCheck = ''
-     export QT_PLUGIN_PATH=${lib.getBin qtbase}/${qtbase.qtPluginPrefix}
--    export QML2_IMPORT_PATH=${lib.makeSearchPathOutput "bin" qtbase.qtQmlPrefix ([ qtdeclarative lomiri-ui-toolkit lomiri-settings-components ] ++ lomiri-ui-toolkit.propagatedBuildInputs)}
-+    export QML2_IMPORT_PATH=${
-+      lib.makeSearchPathOutput "bin" qtbase.qtQmlPrefix (
-+        [
-+          qtdeclarative
-+          lomiri-ui-toolkit
-+          lomiri-settings-components
-+        ]
-+        ++ lomiri-ui-toolkit.propagatedBuildInputs
-+      )
-+    }
-   '';
- 
-   postInstall = ''
-@@ -201,8 +212,6 @@ stdenv.mkDerivation (finalAttrs: {
-     mainProgram = "lomiri-system-settings";
-     maintainers = teams.lomiri.members;
-     platforms = platforms.linux;
--    pkgConfigModules = [
--      "LomiriSystemSettings"
--    ];
-+    pkgConfigModules = [ "LomiriSystemSettings" ];
+     # libayatana-common's ayatana-indicators.target with explicit Wants & Before to bring up requested indicator services
+-    systemd.user.targets."ayatana-indicators" =
++    systemd.user.targets =
+       let
+-        indicatorServices = lib.lists.flatten
+-          (map
+-            (pkg:
+-              (map (ind: "${ind}.service") pkg.passthru.ayatana-indicators))
+-            cfg.packages);
++        indicatorServices = lib.lists.flatten (
++          map (pkg: (map (ind: "${ind}.service") pkg.passthru.ayatana-indicators)) cfg.packages
++        );
+       in
+-      {
+-        description = "Target representing the lifecycle of the Ayatana Indicators. Each indicator should be bound to it in its individual service file";
+-        partOf = [ "graphical-session.target" ];
+-        wants = indicatorServices;
+-        before = indicatorServices;
+-      };
++      lib.attrsets.mapAttrs
++        (_: desc: {
++          description = "Target representing the lifecycle of the ${desc}. Each indicator should be bound to it in its individual service file";
++          partOf = [ "graphical-session.target" ];
++          wants = indicatorServices;
++          before = indicatorServices;
++        })
++        {
++          ayatana-indicators = "Ayatana Indicators";
++          lomiri-indicators = "Ayatana/Lomiri Indicators that shall be run in Lomiri";
++        };
    };
- })
+ 
+   meta.maintainers = with lib.maintainers; [ OPNA2608 ];

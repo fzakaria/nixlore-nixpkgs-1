@@ -1,19 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] mapcache: 1.14.0 -> 1.14.1
-Date: Sun, 04 Aug 2024 21:32:28 +0000
-Message-ID: <332118.c2267706440@nixpkgs.nixlore.dev>
-In-Reply-To: <332118@nixpkgs.nixlore.dev>
-References: <332118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] intel-compute-runtime: 24.22.29735.20 -> 24.26.30049.6
+Date: Sun, 04 Aug 2024 21:33:50 +0000
+Message-ID: <332114.merged.1722807230@nixpkgs.nixlore.dev>
+In-Reply-To: <332114@nixpkgs.nixlore.dev>
+References: <332114@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332118#issuecomment-2267706440
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332114
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332118` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- mapcache
+Merged into master as 3259cf03626f8fd2f54c67becd531b9276885a64.

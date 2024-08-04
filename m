@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "MatthewCash" <MatthewCash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] inhibridge: init at 0.3.0
-Date: Sun, 04 Aug 2024 19:43:48 +0000
-Message-ID: <268276.c2267648184@nixpkgs.nixlore.dev>
-In-Reply-To: <268276@nixpkgs.nixlore.dev>
-References: <268276@nixpkgs.nixlore.dev>
+Subject: Re: Betterbird not minimizing to system tray
+Date: Sun, 04 Aug 2024 21:39:59 +0000
+Message-ID: <268383.c2267717520@nixpkgs.nixlore.dev>
+In-Reply-To: <268383@nixpkgs.nixlore.dev>
+References: <268383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268276#issuecomment-2267648184
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268383#issuecomment-2267717520
+X-GitHub-Login: MatthewCash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Are you using wayland? If so, minimize to tray isn't supported, see https://github.com/Betterbird/thunderbird-patches/issues/279.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4364
+Try forcing X11 with `MOZ_ENABLE_WAYLAND=0 betterbird` and seeing if that changes anything.

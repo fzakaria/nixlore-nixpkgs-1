@@ -1,78 +1,62 @@
-From: "theotheroracle" <theotheroracle@users.noreply.github.com>
+From: "Jayman2000" <Jayman2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: nvidia-x11
-Date: Sun, 04 Aug 2024 22:50:43 +0000
-Message-ID: <332350@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] swapspace: add passthru.binlore
+Date: Sun, 04 Aug 2024 22:55:17 +0000
+Message-ID: <332351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332350
-X-GitHub-Login: theotheroracle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332351
+X-GitHub-Login: Jayman2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-```
-hardware.nvidia.package = config.boot.kernelPackages.nvidiaPackages.legacy_470;
-boot.supportedFilesystems = [ "bcachefs" ];
-```
-### Build log
-```
-nvidia-x> /build/NVIDIA-Linux-x86_64-470.256.02/kernel/common/inc/nv-linux.h:579:33: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
-nvidia-x>   579 |         NV_MEMDBG_ADD(ptr, size);
-nvidia-x>       |                                 ^
-nvidia-x> /build/NVIDIA-Linux-x86_64-470.256.02/kernel/common/inc/nv-linux.h: In function 'nv_vmap':
-nvidia-x> /build/NVIDIA-Linux-x86_64-470.256.02/kernel/common/inc/nv-linux.h:666:51: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
-nvidia-x>   666 |         NV_MEMDBG_ADD(ptr, page_count * PAGE_SIZE);
-nvidia-x>       |                                                   ^
-nvidia-x> In file included from /build/NVIDIA-Linux-x86_64-470.256.02/kernel/nvidia/os-registry.c:14:
-nvidia-x> /build/NVIDIA-Linux-x86_64-470.256.02/kernel/common/inc/nv-linux.h: In function 'nv_vmalloc':
-nvidia-x> /build/NVIDIA-Linux-x86_64-470.256.02/kernel/common/inc/nv-linux.h:521:33: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
-nvidia-x>   521 |         NV_MEMDBG_ADD(ptr, size);
-nvidia-x>       |                                 ^
-nvidia-x> /build/NVIDIA-Linux-x86_64-470.256.02/kernel/common/inc/nv-linux.h: In function 'nv_ioremap':
-nvidia-x> /build/NVIDIA-Linux-x86_64-470.256.02/kernel/common/inc/nv-linux.h:535:33: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
-nvidia-x>   535 |         NV_MEMDBG_ADD(ptr, size);
-nvidia-x>       |                                 ^
-nvidia-x> /build/NVIDIA-Linux-x86_64-470.256.02/kernel/common/inc/nv-linux.h: In function 'nv_ioremap_cache':
-nvidia-x> /build/NVIDIA-Linux-x86_64-470.256.02/kernel/common/inc/nv-linux.h:549:33: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
-nvidia-x>   549 |         NV_MEMDBG_ADD(ptr, size);
-nvidia-x>       |                                 ^
-nvidia-x> /build/NVIDIA-Linux-x86_64-470.256.02/kernel/common/inc/nv-linux.h: In function 'nv_ioremap_wc':
-nvidia-x> /build/NVIDIA-Linux-x86_64-470.256.02/kernel/common/inc/nv-linux.h:579:33: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
-nvidia-x>   579 |         NV_MEMDBG_ADD(ptr, size);
-nvidia-x>       |                                 ^
-nvidia-x> /build/NVIDIA-Linux-x86_64-470.256.02/kernel/common/inc/nv-linux.h: In function 'nv_vmap':
-nvidia-x> /build/NVIDIA-Linux-x86_64-470.256.02/kernel/common/inc/nv-linux.h:666:51: warning: suggest braces around empty body in an 'if' statement [-Wempty-body]
-nvidia-x>   666 |         NV_MEMDBG_ADD(ptr, page_count * PAGE_SIZE);
-nvidia-x>       |                                                   ^
-nvidia-x> In file included from /build/NVIDIA-Linux-x86_64-470.256.02/kernel/nvidia/os-usermap.c:14:
-nvidia-x> /build/NVIDIA-Linux-x86_64-470.256.02/kernel/common/inc/nv-linux.h: In function 'nv_vmalloc':
-```
-### Notify maintainers
+Consider this Nix expression:
+```nix
+let
+  pkgs = import /path/to/nixpkgs { };
+in
 
-@Kiskae
-@edwtjo
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-» nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.43, NixOS, 24.11 (Vicuna), 24.11.20240728.52ec9ac`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.23.3`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/bcghcr9qwqmanpds017w75mcqda4fgab-source`
+pkgs.resholve.writeScript "mime-construct-binlore-test" {
+  inputs = [ pkgs.swapspace ];
+  interpreter = "${pkgs.lib.getExe pkgs.bash}";
+} ''
+  swapspace --version
+''
 ```
+At the moment, that expression will fail to build because resholve thinks that swapspace might be able to execute its arguments. This PR fixes that problem.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/332350
+GitHub: https://github.com/NixOS/nixpkgs/pull/332351
+base-commit: 457b356b91bd30d15129195215acdfebf502b22c

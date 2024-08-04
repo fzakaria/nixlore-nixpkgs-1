@@ -1,56 +1,35 @@
-From: "imxyy_soope_" <3516554684@qq.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hmcl: 3.5.8 -> 3.5.9 hmcl: add missing glib dependency
-Date: Sun, 04 Aug 2024 13:45:22 +0000
-Message-ID: <332246.patch.3e3b4c910c50@nixpkgs.nixlore.dev>
-In-Reply-To: <332246@nixpkgs.nixlore.dev>
-References: <332246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nawk: 20240422 -> 20240728
+Date: Sun, 04 Aug 2024 13:47:11 +0000
+Message-ID: <332084.rc1703209576@nixpkgs.nixlore.dev>
+In-Reply-To: <332084.patch.25f283f361f8@nixpkgs.nixlore.dev>
+References: <332084@nixpkgs.nixlore.dev> <332084.patch.25f283f361f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332246/commits/3e3b4c910c50d30045f0d24684477a309d71e4d6
-X-GitHub-Login: imxyy1soope1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332084#discussion_r1703209576
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/games/hmcl/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/na/nawk/package.nix b/pkgs/by-name/na/nawk/package.nix
+> @@ -1,28 +1,19 @@
+> -{ lib
+> -, stdenv
+> -, fetchFromGitHub
+> -, bison
+> -, buildPackages
+> -, installShellFiles
+> -}:
+> +{ lib, stdenv, fetchFromGitHub, bison, buildPackages, installShellFiles }:
 
-diff --git a/pkgs/games/hmcl/default.nix b/pkgs/games/hmcl/default.nix
-index 3ac7b9a96cda..69b546183406 100644
---- a/pkgs/games/hmcl/default.nix
-+++ b/pkgs/games/hmcl/default.nix
-@@ -7,6 +7,7 @@
- , imagemagick
- , jre
- , xorg
-+, glib
- , libGL
- , glfw
- , openal
-@@ -18,7 +19,7 @@
- }:
- 
- let
--  version = "3.5.8";
-+  version = "3.5.9";
-   icon = fetchurl {
-     url = "https://github.com/huanghongxun/HMCL/raw/release-${version}/HMCLauncher/HMCL/HMCL.ico";
-     hash = "sha256-+EYL33VAzKHOMp9iXoJaSGZfv+ymDDYIx6i/1o47Dmc=";
-@@ -30,7 +31,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://github.com/huanghongxun/HMCL/releases/download/release-${version}/HMCL-${version}.jar";
--    hash = "sha256-HRTXJhKtRB+pANMAZ9R1kNsSbl/Rr6a8wMhfaPeD/40=";
-+    hash = "sha256-iaOg0OiGEdS0E7UTanZkciWDHqeZoAdBM3ghH10Wbd8=";
-   };
- 
-   dontUnpack = true;
-@@ -71,6 +72,7 @@ stdenv.mkDerivation (finalAttrs: {
-         libpath = lib.makeLibraryPath ([
-           libGL
-           glfw
-+          glib
-           openal
-           libglvnd
-         ] ++ lib.optionals stdenv.isLinux [
+1. What is happening with the Nix formatter? Lists like these should be in a form similar to
+
+```nix
+{
+  lib,
+  stdenv,
+  fetchFromGitHub,
+  . . .
+}
+```

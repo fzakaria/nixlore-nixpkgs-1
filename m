@@ -1,12 +1,12 @@
 From: "trueNAHO" <trueNAHO@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] antora-lunr-extension: init at 1.0.0-alpha.8
-Date: Sun, 04 Aug 2024 22:27:34 +0000
-Message-ID: <332341.rc1703407073@nixpkgs.nixlore.dev>
+Date: Sun, 04 Aug 2024 22:27:43 +0000
+Message-ID: <332341.rc1703407090@nixpkgs.nixlore.dev>
 In-Reply-To: <332341.patch.6248c46b275c@nixpkgs.nixlore.dev>
 References: <332341@nixpkgs.nixlore.dev> <332341.patch.6248c46b275c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#discussion_r1703407073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332341#discussion_r1703407090
 X-GitHub-Login: trueNAHO
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,12 +16,20 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,87 @@
 > [...]
 > +
-> +  # Ensure tests pass.
-> +  postPatch =
-> +    let
-> +      path = {
-> +        git = lib.getExe gitMinimal;
-> +        yq = lib.getExe yq;
-> +      };
+> +      # Override UI bundle URL with a Nix store path to prevent tests from
+> +      # fetching the latest version.
+> +      find \
+> +        test \
+> +        -type f \
+> +        -name "*.yml" \
+> +        -exec \
 
-Is this the idiomatic pattern for extending `$PATH` in `postPatch`?
+I assume
+```bash
+find test -type f -name "*.yml" -exec <COMMAND> {} +
+```
+should be preferred over
+```bash
+fd --extension yml . test --exec-batch <COMMAND>
+```
+to potentially reduce evaluation bandwidth, right?

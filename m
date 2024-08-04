@@ -1,55 +1,47 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] shadow: disable libbsd when unavailable
-Date: Sun, 04 Aug 2024 09:36:24 +0000
-Message-ID: <332196.patch.940c7196090d@nixpkgs.nixlore.dev>
-In-Reply-To: <332196@nixpkgs.nixlore.dev>
-References: <332196@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] coreutils,gnutar: fix build for microblaze
+Date: Sun, 04 Aug 2024 09:39:41 +0000
+Message-ID: <332197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332196/commits/940c7196090d48ba7d9c41f6b0a4fc13e7865a20
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332197
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-libbsd is not supported on all architectures, e.g. microblaze.
----
- pkgs/os-specific/linux/shadow/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/shadow/default.nix b/pkgs/os-specific/linux/shadow/default.nix
-index 98cb0c061ef5..390719a3c9ea 100644
---- a/pkgs/os-specific/linux/shadow/default.nix
-+++ b/pkgs/os-specific/linux/shadow/default.nix
-@@ -2,10 +2,11 @@
- , runtimeShell, nixosTests
- , autoreconfHook, bison, flex
- , docbook_xml_dtd_45, docbook_xsl
--, itstool, libbsd, libxml2, libxslt
-+, itstool, libxml2, libxslt
- , libxcrypt, pkg-config
- , glibcCross ? null
- , pam ? null
-+, withLibbsd ? lib.meta.availableOn stdenv.hostPlatform libbsd, libbsd
- , withTcb ? lib.meta.availableOn stdenv.hostPlatform tcb, tcb
- }:
- let
-@@ -37,8 +38,9 @@ stdenv.mkDerivation rec {
-     pkg-config
-   ];
- 
--  buildInputs = [ libbsd libxcrypt ]
-+  buildInputs = [ libxcrypt ]
-     ++ lib.optional (pam != null && stdenv.isLinux) pam
-+    ++ lib.optional withLibbsd libbsd
-     ++ lib.optional withTcb tcb;
- 
-   patches = [
-@@ -66,6 +68,7 @@ stdenv.mkDerivation rec {
-     "--with-group-name-max-length=32"
-     "--with-bcrypt"
-     "--with-yescrypt"
-+    (lib.withFeature withLibbsd "libbsd")
-   ] ++ lib.optional (stdenv.hostPlatform.libc != "glibc") "--disable-nscd"
-     ++ lib.optional withTcb "--with-tcb";
- 
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332197
+base-commit: 96f5069dd04003ad40c9e08747317336642386d3

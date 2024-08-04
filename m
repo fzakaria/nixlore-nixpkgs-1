@@ -1,82 +1,66 @@
 From: "Albert Safin" <xzfcpw@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] libcutl: modernize
-Date: Sun, 04 Aug 2024 14:39:02 +0000
-Message-ID: <332257.patch.e27beb11bb75@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] libcutl: 1.10.0 -> 1.11.0
+Date: Sun, 04 Aug 2024 14:39:03 +0000
+Message-ID: <332257.patch.7021d076502c@nixpkgs.nixlore.dev>
 In-Reply-To: <332257@nixpkgs.nixlore.dev>
 References: <332257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332257/commits/e27beb11bb75d45689b449bf7bddc6b157a3f530
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332257/commits/7021d076502c5dd4402e3343d6a05dea64873c4c
 X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libcutl/package.nix | 48 +++++++++++++++--------------
- 1 file changed, 25 insertions(+), 23 deletions(-)
+ pkgs/by-name/li/libcutl/package.nix | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/by-name/li/libcutl/package.nix b/pkgs/by-name/li/libcutl/package.nix
-index f514d3c00a68..9e3edb91e714 100644
+index 9e3edb91e714..9835b560eef2 100644
 --- a/pkgs/by-name/li/libcutl/package.nix
 +++ b/pkgs/by-name/li/libcutl/package.nix
-@@ -1,34 +1,36 @@
--{ lib, gccStdenv, fetchurl, xercesc }:
-+{
-+  fetchurl,
-+  gccStdenv,
-+  lib,
-+  xercesc,
-+}:
+@@ -1,5 +1,6 @@
+ {
+-  fetchurl,
++  build2,
++  fetchgit,
+   gccStdenv,
+   lib,
+   xercesc,
+@@ -7,18 +8,21 @@
  
--let
--  stdenv = gccStdenv;
--in
--stdenv.mkDerivation rec {
-+gccStdenv.mkDerivation (finalAttrs: {
+ gccStdenv.mkDerivation (finalAttrs: {
    pname = "libcutl";
-   version = "1.10.0";
+-  version = "1.10.0";
++  version = "1.11.0";
  
--  meta = with lib; {
--    description = "C++ utility library from Code Synthesis";
--    longDescription = ''
--        libcutl is a C++ utility library.
--        It contains a collection of generic and independent components such as
--        meta-programming tests, smart pointers, containers, compiler building blocks, etc.
--    '';
--    homepage = "https://codesynthesis.com/projects/libcutl/";
--    changelog = "https://git.codesynthesis.com/cgit/libcutl/libcutl/plain/NEWS?h=${version}";
--    platforms = platforms.all;
--    maintainers = [ ];
--    license = licenses.mit;
--  };
--
--  majmin = builtins.head ( builtins.match "([[:digit:]]\\.[[:digit:]]+).*" "${version}" );
-   src = fetchurl {
--    url = "https://codesynthesis.com/download/${pname}/${majmin}/${pname}-${version}.tar.bz2";
--    sha256 = "070j2x02m4gm1fn7gnymrkbdxflgzxwl7m96aryv8wp3f3366l8j";
-+    url = "https://codesynthesis.com/download/libcutl/${lib.versions.majorMinor finalAttrs.version}/libcutl-${finalAttrs.version}.tar.bz2";
-+    hash = "sha256-ElFjxnDjcrR9VibVQ3n/j7re1szV23esC/WRKkAXEhw=";
+-  src = fetchurl {
+-    url = "https://codesynthesis.com/download/libcutl/${lib.versions.majorMinor finalAttrs.version}/libcutl-${finalAttrs.version}.tar.bz2";
+-    hash = "sha256-ElFjxnDjcrR9VibVQ3n/j7re1szV23esC/WRKkAXEhw=";
++  src = fetchgit {
++    url = "https://git.codesynthesis.com/libcutl/libcutl.git";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-LY2ZyxduI6xftVjVqjNkhYPFTL5bvHC289Qcei1Kiw4=";
    };
  
-   buildInputs = [ xercesc ];
++  nativeBuildInputs = [ build2 ];
 +
+   buildInputs = [ xercesc ];
+ 
    enableParallelBuilding = true;
  
-   env.NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
--}
-+
-+  meta = {
-+    description = "C++ utility library from Code Synthesis";
-+    longDescription = ''
-+      libcutl is a C++ utility library.
-+      It contains a collection of generic and independent components such as
-+      meta-programming tests, smart pointers, containers, compiler building blocks, etc.
-+    '';
-+    homepage = "https://codesynthesis.com/projects/libcutl/";
-+    changelog = "https://git.codesynthesis.com/cgit/libcutl/libcutl/plain/NEWS?h=${finalAttrs.version}";
-+    platforms = lib.platforms.all;
-+    maintainers = [ ];
-+    license = lib.licenses.mit;
-+  };
-+})
+-  env.NIX_CFLAGS_COMPILE = toString [ "-std=c++14" ];
++  doCheck = true;
+ 
+   meta = {
+     description = "C++ utility library from Code Synthesis";
+@@ -28,7 +32,7 @@ gccStdenv.mkDerivation (finalAttrs: {
+       meta-programming tests, smart pointers, containers, compiler building blocks, etc.
+     '';
+     homepage = "https://codesynthesis.com/projects/libcutl/";
+-    changelog = "https://git.codesynthesis.com/cgit/libcutl/libcutl/plain/NEWS?h=${finalAttrs.version}";
++    changelog = "https://git.codesynthesis.com/cgit/libcutl/libcutl/log/";
+     platforms = lib.platforms.all;
+     maintainers = [ ];
+     license = lib.licenses.mit;

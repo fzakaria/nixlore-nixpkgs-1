@@ -1,34 +1,30 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "DeveloperMikey" <DeveloperMikey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/18] tests/lomiri: Try to fix polkit password entry on ARM
-Date: Sun, 04 Aug 2024 11:19:41 +0000
-Message-ID: <332220.patch.39ca1bebb4f7@nixpkgs.nixlore.dev>
-In-Reply-To: <332220@nixpkgs.nixlore.dev>
-References: <332220@nixpkgs.nixlore.dev>
+Subject: Package request: vimPlugins.tiny-code-action.nvim
+Date: Sun, 04 Aug 2024 11:21:35 +0000
+Message-ID: <332221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332220/commits/39ca1bebb4f79c3e9e13c4dfa4f3c8e0f27648b0
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332221
+X-GitHub-Login: DeveloperMikey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hopefully not just a placebo, but it worked on my machine.
----
- nixos/tests/lomiri.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+**Project description**
+A Neovim plugin that provides a simple way to run and visualize code actions with Telescope.
 
-diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
-index 5231d7879203..94f1bd032c72 100644
---- a/nixos/tests/lomiri.nix
-+++ b/nixos/tests/lomiri.nix
-@@ -275,7 +275,9 @@ in
-                   # Just hope that it's up after a short wait
-                   machine.sleep(10)
-                   machine.screenshot("polkit_agent")
--                  machine.send_chars("${password}\n")
-+                  machine.send_chars("${password}")
-+                  machine.sleep(2) # Hopefully enough delay to make sure all the password characters have been registered? Maybe just placebo
-+                  machine.send_chars("\n")
-                   machine.wait_for_file("/tmp/polkit-test", 10)
- 
-               machine.send_key("alt-f4")
+**Metadata**
+
+* homepage URL: https://github.com/rachartier/tiny-code-action.nvim
+* source URL: https://github.com/rachartier/tiny-code-action.nvim
+* license: mit
+* platforms: all
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/332221

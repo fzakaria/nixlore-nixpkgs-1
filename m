@@ -1,15 +1,20 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-boot: init boot counting
-Date: Fri, 26 Jul 2024 09:34:46 +0000
-Message-ID: <284135.closed.1721986486@nixpkgs.nixlore.dev>
-In-Reply-To: <284135@nixpkgs.nixlore.dev>
-References: <284135@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] init MultiQC at 1.23
+Date: Sun, 04 Aug 2024 15:09:46 +0000
+Message-ID: <284361.rc1703251167@nixpkgs.nixlore.dev>
+In-Reply-To: <284361.patch.b07ec5941f3d@nixpkgs.nixlore.dev>
+References: <284361@nixpkgs.nixlore.dev> <284361.patch.b07ec5941f3d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284135
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/284361#discussion_r1703251167
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/by-name/mu/multiqc/package.nix b/pkgs/by-name/mu/multiqc/package.nix
+> @@ -0,0 +1,2 @@
+> +{python3Packages}:
+> +with python3Packages; toPythonApplication (multiqc.override {buildApplication = true;})
+
+What is this top-level `multiqc` attribute needed for?

@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] packetry: init at 0.1.0
-Date: Sun, 04 Aug 2024 18:03:48 +0000
-Message-ID: <332070.c2267622616@nixpkgs.nixlore.dev>
-In-Reply-To: <332070@nixpkgs.nixlore.dev>
-References: <332070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xen-guest-agent: 0.3.0 -> 0.4.0-unstable-2024-05-31
+Date: Sun, 04 Aug 2024 18:05:12 +0000
+Message-ID: <332306.c2267623122@nixpkgs.nixlore.dev>
+In-Reply-To: <332306@nixpkgs.nixlore.dev>
+References: <332306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332070#issuecomment-2267622616
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332306#issuecomment-2267623122
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 332306` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1882
+  1 package built:
+
+- xen-guest-agent

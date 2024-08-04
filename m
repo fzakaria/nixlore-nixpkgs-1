@@ -1,15 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/wordpress: unpin php81 in check phase
-Date: Sun, 04 Aug 2024 01:56:25 +0000
-Message-ID: <332045.merged.1722736585@nixpkgs.nixlore.dev>
-In-Reply-To: <332045@nixpkgs.nixlore.dev>
-References: <332045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests: pass thru pkgs when available
+Date: Sun, 04 Aug 2024 02:23:13 +0000
+Message-ID: <331873.c2267255517@nixpkgs.nixlore.dev>
+In-Reply-To: <331873@nixpkgs.nixlore.dev>
+References: <331873@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332045
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331873#issuecomment-2267255517
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 98a8833482a2a8b4daa8860432b806130339327d.
+Thank you on behalf of @dramforever and [PLCT lab](https://discourse.nixos.org/t/plct-lab-intends-to-collaborate-on-risc-v-support/48875)!

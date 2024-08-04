@@ -1,61 +1,81 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/18] lomiri.*: OTA-5
-Date: Sun, 04 Aug 2024 11:19:23 +0000
-Message-ID: <332220@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/18] lomiri.lomiri-clock-app: 4.0.3 -> 4.0.4
+Date: Sun, 04 Aug 2024 11:19:24 +0000
+Message-ID: <332220.patch.549ee0d6507f@nixpkgs.nixlore.dev>
+In-Reply-To: <332220@nixpkgs.nixlore.dev>
+References: <332220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332220
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332220/commits/549ee0d6507f301d35663a78f9eeeb5b8d374402
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates that were pushed for OTA-5: https://ubports.com/en/blog/ubports-news-1/post/ubuntu-touch-ota-5-focal-release-3933
-
-- lomiri-clock-app: 4.0.3 -> 4.0.4
-- lomiri-system-settings-security-privacy: Drop
-  Absorbed into new LSS release.
-- lomiri-system-settings: 1.1.0 -> 1.2.0, nixfmt
-- nixos/ayatana-indicators: new systemd target, nixfmt
-  Lomiri now uses `lomiri-indicators.target` instead of `ayatana-indicators.target`, because it has Ayatana-like indicators that should only be brought up under Lomiri. Services specify the target they would like to be brought up with.
-  Short-term solution: Duplicate `ayatana-indicators.target` with the new name. Long-term, the indicators should get passthru values indicating which target they want to follow.
-- lomiri: 0.2.1 -> 0.3.0, nixfmt
-- lomiri-session: 0.2 -> 0.3, nixfmt
-- tests/lomiri: Fix polkit agent test, nixfmt
-  We're starting to time out waiting for OCR on the polkit notification. Just assume that it's there, send password, and expect success.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../applications/lomiri-clock-app/default.nix | 22 +++++--------------
+ 1 file changed, 5 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332220
-base-commit: 5544b2785f7ddbda8210178efc0a57656be22191
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-clock-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-clock-app/default.nix
+index 6c9fbc474ebd..6403ed165c29 100644
+--- a/pkgs/desktops/lomiri/applications/lomiri-clock-app/default.nix
++++ b/pkgs/desktops/lomiri/applications/lomiri-clock-app/default.nix
+@@ -27,26 +27,18 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "lomiri-clock-app";
+-  version = "4.0.3";
++  version = "4.0.4";
+ 
+   src = fetchFromGitLab {
+     owner = "ubports";
+     repo = "development/apps/lomiri-clock-app";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-q/hdnwHO97bhL0W3VsdHwjPvGs6GhWbDiVLCx4NiR50=";
++    hash = "sha256-IWNLMYrebYQe5otNwZtRUs4YGPo/5OFic3Nh2pWxROs=";
+   };
+ 
+   patches = [
+-    # Fix dispatching to clock app via LUD
+-    # Remove when version > 4.0.3
+-    (fetchpatch {
+-      name = "0001-lomiri-clock-app-Fix-non-click-lomiri-url-dispatcher-support.patch";
+-      url = "https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/commit/493888b41489b360415d1a0d0e431754afdee2b0.patch";
+-      hash = "sha256-sI7YDrWjV0bSAq0vdSvNcWCLhmEEb10T7jd2kYfSfZU=";
+-    })
+-
+     # Fix GNUInstallDirs variables usage
+-    # Remove when https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/merge_requests/215 merged & in release
++    # Remove when version > 4.0.4
+     (fetchpatch {
+       name = "0002-lomiri-clock-app-Fix-GNUInstallDirs-variable-concatenations-in-CMake.patch";
+       url = "https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/commit/33c62d0382f69462de0567628d7a6ef162944e12.patch";
+@@ -54,7 +46,7 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+ 
+     # Fix installation of splash icon
+-    # Remove when https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/merge_requests/216 merged & in release
++    # Remove when version > 4.0.4
+     (fetchpatch {
+       name = "0003-lomiri-clock-app-Fix-splash-file-installation-in-non-clock-mode.patch";
+       url = "https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/commit/97fd6fd91ee787dfe107bd36bc895f2ff234b5e3.patch";
+@@ -85,7 +77,7 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+ 
+     # Don't ignore PATH when looking for qmltestrunner, saves us a patch for hardcoded fallback
+-    # Remove when https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/merge_requests/218 merged & in release
++    # Remove when version > 4.0.4
+     (fetchpatch {
+       name = "0008-lomiri-clock-app-tests-Drop-NO_DEFAULT_PATH.patch";
+       url = "https://gitlab.com/ubports/development/apps/lomiri-clock-app/-/commit/190ef47e2efaaf139920d0556e0522f95479ea95.patch";
+@@ -102,10 +94,6 @@ stdenv.mkDerivation (finalAttrs: {
+   ];
+ 
+   postPatch = ''
+-    # Part of 493888b41489b360415d1a0d0e431754afdee2b0 patch, but neither fetchpatch nor fetchpatch2 can handle a rename-only change to a file
+-    # Remove when version > 4.0.3
+-    mv clock.ubports_clock.url-dispatcher lomiri-clock-app.url-dispatcher
+-
+     # QT_IMPORTS_DIR returned by qmake -query is broken
+     substituteInPlace CMakeLists.txt \
+       --replace-fail 'qmake -query QT_INSTALL_QML' 'echo ''${CMAKE_INSTALL_PREFIX}/${qtbase.qtQmlPrefix}' \

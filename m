@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pdf-sign: 0-unstable-2023-08-08 -> 0-unstable-2024-07-16
-Date: Sun, 04 Aug 2024 20:57:01 +0000
-Message-ID: <331939.merged.1722805021@nixpkgs.nixlore.dev>
-In-Reply-To: <331939@nixpkgs.nixlore.dev>
-References: <331939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.anthropic: 0.31.2 -> 0.32.0
+Date: Sun, 04 Aug 2024 20:57:46 +0000
+Message-ID: <331915.merged.1722805066@nixpkgs.nixlore.dev>
+In-Reply-To: <331915@nixpkgs.nixlore.dev>
+References: <331915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331939
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331915
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f0ff878502de5703fc27b69bea579a21a9d4c17.
+Merged into master as fbbb1a4124e51ba82d7f36c649435fbce65048e3.

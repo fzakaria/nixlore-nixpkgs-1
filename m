@@ -1,49 +1,45 @@
-From: "Denommus" <Denommus@users.noreply.github.com>
+From: "Yuri Albuquerque" <yuridenommus@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] solana-cli: enable bpf and sbf commands
-Date: Sun, 04 Aug 2024 22:26:49 +0000
-Message-ID: <332345@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] solana-cli: enable bpf and sbf commands
+Date: Sun, 04 Aug 2024 22:26:50 +0000
+Message-ID: <332345.patch.c9f907af404b@nixpkgs.nixlore.dev>
+In-Reply-To: <332345@nixpkgs.nixlore.dev>
+References: <332345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332345
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332345/commits/c9f907af404b601952667ed636964d184969ce17
 X-GitHub-Login: Denommus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/solana-labs/solana/releases/tag/v1.18.20
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/so/solana-cli/package.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332345
-base-commit: 369ba9a06bf356a6399e683bc6bf56122f9ab7c2
+diff --git a/pkgs/by-name/so/solana-cli/package.nix b/pkgs/by-name/so/solana-cli/package.nix
+index f9b41352a791..b3f9f3f70e11 100644
+--- a/pkgs/by-name/so/solana-cli/package.nix
++++ b/pkgs/by-name/so/solana-cli/package.nix
+@@ -15,6 +15,10 @@
+   # Taken from https://github.com/solana-labs/solana/blob/master/scripts/cargo-install-all.sh#L84
+   solanaPkgs ?
+     [
++      "cargo-build-bpf"
++      "cargo-test-bpf"
++      "cargo-build-sbf"
++      "cargo-test-sbf"
+       "solana"
+       "solana-bench-tps"
+       "solana-faucet"
+@@ -105,6 +109,11 @@ rustPlatform.buildRustPackage rec {
+ 
+     mkdir -p $out/bin/sdk/bpf
+     cp -a ./sdk/bpf/* $out/bin/sdk/bpf/
++    mkdir -p $out/bin/sdk/sbf
++    cp -a ./sdk/sbf/* $out/bin/sdk/sbf
++    mkdir -p $out/bin/deps
++    find . -name libsolana_program.dylib -exec cp {} $out/bin/deps \;
++    find . -name libsolana_program.rlib -exec cp {} $out/bin/deps \;
+   '';
+ 
+   # Used by build.rs in the rocksdb-sys crate. If we don't set these, it would

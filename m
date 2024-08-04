@@ -1,17 +1,17 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Munksgaard" <Munksgaard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] postgresql: 15 -> 16 for 24.11+
-Date: Sun, 04 Aug 2024 11:46:40 +0000
-Message-ID: <329611.c2267513284@nixpkgs.nixlore.dev>
-In-Reply-To: <329611@nixpkgs.nixlore.dev>
-References: <329611@nixpkgs.nixlore.dev>
+Subject: Re: borgmatic service cannot find cat or pg_dump
+Date: Sun, 04 Aug 2024 12:29:18 +0000
+Message-ID: <329602.c2267526392@nixpkgs.nixlore.dev>
+In-Reply-To: <329602@nixpkgs.nixlore.dev>
+References: <329602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329611#issuecomment-2267513284
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329602#issuecomment-2267526392
+X-GitHub-Login: Munksgaard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@alyssais so qtbase seems to build fine with psqlodbc, is there any reasonable way to test this?
+> As for your pg_dump command not found, I suggest change it into
 
-Given how old the psql part is, I agree that we should remove it and use psqlodbc everywhere. Can file a PR later this afternoon for that.
+This works, but I'm curious why it's not the default? As is, the service doesn't work for postgres dumps?

@@ -1,40 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NonsensicalOne" <NonsensicalOne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.grpcio-testing: 1.65.1 -> 1.65.4
-Date: Sun, 04 Aug 2024 15:02:33 +0000
-Message-ID: <332264.patch.2f0e580ad336@nixpkgs.nixlore.dev>
-In-Reply-To: <332264@nixpkgs.nixlore.dev>
-References: <332264@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_garnet_1.0.16_=E2=86=92_1.0.18?=
+Date: Sun, 04 Aug 2024 15:11:20 +0000
+Message-ID: <332265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332264/commits/2f0e580ad336889ba2c6789f38f177090d97b1a4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332265
+X-GitHub-Login: NonsensicalOne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/grpcio-testing/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+- Package name: Garnet
+- Latest released version: 1.0.18
 
-diff --git a/pkgs/development/python-modules/grpcio-testing/default.nix b/pkgs/development/python-modules/grpcio-testing/default.nix
-index de158fed55a1..7e4c7d8b206e 100644
---- a/pkgs/development/python-modules/grpcio-testing/default.nix
-+++ b/pkgs/development/python-modules/grpcio-testing/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "grpcio-testing";
--  version = "1.65.1";
-+  version = "1.65.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "grpcio_testing";
-     inherit version;
--    hash = "sha256-AdYhmtubPYxmrGYIbd5LpSu28icVxMzeYO7Qp4RQysE=";
-+    hash = "sha256-iCbY9Ika+NWuBuFqt+FG+8VZTvQZMj4wMW9NDdBnWcY=";
-   };
- 
-   postPatch = ''
+- Current version on the unstable channel: 1.0.16
+- Current version on the stable/release channel: 1.0.6
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@getchoo
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/332265

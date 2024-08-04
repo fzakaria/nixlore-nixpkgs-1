@@ -1,15 +1,15 @@
-From: "applePrincess" <applePrincess@users.noreply.github.com>
+From: "HritwikSinghal" <HritwikSinghal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lz4json: init at 2-unstable-2019-12-29
-Date: Sun, 04 Aug 2024 12:41:51 +0000
-Message-ID: <327009.c2267529866@nixpkgs.nixlore.dev>
-In-Reply-To: <327009@nixpkgs.nixlore.dev>
-References: <327009@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] filebrowser: 2.23.0 -> 2.31.0
+Date: Sun, 04 Aug 2024 12:51:43 +0000
+Message-ID: <326932.c2267532785@nixpkgs.nixlore.dev>
+In-Reply-To: <326932@nixpkgs.nixlore.dev>
+References: <326932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327009#issuecomment-2267529866
-X-GitHub-Login: applePrincess
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326932#issuecomment-2267532785
+X-GitHub-Login: HritwikSinghal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And probably need to run `nixfmt ./pkgs/by-name/lz/lz4json/package.nix` (and those changes are ammended to the commit which adds a package.) to make CI happy. So this PR is ready!
+@iblech can we merge this ?

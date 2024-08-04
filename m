@@ -1,20 +1,24 @@
 From: "spencerpogo" <spencerpogo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ida-free: add openssl dependency to libida64
-Date: Sun, 04 Aug 2024 00:43:04 +0000
-Message-ID: <331654.c2267219622@nixpkgs.nixlore.dev>
+Date: Sun, 04 Aug 2024 00:52:10 +0000
+Message-ID: <331654.c2267222629@nixpkgs.nixlore.dev>
 In-Reply-To: <331654@nixpkgs.nixlore.dev>
 References: <331654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331654#issuecomment-2267219622
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331654#issuecomment-2267222629
 X-GitHub-Login: spencerpogo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Based on the output of `ltrace`, we can make the educated guess that the call to `dlopen()` comes from `libida64.so`. Checking the `RUNPATH` of this binary indeed shows that only `gcc` is in its `RUNPATH`, which matches the strace output:
+I actually used the wrong path in that last comment, the version copied into `$out/lib` is not the relevant one, it's the one created by the installer in `$out/opt`. 
+
 ```console
-$ objdump -x "$(NIXPKGS_ALLOW_UNFREE=1 nix-build --no-out-link '<nixpkgs>' -A ida-free)"/lib/libida64.so | grep 'R.*PATH'
-  RUNPATH              /nix/store/c6r62m84hywf4i6qq1h28f13zv38yqyp-gcc-13.3.0-lib/lib:/nix/store/7gzzk927as120sja4mwqcn28jv08q6s6-gcc-13.3.0-libgcc/lib
+$ grep libida /proc/"$(pgrep ida64)"/maps
+7f5d23200000-7f5d236be000 r-xp 00000000 fe:02 1868721                    /nix/store/rdv8is127viw7jd6vfbdrz4zj0s656d5-ida-free-8.4.240320/opt/libida64.so
+7f5d236be000-7f5d238bd000 ---p 004be000 fe:02 1868721                    /nix/store/rdv8is127viw7jd6vfbdrz4zj0s656d5-ida-free-8.4.240320/opt/libida64.so
+7f5d238bd000-7f5d238cd000 r--p 004bd000 fe:02 1868721                    /nix/store/rdv8is127viw7jd6vfbdrz4zj0s656d5-ida-free-8.4.240320/opt/libida64.so
+7f5d238cd000-7f5d238d6000 rw-p 004cd000 fe:02 1868721                    /nix/store/rdv8is127viw7jd6vfbdrz4zj0s656d5-ida-free-8.4.240320/opt/libida64.so
+7f5d238e2000-7f5d238ee000 rw-p 004d7000 fe:02 1868721                    /nix/store/rdv8is127viw7jd6vfbdrz4zj0s656d5-ida-free-8.4.240320/opt/libida64.so
 ```
-So maybe the solution is really to edit the `RUNPATH` of this helper library instead.

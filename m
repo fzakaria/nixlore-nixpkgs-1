@@ -1,39 +1,33 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libosmocore: 1.9.3 -> 1.10.0
-Date: Sat, 03 Aug 2024 22:49:45 +0000
-Message-ID: <330414.r2217238914@nixpkgs.nixlore.dev>
-In-Reply-To: <330414@nixpkgs.nixlore.dev>
-References: <330414@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-pr: init at 0.0.2
+Date: Sun, 04 Aug 2024 01:30:31 +0000
+Message-ID: <330063.rc1702950994@nixpkgs.nixlore.dev>
+In-Reply-To: <330063.rc1692511317@nixpkgs.nixlore.dev>
+References: <330063@nixpkgs.nixlore.dev> <330063.rc1692511317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330414#pullrequestreview-2217238914
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330063#discussion_r1702950994
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/gi/git-pr/package.nix b/pkgs/by-name/gi/git-pr/package.nix
+> @@ -0,0 +1,27 @@
+> [...]
+> +  vendorHash = "sha256-tu5C7hz6UTgn/jCCotXzZHlUmGVNERhA7Osxi31Domk=";
+> +
+> +  meta = {
+> +    homepage = "https://pr.pico.sh";
+> +    description = "Simple git collaboration tool";
+> +    license = lib.licenses.bsd3;
+> +    maintainers = with lib.maintainers; [ sigmanificient ];
+> +    mainProgram = "ssh";
 
-Result of `nixpkgs-review pr 330414` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Just
 
-  17 packages built:
-
-- libosmo-netif
-- libosmo-sccp
-- libosmoabis
-- libosmocore
-- nixpkgs-manual
-- osmo-bsc
-- osmo-bts
-- osmo-ggsn
-- osmo-hlr
-- osmo-hnbgw
-- osmo-hnodeb
-- osmo-iuh
-- osmo-mgw
-- osmo-msc
-- osmo-pcu
-- osmo-sgsn
-- osmo-sip-connector
-
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+```nix
+postInstall = ''
+  mv $out/bin/ssh $out/bin/git-pr
+'';
+```

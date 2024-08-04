@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] git-cola: 4.8.0 -> 4.8.1
-Date: Sun, 04 Aug 2024 13:20:13 +0000
-Message-ID: <332194.r2217750465@nixpkgs.nixlore.dev>
+Date: Sun, 04 Aug 2024 13:20:17 +0000
+Message-ID: <332194.merged.1722777617@nixpkgs.nixlore.dev>
 In-Reply-To: <332194@nixpkgs.nixlore.dev>
 References: <332194@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332194#pullrequestreview-2217750465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332194
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as d458f1056a8e2830a04e22c156992b9f664013f0.

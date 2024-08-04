@@ -1,43 +1,50 @@
-From: "Bruno BELANYI" <bruno@belanyi.fr>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] recipe-scrapers: add downstream NixOS tests
-Date: Sun, 04 Aug 2024 10:30:48 +0000
-Message-ID: <332206.patch.3aa03e3843fc@nixpkgs.nixlore.dev>
-In-Reply-To: <332206@nixpkgs.nixlore.dev>
-References: <332206@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libxlsxwriter: 1.1.7 -> 1.1.8
+Date: Sun, 04 Aug 2024 10:35:39 +0000
+Message-ID: <332207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332206/commits/3aa03e3843fcc5f6617751f8ba996239d7c1c90b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332207
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../development/python-modules/recipe-scrapers/default.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+## Description of changes
+Diff: https://github.com/jmcnamara/libxlsxwriter/compare/RELEASE_1.1.7...v1.1.8
 
-diff --git a/pkgs/development/python-modules/recipe-scrapers/default.nix b/pkgs/development/python-modules/recipe-scrapers/default.nix
-index d82175c155a7..f64e8e68c8e2 100644
---- a/pkgs/development/python-modules/recipe-scrapers/default.nix
-+++ b/pkgs/development/python-modules/recipe-scrapers/default.nix
-@@ -11,6 +11,7 @@
-   responses,
-   setuptools,
-   pythonOlder,
-+  nixosTests,
- }:
- 
- buildPythonPackage rec {
-@@ -49,6 +50,12 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "recipe_scrapers" ];
- 
-+  passthru = {
-+    tests = {
-+      inherit (nixosTests) mealie tandoor-recipes;
-+    };
-+  };
-+
-   meta = with lib; {
-     description = "Python package for scraping recipes data";
-     homepage = "https://github.com/hhursev/recipe-scrapers";
+Changelog: https://github.com/jmcnamara/libxlsxwriter/blob/refs/tags/v1.1.8/Changes.txt
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332207
+base-commit: 1cd390fd50077bc6254abcb7153a87eabb03d984

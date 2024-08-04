@@ -1,31 +1,17 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pyfdt: init at 0.3
-Date: Sat, 03 Aug 2024 15:00:35 +0000
-Message-ID: <322590.rc1702802843@nixpkgs.nixlore.dev>
-In-Reply-To: <322590.patch.1ea385dfb1a2@nixpkgs.nixlore.dev>
-References: <322590@nixpkgs.nixlore.dev> <322590.patch.1ea385dfb1a2@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.asgiref: 3.7.2 -> 3.8.1
+Date: Sun, 04 Aug 2024 19:40:40 +0000
+Message-ID: <322896.c2267647447@nixpkgs.nixlore.dev>
+In-Reply-To: <322896@nixpkgs.nixlore.dev>
+References: <322896@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322590#discussion_r1702802843
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322896#issuecomment-2267647447
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pyfdt/default.nix b/pkgs/development/python-modules/pyfdt/default.nix
-> @@ -0,0 +1,23 @@
-> [...]
-> +buildPythonPackage rec {
-> +  pname = "pyfdt";
-> +  version = "0.3";
-> +
-> +  src = fetchPypi {
-> +    inherit version;
-> +    pname = "pyfdt";
-> +    sha256 = "sha256:1w7lp421pssfgv901103521qigwb12i6sk68lqjllfgz0lh1qq31";
+This update is breaking a couple of python packages, would it be possible to revert it?
 
-- #325892
-
-```suggestion
-    hash = "sha256:1w7lp421pssfgv901103521qigwb12i6sk68lqjllfgz0lh1qq31";
-```
+I tried here (https://github.com/NixOS/nixpkgs/pull/331590), but apparently, it was not a good idea.

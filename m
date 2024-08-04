@@ -1,38 +1,46 @@
-From: "nat" <nat@nekopon.pl>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jazz2: 2.7.0 -> 2.8.0
-Date: Sun, 04 Aug 2024 14:56:16 +0000
-Message-ID: <332261.patch.1bd7f799b16a@nixpkgs.nixlore.dev>
-In-Reply-To: <332261@nixpkgs.nixlore.dev>
-References: <332261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-chrome: 127.0.6533.89 -> 127.0.6533.100, add darwin support
+Date: Sun, 04 Aug 2024 14:56:53 +0000
+Message-ID: <332229.rc1703244667@nixpkgs.nixlore.dev>
+In-Reply-To: <332229.rc1703232902@nixpkgs.nixlore.dev>
+References: <332229@nixpkgs.nixlore.dev> <332229.rc1703232902@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332261/commits/1bd7f799b16ab69ad672377f850ee96392fac0e3
-X-GitHub-Login: surfaceflinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332229#discussion_r1703244667
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ja/jazz2/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+> @@ -159,116 +168,202 @@ let
+> [...]
+> +  });
+> +
+> +  darwin = stdenvNoCC.mkDerivation (finalAttrs: {
+> +    inherit pname meta;
+> +    version = "127.0.6533.89";
+> +
+> +    src = fetchurl {
+> +      url = "http://dl.google.com/release2/chrome/aclo5k72baz7erlbweyjruguwh2a_127.0.6533.89/GoogleChrome-127.0.6533.89.dmg";
 
-diff --git a/pkgs/by-name/ja/jazz2/package.nix b/pkgs/by-name/ja/jazz2/package.nix
-index be823ade33df..eac0fc29d1a2 100644
---- a/pkgs/by-name/ja/jazz2/package.nix
-+++ b/pkgs/by-name/ja/jazz2/package.nix
-@@ -13,13 +13,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "jazz2";
--  version = "2.7.0";
-+  version = "2.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "deathkiller";
-     repo = "jazz2-native";
-     rev = finalAttrs.version;
--    hash = "sha256-iy5b5h6wpOlubtOwBs0X7P0wBD3QeAQwjMhgnd4YP+Q=";
-+    hash = "sha256-qJVT7WCw3nfoLbSqLFfZCI5VLOuoD/iSVfC9B+XEhyg=";
-   };
- 
-   patches = [ ./nocontent.patch ];
+~I can't actually say for sure because querying old versions on the XML POST request always gives you the latest version, unless I'm doing it wrong... So I would imagine it changes each time~
+
+It does change each time
+
+https://github.com/ulixee/chrome-versions/blob/767cf52fcd0f437344adadaed8e192fd43d56585/versions.json#L3
+
+https://github.com/ulixee/chrome-versions/blob/210082d70450d54a7f9fdea0e490ed286866fddf/versions.json#L3
+
+P.S: I notice something interesting tho both Windows x64 and macOS arm64 have almost same hash?
+
+```console
+# Windows x32
+oct5rowwm5fvvxipazq2wlma2u
+
+# Windows x64
+acljsqmj242ipgr5z4ha6ymv5ita
+
+# macOS
+aclo5k72baz7erlbweyjruguwh2a
+```

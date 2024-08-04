@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fflogs: 8.6.0 -> 8.12.0
-Date: Sun, 04 Aug 2024 01:11:47 +0000
-Message-ID: <329132.c2267226429@nixpkgs.nixlore.dev>
-In-Reply-To: <329132@nixpkgs.nixlore.dev>
-References: <329132@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] codux: 15.30.0 -> 15.32.0
+Date: Sun, 04 Aug 2024 01:13:13 +0000
+Message-ID: <329207.r2217271577@nixpkgs.nixlore.dev>
+In-Reply-To: <329207@nixpkgs.nixlore.dev>
+References: <329207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329132#issuecomment-2267226429
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329207#pullrequestreview-2217271577
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

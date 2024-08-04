@@ -1,15 +1,123 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "shishkin" <shishkin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] Collabora
-Date: Sat, 03 Aug 2024 19:42:51 +0000
-Message-ID: <308151.closed.1722714171@nixpkgs.nixlore.dev>
-In-Reply-To: <308151@nixpkgs.nixlore.dev>
-References: <308151@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: hatch
+Date: Sun, 04 Aug 2024 10:43:55 +0000
+Message-ID: <308121.c2267496126@nixpkgs.nixlore.dev>
+In-Reply-To: <308121@nixpkgs.nixlore.dev>
+References: <308121@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308151
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308121#issuecomment-2267496126
+X-GitHub-Login: shishkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I have other tests failing with 1.12.0:
+```
+error: builder for '/nix/store/cq2hzb8rv4ayinhdpaifp8zmfzzvprqk-hatch-1.12.0.drv' failed with exit code 1;
+       last 10 log lines:
+       > ERROR tests/cli/python/test_remove.py::test_specific_location - shellingham.posix.ps.PsNotAvailable: ps not found
+       > ERROR tests/cli/python/test_remove.py::test_all - shellingham.posix.ps.PsNotAvailable: ps not found
+       > ERROR tests/cli/python/test_show.py::test_nothing_installed - shellingham.posix.ps.PsNotAvailable: ps not found
+       > ERROR tests/cli/python/test_show.py::test_some_installed - shellingham.posix.ps.PsNotAvailable: ps not found
+       > ERROR tests/cli/python/test_show.py::test_all_installed - shellingham.posix.ps.PsNotAvailable: ps not found
+       > ERROR tests/cli/python/test_show.py::test_specific_location - shellingham.posix.ps.PsNotAvailable: ps not found
+       > ERROR tests/cli/python/test_show.py::test_outdated - shellingham.posix.ps.PsNotAvailable: ps not found
+       > ERROR tests/cli/python/test_update.py::test_not_installed - shellingham.posix.ps.PsNotAvailable: ps not found
+       > =========== 61 failed, 1481 passed, 53 skipped, 29 errors in 48.89s ============
+       > /nix/store/28j5bkydq5fpiy2pllanssqdnk65an0z-stdenv-darwin/setup: line 1665: pop_var_context: head of shell_variables not a function context
+       For full logs, run 'nix log /nix/store/cq2hzb8rv4ayinhdpaifp8zmfzzvprqk-hatch-1.12.0.drv'.
+```
+Full list of failed tests:
+```
+FAILED tests/cli/fmt/test_fmt.py::TestConfigPath::test_sync - AssertionError: assert [call('ruff c...2p26/bin/sh')] == [call('ruff c..., ...
+FAILED tests/cli/fmt/test_fmt.py::TestConfigPath::test_no_sync - AssertionError: assert [call('ruff c...2p26/bin/sh')] == [call('ruff c..., ...
+FAILED tests/backend/builders/test_wheel.py::TestBuildStandard::test_macos_archflags[-arch x86_64-x86_64] - AssertionError: assert '/private/tmp..._0>
+FAILED tests/cli/fmt/test_fmt.py::TestConfigPath::test_sync_legacy_config - AssertionError: assert [call('ruff c...2p26/bin/sh')] == [call('ruff c...>
+FAILED tests/cli/fmt/test_fmt.py::TestCustomScripts::test_only_linter_fix - AssertionError: assert [call('flake8...2p26/bin/sh')] == [call('flake8 .'>
+FAILED tests/backend/builders/test_wheel.py::TestBuildStandard::test_macos_archflags[-arch arm64-arm64] - AssertionError: assert '/private/tmp...1_0_>
+FAILED tests/cli/fmt/test_fmt.py::TestCustomScripts::test_only_linter_check - AssertionError: assert [call('flake8...2p26/bin/sh')] == [call('flake8 >
+FAILED tests/backend/builders/test_wheel.py::TestBuildStandard::test_macos_archflags[-arch arm64 -arch x86_64-universal2] - AssertionError: assert '/>
+FAILED tests/cli/fmt/test_fmt.py::TestCustomScripts::test_only_formatter_fix - AssertionError: assert [call('isort ...2p26/bin/sh')] == [call('isort >
+FAILED tests/cli/fmt/test_fmt.py::TestCustomScripts::test_only_formatter_check - AssertionError: assert [call('black ...2p26/bin/sh')] == [call('blac>
+FAILED tests/cli/fmt/test_fmt.py::TestCustomScripts::test_fix - AssertionError: assert [call('flake8...2p26/bin/sh')] == [call('flake8..., ...
+FAILED tests/backend/builders/test_wheel.py::TestBuildStandard::test_macos_max_compat[False] - AssertionError: assert '/private/tmp...1_0_arm64.whl' >
+FAILED tests/cli/fmt/test_fmt.py::TestCustomScripts::test_check - AssertionError: assert [call('flake8...2p26/bin/sh')] == [call('flake8..., ...
+FAILED tests/cli/test/test_test.py::TestCoverage::test_flag - AssertionError: assert [call('covera...2p26/bin/sh')] == [call('covera..., ...
+FAILED tests/cli/test/test_test.py::TestCoverage::test_flag_with_arguments - AssertionError: assert [call('covera...2p26/bin/sh')] == [call('covera..>
+FAILED tests/cli/test/test_test.py::TestCoverage::test_quiet_implicitly_enables - AssertionError: assert [call('covera...2p26/bin/sh')] == [call('cov>
+FAILED tests/cli/test/test_test.py::TestCoverage::test_legacy_config_define_section - AssertionError: assert [call('covera...2p26/bin/sh')] == [call(>
+FAILED tests/cli/test/test_test.py::TestCoverage::test_legacy_config_enable_parallel - AssertionError: assert [call('covera...2p26/bin/sh')] == [call>
+FAILED tests/cli/fmt/test_fmt.py::TestDefaults::test_fix - AssertionError: assert [call('ruff c...2p26/bin/sh')] == [call('ruff c..., ...
+FAILED tests/cli/test/test_test.py::TestRandomize::test_flag - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest..., ...
+FAILED tests/cli/fmt/test_fmt.py::TestDefaults::test_check - AssertionError: assert [call('ruff c...2p26/bin/sh')] == [call('ruff c..., ...
+FAILED tests/cli/test/test_test.py::TestRandomize::test_flag_with_arguments - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest.>
+FAILED tests/cli/fmt/test_fmt.py::TestDefaults::test_existing_config - AssertionError: assert [call('ruff c...2p26/bin/sh')] == [call('ruff c..., ...
+FAILED tests/cli/test/test_test.py::TestRandomize::test_config - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest..., ...
+FAILED tests/cli/fmt/test_fmt.py::TestPreview::test_fix_flag - AssertionError: assert [call('ruff c...2p26/bin/sh')] == [call('ruff c..., ...
+FAILED tests/cli/test/test_test.py::TestParallel::test_flag - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest..., ...
+FAILED tests/cli/fmt/test_fmt.py::TestPreview::test_check_flag - AssertionError: assert [call('ruff c...2p26/bin/sh')] == [call('ruff c..., ...
+FAILED tests/cli/test/test_test.py::TestParallel::test_flag_with_arguments - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest..>
+FAILED tests/cli/run/test_run.py::test_sync_dependencies - AssertionError: assert 'Checking dependencies\n' == 'Checking dep...ependen...
+FAILED tests/cli/test/test_test.py::TestParallel::test_config - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest..., ...
+FAILED tests/cli/fmt/test_fmt.py::TestComponents::test_only_linter - AssertionError: assert [call('ruff c...2p26/bin/sh')] == [call('ruff c..., ...
+FAILED tests/cli/test/test_test.py::TestRetries::test_flag - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest..., ...
+FAILED tests/cli/fmt/test_fmt.py::TestComponents::test_only_formatter - AssertionError: assert [call('ruff f...2p26/bin/sh')] == [call('ruff f..., ...
+FAILED tests/cli/test/test_test.py::TestRetries::test_flag_with_arguments - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest...>
+FAILED tests/cli/version/test_version.py::test_no_compatibility_check_if_exists - AssertionError: assert '0.0.1\n' == 'Setting up b...ependencies\n'
+FAILED tests/cli/fmt/test_fmt.py::TestArguments::test_forwarding - AssertionError: assert [call('ruff c...2p26/bin/sh')] == [call('ruff c..., ...
+FAILED tests/cli/test/test_test.py::TestRetries::test_config - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest..., ...
+FAILED tests/cli/test/test_test.py::TestCustomScripts::test_basic - AssertionError: assert [call('test',...2p26/bin/sh')] == [call('test', shel...
+FAILED tests/cli/test/test_test.py::TestRetryDelay::test_flag - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest..., ...
+FAILED tests/cli/test/test_test.py::TestRetryDelay::test_flag_with_arguments - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest>
+FAILED tests/cli/test/test_test.py::TestCustomScripts::test_coverage - AssertionError: assert [call('test w...2p26/bin/sh')] == [call('test w..., ...
+FAILED tests/cli/test/test_test.py::TestRetryDelay::test_config - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest..., ...
+FAILED tests/cli/test/test_test.py::TestCustomScripts::test_single - AssertionError: assert [call('test h...2p26/bin/sh')] == [call('test h..., ...
+FAILED tests/cli/test/test_test.py::TestCustomScripts::test_matrix - AssertionError: assert [call('test h...2p26/bin/sh')] == [call('test h..., ...
+FAILED tests/cli/test/test_test.py::TestFilters::test_include - AssertionError: assert [call('test h...2p26/bin/sh')] == [call('test h..., ...
+FAILED tests/cli/test/test_test.py::TestFilters::test_exclude - AssertionError: assert [call('test h...2p26/bin/sh')] == [call('test h..., ...
+FAILED tests/cli/test/test_test.py::TestFilters::test_python - AssertionError: assert [call('test h...2p26/bin/sh')] == [call('test h..., ...
+FAILED tests/cli/test/test_test.py::TestDefaults::test_basic - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest..., ...
+FAILED tests/cli/test/test_test.py::TestDefaults::test_arguments - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest..., ...
+FAILED tests/cli/test/test_test.py::TestArguments::test_args_override - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest..., ...
+FAILED tests/cli/test/test_test.py::TestArguments::test_extra_args - AssertionError: assert [call('pytest...2p26/bin/sh')] == [call('pytest..., ...
+FAILED tests/cli/run/test_run.py::test_sync_project_dependencies - AssertionError: assert 'Checking dependencies\n' == 'Checking dep...ependen...
+FAILED tests/cli/run/test_run.py::test_sync_project_features - AssertionError: assert 'Checking dependencies\n' == 'Checking dep...ependen...
+FAILED tests/cli/run/test_run.py::test_dependency_hash_checking - AssertionError: assert 'Checking dependencies\n' == 'Checking dep...ependen...
+FAILED tests/cli/project/test_metadata.py::TestBuildDependenciesMissing::test_no_compatibility_check_if_exists - AssertionError: assert 'MIT\n' == 'S>
+FAILED tests/cli/env/test_create.py::test_sync_dependencies_uv - AssertionError: assert 'Creating env...ependencies\n' == 'Creating env...ep...
+FAILED tests/cli/env/test_create.py::test_sync_dependencies_pip - AssertionError: assert 'Creating env...ependencies\n' == 'Creating env...ep...
+FAILED tests/cli/env/test_create.py::test_features - AssertionError: assert 1 == 2
+FAILED tests/cli/env/test_create.py::test_sync_dynamic_dependencies - AssertionError: assert 3 == 4
+FAILED tests/cli/run/test_run.py::TestScriptRunner::test_dependencies - AssertionError: assert 'Creating env...ependencies\n' == 'Creating env...ep...
+FAILED tests/cli/run/test_run.py::TestScriptRunner::test_dependencies_from_tool_config - AssertionError: assert 'Creating env...ependencies\n' == 'Cr>
+ERROR tests/cli/python/test_update.py::test_basic - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_update.py::test_specific_location - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_update.py::test_all - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_find.py::test_not_installed - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_find.py::test_binary - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_find.py::test_parent - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_install.py::test_unknown - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_install.py::test_incompatible_single - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_install.py::test_incompatible_all - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_install.py::test_installation - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_install.py::test_already_installed_latest - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_install.py::test_already_installed_update_disabled - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_install.py::test_already_installed_update_prompt - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_install.py::test_already_installed_update_flag - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_install.py::test_already_in_path[in_current_path] - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_install.py::test_already_in_path[in_new_path] - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_install.py::test_private - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_install.py::test_specific_location - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_install.py::test_all - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_remove.py::test_not_installed - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_remove.py::test_basic - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_remove.py::test_specific_location - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_remove.py::test_all - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_show.py::test_nothing_installed - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_show.py::test_some_installed - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_show.py::test_all_installed - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_show.py::test_specific_location - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_show.py::test_outdated - shellingham.posix.ps.PsNotAvailable: ps not found
+ERROR tests/cli/python/test_update.py::test_not_installed - shellingham.posix.ps.PsNotAvailable: ps not found
+```

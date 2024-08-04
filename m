@@ -1,19 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] writeClosure: add `paths` pre-instantiation filtering and sorting
-Date: Sat, 03 Aug 2024 00:43:47 +0000
-Message-ID: <300722.c2266304570@nixpkgs.nixlore.dev>
-In-Reply-To: <300722@nixpkgs.nixlore.dev>
-References: <300722@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/monado: install monado-vulkan-layers
+Date: Sun, 04 Aug 2024 19:39:30 +0000
+Message-ID: <301044.c2267647180@nixpkgs.nixlore.dev>
+In-Reply-To: <301044@nixpkgs.nixlore.dev>
+References: <301044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/300722#issuecomment-2266304570
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301044#issuecomment-2267647180
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> However, I still don't like the idea of sorting by hashes (squinting an eye, this should be equivalent to a random shuffle, when perturbing any inputs). I'd rather sort by names first and then by hashes, just to have stable layouts.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-It turns out that the order of the paths taken by `exportReferencesGraph` doesn't affect the output content, as `exportReferencesGraph` sorts the printed paths by hashes. However, it could affect the traceback log in terms of evaluation errors.
-
-If we want to change the output order, we'll need to add custom sorting to the `jq` command pipe.
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1883

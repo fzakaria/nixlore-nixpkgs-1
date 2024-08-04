@@ -1,25 +1,17 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/6]_treewide:_skip_generating_shell_completions_usi?= =?utf-8?q?ng_$out/bin/=E2=80=A6_when_cross_compiling?=
-Date: Sun, 04 Aug 2024 02:01:23 +0000
-Message-ID: <326243.rc1702962280@nixpkgs.nixlore.dev>
-In-Reply-To: <326243.rc1702865285@nixpkgs.nixlore.dev>
-References: <326243@nixpkgs.nixlore.dev> <326243.rc1702865285@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] darwin.apple_sdk_12_3: init at 12.3
+Date: Sun, 04 Aug 2024 04:19:30 +0000
+Message-ID: <326406.c2267296897@nixpkgs.nixlore.dev>
+In-Reply-To: <326406@nixpkgs.nixlore.dev>
+References: <326406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326243#discussion_r1702962280
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326406#issuecomment-2267296897
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/starship/default.nix b/pkgs/tools/misc/starship/default.nix
-> @@ -33,7 +33,7 @@ rustPlatform.buildRustPackage rec {
->      export HOME=$TMPDIR
->    '';
->  
-> -  postInstall = ''
-> +  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
+That looks right. Is the package materialx or a different one you’re working on? I‘m working on a Darwin refactor that changes how the SDKs work quite a bit. I’m looking for test cases if this is one that doesn’t work with `overrideSDK`.
 
-Nice catch. Fixed.
-
-Also rebased on master, and additionally had to fix the formatting of maa-cli now to get a green CI…
+(I realize this doesn’t help with your problem. What you’re doing should be update the stdenv, but it’s clearly still using the wrong libSystem, which is breaking your build. It may be this is another case that will be fixed once the refactor lands.)

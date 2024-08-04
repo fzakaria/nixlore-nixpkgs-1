@@ -1,27 +1,53 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "devusb" <devusb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microfetch: init at 0.3.3
-Date: Sun, 04 Aug 2024 22:06:12 +0000
-Message-ID: <332340.rc1703404182@nixpkgs.nixlore.dev>
-In-Reply-To: <332340.rc1703404126@nixpkgs.nixlore.dev>
-References: <332340@nixpkgs.nixlore.dev> <332340.rc1703404126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] chiaki4deck: 1.7.4 -> 1.8.1; rename to chiaki-ng
+Date: Sun, 04 Aug 2024 22:10:41 +0000
+Message-ID: <332342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332340#discussion_r1703404182
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332342
+X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/microfetch/package.nix b/pkgs/by-name/mi/microfetch/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    rev = "72d3130aa098a9e99dbca264a96e2372a1740204";
-> +    hash = "sha256-4l5EWjvueSF4ujNvW867HwVO/YoW3e1WLE7f+qlJ0aE=";
-> +  };
-> +
-> +  cargoHash = "sha256-d0S51K8f7w3tjDJMXinKKpxQKs3jgFFC0fhP/VDrU8I=";
-> +
-> +  meta = {
-> +    description = "A microscopic fetch script in Rust, for NixOS systems";
+## Description of changes
 
-I've also updated the repo description, since it doesn't make too much of a difference.
+https://github.com/streetpea/chiaki-ng/compare/v1.7.4...v1.8.1
+- rename to chiaki-ng
+- pin `libplacebo` to working version used upstream (see https://github.com/streetpea/chiaki-ng/issues/382 for more details on issue)
+
+Supersedes https://github.com/NixOS/nixpkgs/pull/332228
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332342
+base-commit: ffeaefab230edd1e5f222f58abf71fbd0dd95868

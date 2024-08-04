@@ -1,179 +1,190 @@
 From: "Mathieu Rene" <mathieu.rene@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] openthread-border-router: unstable-2024-07-26 -> unstable-2025-05-30
-Date: Sun, 04 Aug 2024 17:03:55 +0000
-Message-ID: <332296.patch.54885418ae59@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] openthread-border-router: add systemd service hardening
+Date: Sun, 04 Aug 2024 17:03:56 +0000
+Message-ID: <332296.patch.0c4c97066d55@nixpkgs.nixlore.dev>
 In-Reply-To: <332296@nixpkgs.nixlore.dev>
 References: <332296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296/commits/54885418ae598147846017568b3d666bc8f8fbd5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332296/commits/0c4c97066d555b7d27a0a56ee400130ec51f02ee
 X-GitHub-Login: mrene
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../openthread-border-router.nix              |  5 ++-
- .../dont-install-systemd-units.patch          | 14 --------
- .../dont-use-boost-static-libs.patch          | 12 -------
- .../op/openthread-border-router/package.nix   | 36 ++++++-------------
- 4 files changed, 12 insertions(+), 55 deletions(-)
- delete mode 100644 pkgs/by-name/op/openthread-border-router/dont-install-systemd-units.patch
- delete mode 100644 pkgs/by-name/op/openthread-border-router/dont-use-boost-static-libs.patch
+ .../openthread-border-router.nix              | 105 ++++++++++++------
+ 1 file changed, 72 insertions(+), 33 deletions(-)
 
 diff --git a/nixos/modules/services/home-automation/openthread-border-router.nix b/nixos/modules/services/home-automation/openthread-border-router.nix
-index 5acf01b772d2..52f332055e9a 100644
+index 52f332055e9a..5aaa5daff778 100644
 --- a/nixos/modules/services/home-automation/openthread-border-router.nix
 +++ b/nixos/modules/services/home-automation/openthread-border-router.nix
-@@ -144,7 +144,6 @@ in
-     boot.kernel.sysctl = {
-       "net.ipv4.conf.all.forwarding" = 1;
-       "net.ipv6.conf.all.forwarding" = 1;
--      "net.ipv6.ip_forward" = 1;
+@@ -40,16 +40,7 @@ in
+     };
  
-       # Make sure we accept IPv6 router advertisements from the local network interface
-       "net.ipv6.conf.${cfg.backboneInterface}.accept_ra" = 2;
-@@ -168,8 +167,8 @@ in
-       otbr-agent = {
-         description = "OpenThread Border Router Agent";
-         wantedBy = [ "multi-user.target" ];
--        requires = [ "dbus.socket" ];
--        after = [ "dbus.socket" ];
-+        requires = [ "network-online.target" ];
-+        after = [ "network-online.target" ];
-         environment = {
-           THREAD_IF = cfg.interfaceName;
-         };
-diff --git a/pkgs/by-name/op/openthread-border-router/dont-install-systemd-units.patch b/pkgs/by-name/op/openthread-border-router/dont-install-systemd-units.patch
-deleted file mode 100644
-index f700081e9f23..000000000000
---- a/pkgs/by-name/op/openthread-border-router/dont-install-systemd-units.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--diff --git a/CMakeLists.txt b/CMakeLists.txt
--index d31b2096b1..5d2dec8049 100644
----- a/CMakeLists.txt
--+++ b/CMakeLists.txt
--@@ -104,9 +104,6 @@ include(GNUInstallDirs)
-- 
-- pkg_check_modules(SYSTEMD systemd)
-- 
---if(SYSTEMD_FOUND)
---    pkg_get_variable(OTBR_SYSTEMD_UNIT_DIR systemd systemdsystemunitdir)
---endif()
-- 
-- 
-- add_subdirectory(third_party EXCLUDE_FROM_ALL)
-diff --git a/pkgs/by-name/op/openthread-border-router/dont-use-boost-static-libs.patch b/pkgs/by-name/op/openthread-border-router/dont-use-boost-static-libs.patch
-deleted file mode 100644
-index a7d40a0b69d1..000000000000
---- a/pkgs/by-name/op/openthread-border-router/dont-use-boost-static-libs.patch
-+++ /dev/null
-@@ -1,12 +0,0 @@
--diff --git a/src/web/CMakeLists.txt b/src/web/CMakeLists.txt
--index 37ba68ffcf..3706061de5 100644
----- a/src/web/CMakeLists.txt
--+++ b/src/web/CMakeLists.txt
--@@ -27,7 +27,6 @@
-- #
-- 
-- pkg_check_modules(JSONCPP jsoncpp REQUIRED)
---set(Boost_USE_STATIC_LIBS ON)
-- set(Boost_USE_MULTITHREADED ON)
-- set(Boost_USE_STATIC_RUNTIME OFF)
-- find_package(Boost REQUIRED COMPONENTS filesystem system)
-diff --git a/pkgs/by-name/op/openthread-border-router/package.nix b/pkgs/by-name/op/openthread-border-router/package.nix
-index bd7cba6fa4d9..e72240448057 100644
---- a/pkgs/by-name/op/openthread-border-router/package.nix
-+++ b/pkgs/by-name/op/openthread-border-router/package.nix
-@@ -6,6 +6,7 @@
-   pkg-config,
-   systemdLibs,
-   avahi,
-+  dbus,
-   protobuf,
-   jsoncpp,
-   boost,
-@@ -16,24 +17,16 @@
- }:
- let
-   pname = "ot-br-posix";
--  version = "0-unstable-2024-10-18";
-+  version = "0-unstable-2025-05-30";
+     logLevel = lib.mkOption {
+-      type = lib.types.enum [
+-        "emerg"
+-        "alert"
+-        "crit"
+-        "err"
+-        "warning"
+-        "notice"
+-        "info"
+-        "debug"
+-      ];
++      type = lib.types.enum (lib.attrNames logLevelMappings);
+       default = "err";
+       description = "The level to use when logging messages";
+     };
+@@ -65,7 +56,7 @@ in
+       listenPort = lib.mkOption {
+         type = lib.types.port;
+         default = 8081;
+-        description = "The port on which to listen for REST API requests";
++        description = "The port on which to listen for REST API requests. Warning: the web interface relie on this value being set to 8081";
+       };
+     };
  
-   src = fetchFromGitHub {
-     owner = "openthread";
-     repo = "ot-br-posix";
--    rev = "76bfeef4e3e0242c235aa6bdf5480a0642883599";
--    hash = "sha256-VtekJD++PAse+yNmWzpO8lsyw0jnEsRFrzs/wK6VqqM=";
-+    rev = "387fef65d3f89901175f4d8bb7f6aa7a66cf94c0";
-+    hash = "sha256-sEOUCx9G9/NSk/m6FpF9DXHQzHpX+VKRfnpgnF4mO7g=";
-     fetchSubmodules = true;
+@@ -88,8 +79,7 @@ in
+     radio = {
+       device = lib.mkOption {
+         type = lib.types.path;
+-        default = "/dev/ttyUSB0";
+-        description = "The device name of the serial port of the radio device. Ignored if services.openthread-border-router.radio.url is set.";
++        description = "The device name of the serial port of the radio device. Ignored if {option}`services.openthread-border-router.radio.url` is set.";
+       };
+ 
+       baudRate = lib.mkOption {
+@@ -121,12 +111,17 @@ in
+         type = lib.types.listOf lib.types.str;
+         default = [ ];
+         description = "Extra devices to add to the radio device";
+-        example = "[ \"trel://eth0\" ]";
++        example = [ "trel://eth0" ];
+       };
+     };
    };
  
--  # hass-addons contains a few patches
--  hass-addons = fetchFromGitHub {
--    owner = "home-assistant";
--    repo = "addons";
--    rev = "583a62a69fa92ca8fdf9a2f298270a50bb3663a1";
--    hash = "sha256-u+lvU7mlJZqCCDIT4n7WnHyzAd0nZCh9Ddvqjs4SkHA=";
--  };
--
-   frontendModules = buildNpmPackage {
-     pname = "${pname}-frontend";
-     inherit version;
-@@ -49,21 +42,10 @@ stdenv.mkDerivation {
-   env.NIX_CFLAGS_COMPILE = "-O";
- 
-   patches = [
--    # Skip installing systemd units since it doesn't respect the installation prefix and attempts
--    # to install them at their final location
--    ./dont-install-systemd-units.patch
--    ./dont-use-boost-static-libs.patch
-     # Patch the firewall script so we can run it within the systemd start script
-     ./firewall-script.patch
--    "${hass-addons}/openthread_border_router/0002-rest-support-deleting-the-dataset.patch"
-   ];
- 
--  postPatch = ''
--    pushd third_party/openthread/repo
--    patch -p1 -i "${hass-addons}/openthread_border_router/0001-channel-monitor-disable-by-default.patch"
--    popd
--  '';
--
-   nativeBuildInputs = [
-     pkg-config
-     cmake
-@@ -83,26 +65,28 @@ stdenv.mkDerivation {
-     boost
-     libnetfilter_queue
-     libnfnetlink
-+    dbus
-   ];
- 
-   postInstall = ''
-     mkdir -p $out/bin
--    echo "PWD: "$(pwd)
--    echo "SRC: ${src}"
-     cp ../script/otbr-firewall $out/bin/
-     chmod +x $out/bin/otbr-firewall
-   '';
- 
-   cmakeFlags = [
--    # These defaults are from "examples/platforms/raspbian/default and script/_otbr
-+    (lib.cmakeFeature "CMAKE_POLICY_VERSION_MINIMUM" "3.5")
+   config = lib.mkIf cfg.enable {
++    warnings = (lib.optional (cfg.web.enable && cfg.rest.listenPort != 8081)) ''
++      The openthread-border-router web interface is hardcoded to talk to the REST API on port 8081, but its
++      port has been changed to ${toString cfg.rest.listenPort}. Some features will be broken.
++    '';
 +
-     (lib.cmakeBool "BUILD_TESTING" false)
-+    (lib.cmakeBool "INSTALL_SYSTEMD_UNIT" false)
-+    (lib.cmakeBool "Boost_USE_STATIC_LIBS" false)
-     (lib.cmakeBool "OTBR_REST" true)
+     services.openthread-border-router.radio.url = lib.mkDefault (
+       "spinel+hdlc+uart://${cfg.radio.device}?"
+       + lib.concatStringsSep "&" (
+@@ -176,17 +171,19 @@ in
+           ExecStartPre = "${lib.getExe' cfg.package "otbr-firewall"} start";
+           ExecStart = (
+             lib.concatStringsSep " " (
+-              [ (lib.getExe' cfg.package "otbr-agent") ]
+-              ++ [
+-                "--verbose"
+-                "--backbone-ifname ${cfg.backboneInterface}"
+-                "--thread-ifname ${cfg.interfaceName}"
+-                "--debug-level ${toString logLevel}"
++              lib.concatLists [
++                [
++                  (lib.getExe' cfg.package "otbr-agent")
++                  "--verbose"
++                  "--backbone-ifname ${cfg.backboneInterface}"
++                  "--thread-ifname ${cfg.interfaceName}"
++                  "--debug-level ${toString logLevel}"
++                ]
++                (lib.optional (cfg.rest.listenPort != 0) "--rest-listen-port ${toString cfg.rest.listenPort}")
++                (lib.optional (cfg.rest.listenAddress != "") "--rest-listen-address ${cfg.rest.listenAddress}")
++                [ cfg.radio.url ]
++                cfg.radio.extraDevices
+               ]
+-              ++ lib.optional (cfg.rest.listenPort != 0) "--rest-listen-port ${toString cfg.rest.listenPort}"
+-              ++ lib.optional (cfg.rest.listenAddress != "") "--rest-listen-address ${cfg.rest.listenAddress}"
+-              ++ [ cfg.radio.url ]
+-              ++ cfg.radio.extraDevices
+             )
+           );
+           ExecStopPost = "${lib.getExe' cfg.package "otbr-firewall"} stop";
+@@ -194,6 +191,24 @@ in
+           Restart = "on-failure";
+           RestartSec = 5;
+           RestartPreventExitStatus = "SIGKILL";
++
++          # Hardening options (not present in upstream service definitions)
++          StateDirectory = "thread";
++          ProtectSystem = "strict";
++          ProtectHome = true;
++          PrivateTmp = true;
++          ProtectKernelLogs = true;
++          ProtectControlGroups = true;
++          NoNewPrivileges = true;
++          LockPersonality = true;
++          RestrictRealtime = true;
++          RestrictSUIDSGID = true;
++          SystemCallArchitectures = "native";
++
++          CapabilityBoundingSet = [
++            "CAP_NET_ADMIN"
++            "CAP_NET_RAW"
++          ];
+         };
+         path = [
+           pkgs.ipset
+@@ -203,23 +218,47 @@ in
  
-     (lib.cmakeBool "OTBR_WEB" true)
-     (lib.cmakeBool "OTBR_NAT64" true)
-     (lib.cmakeBool "OTBR_BACKBONE_ROUTER" true)
-     (lib.cmakeBool "OTBR_BORDER_ROUTING" true)
--    (lib.cmakeBool "OTBR_DBUS" false)
-+    (lib.cmakeBool "OTBR_DBUS" true)
-     (lib.cmakeBool "OTBR_TREL" true)
- 
-     (lib.cmakeFeature "OTBR_VERSION" version)
+       # Sync with: src/web/otbr-web.service.in
+       otbr-web = lib.mkIf cfg.web.enable {
+-        description = "OpenThread Border Router Web";
++        description = "OpenThread Border Router Web Interface";
+         after = [ "otbr-agent.service" ];
+         wantedBy = [ "multi-user.target" ];
+         serviceConfig = {
+           ExecStart = (
+             lib.concatStringsSep " " (
+-              [
+-                (lib.getExe' cfg.package "otbr-web")
+-                "-I"
+-                "${cfg.interfaceName}"
+-                "-d"
+-                "${toString logLevel}"
++              lib.concatLists [
++                [
++                  (lib.getExe' cfg.package "otbr-web")
++                  "-I"
++                  "${cfg.interfaceName}"
++                  "-d"
++                  "${toString logLevel}"
++                ]
++                (lib.optional (cfg.web.listenAddress != "") "-a ${cfg.web.listenAddress}")
++                (lib.optional (cfg.web.listenPort != 0) "-p ${toString cfg.web.listenPort}")
+               ]
+-              ++ lib.optional (cfg.web.listenAddress != "") "-a ${cfg.web.listenAddress}"
+-              ++ lib.optional (cfg.web.listenPort != 0) "-p ${toString cfg.web.listenPort}"
+             )
+           );
++
++          # Hardening options (not present in upstream service definitions)
++          ProtectSystem = "strict";
++          ProtectHome = true;
++          PrivateTmp = true;
++          PrivateDevices = true;
++          ProtectKernelLogs = true;
++          ProtectKernelTunables = true;
++          ProtectKernelModules = true;
++          ProtectControlGroups = true;
++          NoNewPrivileges = true;
++          LockPersonality = true;
++          RestrictRealtime = true;
++          RestrictSUIDSGID = true;
++          RestrictNamespaces = true;
++          SystemCallArchitectures = "native";
++          RestrictAddressFamilies = [
++            "AF_INET"
++            "AF_INET6"
++            "AF_UNIX"
++          ];
++          CapabilityBoundingSet = "";
+         };
+       };
+     };

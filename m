@@ -1,79 +1,50 @@
-From: "emily" <ek@kyouma.net>
+From: "yl3dy" <yl3dy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] vapoursynth-znedi3: init at unstable-2023-07-09
-Date: Sun, 04 Aug 2024 16:22:47 +0000
-Message-ID: <332285.patch.c15cc06900fd@nixpkgs.nixlore.dev>
-In-Reply-To: <332285@nixpkgs.nixlore.dev>
-References: <332285@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.gudhi: 3.9.0 -> 3.10.1
+Date: Sun, 04 Aug 2024 16:22:51 +0000
+Message-ID: <332286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332285/commits/c15cc06900fd451b46fd2e6ae548ca0722ae466f
-X-GitHub-Login: snaakey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332286
+X-GitHub-Login: yl3dy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../by-name/va/vapoursynth-znedi3/package.nix | 54 +++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/va/vapoursynth-znedi3/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/va/vapoursynth-znedi3/package.nix b/pkgs/by-name/va/vapoursynth-znedi3/package.nix
-new file mode 100644
-index 000000000000..cd5b7f90fa29
---- /dev/null
-+++ b/pkgs/by-name/va/vapoursynth-znedi3/package.nix
-@@ -0,0 +1,54 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  vapoursynth,
-+}:
-+
-+stdenv.mkDerivation {
-+  pname = "vapoursynth-znedi3";
-+  version = "unstable-2023-07-09";
-+
-+  src = fetchFromGitHub {
-+    fetchSubmodules = true;
-+    owner = "sekrit-twc";
-+    repo = "znedi3";
-+    rev = "68dc130bc37615fd912d1dc1068261f00f54b146";
-+    hash = "sha256-QC+hMMfp6XwW4PqsN6sip1Y7ttiYn/xuxq/pUg/trog=";
-+  };
-+
-+  buildInputs = [ vapoursynth ];
-+
-+  postPatch = ''
-+    rm -rf vsxx/vapoursynth
-+    ln -s ${vapoursynth}/include/vapoursynth vsxx/vapoursynth
-+  '';
-+
-+  makeFlags =
-+    [ "CPPFLAGS=-DNNEDI3_WEIGHTS_PATH='\"$(out)/share/nnedi3/nnedi3_weights.bin\"'" ]
-+    ++ lib.optionals stdenv.hostPlatform.isx86 [
-+      "X86=1"
-+      "X86_AVX512=1"
-+    ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -D -t $out/lib/vapoursynth vsznedi3${stdenv.hostPlatform.extensions.sharedLibrary}
-+    install -D -m644 -t $out/share/nnedi3 nnedi3_weights.bin
-+
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    inherit (vapoursynth.meta) platforms;
-+    description = "Filter for VapourSynth";
-+    homepage = "https://github.com/sekrit-twc/znedi3";
-+    license = with lib.licenses; [
-+      gpl2Plus
-+      wtfpl
-+      lgpl21
-+    ];
-+    maintainers = with lib.maintainers; [ snaki ];
-+  };
-+}
+New release, [changelog](https://github.com/GUDHI/gudhi-devel/blob/master/.github/changelog.md).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332286
+base-commit: db15d08107b2ce2e83d49240e9d5dfa5709ec974

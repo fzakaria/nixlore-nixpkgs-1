@@ -1,15 +1,23 @@
-From: "minijackson" <minijackson@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.netbox-qrcode: init at 0.0.11
-Date: Fri, 02 Aug 2024 11:47:43 +0000
-Message-ID: <301273.c2265186458@nixpkgs.nixlore.dev>
-In-Reply-To: <301273@nixpkgs.nixlore.dev>
-References: <301273@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] replaceVars: init
+Date: Sun, 04 Aug 2024 05:33:59 +0000
+Message-ID: <301350.rc1703061234@nixpkgs.nixlore.dev>
+In-Reply-To: <301350.rc1551014534@nixpkgs.nixlore.dev>
+References: <301350@nixpkgs.nixlore.dev> <301350.rc1551014534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301273#issuecomment-2265186458
-X-GitHub-Login: minijackson
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301350#discussion_r1703061234
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Note that I've opened #331750 recently, so depending on which gets merged first, one of us will have to upgrade netbox-qrcode to 0.13.
+> diff --git a/pkgs/build-support/substitute/substitute-attrs.nix b/pkgs/build-support/substitute/substitute-attrs.nix
+> @@ -0,0 +1,40 @@
+> +{ lib, substitute }:
+> +
+> +/*
+> +  This is a wrapper around `substitute` in the stdenv, designed to be as easy to use as
+> +  `substituteAll` but have fewer pitfalls.
+
+Done in updated version.

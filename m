@@ -1,26 +1,35 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maude: 3.3.1 -> 3.4
-Date: Sun, 04 Aug 2024 16:05:42 +0000
-Message-ID: <331988.c2267591495@nixpkgs.nixlore.dev>
-In-Reply-To: <331988@nixpkgs.nixlore.dev>
-References: <331988@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromaprint: add patch for FFmpeg 7
+Date: Sun, 04 Aug 2024 16:33:33 +0000
+Message-ID: <331795.c2267599219@nixpkgs.nixlore.dev>
+In-Reply-To: <331795@nixpkgs.nixlore.dev>
+References: <331795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331988#issuecomment-2267591495
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331795#issuecomment-2267599219
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+> Emitting Xcode is not really useful for Nix
 
-Result of `nixpkgs-review pr 331988` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+It was an example that came to my mind at that moment. 
+The point is, Meson (and CMake for that matter) work with multiple backends, and are written so that they are independent from the backend (at least in theory).
 
-  1 package failed to build:
+Further, we do not really know if and when this or that backend can be useful in the future.
+And this is not necessarily something tied to Nixpkgs - custom third-party overlays are basically arbitrary code, so Nixpkgs should be flexible enough to accommodate them.
 
-- tamarin-prover
+> There are a few CMake edge‐case antipatterns that can make Ninja builds not work properly
 
-  1 package built:
+It implies two things:
 
-- maude
+1. Hey, we find a bug! Report CMake upstream!
+2. It is yet another reason to not impose a default backend for CMake, the same way we never imposed it over Meson.
 
-Seems to be caused by https://github.com/tamarin-prover/tamarin-prover/blob/7b79a738b75c6fc8825614c23e3dc43381d3a203/src/Main/Console.hs#L176
+> We’re already giving preferential treatment to one output format; it’s just the wrong one, because of historical baggage.
+
+This is a historical baggage CMake respects. Indeed the gmake backend is arguably more tested.
+
+Further, GNU Make comes for free because of our default `stdenv`.
+We do not write `nativeBuildInputs = [ cmake make ];` because `make` is already there.

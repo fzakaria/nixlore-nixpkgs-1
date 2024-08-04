@@ -1,15 +1,15 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] reuse: install man page and docs
-Date: Sun, 04 Aug 2024 08:23:59 +0000
-Message-ID: <330186.r2217489717@nixpkgs.nixlore.dev>
-In-Reply-To: <330186@nixpkgs.nixlore.dev>
-References: <330186@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] naja: init at 0-unstable-2024-07-21
+Date: Sun, 04 Aug 2024 08:34:31 +0000
+Message-ID: <330385.merged.1722760471@nixpkgs.nixlore.dev>
+In-Reply-To: <330385@nixpkgs.nixlore.dev>
+References: <330385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330186#pullrequestreview-2217489717
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330385
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Wait, is there any program using this as a python module? If not this should not be placed here
+Merged into master as 3b821b4b164d89ede638eb323da457851e6badd5.

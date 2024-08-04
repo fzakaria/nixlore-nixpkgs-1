@@ -1,83 +1,80 @@
 From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/18] lomiri.lomiri-session: nixfmt
-Date: Sun, 04 Aug 2024 11:19:35 +0000
-Message-ID: <332220.patch.0eb0e1eee68b@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/18] tests/lomiri: Fix polkit agent test
+Date: Sun, 04 Aug 2024 11:19:36 +0000
+Message-ID: <332220.patch.06013bc2c7f5@nixpkgs.nixlore.dev>
 In-Reply-To: <332220@nixpkgs.nixlore.dev>
 References: <332220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332220/commits/0eb0e1eee68bf5a152567879e3f45561fd77616a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332220/commits/06013bc2c7f5f2db739512a19af67dafa7f32309
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../lomiri/data/lomiri-session/default.nix    | 43 +++++++++++--------
- 1 file changed, 24 insertions(+), 19 deletions(-)
+We're starting to get stuck in OCR of the polkit pop-up.
 
-diff --git a/pkgs/desktops/lomiri/data/lomiri-session/default.nix b/pkgs/desktops/lomiri/data/lomiri-session/default.nix
-index 7de11879a85f..21da8a635dcd 100644
---- a/pkgs/desktops/lomiri/data/lomiri-session/default.nix
-+++ b/pkgs/desktops/lomiri/data/lomiri-session/default.nix
-@@ -1,18 +1,19 @@
--{ stdenvNoCC
--, lib
--, fetchFromGitLab
--, gitUpdater
--, nixosTests
--, bash
--, cmake
--, dbus
--, deviceinfo
--, inotify-tools
--, lomiri
--, makeWrapper
--, pkg-config
--, runtimeShell
--, systemd
-+{
-+  stdenvNoCC,
-+  lib,
-+  fetchFromGitLab,
-+  gitUpdater,
-+  nixosTests,
-+  bash,
-+  cmake,
-+  dbus,
-+  deviceinfo,
-+  inotify-tools,
-+  lomiri,
-+  makeWrapper,
-+  pkg-config,
-+  runtimeShell,
-+  systemd,
- }:
+Just assume that it shows up, send password, and expect the pkexec'd command to work.
+---
+ nixos/tests/lomiri.nix | 32 +++++++++-----------------------
+ 1 file changed, 9 insertions(+), 23 deletions(-)
+
+diff --git a/nixos/tests/lomiri.nix b/nixos/tests/lomiri.nix
+index 5236a5dafbe5..da9e1b74f91e 100644
+--- a/nixos/tests/lomiri.nix
++++ b/nixos/tests/lomiri.nix
+@@ -17,6 +17,8 @@ in {
  
- stdenvNoCC.mkDerivation (finalAttrs: {
-@@ -26,9 +27,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     hash = "sha256-XduE3tPUjw/wIjFCACasxtN33KO4bDLWrpl7pZcYaAA=";
-   };
+     users.users.${user} = {
+       inherit description password;
++      # polkit agent test
++      extraGroups = [ "wheel" ];
+     };
  
--  patches = [
--    ./1001-Unset-QT_QPA_PLATFORMTHEME.patch
--  ];
-+  patches = [ ./1001-Unset-QT_QPA_PLATFORMTHEME.patch ];
+     # To control mouse via scripting
+@@ -74,24 +76,6 @@ in {
  
-   postPatch = ''
-     substituteInPlace lomiri-session.in \
-@@ -61,7 +60,13 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   postInstall = ''
-     patchShebangs $out/bin/lomiri-session
-     wrapProgram $out/bin/lomiri-session \
--      --prefix PATH : ${lib.makeBinPath [ deviceinfo inotify-tools lomiri ]}
-+      --prefix PATH : ${
-+        lib.makeBinPath [
-+          deviceinfo
-+          inotify-tools
-+          lomiri
-+        ]
-+      }
-   '';
+           inherit (alacritty) meta;
+         })
+-
+-        # Polkit requests eventually time out.
+-        # Keep triggering them until we signal detection success
+-        (writeShellApplication {
+-          name = "lpa-check";
+-          text = ''
+-            while [ ! -f /tmp/lpa-checked ]; do
+-              pkexec echo a
+-            done
+-          '';
+-        })
+-        # Signal detection success
+-        (writeShellApplication {
+-          name = "lpa-signal";
+-          text = ''
+-            touch /tmp/lpa-checked
+-          '';
+-        })
+       ];
+     };
  
-   passthru = {
+@@ -218,13 +202,15 @@ in {
+ 
+         # Doing this here, since we need an in-session shell & separately starting a terminal again wastes time
+         with subtest("polkit agent works"):
+-            machine.send_chars("exec lpa-check\n")
+-            machine.wait_for_text(r"(Elevated permissions|Login)")
++            machine.send_chars("pkexec touch /tmp/polkit-test\n")
++            # There's an authentication notification here that gains focus, but we struggle with OCRing it
++            # Just hope that it's up after a short wait
++            machine.sleep(10)
+             machine.screenshot("polkit_agent")
+-            machine.execute("lpa-signal")
++            machine.send_chars("${password}\n")
++            machine.wait_for_file("/tmp/polkit-test", 10)
+ 
+-        # polkit test will quit terminal when agent request times out after OCR success
+-        machine.wait_until_fails("pgrep -u ${user} -f lomiri-terminal-app")
++        machine.send_key("alt-f4")
+ 
+     # We want the ability to launch applications
+     with subtest("starter menu works"):

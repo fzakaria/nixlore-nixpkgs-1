@@ -1,15 +1,25 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/restic: ensure newline in --files-from
-Date: Fri, 02 Aug 2024 16:18:48 +0000
-Message-ID: <319807.merged.1722615528@nixpkgs.nixlore.dev>
-In-Reply-To: <319807@nixpkgs.nixlore.dev>
-References: <319807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.single-source: 0.3.0 -> 0.4.0
+Date: Sun, 04 Aug 2024 19:05:27 +0000
+Message-ID: <319662.c2267638357@nixpkgs.nixlore.dev>
+In-Reply-To: <319662@nixpkgs.nixlore.dev>
+References: <319662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319807
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319662#issuecomment-2267638357
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ecf7c683c21655a2c90bec49ce726aa6615a7d28.
+Result of `nixpkgs-review pr 319662` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built:
+
+- nixpkgs-manual
+- python311Packages.single-source
+- python311Packages.single-source.dist
+- python312Packages.single-source
+- python312Packages.single-source.dist
+- tell-me-your-secrets
+- tell-me-your-secrets.dist

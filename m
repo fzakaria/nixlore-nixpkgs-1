@@ -1,17 +1,17 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] veloren: init at 0.16.0
-Date: Sun, 04 Aug 2024 23:08:03 +0000
-Message-ID: <267239.c2267882055@nixpkgs.nixlore.dev>
+Date: Sun, 04 Aug 2024 23:37:27 +0000
+Message-ID: <267239.c2267939783@nixpkgs.nixlore.dev>
 In-Reply-To: <267239@nixpkgs.nixlore.dev>
 References: <267239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267239#issuecomment-2267882055
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267239#issuecomment-2267939783
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-... and formatted with nixfmt.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Anyway, the problem of the assets remains. It would be good to not dump on hydra/binary cache a 400 MB derivation of static files on every update. I haven't figured out how to discard it while at the time depending on it.
+https://discourse.nixos.org/t/how-to-exclude-derivation-in-a-package-closure-from-the-binary-cache/50144/1

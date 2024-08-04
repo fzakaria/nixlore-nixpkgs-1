@@ -1,27 +1,17 @@
-From: "aprilthepink" <aprilthepink@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] tuxedo-drivers: init at 4.6.1
-Date: Sun, 04 Aug 2024 09:59:44 +0000
-Message-ID: <293017.rc1703139768@nixpkgs.nixlore.dev>
-In-Reply-To: <293017.rc1693286367@nixpkgs.nixlore.dev>
-References: <293017@nixpkgs.nixlore.dev> <293017.rc1693286367@nixpkgs.nixlore.dev>
+Date: Sun, 04 Aug 2024 12:38:30 +0000
+Message-ID: <293017.r2217742987@nixpkgs.nixlore.dev>
+In-Reply-To: <293017@nixpkgs.nixlore.dev>
+References: <293017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017#discussion_r1703139768
-X-GitHub-Login: aprilthepink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017#pullrequestreview-2217742987
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/hardware/tuxedo-drivers.nix b/nixos/modules/hardware/tuxedo-drivers.nix
-> @@ -3,13 +3,20 @@
-> [...]
->    {
-> -    options.hardware.tuxedo-keyboard = {
-> +    imports = [
-> +      (mkRenamedOptionModule [ "hardware" "tuxedo-keyboard" "enable" ] [ "hardware" "tuxedo-drivers" "enable" ])
-> +    ];
-> +
-> +    options.hardware.tuxedo-drivers = {
->        enable = mkEnableOption (lib.mdDoc ''
+Approved.
 
-done
+Reviewed-by: mrcjkb <mrcjkb@users.noreply.github.com>

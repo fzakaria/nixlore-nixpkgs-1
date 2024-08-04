@@ -1,44 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: sommelier
-Date: Sun, 04 Aug 2024 20:49:43 +0000
-Message-ID: <332332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mapbox-earcut: 1.0.1 -> 1.0.2
+Date: Sun, 04 Aug 2024 20:49:47 +0000
+Message-ID: <332152.merged.1722804587@nixpkgs.nixlore.dev>
+In-Reply-To: <332152@nixpkgs.nixlore.dev>
+References: <332152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332332
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332152
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. build sommelier
-
-### Build log
-
-https://hydra.nixos.org/build/267926437
-
-### Additional context
-
-Able to reproduce locally on x86_64-linux
-
-### Notify maintainers
-
-@alyssais 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-Hydra
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/332332
+Merged into master as 68110a71dd830a5cd0c0d1f90b2b6a3ff2b6a8fd.

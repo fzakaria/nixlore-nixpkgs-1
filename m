@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] pkgs/top-level/aliases.nix: move llvmPackages_git back in
-Date: Sun, 04 Aug 2024 02:31:13 +0000
-Message-ID: <331880.rc1702978199@nixpkgs.nixlore.dev>
-In-Reply-To: <331880.patch.4b111056cf46@nixpkgs.nixlore.dev>
-References: <331880@nixpkgs.nixlore.dev> <331880.patch.4b111056cf46@nixpkgs.nixlore.dev>
+Date: Sun, 04 Aug 2024 02:32:54 +0000
+Message-ID: <331880.rc1702979022@nixpkgs.nixlore.dev>
+In-Reply-To: <331880.rc1702978199@nixpkgs.nixlore.dev>
+References: <331880@nixpkgs.nixlore.dev> <331880.rc1702978199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331880#discussion_r1702978199
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331880#discussion_r1702979022
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  llvmPackages_git = (recurseIntoAttrs (callPackages ../development/compilers/llvm { })).git;
 
-This means `llvmPackages_git` is now deprecated and will be removed after a certain period of time. Are you sure about that?
-
-Also Please add `Added YYYY-MM-DD` to support automation.
+No, we will not be deprecating `llvmPackages_git`. Alyssa was just wanting it moved back into `aliases.nix` since the LLVM commonification moved it out of there.

@@ -1,17 +1,15 @@
-From: "MrMebelMan" <MrMebelMan@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kratos: 1.1.0 -> 1.2.0
-Date: Thu, 01 Aug 2024 03:21:43 +0000
-Message-ID: <317504.c2261885353@nixpkgs.nixlore.dev>
-In-Reply-To: <317504@nixpkgs.nixlore.dev>
-References: <317504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zabbix: 6.0 -> 7.0
+Date: Sun, 04 Aug 2024 16:39:59 +0000
+Message-ID: <317463.c2267600751@nixpkgs.nixlore.dev>
+In-Reply-To: <317463@nixpkgs.nixlore.dev>
+References: <317463@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317504#issuecomment-2261885353
-X-GitHub-Login: MrMebelMan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317463#issuecomment-2267600751
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@wegank careful with merging stuff like this, this Kratos update contained a few breaking changes : https://github.com/ory/kratos/releases/tag/v1.2.0
-
-These should've been included in nixpkgs release-notes https://nixos.org/manual/nixos/stable/release-notes
+@adamprice56 thanks for your contribution. As I have not heard from you, I added a PR to update zabbix myself, which will supersede your PR. If you like, you can have a look (and maybe review) the new PR. I'll go ahead and close your draft here in favor of   #332290

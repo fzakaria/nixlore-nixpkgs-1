@@ -1,21 +1,17 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "d-brasher" <d-brasher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deconz: 2.26.3 -> 2.27.6
-Date: Sun, 04 Aug 2024 07:56:01 +0000
-Message-ID: <331165.c2267409531@nixpkgs.nixlore.dev>
-In-Reply-To: <331165@nixpkgs.nixlore.dev>
-References: <331165@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] material-maker: init at 1.3
+Date: Sun, 04 Aug 2024 08:32:28 +0000
+Message-ID: <331491.c2267430315@nixpkgs.nixlore.dev>
+In-Reply-To: <331491@nixpkgs.nixlore.dev>
+References: <331491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331165#issuecomment-2267409531
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331491#issuecomment-2267430315
+X-GitHub-Login: d-brasher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Apparently upstream has a login redirect bug which means that accessing http://myserver/ wrongly redirects to http://myserver/pwa/login.html (non-functional) instead of the correct http://myserver/pwa/login2.html (note the '2').
+It now appears to miss a `nixfmt` pass (probably a trailing whitespace somewhere)
 
-https://forum.phoscon.de/t/web-access-not-working/5023/4
-
-The workaround is to not rely on the redirect.
-
-(I didn't notice this issue at first, because I was already logged in during the upgrade.)
+(if it can be of help, to squash commits I usually use `git rebase --interactive [latest commit on master]` and select all the commits to squash, this would prevent any merge conflict)

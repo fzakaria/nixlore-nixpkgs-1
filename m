@@ -1,27 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] castor: 0.14.0 -> 0.17.1
-Date: Sun, 04 Aug 2024 09:59:32 +0000
-Message-ID: <332192.rc1703139730@nixpkgs.nixlore.dev>
-In-Reply-To: <332192.patch.ed0930b7b039@nixpkgs.nixlore.dev>
-References: <332192@nixpkgs.nixlore.dev> <332192.patch.ed0930b7b039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linuxManualConfig: remove "$src is not a directory" logspam
+Date: Sun, 04 Aug 2024 10:03:35 +0000
+Message-ID: <332180.r2217528676@nixpkgs.nixlore.dev>
+In-Reply-To: <332180@nixpkgs.nixlore.dev>
+References: <332180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332192#discussion_r1703139730
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332180#pullrequestreview-2217528676
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
-> @@ -10,28 +9,23 @@
-> [...]
-> -
-> -  vendorHash = "sha256-HfEjwlkozeuT4LDnYwiCu7T0spcf4GLhkd7Kc1VRnro=";
-> +  vendorHash = "sha256-E2NMWuUQXQ96NbKrcFnFGlxWR0tkd56MXk1bCL0N/sE=";
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
-> +  postPatch = ''
-> +    patchShebangs bin/castor
+Approved.
 
-Why ?!
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

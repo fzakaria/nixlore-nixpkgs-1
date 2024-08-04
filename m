@@ -1,30 +1,15 @@
-From: "Matthew Bauer" <mjbauer95@gmail.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] Remove stdenv
-Date: Sun, 04 Aug 2024 23:09:23 +0000
-Message-ID: <332353.patch.8a7a1a845fc2@nixpkgs.nixlore.dev>
-In-Reply-To: <332353@nixpkgs.nixlore.dev>
-References: <332353@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microfetch: init at 0.3.3
+Date: Sun, 04 Aug 2024 23:13:36 +0000
+Message-ID: <332340.c2267893369@nixpkgs.nixlore.dev>
+In-Reply-To: <332340@nixpkgs.nixlore.dev>
+References: <332340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332353/commits/8a7a1a845fc22f20acd1778b1fe02d0f29672c95
-X-GitHub-Login: matthewbauer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332340#issuecomment-2267893369
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix | 1 -
- 1 file changed, 1 deletion(-)
-
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
-index bc6daafa40d5..0776fcb4468a 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb_toolkit.nix
-@@ -5,7 +5,6 @@
- , nixosTests
- , cargo-pgrx_0_10_2
- , nix-update-script
--, stdenv
- }:
- 
- (buildPgrxExtension.override { cargo-pgrx = cargo-pgrx_0_10_2; }) rec {
+I've officially released a tag (v0.3.3) which should be the last one for a while, until I can squeeze in more performance somehow - we may use the tagged release and add an update script since future releases will be tagged as well.

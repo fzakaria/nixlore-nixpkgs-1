@@ -1,36 +1,30 @@
-From: "emily" <ek@kyouma.net>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] maintainers: add snaki
-Date: Sun, 04 Aug 2024 09:49:39 +0000
-Message-ID: <332199.patch.121706a00d0a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] vapoursynth: Add maintainer snaki
+Date: Sun, 04 Aug 2024 09:49:40 +0000
+Message-ID: <332199.patch.59545101df03@nixpkgs.nixlore.dev>
 In-Reply-To: <332199@nixpkgs.nixlore.dev>
 References: <332199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332199/commits/121706a00d0ad811b0b62b183b679b6ef963557a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332199/commits/59545101df03f56bf899591d3488fdf58da7196b
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+ pkgs/by-name/va/vapoursynth/package.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index fb83381fd0ea..f5b29d435b44 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19108,6 +19108,13 @@
-     githubId = 602439;
-     name = "Serguei Narojnyi";
+diff --git a/pkgs/by-name/va/vapoursynth/package.nix b/pkgs/by-name/va/vapoursynth/package.nix
+index bd67cb4485cc..278cf1e56778 100644
+--- a/pkgs/by-name/va/vapoursynth/package.nix
++++ b/pkgs/by-name/va/vapoursynth/package.nix
+@@ -101,6 +101,7 @@ stdenv.mkDerivation rec {
+     maintainers = with maintainers; [
+       rnhmjoj
+       sbruder
++      snaki
+     ];
+     mainProgram = "vspipe";
    };
-+  snaki = {
-+    email = "ek@kyouma.net";
-+    matrix = "@snaki:kescher.at";
-+    name = "emily";
-+    github = "snaakey";
-+    githubId = 38018554;
-+  };
-   snapdgn = {
-     email = "snapdgn@proton.me";
-     name = "Nitish Kumar";

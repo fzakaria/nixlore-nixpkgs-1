@@ -1,13 +1,13 @@
-From: "TomaSajt" <TomaSajt@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.scikit-bio: 0.6.0 -> 0.6.1
-Date: Sat, 03 Aug 2024 19:32:53 +0000
-Message-ID: <320899.closed.1722713573@nixpkgs.nixlore.dev>
-In-Reply-To: <320899@nixpkgs.nixlore.dev>
-References: <320899@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bluemap: 3.21 -> 5.3
+Date: Sun, 04 Aug 2024 13:31:15 +0000
+Message-ID: <320653.closed.1722778275@nixpkgs.nixlore.dev>
+In-Reply-To: <320653@nixpkgs.nixlore.dev>
+References: <320653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320899
-X-GitHub-Login: TomaSajt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320653
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

@@ -1,15 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pynitrokey: 0.4.49 -> 0.4.50
-Date: Sun, 04 Aug 2024 05:15:26 +0000
-Message-ID: <332053.merged.1722748526@nixpkgs.nixlore.dev>
-In-Reply-To: <332053@nixpkgs.nixlore.dev>
-References: <332053@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lua-language-server: 3.9.3 -> 3.10.1
+Date: Sun, 04 Aug 2024 05:26:02 +0000
+Message-ID: <331885.r2217412253@nixpkgs.nixlore.dev>
+In-Reply-To: <331885@nixpkgs.nixlore.dev>
+References: <331885@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332053
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331885#pullrequestreview-2217412253
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd9edc2ac67323cb7ff6be7525e67e8c69e2188d.
+Approved.
+
+LGTM. Grats on your first nixpkgs contribution!
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

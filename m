@@ -1,27 +1,29 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-chrome: 127.0.6533.89 -> 127.0.6533.100, add darwin support
-Date: Sun, 04 Aug 2024 14:34:29 +0000
-Message-ID: <332229.rc1703232902@nixpkgs.nixlore.dev>
-In-Reply-To: <332229.patch.9b47cd16eaba@nixpkgs.nixlore.dev>
-References: <332229@nixpkgs.nixlore.dev> <332229.patch.9b47cd16eaba@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vkdevicechooser: init at 1.1
+Date: Sun, 04 Aug 2024 14:35:46 +0000
+Message-ID: <332235.rc1703233510@nixpkgs.nixlore.dev>
+In-Reply-To: <332235.patch.94a555610950@nixpkgs.nixlore.dev>
+References: <332235@nixpkgs.nixlore.dev> <332235.patch.94a555610950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332229#discussion_r1703232902
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332235#discussion_r1703233510
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
-> @@ -159,116 +168,202 @@ let
+> diff --git a/pkgs/by-name/vk/vkdevicechooser/package.nix b/pkgs/by-name/vk/vkdevicechooser/package.nix
+> @@ -0,0 +1,58 @@
 > [...]
-> +  });
+> +  preFixup = ''
+> +    for f in "$out"/share/vulkan/explicit_layer.d/*.json "$out"/share/vulkan/implicit_layer.d/*.json; do
+> +      jq <"$f" >tmp.json ".layer.library_path = \"$out/lib/\" + .layer.library_path"
+> +      mv tmp.json "$f"
+> +    done
+> +  '';
 > +
-> +  darwin = stdenvNoCC.mkDerivation (finalAttrs: {
-> +    inherit pname meta;
-> +    version = "127.0.6533.89";
-> +
-> +    src = fetchurl {
-> +      url = "http://dl.google.com/release2/chrome/aclo5k72baz7erlbweyjruguwh2a_127.0.6533.89/GoogleChrome-127.0.6533.89.dmg";
+> +  meta = with lib; {
 
-Uhhh, so the URL is unique and needs to be updated like this everytime?
+```suggestion
+  meta = {
+```

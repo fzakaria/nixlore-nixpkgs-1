@@ -1,17 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] skaffold: 2.13.0 -> 2.13.1
-Date: Sun, 04 Aug 2024 13:38:22 +0000
-Message-ID: <331994.r2217753577@nixpkgs.nixlore.dev>
+Date: Sun, 04 Aug 2024 13:38:26 +0000
+Message-ID: <331994.merged.1722778706@nixpkgs.nixlore.dev>
 In-Reply-To: <331994@nixpkgs.nixlore.dev>
 References: <331994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331994#pullrequestreview-2217753577
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331994
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Merged into master as 4c9d115d6e682463458e889ea32656253c0234a9.

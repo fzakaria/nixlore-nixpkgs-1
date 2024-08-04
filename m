@@ -1,23 +1,23 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: fix building with llvm
-Date: Sun, 04 Aug 2024 12:42:25 +0000
-Message-ID: <330785.rc1703179372@nixpkgs.nixlore.dev>
-In-Reply-To: <330785.rc1702545065@nixpkgs.nixlore.dev>
-References: <330785@nixpkgs.nixlore.dev> <330785.rc1702545065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babl: fix cross
+Date: Sun, 04 Aug 2024 12:59:24 +0000
+Message-ID: <330613.rc1703186863@nixpkgs.nixlore.dev>
+In-Reply-To: <330613.rc1702762181@nixpkgs.nixlore.dev>
+References: <330613@nixpkgs.nixlore.dev> <330613.rc1702762181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330785#discussion_r1703179372
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330613#discussion_r1703186863
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
-> @@ -275,7 +276,7 @@ in stdenv.mkDerivation {
->      python3Packages.mako
->      python3Packages.ply
->      jdupes
-> -    glslang
-> +    (lib.getBin glslang)
+> diff --git a/pkgs/development/libraries/babl/default.nix b/pkgs/development/libraries/babl/default.nix
+> @@ -41,6 +41,10 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    mesonFlags = [
+>      "-Dprefix-dev=${placeholder "dev"}"
+> +  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+> +    # Docs are opt-out in native but opt-in in cross builds.
 
-I just want a comment in the code that explains why we must use `getBin` here so that anyone not familiar reading this does not need to research these details in order to understand what's going on.
+That sentence is meant to describe the upstream defaults. I guess I should clarify that.

@@ -1,47 +1,31 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NotAShelf" <NotAShelf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] terragrunt: 0.63.2 -> 0.66.1
-Date: Sun, 04 Aug 2024 23:33:26 +0000
-Message-ID: <332356.patch.37d53b0541f5@nixpkgs.nixlore.dev>
-In-Reply-To: <332356@nixpkgs.nixlore.dev>
-References: <332356@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] microfetch: init at 0.3.3
+Date: Sun, 04 Aug 2024 23:36:20 +0000
+Message-ID: <332340.rc1703417155@nixpkgs.nixlore.dev>
+In-Reply-To: <332340.patch.27e83d216998@nixpkgs.nixlore.dev>
+References: <332340@nixpkgs.nixlore.dev> <332340.patch.27e83d216998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332356/commits/37d53b0541f58251fe1f0705dbe4dbaa805b2f59
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332340#discussion_r1703417155
+X-GitHub-Login: NotAShelf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/te/terragrunt/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/mi/microfetch/package.nix b/pkgs/by-name/mi/microfetch/package.nix
+> @@ -0,0 +1,26 @@
+> [...]
+> +rustPlatform.buildRustPackage rec {
+> +  pname = "microfetch";
+> +  version = "0.3.3";
+> +
+> +  src = fetchFromGitHub {
+> +    owner = "NotAShelf";
+> +    repo = "microfetch";
+> +    rev = "v${version}";
 
-diff --git a/pkgs/by-name/te/terragrunt/package.nix b/pkgs/by-name/te/terragrunt/package.nix
-index a8262a50d84e..600e9159a7ac 100644
---- a/pkgs/by-name/te/terragrunt/package.nix
-+++ b/pkgs/by-name/te/terragrunt/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "terragrunt";
--  version = "0.63.2";
-+  version = "0.66.1";
- 
-   src = fetchFromGitHub {
-     owner = "gruntwork-io";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Y6bDXohGeQ5H4Cq50dwA503pOQA8+ab9po4slL3BRDg=";
-+    hash = "sha256-Dp3hZoSpOBO//qpzry0zZ5GBqdyyL5mu4cS/M1GAUQg=";
-   };
- 
-   nativeBuildInputs = [ go-mockery ];
-@@ -21,7 +21,7 @@ buildGoModule rec {
-     make generate-mocks
-   '';
- 
--  vendorHash = "sha256-l0RFHOQIHLSCzSKq09ibtXEMph/Lhv9ie6B+jpLTxbY=";
-+  vendorHash = "sha256-kxMSNh0kn9WJuE4ARnihkjX96Vp9FUfPQE4B4p3KMac=";
- 
-   doCheck = false;
- 
+```suggestion
+    rev = "refs/tags/v${version}";
+```
+
+I'm not a huge fan of `rec` but this'll do.

@@ -1,104 +1,358 @@
-From: "matusf" <matusf@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kikit
-Date: Sat, 03 Aug 2024 23:11:18 +0000
-Message-ID: <325220.c2267187076@nixpkgs.nixlore.dev>
-In-Reply-To: <325220@nixpkgs.nixlore.dev>
-References: <325220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gsl: 2.7.1 -> 2.8
+Date: Sun, 04 Aug 2024 19:46:30 +0000
+Message-ID: <325363.c2267648909@nixpkgs.nixlore.dev>
+In-Reply-To: <325363@nixpkgs.nixlore.dev>
+References: <325363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325220#issuecomment-2267187076
-X-GitHub-Login: matusf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325363#issuecomment-2267648909
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried pinning pytohn to 3.11, but then it conflicts with `kicad-base` which comes from `kicad`. `nix build` prints bunch of suggestion on what to do when there are conflicting versions of python. The correct one seemed to me to use the `makeWrapperArgs` and expose kikit as a binary. But then I get the wxpython error (not being compatible with python3.12). So I tried to force kicad to use python3.12, but nothing came out of it. I still get the same error. I don't know why it uses python3.12. Here are my changes, if anyone could point me to the right direction: https://github.com/NixOS/nixpkgs/compare/master...matusf:nixpkgs:325220-patch
+Result of `nixpkgs-review pr 325363` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
- `$ nix build -L .#kikit --show-trace`
-```
-warning: Git tree '/home/matus/code/nixos/nixpkgs' is dirty
-error:
-       … while evaluating the attribute 'drvPath'
+  21 packages marked as broken and skipped:
 
-         at /nix/store/5jyrnb614lgma1x1hzawgrdafcdzjkj7-source/lib/customisation.nix:365:7:
+- calligra
+- cinnamon.cinnamon-screensaver
+- cinnamon.iso-flags-png-320x420
+- cinnamon.iso-flags-svg
+- ezminc
+- gnuradio3_9Minimal
+- pfstools
+- pfstools.dev
+- pfstools.man
+- python311Packages.bambi
+- python311Packages.bambi.dist
+- python311Packages.n3fit
+- python311Packages.n3fit.dist
+- python311Packages.validphys2
+- python311Packages.validphys2.dist
+- python312Packages.validphys2
+- python312Packages.validphys2.dist
+- spring
+- springLobby
+- validphys2
+- validphys2.dist
 
-          364|     in commonAttrs // {
-          365|       drvPath = assert condition; drv.drvPath;
-             |       ^
-          366|       outPath = assert condition; drv.outPath;
+  14 packages failed to build:
 
-       … while calling the 'derivationStrict' builtin
+- apfelgrid
+- applgrid
+- python311Packages.pygsl
+- python311Packages.pygsl.dist
+- python311Packages.scikit-survival
+- python311Packages.scikit-survival.dist
+- python311Packages.viennarna
+- python312Packages.picos
+- python312Packages.picos.dist
+- python312Packages.pygsl
+- python312Packages.pygsl.dist
+- python312Packages.scikit-survival
+- python312Packages.scikit-survival.dist
+- root5
 
-         at //builtin/derivation.nix:9:12: (source not available)
+  299 packages built:
 
-       … while evaluating derivation 'kikit-1.5.0'
-         whose name attribute is located at /nix/store/5jyrnb614lgma1x1hzawgrdafcdzjkj7-source/pkgs/stdenv/generic/make-derivation.nix:334:7
-
-       … while evaluating attribute 'makeWrapperArgs' of derivation 'kikit-1.5.0'
-
-         at /nix/store/5jyrnb614lgma1x1hzawgrdafcdzjkj7-source/pkgs/by-name/ki/kikit/default.nix:60:3:
-
-           59|
-           60|   makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ kicad_ ] }" ];
-             |   ^
-           61|
-
-       … from call site
-
-         at /nix/store/5jyrnb614lgma1x1hzawgrdafcdzjkj7-source/pkgs/by-name/ki/kikit/default.nix:60:42:
-
-           59|
-           60|   makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ kicad_ ] }" ];
-             |                                          ^
-           61|
-
-       … while calling 'makeSearchPathOutput'
-
-         at /nix/store/5jyrnb614lgma1x1hzawgrdafcdzjkj7-source/lib/strings.nix:510:5:
-
-          509|     subDir:
-          510|     pkgs: makeSearchPath subDir (map (lib.getOutput output) pkgs);
-             |     ^
-          511|
-
-       … from call site
-
-         at /nix/store/5jyrnb614lgma1x1hzawgrdafcdzjkj7-source/lib/strings.nix:510:11:
-
-          509|     subDir:
-          510|     pkgs: makeSearchPath subDir (map (lib.getOutput output) pkgs);
-             |           ^
-          511|
-
-       … while calling 'makeSearchPath'
-
-         at /nix/store/5jyrnb614lgma1x1hzawgrdafcdzjkj7-source/lib/strings.nix:468:5:
-
-          467|     subDir:
-          468|     paths:
-             |     ^
-          469|     concatStringsSep ":" (map (path: path + "/" + subDir) (filter (x: x != null) paths));
-
-       … while calling anonymous lambda
-
-         at /nix/store/5jyrnb614lgma1x1hzawgrdafcdzjkj7-source/lib/strings.nix:469:32:
-
-          468|     paths:
-          469|     concatStringsSep ":" (map (path: path + "/" + subDir) (filter (x: x != null) paths));
-             |                                ^
-          470|
-
-       … while evaluating derivation 'kicad-base-8.0.4'
-         whose name attribute is located at /nix/store/5jyrnb614lgma1x1hzawgrdafcdzjkj7-source/pkgs/stdenv/generic/make-derivation.nix:334:7
-
-       … while evaluating attribute 'buildInputs' of derivation 'kicad-base-8.0.4'
-
-         at /nix/store/5jyrnb614lgma1x1hzawgrdafcdzjkj7-source/pkgs/stdenv/generic/make-derivation.nix:381:7:
-
-          380|       depsHostHost                = elemAt (elemAt dependencies 1) 0;
-          381|       buildInputs                 = elemAt (elemAt dependencies 1) 1;
-             |       ^
-          382|       depsTargetTarget            = elemAt (elemAt dependencies 2) 0;
-
-       error: wxpython-4.2.1 not supported for interpreter python3.12
-```
+- adapta-gtk-theme
+- advi
+- algol68g
+- algol68g.doc
+- algol68g.man
+- apostrophe
+- arc-theme
+- arx-libertatis
+- asciidoc-full
+- asciidoc-full-with-plugins
+- asciidoc-full-with-plugins.dist
+- asciidoc-full.dist
+- asymptote
+- asymptote.doc
+- asymptote.info
+- asymptote.man
+- asymptote.tex
+- avrdude
+- avrdudess
+- ayu-theme-gtk
+- blahtexml
+- blahtexml.doc
+- bluespec
+- bluespec.doc
+- breeze-hacked-cursor-theme
+- capitaine-cursors
+- catppuccin-cursors
+- catppuccin-cursors.frappeBlue
+- catppuccin-cursors.frappeDark
+- catppuccin-cursors.frappeFlamingo
+- catppuccin-cursors.frappeGreen
+- catppuccin-cursors.frappeLavender
+- catppuccin-cursors.frappeLight
+- catppuccin-cursors.frappeMaroon
+- catppuccin-cursors.frappeMauve
+- catppuccin-cursors.frappePeach
+- catppuccin-cursors.frappePink
+- catppuccin-cursors.frappeRed
+- catppuccin-cursors.frappeRosewater
+- catppuccin-cursors.frappeSapphire
+- catppuccin-cursors.frappeSky
+- catppuccin-cursors.frappeTeal
+- catppuccin-cursors.frappeYellow
+- catppuccin-cursors.latteBlue
+- catppuccin-cursors.latteDark
+- catppuccin-cursors.latteFlamingo
+- catppuccin-cursors.latteGreen
+- catppuccin-cursors.latteLavender
+- catppuccin-cursors.latteLight
+- catppuccin-cursors.latteMaroon
+- catppuccin-cursors.latteMauve
+- catppuccin-cursors.lattePeach
+- catppuccin-cursors.lattePink
+- catppuccin-cursors.latteRed
+- catppuccin-cursors.latteRosewater
+- catppuccin-cursors.latteSapphire
+- catppuccin-cursors.latteSky
+- catppuccin-cursors.latteTeal
+- catppuccin-cursors.latteYellow
+- catppuccin-cursors.macchiatoBlue
+- catppuccin-cursors.macchiatoDark
+- catppuccin-cursors.macchiatoFlamingo
+- catppuccin-cursors.macchiatoGreen
+- catppuccin-cursors.macchiatoLavender
+- catppuccin-cursors.macchiatoLight
+- catppuccin-cursors.macchiatoMaroon
+- catppuccin-cursors.macchiatoMauve
+- catppuccin-cursors.macchiatoPeach
+- catppuccin-cursors.macchiatoPink
+- catppuccin-cursors.macchiatoRed
+- catppuccin-cursors.macchiatoRosewater
+- catppuccin-cursors.macchiatoSapphire
+- catppuccin-cursors.macchiatoSky
+- catppuccin-cursors.macchiatoTeal
+- catppuccin-cursors.macchiatoYellow
+- catppuccin-cursors.mochaBlue
+- catppuccin-cursors.mochaDark
+- catppuccin-cursors.mochaFlamingo
+- catppuccin-cursors.mochaGreen
+- catppuccin-cursors.mochaLavender
+- catppuccin-cursors.mochaLight
+- catppuccin-cursors.mochaMaroon
+- catppuccin-cursors.mochaMauve
+- catppuccin-cursors.mochaPeach
+- catppuccin-cursors.mochaPink
+- catppuccin-cursors.mochaRed
+- catppuccin-cursors.mochaRosewater
+- catppuccin-cursors.mochaSapphire
+- catppuccin-cursors.mochaSky
+- catppuccin-cursors.mochaTeal
+- catppuccin-cursors.mochaYellow
+- clevis
+- clevis.man
+- clight
+- coreboot-configurator
+- cp2k
+- crystfel
+- crystfel-headless
+- d-seams
+- dblatexFull
+- dieharder
+- digikam
+- disorderfs
+- driversi686Linux.intel-vaapi-driver
+- easyeffects
+- easyeffects.debug
+- emojione
+- enblend-enfuse
+- est-sfs
+- fastcap
+- fastcap.doc
+- fim
+- find-billy
+- giac
+- giac-with-xcas
+- giac.doc
+- gjay
+- gnomeExtensions.easyeffects-preset-selector
+- gnuastro
+- gnudatalanguage
+- gnuradio3_8Minimal
+- gnuradioMinimal
+- golden-cheetah
+- gqrx
+- gqrx-gr-audio
+- gqrx-portaudio
+- gsl
+- gsl.dev
+- guvcview
+- hackneyed
+- haskellPackages.hmatrix-gsl
+- haskellPackages.hmatrix-gsl-stats
+- haskellPackages.hmatrix-gsl-stats.doc
+- haskellPackages.hmatrix-gsl.doc
+- haskellPackages.hmatrix-special
+- haskellPackages.hmatrix-special.doc
+- haskellPackages.hsignal
+- haskellPackages.hsignal.doc
+- haskellPackages.hstatistics
+- haskellPackages.hstatistics.doc
+- hepmc3
+- herwig
+- hikounomizu
+- hugin
+- indi-full
+- indilib
+- inkscape
+- inkscape-extensions.textext
+- inkscape-extensions.textext.dist
+- inkscape-with-extensions
+- inspectrum
+- intel-gpu-tools
+- intel-vaapi-driver
+- ipe
+- iso-flags
+- jasp-desktop
+- k2pdfopt
+- k40-whisperer
+- kabeljau
+- rep (kakounePlugins.rep)
+- kdePackages.step
+- kdePackages.step.debug
+- kdePackages.step.dev
+- kdePackages.step.devtools
+- klipper-firmware
+- klipper-flash
+- krita
+- krita-plugin-gmic
+- kstars
+- lib2geom
+- lib2geom.dev
+- luksmeta
+- luminanceHDR
+- mandelbulber
+- mate.mate-panel-with-applets
+- mate.mate-utils
+- material-cursors
+- mojave-gtk-theme
+- nco
+- ne
+- nest
+- nest-mpi
+- neuron-full (python312Packages.neuronpy)
+- nip2
+- nnpdf (python312Packages.nnpdf)
+- ns-3
+- numix-cursor-theme
+- numix-solarized-gtk-theme
+- nuweb
+- octavePackages.gsl
+- octopus
+- openmolcas
+- opentx
+- orpie
+- perl536Packages.PDL
+- perl536Packages.PDL.devdoc
+- perl538Packages.PDL
+- perl538Packages.PDL.devdoc
+- phd2
+- plata-theme
+- pnfft
+- pnfft.dev
+- pop-gtk-theme
+- pspp
+- python311Packages.blackjax
+- python311Packages.blackjax.dist
+- python311Packages.cvxopt
+- python311Packages.cvxopt.dist
+- python311Packages.cvxpy
+- python311Packages.cvxpy.dist
+- python311Packages.diagrams
+- python311Packages.diagrams.dist
+- python311Packages.hepmc3
+- python311Packages.jaxopt
+- python311Packages.jaxopt.dist
+- python311Packages.meep
+- python311Packages.msprime
+- python311Packages.msprime.dist
+- python311Packages.nest
+- python311Packages.neuronpy
+- python311Packages.nnpdf
+- python311Packages.osc-diagram
+- python311Packages.osc-diagram.dist
+- python311Packages.osqp
+- python311Packages.osqp.dist
+- python311Packages.picos
+- python311Packages.picos.dist
+- python311Packages.pyslim
+- python311Packages.pyslim.dist
+- python311Packages.qpsolvers
+- python311Packages.qpsolvers.dist
+- python311Packages.qutip
+- python311Packages.qutip.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.cvxopt
+- python312Packages.cvxopt.dist
+- python312Packages.cvxpy
+- python312Packages.cvxpy.dist
+- python312Packages.diagrams
+- python312Packages.diagrams.dist
+- python312Packages.hepmc3
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.meep
+- python312Packages.msprime
+- python312Packages.msprime.dist
+- python312Packages.nest
+- python312Packages.osc-diagram
+- python312Packages.osc-diagram.dist
+- python312Packages.osqp
+- python312Packages.osqp.dist
+- python312Packages.pyslim
+- python312Packages.pyslim.dist
+- python312Packages.qpsolvers
+- python312Packages.qpsolvers.dist
+- python312Packages.qutip
+- python312Packages.qutip.dist
+- viennarna (python312Packages.viennarna)
+- qmk
+- qmk.dist
+- qstopmotion
+- root
+- root.debug
+- sbclPackages.cl-ana
+- sbclPackages.gsll
+- siril
+- sirius
+- sirius.dev
+- snd
+- stellarium
+- stellarsolver
+- tang
+- tang.man
+- texliveFull
+- texliveFull.info
+- texliveFull.man
+- texliveMedium
+- texliveMedium.info
+- texliveMedium.man
+- texlivePackages.asymptote
+- texlivePackages.asymptote.info
+- texlivePackages.asymptote.man
+- texlivePackages.asymptote.tex
+- texlivePackages.asymptote.texdoc
+- thepeg
+- tinygo
+- treemix
+- vimix-cursors
+- volantes-cursors
+- wpa_supplicant_gui
+- xfitter
+- xyce
+- xyce-parallel
+- xyce-parallel.doc
+- xyce.doc
+- yoda-with-root
+- yosys-bluespec
+- zettlr

@@ -1,15 +1,27 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php: 8.2.21 -> 8.2.22
-Date: Sun, 04 Aug 2024 13:49:40 +0000
-Message-ID: <332125.merged.1722779380@nixpkgs.nixlore.dev>
-In-Reply-To: <332125@nixpkgs.nixlore.dev>
-References: <332125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] castor: 0.14.0 -> 0.17.1
+Date: Sun, 04 Aug 2024 13:50:17 +0000
+Message-ID: <332192.rc1703211234@nixpkgs.nixlore.dev>
+In-Reply-To: <332192.rc1703139730@nixpkgs.nixlore.dev>
+References: <332192@nixpkgs.nixlore.dev> <332192.rc1703139730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332192#discussion_r1703211234
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f099c76da7c9948e874233682bb62de270a4c76d.
+> diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
+> @@ -10,28 +9,23 @@
+> [...]
+> -
+> -  vendorHash = "sha256-HfEjwlkozeuT4LDnYwiCu7T0spcf4GLhkd7Kc1VRnro=";
+> +  vendorHash = "sha256-E2NMWuUQXQ96NbKrcFnFGlxWR0tkd56MXk1bCL0N/sE=";
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+> +  postPatch = ''
+> +    patchShebangs bin/castor
+
+But isn't this supposed to be automatically done in the `fixup` phase?

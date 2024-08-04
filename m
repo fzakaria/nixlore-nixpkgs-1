@@ -1,27 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] castor: 0.14.0 -> 0.17.1
-Date: Sun, 04 Aug 2024 16:55:46 +0000
-Message-ID: <332192.rc1703299136@nixpkgs.nixlore.dev>
-In-Reply-To: <332192.rc1703139730@nixpkgs.nixlore.dev>
-References: <332192@nixpkgs.nixlore.dev> <332192.rc1703139730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyphenDicts: deprecate phases
+Date: Sun, 04 Aug 2024 16:57:55 +0000
+Message-ID: <332281.c2267605321@nixpkgs.nixlore.dev>
+In-Reply-To: <332281@nixpkgs.nixlore.dev>
+References: <332281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332192#discussion_r1703299136
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332281#issuecomment-2267605321
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
-> @@ -10,28 +9,23 @@
-> [...]
-> -
-> -  vendorHash = "sha256-HfEjwlkozeuT4LDnYwiCu7T0spcf4GLhkd7Kc1VRnro=";
-> +  vendorHash = "sha256-E2NMWuUQXQ96NbKrcFnFGlxWR0tkd56MXk1bCL0N/sE=";
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
-> +  postPatch = ''
-> +    patchShebangs bin/castor
+Result of `nixpkgs-review pr 332281` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-@SuperSandro2000 Do you have a clue?
+  3 packages built:
+
+- hyphenDicts.de-at (hyphenDicts.de_AT)
+- hyphenDicts.de-ch (hyphenDicts.de_CH)
+- hyphenDicts.de-de (hyphenDicts.de_DE)

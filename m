@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] syncall: mark as broken
-Date: Sat, 03 Aug 2024 19:08:43 +0000
-Message-ID: <319519.merged.1722712123@nixpkgs.nixlore.dev>
-In-Reply-To: <319519@nixpkgs.nixlore.dev>
-References: <319519@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spacenavd: 0.8 -> 1.3
+Date: Sun, 04 Aug 2024 15:37:34 +0000
+Message-ID: <319119.c2267583623@nixpkgs.nixlore.dev>
+In-Reply-To: <319119@nixpkgs.nixlore.dev>
+References: <319119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319519
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319119#issuecomment-2267583623
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f4304ba23fdd273719f5c4b6996964cd452bd379.
+Any progress here ?

@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bwkam" <bwkam@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ktailctl: 0.17.1 -> 0.17.2
-Date: Sun, 04 Aug 2024 19:01:30 +0000
-Message-ID: <332267.merged.1722798090@nixpkgs.nixlore.dev>
-In-Reply-To: <332267@nixpkgs.nixlore.dev>
-References: <332267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haxe: 4.3.4 -> 4.3.5
+Date: Sun, 04 Aug 2024 19:02:50 +0000
+Message-ID: <332277.c2267637739@nixpkgs.nixlore.dev>
+In-Reply-To: <332277@nixpkgs.nixlore.dev>
+References: <332277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332267
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332277#issuecomment-2267637739
+X-GitHub-Login: bwkam
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e8e78c30308e35f42b428c6f2b236e916879e00f.
+oops, seems like I accidentally fetched the hash for nightly haxe, not 4.3.5.

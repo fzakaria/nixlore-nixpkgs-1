@@ -1,15 +1,17 @@
-From: "dywedir" <dywedir@users.noreply.github.com>
+From: "ggPeti" <ggPeti@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-hakari: 0.9.28 -> 0.9.30
-Date: Sun, 04 Aug 2024 06:45:53 +0000
-Message-ID: <331820.merged.1722753953@nixpkgs.nixlore.dev>
-In-Reply-To: <331820@nixpkgs.nixlore.dev>
-References: <331820@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] musly: add patches for FFmpeg 7, C++17, and external deps; kissfft: build with CMake; libresample: 0.1.3 -> 0.1.4-unstable-2024-08-23
+Date: Sun, 04 Aug 2024 06:51:13 +0000
+Message-ID: <332035.r2217449911@nixpkgs.nixlore.dev>
+In-Reply-To: <332035@nixpkgs.nixlore.dev>
+References: <332035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331820
-X-GitHub-Login: dywedir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332035#pullrequestreview-2217449911
+X-GitHub-Login: ggPeti
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e348e455ebf4bdadf777e7c8c31f450785598e98.
+Approved.
+
+Reviewed-by: ggPeti <ggPeti@users.noreply.github.com>

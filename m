@@ -1,55 +1,117 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] unixODBCDrivers.psql: replace with pkgs.psqlodbc, fix qtbase build
-Date: Sun, 04 Aug 2024 20:38:23 +0000
-Message-ID: <332329@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] unixODBCDrivers.psql: merge with psqlodbc
+Date: Sun, 04 Aug 2024 20:38:24 +0000
+Message-ID: <332329.patch.ae0d5d9cc8dd@nixpkgs.nixlore.dev>
+In-Reply-To: <332329@nixpkgs.nixlore.dev>
+References: <332329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332329
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332329/commits/ae0d5d9cc8dd82af36846bc3a4839ae16f98a6df
 X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The former hasn't been updated in years and broke with the upgrade of
+`pkgs.postgresql` to v16 subsequently breaking `qtbase`[1].
 
-## Description of changes
-The former hasn't been updated in years and broke with the upgrade of `pkgs.postgresql` to v16 subsequently breaking `qtbase`[1].
-
-There's already `pkgs.psqlodbc` which seems to be the same, but kept up-to-date.
+There's already `pkgs.psqlodbc` which seems to be the same, but kept
+up-to-date and linked against libiodbc. Modify `pkgs.psqlodbc` to
+provide both libiodbc and unixodbc variants.
 
 [1] https://github.com/NixOS/nixpkgs/pull/329611#issuecomment-2267513284
-
-cc @alyssais
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/psqlodbc/default.nix            | 25 +++++++++++++----
+ .../libraries/unixODBCDrivers/default.nix     | 27 ++-----------------
+ 2 files changed, 22 insertions(+), 30 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332329
-base-commit: 3c2967ad037887a5ed5f53be3b5be29693940029
+diff --git a/pkgs/development/libraries/psqlodbc/default.nix b/pkgs/development/libraries/psqlodbc/default.nix
+index 946cb5035935..0431bb284dab 100644
+--- a/pkgs/development/libraries/psqlodbc/default.nix
++++ b/pkgs/development/libraries/psqlodbc/default.nix
+@@ -1,4 +1,9 @@
+-{ lib, stdenv, fetchurl, libiodbc, postgresql, openssl }:
++{ lib, stdenv, fetchurl, postgresql, openssl
++, withLibiodbc ? false, libiodbc
++, withUnixODBC ? true, unixODBC
++}:
++
++assert lib.xor withLibiodbc withUnixODBC;
+ 
+ stdenv.mkDerivation rec {
+   pname = "psqlodbc";
+@@ -9,18 +14,28 @@ stdenv.mkDerivation rec {
+     hash = "sha256-r9iS+J0uzujT87IxTxvVvy0CIBhyxuNDHlwxCW7KTIs=";
+   };
+ 
+-  buildInputs = [ libiodbc postgresql openssl ];
++  buildInputs = [
++    postgresql
++    openssl
++  ]
++  ++ lib.optional withLibiodbc libiodbc
++  ++ lib.optional withUnixODBC unixODBC;
++
++  passthru = lib.optionalAttrs withUnixODBC {
++    fancyName = "PostgreSQL";
++    driver = "lib/psqlodbcw.so";
++  };
+ 
+   configureFlags = [
+-    "--with-iodbc=${libiodbc}"
+     "--with-libpq=${lib.getDev postgresql}/bin/pg_config"
+-  ];
++  ]
++  ++ lib.optional withLibiodbc "--with-iodbc=${libiodbc}";
+ 
+   meta = with lib; {
+     homepage = "https://odbc.postgresql.org/";
+     description = "ODBC driver for PostgreSQL";
+     license = licenses.lgpl2;
+-    platforms = platforms.linux;
++    platforms = platforms.unix;
+     maintainers = [ ];
+   };
+ }
+diff --git a/pkgs/development/libraries/unixODBCDrivers/default.nix b/pkgs/development/libraries/unixODBCDrivers/default.nix
+index 641d051c1c32..fe181d37f6bf 100644
+--- a/pkgs/development/libraries/unixODBCDrivers/default.nix
++++ b/pkgs/development/libraries/unixODBCDrivers/default.nix
+@@ -1,4 +1,4 @@
+-{ fetchurl, stdenv, unixODBC, cmake, postgresql, mariadb, sqlite, zlib, libxml2, dpkg, lib, openssl, libkrb5, libuuid, patchelf, libiconv, fixDarwinDylibNames, fetchFromGitHub }:
++{ fetchurl, stdenv, unixODBC, cmake, mariadb, sqlite, zlib, libxml2, dpkg, lib, openssl, libkrb5, libuuid, patchelf, libiconv, fixDarwinDylibNames, fetchFromGitHub, psqlodbc }:
+ 
+ # Each of these ODBC drivers can be configured in your odbcinst.ini file using
+ # the various passthru and meta values. Of note are:
+@@ -16,30 +16,7 @@
+ # ''
+ 
+ {
+-  psql = stdenv.mkDerivation rec {
+-    pname = "psqlodbc";
+-    version = "10.01.0000";
+-
+-    src = fetchurl {
+-      url = "mirror://postgresql/odbc/versions/src/${pname}-${version}.tar.gz";
+-      sha256 = "1cyams7157f3gry86x64xrplqi2vyqrq3rqka59gv4lb4rpl7jl7";
+-    };
+-
+-    buildInputs = [ unixODBC postgresql ];
+-
+-    # see the top of the file for an explanation
+-    passthru = {
+-      fancyName = "PostgreSQL";
+-      driver = "lib/psqlodbcw.so";
+-    };
+-
+-    meta = with lib; {
+-      description = "Official PostgreSQL ODBC Driver";
+-      homepage = "https://odbc.postgresql.org/";
+-      license = licenses.lgpl2;
+-      platforms = platforms.unix;
+-    };
+-  };
++  psql = psqlodbc.override { withUnixODBC = true; withLibiodbc = false; };
+ 
+   mariadb = stdenv.mkDerivation rec {
+     pname = "mariadb-connector-odbc";

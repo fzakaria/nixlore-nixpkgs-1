@@ -1,38 +1,15 @@
-From: "Pavel Sobolev" <contact@paveloom.dev>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mesonlsp: 4.3.1 -> 4.3.2
-Date: Sun, 04 Aug 2024 08:34:34 +0000
-Message-ID: <332190.patch.fefc54e71e05@nixpkgs.nixlore.dev>
-In-Reply-To: <332190@nixpkgs.nixlore.dev>
-References: <332190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gmid: 2.0.5 -> 2.1
+Date: Sun, 04 Aug 2024 08:35:08 +0000
+Message-ID: <332137.merged.1722760508@nixpkgs.nixlore.dev>
+In-Reply-To: <332137@nixpkgs.nixlore.dev>
+References: <332137@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332190/commits/fefc54e71e05d788c4a7d5709cc8af46689e9844
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332137
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/me/mesonlsp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/me/mesonlsp/package.nix b/pkgs/by-name/me/mesonlsp/package.nix
-index a8c11f03d41f..54741170ef8f 100644
---- a/pkgs/by-name/me/mesonlsp/package.nix
-+++ b/pkgs/by-name/me/mesonlsp/package.nix
-@@ -25,13 +25,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "mesonlsp";
--  version = "4.3.1";
-+  version = "4.3.2";
- 
-   src = fetchFromGitHub {
-     owner = "JCWasmx86";
-     repo = "mesonlsp";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-L2aPjdKljPyyZBGqMB67nLnwB+B+XSlgbwuJENE9Mu4=";
-+    hash = "sha256-hNQl6JhPC8/l/Y/gWWSFOXYM/s+Xzbs+JeWMN6CZVOw=";
-   };
- 
-   patches = [ ./disable-tests-that-require-network-access.patch ];
+Merged into master as 6da745203eab96cb676281fbd8df318c02b21ec1.

@@ -1,15 +1,17 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "misuzu" <misuzu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] thunderbird: 115.13.0 -> 128.0.1esr; firefox-esr: 115.13.0esr -> 128.0esr
-Date: Sun, 04 Aug 2024 18:42:11 +0000
-Message-ID: <332308.c2267632844@nixpkgs.nixlore.dev>
-In-Reply-To: <332308@nixpkgs.nixlore.dev>
-References: <332308@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] netbird: 0.28.4 -> 0.28.7
+Date: Sun, 04 Aug 2024 18:46:44 +0000
+Message-ID: <332288.r2217798855@nixpkgs.nixlore.dev>
+In-Reply-To: <332288@nixpkgs.nixlore.dev>
+References: <332288@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332308#issuecomment-2267632844
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332288#pullrequestreview-2217798855
+X-GitHub-Login: misuzu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds OK.
+Approved.
+
+Reviewed-by: misuzu <misuzu@users.noreply.github.com>

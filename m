@@ -1,60 +1,49 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Brawl345" <Brawl345@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fetchNextcloudApp: use fetchurl by default
-Date: Sun, 04 Aug 2024 11:59:31 +0000
-Message-ID: <332226.patch.da8b0f0621ed@nixpkgs.nixlore.dev>
-In-Reply-To: <332226@nixpkgs.nixlore.dev>
-References: <332226@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] tlrc: fix build on darwin
+Date: Sun, 04 Aug 2024 12:01:44 +0000
+Message-ID: <332227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332226/commits/da8b0f0621ed423d6103b4a5a304eea496999a5e
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332227
+X-GitHub-Login: Brawl345
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/doc/manual/release-notes/rl-2411.section.md | 4 ++++
- pkgs/build-support/fetchnextcloudapp/default.nix  | 2 +-
- pkgs/servers/nextcloud/packages/default.nix       | 1 -
- 3 files changed, 5 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 4a4dba0fdafb..eb1675967901 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -175,6 +175,10 @@
-   and `nodePackages.vscode-json-languageserver-bin` were dropped due to an unmaintained upstream.
-   The `vscode-langservers-extracted` package is a maintained drop-in replacement.
- 
-+- `fetchNextcloudApp` has been rewritten to use `fetchurl` rather than
-+  `fetchzip`. This invalidates all existing hashes but you can restore the old
-+  behavior by passing it `unpack = true`.
-+
- - `haskell.lib.compose.justStaticExecutables` now disallows references to GHC in the
-   output by default, to alert users to closure size issues caused by
-   [#164630](https://github.com/NixOS/nixpkgs/issues/164630). See ["Packaging
-diff --git a/pkgs/build-support/fetchnextcloudapp/default.nix b/pkgs/build-support/fetchnextcloudapp/default.nix
-index 9d12919eaac3..2f5b7504c091 100644
---- a/pkgs/build-support/fetchnextcloudapp/default.nix
-+++ b/pkgs/build-support/fetchnextcloudapp/default.nix
-@@ -8,7 +8,7 @@
- , patches ? [ ]
- , description ? null
- , homepage ? null
--, unpack ? true # whether to use fetchzip rather than fetchurl
-+, unpack ? false # whether to use fetchzip rather than fetchurl
- }:
- applyPatches ({
-   inherit patches;
-diff --git a/pkgs/servers/nextcloud/packages/default.nix b/pkgs/servers/nextcloud/packages/default.nix
-index ad07dd4a20da..8af2e2f5833b 100644
---- a/pkgs/servers/nextcloud/packages/default.nix
-+++ b/pkgs/servers/nextcloud/packages/default.nix
-@@ -19,7 +19,6 @@ let packages = self:
-         appName = pname;
-         appVersion = data.version;
-         license = appBaseDefs.${pname};
--        unpack = false;
-         inherit (data) url hash description homepage;
-       }) {};
- 
+This fixes the build of tlrc on darwin.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332227
+base-commit: 323b37309ce922bfb141c248df7740e2fc6b7ad5

@@ -2,14 +2,14 @@ From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] regsync: 0.7.0 -> 0.7.1
 Date: Sun, 04 Aug 2024 13:17:05 +0000
-Message-ID: <332157.c2267540204@nixpkgs.nixlore.dev>
+Message-ID: <332157.closed.1722777425@nixpkgs.nixlore.dev>
 In-Reply-To: <332157@nixpkgs.nixlore.dev>
 References: <332157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332157#issuecomment-2267540204
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332157
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Duplicate of https://github.com/NixOS/nixpkgs/pull/332159
+Closed without merging.

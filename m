@@ -1,13 +1,13 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] linux: fix build error with llvm
-Date: Sun, 04 Aug 2024 07:25:24 +0000
-Message-ID: <330048.rc1703098477@nixpkgs.nixlore.dev>
-In-Reply-To: <330048.patch.b8861ebcb1c7@nixpkgs.nixlore.dev>
-References: <330048@nixpkgs.nixlore.dev> <330048.patch.b8861ebcb1c7@nixpkgs.nixlore.dev>
+Date: Sun, 04 Aug 2024 07:26:52 +0000
+Message-ID: <330048.rc1703098728@nixpkgs.nixlore.dev>
+In-Reply-To: <330048.rc1703098477@nixpkgs.nixlore.dev>
+References: <330048@nixpkgs.nixlore.dev> <330048.rc1703098477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330048#discussion_r1703098477
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330048#discussion_r1703098728
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  hardeningDisable = [ "bindnow" "format" "fortify" "stackprotector" "pic" "pie" ]
 > +    # Clang does not support zerocallusedregs on arm
 
-Should we encode this in the cc-wrapper instead?
+Probably, it's only with thumbv8a I saw so we'd have to change the check a little bit.

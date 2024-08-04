@@ -1,17 +1,15 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.79.0 -> 1.80.0
-Date: Sun, 04 Aug 2024 09:43:53 +0000
-Message-ID: <332153.c2267468193@nixpkgs.nixlore.dev>
-In-Reply-To: <332153@nixpkgs.nixlore.dev>
-References: <332153@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: retire late maintainer AluisioASG
+Date: Sun, 04 Aug 2024 09:47:59 +0000
+Message-ID: <332148.c2267470316@nixpkgs.nixlore.dev>
+In-Reply-To: <332148@nixpkgs.nixlore.dev>
+References: <332148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332153#issuecomment-2267468193
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332148#issuecomment-2267470316
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Still need fd to be tested on both Darwins.
-
-Done.
+RIP 🕯

@@ -1,15 +1,15 @@
-From: "tomberek" <tomberek@users.noreply.github.com>
+From: "Masrkai" <Masrkai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ut: 2.0.1 -> 2.1.0
-Date: Sun, 04 Aug 2024 18:41:07 +0000
-Message-ID: <329699.merged.1722796867@nixpkgs.nixlore.dev>
-In-Reply-To: <329699@nixpkgs.nixlore.dev>
-References: <329699@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Lukin Theme for Vs code / Vs codium
+Date: Sun, 04 Aug 2024 20:10:34 +0000
+Message-ID: <329943.c2267655152@nixpkgs.nixlore.dev>
+In-Reply-To: <329943@nixpkgs.nixlore.dev>
+References: <329943@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329699
-X-GitHub-Login: tomberek
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329943#issuecomment-2267655152
+X-GitHub-Login: Masrkai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3187d2f65489e072b6d88eed1fcceca3a01a3dbf.
+Ignored ? @_@

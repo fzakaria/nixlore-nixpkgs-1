@@ -1,17 +1,15 @@
-From: "leNEKO" <leNEKO@users.noreply.github.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Audio system not working after an system upgrade on my thinkpad x1yoga gen5
-Date: Sun, 04 Aug 2024 17:12:30 +0000
-Message-ID: <330685.c2267609156@nixpkgs.nixlore.dev>
-In-Reply-To: <330685@nixpkgs.nixlore.dev>
-References: <330685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustc: wrap llvmPackages when using LLVM with callPackage
+Date: Sun, 04 Aug 2024 17:32:43 +0000
+Message-ID: <330754.merged.1722792763@nixpkgs.nixlore.dev>
+In-Reply-To: <330754@nixpkgs.nixlore.dev>
+References: <330754@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330685#issuecomment-2267609156
-X-GitHub-Login: leNEKO
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330754
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Stunkymonkey 
-
-I am not sure at all what is the proper way for testing https://github.com/NixOS/nixpkgs/pull/332002, i did try `nixos-rebuild -I nixpkgs=https://github.com/NixOS/nixpkgs/archive/refs/heads/release-24.05.zip boot` and audio is not working better with this build.
+Merged into staging as f13e28304563375cb0790e9324390f213f266963.

@@ -1,33 +1,15 @@
 From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-pr: init at 0.0.2
-Date: Sun, 04 Aug 2024 01:30:31 +0000
-Message-ID: <330063.rc1702950994@nixpkgs.nixlore.dev>
-In-Reply-To: <330063.rc1692511317@nixpkgs.nixlore.dev>
-References: <330063@nixpkgs.nixlore.dev> <330063.rc1692511317@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pythonPackages.mako: disable test_future_import test under llvm
+Date: Sun, 04 Aug 2024 02:28:53 +0000
+Message-ID: <330310.merged.1722738533@nixpkgs.nixlore.dev>
+In-Reply-To: <330310@nixpkgs.nixlore.dev>
+References: <330310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330063#discussion_r1702950994
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330310
 X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gi/git-pr/package.nix b/pkgs/by-name/gi/git-pr/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  vendorHash = "sha256-tu5C7hz6UTgn/jCCotXzZHlUmGVNERhA7Osxi31Domk=";
-> +
-> +  meta = {
-> +    homepage = "https://pr.pico.sh";
-> +    description = "Simple git collaboration tool";
-> +    license = lib.licenses.bsd3;
-> +    maintainers = with lib.maintainers; [ sigmanificient ];
-> +    mainProgram = "ssh";
-
-Just
-
-```nix
-postInstall = ''
-  mv $out/bin/ssh $out/bin/git-pr
-'';
-```
+Merged into master as b15628fd968bc3305e356ecaa7117a198c5e0ddd.

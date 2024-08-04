@@ -1,19 +1,17 @@
-From: "BashBandito" <BashBandito@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Betterbird not minimizing to system tray
-Date: Sun, 04 Aug 2024 01:09:32 +0000
-Message-ID: <268383.c2267226044@nixpkgs.nixlore.dev>
-In-Reply-To: <268383@nixpkgs.nixlore.dev>
-References: <268383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] inhibridge: init at 0.3.0
+Date: Sun, 04 Aug 2024 19:43:48 +0000
+Message-ID: <268276.c2267648184@nixpkgs.nixlore.dev>
+In-Reply-To: <268276@nixpkgs.nixlore.dev>
+References: <268276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268383#issuecomment-2267226044
-X-GitHub-Login: BashBandito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268276#issuecomment-2267648184
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> You are not supposed to use the unwrapped variant. The full functionality is only contained in the wrapped package.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Gotcha. New to NixOS and I didn't know that. Thanks for informing me.
-
-Is there any workaround to fix this tray icon bug?
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4364

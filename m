@@ -1,16 +1,16 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "Diogo Correia" <me@diogotc.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/dnsproxy: support systemd credentials in flags
-Date: Sun, 04 Aug 2024 15:33:18 +0000
-Message-ID: <332268@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/dnsproxy: support systemd credentials in flags
+Date: Sun, 04 Aug 2024 15:33:19 +0000
+Message-ID: <332268.patch.fb9b44b0c2da@nixpkgs.nixlore.dev>
+In-Reply-To: <332268@nixpkgs.nixlore.dev>
+References: <332268@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332268
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332268/commits/fb9b44b0c2da03fa7647c555dc8cbe212f38e4db
 X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 Adds a new `secretFlags` option that loads the files using systemd
 credentials [1], allowing sensitive files to be loaded by the service,
@@ -19,41 +19,64 @@ since it uses DynamicUser.
 Closes #331797
 
 [1]: https://systemd.io/CREDENTIALS/
-
 ---
+ .../modules/services/networking/dnsproxy.nix  | 25 ++++++++++++++++++-
+ 1 file changed, 24 insertions(+), 1 deletion(-)
 
-Also formatted with rfc style.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332268
-base-commit: 14e6ebd47b7de105c126983b79874b1e77843881
+diff --git a/nixos/modules/services/networking/dnsproxy.nix b/nixos/modules/services/networking/dnsproxy.nix
+index 1d1666e0941e..6a984b1065f2 100644
+--- a/nixos/modules/services/networking/dnsproxy.nix
++++ b/nixos/modules/services/networking/dnsproxy.nix
+@@ -12,6 +12,7 @@ let
+     lists
+     literalExpression
+     maintainers
++    mapAttrsToList
+     mkEnableOption
+     mkIf
+     mkOption
+@@ -24,7 +25,11 @@ let
+   yaml = pkgs.formats.yaml { };
+   configFile = yaml.generate "config.yaml" cfg.settings;
+ 
+-  finalFlags = (lists.optional (cfg.settings != { }) "--config-path=${configFile}") ++ cfg.flags;
++  finalFlags = (lists.optional (cfg.settings != { }) "--config-path=${configFile}")
++    ++ cfg.flags
++    # Set flags pointing to files loaded by systemd credentials.
++    # Note: %d is equivalent to $CREDENTIALS_DIRECTORY
++    ++ (mapAttrsToList (name: _: "--${name}=%d/${name}") cfg.secretFlags);
+ in
+ {
+ 
+@@ -73,6 +78,22 @@ in
+       '';
+     };
+ 
++    # Allows files to be securely passed in command-line flags through systemd credentials
++    secretFlags = mkOption {
++      type = types.attrsOf (types.either types.str types.path);
++      default = { };
++      example = { tls-key = "/path/to/cert.key"; };
++      description = ''
++        An attribute set corresponding to command-line flags and
++        their values. The values are expected to be file paths that will be
++        loaded by systemd credentials, allowing sensitive files to be passed
++        to the service (e.g., certificate keys).
++        For details on the available options, see <https://github.com/AdguardTeam/dnsproxy#usage>.
++        Keep in mind that options passed through command-line flags override
++        config options.
++      '';
++    };
++
+   };
+ 
+   config = mkIf cfg.enable {
+@@ -89,6 +110,8 @@ in
+         RestartSec = 10;
+         DynamicUser = true;
+ 
++        LoadCredential = mapAttrsToList (name: path: "${name}:${path}") cfg.secretFlags;
++
+         AmbientCapabilities = "CAP_NET_BIND_SERVICE";
+         LockPersonality = true;
+         MemoryDenyWriteExecute = true;

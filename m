@@ -1,47 +1,63 @@
-From: "chpatrick" <chpatrick@users.noreply.github.com>
+From: "Patrick Chilton" <chpatrick@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] lmstudio: 0.2.27 -> 0.2.31
-Date: Sun, 04 Aug 2024 00:24:41 +0000
-Message-ID: <332115@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] lmstudio: 0.2.27 -> 0.2.31
+Date: Sun, 04 Aug 2024 00:24:42 +0000
+Message-ID: <332115.patch.e19e620fefbb@nixpkgs.nixlore.dev>
+In-Reply-To: <332115@nixpkgs.nixlore.dev>
+References: <332115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332115/commits/e19e620fefbba6c2a9b50bc62744aea40836ff0c
 X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/lm/lmstudio/darwin.nix  | 4 ++--
+ pkgs/by-name/lm/lmstudio/linux.nix   | 4 ++--
+ pkgs/by-name/lm/lmstudio/package.nix | 2 +-
+ 3 files changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332115
-base-commit: f3834de3782b82bfc666abf664f946d0e7d1f116
+diff --git a/pkgs/by-name/lm/lmstudio/darwin.nix b/pkgs/by-name/lm/lmstudio/darwin.nix
+index 2a96f05bebe6..48c431976c55 100644
+--- a/pkgs/by-name/lm/lmstudio/darwin.nix
++++ b/pkgs/by-name/lm/lmstudio/darwin.nix
+@@ -9,8 +9,8 @@ stdenv.mkDerivation {
+   inherit meta pname version;
+ 
+   src = fetchurl {
+-    url = "https://releases.lmstudio.ai/mac/arm64/${version}/latest/LM-Studio-${version}-arm64.dmg";
+-    hash = "sha256-zLbkb33Fmz2b+cloEINJybuj+i3ya+EVxb5CPWo/iXk=";
++    url = "https://files.lmstudio.ai/mac/${version}/latest/LM-Studio-${version}-arm64.dmg";
++    hash = "sha256-1AgEk6lDN8Mxe8z7cBbgbTHmLVCbh1Ei+l+FIurbtlM=";
+   };
+ 
+   nativeBuildInputs = [ undmg ];
+diff --git a/pkgs/by-name/lm/lmstudio/linux.nix b/pkgs/by-name/lm/lmstudio/linux.nix
+index f4ed1b048000..827e89df406d 100644
+--- a/pkgs/by-name/lm/lmstudio/linux.nix
++++ b/pkgs/by-name/lm/lmstudio/linux.nix
+@@ -6,8 +6,8 @@
+ }:
+ let
+   src = fetchurl {
+-    url = "https://releases.lmstudio.ai/linux/x86/${version}/beta/LM_Studio-${version}.AppImage";
+-    hash = "sha256-Mui9QxK7UDnt6cWpYzsoy4hp7P46kx/53+em7Alu1BA=";
++    url = "https://files.lmstudio.ai/linux/${version}/beta/LM_Studio-${version}.AppImage";
++    hash = "sha256-zC8QQNsT1X8ICiYLy/jYMVp8w8NP7ghtVF06UMC4eOg=";
+   };
+ 
+   appimageContents = appimageTools.extractType2 { inherit pname version src; };
+diff --git a/pkgs/by-name/lm/lmstudio/package.nix b/pkgs/by-name/lm/lmstudio/package.nix
+index 59af9b4f96b5..4ecb50c8d694 100644
+--- a/pkgs/by-name/lm/lmstudio/package.nix
++++ b/pkgs/by-name/lm/lmstudio/package.nix
+@@ -5,7 +5,7 @@
+ }:
+ let
+   pname = "lmstudio";
+-  version = "0.2.27";
++  version = "0.2.31";
+   meta = {
+     description = "LM Studio is an easy to use desktop app for experimenting with local and open-source Large Language Models (LLMs)";
+     homepage = "https://lmstudio.ai/";

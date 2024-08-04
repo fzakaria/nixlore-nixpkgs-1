@@ -1,53 +1,314 @@
-From: "devusb" <devusb@users.noreply.github.com>
+From: "Morgan Helton" <mhelton@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] chiaki4deck: 1.7.4 -> 1.8.1; rename to chiaki-ng
-Date: Sun, 04 Aug 2024 22:10:41 +0000
-Message-ID: <332342@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] chiaki4deck: rename to chiaki-ng
+Date: Sun, 04 Aug 2024 22:10:42 +0000
+Message-ID: <332342.patch.6e7747792622@nixpkgs.nixlore.dev>
+In-Reply-To: <332342@nixpkgs.nixlore.dev>
+References: <332342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332342/commits/6e7747792622ca7fcbcb16d262aa91d17542b3bd
 X-GitHub-Login: devusb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/streetpea/chiaki-ng/compare/v1.7.4...v1.8.1
-- rename to chiaki-ng
-- pin `libplacebo` to working version used upstream (see https://github.com/streetpea/chiaki-ng/issues/382 for more details on issue)
-
-Supersedes https://github.com/NixOS/nixpkgs/pull/332228
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/games/chiaki-ng/default.nix   | 127 +++++++++++++++++++++++++++++
+ pkgs/games/chiaki4deck/default.nix | 127 -----------------------------
+ pkgs/top-level/aliases.nix         |   1 +
+ pkgs/top-level/all-packages.nix    |   2 +-
+ 4 files changed, 129 insertions(+), 128 deletions(-)
+ create mode 100644 pkgs/games/chiaki-ng/default.nix
+ delete mode 100644 pkgs/games/chiaki4deck/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332342
-base-commit: ffeaefab230edd1e5f222f58abf71fbd0dd95868
+diff --git a/pkgs/games/chiaki-ng/default.nix b/pkgs/games/chiaki-ng/default.nix
+new file mode 100644
+index 000000000000..54034e4b4dd1
+--- /dev/null
++++ b/pkgs/games/chiaki-ng/default.nix
+@@ -0,0 +1,127 @@
++{ lib
++, fetchFromGitHub
++, fetchpatch2
++, stdenv
++, cmake
++, pkg-config
++, protobuf
++, python3
++, ffmpeg
++, libopus
++, wrapQtAppsHook
++, qtbase
++, qtmultimedia
++, qtsvg
++, qtwayland
++, qtdeclarative
++, qtwebengine
++, SDL2
++, libevdev
++, udev
++, curlFull
++, hidapi
++, json_c
++, fftw
++, miniupnpc
++, speexdsp
++, libplacebo
++, vulkan-loader
++, vulkan-headers
++, libunwind
++, shaderc
++, lcms2
++, libdovi
++, xxHash
++}:
++
++stdenv.mkDerivation rec {
++  pname = "chiaki-ng";
++  version = "1.7.4";
++
++  src = fetchFromGitHub {
++    owner = "streetpea";
++    repo = "chiaki-ng";
++    rev = "v${version}";
++    hash = "sha256-9EF+Mm6nZeo3XYH8KO7e22cJ4e9TWUEinhkm+Z213RU=";
++    fetchSubmodules = true;
++  };
++
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    wrapQtAppsHook
++    protobuf
++    python3
++    python3.pkgs.wrapPython
++    python3.pkgs.protobuf
++    python3.pkgs.setuptools
++  ];
++
++  buildInputs = [
++    ffmpeg
++    libopus
++    qtbase
++    qtmultimedia
++    qtsvg
++    qtdeclarative
++    qtwayland
++    qtwebengine
++    protobuf
++    SDL2
++    curlFull
++    hidapi
++    json_c
++    fftw
++    miniupnpc
++    libevdev
++    udev
++    speexdsp
++    libplacebo
++    vulkan-headers
++    libunwind
++    shaderc
++    lcms2
++    libdovi
++    xxHash
++  ];
++
++  # handle library name discrepancy when curl not built with cmake
++  postPatch = ''
++    substituteInPlace lib/CMakeLists.txt \
++      --replace-fail 'libcurl_shared' 'libcurl'
++  '';
++
++  cmakeFlags = [
++    "-Wno-dev"
++    (lib.cmakeFeature "CHIAKI_USE_SYSTEM_CURL" "true")
++  ];
++
++  qtWrapperArgs = [
++    "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
++  ];
++
++  pythonPath = [
++    python3.pkgs.requests
++  ];
++
++  postInstall = ''
++    install -Dm755 $src/scripts/psn-account-id.py $out/bin/psn-account-id
++  '';
++
++  postFixup = ''
++    wrapPythonPrograms
++  '';
++
++  meta = with lib; {
++    homepage = "https://streetpea.github.io/chiaki-ng/";
++    description = "Fork of Chiaki (Open Source Playstation Remote Play) with Enhancements for Steam Deck";
++    # Includes OpenSSL linking exception that we currently have no way
++    # to represent.
++    #
++    # See also: <https://github.com/spdx/license-list-XML/issues/939>
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ devusb ];
++    platforms = platforms.linux;
++    mainProgram = "chiaki";
++  };
++}
+diff --git a/pkgs/games/chiaki4deck/default.nix b/pkgs/games/chiaki4deck/default.nix
+deleted file mode 100644
+index 509fa9eccb22..000000000000
+--- a/pkgs/games/chiaki4deck/default.nix
++++ /dev/null
+@@ -1,127 +0,0 @@
+-{ lib
+-, fetchFromGitHub
+-, fetchpatch2
+-, stdenv
+-, cmake
+-, pkg-config
+-, protobuf
+-, python3
+-, ffmpeg
+-, libopus
+-, wrapQtAppsHook
+-, qtbase
+-, qtmultimedia
+-, qtsvg
+-, qtwayland
+-, qtdeclarative
+-, qtwebengine
+-, SDL2
+-, libevdev
+-, udev
+-, curlFull
+-, hidapi
+-, json_c
+-, fftw
+-, miniupnpc
+-, speexdsp
+-, libplacebo
+-, vulkan-loader
+-, vulkan-headers
+-, libunwind
+-, shaderc
+-, lcms2
+-, libdovi
+-, xxHash
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "chiaki4deck";
+-  version = "1.7.4";
+-
+-  src = fetchFromGitHub {
+-    owner = "streetpea";
+-    repo = pname;
+-    rev = "v${version}";
+-    hash = "sha256-9EF+Mm6nZeo3XYH8KO7e22cJ4e9TWUEinhkm+Z213RU=";
+-    fetchSubmodules = true;
+-  };
+-
+-  nativeBuildInputs = [
+-    cmake
+-    pkg-config
+-    wrapQtAppsHook
+-    protobuf
+-    python3
+-    python3.pkgs.wrapPython
+-    python3.pkgs.protobuf
+-    python3.pkgs.setuptools
+-  ];
+-
+-  buildInputs = [
+-    ffmpeg
+-    libopus
+-    qtbase
+-    qtmultimedia
+-    qtsvg
+-    qtdeclarative
+-    qtwayland
+-    qtwebengine
+-    protobuf
+-    SDL2
+-    curlFull
+-    hidapi
+-    json_c
+-    fftw
+-    miniupnpc
+-    libevdev
+-    udev
+-    speexdsp
+-    libplacebo
+-    vulkan-headers
+-    libunwind
+-    shaderc
+-    lcms2
+-    libdovi
+-    xxHash
+-  ];
+-
+-  # handle library name discrepancy when curl not built with cmake
+-  postPatch = ''
+-    substituteInPlace lib/CMakeLists.txt \
+-      --replace-fail 'libcurl_shared' 'libcurl'
+-  '';
+-
+-  cmakeFlags = [
+-    "-Wno-dev"
+-    (lib.cmakeFeature "CHIAKI_USE_SYSTEM_CURL" "true")
+-  ];
+-
+-  qtWrapperArgs = [
+-    "--prefix LD_LIBRARY_PATH : ${vulkan-loader}/lib"
+-  ];
+-
+-  pythonPath = [
+-    python3.pkgs.requests
+-  ];
+-
+-  postInstall = ''
+-    install -Dm755 $src/scripts/psn-account-id.py $out/bin/psn-account-id
+-  '';
+-
+-  postFixup = ''
+-    wrapPythonPrograms
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://streetpea.github.io/chiaki4deck/";
+-    description = "Fork of Chiaki (Open Source Playstation Remote Play) with Enhancements for Steam Deck";
+-    # Includes OpenSSL linking exception that we currently have no way
+-    # to represent.
+-    #
+-    # See also: <https://github.com/spdx/license-list-XML/issues/939>
+-    license = licenses.agpl3Only;
+-    maintainers = with maintainers; [ devusb ];
+-    platforms = platforms.linux;
+-    mainProgram = "chiaki";
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index a97ab1c0c949..1e0cdeeef0cf 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -225,6 +225,7 @@ mapAliases ({
+   chia = throw "chia has been removed. see https://github.com/NixOS/nixpkgs/pull/270254"; # Added 2023-11-30
+   chia-dev-tools = throw "chia-dev-tools has been removed. see https://github.com/NixOS/nixpkgs/pull/270254"; # Added 2023-11-30
+   chia-plotter = throw "chia-plotter has been removed. see https://github.com/NixOS/nixpkgs/pull/270254"; # Added 2023-11-30
++  chiaki4deck = chiaki-ng; # Added 2024-08-04
+   chkservice = throw "chkservice has been removed from nixpkgs, as it has been deleted upstream"; # Added 2024-01-08
+   chocolateDoom = chocolate-doom; # Added 2023-05-01
+   ChowCentaur = chow-centaur; # Added 2024-06-12
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index bff116702190..84610d9d8925 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -35928,7 +35928,7 @@ with pkgs;
+ 
+   chiaki = libsForQt5.callPackage ../games/chiaki { };
+ 
+-  chiaki4deck = qt6Packages.callPackage ../games/chiaki4deck { };
++  chiaki-ng = kdePackages.callPackage ../games/chiaki-ng { };
+ 
+   chromium-bsu = callPackage ../games/chromium-bsu { };
+ 

@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.htmltools: 0.5.2 -> 0.5.3
-Date: Sun, 04 Aug 2024 13:07:08 +0000
-Message-ID: <332106.merged.1722776828@nixpkgs.nixlore.dev>
-In-Reply-To: <332106@nixpkgs.nixlore.dev>
-References: <332106@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/4]_vapoursynth:_65_=E2=86=92_69?=
+Date: Sun, 04 Aug 2024 13:07:10 +0000
+Message-ID: <332199.c2267537273@nixpkgs.nixlore.dev>
+In-Reply-To: <332199@nixpkgs.nixlore.dev>
+References: <332199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332106
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332199#issuecomment-2267537273
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9146228a6290c66e5419e8210d45fe5240b16aee.
+> Did you test it? I have been postponing updates intentionally because 66 was broken: #294451
+
+I tested `vspipe` and `vsedit` both without any plugins and with the `pkgs.ffms` plugin. I shall test mpv, too.

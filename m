@@ -1,15 +1,28 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gnmic: 0.38.0 -> 0.38.1
-Date: Sun, 04 Aug 2024 13:36:26 +0000
-Message-ID: <332056.merged.1722778586@nixpkgs.nixlore.dev>
-In-Reply-To: <332056@nixpkgs.nixlore.dev>
-References: <332056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-chrome: 127.0.6533.89 -> 127.0.6533.100, add darwin support
+Date: Sun, 04 Aug 2024 13:37:28 +0000
+Message-ID: <332229.rc1703204701@nixpkgs.nixlore.dev>
+In-Reply-To: <332229.patch.9b47cd16eaba@nixpkgs.nixlore.dev>
+References: <332229@nixpkgs.nixlore.dev> <332229.patch.9b47cd16eaba@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332056
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332229#discussion_r1703204701
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ba3bd4c55fb799daf67cad96e0cf6c3003d43a5.
+> diff --git a/pkgs/by-name/go/google-chrome/package.nix b/pkgs/by-name/go/google-chrome/package.nix
+> @@ -1,48 +1,50 @@
+> [...]
+> -  patchelf,
+>    stdenv,
+> -  writeScript,
+> +  stdenvNoCC,
+> +  patchelf,
+> +  libxml2,
+> +  makeWrapper,
+> +  fetchurl,
+
+Why are you changing this?
+Please, keep (or don't break) alphabetical order whenever possible.

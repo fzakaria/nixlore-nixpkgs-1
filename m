@@ -1,47 +1,102 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "zowoq" <59103226+zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] go: propagate the apple sdk
-Date: Sun, 04 Aug 2024 02:24:05 +0000
-Message-ID: <332146@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] go: propagate the apple sdk
+Date: Sun, 04 Aug 2024 02:24:06 +0000
+Message-ID: <332146.patch.d35cb174bcef@nixpkgs.nixlore.dev>
+In-Reply-To: <332146@nixpkgs.nixlore.dev>
+References: <332146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332146
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332146/commits/d35cb174bcef179f7470298e5c9a063774f8ed82
 X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/compilers/go/1.22.nix |  5 ++---
+ pkgs/development/compilers/go/1.23.nix |  5 ++---
+ pkgs/top-level/all-packages.nix        | 18 ++++++------------
+ 3 files changed, 10 insertions(+), 18 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332146
-base-commit: 6c9d940294ffec7be0f5512956c3df4a9b5e491a
+diff --git a/pkgs/development/compilers/go/1.22.nix b/pkgs/development/compilers/go/1.22.nix
+index 447b9815fbe0..0dd07b5189ee 100644
+--- a/pkgs/development/compilers/go/1.22.nix
++++ b/pkgs/development/compilers/go/1.22.nix
+@@ -4,8 +4,7 @@
+ , tzdata
+ , substituteAll
+ , iana-etc
+-, Security
+-, Foundation
++, apple-sdk_11
+ , xcbuild
+ , mailcap
+ , buildPackages
+@@ -59,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optionals stdenv.isLinux [ stdenv.cc.libc.out ]
+     ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
+ 
+-  depsTargetTargetPropagated = lib.optionals stdenv.targetPlatform.isDarwin [ Foundation Security xcbuild ];
++  depsTargetTargetPropagated = lib.optionals stdenv.targetPlatform.isDarwin [ apple-sdk_11 xcbuild ];
+ 
+   depsBuildTarget = lib.optional isCross targetCC;
+ 
+diff --git a/pkgs/development/compilers/go/1.23.nix b/pkgs/development/compilers/go/1.23.nix
+index 63df35a72dc1..4d93e6b33ad2 100644
+--- a/pkgs/development/compilers/go/1.23.nix
++++ b/pkgs/development/compilers/go/1.23.nix
+@@ -4,8 +4,7 @@
+ , tzdata
+ , substituteAll
+ , iana-etc
+-, Security
+-, Foundation
++, apple-sdk_11
+ , xcbuild
+ , mailcap
+ , buildPackages
+@@ -59,7 +58,7 @@ stdenv.mkDerivation (finalAttrs: {
+     ++ lib.optionals stdenv.isLinux [ stdenv.cc.libc.out ]
+     ++ lib.optionals (stdenv.hostPlatform.libc == "glibc") [ stdenv.cc.libc.static ];
+ 
+-  depsTargetTargetPropagated = lib.optionals stdenv.targetPlatform.isDarwin [ Foundation Security xcbuild ];
++  depsTargetTargetPropagated = lib.optionals stdenv.targetPlatform.isDarwin [ apple-sdk_11 xcbuild ];
+ 
+   depsBuildTarget = lib.optional isCross targetCC;
+ 
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3f3ec4698a49..4e211032d519 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24780,25 +24780,19 @@ with pkgs;
+     go = buildPackages.go_1_21;
+   };
+ 
+-  # requires a newer Apple SDK
+-  go_1_22 = darwin.apple_sdk_11_0.callPackage ../development/compilers/go/1.22.nix {
+-    inherit (darwin.apple_sdk_11_0.frameworks) Foundation Security;
+-  };
+-  buildGo122Module = darwin.apple_sdk_11_0.callPackage ../build-support/go/module.nix {
++  go_1_22 = callPackage ../development/compilers/go/1.22.nix { };
++  buildGo122Module = callPackage ../build-support/go/module.nix {
+     go = buildPackages.go_1_22;
+   };
+-  buildGo122Package = darwin.apple_sdk_11_0.callPackage ../build-support/go/package.nix {
++  buildGo122Package = callPackage ../build-support/go/package.nix {
+     go = buildPackages.go_1_22;
+   };
+ 
+-  # requires a newer Apple SDK
+-  go_1_23 = darwin.apple_sdk_11_0.callPackage ../development/compilers/go/1.23.nix {
+-    inherit (darwin.apple_sdk_11_0.frameworks) Foundation Security;
+-  };
+-  buildGo123Module = darwin.apple_sdk_11_0.callPackage ../build-support/go/module.nix {
++  go_1_23 = callPackage ../development/compilers/go/1.23.nix { };
++  buildGo123Module = callPackage ../build-support/go/module.nix {
+     go = buildPackages.go_1_23;
+   };
+-  buildGo123Package = darwin.apple_sdk_11_0.callPackage ../build-support/go/package.nix {
++  buildGo123Package = callPackage ../build-support/go/package.nix {
+     go = buildPackages.go_1_23;
+   };
+ 

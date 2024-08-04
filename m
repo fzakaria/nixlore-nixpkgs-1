@@ -1,49 +1,125 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] singularity-tools: format expression
-Date: Sun, 04 Aug 2024 05:52:48 +0000
-Message-ID: <332168@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] singularity-tools: format with nixfmt-rfc-style (Nix RFC 166)
+Date: Sun, 04 Aug 2024 05:52:49 +0000
+Message-ID: <332168.patch.bcece721779f@nixpkgs.nixlore.dev>
+In-Reply-To: <332168@nixpkgs.nixlore.dev>
+References: <332168@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332168/commits/bcece721779f6d983bf2cdd2d4f66dfa09378f2a
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Format the `singularity-tools` expression and reorder the input arguments.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux (no rebuild)
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable: (`apptainer.tests`, `singularity.tests`)
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../singularity-tools/default.nix             | 67 ++++++++++---------
+ 1 file changed, 37 insertions(+), 30 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332168
-base-commit: 8d04d99e7d97e004f76928583f05a9100d455148
+diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
+index cd10a9960421..ecca857eb79d 100644
+--- a/pkgs/build-support/singularity-tools/default.nix
++++ b/pkgs/build-support/singularity-tools/default.nix
+@@ -1,19 +1,21 @@
+-{ runCommand
+-, lib
+-, stdenv
+-, storeDir ? builtins.storeDir
+-, writeScript
+-, singularity
+-, writeClosure
+-, bash
+-, vmTools
+-, gawk
+-, util-linux
+-, runtimeShell
+-, e2fsprogs
++{
++  runCommand,
++  lib,
++  stdenv,
++  storeDir ? builtins.storeDir,
++  writeScript,
++  singularity,
++  writeClosure,
++  bash,
++  vmTools,
++  gawk,
++  util-linux,
++  runtimeShell,
++  e2fsprogs,
+ }:
+ rec {
+-  shellScript = name: text:
++  shellScript =
++    name: text:
+     writeScript name ''
+       #!${runtimeShell}
+       set -e
+@@ -21,15 +23,13 @@ rec {
+     '';
+ 
+   mkLayer =
+-    { name
+-    , contents ? [ ]
++    {
++      name,
++      contents ? [ ],
+       # May be "apptainer" instead of "singularity"
+-    , projectName ? (singularity.projectName or "singularity")
++      projectName ? (singularity.projectName or "singularity"),
+     }:
+-    runCommand "${projectName}-layer-${name}"
+-      {
+-        inherit contents;
+-      } ''
++    runCommand "${projectName}-layer-${name}" { inherit contents; } ''
+       mkdir $out
+       for f in $contents ; do
+         cp -ra $f $out/
+@@ -40,13 +40,14 @@ rec {
+     let
+       defaultSingularity = singularity;
+     in
+-    { name
+-    , contents ? [ ]
+-    , diskSize ? 1024
+-    , runScript ? "#!${stdenv.shell}\nexec /bin/sh"
+-    , runAsRoot ? null
+-    , memSize ? 1024
+-    , singularity ? defaultSingularity
++    {
++      name,
++      contents ? [ ],
++      diskSize ? 1024,
++      runScript ? "#!${stdenv.shell}\nexec /bin/sh",
++      runAsRoot ? null,
++      memSize ? 1024,
++      singularity ? defaultSingularity,
+     }:
+     let
+       projectName = singularity.projectName or "singularity";
+@@ -55,7 +56,12 @@ rec {
+       result = vmTools.runInLinuxVM (
+         runCommand "${projectName}-image-${name}.img"
+           {
+-            buildInputs = [ singularity e2fsprogs util-linux gawk ];
++            buildInputs = [
++              singularity
++              e2fsprogs
++              util-linux
++              gawk
++            ];
+             layerClosure = writeClosure contents;
+             preVM = vmTools.createEmptyImage {
+               size = diskSize;
+@@ -110,7 +116,8 @@ rec {
+             echo "root:x:0:0:System administrator:/root:/bin/sh" > /etc/passwd
+             echo > /etc/resolv.conf
+             TMPDIR=$(pwd -P) ${projectName} build $out ./img
+-          '');
++          ''
++      );
+ 
+     in
+     result;

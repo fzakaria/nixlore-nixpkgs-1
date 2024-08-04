@@ -1,27 +1,27 @@
-From: "sigmike" <sigmike@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vkdevicechooser: init at 1.1
-Date: Sun, 04 Aug 2024 14:54:26 +0000
-Message-ID: <332235.rc1703243587@nixpkgs.nixlore.dev>
-In-Reply-To: <332235.rc1703233510@nixpkgs.nixlore.dev>
-References: <332235@nixpkgs.nixlore.dev> <332235.rc1703233510@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] castor: 0.14.0 -> 0.17.1
+Date: Sun, 04 Aug 2024 14:55:06 +0000
+Message-ID: <332192.rc1703243891@nixpkgs.nixlore.dev>
+In-Reply-To: <332192.rc1703139730@nixpkgs.nixlore.dev>
+References: <332192@nixpkgs.nixlore.dev> <332192.rc1703139730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332235#discussion_r1703243587
-X-GitHub-Login: sigmike
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332192#discussion_r1703243891
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vk/vkdevicechooser/package.nix b/pkgs/by-name/vk/vkdevicechooser/package.nix
-> @@ -0,0 +1,58 @@
+> diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
+> @@ -10,28 +9,23 @@
 > [...]
-> +  preFixup = ''
-> +    for f in "$out"/share/vulkan/explicit_layer.d/*.json "$out"/share/vulkan/implicit_layer.d/*.json; do
-> +      jq <"$f" >tmp.json ".layer.library_path = \"$out/lib/\" + .layer.library_path"
-> +      mv tmp.json "$f"
-> +    done
-> +  '';
-> +
-> +  meta = with lib; {
+> -
+> -  vendorHash = "sha256-HfEjwlkozeuT4LDnYwiCu7T0spcf4GLhkd7Kc1VRnro=";
+> +  vendorHash = "sha256-E2NMWuUQXQ96NbKrcFnFGlxWR0tkd56MXk1bCL0N/sE=";
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+> +  postPatch = ''
+> +    patchShebangs bin/castor
 
-I applied these changes.
+Normally this should happen in postinstall yeah

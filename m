@@ -1,15 +1,27 @@
-From: "karstx" <karstx@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] packetry: init at 0.1.0
-Date: Sun, 04 Aug 2024 09:55:06 +0000
-Message-ID: <332070.c2267475962@nixpkgs.nixlore.dev>
-In-Reply-To: <332070@nixpkgs.nixlore.dev>
-References: <332070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] castor: 0.14.0 -> 0.17.1
+Date: Sun, 04 Aug 2024 09:59:32 +0000
+Message-ID: <332192.rc1703139730@nixpkgs.nixlore.dev>
+In-Reply-To: <332192.patch.ed0930b7b039@nixpkgs.nixlore.dev>
+References: <332192@nixpkgs.nixlore.dev> <332192.patch.ed0930b7b039@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332070#issuecomment-2267475962
-X-GitHub-Login: karstx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332192#discussion_r1703139730
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review & suggestions @afh!
+> diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
+> @@ -10,28 +9,23 @@
+> [...]
+> -
+> -  vendorHash = "sha256-HfEjwlkozeuT4LDnYwiCu7T0spcf4GLhkd7Kc1VRnro=";
+> +  vendorHash = "sha256-E2NMWuUQXQ96NbKrcFnFGlxWR0tkd56MXk1bCL0N/sE=";
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+> +  postPatch = ''
+> +    patchShebangs bin/castor
+
+Why ?!

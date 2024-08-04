@@ -1,27 +1,15 @@
-From: "NotAShelf" <NotAShelf@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] microfetch: init at 0.3.3
-Date: Sun, 04 Aug 2024 22:38:00 +0000
-Message-ID: <332340.rc1703408260@nixpkgs.nixlore.dev>
-In-Reply-To: <332340.rc1703404126@nixpkgs.nixlore.dev>
-References: <332340@nixpkgs.nixlore.dev> <332340.rc1703404126@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pubnub: update license
+Date: Sun, 04 Aug 2024 22:45:00 +0000
+Message-ID: <332328.c2267839070@nixpkgs.nixlore.dev>
+In-Reply-To: <332328@nixpkgs.nixlore.dev>
+References: <332328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332340#discussion_r1703408260
-X-GitHub-Login: NotAShelf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332328#issuecomment-2267839070
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mi/microfetch/package.nix b/pkgs/by-name/mi/microfetch/package.nix
-> @@ -0,0 +1,26 @@
-> [...]
-> +    rev = "72d3130aa098a9e99dbca264a96e2372a1740204";
-> +    hash = "sha256-4l5EWjvueSF4ujNvW867HwVO/YoW3e1WLE7f+qlJ0aE=";
-> +  };
-> +
-> +  cargoHash = "sha256-d0S51K8f7w3tjDJMXinKKpxQKs3jgFFC0fhP/VDrU8I=";
-> +
-> +  meta = {
-> +    description = "A microscopic fetch script in Rust, for NixOS systems";
-
-Not to my knowledge.
+Looks like `unfreeRedistributable` at least.

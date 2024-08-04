@@ -1,231 +1,183 @@
 From: "kashw2" <supra4keanu@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] figma-linux: moved to by-name
-Date: Sun, 04 Aug 2024 06:10:55 +0000
-Message-ID: <332171.patch.2536bd783e82@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] infracost: moved to by-name
+Date: Sun, 04 Aug 2024 06:10:56 +0000
+Message-ID: <332171.patch.66ae511fb5b9@nixpkgs.nixlore.dev>
 In-Reply-To: <332171@nixpkgs.nixlore.dev>
 References: <332171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332171/commits/2536bd783e82d22e9baada424a9918baf1e9a486
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332171/commits/66ae511fb5b9c9bf00f2f8c93f3582de13dc23c1
 X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphics/figma-linux/default.nix          | 92 -------------------
- pkgs/by-name/fi/figma-linux/package.nix       | 92 +++++++++++++++++++
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 92 insertions(+), 94 deletions(-)
- delete mode 100644 pkgs/applications/graphics/figma-linux/default.nix
- create mode 100644 pkgs/by-name/fi/figma-linux/package.nix
+ pkgs/by-name/in/infracost/package.nix | 68 +++++++++++++++++++++++++++
+ pkgs/tools/misc/infracost/default.nix | 68 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 -
+ 3 files changed, 68 insertions(+), 70 deletions(-)
+ create mode 100644 pkgs/by-name/in/infracost/package.nix
+ delete mode 100644 pkgs/tools/misc/infracost/default.nix
 
-diff --git a/pkgs/applications/graphics/figma-linux/default.nix b/pkgs/applications/graphics/figma-linux/default.nix
-deleted file mode 100644
-index 159dcd85b801..000000000000
---- a/pkgs/applications/graphics/figma-linux/default.nix
-+++ /dev/null
-@@ -1,92 +0,0 @@
--{ pkgs
--, lib
--, stdenv
--, fetchurl
--, autoPatchelfHook
--, dpkg
--, makeWrapper
--, wrapGAppsHook3
--, ...
--}:
--stdenv.mkDerivation (finalAttrs: {
--  pname = "figma-linux";
--  version = "0.11.4";
--
--  src = fetchurl {
--    url = "https://github.com/Figma-Linux/figma-linux/releases/download/v${finalAttrs.version}/figma-linux_${finalAttrs.version}_linux_amd64.deb";
--    hash = "sha256-ukUsNgWOtIRe54vsmRdI62syjIPwSsgNV7kITCw0YUQ=";
--  };
--
--  nativeBuildInputs = [
--    autoPatchelfHook
--    dpkg
--    makeWrapper
--    wrapGAppsHook3
--  ];
--
--  buildInputs = with pkgs;[
--    alsa-lib
--    at-spi2-atk
--    cairo
--    cups.lib
--    dbus.lib
--    expat
--    gdk-pixbuf
--    glib
--    gtk3
--    libdrm
--    libxkbcommon
--    mesa
--    nspr
--    nss
--    pango
--  ] ++ (with pkgs.xorg; [
--    libX11
--    libXcomposite
--    libXdamage
--    libXext
--    libXfixes
--    libXrandr
--    libxcb
--    libxshmfence
--  ]);
--
--  runtimeDependencies = with pkgs; [ eudev ];
--
--  unpackCmd = "dpkg -x $src .";
--
--  sourceRoot = ".";
--
--  # Instead of double wrapping the binary, simply pass the `gappsWrapperArgs`
--  # to `makeWrapper` directly
--  dontWrapGApps = true;
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/lib && cp -r opt/figma-linux/* $_
--    mkdir -p $out/bin && ln -s $out/lib/figma-linux $_/figma-linux
--
--    cp -r usr/* $out
--
--    wrapProgramShell $out/bin/figma-linux \
--      "''${gappsWrapperArgs[@]}" \
--      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
--
--    runHook postInstall
--  '';
--
--  postFixup = ''
--    substituteInPlace $out/share/applications/figma-linux.desktop \
--          --replace "Exec=/opt/figma-linux/figma-linux" "Exec=$out/bin/${finalAttrs.pname}"
--  '';
--
--  meta = with lib; {
--    description = "Unofficial Electron-based Figma desktop app for Linux";
--    homepage = "https://github.com/Figma-Linux/figma-linux";
--    platforms = [ "x86_64-linux" ];
--    license = licenses.gpl2Plus;
--    maintainers = with maintainers; [ ercao kashw2 ];
--    mainProgram = "figma-linux";
--  };
--})
-diff --git a/pkgs/by-name/fi/figma-linux/package.nix b/pkgs/by-name/fi/figma-linux/package.nix
+diff --git a/pkgs/by-name/in/infracost/package.nix b/pkgs/by-name/in/infracost/package.nix
 new file mode 100644
-index 000000000000..159dcd85b801
+index 000000000000..58842ba6b55d
 --- /dev/null
-+++ b/pkgs/by-name/fi/figma-linux/package.nix
-@@ -0,0 +1,92 @@
-+{ pkgs
-+, lib
-+, stdenv
-+, fetchurl
-+, autoPatchelfHook
-+, dpkg
-+, makeWrapper
-+, wrapGAppsHook3
-+, ...
-+}:
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "figma-linux";
-+  version = "0.11.4";
++++ b/pkgs/by-name/in/infracost/package.nix
+@@ -0,0 +1,68 @@
++{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
 +
-+  src = fetchurl {
-+    url = "https://github.com/Figma-Linux/figma-linux/releases/download/v${finalAttrs.version}/figma-linux_${finalAttrs.version}_linux_amd64.deb";
-+    hash = "sha256-ukUsNgWOtIRe54vsmRdI62syjIPwSsgNV7kITCw0YUQ=";
++buildGoModule rec {
++  pname = "infracost";
++  version = "0.10.38";
++
++  src = fetchFromGitHub {
++    owner = "infracost";
++    rev = "v${version}";
++    repo = "infracost";
++    sha256 = "sha256-cnZ7ASYm1IhlqskWMEWzaAG6XKEex7P3akjmYUjHSzc=";
 +  };
++  vendorHash = "sha256-bLSj4/+7h0uHdR956VL4iLqRddKV5Ac+FIL1zJxPCW8=";
 +
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    dpkg
-+    makeWrapper
-+    wrapGAppsHook3
-+  ];
++  ldflags = [ "-s" "-w" "-X github.com/infracost/infracost/internal/version.Version=v${version}" ];
 +
-+  buildInputs = with pkgs;[
-+    alsa-lib
-+    at-spi2-atk
-+    cairo
-+    cups.lib
-+    dbus.lib
-+    expat
-+    gdk-pixbuf
-+    glib
-+    gtk3
-+    libdrm
-+    libxkbcommon
-+    mesa
-+    nspr
-+    nss
-+    pango
-+  ] ++ (with pkgs.xorg; [
-+    libX11
-+    libXcomposite
-+    libXdamage
-+    libXext
-+    libXfixes
-+    libXrandr
-+    libxcb
-+    libxshmfence
-+  ]);
++  subPackages = [ "cmd/infracost" ];
 +
-+  runtimeDependencies = with pkgs; [ eudev ];
++  nativeBuildInputs = [ installShellFiles ];
 +
-+  unpackCmd = "dpkg -x $src .";
++  preCheck = ''
++    # Feed in all tests for testing
++    # This is because subPackages above limits what is built to just what we
++    # want but also limits the tests
++    unset subPackages
 +
-+  sourceRoot = ".";
-+
-+  # Instead of double wrapping the binary, simply pass the `gappsWrapperArgs`
-+  # to `makeWrapper` directly
-+  dontWrapGApps = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/lib && cp -r opt/figma-linux/* $_
-+    mkdir -p $out/bin && ln -s $out/lib/figma-linux $_/figma-linux
-+
-+    cp -r usr/* $out
-+
-+    wrapProgramShell $out/bin/figma-linux \
-+      "''${gappsWrapperArgs[@]}" \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--enable-features=UseOzonePlatform --ozone-platform=wayland}}"
-+
-+    runHook postInstall
++    # remove tests that require networking
++    rm cmd/infracost/{breakdown,comment,diff,hcl,run,upload}_test.go
++    rm cmd/infracost/comment_{azure_repos,bitbucket,github,gitlab}_test.go
 +  '';
 +
-+  postFixup = ''
-+    substituteInPlace $out/share/applications/figma-linux.desktop \
-+          --replace "Exec=/opt/figma-linux/figma-linux" "Exec=$out/bin/${finalAttrs.pname}"
++  checkFlags = [
++    "-short"
++  ];
++
++  postInstall = ''
++    export INFRACOST_SKIP_UPDATE_CHECK=true
++    installShellCompletion --cmd infracost \
++      --bash <($out/bin/infracost completion --shell bash) \
++      --fish <($out/bin/infracost completion --shell fish) \
++      --zsh <($out/bin/infracost completion --shell zsh)
++  '';
++
++  doInstallCheck = true;
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    export INFRACOST_SKIP_UPDATE_CHECK=true
++    $out/bin/infracost --help
++    $out/bin/infracost --version | grep "v${version}"
++
++    runHook postInstallCheck
 +  '';
 +
 +  meta = with lib; {
-+    description = "Unofficial Electron-based Figma desktop app for Linux";
-+    homepage = "https://github.com/Figma-Linux/figma-linux";
-+    platforms = [ "x86_64-linux" ];
-+    license = licenses.gpl2Plus;
-+    maintainers = with maintainers; [ ercao kashw2 ];
-+    mainProgram = "figma-linux";
++    homepage = "https://infracost.io";
++    changelog = "https://github.com/infracost/infracost/releases/tag/v${version}";
++    description = "Cloud cost estimates for Terraform in your CLI and pull requests";
++    longDescription = ''
++      Infracost shows hourly and monthly cost estimates for a Terraform project.
++      This helps developers, DevOps et al. quickly see the cost breakdown and
++      compare different deployment options upfront.
++    '';
++    license = licenses.asl20;
++    maintainers = with maintainers; [ davegallant jk kashw2 ];
++    mainProgram = "infracost";
 +  };
-+})
++}
+diff --git a/pkgs/tools/misc/infracost/default.nix b/pkgs/tools/misc/infracost/default.nix
+deleted file mode 100644
+index 58842ba6b55d..000000000000
+--- a/pkgs/tools/misc/infracost/default.nix
++++ /dev/null
+@@ -1,68 +0,0 @@
+-{ lib, buildGoModule, fetchFromGitHub, installShellFiles }:
+-
+-buildGoModule rec {
+-  pname = "infracost";
+-  version = "0.10.38";
+-
+-  src = fetchFromGitHub {
+-    owner = "infracost";
+-    rev = "v${version}";
+-    repo = "infracost";
+-    sha256 = "sha256-cnZ7ASYm1IhlqskWMEWzaAG6XKEex7P3akjmYUjHSzc=";
+-  };
+-  vendorHash = "sha256-bLSj4/+7h0uHdR956VL4iLqRddKV5Ac+FIL1zJxPCW8=";
+-
+-  ldflags = [ "-s" "-w" "-X github.com/infracost/infracost/internal/version.Version=v${version}" ];
+-
+-  subPackages = [ "cmd/infracost" ];
+-
+-  nativeBuildInputs = [ installShellFiles ];
+-
+-  preCheck = ''
+-    # Feed in all tests for testing
+-    # This is because subPackages above limits what is built to just what we
+-    # want but also limits the tests
+-    unset subPackages
+-
+-    # remove tests that require networking
+-    rm cmd/infracost/{breakdown,comment,diff,hcl,run,upload}_test.go
+-    rm cmd/infracost/comment_{azure_repos,bitbucket,github,gitlab}_test.go
+-  '';
+-
+-  checkFlags = [
+-    "-short"
+-  ];
+-
+-  postInstall = ''
+-    export INFRACOST_SKIP_UPDATE_CHECK=true
+-    installShellCompletion --cmd infracost \
+-      --bash <($out/bin/infracost completion --shell bash) \
+-      --fish <($out/bin/infracost completion --shell fish) \
+-      --zsh <($out/bin/infracost completion --shell zsh)
+-  '';
+-
+-  doInstallCheck = true;
+-  installCheckPhase = ''
+-    runHook preInstallCheck
+-
+-    export INFRACOST_SKIP_UPDATE_CHECK=true
+-    $out/bin/infracost --help
+-    $out/bin/infracost --version | grep "v${version}"
+-
+-    runHook postInstallCheck
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://infracost.io";
+-    changelog = "https://github.com/infracost/infracost/releases/tag/v${version}";
+-    description = "Cloud cost estimates for Terraform in your CLI and pull requests";
+-    longDescription = ''
+-      Infracost shows hourly and monthly cost estimates for a Terraform project.
+-      This helps developers, DevOps et al. quickly see the cost breakdown and
+-      compare different deployment options upfront.
+-    '';
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ davegallant jk kashw2 ];
+-    mainProgram = "infracost";
+-  };
+-}
 diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 07c5899e87b9..a7adc76055ac 100644
+index a7adc76055ac..692e1b503513 100644
 --- a/pkgs/top-level/all-packages.nix
 +++ b/pkgs/top-level/all-packages.nix
-@@ -622,8 +622,6 @@ with pkgs;
+@@ -16868,8 +16868,6 @@ with pkgs;
  
-   figma-agent = callPackage ../applications/graphics/figma-agent { };
+   inav-blackbox-tools = callPackage ../tools/misc/inav-blackbox-tools { };
  
--  figma-linux = callPackage ../applications/graphics/figma-linux { };
+-  infracost = callPackage ../tools/misc/infracost { };
 -
-   firefly-desktop = callPackage ../applications/misc/firefly-desktop { };
+   msp430GccSupport = callPackage ../development/misc/msp430/gcc-support.nix { };
  
-   frece = callPackage ../development/tools/frece { };
+   msp430Newlib = callPackage ../development/misc/msp430/newlib.nix { };

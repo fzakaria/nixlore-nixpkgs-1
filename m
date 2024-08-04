@@ -1,31 +1,28 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libserdes: 7.6.2 -> 7.7.0
-Date: Sun, 04 Aug 2024 08:10:38 +0000
-Message-ID: <332189.patch.e9cd65dd16c1@nixpkgs.nixlore.dev>
-In-Reply-To: <332189@nixpkgs.nixlore.dev>
-References: <332189@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libtracefs: 1.7.0 -> 1.8.1 + other updates
+Date: Sun, 04 Aug 2024 08:15:03 +0000
+Message-ID: <332184.c2267420529@nixpkgs.nixlore.dev>
+In-Reply-To: <332184@nixpkgs.nixlore.dev>
+References: <332184@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332189/commits/e9cd65dd16c1b0631d0554a727d9e84a7a69cf67
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332184#issuecomment-2267420529
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libserdes/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 332184` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/libraries/libserdes/default.nix b/pkgs/development/libraries/libserdes/default.nix
-index ec66c2da3da0..38f7d1c5d934 100644
---- a/pkgs/development/libraries/libserdes/default.nix
-+++ b/pkgs/development/libraries/libserdes/default.nix
-@@ -13,7 +13,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libserdes";
--  version = "7.6.2";
-+  version = "7.7.0";
- 
-   src = fetchFromGitHub {
-     owner = "confluentinc";
+  10 packages built:
+
+- kernelshark
+- libtracefs
+- libtracefs.dev
+- libtracefs.devman
+- libtracefs.doc
+- trace-cmd
+- trace-cmd.dev
+- trace-cmd.devman
+- trace-cmd.lib
+- trace-cmd.man

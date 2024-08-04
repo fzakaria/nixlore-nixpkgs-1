@@ -1,56 +1,142 @@
-From: "h7x4" <h7x4@users.noreply.github.com>
+From: "h7x4" <h7x4@nani.wtf>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] bluemap: 3.21 -> 5.4
-Date: Sun, 04 Aug 2024 13:31:08 +0000
-Message-ID: <332245@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] bluemap: 3.21 -> 5.3
+Date: Sun, 04 Aug 2024 13:31:09 +0000
+Message-ID: <332245.patch.32f34d13c2ed@nixpkgs.nixlore.dev>
+In-Reply-To: <332245@nixpkgs.nixlore.dev>
+References: <332245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332245
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332245/commits/32f34d13c2ed93a7c382007af2614eaa824e784a
 X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelogs:
-
-https://github.com/BlueMap-Minecraft/BlueMap/releases/tag/v5.3
-https://github.com/BlueMap-Minecraft/BlueMap/releases/tag/v5.2 (contains condensed changelog from `3.21`)
-
-I have tested the binary, but haven't had the chance to test the module changes.
-
-Succeeds #320653
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [x] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../manual/release-notes/rl-2411.section.md   |  2 +
+ .../modules/services/web-servers/bluemap.nix  | 44 ++++++++++++++++---
+ pkgs/by-name/bl/bluemap/package.nix           |  4 +-
+ 3 files changed, 42 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332245
-base-commit: 03c0a80f394a2843fd7b4a0dad2e61a9c9a44a80
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 6600679ad168..3637e8a3bcef 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -163,6 +163,8 @@
+ 
+ - `services.kubernetes.kubelet.clusterDns` now accepts a list of DNS resolvers rather than a single string, bringing the module more in line with the upstream Kubelet configuration schema.
+ 
++- `bluemap` has changed the format used to store map tiles, and the database layout has been heavily modified. Upstream recommends a clean reinstallation: <https://github.com/BlueMap-Minecraft/BlueMap/releases/tag/v5.2>. Unless you are using an SQL storage backend, this should only entail deleting the contents of `config.services.bluemap.coreSettings.data` (defaults to `/var/lib/bluemap`) and `config.services.bluemap.webRoot` (defaults to `/var/lib/bluemap/web`).
++
+ - `wstunnel` has had a major version upgrade that entailed rewriting the program in Rust.
+   The module was updated to accommodate for breaking changes.
+   Breaking changes to the module API were minimised as much as possible,
+diff --git a/nixos/modules/services/web-servers/bluemap.nix b/nixos/modules/services/web-servers/bluemap.nix
+index 731468fd9a0e..0b45501980e6 100644
+--- a/nixos/modules/services/web-servers/bluemap.nix
++++ b/nixos/modules/services/web-servers/bluemap.nix
+@@ -13,6 +13,9 @@ let
+         (format.generate "${name}.conf" value))
+       cfg.maps);
+ 
++  addonsFolder = pkgs.linkFarm "addons"
++    (lib.attrsets.mapAttrs' (name: value: lib.nameValuePair "${name}.jar" value) cfg.addons);
++
+   storageFolder = pkgs.linkFarm "storage"
+     (lib.attrsets.mapAttrs' (name: value:
+       lib.nameValuePair "${name}.conf"
+@@ -25,11 +28,16 @@ let
+     "core.conf" = coreConfig;
+     "webapp.conf" = webappConfig;
+     "webserver.conf" = webserverConfig;
+-    "resourcepacks" = pkgs.linkFarm "resourcepacks" cfg.resourcepacks;
++    "packs" = pkgs.linkFarm "packs" cfg.resourcepacks;
++    "addons" = addonsFolder;
+   };
+ 
+   inherit (lib) mkOption;
+ in {
++  imports = [
++    (lib.mkRenamedOptionModule [ "services" "bluemap" "resourcepacks" ] [ "services" "bluemap" "packs" ])
++  ];
++
+   options.services.bluemap = {
+     enable = lib.mkEnableOption "bluemap";
+ 
+@@ -219,6 +227,26 @@ in {
+       '';
+     };
+ 
++    addons = mkOption {
++      type = lib.types.attrsOf lib.types.pathInStore;
++      default = { };
++      description = ''
++        A set of jar addons to be loaded.
++
++        See <https://bluemap.bluecolored.de/3rdPartySupport.html> for a list of officially recognized addons.
++      '';
++
++      example = lib.literalExpression ''
++        {
++          blueBridge = ./blueBridge.jar;
++          blueBorder = pkgs.fetchurl {
++            url = "https://github.com/pop4959/BlueBorder/releases/download/1.1.1/BlueBorder-1.1.1.jar";
++            hash = "...";
++          };
++        }
++      '';
++    };
++
+     storage = mkOption {
+       type = lib.types.attrsOf (lib.types.submodule {
+         freeformType = format.type;
+@@ -249,10 +277,13 @@ in {
+       '';
+     };
+ 
+-    resourcepacks = mkOption {
++    packs = mkOption {
+       type = lib.types.attrsOf lib.types.pathInStore;
+       default = { };
+-      description = "A set of resourcepacks to use, loaded in alphabetical order";
++      description = ''
++        A set of resourcepacks, datapacks, and mods to extract resources from,
++        loaded in alphabetical order.
++      '';
+     };
+   };
+ 
+@@ -293,11 +324,12 @@ in {
+       "${cfg.host}" = {
+         root = config.services.bluemap.webRoot;
+         locations = {
+-          "~* ^/maps/[^/]*/tiles/[^/]*.json$".extraConfig = ''
+-            error_page 404 =200 /assets/emptyTile.json;
++          "@empty".return = "204";
++
++          "~* ^/maps/[^/]*/tiles/".extraConfig = ''
++            error_page 404 = @empty;
+             gzip_static always;
+           '';
+-          "~* ^/maps/[^/]*/tiles/[^/]*.png$".tryFiles = "$uri =204";
+         };
+       };
+     };
+diff --git a/pkgs/by-name/bl/bluemap/package.nix b/pkgs/by-name/bl/bluemap/package.nix
+index 97e8831d13ee..b5690770ec8b 100644
+--- a/pkgs/by-name/bl/bluemap/package.nix
++++ b/pkgs/by-name/bl/bluemap/package.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenvNoCC.mkDerivation rec {
+   pname = "bluemap";
+-  version = "3.21";
++  version = "5.3";
+ 
+   src = fetchurl {
+     url = "https://github.com/BlueMap-Minecraft/BlueMap/releases/download/v${version}/BlueMap-${version}-cli.jar";
+-    hash = "sha256-YWf69+nsMfqk2x9xGTt+tdnGvaU+6rPsiBLWsP89ngM=";
++    hash = "sha256-oL6aNjJfPKq8Ywbpxt0wau7EZLir6QfpO2WJZZyHUfU=";
+   };
+ 
+   dontUnpack = true;

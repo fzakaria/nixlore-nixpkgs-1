@@ -1,49 +1,94 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] discord: add darwin to disable-breaking-updates.py
-Date: Sun, 04 Aug 2024 20:04:29 +0000
-Message-ID: <332324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] discord: add darwin to disable-breaking-updates.py
+Date: Sun, 04 Aug 2024 20:04:30 +0000
+Message-ID: <332324.patch.7421ff3aa29d@nixpkgs.nixlore.dev>
+In-Reply-To: <332324@nixpkgs.nixlore.dev>
+References: <332324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332324/commits/7421ff3aa29d1a7da7bf0302b9e640cab064fb67
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add Darwin Support
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../instant-messengers/discord/darwin.nix     | 20 +++++++++++++++++--
+ .../discord/disable-breaking-updates.py       | 17 +++++++++++-----
+ 2 files changed, 30 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332324
-base-commit: a4270e54ec9925157703734fafb6c64c7b782ce7
+diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
+index c6f901639693..aff995a1cee4 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/darwin.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
+@@ -1,8 +1,21 @@
+-{ pname, version, src, meta, stdenv, binaryName, desktopName, lib, undmg, makeWrapper, writeScript
++{ pname, version, src, meta, stdenv, binaryName, desktopName, lib, undmg, makeWrapper, writeScript, python3, runCommand
+ , branch
+ , withOpenASAR ? false, openasar
+ , withVencord ? false, vencord }:
+ 
++let
++  disableBreakingUpdates = runCommand "disable-breaking-updates.py"
++    {
++      pythonInterpreter = "${python3.interpreter}";
++      configDirName = lib.toLower binaryName;
++      meta.mainProgram = "disable-breaking-updates.py";
++    } ''
++    mkdir -p $out/bin
++    cp ${./disable-breaking-updates.py} $out/bin/disable-breaking-updates.py
++    substituteAllInPlace $out/bin/disable-breaking-updates.py
++    chmod +x $out/bin/disable-breaking-updates.py
++  '';
++in
+ stdenv.mkDerivation {
+   inherit pname version src meta;
+ 
+@@ -18,7 +31,8 @@ stdenv.mkDerivation {
+ 
+     # wrap executable to $out/bin
+     mkdir -p $out/bin
+-    makeWrapper "$out/Applications/${desktopName}.app/Contents/MacOS/${binaryName}" "$out/bin/${binaryName}"
++    makeWrapper "$out/Applications/${desktopName}.app/Contents/MacOS/${binaryName}" "$out/bin/${binaryName}" \
++      --run ${lib.getExe disableBreakingUpdates}
+ 
+     runHook postInstall
+   '';
+@@ -33,6 +47,8 @@ stdenv.mkDerivation {
+   '';
+ 
+   passthru = {
++    # make it possible to run disableBreakingUpdates standalone
++    inherit disableBreakingUpdates;
+     updateScript = writeScript "discord-update-script" ''
+       #!/usr/bin/env nix-shell
+       #!nix-shell -i bash -p curl gnugrep common-updater-scripts
+diff --git a/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py b/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
+index fca1b7694173..a7ffd8405ad6 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
++++ b/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
+@@ -17,12 +17,19 @@ import os
+ import sys
+ from pathlib import Path
+ 
+-XDG_CONFIG_HOME = os.environ.get("XDG_CONFIG_HOME") or os.path.join(
+-    os.path.expanduser("~"), ".config"
+-)
++config_home = {
++    "darwin": os.path.join(os.path.expanduser("~"), "Library", "Application Support"),
++    "linux": os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
++}.get(sys.platform, None)
+ 
+-settings_path = Path(f"{XDG_CONFIG_HOME}/@configDirName@/settings.json")
+-settings_path_temp = Path(f"{XDG_CONFIG_HOME}/@configDirName@/settings.json.tmp")
++if config_home is None:
++    print("[Nix] Unsupported operating system.")
++    sys.exit(1)
++
++config_dir_name = "@configDirName@".replace(" ", "") if sys.platform == "darwin" else "@configDirName@"
++
++settings_path = Path(f"{config_home}/{config_dir_name}/settings.json")
++settings_path_temp = Path(f"{config_home}/{config_dir_name}/settings.json.tmp")
+ 
+ if os.path.exists(settings_path):
+     with settings_path.open(encoding="utf-8") as settings_file:

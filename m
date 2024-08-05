@@ -1,38 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] taproot-assets: 0.4.0 -> 0.4.1
-Date: Mon, 05 Aug 2024 09:19:46 +0000
-Message-ID: <332438.patch.da66a69fa7d8@nixpkgs.nixlore.dev>
-In-Reply-To: <332438@nixpkgs.nixlore.dev>
-References: <332438@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: add darwin to disable-breaking-updates.py
+Date: Mon, 05 Aug 2024 09:20:37 +0000
+Message-ID: <332324.r2218489615@nixpkgs.nixlore.dev>
+In-Reply-To: <332324@nixpkgs.nixlore.dev>
+References: <332324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332438/commits/da66a69fa7d87109cf0d7f0adb72d57f638b68a0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332324#pullrequestreview-2218489615
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/taproot-assets/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/blockchains/taproot-assets/default.nix b/pkgs/applications/blockchains/taproot-assets/default.nix
-index db5be008e700..d560d3b6db80 100644
---- a/pkgs/applications/blockchains/taproot-assets/default.nix
-+++ b/pkgs/applications/blockchains/taproot-assets/default.nix
-@@ -5,13 +5,13 @@
- 
- buildGoModule rec {
-   pname = "taproot-assets";
--  version = "0.4.0";
-+  version = "0.4.1";
- 
-   src = fetchFromGitHub {
-     owner = "lightninglabs";
-     repo = "taproot-assets";
-     rev = "v${version}";
--    hash = "sha256-sTLimar8cDWFl9lwQHYlKFL3CuNcy3p8CVbRjhrH+Dw=";
-+    hash = "sha256-aQYVPSDudLK4ZBcBN/wNjVoF/9inOaJRbcyTP6VMdA0=";
-   };
- 
-   vendorHash = "sha256-IFzYW5vAtBoUC2ebFYnxS/TojQR4kXxQACNbyn2ZkCs=";
+LGTM, though tested the linux package
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

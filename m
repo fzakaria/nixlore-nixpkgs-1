@@ -1,26 +1,15 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] trafficserver: 9.2.4 -> 9.2.5
-Date: Mon, 05 Aug 2024 20:33:08 +0000
-Message-ID: <332549.r2219816075@nixpkgs.nixlore.dev>
-In-Reply-To: <332549@nixpkgs.nixlore.dev>
-References: <332549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.chart-studio: 5.22.0 -> 5.23.0
+Date: Mon, 05 Aug 2024 20:33:19 +0000
+Message-ID: <332440.merged.1722889999@nixpkgs.nixlore.dev>
+In-Reply-To: <332440@nixpkgs.nixlore.dev>
+References: <332440@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332549#pullrequestreview-2219816075
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332440
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Everything builds, tests are passing.
-
-Result of `nixpkgs-review pr 332549` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- trafficserver
-- trafficserver.man
-
-Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>
+Merged into master as ae576e519f75ebe331c1a2059ddaa9751642aeda.

@@ -1,69 +1,51 @@
-From: "amyipdev" <amyipdev@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python313Packages.cython
-Date: Mon, 05 Aug 2024 06:04:33 +0000
-Message-ID: <332407@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] vimPlugins: update on 2024-08-05
+Date: Mon, 05 Aug 2024 06:05:23 +0000
+Message-ID: <332408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332407
-X-GitHub-Login: amyipdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332408
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. Have a config that implicitly pulls Cython.
-2. Use Python 3.13.
-3. Observe failure.
+- **vimPlugins: update on 2024-08-05**
+- **vimPlugins: resolve github repository redirects**
+- **vimPlugins.nvim-treesitter: update grammars**
 
-### Build log
+## Things done
 
-I lost the build log but can provide the config which generates the issue.
-
-Take https://github.com/amyipdev/nixos-config and replace all instances of `python312` with `python313`. You need to add in a `hardware-configuration.nix` for this to work, and a `platform.nix` of the following schema:
-
-```nix
-{
-  hostName = "someHostname";
-  stateVersion = "23.11";
-  # format: Interface-1,1234x5678,100x300,1
-  # interface,resolution,offset,scale
-  monitors = [
-    "DP-1,1920x1080,5490x880,1"
-    # other monitors here, Hyprland format
-  ];
-}
-```
-
-### Additional context
-
-This build failure cascades down into a Python build failure, which causes other build failures, and eventually stops the build. Just replacing `python313` with `python312` everywhere in my config fixes this.
-
-### Notify maintainers
-
-No current maintainers.
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.2, NixOS, 24.11 (Vicuna), 24.11pre661606.d04953086551`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"home-manager, nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/332407
+GitHub: https://github.com/NixOS/nixpkgs/pull/332408
+base-commit: 23b5d25186b40889508f7690e08b056c028c2118

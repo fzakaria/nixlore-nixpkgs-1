@@ -1,20 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nbqa: 1.8.5 -> 1.8.7
-Date: Mon, 05 Aug 2024 21:35:52 +0000
-Message-ID: <332569.c2269961101@nixpkgs.nixlore.dev>
-In-Reply-To: <332569@nixpkgs.nixlore.dev>
-References: <332569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.aioqsw: 0.3.5 -> 0.4.0
+Date: Mon, 05 Aug 2024 21:37:43 +0000
+Message-ID: <332576.c2269963578@nixpkgs.nixlore.dev>
+In-Reply-To: <332576@nixpkgs.nixlore.dev>
+References: <332576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332569#issuecomment-2269961101
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332576#issuecomment-2269963578
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332569` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 332576` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages failed to build:
+  1 package failed to build:
 
-- nbqa
-- nbqa.dist
+- home-assistant-component-tests.qnap_qsw
+
+  4 packages built:
+
+- python311Packages.aioqsw
+- python311Packages.aioqsw.dist
+- python312Packages.aioqsw
+- python312Packages.aioqsw.dist

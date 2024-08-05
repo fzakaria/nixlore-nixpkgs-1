@@ -1,19 +1,15 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] weblate: init at 5.6.2, add module
-Date: Mon, 05 Aug 2024 12:54:42 +0000
-Message-ID: <325541.r2218885906@nixpkgs.nixlore.dev>
-In-Reply-To: <325541@nixpkgs.nixlore.dev>
-References: <325541@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312.tensorflow: remove distutils
+Date: Mon, 05 Aug 2024 20:24:01 +0000
+Message-ID: <325224.c2269853814@nixpkgs.nixlore.dev>
+In-Reply-To: <325224@nixpkgs.nixlore.dev>
+References: <325224@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#pullrequestreview-2218885906
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325224#issuecomment-2269853814
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Two minor comments / concerns / questions, but overall this looks good to me.
-
-Reviewed-by: Radvendii <Radvendii@users.noreply.github.com>
+What's the status here?

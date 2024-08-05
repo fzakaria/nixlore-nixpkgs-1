@@ -1,15 +1,15 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: `services.open-webui` for 24.05
-Date: Mon, 05 Aug 2024 06:52:05 +0000
-Message-ID: <332260.c2268307270@nixpkgs.nixlore.dev>
-In-Reply-To: <332260@nixpkgs.nixlore.dev>
-References: <332260@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rust-bindgen: remove ralith from meta.maintainers [inactivity] [no orphans]
+Date: Mon, 05 Aug 2024 06:54:41 +0000
+Message-ID: <332389.c2268311032@nixpkgs.nixlore.dev>
+In-Reply-To: <332389@nixpkgs.nixlore.dev>
+References: <332389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332260#issuecomment-2268307270
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332389#issuecomment-2268311032
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport PR for `open-webui` 0.2.4: https://github.com/NixOS/nixpkgs/pull/332412
+Fine with me.

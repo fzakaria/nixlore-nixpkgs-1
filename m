@@ -1,32 +1,17 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] pythonPackages: Add OpenStack Octavia client and Neutron bindings
-Date: Mon, 05 Aug 2024 10:42:25 +0000
-Message-ID: <322593.c2268762733@nixpkgs.nixlore.dev>
+Date: Mon, 05 Aug 2024 11:11:01 +0000
+Message-ID: <322593.r2218717239@nixpkgs.nixlore.dev>
 In-Reply-To: <322593@nixpkgs.nixlore.dev>
 References: <322593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#issuecomment-2268762733
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#pullrequestreview-2218717239
+X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  14 packages built:
-
-- openstackclient-full
-- openstackclient-full.dist
-- python311Packages.doc8
-- python311Packages.doc8.dist
-- python311Packages.os-client-config
-- python311Packages.os-client-config.dist
-- python311Packages.osprofiler
-- python311Packages.osprofiler.dist
-- python311Packages.python-neutronclient
-- python311Packages.python-neutronclient.dist
-- python311Packages.python-octaviaclient
-- python311Packages.python-octaviaclient.dist
-- python312Packages.doc8
-- python312Packages.doc8.dist
+Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>

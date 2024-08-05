@@ -1,27 +1,25 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi-unwrapped: auto update cargo.lock
-Date: Mon, 05 Aug 2024 08:27:41 +0000
-Message-ID: <332269.rc1703733766@nixpkgs.nixlore.dev>
-In-Reply-To: <332269.rc1703658857@nixpkgs.nixlore.dev>
-References: <332269@nixpkgs.nixlore.dev> <332269.rc1703658857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] open-webui: init at 0.2.4
+Date: Mon, 05 Aug 2024 08:28:04 +0000
+Message-ID: <332412.c2268474858@nixpkgs.nixlore.dev>
+In-Reply-To: <332412@nixpkgs.nixlore.dev>
+References: <332412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332269#discussion_r1703733766
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332412#issuecomment-2268474858
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yazi-unwrapped/update.sh b/pkgs/by-name/ya/yazi-unwrapped/update.sh
-> @@ -35,7 +35,11 @@ pushd "$SCRIPT_DIR"
-> [...]
-> +curl -L -o 'Cargo.lock' "https://raw.githubusercontent.com/sxyazi/yazi/$tagName/Cargo.lock"
-> +git add 'Cargo.lock'
-> +
->  # Hashes
-> -cargoHash=$(nix-prefetch "{ sha256 }: (import $NIXPKGS_DIR {}).yazi-unwrapped.cargoDeps.overrideAttrs (_: { outputHash = sha256; })")
-> -sed -i -E 's#\bcargoHash = ".*?"#cargoHash = "'"$cargoHash"'"#' package.nix
-> +# cargoHash=$(nix-prefetch "{ sha256 }: (import $NIXPKGS_DIR {}).yazi-unwrapped.cargoDeps.overrideAttrs (_: { outputHash = sha256; })")
-> +# sed -i -E 's#\bcargoHash = ".*?"#cargoHash = "'"$cargoHash"'"#' package.nix
+Result of `nixpkgs-review pr 332412` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Great idea. Find it seems easy, but switch between `cargoHash` and `cargoLock` may be difficult. I'll try to implement it.
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  2 packages built:
+
+- open-webui
+- open-webui.dist

@@ -1,15 +1,16 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mpvScripts.mpv-playlistmanager: 0-unstable-2024-02-26 -> 0-unstable-2024-07-28
-Date: Mon, 05 Aug 2024 12:49:45 +0000
-Message-ID: <332008.merged.1722862185@nixpkgs.nixlore.dev>
-In-Reply-To: <332008@nixpkgs.nixlore.dev>
-References: <332008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yazi, yazi-unwrapped: 0.2.5 -> 0.3.0
+Date: Mon, 05 Aug 2024 13:17:11 +0000
+Message-ID: <331563.c2269057086@nixpkgs.nixlore.dev>
+In-Reply-To: <331563@nixpkgs.nixlore.dev>
+References: <331563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332008
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331563#issuecomment-2269057086
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd34fb5e692a611eee3f984da0d3271f261109b8.
+havent had the chance to test it but thanks for updating it. New version looks dope. 
+would be cool to unvendor lua as it is apparently possible: https://github.com/sxyazi/yazi/issues/1046#issuecomment-2262643003

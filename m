@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firedragon: init at 11.20.0-1
-Date: Mon, 05 Aug 2024 08:11:35 +0000
-Message-ID: <332242.r2218317984@nixpkgs.nixlore.dev>
-In-Reply-To: <332242@nixpkgs.nixlore.dev>
-References: <332242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rke2: 1.28.10+rke2r1 -> 1.28.11+rke2r1
+Date: Mon, 05 Aug 2024 08:13:55 +0000
+Message-ID: <332215.merged.1722845635@nixpkgs.nixlore.dev>
+In-Reply-To: <332215@nixpkgs.nixlore.dev>
+References: <332215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332242#pullrequestreview-2218317984
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332215
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CCing @mweinelt, Firefox maintainer, to review this. (I am not sure if we need another firefox fork)
+Merged into master as 71b91ef88a52f35751f0a3bd73fd857febb31ced.

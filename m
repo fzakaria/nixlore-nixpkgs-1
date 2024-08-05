@@ -1,39 +1,56 @@
 From: "yzx9" <yuan.zx@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add yzx9
-Date: Mon, 05 Aug 2024 09:00:32 +0000
-Message-ID: <332435.patch.14b46a341372@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] openmesh: init at 11.0.0
+Date: Mon, 05 Aug 2024 09:00:33 +0000
+Message-ID: <332435.patch.5c0895a433ef@nixpkgs.nixlore.dev>
 In-Reply-To: <332435@nixpkgs.nixlore.dev>
 References: <332435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332435/commits/14b46a34137232ecea778862bb4e4c46e1acc32b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332435/commits/5c0895a433ef94ebc35dfd460d8d389699a46e81
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit efb82816a2e188996741c7c67932f088a50bc701)
+(cherry picked from commit fa77462ae9f903391a059015a7f7557a1332e436)
 ---
- maintainers/maintainer-list.nix | 9 +++++++++
- 1 file changed, 9 insertions(+)
+ pkgs/by-name/op/openmesh/package.nix | 30 ++++++++++++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/op/openmesh/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 3a712d191b42..b4a2e7e64333 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -21898,6 +21898,15 @@
-     githubId = 5253988;
-     name = "yvt";
-   };
-+  yzx9 = {
-+    email = "yuan.zx@outlook.com";
-+    github = "yzx9";
-+    githubId = 41458459;
-+    name = "Zexin Yuan";
-+    keys = [{
-+      fingerprint = "FE16 B281 90EF 6C3F F661  6441 C2DD 1916 FE47 1BE2";
-+    }];
+diff --git a/pkgs/by-name/op/openmesh/package.nix b/pkgs/by-name/op/openmesh/package.nix
+new file mode 100644
+index 000000000000..c391517d6044
+--- /dev/null
++++ b/pkgs/by-name/op/openmesh/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  cmake,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "openmesh";
++  version = "11.0.0";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.vci.rwth-aachen.de:9000";
++    owner = "OpenMesh";
++    repo = "OpenMesh";
++    rev = "OpenMesh-${lib.versions.majorMinor finalAttrs.version}";
++    fetchSubmodules = true;
++    sha256 = "sha256-1FmAieCaskKaaAWjgEXr/CWpFxrhB2Rca1sXpxLrQHw=";
 +  };
-   zachcoyle = {
-     email = "zach.coyle@gmail.com";
-     github = "zachcoyle";
++
++  nativeBuildInputs = [ cmake ];
++
++  meta = with lib; {
++    homepage = "https://www.graphics.rwth-aachen.de/software/openmesh/";
++    description = "Generic and efficient polygon mesh data structure";
++    maintainers = with maintainers; [ yzx9 ];
++    platforms = platforms.all;
++    license = licenses.bsd3;
++  };
++})

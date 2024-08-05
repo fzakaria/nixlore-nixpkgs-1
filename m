@@ -1,38 +1,20 @@
-From: "tljuniper" <48209000+tljuniper@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bmaptool: 3.6 -> 3.8.0
-Date: Mon, 05 Aug 2024 08:59:54 +0000
-Message-ID: <332434.patch.afd564a3e655@nixpkgs.nixlore.dev>
-In-Reply-To: <332434@nixpkgs.nixlore.dev>
-References: <332434@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] openmesh: init at 11.0.0
+Date: Mon, 05 Aug 2024 09:00:31 +0000
+Message-ID: <332435@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332434/commits/afd564a3e65554591d47456c3bd064421a2f8389
-X-GitHub-Login: tljuniper
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332435
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/bm/bmaptool/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #321893.
 
-diff --git a/pkgs/by-name/bm/bmaptool/package.nix b/pkgs/by-name/bm/bmaptool/package.nix
-index 2413baa37e80..163aca8edb3b 100644
---- a/pkgs/by-name/bm/bmaptool/package.nix
-+++ b/pkgs/by-name/bm/bmaptool/package.nix
-@@ -2,13 +2,13 @@
- 
- python3Packages.buildPythonApplication rec {
-   pname = "bmaptool";
--  version = "3.6";
-+  version = "3.8.0";
- 
-   src = fetchFromGitHub {
-     owner = "yoctoproject";
-     repo = "bmaptool";
-     rev = "v${version}";
--    sha256 = "01xzrv5nvd2nvj91lz4x9s91y9825j9pj96z0ap6yvy3w2dgvkkl";
-+    sha256 = "sha256-YPY3sNuZ/TASNBPH94iqG6AuBRq5KjioKiuxAcu94+I=";
-   };
- 
-   propagatedBuildInputs = with python3Packages; [ six ];
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332435
+base-commit: 2a942f3f2daa8d2ef9d7c9734c45f247f8611874

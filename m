@@ -1,24 +1,36 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "NonsensicalOne" <NonsensicalOne@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi-unwrapped: auto update cargo.lock
-Date: Mon, 05 Aug 2024 08:28:55 +0000
-Message-ID: <332269.rc1703735334@nixpkgs.nixlore.dev>
-In-Reply-To: <332269.rc1703661456@nixpkgs.nixlore.dev>
-References: <332269@nixpkgs.nixlore.dev> <332269.rc1703661456@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_fastfetch_2.20.0_=E2=86=92_2.21.0?=
+Date: Mon, 05 Aug 2024 08:30:18 +0000
+Message-ID: <332426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332269#discussion_r1703735334
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332426
+X-GitHub-Login: NonsensicalOne
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yazi-unwrapped/update.sh b/pkgs/by-name/ya/yazi-unwrapped/update.sh
-> @@ -35,7 +35,11 @@ pushd "$SCRIPT_DIR"
->  # Build date
->  sed -i 's#env.VERGEN_BUILD_DATE = "[^"]*"#env.VERGEN_BUILD_DATE = "'"${latestBuildDate}"'"#' package.nix
->  
-> +# Cargo.lock
-> +curl -L -o 'Cargo.lock' "https://raw.githubusercontent.com/sxyazi/yazi/$tagName/Cargo.lock"
-> +git add 'Cargo.lock'
+- Package name: fastfetch
+- Latest released version: 2.21.0
 
-Well, it does work without explicitly adding it, so I guess it's fine.
+- Current version on the unstable channel: 2.20.0
+- Current version on the stable/release channel: 2.13.2
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+@khaneliman
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/332426

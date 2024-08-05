@@ -1,24 +1,19 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi-unwrapped: auto update cargo.lock
-Date: Mon, 05 Aug 2024 07:27:23 +0000
-Message-ID: <332269.rc1703661456@nixpkgs.nixlore.dev>
-In-Reply-To: <332269.patch.82012fc866cc@nixpkgs.nixlore.dev>
-References: <332269@nixpkgs.nixlore.dev> <332269.patch.82012fc866cc@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gowall: init at 0.1.5
+Date: Mon, 05 Aug 2024 07:29:10 +0000
+Message-ID: <332409.r2218226449@nixpkgs.nixlore.dev>
+In-Reply-To: <332409@nixpkgs.nixlore.dev>
+References: <332409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332269#discussion_r1703661456
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332409#pullrequestreview-2218226449
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yazi-unwrapped/update.sh b/pkgs/by-name/ya/yazi-unwrapped/update.sh
-> @@ -35,7 +35,11 @@ pushd "$SCRIPT_DIR"
->  # Build date
->  sed -i 's#env.VERGEN_BUILD_DATE = "[^"]*"#env.VERGEN_BUILD_DATE = "'"${latestBuildDate}"'"#' package.nix
->  
-> +# Cargo.lock
-> +curl -L -o 'Cargo.lock' "https://raw.githubusercontent.com/sxyazi/yazi/$tagName/Cargo.lock"
-> +git add 'Cargo.lock'
+Thanks for this, @emilytrau 👍 
 
-If the script is gonna use `git`, we must add it to the `nix-shell` packages above, right?
+`gowall` can generate autocompletion scripts for `bash`, `fish`, `powershell` and `zsh` (`gowall completion`).
+
+Would be helpful to have these installed with this package. What do you think?

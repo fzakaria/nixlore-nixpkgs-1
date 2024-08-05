@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustic: rename from rustic-rs
-Date: Mon, 05 Aug 2024 08:59:09 +0000
-Message-ID: <331757.c2268537264@nixpkgs.nixlore.dev>
-In-Reply-To: <331757@nixpkgs.nixlore.dev>
-References: <331757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] openbabel: fix build errors with python 3.12
+Date: Mon, 05 Aug 2024 09:12:33 +0000
+Message-ID: <331723.merged.1722849153@nixpkgs.nixlore.dev>
+In-Reply-To: <331723@nixpkgs.nixlore.dev>
+References: <331723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331757#issuecomment-2268537264
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331723
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I still think adding an extra commit to move a file that then immediately gets moved again in the next commit makes no sense, but I've done it.
+Merged into master as 41d21a82c38e226e234e16f4ff213b3fcf85e6e9.

@@ -1,17 +1,17 @@
-From: "hxtmdev" <hxtmdev@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xpra: 5.0.9 -> 6.1.2
-Date: Mon, 05 Aug 2024 18:38:44 +0000
-Message-ID: <332295.c2269676175@nixpkgs.nixlore.dev>
-In-Reply-To: <332295@nixpkgs.nixlore.dev>
-References: <332295@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zabbix-agent2: allow build on unix, zabbix-agent: allow build on unix
+Date: Mon, 05 Aug 2024 18:39:43 +0000
+Message-ID: <332494.c2269677878@nixpkgs.nixlore.dev>
+In-Reply-To: <332494@nixpkgs.nixlore.dev>
+References: <332494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332295#issuecomment-2269676175
-X-GitHub-Login: hxtmdev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332494#issuecomment-2269677878
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm not sure I follow, the linked commit seems to be a purely stylistic change with no change in behaviour
+Small update: Although `zabbix-agent2` works on macOS, officially zabbix supports only `agent` (not `agent2`) for macOS. (https://www.zabbix.com/requirements)
 
-You are very much correct! Not sure how I managed to misread it like that. Thanks!
+I tested `zabbix-agent` for macOS as well and this supports a bit more metrics. Therefore this PR includes now both agents for `unix`

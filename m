@@ -1,15 +1,15 @@
-From: "PassiveLemon" <PassiveLemon@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wivrn: init at 0.19
-Date: Sun, 04 Aug 2024 20:40:13 +0000
-Message-ID: <316975.c2267662236@nixpkgs.nixlore.dev>
-In-Reply-To: <316975@nixpkgs.nixlore.dev>
-References: <316975@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc/interoperability: new chapter and section on CycloneDX
+Date: Mon, 05 Aug 2024 09:46:51 +0000
+Message-ID: <316626.c2268650881@nixpkgs.nixlore.dev>
+In-Reply-To: <316626@nixpkgs.nixlore.dev>
+References: <316626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2267662236
-X-GitHub-Login: PassiveLemon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316626#issuecomment-2268650881
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Added the option anyways. extraPackages just adds the packages to the path of wivrn-application so they can be exposed to programs like wlx-overlay-s
+@fricklerhandwerk when does the manul on nixos.org get updated?

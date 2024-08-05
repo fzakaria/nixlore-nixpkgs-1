@@ -1,79 +1,47 @@
-From: "Colin" <colin@uninsane.org>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libcap: ship the optional 'captree' component
-Date: Mon, 05 Aug 2024 05:13:47 +0000
-Message-ID: <332399.patch.1269ed5abebb@nixpkgs.nixlore.dev>
-In-Reply-To: <332399@nixpkgs.nixlore.dev>
-References: <332399@nixpkgs.nixlore.dev>
+Subject: wechat-uos: "/no" in messages is displayed as spaces
+Date: Mon, 05 Aug 2024 05:25:04 +0000
+Message-ID: <332400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332399/commits/1269ed5abebb837fc4b8c1b861d1c0e922bfa40c
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332400
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-the output now includes `bin/captree` for all go-enabled platforms.
+### Describe the bug
 
-the `captree` program is explained here:
-<https://sites.google.com/site/fullycapable/captree>
+"/no" in messages is displayed as spaces
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. send "abc/nodef" to yourself
+2. the message is displayed as "abc   def"
+3. check the message from mobile, it is "abc/nodef" which is correct. so we confirm that this is a display issue
+
+### Notify maintainers
+
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+- system: `"x86_64-linux"`
+- host os: `Linux 6.9.7-zen1, NixOS, 24.11 (Vicuna), 24.11.20240706.5041afc`
+- multi-user?: `yes`
+- sandbox: `yes`
+- version: `nix-env (Nix) 2.23.1`
+- nixpkgs: `/nix/store/xh78jcd1jy5kx3pvjf4jdyvwl731w47z-source`
+```
+
 ---
- pkgs/by-name/li/libcap/package.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/li/libcap/package.nix b/pkgs/by-name/li/libcap/package.nix
-index e0a9a70cbc3a..11fe3a7a777e 100644
---- a/pkgs/by-name/li/libcap/package.nix
-+++ b/pkgs/by-name/li/libcap/package.nix
-@@ -1,6 +1,7 @@
- { stdenv, lib, buildPackages, fetchurl, runtimeShell
- , usePam ? !isStatic, pam ? null
- , isStatic ? stdenv.hostPlatform.isStatic
-+, withGo ? go.meta.available, go
- 
- # passthru.tests
- , bind
-@@ -29,7 +30,11 @@ stdenv.mkDerivation rec {
-   outputs = [ "out" "dev" "lib" "man" "doc" ]
-     ++ lib.optional usePam "pam";
- 
--  depsBuildBuild = [ buildPackages.stdenv.cc ];
-+  depsBuildBuild = [
-+    buildPackages.stdenv.cc
-+  ] ++ lib.optionals withGo [
-+    go
-+  ];
- 
-   buildInputs = lib.optional usePam pam;
- 
-@@ -39,6 +44,11 @@ stdenv.mkDerivation rec {
-     "BUILD_CC=$(CC_FOR_BUILD)"
-     "CC:=$(CC)"
-     "CROSS_COMPILE=${stdenv.cc.targetPrefix}"
-+  ] ++ lib.optionals withGo [
-+    "GOLANG=yes"
-+    ''GOCACHE=''${TMPDIR}/go-cache''
-+    "GOARCH=${go.GOARCH}"
-+    "GOOS=${go.GOOS}"
-   ] ++ lib.optionals isStatic [ "SHARED=no" "LIBCSTATIC=yes" ];
- 
-   postPatch = ''
-@@ -54,6 +64,10 @@ stdenv.mkDerivation rec {
-       --replace 'lib_prefix=$(exec_prefix)' "lib_prefix=$lib" \
-       --replace 'inc_prefix=$(prefix)' "inc_prefix=$dev" \
-       --replace 'man_prefix=$(prefix)' "man_prefix=$doc"
-+  '' + lib.optionalString withGo ''
-+    # disable cross compilation for artifacts which are run as part of the build
-+    substituteInPlace go/Makefile \
-+      --replace-fail '$(GO) run' 'GOOS= GOARCH= $(GO) run'
-   '';
- 
-   installFlags = [ "RAISE_SETFCAP=no" ];
-@@ -67,6 +81,8 @@ stdenv.mkDerivation rec {
-     mv "$lib"/lib/security "$pam/lib"
-   '';
- 
-+  strictDeps = true;
-+
-   passthru.tests = {
-     inherit
-       bind
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/332400

@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] qemu: add user space emulator only variant
-Date: Mon, 05 Aug 2024 10:53:26 +0000
-Message-ID: <314998.rc1703932315@nixpkgs.nixlore.dev>
+Date: Mon, 05 Aug 2024 13:53:21 +0000
+Message-ID: <314998.rc1704158724@nixpkgs.nixlore.dev>
 In-Reply-To: <314998.rc1701944214@nixpkgs.nixlore.dev>
 References: <314998@nixpkgs.nixlore.dev> <314998.rc1701944214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314998#discussion_r1703932315
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314998#discussion_r1704158724
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,8 @@ Content-Transfer-Encoding: 8bit
 > +                      "riscv32-linux" "riscv64-linux"
 > +                    ] else null)
 
-I've sent this [patch](https://lore.kernel.org/qemu-devel/20240805104921.4035256-1-hi@alyssa.is/) upstream that would avoid the need to add pcre2 to nativeBuildInputs.
+> Adding pcre2 to nativeBuildInputs fixes it for me, but I think it's a bug that this is required. Looking some more…
+
+Uff, I thought I had tried that. I think that's good enough for this PR?
+
+Thank you very much for looking this deep.

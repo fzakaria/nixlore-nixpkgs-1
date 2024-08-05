@@ -1,34 +1,18 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "humemm" <humemm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.neo4j: 5.23.0 -> 5.23.1
-Date: Mon, 05 Aug 2024 21:43:24 +0000
-Message-ID: <332570.c2269971341@nixpkgs.nixlore.dev>
-In-Reply-To: <332570@nixpkgs.nixlore.dev>
-References: <332570@nixpkgs.nixlore.dev>
+Subject: PR #321550 causes bugs with nix and markdown grammars
+Date: Mon, 05 Aug 2024 21:43:25 +0000
+Message-ID: <332580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332570#issuecomment-2269971341
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332580
+X-GitHub-Login: humemm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332570` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+              @MangoIV This pr causes a regression as mentioned in https://github.com/nvim-treesitter/nvim-treesitter/issues/6870. In addition to causing problems with the nix grammar it messes with markdown/inline_markdown. Prior to nvim 10.0 it just breaks the markdown in vim help. Because of this issue markdown is displayed as source/plain text. After nvim 10.1 it throws errors like nix and hits the is-not predicate mentioned in that issue.
 
-  16 packages built:
+_Originally posted by @humemm in https://github.com/NixOS/nixpkgs/issues/321550#issuecomment-2269967316_
 
-- ad-miner
-- ad-miner.dist
-- autobloody
-- autobloody.dist
-- crackmapexec
-- crackmapexec.dist
-- knowsmore
-- knowsmore.dist
-- netexec
-- netexec.dist
-- python311Packages.llama-index-graph-stores-neo4j
-- python311Packages.llama-index-graph-stores-neo4j.dist
-- python311Packages.neo4j
-- python311Packages.neo4j.dist
-- python312Packages.neo4j
-- python312Packages.neo4j.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/332580

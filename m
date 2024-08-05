@@ -1,15 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] systemd-stage-1: Use common bin for /sbin
-Date: Mon, 05 Aug 2024 11:18:52 +0000
-Message-ID: <327506.merged.1722856732@nixpkgs.nixlore.dev>
-In-Reply-To: <327506@nixpkgs.nixlore.dev>
-References: <327506@nixpkgs.nixlore.dev>
+Subject: Re: ananicy-cpp service failure on hardened kernel
+Date: Mon, 05 Aug 2024 17:25:33 +0000
+Message-ID: <327382.closed.1722878733@nixpkgs.nixlore.dev>
+In-Reply-To: <327382@nixpkgs.nixlore.dev>
+References: <327382@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327506
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327382
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a5265503e60fa2484cc3e64dd5f840d47f370f2b.
+Closed.

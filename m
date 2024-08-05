@@ -1,17 +1,15 @@
-From: "nikstur" <nikstur@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] systemd-stage-1: Use common bin for /sbin
-Date: Mon, 05 Aug 2024 10:51:01 +0000
-Message-ID: <327506.r2218681273@nixpkgs.nixlore.dev>
+Date: Mon, 05 Aug 2024 11:18:52 +0000
+Message-ID: <327506.merged.1722856732@nixpkgs.nixlore.dev>
 In-Reply-To: <327506@nixpkgs.nixlore.dev>
 References: <327506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327506#pullrequestreview-2218681273
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327506
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: nikstur <nikstur@users.noreply.github.com>
+Merged into master as a5265503e60fa2484cc3e64dd5f840d47f370f2b.

@@ -1,36 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gnote: 46.0 -> 46.1
-Date: Mon, 05 Aug 2024 17:29:58 +0000
-Message-ID: <332525.patch.6001665347ba@nixpkgs.nixlore.dev>
-In-Reply-To: <332525@nixpkgs.nixlore.dev>
-References: <332525@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: 13.2.0 -> 13.13.2
+Date: Mon, 05 Aug 2024 17:34:14 +0000
+Message-ID: <332513.r2219537015@nixpkgs.nixlore.dev>
+In-Reply-To: <332513@nixpkgs.nixlore.dev>
+References: <332513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332525/commits/6001665347ba35644b1c73e04bbd3bc60377422f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332513#pullrequestreview-2219537015
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/office/gnote/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/office/gnote/default.nix b/pkgs/applications/office/gnote/default.nix
-index 6a77eb0534a6..beb68aaa4666 100644
---- a/pkgs/applications/office/gnote/default.nix
-+++ b/pkgs/applications/office/gnote/default.nix
-@@ -19,11 +19,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gnote";
--  version = "46.0";
-+  version = "46.1";
- 
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
--    hash = "sha256-ht9YoVlbIVN0aRq0S/wWE7Sf28p3CEI6PVZY3NOgFe0=";
-+    hash = "sha256-47v3A6WPgI3Fd9WiVsF3wYkHC5KPS9WSltDA3SXz2pk=";
-   };
- 
-   buildInputs = [
+Good catch. Looks like the update bot hasn't been updating the aarch64 hash [for a while now](https://github.com/NixOS/nixpkgs/pull/258854/files#r1344725850), and that aarch64 support [was added](https://github.com/NixOS/nixpkgs/pull/223607/files) after the update script was made, which broke it.
+
+I'll go ahead and merge this, but long-term we should fix the update script.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

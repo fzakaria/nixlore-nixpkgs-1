@@ -1,15 +1,15 @@
-From: "arianvp" <arianvp@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/release-small: stop building amazon image
-Date: Mon, 05 Aug 2024 11:49:02 +0000
-Message-ID: <332436.merged.1722858542@nixpkgs.nixlore.dev>
-In-Reply-To: <332436@nixpkgs.nixlore.dev>
-References: <332436@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.recipe-scrapers: 14.56.0 -> 15.0.0, mealie: 1.5.16 -> 1.5.19
+Date: Mon, 05 Aug 2024 11:53:32 +0000
+Message-ID: <332206.c2268891765@nixpkgs.nixlore.dev>
+In-Reply-To: <332206@nixpkgs.nixlore.dev>
+References: <332206@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332436
-X-GitHub-Login: arianvp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332206#issuecomment-2268891765
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 772a866566f77684444778a60e17616fb4466e33.
+@ofborg test tandoor-recipes mealie

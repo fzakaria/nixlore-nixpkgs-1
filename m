@@ -1,17 +1,24 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wpa_supplicant/hostapd: 2.10 -> 2.11
-Date: Mon, 05 Aug 2024 18:38:11 +0000
-Message-ID: <330386.c2269675184@nixpkgs.nixlore.dev>
-In-Reply-To: <330386@nixpkgs.nixlore.dev>
-References: <330386@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glslang: add dev and lib outputs to prevent cross comp issues
+Date: Mon, 05 Aug 2024 20:10:15 +0000
+Message-ID: <330065.c2269831942@nixpkgs.nixlore.dev>
+In-Reply-To: <330065@nixpkgs.nixlore.dev>
+References: <330065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330386#issuecomment-2269675184
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330065#issuecomment-2269831942
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems this come with an upstream regression on some chips: https://bugzilla.redhat.com/show_bug.cgi?id=2302577
+Bisect says commit 9b7f1a3913168bc9b9c070dbc9720dad1d06b49c `glslang: add dev and lib outputs to prevent cross comp issues` broke the build of `glslang` on `staging`:
 
-We might want to revert upstream commit https://w1.fi/cgit/hostap/commit/?id=41638606054a09867fe3f9a2b5523aa4678cbfa5 until a proper fix land
+```
+$ nix build --no-link -f. -L glslang
+...
+glslang> evaling implicit 'postFixup' string hook
+glslang> ln: failed to create symbolic link '/nix/store/vcfi5x5cdlxhfc69p7sp9g2l3q6cvb7w-glslang-14.3.0-dev/bin/glslangValidator': No such file or directory
+```
+
+What environment did you manage to get it to build?

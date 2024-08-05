@@ -1,15 +1,23 @@
-From: "vinylen" <vinylen@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rbw: 1.11.1 -> 1.12.0
-Date: Mon, 05 Aug 2024 10:08:46 +0000
-Message-ID: <330788.c2268699605@nixpkgs.nixlore.dev>
-In-Reply-To: <330788@nixpkgs.nixlore.dev>
-References: <330788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] babl: fix cross
+Date: Mon, 05 Aug 2024 10:19:31 +0000
+Message-ID: <330613.rc1703893323@nixpkgs.nixlore.dev>
+In-Reply-To: <330613.rc1702762181@nixpkgs.nixlore.dev>
+References: <330613@nixpkgs.nixlore.dev> <330613.rc1702762181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330788#issuecomment-2268699605
-X-GitHub-Login: vinylen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330613#discussion_r1703893323
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any update on when this will be available in unstable? And 1.12.1 as it contains an important fix.
+> diff --git a/pkgs/development/libraries/babl/default.nix b/pkgs/development/libraries/babl/default.nix
+> @@ -41,6 +41,10 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>    mesonFlags = [
+>      "-Dprefix-dev=${placeholder "dev"}"
+> +  ] ++ lib.optionals (stdenv.buildPlatform != stdenv.hostPlatform) [
+> +    # Docs are opt-out in native but opt-in in cross builds.
+
+Oh I see

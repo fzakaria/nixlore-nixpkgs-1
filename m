@@ -1,12 +1,12 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] qemu: add user space emulator only variant
-Date: Sun, 04 Aug 2024 11:36:04 +0000
-Message-ID: <314998.rc1703157387@nixpkgs.nixlore.dev>
+Date: Mon, 05 Aug 2024 10:25:50 +0000
+Message-ID: <314998.rc1703900741@nixpkgs.nixlore.dev>
 In-Reply-To: <314998.rc1701944214@nixpkgs.nixlore.dev>
 References: <314998@nixpkgs.nixlore.dev> <314998.rc1701944214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314998#discussion_r1703157387
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314998#discussion_r1703900741
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                      "riscv32-linux" "riscv64-linux"
 > +                    ] else null)
 
-oh, this is only a problem when building it statically? I think that's what I was doing wrong.
+Adding pcre2 to nativeBuildInputs fixes it for me, but I think it's a bug that this is required.  Looking some more…

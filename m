@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kube-router: 2.1.3 -> 2.2.0
-Date: Mon, 05 Aug 2024 20:41:19 +0000
-Message-ID: <332136.merged.1722890479@nixpkgs.nixlore.dev>
-In-Reply-To: <332136@nixpkgs.nixlore.dev>
-References: <332136@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: sommelier
+Date: Mon, 05 Aug 2024 20:42:19 +0000
+Message-ID: <332332.c2269882772@nixpkgs.nixlore.dev>
+In-Reply-To: <332332@nixpkgs.nixlore.dev>
+References: <332332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332136
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332332#issuecomment-2269882772
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 761fd5c2f7f0a1ec54754b1286caff16acd28c73.
+Bisected to wayland commit [`2a91f01`](https://gitlab.freedesktop.org/wayland/wayland/-/commit/2a91f01`) ("util: simplify wl_fixed_from_double()").  This should probably be reported to Sommelier upstream.

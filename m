@@ -1,19 +1,19 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Doc: pkgs{compressDrv,compressDrvWeb} improve clarity
-Date: Mon, 05 Aug 2024 18:54:30 +0000
-Message-ID: <332466.c2269705112@nixpkgs.nixlore.dev>
-In-Reply-To: <332466@nixpkgs.nixlore.dev>
-References: <332466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gopass-hibp: 1.15.13 -> 1.15.14
+Date: Mon, 05 Aug 2024 18:55:56 +0000
+Message-ID: <332368.c2269707641@nixpkgs.nixlore.dev>
+In-Reply-To: <332368@nixpkgs.nixlore.dev>
+References: <332368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332466#issuecomment-2269705112
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332368#issuecomment-2269707641
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Github needs to be lowercase. Got autocorrected in my Phone 😅
+Result of `nixpkgs-review pr 332368` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-`nix build github:nix-community/noogle#ui --override-input nixpkgs-master github:NixOS/nixpkgs/master`
+  1 package built:
 
-This should do (you can also replace `master` with your branch and `NixOS` with your fork)
+- gopass-hibp

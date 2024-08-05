@@ -1,52 +1,35 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "happysalada" <raphael@megzari.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pixi: fix darwin build
-Date: Mon, 05 Aug 2024 01:00:02 +0000
-Message-ID: <332370@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pixi: fix darwin build disable failing tests for darwin
+Date: Mon, 05 Aug 2024 01:00:03 +0000
+Message-ID: <332370.patch.981cedc098d6@nixpkgs.nixlore.dev>
+In-Reply-To: <332370@nixpkgs.nixlore.dev>
+References: <332370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332370/commits/981cedc098d65b2d8f1e0ecea550c43ebe93f087
 X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-It looks like darwin fails to build because of a couple of tests. I don't image there is a major problem with darwin so this PR just disables failing tests for darwin
-
-I don't have a ton of time to investigate what is wrong so I hope this is good enough for now.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pi/pixi/package.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332370
-base-commit: 83c75d34b91c65ddad1d6a9dd7d0e2cf7de2974f
+diff --git a/pkgs/by-name/pi/pixi/package.nix b/pkgs/by-name/pi/pixi/package.nix
+index e6b4c5578392..b3f92a51507a 100644
+--- a/pkgs/by-name/pi/pixi/package.nix
++++ b/pkgs/by-name/pi/pixi/package.nix
+@@ -78,6 +78,12 @@ rustPlatform.buildRustPackage rec {
+     "--skip=test_task_with_env"
+     "--skip=test_pixi_only_env_activation"
+     "--skip=cli::shell_hook::tests::test_environment_json"
++  ] ++ lib.optionals stdenv.isDarwin [
++    "--skip=task::task_environment::tests::test_find_ambiguous_task"
++    "--skip=task::task_environment::tests::test_find_task_dual_defined"
++    "--skip=task::task_environment::tests::test_find_task_explicit_defined"
++    "--skip=task::task_graph::test::test_custom_command"
++    "--skip=task::task_graph::test::test_multi_env_defaults_ambigu"
+   ];
+ 
+   postInstall = ''

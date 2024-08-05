@@ -1,52 +1,87 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "Greg Hellings" <greg.hellings@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] browsr: 1.19.0 -> 1.21.0, mupdf: 1.23.6 -> 1.24.8, python312Packages.pymupdf: 1.23.6 -> 1.24.8, python312Packages.textual-universal-directory: 1.1.0 -> 1.5.0
-Date: Mon, 05 Aug 2024 03:20:20 +0000
-Message-ID: <332385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] mupdf: 1.23.6 -> 1.24.8
+Date: Mon, 05 Aug 2024 03:20:21 +0000
+Message-ID: <332385.patch.3f7abb4eaf79@nixpkgs.nixlore.dev>
+In-Reply-To: <332385@nixpkgs.nixlore.dev>
+References: <332385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332385/commits/3f7abb4eaf794d913faec6c92939e677a0ac2dd3
 X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A change in a previous PR lifted a Python 3.12 limitation on building browsr. The existing version then failed to build due to being out of date. This PR updates the rest of the dependency tree to build in Python 3.12 and to reflect their latest versions.
-
-Closes #274882
-Closes #290651
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../0001-Use-command-v-in-favor-of-which.patch      | 13 -------------
+ pkgs/applications/misc/mupdf/default.nix            | 12 ++++++------
+ 2 files changed, 6 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/applications/misc/mupdf/0001-Use-command-v-in-favor-of-which.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332385
-base-commit: 3a118435f4c61752d1bc1a088352fdf194f0a79a
+diff --git a/pkgs/applications/misc/mupdf/0001-Use-command-v-in-favor-of-which.patch b/pkgs/applications/misc/mupdf/0001-Use-command-v-in-favor-of-which.patch
+deleted file mode 100644
+index 771ad0583528..000000000000
+--- a/pkgs/applications/misc/mupdf/0001-Use-command-v-in-favor-of-which.patch
++++ /dev/null
+@@ -1,13 +0,0 @@
+-Use command -v in favor of which
+-
+---- a/Makerules
+-+++ b/Makerules
+-@@ -170,7 +170,7 @@
+-   ifneq ($(ARCHFLAGS),)
+-     $(warning "MacOS with ARCHFLAGS set. Assuming we are building for arm64, and setting HAVE_LIBCRYPTO to no.")
+-     HAVE_LIBCRYPTO := no
+--  else ifeq (, $(shell which pkg-config))
+-+  else ifeq (, $(shell command -v pkg-config))
+-     $(warning "No pkg-config found, install it for proper integration of libcrypto")
+-   else
+-     HAVE_LIBCRYPTO := $(shell pkg-config --exists 'libcrypto >= 1.1.0' && echo yes)
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index 0f2ec9f39f23..c8ca74c59ff1 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -60,16 +60,15 @@ let
+ 
+ in
+ stdenv.mkDerivation rec {
+-  version = "1.23.6";
++  version = "1.24.8";
+   pname = "mupdf";
+ 
+   src = fetchurl {
+     url = "https://mupdf.com/downloads/archive/${pname}-${version}-source.tar.gz";
+-    sha256 = "sha256-rBHrhZ3UBEiOUVPNyWUbtDQeW6r007Pyfir8gvmq3Ck=";
++    sha256 = "sha256-pRjZvpds2yAG1FOC1/+xubjWS8P9PLc8picNdS+n9Eg=";
+   };
+ 
+-  patches = [ ./0001-Use-command-v-in-favor-of-which.patch
+-              ./0002-Add-Darwin-deps.patch
++  patches = [ ./0002-Add-Darwin-deps.patch
+               ./0003-Fix-cpp-build.patch
+             ];
+ 
+@@ -166,20 +165,21 @@ stdenv.mkDerivation rec {
+     EOF
+ 
+     moveToOutput "bin" "$bin"
++    cp ./build/shared-release/libmupdf.so* $out/lib
+   '' + (lib.optionalString (stdenv.isDarwin) ''
+     for exe in $bin/bin/*; do
+       install_name_tool -change build/shared-release/libmupdf.dylib $out/lib/libmupdf.dylib "$exe"
+     done
+   '') + (lib.optionalString (enableX11 || enableGL) ''
+     mkdir -p $bin/share/icons/hicolor/48x48/apps
+-    cp docs/logo/mupdf.png $bin/share/icons/hicolor/48x48/apps
++    cp docs/logo/mupdf-icon-48.png $bin/share/icons/hicolor/48x48/apps
+   '') + (if enableGL then ''
+     ln -s "$bin/bin/mupdf-gl" "$bin/bin/mupdf"
+   '' else lib.optionalString (enableX11) ''
+     ln -s "$bin/bin/mupdf-x11" "$bin/bin/mupdf"
+   '') + (lib.optionalString (enableCxx) ''
+     cp platform/c++/include/mupdf/*.h $out/include/mupdf
+-    cp build/*/libmupdfcpp.so $out/lib
++    cp build/*/libmupdfcpp.so* $out/lib
+   '') + (lib.optionalString (enablePython) (''
+     mkdir -p $out/${python3.sitePackages}/mupdf
+     cp build/*/_mupdf.so $out/${python3.sitePackages}

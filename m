@@ -1,15 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "tamara-schmitz" <tamara-schmitz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pls: 0.0.1-beta.6 -> 0.0.1-beta.7
-Date: Mon, 05 Aug 2024 17:57:49 +0000
-Message-ID: <331644.merged.1722880669@nixpkgs.nixlore.dev>
-In-Reply-To: <331644@nixpkgs.nixlore.dev>
-References: <331644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-agent: 0.41.1 -> 0.42.0
+Date: Mon, 05 Aug 2024 17:58:56 +0000
+Message-ID: <331906.c2269609378@nixpkgs.nixlore.dev>
+In-Reply-To: <331906@nixpkgs.nixlore.dev>
+References: <331906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331644
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331906#issuecomment-2269609378
+X-GitHub-Login: tamara-schmitz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 50d494e5a4370394af0e09db2a2e864f146ff3b6.
+is there no backport?

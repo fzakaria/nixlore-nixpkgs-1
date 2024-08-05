@@ -1,15 +1,15 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_annapurna-sil:_2.000_=E2=86=92_2.100?=
-Date: Mon, 05 Aug 2024 05:04:57 +0000
-Message-ID: <330836.merged.1722834297@nixpkgs.nixlore.dev>
-In-Reply-To: <330836@nixpkgs.nixlore.dev>
-References: <330836@nixpkgs.nixlore.dev>
+Subject: Re: (future) mesa: 24.2.0(-rc1) derivation/usage needs attention
+Date: Mon, 05 Aug 2024 06:58:06 +0000
+Message-ID: <330997.c2268315854@nixpkgs.nixlore.dev>
+In-Reply-To: <330997@nixpkgs.nixlore.dev>
+References: <330997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330836
-X-GitHub-Login: vbgl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330997#issuecomment-2268315854
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 16f6d7b9c95a165e1cc9ec21c0d1b6d174ae4fa5.
+Rebased my libgbm thing, test PR here: https://github.com/NixOS/nixpkgs/pull/332413

@@ -1,50 +1,54 @@
-From: "peigongdsd" <peigongdsd@users.noreply.github.com>
+From: "peigongdsd" <peigong2013@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] yggstack: 0-unstable-2024-07-26 -> 1.0.1
-Date: Mon, 05 Aug 2024 23:52:23 +0000
-Message-ID: <332603@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] yggstack: 0-unstable-2024-07-26 -> 1.0.1
+Date: Mon, 05 Aug 2024 23:52:24 +0000
+Message-ID: <332603.patch.6ef6c6e52cd4@nixpkgs.nixlore.dev>
+In-Reply-To: <332603@nixpkgs.nixlore.dev>
+References: <332603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332603
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332603/commits/6ef6c6e52cd4abcc093592aa44810f9acea718fa
 X-GitHub-Login: peigongdsd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- yggstack: 0-unstable-2024-07-26 -> 1.0.0
-- Add peigongdsd to the maintainers
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/yg/yggstack/package.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332603
-base-commit: d8fb6323d66c376ad786710e53da6eb7ef4a0764
+diff --git a/pkgs/by-name/yg/yggstack/package.nix b/pkgs/by-name/yg/yggstack/package.nix
+index 98751e3178cb..de0e02fa51a7 100644
+--- a/pkgs/by-name/yg/yggstack/package.nix
++++ b/pkgs/by-name/yg/yggstack/package.nix
+@@ -1,26 +1,21 @@
+-{
+-  lib,
+-  buildGoModule,
+-  fetchFromGitHub,
+-}:
++{ lib, buildGoModule, fetchFromGitHub }:
+ 
+ buildGoModule rec {
+   pname = "yggstack";
+-  version = "0-unstable-2024-07-26";
++  version = "1.0.1";
+ 
+   src = fetchFromGitHub {
+     owner = "yggdrasil-network";
+     repo = "yggstack";
+-    rev = "5a87e43f9a7a0efdb20c9bc9a2e342c335a8767b";
+-    sha256 = "sha256-1/Tr4LYXO+GIDzVAjFmPPsXD6X9ZKs1lFpLy4K4zeMw=";
++    rev = "${version}";
++    sha256 = "sha256-RQ7AvVv+VLfgzlb7orZbSB7TNz/hj2fo832ed4WUN80=";
+   };
+ 
+-  vendorHash = "sha256-Sw9FCeZ6kIaEuxJ71XnxbbTdknBomxFuEeEyCSXeJcM=";
++  vendorHash = "sha256-Hjb3KSh+2qYYKdgv4+dsSp0kAbzz8gu9qnQdA7wB5fA=";
+ 
+   ldflags = [
+     "-X github.com/yggdrasil-network/yggdrasil-go/src/version.buildVersion=${version}"
+     "-X github.com/yggdrasil-network/yggdrasil-go/src/version.buildName=${pname}"
+-    "-X github.com/yggdrasil-network/yggdrasil-go/src/config.defaultAdminListen=unix:///var/run/yggdrasil/yggdrasil.sock"
+     "-s"
+     "-w"
+   ];

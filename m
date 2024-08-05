@@ -1,51 +1,83 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.aioweenect: 1.1.1 -> 1.1.2
-Date: Mon, 05 Aug 2024 21:28:05 +0000
-Message-ID: <332574@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.aioweenect: 1.1.1 -> 1.1.2
+Date: Mon, 05 Aug 2024 21:28:06 +0000
+Message-ID: <332574.patch.878019765bb1@nixpkgs.nixlore.dev>
+In-Reply-To: <332574@nixpkgs.nixlore.dev>
+References: <332574@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332574
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332574/commits/878019765bb141b58ebc39612e897347523e2b2d
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/eifinger/aioweenect/compare/refs/tags/v1.1.1...v1.1.2
+Diff: eifinger/aioweenect@refs/tags/v1.1.1...v1.1.2
 
 Changelog: https://github.com/eifinger/aioweenect/releases/tag/v1.1.2
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/aioweenect/default.nix     | 25 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332574
-base-commit: 24495350b32e4340e67c6fee59c2fe65093a3385
+diff --git a/pkgs/development/python-modules/aioweenect/default.nix b/pkgs/development/python-modules/aioweenect/default.nix
+index 43083f319ba1..f49533da9de2 100644
+--- a/pkgs/development/python-modules/aioweenect/default.nix
++++ b/pkgs/development/python-modules/aioweenect/default.nix
+@@ -4,7 +4,8 @@
+   aresponses,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  poetry-core,
++  hatchling,
++  httpx,
+   pytest-asyncio,
+   pytestCheckHook,
+   pythonOlder,
+@@ -12,26 +13,31 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioweenect";
+-  version = "1.1.1";
+-  format = "pyproject";
++  version = "1.1.2";
++  pyproject = true;
+ 
+-  disabled = pythonOlder "3.8";
++  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "eifinger";
+-    repo = pname;
++    repo = "aioweenect";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-9CYdOUPCt4TkepVuVJHMZngFHyCLFwVvik1xDnfneEc=";
++    hash = "sha256-qVhF+gy5qcH/okuncDuzbAUPonkmQo1/QwOjC70IV4w=";
+   };
+ 
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+-      --replace "--cov --cov-report term-missing --cov-report xml --cov=aioweenect tests" ""
++      --replace-fail "--cov --cov-report term-missing --cov=src/aioweenect --asyncio-mode=auto" ""
+   '';
+ 
+-  nativeBuildInputs = [ poetry-core ];
++  pythonRelaxDeps = [ "aiohttp" ];
+ 
+-  propagatedBuildInputs = [ aiohttp ];
++  build-system = [ hatchling ];
++
++  dependencies = [
++    aiohttp
++    httpx
++  ];
+ 
+   nativeCheckInputs = [
+     aresponses
+@@ -44,6 +50,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Library for the weenect API";
+     homepage = "https://github.com/eifinger/aioweenect";
++    changelog = "https://github.com/eifinger/aioweenect/releases/tag/v${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };

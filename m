@@ -1,20 +1,32 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] matrix-synapse: import tests in wrapper
-Date: Mon, 05 Aug 2024 10:53:26 +0000
-Message-ID: <332454@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] matrix-synapse: import tests in wrapper
+Date: Mon, 05 Aug 2024 10:53:27 +0000
+Message-ID: <332454.patch.f4fb79e319be@nixpkgs.nixlore.dev>
+In-Reply-To: <332454@nixpkgs.nixlore.dev>
+References: <332454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332454
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332454/commits/f4fb79e319be31c00e8ac3b346d33f5cc4ed1994
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #331848.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit ad96650f80a2acd58d94d3aa2188358a90fea924)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/332454
-base-commit: 0ab9c4c1e0cab782fcde00ec2b32436abfd2a6d4
+ pkgs/servers/matrix-synapse/wrapper.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/pkgs/servers/matrix-synapse/wrapper.nix b/pkgs/servers/matrix-synapse/wrapper.nix
+index 55d280e0ec65..a0b44e683a7e 100644
+--- a/pkgs/servers/matrix-synapse/wrapper.nix
++++ b/pkgs/servers/matrix-synapse/wrapper.nix
+@@ -39,7 +39,7 @@ stdenv.mkDerivation {
+     unwrapped = matrix-synapse-unwrapped;
+ 
+     # for backward compatibility
+-    inherit (matrix-synapse-unwrapped) plugins tools;
++    inherit (matrix-synapse-unwrapped) plugins tests tools;
+   };
+ 
+   # Carry the maintainer, licenses, and various useful information.

@@ -1,28 +1,26 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nawk: 20240422 -> 20240728
-Date: Mon, 05 Aug 2024 07:53:03 +0000
-Message-ID: <332084.rc1703691167@nixpkgs.nixlore.dev>
-In-Reply-To: <332084.rc1703209756@nixpkgs.nixlore.dev>
-References: <332084@nixpkgs.nixlore.dev> <332084.rc1703209756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.podman: 5.0.0 -> 5.2.0
+Date: Mon, 05 Aug 2024 07:53:24 +0000
+Message-ID: <332417.c2268409468@nixpkgs.nixlore.dev>
+In-Reply-To: <332417@nixpkgs.nixlore.dev>
+References: <332417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332084#discussion_r1703691167
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332417#issuecomment-2268409468
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/na/nawk/package.nix b/pkgs/by-name/na/nawk/package.nix
-> @@ -1,28 +1,19 @@
-> [...]
->  
->    depsBuildBuild = [ buildPackages.stdenv.cc ];
->  
-> -  nativeBuildInputs = [
-> -    bison
-> -    installShellFiles
-> -  ];
-> +  nativeBuildInputs = [ bison installShellFiles ];
+Result of `nixpkgs-review pr 332417` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-* If `bison` is not in `nativeBuildInputs` the build fails with `bison command not found`
-* If `installShellFiles` is not in `nativeBuildInputs` the nixf-tidy check fails due to unused import
+  8 packages built:
+
+- ansible-builder (python312Packages.ansible-builder)
+- ansible-builder.dist (python312Packages.ansible-builder.dist)
+- ansible-navigator (python312Packages.ansible-navigator)
+- ansible-navigator.dist (python312Packages.ansible-navigator.dist)
+- python311Packages.podman
+- python311Packages.podman.dist
+- python312Packages.podman
+- python312Packages.podman.dist

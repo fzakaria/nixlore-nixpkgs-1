@@ -1,27 +1,25 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xen: documentation and build fixes
-Date: Mon, 05 Aug 2024 21:47:41 +0000
-Message-ID: <331867.rc1704662560@nixpkgs.nixlore.dev>
-In-Reply-To: <331867.patch.13b41a1ed13a@nixpkgs.nixlore.dev>
-References: <331867@nixpkgs.nixlore.dev> <331867.patch.13b41a1ed13a@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] stdenv: only log hooks if $NIX_DEBUG >= 4
+Date: Mon, 05 Aug 2024 22:12:23 +0000
+Message-ID: <331560.rc1704678282@nixpkgs.nixlore.dev>
+In-Reply-To: <331560.patch.d8fbb1621900@nixpkgs.nixlore.dev>
+References: <331560@nixpkgs.nixlore.dev> <331560.patch.d8fbb1621900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331867#discussion_r1704662560
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331560#discussion_r1704678282
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/xen/generic.nix b/pkgs/applications/virtualization/xen/generic.nix
-> @@ -629,11 +629,11 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->        # Starts with the longDescription from ./packages.nix.
->        (packageDefinition.meta.longDescription or "")
-> -      +
-> -        lib.strings.optionalString (!withInternalQEMU)
-> -          "\nUse with `qemu_xen_${lib.stringAsChars (x: if x == "." then "_" else x) branch}`"
-> -      + lib.strings.optionalString latest "or `qemu_xen`"
-> -      + "."
-> +      + lib.strings.optionalString (!withInternalQEMU) (
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -12,7 +12,11 @@ fi
+>  
+>  shopt -s inherit_errexit
+>  
+> -if (( "${NIX_DEBUG:-0}" >= 6 )); then
+> +# $NIX_DEBUG must be a documented integer level, if set, so we can use it safely as an integer.
+> +# See the `Verbosity` enum in the Nix source for these levels.
+> +[[ -z ${NIX_DEBUG-} || $NIX_DEBUG == [0-7] ]]
 
-This seems to not change anything except formatting? Or am I misreading?
+Can we `echo` and `exit` in this case (similar to Bash version check above)? Otherwise `setup.sh` would fail without any message.

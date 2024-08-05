@@ -1,58 +1,111 @@
-From: "mzacho" <mzacho@users.noreply.github.com>
+From: "Martin Zacho" <hi@martinzacho.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/modules/services/mail: add protonmail-bridge service
-Date: Mon, 05 Aug 2024 23:02:02 +0000
-Message-ID: <332593@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/modules/services/mail: add protonmail-bridge
+Date: Mon, 05 Aug 2024 23:02:03 +0000
+Message-ID: <332593.patch.91e1c5349e75@nixpkgs.nixlore.dev>
+In-Reply-To: <332593@nixpkgs.nixlore.dev>
+References: <332593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332593
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332593/commits/91e1c5349e75424bdcb1f81d696b4063a8722a80
 X-GitHub-Login: mzacho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds a new systemd service running [protonmail-bridge](https://proton.me/mail/bridge) to nixos modules.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [x] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-I've tested that the service starts up correctly on boot, using the following in `configuration.nix`:
-```
-protonmail-bridge = {
-  enable = true;
-  path = with pkgs; [ pass gnome-keyring ];
-};
-```
-after logging in, I'm prompted with my gpg passphrase by `pass` which is used by `protonmail-bridge` to store the bridge credentials on disk. I can now use offlineimap to fetch mails and mu to send emails.
-
 ---
+ .../manual/release-notes/rl-2411.section.md   |  2 +
+ nixos/modules/module-list.nix                 |  1 +
+ .../services/mail/protonmail-bridge.nix       | 59 +++++++++++++++++++
+ 3 files changed, 62 insertions(+)
+ create mode 100644 nixos/modules/services/mail/protonmail-bridge.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332593
-base-commit: 3bd94b7cc38f180e807b11b5c331c0c2874666fb
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index a1ee21a4e099..03574e9b0ced 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -74,6 +74,8 @@
+ 
+ - [Rathole](https://github.com/rapiz1/rathole), a lightweight and high-performance reverse proxy for NAT traversal. Available as [services.rathole](#opt-services.rathole.enable).
+ 
++- [Proton Mail bridge](https://proton.me/mail/bridge), a desktop application that runs in the background, encrypting and decrypting messages as they enter and leave your computer. It lets you add your Proton Mail account to your favorite email client via IMAP/SMTP by creating a local email server on your computer.
++
+ ## Backward Incompatibilities {#sec-release-24.11-incompatibilities}
+ 
+ - `transmission` package has been aliased with a `trace` warning to `transmission_3`. Since [Transmission 4 has been released last year](https://github.com/transmission/transmission/releases/tag/4.0.0), and Transmission 3 will eventually go away, it was decided perform this warning alias to make people aware of the new version. The `services.transmission.package` defaults to `transmission_3` as well because the upgrade can cause data loss in certain specific usage patterns (examples: [#5153](https://github.com/transmission/transmission/issues/5153), [#6796](https://github.com/transmission/transmission/issues/6796)). Please make sure to back up to your data directory per your usage:
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 31bd31bca024..8c9c68c68eb6 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -673,6 +673,7 @@
+   ./services/mail/postfixadmin.nix
+   ./services/mail/postgrey.nix
+   ./services/mail/postsrsd.nix
++  ./services/mail/protonmail-bridge.nix
+   ./services/mail/public-inbox.nix
+   ./services/mail/roundcube.nix
+   ./services/mail/rspamd.nix
+diff --git a/nixos/modules/services/mail/protonmail-bridge.nix b/nixos/modules/services/mail/protonmail-bridge.nix
+new file mode 100644
+index 000000000000..c46d5ffe14a6
+--- /dev/null
++++ b/nixos/modules/services/mail/protonmail-bridge.nix
+@@ -0,0 +1,59 @@
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
++
++let
++  cfg = config.services.protonmail-bridge;
++in
++{
++  options.services.protonmail-bridge = {
++    enable = lib.mkEnableOption "protonmail bridge";
++
++    package = lib.mkPackageOption pkgs "protonmail-bridge" { };
++
++    path = lib.mkOption {
++      type = lib.types.listOf lib.types.path;
++      default = [ ];
++      example = lib.literalExpression "with pkgs; [ pass gnome-keyring ]";
++      description = "List of derivations to put in protonmail-bride's path.";
++    };
++
++    logLevel = lib.mkOption {
++      type = lib.types.nullOr (
++        lib.types.enum [
++          "panic"
++          "fatal"
++          "error"
++          "warn"
++          "info"
++          "debug"
++        ]
++      );
++      default = null;
++      description = "Log level of the Proton Mail Bridge service. If set to null then the service uses it's default log level.";
++    };
++  };
++
++  config = lib.mkIf cfg.enable {
++    systemd.user.services.protonmail-bridge = {
++      description = "protonmail bridge";
++      wantedBy = [ "graphical-session.target" ];
++      after = [ "graphical-session.target" ];
++
++      serviceConfig =
++        let
++          logLevel = lib.optionalString (cfg.logLevel != null) "--log-level ${cfg.logLevel}";
++        in
++        {
++          ExecStart = "${lib.getExe cfg.package} --noninteractive ${logLevel}";
++          Restart = "always";
++        };
++
++      path = cfg.path;
++    };
++    environment.systemPackages = [ cfg.package ];
++  };
++}

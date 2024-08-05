@@ -1,15 +1,23 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openshot-qt: 3.1.1 -> 3.2.1
-Date: Mon, 05 Aug 2024 03:13:32 +0000
-Message-ID: <330597.closed.1722827612@nixpkgs.nixlore.dev>
-In-Reply-To: <330597@nixpkgs.nixlore.dev>
-References: <330597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] pkgs/top-level/config.nix: nixfmt, declare options
+Date: Mon, 05 Aug 2024 03:16:50 +0000
+Message-ID: <330753.rc1703491418@nixpkgs.nixlore.dev>
+In-Reply-To: <330753.patch.d65c92e966c5@nixpkgs.nixlore.dev>
+References: <330753@nixpkgs.nixlore.dev> <330753.patch.d65c92e966c5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330597
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330753#discussion_r1703491418
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
+> @@ -47,7 +47,7 @@ let
+>    # import <nixpkgs> { config = { showDerivationWarnings = [ "maintainerless" ]; }; }
+>    showWarnings = config.showDerivationWarnings;
+> 
+> -  getNameWithVersion = attrs: attrs.name or ("${attrs.pname or "«name-missing»"}-${attrs.version or "«version-missing»"}");
+> +  getNameWithVersion = attrs: attrs.name or "${attrs.pname or "«name-missing»"}-${attrs.version or "«version-missing»"}";
+
+Love that nixf-tidy made this happen. 🎉

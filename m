@@ -1,22 +1,17 @@
-From: "eihqnh" <eihqnh@users.noreply.github.com>
+From: "aqrln" <aqrln@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sniffnet: add libxkbcommon to rpath
-Date: Mon, 05 Aug 2024 17:37:48 +0000
-Message-ID: <332383.rc1704441399@nixpkgs.nixlore.dev>
-In-Reply-To: <332383.rc1704350106@nixpkgs.nixlore.dev>
-References: <332383@nixpkgs.nixlore.dev> <332383.rc1704350106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xpra: 5.0.9 -> 6.1.2
+Date: Mon, 05 Aug 2024 17:43:06 +0000
+Message-ID: <332295.c2269585170@nixpkgs.nixlore.dev>
+In-Reply-To: <332295@nixpkgs.nixlore.dev>
+References: <332295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332383#discussion_r1704441399
-X-GitHub-Login: eihqnh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332295#issuecomment-2269585170
+X-GitHub-Login: aqrln
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/networking/sniffnet/default.nix b/pkgs/applications/networking/sniffnet/default.nix
-> @@ -40,6 +41,7 @@ rustPlatform.buildRustPackage rec {
->      xorg.libXcursor
->      xorg.libXi
->      xorg.libXrandr
-> +    libxkbcommon
+> fix-122159.patch removed as it appears to be obsoleted by an [upstream change](https://github.com/Xpra-org/xpra/commit/8a7ba25020ef93e79c1555e78cf3240087588607)
 
-My bad, I'm sorry. Thank you very much.
+I'm not sure I follow, the linked commit seems to be a purely stylistic change with no change in behaviour

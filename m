@@ -1,50 +1,64 @@
-From: "oxzi" <oxzi@users.noreply.github.com>
+From: "Alvar Penning" <post@0x21.biz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] openrct2: 0.4.12 -> 0.4.14
-Date: Mon, 05 Aug 2024 20:26:06 +0000
-Message-ID: <332559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] openrct2: 0.4.12 -> 0.4.13
+Date: Mon, 05 Aug 2024 20:26:07 +0000
+Message-ID: <332559.patch.039e7c6a0f1f@nixpkgs.nixlore.dev>
+In-Reply-To: <332559@nixpkgs.nixlore.dev>
+References: <332559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332559/commits/039e7c6a0f1fe8cd9581a36ab5a10335c6ac5e05
 X-GitHub-Login: oxzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.4.13
-- https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.4.14
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.4.13
 ---
+ pkgs/games/openrct2/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332559
-base-commit: cb6c5083a30d6a5cf0b7bd1261a2d98bf85d032b
+diff --git a/pkgs/games/openrct2/default.nix b/pkgs/games/openrct2/default.nix
+index ac33578ca351..0f97051e141d 100644
+--- a/pkgs/games/openrct2/default.nix
++++ b/pkgs/games/openrct2/default.nix
+@@ -29,12 +29,12 @@
+ }:
+ 
+ let
+-  openrct2-version = "0.4.12";
++  openrct2-version = "0.4.13";
+ 
+   # Those versions MUST match the pinned versions within the CMakeLists.txt
+   # file. The REPLAYS repository from the CMakeLists.txt is not necessary.
+-  objects-version = "1.4.6";
+-  openmsx-version = "1.5";
++  objects-version = "1.4.7";
++  openmsx-version = "1.6";
+   opensfx-version = "1.0.5";
+   title-sequences-version = "0.4.6";
+ 
+@@ -42,21 +42,21 @@ let
+     owner = "OpenRCT2";
+     repo = "OpenRCT2";
+     rev = "v${openrct2-version}";
+-    hash = "sha256-AZFJt1ZsYO07hHN9Nt+N95wTGfYPob/kZ7EkVVkUezg=";
++    hash = "sha256-MwpxZdYib4uEP9T9ImczrHp/UHYhR/je5BvS5XwXnqQ=";
+   };
+ 
+   objects-src = fetchFromGitHub {
+     owner = "OpenRCT2";
+     repo = "objects";
+     rev = "v${objects-version}";
+-    hash = "sha256-XfVic6b5jB1P2I0w5C+f97vvWvCh2zlcWpaXGLOj3CA=";
++    hash = "sha256-XtKhgCahGzhuIdwvoz47rlRthZEhb0w+OuGhZnplHSc=";
+   };
+ 
+   openmsx-src = fetchFromGitHub {
+     owner = "OpenRCT2";
+     repo = "OpenMusic";
+     rev = "v${openmsx-version}";
+-    hash = "sha256-p/wlvQFfu3R+jIuCcRbTMvxt0VKGGwJw0NDIsf6URWI=";
++    hash = "sha256-KjWJSB2tdE0ExswVlz0dLXNPhLJ1kI6VZb3vqXQfx8w=";
+   };
+ 
+   opensfx-src = fetchFromGitHub {

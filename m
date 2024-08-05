@@ -1,15 +1,15 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "shlevy" <shlevy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pagelabels: 1.2.0 -> 1.2.1
-Date: Mon, 05 Aug 2024 13:21:20 +0000
-Message-ID: <332016.merged.1722864080@nixpkgs.nixlore.dev>
-In-Reply-To: <332016@nixpkgs.nixlore.dev>
-References: <332016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ipu6: Don't build out-of-tree driver for kernels that have it
+Date: Mon, 05 Aug 2024 13:35:38 +0000
+Message-ID: <331747.c2269096599@nixpkgs.nixlore.dev>
+In-Reply-To: <331747@nixpkgs.nixlore.dev>
+References: <331747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332016
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331747#issuecomment-2269096599
+X-GitHub-Login: shlevy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e43dc12efa8fa47dc4efb1e52f579c321dfd7e66.
+Ack, I’m traveling without my personal ipu6 laptop this week, will look into this when I get back.

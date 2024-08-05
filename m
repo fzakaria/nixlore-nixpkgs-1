@@ -1,15 +1,15 @@
-From: "khaneliman" <khaneliman@users.noreply.github.com>
+From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] wttrbar: 0.10.5 -> 0.10.6
-Date: Mon, 05 Aug 2024 14:10:42 +0000
-Message-ID: <332395.c2269176476@nixpkgs.nixlore.dev>
+Date: Mon, 05 Aug 2024 14:10:51 +0000
+Message-ID: <332395.merged.1722867051@nixpkgs.nixlore.dev>
 In-Reply-To: <332395@nixpkgs.nixlore.dev>
 References: <332395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332395#issuecomment-2269176476
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332395
+X-GitHub-Login: nixpkgs-merge-bot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/nixpkgs-merge-bot merge
+Merged into master as d84f6403acc09f9ccadb8d2830fa7f5f8a58f5df.

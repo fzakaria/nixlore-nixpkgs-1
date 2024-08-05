@@ -1,25 +1,17 @@
-From: "xave" <xave@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: `septum`
-Date: Mon, 05 Aug 2024 20:09:15 +0000
-Message-ID: <332555@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tarpaulin: 0.31.0 -> 0.31.1
+Date: Mon, 05 Aug 2024 20:09:18 +0000
+Message-ID: <332477.r2219780793@nixpkgs.nixlore.dev>
+In-Reply-To: <332477@nixpkgs.nixlore.dev>
+References: <332477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332555
-X-GitHub-Login: xave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332477#pullrequestreview-2219780793
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Septum is like` grep`, but searches for matching contexts of contiguous lines, rather than just single lines.
-
-**Metadata**
-
-* homepage URL:https://github.com/pyjarrett/septum
-* source URL:https://github.com/pyjarrett/septum
-* license: Apache2.0
-* platforms: unix, linux, darwin
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/332555
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

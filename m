@@ -1,15 +1,16 @@
-From: "Ralith" <Ralith@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] coturn: remove ralith from meta.maintainers [inactivity] [no orphans]
-Date: Mon, 05 Aug 2024 17:50:11 +0000
-Message-ID: <332390.c2269596181@nixpkgs.nixlore.dev>
-In-Reply-To: <332390@nixpkgs.nixlore.dev>
-References: <332390@nixpkgs.nixlore.dev>
+Subject: Re: Fetching paths from cache.nixos.org gets stuck in certain Docker environments
+Date: Mon, 05 Aug 2024 17:52:54 +0000
+Message-ID: <332521.c2269600360@nixpkgs.nixlore.dev>
+In-Reply-To: <332521@nixpkgs.nixlore.dev>
+References: <332521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332390#issuecomment-2269596181
-X-GitHub-Login: Ralith
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332521#issuecomment-2269600360
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I haven't used this in a while. SGTM, thanks
+1. The nix repo is in github.com/nixos/nix (this repo is for nixpkgs) and
+2. `nix-env` is atrociously slow and generally discouraged, you might consider using the alternatives mentioned at https://stop-using-nix-env.privatevoid.net/

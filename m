@@ -1,47 +1,41 @@
-From: "Greg Hellings" <greg.hellings@gmail.com>
+From: "Thiago Kenji Okada" <thiagokokada@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] browsr: 1.19.0 -> 1.21.0
-Date: Mon, 05 Aug 2024 03:20:24 +0000
-Message-ID: <332385.patch.fe95d6992907@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] mupdf: fix review suggestions
+Date: Mon, 05 Aug 2024 03:20:25 +0000
+Message-ID: <332385.patch.0ec3712f8a3d@nixpkgs.nixlore.dev>
 In-Reply-To: <332385@nixpkgs.nixlore.dev>
 References: <332385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332385/commits/fe95d699290779aa33c34cae8f8abb8e530af87d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332385/commits/0ec3712f8a3d65f366c167159a5cd9d526889598
 X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: Sandro <sandro.jaeckel@gmail.com>
 ---
- pkgs/applications/file-managers/browsr/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ pkgs/applications/misc/mupdf/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/file-managers/browsr/default.nix b/pkgs/applications/file-managers/browsr/default.nix
-index 92895378c355..3e93b9508a34 100644
---- a/pkgs/applications/file-managers/browsr/default.nix
-+++ b/pkgs/applications/file-managers/browsr/default.nix
-@@ -6,14 +6,14 @@
+diff --git a/pkgs/applications/misc/mupdf/default.nix b/pkgs/applications/misc/mupdf/default.nix
+index c8ca74c59ff1..c393a3ca0abd 100644
+--- a/pkgs/applications/misc/mupdf/default.nix
++++ b/pkgs/applications/misc/mupdf/default.nix
+@@ -65,12 +65,13 @@ stdenv.mkDerivation rec {
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "browsr";
--  version = "1.19.0";
-+  version = "1.21.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "juftin";
-     repo = "browsr";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-V5B+/zfUlpF0TMTHqzyjapW93/DoJKgbJkTMX2NZyIQ=";
-+    hash = "sha256-76OzJOunZRVSGalQiyX+TSukD8rRIFHxA713NqOn3PY=";
+   src = fetchurl {
+     url = "https://mupdf.com/downloads/archive/${pname}-${version}-source.tar.gz";
+-    sha256 = "sha256-pRjZvpds2yAG1FOC1/+xubjWS8P9PLc8picNdS+n9Eg=";
++    hash = "sha256-pRjZvpds2yAG1FOC1/+xubjWS8P9PLc8picNdS+n9Eg=";
    };
  
-   nativeBuildInputs = with python3.pkgs; [
-@@ -56,6 +56,7 @@ python3.pkgs.buildPythonApplication rec {
-     "art"
-     "pandas"
-     "pymupdf"
-+    "pyperclip"
-     "rich-click"
-     "rich-pixels"
-     "rich"
+-  patches = [ ./0002-Add-Darwin-deps.patch
+-              ./0003-Fix-cpp-build.patch
+-            ];
++  patches = [
++    ./0002-Add-Darwin-deps.patch
++    ./0003-Fix-cpp-build.patch
++  ];
+ 
+   postPatch = ''
+     substituteInPlace Makerules --replace "(shell pkg-config" "(shell $PKG_CONFIG"

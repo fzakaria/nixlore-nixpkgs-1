@@ -1,83 +1,80 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "jjttjj" <jjttjj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aioweenect: 1.1.1 -> 1.1.2
-Date: Mon, 05 Aug 2024 21:28:06 +0000
-Message-ID: <332574.patch.878019765bb1@nixpkgs.nixlore.dev>
-In-Reply-To: <332574@nixpkgs.nixlore.dev>
-References: <332574@nixpkgs.nixlore.dev>
+Subject: jextract breaks with anonamous structs when using latest clang
+Date: Mon, 05 Aug 2024 21:33:38 +0000
+Message-ID: <332575@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332574/commits/878019765bb141b58ebc39612e897347523e2b2d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332575
+X-GitHub-Login: jjttjj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: eifinger/aioweenect@refs/tags/v1.1.1...v1.1.2
+### Describe the bug
 
-Changelog: https://github.com/eifinger/aioweenect/releases/tag/v1.1.2
+It is mentioned in the [jextract](https://github.com/openjdk/jextract/tree/master?tab=readme-ov-file#building) readme that 13.0.0 is the "recommended" version of the C libclang API.
+
+The particular problem I hit was attempting to use jextract on  C header file that used an anonymous struct. 
+
+I'm not sure if that's just one of a small number of issues with using the latest libclang, but this seems like a fairly common thing people would run into. 
+
+I have verified that using libclang version 13 fixes this issue.
+
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Use an anonymous struct in C code
+2. Call jextract on that header file
+
+Non valid java code will be in the generated java files.
+
+
+The issue is reported upstream and [described in detail here](https://bugs.openjdk.org/browse/CODETOOLS-7903480?focusedId=14654144&page=com.atlassian.jira.plugin.system.issuetabpanels%3Acomment-tabpanel):
+> ```
+> typedef struct {
+>     struct {
+>         struct {
+>             char y;
+>         } Flags;
+>     };
+> } P;
+>``` 
+>
+> This uses the weird name for the anonymous struct as a Java class name:
+> 
+>     public static class struct (unnamed at nestedInsideAnon.h:3:9) {
+> 
+> Which fails to compile (obviously). 
+> 
+
+
+### Expected behavior
+I would expect jextract to be able to handle anonamous structs in c headers.
+At a higher level I would expect the nix pkg to use the recommended version of clang.
+
+### Notify maintainers
+
+@jlesquembre 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.37, NixOS, 24.11 (Vicuna), 24.11.20240709.feb2849`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.4`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/xr9wjzx0cdnwkmhzz74h8lphgn5jmyv3-source`
+```
+
 ---
- .../python-modules/aioweenect/default.nix     | 25 ++++++++++++-------
- 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioweenect/default.nix b/pkgs/development/python-modules/aioweenect/default.nix
-index 43083f319ba1..f49533da9de2 100644
---- a/pkgs/development/python-modules/aioweenect/default.nix
-+++ b/pkgs/development/python-modules/aioweenect/default.nix
-@@ -4,7 +4,8 @@
-   aresponses,
-   buildPythonPackage,
-   fetchFromGitHub,
--  poetry-core,
-+  hatchling,
-+  httpx,
-   pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
-@@ -12,26 +13,31 @@
- 
- buildPythonPackage rec {
-   pname = "aioweenect";
--  version = "1.1.1";
--  format = "pyproject";
-+  version = "1.1.2";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.9";
- 
-   src = fetchFromGitHub {
-     owner = "eifinger";
--    repo = pname;
-+    repo = "aioweenect";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9CYdOUPCt4TkepVuVJHMZngFHyCLFwVvik1xDnfneEc=";
-+    hash = "sha256-qVhF+gy5qcH/okuncDuzbAUPonkmQo1/QwOjC70IV4w=";
-   };
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace "--cov --cov-report term-missing --cov-report xml --cov=aioweenect tests" ""
-+      --replace-fail "--cov --cov-report term-missing --cov=src/aioweenect --asyncio-mode=auto" ""
-   '';
- 
--  nativeBuildInputs = [ poetry-core ];
-+  pythonRelaxDeps = [ "aiohttp" ];
- 
--  propagatedBuildInputs = [ aiohttp ];
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    aiohttp
-+    httpx
-+  ];
- 
-   nativeCheckInputs = [
-     aresponses
-@@ -44,6 +50,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Library for the weenect API";
-     homepage = "https://github.com/eifinger/aioweenect";
-+    changelog = "https://github.com/eifinger/aioweenect/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-   };
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/332575

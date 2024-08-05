@@ -1,55 +1,92 @@
-From: "kkoniuszy" <kkoniuszy@users.noreply.github.com>
+From: "Kacper Koniuszy" <120419423+kkoniuszy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages.hledger_1_34: add overrides for dependencies and extra files
-Date: Mon, 05 Aug 2024 01:59:41 +0000
-Message-ID: <332377@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages.hledger_1_34: add overrides for dependencies and extra files
+Date: Mon, 05 Aug 2024 01:59:42 +0000
+Message-ID: <332377.patch.eeae44a1edca@nixpkgs.nixlore.dev>
+In-Reply-To: <332377@nixpkgs.nixlore.dev>
+References: <332377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332377
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332377/commits/eeae44a1edcaf5b6ecf8f564464ad9c3b173c799
 X-GitHub-Login: kkoniuszy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resolves https://github.com/NixOS/nixpkgs/issues/331322
+* Change hledger_1_30_1 -> hledger_1_34 in existing overrides because
+  1.30.1 doesn't exist anymore in nixpkgs
 
-## Description of changes
+* Add new override for hledger-ui_1_34
 
-* Change `hledger_1_30_1` -> `hledger_1_34` in existing overrides because 1.30.1 doesn't exist anymore in nixpkgs
-
-* Add new override for `hledger-ui_1_34`
-
-* Fix manpage and info paths for `hledger_1_34` in `postInstall` script
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* Fix manpage and info paths for hledger_1_34 in postInstall script
 ---
+ .../haskell-modules/configuration-nix.nix     | 36 +++++++++++--------
+ 1 file changed, 21 insertions(+), 15 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332377
-base-commit: bc4493390ffec8b4e023dc8874ef103ed854e4e0
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 008a0d34e49f..0c7ee651ded1 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -156,16 +156,16 @@ self: super: builtins.intersectAttrs super {
+   # hledger* overrides
+   inherit (
+     let
+-      installHledgerExtraFiles = overrideCabal (drv: {
++      installHledgerExtraFiles = manpagePathPrefix: overrideCabal (drv: {
+         buildTools = drv.buildTools or [] ++ [
+           pkgs.buildPackages.installShellFiles
+         ];
+         postInstall = ''
+           for i in $(seq 1 9); do
+-            installManPage *.$i
++            installManPage ./${manpagePathPrefix}/*.$i
+           done
+ 
+-          install -v -Dm644 *.info* -t "$out/share/info/"
++          install -v -Dm644 ./${manpagePathPrefix}/*.info* -t "$out/share/info/"
+ 
+           if [ -e shell-completion/hledger-completion.bash ]; then
+             installShellCompletion --name hledger shell-completion/hledger-completion.bash
+@@ -181,25 +181,31 @@ self: super: builtins.intersectAttrs super {
+       });
+     in
+     {
+-      hledger = installHledgerExtraFiles super.hledger;
+-      hledger-web = installHledgerExtraFiles (hledgerWebTestFix super.hledger-web);
+-      hledger-ui = installHledgerExtraFiles super.hledger-ui;
++      hledger = installHledgerExtraFiles "" super.hledger;
++      hledger-web = installHledgerExtraFiles "" (hledgerWebTestFix super.hledger-web);
++      hledger-ui = installHledgerExtraFiles "" super.hledger-ui;
+ 
+-      hledger_1_30_1 = installHledgerExtraFiles
+-        (doDistribute (super.hledger_1_30_1.override {
+-          hledger-lib = self.hledger-lib_1_30;
++      hledger_1_34 = installHledgerExtraFiles "embeddedfiles"
++        (doDistribute (super.hledger_1_34.override {
++          hledger-lib = self.hledger-lib_1_34;
+         }));
+-      hledger-web_1_30 = installHledgerExtraFiles (hledgerWebTestFix
+-        (doDistribute (super.hledger-web_1_30.override {
+-          hledger = self.hledger_1_30_1;
+-          hledger-lib = self.hledger-lib_1_30;
++      hledger-ui_1_34 = installHledgerExtraFiles ""
++        (doDistribute (super.hledger-ui_1_34.override {
++          hledger = self.hledger_1_34;
++          hledger-lib = self.hledger-lib_1_34;
++        }));
++      hledger-web_1_34 = installHledgerExtraFiles "" (hledgerWebTestFix
++        (doDistribute (super.hledger-web_1_34.override {
++          hledger = self.hledger_1_34;
++          hledger-lib = self.hledger-lib_1_34;
+         })));
+     }
+   ) hledger
+     hledger-web
+     hledger-ui
+-    hledger_1_30_1
+-    hledger-web_1_30
++    hledger_1_34
++    hledger-ui_1_34
++    hledger-web_1_34
+     ;
+ 
+   cufft = overrideCabal (drv: {

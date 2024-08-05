@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wire-desktop: linux 3.35.3348 -> 3.36.3462
-Date: Mon, 05 Aug 2024 20:42:38 +0000
-Message-ID: <332247.merged.1722890558@nixpkgs.nixlore.dev>
-In-Reply-To: <332247@nixpkgs.nixlore.dev>
-References: <332247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fastfetch: 2.20.0 -> 2.21.0
+Date: Mon, 05 Aug 2024 20:54:30 +0000
+Message-ID: <332464.c2269901099@nixpkgs.nixlore.dev>
+In-Reply-To: <332464@nixpkgs.nixlore.dev>
+References: <332464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332247
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332464#issuecomment-2269901099
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a50925083df780457a1fa5eb2f5f2d2f30bcda3.
+@drupol Done

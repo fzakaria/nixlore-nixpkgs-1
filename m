@@ -1,25 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/0] python312Packages.aioqsw: 0.3.5 -> 0.4.0
-Date: Mon, 05 Aug 2024 21:33:41 +0000
-Message-ID: <332576@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] ut1999: fix library search paths on x86_64-linux
+Date: Mon, 05 Aug 2024 21:34:10 +0000
+Message-ID: <332577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332576
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332577
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Noltari/aioqsw/compare/refs/tags/0.3.5...0.4.0
+Without the change the game fails to start as it fails to find it's shared objects as:
 
-Changelog: https://github.com/Noltari/aioqsw/releases/tag/0.4.0
+    $ NIXPKGS_ALLOW_UNFREE=1 nix build -f. ut1999 && ./result/bin/ut1999
+    Object not found: Class Render.Render
+    History: UObject::SafeLoadError <- UObject::StaticLoadClass <- UGameEngine::Init <- InitEngine <- main
+    Exiting due to error
+
+After the change the game starts without problems.
 
 ## Description of changes
 
 ## Things done
 
 - Built on platform(s)
-  - [ ] x86_64-linux
+  - [x] x86_64-linux
   - [ ] aarch64-linux
   - [ ] x86_64-darwin
   - [ ] aarch64-darwin
@@ -37,7 +42,7 @@ Changelog: https://github.com/Noltari/aioqsw/releases/tag/0.4.0
   - [ ] (Package updates) Added a release notes entry if the change is major or breaking
   - [ ] (Module updates) Added a release notes entry if the change is significant
   - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
@@ -47,5 +52,5 @@ Add a :+1: [reaction] to [pull requests you find important].
 [pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/332576
-base-commit: 707d998cc259cf6e70a825030aaff056411de742
+GitHub: https://github.com/NixOS/nixpkgs/pull/332577
+base-commit: 24495350b32e4340e67c6fee59c2fe65093a3385

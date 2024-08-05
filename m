@@ -1,17 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "jiriks74" <jiriks74@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-24.05] prismlauncher: 8.3 -> 8.4; refactor
-Date: Mon, 05 Aug 2024 08:39:27 +0000
-Message-ID: <324874.r2218375753@nixpkgs.nixlore.dev>
-In-Reply-To: <324874@nixpkgs.nixlore.dev>
-References: <324874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] krohnkite: 0.8.2 -> 0.9.7
+Date: Mon, 05 Aug 2024 11:26:17 +0000
+Message-ID: <324903.c2268842812@nixpkgs.nixlore.dev>
+In-Reply-To: <324903@nixpkgs.nixlore.dev>
+References: <324903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324874#pullrequestreview-2218375753
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324903#issuecomment-2268842812
+X-GitHub-Login: jiriks74
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I see that the package is still under plasma-5. Shouldn't it be moved, or copied, to plasma-6?
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+Edit: [this](https://github.com/NixOS/nixpkgs/tree/nixos-unstable/pkgs/kde/third-party) seems like a good place to put it?

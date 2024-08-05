@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] gowall: init at 0.1.5
-Date: Mon, 05 Aug 2024 09:25:42 +0000
-Message-ID: <332441@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gowall: init at 0.1.5
+Date: Mon, 05 Aug 2024 09:25:43 +0000
+Message-ID: <332409.c2268599204@nixpkgs.nixlore.dev>
+In-Reply-To: <332409@nixpkgs.nixlore.dev>
+References: <332409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332409#issuecomment-2268599204
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #332409.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332441
-base-commit: 0ab9c4c1e0cab782fcde00ec2b32436abfd2a6d4
+Successfully created backport PR for `release-24.05`:
+- #332441

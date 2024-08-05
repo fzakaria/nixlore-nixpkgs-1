@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "vringar" <vringar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] domino-chain: init at 1.1
-Date: Sun, 04 Aug 2024 12:25:04 +0000
-Message-ID: <315862.c2267525191@nixpkgs.nixlore.dev>
-In-Reply-To: <315862@nixpkgs.nixlore.dev>
-References: <315862@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ghidra-extensions.ret-sync: init at unstable-2024-05-29
+Date: Mon, 05 Aug 2024 12:34:11 +0000
+Message-ID: <315672.c2268967418@nixpkgs.nixlore.dev>
+In-Reply-To: <315672@nixpkgs.nixlore.dev>
+References: <315672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315862#issuecomment-2267525191
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315672#issuecomment-2268967418
+X-GitHub-Login: vringar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4360
+PR is mergable again

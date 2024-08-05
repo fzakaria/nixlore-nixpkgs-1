@@ -1,17 +1,17 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "imincik" <imincik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vapoursynth-bestsource: init at R6
-Date: Mon, 05 Aug 2024 09:50:08 +0000
-Message-ID: <331874.r2218561025@nixpkgs.nixlore.dev>
-In-Reply-To: <331874@nixpkgs.nixlore.dev>
-References: <331874@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] mapserver: 8.0.1 -> 8.2.1
+Date: Mon, 05 Aug 2024 10:33:05 +0000
+Message-ID: <331731.c2268745184@nixpkgs.nixlore.dev>
+In-Reply-To: <331731@nixpkgs.nixlore.dev>
+References: <331731@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331874#pullrequestreview-2218561025
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331731#issuecomment-2268745184
+X-GitHub-Login: imincik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> What about migrating to by-name?
 
-Reviewed-by: illdefined <illdefined@users.noreply.github.com>
+Done.

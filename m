@@ -1,15 +1,30 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] python312Packages.graphrag: 0.1.1 -> 0.2.0, python312Packages.lancedb: 0.9.0 -> 0.11.0, python312Packages.pylance: 0.13.0 -> 0.15.0
-Date: Mon, 05 Aug 2024 07:23:08 +0000
-Message-ID: <332376.merged.1722842588@nixpkgs.nixlore.dev>
-In-Reply-To: <332376@nixpkgs.nixlore.dev>
-References: <332376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gowall: init at 0.1.5
+Date: Mon, 05 Aug 2024 07:24:49 +0000
+Message-ID: <332409.rc1703658551@nixpkgs.nixlore.dev>
+In-Reply-To: <332409.patch.de378c8df827@nixpkgs.nixlore.dev>
+References: <332409@nixpkgs.nixlore.dev> <332409.patch.de378c8df827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332376
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332409#discussion_r1703658551
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e701222463158fc7a1a52535640ef1ad9b3056c0.
+> diff --git a/pkgs/by-name/go/gowall/package.nix b/pkgs/by-name/go/gowall/package.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +    rev = "v${version}";
+> +    hash = "sha256-4h7vRu1aqCGccKx2UiLSFNloqf22QUml4BHkKzzdwYA=";
+> +  };
+> +
+> +  vendorHash = "sha256-jNx4ehew+IBx7M6ey/rT0vb53+9OBVYSEDJv8JWfZIw=";
+> +
+> +  meta = {
+> +    changelog = "https://github.com/Achno/gowall/releases/tag/v${version}";
+
+Would using `src.rev` be beneficial here?
+```suggestion
+    changelog = "https://github.com/Achno/gowall/releases/tag/${src.rev}";
+```

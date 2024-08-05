@@ -1,401 +1,164 @@
-From: "wxt" <3264117476@qq.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qq: 3.2.10 -> 3.2.12
-Date: Mon, 05 Aug 2024 14:17:54 +0000
-Message-ID: <332497.patch.dbad8d35ecfc@nixpkgs.nixlore.dev>
-In-Reply-To: <332497@nixpkgs.nixlore.dev>
-References: <332497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.safetensors: 0.4.3 -> 0.4.4
+Date: Mon, 05 Aug 2024 14:19:58 +0000
+Message-ID: <332487.c2269197451@nixpkgs.nixlore.dev>
+In-Reply-To: <332487@nixpkgs.nixlore.dev>
+References: <332487@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332497/commits/dbad8d35ecfc60189bd7c1244331f90ebdc05fd9
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332487#issuecomment-2269197451
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../instant-messengers/qq/default.nix         | 121 ------------------
- .../instant-messengers/qq/sources.nix         |   9 --
- .../instant-messengers/qq/update.sh           |  31 -----
- pkgs/by-name/qq/qq/package.nix                | 121 ++++++++++++++++++
- pkgs/by-name/qq/qq/sources.nix                |   9 ++
- pkgs/by-name/qq/qq/update.sh                  |  31 +++++
- pkgs/top-level/all-packages.nix               |   2 -
- 7 files changed, 161 insertions(+), 163 deletions(-)
- delete mode 100644 pkgs/applications/networking/instant-messengers/qq/default.nix
- delete mode 100644 pkgs/applications/networking/instant-messengers/qq/sources.nix
- delete mode 100755 pkgs/applications/networking/instant-messengers/qq/update.sh
- create mode 100644 pkgs/by-name/qq/qq/package.nix
- create mode 100644 pkgs/by-name/qq/qq/sources.nix
- create mode 100755 pkgs/by-name/qq/qq/update.sh
+Result of `nixpkgs-review pr 332487` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/networking/instant-messengers/qq/default.nix b/pkgs/applications/networking/instant-messengers/qq/default.nix
-deleted file mode 100644
-index 0167146e5785..000000000000
---- a/pkgs/applications/networking/instant-messengers/qq/default.nix
-+++ /dev/null
-@@ -1,121 +0,0 @@
--{ alsa-lib
--, libuuid
--, cups
--, dpkg
--, fetchurl
--, glib
--, libssh2
--, gtk3
--, lib
--, libayatana-appindicator
--, libdrm
--, libgcrypt
--, libkrb5
--, libnotify
--, mesa # for libgbm
--, libpulseaudio
--, libGL
--, nss
--, xorg
--, systemd
--, stdenv
--, vips
--, at-spi2-core
--, autoPatchelfHook
--, makeShellWrapper
--, wrapGAppsHook3
--, commandLineArgs ? ""
--}:
--
--let
--  sources = import ./sources.nix;
--  srcs = {
--    x86_64-linux = fetchurl {
--      url = sources.amd64_url;
--      hash = sources.amd64_hash;
--    };
--    aarch64-linux = fetchurl {
--      url = sources.arm64_url;
--      hash = sources.arm64_hash;
--    };
--  };
--  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
--in
--stdenv.mkDerivation {
--  pname = "qq";
--  version = sources.version;
--  inherit src;
--
--  nativeBuildInputs = [
--    autoPatchelfHook
--    makeShellWrapper
--    wrapGAppsHook3
--    dpkg
--  ];
--
--  buildInputs = [
--    alsa-lib
--    at-spi2-core
--    cups
--    glib
--    gtk3
--    libdrm
--    libpulseaudio
--    libgcrypt
--    libkrb5
--    mesa
--    nss
--    vips
--    xorg.libXdamage
--  ];
--
--  dontWrapGApps = true;
--
--  runtimeDependencies = map lib.getLib [
--    systemd
--  ];
--
--  installPhase = ''
--    runHook preInstall
--
--    mkdir -p $out/bin
--    cp -r opt $out/opt
--    cp -r usr/share $out/share
--    substituteInPlace $out/share/applications/qq.desktop \
--      --replace "/opt/QQ/qq" "$out/bin/qq" \
--      --replace "/usr/share" "$out/share"
--    makeShellWrapper $out/opt/QQ/qq $out/bin/qq \
--      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
--      --prefix LD_PRELOAD : "${lib.makeLibraryPath [ libssh2 ]}/libssh2.so.1" \
--      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL libuuid]}" \
--      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
--      --add-flags ${lib.escapeShellArg commandLineArgs} \
--      "''${gappsWrapperArgs[@]}"
--
--    # Remove bundled libraries
--    rm -r $out/opt/QQ/resources/app/sharp-lib
--
--    # https://aur.archlinux.org/cgit/aur.git/commit/?h=linuxqq&id=f7644776ee62fa20e5eb30d0b1ba832513c77793
--    rm -r $out/opt/QQ/resources/app/libssh2.so.1
--
--    # https://github.com/microcai/gentoo-zh/commit/06ad5e702327adfe5604c276635ae8a373f7d29e
--    ln -s ${libayatana-appindicator}/lib/libayatana-appindicator3.so \
--      $out/opt/QQ/libappindicator3.so
--
--    ln -s ${libnotify}/lib/libnotify.so \
--      $out/opt/QQ/libnotify.so
--
--    runHook postInstall
--  '';
--
--  passthru.updateScript = ./update.sh;
--
--  meta = with lib; {
--    homepage = "https://im.qq.com/linuxqq/";
--    description = "Messaging app";
--    platforms = [ "x86_64-linux" "aarch64-linux" ];
--    license = licenses.unfree;
--    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
--    maintainers = with lib.maintainers; [ fee1-dead bot-wxt1221 ];
--  };
--}
-diff --git a/pkgs/applications/networking/instant-messengers/qq/sources.nix b/pkgs/applications/networking/instant-messengers/qq/sources.nix
-deleted file mode 100644
-index a63a416a8bf0..000000000000
---- a/pkgs/applications/networking/instant-messengers/qq/sources.nix
-+++ /dev/null
-@@ -1,9 +0,0 @@
--# Generated by ./update.sh - do not update manually!
--# Last updated: 2024-06-17
--{
--  version = "3.2.10";
--  amd64_url = "https://dldir1.qq.com/qqfile/qq/QQNT/944f8942/linuxqq_3.2.10-25234_amd64.deb";
--  arm64_url = "https://dldir1.qq.com/qqfile/qq/QQNT/944f8942/linuxqq_3.2.10-25234_arm64.deb";
--  arm64_hash = "sha256-UY9UFbwQjXBd0+52iron1LZQWP/ncUZwylrtDzm5lW8=";
--  amd64_hash = "sha256-CHVX5tBV/w//At2wBjLqgTzayi4NI5i06IDgyW++ha4=";
--}
-diff --git a/pkgs/applications/networking/instant-messengers/qq/update.sh b/pkgs/applications/networking/instant-messengers/qq/update.sh
-deleted file mode 100755
-index 777ea2a90103..000000000000
---- a/pkgs/applications/networking/instant-messengers/qq/update.sh
-+++ /dev/null
-@@ -1,31 +0,0 @@
--#! /usr/bin/env nix-shell
--#! nix-shell -i bash --pure --keep GITHUB_TOKEN -p nix git curl cacert nix-prefetch-git jq
--
--set -euo pipefail
--
--cd $(readlink -e $(dirname "${BASH_SOURCE[0]}"))
--
--payload=$(curl https://im.qq.com/rainbow/linuxQQDownload | grep -oP "var params= \K\{.*\}(?=;)")
--amd64_url=$(jq -r .x64DownloadUrl.deb <<< "$payload")
--arm64_url=$(jq -r .armDownloadUrl.deb <<< "$payload")
--
--version=$(grep -oP "(?<=/QQ_).*(?=_[0-9]{6})" <<< "$amd64_url")
--
--amd64_hash=$(nix-prefetch-url $amd64_url)
--arm64_hash=$(nix-prefetch-url $arm64_url)
--
--# use friendlier hashes
--amd64_hash=$(nix hash to-sri --type sha256 "$amd64_hash")
--arm64_hash=$(nix hash to-sri --type sha256 "$arm64_hash")
--
--cat >sources.nix <<EOF
--# Generated by ./update.sh - do not update manually!
--# Last updated: $(date +%F)
--{
--  version = "$version";
--  amd64_url = "$amd64_url";
--  arm64_url = "$arm64_url";
--  arm64_hash = "$arm64_hash";
--  amd64_hash = "$amd64_hash";
--}
--EOF
-diff --git a/pkgs/by-name/qq/qq/package.nix b/pkgs/by-name/qq/qq/package.nix
-new file mode 100644
-index 000000000000..0167146e5785
---- /dev/null
-+++ b/pkgs/by-name/qq/qq/package.nix
-@@ -0,0 +1,121 @@
-+{ alsa-lib
-+, libuuid
-+, cups
-+, dpkg
-+, fetchurl
-+, glib
-+, libssh2
-+, gtk3
-+, lib
-+, libayatana-appindicator
-+, libdrm
-+, libgcrypt
-+, libkrb5
-+, libnotify
-+, mesa # for libgbm
-+, libpulseaudio
-+, libGL
-+, nss
-+, xorg
-+, systemd
-+, stdenv
-+, vips
-+, at-spi2-core
-+, autoPatchelfHook
-+, makeShellWrapper
-+, wrapGAppsHook3
-+, commandLineArgs ? ""
-+}:
-+
-+let
-+  sources = import ./sources.nix;
-+  srcs = {
-+    x86_64-linux = fetchurl {
-+      url = sources.amd64_url;
-+      hash = sources.amd64_hash;
-+    };
-+    aarch64-linux = fetchurl {
-+      url = sources.arm64_url;
-+      hash = sources.arm64_hash;
-+    };
-+  };
-+  src = srcs.${stdenv.hostPlatform.system} or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-+in
-+stdenv.mkDerivation {
-+  pname = "qq";
-+  version = sources.version;
-+  inherit src;
-+
-+  nativeBuildInputs = [
-+    autoPatchelfHook
-+    makeShellWrapper
-+    wrapGAppsHook3
-+    dpkg
-+  ];
-+
-+  buildInputs = [
-+    alsa-lib
-+    at-spi2-core
-+    cups
-+    glib
-+    gtk3
-+    libdrm
-+    libpulseaudio
-+    libgcrypt
-+    libkrb5
-+    mesa
-+    nss
-+    vips
-+    xorg.libXdamage
-+  ];
-+
-+  dontWrapGApps = true;
-+
-+  runtimeDependencies = map lib.getLib [
-+    systemd
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    mkdir -p $out/bin
-+    cp -r opt $out/opt
-+    cp -r usr/share $out/share
-+    substituteInPlace $out/share/applications/qq.desktop \
-+      --replace "/opt/QQ/qq" "$out/bin/qq" \
-+      --replace "/usr/share" "$out/share"
-+    makeShellWrapper $out/opt/QQ/qq $out/bin/qq \
-+      --prefix XDG_DATA_DIRS : "$GSETTINGS_SCHEMAS_PATH" \
-+      --prefix LD_PRELOAD : "${lib.makeLibraryPath [ libssh2 ]}/libssh2.so.1" \
-+      --prefix LD_LIBRARY_PATH : "${lib.makeLibraryPath [ libGL libuuid]}" \
-+      --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
-+      --add-flags ${lib.escapeShellArg commandLineArgs} \
-+      "''${gappsWrapperArgs[@]}"
-+
-+    # Remove bundled libraries
-+    rm -r $out/opt/QQ/resources/app/sharp-lib
-+
-+    # https://aur.archlinux.org/cgit/aur.git/commit/?h=linuxqq&id=f7644776ee62fa20e5eb30d0b1ba832513c77793
-+    rm -r $out/opt/QQ/resources/app/libssh2.so.1
-+
-+    # https://github.com/microcai/gentoo-zh/commit/06ad5e702327adfe5604c276635ae8a373f7d29e
-+    ln -s ${libayatana-appindicator}/lib/libayatana-appindicator3.so \
-+      $out/opt/QQ/libappindicator3.so
-+
-+    ln -s ${libnotify}/lib/libnotify.so \
-+      $out/opt/QQ/libnotify.so
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.updateScript = ./update.sh;
-+
-+  meta = with lib; {
-+    homepage = "https://im.qq.com/linuxqq/";
-+    description = "Messaging app";
-+    platforms = [ "x86_64-linux" "aarch64-linux" ];
-+    license = licenses.unfree;
-+    sourceProvenance = with sourceTypes; [ binaryNativeCode ];
-+    maintainers = with lib.maintainers; [ fee1-dead bot-wxt1221 ];
-+  };
-+}
-diff --git a/pkgs/by-name/qq/qq/sources.nix b/pkgs/by-name/qq/qq/sources.nix
-new file mode 100644
-index 000000000000..5f0a07305d68
---- /dev/null
-+++ b/pkgs/by-name/qq/qq/sources.nix
-@@ -0,0 +1,9 @@
-+# Generated by ./update.sh - do not update manually!
-+# Last updated: 2024-08-05
-+{
-+  version = "3.2.12-26740";
-+  amd64_url = "https://dldir1.qq.com/qqfile/qq/QQNT/769073aa/linuxqq_3.2.12-26740_amd64.deb";
-+  arm64_url = "https://dldir1.qq.com/qqfile/qq/QQNT/769073aa/linuxqq_3.2.12-26740_arm64.deb";
-+  arm64_hash = "sha256-y2qWXNtqIinXB91nvIT0FC8fM1r71qX5fXjrBAjZxzA=";
-+  amd64_hash = "sha256-SQQ6biLr1ZCpBq+2TzKpjipoCb1aFkxlr0CZYKmA8Zg=";
-+}
-diff --git a/pkgs/by-name/qq/qq/update.sh b/pkgs/by-name/qq/qq/update.sh
-new file mode 100755
-index 000000000000..777ea2a90103
---- /dev/null
-+++ b/pkgs/by-name/qq/qq/update.sh
-@@ -0,0 +1,31 @@
-+#! /usr/bin/env nix-shell
-+#! nix-shell -i bash --pure --keep GITHUB_TOKEN -p nix git curl cacert nix-prefetch-git jq
-+
-+set -euo pipefail
-+
-+cd $(readlink -e $(dirname "${BASH_SOURCE[0]}"))
-+
-+payload=$(curl https://im.qq.com/rainbow/linuxQQDownload | grep -oP "var params= \K\{.*\}(?=;)")
-+amd64_url=$(jq -r .x64DownloadUrl.deb <<< "$payload")
-+arm64_url=$(jq -r .armDownloadUrl.deb <<< "$payload")
-+
-+version=$(grep -oP "(?<=/QQ_).*(?=_[0-9]{6})" <<< "$amd64_url")
-+
-+amd64_hash=$(nix-prefetch-url $amd64_url)
-+arm64_hash=$(nix-prefetch-url $arm64_url)
-+
-+# use friendlier hashes
-+amd64_hash=$(nix hash to-sri --type sha256 "$amd64_hash")
-+arm64_hash=$(nix hash to-sri --type sha256 "$arm64_hash")
-+
-+cat >sources.nix <<EOF
-+# Generated by ./update.sh - do not update manually!
-+# Last updated: $(date +%F)
-+{
-+  version = "$version";
-+  amd64_url = "$amd64_url";
-+  arm64_url = "$arm64_url";
-+  arm64_hash = "$arm64_hash";
-+  amd64_hash = "$amd64_hash";
-+}
-+EOF
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index b88a723c156f..f104bd5d2456 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36283,8 +36283,6 @@ with pkgs;
- 
-   pysolfc = python3Packages.callPackage ../games/pysolfc { };
- 
--  qq = callPackage ../applications/networking/instant-messengers/qq { };
--
-   qqwing = callPackage ../games/qqwing { };
- 
-   quake3wrapper = callPackage ../games/quake3/wrapper { };
+  12 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+- open-webui
+- open-webui.dist
+- python311Packages.haystack-ai
+- python311Packages.haystack-ai.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python312Packages.haystack-ai
+- python312Packages.haystack-ai.dist
+- python312Packages.txtai
+- python312Packages.txtai.dist
+
+  2 packages failed to build:
+
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+
+  126 packages built:
+
+- libretranslate (python312Packages.libretranslate)
+- libretranslate.dist (python312Packages.libretranslate.dist)
+- mokuro
+- mokuro.dist
+- python311Packages.accelerate
+- python311Packages.accelerate.dist
+- python311Packages.argos-translate-files
+- python311Packages.argos-translate-files.dist
+- python311Packages.argostranslate
+- python311Packages.argostranslate.dist
+- python311Packages.cleanlab
+- python311Packages.cleanlab.dist
+- python311Packages.ctranslate2
+- python311Packages.ctranslate2.dist
+- python311Packages.diffusers
+- python311Packages.diffusers.dist
+- python311Packages.effdet
+- python311Packages.effdet.dist
+- python311Packages.faster-whisper
+- python311Packages.faster-whisper.dist
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.libretranslate
+- python311Packages.libretranslate.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.manga-ocr
+- python311Packages.manga-ocr.dist
+- python311Packages.manifest-ml
+- python311Packages.manifest-ml.dist
+- python311Packages.open-clip-torch
+- python311Packages.open-clip-torch.dist
+- python311Packages.optimum
+- python311Packages.optimum.dist
+- python311Packages.outlines
+- python311Packages.outlines.dist
+- python311Packages.peft
+- python311Packages.peft.dist
+- python311Packages.safetensors
+- python311Packages.safetensors.dist
+- python311Packages.sentence-transformers
+- python311Packages.sentence-transformers.dist
+- python311Packages.skorch
+- python311Packages.skorch.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.stanza
+- python311Packages.stanza.dist
+- python311Packages.timm
+- python311Packages.timm.dist
+- python311Packages.tinygrad
+- python311Packages.tinygrad.dist
+- python311Packages.torchinfo
+- python311Packages.torchinfo.dist
+- python311Packages.transformers
+- python311Packages.transformers.dist
+- python311Packages.translatehtml
+- python311Packages.translatehtml.dist
+- python311Packages.txtai
+- python311Packages.txtai.dist
+- python312Packages.accelerate
+- python312Packages.accelerate.dist
+- python312Packages.argos-translate-files
+- python312Packages.argos-translate-files.dist
+- python312Packages.argostranslate
+- python312Packages.argostranslate.dist
+- python312Packages.ctranslate2
+- python312Packages.ctranslate2.dist
+- python312Packages.diffusers
+- python312Packages.diffusers.dist
+- python312Packages.effdet
+- python312Packages.effdet.dist
+- python312Packages.faster-whisper
+- python312Packages.faster-whisper.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.manga-ocr
+- python312Packages.manga-ocr.dist
+- python312Packages.manifest-ml
+- python312Packages.manifest-ml.dist
+- python312Packages.open-clip-torch
+- python312Packages.open-clip-torch.dist
+- python312Packages.optimum
+- python312Packages.optimum.dist
+- python312Packages.outlines
+- python312Packages.outlines.dist
+- python312Packages.peft
+- python312Packages.peft.dist
+- python312Packages.safetensors
+- python312Packages.safetensors.dist
+- python312Packages.sentence-transformers
+- python312Packages.sentence-transformers.dist
+- python312Packages.skorch
+- python312Packages.skorch.dist
+- python312Packages.stanza
+- python312Packages.stanza.dist
+- python312Packages.timm
+- python312Packages.timm.dist
+- python312Packages.tinygrad
+- python312Packages.tinygrad.dist
+- python312Packages.torchinfo
+- python312Packages.torchinfo.dist
+- python312Packages.transformers
+- python312Packages.transformers.dist
+- python312Packages.translatehtml
+- python312Packages.translatehtml.dist
+- rclip
+- rclip.dist
+- whisper-ctranslate2
+- whisper-ctranslate2.dist
+- wyoming-faster-whisper
+- wyoming-faster-whisper.dist

@@ -1,43 +1,19 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ut1999: fix library search paths on x86_64-linux
-Date: Mon, 05 Aug 2024 21:34:11 +0000
-Message-ID: <332577.patch.3489a438d48b@nixpkgs.nixlore.dev>
-In-Reply-To: <332577@nixpkgs.nixlore.dev>
-References: <332577@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyclonedx-python-lib: 7.5.0 -> 7.5.1
+Date: Mon, 05 Aug 2024 21:34:25 +0000
+Message-ID: <332564.r2219899248@nixpkgs.nixlore.dev>
+In-Reply-To: <332564@nixpkgs.nixlore.dev>
+References: <332564@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332577/commits/3489a438d48b73ae87dd1549e662cc188ea106da
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332564#pullrequestreview-2219899248
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Without the change the game fails to start as it fails to find it's
-shared objects as:
+Approved.
 
-    $ NIXPKGS_ALLOW_UNFREE=1 nix build -f. ut1999 && ./result/bin/ut1999
-    Object not found: Class Render.Render
-    History: UObject::SafeLoadError <- UObject::StaticLoadClass <- UGameEngine::Init <- InitEngine <- main
-    Exiting due to error
+Change looks good to me.
 
-After the change the game starts without problems.
----
- pkgs/by-name/ut/ut1999/package.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/ut/ut1999/package.nix b/pkgs/by-name/ut/ut1999/package.nix
-index 2e2652f41178..9604c4f51a53 100644
---- a/pkgs/by-name/ut/ut1999/package.nix
-+++ b/pkgs/by-name/ut/ut1999/package.nix
-@@ -102,8 +102,9 @@ in stdenv.mkDerivation {
-     runHook postInstall
-   '';
- 
--  # .so files in the SystemARM64 directory are not loaded properly on aarch64-linux
--  appendRunpaths = lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
-+  # Bring in game's .so files into lookup. Otherwise game fails to start
-+  # as: `Object not found: Class Render.Render`
-+  appendRunpaths = [
-     "${placeholder "out"}/${systemDir}"
-   ];
- 
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

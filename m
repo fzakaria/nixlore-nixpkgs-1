@@ -1,50 +1,290 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fastfetch: 2.20.0 -> 2.21.0
-Date: Mon, 05 Aug 2024 11:53:55 +0000
-Message-ID: <332464@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fastfetch: applied nixfmt
+Date: Mon, 05 Aug 2024 11:53:56 +0000
+Message-ID: <332464.patch.05ea6fe87180@nixpkgs.nixlore.dev>
+In-Reply-To: <332464@nixpkgs.nixlore.dev>
+References: <332464@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332464/commits/05ea6fe871801d4b6d52637f48704a968df060c5
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes #332426
-
-[Release notes](https://github.com/fastfetch-cli/fastfetch/releases/tag/2.21.0)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fa/fastfetch/package.nix | 242 ++++++++++++++------------
+ 1 file changed, 126 insertions(+), 116 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332464
-base-commit: 51667289564f065c3e4a56474d15aa0979449ef5
+diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
+index d11bc1cc21eb..f8e72cba0d4f 100644
+--- a/pkgs/by-name/fa/fastfetch/package.nix
++++ b/pkgs/by-name/fa/fastfetch/package.nix
+@@ -1,46 +1,47 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, chafa
+-, cmake
+-, darwin
+-, dbus
+-, dconf
+-, ddcutil
+-, glib
+-, hwdata
+-, imagemagick_light
+-, libXrandr
+-, libdrm
+-, libglvnd
+-, libpulseaudio
+-, libselinux
+-, libsepol
+-, libxcb
+-, makeBinaryWrapper
+-, networkmanager
+-, nix-update-script
+-, ocl-icd
+-, opencl-headers
+-, overrideSDK
+-, pcre
+-, pcre2
+-, pkg-config
+-, python3
+-, rpm
+-, sqlite
+-, testers
+-, util-linux
+-, vulkan-loader
+-, wayland
+-, xfce
+-, xorg
+-, yyjson
+-, zlib
+-, rpmSupport ? false
+-, vulkanSupport ? true
+-, waylandSupport ? true
+-, x11Support ? true
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  chafa,
++  cmake,
++  darwin,
++  dbus,
++  dconf,
++  ddcutil,
++  glib,
++  hwdata,
++  imagemagick_light,
++  libXrandr,
++  libdrm,
++  libglvnd,
++  libpulseaudio,
++  libselinux,
++  libsepol,
++  libxcb,
++  makeBinaryWrapper,
++  networkmanager,
++  nix-update-script,
++  ocl-icd,
++  opencl-headers,
++  overrideSDK,
++  pcre,
++  pcre2,
++  pkg-config,
++  python3,
++  rpm,
++  sqlite,
++  testers,
++  util-linux,
++  vulkan-loader,
++  wayland,
++  xfce,
++  xorg,
++  yyjson,
++  zlib,
++  rpmSupport ? false,
++  vulkanSupport ? true,
++  waylandSupport ? true,
++  x11Support ? true,
+ }:
+ let
+   stdenv' = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
+@@ -56,7 +57,10 @@ stdenv'.mkDerivation (finalAttrs: {
+     hash = "sha256-8N2BG9eTZpAvnc1wiG6p7GJSCPfZ+NTbz8kLGPRg5HU=";
+   };
+ 
+-  outputs = [ "out" "man" ];
++  outputs = [
++    "out"
++    "man"
++  ];
+ 
+   nativeBuildInputs = [
+     cmake
+@@ -65,79 +69,84 @@ stdenv'.mkDerivation (finalAttrs: {
+     python3
+   ];
+ 
+-  buildInputs = [
+-    chafa
+-    imagemagick_light
+-    pcre
+-    pcre2
+-    sqlite
+-    yyjson
+-  ] ++ lib.optionals stdenv.isLinux [
+-    dbus
+-    dconf
+-    ddcutil
+-    glib
+-    hwdata
+-    libdrm
+-    libpulseaudio
+-    libselinux
+-    libsepol
+-    networkmanager
+-    ocl-icd
+-    opencl-headers
+-    util-linux
+-    zlib
+-  ] ++ lib.optionals rpmSupport [
+-    rpm
+-  ] ++ lib.optionals vulkanSupport [
+-    vulkan-loader
+-  ] ++ lib.optionals waylandSupport [
+-    wayland
+-  ] ++ lib.optionals x11Support [
+-    libXrandr
+-    libglvnd
+-    libxcb
+-    xorg.libXau
+-    xorg.libXdmcp
+-    xorg.libXext
+-  ] ++ lib.optionals (x11Support && (!stdenv.isDarwin)) [
+-    xfce.xfconf
+-  ] ++ lib.optionals stdenv.isDarwin (with darwin.apple_sdk_11_0.frameworks; [
+-    Apple80211
+-    AppKit
+-    AVFoundation
+-    Cocoa
+-    CoreDisplay
+-    CoreVideo
+-    CoreWLAN
+-    DisplayServices
+-    IOBluetooth
+-    MediaRemote
+-    OpenCL
+-    SystemConfiguration
+-    darwin.moltenvk
+-  ]);
++  buildInputs =
++    [
++      chafa
++      imagemagick_light
++      pcre
++      pcre2
++      sqlite
++      yyjson
++    ]
++    ++ lib.optionals stdenv.isLinux [
++      dbus
++      dconf
++      ddcutil
++      glib
++      hwdata
++      libdrm
++      libpulseaudio
++      libselinux
++      libsepol
++      networkmanager
++      ocl-icd
++      opencl-headers
++      util-linux
++      zlib
++    ]
++    ++ lib.optionals rpmSupport [ rpm ]
++    ++ lib.optionals vulkanSupport [ vulkan-loader ]
++    ++ lib.optionals waylandSupport [ wayland ]
++    ++ lib.optionals x11Support [
++      libXrandr
++      libglvnd
++      libxcb
++      xorg.libXau
++      xorg.libXdmcp
++      xorg.libXext
++    ]
++    ++ lib.optionals (x11Support && (!stdenv.isDarwin)) [ xfce.xfconf ]
++    ++ lib.optionals stdenv.isDarwin (
++      with darwin.apple_sdk_11_0.frameworks;
++      [
++        Apple80211
++        AppKit
++        AVFoundation
++        Cocoa
++        CoreDisplay
++        CoreVideo
++        CoreWLAN
++        DisplayServices
++        IOBluetooth
++        MediaRemote
++        OpenCL
++        SystemConfiguration
++        darwin.moltenvk
++      ]
++    );
+ 
+-  cmakeFlags = [
+-    (lib.cmakeOptionType "filepath" "CMAKE_INSTALL_SYSCONFDIR" "${placeholder "out"}/etc")
+-    (lib.cmakeBool "ENABLE_DIRECTX_HEADERS" false)
+-    (lib.cmakeBool "ENABLE_DRM" false)
+-    (lib.cmakeBool "ENABLE_IMAGEMAGICK6" false)
+-    (lib.cmakeBool "ENABLE_OSMESA" false)
+-    (lib.cmakeBool "ENABLE_SYSTEM_YYJSON" true)
+-    (lib.cmakeBool "ENABLE_GLX" x11Support)
+-    (lib.cmakeBool "ENABLE_RPM" rpmSupport)
+-    (lib.cmakeBool "ENABLE_VULKAN" x11Support)
+-    (lib.cmakeBool "ENABLE_WAYLAND" waylandSupport)
+-    (lib.cmakeBool "ENABLE_X11" x11Support)
+-    (lib.cmakeBool "ENABLE_XCB" x11Support)
+-    (lib.cmakeBool "ENABLE_XCB_RANDR" x11Support)
+-    (lib.cmakeBool "ENABLE_XFCONF" (x11Support && (!stdenv.isDarwin)))
+-    (lib.cmakeBool "ENABLE_XRANDR" x11Support)
+-  ] ++ lib.optionals stdenv.isLinux [
+-    (lib.cmakeOptionType "filepath" "CUSTOM_PCI_IDS_PATH" "${hwdata}/share/hwdata/pci.ids")
+-    (lib.cmakeOptionType "filepath" "CUSTOM_AMDGPU_IDS_PATH" "${libdrm}/share/libdrm/amdgpu.ids")
+-  ];
++  cmakeFlags =
++    [
++      (lib.cmakeOptionType "filepath" "CMAKE_INSTALL_SYSCONFDIR" "${placeholder "out"}/etc")
++      (lib.cmakeBool "ENABLE_DIRECTX_HEADERS" false)
++      (lib.cmakeBool "ENABLE_DRM" false)
++      (lib.cmakeBool "ENABLE_IMAGEMAGICK6" false)
++      (lib.cmakeBool "ENABLE_OSMESA" false)
++      (lib.cmakeBool "ENABLE_SYSTEM_YYJSON" true)
++      (lib.cmakeBool "ENABLE_GLX" x11Support)
++      (lib.cmakeBool "ENABLE_RPM" rpmSupport)
++      (lib.cmakeBool "ENABLE_VULKAN" x11Support)
++      (lib.cmakeBool "ENABLE_WAYLAND" waylandSupport)
++      (lib.cmakeBool "ENABLE_X11" x11Support)
++      (lib.cmakeBool "ENABLE_XCB" x11Support)
++      (lib.cmakeBool "ENABLE_XCB_RANDR" x11Support)
++      (lib.cmakeBool "ENABLE_XFCONF" (x11Support && (!stdenv.isDarwin)))
++      (lib.cmakeBool "ENABLE_XRANDR" x11Support)
++    ]
++    ++ lib.optionals stdenv.isLinux [
++      (lib.cmakeOptionType "filepath" "CUSTOM_PCI_IDS_PATH" "${hwdata}/share/hwdata/pci.ids")
++      (lib.cmakeOptionType "filepath" "CUSTOM_AMDGPU_IDS_PATH" "${libdrm}/share/libdrm/amdgpu.ids")
++    ];
+ 
+   postPatch = ''
+     substituteInPlace completions/fastfetch.fish --replace-fail python3 '${python3.interpreter}'
+@@ -162,6 +171,7 @@ stdenv'.mkDerivation (finalAttrs: {
+   meta = {
+     description = "Like neofetch, but much faster because written in C";
+     homepage = "https://github.com/fastfetch-cli/fastfetch";
++    changelog = "https://github.com/fastfetch-cli/fastfetch/releases/tag/${finalAttrs.version}";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ khaneliman ];
+     platforms = lib.platforms.all;

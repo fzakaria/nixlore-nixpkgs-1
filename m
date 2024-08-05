@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "PedroHLC" <PedroHLC@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dokuwiki: 2024-02-06a -> 2024-02-06b
-Date: Mon, 05 Aug 2024 12:54:16 +0000
-Message-ID: <332474.patch.fb021728cd87@nixpkgs.nixlore.dev>
-In-Reply-To: <332474@nixpkgs.nixlore.dev>
-References: <332474@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 24.1.6 -> 24.2.1, now with 100% less Libgbm Thing(tm)
+Date: Mon, 05 Aug 2024 12:56:05 +0000
+Message-ID: <332413.r2218927736@nixpkgs.nixlore.dev>
+In-Reply-To: <332413@nixpkgs.nixlore.dev>
+References: <332413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332474/commits/fb021728cd87594f8f804169a35ddb1499d03a94
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332413#pullrequestreview-2218927736
+X-GitHub-Login: PedroHLC
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/dokuwiki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff LGTM, when possible I'm going to start to test this (patch and updated outputs) with my user base.
 
-diff --git a/pkgs/servers/web-apps/dokuwiki/default.nix b/pkgs/servers/web-apps/dokuwiki/default.nix
-index 658fed9de369..a08b15f3bfb7 100644
---- a/pkgs/servers/web-apps/dokuwiki/default.nix
-+++ b/pkgs/servers/web-apps/dokuwiki/default.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "dokuwiki";
--  version = "2024-02-06a";
-+  version = "2024-02-06b";
- 
-   src = fetchFromGitHub {
-     owner = "dokuwiki";
-     repo = pname;
-     rev = "release-${version}";
--    sha256 = "sha256-gAoEUskTTbcpHgDUBSsAv6QQDvPuxQ1jXZ4TTKrjWIU=";
-+    sha256 = "sha256-jrxsVBStvRxHCAOGVUkqtzE75wRBiVR+KxSCNuI2vnk=";
-   };
- 
-   preload = writeText "preload.php" ''
+But I think this patch deserves some explanation on “what it does?”, “why?”, and “how it achieves that?”. (A short paragraph should be enough)

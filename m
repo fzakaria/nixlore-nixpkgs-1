@@ -1,36 +1,46 @@
-From: "motiejus" <motiejus@users.noreply.github.com>
+From: =?utf-8?q?Motiejus_Jak=C5=A1tys?= <motiejus@jakstys.lt>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] compressDrv: get rid of unneeded extra params
-Date: Mon, 05 Aug 2024 20:22:12 +0000
-Message-ID: <332558@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] compressDrv: get rid of unneeded extra params
+Date: Mon, 05 Aug 2024 20:22:13 +0000
+Message-ID: <332558.patch.6b70cde2443b@nixpkgs.nixlore.dev>
+In-Reply-To: <332558@nixpkgs.nixlore.dev>
+References: <332558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332558
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332558/commits/6b70cde2443bf2ad64cf071fbb62bba5542aa3a8
 X-GitHub-Login: motiejus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a leftover from the original versions of #292324. Reduces the API surface to not accept accidental arguments.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This is a leftover from the original versions of #292324. Reduces the
+API surface to not accept accidental arguments.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/332558
-base-commit: 67215254e445e6830a169eccfb8120cb1d60d06c
+ pkgs/build-support/compress-drv/default.nix | 2 +-
+ pkgs/build-support/compress-drv/web.nix     | 1 -
+ 2 files changed, 1 insertion(+), 2 deletions(-)
+
+diff --git a/pkgs/build-support/compress-drv/default.nix b/pkgs/build-support/compress-drv/default.nix
+index f5507cb3d3ed..e583eeb581a0 100644
+--- a/pkgs/build-support/compress-drv/default.nix
++++ b/pkgs/build-support/compress-drv/default.nix
+@@ -36,7 +36,7 @@
+   examples.
+ */
+ drv:
+-{ formats, compressors, ... }:
++{ formats, compressors }:
+ let
+   validProg =
+     ext: prog:
+diff --git a/pkgs/build-support/compress-drv/web.nix b/pkgs/build-support/compress-drv/web.nix
+index 6ee15e87d13b..548db3245edf 100644
+--- a/pkgs/build-support/compress-drv/web.nix
++++ b/pkgs/build-support/compress-drv/web.nix
+@@ -95,7 +95,6 @@ drv:
+     "gz" = "${zopfli}/bin/zopfli --keep {}";
+     "br" = "${brotli}/bin/brotli --keep --no-copy-stat {}";
+   },
+-  ...
+ }:
+ compressDrv drv {
+   formats = formats ++ extraFormats;

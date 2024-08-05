@@ -1,40 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: support solarlog component
-Date: Mon, 05 Aug 2024 10:31:24 +0000
-Message-ID: <332453.patch.ffb4e267dba8@nixpkgs.nixlore.dev>
-In-Reply-To: <332453@nixpkgs.nixlore.dev>
-References: <332453@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flyctl: 0.2.101 -> 0.2.104
+Date: Mon, 05 Aug 2024 10:35:18 +0000
+Message-ID: <332357.r2218651059@nixpkgs.nixlore.dev>
+In-Reply-To: <332357@nixpkgs.nixlore.dev>
+References: <332357@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332453/commits/ffb4e267dba848fddc9c342bd229fd4010d50cbe
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332357#pullrequestreview-2218651059
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 704801e3c524..29fc59f3765f 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -4193,7 +4193,8 @@
-     "solaredge_local" = ps: with ps; [
-     ]; # missing inputs: solaredge-local
-     "solarlog" = ps: with ps; [
--    ]; # missing inputs: solarlog_cli
-+      solarlog-cli
-+    ];
-     "solax" = ps: with ps; [
-       solax
-     ];
-@@ -5892,6 +5893,7 @@
-     "snmp"
-     "snooz"
-     "solaredge"
-+    "solarlog"
-     "solax"
-     "soma"
-     "somfy_mylink"
+Reviewed-by: teutat3s <teutat3s@users.noreply.github.com>

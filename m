@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] firedragon: init at 11.20.0-1
-Date: Mon, 05 Aug 2024 11:25:32 +0000
-Message-ID: <332242.c2268841548@nixpkgs.nixlore.dev>
-In-Reply-To: <332242@nixpkgs.nixlore.dev>
-References: <332242@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.23.0 -> 1.23.1
+Date: Mon, 05 Aug 2024 11:28:21 +0000
+Message-ID: <332380.c2268846535@nixpkgs.nixlore.dev>
+In-Reply-To: <332380@nixpkgs.nixlore.dev>
+References: <332380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332242#issuecomment-2268841548
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332380#issuecomment-2268846535
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not a fan of adding more browser forks. They are not exactly cheap to build and likely don't attract a large enough user base to justify building them every other day.
+@NixOS/nixpkgs-merge-bot merge

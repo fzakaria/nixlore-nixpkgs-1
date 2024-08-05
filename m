@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] astro-language-server: init at 2.10.0
-Date: Fri, 02 Aug 2024 06:21:39 +0000
-Message-ID: <309100.closed.1722579699@nixpkgs.nixlore.dev>
-In-Reply-To: <309100@nixpkgs.nixlore.dev>
-References: <309100@nixpkgs.nixlore.dev>
+Subject: Re: plymouth 24.004.60 segmentation fault
+Date: Mon, 05 Aug 2024 15:48:52 +0000
+Message-ID: <309259.c2269389425@nixpkgs.nixlore.dev>
+In-Reply-To: <309259@nixpkgs.nixlore.dev>
+References: <309259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309100
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309259#issuecomment-2269389425
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This usually happens when the password prompt times out and the kernel crashes because it has no kernel. Do you have such timeout configured?

@@ -1,21 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nf-core: init at 2.12.1
-Date: Mon, 05 Aug 2024 06:26:13 +0000
-Message-ID: <286496.c2268270616@nixpkgs.nixlore.dev>
-In-Reply-To: <286496@nixpkgs.nixlore.dev>
-References: <286496@nixpkgs.nixlore.dev>
+Date: Mon, 05 Aug 2024 14:05:45 +0000
+Message-ID: <286496.rc1704177595@nixpkgs.nixlore.dev>
+In-Reply-To: <286496.r2219103579@nixpkgs.nixlore.dev>
+References: <286496@nixpkgs.nixlore.dev> <286496.r2219103579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286496#issuecomment-2268270616
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286496#discussion_r1704177595
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@edmundmiller note what I wrote to you earlier:
+> diff --git a/pkgs/by-name/nf/nf-core/default.nix b/pkgs/by-name/nf/nf-core/default.nix
 
-> You should squash the commits in such a way that every package gets a single `init` commit, and the order of commits is such that Nixpkgs is able to evaluate correctly after every commit.
-> 
-> Other then that, looks good to me.
-
-That is not done nor here nor in #284361. Please note also the ofborg evaluation error.
+This file is not necessary because we have an entry in `top-level/all-packages.nix`.

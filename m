@@ -1,17 +1,17 @@
-From: "anthonyroussel" <anthonyroussel@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] pythonPackages: Add OpenStack Octavia client and Neutron bindings
-Date: Mon, 05 Aug 2024 11:11:01 +0000
-Message-ID: <322593.r2218717239@nixpkgs.nixlore.dev>
-In-Reply-To: <322593@nixpkgs.nixlore.dev>
-References: <322593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/fedimintd: init services
+Date: Mon, 05 Aug 2024 20:20:39 +0000
+Message-ID: <322815.c2269848678@nixpkgs.nixlore.dev>
+In-Reply-To: <322815@nixpkgs.nixlore.dev>
+References: <322815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322593#pullrequestreview-2218717239
-X-GitHub-Login: anthonyroussel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322815#issuecomment-2269848678
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: anthonyroussel <anthonyroussel@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1887

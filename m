@@ -1,27 +1,16 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] add nixos/ly module and package update
-Date: Sun, 04 Aug 2024 23:37:09 +0000
-Message-ID: <297434.rc1703417312@nixpkgs.nixlore.dev>
-In-Reply-To: <297434.rc1666090021@nixpkgs.nixlore.dev>
-References: <297434@nixpkgs.nixlore.dev> <297434.rc1666090021@nixpkgs.nixlore.dev>
+Date: Mon, 05 Aug 2024 00:12:35 +0000
+Message-ID: <297434.c2267958358@nixpkgs.nixlore.dev>
+In-Reply-To: <297434@nixpkgs.nixlore.dev>
+References: <297434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#discussion_r1703417312
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#issuecomment-2267958358
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/display-managers/ly/default.nix b/pkgs/applications/display-managers/ly/default.nix
-> @@ -1,24 +1,29 @@
-> [...]
->      owner = "fairyglade";
->      repo = "ly";
-> -    rev = "v${version}";
-> -    hash = "sha256-78XD6DK9aQi8hITWJWnFZ3U9zWTcuw3vtRiU3Lhu7O4=";
-> -    fetchSubmodules = true;
-> +    rev = "v1.0.0";
-> +    hash = "sha256-IwZ9QWVrQz/DIIcR4XOW5q54gYDFn5prmujnS3sSquc=";
->    };
-
-CC @Vonfry.
+![image](https://github.com/user-attachments/assets/1e007666-7ef7-4f6a-acb0-c48ec04041fe)
+![image](https://github.com/user-attachments/assets/78502a50-3840-4178-bd34-8fa013c0e736)

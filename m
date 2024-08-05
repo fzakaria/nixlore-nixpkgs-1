@@ -1,19 +1,22 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vcv-rack: 2.6.0 -> 2.6.6; add darwin support; modernize
-Date: Mon, 05 Aug 2024 00:06:08 +0000
-Message-ID: <332358.c2267954603@nixpkgs.nixlore.dev>
-In-Reply-To: <332358@nixpkgs.nixlore.dev>
-References: <332358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] miniflux: fix panic on youtube channel feed discovery
+Date: Mon, 05 Aug 2024 00:09:58 +0000
+Message-ID: <332359.r2217844761@nixpkgs.nixlore.dev>
+In-Reply-To: <332359@nixpkgs.nixlore.dev>
+References: <332359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332358#issuecomment-2267954603
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332359#pullrequestreview-2217844761
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332358` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Sure, why not.
+Builds and the tests pass locally.
 
-- vcv-rack
+LGTM
+
+Reviewed-by: emilylange <emilylange@users.noreply.github.com>

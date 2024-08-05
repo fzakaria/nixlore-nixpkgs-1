@@ -1,79 +1,33 @@
-From: "J" <j@openmesh.network>
+From: "harrys522" <hsackman@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] Ensure both testing and production uses of iPXE/netboot permit setting admin service vars for dynamic configuration
-Date: Mon, 05 Aug 2024 04:07:29 +0000
-Message-ID: <332392.patch.b13c8f1ee32d@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] update admin service
+Date: Mon, 05 Aug 2024 04:07:30 +0000
+Message-ID: <332392.patch.6ecc9cdd7373@nixpkgs.nixlore.dev>
 In-Reply-To: <332392@nixpkgs.nixlore.dev>
 References: <332392@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332392/commits/b13c8f1ee32d2bb3d2bf7af49d197cc504c1ff95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332392/commits/6ecc9cdd737317dff906ff5592e0651a0cd4fe85
 X-GitHub-Login: harrys522
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- README.md                          |  2 +-
- systems/custom-formats/netboot.nix | 25 ++++++++++++++++++++-----
- 2 files changed, 21 insertions(+), 6 deletions(-)
+ repo/pkgs/openmesh/xnode/admin/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/README.md b/README.md
-index 03e272bc968a..f93a7e950953 100644
---- a/README.md
-+++ b/README.md
-@@ -13,7 +13,7 @@ You must have the nix package installed for this build to work.
- make clean netboot
- cd result
- python3 -m http.server&
--qemu-system-x86_64 -enable-kvm -m 4G -cpu core2duo -serial mon:stdio -net user,bootfile="http://127.0.0.1:8000/ipxe" -net nic -msg timestamp=on
-+qemu-system-x86_64 -enable-kvm -m 4G -cpu core2duo -serial mon:stdio -net user,bootfile="http://127.0.0.1:8000/ipxe_test_entrypoint" -net nic -msg timestamp=on
- ```
+diff --git a/repo/pkgs/openmesh/xnode/admin/default.nix b/repo/pkgs/openmesh/xnode/admin/default.nix
+index 2908115dfd23..ce3423ac4d1b 100644
+--- a/repo/pkgs/openmesh/xnode/admin/default.nix
++++ b/repo/pkgs/openmesh/xnode/admin/default.nix
+@@ -8,8 +8,8 @@ pkgs.python3Packages.buildPythonPackage rec {
+   src = pkgs.fetchFromGitHub {
+     owner = "Openmesh-Network";
+     repo = pname;
+-    rev = "48f7724fe62308465572dc1d53842776b4a2dcdd";
+-    sha256 = "19vmk9fxm3q0x6as2rrcr1dcrf68v1xwf1dbrphh98ivnqb4yfym";
++    rev = "b3ea84ac6d095dfaf260976dd04a84d2cd77c21c";
++    sha256 = "1q14lvppzyimmrpnmznxycv0x0k0d86h9v2mm7wyg9wqw45c1ypw";
+   };
  
- ### FEATURE: SSH-Keys
-diff --git a/systems/custom-formats/netboot.nix b/systems/custom-formats/netboot.nix
-index 7f62e2c78e85..08b4c413ed65 100644
---- a/systems/custom-formats/netboot.nix
-+++ b/systems/custom-formats/netboot.nix
-@@ -9,22 +9,37 @@
-       mkdir $out
-       cp ${config.system.build.kernel}/${config.system.boot.loader.kernelFile} $out/kernel
-       cp ${config.system.build.netbootRamdisk}/initrd $out/initrd
-+      cp ${config.system.build.ipxe_test_entrypoint_script} $out/ipxe_test_entrypoint
-       cp ${config.system.build.ipxe_script} $out/ipxe
-       echo "init=${builtins.unsafeDiscardStringContext config.system.build.toplevel}/init ${toString config.boot.kernelParams}" > $out/cmdline
- 
-       nuke-refs $out/kernel
-     '';
--    xnode_version = "0";
--    xnode_uuid = "d9be30bf-1501-446d-8815-23fcb37a375c"; # XU Controller inserts these already
--    xnode_access_token = "RQ7YYfRP2J8BNkNDDQu5Kp8oLC1ajZMNLDtRYxLX8ylhFeImgq1RLvzp6FYOqa1B";
-+
-+    ipxe_test_entrypoint_script = pkgs.writeTextFile {
-+      executable = false;
-+      name = "ipxe_test_entrypoint";
-+
-+      text = ''
-+        #!ipxe
-+        set xnode_version 0
-+        set xnode_uuid d9be30bf-1501-446d-8815-23fcb37a375c
-+        set xnode_access_token RQ7YYfRP2J8BNkNDDQu5Kp8oLC1ajZMNLDtRYxLX8ylhFeImgq1RLvzp6FYOqa1B
-+        chain http://127.0.0.1:8000/ipxe
-+      '';
-+    };
-+
-     ipxe_script = pkgs.writeTextFile {
-       executable = false;
-       name = "ipxe";
- 
-       text = ''
-         #!ipxe
--        # TODO: MAKE CONFIGURABLE WITH iPXE VARS for CHAINLOAD
--        kernel http://127.0.0.1:8000/kernel initrd=initrd init=${builtins.unsafeDiscardStringContext config.system.build.toplevel}/init ${toString config.boot.kernelParams} -- XNODE_VERSION=${xnode_version} XNODE_UUID=${xnode_uuid} XNODE_ACCESS_TOKEN=${xnode_access_token}
-+        # Admin Service Expects the following to be set for initialisation in the chainloading iPXE script:
-+        #   - xnode_version
-+        #   - xnode_uuid
-+        #   - xnode_access_token
-+        kernel http://127.0.0.1:8000/kernel initrd=initrd init=${builtins.unsafeDiscardStringContext config.system.build.toplevel}/init ${toString config.boot.kernelParams} -- XNODE_VERSION=''${xnode_version} XNODE_UUID=''${xnode_uuid} XNODE_ACCESS_TOKEN=''${xnode_access_token}
-         initrd http://127.0.0.1:8000/initrd
-         boot
-       '';
+   nativeBuildInputs = [

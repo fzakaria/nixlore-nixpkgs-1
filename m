@@ -1,17 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Update octoprint plugins
-Date: Mon, 05 Aug 2024 17:05:58 +0000
-Message-ID: <319931.r2219486980@nixpkgs.nixlore.dev>
-In-Reply-To: <319931@nixpkgs.nixlore.dev>
-References: <319931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cypress: 13.2.0 -> 13.11.0
+Date: Mon, 05 Aug 2024 17:25:50 +0000
+Message-ID: <319676.c2269556916@nixpkgs.nixlore.dev>
+In-Reply-To: <319676@nixpkgs.nixlore.dev>
+References: <319676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319931#pullrequestreview-2219486980
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319676#issuecomment-2269556916
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Looks good to me. Just a few nitpicks
+Thanks for your PR. This has been superseded by https://github.com/NixOS/nixpkgs/pull/332513

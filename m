@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: sommelier
-Date: Mon, 05 Aug 2024 20:42:19 +0000
-Message-ID: <332332.c2269882772@nixpkgs.nixlore.dev>
-In-Reply-To: <332332@nixpkgs.nixlore.dev>
-References: <332332@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wire-desktop: linux 3.35.3348 -> 3.36.3462
+Date: Mon, 05 Aug 2024 20:42:38 +0000
+Message-ID: <332247.merged.1722890558@nixpkgs.nixlore.dev>
+In-Reply-To: <332247@nixpkgs.nixlore.dev>
+References: <332247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332332#issuecomment-2269882772
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332247
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bisected to wayland commit [`2a91f01`](https://gitlab.freedesktop.org/wayland/wayland/-/commit/2a91f01`) ("util: simplify wl_fixed_from_double()").  This should probably be reported to Sommelier upstream.
+Merged into master as 5a50925083df780457a1fa5eb2f5f2d2f30bcda3.

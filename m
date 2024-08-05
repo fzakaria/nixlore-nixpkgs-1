@@ -1,17 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hamrs: init at 1.0.7
-Date: Mon, 05 Aug 2024 03:37:48 +0000
-Message-ID: <330745.c2268109528@nixpkgs.nixlore.dev>
-In-Reply-To: <330745@nixpkgs.nixlore.dev>
-References: <330745@nixpkgs.nixlore.dev>
+Subject: Re: nixos-rebuild repl broken with channels
+Date: Mon, 05 Aug 2024 03:39:31 +0000
+Message-ID: <330904.c2268110743@nixpkgs.nixlore.dev>
+In-Reply-To: <330904@nixpkgs.nixlore.dev>
+References: <330904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330745#issuecomment-2268109528
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330904#issuecomment-2268110743
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since Nixpkgs is fairly particular about commit messages, you are going to need to squash & rebase these changes into the following two commits:
-1. `maintainers: add jhollowe` (just add yourself to the maintainers list)
-2. `hamrs: init at 1.0.7` (add the new package and specify yourself as a maintainer of it)
+Did you try it and did it work? If so, feel free to shoot a PR with that patch.

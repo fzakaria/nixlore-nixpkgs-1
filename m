@@ -1,54 +1,39 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] jrl-cmakemodules: 0-unstable-2024-05-22 -> 0-unstable-2024-08-05
-Date: Mon, 05 Aug 2024 10:13:03 +0000
-Message-ID: <332451@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jrl-cmakemodules: 0-unstable-2024-05-22 -> 0-unstable-2024-08-05
+Date: Mon, 05 Aug 2024 10:13:04 +0000
+Message-ID: <332451.patch.eb63930ce61d@nixpkgs.nixlore.dev>
+In-Reply-To: <332451@nixpkgs.nixlore.dev>
+References: <332451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332451
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332451/commits/eb63930ce61dd309e986170f2e6201474f940dbb
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The main change is a new workspace setup, which allow multiple projects depending on jrl-cmakemodules to be used in the same CMake (meta) project: https://github.com/jrl-umi3218/jrl-cmakemodules/pull/701
-
-Other simpler updates are:
-- sdfformat: update with latest versions
-- python: look for Numpy to fill Python_NumPy_INCLUDE_DIR hint
-- find-external: remove prefix & suffix from library names (to allow use with macos .dylib)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/jr/jrl-cmakemodules/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332451
-base-commit: 0a7eaa55ccaa5103f44a9a4e3e0b06e5314a6401
+diff --git a/pkgs/by-name/jr/jrl-cmakemodules/package.nix b/pkgs/by-name/jr/jrl-cmakemodules/package.nix
+index 149b25c1aee9..8dc01688de66 100644
+--- a/pkgs/by-name/jr/jrl-cmakemodules/package.nix
++++ b/pkgs/by-name/jr/jrl-cmakemodules/package.nix
+@@ -7,13 +7,13 @@
+ 
+ stdenv.mkDerivation {
+   pname = "jrl-cmakemodules";
+-  version = "0-unstable-2024-05-22";
++  version = "0-unstable-2024-08-05";
+ 
+   src = fetchFromGitHub {
+     owner = "jrl-umi3218";
+     repo = "jrl-cmakemodules";
+-    rev = "dd3e4127f2b223496859fe05be02726e9d1a071b";
+-    hash = "sha256-ySMfops0Py1U+50LEGwgIwlzPUq/miusTxK7TIpQQXs=";
++    rev = "88d3cb561d1f9faa3c6281da7b2b8d6aa76b04d5";
++    hash = "sha256-3Su/tGtV39/tto1Hs5sgGgjpFWkBCvI2SZKqBIIDAjA=";
+   };
+ 
+   nativeBuildInputs = [ cmake ];

@@ -1,16 +1,43 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flyctl: 0.2.101 -> 0.2.104
+Subject: [PATCH 1/1] flyctl: 0.2.101 -> 0.2.104
 Date: Mon, 05 Aug 2024 19:40:08 +0000
-Message-ID: <332357.c2269781096@nixpkgs.nixlore.dev>
-In-Reply-To: <332357@nixpkgs.nixlore.dev>
-References: <332357@nixpkgs.nixlore.dev>
+Message-ID: <332548.patch.4a4d57ad6a49@nixpkgs.nixlore.dev>
+In-Reply-To: <332548@nixpkgs.nixlore.dev>
+References: <332548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332357#issuecomment-2269781096
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332548/commits/4a4d57ad6a494586c9811a2d7c3fcb60e092b4ba
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #332548
+(cherry picked from commit 94d463fd07c0e7415a716e1cb0a428a80ff7db1b)
+---
+ pkgs/development/web/flyctl/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
+index aeb4ee710079..2b9e137ad6e1 100644
+--- a/pkgs/development/web/flyctl/default.nix
++++ b/pkgs/development/web/flyctl/default.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "flyctl";
+-  version = "0.2.101";
++  version = "0.2.104";
+ 
+   src = fetchFromGitHub {
+     owner = "superfly";
+     repo = "flyctl";
+     rev = "v${version}";
+-    hash = "sha256-Ceep71qyQXX+UQzI7VP64WRk5wMF7QADxs3on75cBic=";
++    hash = "sha256-WMWOXgFsUOdN2MivOlfrN2X9RRiTp3iXv2D3hKGenWM=";
+   };
+ 
+-  vendorHash = "sha256-l1Pt1eMgj/ZlOhV/yOVnJek9qm86n3iTKIQi3B3Kweo=";
++  vendorHash = "sha256-Q9GQyIEdTp0ua7pa8sQth61lM149th96sFQesYHPvtI=";
+ 
+   subPackages = [ "." ];
+ 

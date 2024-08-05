@@ -1,22 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1203 -> 3.0.1204
-Date: Mon, 05 Aug 2024 12:14:26 +0000
-Message-ID: <332457.c2268930243@nixpkgs.nixlore.dev>
-In-Reply-To: <332457@nixpkgs.nixlore.dev>
-References: <332457@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-small: stop building amazon image
+Date: Mon, 05 Aug 2024 12:14:42 +0000
+Message-ID: <332339.c2268930687@nixpkgs.nixlore.dev>
+In-Reply-To: <332339@nixpkgs.nixlore.dev>
+References: <332339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332457#issuecomment-2268930243
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332339#issuecomment-2268930687
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332457` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.tencentcloud-sdk-python
-- python311Packages.tencentcloud-sdk-python.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
+It's in `unstable-small` channel now.

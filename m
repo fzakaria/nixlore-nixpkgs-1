@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ignite-cli: 28.5.0 -> 28.5.1
-Date: Mon, 05 Aug 2024 13:25:09 +0000
-Message-ID: <332483.patch.8171c87a1790@nixpkgs.nixlore.dev>
-In-Reply-To: <332483@nixpkgs.nixlore.dev>
-References: <332483@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mariadb: 1.1.4 -> 1.1.10
+Date: Mon, 05 Aug 2024 13:25:56 +0000
+Message-ID: <332473.rc1704120412@nixpkgs.nixlore.dev>
+In-Reply-To: <332473.patch.07d389332467@nixpkgs.nixlore.dev>
+References: <332473@nixpkgs.nixlore.dev> <332473.patch.07d389332467@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332483/commits/8171c87a179066936d28689d92779026bd465702
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332473#discussion_r1704120412
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ig/ignite-cli/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/mariadb/default.nix b/pkgs/development/python-modules/mariadb/default.nix
+> @@ -1,35 +1,43 @@
+> [...]
+> -  meta = with lib; {
+> +  meta = {
+>      description = "MariaDB Connector/Python";
+>      homepage = "https://github.com/mariadb-corporation/mariadb-connector-python";
+> -    license = licenses.lgpl21Only;
+> -    maintainers = with maintainers; [ vanilla ];
+> +    license = lib.licenses.lgpl21Plus;
+> +    maintainers = with lib.maintainers; [ ];
 
-diff --git a/pkgs/by-name/ig/ignite-cli/package.nix b/pkgs/by-name/ig/ignite-cli/package.nix
-index cbbc82593b80..9039db759dfb 100644
---- a/pkgs/by-name/ig/ignite-cli/package.nix
-+++ b/pkgs/by-name/ig/ignite-cli/package.nix
-@@ -8,13 +8,13 @@
- 
- buildGoModule rec {
-   pname = "ignite-cli";
--  version = "28.5.0";
-+  version = "28.5.1";
- 
-   src = fetchFromGitHub {
-     repo = "cli";
-     owner = "ignite";
-     rev = "v${version}";
--    hash = "sha256-s8RKlqIL1AjsqO+sOrWnAfHCpP1G7BFxnr5aHVe7Np4=";
-+    hash = "sha256-JgcLW+CoxLaz9WKGkSDpUEZJtEeP35LveW0B3arnNw0=";
-   };
- 
-   vendorHash = "sha256-NEjva9KDPz7rykqcKcTOwSKBR3n4oFSYARX/BQzhgqY=";
+@Pamplemousse?

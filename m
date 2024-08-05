@@ -1,42 +1,30 @@
 From: "peigongdsd" <peigong2013@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] yggdrasil: 0.5.6 -> 0.5.7
-Date: Mon, 05 Aug 2024 18:56:41 +0000
-Message-ID: <332539.patch.241e8188b180@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] yggdrasil: add peigongdsd as maintainer
+Date: Mon, 05 Aug 2024 18:56:42 +0000
+Message-ID: <332539.patch.d5a19f5e1904@nixpkgs.nixlore.dev>
 In-Reply-To: <332539@nixpkgs.nixlore.dev>
 References: <332539@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332539/commits/241e8188b1809537ea1516c818776761a114e2d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332539/commits/d5a19f5e190471d312bd6ec7928c666bc83ecb38
 X-GitHub-Login: peigongdsd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/yg/yggdrasil/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/yg/yggdrasil/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/yg/yggdrasil/package.nix b/pkgs/by-name/yg/yggdrasil/package.nix
-index 747328170622..e4dc72a0cf70 100644
+index e4dc72a0cf70..009e9e6af911 100644
 --- a/pkgs/by-name/yg/yggdrasil/package.nix
 +++ b/pkgs/by-name/yg/yggdrasil/package.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "yggdrasil";
--  version = "0.5.6";
-+  version = "0.5.7";
- 
-   src = fetchFromGitHub {
-     owner = "yggdrasil-network";
-     repo = "yggdrasil-go";
-     rev = "v${version}";
--    sha256 = "sha256-LiQKAkFN9JRdl7P3TMIzEeRxKBysidFWMWGGW8jEm/E=";
-+    sha256 = "sha256-hKgZejK7q0rySVBz3amC1wPhZsxCDexVECJWBMRQTDc=";
+@@ -30,6 +30,6 @@ buildGoModule rec {
+       "An experiment in scalable routing as an encrypted IPv6 overlay network";
+     homepage = "https://yggdrasil-network.github.io/";
+     license = licenses.lgpl3;
+-    maintainers = with maintainers; [ ehmry gazally lassulus ];
++    maintainers = with maintainers; [ ehmry gazally lassulus peigongdsd ];
    };
- 
--  vendorHash = "sha256-Bfq8AjOljSg/mWHUwTSKwslukW3aZXOFi4KigUsIogc=";
-+  vendorHash = "sha256-HBl30BnSERivIHb3dbfhDwwBvs3MUkltDf+R790vSGE=";
- 
-   subPackages = [ "cmd/genkeys" "cmd/yggdrasil" "cmd/yggdrasilctl" ];
- 
+ }

@@ -1,41 +1,30 @@
-From: "Marven11" <Marven11@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: vscode-extensions.nimlang.nimlang
-Date: Mon, 05 Aug 2024 06:24:58 +0000
-Message-ID: <332411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.graphrag: 0.1.1 -> 0.2.0, python312Packages.lancedb: 0.9.0 -> 0.11.0, python312Packages.pylance: 0.13.0 -> 0.15.0
+Date: Mon, 05 Aug 2024 06:28:03 +0000
+Message-ID: <332376.c2268272942@nixpkgs.nixlore.dev>
+In-Reply-To: <332376@nixpkgs.nixlore.dev>
+References: <332376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332411
-X-GitHub-Login: Marven11
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332376#issuecomment-2268272942
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 332376` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The official VSCode plugin of nim programming language, marked as `nimlang.nimlang` in vscode
+  12 packages built:
 
-**Metadata**
-
-* homepage URL: https://marketplace.visualstudio.com/items?itemName=nimlang.nimlang
-* source URL: https://github.com/nim-lang/vscode-nim
-* license: mit
-* platforms: unix, linux, darwin, ...
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-`buildVscodeMarketplaceExtension` works great in my config.
-
-```nix
-nimlang.nimlang = vscode-utils.buildVscodeMarketplaceExtension {
-  mktplcRef = {
-    name = "nimlang";
-    publisher = "nimlang";
-    version = "1.0.0";
-    hash = "sha256-U/b2ID5uCuKHhsfvYjTt9rSnpmoLPF5gb4KFG5M5t90=";
-  };
-};
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/332411
+- python311Packages.graphrag
+- python311Packages.graphrag.dist
+- python311Packages.lancedb
+- python311Packages.lancedb.dist
+- python311Packages.pylance
+- python311Packages.pylance.dist
+- python312Packages.graphrag
+- python312Packages.graphrag.dist
+- python312Packages.lancedb
+- python312Packages.lancedb.dist
+- python312Packages.pylance
+- python312Packages.pylance.dist

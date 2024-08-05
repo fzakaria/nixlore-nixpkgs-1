@@ -1,27 +1,29 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] vapoursynth-{eedi3,nnedi3cl,nnedi3,znedi3}: init
-Date: Mon, 05 Aug 2024 09:55:26 +0000
-Message-ID: <332285.rc1703864777@nixpkgs.nixlore.dev>
-In-Reply-To: <332285.patch.78e61aaed0ca@nixpkgs.nixlore.dev>
-References: <332285@nixpkgs.nixlore.dev> <332285.patch.78e61aaed0ca@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] radicle-node: 1.0.0-rc.12 -> 1.0.0-rc.13
+Date: Mon, 05 Aug 2024 09:57:08 +0000
+Message-ID: <332287.rc1703866803@nixpkgs.nixlore.dev>
+In-Reply-To: <332287.r2218577388@nixpkgs.nixlore.dev>
+References: <332287@nixpkgs.nixlore.dev> <332287.r2218577388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332285#discussion_r1703864777
-X-GitHub-Login: illdefined
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332287#discussion_r1703866803
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vapoursynth-eedi3/package.nix b/pkgs/by-name/va/vapoursynth-eedi3/package.nix
-> @@ -0,0 +1,56 @@
+> diff --git a/pkgs/by-name/ra/radicle-node/package.nix b/pkgs/by-name/ra/radicle-node/package.nix
+> @@ -18,15 +18,15 @@
 > [...]
-> +  mesonFlags = [ (lib.mesonBool "opencl" openclSupport) ];
-> +
-> +  meta = {
-> +    description = "Filter for VapourSynth";
-> +    homepage = "https://github.com/HomeOfVapourSynthEvolution/VapourSynth-EEDI3";
-> +    license = with lib.licenses; [ gpl2Plus ];
-> +    maintainers = with lib.maintainers; [ snaki ];
-> +    platforms = lib.platforms.x86_64;
+>    src = fetchgit {
+>      url = "https://seed.radicle.xyz/z3gqcJUoA1n9HaHKufZs5FCSGazv5.git";
+>      rev = "refs/namespaces/z6MksFqXN3Yhqk8pTJdUGLwATkRfQvwZXPqR2qMEhbS9wzpT/refs/tags/v${version}";
+> -    hash = "sha256-bXFhufmMgJ+bX4PASIUPmNQ2L5Y8LHJ+pLevpJAYkYc=";
+> +    hash = "sha256-6bJcJfNIe9idgQ/P5kYMklp9gLwkO8aXm5gfWkafScM=";
+>    };
+> -  cargoHash = "sha256-CAxy9J5bOPHedf6g7TEfM35F+Batom6g2V3k7CPC8Sk=";
+> +  cargoHash ="sha256-HI9ZwxkyepgD68s5E8289hEnI+UEDNKAZYbn9JG3Snk=";
 
-Looking at `meson.build`, I assumed at first that the plugin is not x86‐specific, but the code in `vectorclass` does not look like it would work on anything but x86, even if included unconditionally.
+```suggestion
+  cargoHash = "sha256-HI9ZwxkyepgD68s5E8289hEnI+UEDNKAZYbn9JG3Snk=";
+```

@@ -1,37 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] trafficserver: 9.2.4 -> 9.2.5
-Date: Mon, 05 Aug 2024 19:40:11 +0000
-Message-ID: <332549.patch.50e3d02a4697@nixpkgs.nixlore.dev>
-In-Reply-To: <332549@nixpkgs.nixlore.dev>
-References: <332549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dialect: 2.4.1 -> 2.4.2
+Date: Mon, 05 Aug 2024 19:41:54 +0000
+Message-ID: <332326.c2269783887@nixpkgs.nixlore.dev>
+In-Reply-To: <332326@nixpkgs.nixlore.dev>
+References: <332326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332549/commits/50e3d02a46978933462fe7fee3ea2df19400dd80
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332326#issuecomment-2269783887
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 616338ffeecd363913fd1bd598e0c6dcb3e38397)
----
- pkgs/servers/http/trafficserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+```
+/nix/store/64yq9nq141bgg4ivzb5n11v0bwsd9nv2-dialect-2.4.2/share/dialect/dialect/providers/modules/bing.py:82: SyntaxWarning: invalid escape sequence '\['
+  params = re.findall("var params_AbusePreventionHelper = \[(.*?)\];", data)[0]  # noqa
+```
 
-diff --git a/pkgs/servers/http/trafficserver/default.nix b/pkgs/servers/http/trafficserver/default.nix
-index 3a12a34c93f5..927ee7246c31 100644
---- a/pkgs/servers/http/trafficserver/default.nix
-+++ b/pkgs/servers/http/trafficserver/default.nix
-@@ -49,11 +49,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "trafficserver";
--  version = "9.2.4";
-+  version = "9.2.5";
- 
-   src = fetchzip {
-     url = "mirror://apache/trafficserver/trafficserver-${version}.tar.bz2";
--    hash = "sha256-oB3Wv4F6d0+lT1zIDUemgOJzwj+9Nz3uTklkXiWTBKg=";
-+    hash = "sha256-RwhTI31LyupkAbXHsNrjcJqUjVoVpX3/2Ofxl2NdasU=";
-   };
- 
-   # NOTE: The upstream README indicates that flex is needed for some features,
+(Also present in previous release)

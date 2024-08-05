@@ -1,19 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: systemd's udevadm fails in extra-utils
-Date: Mon, 05 Aug 2024 10:37:10 +0000
-Message-ID: <331907.c2268752836@nixpkgs.nixlore.dev>
-In-Reply-To: <331907@nixpkgs.nixlore.dev>
-References: <331907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] matrix-synapse: import tests in wrapper
+Date: Mon, 05 Aug 2024 10:52:37 +0000
+Message-ID: <331848.r2218684160@nixpkgs.nixlore.dev>
+In-Reply-To: <331848@nixpkgs.nixlore.dev>
+References: <331848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331907#issuecomment-2268752836
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331848#pullrequestreview-2218684160
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you provide some more context on what you're trying to do and what NixOS option you set?
+Approved.
 
-I assume you're talking about the `extraUtils` in  `nixos/modules/system/boot/stage-1.nix`, but that's a derivation providing some additional utilities to be present in the stage1. It's not executed in stage1 itself, but during the build, and invoking `udevadm` in there cannot work (as the build is sandboxed).
-
-But maybe I'm mis-guessing things, so please provide some context on what you're trying accomplish (the bigger picture), and how (config).
+Reviewed-by: Ma27 <Ma27@users.noreply.github.com>

@@ -1,48 +1,46 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] pretix: pin bleach at 5.0.1
-Date: Mon, 05 Aug 2024 15:25:19 +0000
-Message-ID: <332507.patch.081415aedf2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] pretix.plugins.zugferd: regenerate locale files
+Date: Mon, 05 Aug 2024 15:25:20 +0000
+Message-ID: <332507.patch.8ee3bf512b20@nixpkgs.nixlore.dev>
 In-Reply-To: <332507@nixpkgs.nixlore.dev>
 References: <332507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332507/commits/081415aedf2e508e1c827f9ec7724a3e5af3b646
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332507/commits/8ee3bf512b202507ef78caf8f568729963c136f6
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Otherwise we run into TypeErrors on at least the pages plugin.
 ---
- pkgs/by-name/pr/pretix/package.nix | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ pkgs/by-name/pr/pretix/plugins/zugferd.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/by-name/pr/pretix/package.nix b/pkgs/by-name/pr/pretix/package.nix
-index 2b7e8676d180..53955e458589 100644
---- a/pkgs/by-name/pr/pretix/package.nix
-+++ b/pkgs/by-name/pr/pretix/package.nix
-@@ -13,6 +13,16 @@ let
-   python = python3.override {
-     self = python;
-     packageOverrides = self: super: {
-+      bleach = super.bleach.overridePythonAttrs (oldAttrs: rec {
-+        version = "5.0.1";
-+
-+        src = fetchPypi {
-+          pname = "bleach";
-+          inherit version;
-+          hash = "sha256-DQMlXEfrm9Lyaqm7fyEHcy5+j+GVyi9kcJ/POwpKCFw=";
-+        };
-+      });
-+
-       django = super.django_4;
+diff --git a/pkgs/by-name/pr/pretix/plugins/zugferd.nix b/pkgs/by-name/pr/pretix/plugins/zugferd.nix
+index 3255eeb78bd3..e96193a52b50 100644
+--- a/pkgs/by-name/pr/pretix/plugins/zugferd.nix
++++ b/pkgs/by-name/pr/pretix/plugins/zugferd.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   pretix-plugin-build,
+   setuptools,
++  django,
+   drafthorse,
+   ghostscript_headless,
+ }:
+@@ -28,10 +29,15 @@ buildPythonPackage rec {
+   pythonRelaxDeps = [ "drafthorse" ];
  
-       django-oauth-toolkit = super.django-oauth-toolkit.overridePythonAttrs (oldAttrs: {
-@@ -84,7 +94,6 @@ python.pkgs.buildPythonApplication rec {
+   build-system = [
++    django
+     pretix-plugin-build
+     setuptools
    ];
  
-   pythonRelaxDeps = [
--    "bleach"
-     "importlib-metadata"
-     "pillow"
-     "protobuf"
++  postBuild = ''
++    make
++  '';
++
+   dependencies = [ drafthorse ];
+ 
+   doCheck = false; # no tests

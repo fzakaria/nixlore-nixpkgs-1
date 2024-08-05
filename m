@@ -1,36 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmysqlconnectorcpp: 8.4.0 -> 9.0.0
-Date: Mon, 05 Aug 2024 01:34:53 +0000
-Message-ID: <332375.patch.b63f62510f7b@nixpkgs.nixlore.dev>
-In-Reply-To: <332375@nixpkgs.nixlore.dev>
-References: <332375@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] miniflux: fix panic on youtube channel feed discovery
+Date: Mon, 05 Aug 2024 01:35:16 +0000
+Message-ID: <332364.merged.1722821716@nixpkgs.nixlore.dev>
+In-Reply-To: <332364@nixpkgs.nixlore.dev>
+References: <332364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332375/commits/b63f62510f7b573a6f712ce7df5e21921cd2cdc7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332364
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/libmysqlconnectorcpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/libmysqlconnectorcpp/default.nix b/pkgs/development/libraries/libmysqlconnectorcpp/default.nix
-index fb4207060033..21e648e5a998 100644
---- a/pkgs/development/libraries/libmysqlconnectorcpp/default.nix
-+++ b/pkgs/development/libraries/libmysqlconnectorcpp/default.nix
-@@ -8,11 +8,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "libmysqlconnectorcpp";
--  version = "8.4.0";
-+  version = "9.0.0";
- 
-   src = fetchurl {
-     url = "https://cdn.mysql.com/Downloads/Connector-C++/mysql-connector-c++-${version}-src.tar.gz";
--    hash = "sha256-VAs9O00g7Pn5AL9Vu6hwcY5QZy9U+izbEkrfOFeWzos=";
-+    hash = "sha256-7XEbT3sf/fyadgSOGVr/KH4tFd3evgvKhRsJ4UFCKzA=";
-   };
- 
-   nativeBuildInputs = [
+Merged into release-24.05 as 0ab9c4c1e0cab782fcde00ec2b32436abfd2a6d4.

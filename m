@@ -1,19 +1,22 @@
-From: "lorenz" <lorenz@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] edl: unstable-2022-09-07 -> 3.52.1-unstable-2024-07-05
-Date: Mon, 05 Aug 2024 14:37:55 +0000
-Message-ID: <332427.r2219181323@nixpkgs.nixlore.dev>
-In-Reply-To: <332427@nixpkgs.nixlore.dev>
-References: <332427@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] fastfetch: 2.20.0 -> 2.21.0
+Date: Mon, 05 Aug 2024 14:38:22 +0000
+Message-ID: <332464.rc1704224748@nixpkgs.nixlore.dev>
+In-Reply-To: <332464.patch.ca9a18769fe9@nixpkgs.nixlore.dev>
+References: <332464@nixpkgs.nixlore.dev> <332464.patch.ca9a18769fe9@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332427#pullrequestreview-2219181323
-X-GitHub-Login: lorenz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332464#discussion_r1704224748
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/fa/fastfetch/package.nix b/pkgs/by-name/fa/fastfetch/package.nix
+> @@ -162,8 +171,12 @@ stdenv'.mkDerivation (finalAttrs: {
+>    meta = {
+>      description = "Like neofetch, but much faster because written in C";
+>      homepage = "https://github.com/fastfetch-cli/fastfetch";
+> +    changelog = "https://github.com/fastfetch-cli/fastfetch/releases/tag/${finalAttrs.version}";
 
-LGTM
-
-Reviewed-by: lorenz <lorenz@users.noreply.github.com>
+This change should be in a separate commit

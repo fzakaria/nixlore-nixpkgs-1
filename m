@@ -1,15 +1,15 @@
-From: "zimbatm" <zimbatm@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rke2: 1.28.10+rke2r1 -> 1.28.11+rke2r1
-Date: Mon, 05 Aug 2024 08:13:55 +0000
-Message-ID: <332215.merged.1722845635@nixpkgs.nixlore.dev>
-In-Reply-To: <332215@nixpkgs.nixlore.dev>
-References: <332215@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/release-small: stop building amazon image
+Date: Mon, 05 Aug 2024 08:19:53 +0000
+Message-ID: <332339.c2268459508@nixpkgs.nixlore.dev>
+In-Reply-To: <332339@nixpkgs.nixlore.dev>
+References: <332339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332215
-X-GitHub-Login: zimbatm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332339#issuecomment-2268459508
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 71b91ef88a52f35751f0a3bd73fd857febb31ced.
+I think it's as simple as this: https://github.com/NixOS/amis/pull/155

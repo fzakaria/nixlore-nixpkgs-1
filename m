@@ -1,56 +1,49 @@
-From: "Alvar Penning" <post@0x21.biz>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] openrct2: 0.4.13 -> 0.4.14
-Date: Mon, 05 Aug 2024 20:26:08 +0000
-Message-ID: <332559.patch.08a7a9aaddbf@nixpkgs.nixlore.dev>
-In-Reply-To: <332559@nixpkgs.nixlore.dev>
-References: <332559@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] sbctl: 0.14 -> 0.16
+Date: Mon, 05 Aug 2024 20:36:49 +0000
+Message-ID: <332560@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332559/commits/08a7a9aaddbf6ab879ca7eefb2ee424758bb8290
-X-GitHub-Login: oxzi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332560
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/OpenRCT2/OpenRCT2/releases/tag/v0.4.14
----
- pkgs/games/openrct2/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/games/openrct2/default.nix b/pkgs/games/openrct2/default.nix
-index 0f97051e141d..5ed0f6da3663 100644
---- a/pkgs/games/openrct2/default.nix
-+++ b/pkgs/games/openrct2/default.nix
-@@ -29,20 +29,20 @@
- }:
- 
- let
--  openrct2-version = "0.4.13";
-+  openrct2-version = "0.4.14";
- 
-   # Those versions MUST match the pinned versions within the CMakeLists.txt
-   # file. The REPLAYS repository from the CMakeLists.txt is not necessary.
-   objects-version = "1.4.7";
-   openmsx-version = "1.6";
-   opensfx-version = "1.0.5";
--  title-sequences-version = "0.4.6";
-+  title-sequences-version = "0.4.14";
- 
-   openrct2-src = fetchFromGitHub {
-     owner = "OpenRCT2";
-     repo = "OpenRCT2";
-     rev = "v${openrct2-version}";
--    hash = "sha256-MwpxZdYib4uEP9T9ImczrHp/UHYhR/je5BvS5XwXnqQ=";
-+    hash = "sha256-d02LXcqoB6lDGdd82IrHi0Br8rjAFpRgQ86344XUeCA=";
-   };
- 
-   objects-src = fetchFromGitHub {
-@@ -70,7 +70,7 @@ let
-     owner = "OpenRCT2";
-     repo = "title-sequences";
-     rev = "v${title-sequences-version}";
--    hash = "sha256-HWp2ecClNM/7O3oaydVipOnEsYNP/bZnZFS+SDidPi0=";
-+    hash = "sha256-ier7sBYJjBIvKVxfaCelJPZ+oF9NEshvR2k/X9JpP+0=";
-   };
- in
- stdenv.mkDerivation {
+https://github.com/Foxboron/sbctl/compare/0.14...0.15.4
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332560
+base-commit: ff0df8fe7aee65add6c1019aad7cfb25a412a1a4

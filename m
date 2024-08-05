@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `Sourcing setup hook *default hook*` spam in writers/trivial builders
-Date: Mon, 05 Aug 2024 15:12:49 +0000
-Message-ID: <328229.c2269314639@nixpkgs.nixlore.dev>
-In-Reply-To: <328229@nixpkgs.nixlore.dev>
-References: <328229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] mysql80: 8.0.37 -> 8.0.39
+Date: Mon, 05 Aug 2024 18:16:19 +0000
+Message-ID: <328542.c2269638179@nixpkgs.nixlore.dev>
+In-Reply-To: <328542@nixpkgs.nixlore.dev>
+References: <328542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328229#issuecomment-2269314639
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328542#issuecomment-2269638179
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Folks interested in this topic: I could use reviews on https://github.com/NixOS/nixpkgs/pull/331560. The next `staging` -> `staging-next` merge is happening soon.
+Cherry-picked the upgrade to 8.0.39 on top of this branch, I think it is now OK to merge this.

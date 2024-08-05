@@ -1,27 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] concurrently: move out of nodePackages
-Date: Mon, 05 Aug 2024 14:26:31 +0000
-Message-ID: <332449.rc1704207421@nixpkgs.nixlore.dev>
-In-Reply-To: <332449.rc1704142156@nixpkgs.nixlore.dev>
-References: <332449@nixpkgs.nixlore.dev> <332449.rc1704142156@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libsForQt5.qt5.qtwebengine on aarch64-darwin
+Date: Mon, 05 Aug 2024 14:26:41 +0000
+Message-ID: <332495.c2269212279@nixpkgs.nixlore.dev>
+In-Reply-To: <332495@nixpkgs.nixlore.dev>
+References: <332495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332449#discussion_r1704207421
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332495#issuecomment-2269212279
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/concurrently/package.nix b/pkgs/by-name/co/concurrently/package.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    mkdir -p "$out/bin" "$out/lib/concurrently"
-> +    cp -r dist node_modules "$out/lib/concurrently"
-> +    makeWrapper "${lib.getExe nodejs}" "$out/bin/concurrently" \
-> +      --append-flags "$out/lib/concurrently/dist/bin/concurrently.js"
+Uh, weird. The patches I added are specifically meant to address this. Maybe there’s some macOS‐only FFmpeg code path somehow?
 
-You're absolutely right.
+I thought Qt WebEngine was just broken on Darwin so I didn’t think to test the build there, sorry; apparently it’s only Qt 6 that has that problem. I’ll try to look into this soon.

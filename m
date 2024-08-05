@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/9] vencord: reformat using nixfmt
-Date: Mon, 05 Aug 2024 08:22:07 +0000
-Message-ID: <332423.patch.09e917c6d465@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/9] vencord: 1.9.5 -> 1.9.7
+Date: Mon, 05 Aug 2024 08:22:08 +0000
+Message-ID: <332423.patch.1401c6103076@nixpkgs.nixlore.dev>
 In-Reply-To: <332423@nixpkgs.nixlore.dev>
 References: <332423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332423/commits/09e917c6d465244db41b6f245fd28654bace4c96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332423/commits/1401c61030765c9ee5ddd9e6eedbf81bd16ac041
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,96 +14,28 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/ve/vencord/package.nix | 62 +++++++++++++++++------------
- 1 file changed, 37 insertions(+), 25 deletions(-)
+ pkgs/by-name/ve/vencord/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index 96a36fc335eb..96fa85f85a27 100644
+index 96fa85f85a27..81e160caff5f 100644
 --- a/pkgs/by-name/ve/vencord/package.nix
 +++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -1,12 +1,13 @@
--{ stdenv
--, fetchFromGitHub
--, lib
--, git
--, nodejs
--, pnpm
--, esbuild
--, nix-update-script
--, buildWebExtension ? false
-+{
-+  stdenv,
-+  fetchFromGitHub,
-+  lib,
-+  git,
-+  nodejs,
-+  pnpm,
-+  esbuild,
-+  nix-update-script,
-+  buildWebExtension ? false,
+@@ -11,7 +11,7 @@
  }:
  stdenv.mkDerivation (finalAttrs: {
    pname = "vencord";
-@@ -34,16 +35,20 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
+-  version = "1.9.5";
++  version = "1.9.7";
  
-   env = {
--    ESBUILD_BINARY_PATH = lib.getExe (esbuild.overrideAttrs (final: _: {
--      version = "0.15.18";
--      src = fetchFromGitHub {
--        owner = "evanw";
--        repo = "esbuild";
--        rev = "v${final.version}";
--        hash = "sha256-b9R1ML+pgRg9j2yrkQmBulPuLHYLUQvW+WTyR/Cq6zE=";
--      };
--      vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
--    }));
-+    ESBUILD_BINARY_PATH = lib.getExe (
-+      esbuild.overrideAttrs (
-+        final: _: {
-+          version = "0.15.18";
-+          src = fetchFromGitHub {
-+            owner = "evanw";
-+            repo = "esbuild";
-+            rev = "v${final.version}";
-+            hash = "sha256-b9R1ML+pgRg9j2yrkQmBulPuLHYLUQvW+WTyR/Cq6zE=";
-+          };
-+          vendorHash = "sha256-+BfxCyg0KkDQpHt/wycy/8CTG6YBA/VJvJFhhzUnSiQ=";
-+        }
-+      )
-+    );
-     VENCORD_REMOTE = "${finalAttrs.src.owner}/${finalAttrs.src.repo}";
+   src = fetchFromGitHub {
+     owner = "Vendicated";
+@@ -19,7 +19,7 @@ stdenv.mkDerivation (finalAttrs: {
+     rev = "v${finalAttrs.version}";
+     # Allow Vencord to query the Git commit during build
+     leaveDotGit = true;
+-    hash = "sha256-0FwUQZoaelo96CC95o9CAInIS740f1jx8CgSB6FKfB0=";
++    hash = "sha256-Xu93mSMF+DVAc90ma4cOM7bJSb2wOpRfm6w5pCGl+oQ=";
    };
  
-@@ -57,11 +62,14 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   installPhase =
--    if buildWebExtension then ''
--      cp -r dist/chromium-unpacked/ $out
--    '' else ''
--      cp -r dist/ $out
--    '';
-+    if buildWebExtension then
-+      ''
-+        cp -r dist/chromium-unpacked/ $out
-+      ''
-+    else
-+      ''
-+        cp -r dist/ $out
-+      '';
- 
-   passthru.updateScript = nix-update-script { };
- 
-@@ -69,6 +77,10 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "Vencord web extension";
-     homepage = "https://github.com/Vendicated/Vencord";
-     license = licenses.gpl3Only;
--    maintainers = with maintainers; [ FlafyDev NotAShelf Scrumplex ];
-+    maintainers = with maintainers; [
-+      FlafyDev
-+      NotAShelf
-+      Scrumplex
-+    ];
-   };
- })
+   pnpmDeps = pnpm.fetchDeps {

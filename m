@@ -1,27 +1,17 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prismlauncher: support all openal binary backends
-Date: Mon, 05 Aug 2024 09:13:47 +0000
-Message-ID: <330394.rc1703803050@nixpkgs.nixlore.dev>
-In-Reply-To: <330394.rc1693989355@nixpkgs.nixlore.dev>
-References: <330394@nixpkgs.nixlore.dev> <330394.rc1693989355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] llvmPackages: improve gcc compatibility
+Date: Mon, 05 Aug 2024 09:14:34 +0000
+Message-ID: <330316.c2268571052@nixpkgs.nixlore.dev>
+In-Reply-To: <330316@nixpkgs.nixlore.dev>
+References: <330316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330394#discussion_r1703803050
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330316#issuecomment-2268571052
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pr/prismlauncher/package.nix b/pkgs/by-name/pr/prismlauncher/package.nix
-> @@ -102,21 +106,29 @@ symlinkJoin {
-> [...]
-> -
-> -          udev # oshi
-> +          ## openal
-> +          alsa-lib
-> +          libjack2
-> +          libpulseaudio
-> +          pipewire
-> +          portaudio
+Can you add me as a reviewer on PRs like this in future? I keep not finding out about them until after they've already been merged, despite being an LLVM maintainer.
 
-IMO we can merge this by omitting portaudio, as it's redundant when all other backends are present.
+I'm not convinced this is a good idea — compiler authors turn things into errors for a reason, and as a distribution we have our part to play in getting problematic things fixed.  It's fine to disable the errors for packages where it's not reasonably possible to get them fixed, but doing it globally means even packages that would be simple to fix properly don't get fixed.

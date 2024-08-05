@@ -1,17 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Nextcloud unhandled exception is thrown by nextcloud-setup.service relating to missing locales.
-Date: Mon, 05 Aug 2024 11:50:05 +0000
-Message-ID: <332025.c2268885671@nixpkgs.nixlore.dev>
-In-Reply-To: <332025@nixpkgs.nixlore.dev>
-References: <332025@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wordpress: 6.5.5 -> 6.6.1, drop old versions
+Date: Mon, 05 Aug 2024 12:14:43 +0000
+Message-ID: <332049.merged.1722860083@nixpkgs.nixlore.dev>
+In-Reply-To: <332049@nixpkgs.nixlore.dev>
+References: <332049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332025#issuecomment-2268885671
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332049
+X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the problem is supportedLocales: Nextcloud tries to do setlocale against different locales in its install process: https://github.com/nextcloud/server/blob/8511b89579b761798ea4f6ecf9257cad8d0bc462/lib/private/legacy/OC_Util.php#L931
-
-I'm not sure why it's doing that in your case, but I'd suggest to not set `supportedLocales` and try again.
+Merged into master as a91f22f20765a11d6fc726bb97056b54f005d13b.

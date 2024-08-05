@@ -1,36 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] crowdin-cli: 4.1.0 -> 4.1.1
-Date: Mon, 05 Aug 2024 05:41:34 +0000
-Message-ID: <332404.patch.7bf99c209519@nixpkgs.nixlore.dev>
-In-Reply-To: <332404@nixpkgs.nixlore.dev>
-References: <332404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.microsoft-kiota-serialization-json: 1.2.0 -> 1.3.0, python312Packages.msgraph-sdk: 1.4.0 -> 1.5.4
+Date: Mon, 05 Aug 2024 05:42:07 +0000
+Message-ID: <332401.c2268215729@nixpkgs.nixlore.dev>
+In-Reply-To: <332401@nixpkgs.nixlore.dev>
+References: <332401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332404/commits/7bf99c209519d80e47fdc19d8bb0d22560af76d8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332401#issuecomment-2268215729
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/crowdin-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 332401` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/tools/text/crowdin-cli/default.nix b/pkgs/tools/text/crowdin-cli/default.nix
-index fd29f34dce43..5359e811553d 100644
---- a/pkgs/tools/text/crowdin-cli/default.nix
-+++ b/pkgs/tools/text/crowdin-cli/default.nix
-@@ -14,11 +14,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "crowdin-cli";
--  version = "4.1.0";
-+  version = "4.1.1";
- 
-   src = fetchurl {
-     url = "https://github.com/crowdin/${pname}/releases/download/${version}/${pname}.zip";
--    hash = "sha256-Xmnyz48V9Mme+kSJnx80MWOQ2Hmy7C0ICeTujm0xx0Y=";
-+    hash = "sha256-EpRGEn+cteFt4tn70bycIrIIjk+ZUO2n5SK14Hc2Qq0=";
-   };
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper unzip ];
+  15 packages built:
+
+- authentik
+- prowler
+- prowler.dist
+- python311Packages.microsoft-kiota-serialization-json
+- python311Packages.microsoft-kiota-serialization-json.dist
+- python311Packages.microsoft-kiota-serialization-multipart
+- python311Packages.microsoft-kiota-serialization-multipart.dist
+- python311Packages.msgraph-sdk
+- python311Packages.msgraph-sdk.dist
+- python312Packages.microsoft-kiota-serialization-json
+- python312Packages.microsoft-kiota-serialization-json.dist
+- python312Packages.microsoft-kiota-serialization-multipart
+- python312Packages.microsoft-kiota-serialization-multipart.dist
+- python312Packages.msgraph-sdk
+- python312Packages.msgraph-sdk.dist

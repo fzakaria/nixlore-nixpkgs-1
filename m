@@ -1,13 +1,13 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] replaceVars: init
-Date: Mon, 05 Aug 2024 11:07:58 +0000
-Message-ID: <301350.rc1703948333@nixpkgs.nixlore.dev>
+Date: Mon, 05 Aug 2024 15:41:24 +0000
+Message-ID: <301350.rc1704315110@nixpkgs.nixlore.dev>
 In-Reply-To: <301350.rc1558112909@nixpkgs.nixlore.dev>
 References: <301350@nixpkgs.nixlore.dev> <301350.rc1558112909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301350#discussion_r1703948333
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301350#discussion_r1704315110
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,6 +19,4 @@ Content-Transfer-Encoding: 8bit
 >  
 > +  substituteAttrs = callPackage ../build-support/substitute/substitute-attrs.nix { };
 
-How about `replaceInPath`?
-
-> This isn't [Nix substitution](https://nixos.org/manual/nix/stable/glossary#gloss-substituter)
+Updated.

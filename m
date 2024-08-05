@@ -1,15 +1,15 @@
-From: "MrQubo" <MrQubo@users.noreply.github.com>
+From: "MikaelFangel" <MikaelFangel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild repl broken with channels
-Date: Mon, 05 Aug 2024 17:17:19 +0000
-Message-ID: <330904.c2269543311@nixpkgs.nixlore.dev>
-In-Reply-To: <330904@nixpkgs.nixlore.dev>
-References: <330904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.flask-restful: drop nose dependency
+Date: Mon, 05 Aug 2024 17:23:29 +0000
+Message-ID: <330876.c2269553095@nixpkgs.nixlore.dev>
+In-Reply-To: <330876@nixpkgs.nixlore.dev>
+References: <330876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330904#issuecomment-2269543311
-X-GitHub-Login: MrQubo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330876#issuecomment-2269553095
+X-GitHub-Login: MikaelFangel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`nix repl --file '<nixpkgs/nixos>'` works for me. I didn't check any other flag combinations though. But I guess working sometimes is better than working never.
+I unfortunately don't know what the plans for changedetection-io is.

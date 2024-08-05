@@ -1,12 +1,12 @@
 From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/9] vencord: fix update script
-Date: Mon, 05 Aug 2024 08:22:11 +0000
-Message-ID: <332423.patch.877d23c6b2fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/9] vencord: 1.9.7 -> 1.9.8
+Date: Mon, 05 Aug 2024 08:22:12 +0000
+Message-ID: <332423.patch.4309219691d2@nixpkgs.nixlore.dev>
 In-Reply-To: <332423@nixpkgs.nixlore.dev>
 References: <332423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332423/commits/877d23c6b2fa0c29e1c22a5e064cefb886457b34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332423/commits/4309219691d2f14934238cc9b31e368a8b7e74e2
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,52 +14,35 @@ Content-Transfer-Encoding: 8bit
 
 Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
- pkgs/by-name/ve/vencord/package.nix | 23 +++++++++++++++++++++--
- 1 file changed, 21 insertions(+), 2 deletions(-)
+ pkgs/by-name/ve/vencord/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/ve/vencord/package.nix b/pkgs/by-name/ve/vencord/package.nix
-index 3301880f6a93..13b7e2278a5f 100644
+index 13b7e2278a5f..38c185324ed7 100644
 --- a/pkgs/by-name/ve/vencord/package.nix
 +++ b/pkgs/by-name/ve/vencord/package.nix
-@@ -1,12 +1,15 @@
- {
-+  curl,
-   esbuild,
-   fetchFromGitHub,
-   git,
-+  jq,
-   lib,
--  nix-update-script,
-+  nix-update,
-   nodejs,
-   pnpm,
-   stdenv,
-+  writeShellScript,
-   buildWebExtension ? false,
+@@ -14,7 +14,7 @@
  }:
  stdenv.mkDerivation (finalAttrs: {
-@@ -69,7 +72,23 @@ stdenv.mkDerivation (finalAttrs: {
-     runHook postInstall
-   '';
+   pname = "vencord";
+-  version = "1.9.7";
++  version = "1.9.8";
  
--  passthru.updateScript = nix-update-script { };
-+  # We need to fetch the latest *tag* ourselves, as nix-update can only fetch the latest *releases* from GitHub
-+  # Vencord had a single "devbuild" release that we do not care about
-+  passthru.updateScript = writeShellScript "update-vencord" ''
-+    export PATH="${
-+      lib.makeBinPath [
-+        curl
-+        jq
-+        nix-update
-+      ]
-+    }:$PATH"
-+    ghTags=$(curl ''${GITHUB_TOKEN:+" -u \":$GITHUB_TOKEN\""} "https://api.github.com/repos/Vendicated/Vencord/tags")
-+    latestTag=$(echo "$ghTags" | jq -r .[0].name)
-+
-+    echo "Latest tag: $latestTag"
-+
-+    exec nix-update --version "$latestTag" "$@"
-+  '';
+   src = fetchFromGitHub {
+     owner = "Vendicated";
+@@ -22,13 +22,13 @@ stdenv.mkDerivation (finalAttrs: {
+     rev = "v${finalAttrs.version}";
+     # Allow Vencord to query the Git commit during build
+     leaveDotGit = true;
+-    hash = "sha256-Xu93mSMF+DVAc90ma4cOM7bJSb2wOpRfm6w5pCGl+oQ=";
++    hash = "sha256-Bk9njsqZ/Gjp7ac9LRVAacw8BcP0GolrPjQypClQakQ=";
+   };
  
-   meta = with lib; {
-     description = "Vencord web extension";
+   pnpmDeps = pnpm.fetchDeps {
+     inherit (finalAttrs) pname src;
+ 
+-    hash = "sha256-X7oMA8/P1Uf4bBI+Hu1y1REl70QGIc6rQrXj/vG1Cyo=";
++    hash = "sha256-BuY0IAbZYZSTIZDtN5F54qVBckIuOzswWCIE8c/yO88=";
+   };
+ 
+   nativeBuildInputs = [

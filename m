@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fyne: init at 2.5.0
-Date: Sat, 03 Aug 2024 16:46:42 +0000
-Message-ID: <303010.merged.1722703602@nixpkgs.nixlore.dev>
-In-Reply-To: <303010@nixpkgs.nixlore.dev>
-References: <303010@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] playwright: package with buildNpmPackage
+Date: Mon, 05 Aug 2024 14:56:34 +0000
+Message-ID: <302759.c2269278665@nixpkgs.nixlore.dev>
+In-Reply-To: <302759@nixpkgs.nixlore.dev>
+References: <302759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/303010
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302759#issuecomment-2269278665
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 81ef199f060c15ecf98fb219ba3ffe07f6903d7e.
+@phaer yes I am interested in merging this. I want to test it first, most likely next monday. Could you rebase to fix the conflict please ?

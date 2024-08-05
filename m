@@ -1,88 +1,28 @@
-From: "pinage404" <pinage404@gmail.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] git-gamble: init at 2.9.0
-Date: Mon, 05 Aug 2024 22:58:59 +0000
-Message-ID: <332592.patch.59cd5ef4eca2@nixpkgs.nixlore.dev>
-In-Reply-To: <332592@nixpkgs.nixlore.dev>
-References: <332592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smc-fuzzer: init at 0-unstable-2020-12-23
+Date: Mon, 05 Aug 2024 22:59:45 +0000
+Message-ID: <332586.rc1704704585@nixpkgs.nixlore.dev>
+In-Reply-To: <332586.patch.7dce60342b47@nixpkgs.nixlore.dev>
+References: <332586@nixpkgs.nixlore.dev> <332586.patch.7dce60342b47@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332592/commits/59cd5ef4eca240ace6115098ff75eba16899093d
-X-GitHub-Login: pinage404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332586#discussion_r1704704585
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/git-gamble/package.nix | 63 ++++++++++++++++++++++++++
- 1 file changed, 63 insertions(+)
- create mode 100644 pkgs/by-name/gi/git-gamble/package.nix
+> diff --git a/pkgs/by-name/sm/smc-fuzzer/package.nix b/pkgs/by-name/sm/smc-fuzzer/package.nix
+> @@ -0,0 +1,35 @@
+> [...]
+> +    rev = "ed60c4efeddea8a9778a976c49c650eee3840eac";
+> +    hash = "sha256-FyiFSVeO46UnBrpC8AhSuGe7alo37pT8J1qQWGPqV2U=";
+> +  };
+> +
+> +  buildInputs = [ swiftPackages.apple_sdk.frameworks.AppKit ];
+> +
+> +  installPhase = ''
+> +    install -Dm 555 smc -t $out/bin
 
-diff --git a/pkgs/by-name/gi/git-gamble/package.nix b/pkgs/by-name/gi/git-gamble/package.nix
-new file mode 100644
-index 000000000000..943c075a00d1
---- /dev/null
-+++ b/pkgs/by-name/gi/git-gamble/package.nix
-@@ -0,0 +1,63 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitLab,
-+  gitMinimal,
-+  installShellFiles,
-+  makeWrapper,
-+  nix-update-script,
-+}:
-+
-+let
-+  version = "2.9.0";
-+
-+  src = fetchFromGitLab {
-+    owner = "pinage404";
-+    repo = "git-gamble";
-+    rev = "version/${version}";
-+    hash = "sha256-hMP5mBKXcO+Ws04G3OxdYuB5JoaSjlYtlkerRQ6+bXw=";
-+  };
-+in
-+rustPlatform.buildRustPackage {
-+  pname = "git-gamble";
-+  inherit version src;
-+
-+  cargoHash = "sha256-vrzcNdLY2PkyZ1eLwOiONRHVAolbTDxytEgi09WkDZQ=";
-+
-+  nativeCheckInputs = [ gitMinimal ];
-+  preCheck = ''
-+    patchShebangs tests/editor/fake_editor.sh
-+  '';
-+
-+  nativeBuildInputs = [
-+    installShellFiles
-+    makeWrapper
-+  ];
-+  postInstall = ''
-+    wrapProgram $out/bin/git-gamble \
-+      --prefix PATH : "${lib.makeBinPath [ gitMinimal ]}"
-+
-+    export PATH="$PATH:$out/bin/"
-+
-+    sh ./script/generate_completion.sh target/release/shell_completions/
-+    installShellCompletion --cmd git-gamble \
-+      --bash target/release/shell_completions/git-gamble.bash \
-+      --fish target/release/shell_completions/git-gamble.fish \
-+      --zsh target/release/shell_completions/_git-gamble
-+
-+    sh ./script/usage.sh > git-gamble.1
-+    installManPage git-gamble.1
-+  '';
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Tool that blends TDD (Test Driven Development) + TCR (`test && commit || revert`)";
-+    homepage = "https://git-gamble.is-cool.dev";
-+    changelog = "https://gitlab.com/pinage404/git-gamble/-/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.isc;
-+    sourceProvenance = [ lib.sourceTypes.fromSource ];
-+    maintainers = [ lib.maintainers.pinage404 ];
-+    mainProgram = "git-gamble";
-+  };
-+}
+1. do not forget `runHook` s
+2. the permission should be 755

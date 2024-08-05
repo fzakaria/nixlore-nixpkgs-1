@@ -1,15 +1,24 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/62] staging-next-24.05 iteration 3 - 2024-07-30
-Date: Mon, 05 Aug 2024 14:54:28 +0000
-Message-ID: <331031.merged.1722869668@nixpkgs.nixlore.dev>
-In-Reply-To: <331031@nixpkgs.nixlore.dev>
-References: <331031@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pgadmin: 8.9 -> 8.10
+Date: Mon, 05 Aug 2024 15:10:06 +0000
+Message-ID: <330912.c2269308920@nixpkgs.nixlore.dev>
+In-Reply-To: <330912@nixpkgs.nixlore.dev>
+References: <330912@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331031
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330912#issuecomment-2269308920
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 883180e6550c1723395a3a342f830bfc5c371f6b.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 330912` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages built:
+
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist

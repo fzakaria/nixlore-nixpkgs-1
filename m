@@ -1,29 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "teutat3s" <teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] hamrs: init at 1.0.7
-Date: Mon, 05 Aug 2024 14:22:18 +0000
-Message-ID: <330745.r2219143652@nixpkgs.nixlore.dev>
-In-Reply-To: <330745@nixpkgs.nixlore.dev>
-References: <330745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [24.05] docker: move default from 24.x to 25.x, docker_24 mark as vulnerable, docker_{25,26}: bump
+Date: Mon, 05 Aug 2024 14:52:52 +0000
+Message-ID: <330861.c2269270639@nixpkgs.nixlore.dev>
+In-Reply-To: <330861@nixpkgs.nixlore.dev>
+References: <330861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330745#pullrequestreview-2219143652
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330861#issuecomment-2269270639
+X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Maintainers list entry checks out.
-
-Result of `nixpkgs-review pr 330745` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- hamrs
-
-Built & launched executable.
-
-This LGTM!
-
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+Thanks for reporting, I asked upstream about the missing tag.

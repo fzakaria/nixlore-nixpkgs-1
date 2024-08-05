@@ -1,27 +1,29 @@
 From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] weblate: init at 5.6.2, add module
-Date: Mon, 05 Aug 2024 12:38:00 +0000
-Message-ID: <325541.rc1704049724@nixpkgs.nixlore.dev>
-In-Reply-To: <325541.patch.d96e77704c06@nixpkgs.nixlore.dev>
-References: <325541@nixpkgs.nixlore.dev> <325541.patch.d96e77704c06@nixpkgs.nixlore.dev>
+Date: Mon, 05 Aug 2024 12:49:26 +0000
+Message-ID: <325541.rc1704065567@nixpkgs.nixlore.dev>
+In-Reply-To: <325541.patch.bdc0e7deaa69@nixpkgs.nixlore.dev>
+References: <325541@nixpkgs.nixlore.dev> <325541.patch.bdc0e7deaa69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1704049724
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1704065567
 X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/weblate.nix b/nixos/modules/services/web-apps/weblate.nix
-> @@ -0,0 +1,422 @@
+> diff --git a/pkgs/by-name/we/weblate/package.nix b/pkgs/by-name/we/weblate/package.nix
+> @@ -0,0 +1,187 @@
 > [...]
-> +    workers = 8;
-> +    enable-threads = true;
-> +    close-on-exec = true;
-> +    umask = "0022";
-> +    ignore-sigpipe = true;
-> +    ignore-write-errors = true;
-> +    disable-write-exception = true;
-> +  };
+> +  ];
+> +
+> +  # relax dependency constraint for mistletoe
+> +  # https://github.com/WeblateOrg/weblate/commit/50df46a25dda2b7b39de86d4c65ecd7a685f62e6
+> +  postPatch = ''
+> +    substituteInPlace pyproject.toml \
+> +      --replace '"mistletoe>=1.3.0,<1.4"' '"mistletoe>=1.3.0,<1.5"'
+> +  '';
 
-Is this basically **The** configuration to be used with weblate, or would people want to change this when they configure the module? Right now it's quite a pain to override.
+Is there a reason mistletoe is being relaxed in a different way than borgbackup and django-crispy-forms? Does that patch not apply?
+
+Maybe we can switch them all to the `substituteInPlace` method. It makes it clear what's being updated, and makes it easier to update in the future. Do we need to be careful to only update things that have been updated upstream? Does that even guarantee us anything, given that something might have changed upstream in the meantime to add compatibility with that version?

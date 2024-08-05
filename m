@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fast-float: 6.1.2 -> 6.1.3
-Date: Mon, 05 Aug 2024 19:29:26 +0000
-Message-ID: <332087.merged.1722886166@nixpkgs.nixlore.dev>
-In-Reply-To: <332087@nixpkgs.nixlore.dev>
-References: <332087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] matrix-synapse: import tests in wrapper
+Date: Mon, 05 Aug 2024 19:30:21 +0000
+Message-ID: <332454.merged.1722886221@nixpkgs.nixlore.dev>
+In-Reply-To: <332454@nixpkgs.nixlore.dev>
+References: <332454@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332087
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332454
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7776116c978aa55c590968e9f3f76fee1084ff15.
+Merged into release-24.05 as a1c6fe4b4d6ddab3a44404c4c4db07192b71be7b.

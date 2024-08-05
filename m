@@ -1,43 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flyctl: 0.2.101 -> 0.2.104
-Date: Mon, 05 Aug 2024 19:40:08 +0000
-Message-ID: <332548.patch.4a4d57ad6a49@nixpkgs.nixlore.dev>
-In-Reply-To: <332548@nixpkgs.nixlore.dev>
-References: <332548@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] trafficserver: 9.2.4 -> 9.2.5
+Date: Mon, 05 Aug 2024 19:40:10 +0000
+Message-ID: <332549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332548/commits/4a4d57ad6a494586c9811a2d7c3fcb60e092b4ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332549
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 94d463fd07c0e7415a716e1cb0a428a80ff7db1b)
----
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #329893.
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index aeb4ee710079..2b9e137ad6e1 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.2.101";
-+  version = "0.2.104";
- 
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-Ceep71qyQXX+UQzI7VP64WRk5wMF7QADxs3on75cBic=";
-+    hash = "sha256-WMWOXgFsUOdN2MivOlfrN2X9RRiTp3iXv2D3hKGenWM=";
-   };
- 
--  vendorHash = "sha256-l1Pt1eMgj/ZlOhV/yOVnJek9qm86n3iTKIQi3B3Kweo=";
-+  vendorHash = "sha256-Q9GQyIEdTp0ua7pa8sQth61lM149th96sFQesYHPvtI=";
- 
-   subPackages = [ "." ];
- 
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332549
+base-commit: 41315d0c270adf5376edcc6b1c7b7a13e8277159

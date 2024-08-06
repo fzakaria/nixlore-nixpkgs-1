@@ -1,29 +1,19 @@
-From: "picnoir" <picnoir@users.noreply.github.com>
+From: "otavio" <otavio@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nsncd: unstable-2024-03-18 -> unstable-2024-08-06
-Date: Tue, 06 Aug 2024 22:04:39 +0000
-Message-ID: <332688.rc1706160700@nixpkgs.nixlore.dev>
-In-Reply-To: <332688.rc1706050180@nixpkgs.nixlore.dev>
-References: <332688@nixpkgs.nixlore.dev> <332688.rc1706050180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcumgr-client: 0.0.4 -> 0.0.7
+Date: Tue, 06 Aug 2024 22:06:23 +0000
+Message-ID: <332799.c2272231371@nixpkgs.nixlore.dev>
+In-Reply-To: <332799@nixpkgs.nixlore.dev>
+References: <332799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332688#discussion_r1706160700
-X-GitHub-Login: picnoir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332799#issuecomment-2272231371
+X-GitHub-Login: otavio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nsncd/default.nix b/pkgs/os-specific/linux/nsncd/default.nix
-> @@ -2,21 +2,29 @@
-> [...]
-> -, nix-gitignore
->  }:
->  
-> -rustPlatform.buildRustPackage rec {
-> +rustPlatform.buildRustPackage {
->    pname = "nsncd";
-> -  version = "unstable-2024-03-18";
-> +  version = "unstable-2024-08-06";
+Result of `nixpkgs-review pr 332799` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-The commit introduced through the patch has been authored today.
+  1 package built:
 
-See https://github.com/twosigma/nsncd/pull/119
+- mcumgr-client

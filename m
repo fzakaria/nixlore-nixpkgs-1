@@ -1,45 +1,39 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Radvendii" <Radvendii@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sqlc: 1.26.0 -> 1.27.0
-Date: Tue, 06 Aug 2024 18:04:46 +0000
-Message-ID: <332778.patch.f2316f95a649@nixpkgs.nixlore.dev>
-In-Reply-To: <332778@nixpkgs.nixlore.dev>
-References: <332778@nixpkgs.nixlore.dev>
+Subject: Pretix gives "Unknown Host" error
+Date: Tue, 06 Aug 2024 18:05:11 +0000
+Message-ID: <332779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332778/commits/f2316f95a6496c99933806f2abefbbb066b8e544
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332779
+X-GitHub-Login: Radvendii
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/database/sqlc/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+When using the pretix module, we're getting an "Unknown Host" page. All requests get logged as "bad request". I found [this issue](https://github.com/pretix/pretix/discussions/2601#discussioncomment-2624107), and the first comment under it pointed to the Host header nginx is sending to pretix.
 
-diff --git a/pkgs/development/tools/database/sqlc/default.nix b/pkgs/development/tools/database/sqlc/default.nix
-index ea65552bf3cf..9340132b63d9 100644
---- a/pkgs/development/tools/database/sqlc/default.nix
-+++ b/pkgs/development/tools/database/sqlc/default.nix
-@@ -1,7 +1,7 @@
- { lib, buildGoModule, fetchFromGitHub }:
- 
- let
--  version = "1.26.0";
-+  version = "1.27.0";
- in
- buildGoModule {
-   pname = "sqlc";
-@@ -11,11 +11,11 @@ buildGoModule {
-     owner = "sqlc-dev";
-     repo = "sqlc";
-     rev = "v${version}";
--    hash = "sha256-o23FQytw+zpkmTTxxxunHx3NvLF5q0ZSl1NV+D+XKww=";
-+    hash = "sha256-wxQ+YPsDX0Z6B8whlQ/IaT2dRqapPL8kOuFEc6As1rU=";
-   };
- 
-   proxyVendor = true;
--  vendorHash = "sha256-T4DUuZg1yVxSgw/SXgajpvYwzfYZYxzLE3F7U9bpUTw=";
-+  vendorHash = "sha256-ndOw3uShF5TngpxYNumoK3H3R9v4crfi5V3ZCoSqW90=";
- 
-   subPackages = [ "cmd/sqlc" ];
- 
+Adding the following fixes the problem, but I don't know enough about pretix or nginx to say whether this should be added to the pretix module, or if it's something specific to our setup.
+
+```
+services.nginx.virtualHosts.${services.pretix.nginx.domain} = {
+  locations."/".extraConfig = ''
+    proxy_set_header Host $host;
+  '';
+};
+```
+
+The configuration is private. I can make a minimal reproduction of the problem if that's helpful, but I figured before I put in that effort the maintainer might understand what's going on just from this much.
+
+### notify maintianers
+@mweinelt 
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/332779

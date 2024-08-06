@@ -1,15 +1,23 @@
-From: "GrumpyMeow" <GrumpyMeow@users.noreply.github.com>
+From: "YorikSar" <YorikSar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Kea doesn't provide the client an IP if networkd is enabled
-Date: Tue, 06 Aug 2024 11:15:53 +0000
-Message-ID: <331630.c2271040816@nixpkgs.nixlore.dev>
-In-Reply-To: <331630@nixpkgs.nixlore.dev>
-References: <331630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lima-bin: Fix completion generation
+Date: Tue, 06 Aug 2024 11:25:55 +0000
+Message-ID: <331782.c2271059736@nixpkgs.nixlore.dev>
+In-Reply-To: <331782@nixpkgs.nixlore.dev>
+References: <331782@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331630#issuecomment-2271040816
-X-GitHub-Login: GrumpyMeow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331782#issuecomment-2271059736
+X-GitHub-Login: YorikSar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-IP# in the range of 169.254.* are a fallback. This indicates that the client-machine was unable to retrieve an IP# from a DHCP-server. You might need to configure the dhcp-server to use on the client-machine.
+@tricktron Thanks for the review.
+
+> Unfortunately, the installCheck phase fails with a go runtime error:
+
+You're linking to `aarch64-linux` build. I didn't check it on this platform, and I assume that it's a very different issue.
+
+> Instead of applying the autopatchelf twice, can you try the following and move the installShellCompletion part to the fixupPhase like this:
+
+I thought about putting it in the fixup phase, but I didn't like that all fixups will not be applied to generated completion scripts. It seems that scripts are not affected by fixups at this moment though, so I've moved it to the fixup phase as you suggested.

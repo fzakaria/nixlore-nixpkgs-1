@@ -1,49 +1,52 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mesa: cherry-pick patch to fix broken video decoding on AMD iGPUs
-Date: Tue, 06 Aug 2024 14:00:40 +0000
-Message-ID: <332732@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mesa: cherry-pick patch to fix broken video decoding on AMD iGPUs
+Date: Tue, 06 Aug 2024 14:00:41 +0000
+Message-ID: <332732.patch.b335dfdd9eef@nixpkgs.nixlore.dev>
+In-Reply-To: <332732@nixpkgs.nixlore.dev>
+References: <332732@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332732
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332732/commits/b335dfdd9eef81afd1358e282bbf05f34fded772
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Not merged upstream yet but I tested it and confirmed it works, and there's multiple other people reporting the same thing.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/mesa/default.nix         |  5 +++++
+ pkgs/development/libraries/mesa/vcn-pagefault.patch | 10 ++++++++++
+ 2 files changed, 15 insertions(+)
+ create mode 100644 pkgs/development/libraries/mesa/vcn-pagefault.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332732
-base-commit: 6c87856002cc58faebf49682682665064de8800f
+diff --git a/pkgs/development/libraries/mesa/default.nix b/pkgs/development/libraries/mesa/default.nix
+index 5782ec9fbedf..6f3f7b45b569 100644
+--- a/pkgs/development/libraries/mesa/default.nix
++++ b/pkgs/development/libraries/mesa/default.nix
+@@ -138,6 +138,11 @@ in stdenv.mkDerivation {
+ 
+   patches = [
+     ./opencl.patch
++
++    # Manual backport of https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/30510
++    # Fixes video corruption / crashes when decoding video on AMD iGPUs
++    # FIXME: remove when merged
++    ./vcn-pagefault.patch
+   ];
+ 
+   postPatch = ''
+diff --git a/pkgs/development/libraries/mesa/vcn-pagefault.patch b/pkgs/development/libraries/mesa/vcn-pagefault.patch
+new file mode 100644
+index 000000000000..9b8c7b99c564
+--- /dev/null
++++ b/pkgs/development/libraries/mesa/vcn-pagefault.patch
+@@ -0,0 +1,10 @@
++--- a/src/gallium/drivers/radeonsi/radeon_vcn_dec.c
+++++ b/src/gallium/drivers/radeonsi/radeon_vcn_dec.c
++@@ -1390,6 +1390,7 @@ static unsigned rvcn_dec_dynamic_dpb_t2_message(struct radeon_decoder *dec, rvcn
++                            dummy->dpb.res;
++                addr = dec->ws->buffer_get_virtual_address(dummy_res->buf);
++             }
+++            dec->ws->cs_add_buffer(&dec->cs, d->dpb.res->buf, RADEON_USAGE_READWRITE | RADEON_USAGE_SYNCHRONIZED, RADEON_DOMAIN_VRAM);
++             dynamic_dpb_t2->dpbAddrLo[i] = addr;
++             dynamic_dpb_t2->dpbAddrHi[i] = addr >> 32;
++             ++dynamic_dpb_t2->dpbArraySize;

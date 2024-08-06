@@ -1,68 +1,49 @@
-From: "wildwestrom" <wildwestrom@users.noreply.github.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] spatialite-tools: add missing libz dependency
-Date: Tue, 06 Aug 2024 15:25:14 +0000
-Message-ID: <332727.c2271564448@nixpkgs.nixlore.dev>
-In-Reply-To: <332727@nixpkgs.nixlore.dev>
-References: <332727@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] iroh: 0.21.0 -> 0.22.0
+Date: Tue, 06 Aug 2024 15:25:16 +0000
+Message-ID: <332745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332727#issuecomment-2271564448
-X-GitHub-Login: wildwestrom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332745
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I was the one who originally submitted #332723. Everything seems to be working now on my machine (x86_64, NixOS).
+## Description of changes
 
-```console
-❯ nix run nixpkgs/ba5fe710df27a0e4b2533b5d0d63c5b70feab7d6#spatialite_tools
-undefined CMD
+Please see the project [release page](https://github.com/n0-computer/iroh/releases/tag/v0.22.0) for the details of what has changed.
 
+## Things done
 
-usage: spatitalite_tool CMD ARGLIST
-==============================================================
-CMD has to be one of the followings:
-------------------------------------
--h or --help                      print this help message
--v or --version                   print version infos
--i or --import                    import [CSV/TXT, DBF or SHP]
--e or --export-shp                exporting some shapefile
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-supported ARGs are:
--------------------
--dbf or --dbf-path pathname       the full DBF path
--shp or --shapefile pathname      the shapefile path [NO SUFFIX]
--d or --db-path pathname          the SpatiaLite db path
--t or --table table_name          the db geotable
--g or --geometry-column col_name  the Geometry column
--c or --charset charset_name      a charset name
--s or --srid SRID                 the SRID
---type         [POINT | LINESTRING | POLYGON | MULTIPOINT]
+---
 
-optional ARGs for SHP import are:
----------------------------------
--2 or --coerce-2d                  coerce to 2D geoms [x,y]
--k or --compressed                 apply geometry compression
+Add a :+1: [reaction] to [pull requests you find important].
 
-examples:
----------
-spatialite_tool -i -dbf abc.dbf -d db.sqlite -t tbl -c CP1252
-spatialite_tool -i -shp abc -d db.sqlite -t tbl -c CP1252 [-s 4326] [-g geom]
-spatialite_tool -i -shp abc -d db.sqlite -t tbl -c CP1252 [-s 4326] [-2] [-k]
-spatialite_tool -e -shp abc -d db.sqlite -t tbl -g geom -c CP1252 [--type POINT]
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-Trying to do a review however failed.
-```console
-❯ nix run nixpkgs#nixpkgs-review -- pr 332727
-no oauth token found for github.com
-$ git -c fetch.prune=false fetch --no-tags --force https://github.com/NixOS/nixpkgs master:refs/nixpkgs-review/0 pull/332727/head:refs/nixpkgs-review/1
-$ git worktree add /home/main/.cache/nixpkgs-review/pr-332727-2/nixpkgs 2a13929e1f191b3690dd2f2db13098b04adb9043
-Preparing worktree (detached HEAD 2a13929e1f19)
-Updating files: 100% (42701/42701), done.
-HEAD is now at 2a13929e1f19 postgresqlPackages.timescaledb_toolkit: fix on macos (#332353)
-$ git merge --no-commit --no-ff ba5fe710df27a0e4b2533b5d0d63c5b70feab7d6
-fatal: refusing to merge unrelated histories
-https://github.com/NixOS/nixpkgs/pull/332727 failed to build: Failed to merge ba5fe710df27a0e4b2533b5d0d63c5b70feab7d6 into /home/main/.cache/nixpkgs-review/pr-332727-2/nixpkgs. git merge failed with exit code 128
-$ git worktree remove -f /home/main/.cache/nixpkgs-review/pr-332727-2/nixpkgs`
-```
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332745
+base-commit: 716fcced479ce995c5918b388bc07d4cc67341d2

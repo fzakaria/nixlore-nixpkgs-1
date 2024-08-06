@@ -1,23 +1,24 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Flaresolverr package and module do not work
-Date: Tue, 06 Aug 2024 18:06:20 +0000
-Message-ID: <332776.c2271857257@nixpkgs.nixlore.dev>
-In-Reply-To: <332776@nixpkgs.nixlore.dev>
-References: <332776@nixpkgs.nixlore.dev>
+Subject: Limited number of Nextcloud apps available
+Date: Tue, 06 Aug 2024 18:06:45 +0000
+Message-ID: <332780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332776#issuecomment-2271857257
-X-GitHub-Login: paveloom
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332780
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So it seems that the test was written, but not actually run before merging...
+## Issue description
 
-It was. The checks on the last set of commits timed out on the rebuild of Chromium, since @K900 added a build from the source. You can see successful checks on earlier commits (e.g., [here](https://github.com/NixOS/nixpkgs/runs/27281962035)). 
+The available Nextcloud apps are restricted by https://github.com/NixOS/nixpkgs/blob/master/pkgs/servers/nextcloud/packages/nextcloud-apps.json and https://github.com/NixOS/nixpkgs/blob/eec16b48aa9e98c64b4fdd4a564092ea03a9c8a8/pkgs/servers/nextcloud/packages/generate.sh#L11, but I fail to understand the reason why.
 
-Also, I've been running FlareSolverr since I created the PR, which was exactly a month ago.
+Only making a few apps available makes it a lot harder to install apps outside of those.
 
-The issue you are experiencing exists since the [update](https://github.com/NixOS/nixpkgs/pull/330023) of Chromium to version 127, and is actually related to the [Selenium](https://github.com/SeleniumHQ/selenium)'s Python library getting stuck at the creation of the base class [here](https://github.com/FlareSolverr/FlareSolverr/blob/a798561338f6bcbe4b9b3f5dad9b8a4fd3b16ab3/src/undetected_chromedriver/__init__.py#L474-L478). I've created https://github.com/NixOS/nixpkgs/pull/332066 to update Selenium in Nixpkgs, but the issue still persists at that build. Switching back to Chromium 126 worked fine at the time of testing.
+If it is for the licenses, then those could be automatically translated from the licenses available in https://github.com/helsinki-systems/nc4nix/blob/main/29.json (I'd be willing to help with that).
 
-I haven't really investigated it beyond that point, yet. That said, I'm pretty sure it's an upstream issue.
+CC @dotlambda @Ma27 @pyrox0
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/332780

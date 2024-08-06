@@ -1,15 +1,15 @@
-From: "dr460nf1r3" <dr460nf1r3@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ananicy: fix typo
-Date: Tue, 06 Aug 2024 17:37:35 +0000
-Message-ID: <332773.closed.1722965855@nixpkgs.nixlore.dev>
-In-Reply-To: <332773@nixpkgs.nixlore.dev>
-References: <332773@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ananicy: fix typo
+Date: Tue, 06 Aug 2024 17:37:39 +0000
+Message-ID: <332771.merged.1722965859@nixpkgs.nixlore.dev>
+In-Reply-To: <332771@nixpkgs.nixlore.dev>
+References: <332771@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332773
-X-GitHub-Login: dr460nf1r3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332771
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as d1cde1b920d23f351d0760c940726042765644a8.

@@ -1,28 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.aioairzone-cloud: 0.5.5 -> 0.6.1
-Date: Tue, 06 Aug 2024 18:05:10 +0000
-Message-ID: <332443.rc1705928401@nixpkgs.nixlore.dev>
-In-Reply-To: <332443@nixpkgs.nixlore.dev>
-References: <332443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.79.0 -> 1.80.0
+Date: Tue, 06 Aug 2024 18:13:10 +0000
+Message-ID: <332153.c2271869048@nixpkgs.nixlore.dev>
+In-Reply-To: <332153@nixpkgs.nixlore.dev>
+References: <332153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332443#discussion_r1705928401
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332153#issuecomment-2271869048
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aioairzone-cloud/default.nix b/pkgs/development/python-modules/aioairzone-cloud/default.nix
-> @@ -9,7 +9,7 @@
->  
->  buildPythonPackage rec {
->    pname = "aioairzone-cloud";
-> -  version = "0.5.5";
-> +  version = "0.6.1";
->    pyproject = true;
->  
->    disabled = pythonOlder "3.7";
-
-```suggestion
-  disabled = pythonOlder "3.11";
-```
+wezterm from passthru.tests is failing.  I don't think this is a blocker.  It's sadly just one of lots of packages that maintainers will have to get updated to build with 1.80.0, and we can't hold back indefinitely until they're all fixed, because in the meantime other packages will start requiring the new Rust version.  I will be putting together a list of packages I know are affected and pinging maintainers, so they'll have a chance to get their packages fixed.  (cc @SuperSandro2000 who added it to passthru.tests)

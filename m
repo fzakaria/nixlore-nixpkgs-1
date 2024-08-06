@@ -1,576 +1,371 @@
-From: "Atemu" <atemu.main@gmail.com>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/taler: init module
-Date: Tue, 06 Aug 2024 11:32:03 +0000
-Message-ID: <332699.patch.ee64681a635b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/libeufin: init module
+Date: Tue, 06 Aug 2024 11:32:04 +0000
+Message-ID: <332699.patch.32652d808d08@nixpkgs.nixlore.dev>
 In-Reply-To: <332699@nixpkgs.nixlore.dev>
 References: <332699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699/commits/ee64681a635b340400bba527a799f3fead83bb0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699/commits/32652d808d084b5edb790776b25c2893be942505
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-basic config set that makes the service at least start
-
-add secmod helpers and taler-global runtime dir
-
-support for includes
-
-taler denominations
-
-Only enable services if taler is enabled
-
-fix wirewatch service name
-
-use correct permissions for database schema
-
-The current permissions don't work or aren't enough and cause the
-wirewatch and closer services to fail.
-
 nixos/libeufin: init module
 
-libeufin: refactor module
+nixos/libeufin(nexus): init submodule
 
-libeufin: add main service
+nixos/libeufin(nexus): refactor service
 
-nixos/taler: configure settings using options
+Also added state directory to allow the creation of client ebic keys.
 
-Works, but can be refactored further
+nixos/libeufin: review suggestions
 
-taler: refactor settings options
+nixos/libeufin: fix nexus service executable
 
-trim settings defaults to the absolutely necessary ones
+nixos/libeufin: add mkLibeufinModule
 
-nixos/libeufin: refactor and move to separate dir
+nixos/libeufin: fix dbinit service not starting for utils, cleanup
 
-nixos/libeufin: set defaultText
+nixos/libeufin: use mkLibeufinModule for nexus
 
-nixos/libeufin: use getExe
+nixos/libeufin: use mkLibeufinModule for bank
 
-nixos/libeufin-bank: move to own dir
+nixos/libeufin: add initialAccounts, stateDir options
 
-nixos/libeufin: move libeufin related config into its own config file
+nixos/libeufin: refactor to make nexus work, cleanup
 
-nixos/libeufin/bank: extract dbinitServiceName into var
+nixos/libeufin: refactor stateDir, only register accounts on init
 
-nixos/libeufin: move script to ExecStart
-
-nixos/libeufin: fix config file name
-
-nixos/taler: refactor config file
-
-nixos/taler-exchange: grant delete to taler-exchange-aggregator
-
-Would repeatedly attempt to delete in a table where it wasn't allowed to and
-cause insane spam in the postgres log.
-
-nixos/taler/exchange: move exchange-specific options to exchange
-
-nixos/taler: move generic taler settings into taler system module
-
-nixos/taler: import exchange in module-list.nix
-
-nixos/taler-exchange: refactor services group name
-
-nixos/taler-exchange: use taler-harness to generate coins
-
-The taler-wallet-cli does not have the deployment subcommand anymore,
-but the docs still say that it should be used to generate the keys.
-
-For now, the keys should be generated with taler-harness.
-
-nixos/taler-exchange: add option to enable accounts
-
-nixos/taler: add missing descriptions
-
-nixos/taler(exchange): add description & use getExe'
-
-nixos/taler(merchant): init submodule
-
-nixos/taler: use correct script for db access
-
-nixos/taler: merchant add depositcheck path
-
-nixos/taler: review suggestions
-
-nixos/taler: make runtimeDir into an option, refactor
-
-nixos/taler: init mkTalerModule
-
-nixos/taler: use mkTalerModule for exchange
-
-nixos/taler: exchange fixups
-
-nixos/taler: use mkTalerModule for merchant
-
-nixos/taler: improve how dbInit script is created
-
-nixos/taler: remove exchange enableAccounts option
-
-nixos/taler: explicitly specify psql user
+nixos/libeufin: explicitly specify psql user
 
 Sometimes the dbinit service fails to find the user.
 
-nixos/taler: add openFirewall option; install package
+nixos/libeufin: cleanup stateDir
+
+nixos/libeufin: add openFirewall option; install package
+
+feat: apply review suggestions
+
+Co-authored-by: h7x4 <h7x4@nani.wtf>
+
+style: format code
+
+fix: evaluation errors
+
+fix(libeufin): start main services after dbinit
+
+The main services can start after their databases have been initialized,
+it's just that the bank and nexus shouldn't do the initialization at the
+same time.
+
+refactor(libeufin): dbinit script
 
 feat: add assertions, remove throw
 
-feat(taler): use module system instead of functions
+chore: remove unused code
 
-Also:
-- remove throw from denominateConfig
-- rename `utils.nix` to `common.nix`
+feat(libeufin): recfactor dbinit service
 
-feat(taler): refactor modules
+feat: move libeufin module to services/finance
 
-feat: move taler module to services/finance
+refactor(libeufin): remove configFile option
 
-refactor(exchange): replace throw with assert
-
-refactor(exchange,merchant): settings options
-
-fix(taler): manpage URLs
-
-fix(exchange): public key assert
-
-refactor(taler): use configFile
-
-feat(taler): include component configs directly
-
-Makes services detect config changes better.
+refactor(libeufin): use environment.etc for config file
 ---
  nixos/modules/module-list.nix                 |   3 +
- .../modules/services/finance/taler/common.nix | 119 ++++++++++++++
- .../services/finance/taler/exchange.nix       | 154 ++++++++++++++++++
- .../services/finance/taler/merchant.nix       | 108 ++++++++++++
- .../modules/services/finance/taler/module.nix |  93 +++++++++++
- 5 files changed, 477 insertions(+)
- create mode 100644 nixos/modules/services/finance/taler/common.nix
- create mode 100644 nixos/modules/services/finance/taler/exchange.nix
- create mode 100644 nixos/modules/services/finance/taler/merchant.nix
- create mode 100644 nixos/modules/services/finance/taler/module.nix
+ .../services/finance/libeufin/bank.nix        |  92 ++++++++++
+ .../services/finance/libeufin/common.nix      | 157 ++++++++++++++++++
+ .../services/finance/libeufin/module.nix      |  26 +++
+ .../services/finance/libeufin/nexus.nix       | 131 +++++++++++++++
+ 5 files changed, 409 insertions(+)
+ create mode 100644 nixos/modules/services/finance/libeufin/bank.nix
+ create mode 100644 nixos/modules/services/finance/libeufin/common.nix
+ create mode 100644 nixos/modules/services/finance/libeufin/module.nix
+ create mode 100644 nixos/modules/services/finance/libeufin/nexus.nix
 
 diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
-index a014c93afede..39d2eb4a96f6 100644
+index 39d2eb4a96f6..134c959723a6 100644
 --- a/nixos/modules/module-list.nix
 +++ b/nixos/modules/module-list.nix
-@@ -558,6 +558,9 @@
+@@ -557,6 +557,9 @@
+   ./services/editors/emacs.nix
    ./services/editors/haste.nix
    ./services/editors/infinoted.nix
++  ./services/finance/libeufin/bank.nix
++  ./services/finance/libeufin/module.nix
++  ./services/finance/libeufin/nexus.nix
    ./services/finance/odoo.nix
-+  ./services/finance/taler/exchange.nix
-+  ./services/finance/taler/merchant.nix
-+  ./services/finance/taler/module.nix
-   ./services/games/archisteamfarm.nix
-   ./services/games/armagetronad.nix
-   ./services/games/crossfire-server.nix
-diff --git a/nixos/modules/services/finance/taler/common.nix b/nixos/modules/services/finance/taler/common.nix
+   ./services/finance/taler/exchange.nix
+   ./services/finance/taler/merchant.nix
+diff --git a/nixos/modules/services/finance/libeufin/bank.nix b/nixos/modules/services/finance/libeufin/bank.nix
 new file mode 100644
-index 000000000000..426647f8f476
+index 000000000000..77397d25fd52
 --- /dev/null
-+++ b/nixos/modules/services/finance/taler/common.nix
-@@ -0,0 +1,119 @@
-+# TODO: create a common module generator for Taler and Libeufin?
++++ b/nixos/modules/services/finance/libeufin/bank.nix
+@@ -0,0 +1,92 @@
 +{
-+  talerComponent ? "",
-+  servicesDB ? [ ],
-+  servicesNoDB ? [ ],
++  lib,
++  config,
++  options,
 +  ...
 +}:
++{
++  imports = [ (import ./common.nix "bank") ];
++
++  options.services.libeufin.bank = {
++    initialAccounts = lib.mkOption {
++      type = lib.types.listOf lib.types.attrs;
++      description = ''
++        Accounts to enable before the bank service starts.
++
++        This is mainly needed for the nexus currency conversion
++        since the exchange's bank account is expected to be already
++        registered.
++
++        Don't forget to change the account passwords afterwards.
++      '';
++      default = [ ];
++    };
++
++    settings = lib.mkOption {
++      description = ''
++        Configuration options for the libeufin bank system config file.
++
++        For a list of all possible options, please see the man page [`libeufin-bank.conf(5)`](https://docs.taler.net/manpages/libeufin-bank.conf.5.html)
++      '';
++      type = lib.types.submodule {
++        inherit (options.services.libeufin.settings.type.nestedTypes) freeformType;
++        options = {
++          libeufin-bank = {
++            CURRENCY = lib.mkOption {
++              type = lib.types.str;
++              description = ''
++                The currency under which the libeufin-bank should operate.
++
++                This defaults to the GNU taler module's currency for convenience
++                but if you run libeufin-bank separately from taler, you must set
++                this yourself.
++              '';
++            };
++            PORT = lib.mkOption {
++              type = lib.types.port;
++              default = 8082;
++              description = ''
++                The port on which libeufin-bank should listen.
++              '';
++            };
++            SUGGESTED_WITHDRAWAL_EXCHANGE = lib.mkOption {
++              type = lib.types.str;
++              default = "https://exchange.demo.taler.net/";
++              description = ''
++                Exchange that is suggested to wallets when withdrawing.
++
++                Note that, in order for withdrawals to work, your libeufin-bank
++                must be able to communicate with and send money etc. to the bank
++                at which the exchange used for withdrawals has its bank account.
++
++                If you also have your own bank and taler exchange network, you
++                probably want to set one of your exchange's url here instead of
++                the demo exchange.
++
++                This setting must always be set in order for the Android app to
++                not crash during the withdrawal process but the exchange to be
++                used can always be changed in the app.
++              '';
++            };
++          };
++          libeufin-bankdb-postgres = {
++            CONFIG = lib.mkOption {
++              type = lib.types.str;
++              description = ''
++                The database connection string for the libeufin-bank database.
++              '';
++            };
++          };
++        };
++      };
++    };
++  };
++
++  config = {
++    services.libeufin.bank.settings.libeufin-bank.CURRENCY = lib.mkIf (
++      config.services.taler.enable && (config.services.taler.settings.taler ? CURRENCY)
++    ) config.services.taler.settings.taler.CURRENCY;
++
++    services.libeufin.bank.settings.libeufin-bankdb-postgres.CONFIG = lib.mkIf config.services.libeufin.bank.createLocalDatabase "postgresql:///libeufin-bank";
++  };
++}
+diff --git a/nixos/modules/services/finance/libeufin/common.nix b/nixos/modules/services/finance/libeufin/common.nix
+new file mode 100644
+index 000000000000..d5e72b8ad0c5
+--- /dev/null
++++ b/nixos/modules/services/finance/libeufin/common.nix
+@@ -0,0 +1,157 @@
++# TODO: create a common module generator for Taler and Libeufin?
++libeufinComponent:
 +{
 +  lib,
 +  pkgs,
 +  config,
 +  ...
 +}:
-+let
-+  cfg = cfgTaler.${talerComponent};
-+  cfgTaler = config.services.taler;
-+
-+  settingsFormat = pkgs.formats.ini { };
-+
-+  configFile = config.environment.etc."taler/taler.conf".source;
-+  componentConfigFile = settingsFormat.generate "generated-taler-${talerComponent}.conf" cfg.settings;
-+
-+  services = servicesDB ++ servicesNoDB;
-+
-+  dbName = "taler-${talerComponent}-httpd";
-+  groupName = "taler-${talerComponent}-services";
-+
-+  inherit (cfgTaler) runtimeDir;
-+in
 +{
-+  options = {
-+    services.taler.${talerComponent} = {
-+      enable = lib.mkEnableOption "the GNU Taler ${talerComponent}";
-+      package = lib.mkPackageOption pkgs "taler-${talerComponent}" { };
-+      # TODO: make option accept multiple debugging levels?
-+      debug = lib.mkEnableOption "debug logging";
-+      openFirewall = lib.mkOption {
-+        type = lib.types.bool;
-+        default = false;
-+        description = "Whether to open ports in the firewall";
-+      };
++  options.services.libeufin.${libeufinComponent} = {
++    enable = lib.mkEnableOption "libeufin core banking system and web interface";
++    package = lib.mkPackageOption pkgs "libeufin" { };
++    debug = lib.mkEnableOption "debug logging";
++    createLocalDatabase = lib.mkEnableOption "automatic creation of a local postgres database";
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
++      default = false;
++      description = "Whether to open ports in the firewall";
 +    };
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    services.taler.enable = cfg.enable;
-+    services.taler.includes = [ componentConfigFile ];
++  config =
++    let
++      cfg = cfgMain.${libeufinComponent};
++      cfgMain = config.services.libeufin;
 +
-+    systemd.services = lib.mergeAttrsList [
-+      # Main services
-+      (lib.genAttrs (map (n: "taler-${talerComponent}-${n}") services) (name: {
-+        serviceConfig = {
-+          DynamicUser = true;
-+          User = name;
-+          Group = groupName;
-+          ExecStart = toString [
-+            (lib.getExe' cfg.package name)
-+            "-c ${configFile}"
-+            (lib.optionalString cfg.debug " -L debug")
-+          ];
-+          RuntimeDirectory = name;
-+          StateDirectory = name;
-+          CacheDirectory = name;
-+          ReadWritePaths = [ runtimeDir ];
-+          Restart = "always";
-+          RestartSec = "10s";
-+        };
-+        requires = [ "taler-${talerComponent}-dbinit.service" ];
-+        after = [ "taler-${talerComponent}-dbinit.service" ];
-+        wantedBy = [ "multi-user.target" ]; # TODO slice?
-+      }))
-+      # Database Initialisation
-+      {
-+        "taler-${talerComponent}-dbinit" = {
-+          path = [ config.services.postgresql.package ];
++      configFile = config.environment.etc."libeufin/libeufin.conf".source;
++      serviceName = "libeufin-${libeufinComponent}";
++      isNexus = libeufinComponent == "nexus";
++
++      # get database name from config
++      # TODO: should this always be the same db? In which case, should this be an option directly under `services.libeufin`?
++      dbName =
++        lib.removePrefix "postgresql:///"
++          cfg.settings."libeufin-${libeufinComponent}db-postgres".CONFIG;
++
++      bankPort = cfg.settings."${if isNexus then "nexus-httpd" else "libeufin-bank"}".PORT;
++    in
++    lib.mkIf cfg.enable {
++      services.libeufin.settings = cfg.settings;
++
++      # TODO add system-libeufin.slice?
++      systemd.services = {
++        # Main service
++        "${serviceName}" = {
 +          serviceConfig = {
-+            Type = "oneshot";
 +            DynamicUser = true;
-+            User = dbName;
++            ExecStart =
++              let
++                args = lib.cli.toGNUCommandLineShell { } {
++                  c = configFile;
++                  L = if cfg.debug then "debug" else null;
++                };
++              in
++              "${lib.getExe' cfg.package "libeufin-${libeufinComponent}"} serve ${args}";
 +            Restart = "on-failure";
-+            RestartSec = "5s";
++            RestartSec = "10s";
 +          };
-+          requires = [ "postgresql.service" ];
-+          after = [ "postgresql.service" ];
++          requires = [ "libeufin-dbinit.service" ];
++          after = [ "libeufin-dbinit.service" ];
++          wantedBy = [ "multi-user.target" ];
 +        };
-+      }
-+    ];
 +
-+    users.groups.${groupName} = { };
-+    systemd.tmpfiles.settings = {
-+      "10-taler-${talerComponent}" = {
-+        "${runtimeDir}" = {
-+          d = {
-+            group = groupName;
-+            user = "nobody";
-+            mode = "070";
++        # Database Initialisation
++        libeufin-dbinit =
++          let
++            dbScript = pkgs.writers.writeText "libeufin-db-permissions.sql" ''
++              GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA libeufin_bank TO "${serviceName}";
++              GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA libeufin_nexus TO "${serviceName}";
++              GRANT USAGE ON SCHEMA libeufin_bank TO "${serviceName}";
++              GRANT USAGE ON SCHEMA libeufin_nexus TO "${serviceName}";
++            '';
++
++            # Accounts to be created after the bank database initialization.
++            #
++            # For example, if the bank's currency conversion is enabled, it's
++            # required that the exchange account is registered before the
++            # service starts.
++            initialAccountRegistration = lib.concatMapStringsSep "\n" (
++              account:
++              let
++                args = lib.cli.toGNUCommandLineShell { } {
++                  c = configFile;
++                  inherit (account) username password name;
++                  payto_uri = "payto://x-taler-bank/bank:${toString bankPort}/${account.username}?receiver-name=${account.name}";
++                  exchange = lib.toLower account.username == "exchange";
++                };
++              in
++              "${lib.getExe' cfg.package "libeufin-bank"} create-account ${args}"
++            ) cfg.initialAccounts;
++
++            args = lib.cli.toGNUCommandLineShell { } {
++              c = configFile;
++              L = if cfg.debug then "debug" else null;
++            };
++          in
++          {
++            path = [ config.services.postgresql.package ];
++            serviceConfig = {
++              Type = "oneshot";
++              DynamicUser = true;
++              StateDirectory = "libeufin-dbinit";
++              StateDirectoryMode = "0750";
++              User = dbName;
++            };
++            script = lib.optionalString cfg.enable ''
++              ${lib.getExe' cfg.package "libeufin-${libeufinComponent}"} dbinit ${args}
++            '';
++            # Grant DB permissions after schemas have been created
++            postStart =
++              ''
++                psql -U "${dbName}" -f "${dbScript}"
++              ''
++              + lib.optionalString ((!isNexus) && (cfg.initialAccounts != [ ])) ''
++                # only register initial accounts once
++                if [ ! -e /var/lib/libeufin-dbinit/init ]; then
++                  ${initialAccountRegistration}
++
++                  touch /var/lib/libeufin-dbinit/init
++                  echo "Bank initialisation complete"
++                fi
++              '';
++            requires = lib.optionals cfg.createLocalDatabase [ "postgresql.service" ];
++            after = [ "network.target" ] ++ lib.optionals cfg.createLocalDatabase [ "postgresql.service" ];
 +          };
-+        };
 +      };
-+    };
 +
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-+      allowedTCPPorts = [ cfg.settings."${talerComponent}".PORT ];
-+    };
++      networking.firewall = lib.mkIf cfg.openFirewall {
++        allowedTCPPorts = [
++          bankPort
++        ];
++      };
 +
-+    environment.systemPackages = [ cfg.package ];
++      environment.systemPackages = [ cfg.package ];
 +
-+    services.postgresql = {
-+      enable = true;
-+      ensureDatabases = [ dbName ];
-+      ensureUsers = map (service: { name = "taler-${talerComponent}-${service}"; }) servicesDB ++ [
++      services.postgresql = lib.mkIf cfg.createLocalDatabase {
++        enable = true;
++        ensureDatabases = [ dbName ];
++        ensureUsers = [
++          { name = serviceName; }
++          {
++            name = dbName;
++            ensureDBOwnership = true;
++          }
++        ];
++      };
++
++      assertions = [
 +        {
-+          name = dbName;
-+          ensureDBOwnership = true;
++          assertion =
++            cfg.createLocalDatabase || (cfg.settings."libeufin-${libeufinComponent}db-postgres" ? CONFIG);
++          message = "Libeufin ${libeufinComponent} database is not configured.";
 +        }
 +      ];
++
 +    };
-+  };
 +}
-diff --git a/nixos/modules/services/finance/taler/exchange.nix b/nixos/modules/services/finance/taler/exchange.nix
+diff --git a/nixos/modules/services/finance/libeufin/module.nix b/nixos/modules/services/finance/libeufin/module.nix
 new file mode 100644
-index 000000000000..16428a43d78d
+index 000000000000..1e78e93df3d3
 --- /dev/null
-+++ b/nixos/modules/services/finance/taler/exchange.nix
-@@ -0,0 +1,154 @@
-+{
-+  lib,
-+  config,
-+  options,
-+  pkgs,
-+  ...
-+}:
-+
-+let
-+  cfg = cfgTaler.exchange;
-+  cfgTaler = config.services.taler;
-+
-+  talerComponent = "exchange";
-+
-+  # https://docs.taler.net/taler-exchange-manual.html#services-users-groups-and-file-system-hierarchy
-+  servicesDB = [
-+    "httpd"
-+    "aggregator"
-+    "closer"
-+    "wirewatch"
-+  ];
-+
-+  servicesNoDB = [
-+    "secmod-cs"
-+    "secmod-eddsa"
-+    "secmod-rsa"
-+  ];
-+in
-+
-+{
-+  imports = [
-+    (import ./common.nix { inherit talerComponent servicesDB servicesNoDB; })
-+  ];
-+
-+  options.services.taler.exchange = {
-+    settings = lib.mkOption {
-+      description = ''
-+        Configuration options for the taler exchange config file.
-+
-+        For a list of all possible options, please see the man page [`taler-exchange.conf(5)`](https://docs.taler.net/manpages/taler-exchange.conf.5.html)
-+      '';
-+      type = lib.types.submodule {
-+        inherit (options.services.taler.settings.type.nestedTypes) freeformType;
-+        options = {
-+          # TODO: do we want this to be a sub-attribute or only define the exchange set of options here
-+          exchange = {
-+            AML_THRESHOLD = lib.mkOption {
-+              type = lib.types.str;
-+              default = "${cfgTaler.settings.taler.CURRENCY}:1000000";
-+              defaultText = "1000000 in {option}`CURRENCY`";
-+              description = "Monthly transaction volume until an account is considered suspicious and flagged for AML review.";
-+            };
-+            DB = lib.mkOption {
-+              type = lib.types.enum [ "postgres" ];
-+              default = "postgres";
-+              description = "Plugin to use for the database.";
-+            };
-+            MASTER_PUBLIC_KEY = lib.mkOption {
-+              type = lib.types.str;
-+              default = "";
-+              description = "Used by the exchange to verify information signed by the offline system.";
-+            };
-+            PORT = lib.mkOption {
-+              type = lib.types.port;
-+              default = 8081;
-+              description = "Port on which the HTTP server listens.";
-+            };
-+          };
-+          exchangedb-postgres = {
-+            CONFIG = lib.mkOption {
-+              type = lib.types.nonEmptyStr;
-+              default = "postgres:///taler-exchange-httpd";
-+              description = "Database connection URI.";
-+            };
-+          };
-+        };
-+      };
-+      default = { };
-+    };
-+    denominationConfig = lib.mkOption {
-+      type = lib.types.lines;
-+      defaultText = "None, you must set this yourself.";
-+      example = ''
-+        [COIN-KUDOS-n1-t1718140083]
-+        VALUE = KUDOS:0.1
-+        DURATION_WITHDRAW = 7 days
-+        DURATION_SPEND = 2 years
-+        DURATION_LEGAL = 6 years
-+        FEE_WITHDRAW = KUDOS:0
-+        FEE_DEPOSIT = KUDOS:0.1
-+        FEE_REFRESH = KUDOS:0
-+        FEE_REFUND = KUDOS:0
-+        RSA_KEYSIZE = 2048
-+        CIPHER = RSA
-+      '';
-+      description = ''
-+        This option configures the cash denomination for the coins that the exchange offers.
-+        For more information, consult the [upstream docs](https://docs.taler.net/taler-exchange-manual.html#coins-denomination-keys).
-+
-+        You can either write these manually or you can use the `taler-harness deployment gen-coin-config`
-+        command to generate it.
-+
-+        Warning: Do not modify existing denominations after deployment.
-+        Please see the upstream docs for how to safely do that.
-+      '';
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    assertions = [
-+      {
-+        assertion = cfg.settings.exchange.MASTER_PUBLIC_KEY != "";
-+        message = ''
-+          You must provide `config.services.taler.exchange.settings.exchange.MASTER_PUBLIC_KEY` with the
-+          public part of your master key.
-+
-+          This will be used by the auditor service to get information about the exchange.
-+          For more information, see https://docs.taler.net/taler-auditor-manual.html#initial-configuration
-+
-+          To generate this key, you must run `taler-exchange-offline setup`, which will print the public key.
-+        '';
-+      }
-+    ];
-+
-+    services.taler.includes = [
-+      (pkgs.writers.writeText "exchange-denominations.conf" cfg.denominationConfig)
-+    ];
-+
-+    systemd.services.taler-exchange-wirewatch = {
-+      requires = [ "taler-exchange-httpd.service" ];
-+      after = [ "taler-exchange-httpd.service" ];
-+    };
-+
-+    # Taken from https://docs.taler.net/taler-exchange-manual.html#exchange-database-setup
-+    # TODO: Why does aggregator need DELETE?
-+    systemd.services."taler-${talerComponent}-dbinit".script =
-+      let
-+        deletePerm = name: lib.optionalString (name == "aggregator") ",DELETE";
-+        dbScript = pkgs.writers.writeText "taler-exchange-db-permissions.sql" (
-+          lib.pipe servicesDB [
-+            (map (name: ''
-+              GRANT SELECT,INSERT,UPDATE${deletePerm name} ON ALL TABLES IN SCHEMA exchange TO "taler-exchange-${name}";
-+              GRANT USAGE ON SCHEMA exchange TO "taler-exchange-${name}";
-+            ''))
-+            lib.concatStrings
-+          ]
-+        );
-+      in
-+      ''
-+        ${lib.getExe' cfg.package "taler-exchange-dbinit"}
-+        psql -U taler-exchange-httpd -f ${dbScript}
-+      '';
-+  };
-+}
-diff --git a/nixos/modules/services/finance/taler/merchant.nix b/nixos/modules/services/finance/taler/merchant.nix
-new file mode 100644
-index 000000000000..e5a2f2ce5d10
---- /dev/null
-+++ b/nixos/modules/services/finance/taler/merchant.nix
-@@ -0,0 +1,108 @@
-+{
-+  lib,
-+  config,
-+  options,
-+  pkgs,
-+  ...
-+}:
-+let
-+  cfg = cfgTaler.merchant;
-+  cfgTaler = config.services.taler;
-+
-+  talerComponent = "merchant";
-+
-+  # https://docs.taler.net/taler-merchant-manual.html#launching-the-backend
-+  servicesDB = [
-+    "httpd"
-+    "webhook"
-+    "wirewatch"
-+    "depositcheck"
-+    "exchange"
-+  ];
-+in
-+{
-+  imports = [
-+    (import ./common.nix { inherit talerComponent servicesDB; })
-+  ];
-+
-+  options.services.taler.merchant = {
-+    settings = lib.mkOption {
-+      description = ''
-+        Configuration options for the taler merchant config file.
-+
-+        For a list of all possible options, please see the man page [`taler-merchant.conf(5)`](https://docs.taler.net/manpages/taler-merchant.conf.5.html)
-+      '';
-+      type = lib.types.submodule {
-+        inherit (options.services.taler.settings.type.nestedTypes) freeformType;
-+        options = {
-+          merchant = {
-+            DB = lib.mkOption {
-+              type = lib.types.enum [ "postgres" ];
-+              default = "postgres";
-+              description = "Plugin to use for the database.";
-+            };
-+            PORT = lib.mkOption {
-+              type = lib.types.port;
-+              default = 8083;
-+              description = "Port on which the HTTP server listens.";
-+            };
-+            SERVE = lib.mkOption {
-+              type = lib.types.enum [
-+                "tcp"
-+                "unix"
-+              ];
-+              default = "tcp";
-+              description = ''
-+                Whether the HTTP server should listen on a UNIX domain socket ("unix") or on a TCP socket ("tcp").
-+              '';
-+            };
-+            LEGAL_PRESERVATION = lib.mkOption {
-+              type = lib.types.str;
-+              default = "10 years";
-+              description = "How long to keep data in the database for tax audits after the transaction has completed.";
-+            };
-+          };
-+          merchantdb-postgres = {
-+            CONFIG = lib.mkOption {
-+              type = lib.types.nonEmptyStr;
-+              default = "postgres:///taler-merchant-httpd";
-+              description = "Database connection URI.";
-+            };
-+            SQL_DIR = lib.mkOption {
-+              type = lib.types.str;
-+              internal = true;
-+              default = "${cfg.package}/share/taler/sql/merchant/";
-+              description = "The location for the SQL files to setup the database tables.";
-+            };
-+          };
-+        };
-+      };
-+      default = { };
-+    };
-+  };
-+
-+  config = lib.mkIf cfg.enable {
-+    systemd.services.taler-merchant-depositcheck = {
-+      # taler-merchant-depositcheck needs its executable is in the PATH
-+      # NOTE: couldn't use `lib.getExe` to only get that single executable
-+      path = [ cfg.package ];
-+    };
-+
-+    systemd.services."taler-${talerComponent}-dbinit".script =
-+      let
-+        # NOTE: not documented, but is necessary
-+        dbScript = pkgs.writers.writeText "taler-merchant-db-permissions.sql" (
-+          lib.concatStrings (
-+            map (name: ''
-+              GRANT SELECT,INSERT,UPDATE,DELETE ON ALL TABLES IN SCHEMA merchant TO "taler-merchant-${name}";
-+              GRANT USAGE ON SCHEMA merchant TO "taler-merchant-${name}";
-+            '') servicesDB
-+          )
-+        );
-+      in
-+      ''
-+        ${lib.getExe' cfg.package "taler-merchant-dbinit"}
-+        psql -U taler-${talerComponent}-httpd -f ${dbScript}
-+      '';
-+  };
-+}
-diff --git a/nixos/modules/services/finance/taler/module.nix b/nixos/modules/services/finance/taler/module.nix
-new file mode 100644
-index 000000000000..844601b19a38
---- /dev/null
-+++ b/nixos/modules/services/finance/taler/module.nix
-@@ -0,0 +1,93 @@
++++ b/nixos/modules/services/finance/libeufin/module.nix
+@@ -0,0 +1,26 @@
 +{
 +  lib,
 +  pkgs,
@@ -579,88 +374,158 @@ index 000000000000..844601b19a38
 +}:
 +
 +let
-+  cfg = config.services.taler;
++  cfg = config.services.libeufin;
 +  settingsFormat = pkgs.formats.ini { };
++  configFile = settingsFormat.generate "generated-libeufin.conf" cfg.settings;
 +in
 +
 +{
-+  # TODO turn this into a generic taler-like service thingy?
-+  options.services.taler = {
-+    enable = lib.mkEnableOption "the GNU Taler system" // lib.mkOption { internal = true; };
-+    includes = lib.mkOption {
-+      type = lib.types.listOf lib.types.path;
-+      default = [ ];
-+      description = ''
-+        Files to include into the config file using Taler's `@inline@` directive.
-+
-+        This allows including arbitrary INI files, including imperatively managed ones.
-+      '';
-+    };
++  options.services.libeufin = {
 +    settings = lib.mkOption {
-+      description = ''
-+        Global configuration options for the taler config file.
++      description = "Global configuration options for the libeufin bank system config file.";
++      type = lib.types.submodule { freeformType = settingsFormat.type; };
++      default = { };
++    };
++  };
 +
-+        For a list of all possible options, please see the man page [`taler.conf(5)`](https://docs.taler.net/manpages/taler.conf.5.html)
-+      '';
-+      type = lib.types.submodule {
-+        freeformType = settingsFormat.type;
-+        options = {
-+          taler = {
-+            CURRENCY = lib.mkOption {
-+              type = lib.types.nonEmptyStr;
-+              description = ''
-+                The currency which taler services will operate with. This cannot be changed later.
-+              '';
-+            };
-+            CURRENCY_ROUND_UNIT = lib.mkOption {
-+              type = lib.types.str;
-+              default = "${cfg.settings.taler.CURRENCY}:0.01";
-+              defaultText = lib.literalExpression ''
-+                "''${config.services.taler.settings.taler.CURRENCY}:0.01"
-+              '';
-+              description = ''
-+                Smallest amount in this currency that can be transferred using the underlying RTGS.
++  config = lib.mkIf (cfg.bank.enable || cfg.nexus.enable) {
++    environment.etc."libeufin/libeufin.conf".source = configFile;
++  };
++}
+diff --git a/nixos/modules/services/finance/libeufin/nexus.nix b/nixos/modules/services/finance/libeufin/nexus.nix
+new file mode 100644
+index 000000000000..19f877ba6b1b
+--- /dev/null
++++ b/nixos/modules/services/finance/libeufin/nexus.nix
+@@ -0,0 +1,131 @@
++{
++  lib,
++  config,
++  options,
++  ...
++}:
++{
++  imports = [ (import ./common.nix "nexus") ];
 +
-+                You should probably not touch this.
-+              '';
-+            };
++  options.services.libeufin.nexus.settings = lib.mkOption {
++    description = ''
++      Configuration options for the libeufin nexus config file.
++
++      For a list of all possible options, please see the man page [`libeufin-nexus.conf(5)`](https://docs.taler.net/manpages/libeufin-nexus.conf.5.html)
++    '';
++    type = lib.types.submodule {
++      inherit (options.services.libeufin.settings.type.nestedTypes) freeformType;
++      options = {
++        nexus-ebics = {
++          # Mandatory configuration values
++          # https://docs.taler.net/libeufin/nexus-manual.html#setting-up-the-ebics-subscriber
++          # https://docs.taler.net/libeufin/setup-ebics-at-postfinance.html
++          CURRENCY = lib.mkOption {
++            description = "Name of the fiat currency.";
++            type = lib.types.nonEmptyStr;
++            example = "CHF";
++          };
++          HOST_BASE_URL = lib.mkOption {
++            description = "URL of the EBICS server.";
++            type = lib.types.nonEmptyStr;
++            example = "https://ebics.postfinance.ch/ebics/ebics.aspx";
++          };
++          BANK_DIALECT = lib.mkOption {
++            description = ''
++              Name of the following combination: EBICS version and ISO20022
++              recommendations that Nexus would honor in the communication with the
++              bank.
++
++              Currently only the "postfinance" or "gls" value is supported.
++            '';
++            type = lib.types.enum [
++              "postfinance"
++              "gls"
++            ];
++            example = "postfinance";
++          };
++          HOST_ID = lib.mkOption {
++            description = "Name of the EBICS host.";
++            type = lib.types.nonEmptyStr;
++            example = "PFEBICS";
++          };
++          USER_ID = lib.mkOption {
++            description = ''
++              User ID of the EBICS subscriber.
++
++              This value must be assigned by the bank after having activated a new EBICS subscriber.
++            '';
++            type = lib.types.nonEmptyStr;
++            example = "PFC00563";
++          };
++          PARTNER_ID = lib.mkOption {
++            description = ''
++              Partner ID of the EBICS subscriber.
++
++              This value must be assigned by the bank after having activated a new EBICS subscriber.
++            '';
++            type = lib.types.nonEmptyStr;
++            example = "PFC00563";
++          };
++          IBAN = lib.mkOption {
++            description = "IBAN of the bank account that is associated with the EBICS subscriber.";
++            type = lib.types.nonEmptyStr;
++            example = "CH7789144474425692816";
++          };
++          BIC = lib.mkOption {
++            description = "BIC of the bank account that is associated with the EBICS subscriber.";
++            type = lib.types.nonEmptyStr;
++            example = "POFICHBEXXX";
++          };
++          NAME = lib.mkOption {
++            description = "Legal entity that is associated with the EBICS subscriber.";
++            type = lib.types.nonEmptyStr;
++            example = "John Smith S.A.";
++          };
++          BANK_PUBLIC_KEYS_FILE = lib.mkOption {
++            type = lib.types.path;
++            default = "/var/lib/libeufin-nexus/bank-ebics-keys.json";
++            description = ''
++              Filesystem location where Nexus should store the bank public keys.
++            '';
++          };
++          CLIENT_PRIVATE_KEYS_FILE = lib.mkOption {
++            type = lib.types.path;
++            default = "/var/lib/libeufin-nexus/client-ebics-keys.json";
++            description = ''
++              Filesystem location where Nexus should store the subscriber private keys.
++            '';
++          };
++        };
++        nexus-httpd = {
++          PORT = lib.mkOption {
++            type = lib.types.port;
++            default = 8084;
++            description = ''
++              The port on which libeufin-bank should listen.
++            '';
++          };
++        };
++        libeufin-nexusdb-postgres = {
++          CONFIG = lib.mkOption {
++            type = lib.types.str;
++            description = ''
++              The database connection string for the libeufin-nexus database.
++            '';
 +          };
 +        };
 +      };
-+      default = { };
-+    };
-+    runtimeDir = lib.mkOption {
-+      type = lib.types.str;
-+      default = "/run/taler-system-runtime/";
-+      description = ''
-+        Runtime directory shared between the taler services.
-+
-+        Crypto helpers put their sockets here for instance and the httpd
-+        connects to them.
-+      '';
 +    };
 +  };
 +
-+  config = lib.mkIf cfg.enable {
-+    services.taler.settings.PATHS = {
-+      TALER_DATA_HOME = "\${STATE_DIRECTORY}/";
-+      TALER_CACHE_HOME = "\${CACHE_DIRECTORY}/";
-+      TALER_RUNTIME_DIR = cfg.runtimeDir;
++  config =
++    let
++      cfgMain = config.services.libeufin;
++      cfg = config.services.libeufin.nexus;
++    in
++    lib.mkIf cfg.enable {
++      services.libeufin.nexus.settings.libeufin-nexusdb-postgres.CONFIG = lib.mkIf (
++        cfgMain.bank.enable && cfgMain.bank.createLocalDatabase
++      ) "postgresql:///libeufin-bank";
 +    };
-+
-+    environment.etc."taler/taler.conf".source =
-+      let
-+        includes = pkgs.writers.writeText "includes.conf" (
-+          lib.concatStringsSep "\n" (map (include: "@inline@ ${include}") cfg.includes)
-+        );
-+        generatedConfig = settingsFormat.generate "generated-taler.conf" cfg.settings;
-+      in
-+      pkgs.runCommand "taler.conf" { } ''
-+        cat ${includes} > $out
-+        echo >> $out
-+        echo >> $out
-+        cat ${generatedConfig} >> $out
-+      '';
-+
-+  };
 +}

@@ -1,47 +1,48 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/15] python311Packages.entry-points-txt: migate to pytest-cov-stub
-Date: Tue, 06 Aug 2024 22:06:42 +0000
-Message-ID: <332843.patch.2246da96f41e@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/15] python311Packages.justext: migate to pytest-cov-stub
+Date: Tue, 06 Aug 2024 22:06:43 +0000
+Message-ID: <332843.patch.07bbd20de448@nixpkgs.nixlore.dev>
 In-Reply-To: <332843@nixpkgs.nixlore.dev>
 References: <332843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332843/commits/2246da96f41ea9f9ef0c0871d7cc0b60c73ab9e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332843/commits/07bbd20de4483be39be59f12ea80ff3252414eba
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/entry-points-txt/default.nix       | 11 +++++------
- 1 file changed, 5 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/justext/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/entry-points-txt/default.nix b/pkgs/development/python-modules/entry-points-txt/default.nix
-index 5d921495e731..84dd8ffb1548 100644
---- a/pkgs/development/python-modules/entry-points-txt/default.nix
-+++ b/pkgs/development/python-modules/entry-points-txt/default.nix
+diff --git a/pkgs/development/python-modules/justext/default.nix b/pkgs/development/python-modules/justext/default.nix
+index cd2e6c933a6d..299894cae220 100644
+--- a/pkgs/development/python-modules/justext/default.nix
++++ b/pkgs/development/python-modules/justext/default.nix
 @@ -3,6 +3,7 @@
    buildPythonPackage,
    fetchFromGitHub,
    pytestCheckHook,
 +  pytest-cov-stub,
-   pythonOlder,
-   setuptools,
+   lxml,
+   lxml-html-clean,
  }:
-@@ -23,12 +24,10 @@ buildPythonPackage rec {
- 
-   nativeBuildInputs = [ setuptools ];
+@@ -24,13 +25,10 @@ buildPythonPackage rec {
+     lxml-html-clean
+   ];
  
 -  nativeCheckInputs = [ pytestCheckHook ];
 -
+-  # patch out coverage report
 -  postPatch = ''
--    substituteInPlace tox.ini \
--      --replace " --cov=entry_points_txt --no-cov-on-fail" ""
+-    substituteInPlace setup.cfg \
+-      --replace-fail " --cov=justext --cov-report=term-missing --no-cov-on-fail" ""
 -  '';
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +    pytest-cov-stub
 +  ];
  
-   pythonImportsCheck = [ "entry_points_txt" ];
+   pythonImportsCheck = [ "justext" ];
  

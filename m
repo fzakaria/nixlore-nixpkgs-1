@@ -1,19 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] make-derivation.nix: better error reporting for conflicting env attributes
-Date: Tue, 06 Aug 2024 19:44:32 +0000
-Message-ID: <332750.r2222106865@nixpkgs.nixlore.dev>
-In-Reply-To: <332750@nixpkgs.nixlore.dev>
-References: <332750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-hcl2: 4.3.4 -> 4.3.5
+Date: Tue, 06 Aug 2024 19:45:09 +0000
+Message-ID: <332748.r2222108245@nixpkgs.nixlore.dev>
+In-Reply-To: <332748@nixpkgs.nixlore.dev>
+References: <332748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332750#pullrequestreview-2222106865
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332748#pullrequestreview-2222108245
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-:heart:
-
-Reviewed-by: roberth <roberth@users.noreply.github.com>
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

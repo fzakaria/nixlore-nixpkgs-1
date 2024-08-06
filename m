@@ -1,51 +1,68 @@
-From: "RomeoV" <RomeoV@users.noreply.github.com>
+From: "Romeo Valentin" <romeov@stanford.edu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.mlflow: change `propagatedBuildInputs` to `dependencies`
-Date: Tue, 06 Aug 2024 21:28:40 +0000
-Message-ID: <332832@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.mlflow: change `propagatedBuildInputs` to `dependencies`
+Date: Tue, 06 Aug 2024 21:28:41 +0000
+Message-ID: <332832.patch.7fc546302262@nixpkgs.nixlore.dev>
+In-Reply-To: <332832@nixpkgs.nixlore.dev>
+References: <332832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332832
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332832/commits/7fc5463022628c858215bd82b51b673cdb11c60c
 X-GitHub-Login: RomeoV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
--------
+We also re-add `setuptools` to `build-system`, as requested in
+https://github.com/NixOS/nixpkgs/pull/330747#discussion_r1705482717.
 
-## Description of changes
-Change `propagatedBuildInputs` to `dependencies` as per https://nixos.org/manual/nixpkgs/stable/#buildpythonpackage-parameters
-Also discussed in #330747.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] ~`sandbox = relaxed`~
-  - [ ] ~`sandbox = true`~
-- [ ] ~Tested, as applicable:~
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] ~Tested basic functionality of all binary files (usually in `./result/bin/`)~
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] ~(Package updates) Added a release notes entry if the change is major or breaking~
-  - [ ] ~(Module updates) Added a release notes entry if the change is significant~
-  - [ ] ~(Module addition) Added a release notes entry if adding a new NixOS module~
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Also change `propagatedBuildInputs` to `dependencies` in the dependent
+`mlflow-server` package.
 ---
+ pkgs/development/python-modules/mlflow/default.nix | 6 ++++--
+ pkgs/servers/mlflow-server/default.nix             | 2 +-
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332832
-base-commit: 550ec47dd5d82dec924665a598e06bd9f1306e02
+diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
+index 35490069b5ec..f5a083365e59 100644
+--- a/pkgs/development/python-modules/mlflow/default.nix
++++ b/pkgs/development/python-modules/mlflow/default.nix
+@@ -51,6 +51,8 @@ buildPythonPackage rec {
+     hash = "sha256-KSyuS4NXSgyyIxF+IkyqZ5iTMHivAjNxnCthK+pkVhc=";
+   };
+ 
++  build-system = [ setuptools ];
++
+   # Remove currently broken dependency `shap`, a model explainability package.
+   # This seems quite unprincipled especially with tests not being enabled,
+   # but not mlflow has a 'skinny' install option which does not require `shap`.
+@@ -61,7 +63,7 @@ buildPythonPackage rec {
+     "pyarrow"
+   ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     alembic
+     cachetools
+     click
+@@ -92,7 +94,7 @@ buildPythonPackage rec {
+     requests
+     scikit-learn
+     scipy
+-    setuptools
++    setuptools # https://github.com/mlflow/mlflow/issues/11330
+     #shap
+     simplejson
+     sqlalchemy
+diff --git a/pkgs/servers/mlflow-server/default.nix b/pkgs/servers/mlflow-server/default.nix
+index 6916b3b65547..dd25b9b50ce3 100644
+--- a/pkgs/servers/mlflow-server/default.nix
++++ b/pkgs/servers/mlflow-server/default.nix
+@@ -6,7 +6,7 @@ in
+ py.toPythonApplication
+   (py.mlflow.overridePythonAttrs(old: rec {
+ 
+-    propagatedBuildInputs = old.propagatedBuildInputs ++ [
++    dependencies = old.dependencies ++ [
+       py.boto3
+       py.mysqlclient
+     ];

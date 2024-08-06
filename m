@@ -1,48 +1,55 @@
-From: "Benno Bielmeier" <nix@bbenno.com>
+From: "geraldog" <geraldog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wordpressPackages.plugins.wp-fail2ban-addon-contact-form-7: init at 2.0.0
-Date: Tue, 06 Aug 2024 19:41:48 +0000
-Message-ID: <332807.patch.1833c5e32eb1@nixpkgs.nixlore.dev>
-In-Reply-To: <332807@nixpkgs.nixlore.dev>
-References: <332807@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] Add aiosonic and onecache dependency
+Date: Tue, 06 Aug 2024 19:43:14 +0000
+Message-ID: <332808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332807/commits/1833c5e32eb170d4b53cc98d971ce50683e9df55
-X-GitHub-Login: bbenno
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808
+X-GitHub-Login: geraldog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/web-apps/wordpress/packages/plugins.json       | 6 ++++++
- .../web-apps/wordpress/packages/wordpress-plugins.json      | 1 +
- 2 files changed, 7 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/servers/web-apps/wordpress/packages/plugins.json b/pkgs/servers/web-apps/wordpress/packages/plugins.json
-index cd50e5f2c9a3..d626c7c6a18b 100644
---- a/pkgs/servers/web-apps/wordpress/packages/plugins.json
-+++ b/pkgs/servers/web-apps/wordpress/packages/plugins.json
-@@ -197,6 +197,12 @@
-     "sha256": "1svp2a3xr6ajfhabz2n4rqcf9bzfr9dilc2n27ral9akc86lj1ii",
-     "version": "5.3.2"
-   },
-+  "wp-fail2ban-addon-contact-form-7": {
-+    "path": "wp-fail2ban-addon-contact-form-7/tags/2.0.0",
-+    "rev": "3069647",
-+    "sha256": "05qfh64dja3dbzs4z7y0gn9b0bm2a03babr3qkjn6g9v4wa6m36i",
-+    "version": "2.0.0"
-+  },
-   "wp-fastest-cache": {
-     "path": "wp-fastest-cache/tags/1.3.2",
-     "rev": "3181365",
-diff --git a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
-index 8a83301bfdf9..ce32a1404fda 100644
---- a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
-+++ b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
-@@ -32,6 +32,7 @@
- , "worker": "gpl3Plus"
- , "wp-change-email-sender": "gpl2Plus"
- , "wp-fail2ban": "gpl3Plus"
-+, "wp-fail2ban-addon-contact-form-7": "gpl3Plus"
- , "wp-fastest-cache": "gpl2Plus"
- , "wp-gdpr-compliance": "gpl2Plus"
- , "wp-import-export-lite": "gpl3Plus"
+* Added myself as maintainer
+* init aiosonic, A very fast Python asyncio http client, see: https://github.com/sonic182/aiosonic
+* init onecache, Python LRU and TTL cache for sync and async code, see: https://github.com/sonic182/onecache
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [X] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+```
+8 packages built:
+python311Packages.aiosonic python311Packages.aiosonic.dist python311Packages.onecache python311Packages.onecache.dist python312Packages.aiosonic python312Packages.aiosonic.dist python312Packages.onecache python312Packages.onecache.dist
+```
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332808
+base-commit: 95f084845baf7f87ce8fd9f1caed84186132aa96

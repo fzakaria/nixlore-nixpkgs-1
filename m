@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] python312Packages.pytrydan: 0.7.0 -> 0.8.1
-Date: Tue, 06 Aug 2024 17:01:12 +0000
-Message-ID: <332764.patch.c60fc2bd34ae@nixpkgs.nixlore.dev>
-In-Reply-To: <332764@nixpkgs.nixlore.dev>
-References: <332764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/taler: init module
+Date: Tue, 06 Aug 2024 17:01:32 +0000
+Message-ID: <332699.rc1705860293@nixpkgs.nixlore.dev>
+In-Reply-To: <332699.rc1705834672@nixpkgs.nixlore.dev>
+References: <332699@nixpkgs.nixlore.dev> <332699.rc1705834672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332764/commits/c60fc2bd34aec5871d9a42d660786640c4f9bc8f
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1705860293
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dgomes/pytrydan/compare/refs/tags/v0.7.0...v0.8.1
+> diff --git a/pkgs/by-name/ta/taler-wallet-core/package.nix b/pkgs/by-name/ta/taler-wallet-core/package.nix
+> @@ -0,0 +1,114 @@
+> [...]
+> +  pnpm,
+> +  removeReferencesTo,
+> +  srcOnly,
+> +}:
+> +let
+> +  nodePackages = nodejs.pkgs;
+> +  nodeSources = srcOnly nodejs;
+> +  esbuild_0_19_9 = buildGoModule rec {
 
-Changelog: https://github.com/dgomes/pytrydan/blob/0.8.1/CHANGELOG.md
----
- pkgs/development/python-modules/pytrydan/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/pytrydan/default.nix b/pkgs/development/python-modules/pytrydan/default.nix
-index 87cac954c486..f854448f6ae3 100644
---- a/pkgs/development/python-modules/pytrydan/default.nix
-+++ b/pkgs/development/python-modules/pytrydan/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "pytrydan";
--  version = "0.7.0";
-+  version = "0.8.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "dgomes";
-     repo = "pytrydan";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9TZZ4J3fIUGaeWYd5kP9eFABvL/95muD7sDevUaGprQ=";
-+    hash = "sha256-OHC+Ul64BYCsgoFDxI1hPjBGkd/pQ0j0c9Pt5lWg1E0=";
-   };
- 
-   postPatch = ''
+Alright, thanks.

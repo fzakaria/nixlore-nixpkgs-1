@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] treewide: migrate to pytest-cov-stub
-Date: Tue, 06 Aug 2024 21:01:46 +0000
-Message-ID: <332821.c2272145986@nixpkgs.nixlore.dev>
-In-Reply-To: <332821@nixpkgs.nixlore.dev>
-References: <332821@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] pretalx: 2024.1.0 -> 2024.2.0
+Date: Tue, 06 Aug 2024 21:03:28 +0000
+Message-ID: <332772.merged.1722978208@nixpkgs.nixlore.dev>
+In-Reply-To: <332772@nixpkgs.nixlore.dev>
+References: <332772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332821#issuecomment-2272145986
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332772
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-failures exist on hydra
+Merged into master as 52a13583c6d1de5cb3b14c1f1a859b15acd44bcc.

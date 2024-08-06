@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] villain: init at 2.1.0
-Date: Tue, 06 Aug 2024 07:36:30 +0000
-Message-ID: <330857.c2270588792@nixpkgs.nixlore.dev>
-In-Reply-To: <330857@nixpkgs.nixlore.dev>
-References: <330857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] vscode-runner: init at 1.6.1
+Date: Tue, 06 Aug 2024 09:21:56 +0000
+Message-ID: <330659.merged.1722936116@nixpkgs.nixlore.dev>
+In-Reply-To: <330659@nixpkgs.nixlore.dev>
+References: <330659@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330857#issuecomment-2270588792
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330659
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #332653
+Merged into master as cb36a91818c89b9a15f70191720ce736597b8a8d.

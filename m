@@ -1,75 +1,51 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] python3Packages.moviepy: replace youtube-dl with yt-dlp
-Date: Tue, 06 Aug 2024 21:18:06 +0000
-Message-ID: <332781.c2272169546@nixpkgs.nixlore.dev>
-In-Reply-To: <332781@nixpkgs.nixlore.dev>
-References: <332781@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.transformers: 4.43.4 -> 4.44.0
+Date: Tue, 06 Aug 2024 21:18:37 +0000
+Message-ID: <332827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332781#issuecomment-2272169546
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332827
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332781` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  6 packages marked as broken and skipped:
+Changelog: https://github.com/huggingface/transformers/releases/tag/v4.44.0
 
-- python312Packages.pettingzoo
-- python312Packages.pettingzoo.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-- tts
-- tts.dist
+cc @pashashocky @happysalada
 
-  48 packages built:
+## Things done
 
-- backgroundremover
-- backgroundremover.dist
-- minari (python311Packages.minari)
-- minari.dist (python311Packages.minari.dist)
-- python311Packages.ale-py
-- python311Packages.ale-py.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.gymnasium
-- python311Packages.gymnasium.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python311Packages.moviepy
-- python311Packages.moviepy.dist
-- python311Packages.pettingzoo
-- python311Packages.pettingzoo.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python311Packages.skrl
-- python311Packages.skrl.dist
-- python311Packages.spacy
-- python311Packages.spacy-loggers
-- python311Packages.spacy-loggers.dist
-- python311Packages.spacy-lookups-data
-- python311Packages.spacy-lookups-data.dist
-- python311Packages.spacy-transformers
-- python311Packages.spacy-transformers.dist
-- python311Packages.spacy.dist
-- python311Packages.textacy
-- python311Packages.textacy.dist
-- python311Packages.textnets
-- python311Packages.textnets.dist
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python311Packages.wandb
-- python311Packages.wandb.dist
-- python312Packages.ale-py
-- python312Packages.ale-py.dist
-- python312Packages.gymnasium
-- python312Packages.gymnasium.dist
-- python312Packages.minari
-- python312Packages.minari.dist
-- python312Packages.moviepy
-- python312Packages.moviepy.dist
-- tartube-yt-dlp
-- tartube-yt-dlp.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332827
+base-commit: a2bfc940e78d7662b61421972ef20b269962d4cb

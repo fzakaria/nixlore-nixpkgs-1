@@ -1,15 +1,24 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] abseil-cpp: 20240116.2 -> 20240722.0
-Date: Tue, 06 Aug 2024 09:29:11 +0000
-Message-ID: <331612.merged.1722936551@nixpkgs.nixlore.dev>
-In-Reply-To: <331612@nixpkgs.nixlore.dev>
-References: <331612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] [Backport release-24.05] python312Packages.lib4sbom: 0.7.1 -> 0.7.2
+Date: Tue, 06 Aug 2024 09:43:06 +0000
+Message-ID: <332021.c2270850612@nixpkgs.nixlore.dev>
+In-Reply-To: <332021@nixpkgs.nixlore.dev>
+References: <332021@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331612
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332021#issuecomment-2270850612
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as bbd17f708ff8a3a8fd9923bfc2f31c91b4bbecbf.
+Result of `nixpkgs-review pr 332021` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  6 packages built:
+
+- cve-bin-tool
+- cve-bin-tool.dist
+- python311Packages.lib4sbom
+- python311Packages.lib4sbom.dist
+- python312Packages.lib4sbom
+- python312Packages.lib4sbom.dist

@@ -1,15 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-networkd: add NFTSet related options
-Date: Tue, 06 Aug 2024 18:18:18 +0000
-Message-ID: <332777.r2221954976@nixpkgs.nixlore.dev>
-In-Reply-To: <332777@nixpkgs.nixlore.dev>
-References: <332777@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] python3Packages.moviepy: replace youtube-dl with yt-dlp
+Date: Tue, 06 Aug 2024 18:18:34 +0000
+Message-ID: <332781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332777#pullrequestreview-2221954976
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332781
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'd love to see a NixOS test that exercised these options. I'd also love to see a validator or a structured Nix type that reflects the four possible fields of source, family, table, and set.
+Bot-based backport to `release-24.05`, triggered by a label in #329762.
+
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332781
+base-commit: 59be168c1fcab339bab5fd482d93c995f470cbad

@@ -1,36 +1,32 @@
-From: "natsukium" <tomoya.otabi@gmail.com>
+From: "taciturnaxolotl" <taciturnaxolotl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.ftfy: modernize attribute names
-Date: Tue, 06 Aug 2024 18:50:13 +0000
-Message-ID: <332794.patch.18614a25c0db@nixpkgs.nixlore.dev>
-In-Reply-To: <332794@nixpkgs.nixlore.dev>
-References: <332794@nixpkgs.nixlore.dev>
+Subject: Package request: meteor
+Date: Tue, 06 Aug 2024 18:54:57 +0000
+Message-ID: <332795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332794/commits/18614a25c0db423ce61ebe38c32c2ba5640a2996
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332795
+X-GitHub-Login: taciturnaxolotl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/ftfy/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/python-modules/ftfy/default.nix b/pkgs/development/python-modules/ftfy/default.nix
-index 952361dc33fc..d51041828a64 100644
---- a/pkgs/development/python-modules/ftfy/default.nix
-+++ b/pkgs/development/python-modules/ftfy/default.nix
-@@ -27,9 +27,11 @@ buildPythonPackage rec {
-     hash = "sha256-ebUFmI8p1XelipBpr+dVU6AqRuQt5gkcBmDNxngSutw=";
-   };
- 
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [ wcwidth ];
-+  dependencies = [ wcwidth ];
-+
-+  pythonImportsCheck = [ "ftfy" ];
- 
-   nativeCheckInputs = [
-     versionCheckHook
+It's a conventional commits git helper that has a gorgeous TUI
+
+**Metadata**
+
+* homepage URL: https://github.com/stefanlogue/meteor
+* source URL: https://github.com/stefanlogue/meteor
+* license: mit
+* platforms: unix, linux, darwin, (basicaly anything with go)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/332795

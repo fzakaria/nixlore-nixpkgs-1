@@ -1,27 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeshow: init at 1.2.1
-Date: Tue, 06 Aug 2024 10:00:34 +0000
-Message-ID: <332658.rc1705264687@nixpkgs.nixlore.dev>
-In-Reply-To: <332658.patch.220f0db432b6@nixpkgs.nixlore.dev>
-References: <332658@nixpkgs.nixlore.dev> <332658.patch.220f0db432b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ezytdl: init at 3.0.0-dev.443
+Date: Tue, 06 Aug 2024 10:03:37 +0000
+Message-ID: <332675.rc1705268568@nixpkgs.nixlore.dev>
+In-Reply-To: <332675.rc1705257282@nixpkgs.nixlore.dev>
+References: <332675@nixpkgs.nixlore.dev> <332675.rc1705257282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332658#discussion_r1705264687
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332675#discussion_r1705268568
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freeshow/package.nix b/pkgs/by-name/fr/freeshow/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +          hash = "sha256-OO0uQ6oS1GKiBGz3Qt9jDCY+qdWlgTOY+SiLJB5xQ3c=";
-> +        };
-> +        x86_64-linux = {
-> +          url = "https://github.com/ChurchApps/FreeShow/releases/download/v${version}/FreeShow-${version}.AppImage";
-> +          hash = "sha256-RBI8IkxY6Xd36vCVDJy9sqpEisB/48hwQo+mg5XTCOs=";
-> +        };
-> +      }
-> +      .${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
+> diff --git a/pkgs/by-name/ez/ezytdl/package.nix b/pkgs/by-name/ez/ezytdl/package.nix
 
-Are we sure we can't build FreeShow from source? It seems to just be a Node.JS app.
+We probably could. but I don't see a remarkable benefit since upstream provided an appImage. It makes sure all the dependencies and libraries are hard coded into the package.

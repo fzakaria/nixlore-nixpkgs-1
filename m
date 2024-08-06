@@ -1,15 +1,15 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-08-04
-Date: Tue, 06 Aug 2024 08:11:55 +0000
-Message-ID: <332642.merged.1722931915@nixpkgs.nixlore.dev>
-In-Reply-To: <332642@nixpkgs.nixlore.dev>
-References: <332642@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.clarifai-grpc: 10.6.6 -> 10.7.0
+Date: Tue, 06 Aug 2024 08:11:59 +0000
+Message-ID: <332587.merged.1722931919@nixpkgs.nixlore.dev>
+In-Reply-To: <332587@nixpkgs.nixlore.dev>
+References: <332587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332642
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332587
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as ad0520e09647c43484b0b235d3e8a16900e06ca1.
+Merged into master as e4100f88d5540286100af10736a74fcc60e027ae.

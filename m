@@ -1,15 +1,15 @@
-From: "provokateurin" <provokateurin@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Limited number of Nextcloud apps available
-Date: Tue, 06 Aug 2024 18:17:39 +0000
-Message-ID: <332780.c2271876909@nixpkgs.nixlore.dev>
-In-Reply-To: <332780@nixpkgs.nixlore.dev>
-References: <332780@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-networkd: add NFTSet related options
+Date: Tue, 06 Aug 2024 18:18:18 +0000
+Message-ID: <332777.r2221954976@nixpkgs.nixlore.dev>
+In-Reply-To: <332777@nixpkgs.nixlore.dev>
+References: <332777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332780#issuecomment-2271876909
-X-GitHub-Login: provokateurin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332777#pullrequestreview-2221954976
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see, but that probably concerns the fewest of apps, no? Maybe then the better way is to remove apps that need to be patched (so basically invert the list).
+I'd love to see a NixOS test that exercised these options. I'd also love to see a validator or a structured Nix type that reflects the four possible fields of source, family, table, and set.

@@ -1,22 +1,49 @@
-From: "LostAttractor" <LostAttractor@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ebpf-exporter: init at 2.4.2 and add module
-Date: Tue, 06 Aug 2024 02:53:44 +0000
-Message-ID: <301253.r2220177387@nixpkgs.nixlore.dev>
-In-Reply-To: <301253@nixpkgs.nixlore.dev>
-References: <301253@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] replaceVars: init
+Date: Tue, 06 Aug 2024 20:04:14 +0000
+Message-ID: <301350.rc1706052919@nixpkgs.nixlore.dev>
+In-Reply-To: <301350.r2222144584@nixpkgs.nixlore.dev>
+References: <301350@nixpkgs.nixlore.dev> <301350.r2222144584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301253#pullrequestreview-2220177387
-X-GitHub-Login: LostAttractor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301350#discussion_r1706052919
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/test/replace-in-path/default.nix b/pkgs/test/replace-in-path/default.nix
+> @@ -0,0 +1,74 @@
+> [...]
+> +      ''
+> +        grep -e "unsubstituted Nix identifiers.*source.txt" $failed/testBuildFailure.log
+> +        grep -F "@whatIsThis@" $failed/testBuildFailure.log
+> +        grep -F "@It'sOdd2Me@" $failed/testBuildFailure.log
+> +        grep -F 'more precise `substitute` function' $failed/testBuildFailure.log
+> +
+> +        # Shouldn't see irrelevant details.
+> +        grep -q -v -e "Header|before|middle|after|Trailer" $failed/testBuildFailure.log
 
-Can't build on latest nixpkgs since #316761 get merged.
+This doesn't quite do what you think it does.
+
+Add `-E` for `p|q` in the regex:
+
+```diff
+-        grep -q -v -e "Header|before|middle|after|Trailer" $failed/testBuildFailure.log
++        grep -q -v -E -e "Header|before|middle|after|Trailer" $failed/testBuildFailure.log
 ```
-clang: error: unsupported option '-fzero-call-used-regs=used-gpr' for target 'bpf'
+
+Remove `-v` because
+
+```console
+$ (echo Header.; echo unrelated) | grep -v -E "Header|before|middle|after|Trailer"; echo $?
+unrelated
+0
+
 ```
-`zerocallusedregs` is not available for bpf target
-It should be disabled by adding `hardeningDisable = [ "zerocallusedregs" ];`
+
+`v` only inverts the match, like inverting the regex, but not inverting the result.
+
+```suggestion
+        ! grep -q -E "Header|before|middle|after|Trailer" $failed/testBuildFailure.log
+```

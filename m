@@ -1,27 +1,28 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: mention nixf-tidy in contributing guide
-Date: Tue, 06 Aug 2024 11:49:04 +0000
-Message-ID: <332695.c2271100194@nixpkgs.nixlore.dev>
-In-Reply-To: <332695@nixpkgs.nixlore.dev>
-References: <332695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Extended frigate
+Date: Tue, 06 Aug 2024 11:50:44 +0000
+Message-ID: <332689.rc1705400229@nixpkgs.nixlore.dev>
+In-Reply-To: <332689.rc1705361291@nixpkgs.nixlore.dev>
+References: <332689@nixpkgs.nixlore.dev> <332689.rc1705361291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695#issuecomment-2271100194
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332689#discussion_r1705400229
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> nor documentation about the tool anywhere 
+> diff --git a/pkgs/applications/video/frigate/default.nix b/pkgs/applications/video/frigate/default.nix
+> @@ -52,6 +52,14 @@ let
+>      url = "https://github.com/openvinotoolkit/open_model_zoo/raw/master/data/dataset_classes/coco_91cl_bkgr.txt";
+>      hash = "sha256-5Cj2vEiWR8Z9d2xBmVoLZuNRv4UOuxHSGZQWTJorXUQ=";
+>    };
+> +
+> +  # Audio model
+> +  # https://github.com/blakeblackshear/frigate/blob/v0.13.2/docker/main/Dockerfile#L104
+> +  audio_model = fetchurl {
+> +    url = "https://www.kaggle.com/api/v1/models/google/yamnet/tfLite/classification-tflite/1/download";
 
-I don't know why you searched the documentation from PR introducing the tool. It is documented in libnixf README:
+Looks like the URL pinnned on 0.13.x broke and they replaced it in
 
-https://github.com/nix-community/nixd/tree/main/libnixf#standalone-tools-provided-along-libnixf
-
-> basically non-existent
-
-No.
-
-> While I'm generally in favor of this, the output sometimes lacks detail, and it's desirable to run some of the checks locally
-
-Currently this most fancy way of rendering the diagnostic is using the nixd language server. Other rendering techniques like TUI are not implemented.
+https://github.com/blakeblackshear/frigate/commit/18b8e1984748932fb85d178887f06829fc0de2aa

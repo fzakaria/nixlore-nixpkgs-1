@@ -1,81 +1,81 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.ppk2-api: init at 0.9.2
-Date: Tue, 06 Aug 2024 12:35:25 +0000
-Message-ID: <332716.patch.2a38dd5446a0@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.print-color: init at 0.4.6
+Date: Tue, 06 Aug 2024 12:35:26 +0000
+Message-ID: <332716.patch.55f60e8908da@nixpkgs.nixlore.dev>
 In-Reply-To: <332716@nixpkgs.nixlore.dev>
 References: <332716@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332716/commits/2a38dd5446a03fb12a90be90a28c3e025055549b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332716/commits/55f60e8908dafc63c0e7d52f80620e88001d8eff
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Power Profiling Kit 2 unofficial Python API
+Module to print color messages in the terminal
 
-https://github.com/IRNAS/ppk2-api-python
+https://github.com/xy3/print-color
 ---
- .../python-modules/ppk2-api/default.nix       | 40 +++++++++++++++++++
+ .../python-modules/print-color/default.nix    | 40 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 42 insertions(+)
- create mode 100644 pkgs/development/python-modules/ppk2-api/default.nix
+ create mode 100644 pkgs/development/python-modules/print-color/default.nix
 
-diff --git a/pkgs/development/python-modules/ppk2-api/default.nix b/pkgs/development/python-modules/ppk2-api/default.nix
+diff --git a/pkgs/development/python-modules/print-color/default.nix b/pkgs/development/python-modules/print-color/default.nix
 new file mode 100644
-index 000000000000..066cf56c557b
+index 000000000000..605f89e51bcd
 --- /dev/null
-+++ b/pkgs/development/python-modules/ppk2-api/default.nix
++++ b/pkgs/development/python-modules/print-color/default.nix
 @@ -0,0 +1,40 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  pyserial,
++  poetry-core,
++  pytestCheckHook,
 +  pythonOlder,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "ppk2-api";
-+  version = "0.9.2";
++  pname = "print-color";
++  version = "0.4.6";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.7";
 +
 +  src = fetchFromGitHub {
-+    owner = "IRNAS";
-+    repo = "ppk2-api-python";
++    owner = "xy3";
++    repo = "print-color";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-fubDFtOXiv2YFYUCOUbuyXs1sHgs0/6ZVK9sAwxQ+Pk=";
++    hash = "sha256-PHPbzzWG7smEsoTFYFT2tgXfCxUYjevpB9rxG2bZVy4=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
-+  dependencies = [ pyserial ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "ppk2_api" ];
++  pythonImportsCheck = [ "print_color" ];
 +
 +  meta = with lib; {
-+    description = "Power Profiling Kit 2 unofficial Python API";
-+    homepage = "https://github.com/IRNAS/ppk2-api-python";
-+    changelog = "https://github.com/IRNAS/ppk2-api-python/releases/tag/v${version}";
-+    license = licenses.gpl2Only;
++    description = "Module to print color messages in the terminal";
++    homepage = "https://github.com/xy3/print-color";
++    changelog = "https://github.com/xy3/print-color/releases/tag/v${version}";
++    license = with licenses; [
++      asl20
++      mit
++    ];
 +    maintainers = with maintainers; [ fab ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index f22815913e25..3106a67bfb21 100644
+index 3106a67bfb21..57a6fee70c4f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10189,6 +10189,8 @@ self: super: with self; {
+@@ -10191,6 +10191,8 @@ self: super: with self; {
  
-   ppdeep = callPackage ../development/python-modules/ppdeep { };
+   ppk2-api = callPackage ../development/python-modules/ppk2-api { };
  
-+  ppk2-api = callPackage ../development/python-modules/ppk2-api { };
++  print-color = callPackage ../development/python-modules/print-color { };
 +
    private-gpt = callPackage ../development/python-modules/private-gpt { };
  

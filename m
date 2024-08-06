@@ -1,47 +1,47 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] python311Packages.pydyf: migate to pytest-cov-stub
-Date: Tue, 06 Aug 2024 22:06:46 +0000
-Message-ID: <332843.patch.b78f5e5f66eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] python311Packages.wheel-filename: migate to pytest-cov-stub
+Date: Tue, 06 Aug 2024 22:06:47 +0000
+Message-ID: <332843.patch.61b51ff30245@nixpkgs.nixlore.dev>
 In-Reply-To: <332843@nixpkgs.nixlore.dev>
 References: <332843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332843/commits/b78f5e5f66eb80748a24178db4eb6916ceab6342
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332843/commits/61b51ff30245ca4d2f9b88845b16218b9d6b8bee
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pydyf/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../python-modules/wheel-filename/default.nix         | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydyf/default.nix b/pkgs/development/python-modules/pydyf/default.nix
-index 6a93a446506e..46a001bb1c26 100644
---- a/pkgs/development/python-modules/pydyf/default.nix
-+++ b/pkgs/development/python-modules/pydyf/default.nix
-@@ -6,6 +6,7 @@
-   ghostscript,
-   pillow,
+diff --git a/pkgs/development/python-modules/wheel-filename/default.nix b/pkgs/development/python-modules/wheel-filename/default.nix
+index 81a391a79093..303008d4d254 100644
+--- a/pkgs/development/python-modules/wheel-filename/default.nix
++++ b/pkgs/development/python-modules/wheel-filename/default.nix
+@@ -4,6 +4,7 @@
+   fetchFromGitHub,
+   fetchpatch,
    pytestCheckHook,
 +  pytest-cov-stub,
    pythonOlder,
- }:
- 
-@@ -23,7 +24,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace "--isort --flake8 --cov --no-cov-on-fail" ""
-+      --replace "--isort --flake8" ""
-   '';
- 
-   nativeBuildInputs = [ flit-core ];
-@@ -32,6 +33,7 @@ buildPythonPackage rec {
-     ghostscript
-     pillow
-     pytestCheckHook
-+    pytest-cov-stub
+   setuptools,
+   wheel,
+@@ -36,12 +37,10 @@ buildPythonPackage rec {
+     wheel
    ];
  
-   pythonImportsCheck = [ "pydyf" ];
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  postPatch = ''
+-    substituteInPlace tox.ini \
+-      --replace " --cov=wheel_filename --no-cov-on-fail" ""
+-  '';
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov-stub
++  ];
+ 
+   pythonImportsCheck = [ "wheel_filename" ];
+ 

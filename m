@@ -1,15 +1,15 @@
-From: "ivan770" <ivan770@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Improve assertions for `etc.overlay` and `systemd-sysusers`
-Date: Tue, 06 Aug 2024 14:32:36 +0000
-Message-ID: <332516.c2271446518@nixpkgs.nixlore.dev>
-In-Reply-To: <332516@nixpkgs.nixlore.dev>
-References: <332516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] google-chrome: 127.0.6533.89 -> 127.0.6533.100, add darwin support
+Date: Tue, 06 Aug 2024 14:56:17 +0000
+Message-ID: <332229.c2271499334@nixpkgs.nixlore.dev>
+In-Reply-To: <332229@nixpkgs.nixlore.dev>
+References: <332229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332516#issuecomment-2271446518
-X-GitHub-Login: ivan770
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332229#issuecomment-2271499334
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This PR should also close #311665.
+The more concerning failure to me was not being able to run `result/bin/google-chrome` on my machine...

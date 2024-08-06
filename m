@@ -1,52 +1,53 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] python311Packages.celery-singleton: migrate to pytest-cov-stub
-Date: Tue, 06 Aug 2024 22:06:34 +0000
-Message-ID: <332843.patch.5d77379776a6@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] python311Packages.django-modeltranslation: migrate to pytest-cov-stub
+Date: Tue, 06 Aug 2024 22:06:35 +0000
+Message-ID: <332843.patch.3574f193d752@nixpkgs.nixlore.dev>
 In-Reply-To: <332843@nixpkgs.nixlore.dev>
 References: <332843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332843/commits/5d77379776a69bc0ef3b42c06a3f95f92893fb4b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332843/commits/3574f193d7525ec192829b04b461f208162ddef4
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/celery-singleton/default.nix          | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ .../python-modules/django-modeltranslation/default.nix | 10 ++--------
+ 1 file changed, 2 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/celery-singleton/default.nix b/pkgs/development/python-modules/celery-singleton/default.nix
-index 10b1bfc05063..de011ca70d0b 100644
---- a/pkgs/development/python-modules/celery-singleton/default.nix
-+++ b/pkgs/development/python-modules/celery-singleton/default.nix
-@@ -8,6 +8,7 @@
-   redis,
+diff --git a/pkgs/development/python-modules/django-modeltranslation/default.nix b/pkgs/development/python-modules/django-modeltranslation/default.nix
+index 9030115eb7a7..4ea9f3d2221d 100644
+--- a/pkgs/development/python-modules/django-modeltranslation/default.nix
++++ b/pkgs/development/python-modules/django-modeltranslation/default.nix
+@@ -6,6 +6,7 @@
+   django,
+   django-stubs,
    pytestCheckHook,
-   pytest-celery,
 +  pytest-cov-stub,
+   pytest-django,
+   parameterized,
  }:
- 
- buildPythonPackage rec {
-@@ -22,13 +23,6 @@ buildPythonPackage rec {
-     hash = "sha256-fHlakxxjYIADELZdxIj6rvsZ/+1QfnKvAg3w5cdzvDc=";
+@@ -25,14 +26,6 @@ buildPythonPackage {
+     hash = "sha256-wIvX9m3AGa6rLAWI56B7sEyj04g8cPIF37JWgVzbtig=";
    };
  
+-  # Remove all references to pytest-cov
 -  postPatch = ''
--    # Disable coverage reporting in tests
--    substituteInPlace setup.cfg \
--      --replace "--cov" "" \
--      --replace "--no-cov-on-fail" ""
+-    substituteInPlace pytest.ini \
+-      --replace "--no-cov-on-fail" "" \
+-      --replace "--cov-report=\"\"" "" \
+-      --replace "--cov modeltranslation" ""
 -  '';
 -
-   patches = [
-     # chore(poetry): use poetry-core
-     # https://github.com/steinitzu/celery-singleton/pull/54
-@@ -49,6 +43,7 @@ buildPythonPackage rec {
-   checkInputs = [
-     pytestCheckHook
-     pytest-celery
-+    pytest-cov-stub
-   ];
+   disabled = pythonOlder "3.6";
  
-   pytestFlagsArray = [ "tests" ];
+   propagatedBuildInputs = [ django ];
+@@ -40,6 +33,7 @@ buildPythonPackage {
+   nativeCheckInputs = [
+     django-stubs
+     pytestCheckHook
++    pytest-cov-stub
+     pytest-django
+     parameterized
+   ];

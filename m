@@ -1,27 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "eljamm" <eljamm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/taler: init module
-Date: Tue, 06 Aug 2024 17:01:49 +0000
-Message-ID: <332699.rc1705860621@nixpkgs.nixlore.dev>
-In-Reply-To: <332699.rc1705830840@nixpkgs.nixlore.dev>
-References: <332699@nixpkgs.nixlore.dev> <332699.rc1705830840@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 17:03:17 +0000
+Message-ID: <332699.rc1705862177@nixpkgs.nixlore.dev>
+In-Reply-To: <332699.rc1705837857@nixpkgs.nixlore.dev>
+References: <332699@nixpkgs.nixlore.dev> <332699.rc1705837857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1705860621
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1705862177
+X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ta/taler-wallet-core/package.nix b/pkgs/by-name/ta/taler-wallet-core/package.nix
-> @@ -0,0 +1,114 @@
+> diff --git a/pkgs/by-name/li/libeufin/package.nix b/pkgs/by-name/li/libeufin/package.nix
+> @@ -0,0 +1,100 @@
 > [...]
+> +  # TODO there's a postgres runner thingy you could use here
+> +  doCheck = false;
 > +
-> +  # Use a fake git?
-> +  postUnpack = ''
-> +    git init -b master
-> +    git config user.email "root@localhost"
-> +    git config user.name "root"
-> +    git commit --allow-empty -m "Initial commit"
-> +  '';
+> +  meta = {
+> +    homepage = "https://git.taler.net/libeufin.git/";
+> +    description = "Integration and sandbox testing for FinTech APIs and data formats.";
+> +    license = lib.licenses.agpl3Plus;
+> +    maintainers = with lib.maintainers; [ atemu ];
 
-I suggest you try `touch .git`.
+He was the one who put his name there, so I suppose so.

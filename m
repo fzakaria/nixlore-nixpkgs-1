@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishPlugins.fish-you-should-use: init at 0-unstable-2022-02-13
-Date: Sun, 04 Aug 2024 20:28:52 +0000
-Message-ID: <318939.c2267659546@nixpkgs.nixlore.dev>
-In-Reply-To: <318939@nixpkgs.nixlore.dev>
-References: <318939@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nix: move trusted-user to config
+Date: Tue, 06 Aug 2024 09:39:54 +0000
+Message-ID: <318635.c2270844350@nixpkgs.nixlore.dev>
+In-Reply-To: <318635@nixpkgs.nixlore.dev>
+References: <318635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318939#issuecomment-2267659546
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318635#issuecomment-2270844350
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> Could there be a reason to not want to have root in this list? How would one do that?
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1884
+You can always empty it with `lib.mkForce [ ]`

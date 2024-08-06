@@ -1,12 +1,12 @@
 From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] parmetis: use github/KarypisLab/ParMETIS as source
-Date: Tue, 06 Aug 2024 12:31:01 +0000
-Message-ID: <329102.rc1705452272@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 12:33:19 +0000
+Message-ID: <329102.rc1705455327@nixpkgs.nixlore.dev>
 In-Reply-To: <329102.rc1705384322@nixpkgs.nixlore.dev>
 References: <329102@nixpkgs.nixlore.dev> <329102.rc1705384322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329102#discussion_r1705452272
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329102#discussion_r1705455327
 X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,13 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ cmake ];
 > +  enableParallelBuilding = true;
 
-Are you sure?
-If i remove the line it seems like the build takes more time:
-
-```
-# command used: `time nix-build . -A parmetis`
-# with `enableParallelBuilding = true;`
-nix-build . -A parmetis  1.68s user 0.34s system 8% cpu 22.698 total
-# vs without `enableParallelBuilding = true;`
-nix-build . -A parmetis  1.67s user 0.35s system 3% cpu 57.441 total
-```
+Maybe this is a result of running `make` in the configurePhase?

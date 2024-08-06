@@ -1,17 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-hcl2: 4.3.4 -> 4.3.5
-Date: Tue, 06 Aug 2024 17:45:13 +0000
-Message-ID: <332748.r2221910639@nixpkgs.nixlore.dev>
-In-Reply-To: <332748@nixpkgs.nixlore.dev>
-References: <332748@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nil: 2023-08-09 -> 2024-08-06 and migrate to by-name
+Date: Tue, 06 Aug 2024 17:46:07 +0000
+Message-ID: <332724.r2221912198@nixpkgs.nixlore.dev>
+In-Reply-To: <332724@nixpkgs.nixlore.dev>
+References: <332724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332748#pullrequestreview-2221910639
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332724#pullrequestreview-2221912198
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

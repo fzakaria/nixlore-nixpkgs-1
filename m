@@ -1,30 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nsncd: unstable-2024-03-18 -> unstable-2024-08-06
-Date: Tue, 06 Aug 2024 20:01:25 +0000
-Message-ID: <332688.rc1706050180@nixpkgs.nixlore.dev>
-In-Reply-To: <332688.patch.18ee1a3515ff@nixpkgs.nixlore.dev>
-References: <332688@nixpkgs.nixlore.dev> <332688.patch.18ee1a3515ff@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jinja2-strcase: init at 0.0.2
+Date: Tue, 06 Aug 2024 20:01:43 +0000
+Message-ID: <332802.c2272050094@nixpkgs.nixlore.dev>
+In-Reply-To: <332802@nixpkgs.nixlore.dev>
+References: <332802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332688#discussion_r1706050180
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332802#issuecomment-2272050094
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/nsncd/default.nix b/pkgs/os-specific/linux/nsncd/default.nix
-> @@ -2,21 +2,29 @@
-> [...]
-> -, nix-gitignore
->  }:
->  
-> -rustPlatform.buildRustPackage rec {
-> +rustPlatform.buildRustPackage {
->    pname = "nsncd";
-> -  version = "unstable-2024-03-18";
-> +  version = "unstable-2024-08-06";
-
-```suggestion
-  version = "1.4.1-unstable-2024-04-10";
-```
-that is supposed to be the date of the commit
+First attempt at a Python package. I assume this doesn't need a release notes entry.

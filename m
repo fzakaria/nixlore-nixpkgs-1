@@ -1,326 +1,47 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] azure-cli: 2.62.0 -> 2.63.0; azure-cli-extensions: update package set
-Date: Tue, 06 Aug 2024 12:03:25 +0000
-Message-ID: <332650.c2271125986@nixpkgs.nixlore.dev>
-In-Reply-To: <332650@nixpkgs.nixlore.dev>
-References: <332650@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] home-assistant: support emoncms component
+Date: Tue, 06 Aug 2024 12:04:12 +0000
+Message-ID: <332708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332650#issuecomment-2271125986
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332708
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332650` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  308 packages built:
+## Things done
 
-- azure-cli
-- azure-cli-extensions.acat
-- azure-cli-extensions.acat.dist
-- azure-cli-extensions.account
-- azure-cli-extensions.account.dist
-- azure-cli-extensions.acrquery
-- azure-cli-extensions.acrquery.dist
-- azure-cli-extensions.acrtransfer
-- azure-cli-extensions.acrtransfer.dist
-- azure-cli-extensions.ad
-- azure-cli-extensions.ad.dist
-- azure-cli-extensions.adp
-- azure-cli-extensions.adp.dist
-- azure-cli-extensions.aem
-- azure-cli-extensions.aem.dist
-- azure-cli-extensions.ai-examples
-- azure-cli-extensions.ai-examples.dist
-- azure-cli-extensions.aks-preview
-- azure-cli-extensions.aks-preview.dist
-- azure-cli-extensions.akshybrid
-- azure-cli-extensions.akshybrid.dist
-- azure-cli-extensions.alb
-- azure-cli-extensions.alb.dist
-- azure-cli-extensions.alertsmanagement
-- azure-cli-extensions.alertsmanagement.dist
-- azure-cli-extensions.amg
-- azure-cli-extensions.amg.dist
-- azure-cli-extensions.amlfs
-- azure-cli-extensions.amlfs.dist
-- azure-cli-extensions.apic-extension
-- azure-cli-extensions.apic-extension.dist
-- azure-cli-extensions.application-insights
-- azure-cli-extensions.application-insights.dist
-- azure-cli-extensions.appservice-kube
-- azure-cli-extensions.appservice-kube.dist
-- azure-cli-extensions.astronomer
-- azure-cli-extensions.astronomer.dist
-- azure-cli-extensions.authV2
-- azure-cli-extensions.authV2.dist
-- azure-cli-extensions.automanage
-- azure-cli-extensions.automanage.dist
-- azure-cli-extensions.automation
-- azure-cli-extensions.automation.dist
-- azure-cli-extensions.azure-devops
-- azure-cli-extensions.azure-devops.dist
-- azure-cli-extensions.azure-firewall
-- azure-cli-extensions.azure-firewall.dist
-- azure-cli-extensions.azurelargeinstance
-- azure-cli-extensions.azurelargeinstance.dist
-- azure-cli-extensions.azurestackhci
-- azure-cli-extensions.azurestackhci.dist
-- azure-cli-extensions.baremetal-infrastructure
-- azure-cli-extensions.baremetal-infrastructure.dist
-- azure-cli-extensions.bastion
-- azure-cli-extensions.bastion.dist
-- azure-cli-extensions.billing-benefits
-- azure-cli-extensions.billing-benefits.dist
-- azure-cli-extensions.blueprint
-- azure-cli-extensions.blueprint.dist
-- azure-cli-extensions.change-analysis
-- azure-cli-extensions.change-analysis.dist
-- azure-cli-extensions.cli-translator
-- azure-cli-extensions.cli-translator.dist
-- azure-cli-extensions.compute-diagnostic-rp
-- azure-cli-extensions.compute-diagnostic-rp.dist
-- azure-cli-extensions.confidentialledger
-- azure-cli-extensions.confidentialledger.dist
-- azure-cli-extensions.confluent
-- azure-cli-extensions.confluent.dist
-- azure-cli-extensions.connectedmachine
-- azure-cli-extensions.connectedmachine.dist
-- azure-cli-extensions.connectedvmware
-- azure-cli-extensions.connectedvmware.dist
-- azure-cli-extensions.connection-monitor-preview
-- azure-cli-extensions.connection-monitor-preview.dist
-- azure-cli-extensions.containerapp
-- azure-cli-extensions.containerapp.dist
-- azure-cli-extensions.cosmosdb-preview
-- azure-cli-extensions.cosmosdb-preview.dist
-- azure-cli-extensions.costmanagement
-- azure-cli-extensions.costmanagement.dist
-- azure-cli-extensions.csvmware
-- azure-cli-extensions.csvmware.dist
-- azure-cli-extensions.custom-providers
-- azure-cli-extensions.custom-providers.dist
-- azure-cli-extensions.customlocation
-- azure-cli-extensions.customlocation.dist
-- azure-cli-extensions.databox
-- azure-cli-extensions.databox.dist
-- azure-cli-extensions.databricks
-- azure-cli-extensions.databricks.dist
-- azure-cli-extensions.datadog
-- azure-cli-extensions.datadog.dist
-- azure-cli-extensions.datafactory
-- azure-cli-extensions.datafactory.dist
-- azure-cli-extensions.datamigration
-- azure-cli-extensions.datamigration.dist
-- azure-cli-extensions.dataprotection
-- azure-cli-extensions.dataprotection.dist
-- azure-cli-extensions.datashare
-- azure-cli-extensions.datashare.dist
-- azure-cli-extensions.deploy-to-azure
-- azure-cli-extensions.deploy-to-azure.dist
-- azure-cli-extensions.desktopvirtualization
-- azure-cli-extensions.desktopvirtualization.dist
-- azure-cli-extensions.dev-spaces
-- azure-cli-extensions.dev-spaces.dist
-- azure-cli-extensions.devcenter
-- azure-cli-extensions.devcenter.dist
-- azure-cli-extensions.diskpool
-- azure-cli-extensions.diskpool.dist
-- azure-cli-extensions.dms-preview
-- azure-cli-extensions.dms-preview.dist
-- azure-cli-extensions.dnc
-- azure-cli-extensions.dnc.dist
-- azure-cli-extensions.dns-resolver
-- azure-cli-extensions.dns-resolver.dist
-- azure-cli-extensions.dynatrace
-- azure-cli-extensions.dynatrace.dist
-- azure-cli-extensions.edgeorder
-- azure-cli-extensions.edgeorder.dist
-- azure-cli-extensions.edgezones
-- azure-cli-extensions.edgezones.dist
-- azure-cli-extensions.elastic
-- azure-cli-extensions.elastic-san
-- azure-cli-extensions.elastic-san.dist
-- azure-cli-extensions.elastic.dist
-- azure-cli-extensions.eventgrid
-- azure-cli-extensions.eventgrid.dist
-- azure-cli-extensions.express-route-cross-connection
-- azure-cli-extensions.express-route-cross-connection.dist
-- azure-cli-extensions.firmwareanalysis
-- azure-cli-extensions.firmwareanalysis.dist
-- azure-cli-extensions.fleet
-- azure-cli-extensions.fleet.dist
-- azure-cli-extensions.fluid-relay
-- azure-cli-extensions.fluid-relay.dist
-- azure-cli-extensions.footprint
-- azure-cli-extensions.footprint.dist
-- azure-cli-extensions.front-door
-- azure-cli-extensions.front-door.dist
-- azure-cli-extensions.fzf
-- azure-cli-extensions.fzf.dist
-- azure-cli-extensions.gallery-service-artifact
-- azure-cli-extensions.gallery-service-artifact.dist
-- azure-cli-extensions.graphservices
-- azure-cli-extensions.graphservices.dist
-- azure-cli-extensions.guestconfig
-- azure-cli-extensions.guestconfig.dist
-- azure-cli-extensions.hack
-- azure-cli-extensions.hack.dist
-- azure-cli-extensions.hardware-security-modules
-- azure-cli-extensions.hardware-security-modules.dist
-- azure-cli-extensions.hdinsightonaks
-- azure-cli-extensions.hdinsightonaks.dist
-- azure-cli-extensions.healthbot
-- azure-cli-extensions.healthbot.dist
-- azure-cli-extensions.healthcareapis
-- azure-cli-extensions.healthcareapis.dist
-- azure-cli-extensions.hpc-cache
-- azure-cli-extensions.hpc-cache.dist
-- azure-cli-extensions.image-copy-extension
-- azure-cli-extensions.image-copy-extension.dist
-- azure-cli-extensions.image-gallery
-- azure-cli-extensions.image-gallery.dist
-- azure-cli-extensions.import-export
-- azure-cli-extensions.import-export.dist
-- azure-cli-extensions.informatica
-- azure-cli-extensions.informatica.dist
-- azure-cli-extensions.init
-- azure-cli-extensions.init.dist
-- azure-cli-extensions.internet-analyzer
-- azure-cli-extensions.internet-analyzer.dist
-- azure-cli-extensions.ip-group
-- azure-cli-extensions.ip-group.dist
-- azure-cli-extensions.k8s-extension
-- azure-cli-extensions.k8s-extension.dist
-- azure-cli-extensions.kusto
-- azure-cli-extensions.kusto.dist
-- azure-cli-extensions.log-analytics
-- azure-cli-extensions.log-analytics-solution
-- azure-cli-extensions.log-analytics-solution.dist
-- azure-cli-extensions.log-analytics.dist
-- azure-cli-extensions.logic
-- azure-cli-extensions.logic.dist
-- azure-cli-extensions.logz
-- azure-cli-extensions.logz.dist
-- azure-cli-extensions.maintenance
-- azure-cli-extensions.maintenance.dist
-- azure-cli-extensions.managedccfs
-- azure-cli-extensions.managedccfs.dist
-- azure-cli-extensions.managednetworkfabric
-- azure-cli-extensions.managednetworkfabric.dist
-- azure-cli-extensions.managementpartner
-- azure-cli-extensions.managementpartner.dist
-- azure-cli-extensions.mdp
-- azure-cli-extensions.mdp.dist
-- azure-cli-extensions.mixed-reality
-- azure-cli-extensions.mixed-reality.dist
-- azure-cli-extensions.mobile-network
-- azure-cli-extensions.mobile-network.dist
-- azure-cli-extensions.monitor-control-service
-- azure-cli-extensions.monitor-control-service.dist
-- azure-cli-extensions.network-analytics
-- azure-cli-extensions.network-analytics.dist
-- azure-cli-extensions.networkcloud
-- azure-cli-extensions.networkcloud.dist
-- azure-cli-extensions.new-relic
-- azure-cli-extensions.new-relic.dist
-- azure-cli-extensions.next
-- azure-cli-extensions.next.dist
-- azure-cli-extensions.nginx
-- azure-cli-extensions.nginx.dist
-- azure-cli-extensions.notification-hub
-- azure-cli-extensions.notification-hub.dist
-- azure-cli-extensions.nsp
-- azure-cli-extensions.nsp.dist
-- azure-cli-extensions.offazure
-- azure-cli-extensions.offazure.dist
-- azure-cli-extensions.oracle-database
-- azure-cli-extensions.oracle-database.dist
-- azure-cli-extensions.orbital
-- azure-cli-extensions.orbital.dist
-- azure-cli-extensions.palo-alto-networks
-- azure-cli-extensions.palo-alto-networks.dist
-- azure-cli-extensions.peering
-- azure-cli-extensions.peering.dist
-- azure-cli-extensions.portal
-- azure-cli-extensions.portal.dist
-- azure-cli-extensions.powerbidedicated
-- azure-cli-extensions.powerbidedicated.dist
-- azure-cli-extensions.providerhub
-- azure-cli-extensions.providerhub.dist
-- azure-cli-extensions.purview
-- azure-cli-extensions.purview.dist
-- azure-cli-extensions.qumulo
-- azure-cli-extensions.qumulo.dist
-- azure-cli-extensions.quota
-- azure-cli-extensions.quota.dist
-- azure-cli-extensions.rdbms-connect
-- azure-cli-extensions.rdbms-connect.dist
-- azure-cli-extensions.redisenterprise
-- azure-cli-extensions.redisenterprise.dist
-- azure-cli-extensions.reservation
-- azure-cli-extensions.reservation.dist
-- azure-cli-extensions.resource-graph
-- azure-cli-extensions.resource-graph.dist
-- azure-cli-extensions.resource-mover
-- azure-cli-extensions.resource-mover.dist
-- azure-cli-extensions.sap-hana
-- azure-cli-extensions.sap-hana.dist
-- azure-cli-extensions.scenario-guide
-- azure-cli-extensions.scenario-guide.dist
-- azure-cli-extensions.scheduled-query
-- azure-cli-extensions.scheduled-query.dist
-- azure-cli-extensions.scvmm
-- azure-cli-extensions.scvmm.dist
-- azure-cli-extensions.self-help
-- azure-cli-extensions.self-help.dist
-- azure-cli-extensions.sentinel
-- azure-cli-extensions.sentinel.dist
-- azure-cli-extensions.site-recovery
-- azure-cli-extensions.site-recovery.dist
-- azure-cli-extensions.spring
-- azure-cli-extensions.spring-cloud
-- azure-cli-extensions.spring-cloud.dist
-- azure-cli-extensions.spring.dist
-- azure-cli-extensions.stack-hci
-- azure-cli-extensions.stack-hci-vm
-- azure-cli-extensions.stack-hci-vm.dist
-- azure-cli-extensions.stack-hci.dist
-- azure-cli-extensions.standbypool
-- azure-cli-extensions.standbypool.dist
-- azure-cli-extensions.staticwebapp
-- azure-cli-extensions.staticwebapp.dist
-- azure-cli-extensions.storage-actions
-- azure-cli-extensions.storage-actions.dist
-- azure-cli-extensions.storage-blob-preview
-- azure-cli-extensions.storage-blob-preview.dist
-- azure-cli-extensions.storage-mover
-- azure-cli-extensions.storage-mover.dist
-- azure-cli-extensions.storagesync
-- azure-cli-extensions.storagesync.dist
-- azure-cli-extensions.stream-analytics
-- azure-cli-extensions.stream-analytics.dist
-- azure-cli-extensions.subscription
-- azure-cli-extensions.subscription.dist
-- azure-cli-extensions.support
-- azure-cli-extensions.support.dist
-- azure-cli-extensions.timeseriesinsights
-- azure-cli-extensions.timeseriesinsights.dist
-- azure-cli-extensions.traffic-collector
-- azure-cli-extensions.traffic-collector.dist
-- azure-cli-extensions.trustedsigning
-- azure-cli-extensions.trustedsigning.dist
-- azure-cli-extensions.virtual-network-manager
-- azure-cli-extensions.virtual-network-manager.dist
-- azure-cli-extensions.virtual-network-tap
-- azure-cli-extensions.virtual-network-tap.dist
-- azure-cli-extensions.virtual-wan
-- azure-cli-extensions.virtual-wan.dist
-- azure-cli-extensions.vmware
-- azure-cli-extensions.vmware.dist
-- azure-cli-extensions.webapp
-- azure-cli-extensions.webapp.dist
-- azure-cli-extensions.workloads
-- azure-cli-extensions.workloads.dist
-- azure-cli.dist
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332708
+base-commit: feec5cfa3b8a4772c0bb562adc7c5b33c52883a8

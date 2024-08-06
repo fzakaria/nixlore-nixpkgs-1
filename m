@@ -1,15 +1,15 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quick-webapps: init at 0-unstable-2024-08-05
-Date: Tue, 06 Aug 2024 00:07:21 +0000
-Message-ID: <322226.c2270127195@nixpkgs.nixlore.dev>
-In-Reply-To: <322226@nixpkgs.nixlore.dev>
-References: <322226@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_zola_1.18.0_=E2=86=92_1.19.0?=
+Date: Tue, 06 Aug 2024 04:52:58 +0000
+Message-ID: <322195.c2270379736@nixpkgs.nixlore.dev>
+In-Reply-To: <322195@nixpkgs.nixlore.dev>
+References: <322195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322226#issuecomment-2270127195
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322195#issuecomment-2270379736
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Oh I see now that is new.
+Done in https://github.com/NixOS/nixpkgs/pull/332403

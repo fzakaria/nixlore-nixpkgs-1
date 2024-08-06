@@ -1,26 +1,195 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] Extended frigate
-Date: Tue, 06 Aug 2024 11:18:03 +0000
-Message-ID: <332689.rc1705361291@nixpkgs.nixlore.dev>
-In-Reply-To: <332689.patch.6f40e922ee86@nixpkgs.nixlore.dev>
-References: <332689@nixpkgs.nixlore.dev> <332689.patch.6f40e922ee86@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yt-dlp: 2024.8.1 -> 2024.8.6
+Date: Tue, 06 Aug 2024 11:20:22 +0000
+Message-ID: <332672.c2271049455@nixpkgs.nixlore.dev>
+In-Reply-To: <332672@nixpkgs.nixlore.dev>
+References: <332672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332689#discussion_r1705361291
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332672#issuecomment-2271049455
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/frigate/default.nix b/pkgs/applications/video/frigate/default.nix
-> @@ -52,6 +52,14 @@ let
->      url = "https://github.com/openvinotoolkit/open_model_zoo/raw/master/data/dataset_classes/coco_91cl_bkgr.txt";
->      hash = "sha256-5Cj2vEiWR8Z9d2xBmVoLZuNRv4UOuxHSGZQWTJorXUQ=";
->    };
-> +
-> +  # Audio model
-> +  # https://github.com/blakeblackshear/frigate/blob/v0.13.2/docker/main/Dockerfile#L104
-> +  audio_model = fetchurl {
-> +    url = "https://www.kaggle.com/api/v1/models/google/yamnet/tfLite/classification-tflite/1/download";
+Result of `nixpkgs-review pr 332672` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Where does this URL come from? The Dockerfile points to https://tfhub.dev/google/lite-model/yamnet/classification/tflite/1?lite-format=tflite.
+  95 packages marked as broken and skipped:
+
+- mpc-qt
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-core
+- python311Packages.llama-index-core.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-ollama.dist
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-embeddings-openai.dist
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-nebula.dist
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neo4j.dist
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-graph-stores-neptune.dist
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-indices-managed-llama-cloud.dist
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-ollama.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-database.dist
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-twitter.dist
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-txtai.dist
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.llama-index.dist
+- python311Packages.llama-parse
+- python311Packages.llama-parse.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist
+
+  1 package failed to build:
+
+- plex-media-player
+
+  75 packages built:
+
+- ani-cli
+- backgroundremover
+- backgroundremover.dist
+- botamusique
+- catt
+- catt.dist
+- cplay-ng
+- cplay-ng.dist
+- curseradio
+- curseradio.dist
+- dmlive
+- dra-cla
+- ff2mpv
+- ff2mpv-go
+- gallery-dl
+- gallery-dl.dist
+- gonic
+- gtk-pipe-viewer
+- gtk-pipe-viewer.devdoc
+- hydrus
+- hydrus.doc
+- invidtui
+- klipperscreen
+- moodle-dl
+- moodle-dl.dist
+- mopidy-youtube
+- mopidy-youtube.dist
+- mov-cli
+- mov-cli.dist
+- mpv
+- mpvScripts.mpv-playlistmanager
+- parrot
+- persepolis
+- photoqt
+- pipe-viewer
+- pipe-viewer.devdoc
+- python311Packages.moviepy
+- python311Packages.moviepy.dist
+- python311Packages.mpv
+- python311Packages.mpv.dist
+- python311Packages.tubeup
+- python311Packages.tubeup.dist
+- python311Packages.yark
+- python311Packages.yark.dist
+- python311Packages.yt-dlp
+- python311Packages.yt-dlp-light
+- python311Packages.yt-dlp-light.dist
+- python311Packages.yt-dlp.dist
+- python312Packages.moviepy
+- python312Packages.moviepy.dist
+- python312Packages.mpv
+- python312Packages.mpv.dist
+- python312Packages.tubeup
+- python312Packages.tubeup.dist
+- python312Packages.yark
+- python312Packages.yark.dist
+- yt-dlp (python312Packages.yt-dlp)
+- yt-dlp-light (python312Packages.yt-dlp-light)
+- yt-dlp-light.dist (python312Packages.yt-dlp-light.dist)
+- yt-dlp.dist (python312Packages.yt-dlp.dist)
+- somafm-cli
+- spotdl
+- spotdl.dist
+- subtitleedit
+- tomato-c
+- wtwitch
+- yewtube
+- yewtube.dist
+- youtube-tui
+- ytcc
+- ytcc.dist
+- ytdownloader
+- ytfzf
+- ytmdl
+- ytmdl.dist

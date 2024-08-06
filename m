@@ -1,12 +1,12 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.samarium: 0.5.3 -> 0.6.2
-Date: Tue, 06 Aug 2024 04:39:36 +0000
-Message-ID: <330957.c2270367774@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 04:39:40 +0000
+Message-ID: <330957.c2270367853@nixpkgs.nixlore.dev>
 In-Reply-To: <330957@nixpkgs.nixlore.dev>
 References: <330957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330957#issuecomment-2270367774
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330957#issuecomment-2270367853
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,11 +14,10 @@ Content-Transfer-Encoding: 8bit
 
 This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Result of `nixpkgs-review pr 330957` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 330957` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-5 packages built:
+4 packages built:
 
-- nixpkgs-manual
 - python311Packages.samarium
 - python311Packages.samarium.dist
 - python312Packages.samarium
@@ -26,11 +25,6 @@ Result of `nixpkgs-review pr 330957` run on x86_64-linux [1](https://github.com/
 
 The following issues got detected with the above build packages.
 Please fix at least the ones listed with your changed packages:
-
-nixpkgs-manual:
-
-Package is missing maintainers.
-If the package is using runCommand please make sure to inherit or list one or more maintainers.
 
 python311Packages.samarium.dist:
 

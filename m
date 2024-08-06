@@ -1,24 +1,15 @@
-From: "XYenon" <XYenon@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yazi-unwrapped: auto update cargo.lock
-Date: Tue, 06 Aug 2024 12:19:29 +0000
-Message-ID: <332269.rc1705436997@nixpkgs.nixlore.dev>
-In-Reply-To: <332269.rc1703661456@nixpkgs.nixlore.dev>
-References: <332269@nixpkgs.nixlore.dev> <332269.rc1703661456@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libadwaita: 1.5.2 -> 1.5.3
+Date: Tue, 06 Aug 2024 12:26:22 +0000
+Message-ID: <332211.merged.1722947182@nixpkgs.nixlore.dev>
+In-Reply-To: <332211@nixpkgs.nixlore.dev>
+References: <332211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332269#discussion_r1705436997
-X-GitHub-Login: XYenon
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332211
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ya/yazi-unwrapped/update.sh b/pkgs/by-name/ya/yazi-unwrapped/update.sh
-> @@ -35,7 +35,11 @@ pushd "$SCRIPT_DIR"
->  # Build date
->  sed -i 's#env.VERGEN_BUILD_DATE = "[^"]*"#env.VERGEN_BUILD_DATE = "'"${latestBuildDate}"'"#' package.nix
->  
-> +# Cargo.lock
-> +curl -L -o 'Cargo.lock' "https://raw.githubusercontent.com/sxyazi/yazi/$tagName/Cargo.lock"
-> +git add 'Cargo.lock'
-
-`git` was added to `nix-shell`.
+Merged into master as de9f159ed0d41845ed484c7b181dea7c9e363750.

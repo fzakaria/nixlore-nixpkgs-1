@@ -1,22 +1,25 @@
-From: "edmundmiller" <edmundmiller@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nf-core: init at 2.12.1
-Date: Mon, 05 Aug 2024 23:09:25 +0000
-Message-ID: <286496.c2270069547@nixpkgs.nixlore.dev>
-In-Reply-To: <286496@nixpkgs.nixlore.dev>
-References: <286496@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 17:03:36 +0000
+Message-ID: <286496.rc1705862492@nixpkgs.nixlore.dev>
+In-Reply-To: <286496.patch.9522662d2d4e@nixpkgs.nixlore.dev>
+References: <286496@nixpkgs.nixlore.dev> <286496.patch.9522662d2d4e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286496#issuecomment-2270069547
-X-GitHub-Login: edmundmiller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286496#discussion_r1705862492
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @edmundmiller note what I wrote to you earlier:
-> 
-> > You should squash the commits in such a way that every package gets a single `init` commit, and the order of commits is such that Nixpkgs is able to evaluate correctly after every commit.
-> > Other then that, looks good to me.
-> 
-> That is not done nor here nor in #284361. Please note also the ofborg evaluation error.
+> diff --git a/pkgs/by-name/nf/nf-core/package.nix b/pkgs/by-name/nf/nf-core/package.nix
+> @@ -0,0 +1,4 @@
+> +{ python3Packages }:
+> +
+> +with python3Packages;
 
-@doronbehar Thanks, I appreciate your reviews! These are my first python packages I've contributed, so I'm trying to get familiar with all the infrastructure here.
+with is pretty discouraged, see https://nix.dev/guides/best-practices#with-scopes 
+
+```suggestion
+python3Packages.toPythonApplication python3Packages.nf-core;
+```

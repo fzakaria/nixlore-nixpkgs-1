@@ -1,17 +1,24 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/systemd-networkd: add NFTSet related options
-Date: Tue, 06 Aug 2024 18:09:30 +0000
-Message-ID: <332777.c2271862804@nixpkgs.nixlore.dev>
-In-Reply-To: <332777@nixpkgs.nixlore.dev>
-References: <332777@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 18:10:47 +0000
+Message-ID: <332777.rc1705934192@nixpkgs.nixlore.dev>
+In-Reply-To: <332777.patch.c5cd3c2bc399@nixpkgs.nixlore.dev>
+References: <332777@nixpkgs.nixlore.dev> <332777.patch.c5cd3c2bc399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332777#issuecomment-2271862804
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332777#discussion_r1705934192
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Documentation is here: https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html#NFTSet=source:family:table:set
+> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
+> @@ -737,6 +737,7 @@ let
+>            "ManageTemporaryAddress"
+>            "AddPrefixRoute"
+>            "AutoJoin"
+> +          "NFTSet"
 
-NFT is https://netfilter.org/projects/nftables/index.html
+Address documentation: https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html#NFTSet=source:family:table:set
+
+Do you think you need a validator? One seems possible given the documentation above.

@@ -1,13 +1,13 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ahoneybun" <ahoneybun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] cosmic-edit: 0-unstable-2024-04-15 -> 1.0.0-alpha.1
-Date: Tue, 06 Aug 2024 14:20:34 +0000
-Message-ID: <329686.rc1705630479@nixpkgs.nixlore.dev>
-In-Reply-To: <329686.patch.bd8b8f2da6cd@nixpkgs.nixlore.dev>
-References: <329686@nixpkgs.nixlore.dev> <329686.patch.bd8b8f2da6cd@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 14:21:41 +0000
+Message-ID: <329686.rc1705632521@nixpkgs.nixlore.dev>
+In-Reply-To: <329686.rc1705630479@nixpkgs.nixlore.dev>
+References: <329686@nixpkgs.nixlore.dev> <329686.rc1705630479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329686#discussion_r1705630479
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329686#discussion_r1705632521
+X-GitHub-Login: ahoneybun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -  version = "unstable-2024-03-30";
 > -
 
-What happened to this line?  We usually leave a blank one between `version` and `src`, like there was before.
+Did it need to be blank? I see sometimes that it is there and sometimes no? It is in the same {} so I don't think it should be.

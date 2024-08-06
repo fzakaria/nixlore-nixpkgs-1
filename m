@@ -1,110 +1,30 @@
 From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] live555: 2024.05.30 -> 2024.06.26
-Date: Tue, 06 Aug 2024 03:46:00 +0000
-Message-ID: <332628.c2270325495@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 03:47:12 +0000
+Message-ID: <332628.c2270326421@nixpkgs.nixlore.dev>
 In-Reply-To: <332628@nixpkgs.nixlore.dev>
 References: <332628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332628#issuecomment-2270325495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332628#issuecomment-2270326421
 X-GitHub-Login: JeremiahSecrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332628` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+```
+error: builder for '/nix/store/hcnjzb575xkg3bb5981yidf0sdddshzc-castero-0.9.5.drv' failed with exit code 139;
+       last 10 log lines:
+       >   File "/nix/store/hmx1fgrr96wkr5sjdjcx9sr4nary39f0-python3.12-pluggy-1.5.0/lib/python3.12/site-packages/pluggy/_hooks.py", line 513 in __call__
+       >   File "/nix/store/fpyc2jjhp59fjd2vmks7kih8421zsmqc-python3.12-pytest-8.2.2/lib/python3.12/site-packages/_pytest/config/__init__.py", line 178 in main
+       >   File "/nix/store/fpyc2jjhp59fjd2vmks7kih8421zsmqc-python3.12-pytest-8.2.2/lib/python3.12/site-packages/_pytest/config/__init__.py", line 206 in console_main
+       >   File "/nix/store/fpyc2jjhp59fjd2vmks7kih8421zsmqc-python3.12-pytest-8.2.2/lib/python3.12/site-packages/pytest/__main__.py", line 7 in <module>
+       >   File "<frozen runpy>", line 88 in _run_code
+       >   File "<frozen runpy>", line 198 in _run_module_as_main
+       >
+       > Extension modules: greenlet._greenlet, zope.interface._zope_interface_coptimizations, gevent.libev.corecext, gevent._gevent_c_greenlet_primitives, gevent._gevent_c_hub_local, gevent._gevent_c_waiter, gevent._gevent_c_hub_primitives, gevent._gevent_c_ident, gevent._gevent_cgreenlet, gevent._gevent_c_abstract_linkable, gevent._gevent_cevent, gevent._gevent_cqueue, _cffi_backend, gevent._gevent_c_semaphore, gevent._gevent_c_imap, lxml._elementpath, lxml.etree (total: 17)
+       > /nix/store/0mbl9d00sgnqcw6cli8lbn53nw4hlb0s-pytest-check-hook/nix-support/setup-hook: line 53:   281 Segmentation fault      (core dumped) /nix/store/l014xp1qxdl6gim3zc0jv3mpxhbp346s-python3-3.12.4/bin/python3.12 -m pytest -k "not test_datafile_download" tests
+       > /nix/store/1r32fki5z5ivgaikgh8pq0r6vz3b0jpj-stdenv-linux/setup: line 1655: pop_var_context: head of shell_variables not a function context
+       For full logs, run 'nix log /nix/store/hcnjzb575xkg3bb5981yidf0sdddshzc-castero-0.9.5.drv'.
 
-  2 packages failed to build:
-
-- castero
-- castero.dist
-
-  87 packages built:
-
-- anilibria-winmaclinux
-- arcan
-- arcan-all-wrapped
-- arcan-wrapped
-- arcan.dev
-- arcan.lib
-- arcan.man
-- cat9-wrapped
-- deepin.deepin-music
-- deepin.deepin-voice-note
-- durden-wrapped
-- eaglemode
-- kaffeine
-- kdePackages.elisa
-- kdePackages.elisa.debug
-- kdePackages.elisa.dev
-- kdePackages.elisa.devtools
-- kdePackages.kasts
-- kdePackages.kasts.debug
-- kdePackages.kasts.dev
-- kdePackages.kasts.devtools
-- kdePackages.phonon-vlc
-- kdePackages.phonon-vlc.debug
-- kdePackages.phonon-vlc.dev
-- kdePackages.phonon-vlc.devtools
-- kphotoalbum
-- libsForQt5.elisa
-- libsForQt5.elisa.dev
-- libsForQt5.phonon-backend-vlc
-- libvlc
-- live555
-- megaglest
-- minitube
-- obs-studio
-- obs-studio-plugins.advanced-scene-switcher
-- obs-studio-plugins.droidcam-obs
-- obs-studio-plugins.input-overlay
-- obs-studio-plugins.looking-glass-obs
-- obs-studio-plugins.obs-3d-effect
-- obs-studio-plugins.obs-backgroundremoval
-- obs-studio-plugins.obs-command-source
-- obs-studio-plugins.obs-composite-blur
-- obs-studio-plugins.obs-freeze-filter
-- obs-studio-plugins.obs-gradient-source
-- obs-studio-plugins.obs-gstreamer
-- obs-studio-plugins.obs-hyperion
-- obs-studio-plugins.obs-livesplit-one
-- obs-studio-plugins.obs-move-transition
-- obs-studio-plugins.obs-multi-rtmp
-- obs-studio-plugins.obs-mute-filter
-- obs-studio-plugins.obs-ndi
-- obs-studio-plugins.obs-nvfbc
-- obs-studio-plugins.obs-pipewire-audio-capture
-- obs-studio-plugins.obs-replay-source
-- obs-studio-plugins.obs-rgb-levels-filter
-- obs-studio-plugins.obs-scale-to-sound
-- obs-studio-plugins.obs-shaderfilter
-- obs-studio-plugins.obs-source-clone
-- obs-studio-plugins.obs-source-record
-- obs-studio-plugins.obs-source-switcher
-- obs-studio-plugins.obs-teleport
-- obs-studio-plugins.obs-text-pthread
-- obs-studio-plugins.obs-transition-table
-- obs-studio-plugins.obs-tuna
-- obs-studio-plugins.obs-vaapi
-- obs-studio-plugins.obs-vertical-canvas
-- obs-studio-plugins.obs-vintage-filter
-- obs-studio-plugins.obs-vkcapture
-- obs-studio-plugins.obs-webkitgtk
-- obs-studio-plugins.obs-websocket
-- obs-studio-plugins.waveform
-- obs-studio-plugins.wlrobs
-- pipeworld-wrapped
-- prio-wrapped
-- pympress
-- pympress.dist
-- python311Packages.python-vlc
-- python311Packages.python-vlc.dist
-- python312Packages.python-vlc
-- python312Packages.python-vlc.dist
-- reaper
-- strawberry
-- strawberry-qt6
-- vlc
-- vlc-bittorrent
-- wtwitch
-- xarcan
+```

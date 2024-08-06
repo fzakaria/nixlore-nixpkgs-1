@@ -1,20 +1,49 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/43] [python-updates] Various updates, setuptools stabilization
-Date: Tue, 06 Aug 2024 10:24:24 +0000
-Message-ID: <332685@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/43] python312Packages.glyphtools: disable tests
+Date: Tue, 06 Aug 2024 10:24:25 +0000
+Message-ID: <332685.patch.df74f34c6d96@nixpkgs.nixlore.dev>
+In-Reply-To: <332685@nixpkgs.nixlore.dev>
+References: <332685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332685/commits/df74f34c6d96397fd8028901d5225bcb827938c4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an integration run for breaking changes in the setuptools 72.0 release series.
-
-### Links
-- https://shells.darmstadt.ccc.de/~hexa/356.html
-
+The setup.py test command has been removed. This package had no tests in
+the first place, so we reach partiy by import testing the module.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/332685
-base-commit: 2b92ddc12fe8cdcedfdd04ec334f24f6fc7e3ab2
+ .../development/python-modules/glyphtools/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/glyphtools/default.nix b/pkgs/development/python-modules/glyphtools/default.nix
+index c5c407ed9767..814c7a74d037 100644
+--- a/pkgs/development/python-modules/glyphtools/default.nix
++++ b/pkgs/development/python-modules/glyphtools/default.nix
+@@ -5,7 +5,6 @@
+   beziers,
+   glyphslib,
+   numpy,
+-  setuptoolsCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -25,12 +24,10 @@ buildPythonPackage rec {
+   ];
+ 
+   # A unit test suite does exist, but it only contains a dummy test that
+-  # doesn't test anything. It does import the module though so we still run it.
+-  doCheck = true;
+-  nativeCheckInputs = [
+-    # Upstream apparently prefers the deprecated setuptools 'test' command.
+-    setuptoolsCheckHook
+-  ];
++  # imports the library.
++  doCheck = false;
++
++  pythonImportsCheck = [ "glyphtools" ];
+ 
+   meta = with lib; {
+     description = "Python library for extracting information from font glyphs";

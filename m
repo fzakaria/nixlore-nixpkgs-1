@@ -1,13 +1,13 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] nixos/taler: init module
-Date: Tue, 06 Aug 2024 17:01:32 +0000
-Message-ID: <332699.rc1705860293@nixpkgs.nixlore.dev>
-In-Reply-To: <332699.rc1705834672@nixpkgs.nixlore.dev>
-References: <332699@nixpkgs.nixlore.dev> <332699.rc1705834672@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 17:01:49 +0000
+Message-ID: <332699.rc1705860621@nixpkgs.nixlore.dev>
+In-Reply-To: <332699.rc1705830840@nixpkgs.nixlore.dev>
+References: <332699@nixpkgs.nixlore.dev> <332699.rc1705830840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1705860293
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1705860621
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/ta/taler-wallet-core/package.nix b/pkgs/by-name/ta/taler-wallet-core/package.nix
 > @@ -0,0 +1,114 @@
 > [...]
-> +  pnpm,
-> +  removeReferencesTo,
-> +  srcOnly,
-> +}:
-> +let
-> +  nodePackages = nodejs.pkgs;
-> +  nodeSources = srcOnly nodejs;
-> +  esbuild_0_19_9 = buildGoModule rec {
+> +
+> +  # Use a fake git?
+> +  postUnpack = ''
+> +    git init -b master
+> +    git config user.email "root@localhost"
+> +    git config user.name "root"
+> +    git commit --allow-empty -m "Initial commit"
+> +  '';
 
-Alright, thanks.
+I suggest you try `touch .git`.

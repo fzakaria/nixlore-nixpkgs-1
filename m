@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "hzeller" <hzeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pebble: 2.4.0 -> 2.6.0
-Date: Tue, 06 Aug 2024 07:04:15 +0000
-Message-ID: <332649.patch.0367841d077a@nixpkgs.nixlore.dev>
-In-Reply-To: <332649@nixpkgs.nixlore.dev>
-References: <332649@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] openai-whisper-cpp: fix cuda build (#347975)
+Date: Tue, 06 Aug 2024 07:04:16 +0000
+Message-ID: <332648.patch.02b61c1506ad@nixpkgs.nixlore.dev>
+In-Reply-To: <332648@nixpkgs.nixlore.dev>
+References: <332648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332649/commits/0367841d077afcd1244c7e30d866ca84fed26d5e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332648/commits/02b61c1506adb690732dc92f206a910a3fafde57
+X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/pebble/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/tools/admin/pebble/default.nix b/pkgs/tools/admin/pebble/default.nix
-index 384cc0f3d928..075d25062ec6 100644
---- a/pkgs/tools/admin/pebble/default.nix
-+++ b/pkgs/tools/admin/pebble/default.nix
-@@ -7,13 +7,13 @@
- 
- buildGoModule rec {
-   pname = "pebble";
--  version = "2.4.0";
-+  version = "2.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "letsencrypt";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "0sh67bzq3hlagk73w2kp45viq15g2rcxm760jk9fqshamq784m6m";
-+    sha256 = "sha256-YPU/bl7h6rOWg+5ut0Thn2UupeKpJ7u4KXc2svIeZEM=";
-   };
- 
-   vendorHash = null;
+[nixlore: commit 02b61c1506adb690732dc92f206a910a3fafde57 is a merge and has no patch of its own.]

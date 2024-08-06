@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pistol: 0.5.1 -> 0.5.2
-Date: Tue, 06 Aug 2024 16:48:30 +0000
-Message-ID: <332710.merged.1722962910@nixpkgs.nixlore.dev>
-In-Reply-To: <332710@nixpkgs.nixlore.dev>
-References: <332710@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nsncd: unstable-2024-03-18 -> unstable-2024-08-06
+Date: Tue, 06 Aug 2024 16:48:41 +0000
+Message-ID: <332688.c2271722102@nixpkgs.nixlore.dev>
+In-Reply-To: <332688@nixpkgs.nixlore.dev>
+References: <332688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332710
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332688#issuecomment-2271722102
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 716fcced479ce995c5918b388bc07d4cc67341d2.
+@alyssais PTAL

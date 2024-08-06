@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eihqnh" <eihqnh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ghidra-extensions.ghidra-delinker-extension: init at 0.4.0
-Date: Tue, 06 Aug 2024 14:56:48 +0000
-Message-ID: <328947.c2271500580@nixpkgs.nixlore.dev>
-In-Reply-To: <328947@nixpkgs.nixlore.dev>
-References: <328947@nixpkgs.nixlore.dev>
+Subject: Re: Package request: argc v1.19.0
+Date: Tue, 06 Aug 2024 15:02:43 +0000
+Message-ID: <328983.c2271513893@nixpkgs.nixlore.dev>
+In-Reply-To: <328983@nixpkgs.nixlore.dev>
+References: <328983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328947#issuecomment-2271500580
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328983#issuecomment-2271513893
+X-GitHub-Login: eihqnh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4375
+PR https://github.com/NixOS/nixpkgs/pull/324665

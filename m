@@ -1,49 +1,88 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] pretalx: 2024.1.0 -> 2024.2.0
-Date: Tue, 06 Aug 2024 17:33:31 +0000
-Message-ID: <332772@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] pretalx: 2024.1.0 -> 2024.2.0
+Date: Tue, 06 Aug 2024 17:33:32 +0000
+Message-ID: <332772.patch.45b32e82bdf5@nixpkgs.nixlore.dev>
+In-Reply-To: <332772@nixpkgs.nixlore.dev>
+References: <332772@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332772
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332772/commits/45b32e82bdf5706a371f2f7f75ebc798881a614d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 https://docs.pretalx.org/changelog/#v2024-2-0
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pr/pretalx/package.nix | 18 +++++-------------
+ 1 file changed, 5 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332772
-base-commit: bb3ce70121092c1a173929cb3c4bdbf8c72f13e2
+diff --git a/pkgs/by-name/pr/pretalx/package.nix b/pkgs/by-name/pr/pretalx/package.nix
+index 02af5de36b4d..53ed12a22bf5 100644
+--- a/pkgs/by-name/pr/pretalx/package.nix
++++ b/pkgs/by-name/pr/pretalx/package.nix
+@@ -3,7 +3,6 @@
+ , gettext
+ , python3
+ , fetchFromGitHub
+-, fetchpatch2
+ , plugins ? [ ]
+ , nixosTests
+ }:
+@@ -30,13 +29,13 @@ let
+     };
+   };
+ 
+-  version = "2024.1.0";
++  version = "2024.2.0";
+ 
+   src = fetchFromGitHub {
+     owner = "pretalx";
+     repo = "pretalx";
+     rev = "v${version}";
+-    hash = "sha256-rFOlovybaEZnv5wBx6Dv8bVkP1D+CgYAKRXuNb6hLKQ=";
++    hash = "sha256-2HkxFS+T/lN/8EvAL3S4iVYn30y0OPmaUSneEPEA62k=";
+   };
+ 
+   meta = with lib; {
+@@ -55,7 +54,7 @@ let
+ 
+     sourceRoot = "${src.name}/src/pretalx/frontend/schedule-editor";
+ 
+-    npmDepsHash = "sha256-B9R3Nn4tURNxzeyLDHscqHxYOQK9AcmDnyNq3k5WQQs=";
++    npmDepsHash = "sha256-EAdeXdcC3gHun6BOHzvqpzv9+oDl1b/VTeNkYLiD+hA=";
+ 
+     npmBuildScript = "build";
+ 
+@@ -72,15 +71,6 @@ python.pkgs.buildPythonApplication rec {
+     "static"
+   ];
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      # Backport support for Djangorestframework 3.15.x
+-      name = "pretalx-drf-3.15.patch";
+-      url = "https://github.com/pretalx/pretalx/commit/43a0416c6968d64ea57720abdb82f482940b11f8.patch";
+-      hash = "sha256-Iw1xVF7j7c712kwIk1SMbQSF0ixMUZr1BJib3KAb2HY=";
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace src/pretalx/common/management/commands/rebuild.py \
+       --replace 'subprocess.check_call(["npm", "run", "build"], cwd=frontend_dir, env=env)' ""
+@@ -99,6 +89,7 @@ python.pkgs.buildPythonApplication rec {
+     "celery"
+     "css-inline"
+     "cssutils"
++    "defusedxml"
+     "django-compressor"
+     "django-csp"
+     "django-filter"
+@@ -122,6 +113,7 @@ python.pkgs.buildPythonApplication rec {
+     csscompressor
+     cssutils
+     defusedcsv
++    defusedxml
+     django
+     django-bootstrap4
+     django-compressor

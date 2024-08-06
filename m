@@ -1,31 +1,36 @@
 From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] treewide: support structuredAttrs in setup hooks
-Date: Tue, 06 Aug 2024 22:10:58 +0000
-Message-ID: <318614.rc1706164958@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 22:15:30 +0000
+Message-ID: <318614.rc1706168114@nixpkgs.nixlore.dev>
 In-Reply-To: <318614.patch.64eaa6318185@nixpkgs.nixlore.dev>
 References: <318614@nixpkgs.nixlore.dev> <318614.patch.64eaa6318185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614#discussion_r1706164958
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318614#discussion_r1706168114
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
-> @@ -313,16 +313,16 @@ appendToVar() {
+> @@ -334,36 +334,57 @@ appendToVar() {
 > [...]
-> -            return 1
-> -        elif [[ "$type" =~ "declare -a" ]]; then
-> -            useArray=true
-> -        else
-> -            useArray=false
-> -        fi
-> +    if type=$(declare -p "$1" 2> /dev/null); then
-> +        case "${type#* }" in
+> +            -A*)
+> +                echo "concatStringsSep(): ERROR: trying to use concatStringsSep on an associative array." >&2
+> +                return 1 ;;
+> +            -a*)
+> +                local IFS="$sep"
+> +                echo -n "${nameref[*]}" ;;
+> +            *)
+> +                echo -n "${nameref// /${sep}}" ;;
 
-Since Bash 4.4 we can use `${var@a}` to check variable attributes (e.g. `[[ ${var@a} == *a* ]]` to check that it’s an array, or equivalent pattern in `case` statement), and use the good ol’ `[[ -n ${var+x} ]]` to check that variable is defined. See https://www.gnu.org/software/bash/manual/html_node/Shell-Parameter-Expansion.html
+I think we should be using `printf -v "$varName" …` (assigning output to the variable) and avoid returning the value via stdout to discourage the use of `$(…)` expressions with these functions (so *concatStringsSep****To*** instead of *concatStringsSep*, similar to *concatTo*).
 
-Also applies to other cases where we check variable attributes.
+See https://gist.github.com/tie/7e81aaa4b357c486abc197bdbe00f27c#file-tricks-bash-L7-L10 for rationale and examples.
 
-Note that currently stdenv requires at least Bash ≥4 but I don’t think we require a particular minor version. Perhaps it’s time to explicitly require at least 4.4 (released in 2016) (use `"${BASH_VERSINFO[1]}"` to check that since `BASH_VERSINFO` is actually an array, see https://www.gnu.org/software/bash/manual/html_node/Bash-Variables.html#index-BASH_005fVERSINFO). See also https://mywiki.wooledge.org/BashFAQ/061
+E.g.
+```console
+$ bash -e -u -o pipefail -O inherit_errexit -c 'echo "$(false)oops"; echo oh no'
+oops
+oh no
+```

@@ -1,17 +1,29 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/nvidia: enable modesetting by default on driver versions >= 535
-Date: Mon, 05 Aug 2024 18:41:50 +0000
-Message-ID: <326369.c2269681840@nixpkgs.nixlore.dev>
-In-Reply-To: <326369@nixpkgs.nixlore.dev>
-References: <326369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] filius: init at 2.6.1
+Date: Tue, 06 Aug 2024 01:03:01 +0000
+Message-ID: <326102.rc1704771910@nixpkgs.nixlore.dev>
+In-Reply-To: <326102.patch.70886e2f52c8@nixpkgs.nixlore.dev>
+References: <326102@nixpkgs.nixlore.dev> <326102.patch.70886e2f52c8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326369#issuecomment-2269681840
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326102#discussion_r1704771910
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> on 24.05 stable
+> diff --git a/pkgs/by-name/fi/filius/package.nix b/pkgs/by-name/fi/filius/package.nix
+> @@ -0,0 +1,125 @@
+> [...]
+> +
+> +  desktopItems = [
+> +    (makeDesktopItem {
+> +      type = "Application";
+> +      name = "Filius";
+> +      desktopName = "Filius";
+> +      genericName = "Computer network simulator";
+> +      comment = "A Computer network simulator for secondary schools";
 
-@lucasew the change from this PR hasn't been backported to `nixos-24.05` :thinking:
+```suggestion
+      comment = "A computer network simulator for secondary schools";
+```

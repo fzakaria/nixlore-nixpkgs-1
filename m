@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ciel: 3.2.7 -> 3.3.0
-Date: Tue, 06 Aug 2024 22:45:36 +0000
-Message-ID: <331109.merged.1722984336@nixpkgs.nixlore.dev>
-In-Reply-To: <331109@nixpkgs.nixlore.dev>
-References: <331109@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mods: 1.4.1 -> 1.5.0
+Date: Tue, 06 Aug 2024 22:48:25 +0000
+Message-ID: <331148.c2272288492@nixpkgs.nixlore.dev>
+In-Reply-To: <331148@nixpkgs.nixlore.dev>
+References: <331148@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331109
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331148#issuecomment-2272288492
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 318593c45c6403dc7e7e95441d41d689b9d6bf21.
+Result of `nixpkgs-review pr 331148` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- mods

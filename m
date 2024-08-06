@@ -1,44 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "astro" <astro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ockam: 0.129.0 -> 0.130.0
-Date: Tue, 06 Aug 2024 13:54:12 +0000
-Message-ID: <332731.patch.7e8a4f74895f@nixpkgs.nixlore.dev>
-In-Reply-To: <332731@nixpkgs.nixlore.dev>
-References: <332731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kolla: init at 18.1.0
+Date: Tue, 06 Aug 2024 13:55:38 +0000
+Message-ID: <332693.rc1705588447@nixpkgs.nixlore.dev>
+In-Reply-To: <332693.rc1705382791@nixpkgs.nixlore.dev>
+References: <332693@nixpkgs.nixlore.dev> <332693.rc1705382791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332731/commits/7e8a4f74895f9fa3de1ee614f418719bb1f5a225
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332693#discussion_r1705588447
+X-GitHub-Login: astro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/ockam/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ko/kolla/package.nix b/pkgs/by-name/ko/kolla/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +
+> +  pyproject = true;
+> +
+> +  src = fetchgit {
+> +    url = "https://opendev.org/openstack/kolla";
+> +    hash = "sha256-jLD6ILihymQlWkkpGYC4OX8BKLpQurAK6Y5Xpju+QAI=";
+> +    rev = version;
+> +  };
 
-diff --git a/pkgs/tools/networking/ockam/default.nix b/pkgs/tools/networking/ockam/default.nix
-index ffe6486ed236..6a479465c488 100644
---- a/pkgs/tools/networking/ockam/default.nix
-+++ b/pkgs/tools/networking/ockam/default.nix
-@@ -13,7 +13,7 @@
- 
- let
-   pname = "ockam";
--  version = "0.129.0";
-+  version = "0.130.0";
- in
- rustPlatform.buildRustPackage {
-   inherit pname version;
-@@ -22,10 +22,10 @@ rustPlatform.buildRustPackage {
-     owner = "build-trust";
-     repo = pname;
-     rev = "ockam_v${version}";
--    hash = "sha256-KlfR5/SYm8r5c31P0L8HF/mBAkwPesZedKNR0hKxAR0=";
-+    hash = "sha256-k64EiISQMGtXcgB5iqkq+hPLfLGIS3ma2vyGedkCHsg=";
-   };
- 
--  cargoHash = "sha256-YadksBZIwUfJN1pPpDDwQNknOyzc6WRTZZlOUZxI5uk=";
-+  cargoHash = "sha256-qWfAGzWCPiFgxhbfUoar81jrRJMlOrZT7h/PJI9yz9Y=";
-   nativeBuildInputs = [ git pkg-config ];
-   buildInputs = [ openssl dbus ]
-     ++ lib.optionals stdenv.isDarwin [ AppKit Security ];
+Unfortunately, their Gitea is somewhat broken:
+```
+--2024-08-06 15:29:45--  https://opendev.org/openstack/kolla/archive/18.1.0.tar.gz
+Resolving opendev.org (opendev.org)... 38.108.68.66
+Connecting to opendev.org (opendev.org)|38.108.68.66|:443... connected.
+HTTP request sent, awaiting response... No data received.
+```
+
+There's also an automated mirror on Github. Do you prefer that or should we stick with `fetchgit` from the authoritative source?

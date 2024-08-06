@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "movefasta" <movefasta@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/4]_vapoursynth:_65_=E2=86=92_69?=
-Date: Tue, 06 Aug 2024 16:28:47 +0000
-Message-ID: <332199.merged.1722961727@nixpkgs.nixlore.dev>
-In-Reply-To: <332199@nixpkgs.nixlore.dev>
-References: <332199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] radicle-node: 1.0.0-rc.12 -> 1.0.0-rc.13
+Date: Tue, 06 Aug 2024 17:03:54 +0000
+Message-ID: <332287.closed.1722963834@nixpkgs.nixlore.dev>
+In-Reply-To: <332287@nixpkgs.nixlore.dev>
+References: <332287@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332199
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332287
+X-GitHub-Login: movefasta
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e16e4d74c55c7780781487cee2325ffc6120e6a7.
+Closed without merging.

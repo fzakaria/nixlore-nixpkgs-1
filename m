@@ -1,47 +1,30 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/43] python312Packages.sqlalchemy_1_4: 1.4.52 -> 1.4.53
-Date: Tue, 06 Aug 2024 10:25:07 +0000
-Message-ID: <332685.patch.90f0d98ccf27@nixpkgs.nixlore.dev>
-In-Reply-To: <332685@nixpkgs.nixlore.dev>
-References: <332685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeshow: init at 1.2.1
+Date: Tue, 06 Aug 2024 10:27:08 +0000
+Message-ID: <332658.rc1705297692@nixpkgs.nixlore.dev>
+In-Reply-To: <332658.patch.220f0db432b6@nixpkgs.nixlore.dev>
+References: <332658@nixpkgs.nixlore.dev> <332658.patch.220f0db432b6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332685/commits/90f0d98ccf279d47db6483292d6ddd98d74a86b0
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332658#discussion_r1705297692
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_53
----
- pkgs/development/python-modules/sqlalchemy/1_4.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/fr/freeshow/package.nix b/pkgs/by-name/fr/freeshow/package.nix
+> @@ -0,0 +1,78 @@
+> [...]
+> +  appimageContents = appimageTools.extract { inherit pname version src; };
+> +
+> +  meta = {
+> +    homepage = "https://github.com/ChurchApps/FreeShow";
+> +    description = "Free and open-source, user-friendly presenter software";
+> +    license = lib.licenses.gpl3Only;
+> +    maintainers = with lib.maintainers; [ ByteSudoer ];
+> +    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/1_4.nix b/pkgs/development/python-modules/sqlalchemy/1_4.nix
-index 376570156dbd..45664292350c 100644
---- a/pkgs/development/python-modules/sqlalchemy/1_4.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/1_4.nix
-@@ -36,18 +36,21 @@
- 
- buildPythonPackage rec {
-   pname = "sqlalchemy";
--  version = "1.4.52";
-+  version = "1.4.53";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sqlalchemy";
-     repo = "sqlalchemy";
-     rev = "rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-3JiPDOI6KDQwtBtISvHi3d+Rdm0pz1d9cnZu3+f4jYE=";
-+    hash = "sha256-CpFvL0W/X7/4N/FpufAdud5o11LHBuox8m+8EailqXg=";
-   };
- 
-   postPatch = ''
-     sed -i '/tag_build = dev/d' setup.cfg
-+
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools>=44,<69.3" "setuptools"
-   '';
- 
-   nativeBuildInputs = [ setuptools ];
+```suggestion
+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
+```
+Avoid `with` scoping as much as possible. The maintainer list is fine, as more maintainers may be added in the future. (It's still being discussed if it's fine to keep `with lib.maintainers`. For now, keep it.)

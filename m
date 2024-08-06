@@ -1,15 +1,27 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pahole: fix clang kernel build
-Date: Tue, 06 Aug 2024 15:57:12 +0000
-Message-ID: <331589.merged.1722959832@nixpkgs.nixlore.dev>
-In-Reply-To: <331589@nixpkgs.nixlore.dev>
-References: <331589@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: Take nested env.NIX_CFLAGS_LINK into account when making static binaries
+Date: Tue, 06 Aug 2024 16:08:54 +0000
+Message-ID: <331964.rc1705797192@nixpkgs.nixlore.dev>
+In-Reply-To: <331964.patch.00b9996c9ad5@nixpkgs.nixlore.dev>
+References: <331964@nixpkgs.nixlore.dev> <331964.patch.00b9996c9ad5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331589
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331964#discussion_r1705797192
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 25a5e57128ccf6eb3884b3e8d0cac83ca455148b.
+> diff --git a/pkgs/stdenv/adapters.nix b/pkgs/stdenv/adapters.nix
+> @@ -99,8 +99,12 @@ rec {
+> [...]
+> -      else (mkDerivationSuper args).overrideAttrs (args: {
+> -        NIX_CFLAGS_LINK = toString (args.NIX_CFLAGS_LINK or "") + " -static";
+> +      else (mkDerivationSuper args).overrideAttrs (args: if args ? env.NIX_CFLAGS_LINK then {
+> +        env = args.env // {
+> +          NIX_CFLAGS_LINK = toString args.env.NIX_CFLAGS_LINK + " -static";
+> +        };
+> +      } else {
+> +        NIX_CFLAGS_LINK = toString (args.env.NIX_CFLAGS_LINK or "") + " -static";
+
+Shouldn't this be `args.NIX_CFLAGS_LINK` here?

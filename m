@@ -1,13 +1,13 @@
-From: "cheriimoya" <cheriimoya@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] parmetis: use github/KarypisLab/ParMETIS as source
-Date: Tue, 06 Aug 2024 12:33:19 +0000
-Message-ID: <329102.rc1705455327@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 12:37:42 +0000
+Message-ID: <329102.rc1705461142@nixpkgs.nixlore.dev>
 In-Reply-To: <329102.rc1705384322@nixpkgs.nixlore.dev>
 References: <329102@nixpkgs.nixlore.dev> <329102.rc1705384322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329102#discussion_r1705455327
-X-GitHub-Login: cheriimoya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329102#discussion_r1705461142
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ cmake ];
 > +  enableParallelBuilding = true;
 
-Maybe this is a result of running `make` in the configurePhase?
+You probably want `[ cmake ninja ]`.

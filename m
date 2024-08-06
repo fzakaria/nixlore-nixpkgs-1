@@ -1,17 +1,21 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "taha-yassine" <taha-yassine@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gepetto-viewer: init at 5.1.0
-Date: Mon, 05 Aug 2024 14:20:47 +0000
-Message-ID: <324018.c2269199236@nixpkgs.nixlore.dev>
-In-Reply-To: <324018@nixpkgs.nixlore.dev>
-References: <324018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aider-chat: init at 0.50.0 + python3Packages.pypager: init at 3.0.1
+Date: Tue, 06 Aug 2024 02:54:19 +0000
+Message-ID: <323927.c2270280941@nixpkgs.nixlore.dev>
+In-Reply-To: <323927@nixpkgs.nixlore.dev>
+References: <323927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018#issuecomment-2269199236
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323927#issuecomment-2270280941
+X-GitHub-Login: taha-yassine
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Latest rebase broke on darwin because of https://github.com/NixOS/nixpkgs/issues/332495, but a simple workaround for now is `git revert 3be3946fc39517fd879e7389c5145821904101a9` 
+@Sigmanificient thanks a lot for your work, it was very helpful :)
 
-edit: hum, no, other things are broken :(
+@greg-hellings lox is a dev dependency and only needed for running a benchmark upstream, so it isn't needed here imo
+
+PR is ready again for review now that `grep-ast` has been merged
+
+@Sigmanificient @greg-hellings do you want to be added as maintainers as well?

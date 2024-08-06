@@ -1,38 +1,24 @@
-From: "CnTeng" <rxsnakepi@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kulala-fmt: 1.1.0 -> 1.2.0
-Date: Tue, 06 Aug 2024 16:17:44 +0000
-Message-ID: <332756.patch.d385090a85b8@nixpkgs.nixlore.dev>
-In-Reply-To: <332756@nixpkgs.nixlore.dev>
-References: <332756@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] [python-updates] Various updates, setuptools stabilization
+Date: Tue, 06 Aug 2024 16:19:45 +0000
+Message-ID: <332685.rc1705810828@nixpkgs.nixlore.dev>
+In-Reply-To: <332685.rc1705410926@nixpkgs.nixlore.dev>
+References: <332685@nixpkgs.nixlore.dev> <332685.rc1705410926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332756/commits/d385090a85b8257c985e107cc5a54de092fd39a7
-X-GitHub-Login: CnTeng
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332685#discussion_r1705810828
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ku/kulala-fmt/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+> @@ -35,15 +35,15 @@
+>  import ./generic.nix (
+>    rec {
+>      pname = "pillow";
+> -    version = "10.3.0";
+> +    version = "10.4.0";
+>      format = "pyproject";
 
-diff --git a/pkgs/by-name/ku/kulala-fmt/package.nix b/pkgs/by-name/ku/kulala-fmt/package.nix
-index ed8bfabc8c6e..e5bd0148913f 100644
---- a/pkgs/by-name/ku/kulala-fmt/package.nix
-+++ b/pkgs/by-name/ku/kulala-fmt/package.nix
-@@ -6,13 +6,13 @@
- 
- buildGoModule rec {
-   pname = "kulala-fmt";
--  version = "1.1.0";
-+  version = "1.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "mistweaverco";
-     repo = "kulala-fmt";
-     rev = "v${version}";
--    hash = "sha256-Fxxc8dJMiL7OVoovOt58vVaUloRjJX5hc8xSlzkwVc8=";
-+    hash = "sha256-WoDZ1TZH3nYiQwZax+4LMW/nbx8VpSUyyBMLepmxV1s=";
-   };
- 
-   vendorHash = "sha256-uA29P6bcZNfxWsTfzsADBIqYgyfVX8dY8y70ZJKieas=";
+Feel free to untangle the pillow/pillow-simd mess yourself.

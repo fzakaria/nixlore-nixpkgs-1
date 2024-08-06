@@ -1,17 +1,17 @@
-From: "Ligthiago" <Ligthiago@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tdl: 0.17.1 -> 0.17.3
-Date: Tue, 06 Aug 2024 09:14:18 +0000
-Message-ID: <331930.r2220748504@nixpkgs.nixlore.dev>
-In-Reply-To: <331930@nixpkgs.nixlore.dev>
-References: <331930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] abseil-cpp: 20240116.2 -> 20240722.0
+Date: Tue, 06 Aug 2024 09:29:01 +0000
+Message-ID: <331612.c2270821102@nixpkgs.nixlore.dev>
+In-Reply-To: <331612@nixpkgs.nixlore.dev>
+References: <331612@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331930#pullrequestreview-2220748504
-X-GitHub-Login: Ligthiago
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331612#issuecomment-2270821102
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> The pattern of `abseil-cpp` pinning and lack of pinning makes no sense to me. 🙂
 
-Reviewed-by: Ligthiago <Ligthiago@users.noreply.github.com>
+It is basically: if things break because they do major changes we pin an older version.

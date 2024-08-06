@@ -1,30 +1,29 @@
-From: "Justinas Stankevicius" <justinas@justinas.org>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/teleport: add required utils to path
-Date: Tue, 06 Aug 2024 19:47:55 +0000
-Message-ID: <332810.patch.3fa182e7ec85@nixpkgs.nixlore.dev>
-In-Reply-To: <332810@nixpkgs.nixlore.dev>
-References: <332810@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/taler: init module
+Date: Tue, 06 Aug 2024 19:49:52 +0000
+Message-ID: <332699.rc1706034321@nixpkgs.nixlore.dev>
+In-Reply-To: <332699@nixpkgs.nixlore.dev>
+References: <332699@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332810/commits/3fa182e7ec85d325e9b5a3636f5dec86c983095a
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1706034321
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/teleport.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/by-name/ta/taler-wallet-core/package.nix b/pkgs/by-name/ta/taler-wallet-core/package.nix
+> @@ -0,0 +1,106 @@
+> [...]
+> +  # script which is disallowed.
+> +  # Adapted from mkYarnModules.
+> +  preBuild = ''
+> +    for f in $(find -path '*/node_modules/better-sqlite3' -type d); do
+> +      (cd "$f" && (
+> +      npm run build-release --offline --nodedir="${nodeSources}"
+> +      find build -type f -exec \
+> +        ${removeReferencesTo}/bin/remove-references-to \
 
-diff --git a/nixos/modules/services/networking/teleport.nix b/nixos/modules/services/networking/teleport.nix
-index e656d235e9fb..b29679f43d9a 100644
---- a/nixos/modules/services/networking/teleport.nix
-+++ b/nixos/modules/services/networking/teleport.nix
-@@ -83,6 +83,7 @@ in
-     systemd.services.teleport = {
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-+      path = with pkgs; [ getent shadow sudo ];
-       serviceConfig = {
-         ExecStart = ''
-           ${cfg.package}/bin/teleport start \
+```suggestion
+        ${lib.getExe removeReferencesTo} \
+```

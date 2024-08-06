@@ -1,74 +1,47 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pantheon.elementary-camera: 6.2.2 -> 8.0.0
-Date: Tue, 06 Aug 2024 12:38:46 +0000
-Message-ID: <332718.patch.ed52fa40e767@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pantheon.elementary-tasks: 6.3.2 -> 6.3.3
+Date: Tue, 06 Aug 2024 12:38:47 +0000
+Message-ID: <332718.patch.adc11eb946b7@nixpkgs.nixlore.dev>
 In-Reply-To: <332718@nixpkgs.nixlore.dev>
 References: <332718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332718/commits/ed52fa40e767aa0843443d567844c059f0392d6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332718/commits/adc11eb946b7d309b2dfd5c097ceeff5f883f8ac
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/elementary/camera/compare/6.2.2...8.0.0
+https://github.com/elementary/tasks/compare/6.3.2...6.3.3
 ---
- .../apps/elementary-camera/default.nix        | 68 ++++++++-----------
- 1 file changed, 30 insertions(+), 38 deletions(-)
+ .../pantheon/apps/elementary-tasks/default.nix        | 11 ++---------
+ 1 file changed, 2 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-index 7b0747407e9a..c101f2b20e6a 100644
---- a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-+++ b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
-@@ -1,63 +1,55 @@
--{ lib
--, stdenv
--, fetchFromGitHub
--, nix-update-script
--, meson
--, ninja
--, pkg-config
+diff --git a/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix b/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
+index 21065a55a2a7..7c79252e38a8 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-tasks/default.nix
+@@ -5,7 +5,6 @@
+ , meson
+ , ninja
+ , pkg-config
 -, python3
--, vala
--, wrapGAppsHook3
--, glib
--, granite
--, gst_all_1
--, gtk3
--, libcanberra
--, libgee
--, libhandy
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  vala,
-+  wrapGAppsHook4,
-+  glib,
-+  granite7,
-+  gst_all_1,
-+  gtk4,
-+  libadwaita,
-+  libcanberra,
-+  libgee,
-+  nix-update-script,
- }:
+ , vala
+ , wrapGAppsHook3
+ , clutter-gtk
+@@ -23,20 +22,19 @@
  
  stdenv.mkDerivation rec {
-   pname = "elementary-camera";
--  version = "6.2.2";
-+  version = "8.0.0";
+   pname = "elementary-tasks";
+-  version = "6.3.2";
++  version = "6.3.3";
  
    src = fetchFromGitHub {
      owner = "elementary";
-     repo = "camera";
+     repo = "tasks";
      rev = version;
--    sha256 = "sha256-Sj89TBat2RY2Ms02M0P7gmE9tXYk1yrnPLzDwGyAFZA=";
-+    sha256 = "sha256-c8wpo2oMkovZikzcWHfiUIUA/+L7iWEcUv6Cg/BMa+s=";
+-    sha256 = "sha256-6Vwx+NRVGDqZzN5IVk4cQxGjSkYwrrNhUVoB8TRo28U=";
++    hash = "sha256-xOMS4Zwfl7TLHvm8Zn6wQ4ZoMg+Yuci+cTpUVG+liss=";
    };
  
    nativeBuildInputs = [
@@ -77,41 +50,17 @@ index 7b0747407e9a..c101f2b20e6a 100644
      pkg-config
 -    python3
      vala
--    wrapGAppsHook3
-+    wrapGAppsHook4
+     wrapGAppsHook3
+   ];
+@@ -55,11 +53,6 @@ stdenv.mkDerivation rec {
+     libportal-gtk3
    ];
  
-   buildInputs = [
-     glib
--    granite
--    gtk3
-+    granite7
-+    gst_all_1.gst-plugins-bad
-+    gst_all_1.gst-plugins-base
-+    (gst_all_1.gst-plugins-good.override { gtkSupport = true; })
-+    gst_all_1.gst-plugins-rs # GTK 4 sink
-+    gst_all_1.gst-plugins-ugly
-+    gst_all_1.gstreamer
-+    gtk4
-+    libadwaita
-     libcanberra
-     libgee
--    libhandy
--  ] ++ (with gst_all_1; [
--    gst-plugins-bad
--    gst-plugins-base
--    # gtkSupport needed for gtksink
--    # https://github.com/elementary/camera/issues/181
--    (gst-plugins-good.override { gtkSupport = true; })
--    gst-plugins-ugly
--    gstreamer
--  ]);
--
 -  postPatch = ''
 -    chmod +x meson/post_install.py
 -    patchShebangs meson/post_install.py
 -  '';
-+  ];
- 
+-
    passthru = {
      updateScript = nix-update-script { };
+   };

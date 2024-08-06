@@ -1,17 +1,15 @@
-From: "greg-hellings" <greg-hellings@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] browsr: 1.19.0 -> 1.21.0, mupdf: 1.23.6 -> 1.24.8, python312Packages.pymupdf: 1.23.6 -> 1.24.8, python312Packages.textual-universal-directory: 1.1.0 -> 1.5.0
-Date: Tue, 06 Aug 2024 20:21:06 +0000
-Message-ID: <332385.c2272080580@nixpkgs.nixlore.dev>
-In-Reply-To: <332385@nixpkgs.nixlore.dev>
-References: <332385@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo,clippy,rustc,rustfmt: 1.79.0 -> 1.80.0
+Date: Tue, 06 Aug 2024 20:22:27 +0000
+Message-ID: <332153.merged.1722975747@nixpkgs.nixlore.dev>
+In-Reply-To: <332153@nixpkgs.nixlore.dev>
+References: <332153@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332385#issuecomment-2272080580
-X-GitHub-Login: greg-hellings
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332153
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Could you update the target branch for the pr to staging from master?
-
-Done
+Merged into staging-next as 30889c3463e60d4090a45fa76a46d83398d5d1bb.

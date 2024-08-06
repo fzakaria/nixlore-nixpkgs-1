@@ -1,53 +1,47 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/15] python311Packages.camel-converter: migate to pytest-cov-stub
-Date: Tue, 06 Aug 2024 22:06:41 +0000
-Message-ID: <332843.patch.205a59a9dffe@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/15] python311Packages.entry-points-txt: migate to pytest-cov-stub
+Date: Tue, 06 Aug 2024 22:06:42 +0000
+Message-ID: <332843.patch.2246da96f41e@nixpkgs.nixlore.dev>
 In-Reply-To: <332843@nixpkgs.nixlore.dev>
 References: <332843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332843/commits/205a59a9dffe9d7ebec3dd40a82a0ed5dab3d035
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332843/commits/2246da96f41ea9f9ef0c0871d7cc0b60c73ab9e3
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/camel-converter/default.nix        | 11 +++++------
+ .../python-modules/entry-points-txt/default.nix       | 11 +++++------
  1 file changed, 5 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/camel-converter/default.nix b/pkgs/development/python-modules/camel-converter/default.nix
-index 95967d2300e4..80bd4e14db8b 100644
---- a/pkgs/development/python-modules/camel-converter/default.nix
-+++ b/pkgs/development/python-modules/camel-converter/default.nix
-@@ -5,6 +5,7 @@
-   poetry-core,
-   pydantic,
+diff --git a/pkgs/development/python-modules/entry-points-txt/default.nix b/pkgs/development/python-modules/entry-points-txt/default.nix
+index 5d921495e731..84dd8ffb1548 100644
+--- a/pkgs/development/python-modules/entry-points-txt/default.nix
++++ b/pkgs/development/python-modules/entry-points-txt/default.nix
+@@ -3,6 +3,7 @@
+   buildPythonPackage,
+   fetchFromGitHub,
    pytestCheckHook,
 +  pytest-cov-stub,
    pythonOlder,
+   setuptools,
  }:
+@@ -23,12 +24,10 @@ buildPythonPackage rec {
  
-@@ -22,18 +23,16 @@ buildPythonPackage rec {
-     hash = "sha256-CJbflRI3wfUmPoVuLwZDYcobESmySvnS99PdpSDhDLk=";
-   };
+   nativeBuildInputs = [ setuptools ];
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "--cov=camel_converter --cov-report term-missing --no-cov-on-fail" ""
--  '';
+-  nativeCheckInputs = [ pytestCheckHook ];
 -
-   build-system = [ poetry-core ];
- 
-   passthru.optional-dependencies = {
-     pydantic = [ pydantic ];
-   };
- 
--  nativeCheckInputs = [ pytestCheckHook ] ++ passthru.optional-dependencies.pydantic;
+-  postPatch = ''
+-    substituteInPlace tox.ini \
+-      --replace " --cov=entry_points_txt --no-cov-on-fail" ""
+-  '';
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +    pytest-cov-stub
-+  ] ++ passthru.optional-dependencies.pydantic;
++  ];
  
-   pythonImportsCheck = [ "camel_converter" ];
+   pythonImportsCheck = [ "entry_points_txt" ];
  

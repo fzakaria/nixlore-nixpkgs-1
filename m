@@ -1,26 +1,17 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] rrdtool: 1.8.0 -> 1.9.0
-Date: Tue, 06 Aug 2024 14:24:00 +0000
-Message-ID: <330953.c2271426470@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 14:24:03 +0000
+Message-ID: <330953.r2221468842@nixpkgs.nixlore.dev>
 In-Reply-To: <330953@nixpkgs.nixlore.dev>
 References: <330953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330953#issuecomment-2271426470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330953#pullrequestreview-2221468842
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+Approved.
 
-Result of `nixpkgs-review pr 330953` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-6 packages built:
-
-- mrtg
-- php81Extensions.rrd
-- php82Extensions.rrd
-- php83Extensions.rrd
-- rrdtool
-- smokeping
+Reviewed-by: gador <gador@users.noreply.github.com>

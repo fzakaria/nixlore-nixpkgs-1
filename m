@@ -1,19 +1,15 @@
-From: "e1mo" <e1mo@users.noreply.github.com>
+From: "kumawatdarshan" <kumawatdarshan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jreleaser-cli: init at 1.13.1
-Date: Mon, 05 Aug 2024 09:23:18 +0000
-Message-ID: <301914.r2218496281@nixpkgs.nixlore.dev>
-In-Reply-To: <301914@nixpkgs.nixlore.dev>
-References: <301914@nixpkgs.nixlore.dev>
+Subject: Re: Package request: intel-undervolt
+Date: Tue, 06 Aug 2024 10:36:08 +0000
+Message-ID: <301938.c2270955814@nixpkgs.nixlore.dev>
+In-Reply-To: <301938@nixpkgs.nixlore.dev>
+References: <301938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301914#pullrequestreview-2218496281
-X-GitHub-Login: e1mo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301938#issuecomment-2270955814
+X-GitHub-Login: kumawatdarshan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Even tho I also would prefer builds from source, the reasoning for using the prebuilt binaries seems sensible / understandable.
-
-Reviewed-by: e1mo <e1mo@users.noreply.github.com>
+Any update on this package?

@@ -1,47 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] python312Packages.sqlalchemy_1_4: 1.4.52 -> 1.4.53
-Date: Tue, 06 Aug 2024 17:00:12 +0000
-Message-ID: <332764.patch.90f0d98ccf27@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] Merge branch 'staging' into staging-next
+Date: Tue, 06 Aug 2024 17:00:13 +0000
+Message-ID: <332764.patch.2b92ddc12fe8@nixpkgs.nixlore.dev>
 In-Reply-To: <332764@nixpkgs.nixlore.dev>
 References: <332764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332764/commits/90f0d98ccf279d47db6483292d6ddd98d74a86b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332764/commits/2b92ddc12fe8cdcedfdd04ec334f24f6fc7e3ab2
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_53
----
- pkgs/development/python-modules/sqlalchemy/1_4.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/sqlalchemy/1_4.nix b/pkgs/development/python-modules/sqlalchemy/1_4.nix
-index 376570156dbd..45664292350c 100644
---- a/pkgs/development/python-modules/sqlalchemy/1_4.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/1_4.nix
-@@ -36,18 +36,21 @@
- 
- buildPythonPackage rec {
-   pname = "sqlalchemy";
--  version = "1.4.52";
-+  version = "1.4.53";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "sqlalchemy";
-     repo = "sqlalchemy";
-     rev = "rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-3JiPDOI6KDQwtBtISvHi3d+Rdm0pz1d9cnZu3+f4jYE=";
-+    hash = "sha256-CpFvL0W/X7/4N/FpufAdud5o11LHBuox8m+8EailqXg=";
-   };
- 
-   postPatch = ''
-     sed -i '/tag_build = dev/d' setup.cfg
-+
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools>=44,<69.3" "setuptools"
-   '';
- 
-   nativeBuildInputs = [ setuptools ];
+[nixlore: commit 2b92ddc12fe8cdcedfdd04ec334f24f6fc7e3ab2 is a merge and has no patch of its own.]

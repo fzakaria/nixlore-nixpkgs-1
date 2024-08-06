@@ -1,27 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "404Wolf" <404Wolf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite-utils: 3.36 -> 3.37
-Date: Tue, 06 Aug 2024 23:04:40 +0000
-Message-ID: <331919.rc1706198358@nixpkgs.nixlore.dev>
-In-Reply-To: <331919.rc1706090062@nixpkgs.nixlore.dev>
-References: <331919@nixpkgs.nixlore.dev> <331919.rc1706090062@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Mailsy
+Date: Tue, 06 Aug 2024 23:07:40 +0000
+Message-ID: <331854.c2272307893@nixpkgs.nixlore.dev>
+In-Reply-To: <331854@nixpkgs.nixlore.dev>
+References: <331854@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331919#discussion_r1706198358
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331854#issuecomment-2272307893
+X-GitHub-Login: 404Wolf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/sqlite-utils/default.nix b/pkgs/development/python-modules/sqlite-utils/default.nix
-> @@ -17,14 +17,16 @@
-> [...]
->    disabled = pythonOlder "3.7";
->  
-> -  src = fetchPypi {
-> -    inherit pname version;
-> -    hash = "sha256-3MMROU/obcFvZQN7AHXiOO/P0uEuZdU+0ZaVRQKZbzw=";
-> +  src = fetchFromGitHub {
-> +    owner = "simonw";
-> +    repo = "${pname}";
-
-thanks @kirillrdy I've removed usage of `pname`
+@mmj2023 [I just packaged this](https://github.com/404Wolf/mailsy-nix), but this is my first contribution here, so I'll need to figure out the process to add it to the registry soon.

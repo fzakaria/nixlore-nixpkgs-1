@@ -1,25 +1,19 @@
-From: "turion" <turion@users.noreply.github.com>
+From: "GrumpyMeow" <GrumpyMeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.dunai: unbreak
-Date: Tue, 06 Aug 2024 10:55:33 +0000
-Message-ID: <332484.rc1705331932@nixpkgs.nixlore.dev>
-In-Reply-To: <332484.patch.7669602fd2bf@nixpkgs.nixlore.dev>
-References: <332484@nixpkgs.nixlore.dev> <332484.patch.7669602fd2bf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] garnet: 1.0.16 -> 1.0.18
+Date: Tue, 06 Aug 2024 11:09:27 +0000
+Message-ID: <332386.r2220991251@nixpkgs.nixlore.dev>
+In-Reply-To: <332386@nixpkgs.nixlore.dev>
+References: <332386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332484#discussion_r1705331932
-X-GitHub-Login: turion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332386#pullrequestreview-2220991251
+X-GitHub-Login: GrumpyMeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-> @@ -19,6 +19,9 @@ in
->  with haskellLib;
->  
->  self: super: {
-> +  # enable list-transformer, jailbreaking is necessary until next release >0.13.0: https://github.com/ivanperez-keera/dunai/issues/427
-> +  dunai = doJailbreak (addBuildDepend self.list-transformer (appendConfigureFlag "-flist-transformer" super.dunai));
+Approved.
 
-```suggestion
-  dunai = doJailbreak (addBuildDepend self.list-transformer (enableCabalFlag "list-transformer" super.dunai));
-```
+LGTM
+
+Reviewed-by: GrumpyMeow <GrumpyMeow@users.noreply.github.com>

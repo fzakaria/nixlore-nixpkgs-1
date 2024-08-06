@@ -1,22 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-networkd: add NFTSet related options
-Date: Tue, 06 Aug 2024 18:12:32 +0000
-Message-ID: <332777.rc1705936042@nixpkgs.nixlore.dev>
-In-Reply-To: <332777.patch.c5cd3c2bc399@nixpkgs.nixlore.dev>
-References: <332777@nixpkgs.nixlore.dev> <332777.patch.c5cd3c2bc399@nixpkgs.nixlore.dev>
+Subject: Re: Limited number of Nextcloud apps available
+Date: Tue, 06 Aug 2024 18:12:54 +0000
+Message-ID: <332780.c2271868640@nixpkgs.nixlore.dev>
+In-Reply-To: <332780@nixpkgs.nixlore.dev>
+References: <332780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332777#discussion_r1705936042
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332780#issuecomment-2271868640
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/system/boot/networkd.nix b/nixos/modules/system/boot/networkd.nix
-> @@ -937,6 +940,7 @@ let
->            "Token"
->            "ManageTemporaryAddress"
->            "RouteMetric"
-> +          "NFTSet"
-
-DHCPPrefixDelegation documentation: https://www.freedesktop.org/software/systemd/man/latest/systemd.network.html#NFTSet=2
+There's also the issue that some apps need to be patched to work on NixOS, e.g. https://github.com/NixOS/nixpkgs/pull/211631.

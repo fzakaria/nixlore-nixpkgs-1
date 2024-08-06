@@ -1,26 +1,27 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] rrdtool: 1.8.0 -> 1.9.0
-Date: Tue, 06 Aug 2024 13:20:31 +0000
-Message-ID: <330953.c2271280057@nixpkgs.nixlore.dev>
-In-Reply-To: <330953@nixpkgs.nixlore.dev>
-References: <330953@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 13:21:15 +0000
+Message-ID: <330953.rc1705529982@nixpkgs.nixlore.dev>
+In-Reply-To: <330953.patch.06b591315759@nixpkgs.nixlore.dev>
+References: <330953@nixpkgs.nixlore.dev> <330953.patch.06b591315759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330953#issuecomment-2271280057
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330953#discussion_r1705529982
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> diff --git a/pkgs/by-name/rr/rrdtool/package.nix b/pkgs/by-name/rr/rrdtool/package.nix
+> @@ -0,0 +1,69 @@
+> [...]
+> +      rev = "v${version}";
+> +      hash = "sha256-CPbSu1mosNlfj2nqiNVH14a5C5njkfvJM8ix3X3aP8E=";
+> +    };
+> +
+> +    # Fix darwin build
+> +    patches = lib.optional stdenv.isDarwin (fetchpatch {
+> +      url = "https://github.com/oetiker/rrdtool-1.x/pull/1262.patch";
+> +      hash = "";
 
-Result of `nixpkgs-review pr 330953` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages failed to build and are new build failures:
-
-- mrtg: log was empty
-- php81Extensions.rrd: log was empty
-- php82Extensions.rrd: log was empty
-- php83Extensions.rrd: log was empty
-- rrdtool: log was empty
-- smokeping: log was empty
+`hash` is missing

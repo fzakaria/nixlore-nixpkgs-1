@@ -1,36 +1,43 @@
 From: "peigongdsd" <peigong2013@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add peigongdsd
-Date: Tue, 06 Aug 2024 08:46:56 +0000
-Message-ID: <332664.patch.6b83de84cb84@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] yggdrasil: 0.5.6 -> 0.5.7
+Date: Tue, 06 Aug 2024 08:46:57 +0000
+Message-ID: <332664.patch.cf643970ee1c@nixpkgs.nixlore.dev>
 In-Reply-To: <332664@nixpkgs.nixlore.dev>
 References: <332664@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332664/commits/6b83de84cb849b39c4d5d300ffc76b19c5c0d117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332664/commits/cf643970ee1c998a2b97342b43fc956e8be279ed
 X-GitHub-Login: woffs
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7633d03f354a0f7e9813471496bf3e917fbf7c65)
+(cherry picked from commit 241e8188b1809537ea1516c818776761a114e2d9)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/yg/yggdrasil/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c84cbde5a0ea..3a712d191b42 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15240,6 +15240,12 @@
-     githubId = 920910;
-     name = "peelz";
+diff --git a/pkgs/by-name/yg/yggdrasil/package.nix b/pkgs/by-name/yg/yggdrasil/package.nix
+index 747328170622..e4dc72a0cf70 100644
+--- a/pkgs/by-name/yg/yggdrasil/package.nix
++++ b/pkgs/by-name/yg/yggdrasil/package.nix
+@@ -2,16 +2,16 @@
+ 
+ buildGoModule rec {
+   pname = "yggdrasil";
+-  version = "0.5.6";
++  version = "0.5.7";
+ 
+   src = fetchFromGitHub {
+     owner = "yggdrasil-network";
+     repo = "yggdrasil-go";
+     rev = "v${version}";
+-    sha256 = "sha256-LiQKAkFN9JRdl7P3TMIzEeRxKBysidFWMWGGW8jEm/E=";
++    sha256 = "sha256-hKgZejK7q0rySVBz3amC1wPhZsxCDexVECJWBMRQTDc=";
    };
-+  peigongdsd = {
-+    email = "peigong2013@outlook.com";
-+    github = "peigongdsd";
-+    githubId = 51317171;
-+    name = "Peilin Lee";
-+  };
-   pelme = {
-     email = "andreas@pelme.se";
-     github = "pelme";
+ 
+-  vendorHash = "sha256-Bfq8AjOljSg/mWHUwTSKwslukW3aZXOFi4KigUsIogc=";
++  vendorHash = "sha256-HBl30BnSERivIHb3dbfhDwwBvs3MUkltDf+R790vSGE=";
+ 
+   subPackages = [ "cmd/genkeys" "cmd/yggdrasil" "cmd/yggdrasilctl" ];
+ 

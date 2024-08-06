@@ -1,15 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "matthewbauer" <matthewbauer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-chrome: 127.0.6533.89 -> 127.0.6533.100, add darwin support
-Date: Tue, 06 Aug 2024 14:56:17 +0000
-Message-ID: <332229.c2271499334@nixpkgs.nixlore.dev>
-In-Reply-To: <332229@nixpkgs.nixlore.dev>
-References: <332229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.timescaledb_toolkit: fix on macos
+Date: Tue, 06 Aug 2024 15:17:48 +0000
+Message-ID: <332353.merged.1722957468@nixpkgs.nixlore.dev>
+In-Reply-To: <332353@nixpkgs.nixlore.dev>
+References: <332353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332229#issuecomment-2271499334
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332353
+X-GitHub-Login: matthewbauer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The more concerning failure to me was not being able to run `result/bin/google-chrome` on my machine...
+Merged into master as 2a13929e1f191b3690dd2f2db13098b04adb9043.

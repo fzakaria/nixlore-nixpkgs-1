@@ -1,19 +1,21 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-chrome: 127.0.6533.89 -> 127.0.6533.100, add darwin support
-Date: Tue, 06 Aug 2024 13:18:43 +0000
-Message-ID: <332229.c2271275976@nixpkgs.nixlore.dev>
-In-Reply-To: <332229@nixpkgs.nixlore.dev>
-References: <332229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cosmic-comp: unstable-2023-11-13 -> 1.0.0-alpha.1
+Date: Tue, 06 Aug 2024 13:39:47 +0000
+Message-ID: <332249.c2271323256@nixpkgs.nixlore.dev>
+In-Reply-To: <332249@nixpkgs.nixlore.dev>
+References: <332249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332229#issuecomment-2271275976
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332249#issuecomment-2271323256
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The update script works on my side?
+Notable user facing changes:
+- gesture support
+- way more configuration options
+- smoother rendering
 
-The script also runs fine even if there is no update
-
-https://github.com/user-attachments/assets/adc11381-243a-408a-9a55-6709ae1f3fd1
+Thank you for the review,
+I rebased to staging, is the version attribute correct?

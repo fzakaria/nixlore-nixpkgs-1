@@ -1,30 +1,20 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeshow: init at 1.2.1
-Date: Tue, 06 Aug 2024 10:09:37 +0000
-Message-ID: <332658.rc1705276214@nixpkgs.nixlore.dev>
-In-Reply-To: <332658.patch.220f0db432b6@nixpkgs.nixlore.dev>
-References: <332658@nixpkgs.nixlore.dev> <332658.patch.220f0db432b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.22.1 -> 0.23.0
+Date: Tue, 06 Aug 2024 10:11:33 +0000
+Message-ID: <332683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332658#discussion_r1705276214
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332683
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freeshow/package.nix b/pkgs/by-name/fr/freeshow/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +      }
-> +      .${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
-> +
-> +  appimageContents = appimageTools.extract { inherit pname version src; };
-> +
-> +  meta = {
-> +    homepage = "https://github.com/ChurchApps/FreeShow";
-> +    description = "A free and open-source, user-friendly presenter software. ";
+Bot-based backport to `release-24.05`, triggered by a label in #332450.
 
-```suggestion
-    description = "Free and open-source, user-friendly presenter software";
-```
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#meta-attributes
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332683
+base-commit: ac42635a1bb6970b550ac06916116a88246271c0

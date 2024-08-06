@@ -1,29 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeshow: init at 1.2.1
-Date: Tue, 06 Aug 2024 10:27:35 +0000
-Message-ID: <332658.rc1705298309@nixpkgs.nixlore.dev>
-In-Reply-To: <332658.patch.220f0db432b6@nixpkgs.nixlore.dev>
-References: <332658@nixpkgs.nixlore.dev> <332658.patch.220f0db432b6@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melonDS: 0.9.5-unstable-2024-07-21 -> 0.9.5-unstable-2024-08-05
+Date: Tue, 06 Aug 2024 10:32:24 +0000
+Message-ID: <332579.c2270948565@nixpkgs.nixlore.dev>
+In-Reply-To: <332579@nixpkgs.nixlore.dev>
+References: <332579@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332658#discussion_r1705298309
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332579#issuecomment-2270948565
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freeshow/package.nix b/pkgs/by-name/fr/freeshow/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +        };
-> +      }
-> +      .${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
-> +
-> +  appimageContents = appimageTools.extract { inherit pname version src; };
-> +
-> +  meta = {
-> +    homepage = "https://github.com/ChurchApps/FreeShow";
-
-```suggestion
-    homepage = "https://freeshow.app";
-```
+@NixOS/nixpkgs-merge-bot merge

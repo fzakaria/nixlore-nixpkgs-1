@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.bokeh: 3.5.0 -> 3.5.2
-Date: Tue, 06 Aug 2024 18:00:25 +0000
-Message-ID: <332613.r2221934641@nixpkgs.nixlore.dev>
-In-Reply-To: <332613@nixpkgs.nixlore.dev>
-References: <332613@nixpkgs.nixlore.dev>
+Subject: Re: Flaresolverr package and module do not work
+Date: Tue, 06 Aug 2024 18:01:28 +0000
+Message-ID: <332776.c2271848639@nixpkgs.nixlore.dev>
+In-Reply-To: <332776@nixpkgs.nixlore.dev>
+References: <332776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332613#pullrequestreview-2221934641
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332776#issuecomment-2271848639
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`repo = pname` should be replaced with `repo = "bokeh"`: #277994 
-
-Please patch out setuptools-git-versioning and move setuptools to `build-system`.
+No issues here (though on aarch64).

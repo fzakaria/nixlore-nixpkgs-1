@@ -1,37 +1,37 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_02/11]_gnome.gnome-control-center:_46.3_=E2=86=92_46.4?=
-Date: Tue, 06 Aug 2024 15:24:08 +0000
-Message-ID: <332744.patch.b4f620ddf41f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_03/11]_gnome-epub-thumbnailer:_1.7_=E2=86=92_1.8?=
+Date: Tue, 06 Aug 2024 15:24:09 +0000
+Message-ID: <332744.patch.f7505f92d8dc@nixpkgs.nixlore.dev>
 In-Reply-To: <332744@nixpkgs.nixlore.dev>
 References: <332744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332744/commits/b4f620ddf41fa25837c70b8272edd7ca987a6094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332744/commits/f7505f92d8dcb2c5520686f93f7d36ac0e00d8d4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-control-center/-/compare/46.3...46.4
+https://gitlab.gnome.org/GNOME/gnome-epub-thumbnailer/-/compare/1.7...1.8
 ---
- pkgs/desktops/gnome/core/gnome-control-center/default.nix | 4 ++--
+ pkgs/applications/misc/gnome-epub-thumbnailer/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-control-center/default.nix b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-index 8e1683729484..59f8b2b8e746 100644
---- a/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-control-center/default.nix
-@@ -73,11 +73,11 @@
+diff --git a/pkgs/applications/misc/gnome-epub-thumbnailer/default.nix b/pkgs/applications/misc/gnome-epub-thumbnailer/default.nix
+index 3553dd118da0..3e0a8978b5e5 100644
+--- a/pkgs/applications/misc/gnome-epub-thumbnailer/default.nix
++++ b/pkgs/applications/misc/gnome-epub-thumbnailer/default.nix
+@@ -15,11 +15,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gnome-control-center";
--  version = "46.3";
-+  version = "46.4";
+ stdenv.mkDerivation rec {
+   pname = "gnome-epub-thumbnailer";
+-  version = "1.7";
++  version = "1.8";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-control-center/${lib.versions.major finalAttrs.version}/gnome-control-center-${finalAttrs.version}.tar.xz";
--    hash = "sha256-l9xsfR3uGVkU88vIRbaBZLdhFIDYk760EQBsFerkbLk=";
-+    hash = "sha256-Wb0wWDl3v6KOVCJ+7iEeqG9If81tORXtIfWTJCZxAeA=";
+     url = "mirror://gnome/sources/gnome-epub-thumbnailer/${lib.versions.majorMinor version}/gnome-epub-thumbnailer-${version}.tar.xz";
+-    sha256 = "sha256-S7Ah++RCgNuY3xTBH6XkMgsWe4GpG9e6WGvqDE+il1I=";
++    sha256 = "sha256-+QYZ1YxpkC8u/1e58AQrRzeGEIP0dZIaMQ/sxhL8oBc=";
    };
  
-   patches = [
+   nativeBuildInputs = [

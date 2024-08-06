@@ -1,20 +1,38 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] roundcube: 1.6.7 -> 1.6.8, fix CVE-2024-42009 & CVE-2024-42008 & CVE-2024-42010
-Date: Tue, 06 Aug 2024 07:51:29 +0000
-Message-ID: <332654@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] roundcube: 1.6.7 -> 1.6.8, fix CVE-2024-42009 & CVE-2024-42008 & CVE-2024-42010
+Date: Tue, 06 Aug 2024 07:51:30 +0000
+Message-ID: <332654.patch.9e2f16514b23@nixpkgs.nixlore.dev>
+In-Reply-To: <332654@nixpkgs.nixlore.dev>
+References: <332654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332654
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332654/commits/9e2f16514b23963621325d93920c9f896ec54ca3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #332266.
-
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+ChangeLog: https://github.com/roundcube/roundcubemail/releases/tag/1.6.8
+(cherry picked from commit 3fbb4e9c42602fb3aeb08d4a8b2edd6d5dc9187a)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/332654
-base-commit: cdb0ad9965229d3493e17e6f45d477a172286674
+ pkgs/servers/roundcube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
+index a092473a6a77..6ec9c8c378f2 100644
+--- a/pkgs/servers/roundcube/default.nix
++++ b/pkgs/servers/roundcube/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "roundcube";
+-  version = "1.6.7";
++  version = "1.6.8";
+ 
+   src = fetchurl {
+     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
+-    sha256 = "sha256-z1JRXmWygYywL9eiAsdmNnuMVNi3/qJ92pyBqnzh06Y=";
++    sha256 = "sha256-hGi+AgSnNMV0re9L4BV4x9xPq5wv40ADvzQaK9IO/So=";
+   };
+ 
+   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];

@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "stellessia" <stellessia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: 0.3.10 -> 0.3.11
-Date: Tue, 06 Aug 2024 07:42:58 +0000
-Message-ID: <331504.merged.1722930178@nixpkgs.nixlore.dev>
-In-Reply-To: <331504@nixpkgs.nixlore.dev>
-References: <331504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] telegram-desktop: 5.2.3 -> 5.3.2
+Date: Tue, 06 Aug 2024 08:40:36 +0000
+Message-ID: <331396.c2270712487@nixpkgs.nixlore.dev>
+In-Reply-To: <331396@nixpkgs.nixlore.dev>
+References: <331396@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331504
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331396#issuecomment-2270712487
+X-GitHub-Login: stellessia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b58a65d381230122b762280fa68c53f867a2b283.
+I just sent a message mentioning this pull request into three Telegram groups (NixOS English, NixOS Russian, materialgram) and I urge everyone to test. I hope, there will be some testers that are interested in this campaign

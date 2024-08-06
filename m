@@ -1,19 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.mlflow: add `setuptools` to `propagatedBuildInputs`
-Date: Tue, 06 Aug 2024 15:43:13 +0000
-Message-ID: <330747.c2271601423@nixpkgs.nixlore.dev>
-In-Reply-To: <330747@nixpkgs.nixlore.dev>
-References: <330747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xorg.libX11: 1.8.9 -> 1.8.10
+Date: Tue, 06 Aug 2024 16:15:58 +0000
+Message-ID: <330937.merged.1722960958@nixpkgs.nixlore.dev>
+In-Reply-To: <330937@nixpkgs.nixlore.dev>
+References: <330937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330747#issuecomment-2271601423
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330937
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > `propagatedBuildInputs` should be renamed `dependencies`
-> 
-> Why?
-
-Because that's what Python packages should use nowadays. See the Python section of the documentation.
+Merged into staging as f398d690fa1b193e93168e688706562474d71f45.

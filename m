@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/43] [python-updates] Various updates, setuptools stabilization
-Date: Tue, 06 Aug 2024 17:14:00 +0000
-Message-ID: <332685.merged.1722964440@nixpkgs.nixlore.dev>
-In-Reply-To: <332685@nixpkgs.nixlore.dev>
-References: <332685@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nsncd: unstable-2024-03-18 -> unstable-2024-08-06
+Date: Tue, 06 Aug 2024 17:14:36 +0000
+Message-ID: <332688.r2221856020@nixpkgs.nixlore.dev>
+In-Reply-To: <332688@nixpkgs.nixlore.dev>
+References: <332688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332685
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332688#pullrequestreview-2221856020
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 2c11ec5398f642f56ac894f4c9734d98b24bbf5f.
+Approved.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

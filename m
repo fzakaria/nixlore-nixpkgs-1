@@ -1,15 +1,15 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "GrumpyMeow" <GrumpyMeow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tdl: 0.17.1 -> 0.17.3
-Date: Tue, 06 Aug 2024 10:18:32 +0000
-Message-ID: <331930.c2270922477@nixpkgs.nixlore.dev>
-In-Reply-To: <331930@nixpkgs.nixlore.dev>
-References: <331930@nixpkgs.nixlore.dev>
+Subject: Re: Kea doesn't provide the client an IP if networkd is enabled
+Date: Tue, 06 Aug 2024 11:15:53 +0000
+Message-ID: <331630.c2271040816@nixpkgs.nixlore.dev>
+In-Reply-To: <331630@nixpkgs.nixlore.dev>
+References: <331630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331930#issuecomment-2270922477
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331630#issuecomment-2271040816
+X-GitHub-Login: GrumpyMeow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 can you merge? it is a minor package bump, also approved by maintainer.
+IP# in the range of 169.254.* are a fallback. This indicates that the client-machine was unable to retrieve an IP# from a DHCP-server. You might need to configure the dhcp-server to use on the client-machine.

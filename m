@@ -1,51 +1,48 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "Benno Bielmeier" <nix@bbenno.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wordpressPackages.plugins.wp-fail2ban-addon-contact-form-7: init at 2.0.0
-Date: Tue, 06 Aug 2024 19:41:47 +0000
-Message-ID: <332807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordpressPackages.plugins.wp-fail2ban-addon-contact-form-7: init at 2.0.0
+Date: Tue, 06 Aug 2024 19:41:48 +0000
+Message-ID: <332807.patch.1833c5e32eb1@nixpkgs.nixlore.dev>
+In-Reply-To: <332807@nixpkgs.nixlore.dev>
+References: <332807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332807/commits/1833c5e32eb170d4b53cc98d971ce50683e9df55
 X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
-## Description of changes
-
-Add WordPress plugin [`wp-fail2ban-addon-contact-form-7`](https://wordpress.org/plugins/wp-fail2ban-addon-contact-form-7/).
-It depends on the WordPress plugin `wp-fail2ban` added in e619721c9bd245b1817b073eab5c8a3250983ac0 (#332805).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/web-apps/wordpress/packages/plugins.json       | 6 ++++++
+ .../web-apps/wordpress/packages/wordpress-plugins.json      | 1 +
+ 2 files changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332807
-base-commit: eb549f01a3f9746577d732afcc5d1246d35298ad
+diff --git a/pkgs/servers/web-apps/wordpress/packages/plugins.json b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+index cd50e5f2c9a3..d626c7c6a18b 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+@@ -197,6 +197,12 @@
+     "sha256": "1svp2a3xr6ajfhabz2n4rqcf9bzfr9dilc2n27ral9akc86lj1ii",
+     "version": "5.3.2"
+   },
++  "wp-fail2ban-addon-contact-form-7": {
++    "path": "wp-fail2ban-addon-contact-form-7/tags/2.0.0",
++    "rev": "3069647",
++    "sha256": "05qfh64dja3dbzs4z7y0gn9b0bm2a03babr3qkjn6g9v4wa6m36i",
++    "version": "2.0.0"
++  },
+   "wp-fastest-cache": {
+     "path": "wp-fastest-cache/tags/1.3.2",
+     "rev": "3181365",
+diff --git a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
+index 8a83301bfdf9..ce32a1404fda 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
+@@ -32,6 +32,7 @@
+ , "worker": "gpl3Plus"
+ , "wp-change-email-sender": "gpl2Plus"
+ , "wp-fail2ban": "gpl3Plus"
++, "wp-fail2ban-addon-contact-form-7": "gpl3Plus"
+ , "wp-fastest-cache": "gpl2Plus"
+ , "wp-gdpr-compliance": "gpl2Plus"
+ , "wp-import-export-lite": "gpl3Plus"

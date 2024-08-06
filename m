@@ -1,34 +1,39 @@
-From: "21CSM" <81891917+21CSM@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lollypop: switch youtubeSupport dependency to yt-dlp
+Subject: [PATCH 1/1] mpvScripts.thumbfast: 0-unstable-2023-12-08 -> 0-unstable-2024-08-02
 Date: Tue, 06 Aug 2024 09:15:44 +0000
-Message-ID: <332668.patch.7c938ff2f7c1@nixpkgs.nixlore.dev>
-In-Reply-To: <332668@nixpkgs.nixlore.dev>
-References: <332668@nixpkgs.nixlore.dev>
+Message-ID: <332669.patch.5f2b6c65b77c@nixpkgs.nixlore.dev>
+In-Reply-To: <332669@nixpkgs.nixlore.dev>
+References: <332669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332668/commits/7c938ff2f7c15d7e6d58fc80ddece31da315dc25
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332669/commits/5f2b6c65b77c2f6c993ba1ce27c7721c58a690f8
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #326377
-
-(cherry picked from commit c3aa859ebcd96a40141e08be64e17bb2d4a2da08)
 ---
- pkgs/applications/audio/lollypop/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/video/mpv/scripts/thumbfast.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/audio/lollypop/default.nix b/pkgs/applications/audio/lollypop/default.nix
-index 1b833425610d..71cd10428653 100644
---- a/pkgs/applications/audio/lollypop/default.nix
-+++ b/pkgs/applications/audio/lollypop/default.nix
-@@ -70,7 +70,7 @@ python3.pkgs.buildPythonApplication rec {
-   propagatedBuildInputs = with python3.pkgs;
-     [ beautifulsoup4 pillow pycairo pygobject3 ]
-     ++ lib.optional lastFMSupport pylast
--    ++ lib.optional youtubeSupport youtube-dl
-+    ++ lib.optional youtubeSupport yt-dlp
-     ++ lib.optional kid3Support pkgs.kid3;
+diff --git a/pkgs/applications/video/mpv/scripts/thumbfast.nix b/pkgs/applications/video/mpv/scripts/thumbfast.nix
+index 158e1f38b32b..249b7b896201 100644
+--- a/pkgs/applications/video/mpv/scripts/thumbfast.nix
++++ b/pkgs/applications/video/mpv/scripts/thumbfast.nix
+@@ -8,13 +8,13 @@
  
-   postPatch = ''
+ buildLua {
+   pname = "mpv-thumbfast";
+-  version = "0-unstable-2023-12-08";
++  version = "0-unstable-2024-08-02";
+ 
+   src = fetchFromGitHub {
+     owner = "po5";
+     repo = "thumbfast";
+-    rev = "03e93feee5a85bf7c65db953ada41b4826e9f905";
+-    hash = "sha256-5u5WBvWOEydJrnr/vilEgW4+fxkxM6wNjb9Fyyxx/1c=";
++    rev = "f1fdf10b17f394f2d42520d0e9bf22feaa20a9f4";
++    hash = "sha256-cygLf+0PMH7cVXBcY12PdcxBHmy38DNoXQubKAlerHM=";
+   };
+   passthru.updateScript = unstableGitUpdater { };
+ 

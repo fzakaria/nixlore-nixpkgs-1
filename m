@@ -1,47 +1,191 @@
-From: "urandom2" <urandom2@users.noreply.github.com>
+From: "Colin Arnott" <colin@urandom.co.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wtwitch: migrate to by-name
-Date: Tue, 06 Aug 2024 13:36:29 +0000
-Message-ID: <332729@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wtwitch: migrate to by-name
+Date: Tue, 06 Aug 2024 13:36:30 +0000
+Message-ID: <332729.patch.a5466bd59105@nixpkgs.nixlore.dev>
+In-Reply-To: <332729@nixpkgs.nixlore.dev>
+References: <332729@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332729
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332729/commits/a5466bd59105479a9a583af963f3eff1f3745228
 X-GitHub-Login: urandom2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/wt/wtwitch/package.nix  | 72 ++++++++++++++++++++++++++++
+ pkgs/tools/video/wtwitch/default.nix | 72 ----------------------------
+ pkgs/top-level/all-packages.nix      |  2 -
+ 3 files changed, 72 insertions(+), 74 deletions(-)
+ create mode 100644 pkgs/by-name/wt/wtwitch/package.nix
+ delete mode 100644 pkgs/tools/video/wtwitch/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332729
-base-commit: 4c7574c283ecd58c3982c7f2342bae3253c76268
+diff --git a/pkgs/by-name/wt/wtwitch/package.nix b/pkgs/by-name/wt/wtwitch/package.nix
+new file mode 100644
+index 000000000000..0035e184540c
+--- /dev/null
++++ b/pkgs/by-name/wt/wtwitch/package.nix
+@@ -0,0 +1,72 @@
++{ bash
++, coreutils-prefixed
++, curl
++, fetchFromGitHub
++, gnused
++, gnugrep
++, installShellFiles
++, jq
++, lib
++, makeWrapper
++, mplayer
++, mpv
++, procps
++, scdoc
++, stdenv
++, streamlink
++, vlc
++}:
++
++stdenv.mkDerivation rec {
++  pname = "wtwitch";
++  version = "2.6.3";
++
++  src = fetchFromGitHub {
++    owner = "krathalan";
++    repo = pname;
++    rev = version;
++    hash = "sha256-2YLBuxGwGkav3zB2qMqM6yRXf7ZLqgULoJV4s5p+hSw=";
++  };
++
++  # hardcode SCRIPT_NAME because #150841
++  postPatch = ''
++    substituteInPlace src/wtwitch --replace 'readonly SCRIPT_NAME="''${0##*/}"' 'readonly SCRIPT_NAME="wtwitch"'
++  '';
++
++  buildPhase = ''
++    scdoc < src/wtwitch.1.scd > wtwitch.1
++  '';
++
++  nativeBuildInputs = [ scdoc installShellFiles makeWrapper ];
++
++  installPhase = ''
++    installManPage wtwitch.1
++    installShellCompletion --cmd wtwitch \
++      --bash src/wtwitch-completion.bash \
++      --zsh src/_wtwitch
++    install -Dm755 src/wtwitch $out/bin/wtwitch
++    wrapProgram $out/bin/wtwitch \
++      --set-default LANG en_US.UTF-8 \
++      --prefix PATH : ${lib.makeBinPath (lib.optionals stdenv.isLinux [ vlc ] ++ [
++        bash
++        coreutils-prefixed
++        curl
++        gnused
++        gnugrep
++        jq
++        mplayer
++        mpv
++        procps
++        streamlink
++      ])}
++  '';
++
++  meta = with lib; {
++    description = "Terminal user interface for Twitch";
++    homepage = "https://github.com/krathalan/wtwitch";
++    license = licenses.gpl3Only;
++    maintainers = with maintainers; [ urandom ];
++    platforms = platforms.all;
++    mainProgram = "wtwitch";
++  };
++}
+diff --git a/pkgs/tools/video/wtwitch/default.nix b/pkgs/tools/video/wtwitch/default.nix
+deleted file mode 100644
+index 0035e184540c..000000000000
+--- a/pkgs/tools/video/wtwitch/default.nix
++++ /dev/null
+@@ -1,72 +0,0 @@
+-{ bash
+-, coreutils-prefixed
+-, curl
+-, fetchFromGitHub
+-, gnused
+-, gnugrep
+-, installShellFiles
+-, jq
+-, lib
+-, makeWrapper
+-, mplayer
+-, mpv
+-, procps
+-, scdoc
+-, stdenv
+-, streamlink
+-, vlc
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "wtwitch";
+-  version = "2.6.3";
+-
+-  src = fetchFromGitHub {
+-    owner = "krathalan";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-2YLBuxGwGkav3zB2qMqM6yRXf7ZLqgULoJV4s5p+hSw=";
+-  };
+-
+-  # hardcode SCRIPT_NAME because #150841
+-  postPatch = ''
+-    substituteInPlace src/wtwitch --replace 'readonly SCRIPT_NAME="''${0##*/}"' 'readonly SCRIPT_NAME="wtwitch"'
+-  '';
+-
+-  buildPhase = ''
+-    scdoc < src/wtwitch.1.scd > wtwitch.1
+-  '';
+-
+-  nativeBuildInputs = [ scdoc installShellFiles makeWrapper ];
+-
+-  installPhase = ''
+-    installManPage wtwitch.1
+-    installShellCompletion --cmd wtwitch \
+-      --bash src/wtwitch-completion.bash \
+-      --zsh src/_wtwitch
+-    install -Dm755 src/wtwitch $out/bin/wtwitch
+-    wrapProgram $out/bin/wtwitch \
+-      --set-default LANG en_US.UTF-8 \
+-      --prefix PATH : ${lib.makeBinPath (lib.optionals stdenv.isLinux [ vlc ] ++ [
+-        bash
+-        coreutils-prefixed
+-        curl
+-        gnused
+-        gnugrep
+-        jq
+-        mplayer
+-        mpv
+-        procps
+-        streamlink
+-      ])}
+-  '';
+-
+-  meta = with lib; {
+-    description = "Terminal user interface for Twitch";
+-    homepage = "https://github.com/krathalan/wtwitch";
+-    license = licenses.gpl3Only;
+-    maintainers = with maintainers; [ urandom ];
+-    platforms = platforms.all;
+-    mainProgram = "wtwitch";
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c9aea4bf5262..e88bad58f5be 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -2075,8 +2075,6 @@ with pkgs;
+     wine = wineWowPackages.stable;
+   };
+ 
+-  wtwitch = callPackage ../tools/video/wtwitch { };
+-
+   wwcd = callPackage ../tools/misc/wwcd { };
+ 
+   writedisk = callPackage ../tools/misc/writedisk { };

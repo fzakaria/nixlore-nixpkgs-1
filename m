@@ -1,46 +1,143 @@
 From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python312Packages.lsp-tree-sitter: don't propagate versioned tree-sitter
-Date: Tue, 06 Aug 2024 15:47:49 +0000
-Message-ID: <332747.patch.1753f2845ec9@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python312Packages.tree-sitter_0_21: normalize pname
+Date: Tue, 06 Aug 2024 15:47:50 +0000
+Message-ID: <332747.patch.345473954a78@nixpkgs.nixlore.dev>
 In-Reply-To: <332747@nixpkgs.nixlore.dev>
 References: <332747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332747/commits/1753f2845ec93b1060447cb31f596dbee06aff3d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332747/commits/345473954a782869d97be41ee2723223aae9d274
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Python packages must not propagate such versioned packages due to PYTHONPATH conflicts.
 ---
- .../python-modules/lsp-tree-sitter/default.nix           | 9 ++-------
- 1 file changed, 2 insertions(+), 7 deletions(-)
+ .../python-modules/tree-sitter/0_21.nix       | 48 +++++++++++++++++++
+ .../tree-sitter0_21/default.nix               | 48 -------------------
+ pkgs/top-level/python-packages.nix            |  2 +-
+ 3 files changed, 49 insertions(+), 49 deletions(-)
+ create mode 100644 pkgs/development/python-modules/tree-sitter/0_21.nix
+ delete mode 100644 pkgs/development/python-modules/tree-sitter0_21/default.nix
 
-diff --git a/pkgs/development/python-modules/lsp-tree-sitter/default.nix b/pkgs/development/python-modules/lsp-tree-sitter/default.nix
-index 4fc92a031862..a0530544a938 100644
---- a/pkgs/development/python-modules/lsp-tree-sitter/default.nix
-+++ b/pkgs/development/python-modules/lsp-tree-sitter/default.nix
-@@ -8,7 +8,7 @@
-   jinja2,
-   jsonschema,
-   pygls,
--  tree-sitter0_21,
-+  tree-sitter,
-   pytestCheckHook,
- }:
+diff --git a/pkgs/development/python-modules/tree-sitter/0_21.nix b/pkgs/development/python-modules/tree-sitter/0_21.nix
+new file mode 100644
+index 000000000000..1d3326ea967a
+--- /dev/null
++++ b/pkgs/development/python-modules/tree-sitter/0_21.nix
+@@ -0,0 +1,48 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  pytestCheckHook,
++  pythonOlder,
++  pythonAtLeast,
++  setuptools,
++  distutils,
++}:
++
++buildPythonPackage rec {
++  pname = "tree-sitter";
++  version = "0.21.3";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
++
++  src = fetchFromGitHub {
++    owner = "tree-sitter";
++    repo = "py-tree-sitter";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-HT1sRzDFpeelWCq1ZMeRmoUg0a3SBR7bZKxBqn4fb2g=";
++    fetchSubmodules = true;
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "tree_sitter" ];
++
++  # Needed explicitly for Python >= 3.12 as tree-sitter provides
++  # calls to distutils functions to compile language files
++  dependencies = lib.optionals (pythonAtLeast "3.12") [ distutils ];
++
++  preCheck = ''
++    rm -r tree_sitter
++  '';
++
++  meta = with lib; {
++    description = "Python bindings to the Tree-sitter parsing library";
++    homepage = "https://github.com/tree-sitter/py-tree-sitter";
++    changelog = "https://github.com/tree-sitter/py-tree-sitter/releases/tag/v${version}";
++    license = licenses.mit;
++    maintainers = with maintainers; [ fab ];
++  };
++}
+diff --git a/pkgs/development/python-modules/tree-sitter0_21/default.nix b/pkgs/development/python-modules/tree-sitter0_21/default.nix
+deleted file mode 100644
+index 2e0dde0da3a6..000000000000
+--- a/pkgs/development/python-modules/tree-sitter0_21/default.nix
++++ /dev/null
+@@ -1,48 +0,0 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  pytestCheckHook,
+-  pythonOlder,
+-  pythonAtLeast,
+-  setuptools,
+-  distutils,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "tree-sitter0_21";
+-  version = "0.21.3";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.7";
+-
+-  src = fetchFromGitHub {
+-    owner = "tree-sitter";
+-    repo = "py-tree-sitter";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-HT1sRzDFpeelWCq1ZMeRmoUg0a3SBR7bZKxBqn4fb2g=";
+-    fetchSubmodules = true;
+-  };
+-
+-  build-system = [ setuptools ];
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
+-
+-  pythonImportsCheck = [ "tree_sitter" ];
+-
+-  # Needed explicitly for Python >= 3.12 as tree-sitter provides
+-  # calls to distutils functions to compile language files
+-  dependencies = lib.optionals (pythonAtLeast "3.12") [ distutils ];
+-
+-  preCheck = ''
+-    rm -r tree_sitter
+-  '';
+-
+-  meta = with lib; {
+-    description = "Python bindings to the Tree-sitter parsing library";
+-    homepage = "https://github.com/tree-sitter/py-tree-sitter";
+-    changelog = "https://github.com/tree-sitter/py-tree-sitter/releases/tag/v${version}";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 15b05f4b9fb8..c555d591f711 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15814,7 +15814,7 @@ self: super: with self; {
  
-@@ -34,12 +34,7 @@ buildPythonPackage rec {
-     jinja2
-     jsonschema
-     pygls
--    # The build won't fail if we had used tree-sitter (version > 0.21), but
--    # this package is only a dependency of autotools-language-server which also
--    # depends on tree-sitter-languages which must use tree-sitter0_21 and not
--    # tree-sitter. Hence we avoid different tree-sitter versions dependency
--    # mismatch by defaulting here to this lower version.
--    tree-sitter0_21
-+    tree-sitter
-   ];
-   nativeCheckInputs = [ pytestCheckHook ];
+   tree-sitter = callPackage ../development/python-modules/tree-sitter { };
+ 
+-  tree-sitter0_21 = callPackage ../development/python-modules/tree-sitter0_21 { };
++  tree-sitter_0_21 = callPackage ../development/python-modules/tree-sitter/0_21.nix { };
+ 
+   tree-sitter-html = callPackage ../development/python-modules/tree-sitter-html { };
  

@@ -1,67 +1,50 @@
-From: "iam-angel-val" <iam-angel-val@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: mymcplus
-Date: Tue, 06 Aug 2024 01:45:03 +0000
-Message-ID: <332624@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.json-repair: init at 0.27.0, python312Packages.graphrag: 0.2.0 -> 0.2.2
+Date: Tue, 06 Aug 2024 01:54:35 +0000
+Message-ID: <332625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332624
-X-GitHub-Login: iam-angel-val
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332625
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+- **python312Packages.json-repair: init at 0.27.0**
+- **python312Packages.graphrag: 0.2.0 -> 0.2.2**
 
-Steps to reproduce the behavior:
-1. build mymcplus
+## Description of changes
 
-### Build log
-```
-error:
-       … while calling the 'derivationStrict' builtin
+## Things done
 
-         at /builtin/derivation.nix:9:12: (source not available)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-       … while evaluating derivation 'shell'
-         whose name attribute is located at /nix/store/7v6l2v247fmdgfpbs3w91mf6rinai4yk-source/pkgs/stdenv/generic/make-derivation.nix:334:7
-
-       … while evaluating attribute 'buildInputs' of derivation 'shell'
-
-         at /nix/store/7v6l2v247fmdgfpbs3w91mf6rinai4yk-source/pkgs/stdenv/generic/make-derivation.nix:381:7:
-
-          380|       depsHostHost                = elemAt (elemAt dependencies 1) 0;
-          381|       buildInputs                 = elemAt (elemAt dependencies 1) 1;
-             |       ^
-          382|       depsTargetTarget            = elemAt (elemAt dependencies 2) 0;
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: wxpython-4.2.1 not supported for interpreter python3.12
-```
-### Additional context
-
-The problem is simply that the package depends on the latest wxpython, which is incompatible with mymcplus' code.
-I built the 24.05 version of the package (as opposed to the unstable version) and it built just fine. I was also able to launch the gui by creating a shell with python311Packages.wxpython, so I think this could be fixed by chaning pythonPackages in the package source to python311Packages.
-
-### Notify maintainers
-
-@Stunkymonkey @lasers
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.43, NixOS, 24.11 (Vicuna), 24.11.20240731.9f918d6`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/7v6l2v247fmdgfpbs3w91mf6rinai4yk-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/332624
+GitHub: https://github.com/NixOS/nixpkgs/pull/332625
+base-commit: c38e7e61ec511c27aa468e90c6b23303bfc8a816

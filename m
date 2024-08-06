@@ -1,15 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] treewide: remove hardcoded /build
-Date: Tue, 06 Aug 2024 22:54:45 +0000
-Message-ID: <331855.merged.1722984885@nixpkgs.nixlore.dev>
-In-Reply-To: <331855@nixpkgs.nixlore.dev>
-References: <331855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite-utils: 3.36 -> 3.37
+Date: Tue, 06 Aug 2024 23:04:40 +0000
+Message-ID: <331919.rc1706198358@nixpkgs.nixlore.dev>
+In-Reply-To: <331919.rc1706090062@nixpkgs.nixlore.dev>
+References: <331919@nixpkgs.nixlore.dev> <331919.rc1706090062@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331855
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331919#discussion_r1706198358
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c9dd3fb1a35214582b91745b0f7c089533c2b952.
+> diff --git a/pkgs/development/python-modules/sqlite-utils/default.nix b/pkgs/development/python-modules/sqlite-utils/default.nix
+> @@ -17,14 +17,16 @@
+> [...]
+>    disabled = pythonOlder "3.7";
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    hash = "sha256-3MMROU/obcFvZQN7AHXiOO/P0uEuZdU+0ZaVRQKZbzw=";
+> +  src = fetchFromGitHub {
+> +    owner = "simonw";
+> +    repo = "${pname}";
+
+thanks @kirillrdy I've removed usage of `pname`

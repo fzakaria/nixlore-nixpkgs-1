@@ -1,54 +1,102 @@
 From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ezytdl: init at 3.0.0-dev.443
-Date: Tue, 06 Aug 2024 09:28:13 +0000
-Message-ID: <332675@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ezytdl: init at 3.0.0-dev.443
+Date: Tue, 06 Aug 2024 09:28:14 +0000
+Message-ID: <332675.patch.f1675d042767@nixpkgs.nixlore.dev>
+In-Reply-To: <332675@nixpkgs.nixlore.dev>
+References: <332675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332675
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332675/commits/f1675d0427674b474f63615a9af61ebeaea95b22
 X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Advanced electron-based frontend for yt-dlp.
-
-Metadata
-- homepage URL: https://github.com/sylviiu/ezytdl
-- source URL: https://github.com/sylviiu/ezytdl
-- license: gpl3
-- platforms: linux, darwin
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [X] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ez/ezytdl/package.nix | 77 ++++++++++++++++++++++++++++++
+ 1 file changed, 77 insertions(+)
+ create mode 100644 pkgs/by-name/ez/ezytdl/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332675
-base-commit: f708cbbbd8495b36eec66195a11bf8f298b8862d
+diff --git a/pkgs/by-name/ez/ezytdl/package.nix b/pkgs/by-name/ez/ezytdl/package.nix
+new file mode 100644
+index 000000000000..1c26f386752a
+--- /dev/null
++++ b/pkgs/by-name/ez/ezytdl/package.nix
+@@ -0,0 +1,77 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  undmg,
++  appimageTools,
++}:
++let
++  pname = "ezytdl";
++  version = "3.0.0-dev.443";
++  src =
++    fetchurl
++      {
++        x86_64-darwin = {
++          url = "https://github.com/sylviiu/ezytdl/releases/download/${version}/ezytdl-darwin.dmg";
++          hash = "sha256-LHKc5vX2A7TvKn0TxSfhN09my4LvQ3O0N9TaYrpb1Fg=";
++        };
++        x86_64-linux = {
++          url = "https://github.com/sylviiu/ezytdl/releases/download/${version}/ezytdl-linux.AppImage";
++          hash = "sha256-bLqAwaa6LOa4jtGr1PUqAlVz2cGOdRl3nMFz3SCtNXM=";
++        };
++      }
++      .${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
++
++  appimageContents = appimageTools.extractType2 { inherit pname version src; };
++
++  meta = {
++    description = "Advanced electron-based frontend for yt-dlp";
++    homepage = "https://github.com/sylviiu/ezytdl";
++    license = lib.licenses.gpl3Only;
++    maintainers = with lib.maintainers; [ ByteSudoer ];
++    mainProgram = "ezytdl";
++    platforms = [
++      "x86_64-darwin"
++      "x86_64-linux"
++    ];
++    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
++  };
++
++in
++if stdenv.isDarwin then
++  stdenv.mkDerivation {
++    inherit
++      pname
++      version
++      src
++      meta
++      ;
++
++    sourceRoot = ".";
++    nativeBuildInputs = [ undmg ];
++
++    installPhase = ''
++      runHook preInstall
++
++      mkdir -p $out/Applications
++      mv *.app $out/Applications
++
++      runHook postInstall
++    '';
++  }
++else
++  appimageTools.wrapType2 {
++    inherit
++      pname
++      version
++      src
++      meta
++      ;
++
++    extraInstallCommands = ''
++      mkdir -p $out/share/{ezytdl,applications}
++      cp -a ${appimageContents}/{locales,resources} $out/share/ezytdl
++      cp -a ${appimageContents}/usr/share/icons $out/share
++      install -Dm 444 ${appimageContents}/ezytdl.desktop -t $out/share/applications/
++    '';
++  }

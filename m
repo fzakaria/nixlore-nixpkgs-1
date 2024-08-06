@@ -1,15 +1,19 @@
-From: "genevieve-me" <genevieve-me@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ada-url: init at 2.7.7
-Date: Mon, 05 Aug 2024 22:08:55 +0000
-Message-ID: <297294.closed.1722895735@nixpkgs.nixlore.dev>
-In-Reply-To: <297294@nixpkgs.nixlore.dev>
-References: <297294@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add nixos/ly module and package update
+Date: Tue, 06 Aug 2024 16:52:05 +0000
+Message-ID: <297434.r2221814800@nixpkgs.nixlore.dev>
+In-Reply-To: <297434@nixpkgs.nixlore.dev>
+References: <297434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297294
-X-GitHub-Login: genevieve-me
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297434#pullrequestreview-2221814800
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Approved.
+
+using it for a month with no issues
+
+Reviewed-by: phanirithvij <phanirithvij@users.noreply.github.com>

@@ -1,49 +1,47 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] perf_data_converter: 0-unstable-2024-07-10 -> 0-unstable-2024-07-25
-Date: Tue, 06 Aug 2024 11:21:47 +0000
-Message-ID: <332697@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] perf_data_converter: 0-unstable-2024-07-10 -> 0-unstable-2024-07-25
+Date: Tue, 06 Aug 2024 11:21:48 +0000
+Message-ID: <332697.patch.50fdad025631@nixpkgs.nixlore.dev>
+In-Reply-To: <332697@nixpkgs.nixlore.dev>
+References: <332697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332697
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332697/commits/50fdad0256318548d249d8c66cf0aba0b014224d
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update to head.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/pe/perf_data_converter/package.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332697
-base-commit: a01c6c7e742911f77c9532bc98e3901b8c421e64
+diff --git a/pkgs/by-name/pe/perf_data_converter/package.nix b/pkgs/by-name/pe/perf_data_converter/package.nix
+index 53ab6f2ec99c..217640f2fbff 100644
+--- a/pkgs/by-name/pe/perf_data_converter/package.nix
++++ b/pkgs/by-name/pe/perf_data_converter/package.nix
+@@ -10,13 +10,13 @@
+ 
+ buildBazelPackage rec {
+   pname = "perf_data_converter";
+-  version = "0-unstable-2024-07-10";
++  version = "0-unstable-2024-07-25";
+ 
+   src = fetchFromGitHub {
+     owner = "google";
+     repo = "perf_data_converter";
+-    rev = "5b27c287a57811db91d40b5776cbaedd00945afc";
+-    hash = "sha256-A5DEDi52gp1gTugGnutmKNRa/GGsc+LKLE3xRl/1gbw=";
++    rev = "571052793d8c49fd3e93121af548cc8ebd8920f0";
++    hash = "sha256-yoWOCSYAfnDVDQ6uwZ30P4p3pgvfmjVQiN9gu5auusY=";
+   };
+ 
+   bazel = bazel_6;
+@@ -41,6 +41,7 @@ buildBazelPackage rec {
+   bazelBuildFlags = [ "-c opt" ];
+   bazelTargets = [ "src:perf_to_profile" ];
+ 
++  doCheck = true;
+   bazelTestTargets = [ "src:all" ];
+ 
+   buildAttrs = {

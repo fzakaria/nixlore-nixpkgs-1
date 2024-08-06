@@ -1,53 +1,186 @@
-From: "illdefined" <illdefined@users.noreply.github.com>
+From: "Mikael Voss" <mvs@nyantec.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vapoursynth: Simplify plugin loading
-Date: Tue, 06 Aug 2024 19:18:54 +0000
-Message-ID: <332800@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vapoursynth: Simplify plugin loading
+Date: Tue, 06 Aug 2024 19:18:55 +0000
+Message-ID: <332800.patch.1a66c5bf282b@nixpkgs.nixlore.dev>
+In-Reply-To: <332800@nixpkgs.nixlore.dev>
+References: <332800@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332800
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332800/commits/1a66c5bf282b9e6435b9e136c1d0cf2988bbbfdf
 X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-These changes further simplify the plugin loading mechanism:
-
-Instead of generating code to load every single plugin through a callback function, the plugin path of the combined plugin environment is exposed as a character array and used as default system plugin directory.
-
-This allows plugin loading to be modified through configuration.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../va/vapoursynth/nix-plugin-loader.patch    | 28 ------------------
+ pkgs/by-name/va/vapoursynth/package.nix       | 25 +++++++++++++---
+ .../va/vapoursynth/plugin-interface.nix       | 29 +++++--------------
+ 3 files changed, 29 insertions(+), 53 deletions(-)
+ delete mode 100644 pkgs/by-name/va/vapoursynth/nix-plugin-loader.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332800
-base-commit: b5d6de74ede77137fc6e57f2c48faf5e875ae462
+diff --git a/pkgs/by-name/va/vapoursynth/nix-plugin-loader.patch b/pkgs/by-name/va/vapoursynth/nix-plugin-loader.patch
+deleted file mode 100644
+index e06c9a6cf6b8..000000000000
+--- a/pkgs/by-name/va/vapoursynth/nix-plugin-loader.patch
++++ /dev/null
+@@ -1,28 +0,0 @@
+-diff --git a/src/core/vscore.cpp b/src/core/vscore.cpp
+-index 73e2eafc..66a01326 100644
+---- a/src/core/vscore.cpp
+-+++ b/src/core/vscore.cpp
+-@@ -1779,6 +1779,12 @@ void VSCore::isPortableInit() {
+- }
+- #endif
+- 
+-+void __attribute__((weak)) VSLoadPluginsNix(void (*load)(VSCore *core, const std::filesystem::path &), VSCore *);
+-+
+-+static void VSLoadPluginsNixCallback(VSCore *core, const std::filesystem::path &path) {
+-+    core->loadAllPluginsInPath(path);
+-+}
+-+
+- VSCore::VSCore(int flags) :
+-     numFilterInstances(1),
+-     numFunctionInstances(0),
+-@@ -1890,6 +1896,10 @@ VSCore::VSCore(int flags) :
+- #endif
+-     }
+- 
+-+    if (VSLoadPluginsNix != nullptr) {
+-+        VSLoadPluginsNix(VSLoadPluginsNixCallback, this);
+-+    };
+-+
+-     VSMap *settings = readSettings(configFile);
+-     const char *error = vs_internal_vsapi.mapGetError(settings);
+-     if (error) {
+diff --git a/pkgs/by-name/va/vapoursynth/package.nix b/pkgs/by-name/va/vapoursynth/package.nix
+index 278cf1e56778..35e779422be2 100644
+--- a/pkgs/by-name/va/vapoursynth/package.nix
++++ b/pkgs/by-name/va/vapoursynth/package.nix
+@@ -8,7 +8,6 @@
+   runCommandCC,
+   runCommand,
+   vapoursynth,
+-  writeText,
+   buildEnv,
+   zimg,
+   libass,
+@@ -29,8 +28,6 @@ stdenv.mkDerivation rec {
+     hash = "sha256-T2bCVNH0dLM9lFYChXzvD6AJM3xEtOVCb2tI10tIXJs=";
+   };
+ 
+-  patches = [ ./nix-plugin-loader.patch ];
+-
+   nativeBuildInputs = [
+     pkg-config
+     autoreconfHook
+@@ -53,6 +50,7 @@ stdenv.mkDerivation rec {
+     ];
+ 
+   enableParallelBuilding = true;
++  doInstallCheck = true;
+ 
+   passthru = rec {
+     # If vapoursynth is added to the build inputs of mpv and then
+@@ -66,7 +64,6 @@ stdenv.mkDerivation rec {
+         lib
+         python3
+         buildEnv
+-        writeText
+         runCommandCC
+         stdenv
+         runCommand
+@@ -83,6 +80,14 @@ stdenv.mkDerivation rec {
+     };
+   };
+ 
++  postPatch = ''
++    # Export weak symbol nixPluginDir to permit override of default plugin path
++    sed -E -i \
++      -e 's/(VS_PATH_PLUGINDIR)/(nixPluginDir ? nixPluginDir : \1)/g' \
++      -e '1i\extern char const __attribute__((weak)) nixPluginDir[];' \
++      src/core/vscore.cpp
++  '';
++
+   postInstall = ''
+     wrapProgram $out/bin/vspipe \
+         --prefix PYTHONPATH : $out/${python3.sitePackages}
+@@ -92,6 +97,18 @@ stdenv.mkDerivation rec {
+     mkdir $out/lib/vapoursynth
+   '';
+ 
++  installCheckPhase = ''
++    runHook preInstallCheck
++
++    libv="$out/lib/libvapoursynth${stdenv.hostPlatform.extensions.sharedLibrary}"
++    if ! $NM -g -P "$libv" | grep -q '^nixPluginDir w'; then
++      echo "Weak symbol nixPluginDir is missing from $libv." >&2
++      exit 1
++    fi
++
++    runHook postInstallCheck
++  '';
++
+   meta = with lib; {
+     broken = stdenv.isDarwin; # see https://github.com/NixOS/nixpkgs/pull/189446 for partial fix
+     description = "Video processing framework with the future in mind";
+diff --git a/pkgs/by-name/va/vapoursynth/plugin-interface.nix b/pkgs/by-name/va/vapoursynth/plugin-interface.nix
+index c240b205ac1c..2716c27225cf 100644
+--- a/pkgs/by-name/va/vapoursynth/plugin-interface.nix
++++ b/pkgs/by-name/va/vapoursynth/plugin-interface.nix
+@@ -2,7 +2,6 @@
+   lib,
+   python3,
+   buildEnv,
+-  writeText,
+   runCommandCC,
+   stdenv,
+   runCommand,
+@@ -35,29 +34,19 @@ let
+     paths = deepPlugins;
+   };
+ 
+-  pluginLoader =
+-    let
+-      source = writeText "vapoursynth-nix-plugins.cpp" ''
+-        #include <filesystem>
+-
+-        struct VSCore;
+-
+-        void VSLoadPluginsNix(void (*load)(VSCore *, const std::filesystem::path &), VSCore *core) {
+-        ${lib.concatMapStrings (
+-          path: ''load(core, std::filesystem::u8path("${path}/lib/vapoursynth"));''
+-        ) deepPlugins}
+-        }
+-      '';
+-    in
+-    runCommandCC "vapoursynth-plugin-loader"
++  # Override default plugin path through nixPluginDir symbol
++  nixPlugins =
++    runCommandCC "libvapoursynth-nix-plugins${ext}"
+       {
+         executable = true;
+         preferLocalBuild = true;
+         allowSubstitutes = false;
++        src = ''
++          char const nixPluginDir[] = "${pluginsEnv}/lib/vapoursynth";
++        '';
+       }
+       ''
+-        mkdir -p $out/lib
+-        $CXX -std=c++17 -shared -fPIC ${source} -o "$out/lib/libvapoursynth-nix-plugins${ext}"
++        $CC -x c -shared -fPIC - -o "$out" <<<"$src"
+       '';
+ 
+   ext = stdenv.hostPlatform.extensions.sharedLibrary;
+@@ -123,9 +112,7 @@ runCommand "${vapoursynth.name}-with-plugins"
+             ${vapoursynth}/$binaryFile
+     done
+ 
+-    ln -s \
+-        ${pluginLoader}/lib/libvapoursynth-nix-plugins${ext} \
+-        $out/lib/libvapoursynth-nix-plugins${ext}
++    ln -s ${nixPlugins} $out/lib/libvapoursynth-nix-plugins${ext}
+     ln -s ${vapoursynth}/include $out/include
+     ln -s ${vapoursynth}/lib/vapoursynth/* $out/lib/vapoursynth
+     ln -s \

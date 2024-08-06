@@ -1,49 +1,80 @@
-From: "crimeminister" <crimeminister@users.noreply.github.com>
+From: "Robert Medeiros" <robert@crimeminister.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.jinja2-strcase: init at 0.0.2
-Date: Tue, 06 Aug 2024 19:20:29 +0000
-Message-ID: <332802@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] jinja2-strcase: init at 0.0.2
+Date: Tue, 06 Aug 2024 19:20:30 +0000
+Message-ID: <332802.patch.8481559208eb@nixpkgs.nixlore.dev>
+In-Reply-To: <332802@nixpkgs.nixlore.dev>
+References: <332802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332802
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332802/commits/8481559208eb4e026d3782f81cd8fe771fa62956
 X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds the [jinja2-strcase](https://pypi.org/project/jinja2-strcase/) Python package. Please note that there are no tests to run for the package.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Arne Keller <arne.keller@posteo.de>
 ---
+ .../python-modules/jinja2-strcase/default.nix | 40 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 42 insertions(+)
+ create mode 100644 pkgs/development/python-modules/jinja2-strcase/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332802
-base-commit: 31b405563f83e0f799631e346d3892ca4ba48b02
+diff --git a/pkgs/development/python-modules/jinja2-strcase/default.nix b/pkgs/development/python-modules/jinja2-strcase/default.nix
+new file mode 100644
+index 000000000000..35b335ebf313
+--- /dev/null
++++ b/pkgs/development/python-modules/jinja2-strcase/default.nix
+@@ -0,0 +1,40 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  freezegun,
++  jinja2,
++  pytestCheckHook,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "jinja2-strcase";
++  version = "0.0.2";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-2Qw3971A00WqzI94sIf2bmxapMloqyOnkVc/z3VsM3k=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ jinja2 ];
++
++  nativeCheckInputs = [
++    freezegun
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "jinja2_strcase" ];
++
++  doCheck = false; # no tests
++
++  meta = {
++    homepage = "https://github.com/marchmiel/jinja2-strcase";
++    description = "Library for converting string case in Jinja2 templates";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ crimeminister ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index f6415f71215b..504dd5c5e1d1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -6558,6 +6558,8 @@ self: super: with self; {
+ 
+   jinja2-pluralize = callPackage ../development/python-modules/jinja2-pluralize { };
+ 
++  jinja2-strcase = callPackage ../development/python-modules/jinja2-strcase { };
++
+   jinja2-time = callPackage ../development/python-modules/jinja2-time { };
+ 
+   jira = callPackage ../development/python-modules/jira { };

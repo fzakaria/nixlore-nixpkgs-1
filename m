@@ -1,15 +1,25 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-comp: unstable-2023-11-13 -> 1.0.0-alpha.1
-Date: Tue, 06 Aug 2024 11:14:43 +0000
-Message-ID: <332249.c2271037639@nixpkgs.nixlore.dev>
-In-Reply-To: <332249@nixpkgs.nixlore.dev>
-References: <332249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixODBCDrivers.psql: replace with pkgs.psqlodbc, fix qtbase build
+Date: Tue, 06 Aug 2024 11:50:47 +0000
+Message-ID: <332329.rc1705400293@nixpkgs.nixlore.dev>
+In-Reply-To: <332329.patch.ae0d5d9cc8dd@nixpkgs.nixlore.dev>
+References: <332329@nixpkgs.nixlore.dev> <332329.patch.ae0d5d9cc8dd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332249#issuecomment-2271037639
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332329#discussion_r1705400293
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Same question as in https://github.com/NixOS/nixpkgs/pull/332252#issuecomment-2271031763.  If there are user-facing changes, let's merge this concurrently with the Rust upgrade, so please retarget to staging.
+> diff --git a/pkgs/development/libraries/psqlodbc/default.nix b/pkgs/development/libraries/psqlodbc/default.nix
+> @@ -1,4 +1,9 @@
+> -{ lib, stdenv, fetchurl, libiodbc, postgresql, openssl }:
+> +{ lib, stdenv, fetchurl, postgresql, openssl
+> +, withLibiodbc ? false, libiodbc
+> +, withUnixODBC ? true, unixODBC
+> +}:
+> +
+> +assert lib.xor withLibiodbc withUnixODBC;
+
+TIL

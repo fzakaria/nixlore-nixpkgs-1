@@ -1,34 +1,17 @@
-From: "datafoo" <34766150+datafoo@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.22.1 -> 0.23.0
-Date: Tue, 06 Aug 2024 10:11:34 +0000
-Message-ID: <332683.patch.ae9e87730885@nixpkgs.nixlore.dev>
-In-Reply-To: <332683@nixpkgs.nixlore.dev>
-References: <332683@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ezytdl: init at 3.0.0-dev.443
+Date: Tue, 06 Aug 2024 10:11:38 +0000
+Message-ID: <332675.rc1705278850@nixpkgs.nixlore.dev>
+In-Reply-To: <332675.rc1705257282@nixpkgs.nixlore.dev>
+References: <332675@nixpkgs.nixlore.dev> <332675.rc1705257282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332683/commits/ae9e87730885baefda81444d532c1c2ca1145a70
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332675#discussion_r1705278850
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1acfa322337a845d8166005cc7d9b506f9baf841)
----
- pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ez/ezytdl/package.nix b/pkgs/by-name/ez/ezytdl/package.nix
 
-diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
-index 3f417d35379a..f4a2089cac65 100644
---- a/pkgs/applications/editors/vscode/extensions/default.nix
-+++ b/pkgs/applications/editors/vscode/extensions/default.nix
-@@ -1527,8 +1527,8 @@ let
-         mktplcRef = {
-           name = "elixir-ls";
-           publisher = "JakeBecker";
--          version = "0.22.1";
--          hash = "sha256-zi+Rcy63AUqDnVZCbPuljs+aBHsyOTHgbiJ+h9dB9us=";
-+          version = "0.23.0";
-+          hash = "sha256-eqS/xYK7yh7MvPAl61o1ZJ9wH9amqngJupU+puDq9xs=";
-         };
-         meta = {
-           changelog = "https://marketplace.visualstudio.com/items/JakeBecker.elixir-ls/changelog";
+One benefit would be that if it's built from source, users *(or maintainers)* can easily override the package and its dependencies

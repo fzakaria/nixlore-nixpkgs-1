@@ -1,17 +1,15 @@
-From: "benneti" <benneti@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-credential-gopass: 1.15.13 -> 1.15.14
-Date: Tue, 06 Aug 2024 05:28:32 +0000
-Message-ID: <332606.r2220308778@nixpkgs.nixlore.dev>
-In-Reply-To: <332606@nixpkgs.nixlore.dev>
-References: <332606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lspce-module: 1.1.0-unstable-2024-07-14 -> 1.1.0-unstable-2024-08-04
+Date: Tue, 06 Aug 2024 05:32:40 +0000
+Message-ID: <332629.r2220313235@nixpkgs.nixlore.dev>
+In-Reply-To: <332629@nixpkgs.nixlore.dev>
+References: <332629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332606#pullrequestreview-2220308778
-X-GitHub-Login: benneti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332629#pullrequestreview-2220313235
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: benneti <benneti@users.noreply.github.com>
+Does `lspce-module` have any use outside of `emacs.pkgs`? I don't think it should live in `by-name`?

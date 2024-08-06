@@ -1,49 +1,48 @@
-From: "bbenno" <bbenno@users.noreply.github.com>
+From: "Benno Bielmeier" <nix@bbenno.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wordpressPackages.plugins.wp-fail2ban: init at 5.3.2
-Date: Tue, 06 Aug 2024 19:35:44 +0000
-Message-ID: <332805@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wordpressPackages.plugins.wp-fail2ban: init at 5.3.2
+Date: Tue, 06 Aug 2024 19:35:45 +0000
+Message-ID: <332805.patch.e619721c9bd2@nixpkgs.nixlore.dev>
+In-Reply-To: <332805@nixpkgs.nixlore.dev>
+References: <332805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332805
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332805/commits/e619721c9bd245b1817b073eab5c8a3250983ac0
 X-GitHub-Login: bbenno
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add WordPress plugin [wp-fail2ban](https://wordpress.org/plugins/wp-fail2ban/).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/servers/web-apps/wordpress/packages/plugins.json       | 6 ++++++
+ .../web-apps/wordpress/packages/wordpress-plugins.json      | 1 +
+ 2 files changed, 7 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332805
-base-commit: c1c8cbe79b53b522e10db79e1dcd1a2d882e61b9
+diff --git a/pkgs/servers/web-apps/wordpress/packages/plugins.json b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+index fb72b5304309..cfc139283e39 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/plugins.json
+@@ -185,6 +185,12 @@
+     "sha256": "06rq7axcyw5jrar5gzma61liwq0h0cc2c9b0zxcg3gyz9n1aj5zx",
+     "version": "2.0"
+   },
++  "wp-fail2ban": {
++    "path": "wp-fail2ban/tags/5.3.2",
++    "rev": "3131194",
++    "sha256": "1svp2a3xr6ajfhabz2n4rqcf9bzfr9dilc2n27ral9akc86lj1ii",
++    "version": "5.3.2"
++  },
+   "wp-fastest-cache": {
+     "path": "wp-fastest-cache/tags/1.2.7",
+     "rev": "3091143",
+diff --git a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
+index 83d3b6d1edae..95c963ed4f05 100644
+--- a/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
++++ b/pkgs/servers/web-apps/wordpress/packages/wordpress-plugins.json
+@@ -30,6 +30,7 @@
+ , "wordpress-seo": "gpl3Only"
+ , "worker": "gpl3Plus"
+ , "wp-change-email-sender": "gpl2Plus"
++, "wp-fail2ban": "gpl3Plus"
+ , "wp-fastest-cache": "gpl2Plus"
+ , "wp-gdpr-compliance": "gpl2Plus"
+ , "wp-mail-smtp": "gpl3Plus"

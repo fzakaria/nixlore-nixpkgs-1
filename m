@@ -1,43 +1,17 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.greeclimate: 2.0.0 -> 2.1.0
-Date: Tue, 06 Aug 2024 09:50:27 +0000
-Message-ID: <332680.patch.ffa83aeff3a2@nixpkgs.nixlore.dev>
-In-Reply-To: <332680@nixpkgs.nixlore.dev>
-References: <332680@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ezytdl: init at 3.0.0-dev.443
+Date: Tue, 06 Aug 2024 09:55:08 +0000
+Message-ID: <332675.rc1705257282@nixpkgs.nixlore.dev>
+In-Reply-To: <332675.patch.f1675d042767@nixpkgs.nixlore.dev>
+References: <332675@nixpkgs.nixlore.dev> <332675.patch.f1675d042767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332680/commits/ffa83aeff3a236abde1e1a8e197fb3427d5ef8cb
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332675#discussion_r1705257282
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/cmroche/greeclimate/compare/refs/tags/v2.0.0...v2.1.0
+> diff --git a/pkgs/by-name/ez/ezytdl/package.nix b/pkgs/by-name/ez/ezytdl/package.nix
 
-Changelog: https://github.com/cmroche/greeclimate/blob/refs/tags/v2.1.0/CHANGELOG.md
----
- pkgs/development/python-modules/greeclimate/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/greeclimate/default.nix b/pkgs/development/python-modules/greeclimate/default.nix
-index f1e5c52f0f92..3970ef993cb5 100644
---- a/pkgs/development/python-modules/greeclimate/default.nix
-+++ b/pkgs/development/python-modules/greeclimate/default.nix
-@@ -13,7 +13,7 @@
- 
- buildPythonPackage rec {
-   pname = "greeclimate";
--  version = "2.0.0";
-+  version = "2.1.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "cmroche";
-     repo = "greeclimate";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-EHVUbvz0lz0gnmLd8XpIVo8OaZPr2k96l1Wu57pnIJE=";
-+    hash = "sha256-SO7/uheAPVFZ1C2qrzP7jB88u6EH79f1+qMZIgHZaCE=";
-   };
- 
-   build-system = [ setuptools ];
+Could we not build it from source for Linux?

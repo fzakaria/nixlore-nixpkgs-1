@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ukmm: 0.12.1 -> 0.13.0
-Date: Mon, 05 Aug 2024 22:51:45 +0000
-Message-ID: <330878.r2219970314@nixpkgs.nixlore.dev>
-In-Reply-To: <330878@nixpkgs.nixlore.dev>
-References: <330878@nixpkgs.nixlore.dev>
+Subject: Re: Audio system not working after an system upgrade on my thinkpad x1yoga gen5
+Date: Tue, 06 Aug 2024 00:23:29 +0000
+Message-ID: <330685.c2270141162@nixpkgs.nixlore.dev>
+In-Reply-To: <330685@nixpkgs.nixlore.dev>
+References: <330685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330878#pullrequestreview-2219970314
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330685#issuecomment-2270141162
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+https://discourse.nixos.org/t/microphone-not-working/49807/3

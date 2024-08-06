@@ -1,40 +1,117 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] Pantheon updates 2024-08-06
-Date: Tue, 06 Aug 2024 12:38:45 +0000
-Message-ID: <332718@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pantheon.elementary-camera: 6.2.2 -> 8.0.0
+Date: Tue, 06 Aug 2024 12:38:46 +0000
+Message-ID: <332718.patch.ed52fa40e767@nixpkgs.nixlore.dev>
+In-Reply-To: <332718@nixpkgs.nixlore.dev>
+References: <332718@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332718
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332718/commits/ed52fa40e767aa0843443d567844c059f0392d6c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc https://github.com/NixOS/nixpkgs/pull/312449
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/elementary/camera/compare/6.2.2...8.0.0
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/332718
-base-commit: 4a09ea86b05bee477d90ec6c66310d8e988fa907
+ .../apps/elementary-camera/default.nix        | 68 ++++++++-----------
+ 1 file changed, 30 insertions(+), 38 deletions(-)
+
+diff --git a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
+index 7b0747407e9a..c101f2b20e6a 100644
+--- a/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
++++ b/pkgs/desktops/pantheon/apps/elementary-camera/default.nix
+@@ -1,63 +1,55 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, nix-update-script
+-, meson
+-, ninja
+-, pkg-config
+-, python3
+-, vala
+-, wrapGAppsHook3
+-, glib
+-, granite
+-, gst_all_1
+-, gtk3
+-, libcanberra
+-, libgee
+-, libhandy
++{
++  stdenv,
++  lib,
++  fetchFromGitHub,
++  meson,
++  ninja,
++  pkg-config,
++  vala,
++  wrapGAppsHook4,
++  glib,
++  granite7,
++  gst_all_1,
++  gtk4,
++  libadwaita,
++  libcanberra,
++  libgee,
++  nix-update-script,
+ }:
+ 
+ stdenv.mkDerivation rec {
+   pname = "elementary-camera";
+-  version = "6.2.2";
++  version = "8.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "elementary";
+     repo = "camera";
+     rev = version;
+-    sha256 = "sha256-Sj89TBat2RY2Ms02M0P7gmE9tXYk1yrnPLzDwGyAFZA=";
++    sha256 = "sha256-c8wpo2oMkovZikzcWHfiUIUA/+L7iWEcUv6Cg/BMa+s=";
+   };
+ 
+   nativeBuildInputs = [
+     meson
+     ninja
+     pkg-config
+-    python3
+     vala
+-    wrapGAppsHook3
++    wrapGAppsHook4
+   ];
+ 
+   buildInputs = [
+     glib
+-    granite
+-    gtk3
++    granite7
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-base
++    (gst_all_1.gst-plugins-good.override { gtkSupport = true; })
++    gst_all_1.gst-plugins-rs # GTK 4 sink
++    gst_all_1.gst-plugins-ugly
++    gst_all_1.gstreamer
++    gtk4
++    libadwaita
+     libcanberra
+     libgee
+-    libhandy
+-  ] ++ (with gst_all_1; [
+-    gst-plugins-bad
+-    gst-plugins-base
+-    # gtkSupport needed for gtksink
+-    # https://github.com/elementary/camera/issues/181
+-    (gst-plugins-good.override { gtkSupport = true; })
+-    gst-plugins-ugly
+-    gstreamer
+-  ]);
+-
+-  postPatch = ''
+-    chmod +x meson/post_install.py
+-    patchShebangs meson/post_install.py
+-  '';
++  ];
+ 
+   passthru = {
+     updateScript = nix-update-script { };

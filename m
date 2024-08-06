@@ -1,36 +1,48 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kolla: init at 18.1.0
-Date: Tue, 06 Aug 2024 11:09:30 +0000
-Message-ID: <332693.rc1705348048@nixpkgs.nixlore.dev>
-In-Reply-To: <332693.patch.d73d70261f6b@nixpkgs.nixlore.dev>
-References: <332693@nixpkgs.nixlore.dev> <332693.patch.d73d70261f6b@nixpkgs.nixlore.dev>
+Subject: Documentation: mention nixf-tidy in contributing guide
+Date: Tue, 06 Aug 2024 11:10:36 +0000
+Message-ID: <332695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332693#discussion_r1705348048
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ko/kolla/package.nix b/pkgs/by-name/ko/kolla/package.nix
-> @@ -0,0 +1,73 @@
-> [...]
-> +, bashate
-> +}:
-> +
-> +let
-> +  pythonPackages = python311.pkgs;
-> +
-> +in
-> +pythonPackages.buildPythonPackage rec {
+## Problem
 
-```suggestion
-, python311Packages
-, fetchgit
-, bashate
-}:
+Since a while, GH actions runs `nixf-tidy` to detect useless `rec` and unused variables.
 
-python311Packages.buildPythonApplication rec {
-```
+While I'm generally in favor of this, the output sometimes lacks detail, and it's desirable to run some of the checks locally, to prevent spamming PR reviewers (and CI).
 
-`buildPythonPackage` is for libraries, you'll probably want this. Also, you can consume `python311Packages` directly.
+However, `nixf-tidy` and its usage is very sparsely documented.
+
+https://github.com/nix-community/nixd/pull/446 seems to have introduced it to `nixd`, yet there's neither a `--help` handler, nor documentation about the tool anywhere
+
+## Proposal
+
+document `nixf-tidy` in both `nixd` repo, as well in the general nixpkgs contributing guideline and docs.
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/332695

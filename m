@@ -1,12 +1,12 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python3Packages.discordpy: refactor
-Date: Tue, 06 Aug 2024 17:45:06 +0000
-Message-ID: <330347.rc1705906833@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 17:46:16 +0000
+Message-ID: <330347.rc1705908108@nixpkgs.nixlore.dev>
 In-Reply-To: <330347.rc1693914373@nixpkgs.nixlore.dev>
 References: <330347@nixpkgs.nixlore.dev> <330347.rc1693914373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330347#discussion_r1705906833
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330347#discussion_r1705908108
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --replace-fail "executable: str = 'ffmpeg'" "executable: str = '${lib.getExe ffmpeg}'"
 > +  '';
 
-all deps that are not in `python3Packages` should be a `propagatedBuildInputs` rather than in `dependencies`. But it's more common to either wrap the script entrypoint or patch the source with absolute paths than to use `propagatedBuildInputs`, for a reasons i'm not sure of. Perhaps to not clutter PATH?
+If you were to use the package via `lib.getExe python3Packages.discordpy`, then the propagated build inputs would not come into play, making wrapping or patching the only working choice, but this is a library and not a cli tool...

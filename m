@@ -1,145 +1,51 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cano: 0.1.0-alpha -> 0.2.0-alpha, modernize
-Date: Tue, 06 Aug 2024 21:21:09 +0000
-Message-ID: <332828.patch.a3e8676a49bf@nixpkgs.nixlore.dev>
-In-Reply-To: <332828@nixpkgs.nixlore.dev>
-References: <332828@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] python312Packages.dask: 2024.7.1 -> 2024.8.0
+Date: Tue, 06 Aug 2024 21:22:00 +0000
+Message-ID: <332829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332828/commits/a3e8676a49bf04452b4956a1901f3839a6c276a7
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332829
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../allow-read-only-store-help-page.patch     | 42 ++++++++++++++
- pkgs/by-name/ca/cano/package.nix              | 55 +++++++++++++------
- 2 files changed, 80 insertions(+), 17 deletions(-)
- create mode 100644 pkgs/by-name/ca/cano/allow-read-only-store-help-page.patch
+## Description of changes
 
-diff --git a/pkgs/by-name/ca/cano/allow-read-only-store-help-page.patch b/pkgs/by-name/ca/cano/allow-read-only-store-help-page.patch
-new file mode 100644
-index 000000000000..174d15fc82c6
---- /dev/null
-+++ b/pkgs/by-name/ca/cano/allow-read-only-store-help-page.patch
-@@ -0,0 +1,42 @@
-+diff --git a/src/main.c b/src/main.c
-+index 993a76f..de5b2c5 100644
-+--- a/src/main.c
-++++ b/src/main.c
-+@@ -6,12 +6,8 @@ _Static_assert(sizeof(string_modes)/sizeof(*string_modes) == MODE_COUNT, "Number
-+ char *get_help_page(char *page) {
-+     if (page == NULL) return NULL;
-+ 
-+-    char *env = getenv("HOME");
-+-    if(env == NULL) CRASH("could not get HOME");
-+-
-+-    char *help_page = calloc(128, sizeof(char));
-+-    if (help_page == NULL) CRASH("could not calloc memory for help page");
-+-    snprintf(help_page, 128, "%s/.local/share/cano/help/%s", env, page);
-++    char *help_page;
-++    asprintf(&help_page, "@help@/%s", page);
-+ 
-+     // check if file exists
-+     struct stat st;
-+diff --git a/src/tools.c b/src/tools.c
-+index 220d7a1..4ce211e 100644
-+--- a/src/tools.c
-++++ b/src/tools.c
-+@@ -63,6 +63,9 @@ void free_undo_stack(Undo_Stack *undo) {
-+ 
-+ void handle_save(Buffer *buffer) {
-+     FILE *file = fopen(buffer->filename, "w");
-++
-++    if (file == NULL)
-++        return;
-+     fwrite(buffer->data.data, buffer->data.count, sizeof(char), file);
-+     fclose(file);
-+ }
-+@@ -72,7 +75,7 @@ Buffer *load_buffer_from_file(char *filename) {
-+     size_t filename_s = strlen(filename)+1;
-+     buffer->filename = calloc(filename_s, sizeof(char));
-+     strncpy(buffer->filename, filename, filename_s);
-+-    FILE *file = fopen(filename, "a+");
-++    FILE *file = fopen(filename, "r");
-+     if(file == NULL) CRASH("Could not open file");
-+     fseek(file, 0, SEEK_END);
-+     size_t length = ftell(file);
-diff --git a/pkgs/by-name/ca/cano/package.nix b/pkgs/by-name/ca/cano/package.nix
-index 2c4d148c70e2..5702ce5fb19f 100644
---- a/pkgs/by-name/ca/cano/package.nix
-+++ b/pkgs/by-name/ca/cano/package.nix
-@@ -1,34 +1,55 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, gnumake
--, ncurses
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  installShellFiles,
-+  ncurses,
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cano";
--  version = "0.1.0-alpha";
-+  version = "0.2.0-alpha";
- 
-   src = fetchFromGitHub {
-     owner = "CobbCoding1";
-     repo = "Cano";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-BKbBDN7xZwlNzw7UFgX+PD9UXbr9FtELo+PlbfSHyRY=";
-+    hash = "sha256-OaWj0AKw3+sEhcAbIjgOLfxwCKRG6O1k+zSp0GnnFn8=";
-   };
- 
--  buildInputs = [ gnumake ncurses ];
--  hardeningDisable = [ "format" "fortify" ];
-+  patches = [ ./allow-read-only-store-help-page.patch ];
-+
-+  postPatch = ''
-+    substituteInPlace src/main.c \
-+      --replace-fail "@help@" "${placeholder "out"}/share/help"
-+  '';
-+
-+  nativeBuildInputs = [ installShellFiles ];
-+
-+  buildInputs = [ ncurses ];
-+
-+  hardeningDisable = [
-+    "format"
-+    "fortify"
-+  ];
- 
-   installPhase = ''
--    mkdir -p $out/bin
--    cp build/cano $out/bin
-+    runHook preInstall
-+
-+    install -Dm755 build/cano -t $out/bin
-+
-+    mkdir -p $out/share
-+    cp -r docs/help $out/share
-+    installManPage docs/cano.1
-+
-+    runHook postInstall
-   '';
- 
-   meta = {
--     description = "Text Editor Written In C Using ncurses";
--     homepage = "https://github.com/CobbCoding1/Cano";
--     license = lib.licenses.asl20;
--     mainProgram = "Cano";
--     maintainers = with lib.maintainers; [ sigmanificient ];
--     platforms = lib.platforms.linux;
-+    description = "Text Editor Written In C Using ncurses";
-+    homepage = "https://github.com/CobbCoding1/Cano";
-+    license = lib.licenses.asl20;
-+    mainProgram = "Cano";
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-+    platforms = lib.platforms.linux;
-   };
- })
+- **python312Packages.distributed: 2024.7.1 -> 2024.8.0**
+- **python312Packages.dask: 2024.7.1 -> 2024.8.0**
+- **python312Packages.dask-expr: 1.1.9 -> 1.1.10**
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332829
+base-commit: 06aa9d05cd503603f6f95e2d34f022d560304a27

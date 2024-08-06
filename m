@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "MangoIV" <MangoIV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aioweenect: 1.1.1 -> 1.1.2
-Date: Tue, 06 Aug 2024 06:38:32 +0000
-Message-ID: <332574.merged.1722926312@nixpkgs.nixlore.dev>
-In-Reply-To: <332574@nixpkgs.nixlore.dev>
-References: <332574@nixpkgs.nixlore.dev>
+Subject: Re: PR #321550 causes bugs with nix and markdown grammars
+Date: Tue, 06 Aug 2024 06:38:37 +0000
+Message-ID: <332580.c2270496726@nixpkgs.nixlore.dev>
+In-Reply-To: <332580@nixpkgs.nixlore.dev>
+References: <332580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332574
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332580#issuecomment-2270496726
+X-GitHub-Login: MangoIV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2fadcab81355ad074a597521339943281afd9605.
+Please excuse me @humemm I currently do not have time for this, even though I would like to help, afaiu this can be solved by preferring the queries from the nvim treesitter repo. 
+
+If you or someone else could add the fix that would be nice, else I’ll open a PR for reverting #321550

@@ -1,42 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "supinie" <supinie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dnsproxy: 0.72.1 -> 0.72.2
-Date: Tue, 06 Aug 2024 14:02:28 +0000
-Message-ID: <332734.patch.a69c909d6284@nixpkgs.nixlore.dev>
-In-Reply-To: <332734@nixpkgs.nixlore.dev>
-References: <332734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aerogramme: init at 0.3.0
+Date: Tue, 06 Aug 2024 14:03:31 +0000
+Message-ID: <332674.rc1705601888@nixpkgs.nixlore.dev>
+In-Reply-To: <332674.rc1705568614@nixpkgs.nixlore.dev>
+References: <332674@nixpkgs.nixlore.dev> <332674.rc1705568614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332734/commits/a69c909d6284d8011f4cc8700443f6bf69c4572b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332674#discussion_r1705601888
+X-GitHub-Login: supinie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/dnsproxy/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/by-name/ae/aerogramme/package.nix b/pkgs/by-name/ae/aerogramme/package.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +    lockFile = ./Cargo.lock;
+> +    outputHashes = {
+> +      "imap-codec-2.0.0" = "sha256-o64Q74Q84xLRfU4K4JtcjyS0J8mfoApvUs9siscd0RA=";
+> +      "imap-flow-0.1.0" = "sha256-IopxybuVt5OW6vFiw/4MxojzaNZrKu2xyfaX6F8IYlA=";
+> +      "k2v-client-0.0.4" = "sha256-V71FCIsgK3VStFOzVntm8P0vXRobF5rQ74qar+cKyik=";
+> +      "smtp-message-0.1.0" = "sha256-FoSakm3D1xg1vefLf/zkyvzsij1G0QstK3CRo+LbByE=";
+> +    };
+> +  };
 
-diff --git a/pkgs/tools/networking/dnsproxy/default.nix b/pkgs/tools/networking/dnsproxy/default.nix
-index 610d10198ac9..de2353c4ad1c 100644
---- a/pkgs/tools/networking/dnsproxy/default.nix
-+++ b/pkgs/tools/networking/dnsproxy/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "dnsproxy";
--  version = "0.72.1";
-+  version = "0.72.2";
- 
-   src = fetchFromGitHub {
-     owner = "AdguardTeam";
-     repo = "dnsproxy";
-     rev = "v${version}";
--    hash = "sha256-oV3Jh1IoQit3aDNpyoeomy1pLya2A77dHzhPSXOK8g8=";
-+    hash = "sha256-JHf1tOmlr+NHYiYaI2sQMHBhUC6cXZPFnRCIem8kCQI=";
-   };
- 
--  vendorHash = "sha256-vGIw0Hj0l8SI6zYnTknzc7Lb5volW37yE/KnWZHydQE=";
-+  vendorHash = "sha256-sBUynaAy8JWy6xy2xuaSOY4HL1DbKXy3rP9JTFKXU48=";
- 
-   ldflags = [ "-s" "-w" "-X" "github.com/AdguardTeam/dnsproxy/internal/version.version=${version}" ];
- 
+I did initially try with cargoHash, but got an error referring to the git dependencies and so to use cargoLock.lockFile instead as they are not currently supported.
+
+If there is another way around this then more than happy to implement it, or can add a comment for clarification.

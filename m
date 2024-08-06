@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] spicedb-zed: 0.19.2 -> 0.20.0
-Date: Tue, 06 Aug 2024 09:47:12 +0000
-Message-ID: <332678.patch.f1851ffa1939@nixpkgs.nixlore.dev>
-In-Reply-To: <332678@nixpkgs.nixlore.dev>
-References: <332678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Firefox: 128.0.3 -> 129.0; Firefox-128-ESR: 128.0esr -> 128.1.0esr; Firefox-115-ESR: 115.13.0esr -> 115.14.0esr
+Date: Tue, 06 Aug 2024 09:48:42 +0000
+Message-ID: <332608.rc1705248649@nixpkgs.nixlore.dev>
+In-Reply-To: <332608.rc1704943673@nixpkgs.nixlore.dev>
+References: <332608@nixpkgs.nixlore.dev> <332608.rc1704943673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332678/commits/f1851ffa193963b782878e25203217a0840f92a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332608#discussion_r1705248649
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/spicedb/zed.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
+> @@ -96,14 +96,14 @@
+>  
+>    firefox-esr-128 = buildMozillaMach rec {
+>      pname = "firefox";
+> -    version = "128.0esr";
+> +    version = "128.1.0esr";
 
-diff --git a/pkgs/servers/spicedb/zed.nix b/pkgs/servers/spicedb/zed.nix
-index 649ddc6fff76..879e697f5cb9 100644
---- a/pkgs/servers/spicedb/zed.nix
-+++ b/pkgs/servers/spicedb/zed.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "zed";
--  version = "0.19.2";
-+  version = "0.20.0";
- 
-   src = fetchFromGitHub {
-     owner = "authzed";
-     repo = "zed";
-     rev = "v${version}";
--    hash = "sha256-K7pcvIF195yJIbLKKHUOmyUQ/sEknFsqc8Y171oSmA0=";
-+    hash = "sha256-AdHkSkoxCK0iV4ZmaSYsYRkstGpsmahXpgAFUYt2/DU=";
-   };
- 
--  vendorHash = "sha256-l3wu3IimmPQL4z7WOx+u9dO/AUKPV+lQkWMzphj2bbA=";
-+  vendorHash = "sha256-nYf/ruU1IPDOcumhQz6LGEpKLyAxgASgxjPT7qz0N8c=";
- 
-   ldflags = [
-     "-X 'github.com/jzelinskie/cobrautil/v2.Version=${src.rev}'"
+I think so. Works from here.

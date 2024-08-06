@@ -1,17 +1,15 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "iblech" <iblech@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] caddy: add support for compiling with Caddy modules (plugins)
-Date: Mon, 05 Aug 2024 10:27:15 +0000
-Message-ID: <317881.c2268734942@nixpkgs.nixlore.dev>
-In-Reply-To: <317881@nixpkgs.nixlore.dev>
-References: <317881@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: nyx
+Date: Tue, 06 Aug 2024 08:59:51 +0000
+Message-ID: <318027.c2270755023@nixpkgs.nixlore.dev>
+In-Reply-To: <318027@nixpkgs.nixlore.dev>
+References: <318027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317881#issuecomment-2268734942
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318027#issuecomment-2270755023
+X-GitHub-Login: iblech
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thank you so much for offering your help. I'll probably need all the help I can get!
-
-Feel free to reach out on Matrix or any other communication medium :)
+Thank you for your comprehensive answer, @Layer-09, very much appreciated!

@@ -1,17 +1,15 @@
-From: "schnow265" <schnow265@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gotree: 0.3.1 -> 1.2.0
-Date: Tue, 06 Aug 2024 03:08:54 +0000
-Message-ID: <332615.r2220188877@nixpkgs.nixlore.dev>
-In-Reply-To: <332615@nixpkgs.nixlore.dev>
-References: <332615@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] lspce-module: 1.1.0-unstable-2024-07-14 -> 1.1.0-unstable-2024-08-04
+Date: Tue, 06 Aug 2024 03:10:12 +0000
+Message-ID: <332629.c2270299329@nixpkgs.nixlore.dev>
+In-Reply-To: <332629@nixpkgs.nixlore.dev>
+References: <332629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332615#pullrequestreview-2220188877
-X-GitHub-Login: schnow265
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332629#issuecomment-2270299329
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: schnow265 <schnow265@users.noreply.github.com>
+@jian-lin this is what I was talking about: just promote lspce-module as a regular package and let `emacsPackages.lspce` concentrate only with "elispy" things.

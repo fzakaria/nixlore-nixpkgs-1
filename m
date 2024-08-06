@@ -1,65 +1,49 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] rustup: 1.26.0 -> 1.27.1
-Date: Tue, 06 Aug 2024 19:47:41 +0000
-Message-ID: <332809.patch.bd4bddc0d75e@nixpkgs.nixlore.dev>
-In-Reply-To: <332809@nixpkgs.nixlore.dev>
-References: <332809@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/teleport: add required utils to path
+Date: Tue, 06 Aug 2024 19:47:54 +0000
+Message-ID: <332810@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332809/commits/bd4bddc0d75efa5b9ad82e392fc0d66871679af8
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332810
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required to build with Rust 1.80.
+## Description of changes
 
-Link: https://github.com/rust-lang/rust/issues/127343
+Attempts to solve https://github.com/NixOS/nixpkgs/issues/315389. [See here](https://goteleport.com/docs/enroll-resources/server-access/guides/host-user-creation/) for a list of binaries that Teleport expects to exist in `PATH`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/rust/rustup/default.nix | 12 +++++++-----
- 1 file changed, 7 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/rustup/default.nix b/pkgs/development/tools/rust/rustup/default.nix
-index 81ee5aed5af7..b59d9d08ef23 100644
---- a/pkgs/development/tools/rust/rustup/default.nix
-+++ b/pkgs/development/tools/rust/rustup/default.nix
-@@ -23,16 +23,16 @@ in
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rustup";
--  version = "1.26.0";
-+  version = "1.27.1";
- 
-   src = fetchFromGitHub {
-     owner = "rust-lang";
-     repo = "rustup";
-     rev = version;
--    sha256 = "sha256-rdhG9MdjWyvoaMGdjgFyCfQaoV48QtAZE7buA5TkDKg=";
-+    sha256 = "sha256-BehkJTEIbZHaM+ABaWN/grl9pX75lPqyBj1q1Kt273M=";
-   };
- 
--  cargoHash = "sha256-CRqRSsDNWfVHOgmZGMOD7z44tzEEFqGxHo7z7IExVn8=";
-+  cargoHash = "sha256-iQoMPV97V9WJqT+qVtNpQtW5g+Jyl+U2uA+JEoRYTQA=";
- 
-   nativeBuildInputs = [ makeBinaryWrapper pkg-config ];
- 
-@@ -43,7 +43,7 @@ rustPlatform.buildRustPackage rec {
- 
-   buildFeatures = [ "no-self-update" ];
- 
--  checkFeatures = [ ];
-+  checkFeatures = [ "test" ];
- 
-   patches = lib.optionals stdenv.isLinux [
-     (runCommand "0001-dynamically-patchelf-binaries.patch"
-@@ -60,7 +60,9 @@ rustPlatform.buildRustPackage rec {
-     '')
-   ];
- 
--  doCheck = !stdenv.isAarch64 && !stdenv.isDarwin;
-+  # Random tests fail nondeterministically on macOS.
-+  # TODO: Investigate this.
-+  doCheck = !stdenv.isDarwin;
- 
-   # skip failing tests
-   checkFlags = [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332810
+base-commit: 54f7e7a8c7b67b5139b22b8972aefc212b11efb0

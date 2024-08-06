@@ -1,15 +1,15 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sqlite-vec: init at v0.1.1
-Date: Tue, 06 Aug 2024 07:22:26 +0000
-Message-ID: <332082.merged.1722928946@nixpkgs.nixlore.dev>
-In-Reply-To: <332082@nixpkgs.nixlore.dev>
-References: <332082@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] open-webui: init at 0.2.4
+Date: Tue, 06 Aug 2024 07:24:46 +0000
+Message-ID: <332412.c2270568819@nixpkgs.nixlore.dev>
+In-Reply-To: <332412@nixpkgs.nixlore.dev>
+References: <332412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332082
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332412#issuecomment-2270568819
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 72ba3aa6dc8b03bc34f98dcecb1c171598dea990.
+If you really want to backport this, I would suggest to backport version 0.3.10 immediately. Make sure this PR contains all the cherry-picked commits required to have 0.3.10 and I'll review it.

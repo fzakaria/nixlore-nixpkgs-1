@@ -1,15 +1,16 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "trofi" <trofi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-edit: 0-unstable-2024-04-15 -> 1.0.0-alpha.1
-Date: Tue, 06 Aug 2024 18:23:24 +0000
-Message-ID: <329686.merged.1722968604@nixpkgs.nixlore.dev>
-In-Reply-To: <329686@nixpkgs.nixlore.dev>
-References: <329686@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ray: 2.32.0 -> 2.33.0
+Date: Tue, 06 Aug 2024 21:48:24 +0000
+Message-ID: <330006.c2272209374@nixpkgs.nixlore.dev>
+In-Reply-To: <330006@nixpkgs.nixlore.dev>
+References: <330006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329686
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330006#issuecomment-2272209374
+X-GitHub-Login: trofi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a6555855375c9ac15e66b3ca1e0ec6466b5b5156.
+The change in `optional-dependencies` broke the eval of `pypy27Packages.kserve.dependencies`. Proposed possible fix as:
+- https://github.com/NixOS/nixpkgs/pull/332839

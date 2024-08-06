@@ -1,77 +1,45 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] python312Packages.cachier: 3.0.1 -> 3.1.0
-Date: Tue, 06 Aug 2024 07:04:46 +0000
-Message-ID: <332648.patch.8654f82ed69c@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] dnscontrol: 4.13.0 -> 4.14.0
+Date: Tue, 06 Aug 2024 07:04:47 +0000
+Message-ID: <332648.patch.2002bbd30bc7@nixpkgs.nixlore.dev>
 In-Reply-To: <332648@nixpkgs.nixlore.dev>
 References: <332648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332648/commits/8654f82ed69c36a9b66bf275dd39297f7b83c83f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332648/commits/2002bbd30bc770b24b01e45b8864bd94a8d50b54
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/python-cachier/cachier/releases/tag/v3.1.0
----
- pkgs/development/python-modules/cachier/default.nix | 12 ++++++++++--
- 1 file changed, 10 insertions(+), 2 deletions(-)
+Diff: https://github.com/StackExchange/dnscontrol/compare/v4.13.0...v4.14.0
 
-diff --git a/pkgs/development/python-modules/cachier/default.nix b/pkgs/development/python-modules/cachier/default.nix
-index 93a0def9973c..313b36781170 100644
---- a/pkgs/development/python-modules/cachier/default.nix
-+++ b/pkgs/development/python-modules/cachier/default.nix
-@@ -4,6 +4,7 @@
-   pythonOlder,
-   fetchFromGitHub,
-   setuptools,
-+  click,
-   watchdog,
-   portalocker,
-   pytestCheckHook,
-@@ -17,7 +18,7 @@
+Changelog: https://github.com/StackExchange/dnscontrol/releases/tag/v4.14.0
+---
+ pkgs/applications/networking/dnscontrol/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/applications/networking/dnscontrol/default.nix b/pkgs/applications/networking/dnscontrol/default.nix
+index e8a09f4e7301..dca5a0a98852 100644
+--- a/pkgs/applications/networking/dnscontrol/default.nix
++++ b/pkgs/applications/networking/dnscontrol/default.nix
+@@ -2,16 +2,16 @@
  
- buildPythonPackage rec {
-   pname = "cachier";
--  version = "3.0.1";
-+  version = "3.1.0";
-   pyproject = true;
+ buildGoModule rec {
+   pname = "dnscontrol";
+-  version = "4.13.0";
++  version = "4.14.0";
  
-   disabled = pythonOlder "3.8";
-@@ -26,7 +27,7 @@ buildPythonPackage rec {
-     owner = "python-cachier";
-     repo = "cachier";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-VApP1DRs+mjx+SELpdDOm2Sa7zBYHDqD/htFF/eNLu0=";
-+    hash = "sha256-LphmYL8Jmry8Jmd5Eps68wD113JMWwyBl18pqdtl+DQ=";
+   src = fetchFromGitHub {
+     owner = "StackExchange";
+     repo = "dnscontrol";
+     rev = "v${version}";
+-    hash = "sha256-qDCt1Ld3xHPexpCv/0SbvQwGhWE46cVX3BJ0PoBsKcA=";
++    hash = "sha256-XKsP6ZJCY196wYsp54d0OgF4zj0b9H8820wBAOjrDbg=";
    };
  
-   pythonRemoveDeps = [ "setuptools" ];
-@@ -38,6 +39,8 @@ buildPythonPackage rec {
-   dependencies = [
-     watchdog
-     portalocker
-+    # not listed as dep, but needed to run main script entrypoint
-+    click
-   ];
+-  vendorHash = "sha256-qEIvxQ4PRtDWyIw3MWmyXV4HLraCLSglHivlV7UJ9jM=";
++  vendorHash = "sha256-6ePEgHVFPtkW+C57+cPLj5yc9YaCRKrnBFo2Y1pcglM=";
  
-   nativeCheckInputs = [
-@@ -63,6 +66,10 @@ buildPythonPackage rec {
+   nativeBuildInputs = [ installShellFiles ];
  
-     # don't test formatting
-     "test_flake8"
-+
-+    # timing sensitive
-+    "test_being_calc_next_time"
-+    "test_pickle_being_calculated"
-   ];
- 
-   preBuild = ''
-@@ -73,6 +80,7 @@ buildPythonPackage rec {
- 
-   meta = {
-     homepage = "https://github.com/python-cachier/cachier";
-+    changelog = "https://github.com/python-cachier/cachier/releases/tag/v${version}";
-     description = "Persistent, stale-free, local and cross-machine caching for functions";
-     mainProgram = "cachier";
-     maintainers = with lib.maintainers; [ pbsds ];

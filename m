@@ -1,21 +1,17 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] tdl: 0.17.1 -> 0.17.3
-Date: Tue, 06 Aug 2024 14:51:51 +0000
-Message-ID: <331930.c2271489637@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 14:51:53 +0000
+Message-ID: <331930.r2221545382@nixpkgs.nixlore.dev>
 In-Reply-To: <331930@nixpkgs.nixlore.dev>
 References: <331930@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331930#issuecomment-2271489637
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331930#pullrequestreview-2221545382
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+Approved.
 
-Result of `nixpkgs-review pr 331930` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- tdl
+Reviewed-by: gador <gador@users.noreply.github.com>

@@ -1,26 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.cma: 3.3.0 -> 3.4.0
-Date: Tue, 06 Aug 2024 07:35:03 +0000
-Message-ID: <332598.c2270586316@nixpkgs.nixlore.dev>
-In-Reply-To: <332598@nixpkgs.nixlore.dev>
-References: <332598@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] wordpress: 6.5.4 -> 6.5.5
+Date: Tue, 06 Aug 2024 07:36:00 +0000
+Message-ID: <332652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332598#issuecomment-2270586316
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332652
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332598` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #322732.
 
-  8 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python311Packages.cma
-- python311Packages.cma.dist
-- python311Packages.pymoo
-- python311Packages.pymoo.dist
-- python312Packages.cma
-- python312Packages.cma.dist
-- python312Packages.pymoo
-- python312Packages.pymoo.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332652
+base-commit: cdb0ad9965229d3493e17e6f45d477a172286674

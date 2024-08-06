@@ -1,17 +1,41 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.aiohttp-remotes: fix build on darwin
-Date: Tue, 06 Aug 2024 22:09:30 +0000
-Message-ID: <332793.r2222318801@nixpkgs.nixlore.dev>
-In-Reply-To: <332793@nixpkgs.nixlore.dev>
-References: <332793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python311Packages.stups-*: migrate to pytestCheckHook
+Date: Tue, 06 Aug 2024 22:09:34 +0000
+Message-ID: <332842.c2272234851@nixpkgs.nixlore.dev>
+In-Reply-To: <332842@nixpkgs.nixlore.dev>
+References: <332842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332793#pullrequestreview-2222318801
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332842#issuecomment-2272234851
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 332842` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+  4 packages marked as broken and skipped:
+
+- python311Packages.stups-fullstop
+- python311Packages.stups-fullstop.dist
+- python312Packages.stups-fullstop
+- python312Packages.stups-fullstop.dist
+
+  16 packages built:
+
+- python311Packages.stups-cli-support
+- python311Packages.stups-cli-support.dist
+- python311Packages.stups-pierone
+- python311Packages.stups-pierone.dist
+- python311Packages.stups-tokens
+- python311Packages.stups-tokens.dist
+- python311Packages.stups-zign
+- python311Packages.stups-zign.dist
+- python312Packages.stups-cli-support
+- python312Packages.stups-cli-support.dist
+- python312Packages.stups-pierone
+- python312Packages.stups-pierone.dist
+- python312Packages.stups-tokens
+- python312Packages.stups-tokens.dist
+- python312Packages.stups-zign
+- python312Packages.stups-zign.dist

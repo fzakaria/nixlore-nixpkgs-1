@@ -1,39 +1,23 @@
-From: "Radvendii" <Radvendii@users.noreply.github.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Pretix gives "Unknown Host" error
-Date: Tue, 06 Aug 2024 18:05:11 +0000
-Message-ID: <332779@nixpkgs.nixlore.dev>
+Subject: Re: Flaresolverr package and module do not work
+Date: Tue, 06 Aug 2024 18:06:20 +0000
+Message-ID: <332776.c2271857257@nixpkgs.nixlore.dev>
+In-Reply-To: <332776@nixpkgs.nixlore.dev>
+References: <332776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332779
-X-GitHub-Login: Radvendii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332776#issuecomment-2271857257
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When using the pretix module, we're getting an "Unknown Host" page. All requests get logged as "bad request". I found [this issue](https://github.com/pretix/pretix/discussions/2601#discussioncomment-2624107), and the first comment under it pointed to the Host header nginx is sending to pretix.
+> So it seems that the test was written, but not actually run before merging...
 
-Adding the following fixes the problem, but I don't know enough about pretix or nginx to say whether this should be added to the pretix module, or if it's something specific to our setup.
+It was. The checks on the last set of commits timed out on the rebuild of Chromium, since @K900 added a build from the source. You can see successful checks on earlier commits (e.g., [here](https://github.com/NixOS/nixpkgs/runs/27281962035)). 
 
-```
-services.nginx.virtualHosts.${services.pretix.nginx.domain} = {
-  locations."/".extraConfig = ''
-    proxy_set_header Host $host;
-  '';
-};
-```
+Also, I've been running FlareSolverr since I created the PR, which was exactly a month ago.
 
-The configuration is private. I can make a minimal reproduction of the problem if that's helpful, but I figured before I put in that effort the maintainer might understand what's going on just from this much.
+The issue you are experiencing exists since the [update](https://github.com/NixOS/nixpkgs/pull/330023) of Chromium to version 127, and is actually related to the [Selenium](https://github.com/SeleniumHQ/selenium)'s Python library getting stuck at the creation of the base class [here](https://github.com/FlareSolverr/FlareSolverr/blob/a798561338f6bcbe4b9b3f5dad9b8a4fd3b16ab3/src/undetected_chromedriver/__init__.py#L474-L478). I've created https://github.com/NixOS/nixpkgs/pull/332066 to update Selenium in Nixpkgs, but the issue still persists at that build. Switching back to Chromium 126 worked fine at the time of testing.
 
-### notify maintianers
-@mweinelt 
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/332779
+I haven't really investigated it beyond that point, yet. That said, I'm pretty sure it's an upstream issue.

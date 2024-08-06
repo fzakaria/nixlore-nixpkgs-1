@@ -1,17 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.{torch,torch-bin}: 2.3.1 -> 2.4.0
-Date: Tue, 06 Aug 2024 08:04:59 +0000
-Message-ID: <329836.rc1705094535@nixpkgs.nixlore.dev>
-In-Reply-To: <329836.rc1694786944@nixpkgs.nixlore.dev>
-References: <329836@nixpkgs.nixlore.dev> <329836.rc1694786944@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 1.22.0 -> 1.23.1
+Date: Tue, 06 Aug 2024 09:43:37 +0000
+Message-ID: <329898.c2270851682@nixpkgs.nixlore.dev>
+In-Reply-To: <329898@nixpkgs.nixlore.dev>
+References: <329898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329836#discussion_r1705094535
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329898#issuecomment-2270851682
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/default.nix b/pkgs/development/python-modules/torch/default.nix
-
-Thank you very much for the patch @danieldk !
+Yeah the ferretDB service seem to crash in the NixOS test, drafting for now.

@@ -1,15 +1,23 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/development: remove unused arguments
-Date: Tue, 06 Aug 2024 21:33:03 +0000
-Message-ID: <331886.c2272189307@nixpkgs.nixlore.dev>
-In-Reply-To: <331886@nixpkgs.nixlore.dev>
-References: <331886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] treewide: remove hardcoded /build
+Date: Tue, 06 Aug 2024 21:40:51 +0000
+Message-ID: <331855.rc1706143525@nixpkgs.nixlore.dev>
+In-Reply-To: <331855.rc1702703762@nixpkgs.nixlore.dev>
+References: <331855@nixpkgs.nixlore.dev> <331855.rc1702703762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331886#issuecomment-2272189307
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331855#discussion_r1706143525
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done ;)
+> diff --git a/pkgs/applications/video/kodi/addons/jellycon/default.nix b/pkgs/applications/video/kodi/addons/jellycon/default.nix
+> @@ -29,7 +29,7 @@ buildKodiAddon rec {
+>    '';
+>  
+>    postInstall = ''
+> -    mv /build/source/addon.xml $out${addonDir}/${namespace}/
+> +    cp -v addon.xml $out${addonDir}/$namespace/
+
+do you consider this a blocker or are we good to merge?

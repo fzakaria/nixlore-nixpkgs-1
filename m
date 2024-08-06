@@ -1,23 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/10] treewide: remove hardcoded /build
-Date: Tue, 06 Aug 2024 22:54:25 +0000
-Message-ID: <331855.rc1706192839@nixpkgs.nixlore.dev>
-In-Reply-To: <331855.rc1702703762@nixpkgs.nixlore.dev>
-References: <331855@nixpkgs.nixlore.dev> <331855.rc1702703762@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 22:54:45 +0000
+Message-ID: <331855.merged.1722984885@nixpkgs.nixlore.dev>
+In-Reply-To: <331855@nixpkgs.nixlore.dev>
+References: <331855@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331855#discussion_r1706192839
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331855
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/video/kodi/addons/jellycon/default.nix b/pkgs/applications/video/kodi/addons/jellycon/default.nix
-> @@ -29,7 +29,7 @@ buildKodiAddon rec {
->    '';
->  
->    postInstall = ''
-> -    mv /build/source/addon.xml $out${addonDir}/${namespace}/
-> +    cp -v addon.xml $out${addonDir}/$namespace/
-
-Not at all.
+Merged into staging as c9dd3fb1a35214582b91745b0f7c089533c2b952.

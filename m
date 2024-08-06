@@ -1,32 +1,27 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: support emoncms component
-Date: Tue, 06 Aug 2024 12:04:14 +0000
-Message-ID: <332708.patch.ce30c820230f@nixpkgs.nixlore.dev>
-In-Reply-To: <332708@nixpkgs.nixlore.dev>
-References: <332708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/43] [python-updates] Various updates, setuptools stabilization
+Date: Tue, 06 Aug 2024 12:06:20 +0000
+Message-ID: <332685.rc1705419609@nixpkgs.nixlore.dev>
+In-Reply-To: <332685.rc1705408969@nixpkgs.nixlore.dev>
+References: <332685@nixpkgs.nixlore.dev> <332685.rc1705408969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332708/commits/ce30c820230f2358e69c1e6ffc7aad0efd8f97b1
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332685#discussion_r1705419609
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+> @@ -50,11 +50,14 @@ buildPythonPackage rec {
+> [...]
+> +    hash = "sha256-B0T4GsTIis2ZZykRnNOFfhyfW4qU/waXeP0BS5+G1IM=";
+>    };
+> 
+>    postPatch = ''
+>      sed -i '/tag_build = dev/d' setup.cfg
+> +
+> +    substituteInPlace pyproject.toml \
+> +      --replace-fail "setuptools>=61.0,<69.3" "setuptools"
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index f863519dd6c4..83782d3d12cc 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -1071,7 +1071,8 @@
-       pyemby
-     ];
-     "emoncms" = ps: with ps; [
--    ]; # missing inputs: pyemoncms
-+      pyemoncms
-+    ];
-     "emoncms_history" = ps: with ps; [
-     ];
-     "emonitor" = ps: with ps; [
+For the build-system? Not yet. #331315.

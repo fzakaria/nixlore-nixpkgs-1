@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mongosh: 2.2.12 -> 2.2.15
-Date: Tue, 06 Aug 2024 22:51:29 +0000
-Message-ID: <331185.merged.1722984689@nixpkgs.nixlore.dev>
-In-Reply-To: <331185@nixpkgs.nixlore.dev>
-References: <331185@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spidermonkey_{91,102}: fix build
+Date: Tue, 06 Aug 2024 22:59:53 +0000
+Message-ID: <331123.r2222365124@nixpkgs.nixlore.dev>
+In-Reply-To: <331123@nixpkgs.nixlore.dev>
+References: <331123@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331185
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331123#pullrequestreview-2222365124
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e1cbe61b0789d7ea142211d7afe70b68ad4de873.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

@@ -1,16 +1,27 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pkgs/development: remove unused arguments
-Date: Tue, 06 Aug 2024 20:41:43 +0000
-Message-ID: <331886.c2272112466@nixpkgs.nixlore.dev>
-In-Reply-To: <331886@nixpkgs.nixlore.dev>
-References: <331886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqlite-utils: 3.36 -> 3.37
+Date: Tue, 06 Aug 2024 20:42:38 +0000
+Message-ID: <331919.rc1706090062@nixpkgs.nixlore.dev>
+In-Reply-To: <331919.patch.6ee13eb460da@nixpkgs.nixlore.dev>
+References: <331919@nixpkgs.nixlore.dev> <331919.patch.6ee13eb460da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331886#issuecomment-2272112466
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331919#discussion_r1706090062
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-63d05d989e73c5a59bb1c4fd3b32e5e40136528d `pkgs/development: remove unused arguments` brpke the eval of `octave.buildEnv` in `master. Proposed the possible fix as:
-- https://github.com/NixOS/nixpkgs/pull/332822
+> diff --git a/pkgs/development/python-modules/sqlite-utils/default.nix b/pkgs/development/python-modules/sqlite-utils/default.nix
+> @@ -17,14 +17,16 @@
+> [...]
+>    disabled = pythonOlder "3.7";
+>  
+> -  src = fetchPypi {
+> -    inherit pname version;
+> -    hash = "sha256-3MMROU/obcFvZQN7AHXiOO/P0uEuZdU+0ZaVRQKZbzw=";
+> +  src = fetchFromGitHub {
+> +    owner = "simonw";
+> +    repo = "${pname}";
+
+usage of `pname` is considered anti pattern https://github.com/NixOS/nixpkgs/issues/277994

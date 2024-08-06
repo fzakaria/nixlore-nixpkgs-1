@@ -1,15 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1204 -> 3.0.1205
-Date: Tue, 06 Aug 2024 08:08:09 +0000
-Message-ID: <332644.merged.1722931689@nixpkgs.nixlore.dev>
-In-Reply-To: <332644@nixpkgs.nixlore.dev>
-References: <332644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] villain: init at 2.1.0
+Date: Tue, 06 Aug 2024 08:09:38 +0000
+Message-ID: <332653.c2270650303@nixpkgs.nixlore.dev>
+In-Reply-To: <332653@nixpkgs.nixlore.dev>
+References: <332653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332644
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332653#issuecomment-2270650303
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d1b05bdc5aaf60112167750d33c2b828dab9b8df.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+
+Result of `nixpkgs-review pr 332653` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- villain

@@ -1,15 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] rrdtool: 1.8.0 -> 1.9.0
-Date: Tue, 06 Aug 2024 13:21:32 +0000
-Message-ID: <330953.r2221294581@nixpkgs.nixlore.dev>
-In-Reply-To: <330953@nixpkgs.nixlore.dev>
-References: <330953@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mlflow: add `setuptools` to `propagatedBuildInputs`
+Date: Tue, 06 Aug 2024 13:25:53 +0000
+Message-ID: <330747.c2271291266@nixpkgs.nixlore.dev>
+In-Reply-To: <330747@nixpkgs.nixlore.dev>
+References: <330747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330953#pullrequestreview-2221294581
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330747#issuecomment-2271291266
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> `propagatedBuildInputs` should be renamed `dependencies`
+
+Why?

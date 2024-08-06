@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maa-cli: disable build feature `core_installer`
-Date: Tue, 06 Aug 2024 11:01:03 +0000
-Message-ID: <332659.merged.1722942063@nixpkgs.nixlore.dev>
-In-Reply-To: <332659@nixpkgs.nixlore.dev>
-References: <332659@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeshow: init at 1.2.1
+Date: Tue, 06 Aug 2024 11:01:31 +0000
+Message-ID: <332658.r2220976113@nixpkgs.nixlore.dev>
+In-Reply-To: <332658@nixpkgs.nixlore.dev>
+References: <332658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332659
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332658#pullrequestreview-2220976113
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a01c6c7e742911f77c9532bc98e3901b8c421e64.
+Changes requested.
+
+I'd rather see a source build, to be totally honest. If it proves to be too difficult, the pre-built package is fine, but I'm sure you can do it!

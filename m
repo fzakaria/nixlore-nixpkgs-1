@@ -1,13 +1,13 @@
-From: "supinie" <supinie@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aerogramme: init at 0.3.0
-Date: Tue, 06 Aug 2024 14:03:31 +0000
-Message-ID: <332674.rc1705601888@nixpkgs.nixlore.dev>
+Date: Tue, 06 Aug 2024 14:04:22 +0000
+Message-ID: <332674.rc1705603248@nixpkgs.nixlore.dev>
 In-Reply-To: <332674.rc1705568614@nixpkgs.nixlore.dev>
 References: <332674@nixpkgs.nixlore.dev> <332674.rc1705568614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332674#discussion_r1705601888
-X-GitHub-Login: supinie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332674#discussion_r1705603248
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    };
 > +  };
 
-I did initially try with cargoHash, but got an error referring to the git dependencies and so to use cargoLock.lockFile instead as they are not currently supported.
-
-If there is another way around this then more than happy to implement it, or can add a comment for clarification.
+Nope, this is the way to go for now. This may change in the future, but changes will be handled through a tree-wide PR, and you needn't concern yourself with it. Thanks for clarifying.

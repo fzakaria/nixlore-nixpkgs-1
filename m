@@ -1,17 +1,17 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] quick-webapps: init at 0-unstable-2024-08-05
-Date: Tue, 06 Aug 2024 08:35:09 +0000
-Message-ID: <322226.r2220644476@nixpkgs.nixlore.dev>
-In-Reply-To: <322226@nixpkgs.nixlore.dev>
-References: <322226@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Treewide Nix reformat pass 1 [skip treewide]
+Date: Tue, 06 Aug 2024 19:03:01 +0000
+Message-ID: <322537.c2271953094@nixpkgs.nixlore.dev>
+In-Reply-To: <322537@nixpkgs.nixlore.dev>
+References: <322537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322226#pullrequestreview-2220644476
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322537#issuecomment-2271953094
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: a-kenji <a-kenji@users.noreply.github.com>
+https://discourse.nixos.org/t/formatting-team-meeting-2024-08-06/50222/1

@@ -1,34 +1,84 @@
-From: "Gavin John" <gavinnjohn@gmail.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] cosmic-wallpapers: Adjust license documentation
-Date: Tue, 06 Aug 2024 07:04:22 +0000
-Message-ID: <332648.patch.6c099440eb2e@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] typst: format
+Date: Tue, 06 Aug 2024 07:04:23 +0000
+Message-ID: <332648.patch.b5408dc9b6ea@nixpkgs.nixlore.dev>
 In-Reply-To: <332648@nixpkgs.nixlore.dev>
 References: <332648@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332648/commits/6c099440eb2ea799b17d30b83b5a7172015eb0b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332648/commits/b5408dc9b6eaef8ad1e675827d5cd45d87fe761c
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/co/cosmic-wallpapers/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ty/typst/package.nix | 45 ++++++++++++++++++-------------
+ 1 file changed, 26 insertions(+), 19 deletions(-)
 
-diff --git a/pkgs/by-name/co/cosmic-wallpapers/package.nix b/pkgs/by-name/co/cosmic-wallpapers/package.nix
-index 64df4010cee3..d98223acbb1f 100644
---- a/pkgs/by-name/co/cosmic-wallpapers/package.nix
-+++ b/pkgs/by-name/co/cosmic-wallpapers/package.nix
-@@ -39,9 +39,9 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-     description = "Wallpapers for the COSMIC Desktop Environment";
-     homepage = "https://system76.com/cosmic";
-     license = with lib.licenses; [
--      unfree # https://github.com/pop-os/cosmic-wallpapers/issues/1 https://github.com/pop-os/cosmic-wallpapers/issues/3 https://github.com/pop-os/cosmic-wallpapers/issues/4
-+      unfree # https://github.com/pop-os/cosmic-wallpapers/issues/1 https://github.com/pop-os/cosmic-wallpapers/issues/3
-       cc-by-40 # https://www.esa.int/ESA_Multimedia/Images/2017/06/A_stormy_stellar_nursery (A_stormy_stellar_nursery_esa_379309.jpg)
--      publicDomain # https://earthobservatory.nasa.gov/image-use-policy (otherworldly_earth_nasa_ISS064-E-29444.jpg, phytoplankton_bloom_nasa_oli2_20240121.jpg); https://hubblesite.org/copyright (orion_nebula_nasa_heic0601a.jpg); https://webbtelescope.org/copyright (tarantula_nebula_nasa_PIA23646.jpg)
-+      publicDomain # https://earthobservatory.nasa.gov/image-use-policy (otherworldly_earth_nasa_ISS064-E-29444.jpg, phytoplankton_bloom_nasa_oli2_20240121.jpg); https://hubblesite.org/copyright (orion_nebula_nasa_heic0601a.jpg); https://webbtelescope.org/copyright (tarantula_nebula_nasa_PIA23646.jpg); https://www.planetary.org/space-images/the-solar-systems-round-moons (round_moons_nasa.jpg)
-     ];
-     maintainers = with lib.maintainers; [ pandapip1 ];
-     platforms = lib.platforms.unix;
+diff --git a/pkgs/by-name/ty/typst/package.nix b/pkgs/by-name/ty/typst/package.nix
+index de06edfee2f3..a7cb34ccb9e0 100644
+--- a/pkgs/by-name/ty/typst/package.nix
++++ b/pkgs/by-name/ty/typst/package.nix
+@@ -1,13 +1,14 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, installShellFiles
+-, pkg-config
+-, openssl
+-, xz
+-, stdenv
+-, darwin
+-, nix-update-script
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  installShellFiles,
++  pkg-config,
++  openssl,
++  xz,
++  stdenv,
++  darwin,
++  nix-update-script,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -33,14 +34,16 @@ rustPlatform.buildRustPackage rec {
+     pkg-config
+   ];
+ 
+-  buildInputs = [
+-    openssl
+-    xz
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.apple_sdk.frameworks.CoreFoundation
+-    darwin.apple_sdk.frameworks.CoreServices
+-    darwin.apple_sdk.frameworks.Security
+-  ];
++  buildInputs =
++    [
++      openssl
++      xz
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      darwin.apple_sdk.frameworks.CoreFoundation
++      darwin.apple_sdk.frameworks.CoreServices
++      darwin.apple_sdk.frameworks.Security
++    ];
+ 
+   env = {
+     GEN_ARTIFACTS = "artifacts";
+@@ -73,6 +76,10 @@ rustPlatform.buildRustPackage rec {
+     homepage = "https://github.com/typst/typst";
+     license = lib.licenses.asl20;
+     mainProgram = "typst";
+-    maintainers = with lib.maintainers; [ drupol figsoda kanashimia ];
++    maintainers = with lib.maintainers; [
++      drupol
++      figsoda
++      kanashimia
++    ];
+   };
+ }

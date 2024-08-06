@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] super-productivity: 9.0.5 -> 10.0.10
-Date: Tue, 06 Aug 2024 17:53:48 +0000
-Message-ID: <332671.r2221925555@nixpkgs.nixlore.dev>
-In-Reply-To: <332671@nixpkgs.nixlore.dev>
-References: <332671@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nil: 2023-08-09 -> 2024-08-06 and migrate to by-name
+Date: Tue, 06 Aug 2024 17:54:05 +0000
+Message-ID: <332724.merged.1722966845@nixpkgs.nixlore.dev>
+In-Reply-To: <332724@nixpkgs.nixlore.dev>
+References: <332724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332671#pullrequestreview-2221925555
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332724
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please add `meta.sourceProvenance`.
+Merged into master as bb3ce70121092c1a173929cb3c4bdbf8c72f13e2.

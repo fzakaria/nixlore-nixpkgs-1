@@ -1,25 +1,21 @@
-From: "dan-smetana" <dan-smetana@users.noreply.github.com>
+From: "Th1nkK1D" <Th1nkK1D@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: canon-cups-ufr2 5.70 prints blank pages for Canon MF743CDW
-Date: Sun, 04 Aug 2024 11:03:28 +0000
-Message-ID: <310013.c2267501079@nixpkgs.nixlore.dev>
-In-Reply-To: <310013@nixpkgs.nixlore.dev>
-References: <310013@nixpkgs.nixlore.dev>
+Subject: Re: Zed Editor package can't use language servers
+Date: Tue, 06 Aug 2024 09:43:03 +0000
+Message-ID: <309662.c2270850548@nixpkgs.nixlore.dev>
+In-Reply-To: <309662@nixpkgs.nixlore.dev>
+References: <309662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310013#issuecomment-2267501079
-X-GitHub-Login: dan-smetana
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309662#issuecomment-2270850548
+X-GitHub-Login: Th1nkK1D
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I ran into the same issue with my MF750C series printer. Black and white printing worked fine for me, but not color.
+> I'd recommend leaving a thumbs up at [zed-industries/zed#4977](https://github.com/zed-industries/zed/issues/4977)
 
-I was able to figure out what caused the issue and fix it.
+Look like they add direnv support in `v0.147.0-pre` according to the [changelog](https://github.com/zed-industries/zed/releases/tag/v0.147.0-pre)
 
-In the README file included with the driver, it mentions that color printing may require `libjpeg`. Additionally, `libgcrypt` may be required for certain printers/features.
+> Improved the environment-variable detection when running tasks so that tasks can now access environment variables as if the task had been spawned in a terminal that cded into a project directory. That means environment variables set by direnv/asdf/mise and other tools are now picked up
 
-![image](https://github.com/user-attachments/assets/a6149bd9-d90f-4d54-9d74-5295ad808b84)
-
-To fix this issue, two things need to be done. First, the above two libraries must be added. Second, `dontPatchELF = true` needs to be set. This prevents `patchelf --shrink-rpath` from being called and is necessary because the driver binaries use `dlopen` to load the libraries at runtime rather than specifying them in `DT_NEEDED`. As a result, `patchelf --shrink-rpath`, not knowing they are needed, will remove the libraries from the `RPATH`, causing `dlopen` to be unable to find them.
-
-Here's a PR with my fix which also updates the driver to its latest version -- 6.00: https://github.com/NixOS/nixpkgs/pull/332213
+Waiting for the stable release. I'm not sure if it can solve our issues, we might need to wait for https://github.com/zed-industries/zed/issues/4978 as well.

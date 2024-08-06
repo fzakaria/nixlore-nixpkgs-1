@@ -1,31 +1,44 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/10] zstd: set meta.mainProgram
-Date: Tue, 06 Aug 2024 16:04:50 +0000
-Message-ID: <332752.patch.d3a139bf9785@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/10] compress-drv: sort formats
+Date: Tue, 06 Aug 2024 16:04:51 +0000
+Message-ID: <332752.patch.7ebbf278326d@nixpkgs.nixlore.dev>
 In-Reply-To: <332752@nixpkgs.nixlore.dev>
 References: <332752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332752/commits/d3a139bf97854d493821f5390dd8da6c034cac2b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332752/commits/7ebbf278326dd25d5ba921cbb705da6c11ff5984
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/compression/zstd/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/build-support/compress-drv/web.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/tools/compression/zstd/default.nix b/pkgs/tools/compression/zstd/default.nix
-index d42866cdda9f..ba5fb90c1360 100644
---- a/pkgs/tools/compression/zstd/default.nix
-+++ b/pkgs/tools/compression/zstd/default.nix
-@@ -122,7 +122,7 @@ stdenv.mkDerivation rec {
-     homepage = "https://facebook.github.io/zstd/";
-     changelog = "https://github.com/facebook/zstd/blob/v${version}/CHANGELOG";
-     license = with licenses; [ bsd3 ]; # Or, at your opinion, GPL-2.0-only.
--
-+    mainProgram = "zstd";
-     platforms = platforms.all;
-     maintainers = with maintainers; [ orivej ];
-   };
+diff --git a/pkgs/build-support/compress-drv/web.nix b/pkgs/build-support/compress-drv/web.nix
+index 86ed99e26fa7..d60a67b0b75d 100644
+--- a/pkgs/build-support/compress-drv/web.nix
++++ b/pkgs/build-support/compress-drv/web.nix
+@@ -108,16 +108,16 @@ drv:
+ {
+   formats ? [
+     "css"
++    "eot"
++    "html"
+     "js"
++    "json"
++    "map"
+     "svg"
+     "ttf"
+-    "eot"
+     "txt"
+-    "xml"
+-    "map"
+-    "html"
+-    "json"
+     "webmanifest"
++    "xml"
+   ],
+   extraFormats ? [ ],
+   compressors ? {

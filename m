@@ -1,15 +1,17 @@
-From: "mvnetbiz" <mvnetbiz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/systemd-networkd: add NFTSet related options
-Date: Tue, 06 Aug 2024 18:26:12 +0000
-Message-ID: <332777.c2271892428@nixpkgs.nixlore.dev>
-In-Reply-To: <332777@nixpkgs.nixlore.dev>
-References: <332777@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] maintainers: add phanirithvij, init distrobox-tui, gh-i, gitcs, go-mtree, gup
+Date: Tue, 06 Aug 2024 18:26:33 +0000
+Message-ID: <332765.c2271893101@nixpkgs.nixlore.dev>
+In-Reply-To: <332765@nixpkgs.nixlore.dev>
+References: <332765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332777#issuecomment-2271892428
-X-GitHub-Login: mvnetbiz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332765#issuecomment-2271893101
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can add a validator.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4377

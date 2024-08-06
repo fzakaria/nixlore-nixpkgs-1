@@ -1,40 +1,27 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "picnoir" <picnoir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] python312Packages.knx-frontend: 2024.7.25.204106 -> 2024.8.6.211307
-Date: Tue, 06 Aug 2024 17:01:02 +0000
-Message-ID: <332764.patch.8c44163621eb@nixpkgs.nixlore.dev>
-In-Reply-To: <332764@nixpkgs.nixlore.dev>
-References: <332764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nsncd: unstable-2024-03-18 -> unstable-2024-08-06
+Date: Tue, 06 Aug 2024 17:01:03 +0000
+Message-ID: <332688.rc1705859802@nixpkgs.nixlore.dev>
+In-Reply-To: <332688.rc1705852823@nixpkgs.nixlore.dev>
+References: <332688@nixpkgs.nixlore.dev> <332688.rc1705852823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332764/commits/8c44163621eb8c8b454d0b23c663166be96e45e1
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332688#discussion_r1705859802
+X-GitHub-Login: picnoir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/XKNX/knx-frontend/releases/tag/2024.8.6.211307
----
- pkgs/development/python-modules/knx-frontend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/os-specific/linux/nsncd/default.nix b/pkgs/os-specific/linux/nsncd/default.nix
+> @@ -2,21 +2,27 @@
+> [...]
+>  
+> -  cargoHash = "sha256-i1rmc5wxtc631hZy2oM4d6r7od0w8GrG7+/pdM6Gqco=";
+> +  cargoHash = "sha256-06fbzx+rqO4k1Cm/UaLk5SRs1wWPSpOG/qCie4c/nPQ=";
+> +
+> +  # TOREMOVE when https://github.com/twosigma/nsncd/pull/119 gets merged.
+> +  cargoPatches = [
+> +    ./0001-cargo-bump.patch
+> +    ./0002-ignored-unused-hostent-field.patch
 
-diff --git a/pkgs/development/python-modules/knx-frontend/default.nix b/pkgs/development/python-modules/knx-frontend/default.nix
-index 2ef44b3cfcfb..c25a3d2aad6d 100644
---- a/pkgs/development/python-modules/knx-frontend/default.nix
-+++ b/pkgs/development/python-modules/knx-frontend/default.nix
-@@ -7,14 +7,14 @@
- 
- buildPythonPackage rec {
-   pname = "knx-frontend";
--  version = "2024.7.25.204106";
-+  version = "2024.8.6.211307";
-   format = "pyproject";
- 
-   # TODO: source build, uses yarn.lock
-   src = fetchPypi {
-     pname = "knx_frontend";
-     inherit version;
--    hash = "sha256-uy5by/abVeYTLpZM4fh1+3AUxhnkFtzcabf86LnC9SY=";
-+    hash = "sha256-WHZW3EXsLrbQZgmDRJK0yFUPgY2B9UgNfvenXHh2z9g=";
-   };
- 
-   nativeBuildInputs = [ setuptools ];
+done

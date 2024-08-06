@@ -1,15 +1,35 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: support permobil component
-Date: Tue, 06 Aug 2024 21:46:52 +0000
-Message-ID: <332770.merged.1722980812@nixpkgs.nixlore.dev>
-In-Reply-To: <332770@nixpkgs.nixlore.dev>
-References: <332770@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mujoco: 3.2.0 -> 3.2.1
+Date: Tue, 06 Aug 2024 21:48:17 +0000
+Message-ID: <332834.c2272209203@nixpkgs.nixlore.dev>
+In-Reply-To: <332834@nixpkgs.nixlore.dev>
+References: <332834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332770
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332834#issuecomment-2272209203
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efcb904a6c674d1d3717b06b89b54d65104d4ea7.
+Result of `nixpkgs-review pr 332834` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  17 packages marked as broken and skipped:
+
+- mujoco
+- python311Packages.dm-control
+- python311Packages.dm-control.dist
+- python311Packages.mujoco
+- python311Packages.mujoco.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.torchrl
+- python311Packages.torchrl.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist
+- python312Packages.mujoco
+- python312Packages.mujoco.dist
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+- python312Packages.torchrl
+- python312Packages.torchrl.dist

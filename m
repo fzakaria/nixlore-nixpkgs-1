@@ -1,92 +1,101 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.riden: init at 1.2.1
-Date: Tue, 06 Aug 2024 08:27:16 +0000
-Message-ID: <332660.patch.3d247dae2228@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.meshtastic: 2.3.11 -> 2.3.14
+Date: Tue, 06 Aug 2024 08:27:17 +0000
+Message-ID: <332660.patch.19594df2d214@nixpkgs.nixlore.dev>
 In-Reply-To: <332660@nixpkgs.nixlore.dev>
 References: <332660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332660/commits/3d247dae222844e75c910509b44c0094e8e35021
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332660/commits/19594df2d214f7b33108b635fb0a303acf31b0cb
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Module for Riden RD power supplies
-
-https://github.com/geeksville/riden
+Changelog: https://github.com/meshtastic/python/releases/tag/2.3.14
 ---
- .../python-modules/riden/default.nix          | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 52 insertions(+)
- create mode 100644 pkgs/development/python-modules/riden/default.nix
+ .../python-modules/meshtastic/default.nix     | 24 +++++++++++++++----
+ 1 file changed, 20 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/riden/default.nix b/pkgs/development/python-modules/riden/default.nix
-new file mode 100644
-index 000000000000..30c89f4e68e4
---- /dev/null
-+++ b/pkgs/development/python-modules/riden/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  click,
-+  fetchFromGitHub,
-+  modbus-tk,
-+  poetry-core,
-+  pyserial,
-+  pythonOlder,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "riden";
-+  version = "1.2.1";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "geeksville";
-+    repo = "riden";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-uR1CsVsGn/QC4krHaxl6GqRnTPbFdRaqyMEl2RVMHPU=";
-+  };
-+
-+  build-system = [
-+    poetry-core
-+    setuptools
-+  ];
-+
-+  dependencies = [
-+    click
-+    modbus-tk
-+    pyserial
-+  ];
-+
-+  # Module has no tests
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "riden" ];
-+
-+  meta = with lib; {
-+    description = "Module for Riden RD power supplies";
-+    homepage = "https://github.com/geeksville/riden";
-+    changelog = "https://github.com/geeksville/Riden/releases/tag/${version}";
-+    license = licenses.mit;
-+    maintainers = with maintainers; [ fab ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 8ccf6fddb9f0..6ac845303457 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -13682,6 +13682,8 @@ self: super: with self; {
+diff --git a/pkgs/development/python-modules/meshtastic/default.nix b/pkgs/development/python-modules/meshtastic/default.nix
+index 4c5d9928d070..e7ce8351b1b3 100644
+--- a/pkgs/development/python-modules/meshtastic/default.nix
++++ b/pkgs/development/python-modules/meshtastic/default.nix
+@@ -4,10 +4,16 @@
+   buildPythonPackage,
+   dotmap,
+   fetchFromGitHub,
++  hypothesis,
+   packaging,
++  parse,
+   pexpect,
++  platformdirs,
++  ppk2-api,
++  print-color,
+   protobuf,
+-  pygatt,
++  pyarrow,
++  pyparsing,
+   pypubsub,
+   pyqrcode,
+   pyserial,
+@@ -19,6 +25,7 @@
+   setuptools,
+   tabulate,
+   timeago,
++  webencodings,
+ }:
  
-   rich-theme-manager = callPackage ../development/python-modules/rich-theme-manager { };
+ buildPythonPackage rec {
+@@ -35,15 +42,22 @@ buildPythonPackage rec {
+     hash = "sha256-s56apVx7+EXkdw3FUjyGKGFjP+IVbO0/VDB4urXEtXQ=";
+   };
  
-+  riden = callPackage ../development/python-modules/riden { };
++  pythonRelaxDeps = [ "protobuf" ];
 +
-   ring-doorbell = callPackage ../development/python-modules/ring-doorbell { };
+   build-system = [ setuptools ];
  
-   rio-tiler = callPackage ../development/python-modules/rio-tiler { };
+   dependencies = [
+     bleak
+     dotmap
+     packaging
++    parse
+     pexpect
++    platformdirs
++    ppk2-api
++    print-color
+     protobuf
+-    pygatt
++    pyarrow
++    pyparsing
+     pypubsub
+     pyqrcode
+     pyserial
+@@ -52,6 +66,7 @@ buildPythonPackage rec {
+     setuptools
+     tabulate
+     timeago
++    webencodings
+   ];
+ 
+   passthru.optional-dependencies = {
+@@ -59,9 +74,9 @@ buildPythonPackage rec {
+   };
+ 
+   nativeCheckInputs = [
+-    pytap2
++    hypothesis
+     pytestCheckHook
+-  ];
++  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
+ 
+   preCheck = ''
+     export PATH="$PATH:$out/bin";
+@@ -79,6 +94,7 @@ buildPythonPackage rec {
+     "test_main_support"
+     "test_MeshInterface"
+     "test_message_to_json_shows_all"
++    "test_node"
+     "test_SerialInterface_single_port"
+     "test_support_info"
+     "test_TCPInterface"

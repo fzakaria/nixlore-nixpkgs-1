@@ -1,19 +1,26 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] GNOME updates 2024-08-06
-Date: Tue, 06 Aug 2024 16:43:55 +0000
-Message-ID: <332744.r2221770407@nixpkgs.nixlore.dev>
-In-Reply-To: <332744@nixpkgs.nixlore.dev>
-References: <332744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiosmtplib: 3.0.1 -> 3.0.2
+Date: Tue, 06 Aug 2024 16:46:34 +0000
+Message-ID: <332759.c2271718548@nixpkgs.nixlore.dev>
+In-Reply-To: <332759@nixpkgs.nixlore.dev>
+References: <332759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332744#pullrequestreview-2221770407
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332759#issuecomment-2271718548
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 332759` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Upstream changes look okay.
+  8 packages built:
 
-Reviewed-by: jtojnar <jtojnar@users.noreply.github.com>
+- python311Packages.aiosmtplib
+- python311Packages.aiosmtplib.dist
+- python311Packages.fastapi-mail
+- python311Packages.fastapi-mail.dist
+- python312Packages.aiosmtplib
+- python312Packages.aiosmtplib.dist
+- python312Packages.fastapi-mail
+- python312Packages.fastapi-mail.dist

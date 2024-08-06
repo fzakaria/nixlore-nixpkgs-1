@@ -1,18 +1,23 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "aforemny" <aforemny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig-cli-scanner: init at 1.13.2
-Date: Tue, 06 Aug 2024 16:17:44 +0000
-Message-ID: <332501.r2221748428@nixpkgs.nixlore.dev>
-In-Reply-To: <332501@nixpkgs.nixlore.dev>
-References: <332501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haskellPackages.dunai: unbreak
+Date: Tue, 06 Aug 2024 16:25:38 +0000
+Message-ID: <332484.c2271681719@nixpkgs.nixlore.dev>
+In-Reply-To: <332484@nixpkgs.nixlore.dev>
+References: <332484@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332501#pullrequestreview-2221748428
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332484#issuecomment-2271681719
+X-GitHub-Login: aforemny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for accepting the suggestions. I haven't had too much experience with update scripts, so I've only taken a rudimentary review pass on it.
-Generally this LGTM, yet I'd appreciate if seasoned nixpkgs reviewers would review this too.
+@turion Thanks for the suggestions! I've rebased onto haskell-updates.
 
-@AndersonTorres, @SuperSandro2000, @wegank, would you be interested in lending your expertise to this PR?
+On haskell-updates, a (transitive) dependency doctest fails its check phase. So this could only be (successfully) tested with
+
+```console
+nix-build --no-out-link $(NIXPKGS_ALLOW_BROKEN=1 nix-instantiate -E 'let pkgs = import ./. {}; in (pkgs.haskellPackages.override { overrides = _: super: { doctest = pkgs.haskell.lib.dontCheck super.doctest; }; }).dunai')
+```
+
+I've also removed the changes introduced from running `regenerate-hackage-packages.sh`, as I am assuming this will be run just once before merge into master?

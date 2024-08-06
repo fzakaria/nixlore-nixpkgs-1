@@ -1,32 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/6] firefox-esr-128-unwrapped: fix changelog url
-Date: Tue, 06 Aug 2024 13:48:18 +0000
-Message-ID: <332730.patch.961534a0a787@nixpkgs.nixlore.dev>
-In-Reply-To: <332730@nixpkgs.nixlore.dev>
-References: <332730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nil: 2023-08-09 -> 2024-08-06 and migrate to by-name
+Date: Tue, 06 Aug 2024 13:48:19 +0000
+Message-ID: <332724.r2221369348@nixpkgs.nixlore.dev>
+In-Reply-To: <332724@nixpkgs.nixlore.dev>
+References: <332724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332730/commits/961534a0a787e5b32126796987665246c696dfff
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332724#pullrequestreview-2221369348
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0a0efcf3c6367675962625afeeca9da8ef173bda)
----
- pkgs/applications/networking/browsers/firefox/packages.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index 1d264da9986e..a0ac69423a3b 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -101,7 +101,7 @@
-     };
- 
-     meta = {
--      changelog = "https://www.mozilla.org/en-US/firefox/${version}/releasenotes/";
-+      changelog = "https://www.mozilla.org/en-US/firefox/${lib.removeSuffix "esr" version}/releasenotes/";
-       description = "Web browser built from Firefox source tree";
-       homepage = "http://www.mozilla.com/en-US/firefox/";
-       maintainers = with lib.maintainers; [ hexa ];
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

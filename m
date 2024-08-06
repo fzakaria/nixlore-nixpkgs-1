@@ -1,29 +1,58 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] staging-next 2024-08-06
-Date: Tue, 06 Aug 2024 16:59:32 +0000
-Message-ID: <332764@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] python312Packages.apsw: test with pytest
+Date: Tue, 06 Aug 2024 16:59:33 +0000
+Message-ID: <332764.patch.102305ea0b35@nixpkgs.nixlore.dev>
+In-Reply-To: <332764@nixpkgs.nixlore.dev>
+References: <332764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332764/commits/102305ea0b353ad8c1b12670b60cc6ff839d91cb
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-##### Helpful links
-
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important jobs:
-  https://hydra.nixos.org/job/nixpkgs/staging-next/unstable#tabs-constituents
-  https://hydra.nixos.org/job/nixos/staging-next-small/tested
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next
-  https://hydra.nixos.org/jobset/nixos/staging-next-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next: https://github.com/NixOS/nixpkgs/pull/328673
-##### Mass breakages
-_nothing notable so far_
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/332764
-base-commit: a42598ad1a29e802ef3836355d64f073aee5c6e0
+ .../python-modules/apsw/default.nix           | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/apsw/default.nix b/pkgs/development/python-modules/apsw/default.nix
+index cf3879028869..e23aa93ccec7 100644
+--- a/pkgs/development/python-modules/apsw/default.nix
++++ b/pkgs/development/python-modules/apsw/default.nix
+@@ -2,8 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  python,
+   pythonOlder,
++  pytestCheckHook,
+   setuptools,
+   sqlite,
+ }:
+@@ -26,12 +26,19 @@ buildPythonPackage rec {
+ 
+   buildInputs = [ sqlite ];
+ 
+-  # Project uses custom test setup to exclude some tests by default, so using pytest
+-  # requires more maintenance
+-  # https://github.com/rogerbinns/apsw/issues/335
+-  checkPhase = ''
+-    ${python.interpreter} setup.py test
+-  '';
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pytestFlagsArray = [ "apsw/tests.py" ];
++
++  disabledTests = [
++    # we don't build the test extension
++    "testLoadExtension"
++    "testShell"
++    "testVFS"
++    "testVFSWithWAL"
++    # no lines in errout.txt
++    "testWriteUnraisable"
++  ];
+ 
+   pythonImportsCheck = [ "apsw" ];
+ 

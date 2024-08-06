@@ -1,27 +1,16 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aerogramme: init at 0.3.0
-Date: Tue, 06 Aug 2024 14:04:22 +0000
-Message-ID: <332674.rc1705603248@nixpkgs.nixlore.dev>
-In-Reply-To: <332674.rc1705568614@nixpkgs.nixlore.dev>
-References: <332674@nixpkgs.nixlore.dev> <332674.rc1705568614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dnsproxy: 0.72.1 -> 0.72.2
+Date: Tue, 06 Aug 2024 14:05:14 +0000
+Message-ID: <332734.c2271382976@nixpkgs.nixlore.dev>
+In-Reply-To: <332734@nixpkgs.nixlore.dev>
+References: <332734@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332674#discussion_r1705603248
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332734#issuecomment-2271382976
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ae/aerogramme/package.nix b/pkgs/by-name/ae/aerogramme/package.nix
-> @@ -0,0 +1,45 @@
-> [...]
-> +    lockFile = ./Cargo.lock;
-> +    outputHashes = {
-> +      "imap-codec-2.0.0" = "sha256-o64Q74Q84xLRfU4K4JtcjyS0J8mfoApvUs9siscd0RA=";
-> +      "imap-flow-0.1.0" = "sha256-IopxybuVt5OW6vFiw/4MxojzaNZrKu2xyfaX6F8IYlA=";
-> +      "k2v-client-0.0.4" = "sha256-V71FCIsgK3VStFOzVntm8P0vXRobF5rQ74qar+cKyik=";
-> +      "smtp-message-0.1.0" = "sha256-FoSakm3D1xg1vefLf/zkyvzsij1G0QstK3CRo+LbByE=";
-> +    };
-> +  };
-
-Nope, this is the way to go for now. This may change in the future, but changes will be handled through a tree-wide PR, and you needn't concern yourself with it. Thanks for clarifying.
+Not merging this since 0.72.3 was released just a few hours ago
+https://github.com/AdguardTeam/dnsproxy/releases/tag/v0.72.3

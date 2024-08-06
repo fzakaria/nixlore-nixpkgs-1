@@ -1,41 +1,15 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 068/100] python312Packages.aiohttp: 3.10.1 -> 3.10.2
-Date: Tue, 06 Aug 2024 17:00:40 +0000
-Message-ID: <332764.patch.149a15141ad0@nixpkgs.nixlore.dev>
+Subject: [PATCH 069/100] Merge remote-tracking branch 'origin/master' into staging-next
+Date: Tue, 06 Aug 2024 17:00:41 +0000
+Message-ID: <332764.patch.1e25330d418f@nixpkgs.nixlore.dev>
 In-Reply-To: <332764@nixpkgs.nixlore.dev>
 References: <332764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332764/commits/149a15141ad00c1b525ac02dacdb526b62c53e50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332764/commits/1e25330d418fb51d4b918ecb5089a96727cd4a9d
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aio-libs/aiohttp/blob/v3.10.2/CHANGES.rst
----
- pkgs/development/python-modules/aiohttp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
-index 83b35614aa4e..e54494b7907a 100644
---- a/pkgs/development/python-modules/aiohttp/default.nix
-+++ b/pkgs/development/python-modules/aiohttp/default.nix
-@@ -33,7 +33,7 @@
- 
- buildPythonPackage rec {
-   pname = "aiohttp";
--  version = "3.10.1";
-+  version = "3.10.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -42,7 +42,7 @@ buildPythonPackage rec {
-     owner = "aio-libs";
-     repo = "aiohttp";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-+1Qu5Y1FwrsqWuvhOANdYXamxZJ9Z41EXaiEhyvtFUE=";
-+    hash = "sha256-jetgFHFD9l2hW7FWbGESM6Tqeav+2rM8C2TCV0bPJwU=";
-   };
- 
-   patches = [
+[nixlore: commit 1e25330d418fb51d4b918ecb5089a96727cd4a9d is a merge and has no patch of its own.]

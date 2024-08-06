@@ -1,128 +1,49 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Plymouth stopped showing presumable after the systemd 256 update
-Date: Tue, 06 Aug 2024 20:08:08 +0000
-Message-ID: <332812@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] pretix-banktool: init at 1.0.0
+Date: Tue, 06 Aug 2024 20:11:31 +0000
+Message-ID: <332813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332812
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332813
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Plymouth is not being used and falls back to text input after presumable the systemd 256 update.
+Import bank transaction from FinTS into Pretix.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. turn on plymotuh
-2. no longer shown and console based password prompt is used
+## Description of changes
 
-### Additional context
+## Things done
 
-The only strange from the log is ``Received SIGRTMIN+20 from PID 223 (plymouthd).``
-
-```
- ➜ journalctl -n 100000 | rg plymouth -C 2
-Aug 06 21:54:39 localhost systemd-udevd[177]: Using default interface naming scheme 'v255'.
-Aug 06 21:54:39 localhost systemd[1]: Started Rule-based Manager for Device Events and Files.
-Aug 06 21:54:39 localhost systemd[1]: Starting Show Plymouth Boot Screen...
-Aug 06 21:54:39 localhost systemd[1]: Received SIGRTMIN+20 from PID 223 (plymouthd).
-Aug 06 21:54:39 localhost systemd[1]: Received SIGRTMIN+20 from PID 223 (plymouthd).
-Aug 06 21:54:39 localhost systemd[1]: Started Show Plymouth Boot Screen.
-Aug 06 21:54:39 localhost systemd[1]: Dispatch Password Requests to Console Directory Watch was skipped because of an unmet condition check (ConditionPathExists=!/run/plymouth/pid).
-Aug 06 21:54:39 localhost systemd[1]: Started Forward Password Requests to Plymouth Directory Watch.
-Aug 06 21:54:39 localhost systemd[1]: Reached target Path Units.
-Aug 06 21:54:39 localhost kernel: cryptd: max_cpu_qlen set to 1000
---
-Aug 06 21:54:42 localhost kernel: Disabling lock debugging due to kernel taint
-Aug 06 21:54:42 localhost kernel: device-mapper: ioctl: 4.45.0-ioctl (2021-03-22) initialised: dm-devel@redhat.com
-Aug 06 21:54:42 localhost systemd[1]: Started Forward Password Requests to Plymouth.
-Aug 06 21:54:43 localhost systemd-modules-load[148]: Inserted module 'zfs'
-Aug 06 21:54:43 localhost kernel: ZFS: Loaded module v2.2.4-1, ZFS pool version 5000, ZFS filesystem version 5
---
-Aug 06 21:54:50 localhost systemd[1]: Reached target Local File Systems.
-Aug 06 21:54:50 localhost systemd[1]: Mounting /sysroot...
-Aug 06 21:54:50 localhost systemd[1]: Tell Plymouth To Write Out Runtime Data was skipped because of an unmet condition check (ConditionPathExists=!/etc/initrd-release).
-Aug 06 21:54:50 localhost systemd[1]: Starting Create System Files and Directories...
-Aug 06 21:54:50 localhost systemd[1]: Mounted /sysroot.
---
-Aug 06 21:54:51 localhost systemd[1]: Stopped target ZFS pool import target.
-Aug 06 21:54:51 localhost systemd[1]: Stopping D-Bus System Message Bus...
-Aug 06 21:54:51 localhost systemd[1]: Starting Plymouth switch root service...
-Aug 06 21:54:51 localhost sshd[914]: Received signal 15; terminating.
-Aug 06 21:54:51 localhost systemd[1]: Stopping SSH Daemon...
---
-Aug 06 21:54:51 localhost systemd[1]: sshd.service: Deactivated successfully.
-Aug 06 21:54:51 localhost systemd[1]: Stopped SSH Daemon.
-Aug 06 21:54:51 localhost systemd[1]: Finished Plymouth switch root service.
-Aug 06 21:54:51 localhost systemd[1]: Stopped target Basic System.
-Aug 06 21:54:51 localhost systemd[1]: Stopped target Network.
---
-Aug 06 21:54:53 magnesium kernel: zram: Added device: zram0
-Aug 06 21:54:53 magnesium systemd[1]: /etc/systemd/system/cups.socket:5: ListenStream= references a path below legacy directory /var/run/, updating /var/run/cups/cups.sock → /run/cups/cups.sock; please update the unit file accordingly.
-Aug 06 21:54:53 magnesium systemd[1]: systemd-ask-password-plymouth.service: Deactivated successfully.
-Aug 06 21:54:53 magnesium systemd[1]: initrd-switch-root.service: Deactivated successfully.
-Aug 06 21:54:53 magnesium systemd[1]: Stopped initrd-switch-root.service.
---
-Aug 06 21:54:53 magnesium systemd[1]: Created slice Slice /system/systemd-zram-setup.
-Aug 06 21:54:53 magnesium systemd[1]: Created slice User and Session Slice.
-Aug 06 21:54:53 magnesium systemd[1]: Dispatch Password Requests to Console Directory Watch was skipped because of an unmet condition check (ConditionPathExists=!/run/plymouth/pid).
-Aug 06 21:54:53 magnesium systemd[1]: Started Forward Password Requests to Wall Directory Watch.
-Aug 06 21:54:53 magnesium systemd[1]: Set up automount Arbitrary Executable File Formats File System Automount Point.
---
-Aug 06 21:54:53 magnesium systemd[1]: Starting Load Kernel Module fuse...
-Aug 06 21:54:53 magnesium systemd[1]: Starting mount-pstore.service...
-Aug 06 21:54:53 magnesium systemd[1]: plymouth-switch-root.service: Deactivated successfully.
-Aug 06 21:54:53 magnesium systemd[1]: Stopped Plymouth switch root service.
-Aug 06 21:54:53 magnesium systemd[1]: systemd-cryptsetup@magnesium\x2droot.service: Deactivated successfully.
-Aug 06 21:54:53 magnesium systemd[1]: Stopped systemd-cryptsetup@magnesium\x2droot.service.
---
-Aug 06 21:54:54 magnesium systemd[1]: Reached target Local File Systems.
-Aug 06 21:54:54 magnesium systemd[1]: Listening on Boot Entries Service Socket.
-Aug 06 21:54:54 magnesium systemd[1]: Starting Tell Plymouth To Write Out Runtime Data...
-Aug 06 21:54:54 magnesium systemd[1]: Update Boot Loader Random Seed was skipped because no trigger condition checks were met.
-Aug 06 21:54:54 magnesium systemd[1]: Starting Create System Files and Directories...
-Aug 06 21:54:54 magnesium systemd[1]: Received SIGRTMIN+20 from PID 223 (plymouthd).
-Aug 06 21:54:54 magnesium systemd-tmpfiles[1355]: /etc/tmpfiles.d/tmp.conf:11: Duplicate line for path "/tmp", ignoring.
-Aug 06 21:54:54 magnesium systemd[1]: Finished Tell Plymouth To Write Out Runtime Data.
-Aug 06 21:54:54 magnesium kernel: elan_i2c 6-0015: supply vcc not found, using dummy regulator
-Aug 06 21:54:54 magnesium kernel: elan_i2c 6-0015: unexpected iap version 0x00 (ic type: 0x2f), firmware update will not work
---
-Aug 06 21:54:56 magnesium systemd[1]: Started SSH Daemon.
-Aug 06 21:54:56 magnesium systemd[1]: Starting Hold until boot process finishes up...
-Aug 06 21:54:56 magnesium systemd[1]: Starting Terminate Plymouth Boot Screen...
-Aug 06 21:54:56 magnesium sshd[1696]: Server listening on 0.0.0.0 port 22.
-Aug 06 21:54:56 magnesium sshd[1696]: Server listening on :: port 22.
-Aug 06 21:54:56 magnesium systemd[1]: Received SIGRTMIN+21 from PID 223 (plymouthd).
-Aug 06 21:54:56 magnesium systemd[1]: Finished Terminate Plymouth Boot Screen.
-Aug 06 21:54:56 magnesium systemd[1]: Finished Hold until boot process finishes up.
-Aug 06 21:54:56 magnesium systemd[1]: Started Display Manager.
-```
-
-### Notify maintainers
-
-@arianvp 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 5.15.163-rt78, NixOS, 24.11 (Vicuna), 24.11`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.23.3`
- - nixpkgs: `/nix/store/psglimnrm06hn5phzfakc2ibmg06va6j-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/332812
+GitHub: https://github.com/NixOS/nixpkgs/pull/332813
+base-commit: 52a13583c6d1de5cb3b14c1f1a859b15acd44bcc

@@ -1,15 +1,15 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "RomeoV" <RomeoV@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pixelorama: 0.11.4 -> 1.0.1
-Date: Tue, 06 Aug 2024 20:18:44 +0000
-Message-ID: <330914.c2272076873@nixpkgs.nixlore.dev>
-In-Reply-To: <330914@nixpkgs.nixlore.dev>
-References: <330914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mlflow: add `setuptools` to `propagatedBuildInputs`
+Date: Tue, 06 Aug 2024 20:32:12 +0000
+Message-ID: <330747.c2272097569@nixpkgs.nixlore.dev>
+In-Reply-To: <330747@nixpkgs.nixlore.dev>
+References: <330747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330914#issuecomment-2272076873
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330747#issuecomment-2272097569
+X-GitHub-Login: RomeoV
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright, it works now!
+[Here](https://wiki.nixos.org/wiki/Python#Package_a_Python_application) in the official NixOS wiki it's still using `propagatedBuildInputs` everywhere, and no mention of `dependencies`. Do you mean a different documentation?

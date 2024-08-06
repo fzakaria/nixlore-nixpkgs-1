@@ -1,31 +1,60 @@
-From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
+From: "axelkar" <axelkar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] suitesparse-graphblas: disable jit on aarch64-linux
-Date: Tue, 06 Aug 2024 20:12:24 +0000
-Message-ID: <332814.patch.5a8aba05d9c1@nixpkgs.nixlore.dev>
-In-Reply-To: <332814@nixpkgs.nixlore.dev>
-References: <332814@nixpkgs.nixlore.dev>
+Subject: Wrong meta.position for makeSetupHook without `meta`
+Date: Tue, 06 Aug 2024 20:14:24 +0000
+Message-ID: <332815@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332814/commits/5a8aba05d9c10b6304f2b14511dc89181338def7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332815
+X-GitHub-Login: axelkar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../libraries/science/math/suitesparse-graphblas/default.nix    | 2 ++
- 1 file changed, 2 insertions(+)
+### Describe the bug
+Calling `makeSetupHook` without the `meta` attrset leads to `meta.position` being in `runCommandWith`:
+https://github.com/NixOS/nixpkgs/blob/4e20e8da22c5750b5b656aeac1a343744a2a1e51/pkgs/by-name/au/autoAddDriverRunpath/package.nix#L1-L6
+```console
+% nix eval --json nixpkgs\#autoAddDriverRunpath.meta.position
+"/nix/store/7v6l2v247fmdgfpbs3w91mf6rinai4yk-source/pkgs/build-support/trivial-builders/default.nix:68"
+```
 
-diff --git a/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix b/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix
-index 2ee8cc70cf8c..3dd08a239ee7 100644
---- a/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix
-+++ b/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix
-@@ -31,6 +31,8 @@ stdenv.mkDerivation rec {
-     export HOME=$(mktemp -d)
-   '';
- 
-+  cmakeFlags = [ (lib.cmakeBool "GRAPHBLAS_USE_JIT" (!(stdenv.isLinux && stdenv.isAarch64))) ];
-+
-   meta = with lib; {
-     description = "Graph algorithms in the language of linear algebra";
-     homepage = "https://people.engr.tamu.edu/davis/GraphBLAS.html";
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Go to NixOS Search
+2. Look up any setup hook without the `meta` attrset (e.g. `autoAddDriverRunpath`)
+3. The source link points to `runCommandWith`
+
+### Expected behavior
+The source link should point to the file where `makeSetupHook` is called
+
+### Additional context
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@ncfavier You authored PRs related to meta.position
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.2, NixOS, 24.11 (Vicuna), 24.11.20240731.9f918d6`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"home-manager, nixos"`
+ - channels(axel): `""`
+ - nixpkgs: `/nix/store/7v6l2v247fmdgfpbs3w91mf6rinai4yk-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/332815

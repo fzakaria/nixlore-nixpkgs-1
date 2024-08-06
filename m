@@ -1,27 +1,22 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/taler: init module
-Date: Tue, 06 Aug 2024 17:03:17 +0000
-Message-ID: <332699.rc1705862177@nixpkgs.nixlore.dev>
-In-Reply-To: <332699.rc1705837857@nixpkgs.nixlore.dev>
-References: <332699@nixpkgs.nixlore.dev> <332699.rc1705837857@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] iroh: 0.21.0 -> 0.22.0
+Date: Tue, 06 Aug 2024 17:05:12 +0000
+Message-ID: <332745.c2271749335@nixpkgs.nixlore.dev>
+In-Reply-To: <332745@nixpkgs.nixlore.dev>
+References: <332745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332699#discussion_r1705862177
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332745#issuecomment-2271749335
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/li/libeufin/package.nix b/pkgs/by-name/li/libeufin/package.nix
-> @@ -0,0 +1,100 @@
-> [...]
-> +  # TODO there's a postgres runner thingy you could use here
-> +  doCheck = false;
-> +
-> +  meta = {
-> +    homepage = "https://git.taler.net/libeufin.git/";
-> +    description = "Integration and sandbox testing for FinTech APIs and data formats.";
-> +    license = lib.licenses.agpl3Plus;
-> +    maintainers = with lib.maintainers; [ atemu ];
+> > > Please fix the commit message.
+> > 
+> > 
+> > Sure, is there some format for the commit message that I should follow?
+> 
+> https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
 
-He was the one who put his name there, so I suppose so.
+Fixed, thanks.

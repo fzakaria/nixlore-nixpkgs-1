@@ -1,40 +1,48 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] suitesparse-graphblas: 9.2.0 -> 9.3.0
-Date: Tue, 06 Aug 2024 20:12:22 +0000
-Message-ID: <332814.patch.f8cfb66c88ad@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] suitesparse-graphblas: reformat
+Date: Tue, 06 Aug 2024 20:12:23 +0000
+Message-ID: <332814.patch.d3122b6893c5@nixpkgs.nixlore.dev>
 In-Reply-To: <332814@nixpkgs.nixlore.dev>
 References: <332814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332814/commits/f8cfb66c88adecccd6738c711ac931886ef2663e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332814/commits/d3122b6893c503cd5e32859afd6b53b2d9bd3f0c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../libraries/science/math/suitesparse-graphblas/default.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../math/suitesparse-graphblas/default.nix       | 16 ++++++++++------
+ 1 file changed, 10 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix b/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix
-index 6ace83fd043d..91ff291bd188 100644
+index 91ff291bd188..2ee8cc70cf8c 100644
 --- a/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix
 +++ b/pkgs/development/libraries/science/math/suitesparse-graphblas/default.nix
-@@ -7,7 +7,7 @@
+@@ -1,15 +1,19 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, gnum4
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  gnum4,
+ }:
  
  stdenv.mkDerivation rec {
    pname = "suitesparse-graphblas";
--  version = "9.2.0";
-+  version = "9.3.0";
+   version = "9.3.0";
  
-   outputs = [ "out" "dev" ];
+-  outputs = [ "out" "dev" ];
++  outputs = [
++    "out"
++    "dev"
++  ];
  
-@@ -15,7 +15,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
      owner = "DrTimothyAldenDavis";
-     repo = "GraphBLAS";
-     rev = "v${version}";
--    hash = "sha256-UtJ5AXbmoUA1NokgXDUDnhCZzOT1bTen6C89bsCWEIo=";
-+    hash = "sha256-/ubvds/mg5SW8kEfnEuPyHCM/P8+ETT1Uus2ESj50Og=";
-   };
- 
-   nativeBuildInputs = [

@@ -1,15 +1,38 @@
-From: "Pleune" <Pleune@users.noreply.github.com>
+From: "Nishimara" <Nishimara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Update pyside2/shiboken2 and sip4 to Python 3.12
-Date: Tue, 06 Aug 2024 19:30:01 +0000
-Message-ID: <327976.c2271998082@nixpkgs.nixlore.dev>
-In-Reply-To: <327976@nixpkgs.nixlore.dev>
-References: <327976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] nixos/zapret: init
+Date: Tue, 06 Aug 2024 19:33:24 +0000
+Message-ID: <327903.c2272003941@nixpkgs.nixlore.dev>
+In-Reply-To: <327903@nixpkgs.nixlore.dev>
+References: <327903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327976#issuecomment-2271998082
-X-GitHub-Login: Pleune
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327903#issuecomment-2272003941
+X-GitHub-Login: Nishimara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Pending my comment on pythonImportsCheck, I have included all the above changes. I have cleaned up the substitutes, and I have double checked that this packages all still build for py310, 311, and 312. I have also rebased to current master.
+I don't think that we can do something with files, that meant to be changed except config. We can put this in package options, but that will be nasty
+```nix
+package = pkgs.zapret.override {
+  zapret-hosts-user = ''
+    site1
+    site2
+    ...
+  '';
+};
+```
+We can change files in package source so it will look in /etc/zapret rather than in $ZAPRET_BASE/ipset, but that's too much changes. I will create an issue in zapret.
+
+For now you can use even nastier method
+```nix
+package = pkgs.zapret.overrideAttrs (prev: {
+  installPhase = ''
+    ${prev.installPhase}
+    
+    cat << EOF > $out/usr/share/zapret/ipset/needed-file
+      needed-configuration
+    EOF
+  '';
+});
+```

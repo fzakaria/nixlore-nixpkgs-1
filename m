@@ -1,29 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dm-control: 1.0.21 -> 1.0.22
-Date: Wed, 07 Aug 2024 16:55:54 +0000
-Message-ID: <333026.c2273909359@nixpkgs.nixlore.dev>
-In-Reply-To: <333026@nixpkgs.nixlore.dev>
-References: <333026@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Wed, 07 Aug 2024 16:57:07 +0000
+Message-ID: <332957.c2273911630@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333026#issuecomment-2273909359
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2273911630
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I am somewhat inept in navigating Hydra. Could someone help me confirm whether `teleport_15` is actually broken because of the Rust bump?
 
-  2 packages marked as broken and skipped:
-
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-
-  6 packages built:
-
-- python311Packages.dm-control
-- python311Packages.dm-control.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.dm-control
-- python312Packages.dm-control.dist
+Hydra hasn't built it with 1.80 yet.  If you try building it yourself on staging-next you should see that it's broken.

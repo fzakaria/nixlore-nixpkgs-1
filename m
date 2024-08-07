@@ -1,12 +1,12 @@
 From: "cheriimoya" <cheriimoya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] parmetis: use github/KarypisLab/ParMETIS as source
-Date: Wed, 07 Aug 2024 08:33:03 +0000
-Message-ID: <329102.rc1706608441@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2024 08:46:03 +0000
+Message-ID: <329102.rc1706626963@nixpkgs.nixlore.dev>
 In-Reply-To: <329102.rc1705384322@nixpkgs.nixlore.dev>
 References: <329102@nixpkgs.nixlore.dev> <329102.rc1705384322@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329102#discussion_r1706608441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329102#discussion_r1706626963
 X-GitHub-Login: cheriimoya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,46 @@ Content-Transfer-Encoding: 8bit
 > +  nativeBuildInputs = [ cmake ];
 > +  enableParallelBuilding = true;
 
-I tested several different approaches: Running the `tar xf` during preConfigure and not touching the configurePhase, commenting out `make` in the configurePhase, but nothing worked. How bad would it be to just set `enableParallelBuilding = true;`? I can also remove the line and we can settle for only building with one thread if the option is that bad...
+When setting the cmakeFlags to 
+```
+cmakeFlags = [
+  "-DGKLIB_PATH=metis/GKlib"
+  "-DMETIS_PATH=metis" 
+];
+```
+
+The build is running in parallel as expected, but then the build fails with
+```
+parmetis> [ 55%] Building C object libparmetis/CMakeFiles/parmetis.dir/balancemylink.c.o
+parmetis> [ 55%] Building C object libparmetis/CMakeFiles/parmetis.dir/akwayfm.c.o
+parmetis> [ 56%] Building C object libparmetis/CMakeFiles/parmetis.dir/comm.c.o
+parmetis> In file included from /build/source/libparmetis/balancemylink.c:14:
+parmetis> /build/source/libparmetis/./parmetislib.h:23:10: fatal error: ../metis/libmetis/gklib_defs.h: No such file or directory
+parmetis>    23 | #include "../metis/libmetis/gklib_defs.h"
+parmetis>       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+parmetis> compilation terminated.
+parmetis> In file included from /build/source/libparmetis/akwayfm.c:14:
+parmetis> /build/source/libparmetis/./parmetislib.h:23:10: fatal error: ../metis/libmetis/gklib_defs.h: No such file or directory
+parmetis>    23 | #include "../metis/libmetis/gklib_defs.h"
+parmetis>       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+parmetis> make[2]: *** [libparmetis/CMakeFiles/parmetis.dir/build.make:104: libparmetis/CMakeFiles/parmetis.dir/balancemylink.c.o] Error 1
+parmetis> make[2]: *** Waiting for unfinished jobs....
+parmetis> compilation terminated.
+parmetis> make[2]: *** [libparmetis/CMakeFiles/parmetis.dir/build.make:76: libparmetis/CMakeFiles/parmetis.dir/akwayfm.c.o] Error 1
+parmetis> In file included from /build/source/libparmetis/ametis.c:15:
+parmetis> /build/source/libparmetis/./parmetislib.h:23:10: fatal error: ../metis/libmetis/gklib_defs.h: No such file or directory
+parmetis>    23 | #include "../metis/libmetis/gklib_defs.h"
+parmetis>       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+parmetis> compilation terminated.
+parmetis> make[2]: *** [libparmetis/CMakeFiles/parmetis.dir/build.make:90: libparmetis/CMakeFiles/parmetis.dir/ametis.c.o] Error 1
+parmetis> In file included from /build/source/libparmetis/comm.c:11:
+parmetis> /build/source/libparmetis/./parmetislib.h:23:10: fatal error: ../metis/libmetis/gklib_defs.h: No such file or directory
+parmetis>    23 | #include "../metis/libmetis/gklib_defs.h"
+parmetis>       |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+parmetis> compilation terminated.
+parmetis> make[2]: *** [libparmetis/CMakeFiles/parmetis.dir/build.make:118: libparmetis/CMakeFiles/parmetis.dir/comm.c.o] Error 1
+parmetis> make[1]: *** [CMakeFiles/Makefile2:184: libparmetis/CMakeFiles/parmetis.dir/all] Error 2
+parmetis> make: *** [Makefile:136: all] Error 2
+```
+
+I'd prefer to simply use the commits I provided.

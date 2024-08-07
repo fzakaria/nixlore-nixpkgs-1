@@ -1,22 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "bendi-github" <bendi-github@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dm-control: 1.0.21 -> 1.0.22
-Date: Wed, 07 Aug 2024 16:41:25 +0000
-Message-ID: <333026.c2273884356@nixpkgs.nixlore.dev>
-In-Reply-To: <333026@nixpkgs.nixlore.dev>
-References: <333026@nixpkgs.nixlore.dev>
+Subject: Re: Nheko shows blank window
+Date: Wed, 07 Aug 2024 16:41:43 +0000
+Message-ID: <333009.c2273884875@nixpkgs.nixlore.dev>
+In-Reply-To: <333009@nixpkgs.nixlore.dev>
+References: <333009@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333026#issuecomment-2273884356
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333009#issuecomment-2273884875
+X-GitHub-Login: bendi-github
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333026` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages marked as broken and skipped:
-
-- python311Packages.dm-control
-- python311Packages.dm-control.dist
-- python312Packages.dm-control
-- python312Packages.dm-control.dist
+Does this mean there is an issue with my setup? Should theming affect whether the application starts correctly?

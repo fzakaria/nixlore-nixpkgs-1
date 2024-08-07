@@ -1,17 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.somweb: init at 1.1.0
-Date: Wed, 07 Aug 2024 10:20:42 +0000
-Message-ID: <332967.rc1706760017@nixpkgs.nixlore.dev>
-In-Reply-To: <332967.patch.b19db05d452e@nixpkgs.nixlore.dev>
-References: <332967@nixpkgs.nixlore.dev> <332967.patch.b19db05d452e@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Wed, 07 Aug 2024 10:20:55 +0000
+Message-ID: <332957.c2273131448@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332967#discussion_r1706760017
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2273131448
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/home-assistant/custom-components/somweb/default.nix b/pkgs/servers/home-assistant/custom-components/somweb/default.nix
+Useful link for those who want to quote the build log error for the upstream maintainers:
 
-Reformat this file
+https://hydra.nixos.org/jobset/nixpkgs/staging-next#tabs-jobs

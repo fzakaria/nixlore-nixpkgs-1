@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Treewide Nix reformat pass 1 [skip treewide]
-Date: Tue, 06 Aug 2024 19:03:01 +0000
-Message-ID: <322537.c2271953094@nixpkgs.nixlore.dev>
-In-Reply-To: <322537@nixpkgs.nixlore.dev>
-References: <322537@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] Development shell with a pinned nixfmt
+Date: Wed, 07 Aug 2024 01:41:45 +0000
+Message-ID: <322512.c2272458564@nixpkgs.nixlore.dev>
+In-Reply-To: <322512@nixpkgs.nixlore.dev>
+References: <322512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322537#issuecomment-2271953094
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322512#issuecomment-2272458564
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/formatting-team-meeting-2024-08-06/50222/1
+@alyssais Oh damn, yeah that's something that didn't occur to me in advance. Looks like `nix-shell . -A $pkg` works, which seems satisfactory to me. But we could also make `nix-shell -A pkgs.$pkg` work using `passthru.pkgs = import ./.` in `shell.nix`.

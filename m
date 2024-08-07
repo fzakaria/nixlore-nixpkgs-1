@@ -1,54 +1,36 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/68] python312Packages.pyhomeworks: 0.0.6 -> 1.1.0
-Date: Wed, 07 Aug 2024 21:25:28 +0000
-Message-ID: <333095.patch.d65319e64ed9@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/68] python312Packages.pylutron: 0.2.13 -> 0.2.15
+Date: Wed, 07 Aug 2024 21:25:29 +0000
+Message-ID: <333095.patch.193a32d75dec@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/d65319e64ed989e587f8efa9b49f4e04560c8f26
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/193a32d75decd5303010b4a461bf0880c28e7e8a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/thecynic/pylutron/releases/tag/0.2.14
+https://github.com/thecynic/pylutron/releases/tag/0.2.15
 ---
- .../python-modules/pyhomeworks/default.nix         | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pylutron/default.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/pyhomeworks/default.nix b/pkgs/development/python-modules/pyhomeworks/default.nix
-index 13aad86b2121..5cb1d95c26d1 100644
---- a/pkgs/development/python-modules/pyhomeworks/default.nix
-+++ b/pkgs/development/python-modules/pyhomeworks/default.nix
-@@ -3,20 +3,28 @@
-   buildPythonPackage,
-   fetchPypi,
-   pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "pyhomeworks";
--  version = "0.0.6";
--  format = "setuptools";
-+  version = "1.1.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    sha256 = "Eqbm8274B2hBuF+mREe8lqGhpzZExPJ29jzvwB5RNR8=";
-+    hash = "sha256-9S0SYn4e/qaCRgdwlU4gPaj0eKAQJrYigvAP6eaPzRM=";
+diff --git a/pkgs/development/python-modules/pylutron/default.nix b/pkgs/development/python-modules/pylutron/default.nix
+index 5bbc8577b89a..f051004a490c 100644
+--- a/pkgs/development/python-modules/pylutron/default.nix
++++ b/pkgs/development/python-modules/pylutron/default.nix
+@@ -29,7 +29,10 @@ buildPythonPackage rec {
+     description = "Python library for controlling a Lutron RadioRA 2 system";
+     homepage = "https://github.com/thecynic/pylutron";
+     changelog = "https://github.com/thecynic/pylutron/releases/tag/${version}";
+-    license = with licenses; [ mit ];
++    license = with licenses; [
++      mit
++      psfl
++    ];
+     maintainers = with maintainers; [ fab ];
    };
- 
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools~=69.2.0" "setuptools"
-+  '';
-+
-+  build-system = [ setuptools ];
-+
-   # Project has no real tests
-   doCheck = false;
- 
+ }

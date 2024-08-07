@@ -1,15 +1,27 @@
-From: "teto" <teto@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] makeFontsConf: accept 'includes'
-Date: Wed, 07 Aug 2024 13:11:09 +0000
-Message-ID: <324516.merged.1723036269@nixpkgs.nixlore.dev>
-In-Reply-To: <324516@nixpkgs.nixlore.dev>
-References: <324516@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stardust-xr-server: init at 0.44.1
+Date: Wed, 07 Aug 2024 18:06:42 +0000
+Message-ID: <324375.rc1707587640@nixpkgs.nixlore.dev>
+In-Reply-To: <324375.rc1665128842@nixpkgs.nixlore.dev>
+References: <324375@nixpkgs.nixlore.dev> <324375.rc1665128842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324516
-X-GitHub-Login: teto
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324375#discussion_r1707587640
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as c55536c53c35746e38fc9ab6040993a795cea9db.
+> diff --git a/pkgs/by-name/st/stardust-xr-server/package.nix b/pkgs/by-name/st/stardust-xr-server/package.nix
+> @@ -0,0 +1,101 @@
+> [...]
+> +      "stardust-xr-0.14.1" = "sha256-fmRb46s0Ec8wnoerBh4JCv1WKz2of1YW+YGwy0Gr/yQ=";
+> +    };
+> +  };
+> +  nativeBuildInputs = [
+> +    cmake
+> +    pkg-config
+> +    llvmPackages.libcxxClang
+> +  ];
+
+Not according to `nixfmt-rfc-style`.

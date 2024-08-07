@@ -1,37 +1,20 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] xwayland: 24.1.1 -> 24.1.2
-Date: Wed, 07 Aug 2024 20:57:50 +0000
-Message-ID: <333083.patch.796d1b3e85d7@nixpkgs.nixlore.dev>
-In-Reply-To: <333083@nixpkgs.nixlore.dev>
-References: <333083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] {tor,mullvad}-browser: 13.5.1 -> 13.5.2
+Date: Wed, 07 Aug 2024 20:58:19 +0000
+Message-ID: <333084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333083/commits/796d1b3e85d77f6c49c313d27dfcd2569b13c4d2
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333084
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://lists.x.org/archives/xorg/2024-August/061710.html
----
- pkgs/servers/x11/xorg/xwayland.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #332833.
 
-diff --git a/pkgs/servers/x11/xorg/xwayland.nix b/pkgs/servers/x11/xorg/xwayland.nix
-index f7a3328d25a3..ecca983c5d7d 100644
---- a/pkgs/servers/x11/xorg/xwayland.nix
-+++ b/pkgs/servers/x11/xorg/xwayland.nix
-@@ -49,11 +49,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "xwayland";
--  version = "24.1.1";
-+  version = "24.1.2";
- 
-   src = fetchurl {
-     url = "mirror://xorg/individual/xserver/${pname}-${version}.tar.xz";
--    hash = "sha256-cSW+4LEDNYBdf1ulffqjWaeFCvGmhSTx2Xs2J0GlGDI=";
-+    hash = "sha256-FB63bn5CKjZhwIeCxwvkCTEIR1UELARQbg2X3UY+99I=";
-   };
- 
-   postPatch = ''
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333084
+base-commit: 0ec40869d52f68a5a27017a3a62a01a8965a3038

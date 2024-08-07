@@ -1,65 +1,52 @@
-From: "bennyandresen" <bennyandresen@users.noreply.github.com>
+From: "ajor" <ajor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: babashka v1.3.191 breaks when running print-deps --format classpath
-Date: Wed, 07 Aug 2024 16:47:22 +0000
-Message-ID: <333029@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] bpftrace: Source from "bpftrace" instead of "iovisor"
+Date: Wed, 07 Aug 2024 16:49:44 +0000
+Message-ID: <333030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333029
-X-GitHub-Login: bennyandresen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333030
+X-GitHub-Login: ajor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-Steps to reproduce the behavior at the moment:
-```
-$ nix run github:nixos/nixpkgs/nixos-unstable#babashka -- --version
-babashka v1.3.191
-$ nix run github:nixos/nixpkgs/nixos-unstable#babashka -- print-deps --format classpath
-Clojure tools not yet in expected location: /nix/store/bgvczncbcr3gidd8bk38kl1l2a655fn3-babashka-1.3.190/clojure_tools/clojure-tools-1.11.3.1463.jar
-Exception in thread "main" java.io.FileNotFoundException: /nix/store/bgvczncbcr3gidd8bk38kl1l2a655fn3-babashka-1.3.190/clojure_tools/TRANSACTION_START (Read-only file system)
-        at java.base@22.0.2/java.io.FileOutputStream.open0(Native Method)
-        at java.base@22.0.2/java.io.FileOutputStream.open(FileOutputStream.java:289)
-        at java.base@22.0.2/java.io.FileOutputStream.<init>(FileOutputStream.java:230)
-        at clojure.java.io$fn__11619.invokeStatic(io.clj:230)
-[...]
-```
-### Expected behavior
-```
-$ nix run github:nixos/nixpkgs/release-24.05#babashka -- --version
-babashka v1.3.190
-$ nix run github:nixos/nixpkgs/release-24.05#babashka -- print-deps --format classpath
-src:/home/benny/.gitlibs/libs/babashka/babashka.core/52a6037bd4b632bffffb04394fb4efd0cdab6b1e/src:/home/benny/.m2/repository/babashka/babashka.curl/0.1.2/babashka.curl-0.1.2.jar:/home/
-benny/.m2/repository/babashka/fs/0.4.19/fs-0.4.19.jar:/home/benny/.m2/repository/babashka/process/0.5.21/process-0.5.21.jar:[...]
-```
-### Additional context
-This also affects the downstream package `clojure-lsp` when running `clojure-lsp diagonistics`
 
-Please note the clojure-tools location in the Exception trace in v1.3.191 is attempting to load the clojure-tools in v1.3.190.
-So I think this issue disappears when babashka releases an additional version that is packaged in nixpkgs when clojure-tools isn't bumped upstream.
+## Description of changes
 
-### Notify maintainers
-@DerGuteMoritz @bhougland18 @thiagokokada @jlesquembre
+The bpftrace repository moved to its own GitHub organisation earlier in the year. The old iovisor links (https://github.com/iovisor/bpftrace) redirect to the new org (https://github.com/bpftrace/bpftrace), so nothing was broken - this change is just cosmetic.
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.8.12, NixOS, 24.05 (Uakari), 24.05.20240805.883180e`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(benny): `""`
- - channels(root): `""`
- - nixpkgs: `/nix/store/79j6vc975md1w3f2fgli3xw657zyxxyc-source`
-```
+Links were updated in the bpftrace repository already: https://github.com/bpftrace/bpftrace/pull/2980
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/333029
+GitHub: https://github.com/NixOS/nixpkgs/pull/333030
+base-commit: 1914a451ca667b2caff7493661a3093a956628c8

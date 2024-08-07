@@ -1,22 +1,15 @@
-From: "kfollesdal" <kfollesdal@users.noreply.github.com>
+From: "LovingMelody" <LovingMelody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] pyhton3Packages.databricks-sql-connector: Fix broken
-Date: Wed, 07 Aug 2024 13:40:53 +0000
-Message-ID: <331732.c2273505389@nixpkgs.nixlore.dev>
-In-Reply-To: <331732@nixpkgs.nixlore.dev>
-References: <331732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_6_8,linux_6_9: remove
+Date: Wed, 07 Aug 2024 13:42:00 +0000
+Message-ID: <331717.c2273507748@nixpkgs.nixlore.dev>
+In-Reply-To: <331717@nixpkgs.nixlore.dev>
+References: <331717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331732#issuecomment-2273505389
-X-GitHub-Login: kfollesdal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331717#issuecomment-2273507748
+X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331732` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- databricks-sql-cli
-- databricks-sql-cli.dist
-- python311Packages.databricks-sql-connector
-- python311Packages.databricks-sql-connector.dist
+It's merged to master with 6.9 as the target package

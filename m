@@ -1,40 +1,17 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "wildwestrom" <wildwestrom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slurm: 23.11.7.1 -> 23.11.9.1
-Date: Wed, 07 Aug 2024 08:57:29 +0000
-Message-ID: <332950.patch.4ca0cbe0ba75@nixpkgs.nixlore.dev>
-In-Reply-To: <332950@nixpkgs.nixlore.dev>
-References: <332950@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] spatialite-tools: add missing libz dependency
+Date: Wed, 07 Aug 2024 09:00:32 +0000
+Message-ID: <332727.c2272976609@nixpkgs.nixlore.dev>
+In-Reply-To: <332727@nixpkgs.nixlore.dev>
+References: <332727@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332950/commits/4ca0cbe0ba75accd711a465851d188b7dc1169fe
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332727#issuecomment-2272976609
+X-GitHub-Login: wildwestrom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/computing/slurm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+@afh Thanks for guiding me through this. Never thought I'd be involved (albeit in a small way) in such a big project, let alone one I rely on every day.
 
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index 4c247126144f..61a9aa98bfe2 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "slurm";
--  version = "23.11.7.1";
-+  version = "23.11.9.1";
- 
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     repo = "slurm";
-     # The release tags use - instead of .
-     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
--    hash = "sha256-TR2dZXdM8SgBD8C/CHe8Zadh2xAzbtb4hgOfhCXkF0M=";
-+    hash = "sha256-LPv+1/cJbN1jrG0lGlIX1xg+1iBtWIGMsPoY3AhfcQM=";
-   };
- 
-   outputs = [ "out" "dev" ];
+I don't really know how things work around here, when should this get into nixos unstable?

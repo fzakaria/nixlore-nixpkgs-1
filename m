@@ -1,19 +1,24 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] forgejo: refactor to support multiple versions, 7.0.5 -> 8.0.0, forgejo-lts: init at 7.0.6
-Date: Wed, 07 Aug 2024 03:46:59 +0000
-Message-ID: <331187.c2272559216@nixpkgs.nixlore.dev>
-In-Reply-To: <331187@nixpkgs.nixlore.dev>
-References: <331187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pywebcopy: init at 7.0.2
+Date: Wed, 07 Aug 2024 07:06:33 +0000
+Message-ID: <331157.c2272770979@nixpkgs.nixlore.dev>
+In-Reply-To: <331157@nixpkgs.nixlore.dev>
+References: <331157@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331187#issuecomment-2272559216
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331157#issuecomment-2272770979
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > The file [it's complaining about](https://github.com/NixOS/nixpkgs/actions/runs/10172939034/job/28136256440?pr=331187) is `generic.nix`, a file that has been renamed and isn't new.
-> 
-> At least according to the github view, generic.nix is considered a new file and package.nix is just a modification. I'd say just go ahead and format it in that case since history is likely lost anyway.
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Yeah, if Git can't detect the rename (though the sensitivity can also be adjusted locally), there's no way to distinguish it from a new file, reformatting seems good :)
+Result of `nixpkgs-review pr 331157` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+4 packages built:
+
+- python311Packages.pywebcopy
+- python311Packages.pywebcopy.dist
+- python312Packages.pywebcopy
+- python312Packages.pywebcopy.dist

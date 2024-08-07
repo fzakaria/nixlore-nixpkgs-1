@@ -1,80 +1,81 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 45/68] python312Packages.py-madvr2: init at 1.6.29
-Date: Wed, 07 Aug 2024 21:25:53 +0000
-Message-ID: <333095.patch.e5d572be2b84@nixpkgs.nixlore.dev>
+Subject: [PATCH 46/68] python312Packages.iottycloud: init at 0.1.3
+Date: Wed, 07 Aug 2024 21:25:54 +0000
+Message-ID: <333095.patch.245206ce7d69@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/e5d572be2b84096a94c359f528a70b829c53b3c2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/245206ce7d6922ced3a01aac634b4f6b0a507f8c
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py-madvr2/default.nix      | 41 +++++++++++++++++++
+ .../python-modules/iottycloud/default.nix     | 42 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-madvr2/default.nix
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/iottycloud/default.nix
 
-diff --git a/pkgs/development/python-modules/py-madvr2/default.nix b/pkgs/development/python-modules/py-madvr2/default.nix
+diff --git a/pkgs/development/python-modules/iottycloud/default.nix b/pkgs/development/python-modules/iottycloud/default.nix
 new file mode 100644
-index 000000000000..1018978cd338
+index 000000000000..bd710c5e3cb8
 --- /dev/null
-+++ b/pkgs/development/python-modules/py-madvr2/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/iottycloud/default.nix
+@@ -0,0 +1,42 @@
 +{
++  aiohttp,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  hatchling,
 +  lib,
-+  pytest-asyncio,
 +  pytestCheckHook,
-+  setuptools,
++  requests,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "py-madvr2";
-+  version = "1.6.29";
++  pname = "iottycloud";
++  version = "0.1.3";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "iloveicedgreentea";
-+    repo = "py-madvr";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-ibgmUpHSmOr5glSZPIJXTBDlEnQoWtmJzmEGsggQxnk=";
++    owner = "pburgio";
++    repo = "iottyCloud";
++    # https://github.com/pburgio/iottyCloud/issues/1
++    rev = "c328cc497bf58a1da148ea88e309129177d69af0";
++    hash = "sha256-G06kvp4VG0OmZxDqvKnMJ+uD+6i5BFL/Iuke4vOdO/k=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ hatchling ];
 +
-+  pythonImportsCheck = [ "madvr" ];
++  dependencies = [ aiohttp ];
++
++  pythonImportsCheck = [ "iottycloud" ];
 +
 +  nativeCheckInputs = [
-+    pytest-asyncio
 +    pytestCheckHook
++    requests
 +  ];
 +
-+  # https://github.com/iloveicedgreentea/py-madvr/issues/12
-+  doCheck = false;
-+
 +  meta = {
-+    changelog = "https://github.com/iloveicedgreentea/py-madvr/releases/tag/${version}";
-+    description = "Control MadVR Envy over IP";
-+    homepage = "https://github.com/iloveicedgreentea/py-madvr";
-+    license = lib.licenses.mit;
++    changelog = "https://github.com/pburgio/iottyCloud/releases/tag/v${version}";
++    description = "Python library to interact with iotty CloudApi";
++    homepage = "https://github.com/pburgio/iottyCloud";
++    license = lib.licenses.agpl3Only;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9c61aad1c16e..355b5b610d0f 100644
+index 355b5b610d0f..1259945ebb59 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10922,6 +10922,8 @@ self: super: with self; {
+@@ -6052,6 +6052,8 @@ self: super: with self; {
  
-   py-dormakaba-dkey = callPackage ../development/python-modules/py-dormakaba-dkey { };
+   iotawattpy = callPackage ../development/python-modules/iotawattpy { };
  
-+  py-madvr2 = callPackage ../development/python-modules/py-madvr2 { };
++  iottycloud = callPackage ../development/python-modules/iottycloud { };
 +
-   py-nightscout = callPackage ../development/python-modules/py-nightscout { };
+   iowait = callPackage ../development/python-modules/iowait { };
  
-   py-partiql-parser = callPackage ../development/python-modules/py-partiql-parser { };
+   ipadic = callPackage ../development/python-modules/ipadic { };

@@ -1,53 +1,37 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/41] python3Packages.langchain-chroma: 0.2.9 -> 0.1.2
+Subject: [PATCH 1/1] vdrPlugins.softhddevice: 2.3.6 -> 2.3.7
 Date: Wed, 07 Aug 2024 06:31:26 +0000
-Message-ID: <332915.patch.2dfc7e07be98@nixpkgs.nixlore.dev>
-In-Reply-To: <332915@nixpkgs.nixlore.dev>
-References: <332915@nixpkgs.nixlore.dev>
+Message-ID: <332916.patch.54da69fc9a8d@nixpkgs.nixlore.dev>
+In-Reply-To: <332916@nixpkgs.nixlore.dev>
+References: <332916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332915/commits/2dfc7e07be98cfe3da3b79c6e924f731556be4cc
-X-GitHub-Login: shivaraj-bh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332916/commits/54da69fc9a8d378166873231e59fdd624cee7f64
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 44e67b69f8fa8e6c50501b9ab9a98726015cdf3e)
 ---
- .../python-modules/langchain-chroma/default.nix       | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+ pkgs/applications/video/vdr/softhddevice/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langchain-chroma/default.nix b/pkgs/development/python-modules/langchain-chroma/default.nix
-index 8afb70b1a467..2331babc4d7e 100644
---- a/pkgs/development/python-modules/langchain-chroma/default.nix
-+++ b/pkgs/development/python-modules/langchain-chroma/default.nix
-@@ -12,14 +12,14 @@
- 
- buildPythonPackage rec {
-   pname = "langchain-chroma";
--  version = "0.2.9";
-+  version = "0.1.2";
-   pyproject = true;
+diff --git a/pkgs/applications/video/vdr/softhddevice/default.nix b/pkgs/applications/video/vdr/softhddevice/default.nix
+index 6d5e7c0342dc..afce9a79d0ab 100644
+--- a/pkgs/applications/video/vdr/softhddevice/default.nix
++++ b/pkgs/applications/video/vdr/softhddevice/default.nix
+@@ -14,12 +14,12 @@
+ }:
+ stdenv.mkDerivation rec {
+   pname = "vdr-softhddevice";
+-  version = "2.3.6";
++  version = "2.3.7";
  
    src = fetchFromGitHub {
-     owner = "langchain-ai";
-     repo = "langchain";
--    rev = "refs/tags/langchain-core==${version}";
--    hash = "sha256-/BUn/NxaE9l3VY6dPshr1JJaHTGzn9NMQhSQ2De65Jg=";
-+    rev = "refs/tags/langchain-chroma==${version}";
-+    hash = "sha256-PQ3bepiAqzWhQdKofQSzQKxRrwI6dxBfSNV91462aJE=";
+     owner = "ua0lnj";
+     repo = "vdr-plugin-softhddevice";
+-    sha256 = "sha256-T3OG93Bx1RVyXeqkNJvhOSGojZHIWT3DHHEIzUoykds=";
++    sha256 = "sha256-gn1Z3pw8f0Tpo8Ot0hP9+p/KbK/EGOInE34BCH3aVp0=";
+     rev = "v${version}";
    };
  
-   sourceRoot = "${src.name}/libs/partners/chroma";
-@@ -44,8 +44,9 @@ buildPythonPackage rec {
-   };
- 
-   meta = {
--    description = "Build context-aware reasoning applications";
--    homepage = "https://github.com/langchain-ai/langchain";
-+    changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-chroma==${version}";
-+    description = "Integration package connecting Chroma and LangChain";
-+    homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/chroma";
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ natsukium ];
-   };

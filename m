@@ -1,32 +1,32 @@
-From: "Tali Auster" <me@tali.network>
+From: "crabdancing" <crabdancing@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] alire: only indicate support for linux
-Date: Wed, 07 Aug 2024 22:20:50 +0000
-Message-ID: <333102.patch.01173b684956@nixpkgs.nixlore.dev>
-In-Reply-To: <333102@nixpkgs.nixlore.dev>
-References: <333102@nixpkgs.nixlore.dev>
+Subject: Package request: spree
+Date: Wed, 07 Aug 2024 22:25:46 +0000
+Message-ID: <333103@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333102/commits/01173b684956fec8e39377719560265adac393df
-X-GitHub-Login: atalii
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333103
+X-GitHub-Login: crabdancing
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes #332550
----
- pkgs/development/tools/build-managers/alire/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+**Project description**
 
-diff --git a/pkgs/development/tools/build-managers/alire/default.nix b/pkgs/development/tools/build-managers/alire/default.nix
-index cfa6e58ff3a0..3bd2eaf2ecd8 100644
---- a/pkgs/development/tools/build-managers/alire/default.nix
-+++ b/pkgs/development/tools/build-managers/alire/default.nix
-@@ -48,7 +48,7 @@ stdenv.mkDerivation (finalAttrs: {
-     changelog = "https://github.com/alire-project/alire/releases/tag/v${finalAttrs.version}";
-     license = lib.licenses.gpl3Only;
-     maintainers = with lib.maintainers; [ atalii ];
--    platforms = lib.platforms.unix;
-+    platforms = lib.platforms.linux;
-     mainProgram = "alr";
-   };
- })
+An open source eCommerce platform giving you full control and customizability. Modular and API-first. Written in Ruby.
+
+**Metadata**
+
+* homepage URL: https://spreecommerce.org/
+* source URL: https://github.com/spree/spree
+* license: bsd
+* platforms: x86_64-linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333103

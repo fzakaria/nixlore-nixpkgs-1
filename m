@@ -1,21 +1,20 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: project-slippi/Ishiiruka (not in nixpkgs)
-Date: Wed, 07 Aug 2024 17:57:28 +0000
-Message-ID: <332856.c2274025166@nixpkgs.nixlore.dev>
-In-Reply-To: <332856@nixpkgs.nixlore.dev>
-References: <332856@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] nixos/tailscale: add extraSetFlags to configure daemon
+Date: Wed, 07 Aug 2024 17:59:13 +0000
+Message-ID: <333049@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332856#issuecomment-2274025166
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333049
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> this feels like a nixpkgs issue because there's a change in behaviour of the build system
+Bot-based backport to `release-24.05`, triggered by a label in #309551.
 
-Sure but this issue is way too vague to do anything about and the only error I can see is package-internal.
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-> Do you have any suggestions on where to go next?
-
-I'd recommend you create a post in the NixOS discourse. If you'd discover the root cause to be in Nixpkgs, you can open an issue with specific info of course.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333049
+base-commit: 2a942f3f2daa8d2ef9d7c9734c45f247f8611874

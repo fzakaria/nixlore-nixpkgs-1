@@ -1,57 +1,59 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] pmix: put substitution & wrapping in install & fixup respectively
-Date: Wed, 07 Aug 2024 15:58:11 +0000
-Message-ID: <333016.patch.7c189828223f@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] pmix: enable on all platforms
+Date: Wed, 07 Aug 2024 15:58:12 +0000
+Message-ID: <333016.patch.3019956f12fd@nixpkgs.nixlore.dev>
 In-Reply-To: <333016@nixpkgs.nixlore.dev>
 References: <333016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333016/commits/7c189828223f55f7fc07a01bc6d860e44918f690
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333016/commits/3019956f12fd4c2936e8e33ceb203909d52aa9b1
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Make it match the same pattern as in openmpi.
+Disable multiple outputs on non Linux platforms, and don't perform
+wrapper-data substitution on non-Linux platforms.
 ---
- pkgs/development/libraries/pmix/default.nix | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ pkgs/development/libraries/pmix/default.nix | 8 +++++++-
+ 1 file changed, 7 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/pmix/default.nix b/pkgs/development/libraries/pmix/default.nix
-index 95ef2610841a..2f4a616f76e3 100644
+index 2f4a616f76e3..ed3496b45852 100644
 --- a/pkgs/development/libraries/pmix/default.nix
 +++ b/pkgs/development/libraries/pmix/default.nix
-@@ -80,11 +80,11 @@ stdenv.mkDerivation (finalAttrs: {
+@@ -33,6 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   outputs = [
+     "out"
++  ] ++ lib.optionals stdenv.isLinux [
+     "dev"
+   ];
+ 
+@@ -80,6 +81,11 @@ stdenv.mkDerivation (finalAttrs: {
      moveToOutput "bin/pmixcc" "''${!outputDev}"
      moveToOutput "share/pmix/pmixcc-wrapper-data.txt" "''${!outputDev}"
  
--    # The path to the pmixcc-wrapper-data.txt is hard coded and
--    # points to $out instead of dev. Use wrapper to fix paths.
--    wrapProgram "''${!outputDev}"/bin/pmixcc \
--      --set PMIX_INCLUDEDIR "''${!outputDev}"/include \
--      --set PMIX_PKGDATADIR "''${!outputDev}"/share/pmix
-+    # Pin the compiler to the current version in a cross compiler friendly way.
-+    # Same pattern as for openmpi (see https://github.com/NixOS/nixpkgs/pull/58964#discussion_r275059427).
-+    substituteInPlace "''${!outputDev}"/share/pmix/pmixcc-wrapper-data.txt \
-+      --replace-fail compiler=gcc \
-+        compiler=${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}cc
++    ''
++    # From some reason the Darwin build doesn't include this file, so we
++    # currently disable this substitution for any non-Linux platform, until a
++    # Darwin user will care enough about this cross platform fix.
++    + lib.optionalString stdenv.isLinux ''
+     # Pin the compiler to the current version in a cross compiler friendly way.
+     # Same pattern as for openmpi (see https://github.com/NixOS/nixpkgs/pull/58964#discussion_r275059427).
+     substituteInPlace "''${!outputDev}"/share/pmix/pmixcc-wrapper-data.txt \
+@@ -88,6 +94,7 @@ stdenv.mkDerivation (finalAttrs: {
    '';
  
    postFixup = ''
-@@ -92,11 +92,11 @@ stdenv.mkDerivation (finalAttrs: {
++  '' + lib.optionalString (lib.elem "dev" finalAttrs.outputs) ''
+     # The build info (parameters to ./configure) are hardcoded
      # into the library. This clears all references to $dev/include.
      remove-references-to -t "''${!outputDev}" $(readlink -f $out/lib/libpmix.so)
- 
--    # Pin the compiler to the current version in a cross compiler friendly way.
--    # Same pattern as for openmpi (see https://github.com/NixOS/nixpkgs/pull/58964#discussion_r275059427).
--    substituteInPlace "''${!outputDev}"/share/pmix/pmixcc-wrapper-data.txt \
--      --replace-fail compiler=gcc \
--        compiler=${targetPackages.stdenv.cc}/bin/${targetPackages.stdenv.cc.targetPrefix}cc
-+    # The path to the pmixcc-wrapper-data.txt is hard coded and
-+    # points to $out instead of dev. Use wrapper to fix paths.
-+    wrapProgram "''${!outputDev}"/bin/pmixcc \
-+      --set PMIX_INCLUDEDIR "''${!outputDev}"/include \
-+      --set PMIX_PKGDATADIR "''${!outputDev}"/share/pmix
-   '';
- 
-   enableParallelBuilding = true;
+@@ -109,6 +116,5 @@ stdenv.mkDerivation (finalAttrs: {
+       markuskowa
+       doronbehar
+     ];
+-    platforms = lib.platforms.linux;
+   };
+ })

@@ -1,27 +1,23 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "justinas" <justinas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] maintainers: add phanirithvij, init distrobox-tui, gh-i, gitcs, go-mtree, gup
-Date: Wed, 07 Aug 2024 16:11:10 +0000
-Message-ID: <332765.rc1707360433@nixpkgs.nixlore.dev>
-In-Reply-To: <332765.rc1706857309@nixpkgs.nixlore.dev>
-References: <332765@nixpkgs.nixlore.dev> <332765.rc1706857309@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Wed, 07 Aug 2024 16:11:15 +0000
+Message-ID: <332957.c2273831546@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332765#discussion_r1707360433
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2273831546
+X-GitHub-Login: justinas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/di/distrobox-tui/package.nix b/pkgs/by-name/di/distrobox-tui/package.nix
-> @@ -0,0 +1,32 @@
-> [...]
-> +    hash = "sha256-J5stvhUNaU9YMczE56vC5bw2g67zsdVWiCi8k6KV/pU=";
-> +  };
-> +
-> +  vendorHash = "sha256-F7X3FBM/F0uPxbM3en0sk9a58O/meKnVsASgIlL7FCo=";
-> +
-> +  ldflags = [
-> +    "-s"
-> +    "-w"
+> teleport_15
 
-done
+I am somewhat inept in navigating Hydra. Could someone help me confirm whether `teleport_15` is actually broken because of the Rust bump?
+
+The last real failure I could find using the link in https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2273131448 is [this one](https://hydra.nixos.org/build/265096848), which seems specific to `x86_64-darwin` and caused by nodejs failing to compile, if I'm reading this right.
+
+Teleport 15.3.7 [does seem to be using a problematic version of the `time` crate](https://github.com/gravitational/teleport/blob/v15.3.7/Cargo.lock#L2735).
+
+Edit: confirmed locally that it does not build.

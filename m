@@ -1,15 +1,19 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "jtbx" <jtbx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] python3Packages.moviepy: replace youtube-dl with yt-dlp
-Date: Wed, 07 Aug 2024 22:49:16 +0000
-Message-ID: <332781.merged.1723070956@nixpkgs.nixlore.dev>
-In-Reply-To: <332781@nixpkgs.nixlore.dev>
-References: <332781@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chawan: 0-unstable-2024-07-14 -> 0-unstable-2024-08-03
+Date: Wed, 07 Aug 2024 23:07:17 +0000
+Message-ID: <332960.r2226333156@nixpkgs.nixlore.dev>
+In-Reply-To: <332960@nixpkgs.nixlore.dev>
+References: <332960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332781
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332960#pullrequestreview-2226333156
+X-GitHub-Login: jtbx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 7cec143201c32c4937f2c153af4a9f28a3d9bec1.
+Approved.
+
+Tested on x86_64-linux
+
+Reviewed-by: jtbx <jtbx@users.noreply.github.com>

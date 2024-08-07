@@ -1,51 +1,45 @@
-From: "LeSuisse" <LeSuisse@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wpa_supplicant: revert commit breaking authentication when brcmfmac is used
-Date: Wed, 07 Aug 2024 21:15:29 +0000
-Message-ID: <333091@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wpa_supplicant: revert commit breaking authentication when brcmfmac is used
+Date: Wed, 07 Aug 2024 21:15:30 +0000
+Message-ID: <333091.patch.af5b477ad82f@nixpkgs.nixlore.dev>
+In-Reply-To: <333091@nixpkgs.nixlore.dev>
+References: <333091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333091
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333091/commits/af5b477ad82f878d1e08bf0a49b6a123190f80ca
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 See https://bugzilla.redhat.com/show_bug.cgi?id=2302577 for more context.
-
-Fedora did something similar: https://src.fedoraproject.org/rpms/wpa_supplicant/c/a5b0db1716b7b4e63a297dcb5b10e98317c54205?branch=rawhide
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/os-specific/linux/wpa_supplicant/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333091
-base-commit: fe5f0fdd59faf83794a9583618ec848c7336ed94
+diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+index f163978b9512..617eadbcc59f 100644
+--- a/pkgs/os-specific/linux/wpa_supplicant/default.nix
++++ b/pkgs/os-specific/linux/wpa_supplicant/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, openssl, pkg-config, libnl
++{ lib, stdenv, fetchurl, fetchpatch, openssl, pkg-config, libnl
+ , nixosTests, wpa_supplicant_gui
+ , dbusSupport ? !stdenv.hostPlatform.isStatic, dbus
+ , withReadline ? true, readline
+@@ -16,6 +16,15 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-kS6gb3TjCo42+7aAZNbN/yGNjVkdsPxddd7myBrH/Ao=";
+   };
+ 
++  patches = [
++    (fetchpatch {
++      name = "revert-change-breaking-auth-broadcom.patch";
++      url = "https://w1.fi/cgit/hostap/patch/?id=41638606054a09867fe3f9a2b5523aa4678cbfa5";
++      hash = "sha256-X6mBbj7BkW66aYeSCiI3JKBJv10etLQxaTRfRgwsFmM=";
++      revert = true;
++    })
++  ];
++
+   # TODO: Patch epoll so that the dbus actually responds
+   # TODO: Figure out how to get privsep working, currently getting SIGBUS
+   extraConfig = ''

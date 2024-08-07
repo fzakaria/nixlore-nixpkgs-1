@@ -1,32 +1,38 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] deepin.dde-application-manager: use wrapQtAppsNoGuiHook to avoid propagating qtwayland
-Date: Wed, 07 Aug 2024 14:54:58 +0000
-Message-ID: <333012.patch.132f1387c728@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] pineapple-pictures: let wrapQtAppsHook propagate qtwayland
+Date: Wed, 07 Aug 2024 14:54:59 +0000
+Message-ID: <333012.patch.6b308caa3932@nixpkgs.nixlore.dev>
 In-Reply-To: <333012@nixpkgs.nixlore.dev>
 References: <333012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012/commits/132f1387c7281ffb24507b7eab3465f21db261aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012/commits/6b308caa3932b0096615a4fc3869eb363dba9062
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: eclairevoyant <contactmeongithubinstead@proton.me>
 ---
- pkgs/desktops/deepin/core/dde-application-manager/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/applications/graphics/pineapple-pictures/default.nix | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/pkgs/desktops/deepin/core/dde-application-manager/default.nix b/pkgs/desktops/deepin/core/dde-application-manager/default.nix
-index bb4a2c299ae3..c754b367f595 100644
---- a/pkgs/desktops/deepin/core/dde-application-manager/default.nix
-+++ b/pkgs/desktops/deepin/core/dde-application-manager/default.nix
-@@ -21,7 +21,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [
-     cmake
-     pkg-config
--    qt6Packages.wrapQtAppsHook
-+    qt6Packages.wrapQtAppsNoGuiHook
-   ];
+diff --git a/pkgs/applications/graphics/pineapple-pictures/default.nix b/pkgs/applications/graphics/pineapple-pictures/default.nix
+index 87df464090ef..24b448b61a91 100644
+--- a/pkgs/applications/graphics/pineapple-pictures/default.nix
++++ b/pkgs/applications/graphics/pineapple-pictures/default.nix
+@@ -2,7 +2,6 @@
+ , stdenv
+ , fetchFromGitHub
+ , qtsvg
+-, qtwayland
+ , qttools
+ , exiv2
+ , wrapQtAppsHook
+@@ -28,7 +27,6 @@ stdenv.mkDerivation (finalAttrs: {
  
    buildInputs = [
+     qtsvg
+-    qtwayland
+     exiv2
+   ];
+ 

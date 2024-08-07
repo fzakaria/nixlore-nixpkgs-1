@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "xave" <xave@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 24.1.6 -> 24.2.1, now with 100% less Libgbm Thing(tm)
-Date: Wed, 07 Aug 2024 17:44:40 +0000
-Message-ID: <332413.c2274000530@nixpkgs.nixlore.dev>
-In-Reply-To: <332413@nixpkgs.nixlore.dev>
-References: <332413@nixpkgs.nixlore.dev>
+Subject: Re: `alire` tool fails to build on aarch64-darwin
+Date: Wed, 07 Aug 2024 17:59:42 +0000
+Message-ID: <332550.c2274028789@nixpkgs.nixlore.dev>
+In-Reply-To: <332550@nixpkgs.nixlore.dev>
+References: <332550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332413#issuecomment-2274000530
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332550#issuecomment-2274028789
+X-GitHub-Login: xave
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updated to 24.2.0-rc4, also updated the libgbm patch to severely simplify the loading logic.
+Sounds good. The impetus for this was this cool project called `septum` (see: https://github.com/NixOS/nixpkgs/issues/332555). Seems like a good excuse to code this idea up in a more cross-platform language.

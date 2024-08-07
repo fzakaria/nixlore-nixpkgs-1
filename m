@@ -1,43 +1,40 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/68] python312Packages.aioairzone-cloud: 0.5.5 -> 0.6.1
-Date: Wed, 07 Aug 2024 21:25:10 +0000
-Message-ID: <333095.patch.d3b5c8d43a88@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/68] python312Packages.aioautomower: 2024.6.4 -> 2024.7.3
+Date: Wed, 07 Aug 2024 21:25:11 +0000
+Message-ID: <333095.patch.004157a551ff@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/d3b5c8d43a885648d536c64e17a6c01516899c29
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/004157a551ff248f2d0cfce27279e1e906eaadb0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Noltari/aioairzone-cloud/releases/tag/0.6.1
 ---
- .../development/python-modules/aioairzone-cloud/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/aioautomower/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioairzone-cloud/default.nix b/pkgs/development/python-modules/aioairzone-cloud/default.nix
-index 27567cab2e23..56efb548aa09 100644
---- a/pkgs/development/python-modules/aioairzone-cloud/default.nix
-+++ b/pkgs/development/python-modules/aioairzone-cloud/default.nix
-@@ -9,16 +9,16 @@
+diff --git a/pkgs/development/python-modules/aioautomower/default.nix b/pkgs/development/python-modules/aioautomower/default.nix
+index 19744f9aa3ba..39fe9d62672b 100644
+--- a/pkgs/development/python-modules/aioautomower/default.nix
++++ b/pkgs/development/python-modules/aioautomower/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "aioairzone-cloud";
--  version = "0.5.5";
-+  version = "0.6.1";
+   pname = "aioautomower";
+-  version = "2024.6.4";
++  version = "2024.7.3";
    pyproject = true;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.11";
- 
-   src = fetchFromGitHub {
-     owner = "Noltari";
-     repo = "aioairzone-cloud";
+   disabled = pythonOlder "3.11";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "Thomas55555";
+     repo = "aioautomower";
      rev = "refs/tags/${version}";
--    hash = "sha256-8IMEolbeXzqUHo139B9hu4FwelLZ4ENEDLHcaUjU/KE=";
-+    hash = "sha256-0aqY8Bg/kDSaNGSQ8hrlUQpfwYM3sVxQHm75/khgRTM=";
+-    hash = "sha256-v+wg/2JRBJ0VgRYOey92WGwVzHmxU9h/ev2oICefaMg=";
++    hash = "sha256-tjdpQglhg78DsmtIHo5QDsP1U8f0fnaasF0IYUtrGh4=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''

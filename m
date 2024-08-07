@@ -1,19 +1,29 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nf-core: init at 2.12.1
-Date: Wed, 07 Aug 2024 05:29:15 +0000
-Message-ID: <286496.rc1706401642@nixpkgs.nixlore.dev>
-In-Reply-To: <286496.rc1704177595@nixpkgs.nixlore.dev>
-References: <286496@nixpkgs.nixlore.dev> <286496.rc1704177595@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2024 05:33:43 +0000
+Message-ID: <286496.c2272652865@nixpkgs.nixlore.dev>
+In-Reply-To: <286496@nixpkgs.nixlore.dev>
+References: <286496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286496#discussion_r1706401642
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286496#issuecomment-2272652865
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/nf/nf-core/default.nix b/pkgs/by-name/nf/nf-core/default.nix
+> > Please try to understand yourself and fix the CI errors before pushing new revisions to the PR.
+> 
+> I think I understand myself, what I don't understand is how to run the CI locally.
 
-> No. Just add it to `all-packages.nix`. [`master`/doc/languages-frameworks/python.section.md#topythonapplication-function-topythonapplication-function](https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md?rgh-link-date=2024-08-07T05%3A18%3A36Z#topythonapplication-function-topythonapplication-function)
+What do you mean by understand yourself? :) Running ofborg locally is a bit non-trivial, see [this](https://github.com/NixOS/ofborg?tab=readme-ov-file#how-does-ofborg-call-nix-instantiate). Running the `pkgs/by-name` check is easier, and usually it spots most issues that ofborg would have spotted, but much faster. See:
 
-@natsukium are you saying that adding a line to `all-packages.nix` is preferred over adding a 2 lines file to a file in `pkgs/by-name`? I disagree.
+https://github.com/NixOS/nixpkgs/blob/716fcced479ce995c5918b388bc07d4cc67341d2/pkgs/by-name/README.md?plain=1#L111-L120
+
+> If you'd prefer I turned this back to a draft, let me know.
+
+It won't make much of a difference, since such indicated severe CI errors should make people avoid merging this.
+
+>  But I've been appreciative of the feedback I've received from pushing new commits to the PR.
+
+You are welcome :).

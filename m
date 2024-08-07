@@ -1,57 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 58/68] python312Packages.elmax-api: add missing websocket dependency
-Date: Wed, 07 Aug 2024 21:26:06 +0000
-Message-ID: <333095.patch.271e44ed67bb@nixpkgs.nixlore.dev>
+Subject: [PATCH 59/68] python312Packages.blinkpy: fix tests with aiohttp 3.10
+Date: Wed, 07 Aug 2024 21:26:07 +0000
+Message-ID: <333095.patch.c9ac92c4e69d@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/271e44ed67bb576c2094faa0390f8e24437b45af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/c9ac92c4e69d7e30c297406d6525e9f9d1a6155f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-and make it a PEP517 build with appropriate lingo.
 ---
- pkgs/development/python-modules/elmax-api/default.nix | 9 +++++++--
- 1 file changed, 7 insertions(+), 2 deletions(-)
+ .../python-modules/blinkpy/default.nix            | 15 ++++++++++++++-
+ 1 file changed, 14 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/elmax-api/default.nix b/pkgs/development/python-modules/elmax-api/default.nix
-index ad963e7e3d3f..27b168986339 100644
---- a/pkgs/development/python-modules/elmax-api/default.nix
-+++ b/pkgs/development/python-modules/elmax-api/default.nix
-@@ -2,16 +2,18 @@
+diff --git a/pkgs/development/python-modules/blinkpy/default.nix b/pkgs/development/python-modules/blinkpy/default.nix
+index 014b7d15b9e3..00c36c80de63 100644
+--- a/pkgs/development/python-modules/blinkpy/default.nix
++++ b/pkgs/development/python-modules/blinkpy/default.nix
+@@ -2,8 +2,10 @@
    lib,
    buildPythonPackage,
    fetchFromGitHub,
-+  setuptools,
-   httpx,
-   pyjwt,
-   pythonOlder,
-+  websockets,
-   yarl,
- }:
- 
- buildPythonPackage rec {
-   pname = "elmax-api";
-   version = "0.0.5";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -22,9 +24,12 @@ buildPythonPackage rec {
-     hash = "sha256-57pmmH7f893H71CMhdnahvbN/5F2yfrVZ6MFpYQ4+mQ=";
++  fetchpatch2,
+   aiofiles,
+   aiohttp,
++  pytest-asyncio,
+   pytestCheckHook,
+   python-dateutil,
+   python-slugify,
+@@ -27,6 +29,14 @@ buildPythonPackage rec {
+     hash = "sha256-MWXOxE0nxBFhkAWjy7qFPhv4AO6VjGf+fAiyaWXeiX8=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
++  patches = [
++    (fetchpatch2 {
++      # Fix tests with aiohttp 3.10+
++      url = "https://github.com/fronzbot/blinkpy/commit/e2c747b5ad295424b08ff4fb03204129155666fc.patch";
++      hash = "sha256-FapgAZcKBWqtAPjRl2uOFgnYPoWq6UU88XGLO7oCmDI=";
++    })
++  ];
 +
-+  dependencies = [
-     httpx
-     pyjwt
-+    websockets
-     yarl
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace ', "wheel~=0.40.0"' "" \
+@@ -44,7 +54,10 @@ buildPythonPackage rec {
+     sortedcontainers
    ];
  
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytestCheckHook
++  ];
+ 
+   pythonImportsCheck = [
+     "blinkpy"

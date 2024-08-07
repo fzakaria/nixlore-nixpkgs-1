@@ -1,15 +1,26 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: 3.2.10 -> 3.2.12
-Date: Wed, 07 Aug 2024 14:43:30 +0000
-Message-ID: <332497.c2273647602@nixpkgs.nixlore.dev>
-In-Reply-To: <332497@nixpkgs.nixlore.dev>
-References: <332497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.podman: 5.0.0 -> 5.2.0
+Date: Wed, 07 Aug 2024 14:52:39 +0000
+Message-ID: <332417.c2273667484@nixpkgs.nixlore.dev>
+In-Reply-To: <332417@nixpkgs.nixlore.dev>
+References: <332417@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332497#issuecomment-2273647602
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332417#issuecomment-2273667484
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@fee1-dead Review this please.
+Result of `nixpkgs-review pr 332417` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- ansible-builder (python312Packages.ansible-builder)
+- ansible-builder.dist (python312Packages.ansible-builder.dist)
+- ansible-navigator (python312Packages.ansible-navigator)
+- ansible-navigator.dist (python312Packages.ansible-navigator.dist)
+- python311Packages.podman
+- python311Packages.podman.dist
+- python312Packages.podman
+- python312Packages.podman.dist

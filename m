@@ -1,51 +1,37 @@
-From: "Adda0" <Adda0@users.noreply.github.com>
+From: =?utf-8?q?David_Chocholat=C3=BD?= <chocholaty.david@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] anytype: 0.41.1 -> 0.42.3
-Date: Wed, 07 Aug 2024 21:17:53 +0000
-Message-ID: <333094@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] anytype: 0.41.1 -> 0.42.3
+Date: Wed, 07 Aug 2024 21:17:54 +0000
+Message-ID: <333094.patch.a887b4e1ecdb@nixpkgs.nixlore.dev>
+In-Reply-To: <333094@nixpkgs.nixlore.dev>
+References: <333094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333094/commits/a887b4e1ecdb6afdad295cbfe7b2d4852c88bf28
 X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR updates Anytype to 0.42.3, a new 0.42.X release with additional bug fixes. The PR replaces the now outdated Anytype update PR #331663 which can be subsequently closed.
-
-Main update [0.42.0 changelog](https://community.anytype.io/t/anytype-desktop-0-42-0-released/22993) and additional bug fixes [0.42.3 changelog](https://community.anytype.io/t/hotfix-0-42-3-shipped/23150/).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/an/anytype/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333094
-base-commit: fe5f0fdd59faf83794a9583618ec848c7336ed94
+diff --git a/pkgs/by-name/an/anytype/package.nix b/pkgs/by-name/an/anytype/package.nix
+index fa00dee192ee..1f315abd6461 100644
+--- a/pkgs/by-name/an/anytype/package.nix
++++ b/pkgs/by-name/an/anytype/package.nix
+@@ -2,12 +2,12 @@
+ 
+ let
+   pname = "anytype";
+-  version = "0.41.1";
++  version = "0.42.3";
+   name = "Anytype-${version}";
+   src = fetchurl {
+     url = "https://github.com/anyproto/anytype-ts/releases/download/v${version}/${name}.AppImage";
+     name = "Anytype-${version}.AppImage";
+-    hash = "sha256-z/Htqq2HgCKNPzF81/nvLK/32KuMUYdHRTQbM8hZSIw=";
++    hash = "sha256-4Tz080lNQXqTq+LEax4fYV27/DDSRUalpkO46KZ1ay8=";
+   };
+   appimageContents = appimageTools.extractType2 { inherit name src; };
+ in appimageTools.wrapType2 {

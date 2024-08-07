@@ -1,13 +1,13 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] openmpi: fix build on darwin
-Date: Wed, 07 Aug 2024 15:44:29 +0000
-Message-ID: <332983.rc1707303185@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2024 15:48:06 +0000
+Message-ID: <332983.rc1707310816@nixpkgs.nixlore.dev>
 In-Reply-To: <332983.rc1707091616@nixpkgs.nixlore.dev>
 References: <332983@nixpkgs.nixlore.dev> <332983.rc1707091616@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332983#discussion_r1707303185
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332983#discussion_r1707310816
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,10 +23,6 @@ Content-Transfer-Encoding: 8bit
 > +    ++ lib.optionals stdenv.isLinux [
 > +    "--with-pmix=${lib.getDev pmix}"
 
-> To be honest, I can not see that benefit. For me this just means more maintenance effort, to make sure this also builds on darwin.
+> You know it builds with both, because they are the same
 
-You are making sure it also builds fine on Darwin when you are building `openmpi` on Darwin, because you are building it from the submodule.
-
-> ... (where it is not even needed). Do we know if openmpi even builds with the internal pmix on Darwin?
-
-You know it builds with both, because they are the same - up to minor mismatches between the `pmix` release _we_ build, and the one that was used as the submodule when `openmpi` was released.
+What I actually meant is: does openmpi build the internal pmix if no `--with-pmix` is specified or is it simply disabled on darwin per default?

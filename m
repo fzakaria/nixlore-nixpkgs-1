@@ -1,96 +1,90 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 39/68] python312Packages.pyseventeentrack: init at 1.0.0
-Date: Wed, 07 Aug 2024 21:25:47 +0000
-Message-ID: <333095.patch.e54aee570053@nixpkgs.nixlore.dev>
+Subject: [PATCH 40/68] python312Packages.pycountry-convert: init at 0.7.2
+Date: Wed, 07 Aug 2024 21:25:48 +0000
+Message-ID: <333095.patch.44e19a2f9294@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/e54aee570053619f089237839cb109f1607760cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/44e19a2f92944bcc403a923b30fbd537b20e8c15
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../pyseventeentrack/default.nix              | 57 +++++++++++++++++++
+ .../pycountry-convert/default.nix             | 51 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/pyseventeentrack/default.nix
+ 2 files changed, 53 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pycountry-convert/default.nix
 
-diff --git a/pkgs/development/python-modules/pyseventeentrack/default.nix b/pkgs/development/python-modules/pyseventeentrack/default.nix
+diff --git a/pkgs/development/python-modules/pycountry-convert/default.nix b/pkgs/development/python-modules/pycountry-convert/default.nix
 new file mode 100644
-index 000000000000..8433e5590eea
+index 000000000000..7dda05c909ad
 --- /dev/null
-+++ b/pkgs/development/python-modules/pyseventeentrack/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/pycountry-convert/default.nix
+@@ -0,0 +1,51 @@
 +{
-+  aiohttp,
-+  aresponses,
-+  attrs,
-+  buildPythonPackage,
-+  fetchFromGitHub,
-+  fetchpatch2,
 +  lib,
-+  poetry-core,
-+  pytestCheckHook,
-+  pytz,
++  buildPythonPackage,
++  fetchPypi,
++  setuptools,
++  pycountry,
++  repoze-lru,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pyseventeentrack";
-+  version = "1.0.0";
++  pname = "pycountry-convert";
++  version = "0.7.2";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "shaiu";
-+    repo = "pyseventeentrack";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-J5pYtJrEvShRXE/NwbYdmcUhCc5dmDZmJWS550NvRD0=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-CV0xD3Rr8qXvcTs6gu6iiicmIoYiN2Wx576KXE+n6bk=";
 +  };
 +
-+  patches = [
-+    # https://github.com/shaiu/pyseventeentrack/pull/4
-+    (fetchpatch2 {
-+      name = "use-poetry-core.patch";
-+      url = "https://github.com/shaiu/pyseventeentrack/commit/6feef4fb29544933836de0a9c06bf85e5105c8bf.patch";
-+      hash = "sha256-l6lHWRAoRhYouNT43nb7fYA4RMsmC6rCJOKYTJN8vAU=";
-+    })
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail "pytest-runner" ""
++  '';
++
++  build-system = [ setuptools ];
++
++  pythonRemoveDeps = [
++    "pprintpp"
++    "pytest"
++    "pytest-cov"
++    "repoze-lru"
++    "pytest-mock"
 +  ];
 +
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    aiohttp
-+    attrs
-+    pytz
++  propagatedBuildInputs = [
++    pycountry
++    repoze-lru
 +  ];
 +
-+  pythonImportsCheck = [ "pyseventeentrack" ];
++  pythonImportsCheck = [ "pycountry_convert" ];
 +
-+  nativeCheckInputs = [
-+    aresponses
-+    pytestCheckHook
-+  ];
++  # upstream has no tests
++  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/shaiu/pyseventeentrack/releases/tag/v${version}";
-+    description = "Simple Python API for 17track.net";
-+    homepage = "https://github.com/shaiu/pyseventeentrack";
++    description = "Python conversion functions between ISO country codes, countries, and continents";
++    homepage = "https://github.com/jefftune/pycountry-convert";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d424dd6e8d91..673d67b142aa 100644
+index 673d67b142aa..189b52c8c6f4 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12209,6 +12209,8 @@ self: super: with self; {
+@@ -11148,6 +11148,8 @@ self: super: with self; {
  
-   pyserial = callPackage ../development/python-modules/pyserial { };
+   pycountry = callPackage ../development/python-modules/pycountry { };
  
-+  pyseventeentrack = callPackage ../development/python-modules/pyseventeentrack { };
++  pycountry-convert = callPackage ../development/python-modules/pycountry-convert { };
 +
-   pysftp = callPackage ../development/python-modules/pysftp { };
+   pycparser = callPackage ../development/python-modules/pycparser { };
  
-   pyshp = callPackage ../development/python-modules/pyshp { };
+   py-canary = callPackage ../development/python-modules/py-canary { };

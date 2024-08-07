@@ -1,40 +1,18 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] caido: 0.39 -> 0.40
-Date: Wed, 07 Aug 2024 08:16:44 +0000
-Message-ID: <332941.patch.c0ed08eafc14@nixpkgs.nixlore.dev>
-In-Reply-To: <332941@nixpkgs.nixlore.dev>
-References: <332941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update of Spotube
+Date: Wed, 07 Aug 2024 08:17:08 +0000
+Message-ID: <332884.c2272892688@nixpkgs.nixlore.dev>
+In-Reply-To: <332884@nixpkgs.nixlore.dev>
+References: <332884@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332941/commits/c0ed08eafc14d54137577a78dfe4c0ad4edf6205
-X-GitHub-Login: D3vil0p3r
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332884#issuecomment-2272892688
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ca/caido/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hi, thanks for the PR.
+Please ensure to follow the guidelines in https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#how-to-create-pull-requests, particularly the base branch and the commit guidelines. If rebasing, ensure to follow the gudelines there, please do _not_ just change the target branch on the PR.
 
-diff --git a/pkgs/by-name/ca/caido/package.nix b/pkgs/by-name/ca/caido/package.nix
-index 97d3d5b99d3c..59cffb1328f3 100644
---- a/pkgs/by-name/ca/caido/package.nix
-+++ b/pkgs/by-name/ca/caido/package.nix
-@@ -15,14 +15,14 @@ let
-     "cli"
-     "desktop"
-   ];
--  version = "0.39.0";
-+  version = "0.40.0";
-   cli = fetchurl {
-     url = "https://storage.googleapis.com/caido-releases/v${version}/caido-cli-v${version}-linux-x86_64.tar.gz";
--    hash = "sha256-I8UF2rzIKfpcrxyvDa4AReWDIHOKTCj3ERaWhG1xGG0=";
-+    hash = "sha256-G8sg+3Cp9QkSiiZ810z4jCfGvEJUFLorKT0JmHrO6Ao=";
-   };
-   desktop = fetchurl {
-     url = "https://storage.googleapis.com/caido-releases/v${version}/caido-desktop-v${version}-linux-x86_64.AppImage";
--    hash = "sha256-KYQck2+YYPLJN3L6qchacjyVyyXR3nmJDTX5GPB4WvI=";
-+    hash = "sha256-iNhitCNc221pYwcG+07GvP+bnTdtQGFjsloQ5Pth2l0=";
-   };
-   appimageContents = appimageTools.extractType2 {
-     inherit pname version;
+Additionally, the hashes will need to be updated.

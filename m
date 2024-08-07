@@ -1,60 +1,91 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 59/68] python312Packages.blinkpy: fix tests with aiohttp 3.10
-Date: Wed, 07 Aug 2024 21:26:07 +0000
-Message-ID: <333095.patch.c9ac92c4e69d@nixpkgs.nixlore.dev>
+Subject: [PATCH 60/68] python312Packages.aiohttp-fast-url-dispatcher: drop
+Date: Wed, 07 Aug 2024 21:26:08 +0000
+Message-ID: <333095.patch.dfb8bb472c60@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/c9ac92c4e69d7e30c297406d6525e9f9d1a6155f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/dfb8bb472c60ed430b118769bf9b26af46f3f01d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The improvement is included in aiohttp 3.10.0.
 ---
- .../python-modules/blinkpy/default.nix            | 15 ++++++++++++++-
- 1 file changed, 14 insertions(+), 1 deletion(-)
+ .../aiohttp-fast-url-dispatcher/default.nix   | 51 -------------------
+ pkgs/top-level/python-packages.nix            |  2 -
+ 2 files changed, 53 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/aiohttp-fast-url-dispatcher/default.nix
 
-diff --git a/pkgs/development/python-modules/blinkpy/default.nix b/pkgs/development/python-modules/blinkpy/default.nix
-index 014b7d15b9e3..00c36c80de63 100644
---- a/pkgs/development/python-modules/blinkpy/default.nix
-+++ b/pkgs/development/python-modules/blinkpy/default.nix
-@@ -2,8 +2,10 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
-   aiofiles,
-   aiohttp,
-+  pytest-asyncio,
-   pytestCheckHook,
-   python-dateutil,
-   python-slugify,
-@@ -27,6 +29,14 @@ buildPythonPackage rec {
-     hash = "sha256-MWXOxE0nxBFhkAWjy7qFPhv4AO6VjGf+fAiyaWXeiX8=";
-   };
+diff --git a/pkgs/development/python-modules/aiohttp-fast-url-dispatcher/default.nix b/pkgs/development/python-modules/aiohttp-fast-url-dispatcher/default.nix
+deleted file mode 100644
+index 60cf4e1ee4e8..000000000000
+--- a/pkgs/development/python-modules/aiohttp-fast-url-dispatcher/default.nix
++++ /dev/null
+@@ -1,51 +0,0 @@
+-{
+-  lib,
+-  aiohttp,
+-  buildPythonPackage,
+-  fetchFromGitHub,
+-  poetry-core,
+-  pytest-asyncio,
+-  pytestCheckHook,
+-  pythonOlder,
+-}:
+-
+-buildPythonPackage rec {
+-  pname = "aiohttp-fast-url-dispatcher";
+-  version = "0.3.1";
+-  pyproject = true;
+-
+-  disabled = pythonOlder "3.8";
+-
+-  src = fetchFromGitHub {
+-    owner = "bdraco";
+-    repo = "aiohttp-fast-url-dispatcher";
+-    rev = "refs/tags/v${version}";
+-    hash = "sha256-RBS17LhbaAOxFYGjmoEyrq2DCEHeZNpkITPDdCd7Jk0=";
+-  };
+-
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace " --cov=aiohttp_fast_url_dispatcher --cov-report=term-missing:skip-covered" ""
+-  '';
+-
+-  nativeBuildInputs = [ poetry-core ];
+-
+-  pythonRelaxDeps = [ "aiohttp" ];
+-
+-  propagatedBuildInputs = [ aiohttp ];
+-
+-  nativeCheckInputs = [
+-    pytest-asyncio
+-    pytestCheckHook
+-  ];
+-
+-  pythonImportsCheck = [ "aiohttp_fast_url_dispatcher" ];
+-
+-  meta = with lib; {
+-    description = "Faster URL dispatcher for aiohttp";
+-    homepage = "https://github.com/bdraco/aiohttp-fast-url-dispatcher";
+-    changelog = "https://github.com/bdraco/aiohttp-fast-url-dispatcher/blob/${src.rev}/CHANGELOG.md";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ fab ];
+-  };
+-}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 70d15f316379..ce467ca80a4b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -245,8 +245,6 @@ self: super: with self; {
  
-+  patches = [
-+    (fetchpatch2 {
-+      # Fix tests with aiohttp 3.10+
-+      url = "https://github.com/fronzbot/blinkpy/commit/e2c747b5ad295424b08ff4fb03204129155666fc.patch";
-+      hash = "sha256-FapgAZcKBWqtAPjRl2uOFgnYPoWq6UU88XGLO7oCmDI=";
-+    })
-+  ];
-+
-   postPatch = ''
-     substituteInPlace pyproject.toml \
-       --replace ', "wheel~=0.40.0"' "" \
-@@ -44,7 +54,10 @@ buildPythonPackage rec {
-     sortedcontainers
-   ];
+   aiohttp-cors = callPackage ../development/python-modules/aiohttp-cors { };
  
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytest-asyncio
-+    pytestCheckHook
-+  ];
+-  aiohttp-fast-url-dispatcher = callPackage ../development/python-modules/aiohttp-fast-url-dispatcher { };
+-
+   aiohttp-fast-zlib = callPackage ../development/python-modules/aiohttp-fast-zlib { };
  
-   pythonImportsCheck = [
-     "blinkpy"
+   aiohttp-isal = callPackage ../development/python-modules/aiohttp-isal { };

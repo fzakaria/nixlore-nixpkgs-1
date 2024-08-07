@@ -1,39 +1,31 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] pmix: don't use with lib; in meta
-Date: Wed, 07 Aug 2024 15:58:07 +0000
-Message-ID: <333016.patch.9c6f3ae8ae1a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] pmix: add doronbehar to maintainers
+Date: Wed, 07 Aug 2024 15:58:08 +0000
+Message-ID: <333016.patch.4a17df26e4f2@nixpkgs.nixlore.dev>
 In-Reply-To: <333016@nixpkgs.nixlore.dev>
 References: <333016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333016/commits/9c6f3ae8ae1a8f0bf4fd8df5fb5c9c85460dd7a1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333016/commits/4a17df26e4f24130b31b63eef1c2ab1a65a2bdfd
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/pmix/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/libraries/pmix/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/pmix/default.nix b/pkgs/development/libraries/pmix/default.nix
-index 3f12be268c5e..b3b761b2ff5d 100644
+index b3b761b2ff5d..5ce6dfd7cba5 100644
 --- a/pkgs/development/libraries/pmix/default.nix
 +++ b/pkgs/development/libraries/pmix/default.nix
-@@ -78,12 +78,12 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   enableParallelBuilding = true;
- 
--  meta = with lib; {
-+  meta = {
+@@ -82,7 +82,7 @@ stdenv.mkDerivation (finalAttrs: {
      description = "Process Management Interface for HPC environments";
      homepage = "https://openpmix.github.io/";
--    license = licenses.bsd3;
--    maintainers = [ maintainers.markuskowa ];
--    platforms = platforms.linux;
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ markuskowa ];
-+    platforms = lib.platforms.linux;
+     license = lib.licenses.bsd3;
+-    maintainers = with lib.maintainers; [ markuskowa ];
++    maintainers = with lib.maintainers; [ markuskowa doronbehar ];
+     platforms = lib.platforms.linux;
    };
  })
- 

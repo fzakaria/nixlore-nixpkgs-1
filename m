@@ -1,88 +1,78 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 47/68] python312Packages.elevenlabs: init at 1.6.1
-Date: Wed, 07 Aug 2024 21:25:55 +0000
-Message-ID: <333095.patch.d9910c17aab1@nixpkgs.nixlore.dev>
+Subject: [PATCH 48/68] python312Packages.pyblu: init at 0.4.0
+Date: Wed, 07 Aug 2024 21:25:56 +0000
+Message-ID: <333095.patch.285168dc7308@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/d9910c17aab10b5b914d637340f964ea2e7aafd4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/285168dc7308152d57add18caba681ec419bb0b3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/elevenlabs/default.nix     | 49 +++++++++++++++++++
+ .../python-modules/pyblu/default.nix          | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/elevenlabs/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyblu/default.nix
 
-diff --git a/pkgs/development/python-modules/elevenlabs/default.nix b/pkgs/development/python-modules/elevenlabs/default.nix
+diff --git a/pkgs/development/python-modules/pyblu/default.nix b/pkgs/development/python-modules/pyblu/default.nix
 new file mode 100644
-index 000000000000..6061f54c214b
+index 000000000000..14b6c1d10de6
 --- /dev/null
-+++ b/pkgs/development/python-modules/elevenlabs/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/pyblu/default.nix
+@@ -0,0 +1,39 @@
 +{
++  aiohttp,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  httpx,
++  fetchPypi,
 +  lib,
 +  poetry-core,
-+  pydantic,
-+  pydantic-core,
-+  requests,
-+  typing-extensions,
-+  websockets,
++  xmltodict,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "elevenlabs";
-+  version = "1.6.1";
++  pname = "pyblu";
++  version = "0.4.0";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "elevenlabs";
-+    repo = "elevenlabs-python";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-IjsAd2QLYFbYRFQoZgcrKNxBUbD6+mILKkwH6E/mjyU=";
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-qMbwrRD7ZUsHHOLF9yPvAxiTmJ8vJX1cyHX+4ONtsQ8=";
 +  };
 +
 +  build-system = [ poetry-core ];
 +
 +  dependencies = [
-+    httpx
-+    pydantic
-+    pydantic-core
-+    requests
-+    typing-extensions
-+    websockets
++    aiohttp
++    xmltodict
 +  ];
 +
-+  pythonImportsCheck = [ "elevenlabs" ];
++  pythonImportsCheck = [ "pyblu" ];
 +
-+  # tests access the API on the internet
++  # no tests on PyPI, no tags on GitHub
++  # https://github.com/LouisChrist/pyblu/issues/19
 +  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/elevenlabs/elevenlabs-python/releases/tag/v${version}";
-+    description = "Official Python API for ElevenLabs Text to Speech";
-+    homepage = "https://github.com/elevenlabs/elevenlabs-python";
++    description = "BluOS API client";
++    homepage = "https://github.com/LouisChrist/pyblu";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 1259945ebb59..0bb039f2e9f3 100644
+index 0bb039f2e9f3..9999d60ef224 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -3872,6 +3872,8 @@ self: super: with self; {
+@@ -11064,6 +11064,8 @@ self: super: with self; {
  
-   elevate = callPackage ../development/python-modules/elevate { };
+   pybloom-live = callPackage ../development/python-modules/pybloom-live { };
  
-+  elevenlabs = callPackage ../development/python-modules/elevenlabs { };
++  pyblu = callPackage ../development/python-modules/pyblu { };
 +
-   eliot = callPackage ../development/python-modules/eliot { };
- 
-   eliqonline = callPackage ../development/python-modules/eliqonline { };
+   pybluez = callPackage ../development/python-modules/pybluez {
+     inherit (pkgs) bluez;
+   };

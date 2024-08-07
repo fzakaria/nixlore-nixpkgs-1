@@ -1,51 +1,82 @@
-From: "DanielSidhion" <DanielSidhion@users.noreply.github.com>
+From: "DS" <commits@sidhion.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/tigerbeetle: add docs on upgrading, add more systemd hardening
-Date: Wed, 07 Aug 2024 04:59:54 +0000
-Message-ID: <332899@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/tigerbeetle: add docs on upgrading, add more systemd hardening
+Date: Wed, 07 Aug 2024 04:59:55 +0000
+Message-ID: <332899.patch.ed222602684c@nixpkgs.nixlore.dev>
+In-Reply-To: <332899@nixpkgs.nixlore.dev>
+References: <332899@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332899/commits/ed222602684c1736786a896f2b20a796f635f8a1
 X-GitHub-Login: DanielSidhion
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-With the update to tigerbeetle 0.15.4 in #332867, it's important to have a docs section on upgrading tigerbeetle on NixOS (even if the upgrade will essentially be hands-free).
-
-This PR also adds more systemd hardening parameters to the tigerbeetle service.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/databases/tigerbeetle.md |  7 +++++
+ .../services/databases/tigerbeetle.nix        | 26 +++++++++++++------
+ 2 files changed, 25 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332899
-base-commit: 1ad3e6c069d724b9d83781f8828e1bcf61383d84
+diff --git a/nixos/modules/services/databases/tigerbeetle.md b/nixos/modules/services/databases/tigerbeetle.md
+index 12d920e7bcc7..7cf3bedda5e0 100644
+--- a/nixos/modules/services/databases/tigerbeetle.md
++++ b/nixos/modules/services/databases/tigerbeetle.md
+@@ -35,3 +35,10 @@ Note that the TigerBeetle module won't open any firewall ports automatically, so
+ 
+ A complete list of options for TigerBeetle can be found [here](#opt-services.tigerbeetle.enable).
+ 
++## Upgrading {#module-services-tigerbeetle-upgrading}
++
++Usually, TigerBeetle's [upgrade process](https://docs.tigerbeetle.com/operating/upgrading) only requires replacing the binary used for the servers.
++This is not directly possible with NixOS since the new binary will be located at a different place in the Nix store.
++
++However, since TigerBeetle is managed through systemd on NixOS, the only action you need to take when upgrading is to make sure the version of TigerBeetle you're upgrading to supports upgrades from the version you're currently running.
++This information will be on the [release notes](https://github.com/tigerbeetle/tigerbeetle/releases) for the version you're upgrading to.
+diff --git a/nixos/modules/services/databases/tigerbeetle.nix b/nixos/modules/services/databases/tigerbeetle.nix
+index a9c7a24250a6..7b512055e44e 100644
+--- a/nixos/modules/services/databases/tigerbeetle.nix
++++ b/nixos/modules/services/databases/tigerbeetle.nix
+@@ -42,8 +42,8 @@ in
+       };
+ 
+       cacheGridSize = mkOption {
+-        type = types.strMatching "[0-9]+(K|M|G)B";
+-        default = "1GB";
++        type = types.strMatching "[0-9]+(K|M|G)iB";
++        default = "1GiB";
+         description = ''
+           The grid cache size.
+           The grid cache acts like a page cache for TigerBeetle.
+@@ -97,16 +97,26 @@ in
+         '';
+ 
+         serviceConfig = {
+-          Type = "exec";
+-
++          DevicePolicy = "closed";
+           DynamicUser = true;
++          ExecStart = "${lib.getExe cfg.package} start --cache-grid=${cfg.cacheGridSize} --addresses=${lib.escapeShellArg (builtins.concatStringsSep "," cfg.addresses)} ${replicaDataPath}";
++          LockPersonality = true;
++          ProtectClock = true;
++          ProtectControlGroups = true;
+           ProtectHome = true;
+-          DevicePolicy = "closed";
+-
++          ProtectHostname = true;
++          ProtectKernelLogs = true;
++          ProtectKernelModules = true;
++          ProtectKernelTunables = true;
++          ProtectProc = "noaccess";
++          ProtectSystem = "strict";
++          RestrictAddressFamilies = [ "AF_INET" "AF_INET6" ];
++          RestrictNamespaces = true;
++          RestrictRealtime = true;
++          RestrictSUIDSGID = true;
+           StateDirectory = "tigerbeetle";
+           StateDirectoryMode = 700;
+-
+-          ExecStart = "${lib.getExe cfg.package} start --cache-grid=${cfg.cacheGridSize} --addresses=${lib.escapeShellArg (builtins.concatStringsSep "," cfg.addresses)} ${replicaDataPath}";
++          Type = "exec";
+         };
+       };
+ 

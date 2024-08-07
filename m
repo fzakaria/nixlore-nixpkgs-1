@@ -1,20 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.15.1 -> 1.15.2
-Date: Wed, 07 Aug 2024 12:25:44 +0000
-Message-ID: <332984.c2273350794@nixpkgs.nixlore.dev>
-In-Reply-To: <332984@nixpkgs.nixlore.dev>
-References: <332984@nixpkgs.nixlore.dev>
+Subject: Re: `digikam` won't start with `QT_QPA_PLATFORM=wayland` anymore
+Date: Wed, 07 Aug 2024 12:26:34 +0000
+Message-ID: <332981.c2273352397@nixpkgs.nixlore.dev>
+In-Reply-To: <332981@nixpkgs.nixlore.dev>
+References: <332981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332984#issuecomment-2273350794
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332981#issuecomment-2273352397
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332984` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+I know this sounds really stupid, but this can be worked around by adding `qt6.qtwayland` to a package set.
 
-  2 packages built:
-
-- basedpyright
-- emacsPackages.lsp-bridge
+It could be added to the `digikam` expression, but it might make more sense to add it to the qt wrapper.

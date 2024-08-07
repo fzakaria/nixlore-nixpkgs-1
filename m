@@ -1,92 +1,59 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 29/68] python312Packages.systembridgeconnector: 4.0.4 -> 4.1.2
-Date: Wed, 07 Aug 2024 21:25:37 +0000
-Message-ID: <333095.patch.8311043f480c@nixpkgs.nixlore.dev>
+Subject: [PATCH 30/68] python312Packages.wled: 0.18.0 -> 0.20.1
+Date: Wed, 07 Aug 2024 21:25:38 +0000
+Message-ID: <333095.patch.e86826dd26c4@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/8311043f480c044009620f3ef7d195b23d8781f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/e86826dd26c4844642f5bf2b5a3b4522e1e10bab
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/timmo001/system-bridge-connector/compare/refs/tags/4.0.4...4.1.2
-
-Changelog: https://github.com/timmo001/system-bridge-connector/releases/tag/4.1.2
+https://github.com/frenck/python-wled/releases/tag/v0.20.1
 ---
- .../systembridgeconnector/default.nix         | 25 ++++++-------------
- 1 file changed, 8 insertions(+), 17 deletions(-)
+ pkgs/development/python-modules/wled/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/systembridgeconnector/default.nix b/pkgs/development/python-modules/systembridgeconnector/default.nix
-index d75f815cb0ad..1841c4ee733b 100644
---- a/pkgs/development/python-modules/systembridgeconnector/default.nix
-+++ b/pkgs/development/python-modules/systembridgeconnector/default.nix
-@@ -3,19 +3,20 @@
+diff --git a/pkgs/development/python-modules/wled/default.nix b/pkgs/development/python-modules/wled/default.nix
+index 0836376c679d..da752e20e369 100644
+--- a/pkgs/development/python-modules/wled/default.nix
++++ b/pkgs/development/python-modules/wled/default.nix
+@@ -7,6 +7,8 @@
    buildPythonPackage,
-   pythonOlder,
+   cachetools,
    fetchFromGitHub,
--  fetchpatch2,
-   setuptools,
-   aiohttp,
-   incremental,
-+  packaging,
-   systembridgemodels,
-   pytest-aiohttp,
-   pytest-socket,
-   pytestCheckHook,
-+  syrupy,
- }:
++  mashumaro,
++  orjson,
+   poetry-core,
+   pytest-asyncio,
+   pytest-xdist,
+@@ -19,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "systembridgeconnector";
--  version = "4.0.4";
-+  version = "4.1.2";
+   pname = "wled";
+-  version = "0.18.0";
++  version = "0.20.1";
    pyproject = true;
  
    disabled = pythonOlder "3.11";
-@@ -24,26 +25,20 @@ buildPythonPackage rec {
-     owner = "timmo001";
-     repo = "system-bridge-connector";
-     rev = "refs/tags/${version}";
--    hash = "sha256-Guh9qbRLp+b2SuFgBx7jf16vRShuHJBi3WOVn9Akce8=";
-+    hash = "sha256-uqE/KJnuNii2b3geB9jp8IxaeceuZVXdol7s3hP6z/Q=";
+@@ -28,7 +30,7 @@ buildPythonPackage rec {
+     owner = "frenck";
+     repo = "python-wled";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-0BJgbyDhCPFlHxlEry7Rh/j0nv3D3kRhIqCSW+Irhqk=";
++    hash = "sha256-n/Ot08x7G4ApHv0BUW106iubXmXeOqDQp7J8Bstgpc4=";
    };
  
--  patches = [
--    (fetchpatch2 {
--      url = "https://github.com/timmo001/system-bridge-connector/commit/25aa172775ee983dc4a29b8dda880aefbad70040.patch";
--      hash = "sha256-PedW1S1gZmWkS4sJBqSAx3aoA1KppYS5Xlhoaxqkcd4=";
--    })
--  ];
--
    postPatch = ''
-     substituteInPlace systembridgeconnector/_version.py \
-       --replace-fail ", dev=0" ""
-   '';
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiohttp
-     incremental
-+    packaging
-     systembridgemodels
+@@ -45,6 +47,8 @@ buildPythonPackage rec {
+     awesomeversion
+     backoff
+     cachetools
++    mashumaro
++    orjson
+     yarl
    ];
  
-@@ -53,11 +48,7 @@ buildPythonPackage rec {
-     pytest-aiohttp
-     pytest-socket
-     pytestCheckHook
--  ];
--
--  disabledTests = [
--    # ConnectionClosedException: Connection closed to server
--    "test_get_files"
-+    syrupy
-   ];
- 
-   meta = {

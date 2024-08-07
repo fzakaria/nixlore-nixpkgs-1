@@ -1,15 +1,27 @@
-From: "linuxmobile" <linuxmobile@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.146.5 -> 0.147.2
-Date: Wed, 07 Aug 2024 22:35:41 +0000
-Message-ID: <333027.c2274464916@nixpkgs.nixlore.dev>
-In-Reply-To: <333027@nixpkgs.nixlore.dev>
-References: <333027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] qt6.wrapQtAppsHook: propagate qtwayland, qtbase; qt6.wrapQtAppsNoGuiHook: init
+Date: Wed, 07 Aug 2024 22:37:41 +0000
+Message-ID: <333012.rc1708036909@nixpkgs.nixlore.dev>
+In-Reply-To: <333012.rc1707318035@nixpkgs.nixlore.dev>
+References: <333012@nixpkgs.nixlore.dev> <333012.rc1707318035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333027#issuecomment-2274464916
-X-GitHub-Login: linuxmobile
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012#discussion_r1708036909
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-waiting this <3
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -25,12 +25,14 @@ stdenv.mkDerivation {
+> [...]
+> -Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+> +Any Qt package should include `wrapQtAppsHook` (or `wrapQtAppsNoGuiHook`) in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+>  
+>  ::: {.note}
+> -Qt 6 graphical applications should also include `qtwayland` in `buildInputs` on Linux (but not on platforms e.g. Darwin, where `qtwayland` is not available), to ensure the Wayland platform plugin is available.
+>  
+> -This may become default in the future, see [NixOS/nixpkgs#269674](https://github.com/NixOS/nixpkgs/pull/269674).
+> +`wrapQtAppsHook` will propagate `qtwayland` to ensure the Wayland platform plugin is available. This is useful for graphical applications. On platforms that do not support qtwayland (e.g., Darwin), only `qtbase` will be propagated.
+
+I think the `qxcb` thing is like, bundled in to the base libraries, though? I’m not entirely sure. Gotcha re: GTK.

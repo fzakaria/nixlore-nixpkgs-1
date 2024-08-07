@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytrydan: 0.7.0 -> 0.8.0
-Date: Wed, 07 Aug 2024 11:25:58 +0000
-Message-ID: <331235.closed.1723029958@nixpkgs.nixlore.dev>
-In-Reply-To: <331235@nixpkgs.nixlore.dev>
-References: <331235@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] casadi: init at 3.6.6
+Date: Wed, 07 Aug 2024 11:47:29 +0000
+Message-ID: <331343.c2273280860@nixpkgs.nixlore.dev>
+In-Reply-To: <331343@nixpkgs.nixlore.dev>
+References: <331343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331235
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331343#issuecomment-2273280860
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Ok, this just broke after https://github.com/NixOS/nixpkgs/pull/327438 …

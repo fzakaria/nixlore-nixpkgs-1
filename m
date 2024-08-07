@@ -1,82 +1,86 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 36/68] python312Packages.pymicro-vad: init 1.0.1
-Date: Wed, 07 Aug 2024 21:25:44 +0000
-Message-ID: <333095.patch.1c299b4e8c9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 37/68] python312Packages.pynecil: init at 0.2.0
+Date: Wed, 07 Aug 2024 21:25:45 +0000
+Message-ID: <333095.patch.2d04810ae3fa@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/1c299b4e8c9c54263dd9194ff2c040f10c9c3c19
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/2d04810ae3fa78a9b09b6a9905a327c054760e20
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Self-contained voice activity detector.
 ---
- .../python-modules/pymicro-vad/default.nix    | 42 +++++++++++++++++++
+ .../python-modules/pynecil/default.nix        | 47 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymicro-vad/default.nix
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pynecil/default.nix
 
-diff --git a/pkgs/development/python-modules/pymicro-vad/default.nix b/pkgs/development/python-modules/pymicro-vad/default.nix
+diff --git a/pkgs/development/python-modules/pynecil/default.nix b/pkgs/development/python-modules/pynecil/default.nix
 new file mode 100644
-index 000000000000..00c2d546fedc
+index 000000000000..2066dc3ec02b
 --- /dev/null
-+++ b/pkgs/development/python-modules/pymicro-vad/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/pynecil/default.nix
+@@ -0,0 +1,47 @@
 +{
-+  lib,
++  bleak,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+
-+  # build-system
-+  pybind11,
-+  setuptools,
-+
-+  # tests
++  hatch-regex-commit,
++  hatchling,
++  lib,
++  pytest-asyncio,
++  pytest-cov-stub,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pymicro-vad";
-+  version = "1.0.1";
++  pname = "pynecil";
++  version = "0.2.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "rhasspy";
-+    repo = "pymicro-vad";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-wpsUy+f4eSGlq6L2FOtnA0qJgMh5ZdfiH31aaU61cVw=";
++    owner = "tr4nt0r";
++    repo = "pynecil";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-57TPgEC7NY75iVj31tdpCOrXUOcsFBy/4XltEHxlNFk=";
 +  };
 +
 +  build-system = [
-+    pybind11
-+    setuptools
++    hatch-regex-commit
++    hatchling
 +  ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  dependencies = [ bleak ];
 +
-+  pythonImportsCheck = [ "pymicro_vad" ];
++  pythonImportsCheck = [ "pynecil" ];
 +
-+  meta = with lib; {
-+    changelog = "https://github.com/rhasspy/pymicro-vad/releases/tag/${version}";
-+    description = "Self-contained voice activity detector";
-+    homepage = "https://github.com/rhasspy/pymicro-vad";
-+    license = licenses.asl20;
-+    maintainers = with maintainers; [ hexa ];
++  nativeCheckInputs = [
++    pytest-asyncio
++    pytest-cov-stub
++    pytestCheckHook
++  ];
++
++  meta = {
++    changelog = "https://github.com/tr4nt0r/pynecil/releases/tag/v${version}";
++    description = "Python library to communicate with Pinecil V2 soldering irons via Bluetooth";
++    homepage = "https://github.com/tr4nt0r/pynecil";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2db166c95e91..31a7f411148d 100644
+index 31a7f411148d..9b03a48fff1d 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -11748,6 +11748,8 @@ self: super: with self; {
+@@ -11826,6 +11826,8 @@ self: super: with self; {
+     inherit (pkgs) which;
+   };
  
-   pymetno = callPackage ../development/python-modules/pymetno { };
- 
-+  pymicro-vad = callPackage ../development/python-modules/pymicro-vad { };
++  pynecil = callPackage ../development/python-modules/pynecil { };
 +
-   pymicrobot = callPackage ../development/python-modules/pymicrobot { };
+   pynello = callPackage ../development/python-modules/pynello { };
  
-   pymiele = callPackage ../development/python-modules/pymiele { };
+   pynest2d = callPackage ../development/python-modules/pynest2d { };

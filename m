@@ -1,53 +1,57 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "Mihai Fufezan" <mihai@fufexan.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] hyprland: 0.41.2 -> 0.42.0; aquamarine: 0.2.0 -> 0.3.1
-Date: Wed, 07 Aug 2024 20:23:42 +0000
-Message-ID: <333074@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] aquamarine: 0.2.0 -> 0.3.1
+Date: Wed, 07 Aug 2024 20:23:43 +0000
+Message-ID: <333074.patch.6404fe89d602@nixpkgs.nixlore.dev>
+In-Reply-To: <333074@nixpkgs.nixlore.dev>
+References: <333074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333074
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333074/commits/6404fe89d602c9511c08f4978bcb214032cd3cfc
 X-GitHub-Login: fufexan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Hyprland changelog](https://github.com/hyprwm/Hyprland/releases/tag/v0.42.0)
-[Aquamarine changelog](github.com/hyprwm/aquamarine/releases/v0.3.0)
-
-TODO:
-- [x] update plugins
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/aq/aquamarine/package.nix | 10 ++++------
+ 1 file changed, 4 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333074
-base-commit: ad91a23e66f07f6ddabe43d4ff4303f0fa6b674d
+diff --git a/pkgs/by-name/aq/aquamarine/package.nix b/pkgs/by-name/aq/aquamarine/package.nix
+index b67af680d0ff..da7bb52a9dd6 100644
+--- a/pkgs/by-name/aq/aquamarine/package.nix
++++ b/pkgs/by-name/aq/aquamarine/package.nix
+@@ -22,13 +22,13 @@
+ }:
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "aquamarine";
+-  version = "0.2.0";
++  version = "0.3.1";
+ 
+   src = fetchFromGitHub {
+     owner = "hyprwm";
+     repo = "aquamarine";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-UKdFUKA/h6SeiXpQ06BSZkBJKDwFOFaGI3NtiuaDOhg=";
++    hash = "sha256-1RYuBS/CQhtyIeXrLDvGWJhuVG1kiQMG+aYaBkoGnEU=";
+   };
+ 
+   nativeBuildInputs = [
+@@ -62,9 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   cmakeBuildType = "RelWithDebInfo";
+ 
+-  passthru = {
+-    updateScript = nix-update-script { };
+-  };
++  passthru.updateScript = nix-update-script { };
+ 
+   meta = {
+     changelog = "https://github.com/hyprwm/aquamarine/releases/tag/${finalAttrs.version}";
+@@ -75,6 +73,6 @@ stdenv.mkDerivation (finalAttrs: {
+       fufexan
+       johnrtitor
+     ];
+-    platforms = lib.platforms.linux;
++    platforms = lib.platforms.linux ++ lib.platforms.freebsd;
+   };
+ })

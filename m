@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sendme: 0.12.0 -> 0.13.0
-Date: Wed, 07 Aug 2024 18:18:51 +0000
-Message-ID: <332900.merged.1723054731@nixpkgs.nixlore.dev>
-In-Reply-To: <332900@nixpkgs.nixlore.dev>
-References: <332900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goxlr-utility: 1.1.1 -> 1.1.1-unstable-2024-08-06
+Date: Wed, 07 Aug 2024 18:19:35 +0000
+Message-ID: <332757.c2274060947@nixpkgs.nixlore.dev>
+In-Reply-To: <332757@nixpkgs.nixlore.dev>
+References: <332757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332900
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332757#issuecomment-2274060947
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as de3b27a561f320da751aaef968f20003f53bb8c6.
+Apparently goxlr-utility is also affected by https://github.com/NixOS/nixpkgs/issues/332957 so if I can figure out what that actually means maybe I should fix it at the same time.

@@ -1,17 +1,15 @@
-From: "jordanisaacs" <jordanisaacs@users.noreply.github.com>
+From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/tailscale: add extraSetFlags to configure daemon
-Date: Wed, 07 Aug 2024 18:42:57 +0000
-Message-ID: <333049.r2225934038@nixpkgs.nixlore.dev>
-In-Reply-To: <333049@nixpkgs.nixlore.dev>
-References: <333049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] castero: disable more tests to fix build
+Date: Wed, 07 Aug 2024 18:43:40 +0000
+Message-ID: <333055.c2274115596@nixpkgs.nixlore.dev>
+In-Reply-To: <333055@nixpkgs.nixlore.dev>
+References: <333055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333049#pullrequestreview-2225934038
-X-GitHub-Login: jordanisaacs
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333055#issuecomment-2274115596
+X-GitHub-Login: JeremiahSecrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: jordanisaacs <jordanisaacs@users.noreply.github.com>
+looks like `test_display_get_y_n` also failed when I ran the pr check.

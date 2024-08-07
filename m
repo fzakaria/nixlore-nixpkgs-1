@@ -1,17 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/python: don't recommend all-packages.nix for Python applications
-Date: Wed, 07 Aug 2024 09:30:47 +0000
-Message-ID: <332952.r2223694214@nixpkgs.nixlore.dev>
-In-Reply-To: <332952@nixpkgs.nixlore.dev>
-References: <332952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry: added zenity to dependencies
+Date: Wed, 07 Aug 2024 09:31:07 +0000
+Message-ID: <332917.c2273035730@nixpkgs.nixlore.dev>
+In-Reply-To: <332917@nixpkgs.nixlore.dev>
+References: <332917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332952#pullrequestreview-2223694214
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332917#issuecomment-2273035730
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+@fgaz now you can review changes. :D

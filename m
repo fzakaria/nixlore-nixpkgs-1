@@ -1,58 +1,46 @@
 From: "Elliot Cameron" <nixpkgs-commits@deshaw.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/9] python3Packages.cccolutils: disambiguate krb5
-Date: Wed, 07 Aug 2024 18:32:49 +0000
-Message-ID: <333058.patch.a1fd7ef9ae2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/9] python3Packages.requests-credssp: propagate kerberos deps from pyspnego
+Date: Wed, 07 Aug 2024 18:32:50 +0000
+Message-ID: <333058.patch.4c2d4a4fbb3c@nixpkgs.nixlore.dev>
 In-Reply-To: <333058@nixpkgs.nixlore.dev>
 References: <333058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333058/commits/a1fd7ef9ae2b3d5df8866d12be3c344b7ab2696e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333058/commits/4c2d4a4fbb3ca03ba88f5953982a7b4a45105114
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-PyPI also has a package called krb5 and this package wants the
-system krb5, not the PyPI one.
+This is more faithful to the project's pyproject.toml, which
+specifies pyspnego[kerberos] as the dependencies for kerberos.
 ---
- pkgs/development/python-modules/cccolutils/default.nix | 4 ++--
- pkgs/top-level/python-packages.nix                     | 4 +++-
- 2 files changed, 5 insertions(+), 3 deletions(-)
+ .../python-modules/requests-credssp/default.nix           | 8 +-------
+ 1 file changed, 1 insertion(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cccolutils/default.nix b/pkgs/development/python-modules/cccolutils/default.nix
-index 829ebd248c41..53baa3c3e034 100644
---- a/pkgs/development/python-modules/cccolutils/default.nix
-+++ b/pkgs/development/python-modules/cccolutils/default.nix
-@@ -4,7 +4,7 @@
-   fetchPypi,
-   git,
-   gitpython,
+diff --git a/pkgs/development/python-modules/requests-credssp/default.nix b/pkgs/development/python-modules/requests-credssp/default.nix
+index 243332123f79..f6be7b9908f2 100644
+--- a/pkgs/development/python-modules/requests-credssp/default.nix
++++ b/pkgs/development/python-modules/requests-credssp/default.nix
+@@ -3,8 +3,6 @@
+   buildPythonPackage,
+   cryptography,
+   fetchFromGitHub,
+-  gssapi,
 -  krb5,
-+  krb5-c, # C krb5 library, not PyPI krb5
-   mock,
+   pyspnego,
    pytestCheckHook,
    pythonOlder,
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     hash = "sha256-YzKjG43biRbTZKtzSUHHhtzOfcZfzISHDFolqzrBjL8=";
+@@ -34,11 +32,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+   passthru.optional-dependencies = {
+-    kerberos = [
+-      # pyspnego[kerberos] will have those two dependencies
+-      gssapi
+-      krb5
+-    ];
++    kerberos = pyspnego.optional-dependencies.kerberos;
    };
  
--  buildInputs = [ krb5 ];
-+  buildInputs = [ krb5-c ];
- 
-   propagatedBuildInputs = [
-     git
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index e4e924cfbd3e..9d130bf76835 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -2031,7 +2031,9 @@ self: super: with self; {
- 
-   cbor = callPackage ../development/python-modules/cbor { };
- 
--  cccolutils = callPackage ../development/python-modules/cccolutils { };
-+  cccolutils = callPackage ../development/python-modules/cccolutils {
-+    krb5-c = pkgs.krb5;
-+  };
- 
-   cdcs = callPackage ../development/python-modules/cdcs { };
- 
+   pythonImportsCheck = [ "requests_credssp" ];

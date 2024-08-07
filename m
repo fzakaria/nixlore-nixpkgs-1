@@ -1,27 +1,23 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "tembleking" <tembleking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] freeshow: init at 1.2.1
-Date: Wed, 07 Aug 2024 09:26:07 +0000
-Message-ID: <332658.rc1706686124@nixpkgs.nixlore.dev>
-In-Reply-To: <332658.rc1705290919@nixpkgs.nixlore.dev>
-References: <332658@nixpkgs.nixlore.dev> <332658.rc1705290919@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rospo: init at 0.12.1
+Date: Wed, 07 Aug 2024 09:26:31 +0000
+Message-ID: <332753.r2223668349@nixpkgs.nixlore.dev>
+In-Reply-To: <332753@nixpkgs.nixlore.dev>
+References: <332753@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332658#discussion_r1706686124
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332753#pullrequestreview-2223668349
+X-GitHub-Login: tembleking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/fr/freeshow/package.nix b/pkgs/by-name/fr/freeshow/package.nix
-> @@ -0,0 +1,78 @@
-> [...]
-> +          hash = "sha256-RBI8IkxY6Xd36vCVDJy9sqpEisB/48hwQo+mg5XTCOs=";
-> +        };
-> +      }
-> +      .${stdenv.system} or (throw "Unsupported system: ${stdenv.system}");
-> +
-> +  appimageContents = appimageTools.extract { inherit pname version src; };
-> +
-> +  meta = {
+Approved.
 
-there's no enforced ordering in nixpkgs @SigmaSquadron
+> > Tested compilation in my `x86_64-linux` with `nixpkgs-review` and it seems there's some kind of problem in the checkPhase of the rospo project.
+> 
+> Not sure how to fix it `fork/exec /noshell: no such file or directory`, so disabled check for now.
+
+Understandable. All looking good now!
+
+Reviewed-by: tembleking <tembleking@users.noreply.github.com>

@@ -1,65 +1,17 @@
-From: "Kyungrok Chung" <acadx0@gmail.com>
+From: "JeremiahSecrist" <JeremiahSecrist@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/tailscale: add extraSetFlags to configure daemon
-Date: Wed, 07 Aug 2024 17:59:14 +0000
-Message-ID: <333049.patch.d0883551b539@nixpkgs.nixlore.dev>
-In-Reply-To: <333049@nixpkgs.nixlore.dev>
-References: <333049@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: castero
+Date: Wed, 07 Aug 2024 18:00:27 +0000
+Message-ID: <333019.c2274030039@nixpkgs.nixlore.dev>
+In-Reply-To: <333019@nixpkgs.nixlore.dev>
+References: <333019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333049/commits/d0883551b5391cc95a367ffe0b1af529cb095b41
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333019#issuecomment-2274030039
+X-GitHub-Login: JeremiahSecrist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 81a58be20b4634615d17df3466ba65714a24d626)
----
- .../modules/services/networking/tailscale.nix | 23 ++++++++++++++++++-
- 1 file changed, 22 insertions(+), 1 deletion(-)
+> Though hacky, the solution I've suggested gets the job done. As mention previously, the failure of the tests don't influence castero's functionality.
 
-diff --git a/nixos/modules/services/networking/tailscale.nix b/nixos/modules/services/networking/tailscale.nix
-index a79e47d8491b..a690dc610e82 100644
---- a/nixos/modules/services/networking/tailscale.nix
-+++ b/nixos/modules/services/networking/tailscale.nix
-@@ -61,12 +61,21 @@ in {
-     };
- 
-     extraUpFlags = mkOption {
--      description = "Extra flags to pass to {command}`tailscale up`.";
-+      description = ''
-+        Extra flags to pass to {command}`tailscale up`. Only applied if `authKeyFile` is specified.";
-+      '';
-       type = types.listOf types.str;
-       default = [];
-       example = ["--ssh"];
-     };
- 
-+    extraSetFlags = mkOption {
-+      description = "Extra flags to pass to {command}`tailscale set`.";
-+      type = types.listOf types.str;
-+      default = [];
-+      example = ["--advertise-exit-node"];
-+    };
-+
-     extraDaemonFlags = mkOption {
-       description = "Extra flags to pass to {command}`tailscaled`.";
-       type = types.listOf types.str;
-@@ -120,6 +129,18 @@ in {
-       '';
-     };
- 
-+    systemd.services.tailscaled-set = mkIf (cfg.extraSetFlags != []) {
-+      after = ["tailscaled.service"];
-+      wants = ["tailscaled.service"];
-+      wantedBy = [ "multi-user.target" ];
-+      serviceConfig = {
-+        Type = "oneshot";
-+      };
-+      script = ''
-+        ${cfg.package}/bin/tailscale set ${escapeShellArgs cfg.extraSetFlags}
-+      '';
-+    };
-+
-     boot.kernel.sysctl = mkIf (cfg.useRoutingFeatures == "server" || cfg.useRoutingFeatures == "both") {
-       "net.ipv4.conf.all.forwarding" = mkOverride 97 true;
-       "net.ipv6.conf.all.forwarding" = mkOverride 97 true;
+Disabling problematic tests is done a lot across nixpkgs. Since we know its still working when they are disabled it should be fine.

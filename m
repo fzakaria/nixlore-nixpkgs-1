@@ -1,29 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gk-cli: init at 2.1.1
-Date: Wed, 07 Aug 2024 18:24:16 +0000
-Message-ID: <331862.rc1707616948@nixpkgs.nixlore.dev>
-In-Reply-To: <331862.rc1707409860@nixpkgs.nixlore.dev>
-References: <331862@nixpkgs.nixlore.dev> <331862.rc1707409860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goofcord: 1.5.0 -> 1.6.0; build from source
+Date: Wed, 07 Aug 2024 19:38:30 +0000
+Message-ID: <331971.c2274214749@nixpkgs.nixlore.dev>
+In-Reply-To: <331971@nixpkgs.nixlore.dev>
+References: <331971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331862#discussion_r1707616948
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331971#issuecomment-2274214749
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/gk/gk-cli/package.nix b/pkgs/by-name/gk/gk-cli/package.nix
-> @@ -0,0 +1,121 @@
-> [...]
-> +        base_url = "https://github.com/gitkraken/gk-cli/releases/download/v${finalAttrs.version}/gk_${finalAttrs.version}_";
-> +      in
-> +      {
-> +        armv6l-linux = fetchzip {
-> +          url = "${base_url}Linux_arm.zip";
-> +          hash = "sha256-8d3kzccSw9KszZoTjMNIExQOols/sDQprlqVojk1Eec=";
-> +          stripRoot = false;
-> +        };
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Nothing, it has all the visibility that I'm aware of (approvals label and mentioned in discourse), all checks have passed, except for darwin, which usually take quite some time, hence my earlier nixpkgs-review on `aarch64-darwin`.
-The only thing that's left is someone with commit rights to this repo coming across this PR 🙂 
-Should be merged in the next few days and within a fortnight at most.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4384

@@ -1,146 +1,51 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] treewide: remove existing usages of pname+version in fetchCargoTarball
-Date: Wed, 07 Aug 2024 11:02:48 +0000
-Message-ID: <332975.patch.e273bc80a522@nixpkgs.nixlore.dev>
-In-Reply-To: <332975@nixpkgs.nixlore.dev>
-References: <332975@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] sqruff: init at 0.11.0
+Date: Wed, 07 Aug 2024 11:02:58 +0000
+Message-ID: <332976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332975/commits/e273bc80a5225d08fa20c97fc872a2b1449b8feb
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332976
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is done because the existing fetchCargoTarball does not support pname or version, resulting in a vendor tarball
-with the name cargo-deps-vendor.tar.gz. Since adding pname+version support would change the name of the derivation,
-and therefore its hash, we remove existing usages to avoid treewide breakage.
----
- pkgs/applications/audio/gnome-podcasts/default.nix              | 2 +-
- pkgs/by-name/ch/chance/package.nix                              | 2 +-
- pkgs/by-name/ge/geopard/package.nix                             | 2 +-
- pkgs/by-name/ke/key-rack/package.nix                            | 2 +-
- pkgs/by-name/su/surrealist/package.nix                          | 2 +-
- pkgs/development/libraries/libkrun/default.nix                  | 2 +-
- pkgs/development/python-modules/datafusion/default.nix          | 2 +-
- .../python-modules/pdoc-pyo3-sample-library/default.nix         | 2 +-
- pkgs/tools/filesystems/stratisd/default.nix                     | 2 +-
- 9 files changed, 9 insertions(+), 9 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/audio/gnome-podcasts/default.nix b/pkgs/applications/audio/gnome-podcasts/default.nix
-index f5e53a1c7c66..de7301e5020c 100644
---- a/pkgs/applications/audio/gnome-podcasts/default.nix
-+++ b/pkgs/applications/audio/gnome-podcasts/default.nix
-@@ -34,7 +34,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit pname version src;
-+    inherit src;
-     hash = "sha256-XTfKqKs7874ak7Lzscxw8E2qcnJOWMZaaol8TpIB6Vw=";
-   };
- 
-diff --git a/pkgs/by-name/ch/chance/package.nix b/pkgs/by-name/ch/chance/package.nix
-index 80d50b7eb750..b200b39693f0 100644
---- a/pkgs/by-name/ch/chance/package.nix
-+++ b/pkgs/by-name/ch/chance/package.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit (finalAttrs) pname version src;
-+    inherit (finalAttrs) src;
-     hash = "sha256-Q4CfDQxlhspjg7Et+0zHwZ/iSnp0CnwwpW/gT7htlL8=";
-   };
- 
-diff --git a/pkgs/by-name/ge/geopard/package.nix b/pkgs/by-name/ge/geopard/package.nix
-index 4562b95d442a..348bd1050042 100644
---- a/pkgs/by-name/ge/geopard/package.nix
-+++ b/pkgs/by-name/ge/geopard/package.nix
-@@ -26,7 +26,7 @@ stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit (finalAttrs) pname version src;
-+    inherit (finalAttrs) src;
-     hash = "sha256-YVbaXGGwQaqjUkA47ryW1VgJpZTx5ApRGdCcB5aA71M=";
-   };
- 
-diff --git a/pkgs/by-name/ke/key-rack/package.nix b/pkgs/by-name/ke/key-rack/package.nix
-index dfe104303b2c..dcb5ac1c82ff 100644
---- a/pkgs/by-name/ke/key-rack/package.nix
-+++ b/pkgs/by-name/ke/key-rack/package.nix
-@@ -32,7 +32,7 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit (finalAttrs) pname version src;
-+    inherit (finalAttrs) src;
-     hash = "sha256-wCJTm0W+g3+O1t1fR4maqJoxpPM0NeJG7d54MMAH33c=";
-   };
- 
-diff --git a/pkgs/by-name/su/surrealist/package.nix b/pkgs/by-name/su/surrealist/package.nix
-index 2efacf5d195f..ae8b0b7c76ef 100644
---- a/pkgs/by-name/su/surrealist/package.nix
-+++ b/pkgs/by-name/su/surrealist/package.nix
-@@ -111,7 +111,7 @@ in stdenv.mkDerivation (finalAttrs: {
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit (finalAttrs) patches src sourceRoot version;
-+    inherit (finalAttrs) patches src sourceRoot;
-     name = "${finalAttrs.pname}-${finalAttrs.version}";
-     hash = "sha256-LtQS0kH+2P4odV7BJYiH6T51+iZHAM9W9mV96rNfNWs=";
-   };
-diff --git a/pkgs/development/libraries/libkrun/default.nix b/pkgs/development/libraries/libkrun/default.nix
-index b08232605ce7..fbccbdd37fef 100644
---- a/pkgs/development/libraries/libkrun/default.nix
-+++ b/pkgs/development/libraries/libkrun/default.nix
-@@ -33,7 +33,7 @@ stdenv.mkDerivation (finalAttrs: {
-   outputs = [ "out" "dev" ];
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit (finalAttrs) pname version src;
-+    inherit (finalAttrs) src;
-     hash = "sha256-33s62iOWYh1a8ETY/fbPRxvnj8dR4/UfG8mjFyWwz5k=";
-   };
- 
-diff --git a/pkgs/development/python-modules/datafusion/default.nix b/pkgs/development/python-modules/datafusion/default.nix
-index 1b968fe50007..6343937d0d1e 100644
---- a/pkgs/development/python-modules/datafusion/default.nix
-+++ b/pkgs/development/python-modules/datafusion/default.nix
-@@ -46,7 +46,7 @@ buildPythonPackage rec {
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     name = "datafusion-cargo-deps";
--    inherit src pname version;
-+    inherit src;
-     hash = "sha256-M2ZNAFWdsnN9C4+YbqFxZVH9fHR10Bimf1Xzrd9oy9E=";
-   };
- 
-diff --git a/pkgs/development/python-modules/pdoc-pyo3-sample-library/default.nix b/pkgs/development/python-modules/pdoc-pyo3-sample-library/default.nix
-index cf53273f73bb..3a653ec5f49a 100644
---- a/pkgs/development/python-modules/pdoc-pyo3-sample-library/default.nix
-+++ b/pkgs/development/python-modules/pdoc-pyo3-sample-library/default.nix
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit pname version src;
-+    inherit src;
-     hash = "sha256-KrEBr998AV/bKcIoq0tX72/QwPD9bQplrS0Zw+JiSMQ=";
-   };
- 
-diff --git a/pkgs/tools/filesystems/stratisd/default.nix b/pkgs/tools/filesystems/stratisd/default.nix
-index 0c837e14cc44..d6f532643d00 100644
---- a/pkgs/tools/filesystems/stratisd/default.nix
-+++ b/pkgs/tools/filesystems/stratisd/default.nix
-@@ -37,7 +37,7 @@ stdenv.mkDerivation rec {
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
--    inherit pname version src;
-+    inherit src;
-     hash = "sha256-1KzOKo5Q1uBqO3aCBYUJJxla4873AzrwoFPaNpKKFJU=";
-   };
- 
+This only adds x86_64 linux for now.
+
+Notice that we can't build this from source, as it uses 1.81 nightly features.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/332976
+base-commit: 028b7d27a3bb8ca6a9096ede2f5c82e13876035b

@@ -1,32 +1,26 @@
-From: "tknawara" <tknawara@users.noreply.github.com>
+From: "panicgh" <panicgh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: racket-language-server
-Date: Wed, 07 Aug 2024 23:32:01 +0000
-Message-ID: <333113@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] {tor,mullvad}-browser: 13.5.1 -> 13.5.2
+Date: Wed, 07 Aug 2024 23:32:24 +0000
+Message-ID: <333084.r2226352695@nixpkgs.nixlore.dev>
+In-Reply-To: <333084@nixpkgs.nixlore.dev>
+References: <333084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333113
-X-GitHub-Login: tknawara
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333084#pullrequestreview-2226352695
+X-GitHub-Login: panicgh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-racket language server is an lsp for racket programing language, while it is possible to get this on next with roc (which is available under racket main package), it is useful to have the lsp available for things like [nixvim](https://github.com/nix-community/nixvim)
+Result of `nixpkgs-review pr 333084` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Metadata**
+  2 packages built:
 
-* homepage URL: https://github.com/jeapostrophe/racket-langserver
-* source URL: https://github.com/jeapostrophe/racket-langserver
-* license: [main page with license](https://download.racket-lang.org/license.html) it should
-* platforms: x86_64-linux
+- mullvad-browser
+- tor-browser
 
----
+I used both browsers for a while and did not observe issues.
 
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/333113
+Reviewed-by: panicgh <panicgh@users.noreply.github.com>

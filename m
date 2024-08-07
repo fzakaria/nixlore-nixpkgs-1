@@ -1,17 +1,26 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] glfw-minecraft: merge glfw-wayland-minecraft into glfw
-Date: Wed, 07 Aug 2024 07:12:29 +0000
-Message-ID: <310073.c2272780462@nixpkgs.nixlore.dev>
-In-Reply-To: <310073@nixpkgs.nixlore.dev>
-References: <310073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.todoist-api-python: 2.1.3 -> 2.1.4
+Date: Wed, 07 Aug 2024 15:15:30 +0000
+Message-ID: <310358.c2273717321@nixpkgs.nixlore.dev>
+In-Reply-To: <310358@nixpkgs.nixlore.dev>
+References: <310358@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310073#issuecomment-2272780462
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310358#issuecomment-2273717321
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 310358` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1890
+  1 package failed to build:
+
+- home-assistant-component-tests.todoist
+
+  4 packages built:
+
+- python311Packages.todoist-api-python
+- python311Packages.todoist-api-python.dist
+- python312Packages.todoist-api-python
+- python312Packages.todoist-api-python.dist

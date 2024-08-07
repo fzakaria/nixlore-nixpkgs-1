@@ -1,45 +1,30 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 56/68] python312Packages.emborg: fix build
-Date: Wed, 07 Aug 2024 21:26:04 +0000
-Message-ID: <333095.patch.7d5e4f8d27c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 57/68] python312Packages.spsdk: relax cryptography constraint
+Date: Wed, 07 Aug 2024 21:26:05 +0000
+Message-ID: <333095.patch.4dcefc1d28c3@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/7d5e4f8d27c29a4ac88ef9c1040e5e1dfccf97aa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/4dcefc1d28c31541b0fdcccd1c11911870de8a8f
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/emborg/default.nix | 9 ---------
- 1 file changed, 9 deletions(-)
+ pkgs/development/python-modules/spsdk/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/emborg/default.nix b/pkgs/development/python-modules/emborg/default.nix
-index 5d244fb9a322..35a09bffe858 100644
---- a/pkgs/development/python-modules/emborg/default.nix
-+++ b/pkgs/development/python-modules/emborg/default.nix
-@@ -2,7 +2,6 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
--  fetchpatch,
-   flit-core,
-   pytestCheckHook,
-   pythonOlder,
-@@ -60,14 +59,6 @@ buildPythonPackage rec {
-     patchShebangs .
-   '';
+diff --git a/pkgs/development/python-modules/spsdk/default.nix b/pkgs/development/python-modules/spsdk/default.nix
+index 3cdfc65811fe..26dfd177e285 100644
+--- a/pkgs/development/python-modules/spsdk/default.nix
++++ b/pkgs/development/python-modules/spsdk/default.nix
+@@ -49,6 +49,7 @@ buildPythonPackage rec {
+   build-system = [ setuptools-scm ];
  
--  # this patch fixes a whitespace issue in the message that a test is expecting, https://github.com/KenKundert/emborg/pull/67
--  patches = [
--    (fetchpatch {
--      url = "https://github.com/KenKundert/emborg/commit/afac6d1ddcecdb4bddbec87b6c8eed4cfbf4ebf9.diff";
--      sha256 = "3xg2z03FLKH4ckmiBZqE1FDjpgjgdO8OZL1ewrJlQ4o=";
--    })
--  ];
--
-   pythonImportsCheck = [ "emborg" ];
- 
-   meta = with lib; {
+   pythonRelaxDeps = [
++    "cryptography"
+     "requests"
+     "packaging"
+     "typing-extensions"

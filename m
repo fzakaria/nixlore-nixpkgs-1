@@ -1,10 +1,12 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "Andrew Marshall" <andrew@johnandrewmarshall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] darwin.file_cmds: fix build
-Date: Wed, 07 Aug 2024 23:28:25 +0000
-Message-ID: <333110@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] darwin.file_cmds: fix build
+Date: Wed, 07 Aug 2024 23:28:26 +0000
+Message-ID: <333110.patch.3641b6f07ca2@nixpkgs.nixlore.dev>
+In-Reply-To: <333110@nixpkgs.nixlore.dev>
+References: <333110@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333110
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333110/commits/3641b6f07ca2d36d86a303e53ea8ce5ad48183fa
 X-GitHub-Login: amarshall
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -13,41 +15,20 @@ Content-Transfer-Encoding: 8bit
 Do so by demoting some errors back to warnings.
 
 First failure per Hydra is somewhere in 2e168971..b1cc48b9.
-
-https://hydra.nixos.org/build/267897027 and https://hydra.nixos.org/build/267900812
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../darwin/apple-source-releases/file_cmds/default.nix          | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333110
-base-commit: 15ae9a17b392a447177686f2941804dc203f89da
+diff --git a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix
+index 8d44cc86194f..1903783b99e4 100644
+--- a/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix
++++ b/pkgs/os-specific/darwin/apple-source-releases/file_cmds/default.nix
+@@ -19,7 +19,7 @@ appleDerivation {
+ 
+   # Workaround build failure on -fno-common toolchains:
+   #   duplicate symbol '_chdname' in: ar_io.o tty_subs.o
+-  env.NIX_CFLAGS_COMPILE = "-fcommon";
++  env.NIX_CFLAGS_COMPILE = "-fcommon -Wno-error=deprecated-non-prototype -Wno-error=unused-but-set-variable";
+ 
+   # temporary install phase until xcodebuild has "install" support
+   installPhase = ''

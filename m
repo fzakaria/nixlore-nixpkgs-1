@@ -1,33 +1,36 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/12] openmpi: fix configurePhase on darwin by always using our pmix
-Date: Wed, 07 Aug 2024 15:58:16 +0000
-Message-ID: <333016.patch.af0df905e6ca@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/12] openmpi: fix postInstall hook on Darwin
+Date: Wed, 07 Aug 2024 15:58:17 +0000
+Message-ID: <333016.patch.8db6dc53b0b0@nixpkgs.nixlore.dev>
 In-Reply-To: <333016@nixpkgs.nixlore.dev>
 References: <333016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333016/commits/af0df905e6ca24d7bcc0dd2618e23e2eed7164e7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333016/commits/8db6dc53b0b03c7b6addea4cfd89b591678caa8d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openmpi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/libraries/openmpi/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-index 992a16426363..a70e3ce787d7 100644
+index a70e3ce787d7..79afcbff17c4 100644
 --- a/pkgs/development/libraries/openmpi/default.nix
 +++ b/pkgs/development/libraries/openmpi/default.nix
-@@ -116,8 +116,8 @@ stdenv.mkDerivation (finalAttrs: {
-     (lib.enableFeature cudaSupport "mca-dso")
-     (lib.enableFeature fortranSupport "mpi-fortran")
-     (lib.withFeatureAs stdenv.isLinux "libnl" (lib.getDev libnl))
--    "--with-pmix=${if stdenv.isLinux then (lib.getDev pmix) else "internal"}"
--    (lib.withFeatureAs stdenv.isLinux "pmix-libdir" "${lib.getLib pmix}/lib")
-+    "--with-pmix=${lib.getDev pmix}"
-+    "--with-pmix-libdir=${lib.getLib pmix}/lib"
-     # Puts a "default OMPI_PRTERUN" value to mpirun / mpiexec executables
-     (lib.withFeatureAs stdenv.isLinux "prrte" (lib.getBin prrte))
-     (lib.withFeature enableSGE "sge")
+@@ -212,7 +212,12 @@ stdenv.mkDerivation (finalAttrs: {
+       ${lib.pipe wrapperDataFileNames [
+         (lib.mapCartesianProduct (
+           { part1, part2 }:
+-          ''
++          # From some reason the Darwin build doesn't include some of these
++          # wrapperDataSubstitutions strings and even some of the files. Hence
++          # we currently don't perform these substitutions on other platforms,
++          # until a Darwin user will care enough about this cross platform
++          # related substitution.
++          lib.optionalString stdenv.isLinux ''
+             substituteInPlace "''${!outputDev}/share/openmpi/${part1}${part2}-wrapper-data.txt" \
+               --replace-fail \
+                 compiler=${lib.elemAt wrapperDataSubstitutions.${part2} 0} \

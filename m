@@ -1,40 +1,19 @@
-From: "Markus Kowalewski" <markus.kowalewski@gmail.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] slurm: 24.05.0.1 -> 24.05.2.1
-Date: Wed, 07 Aug 2024 08:43:37 +0000
-Message-ID: <332948.patch.59e906d97412@nixpkgs.nixlore.dev>
-In-Reply-To: <332948@nixpkgs.nixlore.dev>
-References: <332948@nixpkgs.nixlore.dev>
+Subject: Re: Mindustry is missing `zenity` dependency
+Date: Wed, 07 Aug 2024 08:44:21 +0000
+Message-ID: <332831.c2272945218@nixpkgs.nixlore.dev>
+In-Reply-To: <332831@nixpkgs.nixlore.dev>
+References: <332831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332948/commits/59e906d97412791c0b6de1eafbd16ab75c5ee6cd
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332831#issuecomment-2272945218
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/computing/slurm/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Fortunately `zenity` is optional, so at least it wasn't totally broken, it just didn't use system dialogs
 
-diff --git a/pkgs/servers/computing/slurm/default.nix b/pkgs/servers/computing/slurm/default.nix
-index 0b38091b348d..0f7e144b0c15 100644
---- a/pkgs/servers/computing/slurm/default.nix
-+++ b/pkgs/servers/computing/slurm/default.nix
-@@ -14,7 +14,7 @@
- 
- stdenv.mkDerivation rec {
-   pname = "slurm";
--  version = "24.05.0.1";
-+  version = "24.05.2.1";
- 
-   # N.B. We use github release tags instead of https://www.schedmd.com/downloads.php
-   # because the latter does not keep older releases.
-@@ -23,7 +23,7 @@ stdenv.mkDerivation rec {
-     repo = "slurm";
-     # The release tags use - instead of .
-     rev = "${pname}-${builtins.replaceStrings ["."] ["-"] version}";
--    hash = "sha256-nPTgasNajSzSTv+64V7ykwFV5eZt300KMWQDlqNIz44=";
-+    hash = "sha256-GQbZCMS9FWS0w4mgqqdQ+G8wm/g0PPFKSH60q7U9DiI=";
-   };
- 
-   outputs = [ "out" "dev" ];
+>     zenity not found, using non-native file dialog. Consider installing `zenity` for native file dialogs.
+
+![2024-08-07T10:32:02,792805202+02:00](https://github.com/user-attachments/assets/34d873f5-4111-4a33-b2ca-7ad7e29c7c9c)

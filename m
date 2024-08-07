@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] luaPackages: update on 2024-08-07
-Date: Wed, 07 Aug 2024 21:43:07 +0000
-Message-ID: <333087.c2274402288@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2024 21:43:48 +0000
+Message-ID: <333087.c2274403032@nixpkgs.nixlore.dev>
 In-Reply-To: <333087@nixpkgs.nixlore.dev>
 References: <333087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333087#issuecomment-2274402288
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333087#issuecomment-2274403032
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333087` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 333087` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   34 packages marked as broken and skipped:
 
@@ -51,15 +51,16 @@ Result of `nixpkgs-review pr 333087` run on aarch64-darwin [1](https://github.co
 - luajitPackages.neotest
 - luajitPackages.tree-sitter-norg
 
-  5 packages failed to build:
+  6 packages failed to build:
 
 - lua51Packages.lua-rtoml
 - lua52Packages.lua-rtoml
 - lua53Packages.lua-rtoml
 - lua54Packages.lua-rtoml
 - luajitPackages.lua-rtoml
+- rehex
 
-  193 packages built:
+  192 packages built:
 
 - fennel-ls
 - fnlfmt
@@ -241,7 +242,6 @@ Result of `nixpkgs-review pr 333087` run on aarch64-darwin [1](https://github.co
 - mpvScripts.mpv-webm
 - nelua
 - nvimpager
-- rehex
 - vimPlugins.fzf-lua
 - vimPlugins.haskell-tools-nvim
 - vimPlugins.lz-n

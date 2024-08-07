@@ -1,19 +1,18 @@
-From: "edmundmiller" <edmundmiller@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] nf-core: init at 2.12.1
-Date: Tue, 06 Aug 2024 17:56:01 +0000
-Message-ID: <286496.c2271839189@nixpkgs.nixlore.dev>
-In-Reply-To: <286496@nixpkgs.nixlore.dev>
-References: <286496@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2024 05:18:36 +0000
+Message-ID: <286496.rc1706394531@nixpkgs.nixlore.dev>
+In-Reply-To: <286496.rc1704177595@nixpkgs.nixlore.dev>
+References: <286496@nixpkgs.nixlore.dev> <286496.rc1704177595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286496#issuecomment-2271839189
-X-GitHub-Login: edmundmiller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/286496#discussion_r1706394531
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please try to understand yourself and fix the CI errors before pushing new revisions to the PR.
+> diff --git a/pkgs/by-name/nf/nf-core/default.nix b/pkgs/by-name/nf/nf-core/default.nix
 
-I think I understand myself, what I don't understand is how to run the CI locally.
-
-If you'd prefer I turned this back to a draft, let me know. But I've been appreciative of the feedback I've received from pushing new commits to the PR.
+No. Just add it to `all-packages.nix`.
+https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#topythonapplication-function-topythonapplication-function

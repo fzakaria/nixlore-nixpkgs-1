@@ -1,15 +1,15 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] Merge branch 'staging' into staging-next
-Date: Wed, 07 Aug 2024 06:25:44 +0000
-Message-ID: <332914.patch.2b92ddc12fe8@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] Merge pull request #332685 from NixOS/python-updates
+Date: Wed, 07 Aug 2024 06:25:45 +0000
+Message-ID: <332914.patch.2c11ec5398f6@nixpkgs.nixlore.dev>
 In-Reply-To: <332914@nixpkgs.nixlore.dev>
 References: <332914@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332914/commits/2b92ddc12fe8cdcedfdd04ec334f24f6fc7e3ab2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332914/commits/2c11ec5398f642f56ac894f4c9734d98b24bbf5f
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 2b92ddc12fe8cdcedfdd04ec334f24f6fc7e3ab2 is a merge and has no patch of its own.]
+[nixlore: commit 2c11ec5398f642f56ac894f4c9734d98b24bbf5f is a merge and has no patch of its own.]

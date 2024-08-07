@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.incomfort-client: 0.6.3 -> 0.6.3-1
-Date: Wed, 07 Aug 2024 11:09:04 +0000
-Message-ID: <327725.merged.1723028944@nixpkgs.nixlore.dev>
-In-Reply-To: <327725@nixpkgs.nixlore.dev>
-References: <327725@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mailmanPackages.postorius: use optional-dependencies
+Date: Wed, 07 Aug 2024 11:27:50 +0000
+Message-ID: <327684.merged.1723030070@nixpkgs.nixlore.dev>
+In-Reply-To: <327684@nixpkgs.nixlore.dev>
+References: <327684@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327725
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327684
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+Merged into master as f34ee18635b6fc1dd501497724db77e4c9f13074.

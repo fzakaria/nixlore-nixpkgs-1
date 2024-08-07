@@ -1,47 +1,70 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] doc/python: don't recommend all-packages.nix for Python applications
-Date: Wed, 07 Aug 2024 09:04:05 +0000
-Message-ID: <332952@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] doc/python: don't recommend all-packages.nix for Python applications
+Date: Wed, 07 Aug 2024 09:04:06 +0000
+Message-ID: <332952.patch.38e8fe7e3f29@nixpkgs.nixlore.dev>
+In-Reply-To: <332952@nixpkgs.nixlore.dev>
+References: <332952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332952
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332952/commits/38e8fe7e3f292b445e2436891081bde992e709d5
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ doc/languages-frameworks/python.section.md | 20 ++++++++------------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332952
-base-commit: de7067cf2f5965d13eac1c34e90153db0f17c8bc
+diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
+index 62932f1072c7..a067f417c1c5 100644
+--- a/doc/languages-frameworks/python.section.md
++++ b/doc/languages-frameworks/python.section.md
+@@ -316,13 +316,7 @@ python3Packages.buildPythonApplication rec {
+ }
+ ```
+ 
+-This is then added to `all-packages.nix` just as any other application would be.
+-
+-```nix
+-{
+-  luigi = callPackage ../applications/networking/cluster/luigi { };
+-}
+-```
++This is then added to `pkgs/by-name` just as any other application would be.
+ 
+ Since the package is an application, a consumer doesn't need to care about
+ Python versions or modules, which is why they don't go in `python3Packages`.
+@@ -331,25 +325,27 @@ Python versions or modules, which is why they don't go in `python3Packages`.
+ 
+ A distinction is made between applications and libraries, however, sometimes a
+ package is used as both. In this case the package is added as a library to
+-`python-packages.nix` and as an application to `all-packages.nix`. To reduce
++`python-packages.nix` and as an application to `pkgs/by-name`. To reduce
+ duplication the `toPythonApplication` can be used to convert a library to an
+ application.
+ 
+ The Nix expression shall use [`buildPythonPackage`](#buildpythonpackage-function) and be called from
+-`python-packages.nix`. A reference shall be created from `all-packages.nix` to
++`python-packages.nix`. A reference shall be created from `pkgs/by-name` to
+ the attribute in `python-packages.nix`, and the `toPythonApplication` shall be
+ applied to the reference:
+ 
+ ```nix
+ {
+-  youtube-dl = with python3Packages; toPythonApplication youtube-dl;
+-}
++  python3Packages,
++}:
++
++python3Packages.toPythonApplication python3Packages.youtube-dl
+ ```
+ 
+ #### `toPythonModule` function {#topythonmodule-function}
+ 
+ In some cases, such as bindings, a package is created using
+-[`stdenv.mkDerivation`](#sec-using-stdenv) and added as attribute in `all-packages.nix`. The Python
++[`stdenv.mkDerivation`](#sec-using-stdenv) and added as attribute in `pkgs/by-name` or in `all-packages.nix`. The Python
+ bindings should be made available from `python-packages.nix`. The
+ `toPythonModule` function takes a derivation and makes certain Python-specific
+ modifications.

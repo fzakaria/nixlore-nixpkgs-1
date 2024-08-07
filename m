@@ -1,43 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 26/68] python312Packages.pytrydan: 0.7.0 -> 0.8.1
-Date: Wed, 07 Aug 2024 21:25:34 +0000
-Message-ID: <333095.patch.c60fc2bd34ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 27/68] python312Packages.pyvesync: 2.1.10 -> 2.1.12
+Date: Wed, 07 Aug 2024 21:25:35 +0000
+Message-ID: <333095.patch.9a620de745c0@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/c60fc2bd34aec5871d9a42d660786640c4f9bc8f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/9a620de745c014b3666ad32b59ed867758995225
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/dgomes/pytrydan/compare/refs/tags/v0.7.0...v0.8.1
-
-Changelog: https://github.com/dgomes/pytrydan/blob/0.8.1/CHANGELOG.md
+Changelog: https://github.com/webdjoe/pyvesync/releases/tag/2.1.12
 ---
- pkgs/development/python-modules/pytrydan/default.nix | 4 ++--
+ pkgs/development/python-modules/pyvesync/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pytrydan/default.nix b/pkgs/development/python-modules/pytrydan/default.nix
-index 87cac954c486..f854448f6ae3 100644
---- a/pkgs/development/python-modules/pytrydan/default.nix
-+++ b/pkgs/development/python-modules/pytrydan/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/pyvesync/default.nix b/pkgs/development/python-modules/pyvesync/default.nix
+index 02ebd91c037e..d8f370167ba2 100644
+--- a/pkgs/development/python-modules/pyvesync/default.nix
++++ b/pkgs/development/python-modules/pyvesync/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "pytrydan";
--  version = "0.7.0";
-+  version = "0.8.1";
-   pyproject = true;
+   pname = "pyvesync";
+-  version = "2.1.10";
++  version = "2.1.12";
+   format = "setuptools";
  
-   disabled = pythonOlder "3.10";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "dgomes";
-     repo = "pytrydan";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-9TZZ4J3fIUGaeWYd5kP9eFABvL/95muD7sDevUaGprQ=";
-+    hash = "sha256-OHC+Ul64BYCsgoFDxI1hPjBGkd/pQ0j0c9Pt5lWg1E0=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-ddtTtTAUpvS8DN1vKVN+CjnmYp20xyxHydwOaDRjWzo=";
++    hash = "sha256-k9eAbHFFo5rFYTNVxN4qEFnW2zmXThr3Ki1lZtj9V/g=";
    };
  
-   postPatch = ''
+   propagatedBuildInputs = [ requests ];

@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "markuskowa" <markuskowa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Weasyprint dependency 'gobject-2.0-0' installation error on Railway
-Date: Wed, 07 Aug 2024 17:23:07 +0000
-Message-ID: <333024.closed.1723051387@nixpkgs.nixlore.dev>
-In-Reply-To: <333024@nixpkgs.nixlore.dev>
-References: <333024@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] prrte: 3.0.5 -> 3.0.6
+Date: Wed, 07 Aug 2024 17:24:36 +0000
+Message-ID: <333020.c2273964722@nixpkgs.nixlore.dev>
+In-Reply-To: <333020@nixpkgs.nixlore.dev>
+References: <333020@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333024
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333020#issuecomment-2273964722
+X-GitHub-Login: markuskowa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@GrahamcOfBorg test slurm

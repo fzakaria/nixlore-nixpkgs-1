@@ -1,17 +1,19 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "n0emis" <n0emis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] phpunit: 11.2.8 -> 11.3.0
-Date: Wed, 07 Aug 2024 13:52:01 +0000
-Message-ID: <332993.r2225221767@nixpkgs.nixlore.dev>
-In-Reply-To: <332993@nixpkgs.nixlore.dev>
-References: <332993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] element-desktop: 1.11.72 -> 1.11.73
+Date: Wed, 07 Aug 2024 13:53:36 +0000
+Message-ID: <332940.r2225232235@nixpkgs.nixlore.dev>
+In-Reply-To: <332940@nixpkgs.nixlore.dev>
+References: <332940@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332993#pullrequestreview-2225221767
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332940#pullrequestreview-2225232235
+X-GitHub-Login: n0emis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>
+Tested compilation and the built client. Works
+
+Reviewed-by: n0emis <n0emis@users.noreply.github.com>

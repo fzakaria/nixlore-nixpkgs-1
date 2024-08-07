@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cosmic-applets: unstable-2023-11-13 -> 1.0.0-alpha.1
-Date: Wed, 07 Aug 2024 15:15:06 +0000
-Message-ID: <332252.c2273716564@nixpkgs.nixlore.dev>
-In-Reply-To: <332252@nixpkgs.nixlore.dev>
-References: <332252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackfire: 2.28.9 -> 2.28.10
+Date: Wed, 07 Aug 2024 15:19:37 +0000
+Message-ID: <332465.merged.1723043977@nixpkgs.nixlore.dev>
+In-Reply-To: <332465@nixpkgs.nixlore.dev>
+References: <332465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332252#issuecomment-2273716564
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332465
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Mass ping, please resubmit.
+Merged into master as 49ccec68b088ff033b5a7d4c9dcbff0cce771372.

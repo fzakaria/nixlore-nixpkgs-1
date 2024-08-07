@@ -1,40 +1,56 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 27/68] python312Packages.pyvesync: 2.1.10 -> 2.1.12
-Date: Wed, 07 Aug 2024 21:25:35 +0000
-Message-ID: <333095.patch.9a620de745c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 28/68] python312Packages.systembridgemodels: 4.0.4 -> 4.1.0
+Date: Wed, 07 Aug 2024 21:25:36 +0000
+Message-ID: <333095.patch.48d585da439b@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/9a620de745c014b3666ad32b59ed867758995225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/48d585da439bc6787ace7debb2e43d64ec88bc5e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/webdjoe/pyvesync/releases/tag/2.1.12
----
- pkgs/development/python-modules/pyvesync/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/timmo001/system-bridge-models/compare/refs/tags/4.0.4...4.1.0
 
-diff --git a/pkgs/development/python-modules/pyvesync/default.nix b/pkgs/development/python-modules/pyvesync/default.nix
-index 02ebd91c037e..d8f370167ba2 100644
---- a/pkgs/development/python-modules/pyvesync/default.nix
-+++ b/pkgs/development/python-modules/pyvesync/default.nix
-@@ -8,14 +8,14 @@
+Changelog: https://github.com/timmo001/system-bridge-models/releases/tag/4.1.0
+---
+ .../python-modules/systembridgemodels/default.nix      | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
+
+diff --git a/pkgs/development/python-modules/systembridgemodels/default.nix b/pkgs/development/python-modules/systembridgemodels/default.nix
+index a1a2233cd4c4..4c6b74a4a62b 100644
+--- a/pkgs/development/python-modules/systembridgemodels/default.nix
++++ b/pkgs/development/python-modules/systembridgemodels/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "pyvesync";
--  version = "2.1.10";
-+  version = "2.1.12";
-   format = "setuptools";
+   pname = "systembridgemodels";
+-  version = "4.0.4";
++  version = "4.1.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.6";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-ddtTtTAUpvS8DN1vKVN+CjnmYp20xyxHydwOaDRjWzo=";
-+    hash = "sha256-k9eAbHFFo5rFYTNVxN4qEFnW2zmXThr3Ki1lZtj9V/g=";
+   disabled = pythonOlder "3.11";
+@@ -19,17 +19,17 @@ buildPythonPackage rec {
+     owner = "timmo001";
+     repo = "system-bridge-models";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-iFJ95ouhfbaC0D2Gkc1KO+JueYTFTOj1unnYSDyPAe8=";
++    hash = "sha256-wyTlkbrf9H1mdVyZP234nVDuls/QrFXcv3pXhztp9+A=";
    };
  
-   propagatedBuildInputs = [ requests ];
+   postPatch = ''
+     substituteInPlace systembridgemodels/_version.py \
+-      --replace-fail ", dev=1" ""
++      --replace-fail ", dev=0" ""
+   '';
+ 
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [ incremental ];
++  dependencies = [ incremental ];
+ 
+   pythonImportsCheck = [ "systembridgemodels" ];
+ 

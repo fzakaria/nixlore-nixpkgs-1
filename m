@@ -1,31 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant-custom-components.somweb: init at 1.1.0
-Date: Wed, 07 Aug 2024 10:20:20 +0000
-Message-ID: <332967.rc1706759464@nixpkgs.nixlore.dev>
-In-Reply-To: <332967.patch.d5e5482fb4ea@nixpkgs.nixlore.dev>
-References: <332967@nixpkgs.nixlore.dev> <332967.patch.d5e5482fb4ea@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] [Backport release-24.05] Update open-webui to 0.3.12
+Date: Wed, 07 Aug 2024 10:20:34 +0000
+Message-ID: <332915.c2273130852@nixpkgs.nixlore.dev>
+In-Reply-To: <332915@nixpkgs.nixlore.dev>
+References: <332915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332967#discussion_r1706759464
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332915#issuecomment-2273130852
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/somweb/default.nix b/pkgs/development/python-modules/somweb/default.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  build-system = [ setuptools ];
-> +
-> +  dependencies = [
-> +    aiohttp
-> +    requests
-> +  ];
-> +
-> +  pythonImportsCheck = [ "somweb" ];
+> Do you know why the CI job "Cherry-picks" is failing?
 
-```suggestion
-  pythonImportsCheck = [ "somweb" ];
-  
-  doCheck = false; # no tests
-```
+I had to resolve conflicts in two packages: `jaxlib` and `duckduckgo-search`. These are the two packages that the CI is complaining about as well. But the check also says "_Note this should not necessarily be treated as a hard fail, but a reviewer's attention should be drawn to it and github actions have no way of doing that but to raise a ‘failure’_”, so I think we are good.

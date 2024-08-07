@@ -1,57 +1,51 @@
-From: "wizardlink" <wizardlink@users.noreply.github.com>
+From: "vbgl" <vbgl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Some Steam games using Steamworks fail to connect
-Date: Wed, 07 Aug 2024 12:44:37 +0000
-Message-ID: <332990@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_coqPackages.interval:_4.10.0_=E2=86=92_4.11.0?=
+Date: Wed, 07 Aug 2024 12:44:54 +0000
+Message-ID: <332991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332990
-X-GitHub-Login: wizardlink
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332991
+X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-As the title entails, certain games, namely Ground Branch, Dungeon Defenders and Grocery Store Simulator fail to gather information from Steam, such as my friend list or trigger the overlay's invite window.
+https://gitlab.inria.fr/coqinterval/interval/-/raw/interval-4.11.0/NEWS.md
 
-I cannot for the life of me understand why, I have attempted to wipe Steam's local contents to no avail and ended up re-installing my system which has fixed my issue. Here's the caveat of all this: My laptop which has basically the same configuration (minus the services and open ports) does not presents the same issues, this issue only has occurred after weeks of use so I am now unsure whether it is a problem with NixOS or Steam - however as I mentioned, cleaning files from Steam does not fixes the issue so I'm inclined to think it's an issue in the NixOS side.
+Tested: https://github.com/coq-community/coq-nix-toolbox/pull/247
 
-### Steps To Reproduce
-I do not know how to reproduce this behaviour, but [my configuration is public](https://github.com/wizardlink/linuxware) if that helps.
+## Things done
 
-### Expected behavior
-I should be able under these games to connect to Steam's API and invite friends, inside them my hostname usually gets assigned as my username.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Screenshots
-![image](https://github.com/user-attachments/assets/af360950-836b-456a-86b9-c40556192ca8)
-> (Ground Branch) I should be able to see servers here, friends are able to see a few. Same case in Dungeon Defenders.
-
-![image](https://github.com/user-attachments/assets/84e0fd74-7615-49b7-b6f4-12e79876ff21)
-> (Grocery Store Simulator) My name should not be my hostname and the icon not white - the invite friends should also open the steam overlay.
-
-### Additional context
-- [Ground Branch logs](https://drive.proton.me/urls/MM7E17NP08#9vznpH6ClT5s)
-- [Grocery Story Simulator logs](https://github.com/user-attachments/files/16524631/steam-2961880.log)
-
-### Notify maintainers
-@atemu @eclairevoyant @k900 @mkg20001
-
-### Metadata
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.1-zen1, NixOS, 24.11 (Vicuna), 24.11.20240802.d049530`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/store/920a6ivyd50598z8djw9x3mr33gys0j5-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/332990
+GitHub: https://github.com/NixOS/nixpkgs/pull/332991
+base-commit: d6f7206fe064ac326ab5b44e1308f78b7cbb1fc7

@@ -1,88 +1,74 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 49/68] python312Packages.evolutionhttp: init at 0.0.18
-Date: Wed, 07 Aug 2024 21:25:57 +0000
-Message-ID: <333095.patch.98cd0a17911d@nixpkgs.nixlore.dev>
+Subject: [PATCH 50/68] python312Packages.aiorussound: init at 2.2.2
+Date: Wed, 07 Aug 2024 21:25:58 +0000
+Message-ID: <333095.patch.812e095056e2@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/98cd0a17911df24aead4dc30599d671dcbd8fd0b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/812e095056e2438fced5ef3b32602a78b9f12ba0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An HTTP client for controlling a Bryant Evolution HVAC system.
+An async python package for interfacing with Russound RIO hardware
 ---
- .../python-modules/evolutionhttp/default.nix  | 48 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/evolutionhttp/default.nix
+ .../python-modules/aiorussound/default.nix    | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/aiorussound/default.nix
 
-diff --git a/pkgs/development/python-modules/evolutionhttp/default.nix b/pkgs/development/python-modules/evolutionhttp/default.nix
+diff --git a/pkgs/development/python-modules/aiorussound/default.nix b/pkgs/development/python-modules/aiorussound/default.nix
 new file mode 100644
-index 000000000000..bb9151973627
+index 000000000000..e0f5c79681ca
 --- /dev/null
-+++ b/pkgs/development/python-modules/evolutionhttp/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/aiorussound/default.nix
+@@ -0,0 +1,34 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
 +
 +  # build-system
-+  hatchling,
-+
-+  # dependencies
-+  aiofiles,
-+  aiohttp,
-+
-+  # tests
-+  mock,
-+  pytestCheckHook,
++  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "evolutionhttp";
-+  version = "0.0.18";
++  pname = "aiorussound";
++  version = "2.2.2";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-LZ9IQJ2qVdCbhOECbPOjikeJA0aGKLdZURG6tjIrkT4=";
++  src = fetchFromGitHub {
++    owner = "noahhusby";
++    repo = "aiorussound";
++    rev = version;
++    hash = "sha256-X7KdIjfPNZSsSXYN1gVqTpcgM00V1YG3ihxutmYnb6Y=";
 +  };
 +
-+  build-system = [ hatchling ];
++  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    aiofiles
-+    aiohttp
-+  ];
++  doCheck = false; # no tests
 +
-+  nativeCheckInputs = [
-+    mock
-+    pytestCheckHook
-+  ];
-+
-+  pythonImportsCheck = [ "evolutionhttp" ];
++  pythonImportsCheck = [ "aiorussound" ];
 +
 +  meta = with lib; {
-+    description = "An HTTP client for controlling a Bryant Evolution HVAC system";
-+    homepage = "https://github.com/danielsmyers/evolutionhttp";
-+    license = licenses.asl20;
++    description = "Async python package for interfacing with Russound RIO hardware";
++    homepage = "https://github.com/noahhusby/aiorussound";
++    license = licenses.mit;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9999d60ef224..b987f16ed7ed 100644
+index b987f16ed7ed..7080e8924986 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4062,6 +4062,8 @@ self: super: with self; {
+@@ -395,6 +395,8 @@ self: super: with self; {
  
-   evohome-async = callPackage ../development/python-modules/evohome-async { };
+   aioruckus = callPackage ../development/python-modules/aioruckus { };
  
-+  evolutionhttp = callPackage ../development/python-modules/evolutionhttp { };
++  aiorussound = callPackage ../development/python-modules/aiorussound { };
 +
-   evosax = callPackage ../development/python-modules/evosax { };
+   aiorun = callPackage ../development/python-modules/aiorun { };
  
-   evtx = callPackage ../development/python-modules/evtx { };
+   aioruuvigateway = callPackage ../development/python-modules/aioruuvigateway { };

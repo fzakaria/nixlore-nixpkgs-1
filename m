@@ -1,24 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "azahi" <azahi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caido: 0.39 -> 0.40
-Date: Wed, 07 Aug 2024 09:20:50 +0000
-Message-ID: <332941.c2273016405@nixpkgs.nixlore.dev>
-In-Reply-To: <332941@nixpkgs.nixlore.dev>
-References: <332941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-alloy: 1.2.1 -> 1.3.0
+Date: Wed, 07 Aug 2024 09:20:51 +0000
+Message-ID: <332840.r2223633265@nixpkgs.nixlore.dev>
+In-Reply-To: <332840@nixpkgs.nixlore.dev>
+References: <332840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332941#issuecomment-2273016405
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332840#pullrequestreview-2223633265
+X-GitHub-Login: azahi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+Approved.
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-332941-to-release-24.05 origin/release-24.05
-cd .worktree/backport-332941-to-release-24.05
-git switch --create backport-332941-to-release-24.05
-git cherry-pick -x c0ed08eafc14d54137577a78dfe4c0ad4edf6205
-```
+Reviewed-by: azahi <azahi@users.noreply.github.com>

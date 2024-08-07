@@ -1,57 +1,27 @@
-From: "0n-s" <0n-s@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: git-annex uses `/bin/git-annex` path in desktop files
-Date: Wed, 07 Aug 2024 05:07:03 +0000
-Message-ID: <332904@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] maintainers: add phanirithvij, init distrobox-tui, gh-i, gitcs, go-mtree, gup
+Date: Wed, 07 Aug 2024 05:07:54 +0000
+Message-ID: <332765.rc1706387507@nixpkgs.nixlore.dev>
+In-Reply-To: <332765.rc1706123570@nixpkgs.nixlore.dev>
+References: <332765@nixpkgs.nixlore.dev> <332765.rc1706123570@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332904
-X-GitHub-Login: 0n-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332765#discussion_r1706387507
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`/etc/xdg/autostart/git-annex.desktop` & `/share/applications/git-annex.desktop` contain a wrong path to the git-annex binary.
+> diff --git a/pkgs/by-name/go/gogup/package.nix b/pkgs/by-name/go/gogup/package.nix
+> @@ -0,0 +1,33 @@
+> [...]
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
+> +  ];
+> +
+> +  meta = with lib; {
+> +    description = "gup - Update binaries installed by 'go install' with goroutines.";
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Inspect the 1st file path mentioned above
-2. One can see: `Exec=/bin/git-annex assistant --autostart`
-
-### Expected behavior
-The desktop files should contain the real path to the git-annex binary.
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-Add any other context about the problem here.
-
-### Notify maintainers
-@peti
-@roosemberth
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-this path will be fetched (0.01 MiB download, 0.05 MiB unpacked):
-  /nix/store/1r32fki5z5ivgaikgh8pq0r6vz3b0jpj-stdenv-linux
-copying path '/nix/store/1r32fki5z5ivgaikgh8pq0r6vz3b0jpj-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.3, NixOS, 24.11 (Vicuna), 24.11pre662544.cb9a96f23c49`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/332904
+Changed it

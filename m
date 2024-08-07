@@ -1,38 +1,31 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] lib.mapDataRecursiveCond: init
-Date: Wed, 07 Aug 2024 02:57:54 +0000
-Message-ID: <331384.c2272521787@nixpkgs.nixlore.dev>
-In-Reply-To: <331384@nixpkgs.nixlore.dev>
-References: <331384@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2024 03:08:28 +0000
+Message-ID: <331384.rc1706323483@nixpkgs.nixlore.dev>
+In-Reply-To: <331384.patch.806198160b0d@nixpkgs.nixlore.dev>
+References: <331384@nixpkgs.nixlore.dev> <331384.patch.806198160b0d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331384#issuecomment-2272521787
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331384#discussion_r1706323483
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As another main `lib` maintainer, I fully agree with @roberth that we should be conservative with changes to such core functions. In particular I'm also arguing for [an explicitly specified stability guarantee](https://github.com/NixOS/nixpkgs/pull/322733).
+> diff --git a/lib/attrsets.nix b/lib/attrsets.nix
+> @@ -1200,12 +1232,12 @@ rec {
+> [...]
+> -            if isAttrs value && cond value
+> -            then recurse (path ++ [ name ]) value
+> -            else f (path ++ [ name ]) value);
+> +      recurse = path: value:
+> +        if isAttrs value && cond value
+> +        then mapAttrs (n: v: recurse (path ++ [n]) v) value
+> +        else if isList value && cond value
+> +        then imap0 (i: v: recurse (path ++ [(toString i)]) v) value
 
-Changing `mapAttrsRecursiveCond` like this actually has the chance to change evaluation results and cause breakages. As an example
-
-```nix
-lib.mapAttrsRecursive (as: value:
-  if lib.isList value then
-    value ++ [ 3 ]
-  else
-    value + 3
-) { a = [ 10 ]; b = 20; }
+```suggestion
+        then imap0 (i: v: recurse (path ++ [i]) v) value
 ```
 
-Before this PR, this expression evaluates to:
-```nix
-{ a = [ 10 3 ]; b = 23; }
-```
-
-After:
-```nix
-{ a = [ 13 ]; b = 23; }
-```
-
-So I definitely don't think this would be okay.
+Otherwise we can't distinguish between `{ "0" = 1; }` and `[ 1 ]` when recursing, because both would have `"0"` in the path. Passing through the integer without converting to a string makes it clear that integer path entries come from lists.

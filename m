@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pnpm.fetchDeps: Add workspace and custom pnpm config commands support
-Date: Wed, 07 Aug 2024 12:37:34 +0000
-Message-ID: <323493.merged.1723034254@nixpkgs.nixlore.dev>
-In-Reply-To: <323493@nixpkgs.nixlore.dev>
-References: <323493@nixpkgs.nixlore.dev>
+Subject: Re: kdenlive: "Cannot find your MLT profiles, please give the path"
+Date: Wed, 07 Aug 2024 15:07:39 +0000
+Message-ID: <323309.c2273700596@nixpkgs.nixlore.dev>
+In-Reply-To: <323309@nixpkgs.nixlore.dev>
+References: <323309@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323493
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323309#issuecomment-2273700596
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6f7206fe064ac326ab5b44e1308f78b7cbb1fc7.
+Seems fixed.

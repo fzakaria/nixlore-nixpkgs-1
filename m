@@ -1,34 +1,36 @@
 From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/12] openmpi: add doronbehar to maintainers
-Date: Wed, 07 Aug 2024 15:58:14 +0000
-Message-ID: <333016.patch.06d68ea13a42@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/12] openmpi: 5.0.3 -> 5.0.5
+Date: Wed, 07 Aug 2024 15:58:15 +0000
+Message-ID: <333016.patch.908ec599a34b@nixpkgs.nixlore.dev>
 In-Reply-To: <333016@nixpkgs.nixlore.dev>
 References: <333016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333016/commits/06d68ea13a421d5ebd9da352d40846d0875b3858
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333016/commits/908ec599a34b1f8c98717b67d38582f33384d876
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/openmpi/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/openmpi/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-index c695571ff1f8..4681504397c3 100644
+index 4681504397c3..992a16426363 100644
 --- a/pkgs/development/libraries/openmpi/default.nix
 +++ b/pkgs/development/libraries/openmpi/default.nix
-@@ -263,7 +263,10 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://www.open-mpi.org/";
-     description = "Open source MPI-3 implementation";
-     longDescription = "The Open MPI Project is an open source MPI-3 implementation that is developed and maintained by a consortium of academic, research, and industry partners. Open MPI is therefore able to combine the expertise, technologies, and resources from all across the High Performance Computing community in order to build the best MPI library available. Open MPI offers advantages for system and software vendors, application developers and computer science researchers.";
--    maintainers = with lib.maintainers; [ markuskowa ];
-+    maintainers = with lib.maintainers; [
-+      markuskowa
-+      doronbehar
-+    ];
-     license = lib.licenses.bsd3;
-     platforms = lib.platforms.unix;
+@@ -40,11 +40,11 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "openmpi";
+-  version = "5.0.3";
++  version = "5.0.5";
+ 
+   src = fetchurl {
+     url = "https://www.open-mpi.org/software/ompi/v${lib.versions.majorMinor finalAttrs.version}/downloads/openmpi-${finalAttrs.version}.tar.bz2";
+-    sha256 = "sha256-mQWC8gazqzLpOKoxu/B8Y5No5EBdyhlvq+fw927tqQs=";
++    sha256 = "sha256-ZYjVfApL0pmiQQP04ZYFGynotV+9pJ4R1bPTIDCjJ3Y=";
    };
+ 
+   postPatch = ''

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "geraldog" <geraldog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] docs/language-frameworks/python: update python{,2,3}Package aliases
-Date: Wed, 07 Aug 2024 00:30:03 +0000
-Message-ID: <332783.merged.1722990603@nixpkgs.nixlore.dev>
-In-Reply-To: <332783@nixpkgs.nixlore.dev>
-References: <332783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add aiosonic and onecache dependency
+Date: Wed, 07 Aug 2024 00:34:27 +0000
+Message-ID: <332808.c2272402737@nixpkgs.nixlore.dev>
+In-Reply-To: <332808@nixpkgs.nixlore.dev>
+References: <332808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332783
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#issuecomment-2272402737
+X-GitHub-Login: geraldog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 63a3de25da74422bc668da5a0fd60f4f9d2afbe1.
+Hello, this is my first time contribution. I could use some guidance on correctly activating pytest and also some help on fixing formatting. I actually use aiosonic and I worked before with the maintainer, fixing bugs. I'm capable of helping maintain this package.

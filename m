@@ -1,27 +1,21 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jinja2-strcase: init at 0.0.2
-Date: Wed, 07 Aug 2024 12:37:31 +0000
-Message-ID: <332802.rc1706926270@nixpkgs.nixlore.dev>
-In-Reply-To: <332802.patch.8481559208eb@nixpkgs.nixlore.dev>
-References: <332802@nixpkgs.nixlore.dev> <332802.patch.8481559208eb@nixpkgs.nixlore.dev>
+Subject: Re: php: buildComposer does not output vendorHash
+Date: Wed, 07 Aug 2024 12:37:39 +0000
+Message-ID: <332989.c2273373406@nixpkgs.nixlore.dev>
+In-Reply-To: <332989@nixpkgs.nixlore.dev>
+References: <332989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332802#discussion_r1706926270
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332989#issuecomment-2273373406
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/jinja2-strcase/default.nix b/pkgs/development/python-modules/jinja2-strcase/default.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +
-> +  doCheck = false;
-> +
-> +  meta = with lib; {
-> +    homepage = "https://github.com/marchmiel/jinja2-strcase";
-> +    description = "A package for converting string case in Jinja2 templates";
-> +    license = licenses.mit;
-> +    maintainers = [ ];
+Hello,
 
-Please add yourself as a maintainer.
+The red message explains clearly the reasons. This issue has to be fixed upstream.
+
+To verify by yourself, just clone the project and do `composer validate`.
+
+If you don't want to let upstream know about the issue, you can disable the validation by adding the attribute `composerStrictValidation = true;` but I don't recommend that.

@@ -1,12 +1,12 @@
 From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.mapDataRecursiveCond: init
-Date: Wed, 07 Aug 2024 03:09:25 +0000
-Message-ID: <331384.r2222548015@nixpkgs.nixlore.dev>
-In-Reply-To: <331384@nixpkgs.nixlore.dev>
-References: <331384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.recursiveCollect: init
+Date: Wed, 07 Aug 2024 03:16:13 +0000
+Message-ID: <331375.r2222553122@nixpkgs.nixlore.dev>
+In-Reply-To: <331375@nixpkgs.nixlore.dev>
+References: <331375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331384#pullrequestreview-2222548015
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331375#pullrequestreview-2222553122
 X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,4 +14,4 @@ Content-Transfer-Encoding: 8bit
 
 Changes requested.
 
-I'm not a fan of using `'` for naming. How about just `lib.mapRecursiveCond`? Because it won't be specific to attrsets anymore. Still fine to put it under `lib.attrsets` though, we don't really have a better place for it right now :)
+See also https://github.com/NixOS/nixpkgs/pull/331384#issuecomment-2272521787. And similarly to https://github.com/NixOS/nixpkgs/pull/331384#pullrequestreview-2222548015, how about `recursiveCollect` instead? Then we could also consider renaming `collect` to `attrsRecursiveCollect` in the future

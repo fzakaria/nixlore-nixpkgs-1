@@ -1,70 +1,51 @@
-From: "Cabia Rangris" <cab@cab.moe>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] quodlibet: 4.6.0 -> 4.6.0-unstable-2024-08-08
-Date: Wed, 07 Aug 2024 21:06:07 +0000
-Message-ID: <333086.patch.5ef3c4fbb94a@nixpkgs.nixlore.dev>
-In-Reply-To: <333086@nixpkgs.nixlore.dev>
-References: <333086@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] luaPackages: update on 2024-08-07
+Date: Wed, 07 Aug 2024 21:11:14 +0000
+Message-ID: <333087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333086/commits/5ef3c4fbb94a8d162128e76af7f701c181aeb13f
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333087
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/quodlibet/default.nix | 24 ++++---------------
- 1 file changed, 5 insertions(+), 19 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
-index d93b69c645ce..a47b01b8cf58 100644
---- a/pkgs/applications/audio/quodlibet/default.nix
-+++ b/pkgs/applications/audio/quodlibet/default.nix
-@@ -1,7 +1,6 @@
- {
-   lib,
-   fetchFromGitHub,
--  fetchpatch,
-   tag ? "",
- 
-   # build time
-@@ -46,9 +45,9 @@
-   xvfb-run,
- }:
- 
--python3.pkgs.buildPythonApplication rec {
-+python3.pkgs.buildPythonApplication {
-   pname = "quodlibet${tag}";
--  version = "4.6.0";
-+  version = "4.6.0-unstable-2024-08-08";
-   pyproject = true;
- 
-   outputs = [
-@@ -59,24 +58,11 @@ python3.pkgs.buildPythonApplication rec {
-   src = fetchFromGitHub {
-     owner = "quodlibet";
-     repo = "quodlibet";
--    rev = "refs/tags/release-${version}";
--    hash = "sha256-dkO/CFN7Dk72xhtmcSDcwUciOPMeEjQS2mch+jSfiII=";
-+    rev = "3dcf31dfc8db9806d1f73a47fdabc950d35ded1d";
-+    hash = "sha256-8qWuxTvMF6ksDkbZ6wRLPCJK1cSqgGMPac/ht6qVpnA=";
-   };
- 
--  patches = [
--    (fetchpatch {
--      name = "python-3.12-startup.patch";
--      url = "https://patch-diff.githubusercontent.com/raw/quodlibet/quodlibet/pull/4358.patch";
--      hash = "sha256-3IjtAX2mKO/Xi/iTwT5WBD5CMTRYFED7XMm/cx+29Zc=";
--    })
--    (fetchpatch {
--      name = "more-python-3.12-fixes.patch";
--      url = "https://patch-diff.githubusercontent.com/raw/quodlibet/quodlibet/pull/4364.patch";
--      hash = "sha256-VRIQ+4e+X0kjZYuxV2wEjrFr+x5biwBtIR50K6hSfCY=";
--      excludes = [ "poetry.lock" ];
--    })
--    ./fix-gdist-python-3.12.patch
--  ];
-+  patches = [ ./fix-gdist-python-3.12.patch ];
- 
-   build-system = [ python3.pkgs.setuptools ];
- 
+To be honest, I have absolutely no idea why the script succeeded this time... This is a mystery to me.
+
+cc @teto @mrcjkb
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333087
+base-commit: b7e1f2fbc849dbf40fa5781684aa215cc2d4ff3b

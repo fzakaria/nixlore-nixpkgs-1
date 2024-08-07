@@ -1,53 +1,41 @@
 From: "rewine" <luhongxu@deepin.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] qt6.qtwayland: set meta.{platforms,badPlatforms}
-Date: Wed, 07 Aug 2024 14:54:55 +0000
-Message-ID: <333012.patch.59a587edb796@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] doc/qt: mention wrapQtAppsNoGuiHook
+Date: Wed, 07 Aug 2024 14:54:56 +0000
+Message-ID: <333012.patch.6992497fc5bc@nixpkgs.nixlore.dev>
 In-Reply-To: <333012@nixpkgs.nixlore.dev>
 References: <333012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012/commits/59a587edb796f27d8ac5e6fd51f820721d78cf99
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012/commits/6992497fc5bc61010cefa4a613cef3edb70ad841
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-authored-by: eclairevoyant <contactmeongithubinstead@proton.me>
 ---
- pkgs/development/libraries/qt-6/default.nix           | 2 +-
- pkgs/development/libraries/qt-6/modules/qtwayland.nix | 8 +++++++-
- 2 files changed, 8 insertions(+), 2 deletions(-)
+ doc/languages-frameworks/qt.section.md | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/libraries/qt-6/default.nix b/pkgs/development/libraries/qt-6/default.nix
-index da22d4610132..aba9961def7c 100644
---- a/pkgs/development/libraries/qt-6/default.nix
-+++ b/pkgs/development/libraries/qt-6/default.nix
-@@ -182,7 +182,7 @@ let
-           {
-             name = "wrap-qt6-apps-hook";
-             propagatedBuildInputs = [ qtbase.dev makeBinaryWrapper ]
--              ++ lib.optional stdenv.isLinux qtwayland.dev;
-+              ++ lib.optional (lib.meta.availableOn stdenv.targetPlatform qtwayland) qtwayland.dev;
-           } ./hooks/wrap-qt-apps-hook.sh)
-         { };
+diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+index dcec4b6fff42..fd78a8f714ff 100644
+--- a/doc/languages-frameworks/qt.section.md
++++ b/doc/languages-frameworks/qt.section.md
+@@ -25,12 +25,14 @@ stdenv.mkDerivation {
  
-diff --git a/pkgs/development/libraries/qt-6/modules/qtwayland.nix b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-index 8d2fad7cf9da..31294152225f 100644
---- a/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-+++ b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-@@ -1,4 +1,5 @@
--{ qtModule
-+{ lib
-+, qtModule
- , qtbase
- , qtdeclarative
- , wayland
-@@ -36,4 +37,9 @@ qtModule {
-       sha256 = "sha256-1EIcMj6+yIpqXAGZB3ZbrwRkl4n1o7TVP2SC1Nu1t78=";
-     })
-   ];
+ The same goes for Qt 5 where libraries and tools are under `libsForQt5`.
+ 
+-Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
++Any Qt package should include `wrapQtAppsHook` (or `wrapQtAppsNoGuiHook`) in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+ 
+ ::: {.note}
+-Qt 6 graphical applications should also include `qtwayland` in `buildInputs` on Linux (but not on platforms e.g. Darwin, where `qtwayland` is not available), to ensure the Wayland platform plugin is available.
+ 
+-This may become default in the future, see [NixOS/nixpkgs#269674](https://github.com/NixOS/nixpkgs/pull/269674).
++`wrapQtAppsHook` will propagate `qtwayland` to ensure the Wayland platform plugin is available, which is useful for graphical applications. On platforms that do not support qtwayland (e.g., Darwin), only `qtbase` will be propagated.
 +
-+  meta = {
-+    platforms = lib.platforms.unix;
-+    badPlatforms = lib.platforms.darwin;
-+  };
- }
++`wrapQtAppsNoGuiHook` will not propagate any qt components to reduce closure size for purely command-line applications.
++
+ :::
+ 
+ ## Packages supporting multiple Qt versions {#qt-versions}

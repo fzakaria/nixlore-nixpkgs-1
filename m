@@ -1,74 +1,88 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 50/68] python312Packages.aiorussound: init at 2.2.2
-Date: Wed, 07 Aug 2024 21:25:58 +0000
-Message-ID: <333095.patch.812e095056e2@nixpkgs.nixlore.dev>
+Subject: [PATCH 51/68] python312Packages.dio-chacon-wifi-api: init at 1.1.0
+Date: Wed, 07 Aug 2024 21:25:59 +0000
+Message-ID: <333095.patch.3d551235914c@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/812e095056e2438fced5ef3b32602a78b9f12ba0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/3d551235914cefdefd62f67bcc330d7605cff199
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-An async python package for interfacing with Russound RIO hardware
+Python library for DIO Chacon wifi's protocol for shutters and switches.
 ---
- .../python-modules/aiorussound/default.nix    | 34 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 ++
- 2 files changed, 36 insertions(+)
- create mode 100644 pkgs/development/python-modules/aiorussound/default.nix
+ .../dio-chacon-wifi-api/default.nix           | 48 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
 
-diff --git a/pkgs/development/python-modules/aiorussound/default.nix b/pkgs/development/python-modules/aiorussound/default.nix
+diff --git a/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix b/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
 new file mode 100644
-index 000000000000..e0f5c79681ca
+index 000000000000..3544725132b9
 --- /dev/null
-+++ b/pkgs/development/python-modules/aiorussound/default.nix
-@@ -0,0 +1,34 @@
++++ b/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +
 +  # build-system
-+  setuptools,
++  poetry-core,
++
++  # dependencies
++  aiohttp,
++
++  # tests
++  aioresponses,
++  pytest-aiohttp,
++  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "aiorussound";
-+  version = "2.2.2";
++  pname = "dio-chacon-wifi-api";
++  version = "1.1.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "noahhusby";
-+    repo = "aiorussound";
-+    rev = version;
-+    hash = "sha256-X7KdIjfPNZSsSXYN1gVqTpcgM00V1YG3ihxutmYnb6Y=";
++    owner = "cnico";
++    repo = "dio-chacon-wifi-api";
++    rev = "v${version}";
++    hash = "sha256-TeunMvkiQw4TzLb2dsAHAg49nUzD3DGiO0DuXKGcICU=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
-+  doCheck = false; # no tests
++  dependencies = [ aiohttp ];
 +
-+  pythonImportsCheck = [ "aiorussound" ];
++  nativeCheckInputs = [
++    aioresponses
++    pytest-aiohttp
++    pytestCheckHook
++  ];
++
++  pythonImportsCheck = [ "dio_chacon_wifi_api" ];
 +
 +  meta = with lib; {
-+    description = "Async python package for interfacing with Russound RIO hardware";
-+    homepage = "https://github.com/noahhusby/aiorussound";
-+    license = licenses.mit;
++    description = "Python API via wifi for DIO devices from Chacon. Useful for homeassistant or other automations";
++    homepage = "https://github.com/cnico/dio-chacon-wifi-api";
++    license = licenses.gpl3Only;
 +    maintainers = with maintainers; [ hexa ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b987f16ed7ed..7080e8924986 100644
+index 7080e8924986..70d15f316379 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -395,6 +395,8 @@ self: super: with self; {
+@@ -3109,6 +3109,8 @@ self: super: with self; {
  
-   aioruckus = callPackage ../development/python-modules/aioruckus { };
+   dinghy = callPackage ../development/python-modules/dinghy { };
  
-+  aiorussound = callPackage ../development/python-modules/aiorussound { };
++  dio-chacon-wifi-api = callPackage ../development/python-modules/dio-chacon-wifi-api { };
 +
-   aiorun = callPackage ../development/python-modules/aiorun { };
+   diofant = callPackage ../development/python-modules/diofant { };
  
-   aioruuvigateway = callPackage ../development/python-modules/aioruuvigateway { };
+   dipy = callPackage ../development/python-modules/dipy { };

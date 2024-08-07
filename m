@@ -1,42 +1,41 @@
-From: "R. RyanTM" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/68] python312Packages.python-homewizard-energy: 6.0.0 -> 6.1.1 (#329164)
-Date: Wed, 07 Aug 2024 21:25:31 +0000
-Message-ID: <333095.patch.18d48e533783@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/68] python312Packages.python-matter-server: 6.2.2 -> 6.3.0
+Date: Wed, 07 Aug 2024 21:25:32 +0000
+Message-ID: <333095.patch.0dd748029071@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/18d48e5337836800df55c06d59eec7e01a04c828
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/0dd748029071a69fc8139c3f0e63f4033da0e1e3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/homewizard/python-homewizard-energy/releases/tag/v6.1.0
-https://github.com/homewizard/python-homewizard-energy/releases/tag/v6.1.1
+https://github.com/home-assistant-libs/python-matter-server/releases/tag/6.3.0
 ---
- .../python-modules/python-homewizard-energy/default.nix       | 4 ++--
+ .../python-modules/python-matter-server/default.nix           | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-index a25cae986a2d..885f58a59877 100644
---- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
-+++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
-@@ -14,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
+index 288f7a934a57..453bf9b8b7c2 100644
+--- a/pkgs/development/python-modules/python-matter-server/default.nix
++++ b/pkgs/development/python-modules/python-matter-server/default.nix
+@@ -55,7 +55,7 @@ in
  
  buildPythonPackage rec {
-   pname = "python-homewizard-energy";
--  version = "6.0.0";
-+  version = "6.1.1";
+   pname = "python-matter-server";
+-  version = "6.2.2";
++  version = "6.3.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -23,7 +23,7 @@ buildPythonPackage rec {
-     owner = "DCSBL";
-     repo = "python-homewizard-energy";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tOoNC9MysL5PcIa1N/GjzNy+4+ovZGQznYYDt1o6f4c=";
-+    hash = "sha256-DIDHUyos2XScoYZfI3o33UN2R0J/Xc2/JQvtzCXZTts=";
+   disabled = pythonOlder "3.10";
+@@ -64,7 +64,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = "python-matter-server";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-20heZrdSuKfiRuKKnDyguSC5bbV/9qBcu6E/5vcV1iU=";
++    hash = "sha256-/e7U0knkWQq9PnTimA2/ncNTyekx7QOcFEdtJHUcb9I=";
    };
  
-   postPatch = ''
+   patches = [

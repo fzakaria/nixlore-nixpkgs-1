@@ -1,50 +1,43 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/68] python312Packages.hassil: 1.7.1 -> 1.7.4
-Date: Wed, 07 Aug 2024 21:25:22 +0000
-Message-ID: <333095.patch.5256f72f25c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/68] home-assistant-intents: 2024.7.10 -> 2024.7.29
+Date: Wed, 07 Aug 2024 21:25:23 +0000
+Message-ID: <333095.patch.68cfd3bbe47c@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/5256f72f25c030bed90186b7c4ee4c8d2fcf96b4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/68cfd3bbe47ce808ac1f68b88f7d5178ccedd1b2
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant/hassil/blob/1.7.4/CHANGELOG.md
+https://github.com/home-assistant/intents/releases/tag/2024.7.29
+https://github.com/home-assistant/intents/releases/tag/2024.8.7
 ---
- pkgs/development/python-modules/hassil/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/home-assistant/intents.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hassil/default.nix b/pkgs/development/python-modules/hassil/default.nix
-index 42c46fc3383a..30b18f830366 100644
---- a/pkgs/development/python-modules/hassil/default.nix
-+++ b/pkgs/development/python-modules/hassil/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/servers/home-assistant/intents.nix b/pkgs/servers/home-assistant/intents.nix
+index 38d237a70440..87cc658d2a47 100644
+--- a/pkgs/servers/home-assistant/intents.nix
++++ b/pkgs/servers/home-assistant/intents.nix
+@@ -21,7 +21,7 @@
  
- let
-   pname = "hassil";
--  version = "1.7.1";
-+  version = "1.7.4";
- in
- buildPythonPackage {
-   inherit pname version;
-@@ -29,7 +29,7 @@ buildPythonPackage {
+ buildPythonPackage rec {
+   pname = "home-assistant-intents";
+-  version = "2024.7.3";
++  version = "2024.8.7";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -30,8 +30,8 @@ buildPythonPackage rec {
      owner = "home-assistant";
-     repo = "hassil";
+     repo = "intents-package";
      rev = "refs/tags/${version}";
--    hash = "sha256-yrjzsJzyUFqTauEcNEOCQx2YxomkNS4J0JfQEQQ5m3E=";
-+    hash = "sha256-FRP5iVE2KBiHVriWhnYxWFff0y4q2/gC9iO8ZzN3AbI=";
+-    hash = "sha256-3JnBmSNa9Yrh+5QFQ6KIKZProxMuX+CyTZzqRUAlBcQ=";
+     fetchSubmodules = true;
++    hash = "sha256-s6cw9Ni4NFNNLu7s8YaHk6MeKlss60GgxdwcUVA1djo=";
    };
  
-   build-system = [ setuptools ];
-@@ -42,7 +42,7 @@ buildPythonPackage {
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-   meta = with lib; {
--    changelog = "https://github.com/home-assistant/hassil/blob/v${version}/CHANGELOG.md";
-+    changelog = "https://github.com/home-assistant/hassil/blob/${version}/CHANGELOG.md";
-     description = "Intent parsing for Home Assistant";
-     mainProgram = "hassil";
-     homepage = "https://github.com/home-assistant/hassil";
+   build-system = [

@@ -1,38 +1,17 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 68/68] awscli: 1.33.11 -> 1.33.13
-Date: Wed, 07 Aug 2024 21:26:16 +0000
-Message-ID: <333095.patch.c7268a2aa9ef@nixpkgs.nixlore.dev>
-In-Reply-To: <333095@nixpkgs.nixlore.dev>
-References: <333095@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] {tor,mullvad}-browser: 13.5.1 -> 13.5.2
+Date: Wed, 07 Aug 2024 21:29:52 +0000
+Message-ID: <333084.r2226230464@nixpkgs.nixlore.dev>
+In-Reply-To: <333084@nixpkgs.nixlore.dev>
+References: <333084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/c7268a2aa9efb0230e4066d0ffa3ed9332deb549
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333084#pullrequestreview-2226230464
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aws/aws-cli/blob/1.33.13/CHANGELOG.rst
----
- pkgs/tools/admin/awscli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index f3e5fc97e323..d7fc15a173cf 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -13,12 +13,12 @@ let
-     pname = "awscli";
-     # N.B: if you change this, change botocore and boto3 to a matching version too
-     # check e.g. https://github.com/aws/aws-cli/blob/1.33.21/setup.py
--    version = "1.33.11";
-+    version = "1.33.13";
-     pyproject = true;
- 
-     src = fetchPypi {
-       inherit pname version;
--      hash = "sha256-Q8qtGChOnscOm7m3s7bWwUFmrUwMua9N6uz1Lyc8QIY=";
-+      hash = "sha256-utRALEoP+CWlmkPnbgByFSSX9Nr39iyTdv5uABT6Kps=";
-     };
- 
-     pythonRelaxDeps = [
+Reviewed-by: felschr <felschr@users.noreply.github.com>

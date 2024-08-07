@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "Ralith" <Ralith@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/xrdp: allow to specify a listen string as port
-Date: Thu, 01 Aug 2024 20:49:23 +0000
-Message-ID: <315101.closed.1722545363@nixpkgs.nixlore.dev>
-In-Reply-To: <315101@nixpkgs.nixlore.dev>
-References: <315101@nixpkgs.nixlore.dev>
+Subject: Re: blueman: blueman-manager fails to activate via D-BUS
+Date: Wed, 07 Aug 2024 20:25:26 +0000
+Message-ID: <315173.c2274287662@nixpkgs.nixlore.dev>
+In-Reply-To: <315173@nixpkgs.nixlore.dev>
+References: <315173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/315101
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/315173#issuecomment-2274287662
+X-GitHub-Login: Ralith
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This broke for me as well when upgrading to 24.05. Nothing weird looking in bluetooth or hciconfig.

@@ -1,59 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/68] python312Packages.wled: 0.18.0 -> 0.20.1
-Date: Wed, 07 Aug 2024 21:25:38 +0000
-Message-ID: <333095.patch.e86826dd26c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/68] python312Packages.xknx: 2.12.2 -> 3.0.0
+Date: Wed, 07 Aug 2024 21:25:39 +0000
+Message-ID: <333095.patch.5fff8a32616a@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/e86826dd26c4844642f5bf2b5a3b4522e1e10bab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/5fff8a32616a99a5054f6b98317eb14b16f0e8c9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/frenck/python-wled/releases/tag/v0.20.1
+https://github.com/XKNX/xknx/releases/tag/3.0.0
 ---
- pkgs/development/python-modules/wled/default.nix | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/xknx/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/wled/default.nix b/pkgs/development/python-modules/wled/default.nix
-index 0836376c679d..da752e20e369 100644
---- a/pkgs/development/python-modules/wled/default.nix
-+++ b/pkgs/development/python-modules/wled/default.nix
-@@ -7,6 +7,8 @@
-   buildPythonPackage,
-   cachetools,
+diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
+index 6d9a4004da3e..f15ebd0f9166 100644
+--- a/pkgs/development/python-modules/xknx/default.nix
++++ b/pkgs/development/python-modules/xknx/default.nix
+@@ -5,6 +5,7 @@
    fetchFromGitHub,
-+  mashumaro,
-+  orjson,
-   poetry-core,
+   cryptography,
+   ifaddr,
++  freezegun,
    pytest-asyncio,
-   pytest-xdist,
-@@ -19,7 +21,7 @@
+   pytestCheckHook,
+   pythonOlder,
+@@ -13,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "wled";
--  version = "0.18.0";
-+  version = "0.20.1";
+   pname = "xknx";
+-  version = "2.12.2";
++  version = "3.0.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -28,7 +30,7 @@ buildPythonPackage rec {
-     owner = "frenck";
-     repo = "python-wled";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-0BJgbyDhCPFlHxlEry7Rh/j0nv3D3kRhIqCSW+Irhqk=";
-+    hash = "sha256-n/Ot08x7G4ApHv0BUW106iubXmXeOqDQp7J8Bstgpc4=";
+   disabled = pythonOlder "3.8";
+@@ -22,7 +23,7 @@ buildPythonPackage rec {
+     owner = "XKNX";
+     repo = "xknx";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-gajxXIR3lmHsW7258v4z20RilzGfm5KGVrXZwRm74Mk=";
++    hash = "sha256-QEv8HMK35vr3ozfHu2pUnmgqQ73vLnXzobQNhwRtlsI=";
    };
  
-   postPatch = ''
-@@ -45,6 +47,8 @@ buildPythonPackage rec {
-     awesomeversion
-     backoff
-     cachetools
-+    mashumaro
-+    orjson
-     yarl
-   ];
+   build-system = [ setuptools ];
+@@ -33,6 +34,7 @@ buildPythonPackage rec {
+   ] ++ lib.optionals (pythonOlder "3.11") [ async-timeout ];
  
+   nativeCheckInputs = [
++    freezegun
+     pytest-asyncio
+     pytestCheckHook
+   ];

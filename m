@@ -1,47 +1,115 @@
-From: "nix-julia" <nix-julia@users.noreply.github.com>
+From: "nix-julia" <nix-julia@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] mdbook-d2: unstable-2023-03-30 -> 0.3.0
-Date: Wed, 07 Aug 2024 14:40:47 +0000
-Message-ID: <333011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] mdbook-d2: move to pkgs/by-name
+Date: Wed, 07 Aug 2024 14:40:48 +0000
+Message-ID: <333011.patch.7fc41e1fcfcd@nixpkgs.nixlore.dev>
+In-Reply-To: <333011@nixpkgs.nixlore.dev>
+References: <333011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333011/commits/7fc41e1fcfcd34d075946bdf0fd2e013b42ce224
 X-GitHub-Login: nix-julia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/md/mdbook-d2/package.nix | 34 +++++++++++++++++++++++++++
+ pkgs/tools/text/mdbook-d2/default.nix | 34 ---------------------------
+ pkgs/top-level/all-packages.nix       |  2 --
+ 3 files changed, 34 insertions(+), 36 deletions(-)
+ create mode 100644 pkgs/by-name/md/mdbook-d2/package.nix
+ delete mode 100644 pkgs/tools/text/mdbook-d2/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333011
-base-commit: 92d9df3af6b892b94fdb54b2027dab9ef1fa6f6c
+diff --git a/pkgs/by-name/md/mdbook-d2/package.nix b/pkgs/by-name/md/mdbook-d2/package.nix
+new file mode 100644
+index 000000000000..61176e202020
+--- /dev/null
++++ b/pkgs/by-name/md/mdbook-d2/package.nix
+@@ -0,0 +1,34 @@
++{ lib
++, rustPlatform
++, fetchFromGitHub
++, stdenv
++, darwin
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "mdbook-d2";
++  version = "unstable-2023-03-30";
++
++  src = fetchFromGitHub {
++    owner = "danieleades";
++    repo = "mdbook-d2";
++    rev = "93f3037ad9730d134c929cfc90d9bd592a48a1a9";
++    hash = "sha256-cmmOmJHARIBCQQEsffnBh4nc2XEDPBzLPcCrOwfTKS8=";
++  };
++
++  cargoHash = "sha256-ACwEWK5upeRLo7HU+1kKunecnEeZm0ufUaQjJkXM/4I=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [
++    darwin.apple_sdk.frameworks.CoreFoundation
++    darwin.apple_sdk.frameworks.CoreServices
++  ];
++
++  meta = with lib; {
++    description = "D2 diagram generator plugin for MdBook";
++    mainProgram = "mdbook-d2";
++    homepage = "https://github.com/danieleades/mdbook-d2";
++    changelog = "https://github.com/danieleades/mdbook-d2/blob/${src.rev}/CHANGELOG.md";
++    license = licenses.mit;
++    maintainers = with maintainers; [ blaggacao matthiasbeyer ];
++  };
++}
+diff --git a/pkgs/tools/text/mdbook-d2/default.nix b/pkgs/tools/text/mdbook-d2/default.nix
+deleted file mode 100644
+index 61176e202020..000000000000
+--- a/pkgs/tools/text/mdbook-d2/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, stdenv
+-, darwin
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "mdbook-d2";
+-  version = "unstable-2023-03-30";
+-
+-  src = fetchFromGitHub {
+-    owner = "danieleades";
+-    repo = "mdbook-d2";
+-    rev = "93f3037ad9730d134c929cfc90d9bd592a48a1a9";
+-    hash = "sha256-cmmOmJHARIBCQQEsffnBh4nc2XEDPBzLPcCrOwfTKS8=";
+-  };
+-
+-  cargoHash = "sha256-ACwEWK5upeRLo7HU+1kKunecnEeZm0ufUaQjJkXM/4I=";
+-
+-  buildInputs = lib.optionals stdenv.isDarwin [
+-    darwin.apple_sdk.frameworks.CoreFoundation
+-    darwin.apple_sdk.frameworks.CoreServices
+-  ];
+-
+-  meta = with lib; {
+-    description = "D2 diagram generator plugin for MdBook";
+-    mainProgram = "mdbook-d2";
+-    homepage = "https://github.com/danieleades/mdbook-d2";
+-    changelog = "https://github.com/danieleades/mdbook-d2/blob/${src.rev}/CHANGELOG.md";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ blaggacao matthiasbeyer ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 6782cf4d67c4..975d9c627159 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9633,8 +9633,6 @@ with pkgs;
+ 
+   mdbook-cmdrun = callPackage ../tools/text/mdbook-cmdrun { };
+ 
+-  mdbook-d2 = callPackage ../tools/text/mdbook-d2 { };
+-
+   mdbook-pagetoc = callPackage ../tools/text/mdbook-pagetoc { };
+ 
+   mdbook-graphviz = callPackage ../tools/text/mdbook-graphviz {

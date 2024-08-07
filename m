@@ -1,26 +1,32 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "miranyx" <miranyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/10] compressDrv and compressDrvWeb follow up
-Date: Wed, 07 Aug 2024 14:06:33 +0000
-Message-ID: <332752.rc1707070171@nixpkgs.nixlore.dev>
-In-Reply-To: <332752.rc1705891165@nixpkgs.nixlore.dev>
-References: <332752@nixpkgs.nixlore.dev> <332752.rc1705891165@nixpkgs.nixlore.dev>
+Subject: Package request: prey
+Date: Wed, 07 Aug 2024 14:07:55 +0000
+Message-ID: <333004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332752#discussion_r1707070171
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333004
+X-GitHub-Login: miranyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/compress-drv/default.nix b/pkgs/build-support/compress-drv/default.nix
-> @@ -51,7 +51,11 @@
->    :::
->  */
->  drv:
-> -{ formats, compressors }:
-> +{
-> +  formats,
-> +  compressors,
-> +  extraArgs ? "",
+**Project description**
 
-I want to exclude some paths but good point.
+Prey is one of the few freemium anti-theft software. It provides a dashboard and the capablitily to clear the entire disk.
+
+**Metadata**
+
+* homepage URL: https://preyproject.com/
+* source URL: https://github.com/prey/prey-node-client
+* license: GPL3
+* platforms: Linux, darwin, windows
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333004

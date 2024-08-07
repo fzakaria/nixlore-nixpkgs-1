@@ -1,57 +1,41 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 31/68] python312Packages.xknx: 2.12.2 -> 3.0.0
-Date: Wed, 07 Aug 2024 21:25:39 +0000
-Message-ID: <333095.patch.5fff8a32616a@nixpkgs.nixlore.dev>
+Subject: [PATCH 32/68] python312Packages.awesomeversion: 24.2.0 -> 24.6.0
+Date: Wed, 07 Aug 2024 21:25:40 +0000
+Message-ID: <333095.patch.6e157ce5208f@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/5fff8a32616a99a5054f6b98317eb14b16f0e8c9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/6e157ce5208f9ebd22f93eaf785d65364c70d50d
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/XKNX/xknx/releases/tag/3.0.0
+https://github.com/ludeeus/awesomeversion/releases/tag/24.6.0
 ---
- pkgs/development/python-modules/xknx/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/awesomeversion/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/xknx/default.nix b/pkgs/development/python-modules/xknx/default.nix
-index 6d9a4004da3e..f15ebd0f9166 100644
---- a/pkgs/development/python-modules/xknx/default.nix
-+++ b/pkgs/development/python-modules/xknx/default.nix
-@@ -5,6 +5,7 @@
-   fetchFromGitHub,
-   cryptography,
-   ifaddr,
-+  freezegun,
-   pytest-asyncio,
-   pytestCheckHook,
-   pythonOlder,
-@@ -13,7 +14,7 @@
+diff --git a/pkgs/development/python-modules/awesomeversion/default.nix b/pkgs/development/python-modules/awesomeversion/default.nix
+index 9ffea48aa93e..f3bdfdfd2201 100644
+--- a/pkgs/development/python-modules/awesomeversion/default.nix
++++ b/pkgs/development/python-modules/awesomeversion/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "xknx";
--  version = "2.12.2";
-+  version = "3.0.0";
+   pname = "awesomeversion";
+-  version = "24.2.0";
++  version = "24.6.0";
    pyproject = true;
  
    disabled = pythonOlder "3.8";
-@@ -22,7 +23,7 @@ buildPythonPackage rec {
-     owner = "XKNX";
-     repo = "xknx";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "ludeeus";
+     repo = "awesomeversion";
      rev = "refs/tags/${version}";
--    hash = "sha256-gajxXIR3lmHsW7258v4z20RilzGfm5KGVrXZwRm74Mk=";
-+    hash = "sha256-QEv8HMK35vr3ozfHu2pUnmgqQ73vLnXzobQNhwRtlsI=";
+-    hash = "sha256-bpLtHhpWc1VweVl5G8mM473Js3bXT11N3Zc0jiVqq5c=";
++    hash = "sha256-lpG42Be0MVinWX5MyDvBPdoZFx66l6tpUxpAJRqEf88=";
    };
  
-   build-system = [ setuptools ];
-@@ -33,6 +34,7 @@ buildPythonPackage rec {
-   ] ++ lib.optionals (pythonOlder "3.11") [ async-timeout ];
- 
-   nativeCheckInputs = [
-+    freezegun
-     pytest-asyncio
-     pytestCheckHook
-   ];
+   postPatch = ''

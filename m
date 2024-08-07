@@ -1,30 +1,27 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openmpi: fix build on darwin
-Date: Wed, 07 Aug 2024 15:50:16 +0000
-Message-ID: <332983.rc1707315575@nixpkgs.nixlore.dev>
-In-Reply-To: <332983.rc1707091616@nixpkgs.nixlore.dev>
-References: <332983@nixpkgs.nixlore.dev> <332983.rc1707091616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] qt6.wrapQtAppsHook: propagate qtwayland, qtbase; qt6.wrapQtAppsNoGuiHook: init
+Date: Wed, 07 Aug 2024 15:51:29 +0000
+Message-ID: <333012.rc1707318035@nixpkgs.nixlore.dev>
+In-Reply-To: <333012.patch.6992497fc5bc@nixpkgs.nixlore.dev>
+References: <333012@nixpkgs.nixlore.dev> <333012.patch.6992497fc5bc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332983#discussion_r1707315575
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012#discussion_r1707318035
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/openmpi/default.nix b/pkgs/development/libraries/openmpi/default.nix
-> @@ -131,7 +129,12 @@ stdenv.mkDerivation (finalAttrs: {
->      (lib.withFeatureAs fabricSupport "ofi" (lib.getDev libfabric))
->      # The flag --without-ofi-libdir is not supported from some reason, so we
->      # don't use lib.withFeatureAs
-> -  ] ++ lib.optionals fabricSupport [ "--with-ofi-libdir=${lib.getLib libfabric}/lib" ];
-> +  ] ++ lib.optional fabricSupport "--with-ofi-libdir=${lib.getLib libfabric}/lib"
-> +    # The pmix flags should only be set when pmix is used
-> +    ++ lib.optionals stdenv.isLinux [
-> +    "--with-pmix=${lib.getDev pmix}"
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -25,12 +25,14 @@ stdenv.mkDerivation {
+> [...]
+> -Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+> +Any Qt package should include `wrapQtAppsHook` (or `wrapQtAppsNoGuiHook`) in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+>  
+>  ::: {.note}
+> -Qt 6 graphical applications should also include `qtwayland` in `buildInputs` on Linux (but not on platforms e.g. Darwin, where `qtwayland` is not available), to ensure the Wayland platform plugin is available.
+>  
+> -This may become default in the future, see [NixOS/nixpkgs#269674](https://github.com/NixOS/nixpkgs/pull/269674).
+> +`wrapQtAppsHook` will propagate `qtwayland` to ensure the Wayland platform plugin is available. This is useful for graphical applications. On platforms that do not support qtwayland (e.g., Darwin), only `qtbase` will be propagated.
 
-> > You know it builds with both, because they are the same
-> 
-> What I actually meant is: does openmpi build the internal pmix if no `--with-pmix` is specified or is it simply disabled on darwin per default?
-
-I suspect that if `--with-pmix` is not specified, they simply use the bundled pmix. Perhaps @nim65s could share with us the build log and we will be more sure.
+`qtbase` wasn’t propagated before, right? What benefit do we get from propagating it now?

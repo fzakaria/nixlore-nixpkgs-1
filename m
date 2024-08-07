@@ -1,42 +1,29 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] albert: 0.24.1 -> 0.25.0
-Date: Wed, 07 Aug 2024 16:52:40 +0000
-Message-ID: <333032.patch.b67e91353cb7@nixpkgs.nixlore.dev>
-In-Reply-To: <333032@nixpkgs.nixlore.dev>
-References: <333032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dm-control: 1.0.21 -> 1.0.22
+Date: Wed, 07 Aug 2024 16:55:54 +0000
+Message-ID: <333026.c2273909359@nixpkgs.nixlore.dev>
+In-Reply-To: <333026@nixpkgs.nixlore.dev>
+References: <333026@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333032/commits/b67e91353cb7904693eafe4f1f28208416b55111
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333026#issuecomment-2273909359
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This release fixes the issue where users can no longer search for
-Application queries (possibly others) if they have fuzzy search toggled for it
+Result of `nixpkgs-review pr 333026` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(cherry picked from commit d563ec9a5d66c8bdf4979da30df577a61ef91d21)
----
- pkgs/applications/misc/albert/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  2 packages marked as broken and skipped:
 
-diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
-index aa2c709e48eb..ba33c8baa85b 100644
---- a/pkgs/applications/misc/albert/default.nix
-+++ b/pkgs/applications/misc/albert/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "albert";
--  version = "0.24.1";
-+  version = "0.25.0";
- 
-   src = fetchFromGitHub {
-     owner = "albertlauncher";
-     repo = "albert";
-     rev = "v${finalAttrs.version}";
--    sha256 = "sha256-vlap8gTZYoQS70Co99bZ16Fv9eq1N3rH7skjwrLDWiM=";
-+    hash = "sha256-eowsQhaS9RGfsw157HahENuWUWtwkwyPNSFw135MW0c=";
-     fetchSubmodules = true;
-   };
- 
+- python312Packages.shimmy
+- python312Packages.shimmy.dist
+
+  6 packages built:
+
+- python311Packages.dm-control
+- python311Packages.dm-control.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python312Packages.dm-control
+- python312Packages.dm-control.dist

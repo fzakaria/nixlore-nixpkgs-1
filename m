@@ -1,15 +1,15 @@
-From: "marcusramberg" <marcusramberg@users.noreply.github.com>
+From: "kalekseev" <kalekseev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.05] albert: 0.24.1 -> 0.25.0
-Date: Wed, 07 Aug 2024 21:22:11 +0000
-Message-ID: <333032.merged.1723065731@nixpkgs.nixlore.dev>
-In-Reply-To: <333032@nixpkgs.nixlore.dev>
-References: <333032@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyright: 1.1.373 -> 1.1.375
+Date: Wed, 07 Aug 2024 21:22:26 +0000
+Message-ID: <333044.c2274371642@nixpkgs.nixlore.dev>
+In-Reply-To: <333044@nixpkgs.nixlore.dev>
+References: <333044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333032
-X-GitHub-Login: marcusramberg
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333044#issuecomment-2274371642
+X-GitHub-Login: kalekseev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 665a8d1fd4d65d62986a65e680b23dbb704c90bb.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL2: 2.30.5 -> 2.30.6
-Date: Wed, 07 Aug 2024 13:02:59 +0000
-Message-ID: <332071.c2273423304@nixpkgs.nixlore.dev>
-In-Reply-To: <332071@nixpkgs.nixlore.dev>
-References: <332071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] vimPlugins: update on 2024-08-05
+Date: Wed, 07 Aug 2024 13:16:59 +0000
+Message-ID: <332408.c2273452643@nixpkgs.nixlore.dev>
+In-Reply-To: <332408@nixpkgs.nixlore.dev>
+References: <332408@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332071#issuecomment-2273423304
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332408#issuecomment-2273452643
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi given that @cpages [is dormant](#290642), please remove theem and change the maintainers to `lib.teams.sdl.members`.
-
-I plan to clean up the expression, but let's wait it reach Master.
+I have the memory of a goldfish so I am bound to ask the same question on the next update. Is there a ticket to track that treesitter test error/do we know why it fails ?

@@ -1,96 +1,88 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 42/68] python312Packages.py-sucks: init at 0.9.10
-Date: Wed, 07 Aug 2024 21:25:50 +0000
-Message-ID: <333095.patch.dffa4ad728e9@nixpkgs.nixlore.dev>
+Subject: [PATCH 43/68] python312Packages.python-linkplay: init at 0.0.6
+Date: Wed, 07 Aug 2024 21:25:51 +0000
+Message-ID: <333095.patch.c417beac4663@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/dffa4ad728e978257949a04bdcb0285b5166386d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/c417beac46630290dc2d0f415f7b9a7d050072ae
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/py-sucks/default.nix       | 57 +++++++++++++++++++
+ .../python-linkplay/default.nix               | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 59 insertions(+)
- create mode 100644 pkgs/development/python-modules/py-sucks/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/python-linkplay/default.nix
 
-diff --git a/pkgs/development/python-modules/py-sucks/default.nix b/pkgs/development/python-modules/py-sucks/default.nix
+diff --git a/pkgs/development/python-modules/python-linkplay/default.nix b/pkgs/development/python-modules/python-linkplay/default.nix
 new file mode 100644
-index 000000000000..b7d8cf5208da
+index 000000000000..362c7c4275bd
 --- /dev/null
-+++ b/pkgs/development/python-modules/py-sucks/default.nix
-@@ -0,0 +1,57 @@
++++ b/pkgs/development/python-modules/python-linkplay/default.nix
+@@ -0,0 +1,49 @@
 +{
-+  lib,
++  aiohttp,
++  async-timeout,
++  async-upnp-client,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  click,
-+  pycountry-convert,
-+  pycryptodome,
-+  requests,
-+  sleekxmppfs,
-+  requests-mock,
++  fetchPypi,
++  lib,
++  pytest-asyncio,
 +  pytestCheckHook,
++  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "py-sucks";
-+  version = "0.9.10";
++  pname = "python-linkplay";
++  version = "0.0.6";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "mib1185";
-+    repo = "py-sucks";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-MjlE5HdxChAgV/O7cD3foqkmKie7FgRRxvOcW+NAtfA=";
++  src = fetchPypi {
++    pname = "python_linkplay";
++    inherit version;
++    hash = "sha256-mChlhJt2p77KWXWNZztrEA8Z2BmYkPLYPdv9Gw7p5/I=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-+    click
-+    pycountry-convert
-+    pycryptodome
-+    requests
-+    sleekxmppfs
++    aiohttp
++    async-timeout
++    async-upnp-client
 +  ];
 +
-+  pythonImportsCheck = [ "sucks" ];
++  pythonImportsCheck = [ "linkplay" ];
 +
 +  nativeCheckInputs = [
-+    requests-mock
++    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
-+  disabledTests = [
-+    # assumes $HOME is at a specific place
-+    "test_config_file_name"
-+  ];
++  # no tests on PyPI, no tags on GitHub
++  # https://github.com/Velleman/python-linkplay/issues/23
++  doCheck = false;
 +
 +  meta = {
-+    changelog = "https://github.com/mib1185/py-sucks/releases/tag/v${version}";
-+    description = "Library for controlling certain robot vacuums";
-+    homepage = "https://github.com/mib1185/py-sucks";
-+    license = lib.licenses.gpl3Only;
-+    mainProgram = "sucks";
++    description = "Python Library for Seamless LinkPlay Device Control";
++    homepage = "https://github.com/Velleman/python-linkplay";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index da603b9c15cd..5120aa7220ac 100644
+index 5120aa7220ac..422e065b164f 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9296,6 +9296,8 @@ self: super: with self; {
+@@ -10461,6 +10461,8 @@ self: super: with self; {
  
-   py-radix-sr = callPackage ../development/python-modules/py-radix-sr { };
+   python-keystoneclient = callPackage ../development/python-modules/python-keystoneclient { };
  
-+  py-sucks = callPackage ../development/python-modules/py-sucks { };
++  python-linkplay = callPackage ../development/python-modules/python-linkplay { };
 +
-   nwdiag = callPackage ../development/python-modules/nwdiag { };
+   python-lsp-black = callPackage ../development/python-modules/python-lsp-black { };
  
-   oasatelematics = callPackage ../development/python-modules/oasatelematics { };
+   python-mbedtls = callPackage ../development/python-modules/python-mbedtls { };

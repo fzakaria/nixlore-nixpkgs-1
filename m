@@ -1,21 +1,21 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] databricks-cli: Init at 0.227.0
-Date: Wed, 07 Aug 2024 09:07:21 +0000
-Message-ID: <332946.rc1706659136@nixpkgs.nixlore.dev>
-In-Reply-To: <332946@nixpkgs.nixlore.dev>
-References: <332946@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] caido: 0.39 -> 0.40
+Date: Wed, 07 Aug 2024 09:08:19 +0000
+Message-ID: <332941.c2272992399@nixpkgs.nixlore.dev>
+In-Reply-To: <332941@nixpkgs.nixlore.dev>
+References: <332941@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332946#discussion_r1706659136
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332941#issuecomment-2272992399
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/databricks-cli/default.nix b/pkgs/development/python-modules/databricks-cli/default.nix
+This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Removing this will break `python3Packages.mlflow` and `dbx`.
+Result of `nixpkgs-review pr 332941` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-https://github.com/NixOS/nixpkgs/blob/cb9a96f23c491c081b38eab96d22fa958043c9fa/pkgs/development/python-modules/mlflow/default.nix#L69
+1 package built:
 
-https://github.com/NixOS/nixpkgs/blob/cb9a96f23c491c081b38eab96d22fa958043c9fa/pkgs/applications/misc/dbx/default.nix#L41
+- caido

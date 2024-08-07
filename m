@@ -1,15 +1,15 @@
-From: "Jeidnx" <Jeidnx@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jinja-lsp: init at 0.1.81
-Date: Tue, 06 Aug 2024 13:19:47 +0000
-Message-ID: <328144.closed.1722950387@nixpkgs.nixlore.dev>
-In-Reply-To: <328144@nixpkgs.nixlore.dev>
-References: <328144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.nettigo-air-monitor: 3.2.0 -> 3.3.0
+Date: Wed, 07 Aug 2024 11:13:01 +0000
+Message-ID: <328292.merged.1723029181@nixpkgs.nixlore.dev>
+In-Reply-To: <328292@nixpkgs.nixlore.dev>
+References: <328292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328144
-X-GitHub-Login: Jeidnx
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328292
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into home-assistant as .

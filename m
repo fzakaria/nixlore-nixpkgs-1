@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "cafkafk" <cafkafk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] suitesparse-graphblas: 9.2.0 -> 9.3.0
-Date: Wed, 07 Aug 2024 18:11:39 +0000
-Message-ID: <332814.merged.1723054299@nixpkgs.nixlore.dev>
-In-Reply-To: <332814@nixpkgs.nixlore.dev>
-References: <332814@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqruff: init at 0.11.0
+Date: Wed, 07 Aug 2024 18:12:13 +0000
+Message-ID: <332976.rc1707597047@nixpkgs.nixlore.dev>
+In-Reply-To: <332976.rc1707407983@nixpkgs.nixlore.dev>
+References: <332976@nixpkgs.nixlore.dev> <332976.rc1707407983@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332814
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332976#discussion_r1707597047
+X-GitHub-Login: cafkafk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5914fb6a14d930f51e609b75caab5521a7f14507.
+> diff --git a/pkgs/by-name/sq/sqruff/package.nix b/pkgs/by-name/sq/sqruff/package.nix
+> @@ -0,0 +1,37 @@
+> [...]
+> +  ];
+> +
+> +  sourceRoot = ".";
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin
+> +    cp sqruff $out/bin/sqruff
+> +    chmod +x $out/bin/sqruff
+
+nice :p

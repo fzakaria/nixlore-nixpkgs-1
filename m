@@ -1,43 +1,35 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 53/68] home-assistant-custom-lovelace-modules.mushroom: 4.0.0 -> 4.0.2
-Date: Wed, 07 Aug 2024 21:26:01 +0000
-Message-ID: <333095.patch.6cdd43f61e8d@nixpkgs.nixlore.dev>
+Subject: [PATCH 54/68] python312Packages.openhomedevice: disable failing tests
+Date: Wed, 07 Aug 2024 21:26:02 +0000
+Message-ID: <333095.patch.621b4daccade@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/6cdd43f61e8dfd62dd42551e851468dae7ff1456
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/621b4daccadeb99cbfa93514a941a91f2957b9d9
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/piitaya/lovelace-mushroom/releases/tag/v4.0.2
 ---
- .../custom-lovelace-modules/mushroom/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/openhomedevice/default.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-diff --git a/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix b/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix
-index 8b586f1515a4..29dcb782f43e 100644
---- a/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix
-+++ b/pkgs/servers/home-assistant/custom-lovelace-modules/mushroom/default.nix
-@@ -5,16 +5,16 @@
+diff --git a/pkgs/development/python-modules/openhomedevice/default.nix b/pkgs/development/python-modules/openhomedevice/default.nix
+index b08b23905ce8..eba21e895985 100644
+--- a/pkgs/development/python-modules/openhomedevice/default.nix
++++ b/pkgs/development/python-modules/openhomedevice/default.nix
+@@ -36,6 +36,12 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
  
- buildNpmPackage rec {
-   pname = "mushroom";
--  version = "4.0.0";
-+  version = "4.0.2";
++  disabledTests = [
++    # https://github.com/bazwilliams/openhomedevice/issues/23
++    "test_two"
++    "test_three"
++  ];
++
+   pythonImportsCheck = [ "openhomedevice" ];
  
-   src = fetchFromGitHub {
-     owner = "piitaya";
-     repo = "lovelace-mushroom";
-     rev = "v${version}";
--    hash = "sha256-yoSMwNrldDfFfJWyGBZ+bJjIGYUl3FZEQ5EvLG7XzVw=";
-+    hash = "sha256-Ybhz8MsMa3cr7GoRRZTPj4+XdI/oWtlE3yQDsEHgYaA=";
-   };
- 
--  npmDepsHash = "sha256-3N/tsv/mtq4r9tWldxu6MIHkkfsmaU6omgtG0hIadXA=";
-+  npmDepsHash = "sha256-BuGikB97xgyASqCYzEyQX/daQ41HCua4K2MVyvJbkPQ=";
- 
-   installPhase = ''
-     runHook preInstall
+   pytestFlagsArray = [ "tests/*.py" ];

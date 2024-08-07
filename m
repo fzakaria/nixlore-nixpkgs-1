@@ -1,17 +1,22 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] python3Packages.pywebcopy: init at 7.0.2
-Date: Wed, 07 Aug 2024 07:20:21 +0000
-Message-ID: <332926.r2222916974@nixpkgs.nixlore.dev>
-In-Reply-To: <332926@nixpkgs.nixlore.dev>
-References: <332926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.lcgit: 0.2.1 -> 1.0.0
+Date: Wed, 07 Aug 2024 07:20:42 +0000
+Message-ID: <332869.c2272793539@nixpkgs.nixlore.dev>
+In-Reply-To: <332869@nixpkgs.nixlore.dev>
+References: <332869@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332926#pullrequestreview-2222916974
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332869#issuecomment-2272793539
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 332869` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: gador <gador@users.noreply.github.com>
+  4 packages built:
+
+- python311Packages.lcgit
+- python311Packages.lcgit.dist
+- python312Packages.lcgit
+- python312Packages.lcgit.dist

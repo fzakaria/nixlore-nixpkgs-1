@@ -1,81 +1,88 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 46/68] python312Packages.iottycloud: init at 0.1.3
-Date: Wed, 07 Aug 2024 21:25:54 +0000
-Message-ID: <333095.patch.245206ce7d69@nixpkgs.nixlore.dev>
+Subject: [PATCH 47/68] python312Packages.elevenlabs: init at 1.6.1
+Date: Wed, 07 Aug 2024 21:25:55 +0000
+Message-ID: <333095.patch.d9910c17aab1@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/245206ce7d6922ced3a01aac634b4f6b0a507f8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/d9910c17aab10b5b914d637340f964ea2e7aafd4
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/iottycloud/default.nix     | 42 +++++++++++++++++++
+ .../python-modules/elevenlabs/default.nix     | 49 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/iottycloud/default.nix
+ 2 files changed, 51 insertions(+)
+ create mode 100644 pkgs/development/python-modules/elevenlabs/default.nix
 
-diff --git a/pkgs/development/python-modules/iottycloud/default.nix b/pkgs/development/python-modules/iottycloud/default.nix
+diff --git a/pkgs/development/python-modules/elevenlabs/default.nix b/pkgs/development/python-modules/elevenlabs/default.nix
 new file mode 100644
-index 000000000000..bd710c5e3cb8
+index 000000000000..6061f54c214b
 --- /dev/null
-+++ b/pkgs/development/python-modules/iottycloud/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/elevenlabs/default.nix
+@@ -0,0 +1,49 @@
 +{
-+  aiohttp,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  hatchling,
++  httpx,
 +  lib,
-+  pytestCheckHook,
++  poetry-core,
++  pydantic,
++  pydantic-core,
 +  requests,
++  typing-extensions,
++  websockets,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "iottycloud";
-+  version = "0.1.3";
++  pname = "elevenlabs";
++  version = "1.6.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "pburgio";
-+    repo = "iottyCloud";
-+    # https://github.com/pburgio/iottyCloud/issues/1
-+    rev = "c328cc497bf58a1da148ea88e309129177d69af0";
-+    hash = "sha256-G06kvp4VG0OmZxDqvKnMJ+uD+6i5BFL/Iuke4vOdO/k=";
++    owner = "elevenlabs";
++    repo = "elevenlabs-python";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-IjsAd2QLYFbYRFQoZgcrKNxBUbD6+mILKkwH6E/mjyU=";
 +  };
 +
-+  build-system = [ hatchling ];
++  build-system = [ poetry-core ];
 +
-+  dependencies = [ aiohttp ];
-+
-+  pythonImportsCheck = [ "iottycloud" ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
++  dependencies = [
++    httpx
++    pydantic
++    pydantic-core
 +    requests
++    typing-extensions
++    websockets
 +  ];
 +
++  pythonImportsCheck = [ "elevenlabs" ];
++
++  # tests access the API on the internet
++  doCheck = false;
++
 +  meta = {
-+    changelog = "https://github.com/pburgio/iottyCloud/releases/tag/v${version}";
-+    description = "Python library to interact with iotty CloudApi";
-+    homepage = "https://github.com/pburgio/iottyCloud";
-+    license = lib.licenses.agpl3Only;
++    changelog = "https://github.com/elevenlabs/elevenlabs-python/releases/tag/v${version}";
++    description = "Official Python API for ElevenLabs Text to Speech";
++    homepage = "https://github.com/elevenlabs/elevenlabs-python";
++    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 355b5b610d0f..1259945ebb59 100644
+index 1259945ebb59..0bb039f2e9f3 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6052,6 +6052,8 @@ self: super: with self; {
+@@ -3872,6 +3872,8 @@ self: super: with self; {
  
-   iotawattpy = callPackage ../development/python-modules/iotawattpy { };
+   elevate = callPackage ../development/python-modules/elevate { };
  
-+  iottycloud = callPackage ../development/python-modules/iottycloud { };
++  elevenlabs = callPackage ../development/python-modules/elevenlabs { };
 +
-   iowait = callPackage ../development/python-modules/iowait { };
+   eliot = callPackage ../development/python-modules/eliot { };
  
-   ipadic = callPackage ../development/python-modules/ipadic { };
+   eliqonline = callPackage ../development/python-modules/eliqonline { };

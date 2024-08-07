@@ -1,17 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "LovingMelody" <LovingMelody@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SDL2: add some reverse deps to passthru.tests
-Date: Wed, 07 Aug 2024 00:56:51 +0000
-Message-ID: <331879.c2272421818@nixpkgs.nixlore.dev>
-In-Reply-To: <331879@nixpkgs.nixlore.dev>
-References: <331879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_6_8,linux_6_9: remove
+Date: Wed, 07 Aug 2024 01:52:22 +0000
+Message-ID: <331717.c2272467930@nixpkgs.nixlore.dev>
+In-Reply-To: <331717@nixpkgs.nixlore.dev>
+References: <331717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331879#issuecomment-2272421818
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331717#issuecomment-2272467930
+X-GitHub-Login: LovingMelody
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@trofi is currently bumping  version on Staging:
-
-https://github.com/NixOS/nixpkgs/pull/332071
+ZFS should be resolved with [v2.2.5](https://github.com/openzfs/zfs/releases/tag/zfs-2.2.5)

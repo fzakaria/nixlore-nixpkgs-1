@@ -1,15 +1,15 @@
-From: "xave" <xave@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `alire` tool fails to build on aarch64-darwin
-Date: Wed, 07 Aug 2024 17:59:42 +0000
-Message-ID: <332550.c2274028789@nixpkgs.nixlore.dev>
-In-Reply-To: <332550@nixpkgs.nixlore.dev>
-References: <332550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-town: 14.2.2 -> 15.0.0
+Date: Wed, 07 Aug 2024 18:13:41 +0000
+Message-ID: <332278.c2274051704@nixpkgs.nixlore.dev>
+In-Reply-To: <332278@nixpkgs.nixlore.dev>
+References: <332278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332550#issuecomment-2274028789
-X-GitHub-Login: xave
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332278#issuecomment-2274051704
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sounds good. The impetus for this was this cool project called `septum` (see: https://github.com/NixOS/nixpkgs/issues/332555). Seems like a good excuse to code this idea up in a more cross-platform language.
+LGTM but can this be updated to 15.0.0?

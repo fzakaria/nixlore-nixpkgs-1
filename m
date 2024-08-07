@@ -1,15 +1,23 @@
-From: "nvmd" <nvmd@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: iso image with systemd stage1 fails to boot due to nonexistent `/dev/root`
-Date: Wed, 07 Aug 2024 14:50:02 +0000
-Message-ID: <327187.c2273661914@nixpkgs.nixlore.dev>
-In-Reply-To: <327187@nixpkgs.nixlore.dev>
-References: <327187@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] pkgs/README: Adjust version digit requirement from must to should
+Date: Wed, 07 Aug 2024 17:21:20 +0000
+Message-ID: <327160.rc1707502475@nixpkgs.nixlore.dev>
+In-Reply-To: <327160.rc1678014639@nixpkgs.nixlore.dev>
+References: <327160@nixpkgs.nixlore.dev> <327160.rc1678014639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327187#issuecomment-2273661914
-X-GitHub-Login: nvmd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327160#discussion_r1707502475
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, almost a duplicate of this issue, with some background information on `root=` kernel command line option handling #217173
+> diff --git a/pkgs/README.md b/pkgs/README.md
+> @@ -347,7 +347,7 @@ There are a few naming guidelines:
+>  
+>  - The `pname` and the `version` attribute _must not_ contain uppercase letters — e.g., `"mplayer"` instead of `"MPlayer"`.
+>  
+> -- The `version` attribute _must_ start with a digit e.g., `"0.3.1rc2"`.
+> +- The `version` attribute _should_ start with a digit e.g., `"0.3.1rc2"` or `"0-unstable-1970-01-01"`.
+
+I'll open a new PR with that change cherry-picked.

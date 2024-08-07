@@ -1,55 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pyathena: 3.8.3 -> 3.9.0
-Date: Wed, 07 Aug 2024 03:02:18 +0000
-Message-ID: <332876.patch.f1f0fd931594@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pyathena: modernize attribute names
+Date: Wed, 07 Aug 2024 03:02:19 +0000
+Message-ID: <332876.patch.b7d6e0ee25f6@nixpkgs.nixlore.dev>
 In-Reply-To: <332876@nixpkgs.nixlore.dev>
 References: <332876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332876/commits/f1f0fd93159412815850cc797aca5919443df3f1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332876/commits/b7d6e0ee25f6efa18b53448e493944066b1b13b0
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pyathena/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/pyathena/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyathena/default.nix b/pkgs/development/python-modules/pyathena/default.nix
-index adc1a2093608..da2574f1a70c 100644
+index da2574f1a70c..0245c7b47ce8 100644
 --- a/pkgs/development/python-modules/pyathena/default.nix
 +++ b/pkgs/development/python-modules/pyathena/default.nix
-@@ -9,6 +9,7 @@
-   hatchling,
-   pandas,
-   pyarrow,
-+  python-dateutil,
-   pythonOlder,
-   sqlalchemy,
-   tenacity,
-@@ -16,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "pyathena";
--  version = "3.8.3";
-+  version = "3.9.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mcYIYOgww4UM0CAcdtOD12pp53clPdDqN85bLRHGDag=";
-+    hash = "sha256-SxHUnfAyVcVW4R9j0ONGzCXqGWdaeseP/QU3vNhMtI8=";
+@@ -27,9 +27,9 @@ buildPythonPackage rec {
+     hash = "sha256-SxHUnfAyVcVW4R9j0ONGzCXqGWdaeseP/QU3vNhMtI8=";
    };
  
-   nativeBuildInputs = [ hatchling ];
-@@ -33,6 +34,7 @@ buildPythonPackage rec {
+-  nativeBuildInputs = [ hatchling ];
++  build-system = [ hatchling ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     boto3
      botocore
      fsspec
-     tenacity
-+    python-dateutil
+@@ -37,7 +37,7 @@ buildPythonPackage rec {
+     python-dateutil
    ];
  
-   passthru.optional-dependencies = {
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     pandas = [ pandas ];
+     sqlalchemy = [ sqlalchemy ];
+     arrow = [ pyarrow ];

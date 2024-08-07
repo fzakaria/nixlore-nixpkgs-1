@@ -1,15 +1,15 @@
-From: "geraldog" <geraldog@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add aiosonic and onecache dependency
-Date: Wed, 07 Aug 2024 00:34:27 +0000
-Message-ID: <332808.c2272402737@nixpkgs.nixlore.dev>
-In-Reply-To: <332808@nixpkgs.nixlore.dev>
-References: <332808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django: 4.2.14 -> 4.2.15
+Date: Wed, 07 Aug 2024 00:35:03 +0000
+Message-ID: <332850.merged.1722990903@nixpkgs.nixlore.dev>
+In-Reply-To: <332850@nixpkgs.nixlore.dev>
+References: <332850@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#issuecomment-2272402737
-X-GitHub-Login: geraldog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332850
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello, this is my first time contribution. I could use some guidance on correctly activating pytest and also some help on fixing formatting. I actually use aiosonic and I worked before with the maintainer, fixing bugs. I'm capable of helping maintain this package.
+Merged into staging-next as a3e00ebd2741be3c86e76c8a38c668aaad5a504c.

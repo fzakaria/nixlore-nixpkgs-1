@@ -1,49 +1,38 @@
-From: "johannwagner" <johannwagner@users.noreply.github.com>
+From: "Johann Wagner" <johann@wagnerdevelopment.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] prometheus-junos-czerwonk-exporter: 0.12.3 -> 0.12.4
-Date: Wed, 07 Aug 2024 07:21:09 +0000
-Message-ID: <332932@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] prometheus-junos-czerwonk-exporter: 0.12.3 -> 0.12.4
+Date: Wed, 07 Aug 2024 07:21:10 +0000
+Message-ID: <332932.patch.403b448a664a@nixpkgs.nixlore.dev>
+In-Reply-To: <332932@nixpkgs.nixlore.dev>
+References: <332932@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332932
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332932/commits/403b448a664a6ab5e3ada5f0937e471362f7b598
 X-GitHub-Login: johannwagner
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Superseeds #330350
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../servers/monitoring/prometheus/junos-czerwonk-exporter.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332932
-base-commit: 9ed5601e6310c55cc9288ec77d251b887fe569f7
+diff --git a/pkgs/servers/monitoring/prometheus/junos-czerwonk-exporter.nix b/pkgs/servers/monitoring/prometheus/junos-czerwonk-exporter.nix
+index c9b7440507aa..e05a5d5c5ab8 100644
+--- a/pkgs/servers/monitoring/prometheus/junos-czerwonk-exporter.nix
++++ b/pkgs/servers/monitoring/prometheus/junos-czerwonk-exporter.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "junos-czerwonk-exporter";
+-  version = "0.12.3";
++  version = "0.12.4";
+ 
+   src = fetchFromGitHub {
+     owner = "czerwonk";
+     repo = "junos_exporter";
+     rev = version;
+-    sha256 = "sha256-5haMQlwGJO0WdT75AEfs41k1oWUqrFk9nj+DOcKAom0=";
++    sha256 = "sha256-L6D2gJ6Vt80J6ERJE9I483L9c2mufHzuAbStODaiOy4=";
+   };
+ 
+   vendorHash = "sha256-qHs6KuBmJmmkmR23Ae7COadb2F7N8CMUmScx8JFt98Q=";

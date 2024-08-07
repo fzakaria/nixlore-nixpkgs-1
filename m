@@ -1,17 +1,16 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] open-webui: init at 0.2.4
-Date: Wed, 07 Aug 2024 06:39:32 +0000
-Message-ID: <332412.c2272731875@nixpkgs.nixlore.dev>
-In-Reply-To: <332412@nixpkgs.nixlore.dev>
-References: <332412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.textual: 0.72.0 -> 0.75.0
+Date: Wed, 07 Aug 2024 06:58:36 +0000
+Message-ID: <332289.c2272758833@nixpkgs.nixlore.dev>
+In-Reply-To: <332289@nixpkgs.nixlore.dev>
+References: <332289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332412#issuecomment-2272731875
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332289#issuecomment-2272758833
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If it #332915 involves rebuilding a lot of packages, we can consider diverting the PR to `staging-24.05`.
-
-Good idea.
+Please also check the diff.
+It is obvious that the hash has not been updated and the change in optional-dependencies is inappropriate without explanation.

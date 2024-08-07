@@ -1,47 +1,48 @@
-From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/41] [Backport release-24.05] Update open-webui to 0.3.12
-Date: Wed, 07 Aug 2024 06:31:02 +0000
-Message-ID: <332915@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/41] nixos/open-webui: add `openFirewall` option
+Date: Wed, 07 Aug 2024 06:31:03 +0000
+Message-ID: <332915.patch.7a34f7dd5d5f@nixpkgs.nixlore.dev>
+In-Reply-To: <332915@nixpkgs.nixlore.dev>
+References: <332915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332915/commits/7a34f7dd5d5f51f866357eb24408db24ec430838
 X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+(cherry picked from commit 709eb8ebaf385269866963928e5b97c8ed68f408)
 ---
+ nixos/modules/services/misc/open-webui.nix | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/332915
-base-commit: 1cc2864e95f04094ffea7fdef32530fded0b4cf8
+diff --git a/nixos/modules/services/misc/open-webui.nix b/nixos/modules/services/misc/open-webui.nix
+index de61ff80e922..47d1b4623a39 100644
+--- a/nixos/modules/services/misc/open-webui.nix
++++ b/nixos/modules/services/misc/open-webui.nix
+@@ -45,6 +45,15 @@ in
+         '';
+         description = "Extra environment variables for open-webui";
+       };
++
++      openFirewall = lib.mkOption {
++        type = types.bool;
++        default = false;
++        description = ''
++          Whether to open the firewall for Open-WebUI.
++          This adds `services.open-webui.port` to `networking.firewall.allowedTCPPorts`.
++        '';
++      };
+     };
+   };
+ 
+@@ -88,6 +97,8 @@ in
+         UMask = "0077";
+       };
+     };
++
++    networking.firewall = lib.mkIf cfg.openFirewall { allowedTCPPorts = [ cfg.port ]; };
+   };
+ 
+   meta.maintainers = with lib.maintainers; [ shivaraj-bh ];

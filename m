@@ -1,29 +1,19 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.tree-sitter_0_21: remove from propagated dependencies
-Date: Wed, 07 Aug 2024 08:45:46 +0000
-Message-ID: <332747.c2272947772@nixpkgs.nixlore.dev>
-In-Reply-To: <332747@nixpkgs.nixlore.dev>
-References: <332747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dbeaver-bin: 24.1.3 -> 24.1.4
+Date: Wed, 07 Aug 2024 08:47:48 +0000
+Message-ID: <332937.r2223431969@nixpkgs.nixlore.dev>
+In-Reply-To: <332937@nixpkgs.nixlore.dev>
+References: <332937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332747#issuecomment-2272947772
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332937#pullrequestreview-2223431969
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Also, note that `tree-sitter_0_21` will be propagated when a certain package adds `textual.optional-dependencies.syntax` to its dependencies.
+Approved.
 
-Yea indeed it is a weird thing to do.
+Tested on x86_64-linux, LGTM!
 
-> Did you notice that `grep-ast` depends on `tree-sitter_0_21` through `tree-sitter-languages` in #331173 ?
-
-No.. (perhaps I should have added my self to the maintainers.)
-
-> So the current `tree-sitter-languages` and `lsp-tree-sitter` are unacceptable.
-
-OK, that is convincing.
-
-> I found that `textual` does not require `tree-sitter-languages` for testing and removed it from nativeCheckInputs.
-
-That's good. I took the liberty to rebase the PR onto latest `master`, so it is a bit more clear what is the state of things before and after and changed a bit the commit order, and the `textual` commit's message.
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

@@ -1,17 +1,19 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "Naxdy" <Naxdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caido: 0.39 -> 0.40
-Date: Wed, 07 Aug 2024 09:08:21 +0000
-Message-ID: <332941.r2223557367@nixpkgs.nixlore.dev>
-In-Reply-To: <332941@nixpkgs.nixlore.dev>
-References: <332941@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic-desktop-video,decklink: 14.0.1a2 -> 14.1a1
+Date: Wed, 07 Aug 2024 09:10:53 +0000
+Message-ID: <332599.r2223572630@nixpkgs.nixlore.dev>
+In-Reply-To: <332599@nixpkgs.nixlore.dev>
+References: <332599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332941#pullrequestreview-2223557367
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332599#pullrequestreview-2223572630
+X-GitHub-Login: Naxdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: gador <gador@users.noreply.github.com>
+All good on my end!
+
+Reviewed-by: Naxdy <Naxdy@users.noreply.github.com>

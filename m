@@ -1,15 +1,43 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.knx-frontend: 2024.7.25.204106 -> 2024.8.6.211307
+Subject: [PATCH 08/68] python312Packages.aioqsw: 0.3.5 -> 0.4.0
 Date: Wed, 07 Aug 2024 21:25:16 +0000
-Message-ID: <333089.closed.1723065916@nixpkgs.nixlore.dev>
-In-Reply-To: <333089@nixpkgs.nixlore.dev>
-References: <333089@nixpkgs.nixlore.dev>
+Message-ID: <333095.patch.f3785710c87f@nixpkgs.nixlore.dev>
+In-Reply-To: <333095@nixpkgs.nixlore.dev>
+References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333089
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/f3785710c87fa72efb5b32ce85e4140bd5c3b315
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Diff: https://github.com/Noltari/aioqsw/compare/refs/tags/0.3.5...0.4.0
+
+Changelog: https://github.com/Noltari/aioqsw/releases/tag/0.4.0
+---
+ pkgs/development/python-modules/aioqsw/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioqsw/default.nix b/pkgs/development/python-modules/aioqsw/default.nix
+index 0ec8f1697ca3..04c248cffe89 100644
+--- a/pkgs/development/python-modules/aioqsw/default.nix
++++ b/pkgs/development/python-modules/aioqsw/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioqsw";
+-  version = "0.3.5";
++  version = "0.4.0";
+   format = "pyproject";
+ 
+   disabled = pythonOlder "3.11";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "Noltari";
+     repo = pname;
+     rev = "refs/tags/${version}";
+-    hash = "sha256-kSwTHwVSMGyXA0SF74f9gyBN82XhdjdN6DWrQV0PiaU=";
++    hash = "sha256-xXbOIG9gw1rO+iWdXNWWmweM83FpTLMuaDTcRZoMvL8=";
+   };
+ 
+   nativeBuildInputs = [

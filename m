@@ -1,80 +1,96 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 38/68] python312Packages.israel-rail-api: init at 0.1.2
-Date: Wed, 07 Aug 2024 21:25:46 +0000
-Message-ID: <333095.patch.378299f21c4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 39/68] python312Packages.pyseventeentrack: init at 1.0.0
+Date: Wed, 07 Aug 2024 21:25:47 +0000
+Message-ID: <333095.patch.e54aee570053@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/378299f21c4efc60e6270cc20e3c4b4c6ac4a775
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/e54aee570053619f089237839cb109f1607760cc
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../israel-rail-api/default.nix               | 41 +++++++++++++++++++
+ .../pyseventeentrack/default.nix              | 57 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/israel-rail-api/default.nix
+ 2 files changed, 59 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyseventeentrack/default.nix
 
-diff --git a/pkgs/development/python-modules/israel-rail-api/default.nix b/pkgs/development/python-modules/israel-rail-api/default.nix
+diff --git a/pkgs/development/python-modules/pyseventeentrack/default.nix b/pkgs/development/python-modules/pyseventeentrack/default.nix
 new file mode 100644
-index 000000000000..b90306fa07e8
+index 000000000000..8433e5590eea
 --- /dev/null
-+++ b/pkgs/development/python-modules/israel-rail-api/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/pyseventeentrack/default.nix
+@@ -0,0 +1,57 @@
 +{
++  aiohttp,
++  aresponses,
++  attrs,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  fetchpatch2,
 +  lib,
++  poetry-core,
 +  pytestCheckHook,
 +  pytz,
-+  requests,
-+  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "israel-rail-api";
-+  version = "0.1.2";
++  pname = "pyseventeentrack";
++  version = "1.0.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "sh0oki";
-+    repo = "israel-rail-api";
++    owner = "shaiu";
++    repo = "pyseventeentrack";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-OiWK3gi7dQ7SF4fvusKtSFzdhrsvePlscX0EYQ/hlYk=";
++    hash = "sha256-J5pYtJrEvShRXE/NwbYdmcUhCc5dmDZmJWS550NvRD0=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    pytz
-+    requests
++  patches = [
++    # https://github.com/shaiu/pyseventeentrack/pull/4
++    (fetchpatch2 {
++      name = "use-poetry-core.patch";
++      url = "https://github.com/shaiu/pyseventeentrack/commit/6feef4fb29544933836de0a9c06bf85e5105c8bf.patch";
++      hash = "sha256-l6lHWRAoRhYouNT43nb7fYA4RMsmC6rCJOKYTJN8vAU=";
++    })
 +  ];
 +
-+  pythonImportsCheck = [ "israelrailapi" ];
++  build-system = [ poetry-core ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  dependencies = [
++    aiohttp
++    attrs
++    pytz
++  ];
++
++  pythonImportsCheck = [ "pyseventeentrack" ];
++
++  nativeCheckInputs = [
++    aresponses
++    pytestCheckHook
++  ];
 +
 +  meta = {
-+    changelog = "https://github.com/sh0oki/israel-rail-api/releases/tag/v${version}";
-+    description = "Python wrapping of the Israeli Rail API";
-+    homepage = "https://github.com/sh0oki/israel-rail-api";
++    changelog = "https://github.com/shaiu/pyseventeentrack/releases/tag/v${version}";
++    description = "Simple Python API for 17track.net";
++    homepage = "https://github.com/shaiu/pyseventeentrack";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9b03a48fff1d..d424dd6e8d91 100644
+index d424dd6e8d91..673d67b142aa 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -6142,6 +6142,8 @@ self: super: with self; {
+@@ -12209,6 +12209,8 @@ self: super: with self; {
  
-   isoweek = callPackage ../development/python-modules/isoweek { };
+   pyserial = callPackage ../development/python-modules/pyserial { };
  
-+  israel-rail-api = callPackage ../development/python-modules/israel-rail-api { };
++  pyseventeentrack = callPackage ../development/python-modules/pyseventeentrack { };
 +
-   itanium-demangler = callPackage ../development/python-modules/itanium-demangler { };
+   pysftp = callPackage ../development/python-modules/pysftp { };
  
-   item-synchronizer = callPackage ../development/python-modules/item-synchronizer { };
+   pyshp = callPackage ../development/python-modules/pyshp { };

@@ -1,33 +1,46 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.aioswitcher: update license
-Date: Wed, 07 Aug 2024 10:02:57 +0000
-Message-ID: <332965.patch.98ef1abfbe45@nixpkgs.nixlore.dev>
-In-Reply-To: <332965@nixpkgs.nixlore.dev>
-References: <332965@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.flufl-lock: 7.1.1 -> 8.1.0 , dvc: 3.51.2 -> 3.53.1
+Date: Wed, 07 Aug 2024 10:03:07 +0000
+Message-ID: <332934.c2273098096@nixpkgs.nixlore.dev>
+In-Reply-To: <332934@nixpkgs.nixlore.dev>
+References: <332934@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332965/commits/98ef1abfbe453e7115c27284d513798fdc671f8e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332934#issuecomment-2273098096
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With 2.0.0 the license was changed from MIT to Apache 2.0
-https://github.com/TomerFi/aioswitcher/commit/8bbd855d2b2533f9e0f121f3a74e0822b9478771
----
- pkgs/development/python-modules/aioswitcher/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 332934` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/aioswitcher/default.nix b/pkgs/development/python-modules/aioswitcher/default.nix
-index e8a5c4e3ba29..421e8ebc9b3c 100644
---- a/pkgs/development/python-modules/aioswitcher/default.nix
-+++ b/pkgs/development/python-modules/aioswitcher/default.nix
-@@ -75,7 +75,7 @@ buildPythonPackage rec {
-     description = "Python module to interact with Switcher water heater";
-     homepage = "https://github.com/TomerFi/aioswitcher";
-     changelog = "https://github.com/TomerFi/aioswitcher/releases/tag/${version}";
--    license = with licenses; [ mit ];
-+    license = licenses.asl20;
-     maintainers = with maintainers; [ fab ];
-   };
- }
+  28 packages built:
+
+- dvc (python312Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python312Packages.dvc.dist)
+- mailman
+- mailman-hyperkitty
+- mailman-hyperkitty.dist
+- mailman-web
+- mailman-web.dist
+- mailman.dist
+- python311Packages.dvc
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-gdrive.dist
+- python311Packages.dvc-hdfs
+- python311Packages.dvc-hdfs.dist
+- python311Packages.dvc.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.flufl-lock
+- python311Packages.flufl-lock.dist
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-gdrive.dist
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+- python312Packages.flufl-lock
+- python312Packages.flufl-lock.dist

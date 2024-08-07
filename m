@@ -1,78 +1,48 @@
-From: "nikstur" <nikstur@outlook.com>
+From: "kfollesdal" <kfollesdal@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/systemd-tmpfiles: create /etc/mtab via environmemt.etc instead of tmpfiles
-Date: Wed, 07 Aug 2024 14:11:10 +0000
-Message-ID: <333006.patch.9e720a58817b@nixpkgs.nixlore.dev>
-In-Reply-To: <333006@nixpkgs.nixlore.dev>
-References: <333006@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] databricks-sql-cli: 0.1.4 -> 0.3.3
+Date: Wed, 07 Aug 2024 14:11:54 +0000
+Message-ID: <333007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333006/commits/9e720a58817b13746b079597b4ff8e9bd0f5ce31
-X-GitHub-Login: nikstur
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333007
+X-GitHub-Login: kfollesdal
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This enables an immutable /etc via `system.etc.overlay.mutable = false`.
----
- nixos/modules/system/boot/systemd/tmpfiles.nix   | 6 ++++--
- nixos/tests/activation/etc-overlay-immutable.nix | 3 +++
- nixos/tests/misc.nix                             | 3 +++
- 3 files changed, 10 insertions(+), 2 deletions(-)
+## Description of changes
+Update databricks-sql-cli: 0.1.4 -> 0.3.3
 
-diff --git a/nixos/modules/system/boot/systemd/tmpfiles.nix b/nixos/modules/system/boot/systemd/tmpfiles.nix
-index ded13728017d..af37fb07d29b 100644
---- a/nixos/modules/system/boot/systemd/tmpfiles.nix
-+++ b/nixos/modules/system/boot/systemd/tmpfiles.nix
-@@ -200,6 +200,10 @@ in
-           rm -f $out/${removePrefix "tmpfiles.d/" name}
-         '') config.system.build.etc.passthru.targets;
-       }) + "/*";
-+      "mtab" = {
-+        mode = "direct-symlink";
-+        source = "/proc/mounts";
-+      };
-     };
- 
-     systemd.tmpfiles.packages = [
-@@ -244,13 +248,11 @@ in
-       "L+ /nix/var/nix/gcroots/booted-system 0755 root root - /run/booted-system"
-       "d  /run/lock                          0755 root root - -"
-       "d  /var/db                            0755 root root - -"
--      "L  /etc/mtab                          -    -    -    - ../proc/mounts"
-       "L  /var/lock                          -    -    -    - ../run/lock"
-       # Boot-time cleanup
-       "R! /etc/group.lock                    -    -    -    - -"
-       "R! /etc/passwd.lock                   -    -    -    - -"
-       "R! /etc/shadow.lock                   -    -    -    - -"
--      "R! /etc/mtab*                         -    -    -    - -"
-       "R! /nix/var/nix/gcroots/tmp           -    -    -    - -"
-       "R! /nix/var/nix/temproots             -    -    -    - -"
-     ];
-diff --git a/nixos/tests/activation/etc-overlay-immutable.nix b/nixos/tests/activation/etc-overlay-immutable.nix
-index dbb7337b5dc1..6d56db43f0b2 100644
---- a/nixos/tests/activation/etc-overlay-immutable.nix
-+++ b/nixos/tests/activation/etc-overlay-immutable.nix
-@@ -32,6 +32,9 @@
-     with subtest("direct symlinks point to the target without indirection"):
-       assert machine.succeed("readlink -n /etc/localtime") == "/etc/zoneinfo/Utc"
- 
-+    with subtest("/etc/mtab points to the right file"):
-+      assert "/proc/mounts" == machine.succeed("readlink --no-newline /etc/mtab")
-+
-     with subtest("Correct mode on the source password files"):
-       assert machine.succeed("stat -c '%a' /var/lib/nixos/etc/passwd") == "644\n"
-       assert machine.succeed("stat -c '%a' /var/lib/nixos/etc/group") == "644\n"
-diff --git a/nixos/tests/misc.nix b/nixos/tests/misc.nix
-index 33b3ca2c11c2..1d296accf121 100644
---- a/nixos/tests/misc.nix
-+++ b/nixos/tests/misc.nix
-@@ -99,6 +99,9 @@ in {
-       with subtest("whether systemd-tmpfiles settings works"):
-           machine.succeed("[ -e /tmp/somefile ]")
- 
-+      with subtest("/etc/mtab"):
-+          assert "/proc/mounts" == machine.succeed("readlink --no-newline /etc/mtab")
-+
-       with subtest("whether automounting works"):
-           machine.fail("grep '/tmp2 tmpfs' /proc/mounts")
-           machine.succeed("touch /tmp2/x")
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333007
+base-commit: 11985737dc144ba10f7a10d62d223b184d346234

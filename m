@@ -1,40 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/68] python312Packages.aioairzone: 0.7.7 -> 0.8.1
-Date: Wed, 07 Aug 2024 21:25:09 +0000
-Message-ID: <333095.patch.dc0e4f9ec5f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/68] python312Packages.aioairzone-cloud: 0.5.5 -> 0.6.1
+Date: Wed, 07 Aug 2024 21:25:10 +0000
+Message-ID: <333095.patch.d3b5c8d43a88@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/dc0e4f9ec5f97e9516ec2877929c42c49caffd42
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/d3b5c8d43a885648d536c64e17a6c01516899c29
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/Noltari/aioairzone-cloud/releases/tag/0.6.1
 ---
- pkgs/development/python-modules/aioairzone/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/aioairzone-cloud/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioairzone/default.nix b/pkgs/development/python-modules/aioairzone/default.nix
-index 49684006ca86..5f9c16e8d110 100644
---- a/pkgs/development/python-modules/aioairzone/default.nix
-+++ b/pkgs/development/python-modules/aioairzone/default.nix
-@@ -9,7 +9,7 @@
+diff --git a/pkgs/development/python-modules/aioairzone-cloud/default.nix b/pkgs/development/python-modules/aioairzone-cloud/default.nix
+index 27567cab2e23..56efb548aa09 100644
+--- a/pkgs/development/python-modules/aioairzone-cloud/default.nix
++++ b/pkgs/development/python-modules/aioairzone-cloud/default.nix
+@@ -9,16 +9,16 @@
  
  buildPythonPackage rec {
-   pname = "aioairzone";
--  version = "0.7.7";
-+  version = "0.8.1";
+   pname = "aioairzone-cloud";
+-  version = "0.5.5";
++  version = "0.6.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.11";
+ 
+   src = fetchFromGitHub {
      owner = "Noltari";
-     repo = "aioairzone";
+     repo = "aioairzone-cloud";
      rev = "refs/tags/${version}";
--    hash = "sha256-0YChwHxxINwvhOAmDPn0IUMOItMDDRx6mGbsz6uSIEU=";
-+    hash = "sha256-mi8zRnZ9fZEOzX+ZqKsQ+OpvzGRKa4qyInENh+KVoNg=";
+-    hash = "sha256-8IMEolbeXzqUHo139B9hu4FwelLZ4ENEDLHcaUjU/KE=";
++    hash = "sha256-0aqY8Bg/kDSaNGSQ8hrlUQpfwYM3sVxQHm75/khgRTM=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+   build-system = [ setuptools ];

@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] openmpi: fix build on darwin
-Date: Wed, 07 Aug 2024 15:39:28 +0000
-Message-ID: <332983.c2273769633@nixpkgs.nixlore.dev>
-In-Reply-To: <332983@nixpkgs.nixlore.dev>
-References: <332983@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.cma: 3.3.0 -> 3.4.0
+Date: Wed, 07 Aug 2024 15:40:40 +0000
+Message-ID: <332598.merged.1723045240@nixpkgs.nixlore.dev>
+In-Reply-To: <332598@nixpkgs.nixlore.dev>
+References: <332598@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332983#issuecomment-2273769633
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332598
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-c5a289bc24e4599f72f243a153bc5f3a2a0d9b9e build fine on aarch64-darwin
+Merged into master as 075159cf59a4cabb48ea25244a58a03fe02b86de.

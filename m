@@ -1,15 +1,15 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] logseq: add darwin support
-Date: Wed, 07 Aug 2024 09:26:41 +0000
-Message-ID: <331824.c2273027484@nixpkgs.nixlore.dev>
-In-Reply-To: <331824@nixpkgs.nixlore.dev>
-References: <331824@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] foot: 1.17.2 -> 1.18.1
+Date: Wed, 07 Aug 2024 09:30:53 +0000
+Message-ID: <331804.c2273035283@nixpkgs.nixlore.dev>
+In-Reply-To: <331804@nixpkgs.nixlore.dev>
+References: <331804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331824#issuecomment-2273027484
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331804#issuecomment-2273035283
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-actually maybe fixing linux might not be relevant, let me check a few things
+Looks like ofborg is failing from xtgettcap: https://logs.ofborg.org/?key=nixos/nixpkgs.331804&attempt_id=e484f682-f258-4e0f-991f-8e96577560dc

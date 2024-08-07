@@ -1,24 +1,23 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] luaPackages: update on 2024-08-07
-Date: Wed, 07 Aug 2024 21:43:48 +0000
-Message-ID: <333087.c2274403032@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2024 21:45:10 +0000
+Message-ID: <333087.c2274404533@nixpkgs.nixlore.dev>
 In-Reply-To: <333087@nixpkgs.nixlore.dev>
 References: <333087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333087#issuecomment-2274403032
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333087#issuecomment-2274404533
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333087` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 333087` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  34 packages marked as broken and skipped:
+  29 packages marked as broken and skipped:
 
 - lua51Packages.lua-resty-jwt
 - lua51Packages.lua-resty-openidc
-- lua51Packages.tree-sitter-norg
 - lua52Packages.gitsigns-nvim
 - lua52Packages.lua-resty-jwt
 - lua52Packages.lua-resty-openidc
@@ -26,7 +25,6 @@ Result of `nixpkgs-review pr 333087` run on x86_64-darwin [1](https://github.com
 - lua52Packages.nfd
 - lua52Packages.telescope-manix
 - lua52Packages.telescope-nvim
-- lua52Packages.tree-sitter-norg
 - lua53Packages.gitsigns-nvim
 - lua53Packages.lua-resty-jwt
 - lua53Packages.lua-resty-openidc
@@ -34,7 +32,6 @@ Result of `nixpkgs-review pr 333087` run on x86_64-darwin [1](https://github.com
 - lua53Packages.nfd
 - lua53Packages.telescope-manix
 - lua53Packages.telescope-nvim
-- lua53Packages.tree-sitter-norg
 - lua54Packages.gitsigns-nvim
 - lua54Packages.lua-lsp
 - lua54Packages.lua-resty-jwt
@@ -45,22 +42,19 @@ Result of `nixpkgs-review pr 333087` run on x86_64-darwin [1](https://github.com
 - lua54Packages.nvim-cmp
 - lua54Packages.telescope-manix
 - lua54Packages.telescope-nvim
-- lua54Packages.tree-sitter-norg
 - luajitPackages.lua-resty-jwt
 - luajitPackages.lua-resty-openidc
 - luajitPackages.neotest
+
+  5 packages failed to build:
+
+- lua51Packages.tree-sitter-norg
+- lua52Packages.tree-sitter-norg
+- lua53Packages.tree-sitter-norg
+- lua54Packages.tree-sitter-norg
 - luajitPackages.tree-sitter-norg
 
-  6 packages failed to build:
-
-- lua51Packages.lua-rtoml
-- lua52Packages.lua-rtoml
-- lua53Packages.lua-rtoml
-- lua54Packages.lua-rtoml
-- luajitPackages.lua-rtoml
-- rehex
-
-  192 packages built:
+  198 packages built:
 
 - fennel-ls
 - fnlfmt
@@ -78,6 +72,7 @@ Result of `nixpkgs-review pr 333087` run on x86_64-darwin [1](https://github.com
 - lua51Packages.lua-lsp
 - lua51Packages.lua-resty-openssl
 - lua51Packages.lua-resty-session
+- lua51Packages.lua-rtoml
 - lua51Packages.luacheck
 - lua51Packages.luaprompt
 - lua51Packages.luarocks-build-rust-mlua
@@ -116,6 +111,7 @@ Result of `nixpkgs-review pr 333087` run on x86_64-darwin [1](https://github.com
 - lua52Packages.lua-lsp
 - lua52Packages.lua-resty-openssl
 - lua52Packages.lua-resty-session
+- lua52Packages.lua-rtoml
 - lua52Packages.luacheck
 - lua52Packages.luaprompt
 - lua52Packages.luarocks-build-rust-mlua
@@ -149,6 +145,7 @@ Result of `nixpkgs-review pr 333087` run on x86_64-darwin [1](https://github.com
 - lua53Packages.lua-lsp
 - lua53Packages.lua-resty-openssl
 - lua53Packages.lua-resty-session
+- lua53Packages.lua-rtoml
 - lua53Packages.luacheck
 - lua53Packages.luaprompt
 - lua53Packages.luarocks-build-rust-mlua
@@ -181,6 +178,7 @@ Result of `nixpkgs-review pr 333087` run on x86_64-darwin [1](https://github.com
 - lua54Packages.llscheck
 - lua54Packages.lua-resty-openssl
 - lua54Packages.lua-resty-session
+- lua54Packages.lua-rtoml
 - lua54Packages.luacheck
 - lua54Packages.luaprompt
 - lua54Packages.luarocks-build-rust-mlua
@@ -214,6 +212,7 @@ Result of `nixpkgs-review pr 333087` run on x86_64-darwin [1](https://github.com
 - luajitPackages.lua-lsp
 - luajitPackages.lua-resty-openssl
 - luajitPackages.lua-resty-session
+- luajitPackages.lua-rtoml
 - luajitPackages.luacheck
 - luajitPackages.luaprompt
 - luajitPackages.luarocks-build-rust-mlua
@@ -242,6 +241,7 @@ Result of `nixpkgs-review pr 333087` run on x86_64-darwin [1](https://github.com
 - mpvScripts.mpv-webm
 - nelua
 - nvimpager
+- rehex
 - vimPlugins.fzf-lua
 - vimPlugins.haskell-tools-nvim
 - vimPlugins.lz-n

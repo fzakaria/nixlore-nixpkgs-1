@@ -1,15 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gpxsee: 13.22 -> 13.23
-Date: Wed, 07 Aug 2024 14:27:28 +0000
-Message-ID: <332985.merged.1723040848@nixpkgs.nixlore.dev>
-In-Reply-To: <332985@nixpkgs.nixlore.dev>
-References: <332985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vengi-tools: 0.0.32 -> 0.0.33
+Date: Wed, 07 Aug 2024 14:28:17 +0000
+Message-ID: <332819.c2273613711@nixpkgs.nixlore.dev>
+In-Reply-To: <332819@nixpkgs.nixlore.dev>
+References: <332819@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332985
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332819#issuecomment-2273613711
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ce7ab311aa8ab4ba57f189a5f07f91dae694ff05.
+This needs some cleanup. I'll open a separate pr

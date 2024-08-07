@@ -1,30 +1,19 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] replaceVars: init
-Date: Wed, 07 Aug 2024 23:55:17 +0000
-Message-ID: <301350.rc1708138256@nixpkgs.nixlore.dev>
-In-Reply-To: <301350.rc1706248329@nixpkgs.nixlore.dev>
-References: <301350@nixpkgs.nixlore.dev> <301350.rc1706248329@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2024 23:57:47 +0000
+Message-ID: <301350.c2274549298@nixpkgs.nixlore.dev>
+In-Reply-To: <301350@nixpkgs.nixlore.dev>
+References: <301350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301350#discussion_r1708138256
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301350#issuecomment-2274549298
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/replace-vars/default.nix b/pkgs/build-support/replace-vars/default.nix
-> @@ -0,0 +1,77 @@
-> [...]
-> +path: attrs:
-> +
-> +let
-> +  # We use `--replace-fail` instead of `--subst-var-by` so that if the thing isn't there, we fail.
-> +  subst-var-by = name: value: [
-> +    "--replace-fail"
-> +    (lib.escapeShellArg "@${toString name}@")
-> +    (lib.escapeShellArg (toString value))
+> Without user facing docs (https://github.com/NixOS/nixpkgs/pull/301350#discussion_r1706246442) this may as well not exist :cry: 
 
-> it just concats lists using `" "` without any escaping
+It needs some real life transformation experience. When I get back from camping I'm planning on doing a pass through nixpkgs on current substituteAll calls to see if it works or needs tweaks.
 
-What's worse, is that it converts absolute paths to strings without context, creating "references" to paths that may not exist on the target host, like `/home/user/src/foo`.
-Good riddance!
+Then the marketing can ensue.

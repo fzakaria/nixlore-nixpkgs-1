@@ -1,38 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] faas-cli: 0.16.31 -> 0.16.32
-Date: Wed, 07 Aug 2024 11:42:08 +0000
-Message-ID: <332980.patch.bcdc09f6559b@nixpkgs.nixlore.dev>
-In-Reply-To: <332980@nixpkgs.nixlore.dev>
-References: <332980@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] maintainers: add phanirithvij, init distrobox-tui, gh-i, gitcs, go-mtree, gup
+Date: Wed, 07 Aug 2024 11:42:28 +0000
+Message-ID: <332765.rc1706857309@nixpkgs.nixlore.dev>
+In-Reply-To: <332765.patch.77743bb232ee@nixpkgs.nixlore.dev>
+References: <332765@nixpkgs.nixlore.dev> <332765.patch.77743bb232ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332980/commits/bcdc09f6559b87cc19e914d884f16b73af59f595
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332765#discussion_r1706857309
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/faas-cli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/di/distrobox-tui/package.nix b/pkgs/by-name/di/distrobox-tui/package.nix
+> @@ -0,0 +1,32 @@
+> [...]
+> +    hash = "sha256-J5stvhUNaU9YMczE56vC5bw2g67zsdVWiCi8k6KV/pU=";
+> +  };
+> +
+> +  vendorHash = "sha256-F7X3FBM/F0uPxbM3en0sk9a58O/meKnVsASgIlL7FCo=";
+> +
+> +  ldflags = [
+> +    "-s"
+> +    "-w"
 
-diff --git a/pkgs/development/tools/faas-cli/default.nix b/pkgs/development/tools/faas-cli/default.nix
-index 3978737cf582..3ff99faa600f 100644
---- a/pkgs/development/tools/faas-cli/default.nix
-+++ b/pkgs/development/tools/faas-cli/default.nix
-@@ -18,13 +18,13 @@ let
- in
- buildGoModule rec {
-   pname = "faas-cli";
--  version = "0.16.31";
-+  version = "0.16.32";
- 
-   src = fetchFromGitHub {
-     owner = "openfaas";
-     repo = "faas-cli";
-     rev = version;
--    sha256 = "sha256-RvDrdgHzGGjJorm55ksMk+YqPdBgQyWs1IDaxqOYON8=";
-+    sha256 = "sha256-EqP1YStp8sUJq0zel9mTmi8SWHvObciUetRzAbo3rK8=";
-   };
- 
-   vendorHash = null;
+`-w` flag isn't needed anymore, it's included in `-s`

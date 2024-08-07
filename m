@@ -1,15 +1,15 @@
-From: "supinie" <supinie@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: servo
-Date: Wed, 07 Aug 2024 18:05:59 +0000
-Message-ID: <331459.c2274039463@nixpkgs.nixlore.dev>
-In-Reply-To: <331459@nixpkgs.nixlore.dev>
-References: <331459@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ladybird: fix compilation by adding no longer propagated libraries
+Date: Wed, 07 Aug 2024 18:49:25 +0000
+Message-ID: <331105.merged.1723056565@nixpkgs.nixlore.dev>
+In-Reply-To: <331105@nixpkgs.nixlore.dev>
+References: <331105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331459#issuecomment-2274039463
-X-GitHub-Login: supinie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331105
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I am currently working on packaging this for Summer of Nix, should hopefully have a PR out in a few days.
+Merged into master as 757c9420fdc15f63313c89e059e68d9dfe5c7c80.

@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pylasnier" <pylasnier@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gpxsee: 13.22 -> 13.23
-Date: Wed, 07 Aug 2024 12:05:19 +0000
-Message-ID: <332985.patch.c615c6a7f4b4@nixpkgs.nixlore.dev>
-In-Reply-To: <332985@nixpkgs.nixlore.dev>
-References: <332985@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: project-slippi/Ishiiruka (not in nixpkgs)
+Date: Wed, 07 Aug 2024 12:08:11 +0000
+Message-ID: <332856.c2273317344@nixpkgs.nixlore.dev>
+In-Reply-To: <332856@nixpkgs.nixlore.dev>
+References: <332856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332985/commits/c615c6a7f4b48b0ee287a7001a3310e6bd25ac56
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332856#issuecomment-2273317344
+X-GitHub-Login: pylasnier
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/gpxsee/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> If you can find a packaging bug in a specific library, of course open a bug for that specific package but from over here your issue does not look like it's caused by any of our doing as it fails to find a library produced by the package itself.
 
-diff --git a/pkgs/applications/misc/gpxsee/default.nix b/pkgs/applications/misc/gpxsee/default.nix
-index 0501d9f707e6..43e1b73cf87a 100644
---- a/pkgs/applications/misc/gpxsee/default.nix
-+++ b/pkgs/applications/misc/gpxsee/default.nix
-@@ -18,13 +18,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gpxsee";
--  version = "13.22";
-+  version = "13.23";
- 
-   src = fetchFromGitHub {
-     owner = "tumic0";
-     repo = "GPXSee";
-     rev = finalAttrs.version;
--    hash = "sha256-5YoFO1NHduV8qKZ8GPaFnKfRQRlhlG5swZo74SfOpZY=";
-+    hash = "sha256-GC1Csxhr2uh9oLgC+mFxJZiwCO7TMI2ljv6GMdEiuZQ=";
-   };
- 
-   buildInputs = [
+Thank you for the quick reply. Perhaps I opened an issue in the wrong topic, but this feels like a nixpkgs issue because there's a change in behaviour of the build system; it used to find its library but with unstable it no longer can. That feels like a nix build system bug.

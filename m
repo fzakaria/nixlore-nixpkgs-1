@@ -1,43 +1,27 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "wentasah" <wentasah@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tencentcloud-sdk-python: 3.0.1206 -> 3.0.1207
-Date: Wed, 07 Aug 2024 22:31:52 +0000
-Message-ID: <333106.patch.9434ea8e0f87@nixpkgs.nixlore.dev>
-In-Reply-To: <333106@nixpkgs.nixlore.dev>
-References: <333106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fastddsgen: add missing C preprocessor dependency to wrapper
+Date: Wed, 07 Aug 2024 22:40:54 +0000
+Message-ID: <333090.rc1708041476@nixpkgs.nixlore.dev>
+In-Reply-To: <333090.patch.1817b508705e@nixpkgs.nixlore.dev>
+References: <333090@nixpkgs.nixlore.dev> <333090.patch.1817b508705e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333106/commits/9434ea8e0f874f56a8c45a14a585f53adc019ea3
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333090#discussion_r1708041476
+X-GitHub-Login: wentasah
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/TencentCloud/tencentcloud-sdk-python/compare/refs/tags/3.0.1206...3.0.1207
+> diff --git a/pkgs/development/tools/fastddsgen/default.nix b/pkgs/development/tools/fastddsgen/default.nix
+> @@ -33,12 +42,12 @@ stdenv.mkDerivation {
+> [...]
+> -    EOF
+> -    chmod a+x "$out/bin/fastddsgen"
+> +    # Override the default start script to use absolute java path.
+> +    # Make the unwrapped "cpp" available in the path, since the wrapped "cpp"
+> +    # passes additional flags and produces output incompatible with fastddsgen.
+> +    makeWrapper ${openjdk17}/bin/java $out/bin/fastddsgen \
+> +      --add-flags "-jar $out/share/fastddsgen/java/fastddsgen.jar" \
+> +      --set PATH ${lib.makeBinPath [ stdenv.cc.cc ]}
 
-Changelog: https://github.com/TencentCloud/tencentcloud-sdk-python/blob/3.0.1207/CHANGELOG.md
----
- .../python-modules/tencentcloud-sdk-python/default.nix        | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-index f343ed072264..da256c919909 100644
---- a/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-+++ b/pkgs/development/python-modules/tencentcloud-sdk-python/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tencentcloud-sdk-python";
--  version = "3.0.1206";
-+  version = "3.0.1207";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "TencentCloud";
-     repo = "tencentcloud-sdk-python";
-     rev = "refs/tags/${version}";
--    hash = "sha256-GjbqBtNgSKYCx7TCTaszrtUiKcxPH0AMmu94/G1fgDE=";
-+    hash = "sha256-TBN3k1FGoeTeQTTf73oF/Cva6iiMOq6HYAV8513ysFI=";
-   };
- 
-   build-system = [ setuptools ];
+I'm not sure hardcoding PATH to a single directory is a good thing. Are you sure that `fastddsgen` never tries to exec() anything else than `cpp`? I think it would be safer to use `--prefix` instead of `--set`.

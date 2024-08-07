@@ -1,19 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Pleune" <Pleune@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pluginupdate: warn when github token isn't set
-Date: Wed, 07 Aug 2024 14:11:35 +0000
-Message-ID: <327878.r2225324047@nixpkgs.nixlore.dev>
-In-Reply-To: <327878@nixpkgs.nixlore.dev>
-References: <327878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Update pyside2/shiboken2 and sip4 to Python 3.12
+Date: Wed, 07 Aug 2024 15:07:14 +0000
+Message-ID: <327976.rc1707215439@nixpkgs.nixlore.dev>
+In-Reply-To: <327976.rc1699621438@nixpkgs.nixlore.dev>
+References: <327976@nixpkgs.nixlore.dev> <327976.rc1699621438@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327878#pullrequestreview-2225324047
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327976#discussion_r1707215439
+X-GitHub-Login: Pleune
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/sip/4.x.nix b/pkgs/development/python-modules/sip/4.x.nix
+> @@ -39,11 +45,6 @@ buildPythonPackage rec {
+>  
+>    enableParallelBuilding = true;
+>  
+> -  pythonImportsCheck = [
 
-Very good idea !
-
-Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>
+comment added in for the pythonImportsCheck change

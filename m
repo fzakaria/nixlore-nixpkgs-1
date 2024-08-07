@@ -1,49 +1,69 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/68] python312Packages.bimmer-connected: 0.15.3 -> 0.16.1
-Date: Wed, 07 Aug 2024 21:25:17 +0000
-Message-ID: <333095.patch.82b1b33a97d6@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/68] python312Packages.bluetooth-data-tools: 1.19.3 -> 1.19.4
+Date: Wed, 07 Aug 2024 21:25:18 +0000
+Message-ID: <333095.patch.0af9ccec78db@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/82b1b33a97d613e26cab9173ca02df7a75f53f61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/0af9ccec78db5c28d8f1021cf9f24d2896b69658
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/bimmerconnected/bimmer_connected/releases/tag/0.16.1
+https://github.com/Bluetooth-Devices/bluetooth-data-tools/blob/v1.19.4/CHANGELOG.md
 ---
- pkgs/development/python-modules/bimmer-connected/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+ .../bluetooth-data-tools/default.nix            | 17 ++++++++++-------
+ 1 file changed, 10 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/bimmer-connected/default.nix b/pkgs/development/python-modules/bimmer-connected/default.nix
-index 2b7f334b989d..86573d8c19f4 100644
---- a/pkgs/development/python-modules/bimmer-connected/default.nix
-+++ b/pkgs/development/python-modules/bimmer-connected/default.nix
-@@ -19,7 +19,7 @@
+diff --git a/pkgs/development/python-modules/bluetooth-data-tools/default.nix b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
+index 9b10c329ce15..12b9d8f048c8 100644
+--- a/pkgs/development/python-modules/bluetooth-data-tools/default.nix
++++ b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
+@@ -5,6 +5,8 @@
+   cryptography,
+   cython,
+   poetry-core,
++  pytest-benchmark,
++  pytest-cov-stub,
+   pytestCheckHook,
+   pythonOlder,
+   setuptools,
+@@ -12,7 +14,7 @@
  
  buildPythonPackage rec {
-   pname = "bimmer-connected";
--  version = "0.15.3";
-+  version = "0.16.1";
-   pyproject = true;
+   pname = "bluetooth-data-tools";
+-  version = "1.19.3";
++  version = "1.19.4";
+   format = "pyproject";
  
-   disabled = pythonOlder "3.8";
-@@ -28,7 +28,7 @@ buildPythonPackage rec {
-     owner = "bimmerconnected";
-     repo = "bimmer_connected";
-     rev = "refs/tags/${version}";
--    hash = "sha256-0Z7W9Z5zl7N0WbvfOTs8wcloI5VfqrZ+OBWocFAnjwY=";
-+    hash = "sha256-rklWek0XDedJXxVlRLLVMOkU0wMOlv8+Uzn8aVAmc2k=";
+   disabled = pythonOlder "3.9";
+@@ -21,7 +23,7 @@ buildPythonPackage rec {
+     owner = "Bluetooth-Devices";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-ofcGdHHd1P+R9ykJGtwHURTzHCeiJ603EqtgUgLPnmM=";
++    hash = "sha256-VoldKrlD/1Crw0tJcHoMGiLR8uTUI25IlwZ/1AICx84=";
    };
  
-   build-system = [
-@@ -66,6 +66,7 @@ buildPythonPackage rec {
+   # The project can build both an optimized cython version and an unoptimized
+@@ -36,12 +38,13 @@ buildPythonPackage rec {
  
-   preCheck = ''
-     export TZDIR=${tzdata}/${python.sitePackages}/tzdata/zoneinfo
-+    export PATH=$out/bin:$PATH
-   '';
+   propagatedBuildInputs = [ cryptography ];
  
-   pythonImportsCheck = [ "bimmer_connected" ];
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytest-benchmark
++    pytest-cov-stub
++    pytestCheckHook
++  ];
+ 
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace " --cov=bluetooth_data_tools --cov-report=term-missing:skip-covered" ""
+-  '';
++  pytestFlagsArray = [ "--benchmark-disable" ];
+ 
+   pythonImportsCheck = [ "bluetooth_data_tools" ];
+ 

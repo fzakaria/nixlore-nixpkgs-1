@@ -1,21 +1,27 @@
-From: "justinas" <justinas@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alvr: build from source
-Date: Wed, 07 Aug 2024 16:00:35 +0000
-Message-ID: <308097.c2273811571@nixpkgs.nixlore.dev>
-In-Reply-To: <308097@nixpkgs.nixlore.dev>
-References: <308097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cups-idprt-{tspl, barcode, mt888, mt890, sp900}: init
+Date: Wed, 07 Aug 2024 17:51:20 +0000
+Message-ID: <308317.rc1707559598@nixpkgs.nixlore.dev>
+In-Reply-To: <308317.rc1628008643@nixpkgs.nixlore.dev>
+References: <308317@nixpkgs.nixlore.dev> <308317.rc1628008643@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2273811571
-X-GitHub-Login: justinas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308317#discussion_r1707559598
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Okay nvm, this problem does happen on current nixpkgs ALVR - but only when using software decoding.
-> 
-> Disabling software decoding on this PR's alvr works too!! (not sure why 1st time it didn't work, but welp computers do be like that sometimes)
-> 
-> Sorry about that lmao
+> diff --git a/pkgs/by-name/cu/cups-idprt/package.nix b/pkgs/by-name/cu/cups-idprt/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +}:
+> +
+> +stdenvNoCC.mkDerivation rec {
+> +  pname = "cups-idprt";
+> +  version = "1.4.2";
+> +
+> +  src = fetchurl {
+> +    name = "idprt_tspl_printer_linux_driver_v${version}.zip";
 
-TBH, I encountered all sorts of issues: no image on either SteamVR or the headset, no image on the headset but SteamVR displaying the view... I nuked my SteamVR installation about a dozen times + iterated on this PR, and eventually got the stream working. Honestly could not tell you what fixed the SteamVR side :joy:
+I've resolved this by just removing the `rec` altogether.

@@ -1,36 +1,20 @@
-From: "hngt" <hngt@users.noreply.github.com>
+From: "SohamG" <SohamG@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: miniwebproxy
-Date: Wed, 07 Aug 2024 20:34:02 +0000
-Message-ID: <333077@nixpkgs.nixlore.dev>
+Subject: pkg/toolbox: does not include podman dependency
+Date: Wed, 07 Aug 2024 20:39:29 +0000
+Message-ID: <333078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333077
-X-GitHub-Login: hngt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333078
+X-GitHub-Login: SohamG
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
-Intercepts CONNECT (https) requests.
+The `toolbox` tool needs podman to work at runtime. I believe this package should either pull in podman as a dependency OR this package needs a corresponding module that ensures `virtualisation.podman.enable` is true.
 
-Parses HTML responses and rewrites a simplified light weight version.
+I could not get this package to work from a direct install.
 
-Rewrite rules are written in lua using standard CSS selectors.
-
-Rewrite engine handles some common special cases like github and twitter embeds.
-
-Filter rules loaded on the fly for easy reconfiguration.
-
-Refer to manual.txt for more.
-
-The program creates its own certificate so would be handy if location of it would be somehow notified.
-
-**Metadata**
-
-* homepage URL:https://humungus.tedunangst.com/r/miniwebproxy
-* source URL:https://humungus.tedunangst.com/r/miniwebproxy
-* license: Public Domain
-* platforms: Linux
+https://github.com/NixOS/nixpkgs/blob/883180e6550c1723395a3a342f830bfc5c371f6b/pkgs/applications/virtualization/toolbox/default.nix#L24
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/333077
+GitHub: https://github.com/NixOS/nixpkgs/issues/333078

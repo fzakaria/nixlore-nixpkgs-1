@@ -1,17 +1,26 @@
-From: "MarcelCoding" <MarcelCoding@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mailman: wrap mailman cli to start as mailman user
-Date: Wed, 07 Aug 2024 20:03:49 +0000
-Message-ID: <332847.r2226080585@nixpkgs.nixlore.dev>
-In-Reply-To: <332847@nixpkgs.nixlore.dev>
-References: <332847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.146.5 -> 0.147.2
+Date: Wed, 07 Aug 2024 20:10:14 +0000
+Message-ID: <333027.c2274264239@nixpkgs.nixlore.dev>
+In-Reply-To: <333027@nixpkgs.nixlore.dev>
+References: <333027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332847#pullrequestreview-2226080585
-X-GitHub-Login: MarcelCoding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333027#issuecomment-2274264239
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: MarcelCoding <MarcelCoding@users.noreply.github.com>
+```
+error[E0277]: the trait bound `str: std::default::Default` is not satisfied
+  --> crates/gpui/src/shared_string.rs:14:28
+   |
+14 |         Self(ArcCow::Owned(Arc::default()))
+   |                            ^^^ the trait `std::default::Default` is not implemented for `str`, which is required by `std::sync::Arc<_, _>: std::default::Default`
+   |
+   = help: the following other types implement trait `std::default::Default`:
+             &mut str
+             &str
+   = note: required for `std::sync::Arc<str>` to implement `std::default::Default`
+```

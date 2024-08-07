@@ -1,54 +1,82 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/68] python312Packages.voluptuous-openapi: 0.0.4 -> 0.0.5
-Date: Wed, 07 Aug 2024 21:25:43 +0000
-Message-ID: <333095.patch.72713a60b78f@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/68] python312Packages.pymicro-vad: init 1.0.1
+Date: Wed, 07 Aug 2024 21:25:44 +0000
+Message-ID: <333095.patch.1c299b4e8c9c@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/72713a60b78f497d8ee72c3c005ace81aa80585c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/1c299b4e8c9c54263dd9194ff2c040f10c9c3c19
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/voluptuous-openapi/releases/tag/v0.0.5
+Self-contained voice activity detector.
 ---
- .../python-modules/voluptuous-openapi/default.nix    | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-modules/pymicro-vad/default.nix    | 42 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 44 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymicro-vad/default.nix
 
-diff --git a/pkgs/development/python-modules/voluptuous-openapi/default.nix b/pkgs/development/python-modules/voluptuous-openapi/default.nix
-index a1f75cb60b01..43a38fa5d3b6 100644
---- a/pkgs/development/python-modules/voluptuous-openapi/default.nix
-+++ b/pkgs/development/python-modules/voluptuous-openapi/default.nix
-@@ -15,15 +15,14 @@
+diff --git a/pkgs/development/python-modules/pymicro-vad/default.nix b/pkgs/development/python-modules/pymicro-vad/default.nix
+new file mode 100644
+index 000000000000..00c2d546fedc
+--- /dev/null
++++ b/pkgs/development/python-modules/pymicro-vad/default.nix
+@@ -0,0 +1,42 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++
++  # build-system
++  pybind11,
++  setuptools,
++
++  # tests
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "pymicro-vad";
++  version = "1.0.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "rhasspy";
++    repo = "pymicro-vad";
++    rev = "refs/tags/${version}";
++    hash = "sha256-wpsUy+f4eSGlq6L2FOtnA0qJgMh5ZdfiH31aaU61cVw=";
++  };
++
++  build-system = [
++    pybind11
++    setuptools
++  ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "pymicro_vad" ];
++
++  meta = with lib; {
++    changelog = "https://github.com/rhasspy/pymicro-vad/releases/tag/${version}";
++    description = "Self-contained voice activity detector";
++    homepage = "https://github.com/rhasspy/pymicro-vad";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ hexa ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2db166c95e91..31a7f411148d 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11748,6 +11748,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "voluptuous-openapi";
--  version = "0.0.4";
-+  version = "0.0.5";
-   pyproject = true;
+   pymetno = callPackage ../development/python-modules/pymetno { };
  
-   src = fetchFromGitHub {
--    owner = "Shulyaka";
-+    owner = "home-assistant-libs";
-     repo = "voluptuous-openapi";
--    # TODO: https://github.com/Shulyaka/voluptuous-openapi/commit/155f2dd6d55998c41aaafe0aa8a980f78f9e478b#commitcomment-142845137
--    rev = "155f2dd6d55998c41aaafe0aa8a980f78f9e478b";
--    hash = "sha256-ciAaWTltPKT9NzfxWoX6gk1gSMszQjVVimfn/0D+mfg=";
-+    rev = "v${version}";
-+    hash = "sha256-QZi2uxFrYMSJVKIHTRBlGAM1sCD6oIzsZNQH7zkXL8w=";
-   };
++  pymicro-vad = callPackage ../development/python-modules/pymicro-vad { };
++
+   pymicrobot = callPackage ../development/python-modules/pymicrobot { };
  
-   build-system = [ setuptools ];
-@@ -35,8 +34,9 @@ buildPythonPackage rec {
-   pythonImportsCheck = [ "voluptuous_openapi" ];
- 
-   meta = with lib; {
-+    changelog = "https://github.com/home-assistant-libs/voluptuous-openapi/releases/tag/${src.rev}";
-     description = "Convert voluptuous schemas to OpenAPI Schema object";
--    homepage = "https://github.com/Shulyaka/voluptuous-openapi";
-+    homepage = "https://github.com/home-assistant-libs/voluptuous-openapi";
-     license = licenses.asl20;
-     maintainers = with maintainers; [ hexa ];
-   };
+   pymiele = callPackage ../development/python-modules/pymiele { };

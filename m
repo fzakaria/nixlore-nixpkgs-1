@@ -1,108 +1,51 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastddsgen: add missing C preprocessor dependency to wrapper
-Date: Wed, 07 Aug 2024 21:14:50 +0000
-Message-ID: <333090.patch.1817b508705e@nixpkgs.nixlore.dev>
-In-Reply-To: <333090@nixpkgs.nixlore.dev>
-References: <333090@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wpa_supplicant: revert commit breaking authentication when brcmfmac is used
+Date: Wed, 07 Aug 2024 21:15:29 +0000
+Message-ID: <333091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333090/commits/1817b508705e43c4d7bc55eaaeead838ac9a2d79
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333091
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-fastddsgen internally calls 'cpp' (the C preprocessor) to resolve
-include directives, include guards, etc. See
+## Description of changes
 
-https://github.com/eProsima/Fast-DDS-Gen/blob/541129f6e7365b6b789fd2d41fa6efd94503a6b4/src/main/java/com/eprosima/fastdds/fastddsgen.java#L1423
+See https://bugzilla.redhat.com/show_bug.cgi?id=2302577 for more context.
 
-Make 'cpp' available from the fastddsgen wrapper script. Use the
-unwrapped 'cpp', because the wrapped one passes additional parameters,
-which make the produced output incompatible with fastddsgen (string out
-of bounds exception).
+Fedora did something similar: https://src.fedoraproject.org/rpms/wpa_supplicant/c/a5b0db1716b7b4e63a297dcb5b10e98317c54205?branch=rawhide
 
-Fixes the error when using IDL files with includes:
+## Things done
 
-```
-Processing the file build/foo.idl...
-ERROR: Cannot generate the files
-begin -3, end 1, length 1
-java.lang.StringIndexOutOfBoundsException: begin -3, end 1, length 1
-        at java.base/java.lang.String.checkBoundsBeginEnd(String.java:4602)
-        at java.base/java.lang.String.substring(String.java:2705)
-        at com.eprosima.idl.context.Context.processPreprocessorLine(Context.java:955)
-        at com.eprosima.idl.parser.grammar.IDLLexer.PREPROC_DIRECTIVE_action(IDLLexer.java:223)
-        at com.eprosima.idl.parser.grammar.IDLLexer.action(IDLLexer.java:215)
-        at org.antlr.v4.runtime.atn.LexerCustomAction.execute(LexerCustomAction.java:97)
-        at org.antlr.v4.runtime.atn.LexerActionExecutor.execute(LexerActionExecutor.java:168)
-        at org.antlr.v4.runtime.atn.LexerATNSimulator.accept(LexerATNSimulator.java:366)
-        at org.antlr.v4.runtime.atn.LexerATNSimulator.failOrAccept(LexerATNSimulator.java:299)
-        at org.antlr.v4.runtime.atn.LexerATNSimulator.execATN(LexerATNSimulator.java:230)
-        at org.antlr.v4.runtime.atn.LexerATNSimulator.match(LexerATNSimulator.java:114)
-        at org.antlr.v4.runtime.Lexer.nextToken(Lexer.java:141)
-        at org.antlr.v4.runtime.BufferedTokenStream.fetch(BufferedTokenStream.java:169)
-        at org.antlr.v4.runtime.BufferedTokenStream.sync(BufferedTokenStream.java:152)
-        at org.antlr.v4.runtime.BufferedTokenStream.setup(BufferedTokenStream.java:254)
-        at org.antlr.v4.runtime.BufferedTokenStream.lazyInit(BufferedTokenStream.java:249)
-        at org.antlr.v4.runtime.CommonTokenStream.LT(CommonTokenStream.java:92)
-        at org.antlr.v4.runtime.Parser.enterRule(Parser.java:628)
-        at com.eprosima.idl.parser.grammar.IDLParser.specification(IDLParser.java:304)
-        at com.eprosima.fastdds.fastddsgen.parseIDL(fastddsgen.java:809)
-        at com.eprosima.fastdds.fastddsgen.process(fastddsgen.java:640)
-        at com.eprosima.fastdds.fastddsgen.execute(fastddsgen.java:458)
-        at com.eprosima.fastdds.fastddsgen.main(fastddsgen.java:1581)
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/tools/fastddsgen/default.nix | 27 +++++++++++++------
- 1 file changed, 19 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/tools/fastddsgen/default.nix b/pkgs/development/tools/fastddsgen/default.nix
-index 1a38ca3050ce..8d1110334f45 100644
---- a/pkgs/development/tools/fastddsgen/default.nix
-+++ b/pkgs/development/tools/fastddsgen/default.nix
-@@ -1,4 +1,11 @@
--{ lib, stdenv, runtimeShell, fetchFromGitHub, gradle_7, openjdk17 }:
-+{ lib
-+, stdenv
-+, makeWrapper
-+, fetchFromGitHub
-+, gradle_7
-+, openjdk17
-+}:
-+
- let
-   pname = "fastddsgen";
-   version = "3.3.0";
-@@ -17,7 +24,11 @@ stdenv.mkDerivation {
-     hash = "sha256-oqbSIzsYUwD8bTqGKZ9he9d18EDq9mHZFoNUp0RK0qU=";
-   };
- 
--  nativeBuildInputs = [ gradle openjdk17 ];
-+  nativeBuildInputs = [
-+    gradle
-+    openjdk17
-+    makeWrapper
-+  ];
- 
-   mitmCache = gradle.fetchDeps {
-     inherit pname;
-@@ -33,12 +44,12 @@ stdenv.mkDerivation {
- 
-     gradle install --install_path=$out
- 
--    # Override the default start script to use absolute java path
--    cat  <<EOF >$out/bin/fastddsgen
--    #!${runtimeShell}
--    exec ${openjdk17}/bin/java -jar "$out/share/fastddsgen/java/fastddsgen.jar" "\$@"
--    EOF
--    chmod a+x "$out/bin/fastddsgen"
-+    # Override the default start script to use absolute java path.
-+    # Make the unwrapped "cpp" available in the path, since the wrapped "cpp"
-+    # passes additional flags and produces output incompatible with fastddsgen.
-+    makeWrapper ${openjdk17}/bin/java $out/bin/fastddsgen \
-+      --add-flags "-jar $out/share/fastddsgen/java/fastddsgen.jar" \
-+      --prefix PATH : ${lib.makeBinPath [ stdenv.cc.cc ]}
- 
-     runHook postInstall
-   '';
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333091
+base-commit: fe5f0fdd59faf83794a9583618ec848c7336ed94

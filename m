@@ -1,37 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mujoco: 3.2.0 -> 3.2.1
-Date: Wed, 07 Aug 2024 05:45:36 +0000
-Message-ID: <332834.c2272664607@nixpkgs.nixlore.dev>
-In-Reply-To: <332834@nixpkgs.nixlore.dev>
-References: <332834@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] azure-cli: 2.62.0 -> 2.63.0; azure-cli-extensions: update package set
+Date: Wed, 07 Aug 2024 05:49:27 +0000
+Message-ID: <332650.merged.1723009767@nixpkgs.nixlore.dev>
+In-Reply-To: <332650@nixpkgs.nixlore.dev>
+References: <332650@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332834#issuecomment-2272664607
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332650
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332834` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages marked as broken and skipped:
-
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python312Packages.shimmy
-- python312Packages.shimmy.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
-
-  10 packages built:
-
-- python311Packages.dm-control
-- python311Packages.dm-control.dist
-- python311Packages.mujoco
-- python311Packages.mujoco.dist
-- python311Packages.shimmy
-- python311Packages.shimmy.dist
-- python312Packages.dm-control
-- python312Packages.dm-control.dist
-- python312Packages.mujoco
-- python312Packages.mujoco.dist
+Merged into master as fedebce6732443f184a39a9536588feb46978206.

@@ -1,88 +1,91 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 43/68] python312Packages.python-linkplay: init at 0.0.6
-Date: Wed, 07 Aug 2024 21:25:51 +0000
-Message-ID: <333095.patch.c417beac4663@nixpkgs.nixlore.dev>
+Subject: [PATCH 44/68] python312Packages.simplefin4py: init at 0.0.18
+Date: Wed, 07 Aug 2024 21:25:52 +0000
+Message-ID: <333095.patch.b2a8cc8d02ad@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/c417beac46630290dc2d0f415f7b9a7d050072ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/b2a8cc8d02ad910067b30dab4079cae2cf54cf0a
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-linkplay/default.nix               | 49 +++++++++++++++++++
+ .../python-modules/simplefin4py/default.nix   | 52 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 51 insertions(+)
- create mode 100644 pkgs/development/python-modules/python-linkplay/default.nix
+ 2 files changed, 54 insertions(+)
+ create mode 100644 pkgs/development/python-modules/simplefin4py/default.nix
 
-diff --git a/pkgs/development/python-modules/python-linkplay/default.nix b/pkgs/development/python-modules/python-linkplay/default.nix
+diff --git a/pkgs/development/python-modules/simplefin4py/default.nix b/pkgs/development/python-modules/simplefin4py/default.nix
 new file mode 100644
-index 000000000000..362c7c4275bd
+index 000000000000..485079e15b75
 --- /dev/null
-+++ b/pkgs/development/python-modules/python-linkplay/default.nix
-@@ -0,0 +1,49 @@
++++ b/pkgs/development/python-modules/simplefin4py/default.nix
+@@ -0,0 +1,52 @@
 +{
 +  aiohttp,
-+  async-timeout,
-+  async-upnp-client,
++  aioresponses,
 +  buildPythonPackage,
-+  fetchPypi,
++  dataclasses-json,
++  fetchFromGitHub,
 +  lib,
++  poetry-core,
 +  pytest-asyncio,
 +  pytestCheckHook,
-+  setuptools,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "python-linkplay";
-+  version = "0.0.6";
++  pname = "simplefin4py";
++  version = "0.0.18";
 +  pyproject = true;
 +
-+  src = fetchPypi {
-+    pname = "python_linkplay";
-+    inherit version;
-+    hash = "sha256-mChlhJt2p77KWXWNZztrEA8Z2BmYkPLYPdv9Gw7p5/I=";
++  src = fetchFromGitHub {
++    owner = "jeeftor";
++    repo = "SimpleFin4py";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-S+E2zwvrXN0YDY6IxplG0D15zSoeUPMyQt2oyM3QB2Q=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [ poetry-core ];
 +
-+  dependencies = [
++  propagatedBuildInputs = [
 +    aiohttp
-+    async-timeout
-+    async-upnp-client
++    dataclasses-json
 +  ];
 +
-+  pythonImportsCheck = [ "linkplay" ];
++  pythonImportsCheck = [ "simplefin4py" ];
 +
 +  nativeCheckInputs = [
++    aioresponses
 +    pytest-asyncio
 +    pytestCheckHook
 +  ];
 +
-+  # no tests on PyPI, no tags on GitHub
-+  # https://github.com/Velleman/python-linkplay/issues/23
-+  doCheck = false;
++  disabledTests = [
++    # fails in non-UTC time zones
++    "test_dates"
++  ];
 +
 +  meta = {
-+    description = "Python Library for Seamless LinkPlay Device Control";
-+    homepage = "https://github.com/Velleman/python-linkplay";
++    changelog = "https://github.com/jeeftor/simplefin4py/releases/tag/v${version}";
++    description = "Python API for Accessing SimpleFIN";
++    homepage = "https://github.com/jeeftor/SimpleFin4py";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [ dotlambda ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 5120aa7220ac..422e065b164f 100644
+index 422e065b164f..9c61aad1c16e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -10461,6 +10461,8 @@ self: super: with self; {
+@@ -14344,6 +14344,8 @@ self: super: with self; {
  
-   python-keystoneclient = callPackage ../development/python-modules/python-keystoneclient { };
+   simpleeval = callPackage ../development/python-modules/simpleeval { };
  
-+  python-linkplay = callPackage ../development/python-modules/python-linkplay { };
++  simplefin4py = callPackage ../development/python-modules/simplefin4py { };
 +
-   python-lsp-black = callPackage ../development/python-modules/python-lsp-black { };
+   simplefix = callPackage ../development/python-modules/simplefix { };
  
-   python-mbedtls = callPackage ../development/python-modules/python-mbedtls { };
+   simplegeneric = callPackage ../development/python-modules/simplegeneric { };

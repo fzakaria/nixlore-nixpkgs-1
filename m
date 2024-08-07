@@ -1,27 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "marcusramberg" <marcusramberg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [WIP] qt6.wrapQtAppsHook: propagate qtwayland, qtbase; qt6.wrapQtAppsNoGuiHook: init
-Date: Wed, 07 Aug 2024 21:37:50 +0000
-Message-ID: <333012.rc1707956419@nixpkgs.nixlore.dev>
-In-Reply-To: <333012.rc1707318035@nixpkgs.nixlore.dev>
-References: <333012@nixpkgs.nixlore.dev> <333012.rc1707318035@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] maintainers: add phanirithvij, init distrobox-tui, gh-i, gitcs, go-mtree, gup
+Date: Wed, 07 Aug 2024 21:38:19 +0000
+Message-ID: <332765.r2226244666@nixpkgs.nixlore.dev>
+In-Reply-To: <332765@nixpkgs.nixlore.dev>
+References: <332765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012#discussion_r1707956419
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332765#pullrequestreview-2226244666
+X-GitHub-Login: marcusramberg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
-> @@ -25,12 +25,14 @@ stdenv.mkDerivation {
-> [...]
-> -Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
-> +Any Qt package should include `wrapQtAppsHook` (or `wrapQtAppsNoGuiHook`) in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
->  
->  ::: {.note}
-> -Qt 6 graphical applications should also include `qtwayland` in `buildInputs` on Linux (but not on platforms e.g. Darwin, where `qtwayland` is not available), to ensure the Wayland platform plugin is available.
->  
-> -This may become default in the future, see [NixOS/nixpkgs#269674](https://github.com/NixOS/nixpkgs/pull/269674).
-> +`wrapQtAppsHook` will propagate `qtwayland` to ensure the Wayland platform plugin is available. This is useful for graphical applications. On platforms that do not support qtwayland (e.g., Darwin), only `qtbase` will be propagated.
+Approved.
 
-What I don't get is how gtk manages to get away with it, something's just really wrong with qt
+Lgtm
+
+Reviewed-by: marcusramberg <marcusramberg@users.noreply.github.com>

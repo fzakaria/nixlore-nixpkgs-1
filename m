@@ -1,15 +1,17 @@
-From: "benley" <benley@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/tailscale: add extraSetFlags to configure daemon
-Date: Wed, 07 Aug 2024 18:46:41 +0000
-Message-ID: <333049.merged.1723056401@nixpkgs.nixlore.dev>
-In-Reply-To: <333049@nixpkgs.nixlore.dev>
-References: <333049@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flexget: 3.11.41 -> 3.11.42
+Date: Wed, 07 Aug 2024 18:47:21 +0000
+Message-ID: <333001.r2225943452@nixpkgs.nixlore.dev>
+In-Reply-To: <333001@nixpkgs.nixlore.dev>
+References: <333001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333049
-X-GitHub-Login: benley
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333001#pullrequestreview-2225943452
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 0935f33279df73318ba01570550076b0b8d8ba8e.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

@@ -1,41 +1,69 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 24/68] python312Packages.python-matter-server: 6.2.2 -> 6.3.0
-Date: Wed, 07 Aug 2024 21:25:32 +0000
-Message-ID: <333095.patch.0dd748029071@nixpkgs.nixlore.dev>
+Subject: [PATCH 25/68] python312Packages.pytrafikverket: 0.3.10 -> 1.0.0
+Date: Wed, 07 Aug 2024 21:25:33 +0000
+Message-ID: <333095.patch.8f2d5fe35a5a@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/0dd748029071a69fc8139c3f0e63f4033da0e1e3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/8f2d5fe35a5a7e3a360756bbd3be87190df53ccf
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/python-matter-server/releases/tag/6.3.0
+https://github.com/gjohansson-ST/pytrafikverket/releases/tag/v1.0.0
 ---
- .../python-modules/python-matter-server/default.nix           | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pytrafikverket/default.nix    | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-matter-server/default.nix b/pkgs/development/python-modules/python-matter-server/default.nix
-index 288f7a934a57..453bf9b8b7c2 100644
---- a/pkgs/development/python-modules/python-matter-server/default.nix
-+++ b/pkgs/development/python-modules/python-matter-server/default.nix
-@@ -55,7 +55,7 @@ in
+diff --git a/pkgs/development/python-modules/pytrafikverket/default.nix b/pkgs/development/python-modules/pytrafikverket/default.nix
+index ed187fc619fe..0af8bb7f59a4 100644
+--- a/pkgs/development/python-modules/pytrafikverket/default.nix
++++ b/pkgs/development/python-modules/pytrafikverket/default.nix
+@@ -3,27 +3,29 @@
+   buildPythonPackage,
+   fetchPypi,
+   aiohttp,
++  aiozoneinfo,
+   lxml,
+   pythonOlder,
+-  setuptools,
++  poetry-core,
+ }:
  
  buildPythonPackage rec {
-   pname = "python-matter-server";
--  version = "6.2.2";
-+  version = "6.3.0";
+   pname = "pytrafikverket";
+-  version = "0.3.10";
++  version = "1.0.0";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -64,7 +64,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "python-matter-server";
-     rev = "refs/tags/${version}";
--    hash = "sha256-20heZrdSuKfiRuKKnDyguSC5bbV/9qBcu6E/5vcV1iU=";
-+    hash = "sha256-/e7U0knkWQq9PnTimA2/ncNTyekx7QOcFEdtJHUcb9I=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-B3K9wDFj7uSgs6BsJUnD6r2JVcH7u7UrbVXUTMGqmQE=";
++    hash = "sha256-qvJbAE5C19RSg5p823sCJ/dWIHBSD4kJrw/p8PF2HkI=";
    };
  
-   patches = [
+-  nativeBuildInputs = [ setuptools ];
++  build-system = [ poetry-core ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
++    aiozoneinfo
+     lxml
+   ];
+ 
+@@ -34,8 +36,8 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     description = "Library to get data from the Swedish Transport Administration (Trafikverket) API";
+-    homepage = "https://github.com/endor-force/pytrafikverket";
+-    changelog = "https://github.com/endor-force/pytrafikverket/releases/tag/${version}";
++    homepage = "https://github.com/gjohansson-ST/pytrafikverket";
++    changelog = "https://github.com/gjohansson-ST/pytrafikverket/releases/tag/v${version}";
+     license = with licenses; [ mit ];
+     maintainers = with maintainers; [ fab ];
+   };

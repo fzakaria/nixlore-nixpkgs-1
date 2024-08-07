@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sentry-native: 0.7.7 -> 0.7.8
-Date: Wed, 07 Aug 2024 17:14:57 +0000
-Message-ID: <333039.patch.073bdbfcd83c@nixpkgs.nixlore.dev>
-In-Reply-To: <333039@nixpkgs.nixlore.dev>
-References: <333039@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] compressDrv and compressDrvWeb follow up
+Date: Wed, 07 Aug 2024 17:15:22 +0000
+Message-ID: <332752.rc1707490807@nixpkgs.nixlore.dev>
+In-Reply-To: <332752.patch.a1d5c9d11af3@nixpkgs.nixlore.dev>
+References: <332752@nixpkgs.nixlore.dev> <332752.patch.a1d5c9d11af3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333039/commits/073bdbfcd83c385e003b65c4938b999b232520c2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332752#discussion_r1707490807
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/sentry-native/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
 
-diff --git a/pkgs/development/libraries/sentry-native/default.nix b/pkgs/development/libraries/sentry-native/default.nix
-index bcf4ab9c742d..acda15495bd4 100644
---- a/pkgs/development/libraries/sentry-native/default.nix
-+++ b/pkgs/development/libraries/sentry-native/default.nix
-@@ -9,13 +9,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "sentry-native";
--  version = "0.7.7";
-+  version = "0.7.8";
- 
-   src = fetchFromGitHub {
-     owner = "getsentry";
-     repo = "sentry-native";
-     rev = version;
--    hash = "sha256-5hrjwDeJH2XuPa/vVJGC45AmBT4s0aeSiE46iDKHsUk=";
-+    hash = "sha256-S9fkxLCeQdHOt1FUa8CcZMmORNcxwQSuchng/dNq4g8=";
-   };
- 
-   nativeBuildInputs = [
+I am only compressing zstd files for paperless, since it already does br, gz by iteself via I think ``manage.py collectstatic`` and overwriting brotli files doesn't work because they are rrr.

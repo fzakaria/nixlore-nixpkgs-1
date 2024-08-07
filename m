@@ -1,17 +1,15 @@
-From: "kalekseev" <kalekseev@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] playwright: package with buildNpmPackage
-Date: Tue, 06 Aug 2024 02:50:16 +0000
-Message-ID: <302759.c2270269753@nixpkgs.nixlore.dev>
-In-Reply-To: <302759@nixpkgs.nixlore.dev>
-References: <302759@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.systembridgeconnector: 4.0.4 -> 4.1.2
+Date: Wed, 07 Aug 2024 11:28:24 +0000
+Message-ID: <302972.merged.1723030104@nixpkgs.nixlore.dev>
+In-Reply-To: <302972@nixpkgs.nixlore.dev>
+References: <302972@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302759#issuecomment-2270269753
-X-GitHub-Login: kalekseev
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/302972
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @phaer yes I am interested in merging this. I want to test it first, most likely next monday. Could you rebase to fix the conflict please ?
-
-@teto rebased
+Merged into home-assistant as .

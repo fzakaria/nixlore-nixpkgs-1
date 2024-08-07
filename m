@@ -1,61 +1,42 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/68] python312Packages.pynx584: 0.8.1. -> 0.8.2
-Date: Wed, 07 Aug 2024 21:25:30 +0000
-Message-ID: <333095.patch.074f0675b737@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/68] python312Packages.python-homewizard-energy: 6.0.0 -> 6.1.1 (#329164)
+Date: Wed, 07 Aug 2024 21:25:31 +0000
+Message-ID: <333095.patch.18d48e533783@nixpkgs.nixlore.dev>
 In-Reply-To: <333095@nixpkgs.nixlore.dev>
 References: <333095@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/074f0675b7376c01038ef415b310d05bcddda4fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095/commits/18d48e5337836800df55c06d59eec7e01a04c828
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/homewizard/python-homewizard-energy/releases/tag/v6.1.0
+https://github.com/homewizard/python-homewizard-energy/releases/tag/v6.1.1
 ---
- .../python-modules/pynx584/default.nix         | 18 +++++++++++-------
- 1 file changed, 11 insertions(+), 7 deletions(-)
+ .../python-modules/python-homewizard-energy/default.nix       | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pynx584/default.nix b/pkgs/development/python-modules/pynx584/default.nix
-index 49aaf6eabcb2..759798439767 100644
---- a/pkgs/development/python-modules/pynx584/default.nix
-+++ b/pkgs/development/python-modules/pynx584/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  setuptools,
-   flask,
-   mock,
-   prettytable,
-@@ -12,20 +13,23 @@
-   stevedore,
- }:
+diff --git a/pkgs/development/python-modules/python-homewizard-energy/default.nix b/pkgs/development/python-modules/python-homewizard-energy/default.nix
+index a25cae986a2d..885f58a59877 100644
+--- a/pkgs/development/python-modules/python-homewizard-energy/default.nix
++++ b/pkgs/development/python-modules/python-homewizard-energy/default.nix
+@@ -14,7 +14,7 @@
  
--buildPythonPackage rec {
-+buildPythonPackage {
-   pname = "pynx584";
--  version = "0.8.1";
--  format = "setuptools";
-+  version = "0.8.2";
-+  pyproject = true;
-+
-   disabled = pythonOlder "3.6";
+ buildPythonPackage rec {
+   pname = "python-homewizard-energy";
+-  version = "6.0.0";
++  version = "6.1.1";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "kk7ds";
--    repo = pname;
--    rev = version;
--    hash = "sha256-nF8+LbKqy/GrnPpykS5wEQMPoFYxi40pfM3Ys/UXCeo=";
-+    repo = "pynx584";
-+    rev = "refs/tags/0.8.2";
-+    hash = "sha256-q5ra7tH4kaBrw0VAiyMsmWOkVhA7Y6bRuFP8dlxQjsE=";
+   disabled = pythonOlder "3.9";
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+     owner = "DCSBL";
+     repo = "python-homewizard-energy";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-tOoNC9MysL5PcIa1N/GjzNy+4+ovZGQznYYDt1o6f4c=";
++    hash = "sha256-DIDHUyos2XScoYZfI3o33UN2R0J/Xc2/JQvtzCXZTts=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     flask
-     prettytable
-     pyserial
+   postPatch = ''

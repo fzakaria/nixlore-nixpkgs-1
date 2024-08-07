@@ -1,25 +1,19 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "hbjydev" <hbjydev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mindustry: added zenity to dependencies
-Date: Wed, 07 Aug 2024 08:42:51 +0000
-Message-ID: <332917.c2272942359@nixpkgs.nixlore.dev>
-In-Reply-To: <332917@nixpkgs.nixlore.dev>
-References: <332917@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] grafana-alloy: 1.2.1 -> 1.3.0
+Date: Wed, 07 Aug 2024 08:43:34 +0000
+Message-ID: <332840.r2223406575@nixpkgs.nixlore.dev>
+In-Reply-To: <332840@nixpkgs.nixlore.dev>
+References: <332840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332917#issuecomment-2272942359
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332840#pullrequestreview-2223406575
+X-GitHub-Login: hbjydev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> can you did this in review?
+Approved.
 
-I can't add code suggestions because github does not allow me to comment on the makeWrapper line. it would be something like this:
+LGTM. 👍🏻
 
-```
-makeWrapper ${jdk}/bin/java $out/bin/mindustry \
-  ${lib.optionalString stdenv.isLinux "--set PATH ${lib.makeBinPath [zenity]}"} \
-  ...
-```
-
-I do not advise patching the call because it all ends up in a zip (jar files are zipped) so the reference could get compressed and nix would miss it.
+Reviewed-by: hbjydev <hbjydev@users.noreply.github.com>

@@ -1,17 +1,19 @@
-From: "felbinger" <felbinger@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evebox: 0.17.2 -> 0.18.2
-Date: Wed, 07 Aug 2024 08:23:48 +0000
-Message-ID: <332789.r2223288419@nixpkgs.nixlore.dev>
-In-Reply-To: <332789@nixpkgs.nixlore.dev>
-References: <332789@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mindustry: added zenity to dependencies
+Date: Wed, 07 Aug 2024 08:25:17 +0000
+Message-ID: <332917.c2272908818@nixpkgs.nixlore.dev>
+In-Reply-To: <332917@nixpkgs.nixlore.dev>
+References: <332917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332789#pullrequestreview-2223288419
-X-GitHub-Login: felbinger
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332917#issuecomment-2272908818
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+ > > rn i'm going to ask abut this on Mindustry socials
+> 
+> don't. this is a nixos-specific issue
 
-Reviewed-by: felbinger <felbinger@users.noreply.github.com>
+^^ did, my bad.

@@ -1,16 +1,16 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] grafana-loki: 3.0.0 -> 3.1.0
-Date: Mon, 05 Aug 2024 07:33:05 +0000
-Message-ID: <324203.c2268373932@nixpkgs.nixlore.dev>
-In-Reply-To: <324203@nixpkgs.nixlore.dev>
-References: <324203@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] makeFontsConf: accept 'includes'
+Date: Wed, 07 Aug 2024 13:11:02 +0000
+Message-ID: <324516.c2273440015@nixpkgs.nixlore.dev>
+In-Reply-To: <324516@nixpkgs.nixlore.dev>
+References: <324516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324203#issuecomment-2268373932
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324516#issuecomment-2273440015
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #332418
+This does work with my playwright config though, which is sensitive to fontconfig changes and it looks logical to me.
+I have trouble finding reviewers so I'll merge as is. I am no expert in fontconfig so in case this was not as sensible I thought it was, feel free to revert or let me know so I can fix it.

@@ -1,22 +1,221 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "shivaraj-bh" <shivaraj-bh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] installShellFiles: rework and add installBin function
-Date: Wed, 07 Aug 2024 16:57:41 +0000
-Message-ID: <332612.r2225724616@nixpkgs.nixlore.dev>
-In-Reply-To: <332612@nixpkgs.nixlore.dev>
-References: <332612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/41] [Backport release-24.05] Update open-webui to 0.3.12
+Date: Wed, 07 Aug 2024 16:57:59 +0000
+Message-ID: <332915.c2273913222@nixpkgs.nixlore.dev>
+In-Reply-To: <332915@nixpkgs.nixlore.dev>
+References: <332915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332612#pullrequestreview-2225724616
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332915#issuecomment-2273913222
+X-GitHub-Login: shivaraj-bh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 332915` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Thanks for this, @AndersonTorres, I think the addition of `installBin` makes much sense 👍 
-Several packages that I've come across  install their binaries differently, mostly `mkdir` with `cp` or `mv` or `install`. This PR would help to consolidate this.
+  20 packages marked as broken and skipped:
 
-I haven't had much exposure to nixpkgs internals so please take this approval with a grain of salt 🙂
+- khoj
+- khoj.dist
+- python311Packages.bsuite
+- python311Packages.bsuite.dist
+- python311Packages.opensfm
+- python311Packages.opensfm.dist
+- python311Packages.plotnine
+- python311Packages.plotnine.dist
+- python311Packages.shimmy
+- python311Packages.shimmy.dist
+- python311Packages.wrf-python
+- python311Packages.wrf-python.dist
+- python312Packages.bsuite
+- python312Packages.bsuite.dist
+- python312Packages.opensfm
+- python312Packages.opensfm.dist
+- python312Packages.plotnine
+- python312Packages.plotnine.dist
+- python312Packages.wrf-python
+- python312Packages.wrf-python.dist
 
-Reviewed-by: afh <afh@users.noreply.github.com>
+  8 packages failed to build:
+
+- python311Packages.cartopy
+- python311Packages.cartopy.dist
+- python312Packages.cartopy
+- python312Packages.cartopy.dist
+- python312Packages.pvextractor
+- python312Packages.pvextractor.dist
+- python312Packages.spectral-cube
+- python312Packages.spectral-cube.dist
+
+  169 packages built:
+
+- easyocr (python311Packages.easyocr)
+- easyocr.dist (python311Packages.easyocr.dist)
+- mapproxy
+- mapproxy.dist
+- nominatim
+- open-webui
+- open-webui.dist
+- osm2pgsql
+- paperless-ngx
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- pgcli (python311Packages.pgcli)
+- pgcli.dist (python311Packages.pgcli.dist)
+- private-gpt
+- private-gpt.dist
+- python311Packages.aplpy
+- python311Packages.aplpy.dist
+- python311Packages.asf-search
+- python311Packages.asf-search.dist
+- python311Packages.avwx-engine
+- python311Packages.avwx-engine.dist
+- python311Packages.basemap
+- python311Packages.basemap.dist
+- python311Packages.cf-xarray
+- python311Packages.cf-xarray.dist
+- python311Packages.duckduckgo-search
+- python311Packages.duckduckgo-search.dist
+- python311Packages.flask-admin
+- python311Packages.flask-admin.dist
+- python311Packages.folium
+- python311Packages.folium.dist
+- python311Packages.geoalchemy2
+- python311Packages.geoalchemy2.dist
+- python311Packages.geodatasets
+- python311Packages.geodatasets.dist
+- python311Packages.geopandas
+- python311Packages.geopandas.dist
+- python311Packages.glueviz
+- python311Packages.glueviz.dist
+- python311Packages.labelbox
+- python311Packages.labelbox.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langfuse
+- python311Packages.langfuse.dist
+- python311Packages.libpysal
+- python311Packages.libpysal.dist
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.mapclassify
+- python311Packages.mapclassify.dist
+- python311Packages.mayim
+- python311Packages.mayim.dist
+- python311Packages.osmnx
+- python311Packages.osmnx.dist
+- python311Packages.owslib
+- python311Packages.owslib.dist
+- python311Packages.pgspecial
+- python311Packages.pgspecial.dist
+- python311Packages.pgvector
+- python311Packages.pgvector.dist
+- python311Packages.preprocess-cancellation
+- python311Packages.preprocess-cancellation.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python311Packages.psycopg
+- python311Packages.psycopg.dist
+- python311Packages.psycopg.doc
+- python311Packages.pvextractor
+- python311Packages.pvextractor.dist
+- python311Packages.pyosmium
+- python311Packages.pyosmium.dist
+- python311Packages.pyproj
+- python311Packages.pyproj.dist
+- python311Packages.pyreqwest-impersonate
+- python311Packages.pyreqwest-impersonate.dist
+- python311Packages.pytest-postgresql
+- python311Packages.pytest-postgresql.dist
+- python311Packages.qcodes
+- python311Packages.qcodes-contrib-drivers
+- python311Packages.qcodes-contrib-drivers.dist
+- python311Packages.qcodes.dist
+- python311Packages.rapidocr-onnxruntime
+- python311Packages.rapidocr-onnxruntime.dist
+- python311Packages.rasterio
+- python311Packages.rasterio.dist
+- python311Packages.shapely
+- python311Packages.shapely.dist
+- python311Packages.spectral-cube
+- python311Packages.spectral-cube.dist
+- python311Packages.wktutils
+- python311Packages.wktutils.dist
+- python312Packages.aplpy
+- python312Packages.aplpy.dist
+- python312Packages.asf-search
+- python312Packages.asf-search.dist
+- python312Packages.avwx-engine
+- python312Packages.avwx-engine.dist
+- python312Packages.basemap
+- python312Packages.basemap.dist
+- python312Packages.cf-xarray
+- python312Packages.cf-xarray.dist
+- python312Packages.duckduckgo-search
+- python312Packages.duckduckgo-search.dist
+- python312Packages.easyocr
+- python312Packages.easyocr.dist
+- python312Packages.flask-admin
+- python312Packages.flask-admin.dist
+- python312Packages.folium
+- python312Packages.folium.dist
+- python312Packages.geoalchemy2
+- python312Packages.geoalchemy2.dist
+- python312Packages.geodatasets
+- python312Packages.geodatasets.dist
+- python312Packages.geopandas
+- python312Packages.geopandas.dist
+- python312Packages.labelbox
+- python312Packages.labelbox.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langfuse
+- python312Packages.langfuse.dist
+- python312Packages.libpysal
+- python312Packages.libpysal.dist
+- python312Packages.llama-index-vector-stores-postgres
+- python312Packages.llama-index-vector-stores-postgres.dist
+- python312Packages.mapclassify
+- python312Packages.mapclassify.dist
+- python312Packages.mayim
+- python312Packages.mayim.dist
+- python312Packages.osmnx
+- python312Packages.osmnx.dist
+- python312Packages.owslib
+- python312Packages.owslib.dist
+- python312Packages.pgcli
+- python312Packages.pgcli.dist
+- python312Packages.pgspecial
+- python312Packages.pgspecial.dist
+- python312Packages.pgvector
+- python312Packages.pgvector.dist
+- python312Packages.preprocess-cancellation
+- python312Packages.preprocess-cancellation.dist
+- python312Packages.private-gpt
+- python312Packages.private-gpt.dist
+- python312Packages.psycopg
+- python312Packages.psycopg.dist
+- python312Packages.psycopg.doc
+- python312Packages.pyosmium
+- python312Packages.pyosmium.dist
+- python312Packages.pyproj
+- python312Packages.pyproj.dist
+- python312Packages.pyreqwest-impersonate
+- python312Packages.pyreqwest-impersonate.dist
+- python312Packages.pytest-postgresql
+- python312Packages.pytest-postgresql.dist
+- python312Packages.qcodes
+- python312Packages.qcodes-contrib-drivers
+- python312Packages.qcodes-contrib-drivers.dist
+- python312Packages.qcodes.dist
+- python312Packages.rapidocr-onnxruntime
+- python312Packages.rapidocr-onnxruntime.dist
+- python312Packages.rasterio
+- python312Packages.rasterio.dist
+- python312Packages.shapely
+- python312Packages.shapely.dist
+- python312Packages.wktutils
+- python312Packages.wktutils.dist

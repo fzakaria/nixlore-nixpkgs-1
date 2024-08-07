@@ -1,15 +1,38 @@
 From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] casadi: init at 3.6.6
-Date: Wed, 07 Aug 2024 11:47:29 +0000
-Message-ID: <331343.c2273280860@nixpkgs.nixlore.dev>
+Date: Wed, 07 Aug 2024 12:02:07 +0000
+Message-ID: <331343.c2273305955@nixpkgs.nixlore.dev>
 In-Reply-To: <331343@nixpkgs.nixlore.dev>
 References: <331343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331343#issuecomment-2273280860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331343#issuecomment-2273305955
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ok, this just broke after https://github.com/NixOS/nixpkgs/pull/327438 …
+Result of `nixpkgs-review pr 331343` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  20 packages built:
+
+- blasfeo
+- fatrop
+- hpipm
+- osqp
+- proxsuite
+- proxsuite.doc
+- python311Packages.fatrop
+- python311Packages.proxsuite
+- python311Packages.proxsuite.doc
+- python311Packages.sleqp
+- python311Packages.trlib
+- python312Packages.fatrop
+- python312Packages.proxsuite
+- python312Packages.proxsuite.doc
+- python312Packages.sleqp
+- python312Packages.trlib
+- sleqp
+- spral
+- superscs
+- trlib

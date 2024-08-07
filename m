@@ -1,18 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zed-editor: 0.146.5 -> 0.147.2
-Date: Wed, 07 Aug 2024 20:52:58 +0000
-Message-ID: <333027.c2274328391@nixpkgs.nixlore.dev>
-In-Reply-To: <333027@nixpkgs.nixlore.dev>
-References: <333027@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sqruff: init at 0.11.0
+Date: Wed, 07 Aug 2024 20:54:35 +0000
+Message-ID: <332976.c2274330710@nixpkgs.nixlore.dev>
+In-Reply-To: <332976@nixpkgs.nixlore.dev>
+References: <332976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333027#issuecomment-2274328391
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332976#issuecomment-2274330710
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> That means the minimum Rust version for Zed is now 1.80, which luckily was already merged to staging-next
-
-Makes sense, thanks !
-Sometimes the error message is clearer though.
+GitHub has an interesting UX. Sorry about that!

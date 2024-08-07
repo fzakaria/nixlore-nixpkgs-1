@@ -1,19 +1,29 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Mindustry is missing `zenity` dependency
-Date: Wed, 07 Aug 2024 08:44:21 +0000
-Message-ID: <332831.c2272945218@nixpkgs.nixlore.dev>
-In-Reply-To: <332831@nixpkgs.nixlore.dev>
-References: <332831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.tree-sitter_0_21: remove from propagated dependencies
+Date: Wed, 07 Aug 2024 08:45:46 +0000
+Message-ID: <332747.c2272947772@nixpkgs.nixlore.dev>
+In-Reply-To: <332747@nixpkgs.nixlore.dev>
+References: <332747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332831#issuecomment-2272945218
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332747#issuecomment-2272947772
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fortunately `zenity` is optional, so at least it wasn't totally broken, it just didn't use system dialogs
+> Also, note that `tree-sitter_0_21` will be propagated when a certain package adds `textual.optional-dependencies.syntax` to its dependencies.
 
->     zenity not found, using non-native file dialog. Consider installing `zenity` for native file dialogs.
+Yea indeed it is a weird thing to do.
 
-![2024-08-07T10:32:02,792805202+02:00](https://github.com/user-attachments/assets/34d873f5-4111-4a33-b2ca-7ad7e29c7c9c)
+> Did you notice that `grep-ast` depends on `tree-sitter_0_21` through `tree-sitter-languages` in #331173 ?
+
+No.. (perhaps I should have added my self to the maintainers.)
+
+> So the current `tree-sitter-languages` and `lsp-tree-sitter` are unacceptable.
+
+OK, that is convincing.
+
+> I found that `textual` does not require `tree-sitter-languages` for testing and removed it from nativeCheckInputs.
+
+That's good. I took the liberty to rebase the PR onto latest `master`, so it is a bit more clear what is the state of things before and after and changed a bit the commit order, and the `textual` commit's message.

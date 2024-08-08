@@ -1,35 +1,70 @@
-From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/15] casadi: set meta.platforms
+Subject: [PATCH 1/1] nixos/mailman: add option to expand the uwsgi settings
 Date: Thu, 08 Aug 2024 21:55:01 +0000
-Message-ID: <333314.patch.a3b45b9fe93e@nixpkgs.nixlore.dev>
-In-Reply-To: <333314@nixpkgs.nixlore.dev>
-References: <333314@nixpkgs.nixlore.dev>
+Message-ID: <333315.patch.61d15c60fcdc@nixpkgs.nixlore.dev>
+In-Reply-To: <333315@nixpkgs.nixlore.dev>
+References: <333315@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333314/commits/a3b45b9fe93e16b37f78d3d00ae9152f97a946a6
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333315/commits/61d15c60fcdc02b4ada71b91e69b70ae71cd88ae
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-To try to see why why nixpkgs-review does not list casadi on aarch64-darwin
-
-We still can see
-`165/165 Test #165: example-py-casadi-quadrotor-ocp ............  Passed`
-in `nix log .#python3Packages.pinocchio` on aarch64-darwin, so
-everything looks fine anyways.
 ---
- pkgs/by-name/ca/casadi/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ nixos/modules/services/mail/mailman.nix | 33 ++++++++++++++++---------
+ 1 file changed, 22 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/by-name/ca/casadi/package.nix b/pkgs/by-name/ca/casadi/package.nix
-index 011f566cc10b..5daae3e76b19 100644
---- a/pkgs/by-name/ca/casadi/package.nix
-+++ b/pkgs/by-name/ca/casadi/package.nix
-@@ -213,5 +213,6 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://github.com/casadi/casadi";
-     license = lib.licenses.lgpl3Only;
-     maintainers = with lib.maintainers; [ nim65s ];
-+    platforms = lib.platforms.all;
-   };
- })
+diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
+index 95b77da250b2..b54a4037de13 100644
+--- a/nixos/modules/services/mail/mailman.nix
++++ b/nixos/modules/services/mail/mailman.nix
+@@ -263,6 +263,15 @@ in {
+       serve = {
+         enable = lib.mkEnableOption "automatic nginx and uwsgi setup for mailman-web";
+ 
++        uwsgiSettings = lib.mkOption {
++          default = { };
++          example = { uwsgi.buffer-size = 8192; };
++          inherit (pkgs.formats.json {}) type;
++          description = ''
++            Extra configuration to merge into uwsgi config.
++          '';
++        };
++
+         virtualRoot = lib.mkOption {
+           default = "/";
+           example = lib.literalExpression "/lists";
+@@ -570,18 +579,20 @@ in {
+       };
+ 
+       mailman-uwsgi = lib.mkIf cfg.serve.enable (let
+-        uwsgiConfig.uwsgi = {
+-          type = "normal";
+-          plugins = ["python3"];
+-          home = webEnv;
+-          http = "127.0.0.1:18507";
+-        }
+-        // (if cfg.serve.virtualRoot == "/"
+-          then { module = "mailman_web.wsgi:application"; }
+-          else {
+-            mount = "${cfg.serve.virtualRoot}=mailman_web.wsgi:application";
+-            manage-script-name = true;
++        uwsgiConfig = lib.recursiveUpdate {
++          uwsgi = {
++            type = "normal";
++            plugins = ["python3"];
++            home = webEnv;
++            http = "127.0.0.1:18507";
++          }
++          // (if cfg.serve.virtualRoot == "/"
++            then { module = "mailman_web.wsgi:application"; }
++            else {
++              mount = "${cfg.serve.virtualRoot}=mailman_web.wsgi:application";
++              manage-script-name = true;
+           });
++        } cfg.serve.uwsgiSettings;
+         uwsgiConfigFile = pkgs.writeText "uwsgi-mailman.json" (builtins.toJSON uwsgiConfig);
+       in {
+         wantedBy = ["multi-user.target"];

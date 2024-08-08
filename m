@@ -1,15 +1,27 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gsl: 2.7.1 -> 2.8
-Date: Thu, 08 Aug 2024 09:06:01 +0000
-Message-ID: <325363.merged.1723107961@nixpkgs.nixlore.dev>
-In-Reply-To: <325363@nixpkgs.nixlore.dev>
-References: <325363@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] weblate: init at 5.6.2, add module
+Date: Thu, 08 Aug 2024 12:02:56 +0000
+Message-ID: <325541.rc1709334374@nixpkgs.nixlore.dev>
+In-Reply-To: <325541.rc1704049724@nixpkgs.nixlore.dev>
+References: <325541@nixpkgs.nixlore.dev> <325541.rc1704049724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325363
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#discussion_r1709334374
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as 41e6c570143d241387eadb14ce9cf7262fd4ced9.
+> diff --git a/nixos/modules/services/web-apps/weblate.nix b/nixos/modules/services/web-apps/weblate.nix
+> @@ -0,0 +1,422 @@
+> [...]
+> +    workers = 8;
+> +    enable-threads = true;
+> +    close-on-exec = true;
+> +    umask = "0022";
+> +    ignore-sigpipe = true;
+> +    ignore-write-errors = true;
+> +    disable-write-exception = true;
+> +  };
+
+Using gunicorn instead worked great!

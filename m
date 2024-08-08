@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typstyle: 0.11.30 -> 0.11.31
-Date: Thu, 08 Aug 2024 21:06:32 +0000
-Message-ID: <333297.merged.1723151192@nixpkgs.nixlore.dev>
-In-Reply-To: <333297@nixpkgs.nixlore.dev>
-References: <333297@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: incorrect path of the hypr-dynamic-cursor lib
+Date: Thu, 08 Aug 2024 21:06:53 +0000
+Message-ID: <333233.r2228866768@nixpkgs.nixlore.dev>
+In-Reply-To: <333233@nixpkgs.nixlore.dev>
+References: <333233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333297
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333233#pullrequestreview-2228866768
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as df3dfe89af120db4f43c99d1cc27582b3500e6a9.
+Approved.
+
+LGTM
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

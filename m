@@ -1,22 +1,15 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "zimbatm" <zimbatm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python312Packages.homf:_1.0.0_=E2=86=92_1.1.1?=
-Date: Thu, 08 Aug 2024 11:34:07 +0000
-Message-ID: <333211.c2275599788@nixpkgs.nixlore.dev>
-In-Reply-To: <333211@nixpkgs.nixlore.dev>
-References: <333211@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt2: 2.0.3 -> 2.0.4
+Date: Thu, 08 Aug 2024 11:39:37 +0000
+Message-ID: <333200.merged.1723117177@nixpkgs.nixlore.dev>
+In-Reply-To: <333200@nixpkgs.nixlore.dev>
+References: <333200@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333211#issuecomment-2275599788
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333200
+X-GitHub-Login: zimbatm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333211` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.homf
-- python311Packages.homf.dist
-- python312Packages.homf
-- python312Packages.homf.dist
+Merged into master as a6f768881a04bfb124a89bc4941d8559dc3f3336.

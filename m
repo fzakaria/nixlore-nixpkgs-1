@@ -1,17 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] openmpi & pmix: fix build & evaluation on Darwin
-Date: Thu, 08 Aug 2024 04:58:48 +0000
-Message-ID: <333016.c2274953855@nixpkgs.nixlore.dev>
-In-Reply-To: <333016@nixpkgs.nixlore.dev>
-References: <333016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] chromium,chromedriver: 127.0.6533.88 -> 127.0.6533.99
+Date: Thu, 08 Aug 2024 05:26:32 +0000
+Message-ID: <333017.merged.1723094792@nixpkgs.nixlore.dev>
+In-Reply-To: <333017@nixpkgs.nixlore.dev>
+References: <333017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333016#issuecomment-2274953855
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333017
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Result of `nixpkgs-review pr 333016` run on aarch64-darwin
-
-Oh and BTW be careful with nixpkgs-review on these packages - if openmpi won't fail, you probably won't have patience to build tensorflow packages... See also https://github.com/Mic92/nixpkgs-review/issues/281 .
+Merged into master as 447752248635a43e947d01bc32deb90503d3c4f2.

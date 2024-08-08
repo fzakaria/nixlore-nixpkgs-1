@@ -1,84 +1,87 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python3Packages.pytest-smtpd: init at 0.1.0
-Date: Thu, 08 Aug 2024 13:23:17 +0000
-Message-ID: <333225.patch.59b9f8f6a5d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python3Packages.slapd: init at 0.1.5
+Date: Thu, 08 Aug 2024 13:23:18 +0000
+Message-ID: <333225.patch.47eadc8f5616@nixpkgs.nixlore.dev>
 In-Reply-To: <333225@nixpkgs.nixlore.dev>
 References: <333225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225/commits/59b9f8f6a5d425b4a25513cca40566f26e385fba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225/commits/47eadc8f5616597308e4e99d19f6cd0b9afb554b
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/pytest-smtpd/default.nix   | 45 +++++++++++++++++++
+ .../python-modules/slapd/default.nix          | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 47 insertions(+)
- create mode 100644 pkgs/development/python-modules/pytest-smtpd/default.nix
+ 2 files changed, 50 insertions(+)
+ create mode 100644 pkgs/development/python-modules/slapd/default.nix
 
-diff --git a/pkgs/development/python-modules/pytest-smtpd/default.nix b/pkgs/development/python-modules/pytest-smtpd/default.nix
+diff --git a/pkgs/development/python-modules/slapd/default.nix b/pkgs/development/python-modules/slapd/default.nix
 new file mode 100644
-index 000000000000..9563441880b9
+index 000000000000..c8e8a3707b37
 --- /dev/null
-+++ b/pkgs/development/python-modules/pytest-smtpd/default.nix
-@@ -0,0 +1,45 @@
++++ b/pkgs/development/python-modules/slapd/default.nix
+@@ -0,0 +1,48 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  pythonOlder,
 +  fetchFromGitHub,
-+  hatchling,
-+  pytest,
-+  smtpdfix,
++  poetry-core,
++  openldap,
 +  pytestCheckHook,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "pytest-smtpd";
-+  version = "0.1.0";
++  pname = "slapd";
++  version = "0.1.5";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  # Pypi tarball doesn't include tests/
 +  src = fetchFromGitHub {
-+    owner = "bebleo";
-+    repo = "pytest-smtpd";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-Vu2D2hfxBYxgXQ4Gjr+jFpac9fjpLL2FftBhnqrcQaA=";
++    owner = "python-ldap";
++    repo = "python-slapd";
++    rev = "refs/tags/${version}";
++    hash = "sha256-AiJvhgJ62vCj75m6l5kuIEb7k2qCh/QJybS0uqw2vBY=";
 +  };
 +
-+  build-system = [ hatchling ];
-+
-+  dependencies = [
-+    smtpdfix
-+  ];
-+
-+  buildInputs = [ pytest ];
++  build-system = [ poetry-core ];
 +
 +  nativeCheckInputs = [ pytestCheckHook ];
 +
-+  pythonImportsCheck = [ "pytest_smtpd" ];
++  preCheck = ''
++    # Needed by tests to setup a mockup ldap server
++    export BIN="${openldap}/bin"
++    export SBIN="${openldap}/bin"
++    export SLAPD="${openldap}/libexec/slapd"
++    export SCHEMA="${openldap}/etc/schema"
++  '';
++
++  pythonImportsCheck = [ "slapd" ];
 +
 +  meta = with lib; {
-+    description = "Pytest fixture that creates an SMTP server";
-+    homepage = "https://github.com/bebleo/pytest-smtpd";
++    description = "Controls a slapd process in a pythonic way";
++    homepage = "https://github.com/python-ldap/python-slapd";
++    changelog = "https://github.com/python-ldap/python-slapd/blob/${src.rev}/CHANGES.rst";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ erictapen ];
 +  };
++
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9e898838e9c6..716c7ab9eed7 100644
+index 716c7ab9eed7..d5f9f8fc4187 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -12792,6 +12792,8 @@ self: super: with self; {
+@@ -14681,6 +14681,8 @@ self: super: with self; {
  
-   pytest-shutil = callPackage ../development/python-modules/pytest-shutil { };
+   slack-sdk = callPackage ../development/python-modules/slack-sdk { };
  
-+  pytest-smtpd = callPackage ../development/python-modules/pytest-smtpd { };
++  slapd = callPackage ../development/python-modules/slapd { };
 +
-   pytest-spec = callPackage ../development/python-modules/pytest-spec { };
+   sleekxmpp = callPackage ../development/python-modules/sleekxmpp { };
  
-   python-status = callPackage ../development/python-modules/python-status { };
+   sleekxmppfs = callPackage ../development/python-modules/sleekxmppfs { };

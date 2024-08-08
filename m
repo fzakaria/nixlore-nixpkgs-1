@@ -1,15 +1,17 @@
-From: "YuhanunCitgez" <YuhanunCitgez@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wireshark-qt: Fix plugins on darwin
-Date: Thu, 08 Aug 2024 07:36:35 +0000
-Message-ID: <330742.c2275150135@nixpkgs.nixlore.dev>
-In-Reply-To: <330742@nixpkgs.nixlore.dev>
-References: <330742@nixpkgs.nixlore.dev>
+Subject: Re: Audio system not working after an system upgrade on my thinkpad x1yoga gen5
+Date: Thu, 08 Aug 2024 09:33:05 +0000
+Message-ID: <330685.c2275378268@nixpkgs.nixlore.dev>
+In-Reply-To: <330685@nixpkgs.nixlore.dev>
+References: <330685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330742#issuecomment-2275150135
-X-GitHub-Login: YuhanunCitgez
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330685#issuecomment-2275378268
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Any way we could move this ahead? Would be very helpful to us :)
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/lost-laptop-audio/50306/6

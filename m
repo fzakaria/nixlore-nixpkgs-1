@@ -1,49 +1,48 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.aioazuredevops: fix pythonImportsCheck
-Date: Thu, 08 Aug 2024 11:47:55 +0000
-Message-ID: <333214@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.aioazuredevops: fix pythonImportsCheck
+Date: Thu, 08 Aug 2024 11:47:56 +0000
+Message-ID: <333214.patch.6ae0e1abae33@nixpkgs.nixlore.dev>
+In-Reply-To: <333214@nixpkgs.nixlore.dev>
+References: <333214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333214/commits/6ae0e1abae33a0e9ced277c8d91012dd2113e8dc
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-closes https://github.com/NixOS/nixpkgs/pull/326739
-
 ---
+ .../development/python-modules/aioazuredevops/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333214
-base-commit: a6f768881a04bfb124a89bc4941d8559dc3f3336
+diff --git a/pkgs/development/python-modules/aioazuredevops/default.nix b/pkgs/development/python-modules/aioazuredevops/default.nix
+index 48687293d434..1c2c67e1acb7 100644
+--- a/pkgs/development/python-modules/aioazuredevops/default.nix
++++ b/pkgs/development/python-modules/aioazuredevops/default.nix
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+   version = "2.2.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.11";
++  disabled = pythonOlder "3.12";
+ 
+   src = fetchFromGitHub {
+     owner = "timmo001";
+@@ -53,15 +53,11 @@ buildPythonPackage rec {
+     syrupy
+   ];
+ 
+-  pythonImportsCheck = [
+-    "aioazuredevops.client"
+-    "aioazuredevops.core"
+-  ];
++  pythonImportsCheck = [ "aioazuredevops" ];
+ 
+   meta = with lib; {
+     changelog = "https://github.com/timmo001/aioazuredevops/releases/tag/${version}";
+     description = "Get data from the Azure DevOps API";
+-    mainProgram = "aioazuredevops";
+     homepage = "https://github.com/timmo001/aioazuredevops";
+     license = licenses.mit;
+     maintainers = with maintainers; [ dotlambda ];

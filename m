@@ -1,22 +1,17 @@
-From: "thillux" <thillux@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wpa_supplicant: revert commit breaking authentication when brcmfmac is used
-Date: Thu, 08 Aug 2024 08:12:52 +0000
-Message-ID: <333091.r2227167570@nixpkgs.nixlore.dev>
-In-Reply-To: <333091@nixpkgs.nixlore.dev>
-References: <333091@nixpkgs.nixlore.dev>
+Subject: Re: python-fx fails at runtime (import stage)
+Date: Thu, 08 Aug 2024 08:13:20 +0000
+Message-ID: <333173.c2275219298@nixpkgs.nixlore.dev>
+In-Reply-To: <333173@nixpkgs.nixlore.dev>
+References: <333173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333091#pullrequestreview-2227167570
-X-GitHub-Login: thillux
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333173#issuecomment-2275219298
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I have not used the TUI as `python-fx` so far only served as dependency for `qiling`.
 
-LGTM
-
-Disclaimer:
-I have no hardware to test this, but after looking at the bugzilla link and what others are reporting it seems legit to revert this.
-
-Reviewed-by: thillux <thillux@users.noreply.github.com>
+Looks like https://github.com/antlr/antlr4/issues/4041

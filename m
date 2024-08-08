@@ -1,24 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "taylor1791" <taylor1791@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] openmpi & pmix: fix build & evaluation on Darwin
-Date: Thu, 08 Aug 2024 14:22:25 +0000
-Message-ID: <333016.rc1709622582@nixpkgs.nixlore.dev>
-In-Reply-To: <333016.rc1709602937@nixpkgs.nixlore.dev>
-References: <333016@nixpkgs.nixlore.dev> <333016.rc1709602937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-lambda: 1.2.1 -> 1.3.0
+Date: Thu, 08 Aug 2024 14:25:22 +0000
+Message-ID: <332662.r2228050914@nixpkgs.nixlore.dev>
+In-Reply-To: <332662@nixpkgs.nixlore.dev>
+References: <332662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333016#discussion_r1709622582
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332662#pullrequestreview-2228050914
+X-GitHub-Login: taylor1791
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pmix/default.nix b/pkgs/development/libraries/pmix/default.nix
-> @@ -80,6 +81,7 @@ stdenv.mkDerivation (finalAttrs: {
->      moveToOutput "bin/pmixcc" "''${!outputDev}"
->      moveToOutput "share/pmix/pmixcc-wrapper-data.txt" "''${!outputDev}"
->  
-> +  '' + lib.optionalString (lib.elem "dev" finalAttrs.outputs) ''
+Approved.
 
-> This is a mistake :) It should be conditioned on `stdenv.isLinux`, similarly to how it was done in `openmpi`... It won't change evaluation though.
-
-Done.
+Reviewed-by: taylor1791 <taylor1791@users.noreply.github.com>

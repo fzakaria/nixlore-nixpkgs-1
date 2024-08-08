@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] julia: fix build by adding zlib to buildInputs
-Date: Thu, 08 Aug 2024 20:52:52 +0000
-Message-ID: <333282.merged.1723150372@nixpkgs.nixlore.dev>
-In-Reply-To: <333282@nixpkgs.nixlore.dev>
-References: <333282@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: julia
+Date: Thu, 08 Aug 2024 20:52:53 +0000
+Message-ID: <333213.closed.1723150373@nixpkgs.nixlore.dev>
+In-Reply-To: <333213@nixpkgs.nixlore.dev>
+References: <333213@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333282
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333213
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26a3db55ea58ed23bac0ef8569e42fb51daff175.
+Closed.

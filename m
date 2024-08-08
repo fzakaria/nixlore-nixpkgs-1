@@ -1,83 +1,145 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] python3Packages.zxcvbn-rs-py: init at 0.1.1
-Date: Thu, 08 Aug 2024 13:23:22 +0000
-Message-ID: <333225.patch.f5c3bff716bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] canaille: init at 0.0.56
+Date: Thu, 08 Aug 2024 13:23:23 +0000
+Message-ID: <333225.patch.8be168eb6bdc@nixpkgs.nixlore.dev>
 In-Reply-To: <333225@nixpkgs.nixlore.dev>
 References: <333225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225/commits/f5c3bff716bc36d22b20675eb26d6ed52ae8c53a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225/commits/8be168eb6bdcc0904bf2cf37f277e9ad0e205804
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Sofi <sofi+git@mailbox.org>
+Co-Authored-By: Janik <80165193+Janik-Haag@users.noreply.github.com>
 ---
- .../python-modules/zxcvbn-rs-py/default.nix   | 44 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 46 insertions(+)
- create mode 100644 pkgs/development/python-modules/zxcvbn-rs-py/default.nix
+ pkgs/by-name/ca/canaille/package.nix | 118 +++++++++++++++++++++++++++
+ 1 file changed, 118 insertions(+)
+ create mode 100644 pkgs/by-name/ca/canaille/package.nix
 
-diff --git a/pkgs/development/python-modules/zxcvbn-rs-py/default.nix b/pkgs/development/python-modules/zxcvbn-rs-py/default.nix
+diff --git a/pkgs/by-name/ca/canaille/package.nix b/pkgs/by-name/ca/canaille/package.nix
 new file mode 100644
-index 000000000000..dcfc2f8d6640
+index 000000000000..be6bc9875696
 --- /dev/null
-+++ b/pkgs/development/python-modules/zxcvbn-rs-py/default.nix
-@@ -0,0 +1,44 @@
++++ b/pkgs/by-name/ca/canaille/package.nix
+@@ -0,0 +1,118 @@
 +{
 +  lib,
-+  buildPythonPackage,
-+  pythonOlder,
-+  pythonAtLeast,
-+  fetchPypi,
-+  rustPlatform,
++  python3,
++  fetchFromGitLab,
++  openldap,
++  nixosTests,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "zxcvbn-rs-py";
-+  version = "0.1.1";
-+
++let
++  python = python3;
++in
++python.pkgs.buildPythonApplication rec {
++  pname = "canaille";
++  version = "0.0.56";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.9" || pythonAtLeast "3.13";
++  disabled = python.pythonOlder "3.10";
 +
-+  src = fetchPypi {
-+    pname = "zxcvbn_rs_py";
-+    inherit version;
-+    hash = "sha256-7EZJ/WGekfsnisqTs9dwwbQia6OlDEx3MR9mkqSI+gA=";
++  src = fetchFromGitLab {
++    owner = "yaal";
++    repo = "canaille";
++    rev = "refs/tags/${version}";
++    hash = "sha256-cLsLwttUDxMKVqtVDCY5A22m1YY1UezeZQh1j74WzgU=";
 +  };
 +
-+  build-system = [
-+    rustPlatform.cargoSetupHook
-+    rustPlatform.maturinBuildHook
++  build-system = with python.pkgs; [
++    hatchling
++    babel
++    setuptools
 +  ];
 +
-+  cargoDeps = rustPlatform.fetchCargoTarball {
-+    name = "${pname}-${version}";
-+    inherit src;
-+    hash = "sha256-OA6iyojBMAG9GtjHaIQ9cM0SEMwMa2bKFRIXmqp4OBE=";
++  dependencies =
++    with python.pkgs;
++    [
++      flask
++      flask-wtf
++      pydantic-settings
++      wtforms
++    ]
++    ++ sentry-sdk.optional-dependencies.flask;
++
++  nativeCheckInputs =
++    with python.pkgs;
++    [
++      pytestCheckHook
++      coverage
++      flask-webtest
++      pyquery
++      pytest-cov
++      pytest-httpserver
++      pytest-lazy-fixtures
++      pytest-smtpd
++      pytest-xdist
++      slapd
++      toml
++      faker
++      time-machine
++    ]
++    ++ optional-dependencies.front
++    ++ optional-dependencies.oidc
++    ++ optional-dependencies.ldap
++    ++ optional-dependencies.postgresql;
++
++  postInstall = ''
++    mkdir -p $out/etc/schema
++    cp $out/${python.sitePackages}/canaille/backends/ldap/schemas/* $out/etc/schema/
++  '';
++
++  preCheck = ''
++    # Needed by tests to setup a mockup ldap server.
++    export BIN="${openldap}/bin"
++    export SBIN="${openldap}/bin"
++    export SLAPD="${openldap}/libexec/slapd"
++    export SCHEMA="${openldap}/etc/schema"
++
++    # Just use their example config for testing
++    export CONFIG=canaille/config.sample.toml
++  '';
++
++  optional-dependencies = with python.pkgs; {
++    front = [
++      email-validator
++      flask-babel
++      flask-themer
++      pycountry
++      pytz
++      toml
++      zxcvbn-rs-py
++    ];
++    oidc = [ authlib ];
++    ldap = [ python-ldap ];
++    sentry = [ sentry-sdk ];
++    postgresql = [
++      passlib
++      sqlalchemy
++      sqlalchemy-json
++      sqlalchemy-utils
++    ] ++ sqlalchemy.optional-dependencies.postgresql;
 +  };
 +
-+  pythonImportsCheck = [ "zxcvbn_rs_py" ];
++  passthru = {
++    inherit python;
++    tests = {
++      inherit (nixosTests) canaille;
++    };
++  };
 +
 +  meta = with lib; {
-+    description = "Python bindings for zxcvbn-rs, the Rust implementation of zxcvbn";
-+    homepage = "https://github.com/fief-dev/zxcvbn-rs-py/";
++    description = "Lightweight Identity and Authorization Management";
++    homepage = "https://canaille.readthedocs.io/en/latest/index.html";
++    changelog = "https://gitlab.com/yaal/canaille/-/blob/${src.rev}/CHANGES.rst";
 +    license = licenses.mit;
++    platforms = platforms.linux;
 +    maintainers = with maintainers; [ erictapen ];
++    mainProgram = "canaille";
 +  };
 +
 +}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 6fdbe12a28f6..42dd9f5d45b7 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -18301,6 +18301,8 @@ self: super: with self; {
- 
-   zxcvbn = callPackage ../development/python-modules/zxcvbn { };
- 
-+  zxcvbn-rs-py = callPackage ../development/python-modules/zxcvbn-rs-py { };
-+
-   zxing-cpp = callPackage ../development/python-modules/zxing-cpp {
-     libzxing-cpp = pkgs.zxing-cpp;
-   };

@@ -1,57 +1,31 @@
-From: "Marcus Ramberg" <marcus@means.no>
+From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/24] macvim: 178 -> 179, perl536 -> perl540
-Date: Thu, 08 Aug 2024 19:57:16 +0000
-Message-ID: <333286.patch.0724f3cc5673@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/24] perlPackages.ApacheDB: mark as broken
+Date: Thu, 08 Aug 2024 19:57:17 +0000
+Message-ID: <333286.patch.c01953dae814@nixpkgs.nixlore.dev>
 In-Reply-To: <333286@nixpkgs.nixlore.dev>
 References: <333286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333286/commits/0724f3cc5673a91e4d68c47ae1d0ef8cdb11510e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333286/commits/c01953dae814229bde0f724c01c2d51ba65640e0
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://rt.cpan.org/Public/Bug/Display.html?id=148727
 ---
- pkgs/applications/editors/vim/macvim.nix | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+ pkgs/top-level/perl-packages.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/applications/editors/vim/macvim.nix b/pkgs/applications/editors/vim/macvim.nix
-index 0cca3d97538f..64119b78709f 100644
---- a/pkgs/applications/editors/vim/macvim.nix
-+++ b/pkgs/applications/editors/vim/macvim.nix
-@@ -8,7 +8,7 @@
- , cscope
- , ruby_3_2
- , tcl
--, perl536
-+, perl540
- , luajit
- , darwin
- , libiconv
-@@ -17,8 +17,7 @@
- 
- # Try to match MacVim's documented script interface compatibility
- let
--  # Perl 5.30 - closest we get is 5.36. 5.38 is currently failing
--  perl = perl536;
-+  perl = perl540;
-   # Ruby 3.2
-   ruby = ruby_3_2;
- 
-@@ -35,13 +34,13 @@ in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "macvim";
- 
--  version = "178";
-+  version = "179";
- 
-   src = fetchFromGitHub {
-     owner = "macvim-dev";
-     repo = "macvim";
-     rev = "release-${finalAttrs.version}";
--    hash = "sha256-JYh5fyaYuME/Lk67vrf1hYOIcAkEbwtslcnI9KRzHa8=";
-+    hash = "sha256-L9LVXyeA09aMtNf+b/Oo+eLpeVEKTD1/oNWCiFn5FbU=";
+diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
+index 4420b80d1b2b..bc36c047fce2 100644
+--- a/pkgs/top-level/perl-packages.nix
++++ b/pkgs/top-level/perl-packages.nix
+@@ -699,6 +699,7 @@ with self; {
+     meta = {
+       description = "Run the interactive Perl debugger under mod_perl";
+       license = with lib.licenses; [ artistic1 gpl1Plus ];
++      broken = true; # DB.c:(.text+0x153): undefined reference to `Perl_init_debugger'
+     };
    };
  
-   enableParallelBuilding = true;

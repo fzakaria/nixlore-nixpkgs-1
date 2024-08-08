@@ -1,13 +1,13 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "balsoft" <balsoft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mindustry: added zenity to dependencies
-Date: Thu, 08 Aug 2024 05:29:58 +0000
-Message-ID: <332917.rc1708654961@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 05:31:52 +0000
+Message-ID: <332917.rc1708657213@nixpkgs.nixlore.dev>
 In-Reply-To: <332917.rc1708651788@nixpkgs.nixlore.dev>
 References: <332917@nixpkgs.nixlore.dev> <332917.rc1708651788@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332917#discussion_r1708654961
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332917#discussion_r1708657213
+X-GitHub-Login: balsoft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -19,4 +19,4 @@ Content-Transfer-Encoding: 8bit
 >        makeWrapper ${jdk}/bin/java $out/bin/mindustry \
 > +        ${lib.optionalString stdenv.isLinux "--set PATH ${lib.makeBinPath [zenity]}"} \
 
-took from [this comment](https://github.com/NixOS/nixpkgs/pull/332917#issuecomment-2272942359). can we ask @fgaz too?
+Ah. I think `--prefix`-ing the PATH is generally preferrable, as it is more composable with the environment.

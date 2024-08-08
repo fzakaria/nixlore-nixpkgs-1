@@ -1,27 +1,27 @@
 From: "emily" <ek@kyouma.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/12] neo_f3kdb: init at 9
-Date: Thu, 08 Aug 2024 22:34:42 +0000
-Message-ID: <333321.patch.8ee98294a629@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/12] neo_dfttest: init at 8
+Date: Thu, 08 Aug 2024 22:34:43 +0000
+Message-ID: <333321.patch.835109d65b35@nixpkgs.nixlore.dev>
 In-Reply-To: <333321@nixpkgs.nixlore.dev>
 References: <333321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333321/commits/8ee98294a6299a41394c5b0d94476726125f74a5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333321/commits/835109d65b350067e21f9f706a9764c34d09d8a3
 X-GitHub-Login: snaakey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ne/neo_f3kdb/package.nix | 60 +++++++++++++++++++++++++++
+ pkgs/by-name/ne/neo_dfttest/package.nix | 60 +++++++++++++++++++++++++
  1 file changed, 60 insertions(+)
- create mode 100644 pkgs/by-name/ne/neo_f3kdb/package.nix
+ create mode 100644 pkgs/by-name/ne/neo_dfttest/package.nix
 
-diff --git a/pkgs/by-name/ne/neo_f3kdb/package.nix b/pkgs/by-name/ne/neo_f3kdb/package.nix
+diff --git a/pkgs/by-name/ne/neo_dfttest/package.nix b/pkgs/by-name/ne/neo_dfttest/package.nix
 new file mode 100644
-index 000000000000..a216c0f0a54a
+index 000000000000..72896e355009
 --- /dev/null
-+++ b/pkgs/by-name/ne/neo_f3kdb/package.nix
++++ b/pkgs/by-name/ne/neo_dfttest/package.nix
 @@ -0,0 +1,60 @@
 +{
 +  lib,
@@ -36,14 +36,14 @@ index 000000000000..a216c0f0a54a
 +}:
 +
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "neo_f3kdb";
-+  version = "9";
++  pname = "neo_dfttest";
++  version = "8";
 +
 +  src = fetchFromGitHub {
 +    owner = "HomeOfAviSynthPlusEvolution";
-+    repo = "neo_f3kdb";
++    repo = "neo_dfttest";
 +    rev = "refs/tags/r${finalAttrs.version}";
-+    hash = "sha256-MIvKjsemDeyv9qonuJbns0Dau8BjFQ1REppccs7s9JU=";
++    hash = "sha256-qlgg57Ysr/iwZz6RjJcLEYN/eRaG/LB3dIExY9FyXls=";
 +  };
 +
 +  nativeBuildInputs = [
@@ -67,14 +67,14 @@ index 000000000000..a216c0f0a54a
 +  installPhase = ''
 +    runHook preInstall
 +
-+    install -D -t "$out/lib/vapoursynth" libneo-f3kdb${hostPlatform.extensions.sharedLibrary}
++    install -D -t "$out/lib/vapoursynth" libneo-dfttest${hostPlatform.extensions.sharedLibrary}
 +
 +    runHook postInstall
 +  '';
 +
 +  meta = {
-+    description = "Plugin for VapourSynth: neo_f3kdb";
-+    homepage = "https://github.com/HomeOfAviSynthPlusEvolution/neo_f3kdb";
++    description = "Plugin for VapourSynth: neo_dfttest";
++    homepage = "https://github.com/HomeOfAviSynthPlusEvolution/neo_dfttest";
 +    license = with lib.licenses; [
 +      gpl3Plus
 +      gpl2Plus

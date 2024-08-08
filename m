@@ -1,55 +1,38 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/9] lldap: rust 1.80 compatibility
-Date: Thu, 08 Aug 2024 01:25:04 +0000
-Message-ID: <333125@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/9] lldap: rust 1.80 compatibility
+Date: Thu, 08 Aug 2024 01:25:05 +0000
+Message-ID: <333125.patch.34a82384073a@nixpkgs.nixlore.dev>
+In-Reply-To: <333125@nixpkgs.nixlore.dev>
+References: <333125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333125
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333125/commits/34a82384073adbf8fcd8ca5bf409a2328d878817
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-following up on https://github.com/NixOS/nixpkgs/issues/332957, this prepares lldap for compilation with rust 1.80
-
-https://github.com/lldap/lldap/issues/945 necessitates a relatively awkward workaround: We're using different lock files for client and server.
-
-## Things done
-
-- Build latest `main` instead of `0.5.0`, for a few 1.80 fixes that are already in
-- Split `Cargo.lock` into `Cargo.original.lock` and `Cargo.updated.lock`, the latter resulting from `cargo update`
-- Keep building frontend with original, backend with updated
 ---
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [x] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+ .../0001-parameterize-frontend-location.patch |   64 +
+ pkgs/servers/ldap/lldap/Cargo.lock            | 5276 ----------------
+ pkgs/servers/ldap/lldap/Cargo.original.lock   | 5280 ++++++++++++++++
+ pkgs/servers/ldap/lldap/Cargo.updated.lock    | 5528 +++++++++++++++++
+ pkgs/servers/ldap/lldap/default.nix           |   39 +-
+ .../ldap/lldap/static-frontend-path.patch     |   43 -
+ 6 files changed, 10901 insertions(+), 5329 deletions(-)
+ create mode 100644 pkgs/servers/ldap/lldap/0001-parameterize-frontend-location.patch
+ delete mode 100644 pkgs/servers/ldap/lldap/Cargo.lock
+ create mode 100644 pkgs/servers/ldap/lldap/Cargo.original.lock
+ create mode 100644 pkgs/servers/ldap/lldap/Cargo.updated.lock
+ delete mode 100644 pkgs/servers/ldap/lldap/static-frontend-path.patch
 
----
+[nixlore: this patch is 413419 bytes, so its hunks are left out. The file headers below are complete.]
 
-Add a :+1: [reaction] to [pull requests you find important].
+diff --git a/pkgs/servers/ldap/lldap/0001-parameterize-frontend-location.patch b/pkgs/servers/ldap/lldap/0001-parameterize-frontend-location.patch
+diff --git a/pkgs/servers/ldap/lldap/Cargo.lock b/pkgs/servers/ldap/lldap/Cargo.lock
+diff --git a/pkgs/servers/ldap/lldap/Cargo.original.lock b/pkgs/servers/ldap/lldap/Cargo.original.lock
+diff --git a/pkgs/servers/ldap/lldap/Cargo.updated.lock b/pkgs/servers/ldap/lldap/Cargo.updated.lock
+diff --git a/pkgs/servers/ldap/lldap/default.nix b/pkgs/servers/ldap/lldap/default.nix
+diff --git a/pkgs/servers/ldap/lldap/static-frontend-path.patch b/pkgs/servers/ldap/lldap/static-frontend-path.patch
 
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333125
-base-commit: 111534ce35c36060803b810e1d6929385f46ccea
+The whole patch: https://github.com/NixOS/nixpkgs/commit/34a82384073adbf8fcd8ca5bf409a2328d878817.patch

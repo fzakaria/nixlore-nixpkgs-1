@@ -1,25 +1,22 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: ab-download-manager
-Date: Thu, 08 Aug 2024 08:08:17 +0000
-Message-ID: <333181@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wpa_supplicant: revert commit breaking authentication when brcmfmac is used
+Date: Thu, 08 Aug 2024 08:12:52 +0000
+Message-ID: <333091.r2227167570@nixpkgs.nixlore.dev>
+In-Reply-To: <333091@nixpkgs.nixlore.dev>
+References: <333091@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333181
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333091#pullrequestreview-2227167570
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-A modern, visually appealing GUI download manager with many features, theming options, and browser integration.
+LGTM
 
-**Metadata**
+Disclaimer:
+I have no hardware to test this, but after looking at the bugzilla link and what others are reporting it seems legit to revert this.
 
-* homepage URL: https://abdownloadmanager.com/
-* source URL: https://github.com/amir1376/ab-download-manager
-* license: apache-2.0
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/333181
+Reviewed-by: thillux <thillux@users.noreply.github.com>

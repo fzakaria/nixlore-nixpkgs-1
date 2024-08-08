@@ -1,54 +1,101 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/24] unit: clean up withPerl arguments
-Date: Thu, 08 Aug 2024 19:57:20 +0000
-Message-ID: <333286.patch.762d2c1971be@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/24] unit: add nixos tests for perl
+Date: Thu, 08 Aug 2024 19:57:21 +0000
+Message-ID: <333286.patch.67ecdcbb971c@nixpkgs.nixlore.dev>
 In-Reply-To: <333286@nixpkgs.nixlore.dev>
 References: <333286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333286/commits/762d2c1971be733238f05d0dd17aeb7954972f0f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333286/commits/67ecdcbb971c8a807dd6837af9bb78864b996318
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only provide one `withPerl` argument instead of one per perl version
-provided by nixpkgs.
 ---
- pkgs/servers/http/unit/default.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ nixos/tests/all-tests.nix             |  1 +
+ nixos/tests/web-servers/unit-perl.nix | 46 +++++++++++++++++++++++++++
+ pkgs/servers/http/unit/default.nix    |  5 ++-
+ 3 files changed, 51 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/tests/web-servers/unit-perl.nix
 
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index f8e0eb190bf5..f548a02551af 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -1055,6 +1055,7 @@ in {
+   unbound = handleTest ./unbound.nix {};
+   unifi = handleTest ./unifi.nix {};
+   unit-php = handleTest ./web-servers/unit-php.nix {};
++  unit-perl = handleTest ./web-servers/unit-perl.nix {};
+   upnp.iptables = handleTest ./upnp.nix { useNftables = false; };
+   upnp.nftables = handleTest ./upnp.nix { useNftables = true; };
+   uptermd = handleTest ./uptermd.nix {};
+diff --git a/nixos/tests/web-servers/unit-perl.nix b/nixos/tests/web-servers/unit-perl.nix
+new file mode 100644
+index 000000000000..e632221747cf
+--- /dev/null
++++ b/nixos/tests/web-servers/unit-perl.nix
+@@ -0,0 +1,46 @@
++import ../make-test-python.nix (
++  { pkgs, ... }:
++  let
++    testdir = pkgs.writeTextDir "www/app.psgi" ''
++      my $app = sub {
++          return [
++              "200",
++              [ "Content-Type" => "text/plain" ],
++              [ "Hello, Perl on Unit!" ],
++          ];
++      };
++    '';
++
++  in
++  {
++    name = "unit-perl-test";
++    meta.maintainers = with pkgs.lib.maintainers; [ sgo ];
++
++    nodes.machine =
++      {
++        config,
++        lib,
++        pkgs,
++        ...
++      }:
++      {
++        services.unit = {
++          enable = true;
++          config = pkgs.lib.strings.toJSON {
++            listeners."*:8080".application = "perl";
++            applications.perl = {
++              type = "perl";
++              script = "${testdir}/www/app.psgi";
++            };
++          };
++        };
++      };
++    testScript = ''
++      machine.wait_for_unit("unit.service")
++      machine.wait_for_open_port(8080)
++
++      response = machine.succeed("curl -f -vvv -s http://127.0.0.1:8080/")
++      assert "Hello, Perl on Unit!" in response, "Hello world"
++    '';
++  }
++)
 diff --git a/pkgs/servers/http/unit/default.nix b/pkgs/servers/http/unit/default.nix
-index fbdc8d82fd8e..d9ebb18bc393 100644
+index d9ebb18bc393..255d702caf5e 100644
 --- a/pkgs/servers/http/unit/default.nix
 +++ b/pkgs/servers/http/unit/default.nix
-@@ -3,8 +3,7 @@
- , withPython3 ? true, python3, ncurses
- , withPHP81 ? true, php81
- , withPHP82 ? false, php82
--, withPerl538 ? false, perl540
--, withPerl540 ? true, perl538
-+, withPerl ? true, perl
- , withRuby_3_1 ? true, ruby_3_1
- , withRuby_3_2 ? false, ruby_3_2
- , withSSL ? true, openssl ? null
-@@ -43,8 +42,7 @@ in stdenv.mkDerivation rec {
-     ++ optionals withPython3 [ python3 ncurses ]
-     ++ optional withPHP81 php81-unit
-     ++ optional withPHP82 php82-unit
--    ++ optional withPerl538 perl538
--    ++ optional withPerl540 perl540
-+    ++ optional withPerl perl
-     ++ optional withRuby_3_1 ruby_3_1
-     ++ optional withRuby_3_2 ruby_3_2
-     ++ optional withSSL openssl;
-@@ -65,8 +63,7 @@ in stdenv.mkDerivation rec {
-     ${optionalString withPython3    "./configure python --module=python3  --config=python3-config  --lib-path=${python3}/lib"}
-     ${optionalString withPHP81      "./configure php    --module=php81    --config=${php81-unit.unwrapped.dev}/bin/php-config --lib-path=${php81-unit}/lib"}
-     ${optionalString withPHP82      "./configure php    --module=php81    --config=${php82-unit.unwrapped.dev}/bin/php-config --lib-path=${php82-unit}/lib"}
--    ${optionalString withPerl538    "./configure perl   --module=perl538  --perl=${perl538}/bin/perl"}
--    ${optionalString withPerl540    "./configure perl   --module=perl540  --perl=${perl540}/bin/perl"}
-+    ${optionalString withPerl       "./configure perl   --module=perl     --perl=${perl}/bin/perl"}
-     ${optionalString withRuby_3_1   "./configure ruby   --module=ruby31   --ruby=${ruby_3_1}/bin/ruby"}
+@@ -68,7 +68,10 @@ in stdenv.mkDerivation rec {
      ${optionalString withRuby_3_2   "./configure ruby   --module=ruby32   --ruby=${ruby_3_2}/bin/ruby"}
    '';
+ 
+-  passthru.tests.unit-php = nixosTests.unit-php;
++  passthru.tests = {
++    unit-perl = nixosTests.unit-perl;
++    unit-php = nixosTests.unit-php;
++  };
+ 
+   meta = with lib; {
+     description = "Dynamic web and application server, designed to run applications in multiple languages";

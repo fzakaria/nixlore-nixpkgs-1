@@ -1,15 +1,15 @@
-From: "onemoresuza" <onemoresuza@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hare: 0.24.2 -> 0.24.2-rc2
-Date: Thu, 08 Aug 2024 18:44:38 +0000
-Message-ID: <332929.closed.1723142678@nixpkgs.nixlore.dev>
-In-Reply-To: <332929@nixpkgs.nixlore.dev>
-References: <332929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mcumgr-client: 0.0.4 -> 0.0.7
+Date: Thu, 08 Aug 2024 18:44:42 +0000
+Message-ID: <332799.c2276445091@nixpkgs.nixlore.dev>
+In-Reply-To: <332799@nixpkgs.nixlore.dev>
+References: <332799@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332929
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332799#issuecomment-2276445091
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Done.  I've also re-added the update script, since it should work now.

@@ -1,24 +1,40 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shopify-cli: Build using importNpmLock
-Date: Thu, 08 Aug 2024 06:20:00 +0000
-Message-ID: <333152.c2275038079@nixpkgs.nixlore.dev>
-In-Reply-To: <333152@nixpkgs.nixlore.dev>
-References: <333152@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] go_1_21: 1.21.12 -> 1.21.13
+Date: Thu, 08 Aug 2024 06:21:02 +0000
+Message-ID: <333073.c2275039339@nixpkgs.nixlore.dev>
+In-Reply-To: <333073@nixpkgs.nixlore.dev>
+References: <333073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333152#issuecomment-2275038079
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333073#issuecomment-2275039339
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Why? Weren't there concerns already raised on https://discourse.nixos.org/t/buildnodemodules-the-dumbest-node-to-nix-packaging-tool-yet/35733 which seem to counter this claim?
+Result of `nixpkgs-review pr 333073` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I really don't want to reiterate this discussion (I've had it about 1000 times around the Nix community already and it's always falling on deaf ears):
+  22 packages built:
 
-The biggest problem is cache busting. When the single FOD hash changes the entire intermediate `node_modules` directory is busted, causing a full redownload of the entire dependency graph.
-
-Large FODs optimizes for users with unmetered/fast internet, and outprices those with metered/slow internet from contributing.
-This has been a major hassle for me in the past when living in countries with  less developed infrastructure.
-
-Additionally don't like how the UX of how update script requires updating both a `package-lock.json` and some magic nix-specific hash in the update script.
+- bazel-watcher
+- datadog-agent
+- datadog-process-agent
+- go_1_21
+- juicefs
+- k3s_1_27
+- k3s_1_28
+- k3s_1_29
+- nncp
+- nncp.doc
+- nncp.info
+- nomad (nomad_1_7)
+- nomad_1_5
+- nomad_1_6
+- sensu-go-agent
+- sensu-go-backend
+- sensu-go-cli
+- terraform-docs
+- unconvert
+- unparam
+- zincsearch
+- zoekt

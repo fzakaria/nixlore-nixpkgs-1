@@ -1,46 +1,106 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/15] casadi: build on darwin
-Date: Thu, 08 Aug 2024 21:54:48 +0000
-Message-ID: <333314@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/15] mumps: build on darwin
+Date: Thu, 08 Aug 2024 21:54:49 +0000
+Message-ID: <333314.patch.4ef2027dcad9@nixpkgs.nixlore.dev>
+In-Reply-To: <333314@nixpkgs.nixlore.dev>
+References: <333314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333314
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333314/commits/4ef2027dcad91687ca8d26f90ca786106ca2b524
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Follows #331343, and require #333016. When the latter is merged, I'll mark this ready to review.
-Pinocchio's `example-py-casadi-quadrotor-ocp` which use casadi + ipopt + mumps from python is also working on darwin now.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mu/mumps/package.nix | 66 ++++++++++++++++++++++++++++---
+ 1 file changed, 60 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333314
-base-commit: a48440c2ab4c312f606ca4574b7ba9c96e3771ad
+diff --git a/pkgs/by-name/mu/mumps/package.nix b/pkgs/by-name/mu/mumps/package.nix
+index 978ee246084a..a02d7901617e 100644
+--- a/pkgs/by-name/mu/mumps/package.nix
++++ b/pkgs/by-name/mu/mumps/package.nix
+@@ -26,11 +26,17 @@ stdenv.mkDerivation (finalAttrs: {
+     })
+   ];
+ 
+-  postPatch = ''
+-    # Compatibility with coin-or-mumps version
+-    # https://github.com/coin-or-tools/ThirdParty-Mumps/blob/stable/3.0/get.Mumps#L66
+-    cp libseq/mpi.h libseq/mumps_mpi.h
+-  '';
++  postPatch =
++    ''
++      # Compatibility with coin-or-mumps version
++      # https://github.com/coin-or-tools/ThirdParty-Mumps/blob/stable/3.0/get.Mumps#L66
++      cp libseq/mpi.h libseq/mumps_mpi.h
++    ''
++    + lib.optionalString stdenv.isDarwin ''
++      substituteInPlace src/Makefile --replace-fail \
++        "-Wl,\''$(SONAME),libmumps_common" \
++        "-Wl,-install_name,$out/lib/libmumps_common"
++    '';
+ 
+   configurePhase = ''
+     cp Make.inc/Makefile.debian.SEQ ./Makefile.inc
+@@ -67,11 +73,59 @@ stdenv.mkDerivation (finalAttrs: {
+     scotch
+   ];
+ 
++  preFixup = lib.optionalString stdenv.isDarwin ''
++    install_name_tool \
++      -change    libmpiseq.dylib \
++        $out/lib/libmpiseq.dylib \
++      -change    libpord.dylib \
++        $out/lib/libpord.dylib \
++        $out/lib/libmumps_common.dylib
++    install_name_tool \
++      -change    libmpiseq.dylib \
++        $out/lib/libmpiseq.dylib \
++      -change    libpord.dylib \
++        $out/lib/libpord.dylib \
++      -id \
++        $out/lib/libcmumps.dylib \
++        $out/lib/libcmumps.dylib
++    install_name_tool \
++      -change    libmpiseq.dylib \
++        $out/lib/libmpiseq.dylib \
++      -change    libpord.dylib \
++        $out/lib/libpord.dylib \
++      -id \
++        $out/lib/libdmumps.dylib \
++        $out/lib/libdmumps.dylib
++    install_name_tool \
++      -change    libmpiseq.dylib \
++        $out/lib/libmpiseq.dylib \
++      -change    libpord.dylib \
++        $out/lib/libpord.dylib \
++      -id \
++        $out/lib/libsmumps.dylib \
++        $out/lib/libsmumps.dylib
++    install_name_tool \
++      -change    libmpiseq.dylib \
++        $out/lib/libmpiseq.dylib \
++      -change    libpord.dylib \
++        $out/lib/libpord.dylib \
++      -id \
++        $out/lib/libzmumps.dylib \
++        $out/lib/libzmumps.dylib
++    install_name_tool \
++      -id \
++        $out/lib/libmpiseq.dylib \
++        $out/lib/libmpiseq.dylib
++    install_name_tool \
++      -id \
++        $out/lib/libpord.dylib \
++        $out/lib/libpord.dylib
++  '';
++
+   meta = {
+     description = "MUltifrontal Massively Parallel sparse direct Solver";
+     homepage = "http://mumps-solver.org/";
+     license = lib.licenses.cecill-c;
+     maintainers = with lib.maintainers; [ nim65s ];
+-    broken = stdenv.isDarwin;
+   };
+ })

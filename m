@@ -1,17 +1,27 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mdbook-d2: unstable-2023-03-30 -> 0.3.0
-Date: Thu, 08 Aug 2024 01:33:33 +0000
-Message-ID: <333011.r2226620432@nixpkgs.nixlore.dev>
-In-Reply-To: <333011@nixpkgs.nixlore.dev>
-References: <333011@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] qt6.wrapQtAppsHook: propagate qtwayland, qtbase; qt6.wrapQtAppsNoGuiHook: init
+Date: Thu, 08 Aug 2024 01:40:25 +0000
+Message-ID: <333012.rc1708378211@nixpkgs.nixlore.dev>
+In-Reply-To: <333012.rc1707318035@nixpkgs.nixlore.dev>
+References: <333012@nixpkgs.nixlore.dev> <333012.rc1707318035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333011#pullrequestreview-2226620432
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012#discussion_r1708378211
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -25,12 +25,14 @@ stdenv.mkDerivation {
+> [...]
+> -Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+> +Any Qt package should include `wrapQtAppsHook` (or `wrapQtAppsNoGuiHook`) in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+>  
+>  ::: {.note}
+> -Qt 6 graphical applications should also include `qtwayland` in `buildInputs` on Linux (but not on platforms e.g. Darwin, where `qtwayland` is not available), to ensure the Wayland platform plugin is available.
+>  
+> -This may become default in the future, see [NixOS/nixpkgs#269674](https://github.com/NixOS/nixpkgs/pull/269674).
+> +`wrapQtAppsHook` will propagate `qtwayland` to ensure the Wayland platform plugin is available. This is useful for graphical applications. On platforms that do not support qtwayland (e.g., Darwin), only `qtbase` will be propagated.
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+Seems to be picking deps from the wrong arch

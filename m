@@ -1,58 +1,51 @@
 From: "Julius de Bruijn" <julius@nauk.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python311Packages.sqlite-utils: 3.36 -> 3.37
-Date: Thu, 08 Aug 2024 15:36:53 +0000
-Message-ID: <333251.patch.a33ef7243a49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python311Packages.llm: 0.14 -> 0.15
+Date: Thu, 08 Aug 2024 15:36:54 +0000
+Message-ID: <333251.patch.d8a2d6328edf@nixpkgs.nixlore.dev>
 In-Reply-To: <333251@nixpkgs.nixlore.dev>
 References: <333251@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333251/commits/a33ef7243a4924597ac515a4f5512f85b4c7dd13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333251/commits/d8a2d6328edf64c081951854d179e700278bf8ac
 X-GitHub-Login: pimeys
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/sqlite-utils/default.nix   | 20 +++++++++----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/llm/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlite-utils/default.nix b/pkgs/development/python-modules/sqlite-utils/default.nix
-index 99800ceadbcf..85a18c97d88f 100644
---- a/pkgs/development/python-modules/sqlite-utils/default.nix
-+++ b/pkgs/development/python-modules/sqlite-utils/default.nix
-@@ -13,26 +13,24 @@
-   hypothesis,
-   testers,
-   sqlite-utils,
-+  setuptools,
- }:
--
- buildPythonPackage rec {
-   pname = "sqlite-utils";
--  version = "3.36";
--  format = "setuptools";
-+  version = "3.37";
-+  pyproject = true;
+diff --git a/pkgs/development/python-modules/llm/default.nix b/pkgs/development/python-modules/llm/default.nix
+index 388077b38944..7680577f6316 100644
+--- a/pkgs/development/python-modules/llm/default.nix
++++ b/pkgs/development/python-modules/llm/default.nix
+@@ -25,23 +25,23 @@
+ let
+   llm = buildPythonPackage rec {
+     pname = "llm";
+-    version = "0.14";
++    version = "0.15";
+     pyproject = true;
+ 
++    build-system = [ setuptools ];
 +
-+  build-system = [ setuptools ];
+     disabled = pythonOlder "3.8";
  
-   disabled = pythonOlder "3.7";
+     src = fetchFromGitHub {
+       owner = "simonw";
+       repo = "llm";
+       rev = "refs/tags/${version}";
+-      hash = "sha256-CgGVFUsntVkF0zORAtYQQMAeGtIwBbj9hE0Ei1OCGq4=";
++      hash = "sha256-PPmbqY9+OYGs4U3z3LHs7a3BjQ0AlRY6J+SKmCY3bXk=";
+     };
  
-   src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-3MMROU/obcFvZQN7AHXiOO/P0uEuZdU+0ZaVRQKZbzw=";
-+    inherit version;
-+    pname = "sqlite_utils";
-+    hash = "sha256-VCpxAz1OeTb+kJIwrJeU0+IAAhg4q2Pbrzzo9bwic6Q=";
-   };
+     patches = [ ./001-disable-install-uninstall-commands.patch ];
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "click-default-group-wheel" "click-default-group"
--  '';
+-    nativeBuildInputs = [ setuptools ];
 -
--  propagatedBuildInputs = [
-+  dependencies = [
-     click
-     click-default-group
-     python-dateutil
+-    propagatedBuildInputs = [
++    dependencies = [
+       click-default-group
+       numpy
+       openai

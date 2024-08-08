@@ -1,53 +1,66 @@
-From: "vegaelle" <vegaelle@users.noreply.github.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package webfontkitgenerator lacks dependency brotli
-Date: Thu, 08 Aug 2024 08:23:26 +0000
-Message-ID: <333184@nixpkgs.nixlore.dev>
+Subject: neovim-0.10.1/bin/nvim-ruby out of date
+Date: Thu, 08 Aug 2024 08:25:22 +0000
+Message-ID: <333185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333184
-X-GitHub-Login: vegaelle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333185
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When using Webfontkitgenerator from nixpkgs, trying to generate a CSS file for a font hangs, with stderr showing an `ImportError: no module named brotli`
+## Issue description
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Run webfontkitgenerator, for example with `nix run "nixpkgs#webfontkitgenerator"`
-2. Select any TTF file, select an output directory, and click "Generate"
-3. The program hangs at 0%, with the error in the stderr
+The NeoVim healthcheck reports that the Ruby provider is out of date:
 
-### Expected behavior
-The font should generate without errors.
+```
+provider.ruby: require("provider.ruby.health").check()
 
-### Additional context
-I’ve successfully managed to use this program on nixos in the past, by crafting a shell with the missing dependency (i lost the shell info, unfortunately)
+Ruby provider (optional)
+- Ruby: ruby 3.1.6p260 (2024-05-29 revision a777087be6) [x86_64-linux]
+- Host: /nix/store/wgjiic9sik4vb09cvylbjxnw31drn5m5-neovim-0.10.1/bin/nvim-ruby
+- WARNING Gem "neovim" is out-of-date. Installed: 0.9.0
+  , latest: neovim (0.10.0, 0.9.1, 0.9.0, 0.8.1, 0.8.0, 0.7.1, 0.7.0, 0.6.2, 0.6.1, 0.6.0, 0.5.1, 0.5.0, 0.4.0, 0.3.3, 0.3.2, 0.3.1, 0.3.0, 0.2.5, 0.2.4, 0.2.3, 0.2.2, 0.2.1, 0.   2.0, 0.1.0, 0.0.6, 0.0.5, 0.0.4, 0.0.3, 0.0.2, 0.0.1)
+  
+  - ADVICE:
+    - Run in shell: gem update neovim
+```
 
-### Notify maintainers
+### Steps to reproduce
 
-@BenediktBroich 
+1. Create a minimal NeoVim setup with
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+   ```nix
+   {
+     programs.neovim = {
+       configure.packages.myVimPackage = {
+         start = [ pkgs.vimPlugins.LazyVim ];
+       };
+       enable = true;
+     };
+   
+     users.users.default.packages = [
+       pkgs.fd
+       pkgs.lazygit
+     ];
+   }
+   ```
+2. Build & run on nixos-unstable
+3. Run `nvim`
+4. `:checkhealth`
 
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+@manveru @rvolosatovs
+
+## Technical details
+
  - system: `"x86_64-linux"`
- - host os: `Linux 6.6.37, NixOS, 24.05 (Uakari), 24.05.20240721.63d37cc`
+ - host os: `Linux 6.10.2, NixOS, 24.11 (Vicuna), 24.11pre662544.cb9a96f23c49`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/lzhqf5y9dcgfkg5f7f96jjc814pgrsqy-source`
-```
+ - channels(root): `"nixos, nixos-hardware"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/333184
+GitHub: https://github.com/NixOS/nixpkgs/issues/333185

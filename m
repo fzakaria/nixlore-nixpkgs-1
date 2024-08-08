@@ -1,30 +1,33 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] codecrafters-cli: init at 34
-Date: Thu, 08 Aug 2024 05:01:15 +0000
-Message-ID: <332505.rc1708621030@nixpkgs.nixlore.dev>
-In-Reply-To: <332505.patch.0d86ceca89a9@nixpkgs.nixlore.dev>
-References: <332505@nixpkgs.nixlore.dev> <332505.patch.0d86ceca89a9@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 05:55:05 +0000
+Message-ID: <332505.rc1708685244@nixpkgs.nixlore.dev>
+In-Reply-To: <332505.patch.57acdbdb666c@nixpkgs.nixlore.dev>
+References: <332505@nixpkgs.nixlore.dev> <332505.patch.57acdbdb666c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332505#discussion_r1708621030
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332505#discussion_r1708685244
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -2637,10 +2637,13 @@
+> diff --git a/pkgs/by-name/co/codecrafters-cli/package.nix b/pkgs/by-name/co/codecrafters-cli/package.nix
+> @@ -0,0 +1,53 @@
 > [...]
-> +    email = "git@builditluc.eu";
->      github = "Builditluc";
->      githubId = 37375448;
-> -    name = "Buildit";
-> +    name = "Builditluc";
-> +    keys = [{
-> +      fingerprint = "FF16E475723B8C1E57A6B2569374074AE2D6F20E";
-> +    }];
+> +    # needed at build time. Use the `.git` directory to retrieve the
+> +    # commit SHA, and remove the directory afterwards since it is not needed
+> +    # after that.
+> +    leaveDotGit = true;
+> +    postFetch = ''
+> +      cd "$out"
+> +      git rev-parse HEAD | cut --characters=1-7 > $out/COMMIT
+> +      find "$out" -name .git -print0 | xargs -0 rm -rf
 
-The nixfmt check fails and looking at other entries it seems this should be formatted as follows:
+Retrieving the `COMMIT` can be shortened as follows:
 ```suggestion
-    keys = [ { fingerprint = "FF16E475723B8C1E57A6B2569374074AE2D6F20E"; } ];
+      git -C $"$out" rev-parse --short=7 HEAD > $out/COMMIT
+      find "$out" -name .git -print0 | xargs -0 rm -rf
 ```
+
+Out of curiosity: What is the motivation for `find … | xargs -0 rm…`, instead of simply `rm -rf "$out/.git"`?

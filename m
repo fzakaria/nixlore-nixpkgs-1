@@ -1,17 +1,24 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] teleport_15: 15.3.7 -> 15.4.11
-Date: Thu, 08 Aug 2024 08:59:32 +0000
-Message-ID: <333048.r2227272004@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 09:00:06 +0000
+Message-ID: <333048.c2275310145@nixpkgs.nixlore.dev>
 In-Reply-To: <333048@nixpkgs.nixlore.dev>
 References: <333048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333048#pullrequestreview-2227272004
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333048#issuecomment-2275310145
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>
+> applying patch /nix/store/211dqg5s4d1nkbii08lyffvmj0bhc2ml-tsh.patch
+patching file tool/tsh/common/tsh.go
+Hunk #1 succeeded at 1194 (offset 110 lines).
+Running phase: updateAutotoolsGnuConfigScriptsPhase
+Running phase: configurePhase
+calling 'preConfigure' function hook '_multioutConfig'
+Running phase: buildPhase
+evaling implicit 'preBuild' string hook
+go: github.com/go-resty/resty/v2@v2.11.0: read "https://proxy.golang.org/github.com/go-resty/resty/v2/@v/v2.11.0.zip": stream error: stream ID 3711; INTERNAL_ERROR; received from peer
+error: builder for '/nix/store/2s66l2lb6dsfj6jlq1r9dbcp5g55v1aw-teleport-15.4.11-go-modules.drv' failed with exit code 1;

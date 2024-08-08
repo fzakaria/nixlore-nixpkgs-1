@@ -1,40 +1,46 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.django-anymail: 11.0.1 -> 11.1
-Date: Thu, 08 Aug 2024 02:24:55 +0000
-Message-ID: <333136.patch.41d745ccfb06@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.django-anymail: refactor
+Date: Thu, 08 Aug 2024 02:24:56 +0000
+Message-ID: <333136.patch.fa29eae245b7@nixpkgs.nixlore.dev>
 In-Reply-To: <333136@nixpkgs.nixlore.dev>
 References: <333136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333136/commits/41d745ccfb06d24d67876b036b064bc4aec7ee28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333136/commits/fa29eae245b7ea65a411c2ebd0b0ce36a69c615e
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/django-anymail/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../development/python-modules/django-anymail/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/python-modules/django-anymail/default.nix b/pkgs/development/python-modules/django-anymail/default.nix
-index beb39bf6fc9b..4ae128109e53 100644
+index 4ae128109e53..ca5f881f3a3a 100644
 --- a/pkgs/development/python-modules/django-anymail/default.nix
 +++ b/pkgs/development/python-modules/django-anymail/default.nix
-@@ -15,7 +15,7 @@
- 
- buildPythonPackage rec {
-   pname = "django-anymail";
--  version = "11.0.1";
-+  version = "11.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "anymail";
-     repo = "django-anymail";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-tCGohY/vwdKKOqhFGLJqX+kyl0n3XUJToJMErICGjEw=";
-+    hash = "sha256-gJrGrezaRY0htS+ouNj1sOBR7jMYvQC1oqn/smzExtc=";
+@@ -27,9 +27,9 @@ buildPythonPackage rec {
+     hash = "sha256-gJrGrezaRY0htS+ouNj1sOBR7jMYvQC1oqn/smzExtc=";
    };
  
-   nativeBuildInputs = [ hatchling ];
+-  nativeBuildInputs = [ hatchling ];
++  build-system = [ hatchling ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     django
+     requests
+     urllib3
+@@ -38,9 +38,9 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     mock
+     responses
+-  ] ++ passthru.optional-dependencies.amazon-ses;
++  ] ++ optional-dependencies.amazon-ses;
+ 
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     amazon-ses = [ boto3 ];
+   };
+ 

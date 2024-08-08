@@ -1,15 +1,27 @@
-From: "Builditluc" <Builditluc@users.noreply.github.com>
+From: "yajo" <yajo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] codecrafters-cli: init at 34
-Date: Thu, 08 Aug 2024 08:32:09 +0000
-Message-ID: <332505.c2275255702@nixpkgs.nixlore.dev>
-In-Reply-To: <332505@nixpkgs.nixlore.dev>
-References: <332505@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: add containerdConfigTemplate option
+Date: Thu, 08 Aug 2024 09:01:04 +0000
+Message-ID: <332183.rc1709004216@nixpkgs.nixlore.dev>
+In-Reply-To: <332183.patch.81c0783c0e71@nixpkgs.nixlore.dev>
+References: <332183@nixpkgs.nixlore.dev> <332183.patch.81c0783c0e71@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332505#issuecomment-2275255702
-X-GitHub-Login: Builditluc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#discussion_r1709004216
+X-GitHub-Login: yajo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@afh, I've just replaced the weird stuff with `rm -rf` and verified again that the package builds correctly. If you have nothing more to add, I think the PR would be ready to be merged
+> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+> @@ -340,6 +344,29 @@ in
+> [...]
+>      };
+>  
+> +    containerdConfigTemplate = mkOption {
+> +      type = with types; str;
+> +      default = ''
+> +        # Base K3s config
+> +        {{ template "base" . }}
+> +      '';
+
+Maybe it's better to not have this file by default?

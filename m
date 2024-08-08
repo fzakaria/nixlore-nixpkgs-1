@@ -1,39 +1,48 @@
 From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] hydra: 2024-08-20 -> 2024-08-21
-Date: Thu, 08 Aug 2024 11:29:11 +0000
-Message-ID: <333212.patch.6877dcf56027@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] nixos/hydra: use configured compression in hydra-compress-logs service
+Date: Thu, 08 Aug 2024 11:29:12 +0000
+Message-ID: <333212.patch.771ee692b303@nixpkgs.nixlore.dev>
 In-Reply-To: <333212@nixpkgs.nixlore.dev>
 References: <333212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333212/commits/6877dcf560272a8126a841e7d9322787122c7193
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333212/commits/771ee692b3035b8b1a60d580e6678bedb97c31a4
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/hydra/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../services/continuous-integration/hydra/default.nix  | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/hydra/default.nix b/pkgs/development/tools/misc/hydra/default.nix
-index e21089910fe8..8e7dd55ef979 100644
---- a/pkgs/development/tools/misc/hydra/default.nix
-+++ b/pkgs/development/tools/misc/hydra/default.nix
-@@ -123,13 +123,13 @@ let
- in
- stdenv.mkDerivation (finalAttrs: {
-   pname = "hydra";
--  version = "2024-08-20";
-+  version = "2024-08-21";
- 
-   src = fetchFromGitHub {
-     owner = "NixOS";
-     repo = "hydra";
--    rev = "4bb2f08be14ff86d57b94b520a6cd2181efaee36";
--    hash = "sha256-NzsqjLSobba4BJ5FS3vccC9rAH0OE9XI97geGj0KHts=";
-+    rev = "9ee3c6aea2d8f96cd45429297ccdf015f8a1c209";
-+    hash = "sha256-k0EsitHNP4Mpm0wEZ+3n4WXo5TN64wH0DNTfFTf6YpI=";
-   };
- 
-   buildInputs = [
+diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
+index be7dffa72f38..ffee95fefc4b 100644
+--- a/nixos/modules/services/continuous-integration/hydra/default.nix
++++ b/nixos/modules/services/continuous-integration/hydra/default.nix
+@@ -466,6 +466,7 @@ in
+         requires = [ "hydra-init.service" ];
+         after = [ "hydra-init.service" ];
+         restartTriggers = [ hydraConf ];
++        path = [ pkgs.zstd ];
+         environment = env // {
+           PGPASSFILE = "${baseDir}/pgpass-queue-runner";
+           HYDRA_DBI = "${env.HYDRA_DBI};application_name=hydra-notify";
+@@ -500,10 +501,15 @@ in
+     # logs automatically after a step finishes, but this doesn't work
+     # if the queue runner is stopped prematurely.
+     systemd.services.hydra-compress-logs =
+-      { path = [ pkgs.bzip2 ];
++      { path = [ pkgs.bzip2 pkgs.zstd ];
+         script =
+           ''
+-            find /var/lib/hydra/build-logs -type f -name "*.drv" -mtime +3 -size +0c | xargs -r bzip2 -v -f
++            set -eou pipefail
++            compression=$(sed -nr 's/compress_build_logs_compression = ()/\1/p' ${baseDir}/hydra.conf)
++            if [[ $compression == zstd ]]; then
++              compression="zstd --rm"
++            fi
++            find ${baseDir}/build-logs -type f -name "*.drv" -mtime +3 -size +0c | xargs -r $compression --force --quiet
+           '';
+         startAt = "Sun 01:45";
+       };

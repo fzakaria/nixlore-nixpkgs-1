@@ -1,26 +1,19 @@
-From: "raboof" <raboof@users.noreply.github.com>
+From: "sikmir" <sikmir@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] xml-security-c: retired from Apache
-Date: Thu, 08 Aug 2024 15:43:56 +0000
-Message-ID: <333249.rc1709800254@nixpkgs.nixlore.dev>
-In-Reply-To: <333249.patch.abb863c3ccd0@nixpkgs.nixlore.dev>
-References: <333249@nixpkgs.nixlore.dev> <333249.patch.abb863c3ccd0@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tippecanoe: 2.57.0 -> 2.58.0
+Date: Thu, 08 Aug 2024 15:43:59 +0000
+Message-ID: <333169.c2276140616@nixpkgs.nixlore.dev>
+In-Reply-To: <333169@nixpkgs.nixlore.dev>
+References: <333169@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333249#discussion_r1709800254
-X-GitHub-Login: raboof
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333169#issuecomment-2276140616
+X-GitHub-Login: sikmir
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/xml-security-c/default.nix b/pkgs/development/libraries/xml-security-c/default.nix
-> @@ -42,9 +47,9 @@ stdenv.mkDerivation (finalAttrs: {
->      ];
->  
->    meta = {
-> -    homepage = "https://santuario.apache.org/";
-> +    homepage = "https://shibboleth.atlassian.net/wiki/spaces/DEV/pages/3726671873/Santuario";
->      description = "C++ Implementation of W3C security standards for XML";
-> -    license = lib.licenses.gpl2;
-> +    license = lib.licenses.asl20;
+Result of `nixpkgs-review pr 333169` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-I don't think this was ever correct...
+  1 package built:
+
+- tippecanoe

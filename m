@@ -1,27 +1,27 @@
 From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/20] Allow redeploying to interactive tests
-Date: Thu, 08 Aug 2024 14:00:52 +0000
-Message-ID: <281331.rc1709577888@nixpkgs.nixlore.dev>
-In-Reply-To: <281331.patch.770bf1ce88ac@nixpkgs.nixlore.dev>
-References: <281331@nixpkgs.nixlore.dev> <281331.patch.770bf1ce88ac@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 14:19:49 +0000
+Message-ID: <281331.rc1709617469@nixpkgs.nixlore.dev>
+In-Reply-To: <281331.patch.050ccd60efea@nixpkgs.nixlore.dev>
+References: <281331@nixpkgs.nixlore.dev> <281331.patch.050ccd60efea@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281331#discussion_r1709577888
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/281331#discussion_r1709617469
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/development/running-nixos-tests-interactively.section.md b/nixos/doc/manual/development/running-nixos-tests-interactively.section.md
-> @@ -24,6 +24,23 @@ back into the test driver command line upon its completion. This allows
->  you to inspect the state of the VMs after the test (e.g. to debug the
->  test script).
->  
-> +## Separating outputs {#sec-nixos-test-separating-outputs}
-> +
-> +Logs from the running virtual machines get output in-line and can be disruptive
-> +while using the python REPL. You can separate these streams by redirecting
-> +stderr:
+> diff --git a/nixos/lib/test-driver/test_driver/driver.py b/nixos/lib/test-driver/test_driver/driver.py
+> @@ -101,6 +106,122 @@ def __exit__(self, *_: Any) -> None:
+> [...]
+> +                            f"{start_cmd.machine_name} updated. switching to new configuration"
+> +                        ):
+> +                            # TODO: assuming things are at well-known paths isn't great
+> +                            switch_cmd = (
+> +                                Path(start_cmd._cmd).parent.parent
+> +                                / "system"
+> +                                / "bin"
+> +                                / "switch-to-configuration"
 
-The documentation team recommends one sentence per line, which can be a long line. It works better with GitHub suggestions, as it requires no reflowing of these ignored line breaks.
-(Pre-existing problem and not urgent for these additions)
+The final part of this path is documented in a couple of places in the NixOS manual, so that won't be much of a problem.

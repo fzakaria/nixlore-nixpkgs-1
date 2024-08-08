@@ -1,49 +1,36 @@
 From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/24] perlPackages.AppMusicChordPro: 6.030 -> 6.050.7
-Date: Thu, 08 Aug 2024 19:57:03 +0000
-Message-ID: <333286.patch.35efbc9044b6@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/24] perlPackages.CodeTidyAll: 0.83 -> 0.84
+Date: Thu, 08 Aug 2024 19:57:04 +0000
+Message-ID: <333286.patch.2d5ed902b29b@nixpkgs.nixlore.dev>
 In-Reply-To: <333286@nixpkgs.nixlore.dev>
 References: <333286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333286/commits/35efbc9044b69bdb9bc5f835a0caee5a2f905585
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333286/commits/2d5ed902b29bc7e918e878db88fa3d9a99fd439c
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index dc25d0037276..33a4e78faacf 100644
+index 33a4e78faacf..07b6b6d2c68c 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -898,13 +898,13 @@ with self; {
+@@ -4021,10 +4021,10 @@ with self; {
  
-   AppMusicChordPro = buildPerlPackage {
-     pname = "App-Music-ChordPro";
--    version = "6.030";
-+    version = "6.050.7";
+   CodeTidyAll = buildPerlPackage {
+     pname = "Code-TidyAll";
+-    version = "0.83";
++    version = "0.84";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/J/JV/JV/App-Music-ChordPro-6.030.tar.gz";
--      hash = "sha256-a+5H8U5gmYPkrBUyxxwajPQy9m6sWeDlaeHTfg2cwnc=";
-+      url = "mirror://cpan/authors/id/J/JV/JV/App-Music-ChordPro-6.050.7.tar.gz";
-+      hash = "sha256-tpNsqhoWOPIwprK3ou5tb9oXKih3HEQjm/2c5F9rOoQ=";
+-      url = "mirror://cpan/authors/id/D/DR/DROLSKY/Code-TidyAll-0.83.tar.gz";
+-      hash = "sha256-FqBS0DprF/xYqEqZb68p5C7O124sQMRyc+uKsxzBXKE=";
++      url = "mirror://cpan/authors/id/D/DR/DROLSKY/Code-TidyAll-0.84.tar.gz";
++      hash = "sha256-s8AU4e3X9EBHkJjkHkeHNhBy9QE6ZqX4j5a05Tyisfc=";
      };
-     buildInputs = [ ObjectPad ];
--    propagatedBuildInputs = [ AppPackager FileLoadLines FileHomeDir IOString ImageInfo PDFAPI2 StringInterpolateNamed TextLayout ]
-+    propagatedBuildInputs = [ AppPackager DataPrinter FileLoadLines FileHomeDir IOString ImageInfo PDFAPI2 StringInterpolateNamed TextLayout ]
-       ++ lib.optionals (!stdenv.isDarwin) [ Wx ];
-     nativeBuildInputs = lib.optional stdenv.isDarwin shortenPerlShebang;
- 
-@@ -26612,7 +26612,7 @@ with self; {
-       url = "mirror://cpan/authors/id/J/JV/JV/Text-Layout-0.031.tar.gz";
-       hash = "sha256-EQ4ObbzKIFhKcckNpxBYAdRrXXYd+QmsTfYQbDM3B34=";
-     };
--    buildInputs = [ IOString PDFAPI2 ];
-+    buildInputs = [ IOString ObjectPad PDFAPI2 ];
-     meta = {
-       description = "Pango style markup formatting";
-       license = with lib.licenses; [ artistic1 gpl1Plus ];
+     propagatedBuildInputs = [ CaptureTiny ConfigINI FileWhich Filepushd IPCRun3 IPCSystemSimple ListCompare ListSomeUtils LogAny Moo ScopeGuard SpecioLibraryPathTiny TextDiff TimeDate TimeDurationParse ];
+     buildInputs = [ TestClass TestClassMost TestDeep TestDifferences TestException TestFatal TestMost TestWarn TestWarnings librelative ];

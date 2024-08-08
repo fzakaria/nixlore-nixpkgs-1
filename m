@@ -1,42 +1,32 @@
-From: "Brian McGee" <brian@bmcgee.ie>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] treefmt2: 2.0.3 -> 2.0.4
-Date: Thu, 08 Aug 2024 09:53:58 +0000
-Message-ID: <333200.patch.51e4caac234a@nixpkgs.nixlore.dev>
-In-Reply-To: <333200@nixpkgs.nixlore.dev>
-References: <333200@nixpkgs.nixlore.dev>
+Subject: Package request: keyguard
+Date: Thu, 08 Aug 2024 09:54:12 +0000
+Message-ID: <333201@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333200/commits/51e4caac234aff35e87870ceff24d4a767eb0ff8
-X-GitHub-Login: brianmcgee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333201
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/tr/treefmt2/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/by-name/tr/treefmt2/package.nix b/pkgs/by-name/tr/treefmt2/package.nix
-index b830c724ef7c..82afb1ef10ae 100644
---- a/pkgs/by-name/tr/treefmt2/package.nix
-+++ b/pkgs/by-name/tr/treefmt2/package.nix
-@@ -1,16 +1,16 @@
- { lib, buildGoModule, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "treefmt";
--  version = "2.0.3";
-+  version = "2.0.4";
- 
-   src = fetchFromGitHub {
-     owner = "numtide";
-     repo = "treefmt";
-     rev = "v${version}";
--    hash = "sha256-aTZBI4D0ZZ59CU1tS1EzszZzlqeUOmiA9bnOohqq7M0=";
-+    hash = "sha256-ip8XEk2QhQZfCegj5J0YFAUWL+vHPtVgcGib+jblP1I=";
-   };
- 
--  vendorHash = "sha256-rjdGNfR2DpLZCzL/+3xiZ7gGDd4bPyBT5qMCO+NyWbg=";
-+  vendorHash = "sha256-TidnseiAGbBf43C2koUdz9l5qM7b5++hwy12oLnCUu8=";
- 
-   subPackages = [ "." ];
- 
+Keyguard is an alternative client for the [Bitwarden® platform](https://bitwarden.com/), created to provide the best user experience possible.
+
+**Metadata**
+
+* homepage URL: https://github.com/AChep/keyguard-app
+* source URL: https://github.com/AChep/keyguard-app
+* license: unfree
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333201

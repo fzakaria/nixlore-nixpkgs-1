@@ -1,49 +1,45 @@
-From: "Antoine du Hamel" <duhamelantoine1995@gmail.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nodejs: 22.5.1 -> 22.6.0
-Date: Thu, 08 Aug 2024 11:17:38 +0000
-Message-ID: <333210.patch.2a00d2866f7b@nixpkgs.nixlore.dev>
-In-Reply-To: <333210@nixpkgs.nixlore.dev>
-References: <333210@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/2]_python312Packages.homf:_1.0.0_=E2=86=92_1.1.1?=
+Date: Thu, 08 Aug 2024 11:27:43 +0000
+Message-ID: <333211@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333210/commits/2a00d2866f7b60e965a3d740649bc6ea62dc045f
-X-GitHub-Login: aduh95
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333211
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/web/nodejs/v22.nix | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index 40aadb1f583d..9724d70c2b51 100644
---- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -1,4 +1,4 @@
--{ callPackage, fetchpatch2, openssl, python3, enableNpm ? true }:
-+{ callPackage, openssl, python3, enableNpm ? true }:
- 
- let
-   buildNodejs = callPackage ./nodejs.nix {
-@@ -12,8 +12,8 @@ let
- in
- buildNodejs {
-   inherit enableNpm;
--  version = "22.5.1";
--  sha256 = "924f381a32cf26b6bedbe95feedde348450f4fd321283d3bf3f7965aa45ce831";
-+  version = "22.6.0";
-+  sha256 = "37259d618d5565ca55acc2585045c7e1c5b9965a3d4eb44c0a237fdae84b9d44";
-   patches = [
-     ./configure-emulator.patch
-     ./configure-armv6-vfpv2.patch
-@@ -22,9 +22,5 @@ buildNodejs {
-     ./node-npm-build-npm-package-logic.patch
-     ./use-correct-env-in-tests.patch
-     ./bin-sh-node-run-v22.patch
--    (fetchpatch2 {
--      url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
--      hash = "sha256-TfYal/PikRZHL6zpAlC3SmkYXCe+/8Gs83dLX/X/P/k=";
--    })
-   ] ++ gypPatches;
- }
+- [x] Update `python3.pkgs.homf` from v1.0.0 to v1.1.1, released 9h ago:
+  - minor documentation fixes ;
+  - API extended for feature-parity with `bork`, whose next release will stub its `download` command out to `homf`.
+- [x] Add version check
+- [x] Add package tests
+
+[Upstream changes]: https://github.com/duckinator/homf/compare/v1.0.0...v1.1.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- [x] Tested compilation of all affected packages using `nixpkgs-review`
+- [x] Added (and ran) package tests
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333211
+base-commit: cbd64d71ea0585c10970ce1c4127ea635945fcd2

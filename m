@@ -1,15 +1,15 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xen: documentation and build fixes
-Date: Thu, 08 Aug 2024 17:42:35 +0000
-Message-ID: <331867.c2276346701@nixpkgs.nixlore.dev>
-In-Reply-To: <331867@nixpkgs.nixlore.dev>
-References: <331867@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] anytype: 0.41.1 -> 0.42.0
+Date: Thu, 08 Aug 2024 18:27:29 +0000
+Message-ID: <331663.closed.1723141649@nixpkgs.nixlore.dev>
+In-Reply-To: <331663@nixpkgs.nixlore.dev>
+References: <331663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331867#issuecomment-2276346701
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331663
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, it doesn't fail when I add ImageMagick, and it does build the HTML documentation, which it didn't before. I see this as a good sign!
+Closed without merging.

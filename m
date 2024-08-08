@@ -1,71 +1,49 @@
-From: "thelogi" <thelogi@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: julia
-Date: Thu, 08 Aug 2024 11:42:25 +0000
-Message-ID: <333213@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.aioazuredevops: fix pythonImportsCheck
+Date: Thu, 08 Aug 2024 11:47:55 +0000
+Message-ID: <333214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333213
-X-GitHub-Login: thelogi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333214
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
 
-Steps to reproduce the behavior:
-1. Try to update the system with nixos-rebuild
-2. Build failed with message `error: builder for '/nix/store/dq3k8nz8ass49r942swi73z09a20m53r-julia-1.10.4.drv' failed with exit code 2;
-       last 10 log lines:
-       > -- Installing: /build/julia-1.10.4/usr/lib/libspqr.so
-       > -- Installing: /build/julia-1.10.4/usr/include/SuiteSparseQR_C.h
-       > -- Installing: /build/julia-1.10.4/usr/include/SuiteSparseQR_definitions.h
-       > -- Installing: /build/julia-1.10.4/usr/include/SuiteSparseQR.hpp
-       > -- Installing: /build/julia-1.10.4/usr/lib/cmake/SPQR/SPQRTargets.cmake
-       > -- Installing: /build/julia-1.10.4/usr/lib/cmake/SPQR/SPQRTargets-release.cmake
-       > -- Installing: /build/julia-1.10.4/usr/lib/cmake/SPQR/SPQRConfig.cmake
-       > -- Installing: /build/julia-1.10.4/usr/lib/cmake/SPQR/SPQRConfigVersion.cmake
-       > -- Installing: /build/julia-1.10.4/usr/lib/pkgconfig/SPQR.pc
-       > make: *** [Makefile:79: julia-deps] Error 2
-       For full logs, run 'nix log /nix/store/dq3k8nz8ass49r942swi73z09a20m53r-julia-1.10.4.drv'.`
+## Things done
 
-### Build log
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-https://gist.github.com/thelogi/058380cd2825a9404c217c2b5eca7669
-
-### Additional context
-
-### Notify maintainers
-
-@NickCao
-@joshniemela
-@thomasjm
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-these 5 paths will be fetched (0.68 MiB download, 9.98 MiB unpacked):
-  /nix/store/mhk0cm9nrjs855aq1vcivra9z9g9hn44-file-5.45
-  /nix/store/5x2mvs15awr8jc1pl03cxr58c07h52dp-gnu-config-2024-01-01
-  /nix/store/m9288777y854d5k0xkxgacc8rslrhb8r-gnumake-4.4.1
-  /nix/store/5r0df66ikad3xw06azlqvswcvncll8wa-stdenv-linux
-  /nix/store/iks1pihvbilsh5sy8qvpd638k422w9i8-update-autotools-gnu-config-scripts-hook
-copying path '/nix/store/5x2mvs15awr8jc1pl03cxr58c07h52dp-gnu-config-2024-01-01' from 'https://cache.nixos.org'...
-copying path '/nix/store/m9288777y854d5k0xkxgacc8rslrhb8r-gnumake-4.4.1' from 'https://cache.nixos.org'...
-copying path '/nix/store/mhk0cm9nrjs855aq1vcivra9z9g9hn44-file-5.45' from 'https://cache.nixos.org'...
-copying path '/nix/store/iks1pihvbilsh5sy8qvpd638k422w9i8-update-autotools-gnu-config-scripts-hook' from 'https://cache.nixos.org'...
-copying path '/nix/store/5r0df66ikad3xw06azlqvswcvncll8wa-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.40, NixOS, 24.11 (Vicuna), 24.11.20240716.ad0b5ee`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/store/70y8v9qfn34sdfsnwh3l9772lk4rpfiy-source`
-
-```
+closes https://github.com/NixOS/nixpkgs/pull/326739
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/333213
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333214
+base-commit: a6f768881a04bfb124a89bc4941d8559dc3f3336

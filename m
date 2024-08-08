@@ -1,68 +1,66 @@
 From: "emily" <ek@kyouma.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/12] vs-nlm-ispc: init at 2
-Date: Thu, 08 Aug 2024 22:34:40 +0000
-Message-ID: <333321.patch.6c04652313cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/12] vs-nlm-cuda: init at 1
+Date: Thu, 08 Aug 2024 22:34:41 +0000
+Message-ID: <333321.patch.1bf2c5682fef@nixpkgs.nixlore.dev>
 In-Reply-To: <333321@nixpkgs.nixlore.dev>
 References: <333321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333321/commits/6c04652313ccee8206e934c50b87eff2f0470c1b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333321/commits/1bf2c5682fef81c80936dc2252911d368ce8c659
 X-GitHub-Login: snaakey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vs/vs-nlm-ispc/package.nix | 54 +++++++++++++++++++++++++
- 1 file changed, 54 insertions(+)
- create mode 100644 pkgs/by-name/vs/vs-nlm-ispc/package.nix
+ pkgs/by-name/vs/vs-nlm-cuda/package.nix | 52 +++++++++++++++++++++++++
+ 1 file changed, 52 insertions(+)
+ create mode 100644 pkgs/by-name/vs/vs-nlm-cuda/package.nix
 
-diff --git a/pkgs/by-name/vs/vs-nlm-ispc/package.nix b/pkgs/by-name/vs/vs-nlm-ispc/package.nix
+diff --git a/pkgs/by-name/vs/vs-nlm-cuda/package.nix b/pkgs/by-name/vs/vs-nlm-cuda/package.nix
 new file mode 100644
-index 000000000000..041ada9535a1
+index 000000000000..7adf99f13219
 --- /dev/null
-+++ b/pkgs/by-name/vs/vs-nlm-ispc/package.nix
-@@ -0,0 +1,54 @@
++++ b/pkgs/by-name/vs/vs-nlm-cuda/package.nix
+@@ -0,0 +1,52 @@
 +{
 +  lib,
-+  stdenv,
++  gcc12Stdenv,
 +  fetchFromGitHub,
-+  hostPlatform,
 +  cmake,
 +  pkg-config,
-+  ispc,
++  cudaPackages_11_8,
 +  vapoursynth,
 +  zimg,
 +}:
 +
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "vs-nlm-ispc";
-+  version = "2";
++gcc12Stdenv.mkDerivation (finalAttrs: {
++  pname = "vs-nlm-cuda";
++  version = "1";
 +
 +  src = fetchFromGitHub {
 +    owner = "AmusementClub";
-+    repo = "vs-nlm-ispc";
++    repo = "vs-nlm-cuda";
 +    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-lP/6a83Sy+R4umt2GiZnB/to/x6jjGOChgUFQZQUwz4=";
++    hash = "sha256-VxIe3ec0Hxgcd6HTDbZ9zx6Ss0H2eOtRVLq1ftIwRPY=";
 +  };
 +
 +  nativeBuildInputs = [
 +    cmake
 +    pkg-config
-+    ispc
++    cudaPackages_11_8.cuda_nvcc
++    cudaPackages_11_8.cuda_nvrtc
 +  ];
 +
 +  buildInputs = [
++    cudaPackages_11_8.cuda_cudart
 +    vapoursynth
 +    zimg
 +  ];
 +
-+  cmakeFlags = [
-+    (lib.cmakeFeature "CMAKE_ISPC_INSTRUCTION_SETS" (
-+      if hostPlatform.isx86_64 then "sse2-i32x4;avx1-i32x4;avx2-i32x8" else "neon-i32x4"
-+    ))
-+    (lib.cmakeFeature "CMAKE_ISPC_FLAGS" "--opt=fast-math")
-+  ];
++  preConfigure = ''
++    cmakeFlagsArray=(${lib.escapeShellArg (lib.cmakeFeature "CMAKE_CUDA_FLAGS" "--use_fast_math -Wno-deprecated-gpu-targets")})
++  '';
 +
 +  postPatch = ''
 +    substituteInPlace CMakeLists.txt \
@@ -70,10 +68,10 @@ index 000000000000..041ada9535a1
 +  '';
 +
 +  meta = {
-+    description = "Plugin for VapourSynth: vs-nlm-ispc";
-+    homepage = "https://github.com/AmusementClub/vs-nlm-ispc";
++    description = "Plugin for VapourSynth: vs-nlm-cuda";
++    homepage = "https://github.com/AmusementClub/vs-nlm-cuda";
 +    license = with lib.licenses; [ gpl3 ];
 +    maintainers = with lib.maintainers; [ snaki ];
-+    platforms = with lib.platforms; x86_64 ++ aarch64;
++    platforms = lib.platforms.all;
 +  };
 +})

@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ruff: 0.5.6 -> 0.5.7
-Date: Thu, 08 Aug 2024 21:07:24 +0000
-Message-ID: <333298.r2228867474@nixpkgs.nixlore.dev>
-In-Reply-To: <333298@nixpkgs.nixlore.dev>
-References: <333298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: incorrect path of the hypr-dynamic-cursor lib
+Date: Thu, 08 Aug 2024 21:09:50 +0000
+Message-ID: <333233.merged.1723151390@nixpkgs.nixlore.dev>
+In-Reply-To: <333233@nixpkgs.nixlore.dev>
+References: <333233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333298#pullrequestreview-2228867474
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333233
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as 13fe00cb6c75461901f072ae62b5805baef9f8b2.

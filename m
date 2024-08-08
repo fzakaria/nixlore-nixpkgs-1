@@ -1,15 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "lorenzleutgeb" <lorenzleutgeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/41] [Backport release-24.05] Update open-webui to 0.3.12
-Date: Thu, 08 Aug 2024 14:42:58 +0000
-Message-ID: <332915.c2276006739@nixpkgs.nixlore.dev>
-In-Reply-To: <332915@nixpkgs.nixlore.dev>
-References: <332915@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-node: 1.0.0-rc.12 -> 1.0.0-rc.14
+Date: Thu, 08 Aug 2024 14:47:35 +0000
+Message-ID: <332769.r2228116157@nixpkgs.nixlore.dev>
+In-Reply-To: <332769@nixpkgs.nixlore.dev>
+References: <332769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332915#issuecomment-2276006739
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332769#pullrequestreview-2228116157
+X-GitHub-Login: lorenzleutgeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-0.3.12 is now available, see #333008
+Approved.
+
+Reviewed-by: lorenzleutgeb <lorenzleutgeb@users.noreply.github.com>

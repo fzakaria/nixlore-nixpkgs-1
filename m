@@ -1,31 +1,47 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] doc: add type signature of `testers.runCommand`
-Date: Thu, 08 Aug 2024 14:47:20 +0000
-Message-ID: <333236.patch.e0fc12cd1260@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] emptyFile: use SRI hash
+Date: Thu, 08 Aug 2024 14:47:21 +0000
+Message-ID: <333236.patch.18dd486bb9b5@nixpkgs.nixlore.dev>
 In-Reply-To: <333236@nixpkgs.nixlore.dev>
 References: <333236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333236/commits/e0fc12cd1260c4196da1dc7189f70a6c56c43115
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333236/commits/18dd486bb9b5b19379c1c4c3bf78c04c239d032e
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- doc/build-helpers/testers.chapter.md | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/build-support/testers/default.nix          | 2 +-
+ pkgs/build-support/trivial-builders/default.nix | 3 +--
+ 2 files changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/doc/build-helpers/testers.chapter.md b/doc/build-helpers/testers.chapter.md
-index 71822b82d774..5c1b704655cf 100644
---- a/doc/build-helpers/testers.chapter.md
-+++ b/doc/build-helpers/testers.chapter.md
-@@ -341,6 +341,8 @@ once to get a derivation hash, and again to produce the final fixed output deriv
+diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
+index 361517507bc7..705946e0eab7 100644
+--- a/pkgs/build-support/testers/default.nix
++++ b/pkgs/build-support/testers/default.nix
+@@ -104,7 +104,7 @@
+   # See https://nixos.org/manual/nixpkgs/unstable/#tester-runCommand
+   runCommand = testers.invalidateFetcherByDrvHash (
+     {
+-      hash ? "sha256-d6xi4mKdjkX2JFicDIv5niSzpyI0m/Hnm8GGAIU04kY=", # hash value of empty file
++      hash ? pkgs.emptyFile.outputHash,
+       name,
+       script,
+       stdenv ? stdenvNoCC,
+diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
+index fc6f07fdd11b..686819725d59 100644
+--- a/pkgs/build-support/trivial-builders/default.nix
++++ b/pkgs/build-support/trivial-builders/default.nix
+@@ -887,9 +887,8 @@ rec {
+   /* An immutable file in the store with a length of 0 bytes. */
+   emptyFile = runCommand "empty-file"
+     {
+-      outputHashAlgo = "sha256";
++      outputHash = "sha256-d6xi4mKdjkX2JFicDIv5niSzpyI0m/Hnm8GGAIU04kY=";
+       outputHashMode = "recursive";
+-      outputHash = "0ip26j2h11n1kgkz36rl4akv694yz65hr72q4kv4b3lxcbi65b3p";
+       preferLocalBuild = true;
+     } "touch $out";
  
- ## `runCommand` {#tester-runCommand}
- 
-+`runCommand :: { name, script, stdenv ? stdenvNoCC, hash ? "...", ... } -> Derivation`
-+
- This is a wrapper around `pkgs.runCommandWith`, which
- - produces a fixed-output derivation, enabling the command(s) to access the network ;
- - salts the derivation's name based on its inputs, ensuring the command is re-run whenever the inputs changes.

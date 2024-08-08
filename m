@@ -1,18 +1,21 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.highspy: init at 1.7.2
-Date: Thu, 08 Aug 2024 20:13:34 +0000
-Message-ID: <333276.c2276577955@nixpkgs.nixlore.dev>
-In-Reply-To: <333276@nixpkgs.nixlore.dev>
-References: <333276@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] testers.runCommand: init
+Date: Thu, 08 Aug 2024 20:13:54 +0000
+Message-ID: <333236.c2276578390@nixpkgs.nixlore.dev>
+In-Reply-To: <333236@nixpkgs.nixlore.dev>
+References: <333236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333276#issuecomment-2276577955
-X-GitHub-Login: renesat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333236#issuecomment-2276578390
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Isn't there `pkgs/by-name/hi/highs/package.nix` already? What is this doing differently?
+Result of `nixpkgs-review pr 333236` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-HiGHS (`pkgs/by-name/hi/highs/package.nix`) is C library. I add python package. It's a Python binding of HiGHS.
-They use same codebase. Maybe I need to use same src (like `inherit (highs) src;`)?
+  1 package failed to build:
+
+- nixpkgs-manual
+
+PS: Looks like the manual does not build on Darwin, or at least on the community builder, but this confirms `emptyFile`'s hash did not change.

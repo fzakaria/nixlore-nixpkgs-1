@@ -1,17 +1,22 @@
-From: "balsoft" <balsoft@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] mindustry: added zenity to dependencies
-Date: Thu, 08 Aug 2024 18:56:15 +0000
-Message-ID: <332917.r2228638121@nixpkgs.nixlore.dev>
-In-Reply-To: <332917@nixpkgs.nixlore.dev>
-References: <332917@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 18:56:53 +0000
+Message-ID: <332917.rc1710110037@nixpkgs.nixlore.dev>
+In-Reply-To: <332917.patch.a2d28faa8672@nixpkgs.nixlore.dev>
+References: <332917@nixpkgs.nixlore.dev> <332917.patch.a2d28faa8672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332917#pullrequestreview-2228638121
-X-GitHub-Login: balsoft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332917#discussion_r1710110037
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
+> @@ -188,6 +189,7 @@ stdenv.mkDerivation {
+>        install -Dm644 desktop/build/libs/Mindustry.jar $out/share/mindustry.jar
+>        mkdir -p $out/bin
+>        makeWrapper ${jdk}/bin/java $out/bin/mindustry \
+> +        ${lib.optionalString stdenv.isLinux "--suffix PATH ${lib.makeBinPath [zenity]}"} \
 
-Reviewed-by: balsoft <balsoft@users.noreply.github.com>
+--suffix needs a separator (`:` in this case). see the relevant section in the nixpkgs manual

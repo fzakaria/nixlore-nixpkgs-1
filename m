@@ -1,17 +1,19 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "fgaz" <fgaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] quodlibet: clean up, alternative fix for Python 3.12
-Date: Thu, 08 Aug 2024 17:49:27 +0000
-Message-ID: <326924.c2276357429@nixpkgs.nixlore.dev>
-In-Reply-To: <326924@nixpkgs.nixlore.dev>
-References: <326924@nixpkgs.nixlore.dev>
+Subject: Re: yewtube: runtime failure
+Date: Thu, 08 Aug 2024 18:44:20 +0000
+Message-ID: <326862.c2276444371@nixpkgs.nixlore.dev>
+In-Reply-To: <326862@nixpkgs.nixlore.dev>
+References: <326862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326924#issuecomment-2276357429
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326862#issuecomment-2276444371
+X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @cab404 Note that these two PRs are incompatible since you're proposing to switch to an unstable version in yours.
+It does use yt-dlp. However I think the issue is the [youtube-search-python](https://github.com/alexmercerind/youtube-search-python) dependency, which is sadly [unmaintained](https://github.com/alexmercerind/youtube-search-python/issues/189). Yewtube can't get to the point where it calls yt-dlp because it fails at the search stage.
 
-iiuc, this also contains several changes to packaging, which I did not incorporate (38a8afb747cc952abc440d62bce5ac2451ef1204 211dc5b6687d765ad636a8914cf14a18d472fb59)
+The yewtube maintainer expressed their opinion about youtube-search-python here: https://github.com/mps-youtube/yewtube/issues/1040#issuecomment-1411420138
+
+So it looks like it might get fixed at some point

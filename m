@@ -1,15 +1,15 @@
-From: "Zocker1999NET" <Zocker1999NET@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] usbutils: add usbreset, fix meta
-Date: Thu, 08 Aug 2024 13:59:43 +0000
-Message-ID: <329651.c2275907667@nixpkgs.nixlore.dev>
-In-Reply-To: <329651@nixpkgs.nixlore.dev>
-References: <329651@nixpkgs.nixlore.dev>
+Subject: Re: usbutils is missing usbreset binary
+Date: Thu, 08 Aug 2024 13:59:50 +0000
+Message-ID: <329617.c2275907873@nixpkgs.nixlore.dev>
+In-Reply-To: <329617@nixpkgs.nixlore.dev>
+References: <329617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329651#issuecomment-2275907667
-X-GitHub-Login: Zocker1999NET
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329617#issuecomment-2275907873
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tested the basic functionality of all binary files (lsusb, usb-devices, usbhid-dump and usbreset) on x86_64-linux
+Thanks for confirming. Please do feel free to add your review + approval on the PR, that would help other reviewers know that the PR is working as expected.

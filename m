@@ -1,49 +1,48 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] haskellPackages: disable tests on aarch64-darwin that require postgresql
-Date: Thu, 08 Aug 2024 22:00:09 +0000
-Message-ID: <333316@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] haskellPackages: disable tests on aarch64-darwin that require postgresql
+Date: Thu, 08 Aug 2024 22:00:10 +0000
+Message-ID: <333316.patch.2c8f504254fc@nixpkgs.nixlore.dev>
+In-Reply-To: <333316@nixpkgs.nixlore.dev>
+References: <333316@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333316
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333316/commits/2c8f504254fc59045b76b01b0940a464b8945cad
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-https://github.com/cdepillabout/nix-haskell-updates-status shows all these failing on aarch64-darwin.
-All now build for me besides `postgrest` since it doesn't yet include https://github.com/PostgREST/postgrest/pull/3608/commits/57f2bf7d63907bada42ec555ff271313722f04a4
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../haskell-modules/configuration-darwin.nix  | 19 +++++++++++++++++++
+ 1 file changed, 19 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333316
-base-commit: 2b9cdb828ba2f51069347bb0a9284a17434ceca3
+diff --git a/pkgs/development/haskell-modules/configuration-darwin.nix b/pkgs/development/haskell-modules/configuration-darwin.nix
+index 2b1fc45debdf..5933627583a6 100644
+--- a/pkgs/development/haskell-modules/configuration-darwin.nix
++++ b/pkgs/development/haskell-modules/configuration-darwin.nix
+@@ -410,6 +410,25 @@ self: super: ({
+   # https://github.com/NixOS/nixpkgs/issues/149692
+   Agda = disableCabalFlag "optimise-heavily" super.Agda;
+ 
++  # https://github.com/NixOS/nixpkgs/issues/198495
++  eventsourcing-postgresql = dontCheck super.eventsourcing-postgresql;
++  gargoyle-postgresql-connect = dontCheck super.gargoyle-postgresql-connect;
++  hs-opentelemetry-instrumentation-postgresql-simple = dontCheck super.hs-opentelemetry-instrumentation-postgresql-simple;
++  moto-postgresql = dontCheck super.moto-postgresql;
++  persistent-postgresql = dontCheck super.persistent-postgresql;
++  pipes-postgresql-simple = dontCheck super.pipes-postgresql-simple;
++  postgresql-connector = dontCheck super.postgresql-connector;
++  postgresql-migration = dontCheck super.postgresql-migration;
++  postgresql-schema = dontCheck super.postgresql-schema;
++  postgresql-simple = dontCheck super.postgresql-simple;
++  postgresql-simple-interpolate = dontCheck super.postgresql-simple-interpolate;
++  postgresql-simple-migration = dontCheck super.postgresql-simple-migration;
++  postgresql-simple-url = dontCheck super.postgresql-simple-url;
++  postgresql-transactional = dontCheck super.postgresql-transactional;
++  postgrest = dontCheck super.postgrest;
++  rivet-adaptor-postgresql = dontCheck super.rivet-adaptor-postgresql;
++  tmp-proc-postgres = dontCheck super.tmp-proc-postgres;
++
+ } // lib.optionalAttrs pkgs.stdenv.isx86_64 {  # x86_64-darwin
+ 
+   # tests appear to be failing to link or something:

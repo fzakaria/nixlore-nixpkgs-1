@@ -1,49 +1,57 @@
-From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
+From: "matthewcroughan" <matt@croughan.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mtk_uartboot: init at 0.1.1
-Date: Thu, 08 Aug 2024 16:39:48 +0000
-Message-ID: <333260@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mtk_uartboot: init at 0.1.1
+Date: Thu, 08 Aug 2024 16:39:49 +0000
+Message-ID: <333260.patch.8b25590a258b@nixpkgs.nixlore.dev>
+In-Reply-To: <333260@nixpkgs.nixlore.dev>
+References: <333260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333260
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333260/commits/8b25590a258b79630c6019bc99a333bc0fff7922
 X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds https://github.com/981213/mtk_uartboot to nixpkgs
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
 ---
+ pkgs/by-name/mt/mtk_uartboot/package.nix | 31 ++++++++++++++++++++++++
+ 1 file changed, 31 insertions(+)
+ create mode 100644 pkgs/by-name/mt/mtk_uartboot/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333260
-base-commit: 7d01494bffe6a981cfd9cde5d561cf5140f06f38
+diff --git a/pkgs/by-name/mt/mtk_uartboot/package.nix b/pkgs/by-name/mt/mtk_uartboot/package.nix
+new file mode 100644
+index 000000000000..34549bb688fa
+--- /dev/null
++++ b/pkgs/by-name/mt/mtk_uartboot/package.nix
+@@ -0,0 +1,31 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  stdenv,
++  darwin,
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "mtk-uartboot";
++  version = "0.1.1";
++
++  src = fetchFromGitHub {
++    owner = "981213";
++    repo = "mtk_uartboot";
++    rev = "refs/v${version}";
++    hash = "sha256-mwwm2TVBfOEqvQIP0Vl4Q2SkcZxX1JP7rShmjaY+pWE=";
++  };
++
++  cargoHash = "sha256-At+HkvHcn6kAkSxBqFlaxUTZ7Xuy2lARMFQ2i6uybSk=";
++
++  buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.IOKit ];
++
++  meta = with lib; {
++    description = "third-party tool to load and execute binaries over UART for Mediatek SoCs";
++    homepage = "https://github.com/981213/mtk_uartboot";
++    license = licenses.agpl3Only;
++    maintainers = with maintainers; [ matthewcroughan ];
++    mainProgram = "mtk_uartboot";
++  };
++}

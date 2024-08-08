@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] uxn: 1.0-unstable-2024-07-26 -> 1.0-unstable-2024-08-05
-Date: Thu, 08 Aug 2024 01:29:27 +0000
-Message-ID: <333042.c2274739968@nixpkgs.nixlore.dev>
-In-Reply-To: <333042@nixpkgs.nixlore.dev>
-References: <333042@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vnote: 3.18.1 -> 3.18.2
+Date: Thu, 08 Aug 2024 01:30:20 +0000
+Message-ID: <332857.r2226609958@nixpkgs.nixlore.dev>
+In-Reply-To: <332857@nixpkgs.nixlore.dev>
+References: <332857@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333042#issuecomment-2274739968
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332857#pullrequestreview-2226609958
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Approved.
+
+Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>

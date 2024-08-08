@@ -1,27 +1,40 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/2]_python312Packages.homf:_1.0.0_=E2=86=92_1.1.1?=
+Subject: [PATCH 1/1] python312Packages.fireflyalgorithm: 0.4.4 -> 0.4.5
 Date: Thu, 08 Aug 2024 14:53:53 +0000
-Message-ID: <333211.rc1709690353@nixpkgs.nixlore.dev>
-In-Reply-To: <333211.rc1709445380@nixpkgs.nixlore.dev>
-References: <333211@nixpkgs.nixlore.dev> <333211.rc1709445380@nixpkgs.nixlore.dev>
+Message-ID: <333238.patch.99e7e19c82af@nixpkgs.nixlore.dev>
+In-Reply-To: <333238@nixpkgs.nixlore.dev>
+References: <333238@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333211#discussion_r1709690353
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333238/commits/99e7e19c82af1597c936b414f57f85c28540a743
+X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/homf/default.nix b/pkgs/development/python-modules/homf/default.nix
-> @@ -39,6 +44,9 @@ buildPythonPackage rec {
->    # nativeCheckInputs = [ pytestCheckHook ];
->    # pytestFlagsArray = [ "-m 'not network'" ];
->  
-> +  # (Ab)using `callPackage` as a fix-point operator, so tests can use the `homf` drv
-> +  passthru.tests = callPackage ./tests.nix { };
+---
+ pkgs/development/python-modules/fireflyalgorithm/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-> That's of no use since a FOD won't be re-run if the version of homf changes. Please remove.
-
-It will, due to the use of `testers.invalidateFetcherByDrvHash`; see the comment on `run`.
-
-PS: Furthermore, I had already checked that, by reverting the update of `homf` and seeing that the tests ran with the previous version (and a different drv name)
+diff --git a/pkgs/development/python-modules/fireflyalgorithm/default.nix b/pkgs/development/python-modules/fireflyalgorithm/default.nix
+index 9185b5a69686..96c7e0674ba6 100644
+--- a/pkgs/development/python-modules/fireflyalgorithm/default.nix
++++ b/pkgs/development/python-modules/fireflyalgorithm/default.nix
+@@ -10,7 +10,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "fireflyalgorithm";
+-  version = "0.4.4";
++  version = "0.4.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -19,7 +19,7 @@ buildPythonPackage rec {
+     owner = "firefly-cpp";
+     repo = "FireflyAlgorithm";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-xsTgSHBtN4gGw+9YvprcLubnCXSNRdn4abcz391cMEE=";
++    hash = "sha256-dJnjeJN9NI8G/haYeOiMtAl56cExqMk0iTWpaybl4nE=";
+   };
+ 
+   nativeBuildInputs = [ poetry-core ];

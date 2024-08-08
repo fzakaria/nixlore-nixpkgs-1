@@ -1,22 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "dit7ya" <dit7ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cobang: add support for aarch64-linux
-Date: Wed, 07 Aug 2024 21:06:44 +0000
-Message-ID: <326368.c2274348276@nixpkgs.nixlore.dev>
-In-Reply-To: <326368@nixpkgs.nixlore.dev>
-References: <326368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cdxgen: 10.5.2 -> 10.8.1
+Date: Thu, 08 Aug 2024 04:45:36 +0000
+Message-ID: <326449.r2226850665@nixpkgs.nixlore.dev>
+In-Reply-To: <326449@nixpkgs.nixlore.dev>
+References: <326449@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326368#issuecomment-2274348276
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326449#pullrequestreview-2226850665
+X-GitHub-Login: dit7ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 326368` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+LGTM, thanks!
 
-- cobang
-- cobang.dist
-- python312Packages.python-zbar
-- python312Packages.python-zbar.dist
+Reviewed-by: dit7ya <dit7ya@users.noreply.github.com>

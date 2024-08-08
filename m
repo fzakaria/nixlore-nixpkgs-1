@@ -1,12 +1,12 @@
 From: "nicoo" <nicoo@mur.at>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/5] doc/build-helpers: document `runCommandWith`
-Date: Thu, 08 Aug 2024 16:52:23 +0000
-Message-ID: <333262.patch.80e3fd91a921@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/5] doc/build-helpers: refactor the paragraphs about `runCommand{,CC}`
+Date: Thu, 08 Aug 2024 16:52:24 +0000
+Message-ID: <333262.patch.482d6eaab280@nixpkgs.nixlore.dev>
 In-Reply-To: <333262@nixpkgs.nixlore.dev>
 References: <333262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333262/commits/80e3fd91a92149cb6b463ebe32d5859f89fa6cda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333262/commits/482d6eaab2803e5d3be84124d0677d9dd5234a29
 X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,121 +14,75 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Johannes Kirschbauer <hsjobeki+github@gmail.com>
 ---
- .../trivial-build-helpers.chapter.md          | 72 ++++++++++++++++++-
- .../trivial-builders/default.nix              | 13 +---
- 2 files changed, 73 insertions(+), 12 deletions(-)
+ .../trivial-build-helpers.chapter.md          | 39 ++++++++++---------
+ 1 file changed, 21 insertions(+), 18 deletions(-)
 
 diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
-index 5d4ede836a1b..0c7c3f899a73 100644
+index 0c7c3f899a73..3d2c7f166710 100644
 --- a/doc/build-helpers/trivial-build-helpers.chapter.md
 +++ b/doc/build-helpers/trivial-build-helpers.chapter.md
-@@ -3,6 +3,76 @@
- Nixpkgs provides a variety of wrapper functions that help build commonly useful derivations.
- Like [`stdenv.mkDerivation`](#sec-using-stdenv), each of these build helpers creates a derivation, but the arguments passed are different (usually simpler) from those required by `stdenv.mkDerivation`.
- 
-+
-+## `runCommandWith` {#trivial-builder-runCommandWith}
-+
-+The function `runCommandWith` returns a derivation built using the specified command(s), in a specified environment.
-+
-+It is the underlying base function of  all `runCommand*` variants. 
-+The general behavior is controlled via a single attribute set passed 
-+as the first argument, and allows specifying `stdenv` freely.
-+
-+### Type {#trivial-builder-runCommandWith-Type}
-+
-+```
-+runCommandWith :: {
-+  name :: name;
-+  stdenv? :: Derivation;
-+  runLocal? :: Bool;
-+  derivationArgs? :: { ... };
-+} -> String -> Derivation
-+```
-+
-+### Inputs {#trivial-builder-runCommandWith-Inputs}
-+
-+`name` (String)
-+:   The derivation's name, which Nix will append to the store path; see [`mkDerivation`](#sec-using-stdenv).
-+
-+`runLocal` (Boolean)
-+:   If set to `true` this forces the derivation to be built locally. Remote substitutes and distributed builds, won't be used.
-+    Its effect is to set [`preferLocalBuild = true`][preferLocalBuild] and [`allowSubstitutes = false`][allowSubstitutes].
-+
-+   ::: {.note}
-+   This prevents the use of substitutors, so only set `runLocal` (or use `runCommandLocal`) when certain the user will
-+   always have a builder for the `system` of the derivation. This should be true for most trivial use cases
-+   (e.g., just copying some files to a different location or adding symlinks) because there the `system`
-+   is usually the same as `builtins.currentSystem`.
-+   :::
-+
-+`stdenv` (Derivation)
-+:   The [standard environment](#chap-stdenv) to use, defaulting to `pkgs.stdenv`
-+
-+`derivationArgs` (Attribute set)
-+:   Additional arguments for [`mkDerivation`](#sec-using-stdenv).
-+
-+`buildCommand` (String)
-+:   Shell commands to run in the derivation builder.
-+
-+    ::: {.note}
-+    You have to create a file or directory `$out` for Nix to be able to run the builder successfully.
-+    :::
-+
-+[allowSubstitutes]: https://nixos.org/nix/manual/#adv-attr-allowSubstitutes
-+[preferLocalBuild]: https://nixos.org/nix/manual/#adv-attr-preferLocalBuild
-+
-+::: {.example #ex-runcommandwith}
-+# Invocation of `runCommandWith`
-+
-+```nix
-+runCommandWith {
-+  name = "example";
-+  derivationArgs.nativeBuildInputs = [ cowsay ];
-+} ''
-+  cowsay > $out <<EOMOO
-+  'runCommandWith' is a bit cumbersome,
-+  so we have more ergonomic wrappers.
-+  EOMOO
-+''
-+```
-+
-+:::
-+
-+
- ## `runCommand` {#trivial-builder-runCommand}
- 
- `runCommand :: String -> AttrSet -> String -> Derivation`
-@@ -58,7 +128,7 @@ This works just like `runCommand`. The only difference is that it also provides
- Variant of `runCommand` that forces the derivation to be built locally, it is not substituted. This is intended for very cheap commands (<1s execution time). It saves on the network round-trip and can speed up a build.
- 
- ::: {.note}
--This sets [`allowSubstitutes` to `false`](https://nixos.org/nix/manual/#adv-attr-allowSubstitutes), so only use `runCommandLocal` if you are certain the user will always have a builder for the `system` of the derivation. This should be true for most trivial use cases (e.g., just copying some files to a different location or adding symlinks) because there the `system` is usually the same as `builtins.currentSystem`.
-+This sets [`allowSubstitutes` to `false`][allowSubstitutes], so only use `runCommandLocal` if you are certain the user will always have a builder for the `system` of the derivation. This should be true for most trivial use cases (e.g., just copying some files to a different location or adding symlinks) because there the `system` is usually the same as `builtins.currentSystem`.
+@@ -73,32 +73,39 @@ runCommandWith {
  :::
  
- ## Writing text files {#trivial-builder-text-writing}
-diff --git a/pkgs/build-support/trivial-builders/default.nix b/pkgs/build-support/trivial-builders/default.nix
-index fc6f07fdd11b..1939b24ccec3 100644
---- a/pkgs/build-support/trivial-builders/default.nix
-+++ b/pkgs/build-support/trivial-builders/default.nix
-@@ -36,17 +36,8 @@ rec {
-   # `runCommandCCLocal` left out on purpose.
-   # We shouldn’t force the user to have a cc in scope.
  
--  # TODO: Move documentation for runCommandWith to the Nixpkgs manual
--  /*
--    Generalized version of the `runCommand`-variants
--    which does customized behavior via a single
--    attribute set passed as the first argument
--    instead of having a lot of variants like
--    `runCommand*`. Additionally it allows changing
--    the used `stdenv` freely and has a more explicit
--    approach to changing the arguments passed to
--    `stdenv.mkDerivation`.
--   */
-+  # Docs in doc/build-helpers/trivial-build-helpers.chapter.md
-+  # See https://nixos.org/manual/nixpkgs/unstable/#trivial-builder-runCommandWith
-   runCommandWith =
-     let
-       # prevent infinite recursion for the default stdenv value
+-## `runCommand` {#trivial-builder-runCommand}
++## `runCommand` and `runCommandCC` {#trivial-builder-runCommand}
+ 
+-`runCommand :: String -> AttrSet -> String -> Derivation`
++The function `runCommand` returns a derivation built using the specified command(s), in the `stdenvNoCC` environment.
+ 
+-The result of `runCommand name drvAttrs buildCommand` is a derivation that is built by running the specified shell commands.
++`runCommandCC` is similar but uses the default compiler environment. To minimize dependencies, `runCommandCC`
++should only be used when the build command needs a C compiler.
+ 
+-By default `runCommand` runs in a stdenv with no compiler environment, whereas [`runCommandCC`](#trivial-builder-runCommandCC) uses the default stdenv, `pkgs.stdenv`.
++### Type {#trivial-builder-runCommand-Type}
+ 
+-`name :: String`
+-:   The name that Nix will append to the store path in the same way that `stdenv.mkDerivation` uses its `name` attribute.
++```
++runCommand   :: String -> AttrSet -> String -> Derivation
++runCommandCC :: String -> AttrSet -> String -> Derivation
++```
+ 
+-`drvAttr :: AttrSet`
+-:   Attributes to pass to the underlying call to [`stdenv.mkDerivation`](#chap-stdenv).
++### Input {#trivial-builder-runCommand-Input}
+ 
+-`buildCommand :: String`
+-:   Shell commands to run in the derivation builder.
++While the type signature(s) differ from `runCommandWith`, individual arguments with the same name will have the same type and meaning:
++
++`name` (String)
++:   The derivation's name
++
++`derivationArgs` (Attribute set)
++:   Additional parameters passed to [`mkDerivation`]
++
++`buildCommand` (String)
++:   The command(s) run to build the derivation.
+ 
+-    ::: {.note}
+-    You have to create a file or directory `$out` for Nix to be able to run the builder successfully.
+-    :::
+ 
+ ::: {.example #ex-runcommand-simple}
+ # Invocation of `runCommand`
+ 
+ ```nix
+-(import <nixpkgs> {}).runCommand "my-example" {} ''
++runCommand "my-example" {} ''
+   echo My example command is running
+ 
+   mkdir $out
+@@ -119,10 +126,6 @@ By default `runCommand` runs in a stdenv with no compiler environment, whereas [
+ ```
+ :::
+ 
+-## `runCommandCC` {#trivial-builder-runCommandCC}
+-
+-This works just like `runCommand`. The only difference is that it also provides a C compiler in `buildCommand`'s environment. To minimize your dependencies, you should only use this if you are sure you will need a C compiler as part of running your command.
+-
+ ## `runCommandLocal` {#trivial-builder-runCommandLocal}
+ 
+ Variant of `runCommand` that forces the derivation to be built locally, it is not substituted. This is intended for very cheap commands (<1s execution time). It saves on the network round-trip and can speed up a build.

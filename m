@@ -1,47 +1,76 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: support electrasmart component
-Date: Thu, 08 Aug 2024 17:43:03 +0000
-Message-ID: <333267@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pyelectra: init at 1.2.4
+Date: Thu, 08 Aug 2024 17:43:04 +0000
+Message-ID: <333267.patch.f1a319cb1811@nixpkgs.nixlore.dev>
+In-Reply-To: <333267@nixpkgs.nixlore.dev>
+References: <333267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333267
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333267/commits/f1a319cb18115d6ad5e6f3140bd7c3e882bd6d38
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyelectra/default.nix      | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyelectra/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333267
-base-commit: fa4b81d8e9ad1f7b35c9f2cdb41318e3487eaf9a
+diff --git a/pkgs/development/python-modules/pyelectra/default.nix b/pkgs/development/python-modules/pyelectra/default.nix
+new file mode 100644
+index 000000000000..749556926b07
+--- /dev/null
++++ b/pkgs/development/python-modules/pyelectra/default.nix
+@@ -0,0 +1,37 @@
++{
++  aiohttp,
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "pyelectra";
++  version = "1.2.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "jafar-atili";
++    repo = "pyelectra";
++    rev = "refs/tags/${version}";
++    hash = "sha256-3g+6AXbHMStk77k+1Qh5kgDswUZ8I627YiA/PguUGBg=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ aiohttp ];
++
++  pythonImportsCheck = [ "electrasmart" ];
++
++  # upstream has no tests
++  doCheck = false;
++
++  meta = {
++    changelog = "https://github.com/jafar-atili/pyElectra/releases/tag/${version}";
++    description = "Electra Smart Python Integration";
++    homepage = "https://github.com/jafar-atili/pyelectra";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7010d1d8a410..6e2f0403f023 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11314,6 +11314,8 @@ self: super: with self; {
+ 
+   pyeight = callPackage ../development/python-modules/pyeight { };
+ 
++  pyelectra = callPackage ../development/python-modules/pyelectra { };
++
+   pyelftools = callPackage ../development/python-modules/pyelftools { };
+ 
+   pyemby = callPackage ../development/python-modules/pyemby { };

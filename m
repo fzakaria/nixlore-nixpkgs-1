@@ -1,40 +1,40 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.boto3-stubs: 1.34.155 -> 1.34.156
-Date: Thu, 08 Aug 2024 06:15:45 +0000
-Message-ID: <333164.patch.2142beada733@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.botocore-stubs: 1.34.155 -> 1.34.156
+Date: Thu, 08 Aug 2024 06:15:46 +0000
+Message-ID: <333164.patch.338d216b9cc4@nixpkgs.nixlore.dev>
 In-Reply-To: <333164@nixpkgs.nixlore.dev>
 References: <333164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333164/commits/2142beada7339e7e10a8a4b36b5bd5de40a6e704
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333164/commits/338d216b9cc4681ec57500ddf388ebe0183b5c54
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/boto3-stubs/default.nix | 4 ++--
+ pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/boto3-stubs/default.nix b/pkgs/development/python-modules/boto3-stubs/default.nix
-index bdcdadbd5e63..43c9f240adc6 100644
---- a/pkgs/development/python-modules/boto3-stubs/default.nix
-+++ b/pkgs/development/python-modules/boto3-stubs/default.nix
-@@ -366,7 +366,7 @@
+diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
+index 069ace61da5c..513800bc443f 100644
+--- a/pkgs/development/python-modules/botocore-stubs/default.nix
++++ b/pkgs/development/python-modules/botocore-stubs/default.nix
+@@ -10,7 +10,7 @@
  
  buildPythonPackage rec {
-   pname = "boto3-stubs";
+   pname = "botocore-stubs";
 -  version = "1.34.155";
 +  version = "1.34.156";
    pyproject = true;
  
    disabled = pythonOlder "3.7";
-@@ -374,7 +374,7 @@ buildPythonPackage rec {
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
    src = fetchPypi {
-     pname = "boto3_stubs";
+     pname = "botocore_stubs";
      inherit version;
--    hash = "sha256-XIcATvHqOu6rO57TWlkWmih2h3JEVjbKiO9zAE5P7ts=";
-+    hash = "sha256-w0IgoAtr0Ao80ya8XX4ylrfR2rGhVmDfb4+6SuMH/zk=";
+-    hash = "sha256-VRS5NyUnwv6paQYafwQSXVOlFlns4M5Z2b+6+zCGRKM=";
++    hash = "sha256-u1rRaHzTYwNcPwAIVFQkdgQEVWKUY9Tk2x6/QQSKTAY=";
    };
  
-   build-system = [ setuptools ];
+   nativeBuildInputs = [ poetry-core ];

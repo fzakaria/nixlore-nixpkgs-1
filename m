@@ -1,27 +1,17 @@
 From: "Builditluc" <Builditluc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] codecrafters-cli: init at 34
-Date: Thu, 08 Aug 2024 02:50:45 +0000
-Message-ID: <332505.rc1708478106@nixpkgs.nixlore.dev>
-In-Reply-To: <332505.rc1708295156@nixpkgs.nixlore.dev>
-References: <332505@nixpkgs.nixlore.dev> <332505.rc1708295156@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 03:21:16 +0000
+Message-ID: <332505.c2274877183@nixpkgs.nixlore.dev>
+In-Reply-To: <332505@nixpkgs.nixlore.dev>
+References: <332505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332505#discussion_r1708478106
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332505#issuecomment-2274877183
 X-GitHub-Login: Builditluc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codecrafters-cli/package.nix b/pkgs/by-name/co/codecrafters-cli/package.nix
-> @@ -0,0 +1,38 @@
-> [...]
-> +  };
-> +
-> +  vendorHash = "sha256-TQcxzfiqKeCQZUKLHnPjBa/0WsYJhER3fmr4cRGFknw=";
-> +
-> +  ldflags = [
-> +    "-s" "-w"
-> +    "-X github.com/codecrafters-io/cli/internal/utils.Version=${version}"
-> +    "-X github.com/codecrafters-io/cli/internal/utils.Commit=${commit}"
+> Also: Could you please format this using `pkgs.nixfmt-rfc-style` to fix [this failed CI check](https://github.com/NixOS/nixpkgs/actions/runs/10264285065/job/28397972025?pr=332505)?
 
-EDIT: manually added the ldflag using `preBuild`, which works!
+I've formatted the `package.nix` file, but the updated maintainers list is not formatted. Wouldn't this cause merge conflicts for others if I modify the file through `nixfmt`?

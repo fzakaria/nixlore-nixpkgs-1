@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.boto3-stubs: 1.34.155 -> 1.34.156, python312Packages.botocore-stubs: 1.34.155 -> 1.34.156
-Date: Thu, 08 Aug 2024 07:58:51 +0000
-Message-ID: <333164.merged.1723103931@nixpkgs.nixlore.dev>
-In-Reply-To: <333164@nixpkgs.nixlore.dev>
-References: <333164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lxml-html-clean: 0.1.1 -> 0.2.0
+Date: Thu, 08 Aug 2024 07:59:08 +0000
+Message-ID: <333163.merged.1723103948@nixpkgs.nixlore.dev>
+In-Reply-To: <333163@nixpkgs.nixlore.dev>
+References: <333163@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333164
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333163
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e478d2874b4a38fc59509404ffe0aad85ff0bd3c.
+Merged into master as 63dab29d266f482ad47943e8fb01b538153c8874.

@@ -1,15 +1,26 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.llm: 0.14 -> 0.15, python311Packages.sqlite-utils: 3.36 -> 3.37
-Date: Thu, 08 Aug 2024 16:08:39 +0000
-Message-ID: <333251.r2228318764@nixpkgs.nixlore.dev>
-In-Reply-To: <333251@nixpkgs.nixlore.dev>
-References: <333251@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pynetbox: 7.3.4 -> 7.4.0
+Date: Thu, 08 Aug 2024 16:09:30 +0000
+Message-ID: <333250.rc1709846252@nixpkgs.nixlore.dev>
+In-Reply-To: <333250.patch.f5417608ad41@nixpkgs.nixlore.dev>
+References: <333250@nixpkgs.nixlore.dev> <333250.patch.f5417608ad41@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333251#pullrequestreview-2228318764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333250#discussion_r1709846252
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please replace `nativeBuildInputs` with `build-system` and `propagatedBuildInputs` with `dependencies`.
+> diff --git a/pkgs/development/python-modules/pynetbox/default.nix b/pkgs/development/python-modules/pynetbox/default.nix
+> @@ -12,14 +12,14 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "pynetbox";
+> -  version = "7.3.4";
+> +  version = "7.4.0";
+>    format = "setuptools";
+
+```suggestion
+  pyproject = true;
+```

@@ -1,76 +1,29 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paveloom" <paveloom@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.wsgi-intercept: refactor
-Date: Thu, 08 Aug 2024 15:10:46 +0000
-Message-ID: <333241.patch.db6ba9c29cb2@nixpkgs.nixlore.dev>
-In-Reply-To: <333241@nixpkgs.nixlore.dev>
-References: <333241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] quodlibet: fix build; python.senf: init at 1.5.0
+Date: Thu, 08 Aug 2024 15:11:01 +0000
+Message-ID: <333086.rc1709728661@nixpkgs.nixlore.dev>
+In-Reply-To: <333086.patch.5ef3c4fbb94a@nixpkgs.nixlore.dev>
+References: <333086@nixpkgs.nixlore.dev> <333086.patch.5ef3c4fbb94a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333241/commits/db6ba9c29cb2bfc6778d1bd3408c79248b5f0cc7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333086#discussion_r1709728661
+X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/wsgi-intercept/default.nix | 21 +++++++++----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+> diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
+> @@ -1,136 +1,155 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+>      owner = "quodlibet";
+>      repo = "quodlibet";
+> -    rev = "refs/tags/release-${version}";
+> -    hash = "sha256-dkO/CFN7Dk72xhtmcSDcwUciOPMeEjQS2mch+jSfiII=";
+> +    rev = "3dcf31dfc8db9806d1f73a47fdabc950d35ded1d";
+> +    hash = "sha256-8qWuxTvMF6ksDkbZ6wRLPCJK1cSqgGMPac/ht6qVpnA=";
 
-diff --git a/pkgs/development/python-modules/wsgi-intercept/default.nix b/pkgs/development/python-modules/wsgi-intercept/default.nix
-index 3a1e587fc106..e99c8a6d0f46 100644
---- a/pkgs/development/python-modules/wsgi-intercept/default.nix
-+++ b/pkgs/development/python-modules/wsgi-intercept/default.nix
-@@ -1,10 +1,9 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitHub,
-   six,
-   httplib2,
--  py,
-   pytestCheckHook,
-   pythonOlder,
-   requests,
-@@ -19,10 +18,11 @@ buildPythonPackage rec {
- 
-   disabled = pythonOlder "3.7";
- 
--  src = fetchPypi {
--    pname = "wsgi_intercept";
--    inherit version;
--    hash = "sha256-eb1sY5qxH36r5dGK2aIPYu6CocQ1EkqHbP/YA49sJME=";
-+  src = fetchFromGitHub {
-+    owner = "cdent";
-+    repo = "wsgi-intercept";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-hs5yB0+eDlh/pNPaqYIU9C+RBpyrdPOAscQGIoqzmvU=";
-   };
- 
-   build-system = [ setuptools ];
-@@ -30,9 +30,8 @@ buildPythonPackage rec {
-   dependencies = [ six ];
- 
-   nativeCheckInputs = [
--    httplib2
--    py
-     pytestCheckHook
-+    httplib2
-     requests
-     urllib3
-   ];
-@@ -48,11 +47,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "wsgi_intercept" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Module that acts as a WSGI application in place of a real URI for testing";
-     homepage = "https://github.com/cdent/wsgi-intercept";
-     changelog = "https://github.com/cdent/wsgi-intercept/releases/tag/v${version}";
--    license = licenses.mit;
--    maintainers = with maintainers; [ mikecm ];
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ mikecm ];
-   };
- }
+Just for reference, this PR switches to an unstable version of Quod Libet to make it work on Python 3.12, while https://github.com/NixOS/nixpkgs/pull/326924 patches the stable one (`4.6.0`).
+
+Consider following [this](https://github.com/NixOS/nixpkgs/blob/eec16b48aa9e98c64b4fdd4a564092ea03a9c8a8/pkgs/README.md?plain=1#L352-L354) convention on what the value of the `version` attribute is in such cases.

@@ -1,15 +1,15 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "zendo" <zendo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ceph: Fix race in parallel build
-Date: Thu, 08 Aug 2024 02:48:49 +0000
-Message-ID: <328847.merged.1723085329@nixpkgs.nixlore.dev>
-In-Reply-To: <328847@nixpkgs.nixlore.dev>
-References: <328847@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sync-io: init at 1.2.0
+Date: Thu, 08 Aug 2024 15:27:15 +0000
+Message-ID: <328840.closed.1723130835@nixpkgs.nixlore.dev>
+In-Reply-To: <328840@nixpkgs.nixlore.dev>
+References: <328840@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328847
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328840
+X-GitHub-Login: zendo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7012353d271974037d72da331ac841af2b2d43d0.
+Closed without merging.

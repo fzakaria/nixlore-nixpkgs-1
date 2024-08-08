@@ -1,40 +1,15 @@
-From: "Pyrox" <pyrox@pyrox.dev>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rbw: 1.11.1 -> 1.12.1
-Date: Thu, 08 Aug 2024 03:19:44 +0000
-Message-ID: <333147.patch.a8e5d6388b4c@nixpkgs.nixlore.dev>
-In-Reply-To: <333147@nixpkgs.nixlore.dev>
-References: <333147@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: octave (with packages/plugins)
+Date: Thu, 08 Aug 2024 03:20:11 +0000
+Message-ID: <333144.c2274876453@nixpkgs.nixlore.dev>
+In-Reply-To: <333144@nixpkgs.nixlore.dev>
+References: <333144@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333147/commits/a8e5d6388b4ca907078e1d81e63235e02882e654
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333144#issuecomment-2274876453
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/security/rbw/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/security/rbw/default.nix b/pkgs/tools/security/rbw/default.nix
-index 2de9d9ce9d5e..c04ed415fb9e 100644
---- a/pkgs/tools/security/rbw/default.nix
-+++ b/pkgs/tools/security/rbw/default.nix
-@@ -25,14 +25,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "rbw";
--  version = "1.11.1";
-+  version = "1.12.1";
- 
-   src = fetchzip {
-     url = "https://git.tozt.net/rbw/snapshot/rbw-${version}.tar.gz";
--    hash = "sha256-fk54jeAgOVF3KjkqkQL61aszhAAvLibZnI2w+irLK2s=";
-+    hash = "sha256-+1kalFyhk2UL+iVzuFLDsSSTudrd4QpXw+3O4J+KsLc=";
-   };
- 
--  cargoHash = "sha256-MHNc8MjKbisgCRulO7xSiurHlp60rytPqxiGEV7TLMY=";
-+  cargoHash = "sha256-cKbbsDb449WANGT+x8APhzs+hf5SR3RBsCBWDNceRMA=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+This should be fixed by https://github.com/NixOS/nixpkgs/pull/332822

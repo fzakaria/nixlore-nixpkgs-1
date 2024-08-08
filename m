@@ -1,74 +1,64 @@
-From: "jcaesar" <jcaesar@users.noreply.github.com>
+From: "s1n7ax" <s1n7ax@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: python-fx fails at runtime (import stage)
-Date: Thu, 08 Aug 2024 07:05:57 +0000
-Message-ID: <333173@nixpkgs.nixlore.dev>
+Subject: hypr-dynamic-cursor hypr plugin path is incorrect
+Date: Thu, 08 Aug 2024 07:09:39 +0000
+Message-ID: <333174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333173
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333174
+X-GitHub-Login: s1n7ax
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ### Describe the bug
-python-fx fails at runtime, while doing its initial imports.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. `echo [1,2,3] | nix run github:NixOS/nixpkgs/f5129fb42b9c262318130a97b47516946da3e7d7#python311Packages.python-fx` (hash is of as-of-writing nixpkgs-unstable)
-
-### Expected behavior
-pyfx tui opens.
-
-### "Screenshots"
+I have following config in home manager to add `hypr-dynamic-cursors` plugin to hyprland.
 ```
-Traceback (most recent call last):
-  File "/nix/store/77hvxda4jrx0cchzkv9g2j58j0l6hrqk-python3.11-python-fx-0.3.1/bin/.pyfx-wrapped", line 6, in <module>
-    from pyfx.cli import main
-  File "/nix/store/77hvxda4jrx0cchzkv9g2j58j0l6hrqk-python3.11-python-fx-0.3.1/lib/python3.11/site-packages/pyfx/__init__.py", line 1, in <module>
-    from .app import PyfxApp
-  File "/nix/store/77hvxda4jrx0cchzkv9g2j58j0l6hrqk-python3.11-python-fx-0.3.1/lib/python3.11/site-packages/pyfx/app.py", line 13, in <module>
-    from pyfx.model import Model
-  File "/nix/store/77hvxda4jrx0cchzkv9g2j58j0l6hrqk-python3.11-python-fx-0.3.1/lib/python3.11/site-packages/pyfx/model/__init__.py", line 9, in <module>
-    from .model import Model
-  File "/nix/store/77hvxda4jrx0cchzkv9g2j58j0l6hrqk-python3.11-python-fx-0.3.1/lib/python3.11/site-packages/pyfx/model/model.py", line 4, in <module>
-    from .autocomplete import autocomplete
-  File "/nix/store/77hvxda4jrx0cchzkv9g2j58j0l6hrqk-python3.11-python-fx-0.3.1/lib/python3.11/site-packages/pyfx/model/autocomplete/__init__.py", line 11, in <module>
-    from .autocomplete_listener import autocomplete
-  File "/nix/store/77hvxda4jrx0cchzkv9g2j58j0l6hrqk-python3.11-python-fx-0.3.1/lib/python3.11/site-packages/pyfx/model/autocomplete/autocomplete_listener.py", line 8, in <module>
-    from ..common.jsonpath import JSONPathLexer, JSONPathParser, JSONPathListener
-  File "/nix/store/77hvxda4jrx0cchzkv9g2j58j0l6hrqk-python3.11-python-fx-0.3.1/lib/python3.11/site-packages/pyfx/model/common/jsonpath/__init__.py", line 7, in <module>
-    from .JSONPathParser import JSONPathParser
-  File "/nix/store/77hvxda4jrx0cchzkv9g2j58j0l6hrqk-python3.11-python-fx-0.3.1/lib/python3.11/site-packages/pyfx/model/common/jsonpath/JSONPathParser.py", line 75, in <module>
-    class JSONPathParser(Parser):
-  File "/nix/store/77hvxda4jrx0cchzkv9g2j58j0l6hrqk-python3.11-python-fx-0.3.1/lib/python3.11/site-packages/pyfx/model/common/jsonpath/JSONPathParser.py", line 78, in JSONPathParser
-    atn = ATNDeserializer().deserialize(serializedATN())
-          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/nix/store/5qwaqv89wbd22cmpibvicg0gi58bkkk3-python3.11-antlr4-python3-runtime-4.13.0/lib/python3.11/site-packages/antlr4/atn/ATNDeserializer.py", line 28, in deserialize
-    self.checkVersion()
-  File "/nix/store/5qwaqv89wbd22cmpibvicg0gi58bkkk3-python3.11-antlr4-python3-runtime-4.13.0/lib/python3.11/site-packages/antlr4/atn/ATNDeserializer.py", line 50, in checkVersion
-    raise Exception("Could not deserialize ATN with version " + str(version) + " (expected " + str(SERIALIZED_VERSION) + ").")
-Exception: Could not deserialize ATN with version  (expected 4).
+  wayland.windowManager.hyprland = {
+    enable = true;
+    plugins = [ pkgs.hyprlandPlugins.hypr-dynamic-cursors ];
 ```
+On generation, following is generated to hyprland config.
+```
+exec-once = /nix/store/j8l2v22xypah1srykhwjlkgwwgdxnnpw-dbus-1.14.10/bin/dbus-update-activation-environment --systemd DISPLAY HYPRLAND_INSTANCE_SIGNATURE WAYLAND_DISPLAY XDG_CURRENT_DESKTOP && systemctl --user stop hyprland-session.target && systemctl --user start hyprland-session.target
+plugin=/nix/store/yg3xwyc9m6hhb9ayhcv64a3787s5w6ci-hypr-dynamic-cursors-0-unstable-2024-07-06/lib/libhypr-dynamic-cursors.so
+$amod=SUPER_ALT
+```
+Path of the library is slightly different from the generated one
+
+Expected library name is: `libhypr-dynamic-cursors.so`
+However, actual is: `libdynamic-cursors.so`
+```
+~ on  main [!] 
+❯ ls /nix/store/yg3xwyc9m6hhb9ayhcv64a3787s5w6ci-hypr-dynamic-cursors-0-unstable-2024-07-06/lib/libhypr-dynamic-cursors.so
+"/nix/store/yg3xwyc9m6hhb9ayhcv64a3787s5w6ci-hypr-dynamic-cursors-0-unstable-2024-07-06/lib/libhypr-dynamic-cursors.so": No such file or directory (os error 2)
+
+~ on  main [!] 
+❯ ls /nix/store/yg3xwyc9m6hhb9ayhcv64a3787s5w6ci-hypr-dynamic-cursors-0-unstable-2024-07-06/lib/libdynamic-cursors.so     
+.r-xr-xr-x 426k root root  1 Jan  1970 /nix/store/yg3xwyc9m6hhb9ayhcv64a3787s5w6ci-hypr-dynamic-cursors-0-unstable-2024-07-06/lib/libdynamic-cursors.so
+```
+### Screenshots
+
+![image](https://github.com/user-attachments/assets/a75309fd-482d-498b-aeda-119b359e383a)
+
 ### Additional context
-Doesn't happen when e.g. installing current python-fx with pip on arch linux.
-
-(I considered packaging [fx](https://github.com/antonmedv/fx/) instead, but only found more breakage there. Anyway, I wouldn't be terribly sad if the answer to this is "Package abandonned, will be removed".)
-
+I'm using the unstable channel in home-manager
+```
+nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+```
 ### Notify maintainers
-
-@fabaff
 
 ### Metadata
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
 ```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
  - system: `"x86_64-linux"`
- - host os: `Linux 6.6.43, NixOS, 24.11 (Vicuna), j_5925a98_20240805234416`
+ - host os: `Linux 6.6.43, NixOS, 24.05 (Uakari), 24.05.20240801.0540572`
  - multi-user?: `yes`
  - sandbox: `yes`
  - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/li7gsayjjdp78xm0x7crzcqnafz8n735-source`
+ - channels(s1n7ax): `"home-manager, nixos-23.11"`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/store/0ma1jl6szmcx4pr9vsczrn7vw7f85b08-source`
 ```
 ---
 
@@ -78,4 +68,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/333173
+GitHub: https://github.com/NixOS/nixpkgs/issues/333174

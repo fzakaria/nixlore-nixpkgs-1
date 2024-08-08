@@ -1,60 +1,196 @@
 From: "Herwig Hochleitner" <herwig@bendlas.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/9] lldap: update to latest main
-Date: Thu, 08 Aug 2024 01:25:11 +0000
-Message-ID: <333125.patch.50d5fb20e987@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/9] lldap: remove obsolete patch file
+Date: Thu, 08 Aug 2024 01:25:12 +0000
+Message-ID: <333125.patch.4733f444f4ba@nixpkgs.nixlore.dev>
 In-Reply-To: <333125@nixpkgs.nixlore.dev>
 References: <333125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333125/commits/50d5fb20e98793f40a5d7b832f9988bca0191d14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333125/commits/4733f444f4ba57fb5eec40c433023953b9179b9e
 X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/ldap/lldap/default.nix | 13 ++++---------
- 1 file changed, 4 insertions(+), 9 deletions(-)
+ pkgs/servers/ldap/lldap/947.patch | 171 ------------------------------
+ 1 file changed, 171 deletions(-)
+ delete mode 100644 pkgs/servers/ldap/lldap/947.patch
 
-diff --git a/pkgs/servers/ldap/lldap/default.nix b/pkgs/servers/ldap/lldap/default.nix
-index 87dc81f6ed44..1556a3bf19e9 100644
---- a/pkgs/servers/ldap/lldap/default.nix
-+++ b/pkgs/servers/ldap/lldap/default.nix
-@@ -21,13 +21,13 @@ let
- 
-   commonDerivationAttrs = {
-     pname = "lldap";
--    version = "0.5.1-alpha-6aa930";
-+    version = "0.5.1-unstable-2024-08-09";
- 
-     src = fetchFromGitHub {
-       owner = "lldap";
-       repo = "lldap";
--      rev = "6aa9303339ac1793b4be9ae01c56a6369a5d77f0";
--      hash = "sha256-UbkpnPvDoTaioB0g1HBvRczqUEuPlVuH1gIVBU07RpY=";
-+      rev = "4138963bee15f5423629c081ec88805d43b8235c";
-+      hash = "sha256-g/Y+StSQQiA+1O0yh2xIhBHO9/MjM4QW1DNQIABTHdI=";
-     };
- 
-     # `Cargo.lock` has git dependencies, meaning can't use `cargoHash`
-@@ -40,11 +40,6 @@ let
-       };
-     };
- 
--    patches = [
--      ## https://github.com/lldap/lldap/pull/947
--      ./947.patch
--    ];
+diff --git a/pkgs/servers/ldap/lldap/947.patch b/pkgs/servers/ldap/lldap/947.patch
+deleted file mode 100644
+index 8101777e6342..000000000000
+--- a/pkgs/servers/ldap/lldap/947.patch
++++ /dev/null
+@@ -1,171 +0,0 @@
+-From 620939be9c8c32f8ace4519cc49a7ac07d88fe87 Mon Sep 17 00:00:00 2001
+-From: Alyssa Ross <hi@alyssa.is>
+-Date: Thu, 8 Aug 2024 11:54:34 +0200
+-Subject: [PATCH] cargo: update time
 -
-   };
- 
-   frontend = rustPlatform.buildRustPackage (commonDerivationAttrs // {
-@@ -69,7 +64,7 @@ let
- in rustPlatform.buildRustPackage (commonDerivationAttrs // {
-   cargoBuildFlags = [ "-p" "lldap" "-p" "lldap_migration_tool" "-p" "lldap_set_password" ];
- 
--  patches = commonDerivationAttrs.patches ++ [
-+  patches = [
-     ./0001-parameterize-frontend-location.patch
-   ];
- 
+-Fixes building with Rust 1.80.0.
+-
+-Closes: https://github.com/lldap/lldap/issues/945
+----
+- Cargo.lock | 57 +++++++++++++++++++++++++++++++++++++++---------------
+- 1 file changed, 41 insertions(+), 16 deletions(-)
+-
+-diff --git a/Cargo.lock b/Cargo.lock
+-index a8189acd..f2f9bcb3 100644
+---- a/Cargo.lock
+-+++ b/Cargo.lock
+-@@ -233,7 +233,7 @@ dependencies = [
+-  "serde_urlencoded",
+-  "smallvec",
+-  "socket2",
+-- "time 0.3.19",
+-+ "time 0.3.36",
+-  "url",
+- ]
+- 
+-@@ -395,7 +395,7 @@ dependencies = [
+-  "num-traits",
+-  "rusticata-macros",
+-  "thiserror",
+-- "time 0.3.19",
+-+ "time 0.3.36",
+- ]
+- 
+- [[package]]
+-@@ -799,7 +799,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "e859cd57d0710d9e06c381b550c06e76992472a8c6d527aecd2fc673dcc231fb"
+- dependencies = [
+-  "percent-encoding",
+-- "time 0.3.19",
+-+ "time 0.3.36",
+-  "version_check",
+- ]
+- 
+-@@ -1090,6 +1090,15 @@ dependencies = [
+-  "rusticata-macros",
+- ]
+- 
+-+[[package]]
+-+name = "deranged"
+-+version = "0.3.11"
+-+source = "registry+https://github.com/rust-lang/crates.io-index"
+-+checksum = "b42b6fa04a440b495c8b04d0e71b707c585f83cb9cb28cf8cd0d976c315e31b4"
+-+dependencies = [
+-+ "powerfmt",
+-+]
+-+
+- [[package]]
+- name = "derivative"
+- version = "2.2.0"
+-@@ -2512,7 +2521,7 @@ dependencies = [
+-  "sha2 0.10.6",
+-  "strum",
+-  "thiserror",
+-- "time 0.3.19",
+-+ "time 0.3.36",
+-  "tokio",
+-  "tokio-rustls",
+-  "tokio-stream",
+-@@ -2822,6 +2831,12 @@ dependencies = [
+-  "zeroize",
+- ]
+- 
+-+[[package]]
+-+name = "num-conv"
+-+version = "0.1.0"
+-+source = "registry+https://github.com/rust-lang/crates.io-index"
+-+checksum = "51d515d32fb182ee37cda2ccdcb92950d6a3c2893aa280e540671c2cd0f3b1d9"
+-+
+- [[package]]
+- name = "num-integer"
+- version = "0.1.45"
+-@@ -3141,6 +3156,12 @@ version = "0.3.26"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+- checksum = "6ac9a59f73473f1b8d852421e59e64809f025994837ef743615c6d0c5b305160"
+- 
+-+[[package]]
+-+name = "powerfmt"
+-+version = "0.2.0"
+-+source = "registry+https://github.com/rust-lang/crates.io-index"
+-+checksum = "439ee305def115ba05938db6eb1644ff94165c5ab5e9420d1c1bcedbba909391"
+-+
+- [[package]]
+- name = "ppv-lite86"
+- version = "0.2.17"
+-@@ -3739,9 +3760,9 @@ checksum = "58bc9567378fc7690d6b2addae4e60ac2eeea07becb2c64b9f218b53865cba2a"
+- 
+- [[package]]
+- name = "serde"
+--version = "1.0.152"
+-+version = "1.0.193"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "bb7d1f0d3021d347a83e556fc4683dea2ea09d87bccdf88ff5c12545d89d5efb"
+-+checksum = "25dd9975e68d0cb5aa1120c288333fc98731bd1dd12f561e468ea4728c042b89"
+- dependencies = [
+-  "serde_derive",
+- ]
+-@@ -3769,13 +3790,13 @@ dependencies = [
+- 
+- [[package]]
+- name = "serde_derive"
+--version = "1.0.152"
+-+version = "1.0.193"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "af487d118eecd09402d70a5d72551860e788df87b464af30e5ea6a38c75c541e"
+-+checksum = "43576ca501357b9b071ac53cdc7da8ef0cbd9493d8df094cd821777ea6e894d3"
+- dependencies = [
+-  "proc-macro2",
+-  "quote",
+-- "syn 1.0.109",
+-+ "syn 2.0.32",
+- ]
+- 
+- [[package]]
+-@@ -4361,11 +4382,14 @@ dependencies = [
+- 
+- [[package]]
+- name = "time"
+--version = "0.3.19"
+-+version = "0.3.36"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "53250a3b3fed8ff8fd988587d8925d26a83ac3845d9e03b220b37f34c2b8d6c2"
+-+checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
+- dependencies = [
+-+ "deranged",
+-  "itoa",
+-+ "num-conv",
+-+ "powerfmt",
+-  "serde",
+-  "time-core",
+-  "time-macros",
+-@@ -4373,16 +4397,17 @@ dependencies = [
+- 
+- [[package]]
+- name = "time-core"
+--version = "0.1.0"
+-+version = "0.1.2"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "2e153e1f1acaef8acc537e68b44906d2db6436e2b35ac2c6b42640fff91f00fd"
+-+checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
+- 
+- [[package]]
+- name = "time-macros"
+--version = "0.2.7"
+-+version = "0.2.18"
+- source = "registry+https://github.com/rust-lang/crates.io-index"
+--checksum = "a460aeb8de6dcb0f381e1ee05f1cd56fcf5a5f6eb8187ff3d8f0b11078d38b7c"
+-+checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
+- dependencies = [
+-+ "num-conv",
+-  "time-core",
+- ]
+- 
+-@@ -5131,7 +5156,7 @@ dependencies = [
+-  "oid-registry",
+-  "rusticata-macros",
+-  "thiserror",
+-- "time 0.3.19",
+-+ "time 0.3.36",
+- ]
+- 
+- [[package]]

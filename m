@@ -1,13 +1,13 @@
-From: "yajo" <yajo@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/k3s: add containerdConfigTemplate option
-Date: Thu, 08 Aug 2024 12:22:06 +0000
-Message-ID: <332183.rc1709370271@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 12:25:38 +0000
+Message-ID: <332183.rc1709376740@nixpkgs.nixlore.dev>
 In-Reply-To: <332183.rc1709011282@nixpkgs.nixlore.dev>
 References: <332183@nixpkgs.nixlore.dev> <332183.rc1709011282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#discussion_r1709370271
-X-GitHub-Login: yajo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#discussion_r1709376740
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      out=machine.succeed("cat /var/lib/rancher/k3s/agent/etc/containerd/config.toml")
 > +      assert "MAGIC COMMENT" in out, "the containerd config does not contain the magic comment"
 
-> K3s picks up the `config.toml.tmpl` file and fills in the template to produce `config.toml`. To me that is an "effect" which shows that K3s is receiving the config.
-
-I didn't think about that. Thanks!
+@thomasjm We could test adding container runtimes too. If you are willing, obviously. That way it helps guarantee upgrades won't be silently breaking your use case.

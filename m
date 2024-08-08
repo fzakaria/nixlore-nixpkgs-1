@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] openmpi & pmix: fix build & evaluation on Darwin
-Date: Thu, 08 Aug 2024 12:45:08 +0000
-Message-ID: <333016.c2275733589@nixpkgs.nixlore.dev>
-In-Reply-To: <333016@nixpkgs.nixlore.dev>
-References: <333016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blackmagic-desktop-video,decklink: 14.0.1a2 -> 14.1a1
+Date: Thu, 08 Aug 2024 13:08:40 +0000
+Message-ID: <332599.merged.1723122520@nixpkgs.nixlore.dev>
+In-Reply-To: <332599@nixpkgs.nixlore.dev>
+References: <332599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333016#issuecomment-2275733589
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332599
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-openmpi builds 🎉
+Merged into master as c2c3c5b6723854b350cf837d7ef358f8a3dbaddc.

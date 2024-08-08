@@ -1,36 +1,61 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/6] python312Packages.beniget: modernize
-Date: Thu, 08 Aug 2024 10:43:51 +0000
-Message-ID: <333208.patch.8c63be6c6134@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/6] python312Packages.beniget: 0.4.1 -> 0.4.2.post1
+Date: Thu, 08 Aug 2024 10:43:52 +0000
+Message-ID: <333208.patch.7828a0d8ac3b@nixpkgs.nixlore.dev>
 In-Reply-To: <333208@nixpkgs.nixlore.dev>
 References: <333208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333208/commits/8c63be6c613467ebde11be70400bfe56fcc7d48a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333208/commits/7828a0d8ac3bbacb1112e2a1d290f5d556e7661a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/beniget/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+ .../python-modules/beniget/default.nix        | 22 ++++++++++++++-----
+ 1 file changed, 16 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/development/python-modules/beniget/default.nix b/pkgs/development/python-modules/beniget/default.nix
-index 3e3e104a9062..0ef62fc0573c 100644
+index 0ef62fc0573c..b0dfc690841d 100644
 --- a/pkgs/development/python-modules/beniget/default.nix
 +++ b/pkgs/development/python-modules/beniget/default.nix
-@@ -15,11 +15,12 @@ buildPythonPackage rec {
-     sha256 = "75554b3b8ad0553ce2f607627dad3d95c60c441189875b98e097528f8e23ac0c";
+@@ -1,22 +1,32 @@
+ {
+   lib,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
++  setuptools,
+   gast,
++  pytestCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "beniget";
+-  version = "0.4.1";
+-  format = "setuptools";
++  version = "0.4.2.post1";
++  pyproject = true;
+ 
+-  src = fetchPypi {
+-    inherit pname version;
+-    sha256 = "75554b3b8ad0553ce2f607627dad3d95c60c441189875b98e097528f8e23ac0c";
++  src = fetchFromGitHub {
++    owner = "serge-sans-paille";
++    repo = "beniget";
++    rev = "refs/tags/${version}";
++    hash = "sha256-rNMgCEkI6p9KtLSz/2jVJ9rPeJzxv5rT+Pu6OHM8z70=";
    };
  
--  propagatedBuildInputs = [ gast ];
-+  dependencies = [ gast ];
++  build-system = [ setuptools ];
++
+   dependencies = [ gast ];
  
++  pythonImportsCheck = [ "beniget" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
    meta = {
      description = "Extract semantic information about static Python code";
      homepage = "https://github.com/serge-sans-paille/beniget";
-     license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ ];
-   };
- }

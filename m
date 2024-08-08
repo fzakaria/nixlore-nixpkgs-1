@@ -1,26 +1,18 @@
-From: "bendlas" <bendlas@users.noreply.github.com>
+From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] lldap: rust 1.80 compatibility
-Date: Thu, 08 Aug 2024 20:12:33 +0000
-Message-ID: <333125.rc1710222100@nixpkgs.nixlore.dev>
-In-Reply-To: <333125.rc1709210532@nixpkgs.nixlore.dev>
-References: <333125@nixpkgs.nixlore.dev> <333125.rc1709210532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.highspy: init at 1.7.2
+Date: Thu, 08 Aug 2024 20:13:34 +0000
+Message-ID: <333276.c2276577955@nixpkgs.nixlore.dev>
+In-Reply-To: <333276@nixpkgs.nixlore.dev>
+References: <333276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333125#discussion_r1710222100
-X-GitHub-Login: bendlas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333276#issuecomment-2276577955
+X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ldap/lldap/default.nix b/pkgs/servers/ldap/lldap/default.nix
-> @@ -44,7 +44,8 @@ let
->  
->      patches = [
->        (fetchpatch {
-> -        url = "https://github.com/lldap/lldap/pull/947.patch";
-> +        ## https://github.com/lldap/lldap/pull/947
-> +        url = "https://github.com/lldap/lldap/compare/6aa9303339ac1793b4be9ae01c56a6369a5d77f0...620939be9c8c32f8ace4519cc49a7ac07d88fe87.patch";
+> Isn't there `pkgs/by-name/hi/highs/package.nix` already? What is this doing differently?
 
-That's weird. In a story about that, I specifically remember a GH spokesperson being cited, who said that they might look at restricting what they retain in the future, but do not at this point.
-
-In any case, I've pushed a patch file.
+HiGHS (`pkgs/by-name/hi/highs/package.nix`) is C library. I add python package. It's a Python binding of HiGHS.
+They use same codebase. Maybe I need to use same src (like `inherit (highs) src;`)?

@@ -1,109 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.mplhep: 0.3.50 -> 0.3.51
-Date: Thu, 08 Aug 2024 03:11:17 +0000
-Message-ID: <333145.patch.2775782de63f@nixpkgs.nixlore.dev>
-In-Reply-To: <333145@nixpkgs.nixlore.dev>
-References: <333145@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] Minor LLVM improvements
+Date: Thu, 08 Aug 2024 03:13:00 +0000
+Message-ID: <333146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333145/commits/2775782de63f7589661769a43e16b5a8ddc9f0f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333146
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/mplhep/default.nix         | 48 +++++++++++--------
- 1 file changed, 27 insertions(+), 21 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/mplhep/default.nix b/pkgs/development/python-modules/mplhep/default.nix
-index a9d0fb10eabe..49a7ccd5db2a 100644
---- a/pkgs/development/python-modules/mplhep/default.nix
-+++ b/pkgs/development/python-modules/mplhep/default.nix
-@@ -1,48 +1,54 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
--  hist,
-+  fetchFromGitHub,
-+  setuptools,
-+  setuptools-scm,
-   matplotlib,
-   mplhep-data,
-+  numpy,
-+  packaging,
-+  uhi,
-   pytestCheckHook,
--  pytest-mock,
--  pytest-mpl,
-   scipy,
--  setuptools,
--  setuptools-scm,
--  uhi,
-+  pytest-mpl,
-+  pytest-mock,
-   uproot,
-+  hist,
- }:
- 
- buildPythonPackage rec {
-   pname = "mplhep";
--  version = "0.3.50";
--  format = "pyproject";
-+  version = "0.3.51";
-+  pyproject = true;
- 
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-xHdZdfTiKbDGu6oYIiTd8P/npH2kUjz7s8A9+CBJN0A=";
-+  src = fetchFromGitHub {
-+    owner = "scikit-hep";
-+    repo = "mplhep";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-5uXqBifJNWznXX4l5G79DLvD6VdD8xRBwZJbzp1+HP8=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     setuptools
-     setuptools-scm
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     matplotlib
--    uhi
-     mplhep-data
-+    numpy
-+    packaging
-+    uhi
-   ];
- 
-   nativeCheckInputs = [
--    hist
-     pytestCheckHook
--    pytest-mock
--    pytest-mpl
-     scipy
-+    pytest-mpl
-+    pytest-mock
-     uproot
-+    hist
-   ];
- 
-   disabledTests = [
-@@ -53,10 +59,10 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "mplhep" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Extended histogram plots on top of matplotlib and HEP compatible styling similar to current collaboration requirements (ROOT)";
-     homepage = "https://github.com/scikit-hep/mplhep";
--    license = with licenses; [ mit ];
--    maintainers = with maintainers; [ veprbl ];
-+    license = with lib.licenses; [ mit ];
-+    maintainers = with lib.maintainers; [ veprbl ];
-   };
- }
+Make a few improvements / changes, doesn't make any rebuilds.
+
+- As brought up by @philiptaron on Matrix, `llvmPackages_git` uses `recurseIntoAttrs` after `callPackage`. Since this isn't necessary, remove it.
+- Expose `mkPackage` in `llvmPackagesSets` so other packages / libraries could "import" an unpackaged LLVM version.
+- Add `recurseIntoAttrs` into each LLVM version attr sets for Hydra / NixOS Search.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333146
+base-commit: 154bcb95ad51bc257c2ce4043a725de6ca700ef6

@@ -1,15 +1,19 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] foot: 1.17.2 -> 1.18.1
-Date: Thu, 08 Aug 2024 22:55:41 +0000
-Message-ID: <331804.c2276815334@nixpkgs.nixlore.dev>
-In-Reply-To: <331804@nixpkgs.nixlore.dev>
-References: <331804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] scrcpy: 2.5 -> 2.6.1; migrate to pkgs/by-name
+Date: Thu, 08 Aug 2024 23:00:45 +0000
+Message-ID: <331622.c2276824956@nixpkgs.nixlore.dev>
+In-Reply-To: <331622@nixpkgs.nixlore.dev>
+References: <331622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331804#issuecomment-2276815334
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331622#issuecomment-2276824956
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can you also revert the switch to `finalAttrs`? It is misleading here since the whole idea is to have stuff that is independent of overrides by default (the stimulus file) to save on rebuilds. Consequently, we need to have `version` in the `let` and we gain nothing by using `finalAttrs` except confusing people who've read the source and are wondering why overriding source doesn't change the stimulus stuff.
+Result of `nixpkgs-review pr 331622` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- scrcpy

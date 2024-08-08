@@ -1,15 +1,15 @@
 From: "wegank" <wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pinocchio: 3.0.0 -> 3.1.0
-Date: Wed, 07 Aug 2024 19:44:12 +0000
-Message-ID: <325214.merged.1723059852@nixpkgs.nixlore.dev>
-In-Reply-To: <325214@nixpkgs.nixlore.dev>
-References: <325214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gsl: 2.7.1 -> 2.8
+Date: Thu, 08 Aug 2024 09:06:01 +0000
+Message-ID: <325363.merged.1723107961@nixpkgs.nixlore.dev>
+In-Reply-To: <325363@nixpkgs.nixlore.dev>
+References: <325363@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325214
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325363
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ebcf660cc9db3c92138b7dbcd3fbc8d873dc700.
+Merged into staging-next as 41e6c570143d241387eadb14ce9cf7262fd4ced9.

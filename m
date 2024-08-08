@@ -1,75 +1,79 @@
 From: "emily" <ek@kyouma.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/12] vapoursynth-knlmeanscl: init at unstable-2023-06-05
-Date: Thu, 08 Aug 2024 22:34:39 +0000
-Message-ID: <333321.patch.1e2ee48fb1a3@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/12] vs-nlm-ispc: init at 2
+Date: Thu, 08 Aug 2024 22:34:40 +0000
+Message-ID: <333321.patch.6c04652313cc@nixpkgs.nixlore.dev>
 In-Reply-To: <333321@nixpkgs.nixlore.dev>
 References: <333321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333321/commits/1e2ee48fb1a3dbd82b0ef0df8a50e039e5c12976
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333321/commits/6c04652313ccee8206e934c50b87eff2f0470c1b
 X-GitHub-Login: snaakey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../va/vapoursynth-knlmeanscl/package.nix     | 50 +++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/va/vapoursynth-knlmeanscl/package.nix
+ pkgs/by-name/vs/vs-nlm-ispc/package.nix | 54 +++++++++++++++++++++++++
+ 1 file changed, 54 insertions(+)
+ create mode 100644 pkgs/by-name/vs/vs-nlm-ispc/package.nix
 
-diff --git a/pkgs/by-name/va/vapoursynth-knlmeanscl/package.nix b/pkgs/by-name/va/vapoursynth-knlmeanscl/package.nix
+diff --git a/pkgs/by-name/vs/vs-nlm-ispc/package.nix b/pkgs/by-name/vs/vs-nlm-ispc/package.nix
 new file mode 100644
-index 000000000000..19da73911c04
+index 000000000000..041ada9535a1
 --- /dev/null
-+++ b/pkgs/by-name/va/vapoursynth-knlmeanscl/package.nix
-@@ -0,0 +1,50 @@
++++ b/pkgs/by-name/vs/vs-nlm-ispc/package.nix
+@@ -0,0 +1,54 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchFromGitHub,
-+  meson,
-+  ninja,
++  hostPlatform,
++  cmake,
 +  pkg-config,
-+  boost,
++  ispc,
 +  vapoursynth,
-+  opencl-headers,
-+  ocl-icd,
++  zimg,
 +}:
 +
-+stdenv.mkDerivation {
-+  pname = "vapoursynth-knlmeanscl";
-+  version = "unstable-2023-06-05";
++stdenv.mkDerivation (finalAttrs: {
++  pname = "vs-nlm-ispc";
++  version = "2";
 +
 +  src = fetchFromGitHub {
-+    owner = "Khanattila";
-+    repo = "KNLMeansCL";
-+    rev = "ca424fa91d1e16ec011f7db9c3ba0d1e76ed7850";
-+    hash = "sha256-co8Jaup3bvvJaKw830CqCkAKHRsT5rx/xAYMbGhrMRk=";
++    owner = "AmusementClub";
++    repo = "vs-nlm-ispc";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-lP/6a83Sy+R4umt2GiZnB/to/x6jjGOChgUFQZQUwz4=";
 +  };
 +
 +  nativeBuildInputs = [
-+    meson
-+    ninja
++    cmake
 +    pkg-config
++    ispc
 +  ];
 +
 +  buildInputs = [
-+    boost
 +    vapoursynth
-+    ocl-icd
-+    opencl-headers
++    zimg
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeFeature "CMAKE_ISPC_INSTRUCTION_SETS" (
++      if hostPlatform.isx86_64 then "sse2-i32x4;avx1-i32x4;avx2-i32x8" else "neon-i32x4"
++    ))
++    (lib.cmakeFeature "CMAKE_ISPC_FLAGS" "--opt=fast-math")
 +  ];
 +
 +  postPatch = ''
-+    rm -rf KNLMeansCL/{avi,vapour}synth
-+    sed -E -i '/NLMAvisynth\.(h|cpp)/d' meson.build
++    substituteInPlace CMakeLists.txt \
++      --replace-fail "\''${VS_LIBDIR}" "lib"
 +  '';
 +
 +  meta = {
-+    description = "Plugin for VapourSynth: knlmeanscl";
-+    homepage = "https://github.com/Khanattila/KNLMeansCL";
-+    license = with lib.licenses; [ gpl3Plus ];
++    description = "Plugin for VapourSynth: vs-nlm-ispc";
++    homepage = "https://github.com/AmusementClub/vs-nlm-ispc";
++    license = with lib.licenses; [ gpl3 ];
 +    maintainers = with lib.maintainers; [ snaki ];
-+    platforms = lib.platforms.x86_64;
++    platforms = with lib.platforms; x86_64 ++ aarch64;
 +  };
-+}
++})

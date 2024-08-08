@@ -1,15 +1,18 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "JBUinfo" <JBUinfo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cage: 0.1.5 -> 0.1.5-unstable-2024-07-29; wlroots_0_16: drop
-Date: Thu, 08 Aug 2024 13:19:57 +0000
-Message-ID: <331623.merged.1723123197@nixpkgs.nixlore.dev>
-In-Reply-To: <331623@nixpkgs.nixlore.dev>
-References: <331623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gk-cli: init at 2.1.1
+Date: Thu, 08 Aug 2024 13:53:30 +0000
+Message-ID: <331862.c2275892743@nixpkgs.nixlore.dev>
+In-Reply-To: <331862@nixpkgs.nixlore.dev>
+References: <331862@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331623
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331862#issuecomment-2275892743
+X-GitHub-Login: JBUinfo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4da3c4b075a4038cfdfccb5ba4cc8b19d9623a70.
+Hi @pinage404 !
+We have listened to you from the cli team and we have decided to [release](https://github.com/gitkraken/gk-cli/releases/tag/v2.1.1) an arm6 and an arm7 version (obviously you don't need to include it in this PR, I just wanted to inform you).
+
+We thank you for including us in nixpkgs!!!

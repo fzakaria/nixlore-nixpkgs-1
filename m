@@ -1,15 +1,23 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] jsawk, spidermonkey_102: remove
-Date: Thu, 08 Aug 2024 12:31:00 +0000
-Message-ID: <332855.merged.1723120260@nixpkgs.nixlore.dev>
-In-Reply-To: <332855@nixpkgs.nixlore.dev>
-References: <332855@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] openmpi & pmix: fix build & evaluation on Darwin
+Date: Thu, 08 Aug 2024 12:31:58 +0000
+Message-ID: <333016.c2275707344@nixpkgs.nixlore.dev>
+In-Reply-To: <333016@nixpkgs.nixlore.dev>
+References: <333016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332855
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333016#issuecomment-2275707344
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 74bf8183e8326dcbb409cf0fb1d0bb65ca534e15.
+> @doronbehar do you also want add yourself to the maintainer list of openmpi? 2 are more than 1.
+
+Sure :).
+
+> [2a167e8](https://github.com/NixOS/nixpkgs/commit/2a167e8411e95c0c7667140019598b63ab383427) says:
+
+Thanks again @nim65s for the report :) Now pushed another trial. I'll try to speed things up a bit if you are too busy to respond fast:
+
+@ofborg build openmpi

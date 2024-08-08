@@ -1,42 +1,40 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gotenberg: 8.8.1 -> 8.9.1
+Subject: [PATCH 1/2] python312Packages.container-inspector: 33.0.0 -> 33.0.1
 Date: Thu, 08 Aug 2024 15:17:46 +0000
-Message-ID: <333243.patch.eaa6a1ef0dc1@nixpkgs.nixlore.dev>
-In-Reply-To: <333243@nixpkgs.nixlore.dev>
-References: <333243@nixpkgs.nixlore.dev>
+Message-ID: <333244.patch.071df4279e44@nixpkgs.nixlore.dev>
+In-Reply-To: <333244@nixpkgs.nixlore.dev>
+References: <333244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333243/commits/eaa6a1ef0dc126f47066e921cd226f9833873e74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333244/commits/071df4279e44dafd063bff5172e1edb49d150ff3
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/go/gotenberg/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/container-inspector/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/go/gotenberg/package.nix b/pkgs/by-name/go/gotenberg/package.nix
-index 40cb1e185bbd..e0b900a5a1b9 100644
---- a/pkgs/by-name/go/gotenberg/package.nix
-+++ b/pkgs/by-name/go/gotenberg/package.nix
-@@ -22,16 +22,16 @@ let
- in
- buildGoModule rec {
-   pname = "gotenberg";
--  version = "8.8.1";
-+  version = "8.9.1";
+diff --git a/pkgs/development/python-modules/container-inspector/default.nix b/pkgs/development/python-modules/container-inspector/default.nix
+index 430855c6f03e..b0883e617b0b 100644
+--- a/pkgs/development/python-modules/container-inspector/default.nix
++++ b/pkgs/development/python-modules/container-inspector/default.nix
+@@ -13,7 +13,7 @@
  
-   src = fetchFromGitHub {
-     owner = "gotenberg";
-     repo = "gotenberg";
+ buildPythonPackage rec {
+   pname = "container-inspector";
+-  version = "33.0.0";
++  version = "33.0.1";
+   format = "setuptools";
+ 
+   disabled = pythonOlder "3.6";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "nexB";
+     repo = pname;
      rev = "refs/tags/v${version}";
--    hash = "sha256-vXrSPu/iY6JsOvPKDRdg6TnUjNV7X5GEb5l9bk4lSpY=";
-+    hash = "sha256-y54DtOYIzFAk05TvXFcLdStfAXim3sVHBkW+R8CrtMM=";
+-    hash = "sha256-vtC42yq59vTE+4tF5CSm9zszj8goOP5i6+NMF2n4T1Q=";
++    hash = "sha256-bXJ4UIDVhiU0DurEeRiyLlSUrNRgwoMqAxXxGb/CcJs=";
    };
  
--  vendorHash = "sha256-Hxava/dRQ2TFWrg7fIvRkp3NW61QWmWNEQiBP71wlR8=";
-+  vendorHash = "sha256-BYcdqZ8TNEG6popRt+Dg5xW5Q7RmYvdlV+niUNenRG0=";
- 
-   postPatch = ''
-     find ./pkg -name '*_test.go' -exec sed -i -e 's#/tests#${src}#g' {} \;
+   dontConfigure = true;

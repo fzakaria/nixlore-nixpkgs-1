@@ -1,19 +1,25 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python31{1,2}Packages.subliminal: 2.1.0 -> 2.2.1, python31{1,2}Packages.enzyme: 0.4.1 -> 0.5.2, python31{1,2}Packages.pysubs2: 1.6.1 -> 1.7.3
-Date: Thu, 08 Aug 2024 08:00:32 +0000
-Message-ID: <333098.c2275194689@nixpkgs.nixlore.dev>
-In-Reply-To: <333098@nixpkgs.nixlore.dev>
-References: <333098@nixpkgs.nixlore.dev>
+Subject: Package request: ab-download-manager
+Date: Thu, 08 Aug 2024 08:08:17 +0000
+Message-ID: <333181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333098#issuecomment-2275194689
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333181
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I addressed all comments (fixed the specific ones, separated out `nixfmt` executions into separate commits, changed the PR title).
+**Project description**
 
-Also the nixfmt commits should start with the same prefix. Read please:
+A modern, visually appealing GUI download manager with many features, theming options, and browser integration.
 
-https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#commit-conventions
+**Metadata**
+
+* homepage URL: https://abdownloadmanager.com/
+* source URL: https://github.com/amir1376/ab-download-manager
+* license: apache-2.0
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333181

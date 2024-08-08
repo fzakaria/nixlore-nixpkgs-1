@@ -1,21 +1,28 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treefmt2: 2.0.3 -> 2.0.4
-Date: Thu, 08 Aug 2024 10:06:53 +0000
-Message-ID: <333200.c2275444509@nixpkgs.nixlore.dev>
-In-Reply-To: <333200@nixpkgs.nixlore.dev>
-References: <333200@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] lldap: rust 1.80 compatibility
+Date: Thu, 08 Aug 2024 10:08:40 +0000
+Message-ID: <333125.rc1709134787@nixpkgs.nixlore.dev>
+In-Reply-To: <333125.rc1709015324@nixpkgs.nixlore.dev>
+References: <333125@nixpkgs.nixlore.dev> <333125.rc1709015324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333200#issuecomment-2275444509
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333125#discussion_r1709134787
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333200` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/ldap/lldap/default.nix b/pkgs/servers/ldap/lldap/default.nix
+> @@ -20,28 +20,31 @@ let
+> [...]
+> +
+> +  frontend = rustPlatform.buildRustPackage (commonDerivationAttrs // {
+> +    pname = commonDerivationAttrs.pname + "-frontend";
+> +
+>      # `Cargo.lock` has git dependencies, meaning can't use `cargoHash`
+>      cargoLock = {
+> -      lockFile = ./Cargo.lock;
+> +      lockFile = ./Cargo.original.lock;
 
-  1 package built:
-
-- treefmt2
-
-Tested basic functionality.
+I thought I did explain this in the summary, no?
+Though it seems @alyssais found a way ...

@@ -1,12 +1,12 @@
 From: "Marcus Ramberg" <marcus@means.no>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/24] perlPackages.MooseXGetopt: 0.75 -> 0.76
-Date: Thu, 08 Aug 2024 19:57:06 +0000
-Message-ID: <333286.patch.aec989ad30d4@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/24] perlPackages.FileLoadLines: 1.021 -> 1.046
+Date: Thu, 08 Aug 2024 19:57:07 +0000
+Message-ID: <333286.patch.78ec617b3aa8@nixpkgs.nixlore.dev>
 In-Reply-To: <333286@nixpkgs.nixlore.dev>
 References: <333286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333286/commits/aec989ad30d4c9bd4275a949e4e5bcd9355350dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333286/commits/78ec617b3aa8dd85d401c1e872d70cac89206b51
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,20 +17,20 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index f668c94da9d1..1395b52fa69f 100644
+index 1395b52fa69f..5b81c82f3c37 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -17561,10 +17561,10 @@ with self; {
+@@ -9989,10 +9989,10 @@ with self; {
  
-   MooseXGetopt = buildPerlModule {
-     pname = "MooseX-Getopt";
--    version = "0.75";
-+    version = "0.76";
+   FileLoadLines = buildPerlPackage {
+     pname = "File-LoadLines";
+-    version = "1.021";
++    version = "1.046";
      src = fetchurl {
--      url = "mirror://cpan/authors/id/E/ET/ETHER/MooseX-Getopt-0.75.tar.gz";
--      hash = "sha256-Y/O+W7K8OB6eSLW5XAMw8hcYtmVuj/sZyZ0u4KwU68g=";
-+      url = "mirror://cpan/authors/id/E/ET/ETHER/MooseX-Getopt-0.76.tar.gz";
-+      hash = "sha256-/4cxvSsd+DNH37av6coVwE0uzYsojleT0JXq+Va2sCg=";
+-      url = "mirror://cpan/authors/id/J/JV/JV/File-LoadLines-1.021.tar.gz";
+-      hash = "sha256-mOQS98aSYRNPNLh4W926sxVrj0UlU9u1tWytaDuG//A=";
++      url = "mirror://cpan/authors/id/J/JV/JV/File-LoadLines-1.046.tar.gz";
++      hash = "sha256-ebmx0HqFLHJaR/YEa3V9HXDKOvrWP6J6CHCHQ23XK8I=";
      };
-     buildInputs = [ ModuleBuildTiny MooseXStrictConstructor PathTiny TestDeep TestFatal TestNeeds TestTrap TestWarnings ];
-     propagatedBuildInputs = [ GetoptLongDescriptive MooseXRoleParameterized ];
+     buildInputs = [ TestException ];
+     meta = {

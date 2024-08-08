@@ -1,42 +1,30 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-binstall: 1.6.9 -> 1.10.2
-Date: Thu, 08 Aug 2024 22:45:07 +0000
-Message-ID: <333322.patch.c834ad683c10@nixpkgs.nixlore.dev>
-In-Reply-To: <333322@nixpkgs.nixlore.dev>
-References: <333322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.trimesh: 4.4.3 -> 4.4.4
+Date: Thu, 08 Aug 2024 23:10:24 +0000
+Message-ID: <333313.c2276863716@nixpkgs.nixlore.dev>
+In-Reply-To: <333313@nixpkgs.nixlore.dev>
+References: <333313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333322/commits/c834ad683c1055bb1053508b8ee0acdee2fad1d7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333313#issuecomment-2276863716
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-binstall/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 333313` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/tools/rust/cargo-binstall/default.nix b/pkgs/development/tools/rust/cargo-binstall/default.nix
-index ed32060f7f21..60f598bca146 100644
---- a/pkgs/development/tools/rust/cargo-binstall/default.nix
-+++ b/pkgs/development/tools/rust/cargo-binstall/default.nix
-@@ -11,16 +11,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-binstall";
--  version = "1.6.9";
-+  version = "1.10.2";
- 
-   src = fetchFromGitHub {
-     owner = "cargo-bins";
-     repo = "cargo-binstall";
-     rev = "v${version}";
--    hash = "sha256-gByMCbh/RswZFrGY176PcZbBeHRsD0mv8Om4xQ/1wTo=";
-+    hash = "sha256-/VBuRrTrqmLZDnSpuQLpD1wCLGlOViWJQ54YCSkqlvU=";
-   };
- 
--  cargoHash = "sha256-GPDDKFM2dxsjQcrNK7y2lydnqGnFBUMcDJZ420jmzlo=";
-+  cargoHash = "sha256-zg10wTrEwPd/fa4S4YIuhUnxRFaG+/+kuDxKQrBPnb4=";
- 
-   nativeBuildInputs = [
-     pkg-config
+  1 package failed to build:
+
+- cura
+
+  8 packages built:
+
+- python311Packages.pyrender
+- python311Packages.pyrender.dist
+- python311Packages.trimesh
+- python311Packages.trimesh.dist
+- python312Packages.pyrender
+- python312Packages.pyrender.dist
+- python312Packages.trimesh
+- python312Packages.trimesh.dist

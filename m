@@ -1,25 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Update octoprint plugins
-Date: Tue, 06 Aug 2024 04:25:28 +0000
-Message-ID: <319931.c2270355665@nixpkgs.nixlore.dev>
-In-Reply-To: <319931@nixpkgs.nixlore.dev>
-References: <319931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] create-dmg: init 1.2.2
+Date: Thu, 08 Aug 2024 11:50:32 +0000
+Message-ID: <319628.c2275628712@nixpkgs.nixlore.dev>
+In-Reply-To: <319628@nixpkgs.nixlore.dev>
+References: <319628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319931#issuecomment-2270355665
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628#issuecomment-2275628712
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey, thanks for taking a look. I think it makes more sense to me to keep the formatting the same across the plugins as well as keeping it the same as the plugin's official repo.
-
-I completely understand your reasoning and motivation! However there still should be some changes to keep thinks consistent across `nixpkgs`:
-
-- No period at the end of a description
-- _Short_ description. Please just one sentence
-- Not start with an article
-
-It is fine if you reword upstreams description. It should reflect what the plugin does, but this not have to be a word-by-word copy of the description upstream. Also I'm fine if you do not want the keep the `longDescription` in `obico`
-
-For reference, there are attempts to normalize these things across `nixpkgs` (eg #317959) and also these recommendations are mentioned here https://github.com/NixOS/nixpkgs/tree/master/pkgs#meta-attributes so I'm inclined to "do it right" the first time.
+@heywoodlh Are you still interested in pursuing this PR?

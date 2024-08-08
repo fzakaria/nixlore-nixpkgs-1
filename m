@@ -1,48 +1,97 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.cffsubr: 0.2.9.post1 -> 0.3.0
-Date: Thu, 08 Aug 2024 13:46:24 +0000
-Message-ID: <333230@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.cffsubr: 0.2.9.post1 -> 0.3.0
+Date: Thu, 08 Aug 2024 13:46:25 +0000
+Message-ID: <333230.patch.35701f5c986f@nixpkgs.nixlore.dev>
+In-Reply-To: <333230@nixpkgs.nixlore.dev>
+References: <333230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333230
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333230/commits/35701f5c986f3594f12119f1ac1d54dbaf827516
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Changelog: https://github.com/adobe-type-tools/cffsubr/releases/tag/v0.3.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cffsubr/default.nix        | 43 +++++++++++--------
+ 1 file changed, 26 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333230
-base-commit: d7f5a4cce37ab3043913b30b593f868968893480
+diff --git a/pkgs/development/python-modules/cffsubr/default.nix b/pkgs/development/python-modules/cffsubr/default.nix
+index 2498e6b5a751..c9642235e37e 100644
+--- a/pkgs/development/python-modules/cffsubr/default.nix
++++ b/pkgs/development/python-modules/cffsubr/default.nix
+@@ -1,40 +1,48 @@
+ {
+   stdenv,
+   lib,
++  afdko,
+   buildPythonPackage,
+-  fetchpatch,
++  cmake,
++  distutils,
+   fetchPypi,
+   fonttools,
++  ninja,
+   pytestCheckHook,
++  scikit-build,
++  setuptools,
+   setuptools-scm,
+-  wheel,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "cffsubr";
+-  version = "0.2.9.post1";
+-  format = "pyproject";
++  version = "0.3.0";
++  pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-azFBLc9JyPqEZkvahn4u3cVbb+b6aW/yU8TxOp/y/Fw=";
++    hash = "sha256-d0UVC9uBZ5+s3RHB87hwlsT029SVfo/Ou4jEVoeVLvs=";
+   };
+ 
+-  patches = [
+-    # https://github.com/adobe-type-tools/cffsubr/pull/23
+-    (fetchpatch {
+-      name = "remove-setuptools-git-ls-files.patch";
+-      url = "https://github.com/adobe-type-tools/cffsubr/commit/887a6a03b1e944b82fcb99b797fbc2f3a64298f0.patch";
+-      hash = "sha256-LuyqBtDrKWwCeckr+YafZ5nfVw1XnELwFI6X8bGomhs=";
+-    })
+-  ];
+-
+-  nativeBuildInputs = [
++  postPatch = ''
++    substituteInPlace setup.py \
++      --replace-fail 'afdko_output_dir = os.path.join(afdko_root_dir, "build", "bin")' \
++                     'afdko_output_dir = "${lib.getBin afdko}/bin"' \
++      --replace-fail 'build_cmd=build_release_cmd' 'build_cmd="true"'
++  '';
++
++  build-system = [
++    cmake
++    distutils
++    ninja
++    scikit-build
++    setuptools
+     setuptools-scm
+-    wheel
+   ];
+ 
+-  propagatedBuildInputs = [ fonttools ];
++  dontUseCmakeConfigure = true;
++
++  dependencies = [ fonttools ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+@@ -42,6 +50,7 @@ buildPythonPackage rec {
+ 
+   meta = with lib; {
+     broken = stdenv.isDarwin;
++    changelog = "https://github.com/adobe-type-tools/cffsubr/releases/tag/v${version}";
+     description = "Standalone CFF subroutinizer based on AFDKO tx";
+     mainProgram = "cffsubr";
+     homepage = "https://github.com/adobe-type-tools/cffsubr";

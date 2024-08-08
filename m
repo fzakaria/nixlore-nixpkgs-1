@@ -1,51 +1,117 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "renesat" <self@renesat.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.highspy: init at 1.7.2
-Date: Thu, 08 Aug 2024 18:13:56 +0000
-Message-ID: <333276@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.highspy: init at 1.7.2
+Date: Thu, 08 Aug 2024 18:13:57 +0000
+Message-ID: <333276.patch.5290d7a267c8@nixpkgs.nixlore.dev>
+In-Reply-To: <333276@nixpkgs.nixlore.dev>
+References: <333276@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333276
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333276/commits/5290d7a267c898e6e5717a72bd80914c0fe2f027
 X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-HiGHS - Linear optimization software
-
-Link: https://github.com/ERGO-Code/HiGHS
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/highspy/default.nix        | 45 +++++++++++++++++++
+ .../python-modules/qpsolvers/default.nix      |  6 ++-
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 51 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/development/python-modules/highspy/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333276
-base-commit: 6790632b4c51bf2ab175de8de0302b54259285fe
+diff --git a/pkgs/development/python-modules/highspy/default.nix b/pkgs/development/python-modules/highspy/default.nix
+new file mode 100644
+index 000000000000..6d1847d100dd
+--- /dev/null
++++ b/pkgs/development/python-modules/highspy/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  pytestCheckHook,
++  pythonOlder,
++  scikit-build-core,
++  pybind11,
++  numpy,
++  cmake,
++  ninja,
++  pathspec,
++  highs,
++}:
++buildPythonPackage {
++  pname = "highspy";
++  version = highs.version;
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  inherit (highs) src;
++
++  build-system = [
++    cmake
++    ninja
++    pathspec
++    scikit-build-core
++    pybind11
++  ];
++
++  dontUseCmakeConfigure = true;
++
++  dependencies = [ numpy ];
++
++  pythonImportsCheck = [ "highspy" ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  meta = with lib; {
++    description = "Linear optimization software";
++    homepage = "https://github.com/ERGO-Code/HiGHS";
++    license = licenses.mit;
++    maintainers = with maintainers; [ renesat ];
++  };
++}
+diff --git a/pkgs/development/python-modules/qpsolvers/default.nix b/pkgs/development/python-modules/qpsolvers/default.nix
+index af4bdcacb252..468099e7b59e 100644
+--- a/pkgs/development/python-modules/qpsolvers/default.nix
++++ b/pkgs/development/python-modules/qpsolvers/default.nix
+@@ -16,6 +16,7 @@
+   osqp,
+   quadprog,
+   scs,
++  highspy,
+ }:
+ buildPythonPackage rec {
+   pname = "qpsolvers";
+@@ -45,7 +46,7 @@ buildPythonPackage rec {
+     daqp = [ daqp ];
+     ecos = [ ecos ];
+     gurobi = [ gurobipy ];
+-    # highs = [ highspy ];
++    highs = [ highspy ];
+     # mosek = [ cvxopt mosek ];
+     osqp = [ osqp ];
+     # piqp = [ piqp ];
+@@ -59,8 +60,9 @@ buildPythonPackage rec {
+         clarabel
+         cvxopt
+         daqp
+-        ecos # highs
+         osqp # piqp proxqp qpalm
++        ecos
++        highs
+         quadprog
+         scs
+       ];
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7010d1d8a410..b0fd485b0fbf 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5545,6 +5545,8 @@ self: super: with self; {
+ 
+   highdicom = callPackage ../development/python-modules/highdicom { };
+ 
++  highspy = callPackage ../development/python-modules/highspy { };
++
+   hid = callPackage ../development/python-modules/hid {
+     inherit (pkgs) hidapi;
+   };

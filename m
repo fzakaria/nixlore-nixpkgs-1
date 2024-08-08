@@ -1,27 +1,31 @@
 From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] goxlr-utility: 1.1.1 -> 1.1.1-unstable-2024-08-06
-Date: Thu, 08 Aug 2024 11:13:29 +0000
-Message-ID: <332757.rc1709246956@nixpkgs.nixlore.dev>
-In-Reply-To: <332757.rc1709005688@nixpkgs.nixlore.dev>
-References: <332757@nixpkgs.nixlore.dev> <332757.rc1709005688@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 11:17:24 +0000
+Message-ID: <332757.rc1709257776@nixpkgs.nixlore.dev>
+In-Reply-To: <332757.rc1709002999@nixpkgs.nixlore.dev>
+References: <332757@nixpkgs.nixlore.dev> <332757.rc1709002999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332757#discussion_r1709246956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332757#discussion_r1709257776
 X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/audio/goxlr-utility.nix b/nixos/modules/services/audio/goxlr-utility.nix
-> @@ -28,19 +28,29 @@ with lib;
+> diff --git a/pkgs/tools/audio/goxlr-utility/default.nix b/pkgs/tools/audio/goxlr-utility/default.nix
+> @@ -5,34 +5,35 @@
 > [...]
-> +      goxlr-autostart = pkgs.stdenv.mkDerivation {
-> +        name = "autostart-goxlr-daemon";
-> +        priority = 5;
-> +
-> +        buildCommand = ''
-> +          mkdir -p $out/etc/xdg/autostart
-> +          cp ${cfg.package}/share/applications/goxlr-utility.desktop $out/etc/xdg/autostart/goxlr-daemon.desktop
-> +          chmod +rw $out/etc/xdg/autostart/goxlr-daemon.desktop
+> +, openssl
+> +, speechd
+>  }:
+>  
+>  rustPlatform.buildRustPackage rec {
+>    pname = "goxlr-utility";
+> -  version = "1.1.1";
+> +  version = "2024-08-06";
 
-This was straight from https://github.com/NixOS/nixpkgs/blob/master/pkgs/build-support/make-startupitem/default.nix#L25 but seems unlikely that the read bit wouldn't already be set so I don't mind the change.
+Ah, that's interesting, I had seen messages about "if it's not a versioned release you should version with the date the commit is from", but had missed this part:
+
+```
+If a package is a commit from a repository without a version assigned, then the version attribute should be the latest upstream version preceding that commit, followed by -unstable- and the date of the (fetched) commit. The date must be in "YYYY-MM-DD" format.
+```

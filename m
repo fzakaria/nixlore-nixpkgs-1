@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hare: use _experimental-update-script-combinators
-Date: Thu, 08 Aug 2024 20:39:09 +0000
-Message-ID: <333278.c2276614477@nixpkgs.nixlore.dev>
-In-Reply-To: <333278@nixpkgs.nixlore.dev>
-References: <333278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fix: incorrect path of the hypr-dynamic-cursor lib
+Date: Thu, 08 Aug 2024 20:39:10 +0000
+Message-ID: <333233.c2276614515@nixpkgs.nixlore.dev>
+In-Reply-To: <333233@nixpkgs.nixlore.dev>
+References: <333233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333278#issuecomment-2276614477
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333233#issuecomment-2276614515
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-have you tested `_experimental-update-script-combinators.sequence` ?
+PRs merged into master take a few days to land in nixos-unstable, so you don't need to do anything else. Thanks for contributing!

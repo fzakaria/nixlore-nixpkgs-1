@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos-rebuild failure
-Date: Tue, 06 Aug 2024 21:50:56 +0000
-Message-ID: <286670.closed.1722981056@nixpkgs.nixlore.dev>
-In-Reply-To: <286670@nixpkgs.nixlore.dev>
-References: <286670@nixpkgs.nixlore.dev>
+Subject: Re: `image.repart` is not reproducible
+Date: Thu, 08 Aug 2024 14:25:08 +0000
+Message-ID: <286969.c2275965163@nixpkgs.nixlore.dev>
+In-Reply-To: <286969@nixpkgs.nixlore.dev>
+References: <286969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286670
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/286969#issuecomment-2275965163
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This particular issue should be fixed, as you said. I think there still are other reproducibility issues, but they affect only specific filesystems, and thus are unrelated to this issue. Going to close this one. Thanks for your help people!

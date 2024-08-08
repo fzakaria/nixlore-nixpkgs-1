@@ -1,59 +1,84 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] canaille: init at 0.0.56, add module
-Date: Thu, 08 Aug 2024 13:23:16 +0000
-Message-ID: <333225@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python3Packages.pytest-smtpd: init at 0.1.0
+Date: Thu, 08 Aug 2024 13:23:17 +0000
+Message-ID: <333225.patch.59b9f8f6a5d4@nixpkgs.nixlore.dev>
+In-Reply-To: <333225@nixpkgs.nixlore.dev>
+References: <333225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225/commits/59b9f8f6a5d425b4a25513cca40566f26e385fba
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The module is already usable and can be deployed as can be seen here: https://canaille.erictapen.name
-
-~~Most of the options are missing currently, and it would be nice to have a working deployment check in the NixOS test.~~
-
-Addresses:
-- https://github.com/ngi-nix/projects/issues/2121
-- https://gitlab.com/yaal/canaille/-/issues/190
-
-~~I'll plan to get this into reviewable shape beginning next week.~~ :heavy_check_mark:
-
-Pinging people involved so far: @azmeuk @Janik-Haag @fricklerhandwerk (@soupglasses because I used parts of your package definition and you seem to be involved)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pytest-smtpd/default.nix   | 45 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 47 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pytest-smtpd/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333225
-base-commit: 572588c4e42c0d3a5544a3004ea8298246176c4c
+diff --git a/pkgs/development/python-modules/pytest-smtpd/default.nix b/pkgs/development/python-modules/pytest-smtpd/default.nix
+new file mode 100644
+index 000000000000..9563441880b9
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-smtpd/default.nix
+@@ -0,0 +1,45 @@
++{
++  lib,
++  buildPythonPackage,
++  pythonOlder,
++  fetchFromGitHub,
++  hatchling,
++  pytest,
++  smtpdfix,
++  pytestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "pytest-smtpd";
++  version = "0.1.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
++
++  # Pypi tarball doesn't include tests/
++  src = fetchFromGitHub {
++    owner = "bebleo";
++    repo = "pytest-smtpd";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Vu2D2hfxBYxgXQ4Gjr+jFpac9fjpLL2FftBhnqrcQaA=";
++  };
++
++  build-system = [ hatchling ];
++
++  dependencies = [
++    smtpdfix
++  ];
++
++  buildInputs = [ pytest ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pythonImportsCheck = [ "pytest_smtpd" ];
++
++  meta = with lib; {
++    description = "Pytest fixture that creates an SMTP server";
++    homepage = "https://github.com/bebleo/pytest-smtpd";
++    license = licenses.mit;
++    maintainers = with maintainers; [ erictapen ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9e898838e9c6..716c7ab9eed7 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -12792,6 +12792,8 @@ self: super: with self; {
+ 
+   pytest-shutil = callPackage ../development/python-modules/pytest-shutil { };
+ 
++  pytest-smtpd = callPackage ../development/python-modules/pytest-smtpd { };
++
+   pytest-spec = callPackage ../development/python-modules/pytest-spec { };
+ 
+   python-status = callPackage ../development/python-modules/python-status { };

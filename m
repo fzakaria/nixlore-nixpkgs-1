@@ -1,29 +1,27 @@
 From: "tembleking" <tembleking@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sysdig-cli-scanner: init at 1.13.2
-Date: Thu, 08 Aug 2024 14:34:53 +0000
-Message-ID: <332501.rc1709650981@nixpkgs.nixlore.dev>
-In-Reply-To: <332501.rc1709506527@nixpkgs.nixlore.dev>
-References: <332501@nixpkgs.nixlore.dev> <332501.rc1709506527@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 14:36:12 +0000
+Message-ID: <332501.rc1709653819@nixpkgs.nixlore.dev>
+In-Reply-To: <332501.rc1709409432@nixpkgs.nixlore.dev>
+References: <332501@nixpkgs.nixlore.dev> <332501.rc1709409432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332501#discussion_r1709650981
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332501#discussion_r1709653819
 X-GitHub-Login: tembleking
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/sysdig-cli-scanner/package.nix b/pkgs/by-name/sy/sysdig-cli-scanner/package.nix
-> @@ -0,0 +1,55 @@
+> diff --git a/pkgs/by-name/sy/sysdig-cli-scanner/update.sh b/pkgs/by-name/sy/sysdig-cli-scanner/update.sh
+> @@ -0,0 +1,54 @@
 > [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -D $src $out/bin/sysdig-cli-scanner
-> +
-> +    wrapProgram $out/bin/sysdig-cli-scanner \
-> +      --add-flags --dbpath="/tmp/sysdig-cli-scanner/"
+> +  echo "{" > "$VERSIONS_FILE"
+> +  echo "  version = \"${LATEST_VERSION}\";" >> "$VERSIONS_FILE"
+> +  for os in "${SUPPORTED_OPERATING_SYSTEMS[@]}"; do
+> +    for arch in "${SUPPORTED_ARCHITECTURES[@]}"; do
+> +      formatted_arch=$(formatArchitectureForURL "$arch")
+> +      download_url="https://download.sysdig.com/scanning/bin/sysdig-cli-scanner/${LATEST_VERSION}/${os}/${formatted_arch}/sysdig-cli-scanner"
+> +      file_hash=$(fetchFileHash "$download_url")
+> +      appendToVersionsFile "$arch" "$os" "$download_url" "$file_hash"
 
-If `dbpath` is not specified, it tries to use the same path of the binary, which is the path under `/nix/store`, which is not writable, and therefore it fails to run.
-
-Users using a tmpfs under `/tmp` should not have any problem, the DB is updated every 12 hours so it has to be replaced anyways after some time. I can modify it to use `~/.cache/sysdig-cli-scanner` instead if you think that's better.
+Sounds very good, seems a good change to have.

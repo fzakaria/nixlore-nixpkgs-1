@@ -1,70 +1,49 @@
-From: "Coutinho de Souza" <dev@onemoresuza.com>
+From: "renesat" <renesat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] hare: use _experimental-update-script-combinators
-Date: Thu, 08 Aug 2024 18:59:35 +0000
-Message-ID: <333278.patch.8cd47cdd7d95@nixpkgs.nixlore.dev>
-In-Reply-To: <333278@nixpkgs.nixlore.dev>
-References: <333278@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] imgbrd-grabber: fix build
+Date: Thu, 08 Aug 2024 19:01:51 +0000
+Message-ID: <333279@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333278/commits/8cd47cdd7d95c012b7968de693612eba6548ea0a
-X-GitHub-Login: onemoresuza
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333279
+X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/hare/package.nix  |  2 --
- pkgs/by-name/ha/harec/package.nix | 15 ++++++++++++++-
- 2 files changed, 14 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/ha/hare/package.nix b/pkgs/by-name/ha/hare/package.nix
-index c809d73c3897..763d8638fd58 100644
---- a/pkgs/by-name/ha/hare/package.nix
-+++ b/pkgs/by-name/ha/hare/package.nix
-@@ -3,7 +3,6 @@
-   stdenv,
-   fetchFromSourcehut,
-   harec,
--  gitUpdater,
-   scdoc,
-   tzdata,
-   mailcap,
-@@ -154,7 +153,6 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru = {
--    updateScript = gitUpdater { };
-     tests =
-       lib.optionalAttrs enableCrossCompilation {
-         crossCompilation = callPackage ./cross-compilation-tests.nix { hare = finalAttrs.finalPackage; };
-diff --git a/pkgs/by-name/ha/harec/package.nix b/pkgs/by-name/ha/harec/package.nix
-index 692ea76cb89e..c80e8cb0126b 100644
---- a/pkgs/by-name/ha/harec/package.nix
-+++ b/pkgs/by-name/ha/harec/package.nix
-@@ -1,4 +1,5 @@
- {
-+  _experimental-update-script-combinators,
-   fetchFromSourcehut,
-   gitUpdater,
-   lib,
-@@ -52,7 +53,19 @@ stdenv.mkDerivation (finalAttrs: {
-   '';
- 
-   passthru = {
--    updateScript = gitUpdater { };
-+    updateScript = _experimental-update-script-combinators.sequence (
-+      builtins.map (item: item.command) [
-+        (gitUpdater {
-+          attrPath = "harec";
-+          ignoredVersions = [ "-rc[0-9]{1,}" ];
-+        })
-+        (gitUpdater {
-+          attrPath = "hare";
-+          url = "https://git.sr.ht/~sircmpwn/hare";
-+          ignoredVersions = [ "-rc[0-9]{1,}" ];
-+        })
-+      ]
-+    );
-     # To be kept in sync with the hare package.
-     inherit qbe;
-   };
+Fix cmake build error (same as this https://github.com/Bionus/imgbrd-grabber/issues/3258) Need to add NetworkAuth dependency to gui CMakeLists.txt.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [X] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333279
+base-commit: 92d9df3af6b892b94fdb54b2027dab9ef1fa6f6c

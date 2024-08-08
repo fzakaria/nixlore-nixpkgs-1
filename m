@@ -1,27 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] codecrafters-cli: init at 34
-Date: Thu, 08 Aug 2024 06:35:04 +0000
-Message-ID: <332505.rc1708742500@nixpkgs.nixlore.dev>
-In-Reply-To: <332505.rc1708685244@nixpkgs.nixlore.dev>
-References: <332505@nixpkgs.nixlore.dev> <332505.rc1708685244@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mesa: 24.1.6 -> 24.2.1, now with 100% less Libgbm Thing(tm)
+Date: Thu, 08 Aug 2024 07:42:06 +0000
+Message-ID: <332413.c2275160500@nixpkgs.nixlore.dev>
+In-Reply-To: <332413@nixpkgs.nixlore.dev>
+References: <332413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332505#discussion_r1708742500
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332413#issuecomment-2275160500
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/co/codecrafters-cli/package.nix b/pkgs/by-name/co/codecrafters-cli/package.nix
-> @@ -0,0 +1,53 @@
-> [...]
-> +    # needed at build time. Use the `.git` directory to retrieve the
-> +    # commit SHA, and remove the directory afterwards since it is not needed
-> +    # after that.
-> +    leaveDotGit = true;
-> +    postFetch = ''
-> +      cd "$out"
-> +      git rev-parse HEAD | cut --characters=1-7 > $out/COMMIT
-> +      find "$out" -name .git -print0 | xargs -0 rm -rf
+xwayland fails to build:
 
-Feel free to keep as is, yet I think `rm` is likely (much) more performant and I'm genuinely curious for what reasons the `find… | xargs` approach is used, tbh I'm a bit stumped 🙂
+```
+[447/447] Linking target hw/xwayland/Xwayland
+FAILED: hw/xwayland/Xwayland 
+gcc  -o hw/xwayland/Xwayland hw/xwayland/Xwayland.p/meson-generated_relative-pointer-unstable-v1-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_pointer-constraints-unstable-v1-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_pointer-gestures-unstable-v1-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_tablet-unstable-v2-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_xwayland-keyboard-grab-unstable-v1-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_xdg-output-unstable-v1-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_linux-dmabuf-unstable-v1-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_viewporter-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_xdg-shell-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_drm-lease-v1-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_keyboard-shortcuts-inhibit-unstable-v1-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_xwayland-shell-v1-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_tearing-control-v1-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_fractional-scale-v1-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_linux-drm-syncobj-v1-protocol.c.o hw/xwayland/Xwayland.p/meson-generated_drm-protocol.c.o hw/xwayland/Xwayland.p/xwayland.c.o hw/xwayland/Xwayland.p/xwayland-input.c.o hw/xwayland/Xwayland.p/xwayland-cursor.c.o hw/xwayland/Xwayland.p/xwayland-drm-lease.c.o hw/xwayland/Xwayland.p/xwayland-pixmap.c.o hw/xwayland/Xwayland.p/xwayland-present.c.o hw/xwayland/Xwayland.p/xwayland-screen.c.o hw/xwayland/Xwayland.p/xwayland-shm.c.o hw/xwayland/Xwayland.p/xwayland-output.c.o hw/xwayland/Xwayland.p/xwayland-cvt.c.o hw/xwayland/Xwayland.p/xwayland-vidmode.c.o hw/xwayland/Xwayland.p/xwayland-window.c.o hw/xwayland/Xwayland.p/xwayland-window-buffers.c.o hw/xwayland/Xwayland.p/.._.._mi_miinitext.c.o hw/xwayland/Xwayland.p/xwayland-xtest.c.o hw/xwayland/Xwayland.p/xwayland-glamor.c.o hw/xwayland/Xwayland.p/xwayland-dmabuf.c.o hw/xwayland/Xwayland.p/xwayland-glamor-gbm.c.o hw/xwayland/Xwayland.p/xwayland-glamor-xv.c.o -Wl,--as-needed -Wl,--no-undefined -fvisibility=hidden -Wl,--start-group dix/liblibxserver_main.a glamor/libglamor.a fb/liblibxserver_fb.a mi/liblibxserver_mi.a dix/liblibxserver_dix.a composite/liblibxserver_composite.a damageext/liblibxserver_damageext.a dbe/liblibxserver_dbe.a randr/liblibxserver_randr.a miext/damage/liblibxserver_miext_damage.a render/liblibxserver_render.a present/liblibxserver_present.a Xext/liblibxserver_xext.a miext/sync/liblibxserver_miext_sync.a xfixes/liblibxserver_xfixes.a Xi/liblibxserver_xi.a xkb/liblibxserver_xkb.a record/liblibxserver_record.a os/liblibxserver_os.a os/liblibxlibc.a dri3/liblibxserver_dri3.a Xext/liblibxserver_xext_vidmode.a xkb/liblibxserver_xkb_stubs.a Xi/liblibxserver_xi_stubs.a glx/liblibxserver_glx.a glx/liblibglxvnd.a /nix/store/0zmji8sw3jm1j4akllcwc6g7i8cilyza-systemd-256.2/lib/libsystemd.so /nix/store/65jrlvybibj5hc1dg93p540ajqp9spnp-pixman-0.43.4/lib/libpixman-1.so /nix/store/53ra2xc82ayzh80bxf4m2iw5479aiy4v-libxkbfile-1.1.3/lib/libxkbfile.so /nix/store/apdf947wc488gp3xrw3clx89ll742abc-libXfont2-2.0.6/lib/libXfont2.so /nix/store/5y3sa1zg076nfgr0ihp71ia2ykk1160y-libXdmcp-1.1.5/lib/libXdmcp.so /nix/store/wkz8w1jhaw53lc4h3190lvnwnvn3jm7l-libunwind-1.8.1/lib/libunwind.so /nix/store/hgvky83ijhl0fl625g4hwllwzmpdnksl-wayland-1.23.0/lib/libwayland-client.so /nix/store/3chy0r06q15a725gbvk3bcv00fmqrrwd-libxcvt-0.1.2/lib/libxcvt.so /nix/store/wclfrpl95p9wbcn1ff0ybfr718vs06cf-libxshmfence-1.3.2/lib/libxshmfence.so /nix/store/v5ni0z9an6gb57ync6zhhdvaypsip6p3-libdrm-2.4.122/lib/libdrm.so /nix/store/viwa56vxk41gsyrwwk90m86ra1awgxhp-libepoxy-1.5.10/lib/libepoxy.so /nix/store/2n6lnbblbad633dly84ign6dhrkc4z6l-libei-1.2.1/lib/libei.so /nix/store/2n6lnbblbad633dly84ign6dhrkc4z6l-libei-1.2.1/lib/liboeffis.so /nix/store/fyl50v9gk6n47r8gf4qah4bam1975k6v-mesa-24.2.0-rc4/lib/libgbm.so /nix/store/5mlcqyhcnv3nqn76kyakqcwac7g8qbxz-libdecor-0.2.2/lib/libdecor-0.so -lm -ldl -lcrypto /nix/store/9mp72xkxzr3n1fgl4nhrm4jyxpwkzjcv-libtirpc-1.3.4/lib/libtirpc.so -lpthread /nix/store/r3q5i3lhgn75f3pjh7p43fl6dimhh7wj-libXau-1.0.11/lib/libXau.so /nix/store/rcvwvfgk5dkwc3a8sza5q0351h8axbkh-libglvnd-1.7.0/lib/libGL.so -Wl,--end-group
+/nix/store/qsx2xqqm0lp6d8hi86r4y0rz5v9m62wn-binutils-2.42/bin/ld: warning: libgallium-24.2.0-rc4.so, needed by /nix/store/fyl50v9gk6n47r8gf4qah4bam1975k6v-mesa-24.2.0-rc4/lib/libgbm.so, not found (try using -rpath or -rpath-link)
+/nix/store/qsx2xqqm0lp6d8hi86r4y0rz5v9m62wn-binutils-2.42/bin/ld: /nix/store/fyl50v9gk6n47r8gf4qah4bam1975k6v-mesa-24.2.0-rc4/lib/libgbm.so: undefined reference to `dri_loader_get_extensions@libgallium-24.2.0-rc4.so'
+collect2: error: ld returned 1 exit status
+ninja: build stopped: subcommand failed.
+```
+
+Nope, I just had the patch disabled by accident.

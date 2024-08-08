@@ -1,48 +1,52 @@
-From: "Doron Behar" <doron.behar@gmail.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/6] python312Packages.gast: modernize
-Date: Thu, 08 Aug 2024 10:43:49 +0000
-Message-ID: <333208.patch.129eace28d9f@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/6] python312Packages.gast: 0.5.3 -> 0.6.0
+Date: Thu, 08 Aug 2024 10:43:50 +0000
+Message-ID: <333208.patch.20ba6d165ed5@nixpkgs.nixlore.dev>
 In-Reply-To: <333208@nixpkgs.nixlore.dev>
 References: <333208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333208/commits/129eace28d9ffdba9280242c2582044853fbe4bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333208/commits/20ba6d165ed587d229aee9b7324d362704dffa04
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/serge-sans-paille/gast/compare/0.5.3...0.6.0
 ---
- pkgs/development/python-modules/gast/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/gast/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/gast/default.nix b/pkgs/development/python-modules/gast/default.nix
-index e275cc3170c2..75206d17ef88 100644
+index 75206d17ef88..d62c2bc4cd41 100644
 --- a/pkgs/development/python-modules/gast/default.nix
 +++ b/pkgs/development/python-modules/gast/default.nix
-@@ -16,8 +16,8 @@ buildPythonPackage rec {
+@@ -5,12 +5,13 @@
+   fetchFromGitHub,
+   pytestCheckHook,
+   pythonOlder,
++  setuptools,
+ }:
  
-   src = fetchFromGitHub {
+ buildPythonPackage rec {
+   pname = "gast";
+-  version = "0.5.3";
+-  format = "setuptools";
++  version = "0.6.0";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -18,9 +19,11 @@ buildPythonPackage rec {
      owner = "serge-sans-paille";
--    repo = pname;
--    rev = version;
-+    repo = "gast";
-+    rev = "refs/tags/${version}";
-     hash = "sha256-0y2bHT7YEfTvDxTm6yLl3GmnPUYEieoGEnwkzfA6mOg=";
+     repo = "gast";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-0y2bHT7YEfTvDxTm6yLl3GmnPUYEieoGEnwkzfA6mOg=";
++    hash = "sha256-zrbxW8qWhCY6tObP+/WDReoCnlCpMEzQucX2inpRTL4=";
    };
  
-@@ -28,11 +28,11 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "gast" ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Compatibility layer between the AST of various Python versions";
-     homepage = "https://github.com/serge-sans-paille/gast/";
--    license = licenses.bsd3;
--    maintainers = with maintainers; [
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [
-       jyp
-       cpcloud
-     ];
++  build-system = [ setuptools ];
++
+   nativeCheckInputs = [
+     astunparse
+     pytestCheckHook

@@ -1,15 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustic: rename from rustic-rs
-Date: Thu, 08 Aug 2024 18:29:42 +0000
-Message-ID: <331757.c2276422022@nixpkgs.nixlore.dev>
-In-Reply-To: <331757@nixpkgs.nixlore.dev>
-References: <331757@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixosTests: pass thru pkgs when available
+Date: Thu, 08 Aug 2024 18:33:53 +0000
+Message-ID: <331873.rc1710072200@nixpkgs.nixlore.dev>
+In-Reply-To: <331873.rc1709932019@nixpkgs.nixlore.dev>
+References: <331873@nixpkgs.nixlore.dev> <331873.rc1709932019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331757#issuecomment-2276422022
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331873#discussion_r1710072200
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ugh, hash mismatch because the name change.  Will fix…
+> diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
+> @@ -42,7 +42,7 @@ let
+>  
+>    iso =
+>      (import ../lib/eval-config.nix {
+> -      inherit system;
+> +      inherit system pkgs;
+>        modules = [
+
+Alright, I've made that change

@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "nikstur" <nikstur@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.80.0 breaks some packages
-Date: Thu, 08 Aug 2024 09:58:50 +0000
-Message-ID: <332957.c2275428783@nixpkgs.nixlore.dev>
-In-Reply-To: <332957@nixpkgs.nixlore.dev>
-References: <332957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-tmpfiles: create /etc/mtab via environmemt.etc instead of tmpfiles
+Date: Thu, 08 Aug 2024 10:00:08 +0000
+Message-ID: <333006.merged.1723111208@nixpkgs.nixlore.dev>
+In-Reply-To: <333006@nixpkgs.nixlore.dev>
+References: <333006@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2275428783
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333006
+X-GitHub-Login: nikstur
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just in case it's not obvious to anybody else, all you generally need to do is `cargo update time`.  If you find yourself running into any sort of complication, something has probably gone wrong and you're welcome to ask for help.
+Merged into master as fa12935a32af71ab3a8b4ff60ab3c37490eea336.

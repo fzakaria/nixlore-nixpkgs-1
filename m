@@ -1,15 +1,15 @@
-From: "leona-ya" <leona-ya@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] roundcube: 1.6.7 -> 1.6.8, fix CVE-2024-42009 & CVE-2024-42008 & CVE-2024-42010
-Date: Thu, 08 Aug 2024 09:16:51 +0000
-Message-ID: <332654.merged.1723108611@nixpkgs.nixlore.dev>
-In-Reply-To: <332654@nixpkgs.nixlore.dev>
-References: <332654@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zed-editor: 0.146.5 -> 0.147.2
+Date: Thu, 08 Aug 2024 09:30:10 +0000
+Message-ID: <333027.c2275372070@nixpkgs.nixlore.dev>
+In-Reply-To: <333027@nixpkgs.nixlore.dev>
+References: <333027@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332654
-X-GitHub-Login: leona-ya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333027#issuecomment-2275372070
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 386d33a136404b242131bf2733b6da9e57bb9e8f.
+It builds fine on both `x86_64-linux` and `aarch64-linux`.

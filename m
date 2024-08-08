@@ -1,41 +1,39 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/15] bonmin: build on darwin
-Date: Thu, 08 Aug 2024 21:54:50 +0000
-Message-ID: <333314.patch.8cd5953501b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/15] bonmin: avoid "meta = with lib"
+Date: Thu, 08 Aug 2024 21:54:51 +0000
+Message-ID: <333314.patch.c8a4ac2dd9df@nixpkgs.nixlore.dev>
 In-Reply-To: <333314@nixpkgs.nixlore.dev>
 References: <333314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333314/commits/8cd5953501b1e842cfc9fd3ea3d7deb67707ebf9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333314/commits/c8a4ac2dd9df556adfff8e41b3db7fe64488874a
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/science/math/bonmin/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ .../development/libraries/science/math/bonmin/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/development/libraries/science/math/bonmin/default.nix b/pkgs/development/libraries/science/math/bonmin/default.nix
-index 272d13b1711e..a3a27e13a171 100644
+index a3a27e13a171..1a77f7377d73 100644
 --- a/pkgs/development/libraries/science/math/bonmin/default.nix
 +++ b/pkgs/development/libraries/science/math/bonmin/default.nix
-@@ -41,6 +41,10 @@ stdenv.mkDerivation rec {
-     zlib
+@@ -45,12 +45,12 @@ stdenv.mkDerivation rec {
+     "--with-asl-lib=-lipoptamplinterface -lamplsolver"
    ];
  
-+  configureFlagsArray = lib.optionals stdenv.isDarwin [
-+    "--with-asl-lib=-lipoptamplinterface -lamplsolver"
-+  ];
-+
-   meta = with lib; {
+-  meta = with lib; {
++  meta = {
      description = "Open-source code for solving general MINLP (Mixed Integer NonLinear Programming) problems";
      mainProgram = "bonmin";
-@@ -48,7 +52,5 @@ stdenv.mkDerivation rec {
-     license = licenses.epl10;
-     platforms = platforms.unix;
-     maintainers = with maintainers; [ aanderse ];
--    # never built on aarch64-darwin, x86_64-darwin since first introduction in nixpkgs
--    broken = stdenv.isDarwin;
+     homepage = "https://github.com/coin-or/Bonmin";
+-    license = licenses.epl10;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ aanderse ];
++    license = lib.licenses.epl10;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ aanderse ];
    };
  }

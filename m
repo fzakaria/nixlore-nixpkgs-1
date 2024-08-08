@@ -1,48 +1,20 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbgate: 5.3.1 -> 5.3.4
-Date: Thu, 08 Aug 2024 08:56:09 +0000
-Message-ID: <333188.patch.661e32b44715@nixpkgs.nixlore.dev>
-In-Reply-To: <333188@nixpkgs.nixlore.dev>
-References: <333188@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] asterisk-ldap: 20.9.0 -> 20.9.1
+Date: Thu, 08 Aug 2024 08:56:38 +0000
+Message-ID: <333189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333188/commits/661e32b447152b03d9ad3fff600a85c88af29988
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333189
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbgate/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #332604.
 
-diff --git a/pkgs/by-name/db/dbgate/package.nix b/pkgs/by-name/db/dbgate/package.nix
-index 5a1cea91a228..ab62dee5f391 100644
---- a/pkgs/by-name/db/dbgate/package.nix
-+++ b/pkgs/by-name/db/dbgate/package.nix
-@@ -7,21 +7,21 @@
- }:
- let
-   pname = "dbgate";
--  version = "5.3.1";
-+  version = "5.3.4";
-   src =
-     fetchurl
-       {
-         aarch64-linux = {
-           url = "https://github.com/dbgate/dbgate/releases/download/v${version}/dbgate-${version}-linux_arm64.AppImage";
--          hash = "sha256-Qz0VA2pHT8muw9RdLg7Y3w3mJ3ubFnqf4dmfdZdnJHI=";
-+          hash = "sha256-szG0orYBB1+DE9Vwjq0sluIaLDBlWOScKuruJR4iQKg=";
-         };
-         x86_64-linux = {
-           url = "https://github.com/dbgate/dbgate/releases/download/v${version}/dbgate-${version}-linux_x86_64.AppImage";
--          hash = "sha256-H/2Tb6ZnO6LJx+rv/ADdItaRMP95x4G3lPNK0sbZn9I=";
-+          hash = "sha256-C0BJ3dydaeV8ypc8c0EDiMBhvByLAKuKTGHOozqbd+w=";
-         };
-         x86_64-darwin = {
-           url = "https://github.com/dbgate/dbgate/releases/download/v${version}/dbgate-${version}-mac_x64.dmg";
--          hash = "sha256-gZrfv9qe2arytVgiYtX9uwfwC4Z30SHEDiBUXcpF968=";
-+          hash = "sha256-WwUpFFeZ9NmosHZqrHCbsz673fSbdQvwxhEvz/6JJtw=";
-         };
-       }
-       .${stdenv.system} or (throw "dbgate: ${stdenv.system} is unsupported.");
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333189
+base-commit: cc86b41124d4276cf7ce4492b2c27cf2bc2f6847

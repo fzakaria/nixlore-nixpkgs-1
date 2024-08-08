@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blackmagic-desktop-video,decklink: 14.0.1a2 -> 14.1a1
-Date: Thu, 08 Aug 2024 13:08:40 +0000
-Message-ID: <332599.merged.1723122520@nixpkgs.nixlore.dev>
-In-Reply-To: <332599@nixpkgs.nixlore.dev>
-References: <332599@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kolla: init at 18.1.0
+Date: Thu, 08 Aug 2024 13:29:58 +0000
+Message-ID: <332693.c2275839405@nixpkgs.nixlore.dev>
+In-Reply-To: <332693@nixpkgs.nixlore.dev>
+References: <332693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332693#issuecomment-2275839405
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2c3c5b6723854b350cf837d7ef358f8a3dbaddc.
+nixfmt-classic or nixfmt-rfc-style? 😅

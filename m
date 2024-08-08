@@ -1,17 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/chromium: Make programs.chromium.enable install chromium
-Date: Thu, 08 Aug 2024 20:55:43 +0000
-Message-ID: <333240.r2228850550@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 20:55:56 +0000
+Message-ID: <333240.merged.1723150556@nixpkgs.nixlore.dev>
 In-Reply-To: <333240@nixpkgs.nixlore.dev>
 References: <333240@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333240#pullrequestreview-2228850550
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333240
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+Merged into master as b6132318aa46c59c4508ea126ac11188a187b0a6.

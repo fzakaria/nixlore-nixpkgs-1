@@ -1,15 +1,16 @@
-From: "heywoodlh" <heywoodlh@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] create-dmg: init 1.2.2
-Date: Thu, 08 Aug 2024 19:42:45 +0000
-Message-ID: <319628.c2276532317@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 20:06:47 +0000
+Message-ID: <319628.c2276566149@nixpkgs.nixlore.dev>
 In-Reply-To: <319628@nixpkgs.nixlore.dev>
 References: <319628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628#issuecomment-2276532317
-X-GitHub-Login: heywoodlh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628#issuecomment-2276566149
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebased onto master, let me know if there's any other follow up that is needed.
+Thanks for rebase, @heywoodlh, mind formatting the package using:
+`nix run nixpkgs#nixfmt-rfc-style -- pkgs/by-name/cr/create-dmg/package.nix`, please? This should address the failed nixfmt check..

@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cyclonedx-cli: 0.25.0 -> 0.25.1
-Date: Thu, 08 Aug 2024 12:35:07 +0000
-Message-ID: <331561.merged.1723120507@nixpkgs.nixlore.dev>
-In-Reply-To: <331561@nixpkgs.nixlore.dev>
-References: <331561@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.3.5 -> 0.3.9
+Date: Thu, 08 Aug 2024 12:55:59 +0000
+Message-ID: <331585.c2275756908@nixpkgs.nixlore.dev>
+In-Reply-To: <331585@nixpkgs.nixlore.dev>
+References: <331585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331561
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331585#issuecomment-2275756908
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 58a650debd654c3d95c2848eab346e92f660b2fb.
+See https://github.com/NixOS/nixpkgs/pull/333223

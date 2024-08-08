@@ -1,48 +1,65 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mackup: 0.8.40 -> 0.8.41
-Date: Thu, 08 Aug 2024 09:52:10 +0000
-Message-ID: <333199@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mackup: 0.8.40 -> 0.8.41
+Date: Thu, 08 Aug 2024 09:52:11 +0000
+Message-ID: <333199.patch.3a55d6d070f2@nixpkgs.nixlore.dev>
+In-Reply-To: <333199@nixpkgs.nixlore.dev>
+References: <333199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333199/commits/3a55d6d070f293e3a4d08713b6baacf51e4e7412
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-[Release notes](https://github.com/lra/mackup/releases/tag/0.8.41)
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ma/mackup/package.nix | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333199
-base-commit: ca6d463da9bc44fc4b35c2dc9e0f82305f55ec1e
+diff --git a/pkgs/by-name/ma/mackup/package.nix b/pkgs/by-name/ma/mackup/package.nix
+index 56b90a35fd7e..63113960f5ec 100644
+--- a/pkgs/by-name/ma/mackup/package.nix
++++ b/pkgs/by-name/ma/mackup/package.nix
+@@ -3,29 +3,19 @@
+   python3Packages,
+   fetchFromGitHub,
+   procps,
+-  fetchpatch2,
+ }:
+ python3Packages.buildPythonApplication rec {
+   pname = "mackup";
+-  version = "0.8.40";
++  version = "0.8.41";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "lra";
+     repo = "mackup";
+-    rev = "refs/tags/${version}";
+-    hash = "sha256-hAIl9nGFRaROlt764IZg4ejw+b1dpnYpiYq4CB9dJqQ=";
++    rev = "${version}";
++    hash = "sha256-eWSBl8BTg2FLI21DQcnepBFPF08bfm0V8lYB4mMbAiw=";
+   };
+ 
+-  patches = [
+-    (fetchpatch2 {
+-      name = "remove-six.patch";
+-      url = "https://github.com/lra/mackup/commit/31ae717d40360e2e9d2d46518f57dcdc95b165ca.patch";
+-      hash = "sha256-M2gtY03SOlPefsHREPmeajhnfmIoHbNYjm+W4YZqwKM=";
+-      excludes = [ "CHANGELOG.md" ];
+-    })
+-  ];
+-
+   postPatch = ''
+     substituteInPlace mackup/utils.py \
+       --replace-fail '"/usr/bin/pgrep"' '"${lib.getExe' procps "pgrep"}"' \
+@@ -41,6 +31,9 @@ python3Packages.buildPythonApplication rec {
+ 
+   pytestFlagsArray = [ "tests/*.py" ];
+ 
++  # Disabling tests failing on darwin due to a missing pgrep binary on procps
++  disabledTests = [ "test_is_process_running" ];
++
+   meta = {
+     description = "A tool to keep your application settings in sync (OS X/Linux)";
+     changelog = "https://github.com/lra/mackup/releases/tag/${version}";

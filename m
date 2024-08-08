@@ -1,19 +1,19 @@
 From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] codecrafters-cli: init at 34
-Date: Thu, 08 Aug 2024 12:08:38 +0000
-Message-ID: <332505.c2275662525@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 12:10:20 +0000
+Message-ID: <332505.r2227679529@nixpkgs.nixlore.dev>
 In-Reply-To: <332505@nixpkgs.nixlore.dev>
 References: <332505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332505#issuecomment-2275662525
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332505#pullrequestreview-2227679529
 X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 332505` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
+Thanks for addressing all the review feedback, @Builditluc, much appreciated 👍
 
-- codecrafters-cli
+Reviewed-by: afh <afh@users.noreply.github.com>

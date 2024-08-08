@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] mongodb-7_0: init at 7.0.12
-Date: Thu, 08 Aug 2024 16:32:47 +0000
-Message-ID: <333258.c2276229210@nixpkgs.nixlore.dev>
-In-Reply-To: <333258@nixpkgs.nixlore.dev>
-References: <333258@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Minor LLVM improvements
+Date: Thu, 08 Aug 2024 16:33:07 +0000
+Message-ID: <333146.c2276229771@nixpkgs.nixlore.dev>
+In-Reply-To: <333146@nixpkgs.nixlore.dev>
+References: <333146@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333258#issuecomment-2276229210
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333146#issuecomment-2276229771
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/mongodb-7-availability/50325/1
+@philiptaron https://gist.github.com/GrahamcOfBorg/eb215c81dc1fa40f965275182774dcb4

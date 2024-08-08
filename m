@@ -1,15 +1,48 @@
-From: "azahi" <azahi@users.noreply.github.com>
+From: "YDX-2147483647" <YDX-2147483647@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] github-runner: 2.317.0 -> 2.319.0
-Date: Thu, 08 Aug 2024 15:47:41 +0000
-Message-ID: <333253.c2276148167@nixpkgs.nixlore.dev>
-In-Reply-To: <333253@nixpkgs.nixlore.dev>
-References: <333253@nixpkgs.nixlore.dev>
+Subject: qrtool repo was deleted
+Date: Thu, 08 Aug 2024 15:52:54 +0000
+Message-ID: <333254@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333253#issuecomment-2276148167
-X-GitHub-Login: azahi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333254
+X-GitHub-Login: YDX-2147483647
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-SDK version wasn't changed: https://github.com/actions/runner/blob/v2.319.0/src/global.json (assuming this is the correct place to check)
+- Package name: qrtool
+- Latest released version: 0.11.4
+
+- Current version on the unstable channel: 0.11.4
+- Current version on the stable/release channel: 0.10.10
+
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@philiptaron
+
+---
+
+qrtool 0.11.4 was [just released on 2024-08-04 to crates.io](https://crates.io/crates/qrtool/versions), and was updated in #332314, but now https://sorairolake.github.io/qrtool/book/index.html (homepage), https://github.com/sorairolake/qrtool (repo) and even @sorairolake (owner) become 404 Not Found.
+
+I have no idea what have happened…
+
+Besides, `nix-shell -p qrtool` still works.
+
+**Update**
+https://gitlab.com/sorairolake/qrtool
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333254

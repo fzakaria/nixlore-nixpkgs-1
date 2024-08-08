@@ -1,13 +1,13 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gawk: move gawkbug to gawkInteractive
-Date: Thu, 08 Aug 2024 13:31:36 +0000
-Message-ID: <314720.rc1709511637@nixpkgs.nixlore.dev>
-In-Reply-To: <314720.patch.f0e142a4cde8@nixpkgs.nixlore.dev>
-References: <314720@nixpkgs.nixlore.dev> <314720.patch.f0e142a4cde8@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 13:39:45 +0000
+Message-ID: <314720.rc1709528220@nixpkgs.nixlore.dev>
+In-Reply-To: <314720.rc1709511637@nixpkgs.nixlore.dev>
+References: <314720@nixpkgs.nixlore.dev> <314720.rc1709511637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314720#discussion_r1709511637
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314720#discussion_r1709528220
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    rm -- "$out"/bin/gawk-*
 > +    ln -s -- gawk.1 "''${!outputMan}"/share/man/man1/awk.1
 
-```suggestion
-    installManPage gawk.1
-```
+@SuperSandro2000, the manpage is already installed, this just creates a symlink/alias between awk.1 and gawk.1. 😅

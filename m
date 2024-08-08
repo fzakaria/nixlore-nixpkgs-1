@@ -1,13 +1,13 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "Builditluc" <Builditluc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] codecrafters-cli: init at 34
-Date: Thu, 08 Aug 2024 05:55:05 +0000
-Message-ID: <332505.rc1708685244@nixpkgs.nixlore.dev>
-In-Reply-To: <332505.patch.57acdbdb666c@nixpkgs.nixlore.dev>
-References: <332505@nixpkgs.nixlore.dev> <332505.patch.57acdbdb666c@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 05:58:15 +0000
+Message-ID: <332505.rc1708689705@nixpkgs.nixlore.dev>
+In-Reply-To: <332505.rc1708685244@nixpkgs.nixlore.dev>
+References: <332505@nixpkgs.nixlore.dev> <332505.rc1708685244@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332505#discussion_r1708685244
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332505#discussion_r1708689705
+X-GitHub-Login: Builditluc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,10 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      git rev-parse HEAD | cut --characters=1-7 > $out/COMMIT
 > +      find "$out" -name .git -print0 | xargs -0 rm -rf
 
-Retrieving the `COMMIT` can be shortened as follows:
-```suggestion
-      git -C $"$out" rev-parse --short=7 HEAD > $out/COMMIT
-      find "$out" -name .git -print0 | xargs -0 rm -rf
-```
-
-Out of curiosity: What is the motivation for `find … | xargs -0 rm…`, instead of simply `rm -rf "$out/.git"`?
+Good Question, it was a suggested codechange by @tomodachi94

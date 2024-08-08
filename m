@@ -1,25 +1,19 @@
-From: "nagy" <nagy@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] testers.runCommand: init
-Date: Thu, 08 Aug 2024 19:03:05 +0000
-Message-ID: <333236.rc1710119304@nixpkgs.nixlore.dev>
-In-Reply-To: <333236.patch.18dd486bb9b5@nixpkgs.nixlore.dev>
-References: <333236@nixpkgs.nixlore.dev> <333236.patch.18dd486bb9b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hydra: 2024-08-20 -> 2024-08-21; nixos/hydra: use configured compression in hydra-compress-logs service
+Date: Thu, 08 Aug 2024 19:14:57 +0000
+Message-ID: <333212.c2276492442@nixpkgs.nixlore.dev>
+In-Reply-To: <333212@nixpkgs.nixlore.dev>
+References: <333212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333236#discussion_r1710119304
-X-GitHub-Login: nagy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333212#issuecomment-2276492442
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/testers/default.nix b/pkgs/build-support/testers/default.nix
-> @@ -87,6 +101,31 @@
->          else salted;
->      in checked;
->  
-> +  # See https://nixos.org/manual/nixpkgs/unstable/#tester-runCommand
-> +  runCommand = testers.invalidateFetcherByDrvHash (
-> +    {
-> +      hash ? "sha256-d6xi4mKdjkX2JFicDIv5niSzpyI0m/Hnm8GGAIU04kY=", # hash value of empty file
+nxios -> nixos in commit message
 
-You could also use `pkgs.emptyFile.outputHash` .
+If I understand correctly, mtime +3h only compresses logs _older_ than 3h, not _newer_. Source: https://stackoverflow.com/questions/25599094/explaining-the-find-mtime-command#25599430
+
+Maybe there were some races in the past that prompted adding mtime?

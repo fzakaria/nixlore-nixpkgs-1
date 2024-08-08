@@ -1,26 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "corite" <corite@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.courlan: 1.2.0 -> 1.3.0
-Date: Thu, 08 Aug 2024 07:42:26 +0000
-Message-ID: <330335.c2275161092@nixpkgs.nixlore.dev>
-In-Reply-To: <330335@nixpkgs.nixlore.dev>
-References: <330335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] zoom-us: 6.1.1.36333 -> 6.1.5.37534 for darwin and 6.1.1.443 -> 6.1.5.871 for linux
+Date: Thu, 08 Aug 2024 10:24:29 +0000
+Message-ID: <330212.c2275476548@nixpkgs.nixlore.dev>
+In-Reply-To: <330212@nixpkgs.nixlore.dev>
+References: <330212@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330335#issuecomment-2275161092
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330212#issuecomment-2275476548
+X-GitHub-Login: corite
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330335` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  8 packages built:
-
-- python311Packages.courlan
-- python311Packages.courlan.dist
-- python311Packages.trafilatura
-- python311Packages.trafilatura.dist
-- python312Packages.courlan
-- python312Packages.courlan.dist
-- python312Packages.trafilatura
-- python312Packages.trafilatura.dist
+The automatic updates seem to be working again and zoom has already published a new update in the meantime, so I think this PR is superseded by https://github.com/NixOS/nixpkgs/pull/333179

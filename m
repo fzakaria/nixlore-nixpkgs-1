@@ -1,48 +1,54 @@
-From: "koraa" <koraa@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Lunarvim wrapper script pulling in rust packages breaks `nix develop` workflow
-Date: Thu, 08 Aug 2024 19:53:56 +0000
-Message-ID: <333285@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/24] [staging] perl: 5.38.2 -> 5.40.0
+Date: Thu, 08 Aug 2024 19:56:57 +0000
+Message-ID: <333286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333285
-X-GitHub-Login: koraa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333286
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @ProminentRetail @lebensterben,
+Hydra Jobset: https://hydra.nixos.org/jobset/nixpkgs/perl-updates
 
-I tend to start LunarVim from within a `nix develop` environment to get all the rust packages I am using. This was working fine until I moved to installing LunarVim via nix home manager on Tuesday.
+- Update `perl` to 5.40.0
+- Update `perl-cross` to 1.6
+- Remove `perl536`
+- Update cross and no-sys-dirs patches
+- Fix for #295608 from @tobim 
+- ⚠️ Set `enableParallelBuilding=false` as `unicore/mktables` step apparently consumes a lot of resources with large parallel builds, causing the build to fail sometimes 
+  - Ref #292588 (Cc @Atemu)
+  - TODO: reproduce reliably and find better workaround
+- ⚠️ Use `perl538` in stdenv/linux/default.nix since `perl540` fails to build in stage1 
+- Updates to other packages:
+  * macvim: 178 -> 179, perl536 -> perl540
+  * unit: add nixos tests for perl, clean up withPerl arguments
+  * perlPackages.AuthenModAuthPubTkt: disable unstable test
+  * perlPackages.CGICompile: disable unstable test
+  * perlPackages.ApacheDB: mark as broken
+  * perlPackages.MouseXGetOpt: remove failing tests to fix build
+  * perlPackages.EncodeIMAPUTF7: patch to fix build with 540
+  * perlPackages.XSParseKeyword: 0.38 -> 0.44
+  * perlPackages.ObjectPad: 0.804 -> 0.809
+  * perlPackages.TextLayout: 0.031 -> 0.037
+  * perlPackages.FileLoadLines: 1.021 -> 1.046
+  * perlPackages.MooseXGetopt: 0.75 -> 0.76
+  * perlPackages.DevelSize: 0.83 -> 0.84
+  * perlPackages.CodeTidyAll: 0.83 -> 0.84
+  * perlPackages.AppMusicChordPro: 6.030 -> 6.050.7
+  * perlPackages.po4a: 0.71 -> 0.73
+  * perlPackages.GetoptLongDescriptive: 0.111 -> 0.114
+  * perlPackages.BKeywords: 1.26 -> 1.27
 
-Since then, `rust-analyzer` run via lvim and `cargo build` where overwriting each other's builds.
-
-I figured out that this was caused by the lvim wrapper script pulling in a bunch of rust dependencies (my particular lvim wrapper script is [attached](https://github.com/user-attachments/files/16552713/lvim-wrapper.sh.txt)). The build environments where slightly different, so cargo had to rebuild the dependencies.
-
-Essentially, the `nix develop` environment was not properly carried into LunarVim due to the wrapper script.
-
-The issue was fixed by running `.lvim-wrapped` instead of `lvim`.
-
-I am unsure whether this is desired behaviour; you could argue that I should pull in my `nix develop` environment in some other way.
-
-In any case, the behavior was surprising and quite confusing; it took me a couple of hours to figure out.
-
-Anyway, thank you for maintaining the LunarVim package, its much appreciated.
-
----
-
-*Apologies for forgoing the usual issue questionnaire; I started adding them but the information mostly makes this issue harder to understand. Even reproducing this is quite involved and frankly unnecessary at this point – the root cause is already identified after all.
-
-1. install lunarVim through nix
-2. set up a configuration using [rustaceanvim](https://github.com/mrcjkb/rustaceanvim)
-3. clone my Rosenpass PR
-4. use nix-develop
-5. run lvim
-6. Make sure the rust-analyzer analyzes the project
-7. run `cargo check -v`, it will rebuild
-
-To fix:
-
-Run `.lvim-wrapped` instead of `lvim` in step 5.
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/333285
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333286
+base-commit: 14cae7d6501884ff2b468a68f7aa27c1660b67f1

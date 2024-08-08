@@ -1,19 +1,17 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] codecrafters-cli: init at 34
-Date: Thu, 08 Aug 2024 12:10:20 +0000
-Message-ID: <332505.r2227679529@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 12:10:52 +0000
+Message-ID: <332505.c2275667037@nixpkgs.nixlore.dev>
 In-Reply-To: <332505@nixpkgs.nixlore.dev>
 References: <332505@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332505#pullrequestreview-2227679529
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332505#issuecomment-2275667037
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Thanks for addressing all the review feedback, @Builditluc, much appreciated 👍
-
-Reviewed-by: afh <afh@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1892

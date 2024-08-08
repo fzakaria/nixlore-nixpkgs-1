@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libmpg123: 1.32.6 -> 1.32.7
-Date: Thu, 08 Aug 2024 21:07:09 +0000
-Message-ID: <333300.patch.6d237d891cca@nixpkgs.nixlore.dev>
-In-Reply-To: <333300@nixpkgs.nixlore.dev>
-References: <333300@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.5.6 -> 0.5.7
+Date: Thu, 08 Aug 2024 21:07:24 +0000
+Message-ID: <333298.r2228867474@nixpkgs.nixlore.dev>
+In-Reply-To: <333298@nixpkgs.nixlore.dev>
+References: <333298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333300/commits/6d237d891cca996abfa684ad45b5a9eb986b82ef
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333298#pullrequestreview-2228867474
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/audio/mpg123/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/audio/mpg123/default.nix b/pkgs/applications/audio/mpg123/default.nix
-index f7480557eb5e..9fe4e925c13a 100644
---- a/pkgs/applications/audio/mpg123/default.nix
-+++ b/pkgs/applications/audio/mpg123/default.nix
-@@ -22,11 +22,11 @@ assert withConplay -> !libOnly;
- 
- stdenv.mkDerivation rec {
-   pname = "${lib.optionalString libOnly "lib"}mpg123";
--  version = "1.32.6";
-+  version = "1.32.7";
- 
-   src = fetchurl {
-     url = "mirror://sourceforge/mpg123/mpg123-${version}.tar.bz2";
--    hash = "sha256-zN0dCrwx1z2LQ1/GWMeQSdCpBbMGabakKgOtFp3GCeY=";
-+    hash = "sha256-PIkZJDcHlRysDjw5u/KGU7yv/EPJj/FoAaJzUNuPDyE=";
-   };
- 
-   outputs = [ "out" "dev" "man" ] ++ lib.optional withConplay "conplay";
+Reviewed-by: drupol <drupol@users.noreply.github.com>

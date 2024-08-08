@@ -1,82 +1,83 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] python3Packages.flask-themer: init at 2.0.0
-Date: Thu, 08 Aug 2024 13:23:21 +0000
-Message-ID: <333225.patch.e386e8097450@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] python3Packages.zxcvbn-rs-py: init at 0.1.1
+Date: Thu, 08 Aug 2024 13:23:22 +0000
+Message-ID: <333225.patch.f5c3bff716bc@nixpkgs.nixlore.dev>
 In-Reply-To: <333225@nixpkgs.nixlore.dev>
 References: <333225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225/commits/e386e80974509d6965f9af4f17d61e76b075c375
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225/commits/f5c3bff716bc36d22b20675eb26d6ed52ae8c53a
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Sofi <sofi+git@mailbox.org>
 ---
- .../python-modules/flask-themer/default.nix   | 42 +++++++++++++++++++
+ .../python-modules/zxcvbn-rs-py/default.nix   | 44 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 44 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-themer/default.nix
+ 2 files changed, 46 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zxcvbn-rs-py/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-themer/default.nix b/pkgs/development/python-modules/flask-themer/default.nix
+diff --git a/pkgs/development/python-modules/zxcvbn-rs-py/default.nix b/pkgs/development/python-modules/zxcvbn-rs-py/default.nix
 new file mode 100644
-index 000000000000..d76a9b59bd24
+index 000000000000..dcfc2f8d6640
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-themer/default.nix
-@@ -0,0 +1,42 @@
++++ b/pkgs/development/python-modules/zxcvbn-rs-py/default.nix
+@@ -0,0 +1,44 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  setuptools,
-+  flask,
-+  pytestCheckHook,
-+  pytest-cov-stub,
++  pythonOlder,
++  pythonAtLeast,
++  fetchPypi,
++  rustPlatform,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "flask-themer";
-+  version = "2.0.0";
++  pname = "zxcvbn-rs-py";
++  version = "0.1.1";
++
 +  pyproject = true;
 +
-+  # Pypi tarball doesn't contain tests/
-+  src = fetchFromGitHub {
-+    owner = "TkTech";
-+    repo = "flask-themer";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-2Zw+gKKN0kfjYuruuLQ+3dIFF0X07DTy0Ypc22Ih66w=";
++  disabled = pythonOlder "3.9" || pythonAtLeast "3.13";
++
++  src = fetchPypi {
++    pname = "zxcvbn_rs_py";
++    inherit version;
++    hash = "sha256-7EZJ/WGekfsnisqTs9dwwbQia6OlDEx3MR9mkqSI+gA=";
 +  };
 +
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ flask ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-cov-stub
++  build-system = [
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
 +  ];
 +
-+  pythonImportsCheck = [ "flask_themer" ];
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    name = "${pname}-${version}";
++    inherit src;
++    hash = "sha256-OA6iyojBMAG9GtjHaIQ9cM0SEMwMa2bKFRIXmqp4OBE=";
++  };
++
++  pythonImportsCheck = [ "zxcvbn_rs_py" ];
 +
 +  meta = with lib; {
-+    description = "Simple theming support for Flask apps";
-+    homepage = "https://github.com/TkTech/flask-themer";
-+    changelog = "https://github.com/TkTech/flask-themer/releases/tag/v${version}";
++    description = "Python bindings for zxcvbn-rs, the Rust implementation of zxcvbn";
++    homepage = "https://github.com/fief-dev/zxcvbn-rs-py/";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ erictapen ];
 +  };
++
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 169c3d134441..6fdbe12a28f6 100644
+index 6fdbe12a28f6..42dd9f5d45b7 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4700,6 +4700,8 @@ self: super: with self; {
+@@ -18301,6 +18301,8 @@ self: super: with self; {
  
-   flask-testing = callPackage ../development/python-modules/flask-testing { };
+   zxcvbn = callPackage ../development/python-modules/zxcvbn { };
  
-+  flask-themer = callPackage ../development/python-modules/flask-themer { };
++  zxcvbn-rs-py = callPackage ../development/python-modules/zxcvbn-rs-py { };
 +
-   flask-themes2 = callPackage ../development/python-modules/flask-themes2 { };
- 
-   flask-versioned = callPackage ../development/python-modules/flask-versioned { };
+   zxing-cpp = callPackage ../development/python-modules/zxing-cpp {
+     libzxing-cpp = pkgs.zxing-cpp;
+   };

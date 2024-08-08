@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pretalx: fix persistent XSS in markdown preview
-Date: Thu, 08 Aug 2024 09:49:11 +0000
-Message-ID: <333022.merged.1723110551@nixpkgs.nixlore.dev>
-In-Reply-To: <333022@nixpkgs.nixlore.dev>
-References: <333022@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.mlflow: change `propagatedBuildInputs` to `dependencies`
+Date: Thu, 08 Aug 2024 09:51:39 +0000
+Message-ID: <332832.r2227394238@nixpkgs.nixlore.dev>
+In-Reply-To: <332832@nixpkgs.nixlore.dev>
+References: <332832@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333022
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332832#pullrequestreview-2227394238
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 34704c6dc9c1e76db61f3b375835aa2535accbe5.
+Please turn this into one commit per package.

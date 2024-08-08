@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: usbutils is missing usbreset binary
-Date: Thu, 08 Aug 2024 13:59:50 +0000
-Message-ID: <329617.c2275907873@nixpkgs.nixlore.dev>
-In-Reply-To: <329617@nixpkgs.nixlore.dev>
-References: <329617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ferretdb: 1.22.0 -> 1.23.1
+Date: Thu, 08 Aug 2024 17:59:17 +0000
+Message-ID: <329898.c2276373247@nixpkgs.nixlore.dev>
+In-Reply-To: <329898@nixpkgs.nixlore.dev>
+References: <329898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329617#issuecomment-2275907873
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329898#issuecomment-2276373247
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for confirming. Please do feel free to add your review + approval on the PR, that would help other reviewers know that the PR is working as expected.
+I can reproduce the failure locally.

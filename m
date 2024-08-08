@@ -1,37 +1,37 @@
 From: "Izorkin" <izorkin@elven.pw>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] angie: 1.6.0 -> 1.6.1
-Date: Thu, 08 Aug 2024 18:11:23 +0000
-Message-ID: <333274.patch.8c4e58aa6320@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] angie-console-light: 1.2.1 -> 1.4.0
+Date: Thu, 08 Aug 2024 18:11:24 +0000
+Message-ID: <333274.patch.61815891192d@nixpkgs.nixlore.dev>
 In-Reply-To: <333274@nixpkgs.nixlore.dev>
 References: <333274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333274/commits/8c4e58aa632034aeeb8bb71b0d35a92613fe6f74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333274/commits/61815891192dff31155da377422e35b36d93a9d8
 X-GitHub-Login: Izorkin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/http/angie/default.nix | 4 ++--
+ pkgs/servers/http/angie/console-light.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/http/angie/default.nix b/pkgs/servers/http/angie/default.nix
-index c214fe1270ad..bb27b5820e9a 100644
---- a/pkgs/servers/http/angie/default.nix
-+++ b/pkgs/servers/http/angie/default.nix
-@@ -8,12 +8,12 @@
- }@args:
+diff --git a/pkgs/servers/http/angie/console-light.nix b/pkgs/servers/http/angie/console-light.nix
+index 5fe20e614661..15d035d21d82 100644
+--- a/pkgs/servers/http/angie/console-light.nix
++++ b/pkgs/servers/http/angie/console-light.nix
+@@ -6,12 +6,12 @@
+ }:
  
- callPackage ../nginx/generic.nix args rec {
--  version = "1.6.0";
-+  version = "1.6.1";
-   pname = if withQuic then "angieQuic" else "angie";
+ stdenv.mkDerivation rec {
+-  version = "1.2.1";
++  version = "1.4.0";
+   pname = "angie-console-light";
  
    src = fetchurl {
-     url = "https://download.angie.software/files/angie-${version}.tar.gz";
--    hash = "sha256-yzEbYOxvt2SPTYD/Dw4SJDg94muKGan+QX51sf6xuU4=";
-+    hash = "sha256-VQreIqK6cIa2ffRx5mUtPbEuTnXrCmm2KLQH5US92Rs=";
+     url = "https://download.angie.software/files/${pname}/${pname}-${version}.tar.gz";
+-    hash = "sha256-bwnVwhcPyEXGzvpXj2bC1WUGtNbBlHpqZibApKtESq8=";
++    hash = "sha256-Oz+FdMrIGNmJKHl/wOVZCP1b0AJODcURvDUKz4gCqYU=";
    };
  
-   configureFlags = lib.optionals withAcme [
+   outputs = [ "out" "doc" ];

@@ -1,24 +1,24 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] lldap: rust 1.80 compatibility
-Date: Thu, 08 Aug 2024 10:52:13 +0000
-Message-ID: <333125.rc1709211266@nixpkgs.nixlore.dev>
-In-Reply-To: <333125.rc1709210532@nixpkgs.nixlore.dev>
-References: <333125@nixpkgs.nixlore.dev> <333125.rc1709210532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] luaPackages: update on 2024-08-07
+Date: Thu, 08 Aug 2024 11:00:23 +0000
+Message-ID: <333087.c2275539359@nixpkgs.nixlore.dev>
+In-Reply-To: <333087@nixpkgs.nixlore.dev>
+References: <333087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333125#discussion_r1709211266
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333087#issuecomment-2275539359
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/ldap/lldap/default.nix b/pkgs/servers/ldap/lldap/default.nix
-> @@ -44,7 +44,8 @@ let
->  
->      patches = [
->        (fetchpatch {
-> -        url = "https://github.com/lldap/lldap/pull/947.patch";
-> +        ## https://github.com/lldap/lldap/pull/947
-> +        url = "https://github.com/lldap/lldap/compare/6aa9303339ac1793b4be9ae01c56a6369a5d77f0...620939be9c8c32f8ace4519cc49a7ac07d88fe87.patch";
+> > This could be fixed with a `export HOME=$(mktemp -d)"` in the `preBuild`.
+> 
+> This is exactly what I have tried, but it wasn't enough...
 
-(But if you want to just wait a bit and see if we get an upstream release, that's totally fine — we have plenty of time.)
+After that fix it fails to compile the parser.
+`luarocks-build-treesitter-parser` 5.0 uses `tree-sitter-cli` (`tree-sitter build`) to build parsers.
+You could try rolling back the `luarocks-build-treesitter-parser` update for now.
+This needs to be fixed upstream in tree-sitter-norg.
+
+- https://github.com/nvim-neorg/tree-sitter-norg/issues/68

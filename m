@@ -1,15 +1,17 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scala-cli: 1.4.1 -> 1.4.2
-Date: Thu, 08 Aug 2024 16:14:20 +0000
-Message-ID: <332709.closed.1723133660@nixpkgs.nixlore.dev>
-In-Reply-To: <332709@nixpkgs.nixlore.dev>
-References: <332709@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mdbook-d2: unstable-2023-03-30 -> 0.3.0
+Date: Thu, 08 Aug 2024 17:22:58 +0000
+Message-ID: <333011.r2228464894@nixpkgs.nixlore.dev>
+In-Reply-To: <333011@nixpkgs.nixlore.dev>
+References: <333011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332709
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333011#pullrequestreview-2228464894
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Changes requested.
+
+Please don't update and migrate a package in one commit. Please split your change into two commits.

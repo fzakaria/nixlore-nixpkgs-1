@@ -1,43 +1,109 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.bloodyad: 2.0.5 -> 2.0.6
-Date: Thu, 08 Aug 2024 21:47:35 +0000
-Message-ID: <333312.patch.c01bf9e0c632@nixpkgs.nixlore.dev>
-In-Reply-To: <333312@nixpkgs.nixlore.dev>
-References: <333312@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ruff: 0.5.6 -> 0.5.7
+Date: Thu, 08 Aug 2024 21:51:25 +0000
+Message-ID: <333298.c2276730187@nixpkgs.nixlore.dev>
+In-Reply-To: <333298@nixpkgs.nixlore.dev>
+References: <333298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333312/commits/c01bf9e0c632f84ba5d17dcef869efa2c4d1c8a4
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333298#issuecomment-2276730187
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/CravateRouge/bloodyAD/compare/refs/tags/v2.0.5...v2.0.6
+Result of `nixpkgs-review pr 333298` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Changelog: https://github.com/CravateRouge/bloodyAD/releases/tag/v2.0.6
----
- pkgs/development/python-modules/bloodyad/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+  8 packages marked as broken and skipped:
 
-diff --git a/pkgs/development/python-modules/bloodyad/default.nix b/pkgs/development/python-modules/bloodyad/default.nix
-index 40696dceb5a4..394589c86f42 100644
---- a/pkgs/development/python-modules/bloodyad/default.nix
-+++ b/pkgs/development/python-modules/bloodyad/default.nix
-@@ -17,7 +17,7 @@
- 
- buildPythonPackage rec {
-   pname = "bloodyad";
--  version = "2.0.5";
-+  version = "2.0.6";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "CravateRouge";
-     repo = "bloodyAD";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-svWFzq/maRqAcAoH3+PKlR6sbiU/hijzxobWd5pQ3o0=";
-+    hash = "sha256-o035D6GYG1Uf59tFAAMsMF9kiY3yE15EDOCkg4V4tr4=";
-   };
- 
-   build-system = [ hatchling ];
+- khoj
+- khoj.dist
+- open-webui
+- open-webui.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+
+  32 packages failed to build:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- nbqa
+- nbqa.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langgraph
+- python311Packages.langgraph.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+
+  45 packages built:
+
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.marimo
+- python311Packages.marimo.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- shell-gpt
+- shell-gpt.dist
+- vunnel
+- vunnel.dist

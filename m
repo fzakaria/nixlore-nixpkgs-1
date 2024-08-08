@@ -1,8 +1,8 @@
 From: "phaer" <phaer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] Fix Python venv creation
-Date: Thu, 08 Aug 2024 12:08:47 +0000
-Message-ID: <326094.closed.1723118927@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 12:08:54 +0000
+Message-ID: <326094.reopened.1723118934@nixpkgs.nixlore.dev>
 In-Reply-To: <326094@nixpkgs.nixlore.dev>
 References: <326094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

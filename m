@@ -1,13 +1,13 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sd-mux-ctrl: add shell completions
-Date: Thu, 08 Aug 2024 02:37:39 +0000
-Message-ID: <333120.rc1708462814@nixpkgs.nixlore.dev>
-In-Reply-To: <333120.patch.562171c53ab9@nixpkgs.nixlore.dev>
-References: <333120@nixpkgs.nixlore.dev> <333120.patch.562171c53ab9@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 02:38:08 +0000
+Message-ID: <333120.rc1708463296@nixpkgs.nixlore.dev>
+In-Reply-To: <333120.rc1708462814@nixpkgs.nixlore.dev>
+References: <333120@nixpkgs.nixlore.dev> <333120.rc1708462814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333120#discussion_r1708462814
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333120#discussion_r1708463296
+X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >      description = "Tool for controlling multiple sd-mux devices";
 >      homepage = "https://wiki.tizen.org/SD_MUX";
 
-Unable to access this link now
+It loads for me, just very slowly.

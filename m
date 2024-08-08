@@ -1,15 +1,29 @@
-From: "thoughtpolice" <thoughtpolice@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] jujutsu: 0.19.0 -> 0.20.0
-Date: Thu, 08 Aug 2024 01:14:26 +0000
-Message-ID: <333040.merged.1723079666@nixpkgs.nixlore.dev>
-In-Reply-To: <333040@nixpkgs.nixlore.dev>
-References: <333040@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] qt6.wrapQtAppsHook: propagate qtwayland, qtbase; qt6.wrapQtAppsNoGuiHook: init
+Date: Thu, 08 Aug 2024 01:15:55 +0000
+Message-ID: <333012.rc1708318677@nixpkgs.nixlore.dev>
+In-Reply-To: <333012.rc1707318035@nixpkgs.nixlore.dev>
+References: <333012@nixpkgs.nixlore.dev> <333012.rc1707318035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333040
-X-GitHub-Login: thoughtpolice
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012#discussion_r1708318677
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 111534ce35c36060803b810e1d6929385f46ccea.
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -25,12 +25,14 @@ stdenv.mkDerivation {
+> [...]
+> -Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+> +Any Qt package should include `wrapQtAppsHook` (or `wrapQtAppsNoGuiHook`) in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+>  
+>  ::: {.note}
+> -Qt 6 graphical applications should also include `qtwayland` in `buildInputs` on Linux (but not on platforms e.g. Darwin, where `qtwayland` is not available), to ensure the Wayland platform plugin is available.
+>  
+> -This may become default in the future, see [NixOS/nixpkgs#269674](https://github.com/NixOS/nixpkgs/pull/269674).
+> +`wrapQtAppsHook` will propagate `qtwayland` to ensure the Wayland platform plugin is available. This is useful for graphical applications. On platforms that do not support qtwayland (e.g., Darwin), only `qtbase` will be propagated.
+
+> and what I meant about gtk is, they propagate gtk3 and somehow manage to not-break cross, which is what I'm planning to look into
+
+Could you explain why propagated deps would stand in conflict with cross?

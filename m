@@ -1,52 +1,36 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] python312Packages.gast: 0.5.3 -> 0.6.0
-Date: Thu, 08 Aug 2024 10:43:50 +0000
-Message-ID: <333208.patch.20ba6d165ed5@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] python312Packages.beniget: modernize
+Date: Thu, 08 Aug 2024 10:43:51 +0000
+Message-ID: <333208.patch.8c63be6c6134@nixpkgs.nixlore.dev>
 In-Reply-To: <333208@nixpkgs.nixlore.dev>
 References: <333208@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333208/commits/20ba6d165ed587d229aee9b7324d362704dffa04
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333208/commits/8c63be6c613467ebde11be70400bfe56fcc7d48a
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/serge-sans-paille/gast/compare/0.5.3...0.6.0
 ---
- pkgs/development/python-modules/gast/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/beniget/default.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/gast/default.nix b/pkgs/development/python-modules/gast/default.nix
-index 75206d17ef88..d62c2bc4cd41 100644
---- a/pkgs/development/python-modules/gast/default.nix
-+++ b/pkgs/development/python-modules/gast/default.nix
-@@ -5,12 +5,13 @@
-   fetchFromGitHub,
-   pytestCheckHook,
-   pythonOlder,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "gast";
--  version = "0.5.3";
--  format = "setuptools";
-+  version = "0.6.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-@@ -18,9 +19,11 @@ buildPythonPackage rec {
-     owner = "serge-sans-paille";
-     repo = "gast";
-     rev = "refs/tags/${version}";
--    hash = "sha256-0y2bHT7YEfTvDxTm6yLl3GmnPUYEieoGEnwkzfA6mOg=";
-+    hash = "sha256-zrbxW8qWhCY6tObP+/WDReoCnlCpMEzQucX2inpRTL4=";
+diff --git a/pkgs/development/python-modules/beniget/default.nix b/pkgs/development/python-modules/beniget/default.nix
+index 3e3e104a9062..0ef62fc0573c 100644
+--- a/pkgs/development/python-modules/beniget/default.nix
++++ b/pkgs/development/python-modules/beniget/default.nix
+@@ -15,11 +15,12 @@ buildPythonPackage rec {
+     sha256 = "75554b3b8ad0553ce2f607627dad3d95c60c441189875b98e097528f8e23ac0c";
    };
  
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [
-     astunparse
-     pytestCheckHook
+-  propagatedBuildInputs = [ gast ];
++  dependencies = [ gast ];
+ 
+   meta = {
+     description = "Extract semantic information about static Python code";
+     homepage = "https://github.com/serge-sans-paille/beniget";
+     license = lib.licenses.bsd3;
++    maintainers = with lib.maintainers; [ ];
+   };
+ }

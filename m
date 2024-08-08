@@ -1,15 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.courlan: 1.2.0 -> 1.3.0
-Date: Thu, 08 Aug 2024 21:13:59 +0000
-Message-ID: <330335.merged.1723151639@nixpkgs.nixlore.dev>
-In-Reply-To: <330335@nixpkgs.nixlore.dev>
-References: <330335@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.discordpy: refactor
+Date: Thu, 08 Aug 2024 21:57:03 +0000
+Message-ID: <330347.rc1710346724@nixpkgs.nixlore.dev>
+In-Reply-To: <330347.rc1693914373@nixpkgs.nixlore.dev>
+References: <330347@nixpkgs.nixlore.dev> <330347.rc1693914373@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330335
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330347#discussion_r1710346724
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c33c2cea1d901e2f6b4e042f9acdb6a701e4c1f2.
+> diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
+> @@ -6,62 +6,62 @@
+> [...]
+> -    '';
+> +  patchPhase = lib.optionalString withVoice ''
+> +    substituteInPlace "discord/opus.py" \
+> +      --replace-fail "ctypes.util.find_library('opus')" "'${libopus}/lib/libopus${stdenv.hostPlatform.extensions.sharedLibrary}'"
+> +
+> +    substituteInPlace "discord/player.py" \
+> +      --replace-fail "executable: str = 'ffmpeg'" "executable: str = '${lib.getExe ffmpeg}'"
+> +  '';
+
+right

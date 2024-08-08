@@ -1,51 +1,61 @@
-From: "renesat" <renesat@users.noreply.github.com>
+From: "renesat" <self@renesat.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python3Packages.piqp: init at 0.4.2
-Date: Thu, 08 Aug 2024 18:03:56 +0000
-Message-ID: <333273@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cpu_features: init at 0.9.0
+Date: Thu, 08 Aug 2024 18:03:57 +0000
+Message-ID: <333273.patch.178a8c7cd3ab@nixpkgs.nixlore.dev>
+In-Reply-To: <333273@nixpkgs.nixlore.dev>
+References: <333273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333273/commits/178a8c7cd3ab5ee5eb1f14cfe2ceaa487214cd3f
 X-GitHub-Login: renesat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A Proximal Interior Point Quadratic Programming solver.
-
-Link: https://github.com/PREDICT-EPFL/piqp
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cp/cpu_features/package.nix | 36 ++++++++++++++++++++++++
+ 1 file changed, 36 insertions(+)
+ create mode 100644 pkgs/by-name/cp/cpu_features/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333273
-base-commit: a779daa5560b66836b26a2ac43299d4b974bae18
+diff --git a/pkgs/by-name/cp/cpu_features/package.nix b/pkgs/by-name/cp/cpu_features/package.nix
+new file mode 100644
+index 000000000000..2e0c26314192
+--- /dev/null
++++ b/pkgs/by-name/cp/cpu_features/package.nix
+@@ -0,0 +1,36 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  static ? stdenv.hostPlatform.isStatic,
++}:
++
++stdenv.mkDerivation rec {
++  pname = "cpu_features";
++  version = "0.9.0";
++
++  outputs = [
++    "out"
++    "dev"
++  ];
++
++  src = fetchFromGitHub {
++    owner = "google";
++    repo = "cpu_features";
++    rev = "v${version}";
++    hash = "sha256-uXN5crzgobNGlLpbpuOxR+9QVtZKrWhxC/UjQEakJwk=";
++  };
++
++  nativeBuildInputs = [ cmake ];
++
++  cmakeFlags = [ "-DBUILD_SHARED_LIBS=${if static then "OFF" else "ON"}" ];
++
++  meta = with lib; {
++    description = "A cross platform C99 library to get cpu features at runtime";
++    homepage = "https://github.com/google/cpu_features";
++    license = licenses.asl20;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ renesat ];
++  };
++}

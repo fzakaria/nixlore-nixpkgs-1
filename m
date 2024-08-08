@@ -1,43 +1,36 @@
 From: "Stig Palmquist" <git@stig.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/10] perlPackages.ExtUtilsBuilderCompiler: init at 0.019
-Date: Thu, 08 Aug 2024 17:12:00 +0000
-Message-ID: <333265.patch.9437b42c05af@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/10] perlPackages.ExtUtilsConfig: 0.008 -> 0.009
+Date: Thu, 08 Aug 2024 17:12:01 +0000
+Message-ID: <333265.patch.43c7f3c0750e@nixpkgs.nixlore.dev>
 In-Reply-To: <333265@nixpkgs.nixlore.dev>
 References: <333265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333265/commits/9437b42c05af09d2ee237086eba96a1c2795bc08
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333265/commits/43c7f3c0750e9bd6f4eaf4e5106caf413769c662
 X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/top-level/perl-packages.nix | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+ pkgs/top-level/perl-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/top-level/perl-packages.nix b/pkgs/top-level/perl-packages.nix
-index 0231113e6875..406cc01c275b 100644
+index 406cc01c275b..7335e1b7ecdc 100644
 --- a/pkgs/top-level/perl-packages.nix
 +++ b/pkgs/top-level/perl-packages.nix
-@@ -9143,6 +9143,20 @@ with self; {
-     };
-   };
+@@ -9173,10 +9173,10 @@ with self; {
  
-+  ExtUtilsBuilderCompiler = buildPerlPackage {
-+    pname = "ExtUtils-Builder-Compiler";
-+    version = "0.019";
-+    src = fetchurl {
-+      url = "mirror://cpan/authors/id/L/LE/LEONT/ExtUtils-Builder-Compiler-0.019.tar.gz";
-+      hash = "sha256-BFqJXAyZ+awShkHyLmTH0rPeeZWcJZOYWZMTx1uK5E4=";
-+    };
-+    propagatedBuildInputs = [ ExtUtilsBuilder ExtUtilsConfig ExtUtilsHelpers ];
-+    meta = {
-+      description = "An interface around different compilers";
-+      license = with lib.licenses; [ artistic1 gpl1Plus ];
-+    };
-+  };
-+
-   ExtUtilsCChecker = buildPerlModule {
-     pname = "ExtUtils-CChecker";
-     version = "0.11";
+   ExtUtilsConfig = buildPerlPackage {
+     pname = "ExtUtils-Config";
+-    version = "0.008";
++    version = "0.009";
+     src = fetchurl {
+-      url = "mirror://cpan/authors/id/L/LE/LEONT/ExtUtils-Config-0.008.tar.gz";
+-      hash = "sha256-rlEE9jRlDc6KebftE/tZ1no5whOmd2z9qj7nSeYvGow=";
++      url = "mirror://cpan/authors/id/L/LE/LEONT/ExtUtils-Config-0.009.tar.gz";
++      hash = "sha256-TvhOc6rVCjvjMohdKjsS88qxseC60k6IKXoSO085884=";
+     };
+     meta = {
+       description = "Wrapper for perl's configuration";

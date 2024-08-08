@@ -1,17 +1,15 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mdbook-graphviz: 0.2.0 -> 0.2.1
-Date: Thu, 08 Aug 2024 17:24:26 +0000
-Message-ID: <333239.r2228468233@nixpkgs.nixlore.dev>
-In-Reply-To: <333239@nixpkgs.nixlore.dev>
-References: <333239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] perlPackages.CryptArgon2: 0.019 -> 0.029
+Date: Thu, 08 Aug 2024 17:26:51 +0000
+Message-ID: <333265.c2276320852@nixpkgs.nixlore.dev>
+In-Reply-To: <333265@nixpkgs.nixlore.dev>
+References: <333265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333239#pullrequestreview-2228468233
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333265#issuecomment-2276320852
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>
+This is likely a mass-rebuild, so drafting it for now util perl-5.40 is up

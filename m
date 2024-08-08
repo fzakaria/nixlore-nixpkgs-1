@@ -1,70 +1,44 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nixos/mailman: add option to expand the uwsgi settings
-Date: Thu, 08 Aug 2024 21:55:01 +0000
-Message-ID: <333315.patch.61d15c60fcdc@nixpkgs.nixlore.dev>
-In-Reply-To: <333315@nixpkgs.nixlore.dev>
-References: <333315@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/15] casadi: always set PYTHON_PREFIX, using `placeholder "out"`.
+Date: Thu, 08 Aug 2024 21:55:02 +0000
+Message-ID: <333314.patch.098a7874e21c@nixpkgs.nixlore.dev>
+In-Reply-To: <333314@nixpkgs.nixlore.dev>
+References: <333314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333315/commits/61d15c60fcdc02b4ada71b91e69b70ae71cd88ae
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333314/commits/098a7874e21c64c118c100801f6b189b49fa6f1b
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/mailman.nix | 33 ++++++++++++++++---------
- 1 file changed, 22 insertions(+), 11 deletions(-)
+ pkgs/by-name/ca/casadi/package.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-index 95b77da250b2..b54a4037de13 100644
---- a/nixos/modules/services/mail/mailman.nix
-+++ b/nixos/modules/services/mail/mailman.nix
-@@ -263,6 +263,15 @@ in {
-       serve = {
-         enable = lib.mkEnableOption "automatic nginx and uwsgi setup for mailman-web";
+diff --git a/pkgs/by-name/ca/casadi/package.nix b/pkgs/by-name/ca/casadi/package.nix
+index 5daae3e76b19..9c39449704df 100644
+--- a/pkgs/by-name/ca/casadi/package.nix
++++ b/pkgs/by-name/ca/casadi/package.nix
+@@ -155,6 +155,9 @@ stdenv.mkDerivation (finalAttrs: {
+   cmakeFlags = [
+     (lib.cmakeBool "WITH_PYTHON" pythonSupport)
+     (lib.cmakeBool "WITH_PYTHON3" pythonSupport)
++    # We don't mind always setting this cmake variable, it will be read only if
++    # pythonSupport is enabled.
++    "-DPYTHON_PREFIX=${placeholder "out"}/${python3Packages.python.sitePackages}"
+     (lib.cmakeBool "WITH_JSON" false)
+     (lib.cmakeBool "WITH_INSTALL_INTERNAL_HEADERS" true)
+     (lib.cmakeBool "INSTALL_INTERNAL_HEADERS" true)
+@@ -201,11 +204,6 @@ stdenv.mkDerivation (finalAttrs: {
+     #(lib.cmakeBool "WITH_ALPAQA" true)  # this requires casadi...
+   ];
  
-+        uwsgiSettings = lib.mkOption {
-+          default = { };
-+          example = { uwsgi.buffer-size = 8192; };
-+          inherit (pkgs.formats.json {}) type;
-+          description = ''
-+            Extra configuration to merge into uwsgi config.
-+          '';
-+        };
-+
-         virtualRoot = lib.mkOption {
-           default = "/";
-           example = lib.literalExpression "/lists";
-@@ -570,18 +579,20 @@ in {
-       };
+-  # I don't know how to pass absolute $out path from cmakeFlags
+-  postConfigure = lib.optionalString pythonSupport ''
+-    cmake -DPYTHON_PREFIX=$out/${python3Packages.python.sitePackages} ..
+-  '';
+-
+   doCheck = true;
  
-       mailman-uwsgi = lib.mkIf cfg.serve.enable (let
--        uwsgiConfig.uwsgi = {
--          type = "normal";
--          plugins = ["python3"];
--          home = webEnv;
--          http = "127.0.0.1:18507";
--        }
--        // (if cfg.serve.virtualRoot == "/"
--          then { module = "mailman_web.wsgi:application"; }
--          else {
--            mount = "${cfg.serve.virtualRoot}=mailman_web.wsgi:application";
--            manage-script-name = true;
-+        uwsgiConfig = lib.recursiveUpdate {
-+          uwsgi = {
-+            type = "normal";
-+            plugins = ["python3"];
-+            home = webEnv;
-+            http = "127.0.0.1:18507";
-+          }
-+          // (if cfg.serve.virtualRoot == "/"
-+            then { module = "mailman_web.wsgi:application"; }
-+            else {
-+              mount = "${cfg.serve.virtualRoot}=mailman_web.wsgi:application";
-+              manage-script-name = true;
-           });
-+        } cfg.serve.uwsgiSettings;
-         uwsgiConfigFile = pkgs.writeText "uwsgi-mailman.json" (builtins.toJSON uwsgiConfig);
-       in {
-         wantedBy = ["multi-user.target"];
+   meta = {

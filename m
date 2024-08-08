@@ -1,23 +1,17 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "dpc" <dpc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.tree-sitter_0_21: remove from propagated dependencies
-Date: Thu, 08 Aug 2024 00:08:22 +0000
-Message-ID: <332747.rc1708170984@nixpkgs.nixlore.dev>
-In-Reply-To: <332747.patch.345473954a78@nixpkgs.nixlore.dev>
-References: <332747@nixpkgs.nixlore.dev> <332747.patch.345473954a78@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radicle-node: 1.0.0-rc.12 -> 1.0.0-rc.14
+Date: Thu, 08 Aug 2024 00:14:16 +0000
+Message-ID: <332769.r2226424305@nixpkgs.nixlore.dev>
+In-Reply-To: <332769@nixpkgs.nixlore.dev>
+References: <332769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332747#discussion_r1708170984
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332769#pullrequestreview-2226424305
+X-GitHub-Login: dpc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -15814,7 +15814,7 @@ self: super: with self; {
->  
->    tree-sitter = callPackage ../development/python-modules/tree-sitter { };
->  
-> -  tree-sitter0_21 = callPackage ../development/python-modules/tree-sitter0_21 { };
-> +  tree-sitter_0_21 = callPackage ../development/python-modules/tree-sitter/0_21.nix { };
+Approved.
 
-Would have been ideal to add an entry in python-aliases for the rename.
+Reviewed-by: dpc <dpc@users.noreply.github.com>

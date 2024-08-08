@@ -1,28 +1,17 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.mapDataRecursiveCond: init
-Date: Thu, 08 Aug 2024 09:52:53 +0000
-Message-ID: <331384.c2275417552@nixpkgs.nixlore.dev>
-In-Reply-To: <331384@nixpkgs.nixlore.dev>
-References: <331384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] zapret: 0-unstable-2024-07-16 -> 0-unstable-2024-08-01
+Date: Thu, 08 Aug 2024 10:47:40 +0000
+Message-ID: <331523.c2275517307@nixpkgs.nixlore.dev>
+In-Reply-To: <331523@nixpkgs.nixlore.dev>
+References: <331523@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331384#issuecomment-2275417552
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331523#issuecomment-2275517307
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-
-
-> How about just `lib.mapRecursiveCond`?
-
-There's still potential for more to be transformed: function return values, so this name may be too general. I don't think it aligns particularly well with the goal of the function, so how about `lib.mapDataRecursiveCond` instead?
-It does cover all the non-"atomic" Nix types that are data.
-
-
-
-> fine to put it under `lib.attrsets` though
-
-I agree. I wouldn't mind something like `lib.data` or `lib.generic`, but that needs a bit more thought put into it: which other kinds of functions would fit there?
-Something to think about, but perhaps not part of this PR.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4385

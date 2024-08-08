@@ -1,87 +1,87 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/8] python3Packages.slapd: init at 0.1.5
-Date: Thu, 08 Aug 2024 13:23:18 +0000
-Message-ID: <333225.patch.47eadc8f5616@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/8] python3Packages.flask-webtest: init at 0.1.4
+Date: Thu, 08 Aug 2024 13:23:19 +0000
+Message-ID: <333225.patch.4cba155cc2bf@nixpkgs.nixlore.dev>
 In-Reply-To: <333225@nixpkgs.nixlore.dev>
 References: <333225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225/commits/47eadc8f5616597308e4e99d19f6cd0b9afb554b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225/commits/4cba155cc2bf0f1ba982ded02c433a2066007f7c
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/slapd/default.nix          | 48 +++++++++++++++++++
+ .../python-modules/flask-webtest/default.nix  | 48 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/slapd/default.nix
+ create mode 100644 pkgs/development/python-modules/flask-webtest/default.nix
 
-diff --git a/pkgs/development/python-modules/slapd/default.nix b/pkgs/development/python-modules/slapd/default.nix
+diff --git a/pkgs/development/python-modules/flask-webtest/default.nix b/pkgs/development/python-modules/flask-webtest/default.nix
 new file mode 100644
-index 000000000000..c8e8a3707b37
+index 000000000000..48fad5c4ebe8
 --- /dev/null
-+++ b/pkgs/development/python-modules/slapd/default.nix
++++ b/pkgs/development/python-modules/flask-webtest/default.nix
 @@ -0,0 +1,48 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  pythonOlder,
 +  fetchFromGitHub,
-+  poetry-core,
-+  openldap,
-+  pytestCheckHook,
++  setuptools,
++  flask,
++  webtest,
++  blinker,
++  flask-sqlalchemy,
++  greenlet,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "slapd";
-+  version = "0.1.5";
++  pname = "flask-webtest";
++  version = "0.1.4";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.8";
-+
-+  # Pypi tarball doesn't include tests/
++  # Pypi tarball doesn't include version.py
 +  src = fetchFromGitHub {
-+    owner = "python-ldap";
-+    repo = "python-slapd";
++    owner = "level12";
++    repo = "flask-webtest";
 +    rev = "refs/tags/${version}";
-+    hash = "sha256-AiJvhgJ62vCj75m6l5kuIEb7k2qCh/QJybS0uqw2vBY=";
++    hash = "sha256-4USNT6HYh49v+euCePYkL1gR6Ul8C0+/xanuYGxKpfM=";
 +  };
 +
-+  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
 +
-+  nativeCheckInputs = [ pytestCheckHook ];
++  dependencies = [
++    flask
++    webtest
++    blinker
++  ];
 +
-+  preCheck = ''
-+    # Needed by tests to setup a mockup ldap server
-+    export BIN="${openldap}/bin"
-+    export SBIN="${openldap}/bin"
-+    export SLAPD="${openldap}/libexec/slapd"
-+    export SCHEMA="${openldap}/etc/schema"
-+  '';
++  nativeCheckInputs = [
++    flask-sqlalchemy
++    greenlet
++  ];
 +
-+  pythonImportsCheck = [ "slapd" ];
++  pythonImportsCheck = [ "flask_webtest" ];
 +
 +  meta = with lib; {
-+    description = "Controls a slapd process in a pythonic way";
-+    homepage = "https://github.com/python-ldap/python-slapd";
-+    changelog = "https://github.com/python-ldap/python-slapd/blob/${src.rev}/CHANGES.rst";
-+    license = licenses.mit;
++    description = "Utilities for testing Flask applications with WebTest";
++    homepage = "https://github.com/level12/flask-webtest";
++    changelog = "https://github.com/level12/flask-webtest/blob/${src.rev}/changelog.rst";
++    license = licenses.bsd3;
 +    maintainers = with maintainers; [ erictapen ];
 +  };
-+
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 716c7ab9eed7..d5f9f8fc4187 100644
+index d5f9f8fc4187..bba122e3224a 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14681,6 +14681,8 @@ self: super: with self; {
+@@ -4704,6 +4704,8 @@ self: super: with self; {
  
-   slack-sdk = callPackage ../development/python-modules/slack-sdk { };
+   flask-versioned = callPackage ../development/python-modules/flask-versioned { };
  
-+  slapd = callPackage ../development/python-modules/slapd { };
++  flask-webtest = callPackage ../development/python-modules/flask-webtest { };
 +
-   sleekxmpp = callPackage ../development/python-modules/sleekxmpp { };
+   flask-wtf = callPackage ../development/python-modules/flask-wtf { };
  
-   sleekxmppfs = callPackage ../development/python-modules/sleekxmppfs { };
+   flatbuffers = callPackage ../development/python-modules/flatbuffers {

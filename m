@@ -1,21 +1,53 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Builditluc" <Builditluc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] codecrafters-cli: init at 34
-Date: Thu, 08 Aug 2024 01:13:57 +0000
-Message-ID: <332505.r2226520331@nixpkgs.nixlore.dev>
-In-Reply-To: <332505@nixpkgs.nixlore.dev>
-References: <332505@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 02:39:24 +0000
+Message-ID: <332505.rc1708464668@nixpkgs.nixlore.dev>
+In-Reply-To: <332505.rc1708295156@nixpkgs.nixlore.dev>
+References: <332505@nixpkgs.nixlore.dev> <332505.rc1708295156@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332505#pullrequestreview-2226520331
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332505#discussion_r1708464668
+X-GitHub-Login: Builditluc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> diff --git a/pkgs/by-name/co/codecrafters-cli/package.nix b/pkgs/by-name/co/codecrafters-cli/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  };
+> +
+> +  vendorHash = "sha256-TQcxzfiqKeCQZUKLHnPjBa/0WsYJhER3fmr4cRGFknw=";
+> +
+> +  ldflags = [
+> +    "-s" "-w"
+> +    "-X github.com/codecrafters-io/cli/internal/utils.Version=${version}"
+> +    "-X github.com/codecrafters-io/cli/internal/utils.Commit=${commit}"
 
-We can update the commit hash automatically when updating the rest of the package by taking this approach.[^1]
+This doesn't seem to work (I can't get `nix-build` to show me the exact value used, but I think the `$(cat ./COMMIT)` doesn't get evaluated
 
-Also: Could you please format this using `pkgs.nixfmt-rfc-style` to fix [this failed CI check](https://github.com/NixOS/nixpkgs/actions/runs/10264285065/job/28397972025?pr=332505)?
-
-[^1]: Here's some other examples of where this pattern has been used: https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20%24out%2FCOMMIT&type=code
+The logs:
+```
+@nix { "action": "setPhase", "phase": "unpackPhase" }
+unpacking sources
+unpacking source archive /nix/store/py819mcmhkzbc2828qmfm1jmp9cvhbw7-source
+source root is source
+@nix { "action": "setPhase", "phase": "patchPhase" }
+patching sources
+@nix { "action": "setPhase", "phase": "updateAutotoolsGnuConfigScriptsPhase" }
+updateAutotoolsGnuConfigScriptsPhase
+@nix { "action": "setPhase", "phase": "configurePhase" }
+configuring
+@nix { "action": "setPhase", "phase": "buildPhase" }
+building
+Building subPackage ./cmd/codecrafters
+# github.com/codecrafters-io/cli/cmd/codecrafters
+usage: link [options] main.o
+  -B note
+        add an ELF NT_GNU_BUILD_ID note when using ELF
+  -E entry
+        set entry symbol name
+  -H type
+        set header type
+...
+```

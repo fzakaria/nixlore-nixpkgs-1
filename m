@@ -1,27 +1,23 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/libinput: add conditions for X11 only things
-Date: Sat, 03 Aug 2024 18:04:22 +0000
-Message-ID: <308777.rc1702855428@nixpkgs.nixlore.dev>
-In-Reply-To: <308777.rc1589133365@nixpkgs.nixlore.dev>
-References: <308777@nixpkgs.nixlore.dev> <308777.rc1589133365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/pgbouncer: add services.pgbouncer.settings option
+Date: Thu, 08 Aug 2024 02:56:06 +0000
+Message-ID: <308700.rc1708483592@nixpkgs.nixlore.dev>
+In-Reply-To: <308700.rc1599971346@nixpkgs.nixlore.dev>
+References: <308700@nixpkgs.nixlore.dev> <308700.rc1599971346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308777#discussion_r1702855428
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308700#discussion_r1708483592
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/hardware/libinput.nix b/nixos/modules/services/hardware/libinput.nix
-> @@ -249,47 +250,38 @@ in {
-> [...]
->            source = pkgs.xorg.xf86inputlibinput.out + "/share/" + cfgPath;
->          };
->        };
+> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
+> @@ -412,7 +412,7 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
+>    `wants`), because the dependency that `multi-user.target` has on
+>    `network-online.target` is planned for removal.
 >  
->      services.udev.packages = [ pkgs.libinput.out ];
->  
-> -    services.xserver.inputClassSections = [
-> +    services.xserver.inputClassSections = lib.mkIf xcfg.enable [
+> -- `services.pgbouncer` now has systemd support enabled and will log to journald. The default setting for `services.pgbouncer.logFile` is now `null` to disable logging to a separate log file.
+> +- `services.pgbouncer` now has systemd support enabled and will log to journald. The systemd service is configured with `Type=notify-reload` and allows reloading configuration without process restart. PgBouncer configuration options were moved to the free-form type option named [`services.pgbouncer.settings`](#opt-services.pgbouncer.settings) according to the NixOS RFC 0042.
 
-I meant that `udev` enablement and XServer config should be in separate modules since they are orthogonal, as mentioned in https://github.com/NixOS/nixpkgs/pull/304902#issuecomment-2092923845
+Moved to 24.11 release notes.

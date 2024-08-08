@@ -1,15 +1,31 @@
-From: "lordpaijo" <lordpaijo@users.noreply.github.com>
+From: "JalilArfaoui" <JalilArfaoui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Missing gmenu and gtop library gnome extension problem
-Date: Thu, 08 Aug 2024 14:42:12 +0000
-Message-ID: <325497.c2276005147@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 14:58:42 +0000
+Message-ID: <325497.c2276042094@nixpkgs.nixlore.dev>
 In-Reply-To: <325497@nixpkgs.nixlore.dev>
 References: <325497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325497#issuecomment-2276005147
-X-GitHub-Login: lordpaijo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325497#issuecomment-2276042094
+X-GitHub-Login: JalilArfaoui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That is also what I did @JalilArfaoui but still didn't work
+@honnip I tried with 
+
+```nix
+    desktopManager.gnome.sessionPath = [ pkgs.gtop ];
+```
+
+then I had an error that `Clutter` was not found, so I tried this 
+
+```nix
+    desktopManager.gnome.sessionPath = [ pkgs.gtop pkgs.clutter pkgs.clutter-gtk];
+```
+
+but I still have this when I try to open the options :
+
+![image](https://github.com/user-attachments/assets/3bf7ca86-1e7a-4086-800b-195f18e10e94)
+
+So I’ve made progress with `desktopManager.gnome.sessionPath` but something is still missing …

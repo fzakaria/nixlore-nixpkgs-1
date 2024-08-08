@@ -1,23 +1,21 @@
 From: "de11n" <de11n@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/9] Detangle Python `krb5` dependency mess
-Date: Thu, 08 Aug 2024 15:00:17 +0000
-Message-ID: <333058.rc1709703356@nixpkgs.nixlore.dev>
-In-Reply-To: <333058.rc1709681506@nixpkgs.nixlore.dev>
-References: <333058@nixpkgs.nixlore.dev> <333058.rc1709681506@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 15:02:12 +0000
+Message-ID: <333058.c2276050610@nixpkgs.nixlore.dev>
+In-Reply-To: <333058@nixpkgs.nixlore.dev>
+References: <333058@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333058#discussion_r1709703356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333058#issuecomment-2276050610
 X-GitHub-Login: de11n
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-> @@ -6511,9 +6511,7 @@ self: super: with self; {
->  
->    k-diffusion = callPackage ../development/python-modules/k-diffusion { };
->  
-> -  k5test = callPackage ../development/python-modules/k5test {
-> -    inherit (pkgs) krb5 findutils;
+@dotlambda Thanks for the review.
 
-`krb-c` seems like a decent compromise, so at least the build will fail if you don't override the input instead of trying to use the wrong thing.
+What do you mean by...
+
+> I think we should only do this if upstream depends on pyspnego[kerberos] rather than each individual package.
+
+The packages that I changed *do* depend on `pyspnego[kerberos]` but, for some reason, their Nix dependencies were manually listing those specific dependencies instead of getting them from `pyspnego.optional-dependencies.kerberos`.

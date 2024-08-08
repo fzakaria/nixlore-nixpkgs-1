@@ -1,19 +1,17 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "leona-ya" <leona-ya@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] openmpi & pmix: fix build & evaluation on Darwin
-Date: Thu, 08 Aug 2024 09:14:32 +0000
-Message-ID: <333016.c2275340582@nixpkgs.nixlore.dev>
-In-Reply-To: <333016@nixpkgs.nixlore.dev>
-References: <333016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] roundcube: 1.6.7 -> 1.6.8, fix CVE-2024-42009 & CVE-2024-42008 & CVE-2024-42010
+Date: Thu, 08 Aug 2024 09:16:46 +0000
+Message-ID: <332654.r2227311787@nixpkgs.nixlore.dev>
+In-Reply-To: <332654@nixpkgs.nixlore.dev>
+References: <332654@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333016#issuecomment-2275340582
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332654#pullrequestreview-2227311787
+X-GitHub-Login: leona-ya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> But in that case, shouldn't we target staging ?
+Approved.
 
-For changes with a rebuild count below 500 this is not required (tensorflow is just a big package to build).
-
-@doronbehar do you also want add yourself to the maintainer list of openmpi? 2 are more than 1.
+Reviewed-by: leona-ya <leona-ya@users.noreply.github.com>

@@ -1,17 +1,16 @@
-From: "sarcasticadmin" <sarcasticadmin@users.noreply.github.com>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sd-mux-ctrl: add shell completions
-Date: Thu, 08 Aug 2024 02:16:36 +0000
-Message-ID: <333120.r2226722382@nixpkgs.nixlore.dev>
+Date: Thu, 08 Aug 2024 02:22:33 +0000
+Message-ID: <333120.c2274820432@nixpkgs.nixlore.dev>
 In-Reply-To: <333120@nixpkgs.nixlore.dev>
 References: <333120@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333120#pullrequestreview-2226722382
-X-GitHub-Login: sarcasticadmin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333120#issuecomment-2274820432
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: sarcasticadmin <sarcasticadmin@users.noreply.github.com>
+Thanks for the review @sarcasticadmin!
+If you think this PR is ready package maintainers can now merge with `@NixOS/nixpkgs-merge-bot merge`

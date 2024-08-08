@@ -1,39 +1,51 @@
-From: "nicoo" <nicoo@mur.at>
+From: "ninelore" <ninelore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] doc/build-helpers: forward-link `runCommand*` in `runCommandWith`
-Date: Thu, 08 Aug 2024 16:52:27 +0000
-Message-ID: <333262.patch.9e5d56e8c64e@nixpkgs.nixlore.dev>
-In-Reply-To: <333262@nixpkgs.nixlore.dev>
-References: <333262@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] vscode: 1.92.0 -> 1.92.1
+Date: Thu, 08 Aug 2024 16:53:29 +0000
+Message-ID: <333263@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333262/commits/9e5d56e8c64e00f6c69070952fbf76aae5f0497a
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333263
+X-GitHub-Login: ninelore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- doc/build-helpers/trivial-build-helpers.chapter.md | 8 ++++++--
- 1 file changed, 6 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
-index 6471395f78a0..8af68845202f 100644
---- a/doc/build-helpers/trivial-build-helpers.chapter.md
-+++ b/doc/build-helpers/trivial-build-helpers.chapter.md
-@@ -8,10 +8,14 @@ Like [`stdenv.mkDerivation`](#sec-using-stdenv), each of these build helpers cre
- 
- The function `runCommandWith` returns a derivation built using the specified command(s), in a specified environment.
- 
--It is the underlying base function of  all `runCommand*` variants. 
--The general behavior is controlled via a single attribute set passed 
-+It is the underlying base function of  all [`runCommand*` variants].
-+The general behavior is controlled via a single attribute set passed
- as the first argument, and allows specifying `stdenv` freely.
- 
-+The following [`runCommand*` variants] exist: `runCommand`, `runCommandCC`, and `runCommandLocal`.
-+
-+[`runCommand*` variants]: #trivial-builder-runCommand
-+
- ### Type {#trivial-builder-runCommandWith-Type}
- 
- ```
+Upstream release 1.92.1 (July 2024 Recovery 1)
+
+https://github.com/microsoft/vscode/releases/tag/1.92.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333263
+base-commit: 04b544137c0c2c46efa02503b55eb626e4c029b8

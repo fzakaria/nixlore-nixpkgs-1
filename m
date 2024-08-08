@@ -1,87 +1,77 @@
 From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python3Packages.flask-webtest: init at 0.1.4
-Date: Thu, 08 Aug 2024 13:23:19 +0000
-Message-ID: <333225.patch.4cba155cc2bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] pythonPackages.sqlalchemy-json: init at 0.7.0
+Date: Thu, 08 Aug 2024 13:23:20 +0000
+Message-ID: <333225.patch.ec1d5dfecb57@nixpkgs.nixlore.dev>
 In-Reply-To: <333225@nixpkgs.nixlore.dev>
 References: <333225@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225/commits/4cba155cc2bf0f1ba982ded02c433a2066007f7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333225/commits/ec1d5dfecb5723322c592e3ec2dcc558ff16b30d
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Co-Authored-By: Auguste Baum <auguste.apple@gmail.com>
 ---
- .../python-modules/flask-webtest/default.nix  | 48 +++++++++++++++++++
+ .../sqlalchemy-json/default.nix               | 37 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 50 insertions(+)
- create mode 100644 pkgs/development/python-modules/flask-webtest/default.nix
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/sqlalchemy-json/default.nix
 
-diff --git a/pkgs/development/python-modules/flask-webtest/default.nix b/pkgs/development/python-modules/flask-webtest/default.nix
+diff --git a/pkgs/development/python-modules/sqlalchemy-json/default.nix b/pkgs/development/python-modules/sqlalchemy-json/default.nix
 new file mode 100644
-index 000000000000..48fad5c4ebe8
+index 000000000000..57b45fdb096e
 --- /dev/null
-+++ b/pkgs/development/python-modules/flask-webtest/default.nix
-@@ -0,0 +1,48 @@
++++ b/pkgs/development/python-modules/sqlalchemy-json/default.nix
+@@ -0,0 +1,37 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  setuptools,
-+  flask,
-+  webtest,
-+  blinker,
-+  flask-sqlalchemy,
-+  greenlet,
++  pytestCheckHook,
++  pythonOlder,
++  sqlalchemy,
 +}:
 +
-+buildPythonPackage rec {
-+  pname = "flask-webtest";
-+  version = "0.1.4";
-+  pyproject = true;
++let
++  version = "0.7.0";
++in
++buildPythonPackage {
++  pname = "sqlalchemy-json";
++  inherit version;
 +
-+  # Pypi tarball doesn't include version.py
++  disabled = pythonOlder "3.6";
++
 +  src = fetchFromGitHub {
-+    owner = "level12";
-+    repo = "flask-webtest";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-4USNT6HYh49v+euCePYkL1gR6Ul8C0+/xanuYGxKpfM=";
++    owner = "edelooff";
++    repo = "sqlalchemy-json";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-Is3DznojvpWYFSDutzCxRLceQMIiS3ZIg0c//MIOF+s=";
 +  };
 +
-+  build-system = [ setuptools ];
++  propagatedBuildInputs = [ sqlalchemy ];
 +
-+  dependencies = [
-+    flask
-+    webtest
-+    blinker
-+  ];
-+
-+  nativeCheckInputs = [
-+    flask-sqlalchemy
-+    greenlet
-+  ];
-+
-+  pythonImportsCheck = [ "flask_webtest" ];
++  nativeCheckInputs = [ pytestCheckHook ];
 +
 +  meta = with lib; {
-+    description = "Utilities for testing Flask applications with WebTest";
-+    homepage = "https://github.com/level12/flask-webtest";
-+    changelog = "https://github.com/level12/flask-webtest/blob/${src.rev}/changelog.rst";
-+    license = licenses.bsd3;
-+    maintainers = with maintainers; [ erictapen ];
++    description = "Full-featured JSON type with mutation tracking for SQLAlchemy";
++    homepage = "https://github.com/edelooff/sqlalchemy-json";
++    changelog = "https://github.com/edelooff/sqlalchemy-json/tree/v${version}#changelog";
++    license = licenses.bsd2;
++    maintainers = with maintainers; [ augustebaum ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index d5f9f8fc4187..bba122e3224a 100644
+index bba122e3224a..169c3d134441 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4704,6 +4704,8 @@ self: super: with self; {
+@@ -15152,6 +15152,8 @@ self: super: with self; {
  
-   flask-versioned = callPackage ../development/python-modules/flask-versioned { };
+   sqlalchemy-i18n = callPackage ../development/python-modules/sqlalchemy-i18n { };
  
-+  flask-webtest = callPackage ../development/python-modules/flask-webtest { };
++  sqlalchemy-json = callPackage ../development/python-modules/sqlalchemy-json { };
 +
-   flask-wtf = callPackage ../development/python-modules/flask-wtf { };
+   sqlalchemy-jsonfield = callPackage ../development/python-modules/sqlalchemy-jsonfield { };
  
-   flatbuffers = callPackage ../development/python-modules/flatbuffers {
+   sqlalchemy-mixins = callPackage ../development/python-modules/sqlalchemy-mixins { };

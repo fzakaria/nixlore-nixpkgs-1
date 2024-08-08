@@ -1,17 +1,15 @@
-From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] komac: 2.2.1 -> 2.5.0 + add HeitorAugustoLN as a maintainer
-Date: Wed, 07 Aug 2024 13:00:18 +0000
-Message-ID: <329482.c2273417626@nixpkgs.nixlore.dev>
-In-Reply-To: <329482@nixpkgs.nixlore.dev>
-References: <329482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.packageurl-python: 0.15.3 -> 0.15.6
+Date: Thu, 08 Aug 2024 12:35:35 +0000
+Message-ID: <329460.merged.1723120535@nixpkgs.nixlore.dev>
+In-Reply-To: <329460@nixpkgs.nixlore.dev>
+References: <329460@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329482#issuecomment-2273417626
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329460
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't think we should add another 150kb Cargo.lock to nixpkgs for a tool that is unrelated to the Linux ecosystem.
-
-I agree with that, I just wanted to update this package. We can wait for the next release, to see if cargoHash error is gone
+Merged into master as 8d668a5650bf34373bbf9133f1f990af83ca5ca7.

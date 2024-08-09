@@ -1,15 +1,27 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: botan3
-Date: Fri, 09 Aug 2024 11:56:57 +0000
-Message-ID: <333114.c2277781666@nixpkgs.nixlore.dev>
-In-Reply-To: <333114@nixpkgs.nixlore.dev>
-References: <333114@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.mkdocs-drawio-exporter: fix after migration to poetry
+Date: Fri, 09 Aug 2024 11:57:42 +0000
+Message-ID: <333395.rc1711333726@nixpkgs.nixlore.dev>
+In-Reply-To: <333395.patch.0b62c5c18886@nixpkgs.nixlore.dev>
+References: <333395@nixpkgs.nixlore.dev> <333395.patch.0b62c5c18886@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333114#issuecomment-2277781666
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333395#discussion_r1711333726
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now I don't understand: https://logs.ofborg.org/?key=nixos/nixpkgs.333292&attempt_id=b727875a-6b1d-4d91-bdb2-3a52dcea4465 — the build on Linux works with clang stdenv, though…
+> diff --git a/pkgs/development/python-modules/mkdocs-drawio-exporter/default.nix b/pkgs/development/python-modules/mkdocs-drawio-exporter/default.nix
+> @@ -5,26 +5,33 @@
+> [...]
+> -    inherit pname version;
+> +    pname = "mkdocs_drawio_exporter";
+> +    inherit version;
+>      hash = "sha256-x8X8hvN/tL8C6VhgMCEHDh2hILjBoyLgQfsFD1+qXgo=";
+>    };
+>  
+>    propagatedBuildInputs = [
+> +    poetry-core
+
+This is a build-time dependency, and should go into `build-systems` instead.

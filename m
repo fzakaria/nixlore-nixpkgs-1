@@ -1,22 +1,29 @@
-From: "mikepurvis" <mikepurvis@users.noreply.github.com>
+From: "saygo-png" <saygo-png@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vtk: split dev output
-Date: Sat, 12 Dec 2026 05:00:03 +0000
-Message-ID: <568868.c7644920249@nixpkgs.nixlore.dev>
-In-Reply-To: <568868@nixpkgs.nixlore.dev>
-References: <568868@nixpkgs.nixlore.dev>
+Subject: `nixos-rebuild switch --flake` fails silently without path
+Date: Fri, 09 Aug 2024 13:20:30 +0000
+Message-ID: <333979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/568868#issuecomment-7644920249
-X-GitHub-Login: mikepurvis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333979
+X-GitHub-Login: saygo-png
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-🤖 Authored by Claude on Mike's behalf
+**Describe the bug**
+`nixos-rebuild switch --flake` fails silently, despite the `--flake` flag needing a path to work properly.
 
-Following up: it is the swig 4.5 bump. SWIG 4.5 removed its Python 2 compat macros (`PyInt_*`, `PyString_*`), and both packages still use them in their wrapping code. The fixes are separate from this PR:
+**Steps To Reproduce**
+1. run `nixos-rebuild switch --flake`
 
-- #593451 fixes `python3Packages.itk` (already approved). It covers `ngff-zarr` and `multiscale-spatial-image`.
-- #601166 fixes `python3Packages.gdcm` with the pending upstream patch. It covers `dicom2nifti`.
+**Expected behavior**
+It should provide an error message about --flake needing a path to work
+This can be seen in coreutils with `cp`, where `cp foobar.txt --target-directory` gives an error, because `--target-directory` needs a path, and in many other CLI programs
 
-Between them they cover all ten failures in the review above. gdcm and dicom2nifti are built with #601166 on py313 and py314. The itk side is covered by the nixpkgs-review on #593451.
+**`nix-env --version` output**
+nix-env (Nix) 2.18.5
+
+Add :+1: to [issues you find important](https://github.com/NixOS/nix/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333979

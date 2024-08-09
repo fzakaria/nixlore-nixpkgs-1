@@ -1,28 +1,25 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.pycddl: 0.6.1 -> 0.6.3
-Date: Fri, 09 Aug 2024 18:07:02 +0000
-Message-ID: <333502.rc1711930065@nixpkgs.nixlore.dev>
-In-Reply-To: <333502.patch.11055104f223@nixpkgs.nixlore.dev>
-References: <333502@nixpkgs.nixlore.dev> <333502.patch.11055104f223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cxxheaderparser: init at 1.3.3
+Date: Fri, 09 Aug 2024 18:07:35 +0000
+Message-ID: <333499.rc1711931648@nixpkgs.nixlore.dev>
+In-Reply-To: <333499.patch.c69834549099@nixpkgs.nixlore.dev>
+References: <333499@nixpkgs.nixlore.dev> <333499.patch.c69834549099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333502#discussion_r1711930065
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333499#discussion_r1711931648
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycddl/default.nix b/pkgs/development/python-modules/pycddl/default.nix
-> @@ -12,14 +12,14 @@
->  
->  buildPythonPackage rec {
->    pname = "pycddl";
-> -  version = "0.6.1";
-> +  version = "0.6.3";
->    format = "pyproject";
->  
->    disabled = pythonOlder "3.7";
+> diff --git a/pkgs/development/python-modules/cxxheaderparser/default.nix b/pkgs/development/python-modules/cxxheaderparser/default.nix
+> @@ -0,0 +1,39 @@
+> +{
+> +  buildPythonPackage,
+> +  fetchFromGitHub,
+> +  lib,
+> +  setuptools,
+> +  wheel,
 
 ```suggestion
-  disabled = pythonOlder "3.8";
 ```

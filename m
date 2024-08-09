@@ -1,32 +1,34 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] home-assistant: support ihc component
-Date: Fri, 09 Aug 2024 16:02:02 +0000
-Message-ID: <333486.patch.16edb5b31698@nixpkgs.nixlore.dev>
-In-Reply-To: <333486@nixpkgs.nixlore.dev>
-References: <333486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] vapoursynth-{bm3d,bm3dcuda,bm3dcpu,bm3dhip,dfttest,hqdn3d,knlmeanscl,wnnm},vs-{dfttest2,dfttest2cuda,dfttest2gcc,dfttest2hip,nlm-cuda,nlm-ispc},neo_{dfttest,f3kdb}: init
+Date: Fri, 09 Aug 2024 16:05:29 +0000
+Message-ID: <333321.c2278279912@nixpkgs.nixlore.dev>
+In-Reply-To: <333321@nixpkgs.nixlore.dev>
+References: <333321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333486/commits/16edb5b31698b83f1b6595545b60fa0a37f1308f
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333321#issuecomment-2278279912
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/home-assistant/component-packages.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Result of `nixpkgs-review pr 333321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
-index 2d3494cb284a..c00b128d2451 100644
---- a/pkgs/servers/home-assistant/component-packages.nix
-+++ b/pkgs/servers/home-assistant/component-packages.nix
-@@ -2014,7 +2014,8 @@
-     ];
-     "ihc" = ps: with ps; [
-       defusedxml
--    ]; # missing inputs: ihcsdk
-+      ihcsdk
-+    ];
-     "image" = ps: with ps; [
-     ];
-     "image_processing" = ps: with ps; [
+  16 packages built:
+
+- neo_dfttest
+- neo_f3kdb
+- vapoursynth-bm3d
+- vapoursynth-bm3dcpu
+- vapoursynth-bm3dcuda
+- vapoursynth-bm3dhip
+- vapoursynth-dfttest
+- vapoursynth-hqdn3d
+- vapoursynth-knlmeanscl
+- vapoursynth-wnnm
+- vs-dfttest2
+- vs-dfttest2cuda
+- vs-dfttest2gcc
+- vs-dfttest2hip
+- vs-nlm-cuda
+- vs-nlm-ispc

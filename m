@@ -1,15 +1,15 @@
-From: "jhhuh" <jhhuh@users.noreply.github.com>
+From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: remove jhhuh from meta.maintainers [inactivity] [orphans]
-Date: Fri, 09 Aug 2024 03:41:18 +0000
-Message-ID: <332607.c2277082168@nixpkgs.nixlore.dev>
-In-Reply-To: <332607@nixpkgs.nixlore.dev>
-References: <332607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maintainers: add PGP/GPG key to nyadiia
+Date: Fri, 09 Aug 2024 03:53:13 +0000
+Message-ID: <332849.merged.1723175593@nixpkgs.nixlore.dev>
+In-Reply-To: <332849@nixpkgs.nixlore.dev>
+References: <332849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332607#issuecomment-2277082168
-X-GitHub-Login: jhhuh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332849
+X-GitHub-Login: Aleksanaa
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It sounds fair. Is there any action that I need to take for that matter?
+Merged into master as 5e0ca22929f3342b19569b21b2f3462f053e497b.

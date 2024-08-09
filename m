@@ -1,38 +1,15 @@
-From: "Moritz Sanft" <58110325+msanft@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mkosi: add missing su dependency
-Date: Fri, 09 Aug 2024 08:28:37 +0000
-Message-ID: <333394.patch.ffb8e33f0bb7@nixpkgs.nixlore.dev>
-In-Reply-To: <333394@nixpkgs.nixlore.dev>
-References: <333394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.qcodes: 0.46.0 -> 0.47.0
+Date: Fri, 09 Aug 2024 08:31:19 +0000
+Message-ID: <333393.c2277437810@nixpkgs.nixlore.dev>
+In-Reply-To: <333393@nixpkgs.nixlore.dev>
+References: <333393@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333394/commits/ffb8e33f0bb786e8b94db2567338339f38608a78
-X-GitHub-Login: msanft
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333393#issuecomment-2277437810
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/virtualization/mkosi/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/pkgs/tools/virtualization/mkosi/default.nix b/pkgs/tools/virtualization/mkosi/default.nix
-index 4514280f7757..e9bda1767985 100644
---- a/pkgs/tools/virtualization/mkosi/default.nix
-+++ b/pkgs/tools/virtualization/mkosi/default.nix
-@@ -12,6 +12,7 @@
- , bash
- , coreutils
- , btrfs-progs
-+, su
- 
-   # Python packages
- , setuptools
-@@ -83,6 +84,7 @@ buildPythonApplication rec {
-     cpio
-     gnutar
-     kmod
-+    su
-     systemdForMkosi
-     util-linux
-   ] ++ lib.optional withQemu [
+Result of `nixpkgs-review pr 333393` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)

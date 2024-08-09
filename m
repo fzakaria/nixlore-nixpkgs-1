@@ -1,47 +1,34 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qt5.qtwebengine: fix darwin build for system ffmpeg 7
-Date: Fri, 09 Aug 2024 11:32:37 +0000
-Message-ID: <333425@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qt5.qtwebengine: fix darwin build for system ffmpeg 7
+Date: Fri, 09 Aug 2024 11:32:38 +0000
+Message-ID: <333425.patch.2bca85a8d311@nixpkgs.nixlore.dev>
+In-Reply-To: <333425@nixpkgs.nixlore.dev>
+References: <333425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333425
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333425/commits/2bca85a8d31191761b1285a0a1d44ef13eed4f15
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 fix #332495
-
-Not sure if this is the best way to do this, but it seems to build
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/qt-5/modules/qtwebengine.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333425
-base-commit: b7e1f2fbc849dbf40fa5781684aa215cc2d4ff3b
+diff --git a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+index 68f3772a9976..1a63c9508c05 100644
+--- a/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
++++ b/pkgs/development/libraries/qt-5/modules/qtwebengine.nix
+@@ -173,6 +173,10 @@ qtModule ({
+     # ld: fatal warning(s) induced error (-fatal_warnings)
+     substituteInPlace src/3rdparty/chromium/build/config/compiler/BUILD.gn \
+       --replace "-Wl,-fatal_warnings" ""
++
++    # Use system ffmpeg
++    echo "gn_args += use_system_ffmpeg=true" >> src/core/config/mac_osx.pri
++    echo "LIBS += -lavformat -lavcodec -lavutil" >> src/core/core_common.pri
+   '') + postPatch;
+ 
+   env = {

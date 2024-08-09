@@ -1,101 +1,175 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] python312Packages.reflex-hosting-cli: init at 0.1.13
-Date: Fri, 09 Aug 2024 01:36:34 +0000
-Message-ID: <333337.patch.71f977f8a70b@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.reflex: init at 0.5.9
+Date: Fri, 09 Aug 2024 01:36:35 +0000
+Message-ID: <333337.patch.bc0a29f04930@nixpkgs.nixlore.dev>
 In-Reply-To: <333337@nixpkgs.nixlore.dev>
 References: <333337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333337/commits/71f977f8a70b9a84a3a20fccdc2417720a2e3bb0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333337/commits/bc0a29f049300020a8e91239d647d9a9a16838c3
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../reflex-hosting-cli/default.nix            | 62 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 64 insertions(+)
- create mode 100644 pkgs/development/python-modules/reflex-hosting-cli/default.nix
+ .../python-modules/reflex/default.nix         | 136 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 138 insertions(+)
+ create mode 100644 pkgs/development/python-modules/reflex/default.nix
 
-diff --git a/pkgs/development/python-modules/reflex-hosting-cli/default.nix b/pkgs/development/python-modules/reflex-hosting-cli/default.nix
+diff --git a/pkgs/development/python-modules/reflex/default.nix b/pkgs/development/python-modules/reflex/default.nix
 new file mode 100644
-index 000000000000..52cc78f0ee55
+index 000000000000..75b5198e0663
 --- /dev/null
-+++ b/pkgs/development/python-modules/reflex-hosting-cli/default.nix
-@@ -0,0 +1,62 @@
++++ b/pkgs/development/python-modules/reflex/default.nix
+@@ -0,0 +1,136 @@
 +{
 +  lib,
 +  buildPythonPackage,
-+  fetchPypi,
++  fetchFromGitHub,
 +  poetry-core,
++  alembic,
++  attrs,
++  build,
 +  charset-normalizer,
++  dill,
++  distro,
++  fastapi,
++  gunicorn,
 +  httpx,
-+  pipdeptree,
++  jinja2,
++  lazy-loader,
++  numpy,
++  pandas,
++  pillow,
 +  platformdirs,
++  plotly,
++  psutil,
 +  pydantic,
-+  python-dateutil,
++  pytest-asyncio,
++  pytest-mock,
++  pytestCheckHook,
++  python-engineio,
++  python-multipart,
++  python-socketio,
++  redis,
++  reflex-hosting-cli,
 +  rich,
-+  tabulate,
++  sqlmodel,
++  starlette-admin,
++  tomlkit,
++  twine,
 +  typer,
-+  websockets,
++  unzip,
++  uvicorn,
++  watchdog,
++  watchfiles,
++  wrapt,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "reflex-hosting-cli";
-+  version = "0.1.13";
++  pname = "reflex";
++  version = "0.5.9";
 +  pyproject = true;
 +
-+  # source is not published https://github.com/reflex-dev/reflex/issues/3762
-+  src = fetchPypi {
-+    pname = "reflex_hosting_cli";
-+    inherit version;
-+    hash = "sha256-xdav3P63TO4EajdN29WRFquO15fa5oj8x0TauuJNxXE=";
++  src = fetchFromGitHub {
++    owner = "reflex-dev";
++    repo = "reflex";
++    rev = "v${version}";
++    hash = "sha256-QeEggHPilCLjUQ76AYDkqdf1iWLwCyAYTnf17RdhDq0=";
 +  };
 +
-+  pythonRelaxDeps = [ "pipdeptree" ];
++  pythonRelaxDeps = [ "fastapi" ];
++  pythonRemoveDeps = [
++    "setuptools"
++    "build"
++  ];
 +
 +  build-system = [ poetry-core ];
 +
 +  dependencies = [
++    alembic
++    build # used in custom_components/custom_components.py
 +    charset-normalizer
++    dill
++    distro
++    fastapi
++    gunicorn
 +    httpx
-+    pipdeptree
++    jinja2
++    lazy-loader
 +    platformdirs
++    psutil
 +    pydantic
-+    python-dateutil
++    python-engineio
++    python-multipart
++    python-socketio
++    redis
++    reflex-hosting-cli
 +    rich
-+    tabulate
++    sqlmodel
++    starlette-admin
++    tomlkit
++    twine # used in custom_components/custom_components.py
 +    typer
-+    websockets
++    uvicorn
++    watchdog
++    watchfiles
++    wrapt
 +  ];
 +
-+  pythonImportsCheck = [
-+    "reflex_cli"
-+    "reflex_cli.cli"
-+    "reflex_cli.deployments"
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-asyncio
++    pytest-mock
++    attrs
++    numpy
++    plotly
++    pandas
++    pillow
++    unzip
 +  ];
 +
-+  # no tests on pypi
-+  doCheck = false;
++  disabledTests = [
++    # touches network
++    "test_find_and_check_urls"
++    "test_event_actions"
++    "test_upload_file"
++    # /proc is too funky in nix sandbox
++    "test_get_cpu_info"
++    # broken
++    "test_potentially_dirty_substates" # AssertionError: Extra items in the left set
++    # flaky
++    "test_preprocess" # KeyError: 'reflex___state____state'
++    "test_send" # AssertionError: Expected 'post' to have been called once. Called 0 times.
++  ];
++  disabledTestPaths = [
++    "benchmarks/"
++    "integration/"
++  ];
++
++  pythonImportsCheck = [ "reflex" ];
 +
 +  meta = with lib; {
-+    description = "Reflex Hosting CLI";
-+    homepage = "https://pypi.org/project/reflex-hosting-cli/";
++    description = "Web apps in pure Python";
++    homepage = "https://github.com/reflex-dev/reflex";
++    changelog = "https://github.com/reflex-dev/reflex/releases/tag/${src.rev}";
 +    license = licenses.asl20;
 +    maintainers = with maintainers; [ pbsds ];
++    mainProgram = "reflex";
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 22a87016bbde..2a0a39a32b04 100644
+index 2a0a39a32b04..a0fb3f526ae8 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -13508,6 +13508,8 @@ self: super: with self; {
  
    refery = callPackage ../development/python-modules/refery { };
  
-+  reflex-hosting-cli = callPackage ../development/python-modules/reflex-hosting-cli { };
++  reflex = callPackage ../development/python-modules/reflex { };
 +
-   reflink = callPackage ../development/python-modules/reflink { };
+   reflex-hosting-cli = callPackage ../development/python-modules/reflex-hosting-cli { };
  
-   refoss-ha = callPackage ../development/python-modules/refoss-ha { };
+   reflink = callPackage ../development/python-modules/reflink { };

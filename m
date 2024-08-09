@@ -1,39 +1,20 @@
-From: "qwqawawow" <eihqnh@outlook.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sniffnet: add wayland to rpath
-Date: Fri, 09 Aug 2024 16:55:22 +0000
-Message-ID: <333496.patch.784a2045640e@nixpkgs.nixlore.dev>
-In-Reply-To: <333496@nixpkgs.nixlore.dev>
-References: <333496@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] leanblueprint: add to all-packages.nix
+Date: Fri, 09 Aug 2024 16:55:58 +0000
+Message-ID: <333497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333496/commits/784a2045640ed585dd334c84e26cc1c1ec3f933f
-X-GitHub-Login: eihqnh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333497
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/sniffnet/default.nix | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Bot-based backport to `release-24.05`, triggered by a label in #330728.
 
-diff --git a/pkgs/applications/networking/sniffnet/default.nix b/pkgs/applications/networking/sniffnet/default.nix
-index 387fa3e4700b..79df10e20751 100644
---- a/pkgs/applications/networking/sniffnet/default.nix
-+++ b/pkgs/applications/networking/sniffnet/default.nix
-@@ -10,6 +10,7 @@
- , expat
- , fontconfig
- , vulkan-loader
-+, wayland
- , xorg
- , darwin
- }:
-@@ -63,7 +64,7 @@ rustPlatform.buildRustPackage rec {
- 
-   postFixup = lib.optionalString stdenv.isLinux ''
-     patchelf $out/bin/sniffnet \
--      --add-rpath ${lib.makeLibraryPath [ vulkan-loader xorg.libX11 libxkbcommon ]}
-+      --add-rpath ${lib.makeLibraryPath [ vulkan-loader xorg.libX11 libxkbcommon wayland ]}
-   '';
- 
-   meta = with lib; {
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333497
+base-commit: c8ab0eb08bc01a31b621ceb2b381ab4bbb0d1566

@@ -1,20 +1,42 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Marie Ramlow" <me@nycode.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] gauge: fix ruby and dotnet plugins
-Date: Fri, 09 Aug 2024 07:28:47 +0000
-Message-ID: <333385@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] makeGaugePlugin: add autoPatchelfHook
+Date: Fri, 09 Aug 2024 07:28:48 +0000
+Message-ID: <333385.patch.a0fe84f26b0a@nixpkgs.nixlore.dev>
+In-Reply-To: <333385@nixpkgs.nixlore.dev>
+References: <333385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333385/commits/a0fe84f26b0a154e9191508f80b56b09b8041936
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #323988.
+The ruby plugin is dynamically linked and requires patching.
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+(cherry picked from commit a691eb42d995b8a4f430837389f07a1993b623c7)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/333385
-base-commit: 7b1e9b080738a32dee5df67344d327676b324d45
+ pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix | 3 +++
+ 1 file changed, 3 insertions(+)
+
+diff --git a/pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix b/pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix
+index 116effa45b14..81fbff823802 100644
+--- a/pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix
++++ b/pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix
+@@ -2,6 +2,7 @@
+ , fetchzip
+ , lib
+ , writeScript
++, autoPatchelfHook
+ }:
+ 
+ { pname
+@@ -33,6 +34,8 @@ stdenvNoCC.mkDerivation (finalAttrs: (lib.recursiveUpdate {
+     stripRoot = false;
+   };
+ 
++  nativeBuildInputs = [ autoPatchelfHook ];
++
+   installPhase = ''
+     mkdir -p "$out/share/gauge-plugins/${pname}/${finalAttrs.version}"
+     cp -r . "$out/share/gauge-plugins/${pname}/${finalAttrs.version}"

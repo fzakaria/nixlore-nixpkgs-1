@@ -1,8 +1,8 @@
 From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] [release-24.05] forgejo: 7.0.6 -> 7.0.7
-Date: Fri, 09 Aug 2024 20:13:59 +0000
-Message-ID: <333477.closed.1723234439@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 20:14:05 +0000
+Message-ID: <333477.reopened.1723234445@nixpkgs.nixlore.dev>
 In-Reply-To: <333477@nixpkgs.nixlore.dev>
 References: <333477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
@@ -12,4 +12,4 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Reopened.

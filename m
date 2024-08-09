@@ -1,17 +1,19 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "gepbird" <gepbird@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dopamine: 3.0.0-preview.27 -> 3.0.0-preview.29
-Date: Fri, 09 Aug 2024 10:10:14 +0000
-Message-ID: <332713.r2229847023@nixpkgs.nixlore.dev>
-In-Reply-To: <332713@nixpkgs.nixlore.dev>
-References: <332713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bottom: 0.9.7 -> 0.10.2
+Date: Fri, 09 Aug 2024 10:48:54 +0000
+Message-ID: <332979.r2229911372@nixpkgs.nixlore.dev>
+In-Reply-To: <332979@nixpkgs.nixlore.dev>
+References: <332979@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332713#pullrequestreview-2229847023
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332979#pullrequestreview-2229911372
+X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: Guanran928 <Guanran928@users.noreply.github.com>
+Tested on x86_64-linux, LGTM!
+
+Reviewed-by: gepbird <gepbird@users.noreply.github.com>

@@ -1,15 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] SDL2: 2.30.5 -> 2.30.6
-Date: Thu, 08 Aug 2024 23:09:54 +0000
-Message-ID: <332071.merged.1723158594@nixpkgs.nixlore.dev>
-In-Reply-To: <332071@nixpkgs.nixlore.dev>
-References: <332071@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: add containerdConfigTemplate option
+Date: Fri, 09 Aug 2024 01:54:25 +0000
+Message-ID: <332183.rc1710559718@nixpkgs.nixlore.dev>
+In-Reply-To: <332183.rc1709328856@nixpkgs.nixlore.dev>
+References: <332183@nixpkgs.nixlore.dev> <332183.rc1709328856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332071
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#discussion_r1710559718
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4d7aab321b21ea6ea8ef267bfe7871bbb70812c6.
+> diff --git a/nixos/tests/k3s/default.nix b/nixos/tests/k3s/default.nix
+> @@ -21,6 +21,9 @@ in
+>    kubelet-config = lib.mapAttrs (
+>      _: k3s: import ./kubelet-config.nix { inherit system pkgs k3s; }
+>    ) allK3s;
+> +  containerd-config = lib.mapAttrs (
+
+Done

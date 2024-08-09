@@ -1,33 +1,17 @@
-From: "Rob Sears" <github@robsears.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] `package` reference was removed in 03d57d7
-Date: Fri, 09 Aug 2024 17:25:38 +0000
-Message-ID: <333504.patch.578e603ae0da@nixpkgs.nixlore.dev>
-In-Reply-To: <333504@nixpkgs.nixlore.dev>
-References: <333504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] autoprefixer: 10.4.19 -> 10.4.20
+Date: Fri, 09 Aug 2024 17:28:51 +0000
+Message-ID: <333413.r2230715135@nixpkgs.nixlore.dev>
+In-Reply-To: <333413@nixpkgs.nixlore.dev>
+References: <333413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333504/commits/578e603ae0da0d51e75ce1309c8f56a169ab5757
-X-GitHub-Login: robsears
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333413#pullrequestreview-2230715135
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/networking/wpa_supplicant.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/nixos/modules/services/networking/wpa_supplicant.nix b/nixos/modules/services/networking/wpa_supplicant.nix
-index 4ea68d33416c..b068f2227310 100644
---- a/nixos/modules/services/networking/wpa_supplicant.nix
-+++ b/nixos/modules/services/networking/wpa_supplicant.nix
-@@ -517,8 +517,8 @@ in {
- 
-     hardware.wirelessRegulatoryDatabase = true;
- 
--    environment.systemPackages = [ package ];
--    services.dbus.packages = optional cfg.dbusControlled package;
-+    environment.systemPackages = [ pkgs.wpa_supplicant ];
-+    services.dbus.packages = optional cfg.dbusControlled pkgs.wpa_supplicant;
- 
-     systemd.services =
-       if cfg.interfaces == []
+Reviewed-by: pyrox0 <pyrox0@users.noreply.github.com>

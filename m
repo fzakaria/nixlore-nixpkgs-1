@@ -1,40 +1,74 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.asf-search: 7.1.4 -> 8.0.0
-Date: Fri, 09 Aug 2024 02:29:24 +0000
-Message-ID: <333351.patch.42fd05ca76ef@nixpkgs.nixlore.dev>
-In-Reply-To: <333351@nixpkgs.nixlore.dev>
-References: <333351@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.axisregistry: refactor
+Date: Fri, 09 Aug 2024 02:29:25 +0000
+Message-ID: <333350.patch.6c29094a4dd2@nixpkgs.nixlore.dev>
+In-Reply-To: <333350@nixpkgs.nixlore.dev>
+References: <333350@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333351/commits/42fd05ca76ef223585b24addd3f9f65c9e688194
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333350/commits/6c29094a4dd243ae9a6fa5c57c92ddce027d953c
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+- disable on unsupported Python releases
+- add pythonImportsCheck
+- update ordering
 ---
- pkgs/development/python-modules/asf-search/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/axisregistry/default.nix   | 25 +++++++++++--------
+ 1 file changed, 14 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/development/python-modules/asf-search/default.nix b/pkgs/development/python-modules/asf-search/default.nix
-index f893d2297503..eef775e0abe6 100644
---- a/pkgs/development/python-modules/asf-search/default.nix
-+++ b/pkgs/development/python-modules/asf-search/default.nix
-@@ -20,7 +20,7 @@
+diff --git a/pkgs/development/python-modules/axisregistry/default.nix b/pkgs/development/python-modules/axisregistry/default.nix
+index 206dc39104e0..f4760c620076 100644
+--- a/pkgs/development/python-modules/axisregistry/default.nix
++++ b/pkgs/development/python-modules/axisregistry/default.nix
+@@ -6,34 +6,37 @@
+   protobuf,
+   pytestCheckHook,
+   setuptools-scm,
++  pythonOlder,
+ }:
  
  buildPythonPackage rec {
-   pname = "asf-search";
--  version = "7.1.4";
-+  version = "8.0.0";
-   pyproject = true;
+   pname = "axisregistry";
+   version = "0.4.11";
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
  
-   disabled = pythonOlder "3.7";
-@@ -29,7 +29,7 @@ buildPythonPackage rec {
-     owner = "asfadmin";
-     repo = "Discovery-asf_search";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-l1FrhQ82+0g/ivm2K2yXJ5EZNDGM3Olcj1AxiQc8cZI=";
-+    hash = "sha256-cmKZ+pM7KDvGbO/+B6Xmm7zS69aq3MbRuyByV8ZT6hc=";
+   src = fetchPypi {
+     inherit pname version;
+     hash = "sha256-p1/ocmWqrCJ4CylRgen/DR0LeqcwIxB1jAauJbw8ygY=";
    };
  
-   pythonRelaxDeps = [ "tenacity" ];
+-  propagatedBuildInputs = [
++  # Relax the dependency on protobuf 3. Other packages in the Google Fonts
++  # ecosystem have begun upgrading from protobuf 3 to protobuf 4,
++  # so we need to use protobuf 4 here as well to avoid a conflict
++  # in the closure of fontbakery. It seems to be compatible enough.
++  pythonRelaxDeps = [ "protobuf" ];
++
++  build-system = [ setuptools-scm ];
++
++  dependencies = [
+     fonttools
+     protobuf
+   ];
+-  nativeBuildInputs = [
+-    setuptools-scm
+-  ];
+ 
+-  doCheck = true;
+   nativeCheckInputs = [ pytestCheckHook ];
+ 
+-  # Relax the dependency on protobuf 3. Other packages in the Google Fonts
+-  # ecosystem have begun upgrading from protobuf 3 to protobuf 4,
+-  # so we need to use protobuf 4 here as well to avoid a conflict
+-  # in the closure of fontbakery. It seems to be compatible enough.
+-  pythonRelaxDeps = [ "protobuf" ];
++  pythonImportsCheck = [ "axisregistry" ];
+ 
+   meta = with lib; {
+     description = "Google Fonts registry of OpenType variation axis tags";

@@ -1,31 +1,38 @@
 From: "Rodney Lorrimar" <dev@rodney.id.au>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] haskellPackages.monad-schedule: Fix eval
-Date: Fri, 09 Aug 2024 06:46:21 +0000
-Message-ID: <333379.patch.4bb434715bd8@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] haskellPackages.doctest: Skip failing cabal-doctest tests
+Date: Fri, 09 Aug 2024 06:46:22 +0000
+Message-ID: <333379.patch.be7157314120@nixpkgs.nixlore.dev>
 In-Reply-To: <333379@nixpkgs.nixlore.dev>
 References: <333379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333379/commits/4bb434715bd81b16d54f805c4434e4e68500c022
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333379/commits/be7157314120f0134686bad20df14d5b8305f5e2
 X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+The (experimental) cabal-doctest executable was added in 0.22.5, and
+isn't yet installed by default.
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/haskell-modules/configuration-nix.nix | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index 48f7be0fea93..7818125948c6 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -169,7 +169,7 @@ self: super: {
-   };
+diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
+index 008a0d34e49f..b72a5ea67a25 100644
+--- a/pkgs/development/haskell-modules/configuration-nix.nix
++++ b/pkgs/development/haskell-modules/configuration-nix.nix
+@@ -1408,4 +1408,13 @@ self: super: builtins.intersectAttrs super {
+   kmonad = enableSeparateBinOutput super.kmonad;
  
-   # 2024-07-09: rhine 1.4.* needs newer monad-schedule than stackage (and is only consumer)
--  monad-schedule = assert super.monad-schedule.version == "0.1.2.2"; doDistribute self.monad-schedule_0_2;
-+  monad-schedule = assert super.monad-schedule.version == "0.1.2.2"; doDistribute self.monad-schedule_0_2_0_1;
- 
-   aeson =
-     # aeson's test suite includes some tests with big numbers that fail on 32bit
+   xmobar = enableSeparateBinOutput super.xmobar;
++
++  # 2024-08-09: Disable some cabal-doctest tests pending further investigation.
++  doctest = overrideCabal (drv: {
++    testFlags = drv.testFlags or [] ++ [
++      # These tests require cabal-install
++      "--skip=/Cabal.Options"
++      "--skip=/Cabal.Paths/paths"
++    ];
++  }) super.doctest;
+ }

@@ -1,19 +1,15 @@
-From: "markuskowa" <markuskowa@users.noreply.github.com>
+From: "errnoh" <errnoh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] openmpi & pmix: fix build & evaluation on Darwin
-Date: Fri, 09 Aug 2024 12:42:10 +0000
-Message-ID: <333016.r2230094032@nixpkgs.nixlore.dev>
-In-Reply-To: <333016@nixpkgs.nixlore.dev>
-References: <333016@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Fri, 09 Aug 2024 12:58:29 +0000
+Message-ID: <332957.c2277889479@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333016#pullrequestreview-2230094032
-X-GitHub-Login: markuskowa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2277889479
+X-GitHub-Login: errnoh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Please wait with the merge until both darwin tests have passed (just to make sure we did not overlook anything).
-
-Reviewed-by: markuskowa <markuskowa@users.noreply.github.com>
+@alyssais `goxlr-utility` should now be compatible (assuming that you're modifying the package listing by hand)

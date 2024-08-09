@@ -1,39 +1,30 @@
 From: "Beardhatcode" <git@beardhatcode.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/14] nextcloud: add ffmpeg to recognize for recognizing video and audio
-Date: Fri, 09 Aug 2024 22:17:58 +0000
-Message-ID: <333545.patch.526e09ab5669@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/14] nextcloud: remove useless ...
+Date: Fri, 09 Aug 2024 22:17:59 +0000
+Message-ID: <333545.patch.9634c2818b64@nixpkgs.nixlore.dev>
 In-Reply-To: <333545@nixpkgs.nixlore.dev>
 References: <333545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545/commits/526e09ab5669b0ba469edef471df263b08de3960
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545/commits/9634c2818b645c0408189731271c4ad50b0c48fd
 X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nextcloud/packages/apps/recognize.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/servers/nextcloud/packages/apps/recognize.nix | 1 -
+ 1 file changed, 1 deletion(-)
 
 diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-index 4fd2e734fac3..1f896fb8eef4 100644
+index 1f896fb8eef4..4231f8201da3 100644
 --- a/pkgs/servers/nextcloud/packages/apps/recognize.nix
 +++ b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-@@ -5,6 +5,7 @@
-   nodejs,
+@@ -6,7 +6,6 @@
    python311,
    util-linux,
-+  ffmpeg,
-   ...
+   ffmpeg,
+-  ...
  }:
  stdenv.mkDerivation rec {
-@@ -58,6 +59,8 @@ stdenv.mkDerivation rec {
- 
-     # Skip trying to install it... (less warnings in the log)
-     sed  -i '/public function run/areturn ; //skip' recognize/lib/Migration/InstallDeps.php
-+
-+    ln -s ${ffmpeg}/bin/ffmpeg recognize/node_modules/ffmpeg-static/ffmpeg
-   '';
- 
-   buildInputs = [
+   pname = "nextcloud-app-recognise";

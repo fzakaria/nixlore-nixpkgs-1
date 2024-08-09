@@ -1,27 +1,34 @@
-From: "snaakey" <snaakey@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] vapoursynth-{bm3d,bm3dcuda,bm3dcpu,bm3dhip,dfttest,hqdn3d,knlmeanscl,wnnm},vs-{dfttest2,dfttest2cuda,dfttest2gcc,dfttest2hip,nlm-cuda,nlm-ispc},neo_{dfttest,f3kdb}: init
-Date: Fri, 09 Aug 2024 15:22:24 +0000
-Message-ID: <333321.rc1711668224@nixpkgs.nixlore.dev>
-In-Reply-To: <333321.rc1711381534@nixpkgs.nixlore.dev>
-References: <333321@nixpkgs.nixlore.dev> <333321.rc1711381534@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 15:25:48 +0000
+Message-ID: <333321.c2278202829@nixpkgs.nixlore.dev>
+In-Reply-To: <333321@nixpkgs.nixlore.dev>
+References: <333321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333321#discussion_r1711668224
-X-GitHub-Login: snaakey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333321#issuecomment-2278202829
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/va/vapoursynth-wnnm/package.nix b/pkgs/by-name/va/vapoursynth-wnnm/package.nix
-> @@ -0,0 +1,72 @@
-> [...]
-> +    })
-> +    (fetchFromGitHub {
-> +      owner = "vectorclass";
-> +      repo = "version2";
-> +      rev = "refs/tags/v2.02.01";
-> +      name = "vectorclass";
-> +      hash = "sha256-45qt0vGz6ibEmcoPZDOeroSivoVnFkvMEihjXJXa8lU=";
-> +    })
+Result of `nixpkgs-review pr 333321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Currently the only packages that use this repo are some of the vapoursynth plugins I packaged. Not sure how useful that would be for other people. If I encounter more packages using `vectorclass` I will package it separately.
+  16 packages built:
+
+- neo_dfttest
+- neo_f3kdb
+- vapoursynth-bm3d
+- vapoursynth-bm3dcpu
+- vapoursynth-bm3dcuda
+- vapoursynth-bm3dhip
+- vapoursynth-dfttest
+- vapoursynth-hqdn3d
+- vapoursynth-knlmeanscl
+- vapoursynth-wnnm
+- vs-dfttest2
+- vs-dfttest2cuda
+- vs-dfttest2gcc
+- vs-dfttest2hip
+- vs-nlm-cuda
+- vs-nlm-ispc

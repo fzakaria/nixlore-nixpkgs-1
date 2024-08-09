@@ -1,19 +1,15 @@
-From: "jraygauthier" <jraygauthier@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] geckodriver: 0.34.0 -> 0.35.0
-Date: Fri, 09 Aug 2024 20:16:28 +0000
-Message-ID: <332761.r2230994563@nixpkgs.nixlore.dev>
-In-Reply-To: <332761@nixpkgs.nixlore.dev>
-References: <332761@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python312Packages.kombu: 5.3.7 -> 5.4.0
+Date: Fri, 09 Aug 2024 20:34:38 +0000
+Message-ID: <332791.c2278716899@nixpkgs.nixlore.dev>
+In-Reply-To: <332791@nixpkgs.nixlore.dev>
+References: <332791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332761#pullrequestreview-2230994563
-X-GitHub-Login: jraygauthier
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332791#issuecomment-2278716899
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM.
-
-Reviewed-by: jraygauthier <jraygauthier@users.noreply.github.com>
+@OfBorg test pretix

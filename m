@@ -1,243 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] luaPackages: update on 2024-08-07
-Date: Fri, 09 Aug 2024 11:29:24 +0000
-Message-ID: <333087.c2277739259@nixpkgs.nixlore.dev>
-In-Reply-To: <333087@nixpkgs.nixlore.dev>
-References: <333087@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixpkgs-manual: Document `runCommandWith`, refactor `runCommand{,CC,Local}`
+Date: Fri, 09 Aug 2024 11:30:30 +0000
+Message-ID: <333262.rc1711298609@nixpkgs.nixlore.dev>
+In-Reply-To: <333262.rc1710323606@nixpkgs.nixlore.dev>
+References: <333262@nixpkgs.nixlore.dev> <333262.rc1710323606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333087#issuecomment-2277739259
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333262#discussion_r1711298609
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333087` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+> @@ -24,11 +41,44 @@ By default `runCommand` runs in a stdenv with no compiler environment, whereas [
+> [...]
+> +
+> +
+> +## `runCommand` and `runCommandCC` {#trivial-builder-runCommand}
+> +
+> +`runCommand :: String -> AttrSet -> String -> Derivation`
+> +`runCommandCC :: String -> AttrSet -> String -> Derivation`
+> +
+> +`runCommand name derivationArgs buildCommand` is a derivation which runs the specified `buildCommand`
 
-  29 packages marked as broken and skipped:
-
-- lua51Packages.lua-resty-jwt
-- lua51Packages.lua-resty-openidc
-- lua52Packages.gitsigns-nvim
-- lua52Packages.lua-resty-jwt
-- lua52Packages.lua-resty-openidc
-- lua52Packages.neotest
-- lua52Packages.nfd
-- lua52Packages.telescope-manix
-- lua52Packages.telescope-nvim
-- lua53Packages.gitsigns-nvim
-- lua53Packages.lua-resty-jwt
-- lua53Packages.lua-resty-openidc
-- lua53Packages.neotest
-- lua53Packages.nfd
-- lua53Packages.telescope-manix
-- lua53Packages.telescope-nvim
-- lua54Packages.gitsigns-nvim
-- lua54Packages.lua-lsp
-- lua54Packages.lua-resty-jwt
-- lua54Packages.lua-resty-openidc
-- lua54Packages.lush-nvim
-- lua54Packages.neotest
-- lua54Packages.nfd
-- lua54Packages.nvim-cmp
-- lua54Packages.telescope-manix
-- lua54Packages.telescope-nvim
-- luajitPackages.lua-resty-jwt
-- luajitPackages.lua-resty-openidc
-- luajitPackages.neotest
-
-  193 packages built:
-
-- fennel-ls
-- fnlfmt
-- lua51Packages.argparse
-- lua51Packages.busted
-- lua51Packages.commons-nvim
-- lua51Packages.cyan
-- lua51Packages.dkjson
-- lua51Packages.fennel
-- lua51Packages.fzf-lua
-- lua51Packages.fzy
-- lua51Packages.gitsigns-nvim
-- lua51Packages.haskell-tools-nvim
-- lua51Packages.llscheck
-- lua51Packages.lua-lsp
-- lua51Packages.lua-resty-openssl
-- lua51Packages.lua-resty-session
-- lua51Packages.lua-rtoml
-- lua51Packages.luacheck
-- lua51Packages.luaprompt
-- lua51Packages.luarocks-build-rust-mlua
-- lua51Packages.luasystem
-- lua51Packages.lush-nvim
-- lua51Packages.lz-n
-- lua51Packages.moonscript
-- lua51Packages.neotest
-- lua51Packages.nfd
-- lua51Packages.nvim-cmp
-- lua51Packages.nvim-nio
-- lua51Packages.pathlib-nvim
-- lua51Packages.rest-nvim
-- lua51Packages.rocks-config-nvim
-- lua51Packages.rocks-dev-nvim
-- lua51Packages.rocks-git-nvim
-- lua51Packages.rocks-nvim
-- lua51Packages.rustaceanvim
-- lua51Packages.teal-language-server
-- lua51Packages.telescope-manix
-- lua51Packages.telescope-nvim
-- lua51Packages.tiktoken_core
-- lua51Packages.tl
-- lua51Packages.toml-edit
-- lua51Packages.vusted
-- lua52Packages.argparse
-- lua52Packages.busted
-- lua52Packages.commons-nvim
-- lua52Packages.cyan
-- lua52Packages.dkjson
-- lua52Packages.fennel
-- lua52Packages.fzf-lua
-- lua52Packages.fzy
-- lua52Packages.llscheck
-- lua52Packages.lua-lsp
-- lua52Packages.lua-resty-openssl
-- lua52Packages.lua-resty-session
-- lua52Packages.lua-rtoml
-- lua52Packages.luacheck
-- lua52Packages.luaprompt
-- lua52Packages.luarocks-build-rust-mlua
-- lua52Packages.luasystem
-- lua52Packages.lush-nvim
-- lua52Packages.moonscript
-- lua52Packages.nvim-cmp
-- lua52Packages.nvim-nio
-- lua52Packages.pathlib-nvim
-- lua52Packages.rest-nvim
-- lua52Packages.rocks-config-nvim
-- lua52Packages.rocks-dev-nvim
-- lua52Packages.rocks-git-nvim
-- lua52Packages.rocks-nvim
-- lua52Packages.rustaceanvim
-- lua52Packages.teal-language-server
-- lua52Packages.tiktoken_core
-- lua52Packages.tl
-- lua52Packages.toml-edit
-- lua52Packages.vusted
-- lua53Packages.argparse
-- lua53Packages.busted
-- lua53Packages.commons-nvim
-- lua53Packages.cyan
-- lua53Packages.dkjson
-- lua53Packages.fennel
-- lua53Packages.fzf-lua
-- lua53Packages.fzy
-- lua53Packages.llscheck
-- lua53Packages.lua-lsp
-- lua53Packages.lua-resty-openssl
-- lua53Packages.lua-resty-session
-- lua53Packages.lua-rtoml
-- lua53Packages.luacheck
-- lua53Packages.luaprompt
-- lua53Packages.luarocks-build-rust-mlua
-- lua53Packages.luasystem
-- lua53Packages.lush-nvim
-- lua53Packages.moonscript
-- lua53Packages.nvim-cmp
-- lua53Packages.nvim-nio
-- lua53Packages.pathlib-nvim
-- lua53Packages.rest-nvim
-- lua53Packages.rocks-config-nvim
-- lua53Packages.rocks-dev-nvim
-- lua53Packages.rocks-git-nvim
-- lua53Packages.rocks-nvim
-- lua53Packages.rustaceanvim
-- lua53Packages.teal-language-server
-- lua53Packages.tiktoken_core
-- lua53Packages.tl
-- lua53Packages.toml-edit
-- lua53Packages.vusted
-- lua54Packages.argparse
-- lua54Packages.busted
-- lua54Packages.commons-nvim
-- lua54Packages.cyan
-- lua54Packages.dkjson
-- lua54Packages.fennel
-- lua54Packages.fzf-lua
-- lua54Packages.fzy
-- lua54Packages.llscheck
-- lua54Packages.lua-resty-openssl
-- lua54Packages.lua-resty-session
-- lua54Packages.lua-rtoml
-- lua54Packages.luacheck
-- lua54Packages.luaprompt
-- lua54Packages.luarocks-build-rust-mlua
-- lua54Packages.luasystem
-- lua54Packages.moonscript
-- lua54Packages.nvim-nio
-- lua54Packages.pathlib-nvim
-- lua54Packages.rest-nvim
-- lua54Packages.rocks-config-nvim
-- lua54Packages.rocks-dev-nvim
-- lua54Packages.rocks-git-nvim
-- lua54Packages.rocks-nvim
-- lua54Packages.rustaceanvim
-- lua54Packages.teal-language-server
-- lua54Packages.tiktoken_core
-- lua54Packages.tl
-- lua54Packages.toml-edit
-- lua54Packages.vusted
-- luajitPackages.argparse
-- luajitPackages.busted
-- luajitPackages.commons-nvim
-- luajitPackages.cyan
-- luajitPackages.dkjson
-- luajitPackages.fennel
-- luajitPackages.fzf-lua
-- luajitPackages.fzy
-- luajitPackages.gitsigns-nvim
-- luajitPackages.haskell-tools-nvim
-- luajitPackages.llscheck
-- luajitPackages.lua-lsp
-- luajitPackages.lua-resty-openssl
-- luajitPackages.lua-resty-session
-- luajitPackages.lua-rtoml
-- luajitPackages.luacheck
-- luajitPackages.luaprompt
-- luajitPackages.luarocks-build-rust-mlua
-- luajitPackages.luasystem
-- luajitPackages.lush-nvim
-- luajitPackages.lz-n
-- luajitPackages.moonscript
-- luajitPackages.nfd
-- luajitPackages.nvim-cmp
-- luajitPackages.nvim-nio
-- luajitPackages.pathlib-nvim
-- luajitPackages.rest-nvim
-- luajitPackages.rocks-config-nvim
-- luajitPackages.rocks-dev-nvim
-- luajitPackages.rocks-git-nvim
-- luajitPackages.rocks-nvim
-- luajitPackages.rustaceanvim
-- luajitPackages.teal-language-server
-- luajitPackages.telescope-manix
-- luajitPackages.telescope-nvim
-- luajitPackages.tiktoken_core
-- luajitPackages.tl
-- luajitPackages.toml-edit
-- luajitPackages.vusted
-- mpvScripts.mpv-webm
-- nelua
-- nvimpager
-- rehex
-- vimPlugins.fzf-lua
-- vimPlugins.haskell-tools-nvim
-- vimPlugins.lz-n
-- vimPlugins.neotest
-- vimPlugins.nvim-dap-ui
-- vimPlugins.nvim-nio
-- vimPlugins.nvim-teal-maker
-- vimPlugins.rest-nvim
-- vimPlugins.rocks-config-nvim
-- vimPlugins.rocks-nvim
-- vimPlugins.rustaceanvim
-- vimPlugins.telescope-manix
+```suggestion
+The function `runCommand` returns a derivation which runs the specified `buildCommand` when beeing built.
+```

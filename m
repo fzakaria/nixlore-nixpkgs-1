@@ -1,17 +1,15 @@
-From: "teknolog1k" <teknolog1k@users.noreply.github.com>
+From: "lf-" <lf-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] prusa-slicer: 2.7.4 -> 2.8.0
-Date: Fri, 09 Aug 2024 17:37:58 +0000
-Message-ID: <325590.c2278425993@nixpkgs.nixlore.dev>
-In-Reply-To: <325590@nixpkgs.nixlore.dev>
-References: <325590@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xonsh: fix wrapper, 0.17.0 -> 0.18.2
+Date: Fri, 09 Aug 2024 19:23:19 +0000
+Message-ID: <325813.c2278600733@nixpkgs.nixlore.dev>
+In-Reply-To: <325813@nixpkgs.nixlore.dev>
+References: <325813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325590#issuecomment-2278425993
-X-GitHub-Login: teknolog1k
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325813#issuecomment-2278600733
+X-GitHub-Login: lf-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-~~Update: the login feature doesn't work on my build. I tried to update wxwidgets to see if that was the issue, but it doesn't seem to want to compile afterward.~~
-
-Nevermind, this appears to be an upstream issue. We will probably be waiting a while for that to be fixed, so we should be fine to merge.
+So I have a question about the new wrapper: how do you make a dev shell that has a custom Python environment that also works when you run `xonsh` inside the dev shell, *and* the dev shell lets you import xonsh?

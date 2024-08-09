@@ -1,15 +1,19 @@
 From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/k3s: add containerdConfigTemplate option
-Date: Fri, 09 Aug 2024 14:36:42 +0000
-Message-ID: <332183.c2278097160@nixpkgs.nixlore.dev>
-In-Reply-To: <332183@nixpkgs.nixlore.dev>
-References: <332183@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 14:38:44 +0000
+Message-ID: <332183.rc1711589447@nixpkgs.nixlore.dev>
+In-Reply-To: <332183.rc1711548903@nixpkgs.nixlore.dev>
+References: <332183@nixpkgs.nixlore.dev> <332183.rc1711548903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#issuecomment-2278097160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#discussion_r1711589447
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Whoops, I made a mistake when making the config.toml.tmpl file optional and was using `nix build .#nixosTests.k3s.containerd-config.k3s_1_29.driver` when I meant `nix run`. Fixed now!
+> diff --git a/nixos/tests/k3s/containerd-config.nix b/nixos/tests/k3s/containerd-config.nix
+> @@ -0,0 +1,58 @@
+> +# A test that containerdConfigTemplate settings get written to containerd/config.toml
+
+It's grammatical as-is -- the really precise alternative would be "A test that checks that" but that sounds weird.

@@ -1,29 +1,26 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [WIP] qt6.wrapQtAppsHook: propagate qtwayland, qtbase; qt6.wrapQtAppsNoGuiHook: init
-Date: Fri, 09 Aug 2024 14:37:20 +0000
-Message-ID: <333012.rc1711587283@nixpkgs.nixlore.dev>
-In-Reply-To: <333012.rc1707318035@nixpkgs.nixlore.dev>
-References: <333012@nixpkgs.nixlore.dev> <333012.rc1707318035@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 14:38:46 +0000
+Message-ID: <333012.rc1711589473@nixpkgs.nixlore.dev>
+In-Reply-To: <333012.rc1707319488@nixpkgs.nixlore.dev>
+References: <333012@nixpkgs.nixlore.dev> <333012.rc1707319488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012#discussion_r1711587283
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012#discussion_r1711589473
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
-> @@ -25,12 +25,14 @@ stdenv.mkDerivation {
-> [...]
-> -Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
-> +Any Qt package should include `wrapQtAppsHook` (or `wrapQtAppsNoGuiHook`) in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
->  
->  ::: {.note}
-> -Qt 6 graphical applications should also include `qtwayland` in `buildInputs` on Linux (but not on platforms e.g. Darwin, where `qtwayland` is not available), to ensure the Wayland platform plugin is available.
->  
-> -This may become default in the future, see [NixOS/nixpkgs#269674](https://github.com/NixOS/nixpkgs/pull/269674).
-> +`wrapQtAppsHook` will propagate `qtwayland` to ensure the Wayland platform plugin is available. This is useful for graphical applications. On platforms that do not support qtwayland (e.g., Darwin), only `qtbase` will be propagated.
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtwayland.nix b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
+> @@ -36,4 +37,8 @@ qtModule {
+>        sha256 = "sha256-1EIcMj6+yIpqXAGZB3ZbrwRkl4n1o7TVP2SC1Nu1t78=";
+>      })
+>    ];
+> +
+> +  meta = {
+> +    platforms = lib.subtractLists lib.platforms.darwin lib.platforms.unix;
 
-> Okay, I realised why it's propagating `qt5.qtbase.dev`, it's for `qmake`. But the way they propagated it, the wrong arch's setup hook gets chosen and then the build fails (during cross).
+> Small nit, and maybe inaccurate, but this might be a good case for `badPlatforms`?
 
-I too don't understand why do you want to propagate `qtbase.dev` and `qtwayland.dev`... and how is that related to qmake...
+I don't understand why qtwayland is not available on Darwin in the first place, and what's wrong with adding it unconditionally...

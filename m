@@ -1,166 +1,101 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.starlette-admin: init at 0.14.1
-Date: Fri, 09 Aug 2024 01:36:33 +0000
-Message-ID: <333337.patch.23c20c44cf3d@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] python312Packages.reflex-hosting-cli: init at 0.1.13
+Date: Fri, 09 Aug 2024 01:36:34 +0000
+Message-ID: <333337.patch.71f977f8a70b@nixpkgs.nixlore.dev>
 In-Reply-To: <333337@nixpkgs.nixlore.dev>
 References: <333337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333337/commits/23c20c44cf3ddbb552111c80ac2576b42bf6e5b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333337/commits/71f977f8a70b9a84a3a20fccdc2417720a2e3bb0
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../starlette-admin/default.nix               | 127 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 129 insertions(+)
- create mode 100644 pkgs/development/python-modules/starlette-admin/default.nix
+ .../reflex-hosting-cli/default.nix            | 62 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 64 insertions(+)
+ create mode 100644 pkgs/development/python-modules/reflex-hosting-cli/default.nix
 
-diff --git a/pkgs/development/python-modules/starlette-admin/default.nix b/pkgs/development/python-modules/starlette-admin/default.nix
+diff --git a/pkgs/development/python-modules/reflex-hosting-cli/default.nix b/pkgs/development/python-modules/reflex-hosting-cli/default.nix
 new file mode 100644
-index 000000000000..41f3a1001345
+index 000000000000..52cc78f0ee55
 --- /dev/null
-+++ b/pkgs/development/python-modules/starlette-admin/default.nix
-@@ -0,0 +1,127 @@
++++ b/pkgs/development/python-modules/reflex-hosting-cli/default.nix
+@@ -0,0 +1,62 @@
 +{
 +  lib,
-+  stdenv,
 +  buildPythonPackage,
-+  fetchFromGitHub,
-+  hatchling,
-+  aiosqlite,
-+  arrow,
-+  babel,
-+  cacert,
-+  colour,
-+  fasteners,
++  fetchPypi,
++  poetry-core,
++  charset-normalizer,
 +  httpx,
-+  jinja2,
-+  mongoengine,
-+  motor,
-+  passlib,
-+  phonenumbers,
-+  pillow,
-+  psycopg2,
++  pipdeptree,
++  platformdirs,
 +  pydantic,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  python-multipart,
-+  requests,
-+  sqlalchemy,
-+  sqlalchemy-file,
-+  sqlalchemy-utils,
-+  sqlmodel,
-+  starlette,
++  python-dateutil,
++  rich,
++  tabulate,
++  typer,
++  websockets,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "starlette-admin";
-+  version = "0.14.1";
++  pname = "reflex-hosting-cli";
++  version = "0.1.13";
 +  pyproject = true;
 +
-+  src = fetchFromGitHub {
-+    owner = "jowilf";
-+    repo = "starlette-admin";
-+    rev = version;
-+    hash = "sha256-DoYD8Hc5pd68+BhASw3mwwCdhu0vYHiELjVmVwU8FHs=";
++  # source is not published https://github.com/reflex-dev/reflex/issues/3762
++  src = fetchPypi {
++    pname = "reflex_hosting_cli";
++    inherit version;
++    hash = "sha256-xdav3P63TO4EajdN29WRFquO15fa5oj8x0TauuJNxXE=";
 +  };
 +
-+  build-system = [ hatchling ];
++  pythonRelaxDeps = [ "pipdeptree" ];
++
++  build-system = [ poetry-core ];
 +
 +  dependencies = [
-+    jinja2
-+    python-multipart
-+    starlette
-+  ];
-+
-+  optional-dependencies = {
-+    i18n = [ babel ];
-+  };
-+
-+  nativeCheckInputs = [
-+    aiosqlite
-+    arrow
-+    babel
-+    cacert
-+    colour
-+    fasteners
++    charset-normalizer
 +    httpx
-+    mongoengine
-+    motor
-+    passlib
-+    phonenumbers
-+    pillow
-+    psycopg2
++    pipdeptree
++    platformdirs
 +    pydantic
-+    pytest-asyncio
-+    pytestCheckHook
-+    requests
-+    sqlalchemy
-+    sqlalchemy-file
-+    sqlalchemy-utils
-+    sqlmodel
++    python-dateutil
++    rich
++    tabulate
++    typer
++    websockets
 +  ];
-+
-+  preCheck = ''
-+    # used in get_test_container in tests/sqla/utils.py
-+    # fixes FileNotFoundError: [Errno 2] No such file or directory: '/tmp/storage/...'
-+    mkdir .storage
-+    export LOCAL_PATH="$PWD/.storage"
-+  '';
-+
-+  disabledTests = lib.optionals stdenv.isDarwin [
-+    # flaky, depends on test order
-+    "test_ensuring_pk"
-+    # flaky, of-by-one
-+    "test_api"
-+  ];
-+
-+  disabledTestPaths =
-+    [
-+      # odmantic is not packaged
-+      "tests/odmantic"
-+      # needs mongodb running on port 27017
-+      "tests/mongoengine"
-+    ]
-+    ++ lib.optionals stdenv.isDarwin [
-+      # very flaky, sandbox issues?
-+      # libcloud.storage.types.ContainerDoesNotExistError
-+      # sqlite3.OperationalError: attempt to write a readonly database
-+      "tests/sqla/test_sync_engine.py"
-+      "tests/sqla/test_async_engine.py"
-+    ];
 +
 +  pythonImportsCheck = [
-+    "starlette_admin"
-+    "starlette_admin.actions"
-+    "starlette_admin.base"
-+    "starlette_admin.fields"
-+    "starlette_admin.i18n"
-+    "starlette_admin.tools"
-+    "starlette_admin.views"
++    "reflex_cli"
++    "reflex_cli.cli"
++    "reflex_cli.deployments"
 +  ];
 +
++  # no tests on pypi
++  doCheck = false;
++
 +  meta = with lib; {
-+    description = "Fast, beautiful and extensible administrative interface framework for Starlette & FastApi applications";
-+    homepage = "https://github.com/jowilf/starlette-admin";
-+    changelog = "https://github.com/jowilf/starlette-admin/blob/${src.rev}/CHANGELOG.md";
-+    license = licenses.mit;
++    description = "Reflex Hosting CLI";
++    homepage = "https://pypi.org/project/reflex-hosting-cli/";
++    license = licenses.asl20;
 +    maintainers = with maintainers; [ pbsds ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 594df1ed974d..22a87016bbde 100644
+index 22a87016bbde..2a0a39a32b04 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14956,6 +14956,8 @@ self: super: with self; {
+@@ -13508,6 +13508,8 @@ self: super: with self; {
  
-   starlette = callPackage ../development/python-modules/starlette { };
+   refery = callPackage ../development/python-modules/refery { };
  
-+  starlette-admin = callPackage ../development/python-modules/starlette-admin { };
++  reflex-hosting-cli = callPackage ../development/python-modules/reflex-hosting-cli { };
 +
-   starlette-context = callPackage ../development/python-modules/starlette-context { };
+   reflink = callPackage ../development/python-modules/reflink { };
  
-   starlette-wtf = callPackage ../development/python-modules/starlette-wtf { };
+   refoss-ha = callPackage ../development/python-modules/refoss-ha { };

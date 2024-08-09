@@ -1,39 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "zowoq" <zowoq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] grafana-loki: 3.1.0 -> 3.1.1
-Date: Fri, 09 Aug 2024 01:27:23 +0000
-Message-ID: <333336.patch.ec0ded3a72f8@nixpkgs.nixlore.dev>
-In-Reply-To: <333336@nixpkgs.nixlore.dev>
-References: <333336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treefmt: 2.0.3 -> 2.0.4
+Date: Fri, 09 Aug 2024 01:29:47 +0000
+Message-ID: <333310.c2276985239@nixpkgs.nixlore.dev>
+In-Reply-To: <333310@nixpkgs.nixlore.dev>
+References: <333310@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333336/commits/ec0ded3a72f85946bd6bac20beabcf9b93371b11
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333310#issuecomment-2276985239
+X-GitHub-Login: zowoq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/monitoring/loki/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
-index febeccee760c..00924d94c5ae 100644
---- a/pkgs/servers/monitoring/loki/default.nix
-+++ b/pkgs/servers/monitoring/loki/default.nix
-@@ -10,14 +10,14 @@
- }:
- 
- buildGoModule rec {
--  version = "3.1.0";
-+  version = "3.1.1";
-   pname = "grafana-loki";
- 
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "loki";
-     rev = "v${version}";
--    hash = "sha256-HISDW6qxpfJpOFweUQo6T+8aV5mvB3o3jnx8CZxweJo=";
-+    hash = "sha256-QOokLht/nIzQAzXQuJv5M4QTQD0Zhzf9+Q0ILl2Mds0=";
-   };
- 
-   vendorHash = null;
+Duplicate of https://github.com/NixOS/nixpkgs/pull/333200.

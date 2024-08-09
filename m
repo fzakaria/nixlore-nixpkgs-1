@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tpm2-tss: adds support for libtpms backend
-Date: Fri, 09 Aug 2024 21:48:34 +0000
-Message-ID: <331676.c2278796742@nixpkgs.nixlore.dev>
-In-Reply-To: <331676@nixpkgs.nixlore.dev>
-References: <331676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.mohawk: drop nose dependency; modernize
+Date: Fri, 09 Aug 2024 22:23:21 +0000
+Message-ID: <331838.r2231132760@nixpkgs.nixlore.dev>
+In-Reply-To: <331838@nixpkgs.nixlore.dev>
+References: <331838@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331676#issuecomment-2278796742
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331838#pullrequestreview-2231132760
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4387
+Thanks for sending this upstream 💜
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

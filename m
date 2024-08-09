@@ -1,49 +1,53 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] catboost: use llvm 14 for cuda
-Date: Fri, 09 Aug 2024 23:57:40 +0000
-Message-ID: <333562@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] catboost: use llvm 14 for cuda
+Date: Fri, 09 Aug 2024 23:57:41 +0000
+Message-ID: <333562.patch.ab66c4d9f95a@nixpkgs.nixlore.dev>
+In-Reply-To: <333562@nixpkgs.nixlore.dev>
+References: <333562@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333562/commits/ab66c4d9f95a68081956f82e16f36fc00b1db4df
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Upgrade to a newer LLVM version for CUDA (related #305146), format so CI doesn't complain.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/catboost/package.nix | 4 ++--
+ pkgs/top-level/all-packages.nix      | 1 +
+ 2 files changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333562
-base-commit: f5355a3ab3a6539c55385844f1b7b15e42ae4465
+diff --git a/pkgs/by-name/ca/catboost/package.nix b/pkgs/by-name/ca/catboost/package.nix
+index 93c229d29f1e..c69411830c67 100644
+--- a/pkgs/by-name/ca/catboost/package.nix
++++ b/pkgs/by-name/ca/catboost/package.nix
+@@ -15,7 +15,7 @@
+   gitUpdater,
+   cudaSupport ? config.cudaSupport,
+   cudaPackages ? { },
+-  llvmPackages_12,
++  llvmPackagesCuda ? llvmPackages,
+   pythonSupport ? false,
+ }:
+ let
+@@ -93,7 +93,7 @@ stdenv.mkDerivation (finalAttrs: {
+     # catboost requires clang 14+ for build, but does clang 12 for cuda build.
+     # after bumping the default version of llvm, check for compatibility with the cuda backend and pin it.
+     # see https://catboost.ai/en/docs/installation/build-environment-setup-for-cmake#compilers,-linkers-and-related-tools
+-    CUDAHOSTCXX = lib.optionalString cudaSupport "${llvmPackages_12.stdenv.cc}/bin/cc";
++    CUDAHOSTCXX = lib.optionalString cudaSupport "${llvmPackagesCuda.stdenv.cc}/bin/cc";
+     NIX_CFLAGS_LINK = lib.optionalString stdenv.hostPlatform.isLinux "-fuse-ld=lld";
+     NIX_LDFLAGS = "-lc -lm";
+     NIX_CFLAGS_COMPILE = toString (
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c740e1a8bfa3..7346d4587ab7 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -8619,6 +8619,7 @@ with pkgs;
+   catboost = callPackage ../by-name/ca/catboost/package.nix {
+     # https://github.com/catboost/catboost/issues/2540
+     cudaPackages = cudaPackages_11;
++    llvmPackagesCuda = llvmPackages_14;
+   };
+ 
+   cctag = callPackage ../development/libraries/cctag {

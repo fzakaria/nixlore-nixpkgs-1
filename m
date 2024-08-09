@@ -1,30 +1,36 @@
 From: "Ben Orchard" <thefirstmuffinman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] haskellPackages.bytezap: unbreak
-Date: Fri, 09 Aug 2024 03:43:35 +0000
-Message-ID: <333364.patch.539749190aea@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] haskellPackages: edit raehik package maintainership
+Date: Fri, 09 Aug 2024 03:43:36 +0000
+Message-ID: <333364.patch.4c3e46cc1110@nixpkgs.nixlore.dev>
 In-Reply-To: <333364@nixpkgs.nixlore.dev>
 References: <333364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333364/commits/539749190aead2b267dcf5c37e3c4c8dfd3fa399
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333364/commits/4c3e46cc11104a4a64adf6aa302ec13ecaae798a
 X-GitHub-Login: raehik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../haskell-modules/configuration-hackage2nix/broken.yaml        | 1 -
- 1 file changed, 1 deletion(-)
+ .../haskell-modules/configuration-hackage2nix/main.yaml       | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-index 22a818eeb9d5..48f40f6542a9 100644
---- a/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-+++ b/pkgs/development/haskell-modules/configuration-hackage2nix/broken.yaml
-@@ -596,7 +596,6 @@ broken-packages:
-   - bytestring-substring # failure in job https://hydra.nixos.org/build/233244318 at 2023-09-02
-   - bytestring-time # failure in job https://hydra.nixos.org/build/233190686 at 2023-09-02
-   - bytestring-typenats # failure in job https://hydra.nixos.org/build/233211815 at 2023-09-02
--  - bytezap # failure in job https://hydra.nixos.org/build/259967564 at 2024-05-19
-   - bzlib-conduit-jappie # failure in job https://hydra.nixos.org/build/233210179 at 2023-09-02
-   - c10k # failure in job https://hydra.nixos.org/build/233213264 at 2023-09-02
-   - c2ats # failure in job https://hydra.nixos.org/build/233220801 at 2023-09-02
+diff --git a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+index 1e8c0d9419c8..118685bb2819 100644
+--- a/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
++++ b/pkgs/development/haskell-modules/configuration-hackage2nix/main.yaml
+@@ -398,10 +398,12 @@ package-maintainers:
+     - strongweak
+     - generic-data-functions
+     - binrep
++    - rerefined
++    - symparsec
++    - bytezap
+     - bytepatch
+     - heystone
+     - refined
+-    - refined1
+     - flatparse
+   roberth:
+     - arion-compose

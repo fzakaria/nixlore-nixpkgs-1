@@ -1,80 +1,32 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.ihcsdk: init at 2.8.6
-Date: Fri, 09 Aug 2024 16:02:01 +0000
-Message-ID: <333486.patch.bcad32bbf305@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] home-assistant: support ihc component
+Date: Fri, 09 Aug 2024 16:02:02 +0000
+Message-ID: <333486.patch.16edb5b31698@nixpkgs.nixlore.dev>
 In-Reply-To: <333486@nixpkgs.nixlore.dev>
 References: <333486@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333486/commits/bcad32bbf3059ff6b97a147381efac5a5872b444
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333486/commits/16edb5b31698b83f1b6595545b60fa0a37f1308f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/ihcsdk/default.nix         | 41 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/ihcsdk/default.nix
+ pkgs/servers/home-assistant/component-packages.nix | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/ihcsdk/default.nix b/pkgs/development/python-modules/ihcsdk/default.nix
-new file mode 100644
-index 000000000000..7750e89c27fa
---- /dev/null
-+++ b/pkgs/development/python-modules/ihcsdk/default.nix
-@@ -0,0 +1,41 @@
-+{
-+  buildPythonPackage,
-+  cryptography,
-+  fetchFromGitHub,
-+  lib,
-+  requests,
-+  setuptools,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "ihcsdk";
-+  version = "2.8.6";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "dingusdk";
-+    repo = "PythonIhcSdk";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-0meYr/SywtRfp/TBW3t8QUMlenb5KnzvKfn6c7Przpc=";
-+  };
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-+    cryptography
-+    requests
-+  ];
-+
-+  pythonImportsCheck = [ "ihcsdk" ];
-+
-+  # upstream has no tests
-+  doCheck = false;
-+
-+  meta = {
-+    changelog = "https://github.com/dingusdk/PythonIhcSdk/releases/tag/v${version}";
-+    description = "SDK for connection to the LK IHC Controller";
-+    homepage = "https://github.com/dingusdk/PythonIhcSdk";
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ dotlambda ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 2db166c95e91..3d4d2d4e588a 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -5866,6 +5866,8 @@ self: super: with self; {
-     inherit (pkgs) igraph;
-   };
- 
-+  ihcsdk = callPackage ../development/python-modules/ihcsdk { };
-+
-   ihm = callPackage ../development/python-modules/ihm { };
- 
-   iisignature = callPackage ../development/python-modules/iisignature { };
+diff --git a/pkgs/servers/home-assistant/component-packages.nix b/pkgs/servers/home-assistant/component-packages.nix
+index 2d3494cb284a..c00b128d2451 100644
+--- a/pkgs/servers/home-assistant/component-packages.nix
++++ b/pkgs/servers/home-assistant/component-packages.nix
+@@ -2014,7 +2014,8 @@
+     ];
+     "ihc" = ps: with ps; [
+       defusedxml
+-    ]; # missing inputs: ihcsdk
++      ihcsdk
++    ];
+     "image" = ps: with ps; [
+     ];
+     "image_processing" = ps: with ps; [

@@ -1,55 +1,22 @@
-From: "HannesGitH" <HannesGitH@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: darktable not getting picked up by gimp
-Date: Fri, 09 Aug 2024 22:52:44 +0000
-Message-ID: <333549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.coffea: 2024.6.1 -> 2024.8.0
+Date: Fri, 09 Aug 2024 22:54:18 +0000
+Message-ID: <333547.c2278850224@nixpkgs.nixlore.dev>
+In-Reply-To: <333547@nixpkgs.nixlore.dev>
+References: <333547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333549
-X-GitHub-Login: HannesGitH
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333547#issuecomment-2278850224
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-Gimp does not find the darktable raw plugin, although it is installed (probably not in a path gimp expects)
+Result of `nixpkgs-review pr 333547` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. install gimp (pkgs.gimp-with-plugins)
-2. install darktable (pkgs.darktable)
-3. xdg-open a raw file (in my case an .arw)
+  4 packages built:
 
-### Expected behavior
-gimp (my default handler for tis filetype) opens, and then it opens darktable
-
-### Notify maintainers
-
-Darktable:
-@flosse @mrVanDalo @freyacodes @paperdigits 
-Gimp:
-@jtojnar 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.43, NixOS, 24.11 (Vicuna), 24.11.20240728.52ec9ac`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11"`
- - nixpkgs: `/nix/store/bcghcr9qwqmanpds017w75mcqda4fgab-source`
-
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/333549
+- python311Packages.coffea
+- python311Packages.coffea.dist
+- python312Packages.coffea
+- python312Packages.coffea.dist

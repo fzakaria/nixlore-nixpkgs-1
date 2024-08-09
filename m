@@ -1,49 +1,67 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] doc: document pkgs.python3packages.toPythonModule
-Date: Fri, 09 Aug 2024 13:28:36 +0000
-Message-ID: <333450@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] doc: document pkgs.python3.packages.toPythonModule
+Date: Fri, 09 Aug 2024 13:28:37 +0000
+Message-ID: <333450.patch.c3c520a2236a@nixpkgs.nixlore.dev>
+In-Reply-To: <333450@nixpkgs.nixlore.dev>
+References: <333450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333450
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333450/commits/c3c520a2236a3de7e65df18267393cc779ba1ba2
 X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add documentation, with real world example.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python/python-packages-base.nix           | 38 ++++++++++++++++++-
+ 1 file changed, 37 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333450
-base-commit: 95b3c2ec014a623926e77aca829a02c183d0c0af
+diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+index a807b6e6e33c..cf5d52b0d54c 100644
+--- a/pkgs/development/interpreters/python/python-packages-base.nix
++++ b/pkgs/development/interpreters/python/python-packages-base.nix
+@@ -61,7 +61,43 @@ let
+ 
+   removePythonPrefix = lib.removePrefix namePrefix;
+ 
+-  # Convert derivation to a Python module.
++  /**
++    A function that takes a Python package and returns a new derivation that can be used as a Python module
++
++    # Inputs
++
++    `drv` (derivation)
++    : The derivation to convert to a python module
++
++    # Type
++    ```
++    derivation -> derivation
++    ```
++
++    # Example
++    :::{.example}
++    ## Using `toPythonModule` to provide `home-assistant` as a library to a python script.
++    ```python
++    # main.py
++    import homeassistant
++
++    print("Hello ", homeassistant)
++    ```
++
++    ```nix
++    pkgs.writers.writePython3Bin "hello-home-assistant" {
++      libraries = [
++        (pkgs.python3Packages.toPythonModule pkgs.home-assistant)
++      ];
++    } ./main.py;
++    ```
++
++    ```bash
++    ./result/bin/hello-home-assistant
++    Hello <module 'homeassistant' from '/nix/store/zzf1q2h482kw82f23qp4vz8gw8s15rr6-python3-3.12.4-env/lib/python3.12/site-packages/homeassistant/__init__.py'>
++    ```
++    :::
++  */
+   toPythonModule = drv:
+     drv.overrideAttrs( oldAttrs: {
+       # Use passthru in order to prevent rebuilds when possible.

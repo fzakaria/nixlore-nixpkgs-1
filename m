@@ -1,17 +1,27 @@
-From: "robertosw" <robertosw@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python3Packages.opentelemetry-instrumentation-asgi
-Date: Thu, 08 Aug 2024 21:17:48 +0000
-Message-ID: <331056.c2276666539@nixpkgs.nixlore.dev>
-In-Reply-To: <331056@nixpkgs.nixlore.dev>
-References: <331056@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.lox: init at 0.12.0
+Date: Fri, 09 Aug 2024 03:20:52 +0000
+Message-ID: <331174.rc1710634479@nixpkgs.nixlore.dev>
+In-Reply-To: <331174.rc1706571222@nixpkgs.nixlore.dev>
+References: <331174@nixpkgs.nixlore.dev> <331174.rc1706571222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331056#issuecomment-2276666539
-X-GitHub-Login: robertosw
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331174#discussion_r1710634479
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to link these two issues:  An issue in the source repo has been created a few days ago: https://github.com/open-telemetry/opentelemetry-python-contrib/issues/2776
+> diff --git a/pkgs/development/python-modules/lox/default.nix b/pkgs/development/python-modules/lox/default.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +  dependencies = [ pathos ];
+> +
+> +  pythonRemoveDeps = [ "sphinx-rtd-theme" ];
+> +
+> +  # setup.py requires pytest-runner for setuptools, which is wrong
+> +  postPatch = ''
+> +    substituteInPlace setup.py --replace '"pytest-runner",' ""
 
-For anyone wondering (like me :D) tests for this pythonPackage have already been disabled in nixpkgs-master: https://github.com/NixOS/nixpkgs/commit/b7ac9d147b09455ca948ef8eba72c872932f55f1
+I've updated it, but I'm curious as to why the prejudice against the existing replace. Since I'm simply removing a value that shouldn't be present, why do we want this to fail if upstream should remove it already?

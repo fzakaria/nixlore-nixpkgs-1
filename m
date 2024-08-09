@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.fontmake: modernize and add optional dependencies
-Date: Fri, 09 Aug 2024 15:36:42 +0000
-Message-ID: <332298.merged.1723217802@nixpkgs.nixlore.dev>
-In-Reply-To: <332298@nixpkgs.nixlore.dev>
-References: <332298@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/18] lomiri.*: OTA-5
+Date: Fri, 09 Aug 2024 15:37:40 +0000
+Message-ID: <332220.merged.1723217860@nixpkgs.nixlore.dev>
+In-Reply-To: <332220@nixpkgs.nixlore.dev>
+References: <332220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332298
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332220
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bea821b69edf13bc21b4277bb6f137f0be78a2af.
+Merged into master as 5244f79d35249618d3eefae7fde0dc515332e28a.

@@ -1,39 +1,26 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] handheld-daemon: 3.3.3 -> 3.3.7
-Date: Fri, 09 Aug 2024 08:56:27 +0000
-Message-ID: <333398.patch.3cd5264202f7@nixpkgs.nixlore.dev>
-In-Reply-To: <333398@nixpkgs.nixlore.dev>
-References: <333398@nixpkgs.nixlore.dev>
+Subject: Re: apache-directory-studio unable to run
+Date: Fri, 09 Aug 2024 08:56:44 +0000
+Message-ID: <333377.c2277482640@nixpkgs.nixlore.dev>
+In-Reply-To: <333377@nixpkgs.nixlore.dev>
+References: <333377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333398/commits/3cd5264202f7c08e9ea2200ce1bbba3821d05b5a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333377#issuecomment-2277482640
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/handheld-daemon/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+I tried adding glib and swt. It helps, but it still fails for me:
 
-diff --git a/pkgs/by-name/ha/handheld-daemon/package.nix b/pkgs/by-name/ha/handheld-daemon/package.nix
-index 56aa51393cd3..dbd20c286667 100644
---- a/pkgs/by-name/ha/handheld-daemon/package.nix
-+++ b/pkgs/by-name/ha/handheld-daemon/package.nix
-@@ -8,14 +8,14 @@
- }:
- python3.pkgs.buildPythonApplication rec {
-   pname = "handheld-daemon";
--  version = "3.3.3";
-+  version = "3.3.7";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "hhd-dev";
-     repo = "hhd";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-n7UtzI4wYVMldDl7FcK9hhIOTl9jkvATGFjR+pV545U=";
-+    hash = "sha256-nRI1YrKBg7J14PQbWLLNaCI9p3v6Yl+Q506EOlSqqVc=";
-   };
- 
-   propagatedBuildInputs = with python3.pkgs; [
+```
+$ ./result/bin/ApacheDirectoryStudio
+SWT WebKitGDBus: error creating DBus server Error binding to address (GUnixSocketAddress): No such file or directory
+SWT WebKit: error initializing DBus server, dBusServer == 0
+
+(Apache Directory Studio:339942): GLib-GIO-CRITICAL **: 10:52:18.805: g_dbus_server_get_client_address: assertion 'G_IS_DBUS_SERVER (server)' failed
+[...some more output before exiting...]
+```
+
+I looked a bit at strace output but haven't found the root cause.

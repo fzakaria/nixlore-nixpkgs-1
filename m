@@ -1,19 +1,20 @@
 From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] google-chrome: 127.0.6533.89 -> 127.0.6533.100, add darwin support
-Date: Fri, 09 Aug 2024 20:47:46 +0000
-Message-ID: <332229.c2278735368@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 20:51:12 +0000
+Message-ID: <332229.c2278739682@nixpkgs.nixlore.dev>
 In-Reply-To: <332229@nixpkgs.nixlore.dev>
 References: <332229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332229#issuecomment-2278735368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332229#issuecomment-2278739682
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-LGTM!
+Result of `nixpkgs-review pr 332229` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-(Running on Wayland)
+  2 packages built:
 
-![image](https://github.com/user-attachments/assets/9244fabd-3daa-489a-bcc3-1217628f111a)
+- google-chrome
+- netflix

@@ -1,17 +1,27 @@
-From: "taranarmo" <taranarmo@users.noreply.github.com>
+From: "mattkang" <mattkang@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Issue with ALSA when enabled via PipeWire
-Date: Fri, 09 Aug 2024 18:03:24 +0000
-Message-ID: <330606.c2278470109@nixpkgs.nixlore.dev>
-In-Reply-To: <330606@nixpkgs.nixlore.dev>
-References: <330606@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.mdformat-wikilink: init at 0.2.0
+Date: Fri, 09 Aug 2024 18:33:23 +0000
+Message-ID: <331006.rc1711969542@nixpkgs.nixlore.dev>
+In-Reply-To: <331006.rc1706375817@nixpkgs.nixlore.dev>
+References: <331006@nixpkgs.nixlore.dev> <331006.rc1706375817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330606#issuecomment-2278470109
-X-GitHub-Login: taranarmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331006#discussion_r1711969542
+X-GitHub-Login: mattkang
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Recently I updated my flake configuration inputs and lost any sound devices with pipewire, probably it's the same problem. BTW option `hardware.alsa.enablePersistence` is now deleted from 24.05 but not from unstable.
+> diff --git a/pkgs/development/python-modules/mdformat-wikilink/default.nix b/pkgs/development/python-modules/mdformat-wikilink/default.nix
+> @@ -0,0 +1,43 @@
+> [...]
+> +    repo = "mdformat-wikilink";
+> +    rev = "v${version}";
+> +    hash = "sha256-KOPh9iZfb3GCvslQeYBgqNaOyqtWi2llkaiWE7nmcJo=";
+> +  };
+> +
+> +  nativeBuildInputs = [
+> +    poetry-core
+> +    pytest-cov
 
-Update: found an issue #330685, kernel update solved no sound devices
+Seeing that there might be an issue with this as reported by the `ofborg` build. Do you have any suggestions?

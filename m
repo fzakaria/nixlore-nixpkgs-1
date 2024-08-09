@@ -1,15 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.luarocks-build-treesitter-parser-cpp: init at 1.0.0
-Date: Fri, 09 Aug 2024 21:35:58 +0000
-Message-ID: <333491.merged.1723239358@nixpkgs.nixlore.dev>
-In-Reply-To: <333491@nixpkgs.nixlore.dev>
-References: <333491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kcl: 0.9.3 -> 0.9.7
+Date: Fri, 09 Aug 2024 21:36:40 +0000
+Message-ID: <333406.r2231084564@nixpkgs.nixlore.dev>
+In-Reply-To: <333406@nixpkgs.nixlore.dev>
+References: <333406@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333491
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333406#pullrequestreview-2231084564
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0137e5e5cfdc6d05f0525bc021e617eb98dfaf8a.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

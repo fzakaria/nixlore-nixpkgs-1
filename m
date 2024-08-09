@@ -1,15 +1,29 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-chrome: 127.0.6533.89 -> 127.0.6533.100, add darwin support
-Date: Fri, 09 Aug 2024 17:47:54 +0000
-Message-ID: <332229.c2278441109@nixpkgs.nixlore.dev>
-In-Reply-To: <332229@nixpkgs.nixlore.dev>
-References: <332229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] vapoursynth-{eedi3,nnedi3cl,nnedi3,znedi3}: init
+Date: Fri, 09 Aug 2024 18:20:07 +0000
+Message-ID: <332285.rc1711949864@nixpkgs.nixlore.dev>
+In-Reply-To: <332285.patch.78b5722e3e3b@nixpkgs.nixlore.dev>
+References: <332285@nixpkgs.nixlore.dev> <332285.patch.78b5722e3e3b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332229#issuecomment-2278441109
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332285#discussion_r1711949864
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry I ran out of time to get to this later in the week. I'll try to get a better look next week.
+> diff --git a/pkgs/by-name/va/vapoursynth-nnedi3/package.nix b/pkgs/by-name/va/vapoursynth-nnedi3/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +    description = "Filter for VapourSynth";
+> +    homepage = "https://github.com/dubhater/vapoursynth-nnedi3";
+> +    license = with lib.licenses; [ gpl2Plus ];
+> +    maintainers = with lib.maintainers; [ snaki ];
+> +    platforms = with lib.platforms; [
+> +      x86_64
+> +      aarch64
+> +    ];
+
+```suggestion
+    platforms = with lib.platforms; x86_64 ++ aarch64;
+```

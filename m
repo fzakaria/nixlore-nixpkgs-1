@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GetPsyched" <GetPsyched@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.inquirer: 3.2.5 -> 3.3.0
-Date: Fri, 09 Aug 2024 15:36:57 +0000
-Message-ID: <327632.rc1711690933@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 18:16:08 +0000
+Message-ID: <327632.rc1711945581@nixpkgs.nixlore.dev>
 In-Reply-To: <327632.rc1711483758@nixpkgs.nixlore.dev>
 References: <327632@nixpkgs.nixlore.dev> <327632.rc1711483758@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327632#discussion_r1711690933
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327632#discussion_r1711945581
+X-GitHub-Login: GetPsyched
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -21,4 +21,4 @@ Content-Transfer-Encoding: 8bit
 > +  version = "3.3.0";
 >    format = "pyproject";
 
-You could open a new PR.
+@mmahut (package maintainer) may be better suited for it.

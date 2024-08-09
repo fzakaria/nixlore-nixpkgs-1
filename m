@@ -1,38 +1,36 @@
 From: "Beardhatcode" <git@beardhatcode.be>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/14] nextcloud30Packages.apps.recognize: simplify tar extractions
-Date: Fri, 09 Aug 2024 22:18:01 +0000
-Message-ID: <333545.patch.20ddea255e64@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/14] nextcloud30Packages.apps.recognize: explain tensorflow version
+Date: Fri, 09 Aug 2024 22:18:02 +0000
+Message-ID: <333545.patch.7ca5d58e7e40@nixpkgs.nixlore.dev>
 In-Reply-To: <333545@nixpkgs.nixlore.dev>
 References: <333545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545/commits/20ddea255e64b64d4cba444f41eed48b10370a06
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545/commits/7ca5d58e7e40f5631dd637ba6df4c143eecc6f60
 X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/nextcloud/packages/apps/recognize.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/servers/nextcloud/packages/apps/recognize.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/servers/nextcloud/packages/apps/recognize.nix b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-index 80a3293c3b86..6ce6c994bf9b 100644
+index 6ce6c994bf9b..8038118545c8 100644
 --- a/pkgs/servers/nextcloud/packages/apps/recognize.nix
 +++ b/pkgs/servers/nextcloud/packages/apps/recognize.nix
-@@ -34,13 +34,10 @@ stdenv.mkDerivation rec {
-   unpackPhase = ''
-     # Merge the app and the models from github
-     tar -xzpf "${builtins.elemAt srcs 0}" recognize;
--    tar -xzpf "${builtins.elemAt srcs 1}" recognize-${version}/models;
--    mv recognize-${version}/models recognize
-+    tar -xzpf "${builtins.elemAt srcs 1}" -C recognize --strip-components=1 recognize-${version}/models
+@@ -23,9 +23,10 @@ stdenv.mkDerivation rec {
+       url = "https://github.com/nextcloud/recognize/archive/refs/tags/v${version}.tar.gz";
+       hash = "sha256-op1Fdm40d8V6V+rfne0ECr60xRjBYrBPrCD3kaNeFfY=";
+     })
+-    (fetchurl {
+-      inherit version;
+-      url = "https://storage.googleapis.com/tensorflow/libtensorflow/libtensorflow-cpu-linux-x86_64-2.9.1.tar.gz";
++    (fetchurl rec {
++      # For version see LIBTENSORFLOW_VERSION in https://github.com/tensorflow/tfjs/blob/master/tfjs-node/scripts/deps-constants.js
++      version = "2.9.1";
++      url = "https://storage.googleapis.com/tensorflow/libtensorflow/libtensorflow-cpu-linux-x86_64-${version}.tar.gz";
+       hash = "sha256-f1ENJUbj214QsdEZRjaJAD1YeEKJKtPJW8pRz4KCAXM=";
+     })
  
-     # Place the tensorflow lib at the right place for building
--    cd recognize/node_modules/@tensorflow/tfjs-node/deps
--    tar -xzpf "${builtins.elemAt srcs 2}"
--    cd -
-+    tar -xzpf "${builtins.elemAt srcs 2}" -C recognize/node_modules/@tensorflow/tfjs-node/deps
-   '';
- 
-   patchPhase = ''

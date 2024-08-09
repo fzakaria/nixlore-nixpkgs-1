@@ -1,17 +1,19 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] google-chrome: 127.0.6533.89 -> 127.0.6533.100, add darwin support
-Date: Fri, 09 Aug 2024 20:41:14 +0000
-Message-ID: <332229.r2231029463@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 20:47:46 +0000
+Message-ID: <332229.c2278735368@nixpkgs.nixlore.dev>
 In-Reply-To: <332229@nixpkgs.nixlore.dev>
 References: <332229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332229#pullrequestreview-2231029463
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332229#issuecomment-2278735368
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+LGTM!
 
-Reviewed-by: jnsgruk <jnsgruk@users.noreply.github.com>
+(Running on Wayland)
+
+![image](https://github.com/user-attachments/assets/9244fabd-3daa-489a-bcc3-1217628f111a)

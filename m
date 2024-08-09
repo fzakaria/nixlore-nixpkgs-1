@@ -1,19 +1,22 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pydrawise: 2024.6.5 -> 2024.8.0
-Date: Fri, 09 Aug 2024 20:38:11 +0000
-Message-ID: <333526.r2231025895@nixpkgs.nixlore.dev>
-In-Reply-To: <333526@nixpkgs.nixlore.dev>
-References: <333526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.cxxheaderparser: init at 1.3.3
+Date: Fri, 09 Aug 2024 20:40:14 +0000
+Message-ID: <333499.c2278726122@nixpkgs.nixlore.dev>
+In-Reply-To: <333499@nixpkgs.nixlore.dev>
+References: <333499@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333526#pullrequestreview-2231025895
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333499#issuecomment-2278726122
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 333499` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Change looks good to me.
+  4 packages built:
 
-Reviewed-by: fabaff <fabaff@users.noreply.github.com>
+- python311Packages.cxxheaderparser
+- python311Packages.cxxheaderparser.dist
+- python312Packages.cxxheaderparser
+- python312Packages.cxxheaderparser.dist

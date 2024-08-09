@@ -1,15 +1,15 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/18] lomiri.*: OTA-5
-Date: Fri, 09 Aug 2024 15:37:40 +0000
-Message-ID: <332220.merged.1723217860@nixpkgs.nixlore.dev>
-In-Reply-To: <332220@nixpkgs.nixlore.dev>
-References: <332220@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hydron: drop
+Date: Fri, 09 Aug 2024 15:39:22 +0000
+Message-ID: <332061.c2278229805@nixpkgs.nixlore.dev>
+In-Reply-To: <332061@nixpkgs.nixlore.dev>
+References: <332061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332220
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332061#issuecomment-2278229805
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5244f79d35249618d3eefae7fde0dc515332e28a.
+Quick search on GitHub shows no one using this so should be low impact. Merging.

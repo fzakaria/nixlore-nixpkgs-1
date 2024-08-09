@@ -1,49 +1,17 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "thefossguy" <thefossguy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mdcat: 2.3.0 -> 2.3.1
-Date: Fri, 09 Aug 2024 15:35:51 +0000
-Message-ID: <333482.patch.41e50a60e9c0@nixpkgs.nixlore.dev>
-In-Reply-To: <333482@nixpkgs.nixlore.dev>
-References: <333482@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ArmTrustedFirmwareRK3588: Don't include unused HDCP blob
+Date: Fri, 09 Aug 2024 15:37:38 +0000
+Message-ID: <333326.c2278226275@nixpkgs.nixlore.dev>
+In-Reply-To: <333326@nixpkgs.nixlore.dev>
+References: <333326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333482/commits/41e50a60e9c0cbce0a1417a4a477a7968edac12f
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333326#issuecomment-2278226275
+X-GitHub-Login: thefossguy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/swsnr/mdcat/compare/mdcat-2.3.0...mdcat-2.3.1
+Ah wait, you're right, this flag only concerns the RK3399. My bad. In which case, LGTM!
 
-Changelog: https://github.com/swsnr/mdcat/releases/tag/mdcat-2.3.1
----
- pkgs/tools/text/mdcat/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/tools/text/mdcat/default.nix b/pkgs/tools/text/mdcat/default.nix
-index 0361889157ca..89348e1ea6b1 100644
---- a/pkgs/tools/text/mdcat/default.nix
-+++ b/pkgs/tools/text/mdcat/default.nix
-@@ -13,20 +13,20 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mdcat";
--  version = "2.3.0";
-+  version = "2.3.1";
- 
-   src = fetchFromGitHub {
-     owner = "swsnr";
-     repo = "mdcat";
-     rev = "mdcat-${version}";
--    hash = "sha256-OgqWlWORLbohok9gJWiVUf0EdFP7Duk0Iw1PiSl4350=";
-+    hash = "sha256-Geq4I4QjWg2dBfGw0j68gG5butWFLXynLC5c9AQTfPs=";
-   };
- 
-   nativeBuildInputs = [ pkg-config asciidoctor installShellFiles ];
-   buildInputs = [ openssl ]
-     ++ lib.optionals stdenv.isDarwin [ Security SystemConfiguration ];
- 
--  cargoHash = "sha256-jLKqJQ+T2KaS1bZ6MSQ6l/1iXvfLoyeI68WvO5smuwU=";
-+  cargoHash = "sha256-G+vTW3hYNjZN3V5svltbKEeeUEolAVVbTOaAKVHEcUI=";
- 
-   nativeCheckInputs = [ ansi2html ];
-   # Skip tests that use the network and that include files.
+https://github.com/NixOS/nixpkgs/blob/bb0a925a767b247a473adcbf8ebcbf0262ccb5ee/pkgs/misc/arm-trusted-firmware/remove-hdcp-blob.patch#L1-L4

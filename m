@@ -1,17 +1,19 @@
-From: "seirl" <seirl@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] instawow: 4.4.0 -> 4.7.0
-Date: Fri, 09 Aug 2024 20:37:58 +0000
-Message-ID: <330532.r2231025607@nixpkgs.nixlore.dev>
-In-Reply-To: <330532@nixpkgs.nixlore.dev>
-References: <330532@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python312Packages.chart-studio: Remove nose dependency
+Date: Fri, 09 Aug 2024 22:13:34 +0000
+Message-ID: <330248.r2231115996@nixpkgs.nixlore.dev>
+In-Reply-To: <330248@nixpkgs.nixlore.dev>
+References: <330248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330532#pullrequestreview-2231025607
-X-GitHub-Login: seirl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330248#pullrequestreview-2231115996
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: seirl <seirl@users.noreply.github.com>
+This needs a rebase because of https://github.com/NixOS/nixpkgs/pull/332440. Sorry for the slow review.
+
+(Kind of funny that @r-ryantm will make no‐op “updates” like that to a directory that hasn’t been touched in 2 years 🫠)

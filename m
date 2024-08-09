@@ -1,17 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: lib.composeExtensions reference to overlays
-Date: Fri, 09 Aug 2024 12:40:09 +0000
-Message-ID: <325479.c2277855657@nixpkgs.nixlore.dev>
-In-Reply-To: <325479@nixpkgs.nixlore.dev>
-References: <325479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/13] weblate: init at 5.6.2, add module
+Date: Fri, 09 Aug 2024 20:24:46 +0000
+Message-ID: <325541.c2278692075@nixpkgs.nixlore.dev>
+In-Reply-To: <325541@nixpkgs.nixlore.dev>
+References: <325541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325479#issuecomment-2277855657
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325541#issuecomment-2278692075
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth I've split this now into two PRs. This is the other one. https://github.com/NixOS/nixpkgs/pull/333389
-
-I feel like we are documenting the same thing twice. So i tried to clean up the api, and only document one of the two functions properly. With a reference on the other one.
+@GrahamcOfBorg build weblate

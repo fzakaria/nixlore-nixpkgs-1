@@ -1,15 +1,15 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "henrispriet" <henrispriet@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] make-derivation: Refactor
-Date: Thu, 08 Aug 2024 06:30:11 +0000
-Message-ID: <293179.closed.1723098611@nixpkgs.nixlore.dev>
-In-Reply-To: <293179@nixpkgs.nixlore.dev>
-References: <293179@nixpkgs.nixlore.dev>
+Subject: Re: Package request: srgn
+Date: Fri, 09 Aug 2024 14:13:43 +0000
+Message-ID: <293066.c2278046061@nixpkgs.nixlore.dev>
+In-Reply-To: <293066@nixpkgs.nixlore.dev>
+References: <293066@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293179
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/293066#issuecomment-2278046061
+X-GitHub-Login: henrispriet
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Seems like this issue was unintentionally left open when #308346 was merged instead of #293076. Should be closed, no?

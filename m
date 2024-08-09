@@ -1,74 +1,49 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.axisregistry: refactor
+Subject: [PATCH 2/2] python312Packages.asf-search: update disabled
 Date: Fri, 09 Aug 2024 02:29:25 +0000
-Message-ID: <333350.patch.6c29094a4dd2@nixpkgs.nixlore.dev>
-In-Reply-To: <333350@nixpkgs.nixlore.dev>
-References: <333350@nixpkgs.nixlore.dev>
+Message-ID: <333351.patch.2e7b92d43968@nixpkgs.nixlore.dev>
+In-Reply-To: <333351@nixpkgs.nixlore.dev>
+References: <333351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333350/commits/6c29094a4dd243ae9a6fa5c57c92ddce027d953c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333351/commits/2e7b92d439682fe93e2cae4bd902668488b455d4
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- disable on unsupported Python releases
-- add pythonImportsCheck
-- update ordering
+- update changelog entry
 ---
- .../python-modules/axisregistry/default.nix   | 25 +++++++++++--------
- 1 file changed, 14 insertions(+), 11 deletions(-)
+ pkgs/development/python-modules/asf-search/default.nix | 5 ++---
+ 1 file changed, 2 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/axisregistry/default.nix b/pkgs/development/python-modules/axisregistry/default.nix
-index 206dc39104e0..f4760c620076 100644
---- a/pkgs/development/python-modules/axisregistry/default.nix
-+++ b/pkgs/development/python-modules/axisregistry/default.nix
-@@ -6,34 +6,37 @@
-   protobuf,
-   pytestCheckHook,
-   setuptools-scm,
-+  pythonOlder,
- }:
+diff --git a/pkgs/development/python-modules/asf-search/default.nix b/pkgs/development/python-modules/asf-search/default.nix
+index eef775e0abe6..7e9cbbe64cda 100644
+--- a/pkgs/development/python-modules/asf-search/default.nix
++++ b/pkgs/development/python-modules/asf-search/default.nix
+@@ -23,7 +23,7 @@ buildPythonPackage rec {
+   version = "8.0.0";
+   pyproject = true;
  
- buildPythonPackage rec {
-   pname = "axisregistry";
-   version = "0.4.11";
--  format = "setuptools";
-+  pyproject = true;
-+
-+  disabled = pythonOlder "3.7";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
  
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-p1/ocmWqrCJ4CylRgen/DR0LeqcwIxB1jAauJbw8ygY=";
-   };
+   src = fetchFromGitHub {
+     owner = "asfadmin";
+@@ -36,7 +36,6 @@ buildPythonPackage rec {
  
--  propagatedBuildInputs = [
-+  # Relax the dependency on protobuf 3. Other packages in the Google Fonts
-+  # ecosystem have begun upgrading from protobuf 3 to protobuf 4,
-+  # so we need to use protobuf 4 here as well to avoid a conflict
-+  # in the closure of fontbakery. It seems to be compatible enough.
-+  pythonRelaxDeps = [ "protobuf" ];
-+
-+  build-system = [ setuptools-scm ];
-+
-+  dependencies = [
-     fonttools
-     protobuf
-   ];
--  nativeBuildInputs = [
--    setuptools-scm
--  ];
+   build-system = [ setuptools-scm ];
  
--  doCheck = true;
-   nativeCheckInputs = [ pytestCheckHook ];
- 
--  # Relax the dependency on protobuf 3. Other packages in the Google Fonts
--  # ecosystem have begun upgrading from protobuf 3 to protobuf 4,
--  # so we need to use protobuf 4 here as well to avoid a conflict
--  # in the closure of fontbakery. It seems to be compatible enough.
--  pythonRelaxDeps = [ "protobuf" ];
-+  pythonImportsCheck = [ "axisregistry" ];
- 
+-
+   dependencies = [
+     dateparser
+     importlib-metadata
+@@ -60,7 +59,7 @@ buildPythonPackage rec {
    meta = with lib; {
-     description = "Google Fonts registry of OpenType variation axis tags";
+     description = "Python wrapper for the ASF SearchAPI";
+     homepage = "https://github.com/asfadmin/Discovery-asf_search";
+-    changelog = "https://github.com/asfadmin/Discovery-asf_search/blob/${version}/CHANGELOG.md";
++    changelog = "https://github.com/asfadmin/Discovery-asf_search/blob/v${version}/CHANGELOG.md";
+     license = licenses.bsd3;
+     maintainers = with maintainers; [ bzizou ];
+   };

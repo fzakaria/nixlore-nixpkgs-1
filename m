@@ -1,17 +1,16 @@
-From: "AlekSi" <AlekSi@users.noreply.github.com>
+From: "21CSM" <21CSM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ferretdb: 1.22.0 -> 1.23.1
-Date: Thu, 08 Aug 2024 18:30:42 +0000
-Message-ID: <329898.c2276423464@nixpkgs.nixlore.dev>
-In-Reply-To: <329898@nixpkgs.nixlore.dev>
-References: <329898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tesseract: 5.3.4 -> 5.4.1
+Date: Fri, 09 Aug 2024 03:23:33 +0000
+Message-ID: <329842.c2277069910@nixpkgs.nixlore.dev>
+In-Reply-To: <329842@nixpkgs.nixlore.dev>
+References: <329842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329898#issuecomment-2276423464
-X-GitHub-Login: AlekSi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329842#issuecomment-2277069910
+X-GitHub-Login: 21CSM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That assertion checks that the compile-time source code path that should be absolute is indeed absolute. Something in the way that package is built breaks that invariant.
-
-We will take a look.
+Converted to draft @Scrumplex .
+Will take a look at issues presented when I get some free time

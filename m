@@ -1,26 +1,29 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: apache-directory-studio unable to run
-Date: Fri, 09 Aug 2024 08:56:44 +0000
-Message-ID: <333377.c2277482640@nixpkgs.nixlore.dev>
-In-Reply-To: <333377@nixpkgs.nixlore.dev>
-References: <333377@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixpkgs-manual: Document `runCommandWith`, refactor `runCommand{,CC,Local}`
+Date: Fri, 09 Aug 2024 08:58:09 +0000
+Message-ID: <333262.rc1711088470@nixpkgs.nixlore.dev>
+In-Reply-To: <333262.rc1710323606@nixpkgs.nixlore.dev>
+References: <333262@nixpkgs.nixlore.dev> <333262.rc1710323606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333377#issuecomment-2277482640
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333262#discussion_r1711088470
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried adding glib and swt. It helps, but it still fails for me:
+> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+> @@ -24,11 +41,44 @@ By default `runCommand` runs in a stdenv with no compiler environment, whereas [
+> [...]
+> +
+> +
+> +## `runCommand` and `runCommandCC` {#trivial-builder-runCommand}
+> +
+> +`runCommand :: String -> AttrSet -> String -> Derivation`
+> +`runCommandCC :: String -> AttrSet -> String -> Derivation`
+> +
+> +`runCommand name derivationArgs buildCommand` is a derivation which runs the specified `buildCommand`
 
-```
-$ ./result/bin/ApacheDirectoryStudio
-SWT WebKitGDBus: error creating DBus server Error binding to address (GUnixSocketAddress): No such file or directory
-SWT WebKit: error initializing DBus server, dBusServer == 0
+If you mean having the opening sentence start with a verb, like “generate a derivation which [...]” that doesn't seem to be a convention used by the nixpkgs manual?
 
-(Apache Directory Studio:339942): GLib-GIO-CRITICAL **: 10:52:18.805: g_dbus_server_get_client_address: assertion 'G_IS_DBUS_SERVER (server)' failed
-[...some more output before exiting...]
-```
-
-I looked a bit at strace output but haven't found the root cause.
+At least it isn't used in this chapter (prior to my commits) nor in the fetchers one.

@@ -1,23 +1,19 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] pkgs/README: Adjust version digit requirement from must to should
-Date: Wed, 07 Aug 2024 17:21:20 +0000
-Message-ID: <327160.rc1707502475@nixpkgs.nixlore.dev>
-In-Reply-To: <327160.rc1678014639@nixpkgs.nixlore.dev>
-References: <327160@nixpkgs.nixlore.dev> <327160.rc1678014639@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] powerjoular: 1.0.1 -> 1.0.4
+Date: Fri, 09 Aug 2024 13:41:39 +0000
+Message-ID: <327243.r2230237738@nixpkgs.nixlore.dev>
+In-Reply-To: <327243@nixpkgs.nixlore.dev>
+References: <327243@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327160#discussion_r1707502475
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327243#pullrequestreview-2230237738
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/README.md b/pkgs/README.md
-> @@ -347,7 +347,7 @@ There are a few naming guidelines:
->  
->  - The `pname` and the `version` attribute _must not_ contain uppercase letters — e.g., `"mplayer"` instead of `"MPlayer"`.
->  
-> -- The `version` attribute _must_ start with a digit e.g., `"0.3.1rc2"`.
-> +- The `version` attribute _should_ start with a digit e.g., `"0.3.1rc2"` or `"0-unstable-1970-01-01"`.
+Approved.
 
-I'll open a new PR with that change cherry-picked.
+Tested functionnality, all good
+
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>

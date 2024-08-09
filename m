@@ -1,25 +1,19 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: xmoji
-Date: Fri, 09 Aug 2024 12:50:19 +0000
-Message-ID: <333443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] knowsmore: 0.1.38 -> 0.1.43
+Date: Fri, 09 Aug 2024 12:51:15 +0000
+Message-ID: <333256.r2230110673@nixpkgs.nixlore.dev>
+In-Reply-To: <333256@nixpkgs.nixlore.dev>
+References: <333256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333443
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333256#pullrequestreview-2230110673
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Approved.
 
-Xmoji is a simple emoji keyboard for X11 designed to work without relying on any toolkit or input method. It doesn't use a toolkit itself and instead renders its GUI using XRender requests.
+Change looks good to me.
 
-**Metadata**
-
-* homepage URL: https://github.com/Zirias/xmoji
-* source URL: https://github.com/Zirias/xmoji
-* license: bsd-2-clause
-* platforms: linux
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/333443
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

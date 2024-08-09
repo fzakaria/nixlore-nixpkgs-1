@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "4evy" <4evy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] create-dmg: init 1.2.2
-Date: Thu, 08 Aug 2024 20:24:29 +0000
-Message-ID: <319628.c2276593012@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 15:49:59 +0000
+Message-ID: <319628.c2278250961@nixpkgs.nixlore.dev>
 In-Reply-To: <319628@nixpkgs.nixlore.dev>
 References: <319628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628#issuecomment-2276593012
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628#issuecomment-2278250961
+X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Result of `nixpkgs-review pr 319628` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1892
+  1 package built:
+
+- create-dmg

@@ -1,17 +1,25 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python311Packages.llm: 0.14 -> 0.15, python311Packages.sqlite-utils: 3.36 -> 3.37
-Date: Fri, 09 Aug 2024 07:27:41 +0000
-Message-ID: <333251.c2277324820@nixpkgs.nixlore.dev>
-In-Reply-To: <333251@nixpkgs.nixlore.dev>
-References: <333251@nixpkgs.nixlore.dev>
+Subject: Package request: x-cmd
+Date: Fri, 09 Aug 2024 07:28:37 +0000
+Message-ID: <333384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333251#issuecomment-2277324820
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333384
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Please replace `nativeBuildInputs` with `build-system` and `propagatedBuildInputs` with `dependencies`.
+**Project description**
 
-Still
+X bootstrap 1000+ tools and your scripts.
+
+**Metadata**
+
+* homepage URL: https://x-cmd.com/
+* source URL: https://github.com/x-cmd/x-cmd
+* license: [agpl-3](https://github.com/x-cmd/x-cmd/blob/X/LICENSE/LICENSE.txt)
+* platforms: unix, linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333384

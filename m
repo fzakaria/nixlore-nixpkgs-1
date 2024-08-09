@@ -1,19 +1,27 @@
-From: "eljamm" <eljamm@users.noreply.github.com>
+From: "ByteSudoer" <ByteSudoer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] 010editor: init at 15.0.1
-Date: Fri, 09 Aug 2024 09:20:13 +0000
-Message-ID: <331313.c2277524177@nixpkgs.nixlore.dev>
-In-Reply-To: <331313@nixpkgs.nixlore.dev>
-References: <331313@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytest-docker: init at 3.1.1
+Date: Fri, 09 Aug 2024 09:20:32 +0000
+Message-ID: <331359.rc1711123685@nixpkgs.nixlore.dev>
+In-Reply-To: <331359.rc1709815968@nixpkgs.nixlore.dev>
+References: <331359@nixpkgs.nixlore.dev> <331359.rc1709815968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331313#issuecomment-2277524177
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331359#discussion_r1711123685
+X-GitHub-Login: ByteSudoer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 331313` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/pytest-docker/default.nix b/pkgs/development/python-modules/pytest-docker/default.nix
+> @@ -0,0 +1,80 @@
+> [...]
+> +    mypy
+> +    pytest-mypy
+> +    pytest-pycodestyle
+> +    pytest-pylint
+> +    requests
+> +    types-requests
+> +    types-setuptools
+> +  ];
 
-  1 package built:
-
-- _010editor
+yes some tests fail when removed

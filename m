@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [WIP] qt6.wrapQtAppsHook: propagate qtwayland, qtbase; qt6.wrapQtAppsNoGuiHook: init
-Date: Fri, 09 Aug 2024 09:29:16 +0000
-Message-ID: <333012.rc1711137016@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 09:30:16 +0000
+Message-ID: <333012.rc1711138359@nixpkgs.nixlore.dev>
 In-Reply-To: <333012.rc1707318035@nixpkgs.nixlore.dev>
 References: <333012@nixpkgs.nixlore.dev> <333012.rc1707318035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012#discussion_r1711137016
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012#discussion_r1711138359
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,6 @@ Content-Transfer-Encoding: 8bit
 > -This may become default in the future, see [NixOS/nixpkgs#269674](https://github.com/NixOS/nixpkgs/pull/269674).
 > +`wrapQtAppsHook` will propagate `qtwayland` to ensure the Wayland platform plugin is available. This is useful for graphical applications. On platforms that do not support qtwayland (e.g., Darwin), only `qtbase` will be propagated.
 
-Seems like it’d be better to just propagate `qtwayland` then?
+Ah, sorry, I see that’s been done (was working off the PR title which hasn’t been updated).
+
+Edit: Or not? I managed to misread twice 🫠

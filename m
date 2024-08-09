@@ -1,22 +1,15 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [release-24.05] forgejo: 7.0.6 -> 7.0.7
-Date: Fri, 09 Aug 2024 16:28:53 +0000
-Message-ID: <333477.c2278320595@nixpkgs.nixlore.dev>
-In-Reply-To: <333477@nixpkgs.nixlore.dev>
-References: <333477@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mujoco: 3.2.1 -> 3.2.2
+Date: Fri, 09 Aug 2024 16:29:07 +0000
+Message-ID: <333411.merged.1723220947@nixpkgs.nixlore.dev>
+In-Reply-To: <333411@nixpkgs.nixlore.dev>
+References: <333411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333477#issuecomment-2278320595
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333411
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is fine, especially considering that this would have been a manual backport anyway.
-
-It's just really confusing.
-
-At any rate, thanks for the links in the opening PR comment.
-Next time, please add them to the commit message body as well, thanks.
-
-And, also for the future, tick the checkboxes in the PR template that you think apply instead of leaving all empty.
+Merged into master as a7cd56d41a52f69f0141f43f9fe4b8d4dc493c28.

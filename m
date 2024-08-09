@@ -1,15 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qt5.qtwebengine: fix darwin build for system ffmpeg 7
-Date: Fri, 09 Aug 2024 13:46:03 +0000
-Message-ID: <333425.c2277982951@nixpkgs.nixlore.dev>
-In-Reply-To: <333425@nixpkgs.nixlore.dev>
-References: <333425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] qq: 3.2.10 -> 3.2.12
+Date: Fri, 09 Aug 2024 13:46:11 +0000
+Message-ID: <333445.c2277983218@nixpkgs.nixlore.dev>
+In-Reply-To: <333445@nixpkgs.nixlore.dev>
+References: <333445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333425#issuecomment-2277982951
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333445#issuecomment-2277983218
+X-GitHub-Login: Bot-wxt1221
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've been able to test with #324018, so this lgtm now
+@NixOS/nixpkgs-merge-bot merge

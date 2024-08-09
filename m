@@ -1,15 +1,17 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "Mindavi" <Mindavi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svix-server: 1.13.0 -> 1.28.0
-Date: Fri, 09 Aug 2024 05:10:55 +0000
-Message-ID: <331866.c2277163897@nixpkgs.nixlore.dev>
-In-Reply-To: <331866@nixpkgs.nixlore.dev>
-References: <331866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xen: documentation and build fixes
+Date: Fri, 09 Aug 2024 06:41:22 +0000
+Message-ID: <331867.c2277251800@nixpkgs.nixlore.dev>
+In-Reply-To: <331867@nixpkgs.nixlore.dev>
+References: <331867@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331866#issuecomment-2277163897
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331867#issuecomment-2277251800
+X-GitHub-Login: Mindavi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for catching that @alyssais. It seems the aws-lc-sys crate is failing to build on intel macs, and so I've marked the package as broken for that arch/os combo.
+~I'll build it on my machine too to see if i can reproduce.~
+
+I cannot reproduce this issue.

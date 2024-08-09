@@ -1,74 +1,20 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "onemoresuza" <onemoresuza@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.aioboto3: 12.3.0 -> 13.1.1
-Date: Fri, 09 Aug 2024 13:12:56 +0000
-Message-ID: <333447.patch.e78542079655@nixpkgs.nixlore.dev>
-In-Reply-To: <333447@nixpkgs.nixlore.dev>
-References: <333447@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hare: use _experimental-update-script-combinators
+Date: Fri, 09 Aug 2024 13:13:50 +0000
+Message-ID: <333278.c2277919935@nixpkgs.nixlore.dev>
+In-Reply-To: <333278@nixpkgs.nixlore.dev>
+References: <333278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333447/commits/e785420796555d92ab89edb2c55d31919ee1d613
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333278#issuecomment-2277919935
+X-GitHub-Login: onemoresuza
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/terrycain/aioboto3/compare/refs/tags/v12.3.0...v13.1.1
+I've rebased it to use `_experimental-update-script-combinators.sequence`. Could you let me know if the usage is correct?
 
-Changelog: https://github.com/terrycain/aioboto3/blob/refs/tags/v13.1.1/CHANGELOG.rst
----
- .../python-modules/aioboto3/default.nix          | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+For instance:
 
-diff --git a/pkgs/development/python-modules/aioboto3/default.nix b/pkgs/development/python-modules/aioboto3/default.nix
-index 592e8087349f..ce5194a937eb 100644
---- a/pkgs/development/python-modules/aioboto3/default.nix
-+++ b/pkgs/development/python-modules/aioboto3/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "aioboto3";
--  version = "12.3.0";
-+  version = "13.1.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -27,31 +27,33 @@ buildPythonPackage rec {
-     owner = "terrycain";
-     repo = "aioboto3";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-GDuxy/V+j0LRJ2lbcRHMEAga+pdCbYIWhEt3ItrHMB4=";
-+    hash = "sha256-g86RKQxTcfG1CIH3gfgn9Vl9JxUkeC1ztmLk4q/MVn0=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     poetry-core
-     poetry-dynamic-versioning
-   ];
- 
-   pythonRelaxDeps = [ "aiobotocore" ];
- 
--  propagatedBuildInputs = [ aiobotocore ] ++ aiobotocore.optional-dependencies.boto3;
-+  dependencies = [
-+    aiobotocore
-+    aiofiles
-+  ] ++ aiobotocore.optional-dependencies.boto3;
- 
--  passthru.optional-dependencies = {
-+  optional-dependencies = {
-     chalice = [ chalice ];
-     s3cse = [ cryptography ];
-   };
- 
-   nativeCheckInputs = [
--    aiofiles
-     dill
-     moto
-     pytest-asyncio
-     pytestCheckHook
-     requests
--  ] ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
-+  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
-   pythonImportsCheck = [ "aioboto3" ];
- 
+1. Is it ok to update a derivation from another --- in this case, to update `hare` through `harec`, as the latter is the bootstrap compiler of the former ---?
+2. What warrants the usage of `{ command = ["rm" "update-git-commits.txt"]; }` on the [example given](https://github.com/NixOS/nixpkgs/blob/f36699f1551ef934fe89e605d7483b075a220002/pkgs/applications/networking/remote/xrdp/default.nix#L157-L161)? Should it be used here?

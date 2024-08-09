@@ -1,62 +1,85 @@
-From: =?utf-8?q?Janne_He=C3=9F?= <janne@hess.ooo>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] util-linux: 2.39.4 -> 2.40.2
-Date: Fri, 09 Aug 2024 14:21:39 +0000
-Message-ID: <333467.patch.a982c46c6ea5@nixpkgs.nixlore.dev>
-In-Reply-To: <333467@nixpkgs.nixlore.dev>
-References: <333467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cffsubr: 0.2.9.post1 -> 0.3.0
+Date: Fri, 09 Aug 2024 14:24:55 +0000
+Message-ID: <333230.c2278071079@nixpkgs.nixlore.dev>
+In-Reply-To: <333230@nixpkgs.nixlore.dev>
+References: <333230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333467/commits/a982c46c6ea58f39a712be193081a0addf1f11ec
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333230#issuecomment-2278071079
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/os-specific/linux/util-linux/default.nix | 9 +++++----
- 1 file changed, 5 insertions(+), 4 deletions(-)
+Result of `nixpkgs-review pr 333230` at 35701f5c run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/os-specific/linux/util-linux/default.nix b/pkgs/os-specific/linux/util-linux/default.nix
-index e393bf1ac08e..c7553633c36f 100644
---- a/pkgs/os-specific/linux/util-linux/default.nix
-+++ b/pkgs/os-specific/linux/util-linux/default.nix
-@@ -8,6 +8,7 @@
- , pam
- , systemdSupport ? lib.meta.availableOn stdenv.hostPlatform systemd
- , systemd
-+, sqlite
- , nlsSupport ? true
- , translateManpages ? true
- , po4a
-@@ -20,11 +21,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "util-linux" + lib.optionalString (!nlsSupport && !ncursesSupport && !systemdSupport) "-minimal";
--  version = "2.39.4";
-+  version = "2.40.2";
- 
-   src = fetchurl {
-     url = "mirror://kernel/linux/utils/util-linux/v${lib.versions.majorMinor version}/util-linux-${version}.tar.xz";
--    hash = "sha256-bE+HI9r9QcOdk+y/FlCfyIwzzVvTJ3iArlodl6AU/Q4=";
-+    hash = "sha256-14s3pm9ZItcO3zvfsBprM9NO08PK/WYoIDsqK2fI6LM=";
-   };
- 
-   patches = [
-@@ -40,7 +41,7 @@ stdenv.mkDerivation rec {
-   separateDebugInfo = true;
- 
-   postPatch = ''
--    patchShebangs tests/run.sh
-+    patchShebangs tests/run.sh tools/all_syscalls
- 
-     substituteInPlace sys-utils/eject.c \
-       --replace "/bin/umount" "$bin/bin/umount"
-@@ -80,7 +81,7 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config installShellFiles ]
-     ++ lib.optionals translateManpages [ po4a ];
- 
--  buildInputs = [ zlib libxcrypt ]
-+  buildInputs = [ zlib libxcrypt sqlite ]
-     ++ lib.optionals pamSupport [ pam ]
-     ++ lib.optionals capabilitiesSupport [ libcap_ng ]
-     ++ lib.optionals ncursesSupport [ ncurses ]
+  31 packages marked as broken and skipped:
+
+- fira-math
+- fontbakery
+- nanoemoji
+- openmoji-black
+- openmoji-color
+- python311Packages.babelfont
+- python311Packages.cffsubr
+- python311Packages.collidoscope
+- python311Packages.fontbakery
+- python311Packages.fontfeatures
+- python311Packages.fontmake
+- python311Packages.glyphsets
+- python311Packages.glyphslib
+- python311Packages.glyphtools
+- python311Packages.shaperglot
+- python311Packages.statmake
+- python311Packages.ufo2ft
+- python312Packages.babelfont
+- python312Packages.cffsubr
+- python312Packages.collidoscope
+- python312Packages.fontbakery
+- python312Packages.fontfeatures
+- python312Packages.fontmake
+- python312Packages.glyphsets
+- python312Packages.glyphslib
+- python312Packages.glyphtools
+- python312Packages.shaperglot
+- python312Packages.statmake
+- python312Packages.ufo2ft
+- shaperglot
+- smc-chilanka
+
+--------
+
+Result of `nixpkgs-review pr 333230` at 35701f5c run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  29 packages built successfully:
+
+- fira-math
+- fontbakery (python312Packages.fontbakery)
+- nanoemoji
+- openmoji-black
+- openmoji-color
+- python311Packages.babelfont
+- python311Packages.cffsubr
+- python311Packages.collidoscope
+- python311Packages.fontbakery
+- python311Packages.fontfeatures
+- python311Packages.fontmake
+- python311Packages.glyphsets
+- python311Packages.glyphslib
+- python311Packages.glyphtools
+- python311Packages.shaperglot
+- python311Packages.statmake
+- python311Packages.ufo2ft
+- python312Packages.babelfont
+- python312Packages.cffsubr
+- python312Packages.collidoscope
+- python312Packages.fontfeatures
+- python312Packages.fontmake
+- python312Packages.glyphsets
+- python312Packages.glyphslib
+- python312Packages.glyphtools
+- shaperglot (python312Packages.shaperglot)
+- python312Packages.statmake
+- python312Packages.ufo2ft
+- smc-chilanka

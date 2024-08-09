@@ -1,27 +1,21 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.xdot: 1.3 -> 1.4
-Date: Fri, 09 Aug 2024 12:21:50 +0000
-Message-ID: <329455.rc1711365457@nixpkgs.nixlore.dev>
-In-Reply-To: <329455.patch.a19c1f8a60ee@nixpkgs.nixlore.dev>
-References: <329455@nixpkgs.nixlore.dev> <329455.patch.a19c1f8a60ee@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.polars: 0.20.15 -> 1.5.0
+Date: Fri, 09 Aug 2024 12:41:46 +0000
+Message-ID: <329226.c2277858540@nixpkgs.nixlore.dev>
+In-Reply-To: <329226@nixpkgs.nixlore.dev>
+References: <329226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329455#discussion_r1711365457
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329226#issuecomment-2277858540
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xdot/default.nix b/pkgs/development/python-modules/xdot/default.nix
-> @@ -10,29 +10,34 @@
-> [...]
->    nativeBuildInputs = [
->      gobject-introspection
->      wrapGAppsHook3
-> -  ];
-> -  propagatedBuildInputs = [
-> -    pygobject3
->      graphviz
->      gtk3
+> This looks like there are differences between how dependencies get resolved when using the vendor flag and when compiling locally. Its probably some error in their cargo files that is not picked up because they dont use vendoring to compile their stuff.
+> 
+> We should probably report it upstream, and signify that we use cargo vendor and that the discrepency is probably something in the cargo files.
 
-@widlarizer indeed you almost resolved @dotlambda 's request to not propagate these, but these also shouldn't be in `nativeBuildInputs`, but rather in `buildInputs`. Could you please do that? Other then that it looks good to me.
+Opened an issue here: https://github.com/pola-rs/polars/issues/18117
+
+don't hesitate to add more details if I missed something!

@@ -1,51 +1,54 @@
-From: "giodamelio" <giodamelio@users.noreply.github.com>
+From: "Giovanni d'Amelio" <gio@damelio.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.stay-centered-nvim: init at 2024-04-13
-Date: Fri, 09 Aug 2024 00:09:27 +0000
-Message-ID: <333325@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.stay-centered-nvim: init at 2024-04-13
+Date: Fri, 09 Aug 2024 00:09:28 +0000
+Message-ID: <333325.patch.a2ee9683141c@nixpkgs.nixlore.dev>
+In-Reply-To: <333325@nixpkgs.nixlore.dev>
+References: <333325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333325
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333325/commits/a2ee9683141c91835454adc949c3c29bd886c4ee
 X-GitHub-Login: giodamelio
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add [stay-centered ](https://github.com/arnamak/stay-centered.nvim) Neovim plugin.
-
-Added via the [vim-plugins-updater](https://github.com/NixOS/nixpkgs/blob/master/pkgs/applications/editors/vim/plugins/updater.nix) script.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [X] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 2 files changed, 13 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333325
-base-commit: c3f597a01377828852d50675d3adb2d431e565e0
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 5962c50c411f..bca8446befc5 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -10411,6 +10411,18 @@ final: prev:
+     meta.homepage = "https://github.com/luukvbaal/statuscol.nvim/";
+   };
+ 
++  stay-centered-nvim = buildVimPlugin {
++    pname = "stay-centered.nvim";
++    version = "2024-04-13";
++    src = fetchFromGitHub {
++      owner = "arnamak";
++      repo = "stay-centered.nvim";
++      rev = "91113bd82ac34f25c53d53e7c1545cb5c022ade8";
++      sha256 = "030xikkr06lslp77z1i1xn6pgndnc12z3q2i8xd9vv8jmzylaf0c";
++    };
++    meta.homepage = "https://github.com/arnamak/stay-centered.nvim/";
++  };
++
+   styler-nvim = buildVimPlugin {
+     pname = "styler.nvim";
+     version = "2024-07-22";
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 4240139d51b2..88ba5545185e 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -875,6 +875,7 @@ https://github.com/josegamez82/starrynight/,HEAD,
+ https://github.com/darfink/starsearch.vim/,,
+ https://github.com/startup-nvim/startup.nvim/,HEAD,
+ https://github.com/luukvbaal/statuscol.nvim/,,
++https://github.com/arnamak/stay-centered.nvim/,HEAD,
+ https://github.com/folke/styler.nvim/,,
+ https://github.com/teto/stylish.nvim/,HEAD,
+ https://github.com/gbprod/substitute.nvim/,HEAD,

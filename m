@@ -1,19 +1,33 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/8] [WIP] qt6.wrapQtAppsHook: propagate qtwayland, qtbase; qt6.wrapQtAppsNoGuiHook: init
-Date: Fri, 09 Aug 2024 14:42:29 +0000
-Message-ID: <333012.c2278109954@nixpkgs.nixlore.dev>
-In-Reply-To: <333012@nixpkgs.nixlore.dev>
-References: <333012@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 15:08:05 +0000
+Message-ID: <333012.rc1711647234@nixpkgs.nixlore.dev>
+In-Reply-To: <333012.rc1707318035@nixpkgs.nixlore.dev>
+References: <333012@nixpkgs.nixlore.dev> <333012.rc1707318035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012#issuecomment-2278109954
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012#discussion_r1711647234
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Replying to @NickCao's comment from https://github.com/NixOS/nixpkgs/pull/269674#issuecomment-1826351202 here, since their request was addressed here:
+> diff --git a/doc/languages-frameworks/qt.section.md b/doc/languages-frameworks/qt.section.md
+> @@ -25,12 +25,14 @@ stdenv.mkDerivation {
+> [...]
+> -Any Qt package should include `wrapQtAppsHook` in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+> +Any Qt package should include `wrapQtAppsHook` (or `wrapQtAppsNoGuiHook`) in `nativeBuildInputs`, or explicitly set `dontWrapQtApps` to bypass generating the wrappers.
+>  
+>  ::: {.note}
+> -Qt 6 graphical applications should also include `qtwayland` in `buildInputs` on Linux (but not on platforms e.g. Darwin, where `qtwayland` is not available), to ensure the Wayland platform plugin is available.
+>  
+> -This may become default in the future, see [NixOS/nixpkgs#269674](https://github.com/NixOS/nixpkgs/pull/269674).
+> +`wrapQtAppsHook` will propagate `qtwayland` to ensure the Wayland platform plugin is available. This is useful for graphical applications. On platforms that do not support qtwayland (e.g., Darwin), only `qtbase` will be propagated.
 
-> This was intentionally removed to reduce the closure size of cli only qt programs, but in the long run it looked like a bad idea. Maybe we can have a `wrapQtClisHook` for that particular usecase?
+> why do you want to propagate `qtbase.dev` and `qtwayland.dev`
 
-How many packages are we aware of that need Qt wrapping and don't want this closure size addition? I can't even imagine why a project would choose to develop with Qt a CLI command if it doesn't need xcb / wayland support at all.
+_I_ do not, this is existing code w.r.t. qt5
+
+> how is that related to qmake...
+
+Look at the contents of `qtbase.dev`

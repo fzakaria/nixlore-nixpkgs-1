@@ -1,21 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haskellPackages.gi-gtk: fix build on ghc > 9.6
-Date: Fri, 09 Aug 2024 04:34:52 +0000
-Message-ID: <332093.r2229293232@nixpkgs.nixlore.dev>
-In-Reply-To: <332093@nixpkgs.nixlore.dev>
-References: <332093@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] unixODBCDrivers.psql: replace with pkgs.psqlodbc, fix qtbase build
+Date: Fri, 09 Aug 2024 05:07:13 +0000
+Message-ID: <332329.merged.1723180033@nixpkgs.nixlore.dev>
+In-Reply-To: <332329@nixpkgs.nixlore.dev>
+References: <332329@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332093#pullrequestreview-2229293232
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332329
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks right, thanks.
-
-I'm not sure what the threshold is for adding a function to `haskellLib`, but maybe `disableParallelBuilding` could be added, since it's now used in multiple files.
-
-Reviewed-by: rvl <rvl@users.noreply.github.com>
+Merged into staging-next as 2c01bf488c46323613529d7a2225babf37978113.

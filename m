@@ -1,19 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] google-chrome: 127.0.6533.89 -> 127.0.6533.100, add darwin support
-Date: Fri, 09 Aug 2024 20:51:54 +0000
-Message-ID: <332229.r2231042583@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 20:53:58 +0000
+Message-ID: <332229.merged.1723236838@nixpkgs.nixlore.dev>
 In-Reply-To: <332229@nixpkgs.nixlore.dev>
 References: <332229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332229#pullrequestreview-2231042583
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332229
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I squashed the small commits, should be good to go.
-
-Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>
+Merged into master as e9dac7e75f992f15e467377898dda4817feec94b.

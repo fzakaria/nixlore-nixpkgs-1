@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sophus: 1.22.10 -> 1.24.6
-Date: Fri, 09 Aug 2024 09:53:08 +0000
-Message-ID: <333408.patch.03edcfd04d23@nixpkgs.nixlore.dev>
-In-Reply-To: <333408@nixpkgs.nixlore.dev>
-References: <333408@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] soft-serve: 0.7.4 -> 0.7.6
+Date: Fri, 09 Aug 2024 10:01:32 +0000
+Message-ID: <333409@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333408/commits/03edcfd04d2334d654d3c3dd5ca7655b4338619f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333409
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/so/sophus/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #331386.
 
-diff --git a/pkgs/by-name/so/sophus/package.nix b/pkgs/by-name/so/sophus/package.nix
-index e748e864d0ce..aa1f6639a4db 100644
---- a/pkgs/by-name/so/sophus/package.nix
-+++ b/pkgs/by-name/so/sophus/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "sophus";
--  version = "1.22.10";
-+  version = "1.24.6";
- 
-   src = fetchFromGitHub {
-     owner = "strasdat";
-     repo = "Sophus";
-     rev = finalAttrs.version;
--    hash = "sha256-TNuUoL9r1s+kGE4tCOGFGTDv1sLaHJDUKa6c9x41Z7w=";
-+    hash = "sha256-k5t3kSUrH6B1f60dtqq3Ai4R4D2h+Ld+6Cpljl/AN0w=";
-   };
- 
-   nativeBuildInputs = [
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333409
+base-commit: 58dfbe3ff0befc90739dbfd8b4f37afc1f61ab48

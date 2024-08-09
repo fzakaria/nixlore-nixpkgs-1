@@ -1,27 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "srhb" <srhb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.discordpy: refactor
-Date: Thu, 08 Aug 2024 21:57:03 +0000
-Message-ID: <330347.rc1710346724@nixpkgs.nixlore.dev>
-In-Reply-To: <330347.rc1693914373@nixpkgs.nixlore.dev>
-References: <330347@nixpkgs.nixlore.dev> <330347.rc1693914373@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: 18.2.1 -> 18.2.4
+Date: Fri, 09 Aug 2024 09:03:15 +0000
+Message-ID: <330226.r2229721709@nixpkgs.nixlore.dev>
+In-Reply-To: <330226@nixpkgs.nixlore.dev>
+References: <330226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330347#discussion_r1710346724
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330226#pullrequestreview-2229721709
+X-GitHub-Login: srhb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/discordpy/default.nix b/pkgs/development/python-modules/discordpy/default.nix
-> @@ -6,62 +6,62 @@
-> [...]
-> -    '';
-> +  patchPhase = lib.optionalString withVoice ''
-> +    substituteInPlace "discord/opus.py" \
-> +      --replace-fail "ctypes.util.find_library('opus')" "'${libopus}/lib/libopus${stdenv.hostPlatform.extensions.sharedLibrary}'"
-> +
-> +    substituteInPlace "discord/player.py" \
-> +      --replace-fail "executable: str = 'ffmpeg'" "executable: str = '${lib.getExe ffmpeg}'"
-> +  '';
+Approved.
 
-right
+LGTM
+
+Reviewed-by: srhb <srhb@users.noreply.github.com>

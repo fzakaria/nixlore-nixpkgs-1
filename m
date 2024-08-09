@@ -1,33 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_nixos/mailman:_configure_web_frontend_with_post?= =?utf-8?q?fix_when_enablePostfix=E2=80=A6?=
-Date: Fri, 09 Aug 2024 12:20:12 +0000
-Message-ID: <333295.rc1711363480@nixpkgs.nixlore.dev>
-In-Reply-To: <333295.rc1711085030@nixpkgs.nixlore.dev>
-References: <333295@nixpkgs.nixlore.dev> <333295.rc1711085030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] vapoursynth-{bm3d,bm3dcuda,bm3dcpu,bm3dhip,dfttest,hqdn3d,knlmeanscl,wnnm},vs-{dfttest2,dfttest2cuda,dfttest2gcc,dfttest2hip,nlm-cuda,nlm-ispc},neo_{dfttest,f3kdb}: init
+Date: Fri, 09 Aug 2024 12:20:44 +0000
+Message-ID: <333321.rc1711364098@nixpkgs.nixlore.dev>
+In-Reply-To: <333321.patch.6ef89f3d1480@nixpkgs.nixlore.dev>
+References: <333321@nixpkgs.nixlore.dev> <333321.patch.6ef89f3d1480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333295#discussion_r1711363480
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333321#discussion_r1711364098
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/mail/mailman.nix b/nixos/modules/services/mail/mailman.nix
-> @@ -33,6 +33,10 @@ let
->        ENGINE = "haystack.backends.whoosh_backend.WhooshEngine";
->        PATH = "/var/lib/mailman-web/fulltext-index";
->      };
-> +  } // lib.optionalAttrs cfg.enablePostfix {
-> +    EMAIL_BACKEND = "django.core.mail.backends.smtp.EmailBackend";
-> +    EMAIL_HOST = "127.0.0.1";
-> +    EMAIL_PORT = 25;
+> diff --git a/pkgs/by-name/va/vapoursynth-dfttest/package.nix b/pkgs/by-name/va/vapoursynth-dfttest/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  '';
+> +
+> +  meta = {
+> +    description = "Plugin for VapourSynth: dfttest";
+> +    homepage = "https://github.com/HomeOfVapourSynthEvolution/VapourSynth-DFTTest";
+> +    license = with lib.licenses; [ gpl3Plus ];
+> +    maintainers = with lib.maintainers; [ snaki ];
+> +    platforms = lib.platforms.x86_64;
 
-Our postfix (https://gitea.c3d2.de/c3d2/nix-config/src/branch/master/hosts/mail/default.nix) with simple-nixos-mailserver and those smtpd_relay_restrictions https://gitlab.com/simple-nixos-mailserver/nixos-mailserver/-/blob/master/mail-server/postfix.nix#L254-256
-
-```nix
-        smtpd_relay_restrictions = [
-          "permit_mynetworks" "permit_sasl_authenticated" "reject_unauth_destination"
-        ];
-```
-
-Only accepts relay mails on smtp server port 25. We tried port 587 with sendmail from an internal VM and that didn't work.
+Looking at the code, I believe it might build successfully on non‐x86, although without the x86‐specific optimisations. Do you think it would be useful without those, and if so, would you be able to give it a try?

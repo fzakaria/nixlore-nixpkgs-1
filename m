@@ -1,15 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veloren: init at 0.16.0
-Date: Fri, 09 Aug 2024 08:18:53 +0000
-Message-ID: <267239.merged.1723191533@nixpkgs.nixlore.dev>
-In-Reply-To: <267239@nixpkgs.nixlore.dev>
-References: <267239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] makeOverridablePythonPackage: simplify implementation and make compatible with `<pkg>.overrideAttrs`
+Date: Fri, 09 Aug 2024 16:10:02 +0000
+Message-ID: <267296.c2278289573@nixpkgs.nixlore.dev>
+In-Reply-To: <267296@nixpkgs.nixlore.dev>
+References: <267296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267239
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267296#issuecomment-2278289573
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4f5cc80a3a837e4bf498231b210714c17c6fbc74.
+I rebased the feature branch and resolved the merge conflict.

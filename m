@@ -1,29 +1,17 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "loky-lp" <loky-lp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tproxy: init at 0.8.1
-Date: Tue, 06 Aug 2024 17:37:07 +0000
-Message-ID: <297045.rc1705897779@nixpkgs.nixlore.dev>
-In-Reply-To: <297045.rc1703227333@nixpkgs.nixlore.dev>
-References: <297045@nixpkgs.nixlore.dev> <297045.rc1703227333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aldente: 1.24.1 -> 1.27.3
+Date: Fri, 09 Aug 2024 18:08:11 +0000
+Message-ID: <296701.c2278479220@nixpkgs.nixlore.dev>
+In-Reply-To: <296701@nixpkgs.nixlore.dev>
+References: <296701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297045#discussion_r1705897779
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/296701#issuecomment-2278479220
+X-GitHub-Login: loky-lp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/tp/tproxy/package.nix b/pkgs/by-name/tp/tproxy/package.nix
-> @@ -0,0 +1,36 @@
-> [...]
-> +  ];
-> +
-> +  passthru.updateScript = nix-update-script { };
-> +
-> +  meta = {
-> +    description = "CLI tool to proxy and analyze TCP connections";
-> +    homepage = "https://github.com/kevwan/tproxy";
-> +    changelog = "https://github.com/kevwan/tproxy/releases/tag/v${version}";
+I'm afraid that this pr is obsolete, at the time of writing the latest release is the [`1.27.3`](https://github.com/AppHouseKitchen/AlDente-Charge-Limiter/releases/tag/1.27.3).
 
-> It's the same as 4915 other packages. If someone actually wants to change it, it really should be documented properly / publicly - this feels like a wrong place as a one-off.
-
-See discussion at https://github.com/NixOS/nixpkgs/issues/277994
+I would like to contribute to speed up the release, but I'm new to this repository, how can I contribute to this pr?

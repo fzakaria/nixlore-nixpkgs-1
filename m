@@ -1,55 +1,27 @@
-From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ocserv: "error in crypt()" in ocpasswd
-Date: Fri, 09 Aug 2024 11:51:03 +0000
-Message-ID: <333428@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] vapoursynth-{bm3d,bm3dcuda,bm3dcpu,bm3dhip,dfttest,hqdn3d,knlmeanscl,wnnm},vs-{dfttest2,dfttest2cuda,dfttest2gcc,dfttest2hip,nlm-cuda,nlm-ispc},neo_{dfttest,f3kdb}: init
+Date: Fri, 09 Aug 2024 11:51:40 +0000
+Message-ID: <333321.rc1711325481@nixpkgs.nixlore.dev>
+In-Reply-To: <333321.patch.8ee98294a629@nixpkgs.nixlore.dev>
+References: <333321@nixpkgs.nixlore.dev> <333321.patch.8ee98294a629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333428
-X-GitHub-Login: AtaraxiaSjel
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333321#discussion_r1711325481
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When attempting to create a .passwd file using the `ocpasswd` utility from the `ocserv` package (OpenConnect VPN Server), I encounter the following error:
-```bash
-> ocpasswd -c sample.passwd example
-Enter password: 
-Re-enter password: 
-Error in crypt().
-```
+> diff --git a/pkgs/by-name/ne/neo_f3kdb/package.nix b/pkgs/by-name/ne/neo_f3kdb/package.nix
+> @@ -0,0 +1,57 @@
+> [...]
+> +
+> +    runHook postInstall
+> +  '';
+> +
+> +  meta = {
+> +    description = "Plugin for VapourSynth: neo_f3kdb";
+> +    homepage = "https://github.com/HomeOfAviSynthPlusEvolution/neo_f3kdb";
+> +    license = with lib.licenses; [ gpl3Plus ];
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. nix shell nixpkgs#ocserv
-2. ocpasswd -c sample.passwd example
-
-### Expected behavior
-The ocpasswd utility should create the .passwd file without throwing any errors when provided with valid input.
-
-### Notify maintainers
-
-@NeverBehave 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-> nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.10.3-lqx1, NixOS, 24.11 (Vicuna), 24.11pre-git`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Lix, like Nix) 2.90.0`
- - nixpkgs: `/etc/nixpkgs`
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/333428
+Looking at the individual source files, this also appears to be a mix of GPL 2+ and GPL 3+.

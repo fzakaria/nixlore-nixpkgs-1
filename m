@@ -1,43 +1,40 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/localsend: allow udp port
-Date: Fri, 09 Aug 2024 15:53:37 +0000
-Message-ID: <333485.patch.0b097987fe34@nixpkgs.nixlore.dev>
-In-Reply-To: <333485@nixpkgs.nixlore.dev>
-References: <333485@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixpkgs-manual: Document `runCommandWith`, refactor `runCommand{,CC,Local}`
+Date: Fri, 09 Aug 2024 15:56:24 +0000
+Message-ID: <333262.rc1711719758@nixpkgs.nixlore.dev>
+In-Reply-To: <333262.rc1711710214@nixpkgs.nixlore.dev>
+References: <333262@nixpkgs.nixlore.dev> <333262.rc1711710214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333485/commits/0b097987fe34e0f93216679b1c222f1b3fe88787
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333262#discussion_r1711719758
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/programs/localsend.nix | 1 +
- nixos/tests/localsend.nix            | 1 +
- 2 files changed, 2 insertions(+)
+> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+> @@ -3,32 +3,118 @@
+> [...]
+>  
+> -By default `runCommand` runs in a stdenv with no compiler environment, whereas [`runCommandCC`](#trivial-builder-runCommandCC) uses the default stdenv, `pkgs.stdenv`.
+> +It is a generalized version of `runCommand*`, whose behaviour is controlled via a single attribute set passed
+> +as the first argument, and allows specifying `stdenv` freely.
+>  
+> -`name :: String`
+> -:   The name that Nix will append to the store path in the same way that `stdenv.mkDerivation` uses its `name` attribute.
+> +### Type
 
-diff --git a/nixos/modules/programs/localsend.nix b/nixos/modules/programs/localsend.nix
-index 14005c983a1a..a4580057ba4b 100644
---- a/nixos/modules/programs/localsend.nix
-+++ b/nixos/modules/programs/localsend.nix
-@@ -24,6 +24,7 @@ in
-   config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
-     networking.firewall.allowedTCPPorts = lib.optionals cfg.openFirewall [ firewallPort ];
-+    networking.firewall.allowedUDPPorts = lib.optionals cfg.openFirewall [ firewallPort ];
-   };
- 
-   meta.maintainers = with lib.maintainers; [ pandapip1 ];
-diff --git a/nixos/tests/localsend.nix b/nixos/tests/localsend.nix
-index 8c0a6ac68190..551b6dd73ce8 100644
---- a/nixos/tests/localsend.nix
-+++ b/nixos/tests/localsend.nix
-@@ -16,6 +16,7 @@ import ./make-test-python.nix (
-       machine.wait_for_open_port(53317)
-       machine.wait_for_window("LocalSend", 10)
-       machine.succeed("netstat --listening --program --tcp | grep -P 'tcp.*53317.*localsend'")
-+      machine.succeed("netstat --listening --program --udp | grep -P 'udp.*53317.*localsend'")
-     '';
-   }
- )
+> >      failed to render manual manual.md
+> >
+> > caused by:
+> >         processing included file build-helpers.md from line 12
+> >
+> > caused by:
+> >    processing included file build-helpers/trivial-build-helpers.chapter.md from line 21
+> >
+> > caused by:
+> >      heading in line 14 does not have an id
+> 
+> Did I get the syntax wrong or is the correct thing to do, manually stuffing a unique anchor id on each type and inputs section?
+
+Yes. Unfortunately the id must be handwritten currently. This was introduced to guarantee stable reference links

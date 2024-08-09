@@ -1,29 +1,27 @@
-From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
+From: "snaakey" <snaakey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixpkgs-manual: Document `runCommandWith`, refactor `runCommand{,CC,Local}`
-Date: Fri, 09 Aug 2024 15:13:20 +0000
-Message-ID: <333262.rc1711654949@nixpkgs.nixlore.dev>
-In-Reply-To: <333262.rc1710325966@nixpkgs.nixlore.dev>
-References: <333262@nixpkgs.nixlore.dev> <333262.rc1710325966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] vapoursynth-{bm3d,bm3dcuda,bm3dcpu,bm3dhip,dfttest,hqdn3d,knlmeanscl,wnnm},vs-{dfttest2,dfttest2cuda,dfttest2gcc,dfttest2hip,nlm-cuda,nlm-ispc},neo_{dfttest,f3kdb}: init
+Date: Fri, 09 Aug 2024 15:15:34 +0000
+Message-ID: <333321.rc1711658154@nixpkgs.nixlore.dev>
+In-Reply-To: <333321.rc1711387856@nixpkgs.nixlore.dev>
+References: <333321@nixpkgs.nixlore.dev> <333321.rc1711387856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333262#discussion_r1711654949
-X-GitHub-Login: nicoonoclaste
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333321#discussion_r1711658154
+X-GitHub-Login: snaakey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
-> @@ -49,17 +99,33 @@ By default `runCommand` runs in a stdenv with no compiler environment, whereas [
+> diff --git a/pkgs/by-name/va/vapoursynth-wnnm/package.nix b/pkgs/by-name/va/vapoursynth-wnnm/package.nix
+> @@ -0,0 +1,72 @@
 > [...]
-> +:::
->  
-> -This works just like `runCommand`. The only difference is that it also provides a C compiler in `buildCommand`'s environment. To minimize your dependencies, you should only use this if you are sure you will need a C compiler as part of running your command.
->  
->  ## `runCommandLocal` {#trivial-builder-runCommandLocal}
->  
-> -Variant of `runCommand` that forces the derivation to be built locally, it is not substituted. This is intended for very cheap commands (<1s execution time). It saves on the network round-trip and can speed up a build.
-> +`runCommandLocal :: String -> AttrSet -> String -> Derivation`
+> +    description = "Plugin for VapourSynth: wnnm";
+> +    homepage = "https://github.com/WolframRhodium/VapourSynth-WNNM";
+> +    license = with lib.licenses; [
+> +      mit
+> +      asl20
+> +    ];
+> +    maintainers = with lib.maintainers; [ snaki ];
+> +    platforms = lib.platforms.x86_64;
 
-Ah OK, the syntax for optional args is `name? :: Type`.  Thanks I'll adjust it.
-
-PS: Marking as resolved, since you opened a comment on `runCommandWith` for that change.
+Not sure how useful the non-avx2 variant is. I will leave it at x86-64 only for now.

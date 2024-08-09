@@ -1,73 +1,51 @@
-From: "Benedikt Broich" <b.broich@posteo.de>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] webfontkitgenerator: 1.0.3 -> 1.1.1
-Date: Fri, 09 Aug 2024 13:28:40 +0000
-Message-ID: <333451.patch.abff9b269ab2@nixpkgs.nixlore.dev>
-In-Reply-To: <333451@nixpkgs.nixlore.dev>
-References: <333451@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] openapi-tui: 0.5.0 -> 0.9.4
+Date: Fri, 09 Aug 2024 13:28:41 +0000
+Message-ID: <333452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333451/commits/abff9b269ab2210630ce40cacc3279fefd6a0cc6
-X-GitHub-Login: BenediktBroich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333452
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../misc/webfontkitgenerator/default.nix            | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/misc/webfontkitgenerator/default.nix b/pkgs/applications/misc/webfontkitgenerator/default.nix
-index c4a3a7b86e98..084922718086 100644
---- a/pkgs/applications/misc/webfontkitgenerator/default.nix
-+++ b/pkgs/applications/misc/webfontkitgenerator/default.nix
-@@ -1,4 +1,5 @@
- { appstream-glib
-+, blueprint-compiler
- , desktop-file-utils
- , fetchFromGitHub
- , gettext
-@@ -13,22 +14,24 @@
- , ninja
- , pkg-config
- , python3
-+, python3Packages
- , stdenv
- , wrapGAppsHook4
- }:
- stdenv.mkDerivation (finalAttrs: {
-   pname = "webfont-kit-generator";
--  version = "1.0.3";
-+  version = "1.1.1";
- 
-   src = fetchFromGitHub {
-     owner = "rafaelmardojai";
-     repo = "webfont-kit-generator";
-     rev = finalAttrs.version;
--    hash = "sha256-aD/1moWIiU4zpLTW+VHH9n/sj10vCZ8UzB2ey3mR0/k=";
-+    hash = "sha256-RrmzHgRnpgQUNECgYA/AJfoxKpX1HQ5I1Pqjb3MK+P4=";
-   };
- 
-   nativeBuildInputs = [
-     appstream-glib
-+    blueprint-compiler
-     desktop-file-utils
-     gettext
-     gobject-introspection
-@@ -46,11 +49,17 @@ stdenv.mkDerivation (finalAttrs: {
-     libadwaita
-     libsoup_3
-     (python3.withPackages (ps: with ps; [
-+      brotli
-       fonttools
-       pygobject3
-     ]))
-   ];
- 
-+  propagatedBuildInputs = [
-+    python3Packages.pygobject3
-+    python3Packages.brotli
-+  ];
-+
-   meta = with lib; {
-     description = "Webfont Kit Generator is a simple utility that allows you to generate woff, woff2 and the necessary CSS boilerplate from non-web font formats (otf & ttf)";
-     mainProgram = "webfontkitgenerator";
+[Required to build with Rust 1.80.](https://github.com/rust-lang/rust/issues/127343)
+
+Closes: https://github.com/NixOS/nixpkgs/pull/298320
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333452
+base-commit: 4a52b21506e19bf39cacfea9d692f8c2fe3d2531

@@ -1,48 +1,52 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/iperf3: add package option
-Date: Fri, 09 Aug 2024 14:03:47 +0000
-Message-ID: <333462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/iperf3: add package option
+Date: Fri, 09 Aug 2024 14:03:48 +0000
+Message-ID: <333462.patch.d80d811a6ff5@nixpkgs.nixlore.dev>
+In-Reply-To: <333462@nixpkgs.nixlore.dev>
+References: <333462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333462/commits/d80d811a6ff54e313cc15b66b2701e00ca5a4c68
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Allow changing which package is used in the iperf3 NixOS module.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/modules/services/networking/iperf3.nix | 3 ++-
+ pkgs/tools/networking/iperf/3.nix            | 1 +
+ 2 files changed, 3 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333462
-base-commit: 9badce6a750a537fd63bf5dd1e3a33a64924a9ff
+diff --git a/nixos/modules/services/networking/iperf3.nix b/nixos/modules/services/networking/iperf3.nix
+index 55a8fe4db595..2b1ee71f1421 100644
+--- a/nixos/modules/services/networking/iperf3.nix
++++ b/nixos/modules/services/networking/iperf3.nix
+@@ -4,6 +4,7 @@ let
+ 
+   api = {
+     enable = mkEnableOption "iperf3 network throughput testing server";
++    package = mkPackageOption pkgs "iperf3" { };
+     port = mkOption {
+       type        = types.ints.u16;
+       default     = 5201;
+@@ -76,7 +77,7 @@ let
+         CapabilityBoundingSet = "";
+         NoNewPrivileges = true;
+         ExecStart = ''
+-          ${pkgs.iperf3}/bin/iperf \
++          ${lib.getExe cfg.package} \
+             --server \
+             --port ${toString cfg.port} \
+             ${optionalString (cfg.affinity != null) "--affinity ${toString cfg.affinity}"} \
+diff --git a/pkgs/tools/networking/iperf/3.nix b/pkgs/tools/networking/iperf/3.nix
+index 27b4e6ca37b4..8952c4004fd3 100644
+--- a/pkgs/tools/networking/iperf/3.nix
++++ b/pkgs/tools/networking/iperf/3.nix
+@@ -42,6 +42,7 @@ stdenv.mkDerivation rec {
+     description = "Tool to measure IP bandwidth using UDP or TCP";
+     platforms = lib.platforms.unix;
+     license = lib.licenses.bsd3;
++    mainProgram = "iperf3";
+     maintainers = with lib.maintainers; [ fpletz ];
+   };
+ }

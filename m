@@ -1,15 +1,26 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nodejs: use ninja for build
-Date: Thu, 08 Aug 2024 02:11:11 +0000
-Message-ID: <327653.c2274808115@nixpkgs.nixlore.dev>
-In-Reply-To: <327653@nixpkgs.nixlore.dev>
-References: <327653@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.inquirer: 3.2.5 -> 3.3.0
+Date: Fri, 09 Aug 2024 13:38:46 +0000
+Message-ID: <327632.rc1711483758@nixpkgs.nixlore.dev>
+In-Reply-To: <327632.patch.5dc649b2e7d7@nixpkgs.nixlore.dev>
+References: <327632@nixpkgs.nixlore.dev> <327632.patch.5dc649b2e7d7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327653#issuecomment-2274808115
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327632#discussion_r1711483758
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I’ve installed macOS on my old Intel MacBook, it’ll take some time to build stdenv (oof dual core CPU), but hopefully I’ll be able to test this PR on x86_64-darwin by the end of this week.
+> diff --git a/pkgs/development/python-modules/inquirer/default.nix b/pkgs/development/python-modules/inquirer/default.nix
+> @@ -20,7 +20,7 @@
+>  
+>  buildPythonPackage rec {
+>    pname = "inquirer";
+> -  version = "3.2.5";
+> +  version = "3.3.0";
+>    format = "pyproject";
+
+```suggestion
+  pyproject = true;
+```

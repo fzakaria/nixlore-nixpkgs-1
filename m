@@ -1,53 +1,65 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "paperdigits" <paperdigits@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sunpaper: 2.0 -> 2.1
-Date: Fri, 09 Aug 2024 23:12:27 +0000
-Message-ID: <333553.patch.88396a022b91@nixpkgs.nixlore.dev>
-In-Reply-To: <333553@nixpkgs.nixlore.dev>
-References: <333553@nixpkgs.nixlore.dev>
+Subject: Re: darktable not getting picked up by gimp
+Date: Fri, 09 Aug 2024 23:17:22 +0000
+Message-ID: <333549.c2278868425@nixpkgs.nixlore.dev>
+In-Reply-To: <333549@nixpkgs.nixlore.dev>
+References: <333549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333553/commits/88396a022b91ff694df311361a6dd480d457059c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333549#issuecomment-2278868425
+X-GitHub-Login: paperdigits
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: eclairevoyant <contactmeongithubinstead@proton.me>
----
- pkgs/by-name/su/sunpaper/package.nix | 11 ++++++-----
- 1 file changed, 6 insertions(+), 5 deletions(-)
+What version of gimp is that? This was fixed in darktable 4.6 (from the darktable side at least).
 
-diff --git a/pkgs/by-name/su/sunpaper/package.nix b/pkgs/by-name/su/sunpaper/package.nix
-index e704cb87f1c6..8aa569922bf9 100644
---- a/pkgs/by-name/su/sunpaper/package.nix
-+++ b/pkgs/by-name/su/sunpaper/package.nix
-@@ -7,13 +7,13 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "sunpaper";
--  version = "2.0";
-+  version = "2.1";
- 
-   src = fetchFromGitHub {
-     owner = "hexive";
-     repo = "sunpaper";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-8s7SS79wCS0nRR7IpkshP5QWJqqKEeBu6EtFPDM+2cM=";
-+    hash = "sha256-koCK0ntzRf8OXoUj5DJdPWsFDD8EAMjnGdM1B5oeBBc=";
-   };
- 
-   buildInputs = [
-@@ -23,9 +23,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
- 
-   postPatch = ''
-     substituteInPlace sunpaper.sh \
--      --replace "sunwait" "${lib.getExe sunwait}" \
--      --replace "setwallpaper" "${lib.getExe' wallutils "setwallpaper"}" \
--      --replace '$HOME/sunpaper/images/' "$out/share/sunpaper/images/"
-+      --replace-fail "sunwait" "${lib.getExe sunwait}" \
-+      --replace-fail "setwallpaper" "${lib.getExe' wallutils "setwallpaper"}" \
-+      --replace-fail '$HOME/sunpaper/images/' "$out/share/sunpaper/images/" \
-+      --replace-fail '/usr/share' '/etc'
-   '';
- 
-   installPhase = ''
+On August 9, 2024 3:53:05 PM PDT, HannesH ***@***.***> wrote:
+>### Describe the bug
+>Gimp does not find the darktable raw plugin, although it is installed (probably not in a path gimp expects)
+>
+>### Steps To Reproduce
+>Steps to reproduce the behavior:
+>1. install gimp (pkgs.gimp-with-plugins)
+>2. install darktable (pkgs.darktable)
+>3. xdg-open a raw file (in my case an .arw)
+>
+>### Expected behavior
+>gimp (my default handler for tis filetype) opens, and then it opens darktable
+>
+>### Notify maintainers
+>
+>Darktable:
+>@flosse @mrVanDalo @freyacodes @paperdigits 
+>Gimp:
+>@jtojnar 
+>
+>### Metadata
+>Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+>
+>```console
+>***@***.***:~]$ nix-shell -p nix-info --run "nix-info -m"
+> - system: `"x86_64-linux"`
+> - host os: `Linux 6.6.43, NixOS, 24.11 (Vicuna), 24.11.20240728.52ec9ac`
+> - multi-user?: `yes`
+> - sandbox: `yes`
+> - version: `nix-env (Nix) 2.18.5`
+> - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11"`
+> - nixpkgs: `/nix/store/bcghcr9qwqmanpds017w75mcqda4fgab-source`
+>
+>```
+>
+>---
+>
+>Add a :+1: [reaction] to [issues you find important].
+>
+>[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+>[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+>
+>
+>-- 
+>Reply to this email directly or view it on GitHub:
+>https://github.com/NixOS/nixpkgs/issues/333549
+>You are receiving this because you were mentioned.
+>
+>Message ID: ***@***.***>

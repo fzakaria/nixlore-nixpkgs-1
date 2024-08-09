@@ -1,12 +1,12 @@
 From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/k3s: add containerdConfigTemplate option
-Date: Fri, 09 Aug 2024 01:55:07 +0000
-Message-ID: <332183.rc1710560435@nixpkgs.nixlore.dev>
-In-Reply-To: <332183.rc1709343748@nixpkgs.nixlore.dev>
-References: <332183@nixpkgs.nixlore.dev> <332183.rc1709343748@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 01:55:29 +0000
+Message-ID: <332183.rc1710560732@nixpkgs.nixlore.dev>
+In-Reply-To: <332183.rc1709616293@nixpkgs.nixlore.dev>
+References: <332183@nixpkgs.nixlore.dev> <332183.rc1709616293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#discussion_r1710560435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#discussion_r1710560732
 X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -19,6 +19,5 @@ Content-Transfer-Encoding: 8bit
 >      ${builtins.concatStringsSep "\n" (map linkImageEntry cfg.images)}
 > +
 > +    mkdir -p $(dirname ${containerdConfigTemplateFile})
-> +    ${pkgs.coreutils-full}/bin/ln -sfn ${pkgs.writeText "config.toml.tmpl" cfg.containerdConfigTemplate} ${containerdConfigTemplateFile}
 
-Just mimicking the rest of this file, which uses `coreutils-full` throughout. Probably better to keep it consistent?
+Okay, I'll make that change.

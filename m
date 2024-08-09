@@ -1,15 +1,15 @@
-From: "roberth" <roberth@users.noreply.github.com>
+From: "petertriho" <petertriho@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] [Backport release-24.05] nix-channel: do not set empty nix-path when disabling channels
-Date: Thu, 08 Aug 2024 16:39:30 +0000
-Message-ID: <330623.merged.1723135170@nixpkgs.nixlore.dev>
-In-Reply-To: <330623@nixpkgs.nixlore.dev>
-References: <330623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fish-lsp: init at 1.0.8-1
+Date: Fri, 09 Aug 2024 04:16:05 +0000
+Message-ID: <330996.c2277121605@nixpkgs.nixlore.dev>
+In-Reply-To: <330996@nixpkgs.nixlore.dev>
+References: <330996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330623
-X-GitHub-Login: roberth
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330996#issuecomment-2277121605
+X-GitHub-Login: petertriho
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 9dd5768c0da37aa47d231599a479d4d229ea26cb.
+Looks like all tests have passed. Is there anything else I should do to get this merged?

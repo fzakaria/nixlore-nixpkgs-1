@@ -1,15 +1,17 @@
-From: "DarkKronicle" <DarkKronicle@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nushellPlugins.dbus: init at 0.10.0
-Date: Thu, 08 Aug 2024 23:25:53 +0000
-Message-ID: <333053.c2276875208@nixpkgs.nixlore.dev>
-In-Reply-To: <333053@nixpkgs.nixlore.dev>
-References: <333053@nixpkgs.nixlore.dev>
+Subject: Re: `digikam` won't start with `QT_QPA_PLATFORM=wayland` anymore
+Date: Fri, 09 Aug 2024 00:04:47 +0000
+Message-ID: <332981.c2276919455@nixpkgs.nixlore.dev>
+In-Reply-To: <332981@nixpkgs.nixlore.dev>
+References: <332981@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333053#issuecomment-2276875208
-X-GitHub-Login: DarkKronicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332981#issuecomment-2276919455
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure if this will build on darwin (from what I can tell dbus should at least work on Mac?). Other than that, all other plugins had some sort of added dependency for darwin. Does anyone know about that? I can also wait a few more days for OfBorg to finish.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/using-kdepackages-qt6-instead-of-libsforqt5-not-working-under-wayland/42947/4

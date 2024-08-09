@@ -1,43 +1,29 @@
-From: "Atemu" <git@atemu.net>
+From: "illdefined" <illdefined@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] gdm: add mainProgram
-Date: Fri, 09 Aug 2024 12:25:27 +0000
-Message-ID: <333437.patch.2ba76c02c0e1@nixpkgs.nixlore.dev>
-In-Reply-To: <333437@nixpkgs.nixlore.dev>
-References: <333437@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] vapoursynth-{bm3d,bm3dcuda,bm3dcpu,bm3dhip,dfttest,hqdn3d,knlmeanscl,wnnm},vs-{dfttest2,dfttest2cuda,dfttest2gcc,dfttest2hip,nlm-cuda,nlm-ispc},neo_{dfttest,f3kdb}: init
+Date: Fri, 09 Aug 2024 12:28:32 +0000
+Message-ID: <333321.rc1711375209@nixpkgs.nixlore.dev>
+In-Reply-To: <333321.patch.1e2ee48fb1a3@nixpkgs.nixlore.dev>
+References: <333321@nixpkgs.nixlore.dev> <333321.patch.1e2ee48fb1a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333437/commits/2ba76c02c0e198ff0dfdf6ac5c8818b114db4a10
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333321#discussion_r1711375209
+X-GitHub-Login: illdefined
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/x11/display-managers/gdm.nix | 2 +-
- pkgs/desktops/gnome/core/gdm/default.nix            | 1 +
- 2 files changed, 2 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/by-name/va/vapoursynth-knlmeanscl/package.nix b/pkgs/by-name/va/vapoursynth-knlmeanscl/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +    vapoursynth
+> +    ocl-icd
+> +    opencl-headers
+> +  ];
+> +
+> +  postPatch = ''
+> +    rm -rf KNLMeansCL/vapoursynth
+> +    ln -s ${vapoursynth}/include/vapoursynth KNLMeansCL/vapoursynth
 
-diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-index 7eb9d62a52d9..01678b21c9da 100644
---- a/nixos/modules/services/x11/display-managers/gdm.nix
-+++ b/nixos/modules/services/x11/display-managers/gdm.nix
-@@ -165,7 +165,7 @@ in
-           # this environment variable.
-           GDM_X_SESSION_WRAPPER = "${xSessionWrapper}";
-         };
--        execCmd = "exec ${package}/bin/gdm";
-+        execCmd = "exec ${lib.getExe package}";
-         preStart = lib.optionalString (defaultSessionName != null) ''
-           # Set default session in session chooser to a specified values – basically ignore session history.
-           ${setSessionScript}/bin/set-session ${config.services.displayManager.sessionData.autologinSession}
-diff --git a/pkgs/desktops/gnome/core/gdm/default.nix b/pkgs/desktops/gnome/core/gdm/default.nix
-index 3bf5ca788e02..8a9f52957ea9 100644
---- a/pkgs/desktops/gnome/core/gdm/default.nix
-+++ b/pkgs/desktops/gnome/core/gdm/default.nix
-@@ -193,5 +193,6 @@ stdenv.mkDerivation (finalAttrs: {
-     license = licenses.gpl2Plus;
-     maintainers = teams.gnome.members;
-     platforms = platforms.linux;
-+    mainProgram = "gdm";
-   };
- })
+Is it even necessary to link the include directory here?
+
+Specifying `vapoursynth` in `buildInputs` might already pull in the correct include path through the compiler wrapper.

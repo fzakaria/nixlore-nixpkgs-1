@@ -1,96 +1,31 @@
-From: "pwnwriter" <hey@pwnwriter.xyz>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] kanha: init at 0.1.2
-Date: Fri, 09 Aug 2024 16:32:56 +0000
-Message-ID: <333493.patch.4e936c8316c6@nixpkgs.nixlore.dev>
-In-Reply-To: <333493@nixpkgs.nixlore.dev>
-References: <333493@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [release-24.05] forgejo: 7.0.6 -> 7.0.7
+Date: Fri, 09 Aug 2024 16:36:16 +0000
+Message-ID: <333477.c2278332307@nixpkgs.nixlore.dev>
+In-Reply-To: <333477@nixpkgs.nixlore.dev>
+References: <333477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333493/commits/4e936c8316c6e95430cb1641a8bca408fb7e1b39
-X-GitHub-Login: pwnwriter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333477#issuecomment-2278332307
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- maintainers/maintainer-list.nix   | 12 +++++-----
- pkgs/by-name/ka/kanha/package.nix | 40 +++++++++++++++++++++++++++++++
- 2 files changed, 46 insertions(+), 6 deletions(-)
- create mode 100644 pkgs/by-name/ka/kanha/package.nix
+> This is fine, especially considering that this would have been a manual backport anyway.
+> 
+> It's just really confusing.
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index de88e3b112d2..5a28df2fe533 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -16685,12 +16685,6 @@
-     githubId = 23097564;
-     name = "Nora Widdecke";
-   };
--  pwoelfel = {
--    name = "Philipp Woelfel";
--    email = "philipp.woelfel@gmail.com";
--    github = "PhilippWoelfel";
--    githubId = 19400064;
--  };
-   pwnwriter = {
-     name = "Nabeen Tiwaree";
-     email = "hey@pwnwriter.xyz";
-@@ -16698,6 +16692,12 @@
-     github = "pwnwriter";
-     githubId = 90331517;
-   };
-+  pwoelfel = {
-+    name = "Philipp Woelfel";
-+    email = "philipp.woelfel@gmail.com";
-+    github = "PhilippWoelfel";
-+    githubId = 19400064;
-+  };
-   pyle = {
-     name = "Adam Pyle";
-     email = "adam@pyle.dev";
-diff --git a/pkgs/by-name/ka/kanha/package.nix b/pkgs/by-name/ka/kanha/package.nix
-new file mode 100644
-index 000000000000..c3f713d0370d
---- /dev/null
-+++ b/pkgs/by-name/ka/kanha/package.nix
-@@ -0,0 +1,40 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchCrate,
-+  stdenv,
-+  darwin,
-+  openssl,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "kanha";
-+  version = "0.1.2";
-+
-+  src = fetchCrate {
-+    inherit version;
-+    pname = "kanha";
-+    hash = "sha256-ftTmYCkra3x/oDgGJ2WSf6yLeKXkwLJXhjuBdv7fVLY=";
-+  };
-+
-+  cargoHash = "sha256-kjHLc+qWo5dB4qbdlIWzk/pjpghRaDcX/7kkjEM219c=";
-+
-+  buildInputs =
-+    [ openssl ]
-+    ++ lib.optionals stdenv.isDarwin (
-+      with darwin.apple_sdk.frameworks;
-+      [
-+        Security
-+        CoreFoundation
-+        SystemConfiguration
-+      ]
-+    );
-+
-+  meta = {
-+    description = "Web-app pentesting suite written in rust";
-+    homepage = "https://github.com/pwnwriter/kanha";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ pwnwriter ];
-+    mainProgram = "kanha";
-+  };
-+}
+I'll try to open both PRs next time and the master targeting one first. :)
+
+> At any rate, thanks for the links in the opening PR comment. Next time, please add them to the commit message body as well, thanks.
+
+I didn't realize that I should add them to the commit message body. Thanks for the tip. :+1: 
+
+> And, also for the future, tick the checkboxes in the PR template that you think apply instead of leaving all empty.
+
+None of these seemed to be correct. I'm still not firm in testing. I hope that is okay? :see_no_evil: 
+
+> Opened https://github.com/NixOS/nixpkgs/pull/333489 targeting master in the meantime :)
+
+Thank you! :tada: :)

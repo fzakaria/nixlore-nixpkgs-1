@@ -1,50 +1,78 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "emilylange" <git@emilylange.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] forgejo: 8.0.0 -> 8.0.1, forgejo-lts: 7.0.6 -> 7.0.7, forgejo,forgejo-lts: fix passthru.updateScript
-Date: Fri, 09 Aug 2024 16:22:09 +0000
-Message-ID: <333489@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] forgejo,forgejo-lts: fix `passthru.updateScript`
+Date: Fri, 09 Aug 2024 16:22:10 +0000
+Message-ID: <333489.patch.31d5838761be@nixpkgs.nixlore.dev>
+In-Reply-To: <333489@nixpkgs.nixlore.dev>
+References: <333489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333489
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333489/commits/31d5838761beb415ada8f0666dec8057da1a86ba
 X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+`nix-update` is unable to detect that the hashes are in `packages.nix`
+and `lts.nix` instead of `generic.nix` (where the `.src` attribute lies)
+respectively.
 
-https://codeberg.org/forgejo/forgejo/releases/tag/v8.0.1
-https://codeberg.org/forgejo/forgejo/milestone/7682
-diff: https://codeberg.org/forgejo/forgejo/compare/v8.0.0...v8.0.1
+`nix-update` provides a `--override-filename` flag to override that
+heuristic, so we use that.
 
-https://codeberg.org/forgejo/forgejo/releases/tag/v7.0.6
-https://codeberg.org/forgejo/forgejo/milestone/7682
-diff: https://codeberg.org/forgejo/forgejo/compare/v7.0...v7.0.6
-
-Fixes a `XSS` vulnerability. See the respective milestones for more details.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Additionally, scope `lts.nix` to the 7.x version series by using
+`--version-regex`.
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/333489
-base-commit: 03d57d74208b3c5bcbb60c4fe15b337f3825763e
+ pkgs/by-name/fo/forgejo/generic.nix | 3 ++-
+ pkgs/by-name/fo/forgejo/lts.nix     | 6 ++++++
+ pkgs/by-name/fo/forgejo/package.nix | 4 ++++
+ 3 files changed, 12 insertions(+), 1 deletion(-)
+
+diff --git a/pkgs/by-name/fo/forgejo/generic.nix b/pkgs/by-name/fo/forgejo/generic.nix
+index 4f6d7769249f..080789bec45e 100644
+--- a/pkgs/by-name/fo/forgejo/generic.nix
++++ b/pkgs/by-name/fo/forgejo/generic.nix
+@@ -3,6 +3,7 @@
+ , hash
+ , npmDepsHash
+ , vendorHash
++, nixUpdateExtraArgs ? [ ]
+ }:
+ 
+ { bash
+@@ -154,7 +155,7 @@ buildGoModule rec {
+     '';
+ 
+     tests = if lts then nixosTests.forgejo-lts else nixosTests.forgejo;
+-    updateScript = nix-update-script { };
++    updateScript = nix-update-script { extraArgs = nixUpdateExtraArgs; };
+   };
+ 
+   meta = {
+diff --git a/pkgs/by-name/fo/forgejo/lts.nix b/pkgs/by-name/fo/forgejo/lts.nix
+index 5244a3bcd82e..5db327d51b02 100644
+--- a/pkgs/by-name/fo/forgejo/lts.nix
++++ b/pkgs/by-name/fo/forgejo/lts.nix
+@@ -4,4 +4,10 @@ import ./generic.nix {
+   npmDepsHash = "sha256-OqtYRjftwGxgW1JgMxyWd+9DndpEkd3LdQHSECc40yU=";
+   vendorHash = "sha256-hfbNyCQMQzDzJxFc2MPAR4+v/qNcnORiQNbwbbIA4Nw=";
+   lts = true;
++  nixUpdateExtraArgs = [
++    "--version-regex"
++    "v(7\.[0-9.]+)"
++    "--override-filename"
++    "pkgs/by-name/fo/forgejo/lts.nix"
++  ];
+ }
+diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
+index 99d51617ff04..8ca93b3b9865 100644
+--- a/pkgs/by-name/fo/forgejo/package.nix
++++ b/pkgs/by-name/fo/forgejo/package.nix
+@@ -4,4 +4,8 @@ import ./generic.nix {
+   npmDepsHash = "sha256-6AMaZadgcTvOBsIXJjZQB6Q1rkdn+R82pclXdVvtdWY=";
+   vendorHash = "sha256-tNb0tCf+gjUmUqrjkzt7Wqqz21hW9WRh8CEdX8rv8Do=";
+   lts = false;
++  nixUpdateExtraArgs = [
++    "--override-filename"
++    "pkgs/by-name/fo/forgejo/package.nix"
++  ];
+ }

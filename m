@@ -1,53 +1,64 @@
-From: "0xf09f95b4" <0xf09f95b4@users.noreply.github.com>
+From: =?utf-8?q?Markus_S=C3=BCtter?= <markus.suetter@secunet.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.mkdocs-drawio-exporter: fix after migration to poetry
-Date: Fri, 09 Aug 2024 08:34:23 +0000
-Message-ID: <333395@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkdocs-drawio-exporter: fix after migration to poetry
+Date: Fri, 09 Aug 2024 08:34:24 +0000
+Message-ID: <333395.patch.0b62c5c18886@nixpkgs.nixlore.dev>
+In-Reply-To: <333395@nixpkgs.nixlore.dev>
+References: <333395@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333395
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333395/commits/0b62c5c18886c8f926f7675b50e1290f38219d5b
 X-GitHub-Login: 0xf09f95b4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The upstream repository of mkdocs-drawio-exporter was migrated to poetry.
 
-`mkdocs-drawio-exporter` moved its dependency management to `poetry` in [`0.9.0`](https://github.com/LukeCarrier/mkdocs-drawio-exporter/releases/tag/v0.9.0). This was not caught in the last package update in unstable, leading to build failures.
-
-Due to this change, the mirror URL as well as the module name for imports changed.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-@mweinelt: FYI, the last [major update](https://github.com/NixOS/nixpkgs/pull/320924) broke this package in unstable.
-
+The last package update did not address this issue, causing build failures.
 ---
+ .../mkdocs-drawio-exporter/default.nix           | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333395
-base-commit: 4a52b21506e19bf39cacfea9d692f8c2fe3d2531
+diff --git a/pkgs/development/python-modules/mkdocs-drawio-exporter/default.nix b/pkgs/development/python-modules/mkdocs-drawio-exporter/default.nix
+index 68725065cb0b..76807fa2df39 100644
+--- a/pkgs/development/python-modules/mkdocs-drawio-exporter/default.nix
++++ b/pkgs/development/python-modules/mkdocs-drawio-exporter/default.nix
+@@ -5,26 +5,34 @@
+   isPy3k,
+   lib,
+   mkdocs,
++  poetry-core,
++  livereload,
++  tornado,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "mkdocs-drawio-exporter";
+   version = "0.9.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = !isPy3k;
+ 
+   src = fetchPypi {
+-    inherit pname version;
++    pname = "mkdocs_drawio_exporter";
++    inherit version;
+     hash = "sha256-x8X8hvN/tL8C6VhgMCEHDh2hILjBoyLgQfsFD1+qXgo=";
+   };
+ 
+-  propagatedBuildInputs = [
++  build-system = [ poetry-core ];
++
++  dependencies = [
+     mkdocs
+     drawio-headless
++    livereload
++    tornado
+   ];
+ 
+-  pythonImportsCheck = [ "mkdocsdrawioexporter" ];
++  pythonImportsCheck = [ "mkdocs_drawio_exporter" ];
+ 
+   meta = with lib; {
+     description = "Exports your Draw.io diagrams at build time for easier embedding into your documentation";

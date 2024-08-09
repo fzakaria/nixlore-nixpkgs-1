@@ -1,58 +1,49 @@
-From: "Rodney Lorrimar" <dev@rodney.id.au>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] haskellPackages.feedback: Fix build
-Date: Fri, 09 Aug 2024 07:29:41 +0000
-Message-ID: <333386.patch.67fd96e28b45@nixpkgs.nixlore.dev>
-In-Reply-To: <333386@nixpkgs.nixlore.dev>
-References: <333386@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [staging-next] rustc: 1.80.0 -> 1.80.1, add zlib dependency on Darwin
+Date: Fri, 09 Aug 2024 07:30:44 +0000
+Message-ID: <333387@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333386/commits/67fd96e28b45e57fd587ac70dec42d1bc847516b
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333387
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../haskell-modules/configuration-common.nix     | 16 ++++++++++++++++
- .../haskell-modules/configuration-nix.nix        |  3 +++
- 2 files changed, 19 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index da1ee6b9b27b..d593d138519c 100644
---- a/pkgs/development/haskell-modules/configuration-common.nix
-+++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -3115,4 +3115,20 @@ self: super: {
-     doJailbreak
-   ];
- 
-+  # 2024-08-09: Apply optparse-applicative compat fix from master branch
-+  # https://github.com/NorfairKing/feedback/commit/9368468934a4d8bd94709bdcb1116210b162bab8
-+  feedback = overrideCabal (drv: assert drv.version == "0.1.0.5"; {
-+    postPatch = drv.postPatch or "" + ''
-+      substituteInPlace src/Feedback/Loop/OptParse.hs \
-+        --replace-fail '(uncurry loopConfigLine)' '(pure . uncurry loopConfigLine)'
-+    '';
-+  }) (doDistribute (super.feedback.overrideScope (self: super: {
-+    # 2024-08-09: The stackage versions of safe-coloured-text* are old and broken
-+    safe-coloured-text = unmarkBroken self.safe-coloured-text_0_3_0_2;
-+    safe-coloured-text-gen = unmarkBroken self.safe-coloured-text-gen_0_0_0_3;
-+    safe-coloured-text-layout = unmarkBroken self.safe-coloured-text-layout_0_2_0_0;
-+    safe-coloured-text-layout-gen = unmarkBroken self.safe-coloured-text-layout-gen_0_0_0_1;
-+    safe-coloured-text-terminfo = unmarkBroken self.safe-coloured-text-terminfo_0_3_0_0;
-+  })));
-+
- } // import ./configuration-tensorflow.nix {inherit pkgs haskellLib;} self super
-diff --git a/pkgs/development/haskell-modules/configuration-nix.nix b/pkgs/development/haskell-modules/configuration-nix.nix
-index b72a5ea67a25..a91c38b8ddae 100644
---- a/pkgs/development/haskell-modules/configuration-nix.nix
-+++ b/pkgs/development/haskell-modules/configuration-nix.nix
-@@ -1345,6 +1345,9 @@ self: super: builtins.intersectAttrs super {
- 
-   halide-haskell = super.halide-haskell.override { Halide = pkgs.halide; };
- 
-+  feedback = self.generateOptparseApplicativeCompletions [ "feedback" ]
-+    (enableSeparateBinOutput super.feedback);
-+
-   # Sydtest has a brittle test suite that will only work with the exact
-   # versions that it ships with.
-   sydtest = dontCheck super.sydtest;
+It's pretty late in the cycle, but 1.80.1 fixes a miscompilation that will otherwise be EXCEPTIONALLY annoying to debug, so we should probably eat the rebuilds.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333387
+base-commit: 3f01b50c68074be87413254d079654fe5627267a

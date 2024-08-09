@@ -1,17 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] create-dmg: init 1.2.2
-Date: Fri, 09 Aug 2024 18:24:11 +0000
-Message-ID: <319628.r2230817971@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 18:24:43 +0000
+Message-ID: <319628.c2278506977@nixpkgs.nixlore.dev>
 In-Reply-To: <319628@nixpkgs.nixlore.dev>
 References: <319628@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628#pullrequestreview-2230817971
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319628#issuecomment-2278506977
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: AndersonTorres <AndersonTorres@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1895

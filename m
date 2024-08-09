@@ -1,29 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "aprilthepink" <aprilthepink@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.cxxheaderparser: init at 1.3.3
-Date: Fri, 09 Aug 2024 18:07:56 +0000
-Message-ID: <333499.rc1711932616@nixpkgs.nixlore.dev>
-In-Reply-To: <333499.patch.c69834549099@nixpkgs.nixlore.dev>
-References: <333499@nixpkgs.nixlore.dev> <333499.patch.c69834549099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] vapoursynth-{bm3d,bm3dcuda,bm3dcpu,bm3dhip,dfttest,hqdn3d,knlmeanscl,wnnm},vs-{dfttest2,dfttest2cuda,dfttest2gcc,dfttest2hip,nlm-cuda,nlm-ispc},neo_{dfttest,f3kdb}: init
+Date: Fri, 09 Aug 2024 18:08:30 +0000
+Message-ID: <333321.r2230792958@nixpkgs.nixlore.dev>
+In-Reply-To: <333321@nixpkgs.nixlore.dev>
+References: <333321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333499#discussion_r1711932616
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333321#pullrequestreview-2230792958
+X-GitHub-Login: aprilthepink
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/cxxheaderparser/default.nix b/pkgs/development/python-modules/cxxheaderparser/default.nix
-> @@ -0,0 +1,39 @@
-> [...]
-> +  };
-> +
-> +  postPatch = ''
-> +    # version.py is generated based on latest git tag
-> +    echo "__version__ = '${version}'" > cxxheaderparser/version.py
-> +  '';
-> +
-> +  nativeBuildInputs = [
+Approved.
 
-```suggestion
-  build-system = [
-```
+Reviewed-by: aprilthepink <aprilthepink@users.noreply.github.com>

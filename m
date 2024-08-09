@@ -1,19 +1,20 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] digikam: fix wayland platform support
-Date: Fri, 09 Aug 2024 15:52:28 +0000
-Message-ID: <333479.c2278255167@nixpkgs.nixlore.dev>
-In-Reply-To: <333479@nixpkgs.nixlore.dev>
-References: <333479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixpkgs-manual: Document `runCommandWith`, refactor `runCommand{,CC,Local}`
+Date: Fri, 09 Aug 2024 15:52:59 +0000
+Message-ID: <333262.c2278256076@nixpkgs.nixlore.dev>
+In-Reply-To: <333262@nixpkgs.nixlore.dev>
+References: <333262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333479#issuecomment-2278255167
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333262#issuecomment-2278256076
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333479` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Thanks for all the feedback @hsjobeki !  Sorry I wasn't initially aware of the docs refactor and new convention.
+Hopefully I got the syntax right, aside from the comments I just opened.
 
-  1 package built:
+I also took the liberty to fold `runCommandLocal` into the same subsection as `runCommand`, to avoid having yet-another completely-identical inputs list.
 
-- digikam
+PS: To make iterative review easier, until we are done I won't rebase to squash all the fixup commits... which I'm not looking forwards to doing, TBH  :sweat_smile:

@@ -1,20 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-tui: 0.8.3 -> 0.8.4
-Date: Fri, 09 Aug 2024 11:41:04 +0000
-Message-ID: <333424.c2277757571@nixpkgs.nixlore.dev>
-In-Reply-To: <333424@nixpkgs.nixlore.dev>
-References: <333424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pyngo: 2.1.0 -> 2.2.0
+Date: Fri, 09 Aug 2024 11:43:11 +0000
+Message-ID: <333426.merged.1723203791@nixpkgs.nixlore.dev>
+In-Reply-To: <333426@nixpkgs.nixlore.dev>
+References: <333426@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333424#issuecomment-2277757571
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333426
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333424` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages built:
-
-- md-tui
-- vimPlugins.Preview-nvim
+Merged into master as 877bf5bcc3db30f75ad31c398ec5fbe15a372f7e.

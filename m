@@ -1,117 +1,166 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] python312Packages.sqlalchemy-file: init at 0.6.0
-Date: Fri, 09 Aug 2024 01:36:32 +0000
-Message-ID: <333337.patch.6dce5aafd355@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] python312Packages.starlette-admin: init at 0.14.1
+Date: Fri, 09 Aug 2024 01:36:33 +0000
+Message-ID: <333337.patch.23c20c44cf3d@nixpkgs.nixlore.dev>
 In-Reply-To: <333337@nixpkgs.nixlore.dev>
 References: <333337@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333337/commits/6dce5aafd3553d75d4879b6bbe89efb6676d7c31
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333337/commits/23c20c44cf3ddbb552111c80ac2576b42bf6e5b0
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sqlalchemy-file/default.nix               | 78 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 80 insertions(+)
- create mode 100644 pkgs/development/python-modules/sqlalchemy-file/default.nix
+ .../starlette-admin/default.nix               | 127 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 129 insertions(+)
+ create mode 100644 pkgs/development/python-modules/starlette-admin/default.nix
 
-diff --git a/pkgs/development/python-modules/sqlalchemy-file/default.nix b/pkgs/development/python-modules/sqlalchemy-file/default.nix
+diff --git a/pkgs/development/python-modules/starlette-admin/default.nix b/pkgs/development/python-modules/starlette-admin/default.nix
 new file mode 100644
-index 000000000000..3fad04838acd
+index 000000000000..41f3a1001345
 --- /dev/null
-+++ b/pkgs/development/python-modules/sqlalchemy-file/default.nix
-@@ -0,0 +1,78 @@
++++ b/pkgs/development/python-modules/starlette-admin/default.nix
+@@ -0,0 +1,127 @@
 +{
 +  lib,
 +  stdenv,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  hatchling,
++  aiosqlite,
++  arrow,
++  babel,
++  cacert,
++  colour,
 +  fasteners,
-+  libcloud,
++  httpx,
++  jinja2,
++  mongoengine,
++  motor,
++  passlib,
++  phonenumbers,
 +  pillow,
++  psycopg2,
++  pydantic,
++  pytest-asyncio,
 +  pytestCheckHook,
++  python-multipart,
++  requests,
 +  sqlalchemy,
++  sqlalchemy-file,
++  sqlalchemy-utils,
 +  sqlmodel,
++  starlette,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "sqlalchemy-file";
-+  version = "0.6.0";
++  pname = "starlette-admin";
++  version = "0.14.1";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "jowilf";
-+    repo = "sqlalchemy-file";
++    repo = "starlette-admin";
 +    rev = version;
-+    hash = "sha256-gtW7YA/rQ48tnqPdypMnSqqtwb90nhAkiQNhgEr1M3I=";
++    hash = "sha256-DoYD8Hc5pd68+BhASw3mwwCdhu0vYHiELjVmVwU8FHs=";
 +  };
 +
 +  build-system = [ hatchling ];
 +
 +  dependencies = [
-+    libcloud
-+    sqlalchemy
++    jinja2
++    python-multipart
++    starlette
 +  ];
 +
++  optional-dependencies = {
++    i18n = [ babel ];
++  };
++
 +  nativeCheckInputs = [
-+    pytestCheckHook
++    aiosqlite
++    arrow
++    babel
++    cacert
++    colour
 +    fasteners
++    httpx
++    mongoengine
++    motor
++    passlib
++    phonenumbers
 +    pillow
++    psycopg2
++    pydantic
++    pytest-asyncio
++    pytestCheckHook
++    requests
++    sqlalchemy
++    sqlalchemy-file
++    sqlalchemy-utils
 +    sqlmodel
 +  ];
 +
 +  preCheck = ''
-+    # used in get_test_container in tests/utils.py
++    # used in get_test_container in tests/sqla/utils.py
 +    # fixes FileNotFoundError: [Errno 2] No such file or directory: '/tmp/storage/...'
 +    mkdir .storage
 +    export LOCAL_PATH="$PWD/.storage"
 +  '';
 +
-+  disabledTestPaths = lib.optionals stdenv.isDarwin [
-+    # very flaky, sandbox issues?
-+    # libcloud.storage.types.ContainerDoesNotExistError
-+    # sqlite3.OperationalError: attempt to write a readonly database
-+    "tests/test_content_type_validator.py"
-+    "tests/test_image_field.py"
-+    "tests/test_image_validator.py"
-+    "tests/test_metadata.py"
-+    "tests/test_multiple_field.py"
-+    "tests/test_multiple_storage.py"
-+    "tests/test_processor.py"
-+    "tests/test_single_field.py"
-+    "tests/test_size_validator.py"
-+    "tests/test_sqlmodel.py"
++  disabledTests = lib.optionals stdenv.isDarwin [
++    # flaky, depends on test order
++    "test_ensuring_pk"
++    # flaky, of-by-one
++    "test_api"
 +  ];
 +
++  disabledTestPaths =
++    [
++      # odmantic is not packaged
++      "tests/odmantic"
++      # needs mongodb running on port 27017
++      "tests/mongoengine"
++    ]
++    ++ lib.optionals stdenv.isDarwin [
++      # very flaky, sandbox issues?
++      # libcloud.storage.types.ContainerDoesNotExistError
++      # sqlite3.OperationalError: attempt to write a readonly database
++      "tests/sqla/test_sync_engine.py"
++      "tests/sqla/test_async_engine.py"
++    ];
++
 +  pythonImportsCheck = [
-+    "sqlalchemy_file"
-+    "sqlalchemy_file.file"
-+    "sqlalchemy_file.types"
-+    "sqlalchemy_file.helpers"
++    "starlette_admin"
++    "starlette_admin.actions"
++    "starlette_admin.base"
++    "starlette_admin.fields"
++    "starlette_admin.i18n"
++    "starlette_admin.tools"
++    "starlette_admin.views"
 +  ];
 +
 +  meta = with lib; {
-+    description = "SQLAlchemy extension for attaching files to SQLAlchemy model and uploading them to various storage with Apache Libcloud";
-+    homepage = "https://github.com/jowilf/sqlalchemy-file";
-+    changelog = "https://github.com/jowilf/sqlalchemy-file/blob/${src.rev}/CHANGELOG.md";
++    description = "Fast, beautiful and extensible administrative interface framework for Starlette & FastApi applications";
++    homepage = "https://github.com/jowilf/starlette-admin";
++    changelog = "https://github.com/jowilf/starlette-admin/blob/${src.rev}/CHANGELOG.md";
 +    license = licenses.mit;
 +    maintainers = with maintainers; [ pbsds ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 7010d1d8a410..594df1ed974d 100644
+index 594df1ed974d..22a87016bbde 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -14864,6 +14864,8 @@ self: super: with self; {
+@@ -14956,6 +14956,8 @@ self: super: with self; {
  
-   sqlalchemy-continuum = callPackage ../development/python-modules/sqlalchemy-continuum { };
+   starlette = callPackage ../development/python-modules/starlette { };
  
-+  sqlalchemy-file = callPackage ../development/python-modules/sqlalchemy-file { };
++  starlette-admin = callPackage ../development/python-modules/starlette-admin { };
 +
-   sqlalchemy-i18n = callPackage ../development/python-modules/sqlalchemy-i18n { };
+   starlette-context = callPackage ../development/python-modules/starlette-context { };
  
-   sqlalchemy-jsonfield = callPackage ../development/python-modules/sqlalchemy-jsonfield { };
+   starlette-wtf = callPackage ../development/python-modules/starlette-wtf { };

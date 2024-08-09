@@ -1,53 +1,51 @@
-From: "Florian Klink" <flokli@flokli.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] speakersafetyd: 0.1.9 -> 1.0.0
-Date: Fri, 09 Aug 2024 19:27:10 +0000
-Message-ID: <333515.patch.cc1f1f6da07b@nixpkgs.nixlore.dev>
-In-Reply-To: <333515@nixpkgs.nixlore.dev>
-References: <333515@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.sqlalchemy-utils: 0.41.2 -> 0.42.2
+Date: Fri, 09 Aug 2024 19:27:15 +0000
+Message-ID: <333516@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333515/commits/cc1f1f6da07b95446836a37264cbb1769be1099d
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333516
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-They had a stable release, and fixed the Rust 1.80 regression too.
+Diff: https://github.com/kvesteri/sqlalchemy-utils/compare/refs/tags/0.41.2...0.42.2
 
-See https://github.com/NixOS/nixpkgs/issues/332957
+Changelog: https://github.com/kvesteri/sqlalchemy-utils/releases/tag/0.42.2
 
-Also add myself as maintainer.
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/sp/speakersafetyd/package.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/sp/speakersafetyd/package.nix b/pkgs/by-name/sp/speakersafetyd/package.nix
-index 2fe430e4505e..de37b4080486 100644
---- a/pkgs/by-name/sp/speakersafetyd/package.nix
-+++ b/pkgs/by-name/sp/speakersafetyd/package.nix
-@@ -9,13 +9,13 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "speakersafetyd";
--  version = "0.1.9";
-+  version = "1.0.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-I1fL1U4vqKxPS1t6vujMTdi/JAAOCcPkvUqv6FqkId4=";
-+    hash = "sha256-I1RTtD5V4Z8R8zed/b4FitHyE7gFAja5YcA+z0VvSX0=";
-   };
--  cargoHash = "sha256-Adwct+qFhUsOIao8XqNK2zcn13DBlQNA+X4aRFeIAXM=";
-+  cargoHash = "sha256-8Dmts6SCRrZqyI+pdfgqsXfJy9Hqspbdb6EpQChMKDA=";
- 
-   nativeBuildInputs = [ pkg-config ];
-   buildInputs = [ alsa-lib ];
-@@ -41,7 +41,7 @@ rustPlatform.buildRustPackage rec {
-     description = "Userspace daemon written in Rust that implements an analogue of the Texas Instruments Smart Amp speaker protection model";
-     mainProgram = "speakersafetyd";
-     homepage = "https://github.com/AsahiLinux/speakersafetyd";
--    maintainers = with maintainers; [ yuka ];
-+    maintainers = with maintainers; [ flokli yuka ];
-     license = licenses.mit;
-     platforms = platforms.linux;
-   };
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333516
+base-commit: 19fc536df88213774f4920331c9050b977070222

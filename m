@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "Frontear" <Frontear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] stevenblack-blocklist: 3.14.90 -> 3.14.95
-Date: Fri, 09 Aug 2024 05:12:04 +0000
-Message-ID: <333369.c2277164849@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 05:12:46 +0000
+Message-ID: <333369.c2277165406@nixpkgs.nixlore.dev>
 In-Reply-To: <333369@nixpkgs.nixlore.dev>
 References: <333369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333369#issuecomment-2277164849
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333369#issuecomment-2277165406
+X-GitHub-Login: Frontear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-One or more checks are still pending, please retry after they are done. darwin checks can be ignored.
+@NixOS/nixpkgs-merge-bot merge

@@ -1,44 +1,20 @@
-From: "ineiti" <ineiti@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: proctools
-Date: Fri, 09 Aug 2024 09:25:24 +0000
-Message-ID: <333403@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] elpa: 2023.11.001 -> 2024.05.001
+Date: Fri, 09 Aug 2024 09:34:36 +0000
+Message-ID: <333404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333403
-X-GitHub-Login: ineiti
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333404
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Bot-based backport to `release-24.05`, triggered by a label in #331956.
 
-Implements the `pfind`, `pgrep`, and `pkill` for Darwin and OpenBSD.
-
-**Metadata**
-
-* homepage URL: https://proctools.sourceforge.net
-* source URL: https://downloads.sourceforge.net/project/proctools/proctools/0.4pre1/proctools-0.4pre1.tar.gz
-* license: "BSD-3-Clause", "BSD-4-Clause-UC"
-* platforms: OpenBSD, darwin
-
-**Patches**
-
-It doesn't build as-is on my mac, here are some patch files from the brew-project:
-
-https://raw.githubusercontent.com/Homebrew/formula-patches/f411d167/proctools/patch-pfind-Makefile.diff
-https://raw.githubusercontent.com/Homebrew/formula-patches/f411d167/proctools/patch-pfind-pfind.c.diff
-https://raw.githubusercontent.com/Homebrew/formula-patches/f411d167/proctools/patch-pgrep-Makefile.diff
-https://raw.githubusercontent.com/Homebrew/formula-patches/f411d167/proctools/patch-pkill-Makefile.diff
-https://raw.githubusercontent.com/Homebrew/formula-patches/f411d167/proctools/patch-proctools-fmt.c.diff
-https://raw.githubusercontent.com/Homebrew/formula-patches/f411d167/proctools/patch-proctools-proctools.c.diff
-https://raw.githubusercontent.com/Homebrew/formula-patches/f411d167/proctools/patch-proctools-proctools.h.diff
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/333403
+GitHub: https://github.com/NixOS/nixpkgs/pull/333404
+base-commit: 58dfbe3ff0befc90739dbfd8b4f37afc1f61ab48

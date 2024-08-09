@@ -1,17 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] arkade: 0.11.16 -> 0.11.19
-Date: Fri, 09 Aug 2024 20:56:59 +0000
-Message-ID: <333328.r2231048141@nixpkgs.nixlore.dev>
-In-Reply-To: <333328@nixpkgs.nixlore.dev>
-References: <333328@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitkraken: 10.1.1 -> 10.2.0
+Date: Fri, 09 Aug 2024 20:58:46 +0000
+Message-ID: <333400.c2278748463@nixpkgs.nixlore.dev>
+In-Reply-To: <333400@nixpkgs.nixlore.dev>
+References: <333400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333328#pullrequestreview-2231048141
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333400#issuecomment-2278748463
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: techknowlogick <techknowlogick@users.noreply.github.com>
+@nicolas-goudry if nixfmt is from `pkgs.nixfmt-rfc-style` then go for it, make a separate commit

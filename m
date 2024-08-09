@@ -1,28 +1,28 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib.composeExtensions: unify the api to use overlays
-Date: Fri, 09 Aug 2024 07:58:46 +0000
-Message-ID: <333389.rc1710992529@nixpkgs.nixlore.dev>
-In-Reply-To: <333389.patch.7dfbdaaf7cb9@nixpkgs.nixlore.dev>
-References: <333389@nixpkgs.nixlore.dev> <333389.patch.7dfbdaaf7cb9@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_tutanota-desktop_235.240712.0_=E2=86=92_250.241?= =?utf-8?q?025.0?=
+Date: Fri, 09 Aug 2024 08:12:01 +0000
+Message-ID: <333391@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333389#discussion_r1710992529
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333391
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/octoprint/default.nix b/pkgs/applications/misc/octoprint/default.nix
-> @@ -16,7 +16,7 @@ let
->  
->    py = python3.override {
->      self = py;
-> -    packageOverrides = lib.foldr lib.composeExtensions (self: super: { }) ([
+- Package name: [tutanota-desktop](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/applications/networking/mailreaders/tutanota-desktop/default.nix#L7)
+- Latest released version: [250.241025.0](https://github.com/tutao/tutanota/releases/tag/tutanota-release-250.241025.0)
 
-example for an identical re-implementation of `composeManyExtensions`
+- Current version on the unstable channel: 235.240712.0
+- Current version on the stable/release channel: 229.240514.1
 
--> ` lib.foldr lib.composeExtensions (self: super: { }) ([ ...])`
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-Is literally the same as composeManyExtensions (minus the lambda reduction).
+**Notify maintainers**
 
-  composeManyExtensions = overlays:  lib.foldr (x: y: composeExtensions x y) (final: prev: {}) overlays;
+@WolfangAukang
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333391

@@ -1,19 +1,38 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "nicoonoclaste" <nicoonoclaste@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openapi-tui: 0.5.0 -> 0.9.4
-Date: Fri, 09 Aug 2024 15:49:51 +0000
-Message-ID: <333452.c2278250766@nixpkgs.nixlore.dev>
-In-Reply-To: <333452@nixpkgs.nixlore.dev>
-References: <333452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixpkgs-manual: Document `runCommandWith`, refactor `runCommand{,CC,Local}`
+Date: Fri, 09 Aug 2024 15:50:01 +0000
+Message-ID: <333262.rc1711710214@nixpkgs.nixlore.dev>
+In-Reply-To: <333262.patch.9e5d56e8c64e@nixpkgs.nixlore.dev>
+References: <333262@nixpkgs.nixlore.dev> <333262.patch.9e5d56e8c64e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333452#issuecomment-2278250766
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333262#discussion_r1711710214
+X-GitHub-Login: nicoonoclaste
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333452` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+> @@ -3,32 +3,118 @@
+> [...]
+>  
+> -By default `runCommand` runs in a stdenv with no compiler environment, whereas [`runCommandCC`](#trivial-builder-runCommandCC) uses the default stdenv, `pkgs.stdenv`.
+> +It is a generalized version of `runCommand*`, whose behaviour is controlled via a single attribute set passed
+> +as the first argument, and allows specifying `stdenv` freely.
+>  
+> -`name :: String`
+> -:   The name that Nix will append to the store path in the same way that `stdenv.mkDerivation` uses its `name` attribute.
+> +### Type
 
-  1 package built:
+>      failed to render manual manual.md
+>
+> caused by:
+>         processing included file build-helpers.md from line 12
+>
+> caused by:
+>    processing included file build-helpers/trivial-build-helpers.chapter.md from line 21
+>
+> caused by:
+>      heading in line 14 does not have an id
 
-- openapi-tui
+Did I get the syntax wrong or is the correct thing to do, manually stuffing a unique anchor id on each type and inputs section?

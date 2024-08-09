@@ -1,20 +1,27 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] md-tui: 0.8.3 -> 0.8.4
-Date: Fri, 09 Aug 2024 11:38:56 +0000
-Message-ID: <333424.c2277754415@nixpkgs.nixlore.dev>
-In-Reply-To: <333424@nixpkgs.nixlore.dev>
-References: <333424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixpkgs-manual: Document `runCommandWith`, refactor `runCommand{,CC,Local}`
+Date: Fri, 09 Aug 2024 11:39:03 +0000
+Message-ID: <333262.rc1711309380@nixpkgs.nixlore.dev>
+In-Reply-To: <333262.rc1710325966@nixpkgs.nixlore.dev>
+References: <333262@nixpkgs.nixlore.dev> <333262.rc1710325966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333424#issuecomment-2277754415
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333262#discussion_r1711309380
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333424` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+> @@ -49,17 +99,33 @@ By default `runCommand` runs in a stdenv with no compiler environment, whereas [
+> [...]
+> +:::
+>  
+> -This works just like `runCommand`. The only difference is that it also provides a C compiler in `buildCommand`'s environment. To minimize your dependencies, you should only use this if you are sure you will need a C compiler as part of running your command.
+>  
+>  ## `runCommandLocal` {#trivial-builder-runCommandLocal}
+>  
+> -Variant of `runCommand` that forces the derivation to be built locally, it is not substituted. This is intended for very cheap commands (<1s execution time). It saves on the network round-trip and can speed up a build.
+> +`runCommandLocal :: String -> AttrSet -> String -> Derivation`
 
-  2 packages built:
-
-- md-tui
-- vimPlugins.Preview-nvim
+Oh sorry for the confusion. This comment was intended for `runCommandWith`

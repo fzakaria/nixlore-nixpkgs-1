@@ -1,23 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: support energenie_power_sockets component
-Date: Fri, 09 Aug 2024 11:05:59 +0000
-Message-ID: <333287.c2277703962@nixpkgs.nixlore.dev>
-In-Reply-To: <333287@nixpkgs.nixlore.dev>
-References: <333287@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lz-n: 1.4.3 -> 1.4.4
+Date: Fri, 09 Aug 2024 11:09:56 +0000
+Message-ID: <333418.c2277710014@nixpkgs.nixlore.dev>
+In-Reply-To: <333418@nixpkgs.nixlore.dev>
+References: <333418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333287#issuecomment-2277703962
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333418#issuecomment-2277710014
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333287` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 333418` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  5 packages built:
+  6 packages built:
 
-- home-assistant-component-tests.energenie_power_sockets
-- python311Packages.pyegps
-- python311Packages.pyegps.dist
-- python312Packages.pyegps
-- python312Packages.pyegps.dist
+- lua51Packages.lz-n
+- lua52Packages.lz-n
+- lua53Packages.lz-n
+- lua54Packages.lz-n
+- luajitPackages.lz-n
+- vimPlugins.lz-n

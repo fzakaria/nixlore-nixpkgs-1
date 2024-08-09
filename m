@@ -1,49 +1,89 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.pytorch-lightning: 2.3.3 -> 2.4.0
-Date: Fri, 09 Aug 2024 10:12:10 +0000
-Message-ID: <333415@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.pytorch-lightning: 2.3.3 -> 2.4.0
+Date: Fri, 09 Aug 2024 10:12:11 +0000
+Message-ID: <333415.patch.0856fa8c94f8@nixpkgs.nixlore.dev>
+In-Reply-To: <333415@nixpkgs.nixlore.dev>
+References: <333415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333415
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333415/commits/0856fa8c94f8e99d72d8c712c15072c00872a1b9
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/Lightning-AI/pytorch-lightning/compare/refs/tags/2.3.3...2.4.0
 
 Changelog: https://github.com/Lightning-AI/pytorch-lightning/releases/tag/refs/tags/2.4.0
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../pytorch-lightning/default.nix              | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333415
-base-commit: 4d27ef4708c5bc0e518a02f83208142add5365ad
+diff --git a/pkgs/development/python-modules/pytorch-lightning/default.nix b/pkgs/development/python-modules/pytorch-lightning/default.nix
+index bcea697b8325..116997ceb8e4 100644
+--- a/pkgs/development/python-modules/pytorch-lightning/default.nix
++++ b/pkgs/development/python-modules/pytorch-lightning/default.nix
+@@ -2,12 +2,16 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++
++  # build-system
++  setuptools,
++
++  # dependencies
+   fsspec,
+   lightning-utilities,
+   numpy,
+   packaging,
+   pyyaml,
+-  setuptools,
+   tensorboardx,
+   torch,
+   torchmetrics,
+@@ -21,14 +25,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytorch-lightning";
+-  version = "2.3.3";
++  version = "2.4.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "Lightning-AI";
+     repo = "pytorch-lightning";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-JgT+OiBToBBa3h556gF+kmcqLKLaK17tlTPokvEDyUE=";
++    hash = "sha256-FngD3nYTGVEjS1VrXAVps2/B8VlS7BZMDAsmIDtAyW0=";
+   };
+ 
+   preConfigure = ''
+@@ -39,12 +43,12 @@ buildPythonPackage rec {
+ 
+   dependencies = [
+     fsspec
++    lightning-utilities
+     numpy
+     packaging
+     pyyaml
+     tensorboardx
+     torch
+-    lightning-utilities
+     torchmetrics
+     tqdm
+     traitlets
+@@ -61,11 +65,11 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "pytorch_lightning" ];
+ 
+-  meta = with lib; {
++  meta = {
+     description = "Lightweight PyTorch wrapper for machine learning researchers";
+     homepage = "https://github.com/Lightning-AI/pytorch-lightning";
+     changelog = "https://github.com/Lightning-AI/pytorch-lightning/releases/tag/${src.rev}";
+-    license = licenses.asl20;
+-    maintainers = with maintainers; [ tbenst ];
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ tbenst ];
+   };
+ }

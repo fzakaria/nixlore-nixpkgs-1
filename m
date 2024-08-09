@@ -1,23 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: support electrasmart component
-Date: Fri, 09 Aug 2024 11:05:33 +0000
-Message-ID: <333267.c2277703262@nixpkgs.nixlore.dev>
-In-Reply-To: <333267@nixpkgs.nixlore.dev>
-References: <333267@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.lz-n: 1.4.3 -> 1.4.4
+Date: Fri, 09 Aug 2024 11:05:38 +0000
+Message-ID: <333418.r2229937999@nixpkgs.nixlore.dev>
+In-Reply-To: <333418@nixpkgs.nixlore.dev>
+References: <333418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333267#issuecomment-2277703262
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333418#pullrequestreview-2229937999
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333267` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  5 packages built:
-
-- home-assistant-component-tests.electrasmart
-- python311Packages.pyelectra
-- python311Packages.pyelectra.dist
-- python312Packages.pyelectra
-- python312Packages.pyelectra.dist
+Reviewed-by: GaetanLepage <GaetanLepage@users.noreply.github.com>

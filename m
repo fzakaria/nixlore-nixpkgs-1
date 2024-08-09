@@ -1,211 +1,91 @@
 From: "Atemu" <git@atemu.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] nixos/gdm: refactor file-global `with`
-Date: Fri, 09 Aug 2024 12:25:25 +0000
-Message-ID: <333437.patch.76f0e4b71ffa@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] nixos/gdm: add package option
+Date: Fri, 09 Aug 2024 12:25:26 +0000
+Message-ID: <333437.patch.2d6d7f23e6dd@nixpkgs.nixlore.dev>
 In-Reply-To: <333437@nixpkgs.nixlore.dev>
 References: <333437@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333437/commits/76f0e4b71ffa1fa5827503e2fec11129b12ddaae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333437/commits/2d6d7f23e6ddce569bfd31ee4d47d77275369248
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/x11/display-managers/gdm.nix     | 58 +++++++++----------
- 1 file changed, 28 insertions(+), 30 deletions(-)
+ .../services/x11/display-managers/gdm.nix        | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
 diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-index 6a915a3f2f09..fde97c92d61a 100644
+index fde97c92d61a..7eb9d62a52d9 100644
 --- a/nixos/modules/services/x11/display-managers/gdm.nix
 +++ b/nixos/modules/services/x11/display-managers/gdm.nix
-@@ -1,7 +1,5 @@
- { config, lib, pkgs, ... }:
- 
--with lib;
--
+@@ -3,7 +3,7 @@
  let
  
    cfg = config.services.xserver.displayManager;
-@@ -40,24 +38,24 @@ in
+-  gdm = pkgs.gnome.gdm;
++  inherit (cfg.gdm) package;
+   pamCfg = config.security.pam.services;
+   settingsFormat = pkgs.formats.ini { };
+   configFile = settingsFormat.generate "custom.conf" cfg.gdm.settings;
+@@ -66,6 +66,8 @@ in
  
- {
-   imports = [
--    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "gdm" "autoLogin" "enable" ] [
-+    (lib.mkRenamedOptionModule [ "services" "xserver" "displayManager" "gdm" "autoLogin" "enable" ] [
-       "services"
-       "displayManager"
-       "autoLogin"
-       "enable"
-     ])
--    (mkRenamedOptionModule [ "services" "xserver" "displayManager" "gdm" "autoLogin" "user" ] [
-+    (lib.mkRenamedOptionModule [ "services" "xserver" "displayManager" "gdm" "autoLogin" "user" ] [
-       "services"
-       "displayManager"
-       "autoLogin"
-       "user"
-     ])
+       enable = lib.mkEnableOption "GDM, the GNOME Display Manager";
  
--    (mkRemovedOptionModule [ "services" "xserver" "displayManager" "gdm" "nvidiaWayland" ] "We defer to GDM whether Wayland should be enabled.")
-+    (lib.mkRemovedOptionModule [ "services" "xserver" "displayManager" "gdm" "nvidiaWayland" ] "We defer to GDM whether Wayland should be enabled.")
-   ];
- 
-   meta = {
--    maintainers = teams.gnome.members;
-+    maintainers = lib.teams.gnome.members;
-   };
- 
-   ###### interface
-@@ -66,38 +64,38 @@ in
- 
-     services.xserver.displayManager.gdm = {
- 
--      enable = mkEnableOption "GDM, the GNOME Display Manager";
-+      enable = lib.mkEnableOption "GDM, the GNOME Display Manager";
- 
--      debug = mkEnableOption "debugging messages in GDM";
-+      debug = lib.mkEnableOption "debugging messages in GDM";
++      package = lib.mkPackageOption pkgs [ "gnome" "gdm" ] { };
++
+       debug = lib.mkEnableOption "debugging messages in GDM";
  
        # Auto login options specific to GDM
--      autoLogin.delay = mkOption {
--        type = types.int;
-+      autoLogin.delay = lib.mkOption {
-+        type = lib.types.int;
-         default = 0;
-         description = ''
-           Seconds of inactivity after which the autologin will be performed.
-         '';
-       };
- 
--      wayland = mkOption {
--        type = types.bool;
-+      wayland = lib.mkOption {
-+        type = lib.types.bool;
-         default = true;
-         description = ''
-           Allow GDM to run on Wayland instead of Xserver.
-         '';
-       };
- 
--      autoSuspend = mkOption {
-+      autoSuspend = lib.mkOption {
-         default = true;
-         description = ''
-           On the GNOME Display Manager login screen, suspend the machine after inactivity.
-           (Does not affect automatic suspend while logged in, or at lock screen.)
-         '';
--        type = types.bool;
-+        type = lib.types.bool;
-       };
- 
--      banner = mkOption {
--        type = types.nullOr types.lines;
-+      banner = lib.mkOption {
-+        type = lib.types.nullOr lib.types.lines;
-         default = null;
-         example = ''
-           foo
-@@ -109,7 +107,7 @@ in
-         '';
-       };
- 
--      settings = mkOption {
-+      settings = lib.mkOption {
-         type = settingsFormat.type;
-         default = { };
-         example = {
-@@ -128,7 +126,7 @@ in
- 
-   ###### implementation
- 
--  config = mkIf cfg.gdm.enable {
-+  config = lib.mkIf cfg.gdm.enable {
- 
-     services.xserver.displayManager.lightdm.enable = false;
- 
-@@ -151,7 +149,7 @@ in
-       {
-         environment = {
+@@ -151,7 +153,7 @@ in
            GDM_X_SERVER_EXTRA_ARGS = toString
--            (filter (arg: arg != "-terminate") cfg.xserverArgs);
-+            (lib.filter (arg: arg != "-terminate") cfg.xserverArgs);
+             (lib.filter (arg: arg != "-terminate") cfg.xserverArgs);
            XDG_DATA_DIRS = lib.makeSearchPath "share" [
-             gdm # for gnome-login.session
+-            gdm # for gnome-login.session
++            package # for gnome-login.session
              config.services.displayManager.sessionData.desktops
-@@ -159,14 +157,14 @@ in
+             pkgs.gnome.gnome-control-center # for accessibility icon
              pkgs.adwaita-icon-theme
-             pkgs.hicolor-icon-theme # empty icon theme as a base
-           ];
--        } // optionalAttrs (xSessionWrapper != null) {
-+        } // lib.optionalAttrs (xSessionWrapper != null) {
-           # Make GDM use this wrapper before running the session, which runs the
-           # configured setupCommands. This relies on a patched GDM which supports
+@@ -163,7 +165,7 @@ in
            # this environment variable.
            GDM_X_SESSION_WRAPPER = "${xSessionWrapper}";
          };
-         execCmd = "exec ${gdm}/bin/gdm";
--        preStart = optionalString (defaultSessionName != null) ''
-+        preStart = lib.optionalString (defaultSessionName != null) ''
+-        execCmd = "exec ${gdm}/bin/gdm";
++        execCmd = "exec ${package}/bin/gdm";
+         preStart = lib.optionalString (defaultSessionName != null) ''
            # Set default session in session chooser to a specified values – basically ignore session history.
            ${setSessionScript}/bin/set-session ${config.services.displayManager.sessionData.autologinSession}
-         '';
-@@ -174,10 +172,10 @@ in
- 
-     systemd.tmpfiles.rules = [
-       "d /run/gdm/.config 0711 gdm gdm"
--    ] ++ optionals config.hardware.pulseaudio.enable [
-+    ] ++ lib.optionals config.hardware.pulseaudio.enable [
-       "d /run/gdm/.config/pulse 0711 gdm gdm"
-       "L+ /run/gdm/.config/pulse/${pulseConfig.name} - - - - ${pulseConfig}"
--    ] ++ optionals config.services.gnome.gnome-initial-setup.enable [
-+    ] ++ lib.optionals config.services.gnome.gnome-initial-setup.enable [
-       # Create stamp file for gnome-initial-setup to prevent it starting in GDM.
-       "f /run/gdm/.config/gnome-initial-setup-done 0711 gdm gdm - yes"
+@@ -200,12 +202,12 @@ in
+       "rc-local.service"
+       "systemd-machined.service"
+       "systemd-user-sessions.service"
+-      "getty@tty${gdm.initialVT}.service"
++      "getty@tty${package.initialVT}.service"
+       "plymouth-quit.service"
+       "plymouth-start.service"
      ];
-@@ -219,7 +217,7 @@ in
-     # conflicts display-manager.service, then when nixos-rebuild
-     # switch starts multi-user.target, display-manager.service is
-     # stopped so plymouth-quit.service can be started.)
--    systemd.services.plymouth-quit = mkIf config.boot.plymouth.enable {
-+    systemd.services.plymouth-quit = lib.mkIf config.boot.plymouth.enable {
-       wantedBy = lib.mkForce [];
-     };
+     systemd.services.display-manager.conflicts = [
+-      "getty@tty${gdm.initialVT}.service"
++      "getty@tty${package.initialVT}.service"
+       "plymouth-quit.service"
+     ];
+     systemd.services.display-manager.onFailure = [
+@@ -237,7 +239,7 @@ in
+     # Allow choosing an user account
+     services.accounts-daemon.enable = true;
  
-@@ -261,20 +259,20 @@ in
-     # Otherwise with TimedLogin with zero seconds the prompt is still
-     # presented and there's a little delay.
-     services.xserver.displayManager.gdm.settings = {
--      daemon = mkMerge [
-+      daemon = lib.mkMerge [
-         { WaylandEnable = cfg.gdm.wayland; }
-         # nested if else didn't work
--        (mkIf (config.services.displayManager.autoLogin.enable && cfg.gdm.autoLogin.delay != 0 ) {
-+        (lib.mkIf (config.services.displayManager.autoLogin.enable && cfg.gdm.autoLogin.delay != 0 ) {
-           TimedLoginEnable = true;
-           TimedLogin = config.services.displayManager.autoLogin.user;
-           TimedLoginDelay = cfg.gdm.autoLogin.delay;
-         })
--        (mkIf (config.services.displayManager.autoLogin.enable && cfg.gdm.autoLogin.delay == 0 ) {
-+        (lib.mkIf (config.services.displayManager.autoLogin.enable && cfg.gdm.autoLogin.delay == 0 ) {
-           AutomaticLoginEnable = true;
-           AutomaticLogin = config.services.displayManager.autoLogin.user;
-         })
-       ];
--      debug = mkIf cfg.gdm.debug {
-+      debug = lib.mkIf cfg.gdm.debug {
-         Enable = true;
+-    services.dbus.packages = [ gdm ];
++    services.dbus.packages = [ package ];
+ 
+     systemd.user.services.dbus.wantedBy = [ "default.target" ];
+ 
+@@ -253,7 +255,7 @@ in
+         banner-message-enable = true;
+         banner-message-text = cfg.gdm.banner;
        };
-     };
-@@ -327,9 +325,9 @@ in
+-    }] ++ [ "${gdm}/share/gdm/greeter-dconf-defaults" ];
++    }] ++ [ "${package}/share/gdm/greeter-dconf-defaults" ];
  
-       # This would block password prompt when included by gdm-password.
-       # GDM will instead run gdm-fingerprint in parallel.
--      login.fprintAuth = mkIf config.services.fprintd.enable false;
-+      login.fprintAuth = lib.mkIf config.services.fprintd.enable false;
- 
--      gdm-fingerprint.text = mkIf config.services.fprintd.enable ''
-+      gdm-fingerprint.text = lib.mkIf config.services.fprintd.enable ''
-         auth       required                    pam_shells.so
-         auth       requisite                   pam_nologin.so
-         auth       requisite                   pam_faillock.so      preauth
+     # Use AutomaticLogin if delay is zero, because it's immediate.
+     # Otherwise with TimedLogin with zero seconds the prompt is still

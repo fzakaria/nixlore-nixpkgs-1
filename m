@@ -1,17 +1,15 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "TheAwesome98-Real" <TheAwesome98-Real@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python3Packages.discordpy: refactor
-Date: Fri, 09 Aug 2024 11:12:04 +0000
-Message-ID: <330347.r2229947754@nixpkgs.nixlore.dev>
-In-Reply-To: <330347@nixpkgs.nixlore.dev>
-References: <330347@nixpkgs.nixlore.dev>
+Subject: Re: prismlauncher: 1.20.5+ of minecraft (java 21) cannot locate libpipewire-0.3.so.0 (openal)
+Date: Fri, 09 Aug 2024 13:44:51 +0000
+Message-ID: <330154.c2277980315@nixpkgs.nixlore.dev>
+In-Reply-To: <330154@nixpkgs.nixlore.dev>
+References: <330154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330347#pullrequestreview-2229947754
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330154#issuecomment-2277980315
+X-GitHub-Login: TheAwesome98-Real
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>
+i noticed that this issue only occurs on 1.20.5+, which use java 21. 1.20.4 and below don't have this issue. these versions use java 17

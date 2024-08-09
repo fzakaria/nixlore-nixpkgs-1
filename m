@@ -1,24 +1,17 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "teto" <teto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages.luarocks-build-treesitter-parser-cpp: init at 1.0.0
-Date: Fri, 09 Aug 2024 16:37:34 +0000
-Message-ID: <333491.c2278334177@nixpkgs.nixlore.dev>
+Date: Fri, 09 Aug 2024 16:40:09 +0000
+Message-ID: <333491.r2230638352@nixpkgs.nixlore.dev>
 In-Reply-To: <333491@nixpkgs.nixlore.dev>
 References: <333491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333491#issuecomment-2278334177
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333491#pullrequestreview-2230638352
+X-GitHub-Login: teto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333491` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  6 packages built:
-
-- lua51Packages.luarocks-build-treesitter-parser-cpp
-- lua52Packages.luarocks-build-treesitter-parser-cpp
-- lua53Packages.luarocks-build-treesitter-parser-cpp
-- lua54Packages.luarocks-build-treesitter-parser-cpp
-- luajitPackages.luarocks-build-treesitter-parser-cpp
-- vimPluginsUpdater
+Reviewed-by: teto <teto@users.noreply.github.com>

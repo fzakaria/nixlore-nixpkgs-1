@@ -1,49 +1,57 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mujoco: 3.2.1 -> 3.2.2
-Date: Fri, 09 Aug 2024 10:05:44 +0000
-Message-ID: <333411@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mujoco: 3.2.1 -> 3.2.2
+Date: Fri, 09 Aug 2024 10:05:45 +0000
+Message-ID: <333411.patch.6a4a52dd54e2@nixpkgs.nixlore.dev>
+In-Reply-To: <333411@nixpkgs.nixlore.dev>
+References: <333411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333411
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333411/commits/6a4a52dd54e2bc06fcb9d5b1dbc77ca25dc48305
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/google-deepmind/mujoco/compare/refs/tags/3.2.1...3.2.2
 
 Changelog: https://github.com/google-deepmind/mujoco/releases/tag/3.2.2
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/robotics/mujoco/default.nix | 4 ++--
+ pkgs/development/python-modules/mujoco/default.nix    | 2 +-
+ 2 files changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333411
-base-commit: 0048951e7a3eba3dce8bf6ba893390d29375c5d0
+diff --git a/pkgs/applications/science/robotics/mujoco/default.nix b/pkgs/applications/science/robotics/mujoco/default.nix
+index 9aed3b75b7e2..f36d316164aa 100644
+--- a/pkgs/applications/science/robotics/mujoco/default.nix
++++ b/pkgs/applications/science/robotics/mujoco/default.nix
+@@ -129,7 +129,7 @@ let
+ 
+ in stdenv.mkDerivation rec {
+   pname = "mujoco";
+-  version = "3.2.1";
++  version = "3.2.2";
+ 
+   # Bumping version? Make sure to look though the MuJoCo's commit
+   # history for bumped dependency pins!
+@@ -137,7 +137,7 @@ in stdenv.mkDerivation rec {
+     owner = "google-deepmind";
+     repo = "mujoco";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-Il1ZZdHXsBcamIILfae8n51W8wJ78a/H3gQx2/+n9kQ=";
++    hash = "sha256-UUPB7AY6OYWaK5uBu92kmoIE116AfFa34sYmF943AOU=";
+   };
+ 
+   patches = [ ./mujoco-system-deps-dont-fetch.patch ];
+diff --git a/pkgs/development/python-modules/mujoco/default.nix b/pkgs/development/python-modules/mujoco/default.nix
+index 06dbf2e5e2a3..b104034ea550 100644
+--- a/pkgs/development/python-modules/mujoco/default.nix
++++ b/pkgs/development/python-modules/mujoco/default.nix
+@@ -28,7 +28,7 @@ buildPythonPackage rec {
+   # in the project's CI.
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-fLo4sQryDNNutDiNqWYHHNwS/bEBg4iQ/jwgyx1+ZsU=";
++    hash = "sha256-HDN6KA2JYDZqad/MybsX1oV/VvXPshb0mi0UBZq47Qs=";
+   };
+ 
+   nativeBuildInputs = [

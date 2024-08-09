@@ -1,17 +1,27 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: add containerdConfigTemplate option
-Date: Fri, 09 Aug 2024 14:58:12 +0000
-Message-ID: <332183.r2230426819@nixpkgs.nixlore.dev>
-In-Reply-To: <332183@nixpkgs.nixlore.dev>
-References: <332183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.fontmake: modernize and add optional dependencies
+Date: Fri, 09 Aug 2024 15:34:30 +0000
+Message-ID: <332298.c2278219866@nixpkgs.nixlore.dev>
+In-Reply-To: <332298@nixpkgs.nixlore.dev>
+References: <332298@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#pullrequestreview-2230426819
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332298#issuecomment-2278219866
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 332298` at 742be90f run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: superherointj <superherointj@users.noreply.github.com>
+  5 packages marked as broken and skipped:
+
+- fira-math
+- python311Packages.fontmake
+- python312Packages.fontmake
+- python312Packages.ttfautohint-py
+- smc-chilanka
+
+  1 package failed to build:
+
+- python311Packages.ttfautohint-py

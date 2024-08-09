@@ -1,15 +1,15 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "futile" <futile@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qq: 3.2.10 -> 3.2.12
-Date: Fri, 09 Aug 2024 11:05:13 +0000
-Message-ID: <332497.c2277702694@nixpkgs.nixlore.dev>
-In-Reply-To: <332497@nixpkgs.nixlore.dev>
-References: <332497@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-town: 14.2.2 -> 15.0.0
+Date: Fri, 09 Aug 2024 11:13:41 +0000
+Message-ID: <332278.c2277715902@nixpkgs.nixlore.dev>
+In-Reply-To: <332278@nixpkgs.nixlore.dev>
+References: <332278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332497#issuecomment-2277702694
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332278#issuecomment-2277715902
+X-GitHub-Login: futile
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NickCao Could you review this PR for me?
+Let's get this merged!

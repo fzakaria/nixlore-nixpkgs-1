@@ -1,42 +1,69 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "meditans" <meditans@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gitu: 0.23.1 -> 0.24.0
-Date: Fri, 09 Aug 2024 21:39:22 +0000
-Message-ID: <333537.patch.2b86917e7a77@nixpkgs.nixlore.dev>
-In-Reply-To: <333537@nixpkgs.nixlore.dev>
-References: <333537@nixpkgs.nixlore.dev>
+Subject: Tabby (ai coding assistant) segmentation fault
+Date: Fri, 09 Aug 2024 21:41:40 +0000
+Message-ID: <333538@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333537/commits/2b86917e7a7738a98f8687a23460350c75a4b63a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333538
+X-GitHub-Login: meditans
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gi/gitu/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+When trying this command tabby segfaults:
+```
+$ tabby serve --model TabbyML/StarCoder-1B
+2024-08-09T21:36:29.342833Z  INFO tabby::serve: crates/tabby/src/serve.rs:116: Starting server, this might take a few minutes...
+Segmentation fault (core dumped)
+```
 
-diff --git a/pkgs/by-name/gi/gitu/package.nix b/pkgs/by-name/gi/gitu/package.nix
-index 5b8b5b3f150b..febc9a88c680 100644
---- a/pkgs/by-name/gi/gitu/package.nix
-+++ b/pkgs/by-name/gi/gitu/package.nix
-@@ -12,16 +12,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "gitu";
--  version = "0.23.1";
-+  version = "0.24.0";
- 
-   src = fetchFromGitHub {
-     owner = "altsem";
-     repo = "gitu";
-     rev = "v${version}";
--    hash = "sha256-PmZlK5pu5W+iiL0l1u1Z7YE0QABA6GqqetCXChdsf70=";
-+    hash = "sha256-ERowsPJujsN27uKD0yW1kPADV9YOKH7KR3/4r1iISvc=";
-   };
- 
--  cargoHash = "sha256-o+0bCzt/3G1UMewRJOgtjaD4NDHVDkSewD19rw3GCAI=";
-+  cargoHash = "sha256-VhcCFh1seqanecRT3lER0ZSYFRoKn9V5sbGYlNg49DQ=";
- 
-   nativeBuildInputs = [
-     pkg-config
+### Steps To Reproduce
+I have a flake-based system. I tried installing tabby with the following variants:
+```
+tabby
+```
+```
+(tabby.override { acceleration = "cuda"; })
+```
+```
+((tabby.override { acceleration = "cuda"; }).overrideAttrs (oldAttrs: rec {
+  version = "0.15.0";
+}))
+```
+```
+(tabby.overrideAttrs (oldAttrs: rec {
+  version = "0.15.0";
+}))
+```
+
+All lead to segmentation fault.
+
+### Expected behavior
+I'd like to avoid the segfault. Any suggestion on debugging?
+
+### Notify maintainers
+@ghthor 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+$ nix run nixpkgs#nix-info -- -m
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.10.215, NixOS, 24.05 (Uakari), 24.05.20240427.58a1abd`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.2`
+ - nixpkgs: `/nix/store/801l7gvdz7yaibhjsxqx82sc7zkakjbq-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333538

@@ -1,49 +1,55 @@
-From: "BenediktBroich" <BenediktBroich@users.noreply.github.com>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] webfontkitgenerator: 1.0.3 -> 1.1.1
-Date: Fri, 09 Aug 2024 13:28:39 +0000
-Message-ID: <333451@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] ToPyhonModule: use simple opencv example
+Date: Fri, 09 Aug 2024 13:28:40 +0000
+Message-ID: <333450.patch.dda6089b372d@nixpkgs.nixlore.dev>
+In-Reply-To: <333450@nixpkgs.nixlore.dev>
+References: <333450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333451
-X-GitHub-Login: BenediktBroich
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333450/commits/dda6089b372d87364c6a42b95133b0f1f97fdab3
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Update the package and fix https://github.com/NixOS/nixpkgs/issues/333184
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python/python-packages-base.nix           | 21 +++++++------------
+ 1 file changed, 7 insertions(+), 14 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333451
-base-commit: 7d01494bffe6a981cfd9cde5d561cf5140f06f38
+diff --git a/pkgs/development/interpreters/python/python-packages-base.nix b/pkgs/development/interpreters/python/python-packages-base.nix
+index ca379b3b08af..2fd2f71d0fc7 100644
+--- a/pkgs/development/interpreters/python/python-packages-base.nix
++++ b/pkgs/development/interpreters/python/python-packages-base.nix
+@@ -95,25 +95,18 @@ let
+ 
+     # Example
+     :::{.example}
+-    ## Using `toPythonModule` to provide `home-assistant` as a library to a python script.
+-    ```python
+-    # main.py
+-    import homeassistant
+-
+-    print("Hello ", homeassistant)
+-    ```
++    ## Using `toPythonModule` to provide `opencv` as a library to a python script.
+ 
+     ```nix
+-    pkgs.writers.writePython3Bin "hello-home-assistant" {
+-      libraries = [
+-        (pkgs.python3Packages.toPythonModule pkgs.home-assistant)
+-      ];
+-    } ./main.py;
++    pkgs.python3.withPackages (ps: [
++      (ps.toPythonModule (pkgs.opencv.override { enablePython = true; pythonPackages = ps; } ))
++    ])
++    ->
++    out -> /nix/store/sixwhy65vfvlhacgf2c3gnxm1sjp6if1-python3-3.12.4-env
+     ```
+ 
+     ```bash
+-    ./result/bin/hello-home-assistant
+-    Hello <module 'homeassistant' from '/nix/store/zzf1q2h482kw82f23qp4vz8gw8s15rr6-python3-3.12.4-env/lib/python3.12/site-packages/homeassistant/__init__.py'>
++    ./result/bin/python -c "import cv2"
+     ```
+     :::
+   */

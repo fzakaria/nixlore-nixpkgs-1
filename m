@@ -1,17 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "quantenzitrone" <quantenzitrone@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/68] home-assistant: 2024.7.4 -> 2024.8.0
-Date: Fri, 09 Aug 2024 10:53:18 +0000
-Message-ID: <333095.r2229918736@nixpkgs.nixlore.dev>
-In-Reply-To: <333095@nixpkgs.nixlore.dev>
-References: <333095@nixpkgs.nixlore.dev>
+Subject: Re: Package request: window.h
+Date: Fri, 09 Aug 2024 10:55:25 +0000
+Message-ID: <333380.c2277686855@nixpkgs.nixlore.dev>
+In-Reply-To: <333380@nixpkgs.nixlore.dev>
+References: <333380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333095#pullrequestreview-2229918736
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333380#issuecomment-2277686855
+X-GitHub-Login: quantenzitrone
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: dotlambda <dotlambda@users.noreply.github.com>
+metadata is missing

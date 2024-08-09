@@ -1,40 +1,23 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "rvl" <rvl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] gaugePlugins.dotnet: add missing dependency on libgcc
-Date: Fri, 09 Aug 2024 07:28:49 +0000
-Message-ID: <333385.patch.b16fb41c560a@nixpkgs.nixlore.dev>
-In-Reply-To: <333385@nixpkgs.nixlore.dev>
-References: <333385@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] haskellPackages.feedback: Fix build
+Date: Fri, 09 Aug 2024 07:29:40 +0000
+Message-ID: <333386@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333385/commits/b16fb41c560a56d7b64f59a1723c6451103f19e7
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333386
+X-GitHub-Login: rvl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 49626e8c943f4d40063af98a37445e2526ef13dd)
----
- pkgs/development/tools/gauge/plugins/dotnet/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+This is for merging into `haskell-updates` (PR #331380).
 
-diff --git a/pkgs/development/tools/gauge/plugins/dotnet/default.nix b/pkgs/development/tools/gauge/plugins/dotnet/default.nix
-index 7cf99f2e7b4f..2b79004073ec 100644
---- a/pkgs/development/tools/gauge/plugins/dotnet/default.nix
-+++ b/pkgs/development/tools/gauge/plugins/dotnet/default.nix
-@@ -1,6 +1,7 @@
- { lib
- , makeGaugePlugin
- , gauge-unwrapped
-+, stdenv
- }:
- 
- makeGaugePlugin {
-@@ -11,6 +12,8 @@ makeGaugePlugin {
-   releasePrefix = "gauge-dotnet-";
-   isCrossArch = true;
- 
-+  buildInputs = [ stdenv.cc.cc.lib ];
-+
-   meta = {
-     description = "Gauge plugin that lets you write tests in C#";
-     homepage = "https://github.com/getgauge/gauge-dotnet/";
+It fixes the build of the [feedback](https://github.com/NorfairKing/feedback) utility. cc @NorfairKing.
+
+- [x] PR #333379 needs to be merged before this one.
+- [x] `nix build .#haskellPackages.feedback` works on `x86_64-linux`.
+- [x] `./result-bin/bin/feedback "nom build .#haskellPackages.feedback"` command works as expected.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333386
+base-commit: 8c78bd2878f63b2b2c73df17408fd216541f413d

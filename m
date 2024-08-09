@@ -1,37 +1,55 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "HannesGitH" <HannesGitH@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] audiobookshelf: 2.11.0 -> 2.12.2
-Date: Fri, 09 Aug 2024 22:51:47 +0000
-Message-ID: <333548.patch.da5490d3867e@nixpkgs.nixlore.dev>
-In-Reply-To: <333548@nixpkgs.nixlore.dev>
-References: <333548@nixpkgs.nixlore.dev>
+Subject: darktable not getting picked up by gimp
+Date: Fri, 09 Aug 2024 22:52:44 +0000
+Message-ID: <333549@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333548/commits/da5490d3867e908744e5375fbbaf1efa911d3037
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333549
+X-GitHub-Login: HannesGitH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/au/audiobookshelf/source.json | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+### Describe the bug
+Gimp does not find the darktable raw plugin, although it is installed (probably not in a path gimp expects)
 
-diff --git a/pkgs/by-name/au/audiobookshelf/source.json b/pkgs/by-name/au/audiobookshelf/source.json
-index d0bc063a5b46..9295679a785d 100644
---- a/pkgs/by-name/au/audiobookshelf/source.json
-+++ b/pkgs/by-name/au/audiobookshelf/source.json
-@@ -1,9 +1,9 @@
- {
-   "owner": "advplyr",
-   "repo": "audiobookshelf",
--  "rev": "93114b2181d1ee5f0026fcf04c0a2946e3e96641",
--  "hash": "sha256-WrXbckMCysHgCl+ji0vCYoGu2DcjRf9wfSxzPYu7uZ8=",
--  "version": "2.11.0",
--  "depsHash": "sha256-B9ADqBGFfgNvWUgm6P+Tpg3N/tyBmeL5pyYXFTiBYpc=",
--  "clientDepsHash": "sha256-EvTUvynnukEzgC/y8v7BHj3oV5U9SeLjF+lAueS36D0="
-+  "rev": "e81b3461b2b6374d2868fd415a7bbb899bd2f837",
-+  "hash": "sha256-q3XDEi5DNvXxgcLYm4vI3my3wHPAjHMmEO1eiYD38Pw=",
-+  "version": "2.12.2",
-+  "depsHash": "sha256-XUKqkrh+RzTmPckh2YAcdu5sfO7HRw1fuYOlPeePZ7w=",
-+  "clientDepsHash": "sha256-A5cnzb+/ImpCb/pPTZN+puf3FDKkD+dB+T6KLJcbx5w="
- }
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. install gimp (pkgs.gimp-with-plugins)
+2. install darktable (pkgs.darktable)
+3. xdg-open a raw file (in my case an .arw)
+
+### Expected behavior
+gimp (my default handler for tis filetype) opens, and then it opens darktable
+
+### Notify maintainers
+
+Darktable:
+@flosse @mrVanDalo @freyacodes @paperdigits 
+Gimp:
+@jtojnar 
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.43, NixOS, 24.11 (Vicuna), 24.11.20240728.52ec9ac`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"home-manager-23.11.tar.gz, nixos-23.11"`
+ - nixpkgs: `/nix/store/bcghcr9qwqmanpds017w75mcqda4fgab-source`
+
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333549

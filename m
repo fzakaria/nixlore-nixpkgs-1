@@ -1,81 +1,64 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] libtheora: modernize
-Date: Sat, 10 Aug 2024 22:36:17 +0000
-Message-ID: <333784.patch.b44d3ef41639@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] libtheora: add pkg-config test
+Date: Sat, 10 Aug 2024 22:36:18 +0000
+Message-ID: <333784.patch.3a0ea49b6484@nixpkgs.nixlore.dev>
 In-Reply-To: <333784@nixpkgs.nixlore.dev>
 References: <333784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/b44d3ef41639ac3654207ea29fece05d9740f7bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/3a0ea49b6484b4074462ba884f441274942b1445
 X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/li/libtheora/package.nix | 21 +++++++++++----------
- 1 file changed, 11 insertions(+), 10 deletions(-)
+ pkgs/by-name/li/libtheora/package.nix | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/by-name/li/libtheora/package.nix b/pkgs/by-name/li/libtheora/package.nix
-index baf93bbb9f18..ff36e19605c5 100644
+index ff36e19605c5..f11dc3dd5d66 100644
 --- a/pkgs/by-name/li/libtheora/package.nix
 +++ b/pkgs/by-name/li/libtheora/package.nix
-@@ -2,11 +2,11 @@
-   lib,
-   stdenv,
-   fetchurl,
-+  fetchpatch,
-+  autoreconfHook,
+@@ -7,14 +7,15 @@
    libogg,
    libvorbis,
    pkg-config,
--  autoreconfHook,
--  fetchpatch,
++  testers,
  }:
  
- stdenv.mkDerivation rec {
-@@ -14,15 +14,15 @@ stdenv.mkDerivation rec {
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "libtheora";
    version = "1.1.1";
  
    src = fetchurl {
--    url = "https://downloads.xiph.org/releases/theora/${pname}-${version}.tar.gz";
--    sha256 = "0swiaj8987n995rc7hw0asvpwhhzpjiws8kr3s6r44bqqib2k5a0";
-+    url = "https://downloads.xiph.org/releases/theora/libtheora-${version}.tar.gz";
-+    hash = "sha256-QJUpVsR4EZKNHnkizaO8H0J+t1aAw8NySckelJBUkWs=";
+-    url = "https://downloads.xiph.org/releases/theora/libtheora-${version}.tar.gz";
++    url = "https://downloads.xiph.org/releases/theora/libtheora-${finalAttrs.version}.tar.gz";
+     hash = "sha256-QJUpVsR4EZKNHnkizaO8H0J+t1aAw8NySckelJBUkWs=";
    };
  
-   patches = [
-     # fix error in autoconf scripts
-     (fetchpatch {
-       url = "https://github.com/xiph/theora/commit/28cc6dbd9b2a141df94f60993256a5fca368fa54.diff";
--      sha256 = "16jqrq4h1b3krj609vbpzd5845cvkbh3mwmjrcdg35m490p19x9k";
-+      hash = "sha256-M/UULkiklvEay7LyOuCamxWCSvt37QSMzHOsAAnOWJo=";
-     })
-   ] ++ lib.optionals stdenv.hostPlatform.isMinGW [ ./mingw-remove-export.patch ];
- 
-@@ -36,19 +36,20 @@ stdenv.mkDerivation rec {
-   outputDoc = "devdoc";
- 
-   nativeBuildInputs = [
--    pkg-config
-     autoreconfHook
-+    pkg-config
-   ];
-+
-   propagatedBuildInputs = [
-     libogg
+@@ -45,6 +46,17 @@ stdenv.mkDerivation rec {
      libvorbis
    ];
  
--  meta = with lib; {
--    homepage = "https://www.theora.org/";
-+  meta = {
++  passthru = {
++    tests.pkg-config = testers.hasPkgConfigModules {
++      package = finalAttrs.finalPackage;
++      moduleNames = [
++        "theora"
++        "theoradec"
++        "theoraenc"
++      ];
++    };
++  };
++
+   meta = {
      description = "Library for Theora, a free and open video compression format";
--    license = licenses.bsd3;
-+    homepage = "https://www.theora.org/";
-+    license = lib.licenses.bsd3;
+     homepage = "https://www.theora.org/";
+@@ -52,4 +64,4 @@ stdenv.mkDerivation rec {
      maintainers = [ ];
--    platforms = platforms.unix ++ platforms.windows;
-+    platforms = lib.platforms.unix ++ lib.platforms.windows;
+     platforms = lib.platforms.unix ++ lib.platforms.windows;
    };
- }
+-}
++})

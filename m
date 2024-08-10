@@ -1,17 +1,23 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate packaging Rust crates separately
-Date: Sat, 10 Aug 2024 19:00:58 +0000
-Message-ID: <333702.c2282247054@nixpkgs.nixlore.dev>
-In-Reply-To: <333702@nixpkgs.nixlore.dev>
-References: <333702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] sx: add desktop file and providedSessions
+Date: Sat, 10 Aug 2024 19:03:37 +0000
+Message-ID: <333678.c2282247792@nixpkgs.nixlore.dev>
+In-Reply-To: <333678@nixpkgs.nixlore.dev>
+References: <333678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333702#issuecomment-2282247054
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333678#issuecomment-2282247792
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can basically always expect git objects to be packed when size is of importance.
+Result of `nixpkgs-review pr 333678` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-As for conflict handling: I don't see why it'd be a factor as the file should basically never be edited by hand, always by automation. We don't worry about conflicts in i.e. the hackage packages file either.
+  1 package blacklisted:
+
+- nixos-install-tools
+
+  1 package built:
+
+- sx

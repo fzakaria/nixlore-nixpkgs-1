@@ -1,20 +1,15 @@
 From: "felipeqq2" <felipeqq2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: =?utf-8?q?Re:_Update_request:_clolcat_1.1_=E2=86=92_lolcat-c_1.5?=
-Date: Sat, 10 Aug 2024 02:17:04 +0000
-Message-ID: <333577.c2278942391@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2024 02:19:03 +0000
+Message-ID: <333577.c2278942979@nixpkgs.nixlore.dev>
 In-Reply-To: <333577@nixpkgs.nixlore.dev>
 References: <333577@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333577#issuecomment-2278942391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333577#issuecomment-2278942979
 X-GitHub-Login: felipeqq2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hey @SpidFightFR! As this is a different package, I don't think it's appropriate to just update `clolcat` to `lolcat-c`. We can add a new package (as noted in your comment), and _possibly_ remove `clolcat`.
-
-Please note that:
-
-1. There is an open PR to add `lolcat-c` to nixpkgs (#225482).
-2. There were some discussions on the existence of multiple lolcats (https://github.com/NixOS/nixpkgs/issues/258479#issuecomment-1742486263).
+Is the issue with fastfetch present in `clolcat`, or just oldest versions of `lolcat-c`?

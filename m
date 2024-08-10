@@ -1,15 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nile: 1.1.0-unstable-2024-07-15 -> 1.1.1-unstable-2024-08-07
-Date: Sat, 10 Aug 2024 15:14:56 +0000
-Message-ID: <333630.merged.1723302896@nixpkgs.nixlore.dev>
-In-Reply-To: <333630@nixpkgs.nixlore.dev>
-References: <333630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bash-language-server: fix broken package
+Date: Sat, 10 Aug 2024 15:15:11 +0000
+Message-ID: <333701.rc1712661252@nixpkgs.nixlore.dev>
+In-Reply-To: <333701.patch.f327119de8f8@nixpkgs.nixlore.dev>
+References: <333701@nixpkgs.nixlore.dev> <333701.patch.f327119de8f8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333630
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333701#discussion_r1712661252
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as eddf3fbfb86add95e979f4b91b81d1791f30aed5.
+> diff --git a/pkgs/by-name/ba/bash-language-server/package.nix b/pkgs/by-name/ba/bash-language-server/package.nix
+> @@ -53,13 +53,15 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>      # Create the executable, based upon what happens in npmHooks.npmInstallHook
+>      makeWrapper ${lib.getExe nodejs} $out/bin/bash-language-server \
+> -      --prefix PATH : ${lib.makeBinPath [ shellcheck ]} \
+> +      --suffix PATH : ${lib.makeBinPath [ shellcheck ]} \
+
+Is this a thing expected or recommended?

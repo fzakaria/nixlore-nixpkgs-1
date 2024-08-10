@@ -1,15 +1,21 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "lasandell" <lasandell@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] makeOverridablePythonPackage: simplify implementation and make compatible with `<pkg>.overrideAttrs`
-Date: Fri, 09 Aug 2024 16:10:02 +0000
-Message-ID: <267296.c2278289573@nixpkgs.nixlore.dev>
-In-Reply-To: <267296@nixpkgs.nixlore.dev>
-References: <267296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/sdrplay: blacklist conflicting kernel modules
+Date: Sat, 10 Aug 2024 20:38:01 +0000
+Message-ID: <267173.r2231685553@nixpkgs.nixlore.dev>
+In-Reply-To: <267173@nixpkgs.nixlore.dev>
+References: <267173@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267296#issuecomment-2278289573
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267173#pullrequestreview-2231685553
+X-GitHub-Login: lasandell
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I rebased the feature branch and resolved the merge conflict.
+Approved.
+
+For reference, here is a forum post where SDRplay Support suggests blacklisting these same modules: https://www.sdrplay.com/community/viewtopic.php?t=2169#p6468.
+
+This is good to merge IMO.
+
+Reviewed-by: lasandell <lasandell@users.noreply.github.com>

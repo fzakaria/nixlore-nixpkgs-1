@@ -1,24 +1,20 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Documentation: mention nixf-tidy in contributing guide
-Date: Sat, 10 Aug 2024 17:16:35 +0000
-Message-ID: <332695.c2282214461@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2024 17:45:32 +0000
+Message-ID: <332695.c2282223749@nixpkgs.nixlore.dev>
 In-Reply-To: <332695@nixpkgs.nixlore.dev>
 References: <332695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695#issuecomment-2282214461
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695#issuecomment-2282223749
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I like the link to the draft values! I'd say it's a bit hard to apply it directly here though. When a PR introduces a linter problem:
-- Not having the check means that either:
-  - A reviewer manually complains about it, the author needs to address it (lots of toil for author and reviewer)
-  - It goes unnoticed (no toil)
-- Having the check that only runs in CI:
-  - Author needs to address it only after CI runs (toil only for the author)
-- Having the check also running locally
-  - Author needs to address it, but can do so with immediate feedback (no toil)
+Well, we didn't have a check before. Humans could give feedback on unused variables etc, and both authors and reviewer were free to dismiss it. This changes with a required CI check, which currently *must* be fixed by a contributor, making this a bigger toil than something that can be ignored.
 
-So the tradeoff with the experimental check is between the chance for lots of toil for the author and reviewer, and guaranteed some toil only for the author. Further complicated by how reviewer time is arguably more of a limited resource.
+Anyways, I think this is going a bit offtopic, and probably also isn't a productive use of our time.
+
+If you only want to disable the check in a week, and not before, that's your call ;-)
+The important part is it's easy to reintroduce it once the tooling and documentation issues for it have been addressed.

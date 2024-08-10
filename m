@@ -1,15 +1,17 @@
-From: "mustafasegf" <mustafasegf@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Alias @astrojs/language-server is still in node-packages.nix
-Date: Sat, 10 Aug 2024 13:55:51 +0000
-Message-ID: <333677.c2281908670@nixpkgs.nixlore.dev>
-In-Reply-To: <333677@nixpkgs.nixlore.dev>
-References: <333677@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] eww: 0.6.0-unstable-2024-04-26 -> 0.6.0-unstable-2024-07-05
+Date: Sat, 10 Aug 2024 13:56:18 +0000
+Message-ID: <333618.c2281910763@nixpkgs.nixlore.dev>
+In-Reply-To: <333618@nixpkgs.nixlore.dev>
+References: <333618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333677#issuecomment-2281908670
-X-GitHub-Login: mustafasegf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333618#issuecomment-2281910763
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-you can install `astro-language-server` instead https://github.com/NixOS/nixpkgs/blob/a3a5fb4bbc6833c197ddf9d66dbf610041013f04/pkgs/by-name/as/astro-language-server/package.nix
+Sorry, I phrased my response unclearly, as well. I meant, we don't know if upstream will respond to your PR in the next couple of weeks, so we'd be discussing hypotheticals rather than certainties. That's not a comment on your work, that's more regarding - I don't know how quickly upstream will respond.
+
+Though yes if your PR builds with 1.80, then this PR's patch will not be necessary.

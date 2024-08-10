@@ -1,15 +1,27 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] argo: 3.5.8 -> 3.5.10
-Date: Sat, 10 Aug 2024 21:36:07 +0000
-Message-ID: <333666.merged.1723325767@nixpkgs.nixlore.dev>
-In-Reply-To: <333666@nixpkgs.nixlore.dev>
-References: <333666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mealie: modernize
+Date: Sat, 10 Aug 2024 21:36:19 +0000
+Message-ID: <333765.rc1712745070@nixpkgs.nixlore.dev>
+In-Reply-To: <333765.patch.c7caf3faca15@nixpkgs.nixlore.dev>
+References: <333765@nixpkgs.nixlore.dev> <333765.patch.c7caf3faca15@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333666
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333765#discussion_r1712745070
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a77a6d5e2c95ea2ad6658d158b9f5f8e14f3b000.
+> diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+> @@ -41,22 +41,20 @@ let
+> [...]
+>  
+> -  nativeBuildInputs = [
+> -    pythonpkgs.poetry-core
+> -    makeWrapper
+> -  ];
+> +  build-system = with pythonpkgs; [ poetry-core ];
+> +
+> +  nativeBuildInputs = [ makeWrapper ];
+
+This is surprising - both of these attributes' items are concatenated?

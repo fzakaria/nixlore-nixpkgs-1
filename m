@@ -1,27 +1,21 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Documentation: mention nixf-tidy in contributing guide
-Date: Sat, 10 Aug 2024 16:24:22 +0000
-Message-ID: <332695.c2282200480@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2024 16:39:17 +0000
+Message-ID: <332695.c2282204401@nixpkgs.nixlore.dev>
 In-Reply-To: <332695@nixpkgs.nixlore.dev>
 References: <332695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695#issuecomment-2282200480
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695#issuecomment-2282204401
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi @flokli,
+> > This either needs to get a better CLI frontend
+>
+> I think @Aleksanaa is working on this :)
 
-> I think making a tool a required CI check that you cannot easily run without deeply integrating it into your editor is a no-no.
+I agree with @flokli that we need a local CLI frontend (and some docs on how to run it). I'd rather not leave this in limbo, so unless we know this will be completed in the near future (like within a week or so, is this doable?), I'd be in favor of disabling the workflow until then. Note that it's very easy to disable/reenable workflows in the UI: ![2024-08-10_18-26](https://github.com/user-attachments/assets/61ea00ba-4255-4f4e-9dc3-d001170f3809)
 
-Generally integrating linters is not a bad idea I think, but I agree that we should leave the freedom to make choices.
-
-> This either needs to get a better CLI frontend
-
-I think @Aleksanaa is working on this :). Maybe contact us if you are also interested in?
-
-> and more documentation in the nixpkgs manual, or should be removed and re-introduced once it has.
-
-The linter currently generates a readable UI in GitHub's 'Changed Files' view, allowing most users to update the failed branch without needing to reproduce the tooling locally. Therefore, I kindly suggest we keep it as-is, as it hasn't caused significant issues so far(?)
+I merged [the original addition](https://github.com/NixOS/nixpkgs/pull/330066) of the workflow fairly quickly and as experimental, so we should also not hesitate to acknowledge some flaws, work them out first, and then try again :)

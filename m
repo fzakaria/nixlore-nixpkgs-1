@@ -1,12 +1,12 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] python3Packages.ffmpeg-python: 0.2.0 -> 0.2.0-unstable-2022-07-11; patch out future dependency; add patches for FFmpeg 7
-Date: Sat, 10 Aug 2024 07:54:41 +0000
-Message-ID: <332111.c2280125249@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2024 08:11:28 +0000
+Message-ID: <332111.c2280215493@nixpkgs.nixlore.dev>
 In-Reply-To: <332111@nixpkgs.nixlore.dev>
 References: <332111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332111#issuecomment-2280125249
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332111#issuecomment-2280215493
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,7 +14,7 @@ Content-Transfer-Encoding: 8bit
 
 This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
 
-Result of `nixpkgs-review pr 332111` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 332111` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
 18 packages built:
 

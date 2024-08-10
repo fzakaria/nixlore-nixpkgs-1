@@ -1,126 +1,51 @@
-From: "Luflosi" <luflosi@luflosi.de>
+From: "newAM" <newAM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] npiet: add package tests
-Date: Sat, 10 Aug 2024 20:38:51 +0000
-Message-ID: <333766.patch.15fe3c9320be@nixpkgs.nixlore.dev>
-In-Reply-To: <333766@nixpkgs.nixlore.dev>
-References: <333766@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [release-24.05] github-runner: 2.317.0 -> 2.319.1
+Date: Sat, 10 Aug 2024 20:41:47 +0000
+Message-ID: <333767@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333766/commits/15fe3c9320be5e596abc58cb91903b201dc85bda
-X-GitHub-Login: Luflosi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333767
+X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/np/npiet/package.nix        | 14 ++++++++
- pkgs/by-name/np/npiet/tests/default.nix  | 41 ++++++++++++++++++++++++
- pkgs/by-name/np/npiet/tests/run-test.nix | 19 +++++++++++
- 3 files changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/np/npiet/tests/default.nix
- create mode 100644 pkgs/by-name/np/npiet/tests/run-test.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/np/npiet/package.nix b/pkgs/by-name/np/npiet/package.nix
-index c6fe0aa19403..cbc1592129e4 100644
---- a/pkgs/by-name/np/npiet/package.nix
-+++ b/pkgs/by-name/np/npiet/package.nix
-@@ -7,6 +7,7 @@
-   groff,
-   libpng,
-   tk,
-+  callPackage,
- }:
- 
- stdenv.mkDerivation (finalAttrs: {
-@@ -38,6 +39,19 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   strictDeps = true;
- 
-+  passthru.tests =
-+    let
-+      all-tests = callPackage ./tests { };
-+    in
-+    {
-+      inherit (all-tests)
-+        hello
-+        prime
-+        no-prime
-+        brainfuck
-+        ;
-+    };
-+
-   meta = {
-     description = "Interpreter for piet programs. Also includes npietedit and npiet-foogol";
-     longDescription = ''
-diff --git a/pkgs/by-name/np/npiet/tests/default.nix b/pkgs/by-name/np/npiet/tests/default.nix
-new file mode 100644
-index 000000000000..92e3780bac6d
---- /dev/null
-+++ b/pkgs/by-name/np/npiet/tests/default.nix
-@@ -0,0 +1,41 @@
-+{ fetchurl, callPackage }:
-+let
-+  # More examples can be found at https://www.dangermouse.net/esoteric/piet/samples.html
-+  hello-program = fetchurl {
-+    url = "https://www.dangermouse.net/esoteric/piet/hw6.png";
-+    hash = "sha256-E8OMu0b/oU8lDF3X4o5WMnnD1IKNT2YF+qe4MXLuczI=";
-+  };
-+  prime-tester-program = fetchurl {
-+    url = "https://www.bertnase.de/npiet/nprime.gif";
-+    hash = "sha256-4eaJweV/n73byoWZWCXiMLkfSEhMPf5itVwz48AK/FA=";
-+  };
-+  brainfuck-interpreter-program = fetchurl {
-+    url = "https://www.dangermouse.net/esoteric/piet/piet_bfi.gif";
-+    hash = "sha256-LIfOG0KFpr4nxAtLLeIsPQl+8Ujyvfz/YnEm/HRoVjY=";
-+  };
-+in
-+{
-+  hello = callPackage ./run-test.nix {
-+    testName = "hello";
-+    programPath = hello-program;
-+    expectedOutput = "Hello, world!";
-+  };
-+  prime = callPackage ./run-test.nix {
-+    testName = "prime";
-+    programPath = prime-tester-program;
-+    programInput = "2069";
-+    expectedOutput = "Y";
-+  };
-+  no-prime = callPackage ./run-test.nix {
-+    testName = "no-prime";
-+    programPath = prime-tester-program;
-+    programInput = "2070";
-+    expectedOutput = "N";
-+  };
-+  brainfuck = callPackage ./run-test.nix {
-+    testName = "brainfuck";
-+    programPath = brainfuck-interpreter-program;
-+    programInput = ",+>,+>,+>,+.<.<.<.|sdhO";
-+    expectedOutput = "Piet";
-+  };
-+}
-diff --git a/pkgs/by-name/np/npiet/tests/run-test.nix b/pkgs/by-name/np/npiet/tests/run-test.nix
-new file mode 100644
-index 000000000000..19c625e1f7e9
---- /dev/null
-+++ b/pkgs/by-name/np/npiet/tests/run-test.nix
-@@ -0,0 +1,19 @@
-+{
-+  runCommand,
-+  lib,
-+  npiet,
-+
-+  testName,
-+  programPath,
-+  programInput ? "",
-+  expectedOutput,
-+}:
-+runCommand "npiet-test-${testName}" { } ''
-+  actual_output="$(echo '${programInput}' | '${lib.getExe npiet}' -q -w -e 100000 '${programPath}')"
-+  if [ "$actual_output" != '${expectedOutput}' ]; then
-+    echo "npiet failed to run the program correctly. The output should be ${expectedOutput} but is $actual_output."
-+    exit 1
-+  fi
-+  echo "The program successfully output $actual_output"
-+  touch "$out"
-+''
+Closes #333288.
+
+This is the same as #333288, but with `sha256` instead of `hash` for `deps.nix`.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333767
+base-commit: 38fb99e12ff992a05641086dba26d1a5849929d1

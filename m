@@ -1,82 +1,32 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Installing KDE Plasma 6 breaks existing GNOME installation
-Date: Sat, 10 Aug 2024 18:30:11 +0000
-Message-ID: <333747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] yeahconsole: init at 0.1.3
+Date: Sat, 10 Aug 2024 18:33:12 +0000
+Message-ID: <333748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333747
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333748
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
 
-I had a GNOME installation (enabled with `services.xserver.desktopManager.gnome.enable = true`, `services.xserver.displayManager.gdm.enable = true`, and `services.xserver.displayManager.gdm.wayland = true`). I installed an additonal KDA Plasma 6 session (`services.desktopManager.plasma6.enable = true`, `programs.ssh.askPassword = lib.mkForce "${pkgs.seahorse}/libexec/seahorse/ssh-askpass"`) to test it out.
+Add yeahconsole, a wrapper to turn terminal emulators into a quake terminal.
 
-Doing so changed my GNOME window decorations and cursor, and reset my GNOME settings, even when in the GNOME session rather than the KDE Plasma session.
+## Things done
 
-Obviously, as that wouldn't work for me, I disabled the Plasma session. But after rebooting, even more stuff broke. The window decorations didn't revert, and the cursor is literally a white box.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
 
-### Steps To Reproduce
-
-See bug description.
-
-### Expected behavior
-
-No breakage
-
-### Screenshots
-
-While plasma was installed:
-
-TODO
-
-Post-plasma removal:
-
-![image](https://github.com/user-attachments/assets/971adc4b-0245-4f01-8d75-a573badcd630)
-
-![image](https://github.com/user-attachments/assets/70dd022b-89b0-4f70-8819-4ec9835bc1d0)
-
-(That white dot is my cursor)
-
-### Additional context
-
-*N.A.*
-
-### Notify maintainers
-
-~~@eclairevoyant~~, @K900, @SuperSandro2000, @jtojnar, @wegank (no module `meta.maintainers`, so notified last touchers; unsubscribe if you have nothing to do with either).
-
-### Metadata
-
-TODO. Currently writing this on my laptop.
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-
-~ 
-❯ nix-info -m
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.44, NixOS, 24.11 (Vicuna), 24.11.19700101.dirty`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - nixpkgs: `/nix/store/5l559nrcq7fjln2paikiscgcd32ciky2-source`
-
-
-~ took 14s 
-❯ 
-
-```
+- [x] Tested, as applicable:
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/333747
+GitHub: https://github.com/NixOS/nixpkgs/pull/333748
+base-commit: 85fa3d6a3b21875ac297aee23ee8ade1ef5fbbdc

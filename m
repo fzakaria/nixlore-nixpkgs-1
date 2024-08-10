@@ -1,13 +1,13 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "imlonghao" <imlonghao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/borgmatic: change the default value
-Date: Sat, 10 Aug 2024 08:29:43 +0000
-Message-ID: <332162.rc1712605197@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2024 08:41:13 +0000
+Message-ID: <332162.rc1712606652@nixpkgs.nixlore.dev>
 In-Reply-To: <332162.rc1712583792@nixpkgs.nixlore.dev>
 References: <332162@nixpkgs.nixlore.dev> <332162.rc1712583792@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332162#discussion_r1712605197
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332162#discussion_r1712606652
+X-GitHub-Login: imlonghao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 >          description = ''
 >            List of source directories and files to backup. Globs and tildes are
 
-By changing the type from `nullOr (listOf str)` to `listOf str` you made it an requirement
+But it has the default value `default = [];`.

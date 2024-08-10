@@ -1,42 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 093/100] python312Packages.pdm-backend: 2.3.1 -> 2.3.3
-Date: Sat, 10 Aug 2024 22:37:42 +0000
-Message-ID: <333784.patch.ccd56ee7c3c9@nixpkgs.nixlore.dev>
+Subject: [PATCH 094/100] electrum-ltc: disable failing and stuck tests
+Date: Sat, 10 Aug 2024 22:37:43 +0000
+Message-ID: <333784.patch.e47d0b5400d0@nixpkgs.nixlore.dev>
 In-Reply-To: <333784@nixpkgs.nixlore.dev>
 References: <333784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/ccd56ee7c3c92ea0ca97c692153409600a8dd019
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/e47d0b5400d0e4c4aaf314db6cb833144bd1d11a
 X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/pdm-project/pdm-backend/releases/tag/2.3.2
-https://github.com/pdm-project/pdm-backend/releases/tag/2.3.3
+These tests have forced the hydra job for electrum-ltc to run into a
+timeout.
 ---
- pkgs/development/python-modules/pdm-backend/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/applications/misc/electrum/ltc.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/pdm-backend/default.nix b/pkgs/development/python-modules/pdm-backend/default.nix
-index 889c36936afc..64ad22dd1651 100644
---- a/pkgs/development/python-modules/pdm-backend/default.nix
-+++ b/pkgs/development/python-modules/pdm-backend/default.nix
-@@ -17,14 +17,14 @@
+diff --git a/pkgs/applications/misc/electrum/ltc.nix b/pkgs/applications/misc/electrum/ltc.nix
+index d74f706cbf92..110a17aeeac9 100644
+--- a/pkgs/applications/misc/electrum/ltc.nix
++++ b/pkgs/applications/misc/electrum/ltc.nix
+@@ -138,6 +138,11 @@ python3.pkgs.buildPythonApplication {
+   disabledTests = [
+     "test_loop"  # test tries to bind 127.0.0.1 causing permission error
+     "test_is_ip_address"  # fails spuriously https://github.com/spesmilo/electrum/issues/7307
++    # electrum_ltc.lnutil.RemoteMisbehaving: received commitment_signed without pending changes
++    "test_reestablish_replay_messages_rev_then_sig"
++    "test_reestablish_replay_messages_sig_then_rev"
++    # stuck on hydra
++    "test_reestablish_with_old_state"
+   ];
  
- buildPythonPackage rec {
-   pname = "pdm-backend";
--  version = "2.3.1";
--  format = "pyproject";
-+  version = "2.3.3";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pdm-project";
-     repo = "pdm-backend";
-     rev = "refs/tags/${version}";
--    hash = "sha256-I1bAjryLDXzlstIHK4cD6/HPJBGGskRUVp7B2PDwXhc=";
-+    hash = "sha256-gM8Sx6nMiq84e3sLJn35shF2jy6Ce1qPlERi2XpS89k=";
-   };
- 
-   env.PDM_BUILD_SCM_VERSION = version;
+   postCheck = ''

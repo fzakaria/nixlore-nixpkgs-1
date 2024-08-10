@@ -1,31 +1,58 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python312Packages.pycdio: fix tests on 3.12
-Date: Sat, 10 Aug 2024 22:37:32 +0000
-Message-ID: <333784.patch.c4a5a7dd972e@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python312Packages.apsw: test with pytest
+Date: Sat, 10 Aug 2024 22:37:33 +0000
+Message-ID: <333784.patch.102305ea0b35@nixpkgs.nixlore.dev>
 In-Reply-To: <333784@nixpkgs.nixlore.dev>
 References: <333784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/c4a5a7dd972ed1e3e8ff4c210bae8584d844ca50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/102305ea0b353ad8c1b12670b60cc6ff839d91cb
 X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pycdio/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ .../python-modules/apsw/default.nix           | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pycdio/default.nix b/pkgs/development/python-modules/pycdio/default.nix
-index 78a620eb0dd7..994b6ff390c2 100644
---- a/pkgs/development/python-modules/pycdio/default.nix
-+++ b/pkgs/development/python-modules/pycdio/default.nix
-@@ -23,6 +23,8 @@ buildPythonPackage rec {
-       --replace 'library_dirs=library_dirs' 'library_dirs=[dir.decode("utf-8") for dir in library_dirs]' \
-       --replace 'include_dirs=include_dirs' 'include_dirs=[dir.decode("utf-8") for dir in include_dirs]' \
-       --replace 'runtime_library_dirs=runtime_lib_dirs' 'runtime_library_dirs=[dir.decode("utf-8") for dir in runtime_lib_dirs]'
-+    substituteInPlace test/test-cdtext.py \
-+      --replace-fail assertEquals assertEqual
-   '';
+diff --git a/pkgs/development/python-modules/apsw/default.nix b/pkgs/development/python-modules/apsw/default.nix
+index cf3879028869..e23aa93ccec7 100644
+--- a/pkgs/development/python-modules/apsw/default.nix
++++ b/pkgs/development/python-modules/apsw/default.nix
+@@ -2,8 +2,8 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
+-  python,
+   pythonOlder,
++  pytestCheckHook,
+   setuptools,
+   sqlite,
+ }:
+@@ -26,12 +26,19 @@ buildPythonPackage rec {
  
-   preConfigure = ''
+   buildInputs = [ sqlite ];
+ 
+-  # Project uses custom test setup to exclude some tests by default, so using pytest
+-  # requires more maintenance
+-  # https://github.com/rogerbinns/apsw/issues/335
+-  checkPhase = ''
+-    ${python.interpreter} setup.py test
+-  '';
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  pytestFlagsArray = [ "apsw/tests.py" ];
++
++  disabledTests = [
++    # we don't build the test extension
++    "testLoadExtension"
++    "testShell"
++    "testVFS"
++    "testVFSWithWAL"
++    # no lines in errout.txt
++    "testWriteUnraisable"
++  ];
+ 
+   pythonImportsCheck = [ "apsw" ];
+ 

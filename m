@@ -1,31 +1,35 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] luaPackages.dkjson: fix hashes
-Date: Sat, 10 Aug 2024 21:47:45 +0000
-Message-ID: <333779.c2282285104@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2024 21:49:23 +0000
+Message-ID: <333779.c2282285355@nixpkgs.nixlore.dev>
 In-Reply-To: <333779@nixpkgs.nixlore.dev>
 References: <333779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333779#issuecomment-2282285104
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333779#issuecomment-2282285355
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333779` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 333779` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  4 packages marked as broken and skipped:
+  8 packages marked as broken and skipped:
 
+- lua52Packages.neotest
 - lua52Packages.nfd
+- lua53Packages.neotest
 - lua53Packages.nfd
 - lua54Packages.lua-lsp
+- lua54Packages.neotest
 - lua54Packages.nfd
+- luajitPackages.neotest
 
   1 package failed to build:
 
-- rehex
+- lua51Packages.neotest
 
-  101 packages built:
+  103 packages built:
 
 - lua51Packages.argparse
 - lua51Packages.busted
@@ -122,8 +126,10 @@ Result of `nixpkgs-review pr 333779` run on x86_64-darwin [1](https://github.com
 - mpvScripts.mpv-webm
 - nelua
 - nvimpager
+- rehex
 - vimPlugins.haskell-tools-nvim
 - vimPlugins.lz-n
+- vimPlugins.neotest
 - vimPlugins.nvim-teal-maker
 - vimPlugins.rocks-config-nvim
 - vimPlugins.rocks-nvim

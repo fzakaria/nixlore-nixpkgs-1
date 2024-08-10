@@ -1,31 +1,23 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "chayleaf" <chayleaf@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] textidote: init at 0.8.3
-Date: Sat, 10 Aug 2024 14:45:12 +0000
-Message-ID: <321054.rc1712657779@nixpkgs.nixlore.dev>
-In-Reply-To: <321054.patch.c358956633a3@nixpkgs.nixlore.dev>
-References: <321054@nixpkgs.nixlore.dev> <321054.patch.c358956633a3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] graalvm-oracle: init at 22
+Date: Sat, 10 Aug 2024 18:07:39 +0000
+Message-ID: <321026.rc1712683479@nixpkgs.nixlore.dev>
+In-Reply-To: <321026.rc1712246430@nixpkgs.nixlore.dev>
+References: <321026@nixpkgs.nixlore.dev> <321026.rc1712246430@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321054#discussion_r1712657779
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321026#discussion_r1712683479
+X-GitHub-Login: chayleaf
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/te/textidote/package.nix b/pkgs/by-name/te/textidote/package.nix
-> @@ -0,0 +1,124 @@
-> [...]
-> +    downloadPage = "https://github.com/sylvainhalle/textidote/releases";
-> +    description = "Correction tool for LaTeX documents";
-> +    license = lib.licenses.gpl3Only;
-> +    maintainers = with lib.maintainers; [ magneticflux- ];
-> +    mainProgram = "textidote";
-> +    inherit (jdk.meta) platforms;
-> +  };
-> +}
+> diff --git a/pkgs/development/compilers/graalvm/graalvm-oracle/hashes.nix b/pkgs/development/compilers/graalvm/graalvm-oracle/hashes.nix
+> @@ -0,0 +1,38 @@
+> +{
+> +  "22" = {
+> +    "aarch64-linux" = {
+> +      sha256 = "sha256-0wPTDBB2T+qrB27+eQGd88mBsEh/ysPfelMT929hBA4=";
+> +      url = "https://download.oracle.com/graalvm/22/archive/graalvm-jdk-22_linux-aarch64_bin.tar.gz";
 
-```suggestion
-})
-```
-
-(for the `finalAttrs` change)
+the ones with full version strings should be sufficient (there are some for 17 as well)

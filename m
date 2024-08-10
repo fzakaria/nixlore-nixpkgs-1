@@ -1,17 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate packaging Rust crates separately
-Date: Sat, 10 Aug 2024 15:11:20 +0000
-Message-ID: <333702.c2282182320@nixpkgs.nixlore.dev>
-In-Reply-To: <333702@nixpkgs.nixlore.dev>
-References: <333702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] whatsie: init at 4.15.5
+Date: Sat, 10 Aug 2024 15:11:59 +0000
+Message-ID: <333700.rc1712660959@nixpkgs.nixlore.dev>
+In-Reply-To: <333700.r2231462597@nixpkgs.nixlore.dev>
+References: <333700@nixpkgs.nixlore.dev> <333700.r2231462597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333702#issuecomment-2282182320
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333700#discussion_r1712660959
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-My idea would be to have Rust programs depend on packages containing source code for their dependencies, like "time_0_3".  We'd have one package for each semver boundary, so "time_0_3", "time_0_4", "time_1", etc.  cargoSetupHook would learn to assemble all Rust source inputs into a vendor directory.  We'd have a script that, given a package for Rust program, generated the required packages, and output the list of dependencies to paste into the expression for the Rust program.  The source packages could have an updateScript, so updating Rust packages could be taken care of via r-ryantm.
+> diff --git a/pkgs/applications/networking/instant-messengers/whatsie/default.nix b/pkgs/applications/networking/instant-messengers/whatsie/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  buildInputs = [
+> +    xorg.libX11
+> +    xorg.libxcb
+> +    full
+> +  ];
+> +  nativeBuildInputs = [ wrapQtAppsHook ];
+> +
+> +  configurePhase = ''
 
-I think this would be relatively straightforward to implement, and it's attractive because it makes Rust dependencies feel as much like normal dependencies as possible, even though they would just be source packages under the hood (because Cargo forces this).
+Two things:
+
+1. Usually we set `sourceRoot`, as in `sourceRoot = ${src.name}/src;`
+1. Usually `qmake` goes into `nativeBuildInputs`, so that it is invoked automatically

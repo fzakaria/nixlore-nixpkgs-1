@@ -1,149 +1,66 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python3Packages.gftools: init at 0.9.68
-Date: Sat, 10 Aug 2024 15:25:26 +0000
-Message-ID: <333709.patch.9264afd8f0f9@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] python3Packages.notobuilder: init at 0-unstable-2024-08-03
+Date: Sat, 10 Aug 2024 15:25:27 +0000
+Message-ID: <333709.patch.c04358b80fa1@nixpkgs.nixlore.dev>
 In-Reply-To: <333709@nixpkgs.nixlore.dev>
 References: <333709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333709/commits/9264afd8f0f96c69d4479cf136c81aa39066a356
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333709/commits/c04358b80fa153912d99e1a39f10ea1ed1887f0c
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/gftools/default.nix        | 207 ++++++++++++++++++
- pkgs/top-level/python-packages.nix            |   2 +
- 2 files changed, 209 insertions(+)
- create mode 100644 pkgs/development/python-modules/gftools/default.nix
+ .../python-modules/notobuilder/default.nix    | 71 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 73 insertions(+)
+ create mode 100644 pkgs/development/python-modules/notobuilder/default.nix
 
-diff --git a/pkgs/development/python-modules/gftools/default.nix b/pkgs/development/python-modules/gftools/default.nix
+diff --git a/pkgs/development/python-modules/notobuilder/default.nix b/pkgs/development/python-modules/notobuilder/default.nix
 new file mode 100644
-index 000000000000..9418d7c1acd4
+index 000000000000..0dce59c8d16b
 --- /dev/null
-+++ b/pkgs/development/python-modules/gftools/default.nix
-@@ -0,0 +1,207 @@
++++ b/pkgs/development/python-modules/notobuilder/default.nix
+@@ -0,0 +1,71 @@
 +{
 +  lib,
-+  fetchFromGitHub,
 +  buildPythonPackage,
-+  pytestCheckHook,
++  fetchFromGitHub,
++  unstableGitUpdater,
 +  setuptools,
 +  setuptools-scm,
-+  absl-py,
-+  afdko,
-+  axisregistry,
-+  babelfont,
-+  beautifulsoup4,
-+  black,
-+  brotli,
-+  bumpfontversion,
-+  coreutils,
-+  diffenator2,
-+  font-v,
-+  fontbakery,
-+  fontfeatures,
-+  fontmake,
 +  fonttools,
-+  gflanguages,
-+  gfsubsets,
-+  glyphsets,
-+  glyphslib,
-+  harfbuzz,
-+  jinja2,
-+  nanoemoji,
-+  networkx,
-+  ninja,
-+  opentype-feature-freezer,
-+  ots-python,
-+  packaging,
-+  paintcompiler,
-+  pillow,
-+  protobuf,
-+  pycairo,
-+  pygit2,
-+  pygithub,
-+  pytest,
-+  pyyaml,
-+  requests,
-+  rich,
-+  ruamel-yaml,
-+  skia-pathops,
-+  statmake,
-+  strictyaml,
-+  tabulate,
-+  ttfautohint-py,
 +  ufomerge,
-+  unidecode,
-+  vharfbuzz,
-+  vttlib,
-+  python,
++  fontmake,
++  glyphslib,
++  ttfautohint-py,
++  ufo2ft,
++  gftools,
++  fontbakery,
++  diffenator2,
++  chevron,
++  sh,
++  ninja,
 +}:
 +
-+let
-+  fontmake' = python.withPackages (ps: [ ps.fontmake ] ++ ps.fontmake.optional-dependencies.json);
-+  fonttools' = python.withPackages (ps: [ ps.fonttools ] ++ ps.fonttools.optional-dependencies.ufo);
-+in
-+buildPythonPackage rec {
-+  pname = "gftools";
-+  version = "0.9.68";
++buildPythonPackage {
++  pname = "notobuilder";
++  version = "0-unstable-2024-08-03";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "googlefonts";
-+    repo = "gftools";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-xdpfRCtZDxRmrGodXUg8J0T5l5gd7Mvl290BXwNLzvY=";
++    owner = "notofonts";
++    repo = "notobuilder";
++    rev = "d7bcfc8e5c5ee9b273e7b1eeb2dd6d619da68c33";
++    hash = "sha256-1tdHbJixd1s1grGh0enqXhp+u5TEic6/W88X/f8vagM=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace \
-+      Lib/gftools/builder/operations/{buildTTF,glyphs2ds,buildVariable,buildOTF}.py \
-+      --replace-fail '"fontmake' '"${lib.getExe' fontmake' "fontmake"}'
-+
-+    substituteInPlace \
-+      Lib/gftools/builder/operations/instantiateUfo.py \
-+      --replace-fail "'fontmake" "'${lib.getExe' fontmake' "fontmake"}"
-+
-+    substituteInPlace \
-+      Lib/gftools/builder/operations/{compress,subspace}.py \
-+      --replace-fail '"fonttools' '"${lib.getExe' fonttools' "fonttools"}'
-+
-+    substituteInPlace \
-+      Lib/gftools/builder/operations/hbsubset.py \
-+      --replace-fail '"pyftsubset"' '"${lib.getExe' fonttools' "pyftsubset"}"' \
-+      --replace-fail '"hb-subset"' '"${lib.getExe' harfbuzz "hb-subset"}"'
-+
-+    substituteInPlace \
-+      Lib/gftools/builder/operations/autohintOTF.py \
-+      --replace-fail '"otfautohint' '"${lib.getExe' afdko "otfautohint"}'
-+
-+    substituteInPlace \
-+      Lib/gftools/builder/operations/paintcompiler.py \
-+      --replace-fail '"paintcompiler' '"${lib.getExe paintcompiler}'
-+
-+    substituteInPlace \
-+      Lib/gftools/builder/operations/featureFreeze.py \
-+      --replace-fail '"pyftfeatfreeze' '"${lib.getExe opentype-feature-freezer}'
-+
-+    substituteInPlace \
-+      Lib/gftools/builder/operations/copy.py \
-+      --replace-fail '"cp' '"${lib.getExe' coreutils "cp"}'
-+
-+    substituteInPlace \
-+      Lib/gftools/builder/operations/{fix,remap,autohint,buildStat,addSubset,remapLayout,buildVTT}.py \
-+      --replace-fail '"gftools' '"${placeholder "out"}/bin/gftools'
-+
-+    substituteInPlace \
-+      Lib/gftools/builder/operations/rename.py \
-+      --replace-fail "'gftools" "'${placeholder "out"}t/bin/gftools"
++    substituteInPlace Lib/notobuilder/__main__.py \
++      --replace-fail '"ninja"' '"${lib.getExe ninja}"'
 +  '';
-+
-+  pythonRelaxDeps = [
-+    "protobuf"
-+    "pygit2"
-+  ];
 +
 +  build-system = [
 +    setuptools
@@ -151,96 +68,43 @@ index 000000000000..9418d7c1acd4
 +  ];
 +
 +  dependencies = [
-+    absl-py
-+    afdko
-+    axisregistry
-+    babelfont
-+    beautifulsoup4
-+    brotli
-+    bumpfontversion
-+    font-v
-+    fontfeatures
-+    fontmake
 +    fonttools
-+    gflanguages
-+    gfsubsets
-+    glyphsets
-+    glyphslib
-+    jinja2
-+    nanoemoji
-+    networkx
-+    ninja
-+    ots-python
-+    packaging
-+    pillow
-+    protobuf
-+    pygit2
-+    pygithub
-+    pyyaml
-+    requests
-+    rich
-+    ruamel-yaml
-+    setuptools
-+    skia-pathops
-+    statmake
-+    strictyaml
-+    tabulate
-+    ttfautohint-py
 +    ufomerge
-+    unidecode
-+    vharfbuzz
-+    vttlib
-+  ] ++ fonttools.optional-dependencies.ufo ++ fontmake.optional-dependencies.json;
++    fontmake
++    glyphslib
++    ttfautohint-py
++    ufo2ft
++    gftools
++    fontbakery
++    diffenator2
++    chevron
++    sh
++  ] ++ gftools.optional-dependencies.qa;
 +
-+  optional-dependencies = {
-+    qa = [
-+      diffenator2
-+      fontbakery
-+      pycairo
-+    ];
-+    test = [
-+      black
-+      pytest
-+    ];
-+  };
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  disabledTestPaths = [
-+    # Wants none exsiting module
-+    "bin/test_args.py"
-+    # Requires internet
-+    "tests/push/test_items.py"
-+    "tests/test_gfgithub.py"
-+    "tests/test_usage.py"
-+    "tests/push/test_servers.py"
-+    # Can't find directory
-+    "tests/test_builder.py"
-+    "tests/test_dependencies.py"
-+    "tests/test_fix.py"
++  pythonImportsCheck = [
++    "notobuilder"
++    "notoqa"
 +  ];
 +
-+  pythonImportsCheck = [ "gftools" ];
++  passthru.updateScript = unstableGitUpdater { };
 +
-+  meta = with lib; {
-+    description = "Misc tools for working with the Google Fonts library";
-+    homepage = "https://github.com/googlefonts/gftools";
-+    changelog = "https://github.com/googlefonts/gftools/releases/tag/v${version}";
-+    license = licenses.asl20;
-+    mainProgram = "gftools";
-+    maintainers = with maintainers; [ jopejoe1 ];
++  meta = {
++    description = "Python module for building Noto fonts";
++    homepage = "https://github.com/notofonts/notobuilder";
++    license = lib.licenses.unfree;
++    maintainers = with lib.maintainers; [ jopejoe1 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index ab9f2a0071da..a78ea9ad7291 100644
+index a78ea9ad7291..7eef728999cd 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -4979,6 +4979,8 @@ self: super: with self; {
+@@ -9294,6 +9294,8 @@ self: super: with self; {
+     inherit (pkgs) notmuch;
+   };
  
-   gfsubsets = callPackage ../development/python-modules/gfsubsets { };
- 
-+  gftools = callPackage ../development/python-modules/gftools { };
++  notobuilder = callPackage ../development/python-modules/notobuilder { };
 +
-   gguf = callPackage ../development/python-modules/gguf { };
+   nototools = callPackage ../development/python-modules/nototools { };
  
-   ghapi = callPackage ../development/python-modules/ghapi { };
+   notus-scanner = callPackage ../development/python-modules/notus-scanner { };

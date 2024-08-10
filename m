@@ -1,15 +1,17 @@
-From: "emilylange" <emilylange@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] ungoogled-chromium: 127.0.6533.88-1 -> 127.0.6533.99-1
-Date: Sat, 10 Aug 2024 21:58:38 +0000
-Message-ID: <333718.merged.1723327118@nixpkgs.nixlore.dev>
-In-Reply-To: <333718@nixpkgs.nixlore.dev>
-References: <333718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mill: 0.11.10 -> 0.11.11
+Date: Sat, 10 Aug 2024 21:59:36 +0000
+Message-ID: <333607.r2231696722@nixpkgs.nixlore.dev>
+In-Reply-To: <333607@nixpkgs.nixlore.dev>
+References: <333607@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333718
-X-GitHub-Login: emilylange
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333607#pullrequestreview-2231696722
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 3516193c353f3598b444c91d8025429622df0e27.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

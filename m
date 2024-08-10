@@ -1,40 +1,51 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Buttars" <Buttars@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dvc-task: disable flaky test
-Date: Sat, 10 Aug 2024 21:29:28 +0000
-Message-ID: <333773.c2282281825@nixpkgs.nixlore.dev>
-In-Reply-To: <333773@nixpkgs.nixlore.dev>
-References: <333773@nixpkgs.nixlore.dev>
+Subject: Build failure: taskwarrior3
+Date: Sat, 10 Aug 2024 21:29:29 +0000
+Message-ID: <333777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333773#issuecomment-2282281825
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333777
+X-GitHub-Login: Buttars
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333773` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
 
-  22 packages built:
+Steps to reproduce the behavior:
+1. nix-shell -p taskwarrior3
 
-- dvc (python312Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python312Packages.dvc.dist)
-- python311Packages.dvc
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvc-task
-- python311Packages.dvc-task.dist
-- python311Packages.dvc.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-gdrive.dist
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-hdfs.dist
-- python312Packages.dvc-task
-- python312Packages.dvc-task.dist
-- python312Packages.dvclive
-- python312Packages.dvclive.dist
+### Build log
+https://gist.github.com/Buttars/b524dadd042c4ea1a81c2c61a7b2773b
+
+### Additional context
+
+### Notify maintainers
+
+@marcweber @oxalica @mlaradji
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[~cf/nix-config]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.35, NixOS, 24.11 (Vicuna), 24.11.20240804.cb9a96f`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/store/4cpakzyvfw1rmm9v5i3387x6jd2h1v86-source`
+
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333777

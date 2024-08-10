@@ -1,29 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add aiosonic and onecache dependency
-Date: Sat, 10 Aug 2024 07:54:32 +0000
-Message-ID: <332808.rc1712592433@nixpkgs.nixlore.dev>
-In-Reply-To: <332808.patch.e7c47c701bdd@nixpkgs.nixlore.dev>
-References: <332808@nixpkgs.nixlore.dev> <332808.patch.e7c47c701bdd@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] nixos/systemd-boot: Add reboot-for-bitlocker support
+Date: Sat, 10 Aug 2024 08:02:39 +0000
+Message-ID: <332702.r2231387205@nixpkgs.nixlore.dev>
+In-Reply-To: <332702@nixpkgs.nixlore.dev>
+References: <332702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#discussion_r1712592433
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332702#pullrequestreview-2231387205
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiosonic/default.nix b/pkgs/development/python-modules/aiosonic/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +
-> +  checkPhase = ''
-> +    export HOME="$(mktemp -d)"
-> +    poetry install
-> +    poetry run pytest --cov-append
-> +  '';
-> +
-> +  meta = with lib; {
+Approved.
 
-```suggestion
-  meta = {
-```
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>

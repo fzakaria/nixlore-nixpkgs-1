@@ -1,17 +1,17 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bilibili: refactor
-Date: Sat, 10 Aug 2024 00:52:04 +0000
-Message-ID: <332733.c2278915465@nixpkgs.nixlore.dev>
-In-Reply-To: <332733@nixpkgs.nixlore.dev>
-References: <332733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] rustPlatform.fetchCargoTarball: support pname+version
+Date: Sat, 10 Aug 2024 01:47:03 +0000
+Message-ID: <332975.c2278932105@nixpkgs.nixlore.dev>
+In-Reply-To: <332975@nixpkgs.nixlore.dev>
+References: <332975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332733#issuecomment-2278915465
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332975#issuecomment-2278932105
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SigmaSquadron @kashw2  Please hold on. I recieve a hash mismatch during `nixpkgs-review`. Anyway, let's update to the newest version by the way.
+Funnily enough, it seem like there's several packages that already _assumed_ that `fetchCargoTarball` could accept `pname`+`version`, resulting in hash mismatches after this PR. Therefore, to preserve this as a zero-rebuild PR, I'd have to not-pass those attrs in those cases.
 
-Update: too many rebuilds here. I won't test until electron appears in the binary cache.
+Someone actually almost noticed this in `python312Packages.datafusion` but didn't seem to understand why.

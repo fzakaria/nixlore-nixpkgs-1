@@ -1,54 +1,49 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "sugar700-old" <sugar700-old@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ffmpeg: add shine option
-Date: Sat, 10 Aug 2024 12:30:33 +0000
-Message-ID: <333671.patch.911869feaf62@nixpkgs.nixlore.dev>
-In-Reply-To: <333671@nixpkgs.nixlore.dev>
-References: <333671@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] snes9x: fix EGL loading in Wayland
+Date: Sat, 10 Aug 2024 12:32:27 +0000
+Message-ID: <333672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333671/commits/911869feaf621141647213c90f33ed76a3035e12
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333672
+X-GitHub-Login: sugar700-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/ffmpeg/generic.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/ffmpeg/generic.nix b/pkgs/development/libraries/ffmpeg/generic.nix
-index 6d76cf7cdcae..95e1dc1b6427 100644
---- a/pkgs/development/libraries/ffmpeg/generic.nix
-+++ b/pkgs/development/libraries/ffmpeg/generic.nix
-@@ -100,6 +100,7 @@
- , withSamba ? withFullDeps && !stdenv.isDarwin && withGPLv3 # Samba protocol
- , withSdl2 ? withSmallDeps
- , withShaderc ? withFullDeps && !stdenv.isDarwin && lib.versionAtLeast version "5.0"
-+, withShine ? withFullDeps # Fixed-point MP3 encoding
- , withSnappy ? withFullDeps # Snappy compression, needed for hap encoding
- , withSoxr ? withHeadlessDeps # Resampling via soxr
- , withSpeex ? withHeadlessDeps # Speex de/encoder
-@@ -297,6 +298,7 @@
- , samba
- , SDL2
- , shaderc
-+, shine
- , snappy
- , soxr
- , speex
-@@ -661,6 +663,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ] ++ optionals (versionAtLeast version "5.0") [
-     (enableFeature withShaderc "libshaderc")
-   ] ++ [
-+    (enableFeature withShine "libshine")
-     (enableFeature withSnappy "libsnappy")
-     (enableFeature withSoxr "libsoxr")
-     (enableFeature withSpeex "libspeex")
-@@ -801,6 +804,7 @@ stdenv.mkDerivation (finalAttrs: {
-   ++ optionals withSamba [ samba ]
-   ++ optionals withSdl2 [ SDL2 ]
-   ++ optionals withShaderc [ shaderc ]
-+  ++ optionals withShine [ shine ]
-   ++ optionals withSnappy [ snappy ]
-   ++ optionals withSoxr [ soxr ]
-   ++ optionals withSpeex [ speex ]
+snes9x is currently completely broken in wayland environments (where `WAYLAND_DISPLAY` is set), this fixes that issue by making sure correct libraries are loaded.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333672
+base-commit: d5e712870ff79873affc4788007a4f14ef04db02

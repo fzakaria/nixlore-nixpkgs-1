@@ -1,21 +1,19 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stats: build from source
-Date: Sat, 10 Aug 2024 11:36:47 +0000
-Message-ID: <333546.c2281207024@nixpkgs.nixlore.dev>
-In-Reply-To: <333546@nixpkgs.nixlore.dev>
-References: <333546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanidm: 1.2.3 -> 1.3.2
+Date: Sat, 10 Aug 2024 11:48:30 +0000
+Message-ID: <333366.c2281263893@nixpkgs.nixlore.dev>
+In-Reply-To: <333366@nixpkgs.nixlore.dev>
+References: <333366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333546#issuecomment-2281207024
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333366#issuecomment-2281263893
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Unfortunately, that did not work *(I got same error)* **but** I added `swift swiftPackages.swift-docc swiftPackages.Foundation` to `nativeBuildInputs` and got a different error:
+> Looks like the test is broken.
 
-```console
-./Stats-bkfkssqxiuvzqubnwpwicsycxaul/Build/Intermediates/Stats.build/Release/Kit.build/DerivedSources/Kit-Swift.h ./Stats-bkfkssqxiuvzqubnwpwicsycxaul/Build/Intermediates/Stats.build/Release/Kit.build/Objects-normal/arm64/Kit-Swift.h
-```
+No, ofborg just struggles with these tests. 
 
-I also added `export SWIFT_LIBRARY_PATH=${swift.swift.lib}/${swift.swiftModuleSubdir}` which got rid of `warning: unable to find Swift libraries`
+I’m also inclined to remove the security flag since the issue was introduced in 1.3.0 so we’ve yet to ship the affected version.

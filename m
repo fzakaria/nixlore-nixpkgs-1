@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] filebot: 5.1.3 -> 5.1.4
-Date: Sat, 10 Aug 2024 22:37:39 +0000
-Message-ID: <333382.c2282301916@nixpkgs.nixlore.dev>
-In-Reply-To: <333382@nixpkgs.nixlore.dev>
-References: <333382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cvc5: 1.1.2 -> 1.2.0
+Date: Sat, 10 Aug 2024 22:37:52 +0000
+Message-ID: <333332.merged.1723329472@nixpkgs.nixlore.dev>
+In-Reply-To: <333332@nixpkgs.nixlore.dev>
+References: <333332@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333382#issuecomment-2282301916
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333332
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #333786
+Merged into master as 6564ac0e411226493604200843f77df8f6dad6cd.

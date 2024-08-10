@@ -1,17 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pygmo: 2.19.6 -> 2.19.7
-Date: Sat, 10 Aug 2024 15:12:39 +0000
-Message-ID: <333591.r2231464663@nixpkgs.nixlore.dev>
-In-Reply-To: <333591@nixpkgs.nixlore.dev>
-References: <333591@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] whatsie: init at 4.15.5
+Date: Sat, 10 Aug 2024 15:12:40 +0000
+Message-ID: <333700.rc1712661005@nixpkgs.nixlore.dev>
+In-Reply-To: <333700.r2231462597@nixpkgs.nixlore.dev>
+References: <333700@nixpkgs.nixlore.dev> <333700.r2231462597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333591#pullrequestreview-2231464663
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333700#discussion_r1712661005
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/applications/networking/instant-messengers/whatsie/default.nix b/pkgs/applications/networking/instant-messengers/whatsie/default.nix
+> @@ -0,0 +1,52 @@
+> [...]
+> +  '';
+> +
+> +  buildPhase = ''
+> +    export QT_WEBENGINE_ICU_DATA_DIR=${qtwebengine.out}/resources
+> +    make -j $(nproc)
+> +  '';
+> +
+> +  installPhase = ''
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+Do not forget `runHook`s

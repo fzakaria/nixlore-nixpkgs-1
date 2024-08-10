@@ -1,15 +1,15 @@
 From: "yliceee" <yliceee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] Merge #331589: pahole: fix clang kernel build
-Date: Sat, 10 Aug 2024 22:37:26 +0000
-Message-ID: <333784.patch.25a5e57128cc@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] Merge pull request #332732 from K900/mesa-vcn-fix
+Date: Sat, 10 Aug 2024 22:37:27 +0000
+Message-ID: <333784.patch.a1ebb549032d@nixpkgs.nixlore.dev>
 In-Reply-To: <333784@nixpkgs.nixlore.dev>
 References: <333784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/25a5e57128ccf6eb3884b3e8d0cac83ca455148b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/a1ebb549032ddd73baa2f4a3fb499aabdea2c191
 X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 25a5e57128ccf6eb3884b3e8d0cac83ca455148b is a merge and has no patch of its own.]
+[nixlore: commit a1ebb549032ddd73baa2f4a3fb499aabdea2c191 is a merge and has no patch of its own.]

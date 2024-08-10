@@ -1,17 +1,17 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests.quake3: fix build timeout
-Date: Sat, 10 Aug 2024 21:22:41 +0000
-Message-ID: <333763.r2231688909@nixpkgs.nixlore.dev>
-In-Reply-To: <333763@nixpkgs.nixlore.dev>
-References: <333763@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bash-language-server: fix broken package
+Date: Sat, 10 Aug 2024 21:23:16 +0000
+Message-ID: <333701.c2282280673@nixpkgs.nixlore.dev>
+In-Reply-To: <333701@nixpkgs.nixlore.dev>
+References: <333701@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333763#pullrequestreview-2231688909
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333701#issuecomment-2282280673
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Without this this PR, the package is built, but the executable fails to start. I incorporated your recommendations.
 
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+OK I see now what you are talking about. How did you manage to find out the `pnpm compile server` command? I wonder if the documentation for pnpm could be improved...

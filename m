@@ -1,15 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pnpm_9: 9.6.0 -> 9.7.0
-Date: Sat, 10 Aug 2024 09:20:42 +0000
-Message-ID: <332966.merged.1723281642@nixpkgs.nixlore.dev>
-In-Reply-To: <332966@nixpkgs.nixlore.dev>
-References: <332966@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitrise: init at 2.19.0
+Date: Sat, 10 Aug 2024 09:24:37 +0000
+Message-ID: <332816.c2280573525@nixpkgs.nixlore.dev>
+In-Reply-To: <332816@nixpkgs.nixlore.dev>
+References: <332816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332966
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332816#issuecomment-2280573525
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e2c919dc33944704767288a8c0ce05822d3bc58c.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4388

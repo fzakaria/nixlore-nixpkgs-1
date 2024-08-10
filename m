@@ -1,35 +1,29 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] singularity-tools: miscellaneous fixes
-Date: Sat, 10 Aug 2024 02:20:56 +0000
-Message-ID: <332437.rc1712488770@nixpkgs.nixlore.dev>
-In-Reply-To: <332437.rc1712428150@nixpkgs.nixlore.dev>
-References: <332437@nixpkgs.nixlore.dev> <332437.rc1712428150@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/borgmatic: change the default value
+Date: Sat, 10 Aug 2024 07:42:58 +0000
+Message-ID: <332162.rc1712583792@nixpkgs.nixlore.dev>
+In-Reply-To: <332162.patch.4a03ff8bc892@nixpkgs.nixlore.dev>
+References: <332162@nixpkgs.nixlore.dev> <332162.patch.4a03ff8bc892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332437#discussion_r1712488770
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332162#discussion_r1712583792
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
-> @@ -105,14 +122,14 @@ rec {
->  
->              # Create runScript and link shell
->              if [ ! -e bin/sh ]; then
-> -              ln -s ${runtimeShell} bin/sh
-> +              ln -s ${lib.getExe bashInteractive} bin/sh
+> diff --git a/nixos/modules/services/backup/borgmatic.nix b/nixos/modules/services/backup/borgmatic.nix
+> @@ -26,17 +26,17 @@ let
+> [...]
+>      options = {
+>        source_directories = mkOption {
+> -        type = nullOr (listOf str);
+> -        default = null;
+> +        type = listOf str;
+> +        default = [];
+>          description = ''
+>            List of source directories and files to backup. Globs and tildes are
 
-`runtimeShell` is provided by `runtimeShellPackage` (i.e., `bash`). Current implementation links `runtimeShell` to container's `/bin/sh`, which is then executed by `runscript`.
-
-When calling `apptainer run` or `singularity run`, it executes `runscript` and starts a (supposedly) interactive session. Due to the lack of line-editing functionality of the non-interacive `bash`, control characters, including arrow keys, are not handled correctly.
-
-This change solves this problem by linking to `/bin/sh` `bashInteractive` instead, the way NixOS does by default.
-
-You can see the difference by running
-
-```sh
-apptainer run "$(nix-build -A apptainer.tests.image-hello-cowsay)"
+```suggestion
+          Required list of source directories and files to backup. Globs and tildes are
 ```
-
-Before and after this change.

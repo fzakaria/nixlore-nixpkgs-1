@@ -1,33 +1,19 @@
-From: "Austin Horstman" <khaneliman12@gmail.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vimPlugins.markview-nvim: add nvim-web-devicons dependency
-Date: Sat, 10 Aug 2024 02:44:10 +0000
-Message-ID: <333587.patch.9d75f2a0a9a1@nixpkgs.nixlore.dev>
-In-Reply-To: <333587@nixpkgs.nixlore.dev>
-References: <333587@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] git-spice: 0.3.1 -> 0.4.0
+Date: Sat, 10 Aug 2024 02:47:12 +0000
+Message-ID: <333576.c2278950538@nixpkgs.nixlore.dev>
+In-Reply-To: <333576@nixpkgs.nixlore.dev>
+References: <333576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333587/commits/9d75f2a0a9a11ff48242d18748ce4c8f64cbf046
-X-GitHub-Login: khaneliman
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333576#issuecomment-2278950538
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/editors/vim/plugins/overrides.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+Result of `nixpkgs-review pr 333576` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
-index 5d87976bd37f..cbc2dda5a9b8 100644
---- a/pkgs/applications/editors/vim/plugins/overrides.nix
-+++ b/pkgs/applications/editors/vim/plugins/overrides.nix
-@@ -1054,6 +1054,10 @@
-       '';
-     };
- 
-+  markview-nvim = super.markview-nvim.overrideAttrs {
-+    dependencies = with self; [ nvim-web-devicons ];
-+  };
-+
-   mason-lspconfig-nvim = super.mason-lspconfig-nvim.overrideAttrs {
-     dependencies = with self; [ mason-nvim nvim-lspconfig ];
-   };
+  1 package built:
+
+- git-spice

@@ -1,15 +1,15 @@
-From: "Mindavi" <Mindavi@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] moc: 2.5.2 -> 2.6-alpha3-unstable-2019-09-14
-Date: Sat, 10 Aug 2024 08:33:12 +0000
-Message-ID: <331634.merged.1723278792@nixpkgs.nixlore.dev>
-In-Reply-To: <331634@nixpkgs.nixlore.dev>
-References: <331634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] raycast: 1.79.0 -> 1.80.0
+Date: Sat, 10 Aug 2024 10:06:38 +0000
+Message-ID: <331776.merged.1723284398@nixpkgs.nixlore.dev>
+In-Reply-To: <331776@nixpkgs.nixlore.dev>
+References: <331776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331634
-X-GitHub-Login: Mindavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331776
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bfbf2d45f330d848417c946c0094d826338a7517.
+Merged into release-24.05 as 3166cc1bbab33beb8903c949ed7d9717eaa061fc.

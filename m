@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] elfutils: fix header colliding with binary in llvm
-Date: Sat, 10 Aug 2024 23:07:50 +0000
-Message-ID: <331192.c2282307915@nixpkgs.nixlore.dev>
-In-Reply-To: <331192@nixpkgs.nixlore.dev>
-References: <331192@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gitbutler: 0.12.7 -> 0.12.16
+Date: Sat, 10 Aug 2024 23:10:26 +0000
+Message-ID: <331366.merged.1723331426@nixpkgs.nixlore.dev>
+In-Reply-To: <331366@nixpkgs.nixlore.dev>
+References: <331366@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331192#issuecomment-2282307915
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331366
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+Merged into master as 4b2abd87acddfafcdde5ba305054d6678d6d6577.

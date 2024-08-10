@@ -1,25 +1,32 @@
-From: "SpidFightFR" <SpidFightFR@users.noreply.github.com>
+From: "Green-D-683" <Green-D-683@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_clolcat_1.1_=E2=86=92_lolcat-c_1.5?=
-Date: Sat, 10 Aug 2024 02:20:44 +0000
-Message-ID: <333577.c2278943489@nixpkgs.nixlore.dev>
-In-Reply-To: <333577@nixpkgs.nixlore.dev>
-References: <333577@nixpkgs.nixlore.dev>
+Subject: Package request: X-Air-Edit
+Date: Sat, 10 Aug 2024 02:22:46 +0000
+Message-ID: <333580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333577#issuecomment-2278943489
-X-GitHub-Login: SpidFightFR
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333580
+X-GitHub-Login: Green-D-683
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Hey @SpidFightFR! As this is a different package, I don't think it's appropriate to just update `clolcat` to `lolcat-c`. We can add a new package (as noted in your comment), and _possibly_ remove `clolcat`.
-> 
-> Please note that:
-> 
-> 1. There is an open PR to add `lolcat-c` to nixpkgs (#225482).
-> 2. There were some discussions on the existence of multiple lolcats (https://github.com/NixOS/nixpkgs/issues/258479#issuecomment-1742486263).
+**Project description**
 
-Hey thanks for your answer, and the links!
+X-Air-Edit is the official companion application for Behringer's X-Air line of mixers.
 
-I subbed to the first pr, although it seems stalled...
-Should i close this issue in the meantime?
+**Metadata**
+
+* homepage URL: https://www.behringer.com/series.html?category=R-BEHRINGER-XAIRSERIES <https://www.behringer.com/series.html?category=R-BEHRINGER-XAIRSERIES>
+* source URL: https://mediadl.musictribe.com/download/software/behringer/XAIR/1.8.1/X-AIR-Edit_LINUX_1.8.1.tar.gz <https://mediadl.musictribe.com/download/software/behringer/XAIR/1.8.1/X-AIR-Edit_LINUX_1.8.1.tar.gz>
+* license: unfree
+* platforms: linux
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333580

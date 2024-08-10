@@ -1,90 +1,92 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python3Packages.vttlib: init at 0.12.0
-Date: Sat, 10 Aug 2024 15:25:24 +0000
-Message-ID: <333709.patch.dc997637aebe@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python3Packages.bumpfontversion: init at 0.4.0
+Date: Sat, 10 Aug 2024 15:25:25 +0000
+Message-ID: <333709.patch.1b3f672a3f7b@nixpkgs.nixlore.dev>
 In-Reply-To: <333709@nixpkgs.nixlore.dev>
 References: <333709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333709/commits/dc997637aebe7f9da5dda1219187c3926223ff9e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333709/commits/1b3f672a3f7bd691b0c5c52820e9bf9aae7ad5a8
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/vttlib/default.nix         | 51 +++++++++++++++++++
+ .../bumpfontversion/default.nix               | 53 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/vttlib/default.nix
+ 2 files changed, 55 insertions(+)
+ create mode 100644 pkgs/development/python-modules/bumpfontversion/default.nix
 
-diff --git a/pkgs/development/python-modules/vttlib/default.nix b/pkgs/development/python-modules/vttlib/default.nix
+diff --git a/pkgs/development/python-modules/bumpfontversion/default.nix b/pkgs/development/python-modules/bumpfontversion/default.nix
 new file mode 100644
-index 000000000000..d90b9c3c3bfd
+index 000000000000..8ee90f9795a5
 --- /dev/null
-+++ b/pkgs/development/python-modules/vttlib/default.nix
-@@ -0,0 +1,51 @@
++++ b/pkgs/development/python-modules/bumpfontversion/default.nix
+@@ -0,0 +1,53 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
-+  pytestCheckHook,
-+  setuptools,
-+  setuptools-scm,
++  pythonRelaxDepsHook,
++  poetry-core,
 +  fonttools,
-+  pyparsing,
++  openstep-plist,
 +  ufolib2,
-+  ufo2ft,
++  glyphslib,
++  bump2version,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "vttlib";
-+  version = "0.12.0";
++  pname = "bumpfontversion";
++  version = "0.4.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "daltonmaag";
-+    repo = "vttLib";
-+    rev = "v${version}";
-+    hash = "sha256-ChsuzeFRQFDYGlAE4TWzE+et7yGLOfha1VqGcOdayOs=";
++    owner = "simoncozens";
++    repo = "bumpfontversion";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-qcKZGv/KeeSRBq4SdnuZlurp0CUs40iEQjw9/1LltUg=";
 +  };
 +
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail 'poetry>=' 'poetry-core>=' \
++      --replace-fail 'poetry.masonry.api' 'poetry.core.masonry.api'
++  '';
++
++  nativeBuildInputs = [ pythonRelaxDepsHook ];
++
++  pythonRelaxDeps = [ "glyphslib" ];
++
++  build-system = [ poetry-core ];
 +
 +  dependencies = [
 +    fonttools
-+    pyparsing
++    openstep-plist
 +    ufolib2
++    glyphslib
++    bump2version
 +  ];
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    ufo2ft
-+  ];
-+
-+  pythonImportsCheck = [ "vttLib" ];
 +
 +  meta = {
-+    description = "Dump, merge and compile Visual TrueType data in UFO3 with FontTools";
-+    homepage = "https://github.com/daltonmaag/vttLib";
-+    changelog = "https://github.com/daltonmaag/vttLib/releases/tag/v${version}";
-+    license = lib.licenses.mit;
++    description = "Version-bump your font sources";
++    homepage = "https://github.com/simoncozens/bumpfontversion";
++    license = lib.licenses.asl20;
++    mainProgram = "bumpfontversion";
 +    maintainers = with lib.maintainers; [ jopejoe1 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 0407a0f6aeb8..704555f8ec11 100644
+index 704555f8ec11..ab9f2a0071da 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17391,6 +17391,8 @@ self: super: with self; {
-     enablePython = true;
-   });
+@@ -1897,6 +1897,8 @@ self: super: with self; {
  
-+  vttlib = callPackage ../development/python-modules/vttlib { };
+   bump2version = callPackage ../development/python-modules/bump2version { };
+ 
++  bumpfontversion = callPackage ../development/python-modules/bumpfontversion { };
 +
-   vulcan-api = callPackage ../development/python-modules/vulcan-api { };
+   bumps = callPackage ../development/python-modules/bumps { };
  
-   vultr = callPackage ../development/python-modules/vultr { };
+   bunch = callPackage ../development/python-modules/bunch { };

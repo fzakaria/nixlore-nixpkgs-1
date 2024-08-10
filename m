@@ -1,22 +1,15 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pico-sdk: 1.5.1 -> 2.0.0
-Date: Sat, 10 Aug 2024 15:00:49 +0000
-Message-ID: <333345.rc1712659588@nixpkgs.nixlore.dev>
-In-Reply-To: <333345.patch.4e32fc40570e@nixpkgs.nixlore.dev>
-References: <333345@nixpkgs.nixlore.dev> <333345.patch.4e32fc40570e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] goa: 3.18.0 -> 3.18.2
+Date: Sat, 10 Aug 2024 15:00:54 +0000
+Message-ID: <333554.merged.1723302054@nixpkgs.nixlore.dev>
+In-Reply-To: <333554@nixpkgs.nixlore.dev>
+References: <333554@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333345#discussion_r1712659588
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333554
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/pico-sdk/default.nix b/pkgs/development/libraries/pico-sdk/default.nix
-> @@ -24,7 +24,7 @@ stdenv.mkDerivation (finalAttrs: {
->      hash = if (withSubmodules) then
->        "sha256-GY5jjJzaENL3ftuU5KpEZAmEZgyFRtLwGVg3W1e/4Ho="
-
-This other `withSubmodules` hash is now
-
-`sha256-fVSpBVmjeP5pwkSPhhSCfBaEr/FEtA82mQOe/cHFh0A=`
+Merged into master as ac47a18d5bec04451476417e7da18b4ae98da21e.

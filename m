@@ -1,17 +1,18 @@
-From: "inclyc" <inclyc@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixd: 2.3.0 -> 2.3.1
-Date: Sat, 10 Aug 2024 09:45:50 +0000
-Message-ID: <332999.r2231410865@nixpkgs.nixlore.dev>
-In-Reply-To: <332999@nixpkgs.nixlore.dev>
-References: <332999@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitrise: init at 2.19.0
+Date: Sat, 10 Aug 2024 09:47:00 +0000
+Message-ID: <332816.r2231410313@nixpkgs.nixlore.dev>
+In-Reply-To: <332816@nixpkgs.nixlore.dev>
+References: <332816@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332999#pullrequestreview-2231410865
-X-GitHub-Login: inclyc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332816#pullrequestreview-2231410313
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Changes requested.
 
-Reviewed-by: inclyc <inclyc@users.noreply.github.com>
+Thanks for your contribution!
+Just a few suggestions. Please also be sure to separate your change to `maintainer-list.nix` to a commit `maintainers: add ofalvai` and  re-arrange the order, so that commit will come first.

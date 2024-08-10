@@ -1,49 +1,53 @@
-From: "Gabriella Gonzalez" <GenuineGabriella@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] Fix support for the empty shell argument
-Date: Sat, 10 Aug 2024 18:17:51 +0000
-Message-ID: <333744.patch.f9f41ceaeaef@nixpkgs.nixlore.dev>
-In-Reply-To: <333744@nixpkgs.nixlore.dev>
-References: <333744@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/16] home-assistant: 2024.8.0 -> 2024.8.1
+Date: Sat, 10 Aug 2024 18:21:40 +0000
+Message-ID: <333745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333744/commits/f9f41ceaeaeff6b9507661b7bd7cac3a72de7f7d
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333745
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-… as caught by @infinisil
----
- lib/strings.nix    | 2 +-
- lib/tests/misc.nix | 5 +++++
- 2 files changed, 6 insertions(+), 1 deletion(-)
+https://github.com/zigpy/zha/releases/tag/0.0.30
+https://github.com/fredrike/pydaikin/releases/tag/v2.13.2
+https://github.com/homewizard/python-homewizard-energy/releases/tag/v6.2.0
+https://github.com/airgradienthq/python-airgradient/releases/tag/v0.8.0
+https://github.com/cnico/dio-chacon-wifi-api/compare/v1.1.0...v1.2.0
+https://github.com/home-assistant/core/releases/tag/2024.8.1x
+## Description of changes
 
-diff --git a/lib/strings.nix b/lib/strings.nix
-index bb792a26666f..54a5b9c67434 100644
---- a/lib/strings.nix
-+++ b/lib/strings.nix
-@@ -1056,7 +1056,7 @@ rec {
-     let
-       string = toString arg;
-     in
--      if match "[[:alnum:],._+:@%/-]*" string == null
-+      if match "[[:alnum:],._+:@%/-]+" string == null
-       then "'${replaceStrings ["'"] ["'\\''"] string}'"
-       else string;
- 
-diff --git a/lib/tests/misc.nix b/lib/tests/misc.nix
-index cd365940d174..7445c634558c 100644
---- a/lib/tests/misc.nix
-+++ b/lib/tests/misc.nix
-@@ -475,6 +475,11 @@ runTests {
-     expected = "'esc'\\''ape\nme'";
-   };
- 
-+  testEscapeShellArgEmpty = {
-+    expr = strings.escapeShellArg "";
-+    expected = "''";
-+  };
-+
-   testEscapeShellArgs = {
-     expr = strings.escapeShellArgs ["one" "two three" "four'five"];
-     expected = "one 'two three' 'four'\\''five'";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333745
+base-commit: 45080a955932de96b78c631fe9b3518a4e7bf8a8

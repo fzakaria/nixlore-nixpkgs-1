@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] helmfile: 0.167.0 -> 0.167.1
-Date: Sat, 10 Aug 2024 17:54:25 +0000
-Message-ID: <333741.patch.5b3227f224ba@nixpkgs.nixlore.dev>
-In-Reply-To: <333741@nixpkgs.nixlore.dev>
-References: <333741@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] nixos/incus: add incus-only vm and container images
+Date: Sat, 10 Aug 2024 17:55:59 +0000
+Message-ID: <333730.c2282227102@nixpkgs.nixlore.dev>
+In-Reply-To: <333730@nixpkgs.nixlore.dev>
+References: <333730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333741/commits/5b3227f224ba1f1918e66442fcd7118c8cbcc592
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333730#issuecomment-2282227102
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/helmfile/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> > I'm happy to help keep LXD going - I don't think I've got all the skills required to carry it on my own, but I'll give it a shot, and perhaps a ping when things are changing in Incus might help? 🙂
+> 
+> 
+> 
+> The LXD module is likely already missing Incus improvements and fixes. I have not been adding them along with Incus and have not seen anybody else do so either. AFAIK LXD is still at the same point as when I forked the Incus modules. It’s enough work to keep two releases of Incus happy. 
+> 
+> 
+> 
+> Honestly I can’t imagine many people are still using the nixos LXD. Since LXD cannot access the LXC image server it makes little sense outside of users of Ubuntu, and those users are running LXD on Ubuntu. I know there was an effort to add a Canonical third party distro image server, but last I’d seen a couple months ago that hadn’t progressed. That had left users with having to build manually anything besides Ubuntu, which means an even smaller pool of users motivated enough to stick with LXD. 
 
-diff --git a/pkgs/applications/networking/cluster/helmfile/default.nix b/pkgs/applications/networking/cluster/helmfile/default.nix
-index 5588fbdeb6a2..5f19c5697f5a 100644
---- a/pkgs/applications/networking/cluster/helmfile/default.nix
-+++ b/pkgs/applications/networking/cluster/helmfile/default.nix
-@@ -8,16 +8,16 @@
- 
- buildGoModule rec {
-   pname = "helmfile";
--  version = "0.167.0";
-+  version = "0.167.1";
- 
-   src = fetchFromGitHub {
-     owner = "helmfile";
-     repo = "helmfile";
-     rev = "v${version}";
--    hash = "sha256-a3HkpnO54NtaYhQsCXye2aWKhMq8mRj1nnevwK/4RZs=";
-+    hash = "sha256-v5H5CQtLUmWCAh1Fhnf63gObxz3Wchpczi4gsPOh2ps=";
-   };
- 
--  vendorHash = "sha256-2d0B/qq0uERCFgTJDxvhc2FWQ/ffODbD1Z6aFWHX0Ew=";
-+  vendorHash = "sha256-QVFCPTGhYcCya9MGtj0vVZ3BJCcJeaxENrrJVef0H4Y=";
- 
-   proxyVendor = true; # darwin/linux hash mismatch
- 
+The Canonical image server is up and running and has been for a couple of months now - so everything is still working pretty well. I for one use it daily, as do a few others I know. I'll try to encourage some other folks to help out, too.

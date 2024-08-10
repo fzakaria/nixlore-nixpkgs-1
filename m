@@ -1,15 +1,15 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nelua: 0-unstable-2024-06-16 -> 0-unstable-2024-08-04
-Date: Sat, 10 Aug 2024 16:02:36 +0000
-Message-ID: <333178.merged.1723305756@nixpkgs.nixlore.dev>
-In-Reply-To: <333178@nixpkgs.nixlore.dev>
-References: <333178@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vault: 1.17.2 -> 1.17.3
+Date: Sat, 10 Aug 2024 16:03:03 +0000
+Message-ID: <333158.merged.1723305783@nixpkgs.nixlore.dev>
+In-Reply-To: <333158@nixpkgs.nixlore.dev>
+References: <333158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333178
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333158
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dfbdc21aeb79c512f1373bf608c917cd20e20cf3.
+Merged into master as cba6348ce7a04980c55f4314cc0b4b301546804d.

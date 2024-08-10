@@ -1,26 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "wineee" <wineee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add aiosonic and onecache dependency
-Date: Sat, 10 Aug 2024 08:26:01 +0000
-Message-ID: <332808.r2231376873@nixpkgs.nixlore.dev>
-In-Reply-To: <332808@nixpkgs.nixlore.dev>
-References: <332808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdg-desktop-portal-cosmic: "unstable-2023-12-07" -> "1.0.0-alpha.1"
+Date: Sat, 10 Aug 2024 09:01:10 +0000
+Message-ID: <332968.merged.1723280470@nixpkgs.nixlore.dev>
+In-Reply-To: <332968@nixpkgs.nixlore.dev>
+References: <332968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#pullrequestreview-2231376873
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332968
+X-GitHub-Login: wineee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Thank you for your PR!
-Don't be intimidated by the number of change requests ;-) . Overall it boils down to:
-- Using `pytestCheckHook`
-- Disabling the tests which require network
-- Adding the test dependencies
-- Removing coverage and black from pytest
-- Small nitpicks
-
-Everything else looks good to me. Please be sure to squash the commits to the corresponding package after you apply those changes.  
-If you have questions, just ask :+1:
+Merged into master as c6da199b7d03a977a0e5acffbe5eede70b5bbefa.

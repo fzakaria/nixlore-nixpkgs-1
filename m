@@ -1,15 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "gBonvenuto" <gBonvenuto@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodePackages."@astrojs/language-server": fix alias
-Date: Sat, 10 Aug 2024 18:56:59 +0000
-Message-ID: <333736.merged.1723316219@nixpkgs.nixlore.dev>
-In-Reply-To: <333736@nixpkgs.nixlore.dev>
-References: <333736@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] (zephyr-sdk): (init 0.16.8)
+Date: Sat, 10 Aug 2024 18:57:30 +0000
+Message-ID: <333752.c2282245938@nixpkgs.nixlore.dev>
+In-Reply-To: <333752@nixpkgs.nixlore.dev>
+References: <333752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333736
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333752#issuecomment-2282245938
+X-GitHub-Login: gBonvenuto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bef98989a27429e1cb9e3d9c25701ba2da742af2.
+This is my first open source contribution ever, I hope I did everything correcty 😀

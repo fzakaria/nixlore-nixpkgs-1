@@ -1,57 +1,35 @@
-From: "sudoforge" <sudoforge@users.noreply.github.com>
+From: "sudoforge" <no-reply@sudoforge.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] git-bug: add maintainer: sudoforge
-Date: Sat, 10 Aug 2024 04:10:25 +0000
-Message-ID: <333599@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] maintainers: add sudoforge
+Date: Sat, 10 Aug 2024 04:10:26 +0000
+Message-ID: <333599.patch.5f16edbb44ab@nixpkgs.nixlore.dev>
+In-Reply-To: <333599@nixpkgs.nixlore.dev>
+References: <333599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333599
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333599/commits/5f16edbb44abb6a905d2f72c15e9be2d506f5e7d
 X-GitHub-Login: sudoforge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I'm a maintainer of `git-bug`, and would like to contribute to nixpkgs by becoming a maintainer of this package.
-
-For verification purposes, my key is available on `keys.openpgp.org`:
-```
-gpg --keyserver hkps://keys.openpgp.org --recv-keys 0xA94F11EEB2E3CE15
-```
-or see [their documentation][0] for pulling it via Tor.
-
-[0]: https://keys.openpgp.org/about/usage#gnupg-tor
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333599
-base-commit: 5cac196164cfb80424c3a252eacdd53ecb046b43
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 0471386a3a87..45347671ee24 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19718,6 +19718,12 @@
+     githubId = 12984845;
+     name = "Subhrajyoti Sen";
+   };
++  sudoforge = {
++    github = "sudoforge";
++    githubId = 3893293;
++    name = "sudoforge";
++    keys = [ { fingerprint = "7EBCE51F278D30AE1C34036341BF61468C327D5A"; } ];
++  };
+   sudosubin = {
+     email = "sudosubin@gmail.com";
+     github = "sudosubin";

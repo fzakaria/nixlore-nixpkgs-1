@@ -1,15 +1,29 @@
 From: "xaverdh" <xaverdh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] tuxedo-drivers: init at 4.6.1
-Date: Sat, 10 Aug 2024 09:36:55 +0000
-Message-ID: <293017.c2280632318@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2024 09:42:28 +0000
+Message-ID: <293017.c2280659792@nixpkgs.nixlore.dev>
 In-Reply-To: <293017@nixpkgs.nixlore.dev>
 References: <293017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017#issuecomment-2280632318
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017#issuecomment-2280659792
 X-GitHub-Login: xaverdh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ah, I think this is upstream commit [bdcebd30983c3f7b2d15e8e26441d33bc5777dfe](https://gitlab.com/tuxedocomputers/development/packages/tuxedo-drivers/-/commit/bdcebd30983c3f7b2d15e8e26441d33bc5777dfe), which started passing through the `MAKEFLAGS`
+You can fix that with the following:
+```diff
+-  makeFlags = kernel.makeFlags ++ [
+-    "KERNELRELEASE=${kernel.modDirVersion}"
+-    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
+-    "INSTALL_MOD_PATH=$(out)"
+-  ];
++  makeFlags = lib.filter
++    (flag: lib.head (lib.strings.splitString "=" flag) != "O")
++    (kernel.makeFlags ++ [
++      "KERNELRELEASE=${kernel.modDirVersion}"
++      "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
++      "INSTALL_MOD_PATH=${placeholder "out"}"
++    ]);
+```

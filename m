@@ -1,28 +1,24 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] [WIP] qt6.wrapQtAppsHook: propagate qtwayland, qtbase; qt6.wrapQtAppsNoGuiHook: init
-Date: Sat, 10 Aug 2024 17:11:26 +0000
-Message-ID: <333012.rc1712676167@nixpkgs.nixlore.dev>
-In-Reply-To: <333012.rc1707319488@nixpkgs.nixlore.dev>
-References: <333012@nixpkgs.nixlore.dev> <333012.rc1707319488@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: mention nixf-tidy in contributing guide
+Date: Sat, 10 Aug 2024 17:16:35 +0000
+Message-ID: <332695.c2282214461@nixpkgs.nixlore.dev>
+In-Reply-To: <332695@nixpkgs.nixlore.dev>
+References: <332695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012#discussion_r1712676167
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695#issuecomment-2282214461
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/qt-6/modules/qtwayland.nix b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
-> @@ -36,4 +37,8 @@ qtModule {
->        sha256 = "sha256-1EIcMj6+yIpqXAGZB3ZbrwRkl4n1o7TVP2SC1Nu1t78=";
->      })
->    ];
-> +
-> +  meta = {
-> +    platforms = lib.subtractLists lib.platforms.darwin lib.platforms.unix;
+I like the link to the draft values! I'd say it's a bit hard to apply it directly here though. When a PR introduces a linter problem:
+- Not having the check means that either:
+  - A reviewer manually complains about it, the author needs to address it (lots of toil for author and reviewer)
+  - It goes unnoticed (no toil)
+- Having the check that only runs in CI:
+  - Author needs to address it only after CI runs (toil only for the author)
+- Having the check also running locally
+  - Author needs to address it, but can do so with immediate feedback (no toil)
 
-> > I don't understand why qtwayland is not available on Darwin in the first place
-> 
-> You are aware that Darwin is not a freedesktop platform and therefore has next to no support for wayland, right?
-
-Yes, but from some reason I always thought that a packages that add `qtwayland` to their `buildInputs` still build on Darwin...
+So the tradeoff with the experimental check is between the chance for lots of toil for the author and reviewer, and guaranteed some toil only for the author. Further complicated by how reviewer time is arguably more of a limited resource.

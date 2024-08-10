@@ -1,64 +1,49 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "vinnymeller" <vinnymeller@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cc-wrapper: do not leak cc.lib
-Date: Sat, 10 Aug 2024 01:25:19 +0000
-Message-ID: <333575.c2278925778@nixpkgs.nixlore.dev>
-In-Reply-To: <333575@nixpkgs.nixlore.dev>
-References: <333575@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] git-spice: 0.3.1 -> 0.4.0
+Date: Sat, 10 Aug 2024 01:25:31 +0000
+Message-ID: <333576@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333575#issuecomment-2278925778
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333576
+X-GitHub-Login: vinnymeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Testing with [test-pr.nix](https://gist.github.com/SomeoneSerge/145b4dd0ecf0b8636b95b93e766dedbc) and [config.nix](https://gist.github.com/SomeoneSerge/00d3e770d378c6132a61922077c29409):
-```console
-❯ nix-build test-pr.nix --arg config "import $HOME/.config/nixpkgs/config.nix" -A torch
-❯ nix-store --query --requisites result/ | grep gcc
-/nix/store/19n33x58jgv6jcqfnm7xna8smmcz47l2-gcc-13.3.0-libgcc
-/nix/store/5k2fkrnnp9w7kjvf7s0ancb5rlnml100-xgcc-13.3.0-libgcc
-/nix/store/pd8xxiyn2xi21fgg9qm7r0qghsk8715k-gcc-13.3.0-libgcc
-/nix/store/bn7pnigb0f8874m6riiw6dngsmdyic1g-gcc-13.3.0-lib
-/nix/store/wqn9w6bb6dxgx2pvpyqpaay1pivfq1m1-gfortran-13.3.0-libgcc
-/nix/store/vyj9gwylsbhf73x6dswzjg3srhnfxqnm-gcc-13.3.0-lib
-❯ nix-build '<nixpkgs>' --arg config "import $HOME/.config/nixpkgs/config.nix" -A python3Packages.torch
-/nix/store/5bzxzhy5djbf86123y2xsymmqpppp3zw-python3.11-torch-2.3.1
-❯ nix-store --query --requisites result/ | grep gcc
-/nix/store/5k2fkrnnp9w7kjvf7s0ancb5rlnml100-xgcc-13.3.0-libgcc
-/nix/store/pd8xxiyn2xi21fgg9qm7r0qghsk8715k-gcc-13.3.0-libgcc
-/nix/store/bn7pnigb0f8874m6riiw6dngsmdyic1g-gcc-13.3.0-lib
-/nix/store/wqn9w6bb6dxgx2pvpyqpaay1pivfq1m1-gfortran-13.3.0-libgcc
-/nix/store/cwvsxmqw1pycrl8x193zkdpj1naxrg4n-gcc-12.3.0-libgcc
-/nix/store/kzx58d5pbb78gnv9s4d62f4r46x9waw9-gcc-12.3.0-lib
-```
-Note how `test-pr.nix` only includes gcc-13, but `<nixpkgs>` results in references both to gcc-12 and gcc-13.
+## Description of changes
 
-Similarly, ldd for `<nixpkgs>` results in:
-```
-❯ ldd result/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so 
-result/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so: /nix/store/kzx58d5pbb78gnv9s4d62f4r46x9waw9-gcc-12.3.0-lib/lib/libstdc++.so.6: version `GLIBCXX_3.4.32' not found (required by /home/ss/Sources/nixpkgs/.worktree/libstdcxx-strikes-again/result/lib/python3.11/site-packages/torch/lib/libc10_cuda.so)
-result/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so: /nix/store/kzx58d5pbb78gnv9s4d62f4r46x9waw9-gcc-12.3.0-lib/lib/libstdc++.so.6: version `GLIBCXX_3.4.32' not found (required by /home/ss/Sources/nixpkgs/.worktree/libstdcxx-strikes-again/result/lib/python3.11/site-packages/torch/lib/libc10.so)
-result/lib/python3.11/site-packages/torch/lib/libtorch_cuda.so: /nix/store/kzx58d5pbb78gnv9s4d62f4r46x9waw9-gcc-12.3.0-lib/lib/libstdc++.so.6: version `GLIBCXX_3.4.32' not found (required by /home/ss/Sources/nixpkgs/.worktree/libstdcxx-strikes-again/result/lib/python3.11/site-packages/torch/lib/libtorch_cpu.so)
-...
-        libstdc++.so.6 => /nix/store/kzx58d5pbb78gnv9s4d62f4r46x9waw9-gcc-12.3.0-lib/lib/libstdc++.so.6 (0x00007f6c30000000)
-...
-```
-The particular (pytorch) regression can be tested with this snippet: https://gist.github.com/SomeoneSerge/68060df5d5cb55f50d7ae7875bf59972
-```console
-❯ nom build -f test-torch.nix --arg nixpkgs '<nixpkgs>'
-test-torch> building '/nix/store/85q0s981ybm9yvsgmkkwdvjlpkapzlvi-test-torch.drv'
-test-torch> Testing nixpkgs=24.11pre-git
-test-torch>   stdenv.cc.cc: gcc-13.3.0
-test-torch>   backednStdenv.cc.cc: gcc-12.3.0
-test-torch> libtorch_cuda.so does not reference stdenv.cc.cc.lib
-test-torch> libtorch_cuda.so has old libstdc++ in DT_RUNPATH: /nix/store/kzx58d5pbb78gnv9s4d62f4r46x9waw9-gcc-12.3.0-lib
-test-torch> libtorch_cuda.so incorrectly loads backendStdenv.cc.cc.lib
-error: builder for '/nix/store/85q0s981ybm9yvsgmkkwdvjlpkapzlvi-test-torch.drv' failed to produce output path for output 'out'
-❯ nom build -f test-torch.nix --arg nixpkgs '<nixpkgs>' --argstr preset opencv4
-test-opencv> building '/nix/store/idv6hj0gk1mrrwirmqmwpx0yhcwcs5kp-test-opencv4.drv'
-test-opencv> Testing nixpkgs=24.11pre-git
-test-opencv>   stdenv.cc.cc: gcc-13.3.0
-test-opencv>   backednStdenv.cc.cc: gcc-12.3.0
-test-opencv> libopencv_cudastereo.so correctly loads stdenv.cc.cc.lib
-```
+Updates git-spice to 0.4.0 ([GitHub release](https://github.com/abhinav/git-spice/releases/tag/v0.4.0))
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333576
+base-commit: aaf406a7eb671f493337689164cc5fefe4379918

@@ -1,36 +1,23 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] luaPackages.dkjson: fix hashes
-Date: Sat, 10 Aug 2024 21:38:04 +0000
-Message-ID: <333779.patch.0c2db3c06f09@nixpkgs.nixlore.dev>
-In-Reply-To: <333779@nixpkgs.nixlore.dev>
-References: <333779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] npiet: add tests, cleanup
+Date: Sat, 10 Aug 2024 21:38:17 +0000
+Message-ID: <333766.rc1712745970@nixpkgs.nixlore.dev>
+In-Reply-To: <333766.patch.15fe3c9320be@nixpkgs.nixlore.dev>
+References: <333766@nixpkgs.nixlore.dev> <333766.patch.15fe3c9320be@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333779/commits/0c2db3c06f09434ea697963ee78e08d5ebfac0a0
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333766#discussion_r1712745970
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/lua-modules/generated-packages.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/np/npiet/package.nix b/pkgs/by-name/np/npiet/package.nix
+> @@ -40,6 +47,7 @@ stdenv.mkDerivation rec {
+>      homepage = "https://www.bertnase.de/npiet/";
+>      license = licenses.gpl2Only;
+>      platforms = platforms.unix;
+> +    mainProgram = "npiet";
+>      maintainers = with maintainers; [ Luflosi ];
 
-diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-index e3762f863a39..8a7f139c45de 100644
---- a/pkgs/development/lua-modules/generated-packages.nix
-+++ b/pkgs/development/lua-modules/generated-packages.nix
-@@ -418,11 +418,11 @@ buildLuarocksPackage {
-   version = "2.8-1";
-   knownRockspec = (fetchurl {
-     url    = "mirror://luarocks/dkjson-2.8-1.rockspec";
--    sha256 = "060410qpbsvmw2kwbkwh5ivcpnqqcbmcj4dxhf8hvjgvwljsrdka";
-+    hash = "sha256-arasJeX7yQ2Rg70RyepiGNvLdiyQz8Wn4HXrdTEIBBg=";
-   }).outPath;
-   src = fetchurl {
-     url    = "http://dkolf.de/dkjson-lua/dkjson-2.8.tar.gz";
--    sha256 = "0js9z5ja3ws1i9gj2m673459rwm0gadxbf86mcif7d8286h61yh9";
-+    hash = "sha256-JOjNO+uRwchh63uz+8m9QYu/+a1KpdBHGBYlgjajFTI=";
-   };
- 
-   disabled = luaOlder "5.1" || luaAtLeast "5.5";
+One more thing you can do in the modernize commit is to remove the `with lib;` usage, and use `lib.licences`, `lib.platforms` and `with lib.maintainers;`.

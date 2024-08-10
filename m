@@ -1,33 +1,27 @@
-From: "clementpoiret" <clementpoiret@users.noreply.github.com>
+From: "DeadlySquad13" <DeadlySquad13@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nushell: NIX_LD and NIX_LD_LIBRARY_PATH not accessible by default
-Date: Wed, 07 Aug 2024 07:18:47 +0000
-Message-ID: <297449.c2272790578@nixpkgs.nixlore.dev>
-In-Reply-To: <297449@nixpkgs.nixlore.dev>
-References: <297449@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Taskopen: 1.1.5 -> 2.0.1
+Date: Sat, 10 Aug 2024 10:07:49 +0000
+Message-ID: <297473.rc1712617085@nixpkgs.nixlore.dev>
+In-Reply-To: <297473.patch.d43432a3a751@nixpkgs.nixlore.dev>
+References: <297473@nixpkgs.nixlore.dev> <297473.patch.d43432a3a751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/297449#issuecomment-2272790578
-X-GitHub-Login: clementpoiret
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/297473#discussion_r1712617085
+X-GitHub-Login: DeadlySquad13
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(I'm not sure if it's a good practice to do so) For the sake of reference, I simply added the following lines to my `env.nu` to load `/etc/set-environment`:
+> diff --git a/pkgs/applications/misc/taskopen/default.nix b/pkgs/applications/misc/taskopen/default.nix
+> @@ -1,42 +1,49 @@
+> [...]
+> -
+> -stdenv.mkDerivation rec {
+> +{
+> +  lib,
+> +  stdenv,
+> +  fetchFromGitHub,
+> +  makeWrapper,
+> +  darwin,
 
-```nu
-# Source /etc/set-environment
-bash -c "source /etc/set-environment && env"
-    | lines
-    | parse "{n}={v}"
-    | filter { |x| ($x.n not-in $env) or $x.v != ($env | get $x.n) }
-    | where n not-in ["_", "LAST_EXIT_CODE", "DIRS_POSITION"]
-    | transpose --header-row
-    | into record
-    | load-env
-```
-
-Edit: even simpler and more robust using https://github.com/tesujimath/nu_plugin_bash_env:
-
-```nu
-bash-env /etc/set-environment | load-env
-```
+Small nitpick: darwin is not used in this file and can be safely removed.

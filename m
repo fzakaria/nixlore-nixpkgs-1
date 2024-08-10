@@ -1,77 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "MatthewCash" <MatthewCash@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dvc-task: disable flaky test
-Date: Sat, 10 Aug 2024 21:20:28 +0000
-Message-ID: <333773.patch.23f1074023d2@nixpkgs.nixlore.dev>
-In-Reply-To: <333773@nixpkgs.nixlore.dev>
-References: <333773@nixpkgs.nixlore.dev>
+Subject: Re: Installing KDE Plasma 6 breaks existing GNOME installation
+Date: Sat, 10 Aug 2024 21:21:11 +0000
+Message-ID: <333747.c2282280300@nixpkgs.nixlore.dev>
+In-Reply-To: <333747@nixpkgs.nixlore.dev>
+References: <333747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333773/commits/23f1074023d246e15f78eaa45a28f1d8f33ee7ce
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333747#issuecomment-2282280300
+X-GitHub-Login: MatthewCash
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- add myself as maintainer
----
- .../python-modules/dvc-task/default.nix       | 21 ++++++++++++-------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+I don't think this is a NixOS issue. Both Plasma and Gnome use the same GTK config (`$XDG_CONFIG_HOME/gtk-*`), so when you update your Plasma theme it will modify the same GTK config that Gnome apps use (IIRC [kdePackages.kde-gtk-config](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=kde-gtk-config) does it).
 
-diff --git a/pkgs/development/python-modules/dvc-task/default.nix b/pkgs/development/python-modules/dvc-task/default.nix
-index 39dafd2a9aa6..ea93ceeffda0 100644
---- a/pkgs/development/python-modules/dvc-task/default.nix
-+++ b/pkgs/development/python-modules/dvc-task/default.nix
-@@ -1,17 +1,17 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchFromGitHub,
--  pythonOlder,
--  setuptools-scm,
--  kombu,
--  shortuuid,
-   celery,
-+  fetchFromGitHub,
-   funcy,
-+  kombu,
-   pytest-celery,
-   pytest-mock,
-   pytest-test-utils,
-   pytestCheckHook,
-+  pythonOlder,
-+  setuptools-scm,
-+  shortuuid,
- }:
- 
- buildPythonPackage rec {
-@@ -31,10 +31,10 @@ buildPythonPackage rec {
-   build-system = [ setuptools-scm ];
- 
-   dependencies = [
--    kombu
--    shortuuid
-     celery
-     funcy
-+    kombu
-+    shortuuid
-   ];
- 
-   nativeCheckInputs = [
-@@ -46,11 +46,16 @@ buildPythonPackage rec {
- 
-   pythonImportsCheck = [ "dvc_task" ];
- 
-+  disabledTests = [
-+    # Test is flaky
-+    "test_start_already_exists"
-+  ];
-+
-   meta = with lib; {
-     description = "Celery task queue used in DVC";
-     homepage = "https://github.com/iterative/dvc-task";
-     changelog = "https://github.com/iterative/dvc-task/releases/tag/${version}";
-     license = licenses.asl20;
--    maintainers = [ ];
-+    maintainers = with maintainers; [ fab ];
-   };
- }
+You might be able to do some shell script trickery to copy a pre-made GTK config to that location depending on which desktop you choose at login to have separate themes for each desktop.

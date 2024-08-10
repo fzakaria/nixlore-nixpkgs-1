@@ -1,15 +1,15 @@
-From: "wineee" <wineee@users.noreply.github.com>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cosmic-workspaces-epoch: unstable-2023-11-21 -> 1.0.0-alpha.1
-Date: Sat, 10 Aug 2024 09:02:33 +0000
-Message-ID: <333052.merged.1723280553@nixpkgs.nixlore.dev>
-In-Reply-To: <333052@nixpkgs.nixlore.dev>
-References: <333052@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Sat, 10 Aug 2024 09:14:05 +0000
+Message-ID: <332957.c2280520767@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333052
-X-GitHub-Login: wineee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2280520767
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c9518486b97d4a3fb68aa2cb223042ca08c5ddb3.
+Just opened https://github.com/NixOS/nixpkgs/pull/333637 for fixing `dua`

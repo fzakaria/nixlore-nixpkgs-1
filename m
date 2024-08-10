@@ -1,15 +1,15 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.platformdirs: refactor
-Date: Thu, 08 Aug 2024 06:07:08 +0000
-Message-ID: <313811.merged.1723097228@nixpkgs.nixlore.dev>
-In-Reply-To: <313811@nixpkgs.nixlore.dev>
-References: <313811@nixpkgs.nixlore.dev>
+Subject: Re: cmake-language-server hangs during nix-review runs
+Date: Sat, 10 Aug 2024 11:52:10 +0000
+Message-ID: <313911.c2281281371@nixpkgs.nixlore.dev>
+In-Reply-To: <313911@nixpkgs.nixlore.dev>
+References: <313911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/313811
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/313911#issuecomment-2281281371
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 0bd802882b974a3a5bcad160390e06bf606c68f5.
+Let's close this for now.

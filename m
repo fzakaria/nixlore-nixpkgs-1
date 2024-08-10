@@ -1,15 +1,17 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "geraldog" <geraldog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: mention nixf-tidy in contributing guide
-Date: Sat, 10 Aug 2024 16:09:47 +0000
-Message-ID: <332695.c2282196835@nixpkgs.nixlore.dev>
-In-Reply-To: <332695@nixpkgs.nixlore.dev>
-References: <332695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add aiosonic and onecache dependency
+Date: Sat, 10 Aug 2024 16:09:58 +0000
+Message-ID: <332808.c2282196966@nixpkgs.nixlore.dev>
+In-Reply-To: <332808@nixpkgs.nixlore.dev>
+References: <332808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695#issuecomment-2282196835
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#issuecomment-2282196966
+X-GitHub-Login: geraldog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think making a tool a required CI check that you cannot easily run without deeply integrating it into your editor is a no-no. This either needs to get a better CLI frontend and more documentation in the nixpkgs manual, or should be removed and re-introduced once it has.
+Hello @gador and thank you for your extensive and caring review!
+
+I disagree on disabling tests that require network however. They only require local networking and disabling them is pretty much equal to no tests at all.

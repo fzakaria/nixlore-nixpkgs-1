@@ -1,87 +1,100 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.pywinrm: 0.4.3 -> 0.5.0
-Date: Sat, 10 Aug 2024 07:21:08 +0000
-Message-ID: <333625.patch.fab94924e8da@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.pyinfra: 2.9.2 -> 3.0.2
+Date: Sat, 10 Aug 2024 07:21:09 +0000
+Message-ID: <333625.patch.02278801978d@nixpkgs.nixlore.dev>
 In-Reply-To: <333625@nixpkgs.nixlore.dev>
 References: <333625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333625/commits/fab94924e8da214a4a70d105110cb0336b1926f9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333625/commits/02278801978d36e3e06292afc29bc18b6e06d6bf
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/diyan/pywinrm/blob/v0.5.0/CHANGELOG.md
----
- .../python-modules/pywinrm/default.nix        | 27 ++++++++++++-------
- 1 file changed, 18 insertions(+), 9 deletions(-)
+Diff: https://github.com/Fizzadar/pyinfra/compare/refs/tags/v2.9.2...v3.0.2
 
-diff --git a/pkgs/development/python-modules/pywinrm/default.nix b/pkgs/development/python-modules/pywinrm/default.nix
-index f35c2757e4e6..6350402a7739 100644
---- a/pkgs/development/python-modules/pywinrm/default.nix
-+++ b/pkgs/development/python-modules/pywinrm/default.nix
-@@ -2,38 +2,46 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  pythonOlder,
-   mock,
-+  pykerberos,
+Changelog: https://github.com/Fizzadar/pyinfra/blob/v3.0.2/CHANGELOG.md
+---
+ .../python-modules/pyinfra/default.nix        | 25 ++++++++++++-------
+ 1 file changed, 16 insertions(+), 9 deletions(-)
+
+diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
+index 80b1d43ef6ed..518c186e174d 100644
+--- a/pkgs/development/python-modules/pyinfra/default.nix
++++ b/pkgs/development/python-modules/pyinfra/default.nix
+@@ -8,6 +8,7 @@
+   fetchFromGitHub,
+   gevent,
+   jinja2,
++  packaging,
+   paramiko,
    pytestCheckHook,
--  requests,
-+  pythonOlder,
-+  requests-credssp,
-   requests-ntlm,
--  six,
-+  requests,
-+  setuptools,
-   xmltodict,
+   python-dateutil,
+@@ -15,35 +16,41 @@
+   pywinrm,
+   pyyaml,
+   setuptools,
++  typeguard,
++  typing-extensions,
  }:
  
  buildPythonPackage rec {
-   pname = "pywinrm";
--  version = "0.4.3";
+   pname = "pyinfra";
+-  version = "2.9.2";
 -  format = "setuptools";
-+  version = "0.5.0";
++  version = "3.0.2";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.8";
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.10";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mVZ0v1rGSyViycVlQEcxCeUw02veEMJi1aUpYSGtVWU=";
-+    hash = "sha256-VCjrHklK95VFRs1P8Vye8aMKdeBbJaOf1gbO8iIB6fE=";
+   src = fetchFromGitHub {
+     owner = "Fizzadar";
+-    repo = pname;
++    repo = "pyinfra";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-lzbFwAg1aLCfBnSnqq4oVteArpkRBa7hU8V3vB5ODa8=";
++    hash = "sha256-Pjmh/aPsMIwGv5Agf+UGm1T3jv8i9jJQ7SEGc3vDxZg=";
    };
  
 -  propagatedBuildInputs = [
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-     requests
-     requests-ntlm
--    six
-     xmltodict
-   ];
- 
-+  optional-dependencies = {
-+    credssp = [ requests-credssp ];
-+    kerberos = [ pykerberos ];
-+  };
-+
-   nativeCheckInputs = [
-     mock
-     pytestCheckHook
+     click
+     colorama
+     configparser
+     distro
+     gevent
+     jinja2
++    packaging
+     paramiko
+     python-dateutil
+     pywinrm
+     pyyaml
+     setuptools
 -  ];
-+  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
++    typeguard
++  ] ++ lib.optionals (pythonOlder "3.10") [ typing-extensions ];
  
-   pythonImportsCheck = [ "winrm" ];
+   nativeCheckInputs = [ pytestCheckHook ];
  
-@@ -42,6 +50,7 @@ buildPythonPackage rec {
+@@ -56,7 +63,6 @@ buildPythonPackage rec {
+ 
    meta = with lib; {
-     description = "Python library for Windows Remote Management";
-     homepage = "https://github.com/diyan/pywinrm";
-+    changelog = "https://github.com/diyan/pywinrm/blob/v${version}/CHANGELOG.md";
+     description = "Python-based infrastructure automation";
+-    mainProgram = "pyinfra";
+     longDescription = ''
+       pyinfra automates/provisions/manages/deploys infrastructure. It can be used for
+       ad-hoc command execution, service deployment, configuration management and more.
+@@ -64,7 +70,8 @@ buildPythonPackage rec {
+     homepage = "https://pyinfra.com";
+     downloadPage = "https://pyinfra.com/Fizzadar/pyinfra/releases";
+     changelog = "https://github.com/Fizzadar/pyinfra/blob/v${version}/CHANGELOG.md";
+-    maintainers = with maintainers; [ totoroot ];
      license = licenses.mit;
-     maintainers = with maintainers; [
-       elasticdog
++    maintainers = with maintainers; [ totoroot ];
++    mainProgram = "pyinfra";
+   };
+ }

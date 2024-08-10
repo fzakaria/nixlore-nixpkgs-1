@@ -1,42 +1,27 @@
-From: "robbi" <robert13grimley@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mouse-actions: 0.4.4 -> 0.4.5
-Date: Sat, 10 Aug 2024 22:58:11 +0000
-Message-ID: <333793.patch.9d9de9e01779@nixpkgs.nixlore.dev>
-In-Reply-To: <333793@nixpkgs.nixlore.dev>
-References: <333793@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.cli.escapeShellArg{,s}: Only escape when necessary
+Date: Sat, 10 Aug 2024 22:58:21 +0000
+Message-ID: <333744.rc1712792919@nixpkgs.nixlore.dev>
+In-Reply-To: <333744.rc1712715399@nixpkgs.nixlore.dev>
+References: <333744@nixpkgs.nixlore.dev> <333744.rc1712715399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333793/commits/9d9de9e01779f4775cacfbc779d420a3bdd04745
-X-GitHub-Login: yliceee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333744#discussion_r1712792919
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/mo/mouse-actions/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -1080,6 +1080,67 @@ rec {
+> [...]
+> +    escapeBashArg "foobar"
+> +    => "foobar"
+> +    ```
+> +
+> +    :::
+> +  */
+> +  escapeBashArg = arg:
+> +    if match ".*[]\\[\"'[:space:]\\\\#$&(){}<>|;*?=!~].*" arg == null
 
-diff --git a/pkgs/by-name/mo/mouse-actions/package.nix b/pkgs/by-name/mo/mouse-actions/package.nix
-index 652c5ed4243f..293fb16f4383 100644
---- a/pkgs/by-name/mo/mouse-actions/package.nix
-+++ b/pkgs/by-name/mo/mouse-actions/package.nix
-@@ -10,16 +10,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "mouse-actions";
--  version = "0.4.4";
-+  version = "0.4.5";
- 
-   src = fetchFromGitHub {
-     owner = "jersou";
-     repo = "mouse-actions";
-     rev = "v${version}";
--    hash = "sha256-02E4HrKIoBV3qZPVH6Tjz9Bv/mh5C8amO1Ilmd+YO5g=";
-+    hash = "sha256-44F4CdsDHuN2FuijnpfmoFy4a/eAbYOoBYijl9mOctg=";
-   };
- 
--  cargoHash = "sha256-5SUVZlrXIPtlu9KBzucZDCp5t5t8Z4/Nfht2Pw5agVI=";
-+  cargoHash = "sha256-N7BaEvQyKtM8hkDJJTlFKzfq01KMiGZ0fuXHcKctfLc=";
- 
-   buildInputs = [
-     libX11
+I agree that I’d feel more comfortable with something like `[a-zA-Z0-9,._+:@%/-]` (from https://stackoverflow.com/questions/15783701/which-characters-need-to-be-escaped-when-using-bash) to handle the majority of cases here without any risk. Although it’s a little sad that any non‐ASCII letters will end up escaped that way.

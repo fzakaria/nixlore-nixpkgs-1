@@ -1,19 +1,28 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: mention nixf-tidy in contributing guide
-Date: Sat, 10 Aug 2024 16:51:45 +0000
-Message-ID: <332695.c2282208013@nixpkgs.nixlore.dev>
-In-Reply-To: <332695@nixpkgs.nixlore.dev>
-References: <332695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] [WIP] qt6.wrapQtAppsHook: propagate qtwayland, qtbase; qt6.wrapQtAppsNoGuiHook: init
+Date: Sat, 10 Aug 2024 17:11:26 +0000
+Message-ID: <333012.rc1712676167@nixpkgs.nixlore.dev>
+In-Reply-To: <333012.rc1707319488@nixpkgs.nixlore.dev>
+References: <333012@nixpkgs.nixlore.dev> <333012.rc1707319488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695#issuecomment-2282208013
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333012#discussion_r1712676167
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's not that we'll gonna have a big risk getting a lot of garbage code. We still have human code review processes in place, we didn't have such a linter for a large part of nixpkgs lifetime, and it's always possible to lint (new) code manually. So yes, I'm in favor of disabling the check until it's more user-friendly (and don't see why we need to wait a week).
+> diff --git a/pkgs/development/libraries/qt-6/modules/qtwayland.nix b/pkgs/development/libraries/qt-6/modules/qtwayland.nix
+> @@ -36,4 +37,8 @@ qtModule {
+>        sha256 = "sha256-1EIcMj6+yIpqXAGZB3ZbrwRkl4n1o7TVP2SC1Nu1t78=";
+>      })
+>    ];
+> +
+> +  meta = {
+> +    platforms = lib.subtractLists lib.platforms.darwin lib.platforms.unix;
 
-As written in the initial description, I do welcome the linting efforts, I just want to make sure it's not [more toil for contributors than necessary](https://github.com/NixOS/nix-constitutional-assembly/blob/main/announcements/2024-08-01-values.md#automation-over-process-and-toil), and having a documented CLI rather than requiring a full-blown integrated editor setup is one of these points.
+> > I don't understand why qtwayland is not available on Darwin in the first place
+> 
+> You are aware that Darwin is not a freedesktop platform and therefore has next to no support for wayland, right?
 
-Let's temporarily disable this check, and bring it back while documenting it and making it easily accessible for contributors.
+Yes, but from some reason I always thought that a packages that add `qtwayland` to their `buildInputs` still build on Darwin...

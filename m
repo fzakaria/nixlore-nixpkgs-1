@@ -1,51 +1,51 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] anki: 24.06.2 -> 24.06.3, rust 1.80 fix
-Date: Sat, 10 Aug 2024 04:48:20 +0000
-Message-ID: <333602@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] anki: 24.06.2 -> 24.06.3
+Date: Sat, 10 Aug 2024 04:48:21 +0000
+Message-ID: <333602.patch.efcc0e27bbae@nixpkgs.nixlore.dev>
+In-Reply-To: <333602@nixpkgs.nixlore.dev>
+References: <333602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333602
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333602/commits/efcc0e27bbaeb7d3350fa53e16858f03d01d53c1
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- update the `time` dependency to fix rust 1.80 build (not easily testable, but build with 1.79 passes) ; see #332957
-- while here also update anki itself to the latest release, see release notes https://github.com/ankitects/anki/releases -- nothing stands out to me, but if we're going to rebuild it anyway might as well update.
-- my new vim config automatically runs rustfmt so I've included it as a separate commit last; happy to remove it if you're rather not have it but if it's going to become the official style I guess there's no harm? No opinion on that; I don't particularly like churn so will drop the commit without discussing if requested.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This doesn't have anything too interesting that I can see but might as well
+update to latest release if we're going to rebuild
 ---
+ pkgs/games/anki/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333602
-base-commit: c38e7e61ec511c27aa468e90c6b23303bfc8a816
+diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
+index 88e4bfa8f470..5903ec1b5665 100644
+--- a/pkgs/games/anki/default.nix
++++ b/pkgs/games/anki/default.nix
+@@ -28,14 +28,14 @@
+ 
+ let
+   pname = "anki";
+-  version = "24.06.2";
+-  rev = "33a923797afc9655c3b4f79847e1705a1f998d03";
++  version = "24.06.3";
++  rev = "d678e39350a2d243242a69f4e22f5192b04398f2";
+ 
+   src = fetchFromGitHub {
+     owner = "ankitects";
+     repo = "anki";
+     rev = version;
+-    hash = "sha256-jn8MxyDPVk36neHyiuvwOQQ+x7x4JPOR8BnNutTRmnY=";
++    hash = "sha256-ap8WFDDSGonk5kgXXIsADwAwd7o6Nsy6Wxsa7r1iUIM=";
+     fetchSubmodules = true;
+   };
+ 
+@@ -50,7 +50,7 @@ let
+ 
+   yarnOfflineCache = fetchYarnDeps {
+     yarnLock = "${src}/yarn.lock";
+-    hash = "sha256-wyrVoaDdCkSe5z6C7EAw04G87s6tQ1cfc2d6ygGU0DM=";
++    hash = "sha256-Dbd7RtE0td7li7oqPPfBmAsbXPM8ed9NTAhM5gytpG8=";
+   };
+ 
+   anki-build-python = python3.withPackages (ps: with ps; [

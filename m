@@ -1,17 +1,24 @@
-From: "Kraust" <Kraust@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hyprland: 0.41.2 -> 0.42.0; aquamarine: 0.2.0 -> 0.3.1
-Date: Sat, 10 Aug 2024 15:46:29 +0000
-Message-ID: <333074.c2282190947@nixpkgs.nixlore.dev>
-In-Reply-To: <333074@nixpkgs.nixlore.dev>
-References: <333074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs.writers: improve and document {makeScriptWriter,makeScriptWriterBin}
+Date: Sat, 10 Aug 2024 15:47:23 +0000
+Message-ID: <333270.rc1712665675@nixpkgs.nixlore.dev>
+In-Reply-To: <333270.patch.85a8d2229028@nixpkgs.nixlore.dev>
+References: <333270@nixpkgs.nixlore.dev> <333270.patch.85a8d2229028@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333074#issuecomment-2282190947
-X-GitHub-Login: Kraust
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333270#discussion_r1712665675
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do we really need to hold back Hyprland update because plugins could not catch up? Hyprland plugins depend on `hyprland`, not the other way around.
+> diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
+> @@ -605,8 +774,7 @@ rec {
+>    writePython3 = makePythonWriter pkgs.python3 pkgs.python3Packages buildPackages.python3Packages;
+>  
+>    # writePython3Bin takes the same arguments as writePython3 but outputs a directory (like writeScriptBin)
+> -  writePython3Bin = name:
+> -    writePython3 "/bin/${name}";
+> +  writePython3Bin = name: writePython3 "/bin/${name}";
 
-Are there at least steps to override the current version of hyprland like you can do with other packages? I don't use any of these plugins and would like the latest hyprland. I guess I could always just pull in my own hyprland package.
+In future please do reformatting in a separate commit before you apply other changes such as adding doc strings for easier code review.

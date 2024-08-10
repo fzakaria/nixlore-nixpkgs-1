@@ -1,15 +1,15 @@
-From: "happysalada" <happysalada@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] khoj: 1.0.1 -> 1.20.2
-Date: Sat, 10 Aug 2024 12:11:24 +0000
-Message-ID: <333664.c2281380700@nixpkgs.nixlore.dev>
-In-Reply-To: <333664@nixpkgs.nixlore.dev>
-References: <333664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tensorflow-bin: unbreak
+Date: Sat, 10 Aug 2024 12:15:42 +0000
+Message-ID: <333568.c2281403310@nixpkgs.nixlore.dev>
+In-Reply-To: <333568@nixpkgs.nixlore.dev>
+References: <333568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333664#issuecomment-2281380700
-X-GitHub-Login: happysalada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333568#issuecomment-2281403310
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tagging @dit7ya just in case you have time to push it over the finish line, if not no worries, I should get time on this soon.
+Maybe @jyp or @abbradar then?

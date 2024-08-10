@@ -1,19 +1,15 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.cmsdials: init at 1.2.0
-Date: Sat, 10 Aug 2024 00:52:50 +0000
-Message-ID: <326255.r2231285579@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2024 00:52:56 +0000
+Message-ID: <326255.merged.1723251176@nixpkgs.nixlore.dev>
 In-Reply-To: <326255@nixpkgs.nixlore.dev>
 References: <326255@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326255#pullrequestreview-2231285579
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326255
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-LGTM, thanks.
-
-Reviewed-by: natsukium <natsukium@users.noreply.github.com>
+Merged into master as 6c7d7e4be4c8aefb3b4f4df2d083edeade740c72.

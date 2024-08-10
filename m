@@ -1,92 +1,246 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] python3Packages.bumpfontversion: init at 0.4.0
-Date: Sat, 10 Aug 2024 15:25:25 +0000
-Message-ID: <333709.patch.1b3f672a3f7b@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] python3Packages.gftools: init at 0.9.68
+Date: Sat, 10 Aug 2024 15:25:26 +0000
+Message-ID: <333709.patch.9264afd8f0f9@nixpkgs.nixlore.dev>
 In-Reply-To: <333709@nixpkgs.nixlore.dev>
 References: <333709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333709/commits/1b3f672a3f7bd691b0c5c52820e9bf9aae7ad5a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333709/commits/9264afd8f0f96c69d4479cf136c81aa39066a356
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bumpfontversion/default.nix               | 53 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 55 insertions(+)
- create mode 100644 pkgs/development/python-modules/bumpfontversion/default.nix
+ .../python-modules/gftools/default.nix        | 207 ++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |   2 +
+ 2 files changed, 209 insertions(+)
+ create mode 100644 pkgs/development/python-modules/gftools/default.nix
 
-diff --git a/pkgs/development/python-modules/bumpfontversion/default.nix b/pkgs/development/python-modules/bumpfontversion/default.nix
+diff --git a/pkgs/development/python-modules/gftools/default.nix b/pkgs/development/python-modules/gftools/default.nix
 new file mode 100644
-index 000000000000..8ee90f9795a5
+index 000000000000..9418d7c1acd4
 --- /dev/null
-+++ b/pkgs/development/python-modules/bumpfontversion/default.nix
-@@ -0,0 +1,53 @@
++++ b/pkgs/development/python-modules/gftools/default.nix
+@@ -0,0 +1,207 @@
 +{
 +  lib,
-+  buildPythonPackage,
 +  fetchFromGitHub,
-+  pythonRelaxDepsHook,
-+  poetry-core,
++  buildPythonPackage,
++  pytestCheckHook,
++  setuptools,
++  setuptools-scm,
++  absl-py,
++  afdko,
++  axisregistry,
++  babelfont,
++  beautifulsoup4,
++  black,
++  brotli,
++  bumpfontversion,
++  coreutils,
++  diffenator2,
++  font-v,
++  fontbakery,
++  fontfeatures,
++  fontmake,
 +  fonttools,
-+  openstep-plist,
-+  ufolib2,
++  gflanguages,
++  gfsubsets,
++  glyphsets,
 +  glyphslib,
-+  bump2version,
++  harfbuzz,
++  jinja2,
++  nanoemoji,
++  networkx,
++  ninja,
++  opentype-feature-freezer,
++  ots-python,
++  packaging,
++  paintcompiler,
++  pillow,
++  protobuf,
++  pycairo,
++  pygit2,
++  pygithub,
++  pytest,
++  pyyaml,
++  requests,
++  rich,
++  ruamel-yaml,
++  skia-pathops,
++  statmake,
++  strictyaml,
++  tabulate,
++  ttfautohint-py,
++  ufomerge,
++  unidecode,
++  vharfbuzz,
++  vttlib,
++  python,
 +}:
 +
++let
++  fontmake' = python.withPackages (ps: [ ps.fontmake ] ++ ps.fontmake.optional-dependencies.json);
++  fonttools' = python.withPackages (ps: [ ps.fonttools ] ++ ps.fonttools.optional-dependencies.ufo);
++in
 +buildPythonPackage rec {
-+  pname = "bumpfontversion";
-+  version = "0.4.0";
++  pname = "gftools";
++  version = "0.9.68";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "simoncozens";
-+    repo = "bumpfontversion";
++    owner = "googlefonts";
++    repo = "gftools";
 +    rev = "refs/tags/v${version}";
-+    hash = "sha256-qcKZGv/KeeSRBq4SdnuZlurp0CUs40iEQjw9/1LltUg=";
++    hash = "sha256-xdpfRCtZDxRmrGodXUg8J0T5l5gd7Mvl290BXwNLzvY=";
 +  };
 +
 +  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail 'poetry>=' 'poetry-core>=' \
-+      --replace-fail 'poetry.masonry.api' 'poetry.core.masonry.api'
++    substituteInPlace \
++      Lib/gftools/builder/operations/{buildTTF,glyphs2ds,buildVariable,buildOTF}.py \
++      --replace-fail '"fontmake' '"${lib.getExe' fontmake' "fontmake"}'
++
++    substituteInPlace \
++      Lib/gftools/builder/operations/instantiateUfo.py \
++      --replace-fail "'fontmake" "'${lib.getExe' fontmake' "fontmake"}"
++
++    substituteInPlace \
++      Lib/gftools/builder/operations/{compress,subspace}.py \
++      --replace-fail '"fonttools' '"${lib.getExe' fonttools' "fonttools"}'
++
++    substituteInPlace \
++      Lib/gftools/builder/operations/hbsubset.py \
++      --replace-fail '"pyftsubset"' '"${lib.getExe' fonttools' "pyftsubset"}"' \
++      --replace-fail '"hb-subset"' '"${lib.getExe' harfbuzz "hb-subset"}"'
++
++    substituteInPlace \
++      Lib/gftools/builder/operations/autohintOTF.py \
++      --replace-fail '"otfautohint' '"${lib.getExe' afdko "otfautohint"}'
++
++    substituteInPlace \
++      Lib/gftools/builder/operations/paintcompiler.py \
++      --replace-fail '"paintcompiler' '"${lib.getExe paintcompiler}'
++
++    substituteInPlace \
++      Lib/gftools/builder/operations/featureFreeze.py \
++      --replace-fail '"pyftfeatfreeze' '"${lib.getExe opentype-feature-freezer}'
++
++    substituteInPlace \
++      Lib/gftools/builder/operations/copy.py \
++      --replace-fail '"cp' '"${lib.getExe' coreutils "cp"}'
++
++    substituteInPlace \
++      Lib/gftools/builder/operations/{fix,remap,autohint,buildStat,addSubset,remapLayout,buildVTT}.py \
++      --replace-fail '"gftools' '"${placeholder "out"}/bin/gftools'
++
++    substituteInPlace \
++      Lib/gftools/builder/operations/rename.py \
++      --replace-fail "'gftools" "'${placeholder "out"}t/bin/gftools"
 +  '';
 +
-+  nativeBuildInputs = [ pythonRelaxDepsHook ];
-+
-+  pythonRelaxDeps = [ "glyphslib" ];
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [
-+    fonttools
-+    openstep-plist
-+    ufolib2
-+    glyphslib
-+    bump2version
++  pythonRelaxDeps = [
++    "protobuf"
++    "pygit2"
 +  ];
 +
-+  meta = {
-+    description = "Version-bump your font sources";
-+    homepage = "https://github.com/simoncozens/bumpfontversion";
-+    license = lib.licenses.asl20;
-+    mainProgram = "bumpfontversion";
-+    maintainers = with lib.maintainers; [ jopejoe1 ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
++
++  dependencies = [
++    absl-py
++    afdko
++    axisregistry
++    babelfont
++    beautifulsoup4
++    brotli
++    bumpfontversion
++    font-v
++    fontfeatures
++    fontmake
++    fonttools
++    gflanguages
++    gfsubsets
++    glyphsets
++    glyphslib
++    jinja2
++    nanoemoji
++    networkx
++    ninja
++    ots-python
++    packaging
++    pillow
++    protobuf
++    pygit2
++    pygithub
++    pyyaml
++    requests
++    rich
++    ruamel-yaml
++    setuptools
++    skia-pathops
++    statmake
++    strictyaml
++    tabulate
++    ttfautohint-py
++    ufomerge
++    unidecode
++    vharfbuzz
++    vttlib
++  ] ++ fonttools.optional-dependencies.ufo ++ fontmake.optional-dependencies.json;
++
++  optional-dependencies = {
++    qa = [
++      diffenator2
++      fontbakery
++      pycairo
++    ];
++    test = [
++      black
++      pytest
++    ];
++  };
++
++  nativeCheckInputs = [ pytestCheckHook ];
++
++  disabledTestPaths = [
++    # Wants none exsiting module
++    "bin/test_args.py"
++    # Requires internet
++    "tests/push/test_items.py"
++    "tests/test_gfgithub.py"
++    "tests/test_usage.py"
++    "tests/push/test_servers.py"
++    # Can't find directory
++    "tests/test_builder.py"
++    "tests/test_dependencies.py"
++    "tests/test_fix.py"
++  ];
++
++  pythonImportsCheck = [ "gftools" ];
++
++  meta = with lib; {
++    description = "Misc tools for working with the Google Fonts library";
++    homepage = "https://github.com/googlefonts/gftools";
++    changelog = "https://github.com/googlefonts/gftools/releases/tag/v${version}";
++    license = licenses.asl20;
++    mainProgram = "gftools";
++    maintainers = with maintainers; [ jopejoe1 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 704555f8ec11..ab9f2a0071da 100644
+index ab9f2a0071da..a78ea9ad7291 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -1897,6 +1897,8 @@ self: super: with self; {
+@@ -4979,6 +4979,8 @@ self: super: with self; {
  
-   bump2version = callPackage ../development/python-modules/bump2version { };
+   gfsubsets = callPackage ../development/python-modules/gfsubsets { };
  
-+  bumpfontversion = callPackage ../development/python-modules/bumpfontversion { };
++  gftools = callPackage ../development/python-modules/gftools { };
 +
-   bumps = callPackage ../development/python-modules/bumps { };
+   gguf = callPackage ../development/python-modules/gguf { };
  
-   bunch = callPackage ../development/python-modules/bunch { };
+   ghapi = callPackage ../development/python-modules/ghapi { };

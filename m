@@ -1,23 +1,27 @@
-From: "chayleaf" <chayleaf@users.noreply.github.com>
+From: "magneticflux-" <magneticflux-@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] graalvm-oracle: init at 22
-Date: Sat, 10 Aug 2024 18:07:39 +0000
-Message-ID: <321026.rc1712683479@nixpkgs.nixlore.dev>
-In-Reply-To: <321026.rc1712246430@nixpkgs.nixlore.dev>
-References: <321026@nixpkgs.nixlore.dev> <321026.rc1712246430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] textidote: init at 0.8.3
+Date: Sat, 10 Aug 2024 20:11:29 +0000
+Message-ID: <321054.rc1712707140@nixpkgs.nixlore.dev>
+In-Reply-To: <321054.rc1712656566@nixpkgs.nixlore.dev>
+References: <321054@nixpkgs.nixlore.dev> <321054.rc1712656566@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321026#discussion_r1712683479
-X-GitHub-Login: chayleaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321054#discussion_r1712707140
+X-GitHub-Login: magneticflux-
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/graalvm/graalvm-oracle/hashes.nix b/pkgs/development/compilers/graalvm/graalvm-oracle/hashes.nix
-> @@ -0,0 +1,38 @@
-> +{
-> +  "22" = {
-> +    "aarch64-linux" = {
-> +      sha256 = "sha256-0wPTDBB2T+qrB27+eQGd88mBsEh/ysPfelMT929hBA4=";
-> +      url = "https://download.oracle.com/graalvm/22/archive/graalvm-jdk-22_linux-aarch64_bin.tar.gz";
+> diff --git a/pkgs/by-name/te/textidote/package.nix b/pkgs/by-name/te/textidote/package.nix
+> @@ -0,0 +1,124 @@
+> [...]
+> +  # The `.deb` seems to be manually created for every release; there's no script in the repo
+> +  installPhase = ''
+> +    runHook preInstall
+> +
+> +    install -Dm644 textidote.jar $out/share/textidote/textidote.jar
+> +
+> +    mkdir -p $out/bin
+> +    makeWrapper ${jdk}/bin/java $out/bin/textidote \
 
-the ones with full version strings should be sufficient (there are some for 17 as well)
+The JRE is no longer packaged separately: https://github.com/NixOS/nixpkgs/issues/79490

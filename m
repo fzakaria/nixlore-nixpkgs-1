@@ -1,31 +1,83 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.dkjson: fix hashes
+Subject: [PATCH 060/100] stdenv: replace other $NIX_DEBUG log statements
 Date: Sat, 10 Aug 2024 22:37:09 +0000
-Message-ID: <333779.rc1712782881@nixpkgs.nixlore.dev>
-In-Reply-To: <333779.patch.0c2db3c06f09@nixpkgs.nixlore.dev>
-References: <333779@nixpkgs.nixlore.dev> <333779.patch.0c2db3c06f09@nixpkgs.nixlore.dev>
+Message-ID: <333784.patch.e844424e4f9b@nixpkgs.nixlore.dev>
+In-Reply-To: <333784@nixpkgs.nixlore.dev>
+References: <333784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333779#discussion_r1712782881
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/e844424e4f9b8107ca0055c8a67f8a003ee2b2a1
+X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/lua-modules/generated-packages.nix b/pkgs/development/lua-modules/generated-packages.nix
-> @@ -418,11 +418,11 @@ buildLuarocksPackage {
-> [...]
->      url    = "mirror://luarocks/dkjson-2.8-1.rockspec";
-> -    sha256 = "060410qpbsvmw2kwbkwh5ivcpnqqcbmcj4dxhf8hvjgvwljsrdka";
-> +    sha256 = "sha256-arasJeX7yQ2Rg70RyepiGNvLdiyQz8Wn4HXrdTEIBBg=";
->    }).outPath;
->    src = fetchurl {
->      url    = "http://dkolf.de/dkjson-lua/dkjson-2.8.tar.gz";
-> -    sha256 = "0js9z5ja3ws1i9gj2m673459rwm0gadxbf86mcif7d8286h61yh9";
-> +    sha256 = "sha256-JOjNO+uRwchh63uz+8m9QYu/+a1KpdBHGBYlgjajFTI=";
+---
+ pkgs/stdenv/generic/setup.sh | 31 ++++++++-----------------------
+ 1 file changed, 8 insertions(+), 23 deletions(-)
 
-ditto
-
-```suggestion
-    hash = "sha256-JOjNO+uRwchh63uz+8m9QYu/+a1KpdBHGBYlgjajFTI=";
-```
+diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+index c248d0b3f958..afdfc4eec8de 100644
+--- a/pkgs/stdenv/generic/setup.sh
++++ b/pkgs/stdenv/generic/setup.sh
+@@ -55,14 +55,6 @@ getAllOutputNames() {
+     fi
+ }
+ 
+-# Logs arguments to $NIX_LOG_FD, if it exists, no-op if it does not.
+-nixLog() {
+-    if [[ -z ${NIX_LOG_FD-} ]]; then
+-        return
+-    fi
+-    echo "$@" >&"$NIX_LOG_FD"
+-}
+-
+ # All provided arguments are joined with a space then directed to $NIX_LOG_FD, if it's set.
+ # Corresponds to `Verbosity::lvlError` in the Nix source.
+ nixErrorLog() {
+@@ -539,10 +531,7 @@ done
+ 
+ unset i
+ 
+-if (( "${NIX_DEBUG:-0}" >= 1 )); then
+-    echo "initial path: $PATH"
+-fi
+-
++nixWarnLog "initial path: $PATH"
+ 
+ # Check that the pre-hook initialised SHELL.
+ if [ -z "${SHELL:-}" ]; then echo "SHELL not set"; exit 1; fi
+@@ -905,11 +894,10 @@ fi
+ PATH="${_PATH-}${_PATH:+${PATH:+:}}$PATH"
+ HOST_PATH="${_HOST_PATH-}${_HOST_PATH:+${HOST_PATH:+:}}$HOST_PATH"
+ export XDG_DATA_DIRS="${_XDG_DATA_DIRS-}${_XDG_DATA_DIRS:+${XDG_DATA_DIRS:+:}}${XDG_DATA_DIRS-}"
+-if (( "${NIX_DEBUG:-0}" >= 1 )); then
+-    echo "final path: $PATH"
+-    echo "final host path: $HOST_PATH"
+-    echo "final data dirs: $XDG_DATA_DIRS"
+-fi
++
++nixWarnLog "final path: $PATH"
++nixWarnLog "final host path: $HOST_PATH"
++nixWarnLog "final data dirs: $XDG_DATA_DIRS"
+ 
+ unset _PATH
+ unset _HOST_PATH
+@@ -1058,14 +1046,11 @@ substituteInPlace() {
+ }
+ 
+ _allFlags() {
+-    # export some local variables for the awk below
+-    # so some substitutions such as name don't have to be in the env attrset
+-    # when __structuredAttrs is enabled
++    # Export some local variables for the `awk` below so some substitutions (such as name)
++    # don't have to be in the env attrset when `__structuredAttrs` is enabled.
+     export system pname name version
+     while IFS='' read -r varName; do
+-        if (( "${NIX_DEBUG:-0}" >= 1 )); then
+-            printf "@%s@ -> %q\n" "${varName}" "${!varName}" >&2
+-        fi
++        nixWarnLog "@${varName}@" "->" "${!varName}"
+         args+=("--subst-var" "$varName")
+     done < <(awk 'BEGIN { for (v in ENVIRON) if (v ~ /^[a-z][a-zA-Z0-9_]*$/) print v }')
+ }

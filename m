@@ -1,15 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.django-stubs-ext: 5.0.3 -> 5.0.4
-Date: Sat, 10 Aug 2024 07:22:35 +0000
-Message-ID: <333422.merged.1723274555@nixpkgs.nixlore.dev>
-In-Reply-To: <333422@nixpkgs.nixlore.dev>
-References: <333422@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyprland: 0.41.2 -> 0.42.0; aquamarine: 0.2.0 -> 0.3.1
+Date: Sat, 10 Aug 2024 07:23:33 +0000
+Message-ID: <333074.rc1712574343@nixpkgs.nixlore.dev>
+In-Reply-To: <333074.patch.73bad3c5e451@nixpkgs.nixlore.dev>
+References: <333074@nixpkgs.nixlore.dev> <333074.patch.73bad3c5e451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333422
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333074#discussion_r1712574343
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33c40979a7ccf487d6c0e1a420ecf8e4ac2b676e.
+> diff --git a/pkgs/by-name/hy/hyprland/package.nix b/pkgs/by-name/hy/hyprland/package.nix
+
+Let's change the `meta.platforms` to include freebsd as well.

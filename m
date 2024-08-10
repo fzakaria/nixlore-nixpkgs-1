@@ -1,10 +1,12 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kanata: 1.6.1 -> 1.7.0-prerelease-1
-Date: Sat, 10 Aug 2024 05:53:09 +0000
-Message-ID: <333614@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kanata: 1.6.1 -> 1.7.0-prerelease-1
+Date: Sat, 10 Aug 2024 05:53:10 +0000
+Message-ID: <333614.patch.bcf792414033@nixpkgs.nixlore.dev>
+In-Reply-To: <333614@nixpkgs.nixlore.dev>
+References: <333614@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333614
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333614/commits/bcf792414033abe87d3dc55b9ade2ee3c23614da
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,41 +16,35 @@ This patch fixes compilation error[1] with rust 1.80[2].
 
 [1]: https://hydra.nixos.org/build/268780260/nixlog/1
 [2]: https://github.com/NixOS/nixpkgs/issues/332957
-
-This should be merged after https://github.com/NixOS/nixpkgs/pull/332764 is merged.  If there is a new stable release before https://github.com/NixOS/nixpkgs/pull/332764 is merged, we should use that stable release.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [X] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/system/kanata/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333614
-base-commit: 0de8c9af78e6778fef7f145d43e35e4ccfa5dd23
+diff --git a/pkgs/tools/system/kanata/default.nix b/pkgs/tools/system/kanata/default.nix
+index 4f25b78f8bb2..d7fe6cdc7dd3 100644
+--- a/pkgs/tools/system/kanata/default.nix
++++ b/pkgs/tools/system/kanata/default.nix
+@@ -8,19 +8,19 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "kanata";
+-  version = "1.6.1";
++  version = "1.7.0-prerelease-1";
+ 
+   src = fetchFromGitHub {
+     owner = "jtroo";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-Kuxy6lGzImYYujuJwZZdfuu3X7/PJNOJefeZ0hVJaAA=";
++    sha256 = "sha256-eDeGVmh1gI/DhiP6gxJyGH9G9LNH1NHW0+DNuOPUnBY=";
+   };
+ 
+   cargoHash =
+     if stdenv.isLinux
+-    then "sha256-R2lHg+I8Sry3/n8vTfPpDysKCKMDUvxyMKRhEQKDqS0="
+-    else "sha256-9CXrOP6SI+sCD9Q94N8TlRB/h+F/l7t3zHbtVDqddS4=";
++    then "sha256-gRJdfvb3Q+G7pXpOyKrgozrZPJJbDajC63Kk5QtgX00="
++    else "sha256-i9eY8dvteOLYmM+ad1nw+fohec2SPGCGqColXNamEBo=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.IOKit ];
+ 

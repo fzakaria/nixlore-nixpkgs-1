@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/16] home-assistant: 2024.8.0 -> 2024.8.1
-Date: Sat, 10 Aug 2024 23:06:27 +0000
-Message-ID: <333745.merged.1723331187@nixpkgs.nixlore.dev>
-In-Reply-To: <333745@nixpkgs.nixlore.dev>
-References: <333745@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ares-cli: 3.1.1 -> 3.1.2
+Date: Sat, 10 Aug 2024 23:06:59 +0000
+Message-ID: <333680.merged.1723331219@nixpkgs.nixlore.dev>
+In-Reply-To: <333680@nixpkgs.nixlore.dev>
+References: <333680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333745
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333680
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as d1ded49d8b2a99365e2284ed6b070ab131f35e34.
+Merged into master as 3007de77d6db0092c719e7167669955a3bba8c7d.

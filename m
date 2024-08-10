@@ -1,179 +1,193 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] python312Packages.setuptoolsCheckHook: remove
-Date: Sat, 10 Aug 2024 22:37:35 +0000
-Message-ID: <333784.patch.0b0dd33e0ad5@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] python312Packages.setuptools: 70.0.0 -> 72.1.0
+Date: Sat, 10 Aug 2024 22:37:36 +0000
+Message-ID: <333784.patch.9253653383e9@nixpkgs.nixlore.dev>
 In-Reply-To: <333784@nixpkgs.nixlore.dev>
 References: <333784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/0b0dd33e0ad51b5059008fdfdfdef1510bc049dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/9253653383e968abc638d54b3b9866d7c8355dca
 X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The hook relied on the `test` command passed to `setup.py`, which has
-long been deprecated and finally removed in setuptools 72.0.
+https://setuptools.pypa.io/en/stable/history.html#v72-1-0
 ---
- doc/languages-frameworks/python.section.md     |  1 -
- .../interpreters/python/hooks/default.nix      |  9 +--------
- .../python/hooks/pytest-check-hook.sh          | 12 ------------
- .../python/hooks/setuptools-check-hook.sh      | 18 ------------------
- .../python/hooks/unittest-check-hook.sh        | 12 ------------
- .../python/mk-python-derivation.nix            |  9 +--------
- .../python/python2/mk-python-derivation.nix    |  9 +--------
- 7 files changed, 3 insertions(+), 67 deletions(-)
- delete mode 100644 pkgs/development/interpreters/python/hooks/setuptools-check-hook.sh
+ .../python-modules/setuptools/default.nix     |  4 +-
+ .../setuptools/setuptools-distutils-C++.patch | 53 +++++++++----------
+ .../python-modules/setuptools/tag-date.patch  |  7 +--
+ 3 files changed, 30 insertions(+), 34 deletions(-)
 
-diff --git a/doc/languages-frameworks/python.section.md b/doc/languages-frameworks/python.section.md
-index 5a2e2de2edef..e5447d986088 100644
---- a/doc/languages-frameworks/python.section.md
-+++ b/doc/languages-frameworks/python.section.md
-@@ -475,7 +475,6 @@ are used in [`buildPythonPackage`](#buildpythonpackage-function).
-   See [example usage](#using-pythonrelaxdepshook).
- - `pythonRemoveBinBytecode` to remove bytecode from the `/bin` folder.
- - `setuptoolsBuildHook` to build a wheel using `setuptools`.
--- `setuptoolsCheckHook` to run tests with `python setup.py test`.
- - `sphinxHook` to build documentation and manpages using Sphinx.
- - `venvShellHook` to source a Python 3 `venv` at the `venvDir` location. A
-   `venv` is created if it does not yet exist. `postVenvCreation` can be used to
-diff --git a/pkgs/development/interpreters/python/hooks/default.nix b/pkgs/development/interpreters/python/hooks/default.nix
-index c61cd77fc7ec..ca70d452c808 100644
---- a/pkgs/development/interpreters/python/hooks/default.nix
-+++ b/pkgs/development/interpreters/python/hooks/default.nix
-@@ -200,14 +200,7 @@ in {
-       };
-     } ./setuptools-build-hook.sh) {};
+diff --git a/pkgs/development/python-modules/setuptools/default.nix b/pkgs/development/python-modules/setuptools/default.nix
+index 9614680b08f8..7882a9363860 100644
+--- a/pkgs/development/python-modules/setuptools/default.nix
++++ b/pkgs/development/python-modules/setuptools/default.nix
+@@ -10,14 +10,14 @@
  
--  setuptoolsCheckHook = callPackage ({ makePythonHook, setuptools }:
--    makePythonHook {
--      name = "setuptools-check-hook";
--      propagatedBuildInputs = [ setuptools ];
--      substitutions = {
--        inherit pythonCheckInterpreter setuppy;
--      };
--    } ./setuptools-check-hook.sh) {};
-+  setuptoolsCheckHook = throw "The setuptoolsCheckHook has been removed, since the test command has been removed in setuptools 72.0";
+ buildPythonPackage rec {
+   pname = "setuptools";
+-  version = "70.0.0";
++  version = "72.1.0";
+   format = "pyproject";
  
-     setuptoolsRustBuildHook = callPackage ({ makePythonHook, setuptools-rust }:
-       makePythonHook {
-diff --git a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-index 0f708f888292..06694e79e492 100644
---- a/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/pytest-check-hook.sh
-@@ -59,16 +59,4 @@ function pytestCheckPhase() {
- if [ -z "${dontUsePytestCheck-}" ] && [ -z "${installCheckPhase-}" ]; then
-     echo "Using pytestCheckPhase"
-     preDistPhases+=" pytestCheckPhase"
--
--    # It's almost always the case that setuptoolsCheckPhase should not be ran
--    # when the pytestCheckHook is being ran
--    if [ -z "${useSetuptoolsCheck-}" ]; then
--        dontUseSetuptoolsCheck=1
--
--        # Remove command if already injected into preDistPhases
--        if [[ "$preDistPhases" =~ "setuptoolsCheckPhase" ]]; then
--            echo "Removing setuptoolsCheckPhase"
--            preDistPhases=${preDistPhases/setuptoolsCheckPhase/}
--        fi
--    fi
- fi
-diff --git a/pkgs/development/interpreters/python/hooks/setuptools-check-hook.sh b/pkgs/development/interpreters/python/hooks/setuptools-check-hook.sh
-deleted file mode 100644
-index 88b7b11931b0..000000000000
---- a/pkgs/development/interpreters/python/hooks/setuptools-check-hook.sh
-+++ /dev/null
-@@ -1,18 +0,0 @@
--# Setup hook for setuptools.
--echo "Sourcing setuptools-check-hook"
--
--setuptoolsCheckPhase() {
--    echo "Executing setuptoolsCheckPhase"
--    runHook preCheck
--
--    cp -f @setuppy@ nix_run_setup
--    @pythonCheckInterpreter@ nix_run_setup test
--
--    runHook postCheck
--    echo "Finished executing setuptoolsCheckPhase"
--}
--
--if [ -z "${dontUseSetuptoolsCheck-}" ] && [ -z "${installCheckPhase-}" ]; then
--    echo "Using setuptoolsCheckPhase"
--    preDistPhases+=" setuptoolsCheckPhase"
--fi
-diff --git a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
-index 3485fcc79452..f4bd34747730 100644
---- a/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
-+++ b/pkgs/development/interpreters/python/hooks/unittest-check-hook.sh
-@@ -14,16 +14,4 @@ unittestCheckPhase() {
- if [ -z "${dontUseUnittestCheck-}" ] && [ -z "${installCheckPhase-}" ]; then
-     echo "Using unittestCheckPhase"
-     preDistPhases+=" unittestCheckPhase"
--
--    # It's almost always the case that setuptoolsCheckPhase should not be ran
--    # when the unittestCheckHook is being ran
--    if [ -z "${useSetuptoolsCheck-}" ]; then
--        dontUseSetuptoolsCheck=1
--
--        # Remove command if already injected into preDistPhases
--        if [[ "$preDistPhases" =~ "setuptoolsCheckPhase" ]]; then
--            echo "Removing setuptoolsCheckPhase"
--            preDistPhases=${preDistPhases/setuptoolsCheckPhase/}
--        fi
--    fi
- fi
-diff --git a/pkgs/development/interpreters/python/mk-python-derivation.nix b/pkgs/development/interpreters/python/mk-python-derivation.nix
-index 0d6ab2224991..d75fea0eaef1 100644
---- a/pkgs/development/interpreters/python/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/mk-python-derivation.nix
-@@ -22,7 +22,6 @@
- , pythonRemoveTestsDirHook
- , pythonRuntimeDepsCheckHook
- , setuptoolsBuildHook
--, setuptoolsCheckHook
- , wheelUnpackHook
- , eggUnpackHook
- , eggBuildHook
-@@ -313,13 +312,7 @@ let
-     # Python packages don't have a checkPhase, only an installCheckPhase
-     doCheck = false;
-     doInstallCheck = attrs.doCheck or true;
--    nativeInstallCheckInputs = [
--    ] ++ optionals (format' == "setuptools") [
--      # Longer-term we should get rid of this and require
--      # users of this function to set the `installCheckPhase` or
--      # pass in a hook that sets it.
--      setuptoolsCheckHook
--    ] ++ nativeCheckInputs;
-+    nativeInstallCheckInputs = nativeCheckInputs;
-     installCheckInputs = checkInputs;
+   src = fetchFromGitHub {
+     owner = "pypa";
+     repo = "setuptools";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-LXF3R9zfWylvihP2M8N94/IlgifwxUwKJFhtvcXEPB0=";
++    hash = "sha256-3Hm9HxJdSmyhHtDZeMF76HaR17vZwZWYYhS6Z0nA8rU=";
+   };
  
-     postFixup = optionalString (!dontWrapPythonPrograms) ''
-diff --git a/pkgs/development/interpreters/python/python2/mk-python-derivation.nix b/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
-index d0d8a9d0dca8..0fb6a5d57f22 100644
---- a/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
-+++ b/pkgs/development/interpreters/python/python2/mk-python-derivation.nix
-@@ -19,7 +19,6 @@
- , pythonRemoveBinBytecodeHook
- , pythonRemoveTestsDirHook
- , setuptoolsBuildHook
--, setuptoolsCheckHook
- , wheelUnpackHook
- , eggUnpackHook
- , eggBuildHook
-@@ -210,13 +209,7 @@ let
-     # Python packages don't have a checkPhase, only an installCheckPhase
-     doCheck = false;
-     doInstallCheck = attrs.doCheck or true;
--    nativeInstallCheckInputs = [
--    ] ++ lib.optionals (format == "setuptools") [
--      # Longer-term we should get rid of this and require
--      # users of this function to set the `installCheckPhase` or
--      # pass in a hook that sets it.
--      setuptoolsCheckHook
--    ] ++ nativeCheckInputs;
-+    nativeInstallCheckInputs = nativeCheckInputs;
-     installCheckInputs = checkInputs;
- 
-     postFixup = lib.optionalString (!dontWrapPythonPrograms) ''
+   patches = [
+diff --git a/pkgs/development/python-modules/setuptools/setuptools-distutils-C++.patch b/pkgs/development/python-modules/setuptools/setuptools-distutils-C++.patch
+index 16dfd34c2def..10eae862de8a 100644
+--- a/pkgs/development/python-modules/setuptools/setuptools-distutils-C++.patch
++++ b/pkgs/development/python-modules/setuptools/setuptools-distutils-C++.patch
+@@ -1,8 +1,8 @@
+ diff --git a/setuptools/_distutils/cygwinccompiler.py b/setuptools/_distutils/cygwinccompiler.py
+-index 539f09d8f..a3d3020cb 100644
++index 7b812fd05..c122a4318 100644
+ --- a/setuptools/_distutils/cygwinccompiler.py
+ +++ b/setuptools/_distutils/cygwinccompiler.py
+-@@ -99,14 +99,19 @@ class CygwinCCompiler(UnixCCompiler):
++@@ -99,14 +99,18 @@ class CygwinCCompiler(UnixCCompiler):
+          self.cxx = os.environ.get('CXX', 'g++')
+  
+          self.linker_dll = self.cc
+@@ -10,19 +10,18 @@ index 539f09d8f..a3d3020cb 100644
+          shared_option = "-shared"
+  
+          self.set_executables(
+-             compiler='%s -mcygwin -O -Wall' % self.cc,
+-             compiler_so='%s -mcygwin -mdll -O -Wall' % self.cc,
+-+            compiler_so_cxx='%s -mcygwin -mdll -O -Wall' % self.cxx,
+-             compiler_cxx='%s -mcygwin -O -Wall' % self.cxx,
+-             linker_exe='%s -mcygwin' % self.cc,
++             compiler=f'{self.cc} -mcygwin -O -Wall',
++             compiler_so=f'{self.cc} -mcygwin -mdll -O -Wall',
+++            compiler_so_cxx=f'{self.cxx} -mcygwin -mdll -O -Wall',
++             compiler_cxx=f'{self.cxx} -mcygwin -O -Wall',
++             linker_exe=f'{self.cc} -mcygwin',
+              linker_so=(f'{self.linker_dll} -mcygwin {shared_option}'),
+-+            linker_exe_cxx='%s -mcygwin' % self.cxx,
+-+            linker_so_cxx=('%s -mcygwin %s' %
+-+                (self.linker_dll_cxx, shared_option)),
+++            linker_exe_cxx=f'{self.cxx} -mcygwin',
+++            linker_so_cxx=(f'{self.cxx} -mcygwin {shared_option}'),
+          )
+  
+          # Include the appropriate MSVC runtime library if Python was built
+-@@ -138,9 +143,12 @@ class CygwinCCompiler(UnixCCompiler):
++@@ -138,9 +142,12 @@ class CygwinCCompiler(UnixCCompiler):
+                  raise CompileError(msg)
+          else:  # for other files use the C-compiler
+              try:
+@@ -38,24 +37,24 @@ index 539f09d8f..a3d3020cb 100644
+              except DistutilsExecError as msg:
+                  raise CompileError(msg)
+  
+-@@ -276,9 +284,12 @@ class Mingw32CCompiler(CygwinCCompiler):
++@@ -276,9 +283,12 @@ class Mingw32CCompiler(CygwinCCompiler):
+          self.set_executables(
+-             compiler='%s -O -Wall' % self.cc,
+-             compiler_so='%s -mdll -O -Wall' % self.cc,
+-+            compiler_so_cxx='%s -mdll -O -Wall' % self.cxx,
+-             compiler_cxx='%s -O -Wall' % self.cxx,
+-             linker_exe='%s' % self.cc,
++             compiler=f'{self.cc} -O -Wall',
++             compiler_so=f'{self.cc} -shared -O -Wall',
+++            compiler_so_cxx=f'{self.cxx} -mdll -O -Wall',
++             compiler_cxx=f'{self.cxx} -O -Wall',
++             linker_exe=f'{self.cc}',
+              linker_so=f'{self.linker_dll} {shared_option}',
+-+            linker_exe_cxx='%s' % self.cxx,
+-+            linker_so_cxx='%s %s' % (self.linker_dll_cxx, shared_option)
+++            linker_exe_cxx=f'{self.cxx}',
+++            linker_so_cxx=f'{self.linker_dll_cxx} {shared_option}',
+          )
+  
+      def runtime_library_dir_option(self, dir):
+ diff --git a/setuptools/_distutils/sysconfig.py b/setuptools/_distutils/sysconfig.py
+-index 1a38e9fa7..034ed6566 100644
++index 7ebe67687..a995edf80 100644
+ --- a/setuptools/_distutils/sysconfig.py
+ +++ b/setuptools/_distutils/sysconfig.py
+-@@ -300,6 +300,7 @@ def customize_compiler(compiler):  # noqa: C901
++@@ -304,6 +304,7 @@ def customize_compiler(compiler):  # noqa: C901
+              cflags,
+              ccshared,
+              ldshared,
+@@ -63,7 +62,7 @@ index 1a38e9fa7..034ed6566 100644
+              shlib_suffix,
+              ar,
+              ar_flags,
+-@@ -309,11 +310,14 @@ def customize_compiler(compiler):  # noqa: C901
++@@ -313,11 +314,14 @@ def customize_compiler(compiler):  # noqa: C901
+              'CFLAGS',
+              'CCSHARED',
+              'LDSHARED',
+@@ -78,7 +77,7 @@ index 1a38e9fa7..034ed6566 100644
+          if 'CC' in os.environ:
+              newcc = os.environ['CC']
+              if 'LDSHARED' not in os.environ and ldshared.startswith(cc):
+-@@ -325,19 +329,27 @@ def customize_compiler(compiler):  # noqa: C901
++@@ -329,19 +333,27 @@ def customize_compiler(compiler):  # noqa: C901
+              cxx = os.environ['CXX']
+          if 'LDSHARED' in os.environ:
+              ldshared = os.environ['LDSHARED']
+@@ -107,7 +106,7 @@ index 1a38e9fa7..034ed6566 100644
+          if 'AR' in os.environ:
+              ar = os.environ['AR']
+          if 'ARFLAGS' in os.environ:
+-@@ -346,13 +358,17 @@ def customize_compiler(compiler):  # noqa: C901
++@@ -350,13 +362,17 @@ def customize_compiler(compiler):  # noqa: C901
+              archiver = ar + ' ' + ar_flags
+  
+          cc_cmd = cc + ' ' + cflags
+@@ -127,7 +126,7 @@ index 1a38e9fa7..034ed6566 100644
+          )
+  
+ diff --git a/setuptools/_distutils/unixccompiler.py b/setuptools/_distutils/unixccompiler.py
+-index 0248bde87..9508e6cff 100644
++index 7e68596b2..7214dbd20 100644
+ --- a/setuptools/_distutils/unixccompiler.py
+ +++ b/setuptools/_distutils/unixccompiler.py
+ @@ -118,9 +118,12 @@ class UnixCCompiler(CCompiler):
+@@ -144,7 +143,7 @@ index 0248bde87..9508e6cff 100644
+          'archiver': ["ar", "-cr"],
+          'ranlib': None,
+      }
+-@@ -184,8 +187,13 @@ class UnixCCompiler(CCompiler):
++@@ -187,8 +190,13 @@ class UnixCCompiler(CCompiler):
+  
+      def _compile(self, obj, src, ext, cc_args, extra_postargs, pp_opts):
+          compiler_so = compiler_fixup(self.compiler_so, cc_args + extra_postargs)
+@@ -159,7 +158,7 @@ index 0248bde87..9508e6cff 100644
+          except DistutilsExecError as msg:
+              raise CompileError(msg)
+  
+-@@ -253,7 +261,8 @@ class UnixCCompiler(CCompiler):
++@@ -256,7 +264,8 @@ class UnixCCompiler(CCompiler):
+                  # building an executable or linker_so (with shared options)
+                  # when building a shared library.
+                  building_exe = target_desc == CCompiler.EXECUTABLE
+diff --git a/pkgs/development/python-modules/setuptools/tag-date.patch b/pkgs/development/python-modules/setuptools/tag-date.patch
+index 441177a5d17e..30ed812c6740 100644
+--- a/pkgs/development/python-modules/setuptools/tag-date.patch
++++ b/pkgs/development/python-modules/setuptools/tag-date.patch
+@@ -1,12 +1,9 @@
+ diff --git a/setup.cfg b/setup.cfg
+-index f23714b6..8aaeb330 100644
++index 38922089a..a743a2467 100644
+ --- a/setup.cfg
+ +++ b/setup.cfg
+-@@ -1,6 +1,6 @@
++@@ -1,3 +1,3 @@
+  [egg_info]
+  tag_build = .post
+ -tag_date = 1
+ +tag_date = 0
+-
+- [aliases]
+- clean_egg_info = egg_info -Db ''

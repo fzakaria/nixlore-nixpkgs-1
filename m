@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "adamcstephens" <adamcstephens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dex: 0.9.0 -> 0.10.1
-Date: Sat, 10 Aug 2024 02:56:04 +0000
-Message-ID: <333330.merged.1723258564@nixpkgs.nixlore.dev>
-In-Reply-To: <333330@nixpkgs.nixlore.dev>
-References: <333330@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] audiobookshelf: 2.11.0 -> 2.12.2
+Date: Sat, 10 Aug 2024 03:10:01 +0000
+Message-ID: <333548.merged.1723259401@nixpkgs.nixlore.dev>
+In-Reply-To: <333548@nixpkgs.nixlore.dev>
+References: <333548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333330
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333548
+X-GitHub-Login: adamcstephens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c7e4f0b55533b1eb3bd56b61a8722c20e4c2af66.
+Merged into master as f523382f0ed9828f1d0c0a86fa2de320a730a1c4.

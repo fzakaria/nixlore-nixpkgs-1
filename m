@@ -1,48 +1,155 @@
-From: "Luflosi" <Luflosi@users.noreply.github.com>
+From: "Luflosi" <luflosi@luflosi.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] npiet: add tests, cleanup
-Date: Sat, 10 Aug 2024 20:38:49 +0000
-Message-ID: <333766@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] npiet: cleanup
+Date: Sat, 10 Aug 2024 20:38:50 +0000
+Message-ID: <333766.patch.909bf7941353@nixpkgs.nixlore.dev>
+In-Reply-To: <333766@nixpkgs.nixlore.dev>
+References: <333766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333766
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333766/commits/909bf7941353ee5bf95e24736a3db806369406c4
 X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Do some cleanup and add some tests.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- Move to pkgs/by-name
+- Format
+- Use `finalAttrs` instead of `rec` for passing the `version` to `fetchurl`
+- Use `hash` instead of `sha256` for `fetchurl`
+- Use `--replace-fail` instead of `--replace` for `substituteInPlace`
+- Add `strictDeps = true`
+- Use `lib` directly in `meta` instead of using `with lib;`
+- Add `meta.changelog`
+- Add `meta.mainProgram`
 ---
+ pkgs/by-name/np/npiet/package.nix             | 54 +++++++++++++++++++
+ .../interpreters/npiet/default.nix            | 45 ----------------
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 54 insertions(+), 47 deletions(-)
+ create mode 100644 pkgs/by-name/np/npiet/package.nix
+ delete mode 100644 pkgs/development/interpreters/npiet/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333766
-base-commit: 8839e5b9f0eaf6c1228189cc9074c51a628cf84f
+diff --git a/pkgs/by-name/np/npiet/package.nix b/pkgs/by-name/np/npiet/package.nix
+new file mode 100644
+index 000000000000..c6fe0aa19403
+--- /dev/null
++++ b/pkgs/by-name/np/npiet/package.nix
+@@ -0,0 +1,54 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  gd,
++  giflib,
++  groff,
++  libpng,
++  tk,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "npiet";
++  version = "1.3f";
++
++  src = fetchurl {
++    url = "https://www.bertnase.de/npiet/npiet-${finalAttrs.version}.tar.gz";
++    hash = "sha256-Le2FYGKr1zWZ6F4edozmvGC6LbItx9aptidj3KBLhVo=";
++  };
++
++  buildInputs = [
++    gd
++    giflib
++    libpng
++  ];
++
++  nativeBuildInputs = [ groff ];
++
++  postPatch = ''
++    # malloc.h is not needed because stdlib.h is already included.
++    # On macOS, malloc.h does not even exist, resulting in an error.
++    substituteInPlace npiet-foogol.c \
++      --replace-fail '#include <malloc.h>' ""
++
++    substituteInPlace npietedit \
++      --replace-fail 'exec wish' 'exec ${tk}/bin/wish'
++  '';
++
++  strictDeps = true;
++
++  meta = {
++    description = "Interpreter for piet programs. Also includes npietedit and npiet-foogol";
++    longDescription = ''
++      npiet is an interpreter for the piet programming language.
++      Instead of text, piet programs are pictures. Commands are determined based on changes in color.
++    '';
++    homepage = "https://www.bertnase.de/npiet/";
++    changelog = "https://www.bertnase.de/npiet/ChangeLog";
++    license = lib.licenses.gpl2Only;
++    platforms = lib.platforms.unix;
++    mainProgram = "npiet";
++    maintainers = with lib.maintainers; [ Luflosi ];
++  };
++})
+diff --git a/pkgs/development/interpreters/npiet/default.nix b/pkgs/development/interpreters/npiet/default.nix
+deleted file mode 100644
+index bcd546c514c0..000000000000
+--- a/pkgs/development/interpreters/npiet/default.nix
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchurl
+-, gd
+-, giflib
+-, groff
+-, libpng
+-, tk
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "npiet";
+-  version = "1.3f";
+-
+-  src = fetchurl {
+-    url = "https://www.bertnase.de/npiet/npiet-${version}.tar.gz";
+-    sha256 = "sha256-Le2FYGKr1zWZ6F4edozmvGC6LbItx9aptidj3KBLhVo=";
+-  };
+-
+-  buildInputs = [ gd giflib libpng ];
+-
+-  nativeBuildInputs = [ groff ];
+-
+-  postPatch = ''
+-    # malloc.h is not needed because stdlib.h is already included.
+-    # On macOS, malloc.h does not even exist, resulting in an error.
+-    substituteInPlace npiet-foogol.c \
+-        --replace '#include <malloc.h>' ""
+-
+-    substituteInPlace npietedit \
+-        --replace 'exec wish' 'exec ${tk}/bin/wish'
+-  '';
+-
+-  meta = with lib; {
+-    description = "Interpreter for piet programs. Also includes npietedit and npiet-foogol";
+-    longDescription = ''
+-      npiet is an interpreter for the piet programming language.
+-      Instead of text, piet programs are pictures. Commands are determined based on changes in color.
+-    '';
+-    homepage = "https://www.bertnase.de/npiet/";
+-    license = licenses.gpl2Only;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ Luflosi ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 5abbc65131f9..52af67c91587 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -10833,8 +10833,6 @@ with pkgs;
+ 
+   npapi_sdk = callPackage ../development/libraries/npapi-sdk { };
+ 
+-  npiet = callPackage ../development/interpreters/npiet { };
+-
+   npth = callPackage ../development/libraries/npth { };
+ 
+   nmap-formatter = callPackage ../tools/security/nmap-formatter { };

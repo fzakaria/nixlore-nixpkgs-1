@@ -1,59 +1,247 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "Marek Fajkus" <marek.faj@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libgit2: introduce libgit2_1_8 attribute and init at 1.8.1; cargo-generate: 0.21.1 -> 0.21.3
-Date: Sat, 10 Aug 2024 11:52:05 +0000
-Message-ID: <333660@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libgit2: introduce new attribute for 1.8 version
+Date: Sat, 10 Aug 2024 11:52:06 +0000
+Message-ID: <333660.patch.385326a110d6@nixpkgs.nixlore.dev>
+In-Reply-To: <333660@nixpkgs.nixlore.dev>
+References: <333660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333660
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333660/commits/385326a110d64af2447f05445d382448eb1d888f
 X-GitHub-Login: turboMaCk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Introduce new attribute for new version of libgit2 (1.8.1) to allow for incremental update of downstream dependencies & Update cargo-generate.
-
-Related to https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2278578158
-
-### Outdated
-
-Update of libgit2 to most recent stable version.
-
-Blocks https://github.com/NixOS/nixpkgs/pull/333488
-
-There will be a lot of packages depending on libgit2 so this will cause huge rebuilds. I'm currently running nixpkgs-review on my side to see the impact.
-
-requires review from @SuperSandro2000
-
-Another approach might be to introduce new version of libgit2 along side the existing one.
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/libgit2/1-7-2.nix  |  5 ++
+ pkgs/development/libraries/libgit2/1-8-1.nix  |  5 ++
+ .../libraries/libgit2/build-version.nix       | 85 +++++++++++++++++++
+ .../development/libraries/libgit2/default.nix | 83 ------------------
+ pkgs/top-level/all-packages.nix               |  8 +-
+ 5 files changed, 102 insertions(+), 84 deletions(-)
+ create mode 100644 pkgs/development/libraries/libgit2/1-7-2.nix
+ create mode 100644 pkgs/development/libraries/libgit2/1-8-1.nix
+ create mode 100644 pkgs/development/libraries/libgit2/build-version.nix
+ delete mode 100644 pkgs/development/libraries/libgit2/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333660
-base-commit: 0982d0d6f5364e2672d9039fa307d69399d80798
+diff --git a/pkgs/development/libraries/libgit2/1-7-2.nix b/pkgs/development/libraries/libgit2/1-7-2.nix
+new file mode 100644
+index 000000000000..397e9dccb006
+--- /dev/null
++++ b/pkgs/development/libraries/libgit2/1-7-2.nix
+@@ -0,0 +1,5 @@
++(import ./build-version.nix) {
++  # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
++  version = "1.7.2";
++  hash = "sha256-fVPY/byE2/rxmv/bUykcAbmUFMlF3UZogVuTzjOXJUU=";
++}
+diff --git a/pkgs/development/libraries/libgit2/1-8-1.nix b/pkgs/development/libraries/libgit2/1-8-1.nix
+new file mode 100644
+index 000000000000..8d4ffc9112b3
+--- /dev/null
++++ b/pkgs/development/libraries/libgit2/1-8-1.nix
+@@ -0,0 +1,5 @@
++(import ./build-version.nix) {
++  # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
++  version = "1.8.1";
++  hash = "sha256-J2rCxTecyLbbDdsyBWn9w7r3pbKRMkI9E7RvRgAqBdY=";
++}
+diff --git a/pkgs/development/libraries/libgit2/build-version.nix b/pkgs/development/libraries/libgit2/build-version.nix
+new file mode 100644
+index 000000000000..ed1cad1640cd
+--- /dev/null
++++ b/pkgs/development/libraries/libgit2/build-version.nix
+@@ -0,0 +1,85 @@
++{ version
++, hash
++}:
++{ lib
++, stdenv
++, fetchFromGitHub
++, cmake
++, pkg-config
++, python3
++, zlib
++, libssh2
++, openssl
++, pcre
++, http-parser
++, libiconv
++, Security
++, staticBuild ? stdenv.hostPlatform.isStatic
++# for passthru.tests
++, libgit2-glib
++, python3Packages
++, gitstatus
++}:
++
++stdenv.mkDerivation rec {
++  pname = "libgit2";
++  inherit version;
++
++  outputs = ["lib" "dev" "out"];
++
++  src = fetchFromGitHub {
++    owner = "libgit2";
++    repo = "libgit2";
++    rev = "v${version}";
++    inherit hash;
++  };
++
++  cmakeFlags = [
++    "-DUSE_HTTP_PARSER=system"
++    "-DUSE_SSH=ON"
++    "-DBUILD_SHARED_LIBS=${if staticBuild then "OFF" else "ON"}"
++  ] ++ lib.optionals stdenv.hostPlatform.isWindows [
++    "-DDLLTOOL=${stdenv.cc.bintools.targetPrefix}dlltool"
++    # For ws2_32, refered to by a `*.pc` file
++    "-DCMAKE_LIBRARY_PATH=${stdenv.cc.libc}/lib"
++  ];
++
++  nativeBuildInputs = [ cmake python3 pkg-config ];
++
++  buildInputs = [ zlib libssh2 openssl pcre http-parser ]
++    ++ lib.optional stdenv.isDarwin Security;
++
++  propagatedBuildInputs = lib.optional (!stdenv.isLinux) libiconv;
++
++  doCheck = true;
++  checkPhase = ''
++    testArgs=(-v -xonline)
++
++    # slow
++    testArgs+=(-xclone::nonetwork::bad_urls)
++
++    # failed to set permissions on ...: Operation not permitted
++    testArgs+=(-xrepo::init::extended_1)
++    testArgs+=(-xrepo::template::extended_with_template_and_shared_mode)
++
++    (
++      set -x
++      ./libgit2_tests ''${testArgs[@]}
++    )
++  '';
++
++  passthru.tests = {
++    inherit libgit2-glib;
++    inherit (python3Packages) pygit2;
++    inherit gitstatus;
++  };
++
++  meta = with lib; {
++    description = "Linkable library implementation of Git that you can use in your application";
++    mainProgram = "git2";
++    homepage = "https://libgit2.org/";
++    license = licenses.gpl2Only;
++    platforms = platforms.all;
++    maintainers = with maintainers; [ SuperSandro2000 ];
++  };
++}
+diff --git a/pkgs/development/libraries/libgit2/default.nix b/pkgs/development/libraries/libgit2/default.nix
+deleted file mode 100644
+index 58212e00d89e..000000000000
+--- a/pkgs/development/libraries/libgit2/default.nix
++++ /dev/null
+@@ -1,83 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitHub
+-, cmake
+-, pkg-config
+-, python3
+-, zlib
+-, libssh2
+-, openssl
+-, pcre
+-, http-parser
+-, libiconv
+-, Security
+-, staticBuild ? stdenv.hostPlatform.isStatic
+-# for passthru.tests
+-, libgit2-glib
+-, python3Packages
+-, gitstatus
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "libgit2";
+-  version = "1.7.2";
+-  # also check the following packages for updates: python3Packages.pygit2 and libgit2-glib
+-
+-  outputs = ["lib" "dev" "out"];
+-
+-  src = fetchFromGitHub {
+-    owner = "libgit2";
+-    repo = "libgit2";
+-    rev = "v${version}";
+-    hash = "sha256-fVPY/byE2/rxmv/bUykcAbmUFMlF3UZogVuTzjOXJUU=";
+-  };
+-
+-  cmakeFlags = [
+-    "-DUSE_HTTP_PARSER=system"
+-    "-DUSE_SSH=ON"
+-    "-DBUILD_SHARED_LIBS=${if staticBuild then "OFF" else "ON"}"
+-  ] ++ lib.optionals stdenv.hostPlatform.isWindows [
+-    "-DDLLTOOL=${stdenv.cc.bintools.targetPrefix}dlltool"
+-    # For ws2_32, refered to by a `*.pc` file
+-    "-DCMAKE_LIBRARY_PATH=${stdenv.cc.libc}/lib"
+-  ];
+-
+-  nativeBuildInputs = [ cmake python3 pkg-config ];
+-
+-  buildInputs = [ zlib libssh2 openssl pcre http-parser ]
+-    ++ lib.optional stdenv.isDarwin Security;
+-
+-  propagatedBuildInputs = lib.optional (!stdenv.isLinux) libiconv;
+-
+-  doCheck = true;
+-  checkPhase = ''
+-    testArgs=(-v -xonline)
+-
+-    # slow
+-    testArgs+=(-xclone::nonetwork::bad_urls)
+-
+-    # failed to set permissions on ...: Operation not permitted
+-    testArgs+=(-xrepo::init::extended_1)
+-    testArgs+=(-xrepo::template::extended_with_template_and_shared_mode)
+-
+-    (
+-      set -x
+-      ./libgit2_tests ''${testArgs[@]}
+-    )
+-  '';
+-
+-  passthru.tests = {
+-    inherit libgit2-glib;
+-    inherit (python3Packages) pygit2;
+-    inherit gitstatus;
+-  };
+-
+-  meta = with lib; {
+-    description = "Linkable library implementation of Git that you can use in your application";
+-    mainProgram = "git2";
+-    homepage = "https://libgit2.org/";
+-    license = licenses.gpl2Only;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [ SuperSandro2000 ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 438a7e074836..222ec42c39c9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -20372,7 +20372,13 @@ with pkgs;
+ 
+   icon-lang = callPackage ../development/interpreters/icon-lang { };
+ 
+-  libgit2 = callPackage ../development/libraries/libgit2 {
++  # Should be flipped for version 1.8.x soon
++  libgit2 = callPackage ../development/libraries/libgit2/1-7-2.nix {
++    inherit (darwin.apple_sdk.frameworks) Security;
++  };
++
++  # Future default version
++  libgit2_1_8 = callPackage ../development/libraries/libgit2/1-8-1.nix {
+     inherit (darwin.apple_sdk.frameworks) Security;
+   };
+ 

@@ -1,23 +1,30 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] customtkinter: build from source
-Date: Sat, 10 Aug 2024 16:32:34 +0000
-Message-ID: <333720.c2282202660@nixpkgs.nixlore.dev>
-In-Reply-To: <333720@nixpkgs.nixlore.dev>
-References: <333720@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] signalbackup-tools: 20240805-1 -> 20240816
+Date: Sat, 10 Aug 2024 16:32:51 +0000
+Message-ID: <333715.rc1712671505@nixpkgs.nixlore.dev>
+In-Reply-To: <333715.patch.eaf78e10386a@nixpkgs.nixlore.dev>
+References: <333715@nixpkgs.nixlore.dev> <333715.patch.eaf78e10386a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333720#issuecomment-2282202660
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333715#discussion_r1712671505
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333720` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix b/pkgs/applications/networking/instant-messengers/signalbackup-tools/default.nix
+> @@ -2,13 +2,13 @@
+> [...]
+>  stdenv.mkDerivation rec {
+>    pname = "signalbackup-tools";
+> -  version = "20240805-1";
+> +  version = "20240810-1";
+>  
+>    src = fetchFromGitHub {
+>      owner = "bepaald";
+>      repo = pname;
 
-  5 packages built:
-
-- koboldcpp
-- python311Packages.customtkinter
-- python311Packages.customtkinter.dist
-- python312Packages.customtkinter
-- python312Packages.customtkinter.dist
+```suggestion
+    repo = "signalbackup-tools";
+```
+#277994

@@ -1,52 +1,46 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "ghpzin" <ghpzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bumblebee-status: fix build with python 3.12
-Date: Sat, 10 Aug 2024 11:11:10 +0000
-Message-ID: <333651@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bumblebee-status: fix build with python 3.12
+Date: Sat, 10 Aug 2024 11:11:11 +0000
+Message-ID: <333651.patch.339bf0725388@nixpkgs.nixlore.dev>
+In-Reply-To: <333651@nixpkgs.nixlore.dev>
+References: <333651@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333651
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333651/commits/339bf0725388a9f2a949a6e2c8d825e0a04fea7f
 X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- add patch from merged upstream PR fixing build with python 3.12 (there are currently no version tags with it):
-https://github.com/tobi-wan-kenobi/bumblebee-status/pull/1019
-
-Fixes #332005 (Build failure: bumblebee-status)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../window-managers/i3/bumblebee-status/default.nix    | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333651
-base-commit: 6790632b4c51bf2ab175de8de0302b54259285fe
+diff --git a/pkgs/applications/window-managers/i3/bumblebee-status/default.nix b/pkgs/applications/window-managers/i3/bumblebee-status/default.nix
+index 634667218148..99b5b203ee2f 100644
+--- a/pkgs/applications/window-managers/i3/bumblebee-status/default.nix
++++ b/pkgs/applications/window-managers/i3/bumblebee-status/default.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , glibcLocales
+ , python
++, fetchpatch
+ , fetchFromGitHub
+   # Usage: bumblebee-status.override { plugins = p: [p.arandr p.bluetooth2]; };
+ , plugins ? p: [ ]
+@@ -29,6 +30,15 @@ python.pkgs.buildPythonPackage {
+     hash = "sha256-+RCg2XZv0AJnexi7vnQhEXB1qSoKBN1yKWm3etdys1s=";
+   };
+ 
++  patches = [
++    # fix build with Python 3.12
++    # https://github.com/tobi-wan-kenobi/bumblebee-status/pull/1019
++    (fetchpatch {
++      url = "https://github.com/tobi-wan-kenobi/bumblebee-status/commit/2fe8f1ff1444daf155b18318005f33a76a5d64b4.patch";
++      hash = "sha256-BC1cgQDMJkhuEgq8NJ28521CHbEfqIMueHkFXXlZz2w=";
++    })
++  ];
++
+   buildInputs = lib.concatMap (p: p.buildInputs or [ ]) selectedPlugins;
+   propagatedBuildInputs = lib.concatMap (p: p.propagatedBuildInputs or [ ]) selectedPlugins;
+ 

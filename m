@@ -1,29 +1,21 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add aiosonic and onecache dependency
-Date: Sat, 10 Aug 2024 08:14:37 +0000
-Message-ID: <332808.rc1712602234@nixpkgs.nixlore.dev>
-In-Reply-To: <332808.patch.e7c47c701bdd@nixpkgs.nixlore.dev>
-References: <332808@nixpkgs.nixlore.dev> <332808.patch.e7c47c701bdd@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2024 08:14:55 +0000
+Message-ID: <332808.rc1712602378@nixpkgs.nixlore.dev>
+In-Reply-To: <332808.patch.5f3431731ac8@nixpkgs.nixlore.dev>
+References: <332808@nixpkgs.nixlore.dev> <332808.patch.5f3431731ac8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#discussion_r1712602234
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#discussion_r1712602378
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/aiosonic/default.nix b/pkgs/development/python-modules/aiosonic/default.nix
-> @@ -0,0 +1,59 @@
-> [...]
-> +  '';
-> +
-> +  meta = with lib; {
-> +    changelog = "https://github.com/sonic182/aiosonic/blob/${version}/CHANGELOG.md";
-> +    description = "A very fast Python asyncio http client";
-> +    license = licenses.mit;
-> +    homepage = "https://github.com/sonic182/aiosonic";
-> +    maintainers = with maintainers; [ geraldog ];
+> diff --git a/pkgs/development/python-modules/onecache/default.nix b/pkgs/development/python-modules/onecache/default.nix
+> @@ -0,0 +1,45 @@
+> +{
+> +  pkgs,
 
 ```suggestion
-    maintainers = with lib.maintainers; [ geraldog ];
 ```

@@ -1,49 +1,57 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python312Packages.glyphtools: disable tests
-Date: Sat, 10 Aug 2024 22:37:30 +0000
-Message-ID: <333784.patch.df74f34c6d96@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] whipper: test with pytest
+Date: Sat, 10 Aug 2024 22:37:31 +0000
+Message-ID: <333784.patch.471d15382485@nixpkgs.nixlore.dev>
 In-Reply-To: <333784@nixpkgs.nixlore.dev>
 References: <333784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/df74f34c6d96397fd8028901d5225bcb827938c4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/471d15382485e4ea6c2f2cdbd6377d37304c5228
 X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The setup.py test command has been removed. This package had no tests in
-the first place, so we reach partiy by import testing the module.
 ---
- .../development/python-modules/glyphtools/default.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ pkgs/applications/audio/whipper/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/glyphtools/default.nix b/pkgs/development/python-modules/glyphtools/default.nix
-index c5c407ed9767..814c7a74d037 100644
---- a/pkgs/development/python-modules/glyphtools/default.nix
-+++ b/pkgs/development/python-modules/glyphtools/default.nix
-@@ -5,7 +5,6 @@
-   beziers,
-   glyphslib,
-   numpy,
--  setuptoolsCheckHook,
- }:
+diff --git a/pkgs/applications/audio/whipper/default.nix b/pkgs/applications/audio/whipper/default.nix
+index 179bb9666085..b6ff1f45440c 100644
+--- a/pkgs/applications/audio/whipper/default.nix
++++ b/pkgs/applications/audio/whipper/default.nix
+@@ -21,6 +21,7 @@ let
+ in python3.pkgs.buildPythonApplication rec {
+   pname = "whipper";
+   version = "0.10.0";
++  pyproject = true;
  
- buildPythonPackage rec {
-@@ -25,12 +24,10 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "whipper-team";
+@@ -38,14 +39,15 @@ in python3.pkgs.buildPythonApplication rec {
+     })
    ];
  
-   # A unit test suite does exist, but it only contains a dummy test that
--  # doesn't test anything. It does import the module though so we still run it.
--  doCheck = true;
--  nativeCheckInputs = [
--    # Upstream apparently prefers the deprecated setuptools 'test' command.
--    setuptoolsCheckHook
--  ];
-+  # imports the library.
-+  doCheck = false;
-+
-+  pythonImportsCheck = [ "glyphtools" ];
+-  nativeBuildInputs = with python3.pkgs; [
++  nativeBuildInputs = [
+     installShellFiles
+     wrapGAppsNoGuiHook
+     gobject-introspection
++  ];
  
-   meta = with lib; {
-     description = "Python library for extracting information from font glyphs";
+-    setuptools-scm
++  build-system = with python3.pkgs; [
+     docutils
+-    setuptoolsCheckHook
++    setuptools-scm
+   ];
+ 
+   propagatedBuildInputs = with python3.pkgs; [
+@@ -63,6 +65,7 @@ in python3.pkgs.buildPythonApplication rec {
+ 
+   nativeCheckInputs = with python3.pkgs; [
+     twisted
++    pytestCheckHook
+   ] ++ bins;
+ 
+   makeWrapperArgs = [

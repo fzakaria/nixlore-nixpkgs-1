@@ -1,105 +1,23 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "lucasew" <lucasew@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpanel: fix cross compilation, enable strictDeps
-Date: Sat, 10 Aug 2024 00:33:34 +0000
-Message-ID: <333563.c2278908725@nixpkgs.nixlore.dev>
-In-Reply-To: <333563@nixpkgs.nixlore.dev>
-References: <333563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-typify: 0.0.14 -> 0.1.0
+Date: Sat, 10 Aug 2024 00:36:07 +0000
+Message-ID: <333558.c2278909716@nixpkgs.nixlore.dev>
+In-Reply-To: <333558@nixpkgs.nixlore.dev>
+References: <333558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333563#issuecomment-2278908725
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333558#issuecomment-2278909716
+X-GitHub-Login: lucasew
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+IDK if that's expected
 
-  87 packages built:
-
-- adapta-gtk-theme
-- budgie-analogue-clock-applet
-- budgie-control-center
-- budgie-control-center.debug
-- budgie-desktop
-- budgie-desktop-with-plugins
-- budgie-desktop.dev
-- budgie-desktop.man
-- budgie-gsettings-overrides
-- budgie-user-indicator-redux
-- fm
-- gnome-browser-connector
-- gnome-builder
-- gnome-builder.devdoc
-- gnome-tweaks
-- gnome.gnome-control-center
-- gnome.gnome-control-center.debug
-- gnome.gnome-session
-- gnome.gnome-session.debug
-- gnome.gnome-session.sessions
-- gnome.gnome-shell
-- gnome.gnome-shell.debug
-- gnome.gnome-shell.devdoc
-- gnome.mutter
-- gnome.mutter.debug
-- gnome.mutter.dev
-- gnome.mutter.devdoc
-- gnome.mutter.man
-- gnome.mutter43
-- gnome.mutter43.debug
-- gnome.mutter43.dev
-- gnome.mutter43.devdoc
-- gnome.mutter43.man
-- gnome.nixos-gsettings-overrides
-- gnomeExtensions.easyScreenCast
-- gnomeExtensions.gsconnect
-- gnomeExtensions.gsconnect.installedTests
-- libpanel
-- libpanel.dev
-- libpanel.devdoc
-- magpie
-- magpie.debug
-- magpie.dev
-- magpie.devdoc
-- matrix-gtk-theme
-- mojave-gtk-theme
-- monitor
-- nightfox-gtk-theme
-- pantheon.elementary-greeter
-- pantheon.elementary-gsettings-schemas
-- pantheon.elementary-session-settings
-- pantheon.elementary-shortcut-overlay
-- pantheon.gala
-- pantheon.switchboard-plug-a11y
-- pantheon.switchboard-plug-bluetooth
-- pantheon.switchboard-plug-mouse-touchpad
-- pantheon.switchboard-plug-pantheon-shell
-- pantheon.switchboard-plug-power
-- pantheon.switchboard-plug-security-privacy
-- pantheon.switchboard-with-plugs
-- pantheon.wingpanel
-- pantheon.wingpanel-applications-menu
-- pantheon.wingpanel-indicator-a11y
-- pantheon.wingpanel-indicator-bluetooth
-- pantheon.wingpanel-indicator-datetime
-- pantheon.wingpanel-indicator-keyboard
-- pantheon.wingpanel-indicator-network
-- pantheon.wingpanel-indicator-nightlight
-- pantheon.wingpanel-indicator-notifications
-- pantheon.wingpanel-indicator-power
-- pantheon.wingpanel-indicator-session
-- pantheon.wingpanel-indicator-sound
-- pantheon.wingpanel-with-indicators
-- phoc
-- phosh
-- phosh-mobile-settings
-- pods
-- schemes
-- sysprof
-- sysprof.dev
-- sysprof.lib
-- tokyonight-gtk-theme
-- vala-language-server
-- vimix-gtk-themes
-- whitesur-gtk-theme
-- wingpanel-indicator-ayatana
-- zrythm
+```
+Error:                                                                    
+0: Failed to convert JSON Schema to Rust code                          
+1: Failed to format Rust code                                          
+2: rustfmt is not installed                                                                                                                Location:                                                                 
+cargo-typify/src/lib.rs:179
+```

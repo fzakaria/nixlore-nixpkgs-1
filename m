@@ -1,49 +1,76 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mpvScripts: remove trailing period from meta.description
-Date: Sat, 10 Aug 2024 21:28:03 +0000
-Message-ID: <333776@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mpvScripts: remove trailing period from meta.description
+Date: Sat, 10 Aug 2024 21:28:04 +0000
+Message-ID: <333776.patch.55fea4ee8a32@nixpkgs.nixlore.dev>
+In-Reply-To: <333776@nixpkgs.nixlore.dev>
+References: <333776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333776/commits/55fea4ee8a32441587dd716f3c962ed1850aaad1
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Note that long-term we should automate this since there have been a lot of unintentional additions since https://github.com/NixOS/nixpkgs/pull/317959
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Note that long-term we should automate this since there have been a lot
+of unintentional additions since https://github.com/NixOS/nixpkgs/pull/317959
 ---
+ pkgs/applications/video/mpv/scripts/dynamic-crop.nix | 2 +-
+ pkgs/applications/video/mpv/scripts/mpv.nix          | 6 +++---
+ pkgs/applications/video/mpv/scripts/occivink.nix     | 6 +++---
+ 3 files changed, 7 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333776
-base-commit: 34f444f059280c272c6916eb1921326b95e96ebb
+diff --git a/pkgs/applications/video/mpv/scripts/dynamic-crop.nix b/pkgs/applications/video/mpv/scripts/dynamic-crop.nix
+index 541c83d5258f..ea39f33ba418 100644
+--- a/pkgs/applications/video/mpv/scripts/dynamic-crop.nix
++++ b/pkgs/applications/video/mpv/scripts/dynamic-crop.nix
+@@ -19,7 +19,7 @@ buildLua {
+   passthru.updateScript = unstableGitUpdater { };
+ 
+   meta = {
+-    description = ''Script to "cropping" dynamically, hard-coded black bars detected with lavfi-cropdetect filter for Ultra Wide Screen or any screen (Smartphone/Tablet).'';
++    description = ''Script to "cropping" dynamically, hard-coded black bars detected with lavfi-cropdetect filter for Ultra Wide Screen or any screen (Smartphone/Tablet)'';
+     homepage = "https://github.com/Ashyni/mpv-scripts";
+     license = lib.licenses.mit;
+     maintainers = [ lib.maintainers.iynaix ];
+diff --git a/pkgs/applications/video/mpv/scripts/mpv.nix b/pkgs/applications/video/mpv/scripts/mpv.nix
+index ddf22e5dd03c..a81ac77686d5 100644
+--- a/pkgs/applications/video/mpv/scripts/mpv.nix
++++ b/pkgs/applications/video/mpv/scripts/mpv.nix
+@@ -27,13 +27,13 @@ let
+ in
+ lib.mapAttrs (name: lib.makeOverridable (mkBuiltin name)) {
+   acompressor.meta = {
+-    description = "Script to toggle and control ffmpeg's dynamic range compression filter.";
++    description = "Script to toggle and control ffmpeg's dynamic range compression filter";
+     maintainers = with lib.maintainers; [ nicoo ];
+   };
+ 
+-  autocrop.meta.description = "This script uses the lavfi cropdetect filter to automatically insert a crop filter with appropriate parameters for the currently playing video.";
++  autocrop.meta.description = "This script uses the lavfi cropdetect filter to automatically insert a crop filter with appropriate parameters for the currently playing video";
+ 
+-  autodeint.meta.description = "This script uses the lavfi idet filter to automatically insert the appropriate deinterlacing filter based on a short section of the currently playing video.";
++  autodeint.meta.description = "This script uses the lavfi idet filter to automatically insert the appropriate deinterlacing filter based on a short section of the currently playing video";
+ 
+   autoload.meta = {
+     description = "This script automatically loads playlist entries before and after the currently played file";
+diff --git a/pkgs/applications/video/mpv/scripts/occivink.nix b/pkgs/applications/video/mpv/scripts/occivink.nix
+index b475c5d57570..f9fe912a612f 100644
+--- a/pkgs/applications/video/mpv/scripts/occivink.nix
++++ b/pkgs/applications/video/mpv/scripts/occivink.nix
+@@ -45,12 +45,12 @@ in
+ lib.mapAttrs (name: lib.makeOverridable (mkScript name)) {
+ 
+   # Usage: `pkgs.mpv.override { scripts = [ pkgs.mpvScripts.seekTo ]; }`
+-  crop.meta.description = "Crop the current video in a visual manner.";
++  crop.meta.description = "Crop the current video in a visual manner";
+   seekTo.meta.description = "Mpv script for seeking to a specific position";
+-  blacklistExtensions.meta.description = "Automatically remove playlist entries based on their extension.";
++  blacklistExtensions.meta.description = "Automatically remove playlist entries based on their extension";
+ 
+   encode = {
+-    meta.description = "Make an extract of the video currently playing using ffmpeg.";
++    meta.description = "Make an extract of the video currently playing using ffmpeg";
+ 
+     postPatch = ''
+       substituteInPlace scripts/encode.lua \

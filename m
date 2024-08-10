@@ -1,136 +1,313 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] php84: init at 8.4.0alpha1
-Date: Sat, 10 Aug 2024 20:56:54 +0000
-Message-ID: <324831.c2282275672@nixpkgs.nixlore.dev>
-In-Reply-To: <324831@nixpkgs.nixlore.dev>
-References: <324831@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.msal: 1.28.1 -> 1.29.0
+Date: Sat, 10 Aug 2024 21:23:35 +0000
+Message-ID: <324803.c2282280732@nixpkgs.nixlore.dev>
+In-Reply-To: <324803@nixpkgs.nixlore.dev>
+References: <324803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324831#issuecomment-2282275672
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324803#issuecomment-2282280732
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I can reproduce, looks like the difference is that tests require ZTS, which fails for some reason:
-```ShellSession
-$ nix-diff $(nix-instantiate -A php84.extensions.apcu) /nix/store/97wzzn3qm4m0sbs1a8rwf7rwh8f3xpji-php-apcu-5.1.23.drv
-- /nix/store/nkisn0jd51kvshvj4y51kdq8lqnd46d1-php-apcu-5.1.23.drv:{out}
-+ /nix/store/97wzzn3qm4m0sbs1a8rwf7rwh8f3xpji-php-apcu-5.1.23.drv:{out}
-• The input derivation named `php-8.4.0alpha4` differs
-  - /nix/store/d7sbh5gx3wsi04jfwd61ilyph0pnm940-php-8.4.0alpha4.drv:{dev}
-  + /nix/store/a1fpjby6b62jkmh73v65addfga0lqsjf-php-8.4.0alpha4.drv:{dev}
-  • The set of input derivation names do not match:
-      + apache-httpd-2.4.62
-  • The environments do not match:
-      buildInputs=''
-      /nix/store/vj24v820wgahp8v8zys2gh4r7929rq57-pcre2-10.44-dev /nix/store/v5iqpidgngl4wrm2j0a198803qg2y247-libxml2-2.13.3-dev /nix/store/76g3ni9yfl7fjkz8m2fa20qsmq8i8vij-apache-httpd-2.4.62 /nix/store/8mj87xvw7fp4q259a8nn45fq6gx9zxb2-libargon2-20190702 /nix/store/3944pvqb1myhck3phdvbzf5znkaz77i9-systemd-256.4-dev /nix/store/9rmilswvkcwbkl2jy0indm9gvn65ijgd-valgrind-3.23.0-dev
-  ''
-      configureFlags=''
-      --disable-all --with-external-pcre=/nix/store/vj24v820wgahp8v8zys2gh4r7929rq57-pcre2-10.44-dev --enable-fpm --with-pear --enable-xml --with-libxml --enable-phar --with-apxs2=/nix/store/j8mbic5wavrh0wh9pckw48wymly45m8i-apache-httpd-2.4.62-dev/bin/apxs --with-password-argon2=/nix/store/8mj87xvw7fp4q259a8nn45fq6gx9zxb2-libargon2-20190702 --with-fpm-systemd --with-valgrind=/nix/store/9rmilswvkcwbkl2jy0indm9gvn65ijgd-valgrind-3.23.0-dev --enable-zts PROG_SENDMAIL=/nix/store/3b2bib0b4794jvkvw5f6g5kw24glg94p-system-sendmail-1.0/bin/sendmail
-  ''
-```
-Looks like the failing test just returns `false` for all values:
+Result of `nixpkgs-review pr 324803` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Test output diff
-```ShellSession
-$ cat /tmp/nix-build-php-apcu-5.1.23.drv-0/build/source/tests/apc54_014.diff
-001- bool(true)
-002- string(3) "123"
-003- bool(true)
-004- string(3) "123"
-005- bool(true)
-006- string(3) "123"
-007- bool(true)
-008- string(3) "123"
-009- bool(true)
-010- string(3) "123"
-011- bool(true)
-012- string(3) "123"
-013- bool(true)
-014- string(3) "123"
-015- bool(true)
-016- string(3) "123"
-017- bool(true)
-018- string(3) "123"
-019- bool(true)
-020- string(3) "123"
-021- bool(true)
-022- string(3) "123"
-023- bool(true)
-024- string(3) "123"
-025- bool(true)
-026- string(3) "123"
-027- bool(true)
-028- string(3) "123"
-029- bool(true)
-030- string(3) "123"
-031- bool(true)
-032- string(3) "123"
-033- bool(true)
-034- string(3) "123"
-035- bool(true)
-036- string(3) "123"
-037- bool(true)
-038- string(3) "123"
-039- bool(true)
-040- string(3) "123"
-041- bool(true)
-042- string(3) "123"
-043- bool(true)
-044- string(3) "123"
-045- bool(true)
-046- string(3) "123"
-047- bool(true)
-048- string(3) "123"
-049- bool(true)
-050- string(3) "123"
-051- bool(true)
-052- string(3) "123"
-053- bool(true)
-054- string(3) "123"
-055- bool(true)
-056- string(3) "123"
-057- bool(true)
-058- string(3) "123"
-059- bool(true)
-060- string(3) "123"
-001+ bool(false)
-002+ bool(false)
-003+ bool(false)
-004+ bool(false)
-005+ bool(false)
-006+ bool(false)
-007+ bool(false)
-008+ bool(false)
-009+ bool(false)
-010+ bool(false)
-011+ bool(false)
-012+ bool(false)
-013+ bool(false)
-014+ bool(false)
-015+ bool(false)
-016+ bool(false)
-017+ bool(false)
-018+ bool(false)
-019+ bool(false)
-020+ bool(false)
-021+ bool(false)
-022+ bool(false)
-023+ bool(false)
-024+ bool(false)
-025+ bool(false)
-026+ bool(false)
-027+ bool(false)
-028+ bool(false)
-029+ bool(false)
-030+ bool(false)
-     done
-```
-But the test is not supposed to run:
+  8 packages marked as broken and skipped:
 
-https://github.com/krakjoe/apcu/blob/2b0e77929196553cce926f93c5c5cf61f46022d2/tests/apc54_014.phpt#L6
+- baserow
+- baserow.dist
+- private-gpt
+- private-gpt.dist
+- python311Packages.parsedmarc
+- python311Packages.parsedmarc.dist
+- tts
+- tts.dist
 
-Apparently, `PHP_ZTS` constant now contains `true` instead of `1` so the strict comparison that would skip the test fails.
+  24 packages failed to build:
 
-Edit: Opened a fix https://github.com/krakjoe/apcu/pull/511
+- browsr
+- browsr.dist
+- dvc (python312Packages.dvc)
+- dvc-with-remotes
+- dvc-with-remotes.dist
+- dvc.dist (python312Packages.dvc.dist)
+- python311Packages.k-diffusion
+- python311Packages.k-diffusion.dist
+- python311Packages.llama-index
+- python311Packages.llama-index-readers-file
+- python311Packages.llama-index-readers-file.dist
+- python311Packages.llama-index-readers-s3
+- python311Packages.llama-index-readers-s3.dist
+- python311Packages.llama-index.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+- python312Packages.dvc-gdrive
+- python312Packages.dvc-gdrive.dist
+- python312Packages.dvc-hdfs
+- python312Packages.dvc-hdfs.dist
+- python312Packages.dvc-task
+- python312Packages.dvc-task.dist
+- python312Packages.dvclive
+- python312Packages.dvclive.dist
+
+  257 packages built:
+
+- authentik
+- azure-cli
+- azure-cli.dist
+- barman
+- barman.dist
+- home-assistant-component-tests.github
+- oauth2ms
+- paperless-ngx
+- parsedmarc
+- parsedmarc.dist
+- pgadmin4
+- pgadmin4-desktopmode
+- pgadmin4-desktopmode.dist
+- pgadmin4.dist
+- pretalx
+- pretalx.dist
+- pretalx.static
+- pretix
+- pretix.dist
+- prowler
+- prowler.dist
+- python311Packages.adlfs
+- python311Packages.adlfs.dist
+- python311Packages.aiogithubapi
+- python311Packages.aiogithubapi.dist
+- python311Packages.azure-datalake-store
+- python311Packages.azure-datalake-store.dist
+- python311Packages.azure-identity
+- python311Packages.azure-identity.dist
+- python311Packages.bash-kernel
+- python311Packages.bash-kernel.dist
+- python311Packages.celery
+- python311Packages.celery-redbeat
+- python311Packages.celery-redbeat.dist
+- python311Packages.celery-singleton
+- python311Packages.celery-singleton.dist
+- python311Packages.celery.dist
+- python311Packages.clarifai
+- python311Packages.clarifai.dist
+- python311Packages.dalle-mini
+- python311Packages.dalle-mini.dist
+- python311Packages.django-celery-beat
+- python311Packages.django-celery-beat.dist
+- python311Packages.django-celery-email
+- python311Packages.django-celery-email.dist
+- python311Packages.django-celery-results
+- python311Packages.django-celery-results.dist
+- python311Packages.django-google-analytics-app
+- python311Packages.django-google-analytics-app.dist
+- python311Packages.django-health-check
+- python311Packages.django-health-check.dist
+- python311Packages.django-raster
+- python311Packages.django-raster.dist
+- python311Packages.djmail
+- python311Packages.djmail.dist
+- python311Packages.dvc
+- python311Packages.dvc-azure
+- python311Packages.dvc-azure.dist
+- python311Packages.dvc-gdrive
+- python311Packages.dvc-gdrive.dist
+- python311Packages.dvc-hdfs
+- python311Packages.dvc-hdfs.dist
+- python311Packages.dvc-task
+- python311Packages.dvc-task.dist
+- python311Packages.dvc.dist
+- python311Packages.dvclive
+- python311Packages.dvclive.dist
+- python311Packages.fastai
+- python311Packages.fastai.dist
+- python311Packages.flower
+- python311Packages.flower.dist
+- python311Packages.guidance
+- python311Packages.guidance.dist
+- python311Packages.kombu
+- python311Packages.kombu.dist
+- python311Packages.llama-index-agent-openai
+- python311Packages.llama-index-agent-openai.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-core
+- python311Packages.llama-index-core.dist
+- python311Packages.llama-index-embeddings-gemini
+- python311Packages.llama-index-embeddings-gemini.dist
+- python311Packages.llama-index-embeddings-google
+- python311Packages.llama-index-embeddings-google.dist
+- python311Packages.llama-index-embeddings-huggingface
+- python311Packages.llama-index-embeddings-huggingface.dist
+- python311Packages.llama-index-embeddings-ollama
+- python311Packages.llama-index-embeddings-ollama.dist
+- python311Packages.llama-index-embeddings-openai
+- python311Packages.llama-index-embeddings-openai.dist
+- python311Packages.llama-index-graph-stores-nebula
+- python311Packages.llama-index-graph-stores-nebula.dist
+- python311Packages.llama-index-graph-stores-neo4j
+- python311Packages.llama-index-graph-stores-neo4j.dist
+- python311Packages.llama-index-graph-stores-neptune
+- python311Packages.llama-index-graph-stores-neptune.dist
+- python311Packages.llama-index-indices-managed-llama-cloud
+- python311Packages.llama-index-indices-managed-llama-cloud.dist
+- python311Packages.llama-index-legacy
+- python311Packages.llama-index-legacy.dist
+- python311Packages.llama-index-llms-ollama
+- python311Packages.llama-index-llms-ollama.dist
+- python311Packages.llama-index-llms-openai
+- python311Packages.llama-index-llms-openai-like
+- python311Packages.llama-index-llms-openai-like.dist
+- python311Packages.llama-index-llms-openai.dist
+- python311Packages.llama-index-multi-modal-llms-openai
+- python311Packages.llama-index-multi-modal-llms-openai.dist
+- python311Packages.llama-index-program-openai
+- python311Packages.llama-index-program-openai.dist
+- python311Packages.llama-index-question-gen-openai
+- python311Packages.llama-index-question-gen-openai.dist
+- python311Packages.llama-index-readers-database
+- python311Packages.llama-index-readers-database.dist
+- python311Packages.llama-index-readers-json
+- python311Packages.llama-index-readers-json.dist
+- python311Packages.llama-index-readers-llama-parse
+- python311Packages.llama-index-readers-llama-parse.dist
+- python311Packages.llama-index-readers-twitter
+- python311Packages.llama-index-readers-twitter.dist
+- python311Packages.llama-index-readers-txtai
+- python311Packages.llama-index-readers-txtai.dist
+- python311Packages.llama-index-readers-weather
+- python311Packages.llama-index-readers-weather.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python311Packages.llama-index-vector-stores-google
+- python311Packages.llama-index-vector-stores-google.dist
+- python311Packages.llama-index-vector-stores-postgres
+- python311Packages.llama-index-vector-stores-postgres.dist
+- python311Packages.llama-index-vector-stores-qdrant
+- python311Packages.llama-index-vector-stores-qdrant.dist
+- python311Packages.llama-parse
+- python311Packages.llama-parse.dist
+- python311Packages.msal
+- python311Packages.msal-extensions
+- python311Packages.msal-extensions.dist
+- python311Packages.msal.dist
+- python311Packages.msgraph-core
+- python311Packages.msgraph-core.dist
+- python311Packages.msgraph-sdk
+- python311Packages.msgraph-sdk.dist
+- python311Packages.nameko
+- python311Packages.nameko.dist
+- python311Packages.opencensus-ext-azure
+- python311Packages.opencensus-ext-azure.dist
+- python311Packages.papermill
+- python311Packages.papermill.dist
+- python311Packages.pins
+- python311Packages.pins.dist
+- python311Packages.securesystemslib
+- python311Packages.securesystemslib.dist
+- python311Packages.sigstore
+- python311Packages.sigstore.dist
+- python311Packages.skrl
+- python311Packages.skrl.dist
+- python311Packages.spacy
+- python311Packages.spacy-loggers
+- python311Packages.spacy-loggers.dist
+- python311Packages.spacy-lookups-data
+- python311Packages.spacy-lookups-data.dist
+- python311Packages.spacy-transformers
+- python311Packages.spacy-transformers.dist
+- python311Packages.spacy.dist
+- python311Packages.textacy
+- python311Packages.textacy.dist
+- python311Packages.textnets
+- python311Packages.textnets.dist
+- python311Packages.tuf
+- python311Packages.tuf.dist
+- python311Packages.vector
+- python311Packages.vector.dist
+- python311Packages.wandb
+- python311Packages.wandb.dist
+- python312Packages.adlfs
+- python312Packages.adlfs.dist
+- python312Packages.aiogithubapi
+- python312Packages.aiogithubapi.dist
+- python312Packages.azure-datalake-store
+- python312Packages.azure-datalake-store.dist
+- python312Packages.azure-identity
+- python312Packages.azure-identity.dist
+- python312Packages.bash-kernel
+- python312Packages.bash-kernel.dist
+- python312Packages.celery
+- python312Packages.celery-redbeat
+- python312Packages.celery-redbeat.dist
+- python312Packages.celery-singleton
+- python312Packages.celery-singleton.dist
+- python312Packages.celery.dist
+- python312Packages.django-celery-beat
+- python312Packages.django-celery-beat.dist
+- python312Packages.django-celery-email
+- python312Packages.django-celery-email.dist
+- python312Packages.django-celery-results
+- python312Packages.django-celery-results.dist
+- python312Packages.django-google-analytics-app
+- python312Packages.django-google-analytics-app.dist
+- python312Packages.django-health-check
+- python312Packages.django-health-check.dist
+- python312Packages.django-raster
+- python312Packages.django-raster.dist
+- python312Packages.djmail
+- python312Packages.djmail.dist
+- python312Packages.dvc-azure
+- python312Packages.dvc-azure.dist
+- python312Packages.flower
+- python312Packages.flower.dist
+- python312Packages.guidance
+- python312Packages.guidance.dist
+- python312Packages.kombu
+- python312Packages.kombu.dist
+- python312Packages.msal
+- python312Packages.msal-extensions
+- python312Packages.msal-extensions.dist
+- python312Packages.msal.dist
+- python312Packages.msgraph-core
+- python312Packages.msgraph-core.dist
+- python312Packages.msgraph-sdk
+- python312Packages.msgraph-sdk.dist
+- python312Packages.nameko
+- python312Packages.nameko.dist
+- python312Packages.opencensus-ext-azure
+- python312Packages.opencensus-ext-azure.dist
+- python312Packages.papermill
+- python312Packages.papermill.dist
+- python312Packages.pins
+- python312Packages.pins.dist
+- python312Packages.securesystemslib
+- python312Packages.securesystemslib.dist
+- python312Packages.sigstore
+- python312Packages.sigstore.dist
+- python312Packages.tuf
+- python312Packages.tuf.dist
+- python312Packages.vector
+- python312Packages.vector.dist
+- sourcehut.buildsrht
+- sourcehut.buildsrht.dist
+- sourcehut.coresrht
+- sourcehut.coresrht.dist
+- sourcehut.gitsrht
+- sourcehut.gitsrht.dist
+- sourcehut.hgsrht
+- sourcehut.hgsrht.dist
+- sourcehut.hubsrht
+- sourcehut.hubsrht.dist
+- sourcehut.listssrht
+- sourcehut.listssrht.dist
+- sourcehut.mansrht
+- sourcehut.mansrht.dist
+- sourcehut.metasrht
+- sourcehut.metasrht.dist
+- sourcehut.pastesrht
+- sourcehut.pastesrht.dist
+- sourcehut.todosrht
+- sourcehut.todosrht.dist

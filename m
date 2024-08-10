@@ -1,51 +1,119 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] vscode: improve desktop file handling
-Date: Sat, 10 Aug 2024 17:51:18 +0000
-Message-ID: <333735@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] vscode: use copyDesktopItems hook instead of manually copying
+Date: Sat, 10 Aug 2024 17:51:19 +0000
+Message-ID: <333735.patch.c65c648c54d1@nixpkgs.nixlore.dev>
+In-Reply-To: <333735@nixpkgs.nixlore.dev>
+References: <333735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333735/commits/c65c648c54d1c51404cd32ef7b96a3841fb4cf6e
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- **vscode: use copyDesktopItems hook instead of manually copying**
-- **vscode: remove folder and text mimetype associations**
-  - See https://github.com/microsoft/vscode/pull/209510
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vscode/generic.nix | 69 ++++++++++----------
+ 1 file changed, 34 insertions(+), 35 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333735
-base-commit: bef98989a27429e1cb9e3d9c25701ba2da742af2
+diff --git a/pkgs/applications/editors/vscode/generic.nix b/pkgs/applications/editors/vscode/generic.nix
+index 7b320000d4dd..d9ca7cf41eba 100644
+--- a/pkgs/applications/editors/vscode/generic.nix
++++ b/pkgs/applications/editors/vscode/generic.nix
+@@ -1,5 +1,6 @@
+ { stdenv
+ , lib
++, copyDesktopItems
+ , makeDesktopItem
+ , unzip
+ , libsecret
+@@ -122,38 +123,39 @@ in
+     inherit rev vscodeServer;
+   };
+ 
+-  desktopItem = makeDesktopItem {
+-    name = executableName;
+-    desktopName = longName;
+-    comment = "Code Editing. Redefined.";
+-    genericName = "Text Editor";
+-    exec = "${executableName} %F";
+-    icon = "vs${executableName}";
+-    startupNotify = true;
+-    startupWMClass = shortName;
+-    categories = [ "Utility" "TextEditor" "Development" "IDE" ];
+-    mimeTypes = [ "text/plain" "inode/directory" ];
+-    keywords = [ "vscode" ];
+-    actions.new-empty-window = {
+-      name = "New Empty Window";
+-      exec = "${executableName} --new-window %F";
++  desktopItems = [
++    (makeDesktopItem {
++      name = executableName;
++      desktopName = longName;
++      comment = "Code Editing. Redefined.";
++      genericName = "Text Editor";
++      exec = "${executableName} %F";
+       icon = "vs${executableName}";
+-    };
+-  };
+-
+-  urlHandlerDesktopItem = makeDesktopItem {
+-    name = executableName + "-url-handler";
+-    desktopName = longName + " - URL Handler";
+-    comment = "Code Editing. Redefined.";
+-    genericName = "Text Editor";
+-    exec = executableName + " --open-url %U";
+-    icon = "vs${executableName}";
+-    startupNotify = true;
+-    categories = [ "Utility" "TextEditor" "Development" "IDE" ];
+-    mimeTypes = [ "x-scheme-handler/vs${executableName}" ];
+-    keywords = [ "vscode" ];
+-    noDisplay = true;
+-  };
++      startupNotify = true;
++      startupWMClass = shortName;
++      categories = [ "Utility" "TextEditor" "Development" "IDE" ];
++      mimeTypes = [ "text/plain" "inode/directory" ];
++      keywords = [ "vscode" ];
++      actions.new-empty-window = {
++        name = "New Empty Window";
++        exec = "${executableName} --new-window %F";
++        icon = "vs${executableName}";
++      };
++    })
++    (makeDesktopItem {
++      name = executableName + "-url-handler";
++      desktopName = longName + " - URL Handler";
++      comment = "Code Editing. Redefined.";
++      genericName = "Text Editor";
++      exec = executableName + " --open-url %U";
++      icon = "vs${executableName}";
++      startupNotify = true;
++      categories = [ "Utility" "TextEditor" "Development" "IDE" ];
++      mimeTypes = [ "x-scheme-handler/vs${executableName}" ];
++      keywords = [ "vscode" ];
++      noDisplay = true;
++    })
++  ];
+ 
+   buildInputs = [ libsecret libXScrnSaver libxshmfence ]
+     ++ lib.optionals (!stdenv.isDarwin) [ alsa-lib at-spi2-atk libkrb5 mesa nss nspr systemd xorg.libxkbfile ];
+@@ -164,6 +166,7 @@ in
+     ++ lib.optionals stdenv.isLinux [
+     autoPatchelfHook
+     asar
++    copyDesktopItems
+     # override doesn't preserve splicing https://github.com/NixOS/nixpkgs/issues/132651
+     (buildPackages.wrapGAppsHook3.override { inherit (buildPackages) makeWrapper; })
+   ];
+@@ -184,10 +187,6 @@ in
+ 
+     ln -s "$out/lib/vscode/bin/${sourceExecutableName}" "$out/bin/${executableName}"
+ 
+-    mkdir -p "$out/share/applications"
+-    ln -s "$desktopItem/share/applications/${executableName}.desktop" "$out/share/applications/${executableName}.desktop"
+-    ln -s "$urlHandlerDesktopItem/share/applications/${executableName}-url-handler.desktop" "$out/share/applications/${executableName}-url-handler.desktop"
+-
+     # These are named vscode.png, vscode-insiders.png, etc to match the name in upstream *.deb packages.
+     mkdir -p "$out/share/pixmaps"
+     cp "$out/lib/vscode/resources/app/resources/linux/code.png" "$out/share/pixmaps/vs${executableName}.png"

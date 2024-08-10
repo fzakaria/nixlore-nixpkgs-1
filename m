@@ -1,80 +1,100 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/11] python3Packages.paintcompiler: init 0.3.4
-Date: Sat, 10 Aug 2024 15:25:21 +0000
-Message-ID: <333709.patch.9dc55ca46c8a@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/11] python3Packages.blackrenderer: init at 0.6.0
+Date: Sat, 10 Aug 2024 15:25:22 +0000
+Message-ID: <333709.patch.3185dca35e6c@nixpkgs.nixlore.dev>
 In-Reply-To: <333709@nixpkgs.nixlore.dev>
 References: <333709@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333709/commits/9dc55ca46c8a04c334a5e49a9ec5f3f185d0b9b1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333709/commits/3185dca35e6c33cb49993d5a14472e3724884bc0
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/paintcompiler/default.nix  | 41 +++++++++++++++++++
+ .../python-modules/blackrenderer/default.nix  | 61 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/paintcompiler/default.nix
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/blackrenderer/default.nix
 
-diff --git a/pkgs/development/python-modules/paintcompiler/default.nix b/pkgs/development/python-modules/paintcompiler/default.nix
+diff --git a/pkgs/development/python-modules/blackrenderer/default.nix b/pkgs/development/python-modules/blackrenderer/default.nix
 new file mode 100644
-index 000000000000..c2e6009fa4f7
+index 000000000000..98e404c2dbd6
 --- /dev/null
-+++ b/pkgs/development/python-modules/paintcompiler/default.nix
-@@ -0,0 +1,41 @@
++++ b/pkgs/development/python-modules/blackrenderer/default.nix
+@@ -0,0 +1,61 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
++  pytestCheckHook,
 +  setuptools,
++  setuptools-scm,
 +  fonttools,
-+  black,
++  uharfbuzz,
++  pycairo,
++  pillow,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "paintcompiler";
-+  version = "0.3.4";
++  pname = "blackrenderer";
++  version = "0.6.0";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
-+    owner = "simoncozens";
-+    repo = "paintcompiler";
-+    rev = "v${version}";
-+    hash = "sha256-dmVBQUUyFc71zq8fXBQ4ii/llrGdtUCOponCzSeut6g=";
++    owner = "BlackFoundryCom";
++    repo = "black-renderer";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-b2W0M32Y4HUyxObjvh0yMUBe5gfcSDXnw1GfhW7hoZk=";
 +  };
 +
-+  build-system = [ setuptools ];
++  build-system = [
++    setuptools
++    setuptools-scm
++  ];
 +
 +  dependencies = [
 +    fonttools
-+    black
++    uharfbuzz
 +  ];
 +
-+  pythonImportsCheck = [
-+    "paintcompiler"
-+    "paintdecompiler"
++  optional-dependencies = {
++    cairo = [ pycairo ];
++  };
++
++  nativeCheckInputs = [
++    pytestCheckHook
++    pillow
 +  ];
++
++  disabledTestPaths = [
++    # Wants None existing fonts
++    "Tests/test_mainprog.py"
++    "Tests/test_glyph_render.py"
++  ];
++
++  pythonImportsCheck = [ "blackrenderer" ];
 +
 +  meta = {
-+    description = "Paint compiler for COLRv1 fonts";
-+    homepage = "https://github.com/simoncozens/paintcompiler";
++    description = "Renderer for OpenType COLR fonts, with multiple backends";
++    homepage = "https://github.com/BlackFoundryCom/black-renderer";
++    changelog = "https://github.com/BlackFoundryCom/black-renderer/releases/tag/v${version}";
 +    license = lib.licenses.asl20;
-+    mainProgram = "paintcompiler";
++    mainProgram = "blackrenderer";
 +    maintainers = with lib.maintainers; [ jopejoe1 ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4c799c4946d5..70b93a5ce620 100644
+index 70b93a5ce620..2cfc78d6dd1e 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -9807,6 +9807,8 @@ self: super: with self; {
-   paho-mqtt_2 = callPackage ../development/python-modules/paho-mqtt/default.nix { };
-   paho-mqtt = paho-mqtt_1;
+@@ -1654,6 +1654,8 @@ self: super: with self; {
  
-+  paintcompiler = callPackage ../development/python-modules/paintcompiler { };
+   black-macchiato = callPackage ../development/python-modules/black-macchiato { };
+ 
++  blackrenderer = callPackage ../development/python-modules/blackrenderer { };
 +
-   palace = callPackage ../development/python-modules/palace { };
+   bleach = callPackage ../development/python-modules/bleach { };
  
-   palettable = callPackage ../development/python-modules/palettable { };
+   bleach-allowlist = callPackage ../development/python-modules/bleach-allowlist { };

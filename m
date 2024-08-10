@@ -1,15 +1,49 @@
-From: "yliceee" <yliceee@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] Merge #330937: xorg.libX11: 1.8.9 -> 1.8.10
-Date: Sat, 10 Aug 2024 22:37:29 +0000
-Message-ID: <333784.patch.f398d690fa1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] python312Packages.glyphtools: disable tests
+Date: Sat, 10 Aug 2024 22:37:30 +0000
+Message-ID: <333784.patch.df74f34c6d96@nixpkgs.nixlore.dev>
 In-Reply-To: <333784@nixpkgs.nixlore.dev>
 References: <333784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/f398d690fa1b193e93168e688706562474d71f45
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/df74f34c6d96397fd8028901d5225bcb827938c4
 X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f398d690fa1b193e93168e688706562474d71f45 is a merge and has no patch of its own.]
+The setup.py test command has been removed. This package had no tests in
+the first place, so we reach partiy by import testing the module.
+---
+ .../development/python-modules/glyphtools/default.nix | 11 ++++-------
+ 1 file changed, 4 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/glyphtools/default.nix b/pkgs/development/python-modules/glyphtools/default.nix
+index c5c407ed9767..814c7a74d037 100644
+--- a/pkgs/development/python-modules/glyphtools/default.nix
++++ b/pkgs/development/python-modules/glyphtools/default.nix
+@@ -5,7 +5,6 @@
+   beziers,
+   glyphslib,
+   numpy,
+-  setuptoolsCheckHook,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -25,12 +24,10 @@ buildPythonPackage rec {
+   ];
+ 
+   # A unit test suite does exist, but it only contains a dummy test that
+-  # doesn't test anything. It does import the module though so we still run it.
+-  doCheck = true;
+-  nativeCheckInputs = [
+-    # Upstream apparently prefers the deprecated setuptools 'test' command.
+-    setuptoolsCheckHook
+-  ];
++  # imports the library.
++  doCheck = false;
++
++  pythonImportsCheck = [ "glyphtools" ];
+ 
+   meta = with lib; {
+     description = "Python library for extracting information from font glyphs";

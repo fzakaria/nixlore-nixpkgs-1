@@ -1,15 +1,15 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] audiobookshelf: skip version checks
-Date: Sat, 10 Aug 2024 17:15:09 +0000
-Message-ID: <333691.merged.1723310109@nixpkgs.nixlore.dev>
-In-Reply-To: <333691@nixpkgs.nixlore.dev>
-References: <333691@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune: restore the ability to find ambient programs
+Date: Sat, 10 Aug 2024 17:16:26 +0000
+Message-ID: <333642.merged.1723310186@nixpkgs.nixlore.dev>
+In-Reply-To: <333642@nixpkgs.nixlore.dev>
+References: <333642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333691
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333642
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 27e5ee923259324c95169d49d32162dc52c6edef.
+Merged into master as 1d5a894b1ee7944e8b74f4c3322394003aecdf81.

@@ -1,88 +1,51 @@
-From: "huggy" <i@huggy.moe>
+From: "ofalvai" <ofalvai@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] mp4fpsmod: init at 0.27
-Date: Sat, 10 Aug 2024 09:10:51 +0000
-Message-ID: <333636.patch.a2faa154b2d8@nixpkgs.nixlore.dev>
-In-Reply-To: <333636@nixpkgs.nixlore.dev>
-References: <333636@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] dua: 2.29.0 -> 2.29.1
+Date: Sat, 10 Aug 2024 09:12:34 +0000
+Message-ID: <333637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333636/commits/a2faa154b2d8f05ba4feca70b428a0c527e6382d
-X-GitHub-Login: makeding
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333637
+X-GitHub-Login: ofalvai
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Update pkgs/by-name/mp/mp4fpsmod/package.nix
+## Description of changes
 
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
+https://github.com/NixOS/nixpkgs/issues/332957
 
-Update pkgs/by-name/mp/mp4fpsmod/package.nix
+`Cargo.lock` was unfortunately removed upstream in https://github.com/Byron/dua-cli/issues/253, adding it back with a patch
 
-Co-authored-by: Yohann Boniface <edhyjox@gmail.com>
+## Things done
 
-mp4fpsmod: #333636 platforms.all -> lib.platforms.all
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [X] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Update pkgs/by-name/mp/mp4fpsmod/package.nix
-
-Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
-
-platforms.all to platforms.unix(does not support windows)
-
-Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
 ---
- pkgs/by-name/mp/mp4fpsmod/package.nix | 46 +++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/mp/mp4fpsmod/package.nix
 
-diff --git a/pkgs/by-name/mp/mp4fpsmod/package.nix b/pkgs/by-name/mp/mp4fpsmod/package.nix
-new file mode 100644
-index 000000000000..9f8710d38178
---- /dev/null
-+++ b/pkgs/by-name/mp/mp4fpsmod/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  autoreconfHook,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "mp4fpsmod";
-+  version = "0.27-unstable-2023-12-30";
-+
-+  src = fetchFromGitHub {
-+    owner = "nu774";
-+    repo = "mp4fpsmod";
-+    rev = "e2dd065012f4d2c7e42d4acdefee2ffdc50d3d86";
-+    hash = "sha256-54pkjlvLLi4pLlQA/l+v4Mx5HlloR6GiB2GP71A0x/g=";
-+  };
-+
-+  nativeBuildInputs = [ autoreconfHook ];
-+
-+  enableParallelBuilding = true;
-+
-+  preConfigure = ''
-+    ./bootstrap.sh
-+  '';
-+
-+  meta = with lib; {
-+    description = "Tiny mp4 time code editor";
-+    longDescription = ''
-+      Tiny mp4 time code editor. You can use this for changing fps,
-+      delaying audio tracks, executing DTS compression, extracting
-+      time codes of mp4.
-+    '';
-+    inherit (src.meta) homepage;
-+    license = with licenses; [
-+      # All files are distributed as Public Domain, except for the followings:
-+      publicDomain
-+      mpl11 # mp4v2
-+      boost # Boost
-+      bsd2 # FreeBSD CVS
-+    ];
-+    platforms = platforms.unix;
-+    maintainers = with maintainers; [ huggy ];
-+    mainProgram = "mp4fpsmod";
-+  };
-+}
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333637
+base-commit: da9d36be81d35ca25997038376a7a5484fa56d7f

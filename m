@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] bash-language-server: fix broken package
-Date: Sat, 10 Aug 2024 15:17:04 +0000
-Message-ID: <333701.r2231464935@nixpkgs.nixlore.dev>
-In-Reply-To: <333701@nixpkgs.nixlore.dev>
-References: <333701@nixpkgs.nixlore.dev>
+Subject: Re: Investigate packaging Rust crates separately
+Date: Sat, 10 Aug 2024 15:18:04 +0000
+Message-ID: <333702.c2282184032@nixpkgs.nixlore.dev>
+In-Reply-To: <333702@nixpkgs.nixlore.dev>
+References: <333702@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333701#pullrequestreview-2231464935
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333702#issuecomment-2282184032
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+Right; my proposal in the original post (which I realize is tl;dr) was actually one file per package, to avoid Git conflicts. It’s only *conceptually* one big `Cargo.lock` :)

@@ -1,27 +1,15 @@
-From: "DSOverlord" <DSOverlord@users.noreply.github.com>
+From: "felschr" <felschr@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: 0.1.7 -> 0.1.8
-Date: Sat, 10 Aug 2024 19:37:09 +0000
-Message-ID: <333708.rc1712693709@nixpkgs.nixlore.dev>
-In-Reply-To: <333708.rc1712678223@nixpkgs.nixlore.dev>
-References: <333708@nixpkgs.nixlore.dev> <333708.rc1712678223@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npmHooks.npmInstallHook: resolve symlinks when copying node_modules
+Date: Sat, 10 Aug 2024 19:57:05 +0000
+Message-ID: <333759.c2282261696@nixpkgs.nixlore.dev>
+In-Reply-To: <333759@nixpkgs.nixlore.dev>
+References: <333759@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333708#discussion_r1712693709
-X-GitHub-Login: DSOverlord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333759#issuecomment-2282261696
+X-GitHub-Login: felschr
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-> @@ -20,19 +20,20 @@
-> [...]
-> -    hash = "sha256-EdlOGL9RdO77HnZxv2UpPwrJdFH8qPrPSRtkBBV167s=";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-13xynDWoOqogUKZTf6lz267hEQGdCE+BE6acs2G3j8k=";
->    };
->  
->    cargoLock = {
-> -    lockFile = ./Cargo.lock;
-> +    lockFile = "${src}/Cargo.lock";
-
-I checked this on version 0.1.7 and they are no different.
+Initially I thought this would classify as a mass rebuild but I just noticed it "only" affects 414 packages & previous changes to npm hooks also targeted `master`. So, I just switched the target branch.

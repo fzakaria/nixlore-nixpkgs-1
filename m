@@ -1,36 +1,25 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "inclyc" <inclyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustup: 1.26.0 -> 1.27.1
-Date: Sat, 10 Aug 2024 15:44:32 +0000
-Message-ID: <332809.c2282190454@nixpkgs.nixlore.dev>
-In-Reply-To: <332809@nixpkgs.nixlore.dev>
-References: <332809@nixpkgs.nixlore.dev>
+Subject: Re: Documentation: mention nixf-tidy in contributing guide
+Date: Sat, 10 Aug 2024 15:52:18 +0000
+Message-ID: <332695.c2282192322@nixpkgs.nixlore.dev>
+In-Reply-To: <332695@nixpkgs.nixlore.dev>
+References: <332695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332809#issuecomment-2282190454
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695#issuecomment-2282192322
+X-GitHub-Login: inclyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Tests that [only fail on `x86_64-darwin` (`sandbox = true`)](https://gist.github.com/emilazy/b8b939d85c0a4ced3ec0c584c0cd3c83):
+Hi @flokli,
 
-```
-    suite::cli_misc::multi_host_smoke_test
-    suite::cli_misc::nightly_backtrack_skips_missing
-    suite::cli_misc::rename_rls_before
-    suite::cli_misc::run_rls_when_not_installed_for_nightly
-    suite::cli_misc::rustc_with_bad_rustup_toolchain_env_var
-```
+> That's already make it much simpler to run locally IMHO.
 
-Tests that [only fail on `aarch64-darwin` (`sandbox = relaxed`)](https://gist.github.com/emilazy/82b837a91678aad3bf6ee378c283396f) (after disabling the tests that failed previously but *without* disabling the `x86_64-darwin`‐specific failures):
+JSON output of nixf-tidy is a not *human-readable* format. When I wrote the first line of nixf-tidy, I just imaging it will be invoked by some automated scripts.
 
-```
-    suite::cli_misc::rustup_failed_path_search
-    suite::cli_self_upd::updater_is_deleted_after_running_rustup
-    suite::cli_v2::change_override
-    suite::cli_v2::install_override_toolchain_from_archive
-```
+> run locally
 
-All tests pass on `aarch64-linux`.
+If the goal is to "reproduce the result" then the best approach is using the language server. It is the most straightforward way to reproduce fancy UI around the tooling and then people get instant feedback after fixing the issue.
 
-I have *no clue* why the Darwin failure sets are disjoint. Tightening the sandbox on `aarch64-darwin` to see if that makes it make any more sense.
+Rendering texts / CLI / TUI on terminal mostly reinventing the wheel of editors (e.g. nvim).

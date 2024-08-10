@@ -1,94 +1,294 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] nixos-rebuild: Improved default file
-Date: Sat, 10 Aug 2024 22:40:25 +0000
-Message-ID: <333788.patch.1908ad1385b4@nixpkgs.nixlore.dev>
-In-Reply-To: <333788@nixpkgs.nixlore.dev>
-References: <333788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] egl-wayland: 1.1.14 -> 1.1.15
+Date: Sat, 10 Aug 2024 22:40:59 +0000
+Message-ID: <333586.c2282302434@nixpkgs.nixlore.dev>
+In-Reply-To: <333586@nixpkgs.nixlore.dev>
+References: <333586@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333788/commits/1908ad1385b4dae62d7c2225d25a39006a9177bc
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333586#issuecomment-2282302434
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Previously, `nixos-rebuild -A foo` would build the `default.nix` in the
-current directory, while `nixos-rebuild` without `-A` would not use
-file-based building at all.
+Result of `nixpkgs-review pr 333586` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This difference compared to what `nix-build` would do is confusing.
+  1 package marked as broken and skipped:
 
-Furthermore, using `default.nix` is not great, because there's many of
-those files all around, and they're almost never for NixOS.
+- xmonad_log_applet
 
-This commit fixes those two issues by:
-- Removing support for using `default.nix` as a default when using `--attr`
-- If it exists, using the `<nixos-system>` entry in NIX_PATH as the default
-- Otherwise, use the `system.nix` file in the current directory or any
-  of its parents, if it exists, as a default
-- Otherwise, use `/etc/nixos/system.nix` as a default
+  272 packages built:
 
-While `system.nix` could be conflated with the `system` Nixpkgs
-argument, there's no practical way for this to cause problems, because
-`system` is never specified in a file.
-
-Having this finally allows using `nixos-rebuild` without any arguments
-and without any `NIX_PATH` entries, effectively a way to declaratively
-use NixOS from just /etc/nixos!
----
- .../linux/nixos-rebuild/nixos-rebuild.sh      | 35 ++++++++++++++++++-
- 1 file changed, 34 insertions(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-index 03b39610ca6a..f2957b719065 100755
---- a/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-+++ b/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh
-@@ -35,7 +35,7 @@ remoteSudo=
- verboseScript=
- noFlake=
- attr=
--buildFile=default.nix
-+buildFile=
- buildingFile=
- installBootloader=
- json=
-@@ -373,6 +373,39 @@ if [[ -n $buildingFile && -n $flake ]]; then
-     exit 1
- fi
- 
-+# Finds a specific file in a directory or its parents
-+findInParents() {
-+    local dir=$1
-+    local filename=$2
-+    while [[ ! -f "$dir/$filename" ]] && [[ "$dir" != / ]]; do
-+        dir=$(dirname "$dir")
-+    done
-+    if [[ -f "$dir/$filename" ]]; then
-+        echo "$dir/$filename"
-+    else
-+        return 1
-+    fi
-+}
-+
-+# Default build file if none is specified in the arguments
-+if [[ -z $buildFile ]]; then
-+    # From NIX_PATH
-+    if ! buildFile=$(runCmd nix-instantiate --find-file nixos-system 2>/dev/null); then
-+        # From system.nix up from the current directory
-+        if ! buildFile=$(findInParents "$PWD" system.nix); then
-+            # Hardcoded to /etc/nixos/system.nix
-+            if [[ -f "/etc/nixos/system.nix" ]]; then
-+                buildFile=/etc/nixos/system.nix
-+            fi
-+        fi
-+    fi
-+fi
-+
-+if [[ -n $attr && -z $buildFile ]]; then
-+    log "error: '--attr' cannot be used without '--file', a 'nixos-system' entry in 'NIX_PATH', or '/etc/nixos/system.nix' existing"
-+    exit 1
-+fi
-+
- # If ‘--upgrade’ or `--upgrade-all` is given,
- # run ‘nix-channel --update nixos’.
- if [[ -n $upgrade && -z $_NIXOS_REBUILD_REEXEC && -z $flake ]]; then
+- adapta-gtk-theme
+- bottles
+- bottles-unwrapped
+- breath-theme
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-user-indicator-redux
+- cage
+- cagebreak
+- cinnamon-common
+- cinnamon-gsettings-overrides
+- cinnamon-screensaver
+- colloid-kde
+- colloid-kde.sddm
+- cosmic-comp
+- cosmic-comp.debug
+- dwl
+- dwl.man
+- egl-wayland
+- egl-wayland.dev
+- gamescope
+- gnome-browser-connector
+- gnome-tweaks
+- gnome.gdm
+- gnome.gdm.debug
+- gnome.gdm.dev
+- gnome.gnome-applets
+- gnome.gnome-control-center
+- gnome.gnome-control-center.debug
+- gnome.gnome-flashback
+- gnome.gnome-initial-setup
+- gnome.gnome-panel
+- gnome.gnome-panel-with-modules
+- gnome.gnome-panel.dev
+- gnome.gnome-panel.man
+- gnome.gnome-session
+- gnome.gnome-session.debug
+- gnome.gnome-session.sessions
+- gnome.gnome-shell
+- gnome.gnome-shell.debug
+- gnome.gnome-shell.devdoc
+- gnome.mutter
+- gnome.mutter.debug
+- gnome.mutter.dev
+- gnome.mutter.devdoc
+- gnome.mutter.man
+- gnome.mutter43 (pantheon.mutter)
+- gnome.mutter43.debug (pantheon.mutter.debug)
+- gnome.mutter43.dev (pantheon.mutter.dev)
+- gnome.mutter43.devdoc (pantheon.mutter.devdoc)
+- gnome.mutter43.man (pantheon.mutter.man)
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- graphite-kde-theme
+- grimblast
+- hdrop
+- hyprland
+- hyprland.dev
+- hyprland.man
+- hyprlandPlugins.borders-plus-plus
+- hyprlandPlugins.csgo-vulkan-fix
+- hyprlandPlugins.hy3
+- hyprlandPlugins.hycov
+- hyprlandPlugins.hypr-dynamic-cursors
+- hyprlandPlugins.hyprbars
+- hyprlandPlugins.hyprexpo
+- hyprlandPlugins.hyprfocus
+- hyprlandPlugins.hyprgrass
+- hyprlandPlugins.hyprscroller
+- hyprlandPlugins.hyprspace
+- hyprlandPlugins.hyprtrails
+- hyprlandPlugins.hyprwinwrap
+- hyprshade
+- hyprshade.dist
+- hyprshot
+- kde-rounded-corners
+- kdePackages.kdeplasma-addons
+- kdePackages.kdeplasma-addons.debug
+- kdePackages.kdeplasma-addons.dev
+- kdePackages.kdeplasma-addons.devtools
+- kdePackages.kwin
+- kdePackages.kwin.debug
+- kdePackages.kwin.dev
+- kdePackages.kwin.devtools
+- kdePackages.plasma-browser-integration
+- kdePackages.plasma-browser-integration.debug
+- kdePackages.plasma-browser-integration.dev
+- kdePackages.plasma-browser-integration.devtools
+- kdePackages.plasma-desktop
+- kdePackages.plasma-desktop.debug
+- kdePackages.plasma-desktop.dev
+- kdePackages.plasma-desktop.devtools
+- kdePackages.plasma-mobile
+- kdePackages.plasma-mobile.debug
+- kdePackages.plasma-mobile.dev
+- kdePackages.plasma-mobile.devtools
+- kdePackages.plasma-pa
+- kdePackages.plasma-pa.debug
+- kdePackages.plasma-pa.dev
+- kdePackages.plasma-pa.devtools
+- kdePackages.plasma-workspace
+- kdePackages.plasma-workspace.debug
+- kdePackages.plasma-workspace.dev
+- kdePackages.plasma-workspace.devtools
+- kdePackages.powerdevil
+- kdePackages.powerdevil.debug
+- kdePackages.powerdevil.dev
+- kdePackages.powerdevil.devtools
+- kdePackages.qwlroots (qt6Packages.qwlroots)
+- kdePackages.sierra-breeze-enhanced (qt6Packages.sierra-breeze-enhanced)
+- kdePackages.waylib (qt6Packages.waylib)
+- kdePackages.waylib.bin (qt6Packages.waylib.bin)
+- kdePackages.waylib.dev (qt6Packages.waylib.dev)
+- labwc
+- labwc.man
+- latte-dock
+- layan-kde
+- libsForQt5.applet-window-appmenu (plasma5Packages.applet-window-appmenu)
+- libsForQt5.bismuth (plasma5Packages.bismuth)
+- libsForQt5.kde-cli-tools (plasma5Packages.kde-cli-tools)
+- libsForQt5.kdeplasma-addons (plasma5Packages.kdeplasma-addons)
+- libsForQt5.kdev-php (plasma5Packages.kdev-php)
+- libsForQt5.kdev-python (plasma5Packages.kdev-python)
+- libsForQt5.kdevelop (plasma5Packages.kdevelop)
+- libsForQt5.kdevelop-unwrapped (plasma5Packages.kdevelop-unwrapped)
+- libsForQt5.khotkeys (plasma5Packages.khotkeys)
+- libsForQt5.khotkeys.bin (plasma5Packages.khotkeys.bin)
+- libsForQt5.khotkeys.dev (plasma5Packages.khotkeys.dev)
+- libsForQt5.kinfocenter (plasma5Packages.kinfocenter)
+- libsForQt5.kmenuedit (plasma5Packages.kmenuedit)
+- libsForQt5.krohnkite (plasma5Packages.krohnkite)
+- libsForQt5.kwin (plasma5Packages.kwin)
+- libsForQt5.kwin-dynamic-workspaces (plasma5Packages.kwin-dynamic-workspaces)
+- libsForQt5.kwin-tiling (plasma5Packages.kwin-tiling)
+- libsForQt5.kwin.dev (plasma5Packages.kwin.dev)
+- libsForQt5.kzones (plasma5Packages.kzones)
+- libsForQt5.parachute (plasma5Packages.parachute)
+- libsForQt5.plasma-bigscreen (plasma5Packages.plasma-bigscreen)
+- libsForQt5.plasma-browser-integration (plasma5Packages.plasma-browser-integration)
+- libsForQt5.plasma-desktop (plasma5Packages.plasma-desktop)
+- libsForQt5.plasma-disks (plasma5Packages.plasma-disks)
+- libsForQt5.plasma-disks.bin (plasma5Packages.plasma-disks.bin)
+- libsForQt5.plasma-disks.dev (plasma5Packages.plasma-disks.dev)
+- libsForQt5.plasma-mobile (plasma5Packages.plasma-mobile)
+- libsForQt5.plasma-remotecontrollers (plasma5Packages.plasma-remotecontrollers)
+- libsForQt5.plasma-workspace (plasma5Packages.plasma-workspace)
+- libsForQt5.plasma-workspace.dev (plasma5Packages.plasma-workspace.dev)
+- libsForQt5.powerdevil (plasma5Packages.powerdevil)
+- sierra-breeze-enhanced (libsForQt5.sierra-breeze-enhanced)
+- libsForQt5.systemsettings (plasma5Packages.systemsettings)
+- libsForQt5.systemsettings.bin (plasma5Packages.systemsettings.bin)
+- libsForQt5.systemsettings.dev (plasma5Packages.systemsettings.dev)
+- libsForQt5.xdg-desktop-portal-kde (plasma5Packages.xdg-desktop-portal-kde)
+- lightly-boehs
+- lightly-qt
+- lomiri.lomiri
+- lomiri.lomiri-session
+- lomiri.qtmir
+- lomiri.qtmir.dev
+- mate.mate-gsettings-overrides
+- mate.mate-wayland-session
+- matrix-gtk-theme
+- mir
+- mir.dev
+- mir_2_15
+- mir_2_15.dev
+- miracle-wm
+- miriway
+- mojave-gtk-theme
+- monitor
+- mpvpaper
+- muffin
+- muffin.dev
+- muffin.man
+- nightfox-gtk-theme
+- nordic
+- nordic.sddm
+- nwg-panel
+- nwg-panel.dist
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-session-settings
+- pantheon.elementary-shortcut-overlay
+- pantheon.gala
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-with-indicators
+- phoc
+- phosh
+- phosh-mobile-settings
+- plasma-panel-colorizer
+- plasticity
+- python311Packages.pywlroots
+- python311Packages.pywlroots.dist
+- python311Packages.qtile
+- python311Packages.qtile-extras
+- python311Packages.qtile-extras.dist
+- python311Packages.qtile.dist
+- python312Packages.pywlroots
+- python312Packages.pywlroots.dist
+- python312Packages.qtile
+- python312Packages.qtile-extras
+- python312Packages.qtile-extras.dist
+- python312Packages.qtile.dist
+- qogir-kde
+- river
+- river.man
+- rivercarro
+- scenefx
+- sway
+- sway-contrib.grimshot
+- sway-contrib.grimshot.man
+- sway-unwrapped
+- swayfx
+- swayfx-unwrapped
+- tinywl
+- tokyonight-gtk-theme
+- utterly-nord-plasma
+- vimix-gtk-themes
+- wacomtablet
+- waybar
+- waybox
+- wayfire
+- wayfirePlugins.firedecor
+- wayfirePlugins.focus-request
+- wayfirePlugins.wayfire-plugins-extra
+- wayfirePlugins.wayfire-shadows
+- wayfirePlugins.wcm
+- wayfirePlugins.wf-shell
+- wayfirePlugins.windecor
+- wayfirePlugins.wwp-switcher
+- weston
+- whitesur-gtk-theme
+- whitesur-kde
+- wiliwili
+- wingpanel-indicator-ayatana
+- wio
+- wlprop
+- wlroots_0_17
+- wlroots_0_17.examples
+- wlroots_0_18
+- wlroots_0_18.examples
+- xdg-desktop-portal-hyprland
+- xwayland
+- xwayland-run
+- xwayland-run.man
+- xwayland-satellite

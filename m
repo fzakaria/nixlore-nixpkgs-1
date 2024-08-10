@@ -1,19 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: 24.06.2 -> 24.06.3, rust 1.80 fix
-Date: Sat, 10 Aug 2024 13:05:05 +0000
-Message-ID: <333602.r2231433611@nixpkgs.nixlore.dev>
-In-Reply-To: <333602@nixpkgs.nixlore.dev>
-References: <333602@nixpkgs.nixlore.dev>
+Subject: Re: Alias @astrojs/language-server is still in node-packages.nix
+Date: Sat, 10 Aug 2024 13:05:41 +0000
+Message-ID: <333677.c2281655092@nixpkgs.nixlore.dev>
+In-Reply-To: <333677@nixpkgs.nixlore.dev>
+References: <333677@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333602#pullrequestreview-2231433611
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333677#issuecomment-2281655092
+X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Just to note, this issue has affected a number of package renames, being moved from `nodePackages` to the top-level.
 
-I think we can ignore the failing test unless it breaks on Hydra; it’s probably just flakiness that ofborg happened to stumble upon. The patch doesn’t meaningfully increase repository size, and it’s temporary, so I’m fine with keeping it. Thanks for working on this!
-
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+I'm not sure what the intended deprecation warning and/or transition period is before an outright removal?

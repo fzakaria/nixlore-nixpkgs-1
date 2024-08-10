@@ -1,51 +1,75 @@
-From: "gBonvenuto" <gBonvenuto@users.noreply.github.com>
+From: "Giancarlo Bonvenuto" <giancarlo.bonvenuto@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] (zephyr-sdk): (init 0.16.8)
-Date: Sat, 10 Aug 2024 18:56:05 +0000
-Message-ID: <333752@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] (zephyr-sdk): (init 0.16.8)
+Date: Sat, 10 Aug 2024 18:56:06 +0000
+Message-ID: <333752.patch.d51780f9f465@nixpkgs.nixlore.dev>
+In-Reply-To: <333752@nixpkgs.nixlore.dev>
+References: <333752@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333752
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333752/commits/d51780f9f4658beaa036f1828677fc2fb9bc2119
 X-GitHub-Login: gBonvenuto
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-> The Zephyr Software Development Kit (SDK) includes the toolchains for all supported target architectures as well as the host tools, such as QEMU and OpenOCD, for testing and debugging the Zephyr RTOS.
-
-Zephyr-sdk homepage: https://github.com/zephyrproject-rtos/sdk-ng/tree/v0.16.8
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ze/zephyr-sdk/package.nix | 50 ++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/ze/zephyr-sdk/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333752
-base-commit: bb83533870b0b7bf08710a567bf1a5a5fdd50c50
+diff --git a/pkgs/by-name/ze/zephyr-sdk/package.nix b/pkgs/by-name/ze/zephyr-sdk/package.nix
+new file mode 100644
+index 000000000000..ec176cf11b67
+--- /dev/null
++++ b/pkgs/by-name/ze/zephyr-sdk/package.nix
+@@ -0,0 +1,50 @@
++{
++  stdenvNoCC
++, fetchurl
++, cacert
++, which
++, wget
++, cmake
++, lib
++, system ? builtins.currentSystem
++  }:
++  let
++    pname = "zephyr-sdk";
++    version = "0.16.8";
++    system_fixup = { x86_64-linux = "linux-x86_64"; aarch64-linux = "linux-aarch64"; x86_64-darwin = "macos-x86_64"; aarch64-darwin = "macos-aarch64";};
++    url = "https://github.com/zephyrproject-rtos/sdk-ng/releases/download/v${version}/${pname}-${version}_${system_fixup.${system}}.tar.xz";
++  in
++    stdenvNoCC.mkDerivation{
++      inherit pname version;
++      src = fetchurl { inherit url; sha256 = "0smwgpzikdd1yxj1nw815qg6imfynjwql7pcy6m2ci8yfl940knb";};
++      sourceRoot = ".";
++      nativeBuildInputs = [ cacert which wget cmake ];
++      dontUseCmakeConfigure = true;
++
++      # Zephyr SDK contains multiple patched packages
++      # maybe in the future we should use nixpkgs with patches
++      # instead
++      buildPhase = ''
++          bash ${pname}-${version}/setup.sh -t all
++      '';
++
++      installPhase = ''
++          mkdir -p $out
++          mv $name $out/
++      '';
++
++      meta = with lib; {
++        description = "Software Develpment Kit for Zephyr RTOS";
++        longDescription = "The Zephyr Software Development Kit (SDK) includes the toolchains for all supported target architectures as well as the host tools, such as QEMU and OpenOCD, for testing and debugging the Zephyr RTOS.";
++        homepage = "https://github.com/zephyrproject-rtos/sdk-ng";
++        licence = licences.asl20;
++        platforms = [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
++        maintainers = [{
++          email = "giancarlo.bonvenuto@gmail.com";
++          github = "gBonvenuto";
++        githubId = 25495557;
++        name = "Giancarlo Bonvenuto";
++        }];
++      };
++
++    }

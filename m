@@ -1,46 +1,58 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "Coca" <coca16622@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] cargo-c: 0.9.32 -> 0.10.2
+Subject: [PATCH 1/1] monocraft: 3.0 -> 4.0
 Date: Sat, 10 Aug 2024 22:37:13 +0000
-Message-ID: <333784.patch.6fbb06080897@nixpkgs.nixlore.dev>
-In-Reply-To: <333784@nixpkgs.nixlore.dev>
-References: <333784@nixpkgs.nixlore.dev>
+Message-ID: <333785.patch.4fbc05644937@nixpkgs.nixlore.dev>
+In-Reply-To: <333785@nixpkgs.nixlore.dev>
+References: <333785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/6fbb06080897ce3fbf58da4776fab7c0aa270d64
-X-GitHub-Login: yliceee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333785/commits/4fbc0564493774d9377f8dfb85422bb077d2e2da
+X-GitHub-Login: Coca162
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Required to build with Rust 1.80.
-
-Link: https://github.com/rust-lang/rust/issues/127343
 ---
- pkgs/development/tools/rust/cargo-c/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/data/fonts/monocraft/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/rust/cargo-c/default.nix b/pkgs/development/tools/rust/cargo-c/default.nix
-index 8dbd282555d6..ca0f8a590ebd 100644
---- a/pkgs/development/tools/rust/cargo-c/default.nix
-+++ b/pkgs/development/tools/rust/cargo-c/default.nix
-@@ -13,16 +13,16 @@
+diff --git a/pkgs/data/fonts/monocraft/default.nix b/pkgs/data/fonts/monocraft/default.nix
+index 88680682a7c9..fe3778e6b053 100644
+--- a/pkgs/data/fonts/monocraft/default.nix
++++ b/pkgs/data/fonts/monocraft/default.nix
+@@ -1,7 +1,7 @@
+ { stdenvNoCC, lib, fetchurl }:
  
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-c";
--  version = "0.9.31";
-+  version = "0.10.2";
+ let
+-  version = "3.0";
++  version = "4.0";
+   relArtifact = name: hash: fetchurl {
+     inherit name hash;
+     url = "https://github.com/IdreesInc/Monocraft/releases/download/v${version}/${name}";
+@@ -12,10 +12,9 @@ stdenvNoCC.mkDerivation {
+   inherit version;
  
-   src = fetchCrate {
-     inherit pname;
-     # this version may need to be updated along with package version
--    version = "${version}+cargo-0.78.0";
--    hash = "sha256-RqwUV3e02GykYH/pWHjoent+gix+CD+t3yAQxqUmo54=";
-+    version = "${version}+cargo-0.80.0";
-+    hash = "sha256-ltxd4n3oo8ZF/G/zmR4FSVtNOkxwCjDv6PdxkmWxZ+8=";
-   };
+   srcs = [
+-    (relArtifact "Monocraft.otf" "sha256-PA1W+gOUStGw7cDmtEbG+B6M+sAYr8cft+Ckxj5LciU=")
+-    (relArtifact "Monocraft.ttf" "sha256-S4j5v2bTJbhujT3Bt8daNN1YGYYP8zVPf9XXjuR64+o=")
+-    (relArtifact "Monocraft-no-ligatures.ttf" "sha256-MuHfoP+dsXe+ODN4vWFIj50jwOxYyIiS0dd1tzVxHts=")
+-    (relArtifact "Monocraft-nerd-fonts-patched.ttf" "sha256-QxMp8UwcRjWySNHWoNeX2sX9teZ4+tCFj+DG41azsXw=")
++    (relArtifact "Monocraft.ttc" "sha256-SBzl/X2PQOq1cY4dlqO89BDwCrP+/LYwZ9X24p2LDCs=")
++    (relArtifact "Monocraft-no-ligatures.ttc" "sha256-jFZ5Fr/cBwGVsdy7lPqLiLlKtzjF5OIWVkwZI6gR3W4=")
++    (relArtifact "Monocraft-nerd-fonts-patched.ttc" "sha256-lYAb8hgmv4VyrzeHr4LnfuSN9L+4fpDEMX/P++fq8Dc=")
+   ];
  
--  cargoHash = "sha256-SfKDlcN+PW1twJu3YbmMsQOtFh6JHncAhdrVg+tweAE=";
-+  cargoHash = "sha256-UfhIz87s0CLUDbIpWMPzGQ7qVmh14GuiFoquauSbTOw=";
+   dontUnpack = true;
+@@ -24,8 +23,10 @@ stdenvNoCC.mkDerivation {
  
-   nativeBuildInputs = [ pkg-config (lib.getDev curl) ];
-   buildInputs = [ openssl curl ] ++ lib.optionals stdenv.isDarwin [
+   installPhase = ''
+     runHook preInstall
+-    find $srcs -name '*.otf' -exec install -Dm644 --target $out/share/fonts/opentype {} +
+-    find $srcs -name '*.ttf' -exec install -Dm644 --target $out/share/fonts/truetype {} +
++    for src in "''${srcs[@]}"
++    do
++      install -Dm644 --target $out/share/fonts/truetype $src
++    done
+     runHook postInstall
+   '';
+ 

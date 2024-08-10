@@ -1,30 +1,17 @@
-From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] shotcut: add wayland platform support
-Date: Sat, 10 Aug 2024 16:25:18 +0000
-Message-ID: <333721.patch.a600b3bda562@nixpkgs.nixlore.dev>
-In-Reply-To: <333721@nixpkgs.nixlore.dev>
-References: <333721@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] google-chrome: 127.0.6533.89 -> 127.0.6533.100
+Date: Sat, 10 Aug 2024 16:27:02 +0000
+Message-ID: <333722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333721/commits/a600b3bda56261ea2cfeeaa789338af9b87a2859
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333722
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/sh/shotcut/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Backports #332229 to 24.05, which includes a security update for Google Chrome, and a slight refactoring that introduces Darwin support. I'd not normally backport the Darwin change, but without it, it'll make future version backports much more painful!
 
-diff --git a/pkgs/by-name/sh/shotcut/package.nix b/pkgs/by-name/sh/shotcut/package.nix
-index 43142f0de489..bb5227ad89a4 100644
---- a/pkgs/by-name/sh/shotcut/package.nix
-+++ b/pkgs/by-name/sh/shotcut/package.nix
-@@ -44,6 +44,7 @@ stdenv.mkDerivation (finalAttrs: {
-     qt6.qttools
-     qt6.qtmultimedia
-     qt6.qtcharts
-+    qt6.qtwayland
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.Cocoa ];
- 
-   env.NIX_CFLAGS_COMPILE = "-DSHOTCUT_NOUPGRADE";
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333722
+base-commit: 2423f0097ef41b7bf56c4319c649c8a7ef2e4e50

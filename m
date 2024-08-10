@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "flokli" <flokli@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] raycast: 1.79.0 -> 1.80.0
-Date: Sat, 10 Aug 2024 10:06:38 +0000
-Message-ID: <331776.merged.1723284398@nixpkgs.nixlore.dev>
-In-Reply-To: <331776@nixpkgs.nixlore.dev>
-References: <331776@nixpkgs.nixlore.dev>
+Subject: Re: systemd's udevadm fails in extra-utils
+Date: Sat, 10 Aug 2024 10:59:28 +0000
+Message-ID: <331907.c2281024226@nixpkgs.nixlore.dev>
+In-Reply-To: <331907@nixpkgs.nixlore.dev>
+References: <331907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331776
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331907#issuecomment-2281024226
+X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 3166cc1bbab33beb8903c949ed7d9717eaa061fc.
+I'm not sure this is something specific to the way we package systemd in nixpkgs, more like a LLVM-related issue… So might not be the right person to ask about this.

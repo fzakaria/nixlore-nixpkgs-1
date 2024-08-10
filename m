@@ -1,12 +1,12 @@
 From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] Add aiosonic and onecache dependency
-Date: Sat, 10 Aug 2024 08:12:34 +0000
-Message-ID: <332808.rc1712601542@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2024 08:14:18 +0000
+Message-ID: <332808.rc1712602124@nixpkgs.nixlore.dev>
 In-Reply-To: <332808.patch.e7c47c701bdd@nixpkgs.nixlore.dev>
 References: <332808@nixpkgs.nixlore.dev> <332808.patch.e7c47c701bdd@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#discussion_r1712601542
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#discussion_r1712602124
 X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -15,15 +15,15 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/development/python-modules/aiosonic/default.nix b/pkgs/development/python-modules/aiosonic/default.nix
 > @@ -0,0 +1,59 @@
 > [...]
-> +  src = fetchFromGitHub {
-> +    owner = "sonic182";
-> +    repo = "aiosonic";
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-RMkmmXUqzt9Nsx8N+f9Xdbgjt1nd5NuJHs9dzarx8IY=";
-> +  };
+> +    export HOME="$(mktemp -d)"
+> +    poetry install
+> +    poetry run pytest --cov-append
+> +  '';
 > +
-> +  __darwinAllowLocalNetworking = true;
+> +  meta = with lib; {
+> +    changelog = "https://github.com/sonic182/aiosonic/blob/${version}/CHANGELOG.md";
+> +    description = "A very fast Python asyncio http client";
 
 ```suggestion
+    description = "Very fast Python asyncio http client";
 ```
-I don't think we need this

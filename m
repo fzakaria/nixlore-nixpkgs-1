@@ -1,22 +1,33 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stm32loader: fix build with python 3.12
-Date: Sat, 10 Aug 2024 14:46:42 +0000
-Message-ID: <333676.c2282171845@nixpkgs.nixlore.dev>
-In-Reply-To: <333676@nixpkgs.nixlore.dev>
-References: <333676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xmoji: init at 0.5.1
+Date: Sat, 10 Aug 2024 14:49:13 +0000
+Message-ID: <333697.rc1712658385@nixpkgs.nixlore.dev>
+In-Reply-To: <333697.patch.a5e85e2ff5ee@nixpkgs.nixlore.dev>
+References: <333697@nixpkgs.nixlore.dev> <333697.patch.a5e85e2ff5ee@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333676#issuecomment-2282171845
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333697#discussion_r1712658385
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333676` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/xm/xmoji/package.nix b/pkgs/by-name/xm/xmoji/package.nix
+> @@ -0,0 +1,61 @@
+> [...]
+> +    libpng
+> +    libxkbcommon
+> +    xcb-util-cursor
+> +  ] ++ (with xorg; [
+> +    xcbutil
+> +    libXcursor
+> +    xcbutilimage
+> +  ]);
 
-  4 packages built:
-
-- python311Packages.stm32loader
-- python311Packages.stm32loader.dist
-- stm32loader (python312Packages.stm32loader)
-- stm32loader.dist (python312Packages.stm32loader.dist)
+```suggestion
+    xcbutil
+    libXcursor
+    xcbutilimage
+  ]
+```
+attrs under `xorg` can be passed in directly due to how `callPackage` works

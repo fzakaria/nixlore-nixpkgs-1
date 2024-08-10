@@ -1,49 +1,62 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.tensorflow-bin: unbreak
-Date: Sat, 10 Aug 2024 00:19:30 +0000
-Message-ID: <333568@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.tensorflow-bin: unbreak
+Date: Sat, 10 Aug 2024 00:19:31 +0000
+Message-ID: <333568.patch.29cef3de5c17@nixpkgs.nixlore.dev>
+In-Reply-To: <333568@nixpkgs.nixlore.dev>
+References: <333568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333568
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333568/commits/29cef3de5c17aaa0f5499d5ad8651c58814b96b3
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For some reason we have a distutils package now, and that unbreaks it until tensorflow upstream gets its shit together.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+For some reason we have a distutils package now, and that unbreaks it
+until tensorflow upstream gets its shit together.
 ---
+ pkgs/development/python-modules/tensorflow/bin.nix | 11 +++++------
+ 1 file changed, 5 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333568
-base-commit: 802499d91d10212bb8763bc2b616ff6293a9df02
+diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+index bb476a724052..140a77942dab 100644
+--- a/pkgs/development/python-modules/tensorflow/bin.nix
++++ b/pkgs/development/python-modules/tensorflow/bin.nix
+@@ -4,7 +4,6 @@
+   fetchurl,
+   buildPythonPackage,
+   isPy3k,
+-  pythonAtLeast,
+   astor,
+   gast,
+   google-pasta,
+@@ -18,6 +17,7 @@
+   grpcio,
+   mock,
+   scipy,
++  distutils,
+   wheel,
+   jax,
+   opt-einsum,
+@@ -90,7 +90,10 @@ buildPythonPackage {
+     h5py
+   ] ++ lib.optional (!isPy3k) mock;
+ 
+-  build-system = [ wheel ] ++ lib.optionals cudaSupport [ addDriverRunpath ];
++  build-system = [
++    distutils
++    wheel
++  ] ++ lib.optionals cudaSupport [ addDriverRunpath ];
+ 
+   preConfigure = ''
+     unset SOURCE_DATE_EPOCH
+@@ -217,9 +220,5 @@ buildPythonPackage {
+       abbradar
+     ];
+     badPlatforms = [ "x86_64-darwin" ];
+-    # Cannot import tensortfow on python 3.12 as it still dependends on distutils:
+-    # ModuleNotFoundError: No module named 'distutils'
+-    # https://github.com/tensorflow/tensorflow/issues/58073
+-    broken = pythonAtLeast "3.12";
+   };
+ }

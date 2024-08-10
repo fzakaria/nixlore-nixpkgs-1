@@ -1,15 +1,30 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/incus: add incus-only vm and container images
-Date: Sat, 10 Aug 2024 17:27:43 +0000
-Message-ID: <333730.c2282218751@nixpkgs.nixlore.dev>
-In-Reply-To: <333730@nixpkgs.nixlore.dev>
-References: <333730@nixpkgs.nixlore.dev>
+Subject: dmenu-rs: Activate all mainline plugins
+Date: Sat, 10 Aug 2024 17:28:20 +0000
+Message-ID: <333733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333730#issuecomment-2282218751
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333733
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm happy to help keep LXD going - I don't think I've got all the skills required to carry it on my own, but I'll give it a shot, and perhaps a ping when things are changing in Incus might help? 🙂
+Thank you @benjaminedwardwebb for packaging dmenu-rs, I'm looking forward to replacing my hand-rolled dmenu with it :+1: I noticed that it's tricky to enable plugins via the nixos configuration. What do you think about activating all mainline plugins by default or ship a dmenu-rs-full package? The key plugin I'm missing is the fuzzy finder.
+
+### Steps To Reproduce
+
+1. install dmenu-rs
+2. struggle to customize
+
+### Expected behavior
+
+1. install dmenu-rs
+2. be able to use all mainline plugins
+
+### Notify maintainers
+
+ @benjaminedwardwebb
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333733

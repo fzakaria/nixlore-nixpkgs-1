@@ -1,19 +1,51 @@
-From: "adamcstephens" <adamcstephens@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/incus: add incus-only vm and container images
-Date: Sat, 10 Aug 2024 17:51:12 +0000
-Message-ID: <333730.c2282225546@nixpkgs.nixlore.dev>
-In-Reply-To: <333730@nixpkgs.nixlore.dev>
-References: <333730@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] vscode: improve desktop file handling
+Date: Sat, 10 Aug 2024 17:51:18 +0000
+Message-ID: <333735@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333730#issuecomment-2282225546
-X-GitHub-Login: adamcstephens
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333735
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'm happy to help keep LXD going - I don't think I've got all the skills required to carry it on my own, but I'll give it a shot, and perhaps a ping when things are changing in Incus might help? 🙂
+## Description of changes
 
-The LXD module is likely already missing Incus improvements and fixes. I have not been adding them along with Incus and have not seen anybody else do so either. AFAIK LXD is still at the same point as when I forked the Incus modules. It’s enough work to keep two releases of Incus happy. 
+- **vscode: use copyDesktopItems hook instead of manually copying**
+- **vscode: remove folder and text mimetype associations**
+  - See https://github.com/microsoft/vscode/pull/209510
 
-Honestly I can’t imagine many people are still using the nixos LXD. Since LXD cannot access the LXC image server it makes little sense outside of users of Ubuntu, and those users are running LXD on Ubuntu. I know there was an effort to add a Canonical third party distro image server, but last I’d seen a couple months ago that hadn’t progressed. That had left users with having to build manually anything besides Ubuntu, which means an even smaller pool of users motivated enough to stick with LXD.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333735
+base-commit: bef98989a27429e1cb9e3d9c25701ba2da742af2

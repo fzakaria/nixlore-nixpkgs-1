@@ -1,33 +1,15 @@
-From: "Tristan Ross" <tristan.ross@midstall.com>
+From: "Green-D-683" <Green-D-683@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] flake.nix: add pinned devshell
-Date: Sat, 10 Aug 2024 02:27:11 +0000
-Message-ID: <333582.patch.112cef0f1d2e@nixpkgs.nixlore.dev>
-In-Reply-To: <333582@nixpkgs.nixlore.dev>
-References: <333582@nixpkgs.nixlore.dev>
+Subject: Re: Package request: X-Air-Edit
+Date: Sat, 10 Aug 2024 02:31:15 +0000
+Message-ID: <333580.c2278946633@nixpkgs.nixlore.dev>
+In-Reply-To: <333580@nixpkgs.nixlore.dev>
+References: <333580@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333582/commits/112cef0f1d2ee9f3820ad09228944d7ea323e157
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333580#issuecomment-2278946633
+X-GitHub-Login: Green-D-683
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- flake.nix | 4 ++++
- 1 file changed, 4 insertions(+)
-
-diff --git a/flake.nix b/flake.nix
-index b22cf56a9b5f..bb7d0d5d4de3 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -77,6 +77,10 @@
-         }).nixos.manual;
-       };
- 
-+      devShells = forAllSystems (system: {
-+        default = import ./shell.nix { inherit system; };
-+      });
-+
-       # The "legacy" in `legacyPackages` doesn't imply that the packages exposed
-       # through this attribute are "legacy" packages. Instead, `legacyPackages`
-       # is used here as a substitute attribute name for `packages`. The problem
+@magnetophon You're listed as a maintainer for other Behringer mixers (x/m32), I'm assuming that the packaging format will be close enough to use your generic.nix packaging file, however, the way that file is setup, I can't see a way to just use it and set myself as the maintainer, it's hardcoded for you as the maintainer. I'd be happy to maintain this application if you're able to help me make the changes necessary to the generic builder to allow for changing of maintainers. I probably could hack something together to make it work, but I'd rather not make such a change with your maintained code without asking, and I'm not sure if such a change would fit the contributing guidelines? Can a generic package have it's maintainer essentially overridden for an inheriting package?

@@ -1,30 +1,19 @@
-From: "zimward" <96021122+zimward@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mangareader: fix running under wayland
-Date: Sat, 10 Aug 2024 16:31:12 +0000
-Message-ID: <333724.patch.01c1b007cd9a@nixpkgs.nixlore.dev>
-In-Reply-To: <333724@nixpkgs.nixlore.dev>
-References: <333724@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] [Backport release-24.05] google-chrome: 127.0.6533.89 -> 127.0.6533.100
+Date: Sat, 10 Aug 2024 16:31:19 +0000
+Message-ID: <333722.c2282202272@nixpkgs.nixlore.dev>
+In-Reply-To: <333722@nixpkgs.nixlore.dev>
+References: <333722@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333724/commits/01c1b007cd9a50abd1194e96191b3f38c0e0a9fb
-X-GitHub-Login: zimward
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333722#issuecomment-2282202272
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ma/mangareader/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Note on the failing cherry-pick commit, we can safely ignore:
 
-diff --git a/pkgs/by-name/ma/mangareader/package.nix b/pkgs/by-name/ma/mangareader/package.nix
-index 456803218816..3ef038be0e79 100644
---- a/pkgs/by-name/ma/mangareader/package.nix
-+++ b/pkgs/by-name/ma/mangareader/package.nix
-@@ -33,6 +33,7 @@ stdenv.mkDerivation rec {
-     karchive
-     kcoreaddons
-     kconfigwidgets
-+    qtwayland
-   ];
- 
-   passthru.updateScript = nix-update-script { };
+> Note this should not necessarily be treated as a hard fail, but a reviewer's attention should be drawn to it and github actions have no way of doing that but to raise a 'failure'
+
+🙂

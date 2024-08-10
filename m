@@ -1,15 +1,19 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "n8henrie" <n8henrie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] powerjoular: 1.0.1 -> 1.0.4
-Date: Fri, 09 Aug 2024 13:41:47 +0000
-Message-ID: <327243.merged.1723210907@nixpkgs.nixlore.dev>
-In-Reply-To: <327243@nixpkgs.nixlore.dev>
-References: <327243@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustPlatform.buildRustPackage: provide debug symbols on darwin
+Date: Sat, 10 Aug 2024 14:22:04 +0000
+Message-ID: <327136.c2282044566@nixpkgs.nixlore.dev>
+In-Reply-To: <327136@nixpkgs.nixlore.dev>
+References: <327136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327243
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327136#issuecomment-2282044566
+X-GitHub-Login: n8henrie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d6037c7090df9b7fb9f8d421570d25553713e264.
+Thanks to much help from @eljamm in the above discourse thread, I finally have something that builds and seems to work on linux, with and without sysroot, as well as darwin, and provides the `.dSYM` file for the latter.
+
+Sysroot on darwin gets infinite recursion with and without this patch (issue: https://github.com/NixOS/nixpkgs/issues/330036 I assume is ultimately due to https://github.com/NixOS/nixpkgs/issues/180771).
+
+@Mic92 would you mind taking another look?

@@ -1,17 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] rustPlatform.fetchCargoTarball: support pname+version
-Date: Sat, 10 Aug 2024 01:47:03 +0000
-Message-ID: <332975.c2278932105@nixpkgs.nixlore.dev>
-In-Reply-To: <332975@nixpkgs.nixlore.dev>
-References: <332975@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Sat, 10 Aug 2024 02:01:22 +0000
+Message-ID: <332957.c2278937875@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332975#issuecomment-2278932105
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2278937875
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Funnily enough, it seem like there's several packages that already _assumed_ that `fetchCargoTarball` could accept `pname`+`version`, resulting in hash mismatches after this PR. Therefore, to preserve this as a zero-rebuild PR, I'd have to not-pass those attrs in those cases.
-
-Someone actually almost noticed this in `python312Packages.datafusion` but didn't seem to understand why.
+Opened https://github.com/master-of-zen/Av1an/issues/863 for av1an and https://github.com/Spotifyd/spotifyd/pull/1297 for spotifyd. The latter should be ready for a PR here when it's merged, as we already use unstable commits

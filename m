@@ -1,17 +1,105 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] opentofu: 1.8.0 -> 1.8.1
-Date: Sat, 10 Aug 2024 00:27:24 +0000
-Message-ID: <333569.r2231280012@nixpkgs.nixlore.dev>
-In-Reply-To: <333569@nixpkgs.nixlore.dev>
-References: <333569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libpanel: fix cross compilation, enable strictDeps
+Date: Sat, 10 Aug 2024 00:33:34 +0000
+Message-ID: <333563.c2278908725@nixpkgs.nixlore.dev>
+In-Reply-To: <333563@nixpkgs.nixlore.dev>
+References: <333563@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333569#pullrequestreview-2231280012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333563#issuecomment-2278908725
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 333563` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: NickCao <NickCao@users.noreply.github.com>
+  87 packages built:
+
+- adapta-gtk-theme
+- budgie-analogue-clock-applet
+- budgie-control-center
+- budgie-control-center.debug
+- budgie-desktop
+- budgie-desktop-with-plugins
+- budgie-desktop.dev
+- budgie-desktop.man
+- budgie-gsettings-overrides
+- budgie-user-indicator-redux
+- fm
+- gnome-browser-connector
+- gnome-builder
+- gnome-builder.devdoc
+- gnome-tweaks
+- gnome.gnome-control-center
+- gnome.gnome-control-center.debug
+- gnome.gnome-session
+- gnome.gnome-session.debug
+- gnome.gnome-session.sessions
+- gnome.gnome-shell
+- gnome.gnome-shell.debug
+- gnome.gnome-shell.devdoc
+- gnome.mutter
+- gnome.mutter.debug
+- gnome.mutter.dev
+- gnome.mutter.devdoc
+- gnome.mutter.man
+- gnome.mutter43
+- gnome.mutter43.debug
+- gnome.mutter43.dev
+- gnome.mutter43.devdoc
+- gnome.mutter43.man
+- gnome.nixos-gsettings-overrides
+- gnomeExtensions.easyScreenCast
+- gnomeExtensions.gsconnect
+- gnomeExtensions.gsconnect.installedTests
+- libpanel
+- libpanel.dev
+- libpanel.devdoc
+- magpie
+- magpie.debug
+- magpie.dev
+- magpie.devdoc
+- matrix-gtk-theme
+- mojave-gtk-theme
+- monitor
+- nightfox-gtk-theme
+- pantheon.elementary-greeter
+- pantheon.elementary-gsettings-schemas
+- pantheon.elementary-session-settings
+- pantheon.elementary-shortcut-overlay
+- pantheon.gala
+- pantheon.switchboard-plug-a11y
+- pantheon.switchboard-plug-bluetooth
+- pantheon.switchboard-plug-mouse-touchpad
+- pantheon.switchboard-plug-pantheon-shell
+- pantheon.switchboard-plug-power
+- pantheon.switchboard-plug-security-privacy
+- pantheon.switchboard-with-plugs
+- pantheon.wingpanel
+- pantheon.wingpanel-applications-menu
+- pantheon.wingpanel-indicator-a11y
+- pantheon.wingpanel-indicator-bluetooth
+- pantheon.wingpanel-indicator-datetime
+- pantheon.wingpanel-indicator-keyboard
+- pantheon.wingpanel-indicator-network
+- pantheon.wingpanel-indicator-nightlight
+- pantheon.wingpanel-indicator-notifications
+- pantheon.wingpanel-indicator-power
+- pantheon.wingpanel-indicator-session
+- pantheon.wingpanel-indicator-sound
+- pantheon.wingpanel-with-indicators
+- phoc
+- phosh
+- phosh-mobile-settings
+- pods
+- schemes
+- sysprof
+- sysprof.dev
+- sysprof.lib
+- tokyonight-gtk-theme
+- vala-language-server
+- vimix-gtk-themes
+- whitesur-gtk-theme
+- wingpanel-indicator-ayatana
+- zrythm

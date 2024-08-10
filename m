@@ -1,15 +1,28 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] home-assistant-custom-components.volkswagen_we_connect_id: init at 0.2.0
-Date: Sat, 10 Aug 2024 18:06:56 +0000
-Message-ID: <333723.merged.1723313216@nixpkgs.nixlore.dev>
-In-Reply-To: <333723@nixpkgs.nixlore.dev>
-References: <333723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] whatsie: init at 4.15.5
+Date: Sat, 10 Aug 2024 18:07:12 +0000
+Message-ID: <333700.rc1712683435@nixpkgs.nixlore.dev>
+In-Reply-To: <333700.r2231486389@nixpkgs.nixlore.dev>
+References: <333700@nixpkgs.nixlore.dev> <333700.r2231486389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333723
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333700#discussion_r1712683435
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 343e4be9e5a4abd8cd389e58be7f3e5049d98de7.
+> diff --git a/pkgs/applications/networking/instant-messengers/whatsie/default.nix b/pkgs/applications/networking/instant-messengers/whatsie/default.nix
+> @@ -0,0 +1,52 @@
+> +{
+> +  fetchFromGitHub,
+> +  lib,
+> +  stdenv,
+> +  xorg,
+> +  qmake,
+> +  qtwebengine,
+> +  wrapQtAppsHook,
+
+```suggestion
+  qt5,
+```

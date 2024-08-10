@@ -1,29 +1,73 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.cli.escapeShellArg{,s}: Only escape when necessary
+Subject: [PATCH 1/2] mealie: modernize
 Date: Sat, 10 Aug 2024 20:31:34 +0000
-Message-ID: <333744.rc1712715399@nixpkgs.nixlore.dev>
-In-Reply-To: <333744.patch.f9f41ceaeaef@nixpkgs.nixlore.dev>
-References: <333744@nixpkgs.nixlore.dev> <333744.patch.f9f41ceaeaef@nixpkgs.nixlore.dev>
+Message-ID: <333765.patch.9318bf784c7c@nixpkgs.nixlore.dev>
+In-Reply-To: <333765@nixpkgs.nixlore.dev>
+References: <333765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333744#discussion_r1712715399
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333765/commits/9318bf784c7c66a85adb915885032ce8814adce2
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -1080,6 +1080,67 @@ rec {
-> [...]
-> +    escapeBashArg "foobar"
-> +    => "foobar"
-> +    ```
-> +
-> +    :::
-> +  */
-> +  escapeBashArg = arg:
-> +    if match ".*[]\\[\"'[:space:]\\\\#$&(){}<>|;*?=!~].*" arg == null
+---
+ pkgs/by-name/me/mealie/package.nix | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-I'm having a hard time grasping this regex. What's going on with `[]\\[...]`?
-
-And it would be great to link to some reference showing that these are all the characters that need to be escaped, so that we can be sure we aren't missing any. In particular I'm also wondering about things like newlines, random ASCII, but also Unicode. And if we can't make a reasonable and reliable deny-list of characters, an allow-list might be a better choice instead.
+diff --git a/pkgs/by-name/me/mealie/package.nix b/pkgs/by-name/me/mealie/package.nix
+index 16f9379dfb74..9151f4bac2dc 100644
+--- a/pkgs/by-name/me/mealie/package.nix
++++ b/pkgs/by-name/me/mealie/package.nix
+@@ -41,22 +41,21 @@ let
+   };
+ in
+ 
+-pythonpkgs.buildPythonPackage rec {
++pythonpkgs.buildPythonApplication rec {
+   pname = "mealie";
+   inherit version src;
+   pyproject = true;
+ 
+-  nativeBuildInputs = [
+-    pythonpkgs.poetry-core
+-    makeWrapper
+-  ];
++  build-system = with pythonpkgs; [ poetry-core ];
++
++  nativeBuildInputs = [ makeWrapper ];
+ 
+   dontWrapPythonPrograms = true;
+ 
+   doCheck = false;
+   pythonRelaxDeps = true;
+ 
+-  propagatedBuildInputs = with pythonpkgs; [
++  dependencies = with pythonpkgs; [
+     aiofiles
+     alembic
+     aniso8601
+@@ -121,19 +120,17 @@ pythonpkgs.buildPythonPackage rec {
+       --replace-fail 'script_location = alembic' 'script_location = ${src}/alembic'
+ 
+     makeWrapper ${start_script} $out/bin/mealie \
+-      --set PYTHONPATH "$out/${python.sitePackages}:${python.pkgs.makePythonPath propagatedBuildInputs}" \
++      --set PYTHONPATH "$out/${python.sitePackages}:${pythonpkgs.makePythonPath dependencies}" \
+       --set LD_LIBRARY_PATH "${crfpp}/lib" \
+       --set STATIC_FILES "${frontend}" \
+       --set PATH "${lib.makeBinPath [ crfpp ]}"
+ 
+     makeWrapper ${init_db} $out/libexec/init_db \
+-      --set PYTHONPATH "$out/${python.sitePackages}:${python.pkgs.makePythonPath propagatedBuildInputs}" \
++      --set PYTHONPATH "$out/${python.sitePackages}:${pythonpkgs.makePythonPath dependencies}" \
+       --set OUT "$out"
+   '';
+ 
+-  checkInputs = with python.pkgs; [
+-    pytestCheckHook
+-  ];
++  nativeCheckInputs = with pythonpkgs; [ pytestCheckHook ];
+ 
+   passthru.tests = {
+     inherit (nixosTests) mealie;

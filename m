@@ -1,15 +1,27 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "steve-chavez" <steve-chavez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] gepetto-viewer: init at 5.1.0
-Date: Fri, 09 Aug 2024 13:46:41 +0000
-Message-ID: <324018.c2277984177@nixpkgs.nixlore.dev>
-In-Reply-To: <324018@nixpkgs.nixlore.dev>
-References: <324018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] STC: init at 4.2
+Date: Sat, 10 Aug 2024 05:50:43 +0000
+Message-ID: <323686.rc1712558997@nixpkgs.nixlore.dev>
+In-Reply-To: <323686.rc1702424086@nixpkgs.nixlore.dev>
+References: <323686@nixpkgs.nixlore.dev> <323686.rc1702424086@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324018#issuecomment-2277984177
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323686#discussion_r1712558997
+X-GitHub-Login: steve-chavez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is working again on darwin with #333425, so this lgtm now
+> diff --git a/pkgs/by-name/st/STC/package.nix b/pkgs/by-name/st/STC/package.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +  src = fetchFromGitHub {
+> +    owner = "stclib";
+> +    repo = pname;
+> +    rev = version;
+> +    hash = "sha256-vbFv1jPVeMQC58fVjoNlbB5w3EM/v4NGKqx0XvaJuns=";
+> +  };
+> +
+> +  phases = [ "unpackPhase" "installPhase" ];
+
+Had to add ` dontFixup = true;` for this to work.

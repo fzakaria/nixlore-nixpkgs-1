@@ -1,17 +1,18 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: 24.06.2 -> 24.06.3, rust 1.80 fix
-Date: Sat, 10 Aug 2024 10:42:47 +0000
-Message-ID: <333602.c2280944099@nixpkgs.nixlore.dev>
-In-Reply-To: <333602@nixpkgs.nixlore.dev>
-References: <333602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tensorflow-bin: unbreak
+Date: Sat, 10 Aug 2024 10:45:48 +0000
+Message-ID: <333568.c2280958656@nixpkgs.nixlore.dev>
+In-Reply-To: <333568@nixpkgs.nixlore.dev>
+References: <333568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333602#issuecomment-2280944099
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333568#issuecomment-2280958656
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the anki-sync-server tests aren’t happy.
+It is indeed. 
+![image](https://github.com/user-attachments/assets/d991310b-2dcf-45b1-8acc-a40dc0b9972a)
 
-(It’s funny to me that this is under `pkgs/games`.)
+But whenever I try to import it: ModuleNotFoundError.

@@ -1,27 +1,19 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.locationsharinglib: drop nose dependency; modernize
-Date: Sat, 10 Aug 2024 01:36:12 +0000
-Message-ID: <330786.rc1712463167@nixpkgs.nixlore.dev>
-In-Reply-To: <330786.rc1712283803@nixpkgs.nixlore.dev>
-References: <330786@nixpkgs.nixlore.dev> <330786.rc1712283803@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pycontracts: drop
+Date: Sat, 10 Aug 2024 01:38:30 +0000
+Message-ID: <330791.r2231292664@nixpkgs.nixlore.dev>
+In-Reply-To: <330791@nixpkgs.nixlore.dev>
+References: <330791@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330786#discussion_r1712463167
-X-GitHub-Login: pyrox0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330791#pullrequestreview-2231292664
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/locationsharinglib/default.nix b/pkgs/development/python-modules/locationsharinglib/default.nix
-> @@ -1,65 +1,56 @@
-> [...]
->      substituteInPlace setup.py \
-> -      --replace "tests_require=test_requirements" "tests_require=[]"
-> +      --replace-fail "tests_require=test_requirements" "tests_require=[]"
->      substituteInPlace requirements.txt \
-> -      --replace "coloredlogs>=15.0.1" "coloredlogs" \
-> -      --replace "pytz>=2023.3" "pytz"
-> +      --replace-fail "coloredlogs>=15.0.1" "coloredlogs" \
-> +      --replace-fail "pytz>=2023.3.post1" "pytz"
+Approved.
 
-Just tested, it seems to work without this patch, so I've removed it.
+We can merge when ofborg-eval passes.
+
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

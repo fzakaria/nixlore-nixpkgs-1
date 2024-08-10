@@ -1,15 +1,17 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libpanel: fix cross compilation, enable strictDeps
-Date: Sat, 10 Aug 2024 21:54:23 +0000
-Message-ID: <333563.merged.1723326863@nixpkgs.nixlore.dev>
-In-Reply-To: <333563@nixpkgs.nixlore.dev>
-References: <333563@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openblas: 0.3.27 -> 0.3.28
+Date: Sat, 10 Aug 2024 21:55:14 +0000
+Message-ID: <333775.r2231694061@nixpkgs.nixlore.dev>
+In-Reply-To: <333775@nixpkgs.nixlore.dev>
+References: <333775@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333563
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333775#pullrequestreview-2231694061
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f1fed45f495bad2901ba3d17ae69efeaa601c92d.
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

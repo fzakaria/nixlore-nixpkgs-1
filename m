@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] thunderbird-unwrapped: 128.0.1esr -> 128.1.0esr
-Date: Sat, 10 Aug 2024 05:22:59 +0000
-Message-ID: <333002.c2279368213@nixpkgs.nixlore.dev>
-In-Reply-To: <333002@nixpkgs.nixlore.dev>
-References: <333002@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustup: 1.26.0 -> 1.27.1
+Date: Sat, 10 Aug 2024 06:21:23 +0000
+Message-ID: <332809.c2279653953@nixpkgs.nixlore.dev>
+In-Reply-To: <332809@nixpkgs.nixlore.dev>
+References: <332809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333002#issuecomment-2279368213
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332809#issuecomment-2279653953
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #333608
+Bisected the build failure on x86_64-linux to https://github.com/rust-lang/rustup/pull/3340.

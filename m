@@ -1,36 +1,60 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] python312Packages.datasette: ignore deprecation warnings
-Date: Sat, 10 Aug 2024 22:37:44 +0000
-Message-ID: <333784.patch.fddf1534d86f@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] python312Packages.python-daemon: fix build
+Date: Sat, 10 Aug 2024 22:37:45 +0000
+Message-ID: <333784.patch.cc2b171ac7f1@nixpkgs.nixlore.dev>
 In-Reply-To: <333784@nixpkgs.nixlore.dev>
 References: <333784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/fddf1534d86f773604b2e178b0648b0894564723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/cc2b171ac7f140cf562a42eabfe1794ce94f10ba
 X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Accessing packaging via setuptools.extern is dead.
 ---
- pkgs/development/python-modules/datasette/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+ .../python-modules/python-daemon/default.nix       | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/datasette/default.nix b/pkgs/development/python-modules/datasette/default.nix
-index fd31d3bbf189..29cf78eeed88 100644
---- a/pkgs/development/python-modules/datasette/default.nix
-+++ b/pkgs/development/python-modules/datasette/default.nix
-@@ -79,7 +79,12 @@ buildPythonPackage rec {
-   # takes 30-180 mins to run entire test suite, not worth the CPU resources, slows down reviews
-   # with pytest-xdist, it still takes around 10 mins with 32 cores
-   # just run the csv tests, as this should give some indictation of correctness
--  pytestFlagsArray = [ "tests/test_csv.py" ];
-+  pytestFlagsArray = [
-+    # datasette/app.py:14: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html
-+    "-W"
-+    "ignore::DeprecationWarning"
-+    "tests/test_csv.py"
+diff --git a/pkgs/development/python-modules/python-daemon/default.nix b/pkgs/development/python-modules/python-daemon/default.nix
+index 2adf0060dfb6..e8e8e2c018f7 100644
+--- a/pkgs/development/python-modules/python-daemon/default.nix
++++ b/pkgs/development/python-modules/python-daemon/default.nix
+@@ -4,17 +4,18 @@
+   fetchPypi,
+   docutils,
+   lockfile,
++  packaging,
+   pytestCheckHook,
+   testscenarios,
+   testtools,
+-  twine,
++  setuptools,
+   pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-daemon";
+   version = "3.0.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -23,7 +24,14 @@ buildPythonPackage rec {
+     hash = "sha256-bFdFI3L36v9Ak0ocA60YJr9eeTVY6H/vSRMeZGS02uU=";
+   };
+ 
+-  nativeBuildInputs = [ twine ];
++  postPatch = ''
++    sed -i "s/setuptools\.extern\.//g" version.py test_version.py
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++    packaging
 +  ];
  
-   disabledTests = [
-     "facet"
+   propagatedBuildInputs = [
+     docutils

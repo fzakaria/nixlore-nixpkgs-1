@@ -1,20 +1,19 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bumblebee-status: fix build with python 3.12
-Date: Sat, 10 Aug 2024 12:48:36 +0000
-Message-ID: <333651.c2281569014@nixpkgs.nixlore.dev>
-In-Reply-To: <333651@nixpkgs.nixlore.dev>
-References: <333651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: add snappy option
+Date: Sat, 10 Aug 2024 12:49:13 +0000
+Message-ID: <333646.r2231431850@nixpkgs.nixlore.dev>
+In-Reply-To: <333646@nixpkgs.nixlore.dev>
+References: <333646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333651#issuecomment-2281569014
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333646#pullrequestreview-2231431850
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333651` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  2 packages built:
+Was able to en- and decode a video
 
-- bumblebee-status
-- bumblebee-status.dist
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

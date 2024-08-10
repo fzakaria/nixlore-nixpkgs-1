@@ -1,15 +1,23 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing KDE Plasma 6 breaks existing GNOME installation
-Date: Sat, 10 Aug 2024 18:41:02 +0000
-Message-ID: <333747.c2282241048@nixpkgs.nixlore.dev>
-In-Reply-To: <333747@nixpkgs.nixlore.dev>
-References: <333747@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] sx: add desktop file and providedSessions
+Date: Sat, 10 Aug 2024 18:41:54 +0000
+Message-ID: <333678.rc1712687720@nixpkgs.nixlore.dev>
+In-Reply-To: <333678.rc1712684686@nixpkgs.nixlore.dev>
+References: <333678@nixpkgs.nixlore.dev> <333678.rc1712684686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333747#issuecomment-2282241048
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333678#discussion_r1712687720
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm not sure whose fault it is, so I'll ping the @NixOS/gnome folks, since they'll probably know at least how to clean up this mess in the meantime.
+> diff --git a/pkgs/by-name/sx/sx/package.nix b/pkgs/by-name/sx/sx/package.nix
+> @@ -27,14 +30,33 @@ stdenvNoCC.mkDerivation rec {
+>  
+>    postInstall = ''
+>      patsh -f $out/bin/sx -s ${builtins.storeDir}
+> +
+> +    install -Dm755 -t $out/share/xsessions ${
+
+No, because we need to copy to a custom location (`$out/share/xsession`).

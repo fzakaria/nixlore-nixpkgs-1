@@ -1,17 +1,15 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mealie: 1.9.0 -> 1.11.0 + replace relative paths from source with nix store dir
-Date: Sat, 10 Aug 2024 08:39:00 +0000
-Message-ID: <331029.c2280352570@nixpkgs.nixlore.dev>
-In-Reply-To: <331029@nixpkgs.nixlore.dev>
-References: <331029@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] stats: 2.11.1 -> 2.11.4
+Date: Sat, 10 Aug 2024 10:07:14 +0000
+Message-ID: <330665.merged.1723284434@nixpkgs.nixlore.dev>
+In-Reply-To: <330665@nixpkgs.nixlore.dev>
+References: <330665@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331029#issuecomment-2280352570
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330665
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please squash the update commits and fix the name.
-
-I'll merge once that's done.
+Merged into release-24.05 as 254b1f9595deae7d76bfd3be85d1496d4ea9eeba.

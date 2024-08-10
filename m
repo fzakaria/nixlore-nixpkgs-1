@@ -1,17 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/borgmatic: change the default value
-Date: Sat, 10 Aug 2024 09:05:49 +0000
-Message-ID: <332162.r2231406397@nixpkgs.nixlore.dev>
-In-Reply-To: <332162@nixpkgs.nixlore.dev>
-References: <332162@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] koboldcpp: 1.71.1 -> 1.72
+Date: Sat, 10 Aug 2024 10:06:53 +0000
+Message-ID: <332187.merged.1723284413@nixpkgs.nixlore.dev>
+In-Reply-To: <332187@nixpkgs.nixlore.dev>
+References: <332187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332162#pullrequestreview-2231406397
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332187
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: gador <gador@users.noreply.github.com>
+Merged into release-24.05 as 189faa7e7b7a7ec433495f020deed0a21ec6947c.

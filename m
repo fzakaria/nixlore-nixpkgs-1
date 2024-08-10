@@ -1,38 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] protolint: 0.50.4 -> 0.50.5
-Date: Sat, 10 Aug 2024 17:20:45 +0000
-Message-ID: <333732.patch.2a3ea5a67b92@nixpkgs.nixlore.dev>
-In-Reply-To: <333732@nixpkgs.nixlore.dev>
-References: <333732@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] bash-language-server: fix broken package
+Date: Sat, 10 Aug 2024 17:21:11 +0000
+Message-ID: <333701.rc1712677896@nixpkgs.nixlore.dev>
+In-Reply-To: <333701.rc1712661252@nixpkgs.nixlore.dev>
+References: <333701@nixpkgs.nixlore.dev> <333701.rc1712661252@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333732/commits/2a3ea5a67b9233fd3872569777328ea6ed88dde7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333701#discussion_r1712677896
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/protolint/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ba/bash-language-server/package.nix b/pkgs/by-name/ba/bash-language-server/package.nix
+> @@ -53,13 +53,15 @@ stdenv.mkDerivation (finalAttrs: {
+>  
+>      # Create the executable, based upon what happens in npmHooks.npmInstallHook
+>      makeWrapper ${lib.getExe nodejs} $out/bin/bash-language-server \
+> -      --prefix PATH : ${lib.makeBinPath [ shellcheck ]} \
+> +      --suffix PATH : ${lib.makeBinPath [ shellcheck ]} \
 
-diff --git a/pkgs/development/tools/protolint/default.nix b/pkgs/development/tools/protolint/default.nix
-index 7ad0c09b7efa..7f58ceab0dba 100644
---- a/pkgs/development/tools/protolint/default.nix
-+++ b/pkgs/development/tools/protolint/default.nix
-@@ -1,13 +1,13 @@
- { lib, buildGoModule, fetchFromGitHub }:
- buildGoModule rec {
-   pname = "protolint";
--  version = "0.50.4";
-+  version = "0.50.5";
- 
-   src = fetchFromGitHub {
-     owner = "yoheimuta";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-YUQ9DXsb45ggFi/sOeuONTO0hpmtxl/GLL1X6YKVE1g=";
-+    hash = "sha256-dJurnM+AXdAd0/WBfnGT8KfpLmKHd5YAIZvMj5HHibI=";
-   };
- 
-   vendorHash = "sha256-pjDVOD6McJdER+BbUckKt4WW/AXsCxdA2nNn8iWSlGE=";
+> I think it’s reasonable that if the user has shellcheck in their $PATH, that one should take precedence.
+
+That's indeed a good reason to use `--suffix`. Could you explain that in the commit message please?

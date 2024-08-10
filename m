@@ -1,17 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] userborn: init at 0.1.0
-Date: Sat, 10 Aug 2024 21:06:19 +0000
-Message-ID: <332719.c2282277705@nixpkgs.nixlore.dev>
-In-Reply-To: <332719@nixpkgs.nixlore.dev>
-References: <332719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] doc/python: don't recommend all-packages.nix for Python applications
+Date: Sat, 10 Aug 2024 21:29:58 +0000
+Message-ID: <332952.merged.1723325398@nixpkgs.nixlore.dev>
+In-Reply-To: <332952@nixpkgs.nixlore.dev>
+References: <332952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332719#issuecomment-2282277705
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332952
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I tried this out on my machine, the users seem to get created correctly, but I got stuck on sops-nix not working, and important parts of my config rely on that.
-
-I will see if I can find the time this week to look into adding support for this to sops-nix.
+Merged into master as 00183733be496dc399cde32d63ff775a8296c391.

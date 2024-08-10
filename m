@@ -1,49 +1,44 @@
-From: "sugar700-old" <sugar700-old@users.noreply.github.com>
+From: "sugar" <sugar@sylveon.social>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] snes9x: fix EGL loading in Wayland
-Date: Sat, 10 Aug 2024 12:32:27 +0000
-Message-ID: <333672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] snes9x: fix EGL loading in Wayland
+Date: Sat, 10 Aug 2024 12:32:28 +0000
+Message-ID: <333672.patch.92702bef0b49@nixpkgs.nixlore.dev>
+In-Reply-To: <333672@nixpkgs.nixlore.dev>
+References: <333672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333672/commits/92702bef0b49be065dfeb947b75f704b2ec599d7
 X-GitHub-Login: sugar700-old
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-snes9x is currently completely broken in wayland environments (where `WAYLAND_DISPLAY` is set), this fixes that issue by making sure correct libraries are loaded.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sn/snes9x/package.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333672
-base-commit: d5e712870ff79873affc4788007a4f14ef04db02
+diff --git a/pkgs/by-name/sn/snes9x/package.nix b/pkgs/by-name/sn/snes9x/package.nix
+index e125d3ee9eb9..6ec18abc50ec 100644
+--- a/pkgs/by-name/sn/snes9x/package.nix
++++ b/pkgs/by-name/sn/snes9x/package.nix
+@@ -5,6 +5,7 @@
+   cmake,
+   fetchFromGitHub,
+   gtkmm3,
++  libGL,
+   libX11,
+   libXdmcp,
+   libXext,
+@@ -87,6 +88,13 @@ stdenv.mkDerivation (finalAttrs: {
+     "--enable-avx2"
+   ];
+ 
++  postPatch = ''
++    substituteInPlace external/glad/src/egl.c \
++      --replace-fail libEGL.so.1 "${lib.getLib libGL}/lib/libEGL.so.1"
++    substituteInPlace external/glad/src/glx.c \
++      --replace-fail libGL.so.1 ${lib.getLib libGL}/lib/libGL.so.1
++  '';
++
+   preConfigure = ''
+     cd ${if withGtk then "gtk" else "unix"}
+   '';

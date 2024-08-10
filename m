@@ -1,17 +1,16 @@
-From: "jtojnar" <jtojnar@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/gdm: add package option
-Date: Sat, 10 Aug 2024 22:40:18 +0000
-Message-ID: <333437.rc1712784322@nixpkgs.nixlore.dev>
-In-Reply-To: <333437.patch.2ba76c02c0e1@nixpkgs.nixlore.dev>
-References: <333437@nixpkgs.nixlore.dev> <333437.patch.2ba76c02c0e1@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] discord: 0.0.62 -> 0.0.63
+Date: Sat, 10 Aug 2024 22:57:51 +0000
+Message-ID: <333423.c2282305794@nixpkgs.nixlore.dev>
+In-Reply-To: <333423@nixpkgs.nixlore.dev>
+References: <333423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333437#discussion_r1712784322
-X-GitHub-Login: jtojnar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333423#issuecomment-2282305794
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-
-The de`with`ication looks good. Thanks.
+Successfully created backport PR for `release-24.05`:
+- #333792

@@ -1,51 +1,46 @@
-From: "Coca162" <Coca162@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] monocraft: 3.0 -> 4.0
-Date: Sat, 10 Aug 2024 22:37:12 +0000
-Message-ID: <333785@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] cargo-c: 0.9.32 -> 0.10.2
+Date: Sat, 10 Aug 2024 22:37:13 +0000
+Message-ID: <333784.patch.6fbb06080897@nixpkgs.nixlore.dev>
+In-Reply-To: <333784@nixpkgs.nixlore.dev>
+References: <333784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333785
-X-GitHub-Login: Coca162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/6fbb06080897ce3fbf58da4776fab7c0aa270d64
+X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Required to build with Rust 1.80.
 
-4.0 release notes of monocraft: https://github.com/IdreesInc/Monocraft/releases/tag/v4.0
-
-The opentype font has also been removed from the package since the new recommended way has become using truetype `.ttc` files
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Link: https://github.com/rust-lang/rust/issues/127343
 ---
+ pkgs/development/tools/rust/cargo-c/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333785
-base-commit: 9ab47ec66ae748fd7219c2e0e008b28702a3695e
+diff --git a/pkgs/development/tools/rust/cargo-c/default.nix b/pkgs/development/tools/rust/cargo-c/default.nix
+index 8dbd282555d6..ca0f8a590ebd 100644
+--- a/pkgs/development/tools/rust/cargo-c/default.nix
++++ b/pkgs/development/tools/rust/cargo-c/default.nix
+@@ -13,16 +13,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-c";
+-  version = "0.9.31";
++  version = "0.10.2";
+ 
+   src = fetchCrate {
+     inherit pname;
+     # this version may need to be updated along with package version
+-    version = "${version}+cargo-0.78.0";
+-    hash = "sha256-RqwUV3e02GykYH/pWHjoent+gix+CD+t3yAQxqUmo54=";
++    version = "${version}+cargo-0.80.0";
++    hash = "sha256-ltxd4n3oo8ZF/G/zmR4FSVtNOkxwCjDv6PdxkmWxZ+8=";
+   };
+ 
+-  cargoHash = "sha256-SfKDlcN+PW1twJu3YbmMsQOtFh6JHncAhdrVg+tweAE=";
++  cargoHash = "sha256-UfhIz87s0CLUDbIpWMPzGQ7qVmh14GuiFoquauSbTOw=";
+ 
+   nativeBuildInputs = [ pkg-config (lib.getDev curl) ];
+   buildInputs = [ openssl curl ] ++ lib.optionals stdenv.isDarwin [

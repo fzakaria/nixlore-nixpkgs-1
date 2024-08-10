@@ -1,50 +1,37 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] gsl: 2.7.1 -> 2.8
-Date: Sat, 10 Aug 2024 22:36:47 +0000
-Message-ID: <333784.patch.f91fb1678a4b@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python312Packages.pygsl: fix build with gsl 2.8
+Date: Sat, 10 Aug 2024 22:36:48 +0000
+Message-ID: <333784.patch.5bc5f138bf15@nixpkgs.nixlore.dev>
 In-Reply-To: <333784@nixpkgs.nixlore.dev>
 References: <333784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/f91fb1678a4bdbb276ccb39927da059f9dfb4a14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/5bc5f138bf15050eebabf80b6fa93178d47c3c69
 X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/gsl/default.nix | 14 +++++++++++---
- 1 file changed, 11 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/pygsl/default.nix | 8 ++++++++
+ 1 file changed, 8 insertions(+)
 
-diff --git a/pkgs/development/libraries/gsl/default.nix b/pkgs/development/libraries/gsl/default.nix
-index 7e3d11528a4f..2211f2d0d99f 100644
---- a/pkgs/development/libraries/gsl/default.nix
-+++ b/pkgs/development/libraries/gsl/default.nix
-@@ -1,16 +1,24 @@
--{ fetchurl, lib, stdenv }:
-+{ fetchurl, fetchpatch, lib, stdenv }:
- 
- stdenv.mkDerivation rec {
-   pname = "gsl";
--  version = "2.7.1";
-+  version = "2.8";
- 
-   outputs = [ "out" "dev" ];
- 
-   src = fetchurl {
-     url = "mirror://gnu/gsl/${pname}-${version}.tar.gz";
--    sha256 = "sha256-3LD71DBIgyt1f/mUJpGo3XACbV2g/4VgHlJof23us0s=";
-+    hash = "sha256-apnu7RVjLGNUiVsd1ULtWoVcDxXZrRMmxv4rLJ5CMZA=";
+diff --git a/pkgs/development/python-modules/pygsl/default.nix b/pkgs/development/python-modules/pygsl/default.nix
+index c8e247f7d2d9..7726badc8197 100644
+--- a/pkgs/development/python-modules/pygsl/default.nix
++++ b/pkgs/development/python-modules/pygsl/default.nix
+@@ -20,6 +20,14 @@ buildPythonPackage rec {
+     hash = "sha256-7agGgfDUgY6mRry7d38vGGNLJC4dFUniy2M/cnejDDs=";
    };
  
-+  patches = [
-+    (fetchpatch {
-+      url = "https://github.com/macports/macports-ports/raw/90be777d2ce451d3c23783cb2be0efab9732e4d0/math/gsl/files/patch-fix-linking.diff";
-+      extraPrefix = "";
-+      hash = "sha256-lweYndIxcM5+4ckIUubkD9XbJbqkfdK+y9c3aRzmq0M=";
-+    })
-+  ];
++  # error: no member named 'n' in 'gsl_bspline_workspace'
++  postPatch = lib.optionalString (lib.versionAtLeast gsl.version "2.8") ''
++    substituteInPlace src/bspline/bspline.ic \
++      --replace-fail "self->w->n" "self->w->ncontrol"
++    substituteInPlace swig_src/bspline_wrap.c \
++      --replace-fail "self->w->n;" "self->w->ncontrol;"
++  '';
 +
-   preConfigure = if (lib.versionAtLeast stdenv.hostPlatform.darwinMinVersion "11" && stdenv.isDarwin) then ''
-     MACOSX_DEPLOYMENT_TARGET=10.16
-   '' else null;
+   nativeBuildInputs = [
+     gsl.dev
+     swig

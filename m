@@ -1,20 +1,17 @@
-From: "w-lfchen" <w-lfchen@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] eww: 0.6.0-unstable-2024-04-26 -> 0.6.0-unstable-2024-07-05
-Date: Sat, 10 Aug 2024 10:47:36 +0000
-Message-ID: <333618.r2231417909@nixpkgs.nixlore.dev>
-In-Reply-To: <333618@nixpkgs.nixlore.dev>
-References: <333618@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] nixos/tests/systemd-boot: remove uefiLargeFileWorkaround test
+Date: Sat, 10 Aug 2024 10:50:26 +0000
+Message-ID: <333631.r2231418183@nixpkgs.nixlore.dev>
+In-Reply-To: <333631@nixpkgs.nixlore.dev>
+References: <333631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333618#pullrequestreview-2231417909
-X-GitHub-Login: w-lfchen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333631#pullrequestreview-2231418183
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-yes, i didn't mean to discredit your work with that comment.
-i consider myself fairly new to all of this and simply wanted to ask whether my intuition here is correct, my apologies for sounding rude
-
-Reviewed-by: w-lfchen <w-lfchen@users.noreply.github.com>
+Reviewed-by: JulienMalka <JulienMalka@users.noreply.github.com>

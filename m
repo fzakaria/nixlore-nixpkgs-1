@@ -1,53 +1,97 @@
-From: "newAM" <newAM@users.noreply.github.com>
+From: "Alex Martens" <alex@thinglab.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] svdtools: 0.3.17 -> 0.3.18
-Date: Sat, 10 Aug 2024 19:27:50 +0000
-Message-ID: <333760@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] svdtools: move to pkgs/by-name
+Date: Sat, 10 Aug 2024 19:27:51 +0000
+Message-ID: <333760.patch.0ac8e9e2b6dc@nixpkgs.nixlore.dev>
+In-Reply-To: <333760@nixpkgs.nixlore.dev>
+References: <333760@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333760
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333760/commits/0ac8e9e2b6dc18c2e9b4363973b00abc8d3562dd
 X-GitHub-Login: newAM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Changelog: https://github.com/rust-embedded/svdtools/releases/tag/v0.3.18
-
-This update will fix compilation on rust 1.80: #332957
-
-I also moved the package to `pkgs/by-name` as a separate commit.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sv/svdtools/package.nix          | 25 +++++++++++++++++++
+ .../development/embedded/svdtools/default.nix | 25 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 25 insertions(+), 27 deletions(-)
+ create mode 100644 pkgs/by-name/sv/svdtools/package.nix
+ delete mode 100644 pkgs/development/embedded/svdtools/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333760
-base-commit: bef98989a27429e1cb9e3d9c25701ba2da742af2
+diff --git a/pkgs/by-name/sv/svdtools/package.nix b/pkgs/by-name/sv/svdtools/package.nix
+new file mode 100644
+index 000000000000..1c5aae230f7d
+--- /dev/null
++++ b/pkgs/by-name/sv/svdtools/package.nix
+@@ -0,0 +1,25 @@
++{ lib
++, rustPlatform
++, fetchCrate
++}:
++
++rustPlatform.buildRustPackage rec {
++  pname = "svdtools";
++  version = "0.3.17";
++
++  src = fetchCrate {
++    inherit version pname;
++    hash = "sha256-mXxxsAN/KgQOAgVq6jNVtrb11g3WUbU6e+T1Tgmgciw=";
++  };
++
++  cargoHash = "sha256-2qA9xMJFj+28/ZCnz4KKm7T3EiG6NUY01JQvYmmuIOc=";
++
++  meta = with lib; {
++    description = "Tools to handle vendor-supplied, often buggy SVD files";
++    mainProgram = "svdtools";
++    homepage = "https://github.com/stm32-rs/svdtools";
++    changelog = "https://github.com/stm32-rs/svdtools/blob/v${version}/CHANGELOG-rust.md";
++    license = with licenses; [ asl20 /* or */ mit ];
++    maintainers = with maintainers; [ newam ];
++  };
++}
+diff --git a/pkgs/development/embedded/svdtools/default.nix b/pkgs/development/embedded/svdtools/default.nix
+deleted file mode 100644
+index 1c5aae230f7d..000000000000
+--- a/pkgs/development/embedded/svdtools/default.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ lib
+-, rustPlatform
+-, fetchCrate
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "svdtools";
+-  version = "0.3.17";
+-
+-  src = fetchCrate {
+-    inherit version pname;
+-    hash = "sha256-mXxxsAN/KgQOAgVq6jNVtrb11g3WUbU6e+T1Tgmgciw=";
+-  };
+-
+-  cargoHash = "sha256-2qA9xMJFj+28/ZCnz4KKm7T3EiG6NUY01JQvYmmuIOc=";
+-
+-  meta = with lib; {
+-    description = "Tools to handle vendor-supplied, often buggy SVD files";
+-    mainProgram = "svdtools";
+-    homepage = "https://github.com/stm32-rs/svdtools";
+-    changelog = "https://github.com/stm32-rs/svdtools/blob/v${version}/CHANGELOG-rust.md";
+-    license = with licenses; [ asl20 /* or */ mit ];
+-    maintainers = with maintainers; [ newam ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f7ebe9d7b5c1..0420320704d3 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -16371,8 +16371,6 @@ with pkgs;
+ 
+   svd2rust = callPackage ../development/tools/rust/svd2rust { };
+ 
+-  svdtools = callPackage ../development/embedded/svdtools { };
+-
+   swiftPackages = recurseIntoAttrs (callPackage ../development/compilers/swift { });
+   inherit (swiftPackages) swift swiftpm sourcekit-lsp swift-format swiftpm2nix;
+ 

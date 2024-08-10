@@ -1,17 +1,49 @@
-From: "MatthewCash" <MatthewCash@users.noreply.github.com>
+From: "zimeg" <zimeg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Installing KDE Plasma 6 breaks existing GNOME installation
-Date: Sat, 10 Aug 2024 21:21:11 +0000
-Message-ID: <333747.c2282280300@nixpkgs.nixlore.dev>
-In-Reply-To: <333747@nixpkgs.nixlore.dev>
-References: <333747@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] gensort: init at 1.5
+Date: Sat, 10 Aug 2024 21:21:58 +0000
+Message-ID: <333774@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333747#issuecomment-2282280300
-X-GitHub-Login: MatthewCash
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333774
+X-GitHub-Login: zimeg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I don't think this is a NixOS issue. Both Plasma and Gnome use the same GTK config (`$XDG_CONFIG_HOME/gtk-*`), so when you update your Plasma theme it will modify the same GTK config that Gnome apps use (IIRC [kdePackages.kde-gtk-config](https://search.nixos.org/packages?channel=unstable&from=0&size=50&sort=relevance&type=packages&query=kde-gtk-config) does it).
+## Description of changes
 
-You might be able to do some shell script trickery to copy a pre-made GTK config to that location depending on which desktop you choose at login to have separate themes for each desktop.
+This package contains the `gensort` and `valsort` programs that generate random records and validate a sorted order for https://sortbenchmark.org. Package details can be found here: https://www.ordinal.com/gensort.html.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333774
+base-commit: 0ed8c50a9807201f4ff5495002f6bb7f466da535

@@ -1,51 +1,60 @@
-From: "networkException" <networkException@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/chromium: make package option nullable
-Date: Sat, 10 Aug 2024 13:44:21 +0000
-Message-ID: <333685@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/chromium: make package option nullable
+Date: Sat, 10 Aug 2024 13:44:22 +0000
+Message-ID: <333685.patch.f1348dbff368@nixpkgs.nixlore.dev>
+In-Reply-To: <333685@nixpkgs.nixlore.dev>
+References: <333685@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333685
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333685/commits/f1348dbff368ccde614a062fa61643e51cff0bdb
 X-GitHub-Login: networkException
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+configuring a chromium binary in home-manager is common,
+as such we want to allow opting out of setting a package
+in the system's path as well.
 
-Configuring a chromium binary in home-manager is common, as such we want to allow opting out of setting a package in the system's path as well.
-
-See #333240
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See 93b6400ff55782bdcdc68df89168fe498ae6494a
 ---
+ nixos/doc/manual/release-notes/rl-2411.section.md | 3 +++
+ nixos/modules/programs/chromium.nix               | 4 ++--
+ 2 files changed, 5 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333685
-base-commit: a3a5fb4bbc6833c197ddf9d66dbf610041013f04
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index b7c344893a60..9ac2ea926a92 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -345,6 +345,9 @@
+   - Nemo is now built with gtk-layer-shell support, note that for now it will be expected to see nemo-desktop
+     listed as a regular entry in Cinnamon Wayland session's window list applet.
+ 
++- `programs.chromium` now defaults to adding a chromium binary to the path, this might not be desireble when also configuring chromium
++  with home-manager as two binaries would be in the system then. You can turn this behavior off by setting `programs.chromium.package = null`
++
+ - `restic` module now has an option for inhibiting system sleep while backups are running, defaulting to off (not inhibiting sleep), available as [`services.restic.backups.<name>.inhibitsSleep`](#opt-services.restic.backups._name_.inhibitsSleep).
+ 
+ - Support for *runner registration tokens* has been [deprecated](https://gitlab.com/gitlab-org/gitlab/-/issues/380872)
+diff --git a/nixos/modules/programs/chromium.nix b/nixos/modules/programs/chromium.nix
+index 298a2197effa..0971a3b78158 100644
+--- a/nixos/modules/programs/chromium.nix
++++ b/nixos/modules/programs/chromium.nix
+@@ -19,7 +19,7 @@ in
+     programs.chromium = {
+       enable = lib.mkEnableOption "{command}`chromium` policies";
+ 
+-      package = lib.mkPackageOption pkgs "chromium" { };
++      package = lib.mkPackageOption pkgs "chromium" { nullable = true; };
+ 
+       enablePlasmaBrowserIntegration = lib.mkEnableOption "Native Messaging Host for Plasma Browser Integration";
+ 
+@@ -122,7 +122,7 @@ in
+   ###### implementation
+ 
+   config = lib.mkIf cfg.enable {
+-    environment.systemPackages = [ cfg.package ];
++    environment.systemPackages = lib.optional (cfg.package != null) cfg.package;
+     environment.etc = {
+       # for chromium
+       "chromium/native-messaging-hosts/org.kde.plasma.browser_integration.json" = lib.mkIf cfg.enablePlasmaBrowserIntegration

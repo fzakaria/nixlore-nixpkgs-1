@@ -1,58 +1,103 @@
-From: "wrocketdev" <wrocketdev@users.noreply.github.com>
+From: "wrocket" <152736998+wrocketdev@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/6] pedro-raccoon-plymouth init 1.1
-Date: Sat, 10 Aug 2024 23:10:38 +0000
-Message-ID: <333794@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/6] Initial commit
+Date: Sat, 10 Aug 2024 23:10:39 +0000
+Message-ID: <333794.patch.d6347da83085@nixpkgs.nixlore.dev>
+In-Reply-To: <333794@nixpkgs.nixlore.dev>
+References: <333794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333794/commits/d6347da83085847dca7887cb9ce9bb8d94cf02cc
 X-GitHub-Login: wrocketdev
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added package for the pedro-raccoon plymouth theme: https://github.com/FilaCo/pedro-raccoon-plymouth
-Can be used in a NixOS configuration as shown below:
-```nix
-{
-  boot.plymouth = {
-    enable = true;
-    themePackages = [ pkgs.pedro-raccoon-plymouth ];
-  };
-}
-```
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix               |  5 ++
+ .../themes/pedro-raccoon-plymouth/default.nix | 47 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 +
+ 3 files changed, 54 insertions(+)
+ create mode 100644 pkgs/data/themes/pedro-raccoon-plymouth/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333794
-base-commit: 4a7b05c9891d0bb582f80a08e3d5feea6cd41b38
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 210887fdb6a7..c3e9a26b711e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -22165,6 +22165,11 @@
+     githubId = 6162814;
+     keys = [ { fingerprint = "21E1 6B8D 2EE8 7530 6A6C  9968 D830 77B9 9F8C 6643"; } ];
+   };
++  wrocket = {
++    name = "wrocketdev";
++    github = "wrocket";
++    githubId = 152736998;
++  };
+   wscott = {
+     email = "wsc9tt@gmail.com";
+     github = "wscott";
+diff --git a/pkgs/data/themes/pedro-raccoon-plymouth/default.nix b/pkgs/data/themes/pedro-raccoon-plymouth/default.nix
+new file mode 100644
+index 000000000000..708937bf9ff6
+--- /dev/null
++++ b/pkgs/data/themes/pedro-raccoon-plymouth/default.nix
+@@ -0,0 +1,47 @@
++{
++  stdenvNoCC,
++  fetchFromGitHub,
++  lib,
++  unstableGitUpdater,
++}:
++
++stdenvNoCC.mkDerivation {
++  pname = "pedro-raccoon-plymouth";
++  version = "1.1";
++
++  src = fetchFromGitHub {
++    owner = "FilaCo";
++    repo = "pedro-raccoon-plymouth";
++    rev = "01ff1f44d5cac1a2fe961a67b70dd6af1cf7fa8a";
++    hash = "sha256-L+jfH2edHN6kqqjpAesRr317ih3r4peGklRwvziksHE=";
++  };
++
++  postPatch = ''
++    # Remove not needed files
++    rm README.md LICENSE
++  '';
++
++  dontBuild = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/share/plymouth/themes/pedro-raccoon
++    cp pedro-raccoon/* $out/share/plymouth/themes/pedro-raccoon
++    substituteInPlace $out/share/plymouth/themes/pedro-raccoon/pedro-raccoon.plymouth \
++      --replace-fail "/usr/" "$out/"
++    runHook postInstall
++  '';
++
++  passthru.updateScript = unstableGitUpdater { };
++
++  meta = {
++    description = "Simple Pedro racoon meme Plymouth theme.";
++    longDescription = ''
++      Simple Pedro racoon meme Plymouth theme.
++    '';
++    homepage = "https://github.com/storax/plymouth-matrix-theme";
++    license = lib.licenses.mit;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ wrocket ];
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index f7ebe9d7b5c1..0192ad94b9b1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27554,6 +27554,8 @@ with pkgs;
+ 
+   adi1090x-plymouth-themes = callPackage ../data/themes/adi1090x-plymouth-themes { };
+ 
++  pedro-raccoon-plymouth = callPackage ../data/themes/pedro-raccoon-plymouth { };
++
+   adwaita-qt = libsForQt5.callPackage ../data/themes/adwaita-qt { };
+ 
+   adwaita-qt6 = qt6Packages.callPackage ../data/themes/adwaita-qt {

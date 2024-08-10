@@ -1,100 +1,51 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.pyinfra: 2.9.2 -> 3.0.2
-Date: Sat, 10 Aug 2024 07:21:09 +0000
-Message-ID: <333625.patch.02278801978d@nixpkgs.nixlore.dev>
-In-Reply-To: <333625@nixpkgs.nixlore.dev>
-References: <333625@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.yolink-api: 0.4.6 -> 0.4.7
+Date: Sat, 10 Aug 2024 07:26:06 +0000
+Message-ID: <333626@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333625/commits/02278801978d36e3e06292afc29bc18b6e06d6bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333626
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/Fizzadar/pyinfra/compare/refs/tags/v2.9.2...v3.0.2
+Diff: https://github.com/YoSmart-Inc/yolink-api/compare/refs/tags/v0.4.6...v0.4.7
 
-Changelog: https://github.com/Fizzadar/pyinfra/blob/v3.0.2/CHANGELOG.md
+Changelog: https://github.com/YoSmart-Inc/yolink-api/releases/tag/v0.4.7
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/pyinfra/default.nix        | 25 ++++++++++++-------
- 1 file changed, 16 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pyinfra/default.nix b/pkgs/development/python-modules/pyinfra/default.nix
-index 80b1d43ef6ed..518c186e174d 100644
---- a/pkgs/development/python-modules/pyinfra/default.nix
-+++ b/pkgs/development/python-modules/pyinfra/default.nix
-@@ -8,6 +8,7 @@
-   fetchFromGitHub,
-   gevent,
-   jinja2,
-+  packaging,
-   paramiko,
-   pytestCheckHook,
-   python-dateutil,
-@@ -15,35 +16,41 @@
-   pywinrm,
-   pyyaml,
-   setuptools,
-+  typeguard,
-+  typing-extensions,
- }:
- 
- buildPythonPackage rec {
-   pname = "pyinfra";
--  version = "2.9.2";
--  format = "setuptools";
-+  version = "3.0.2";
-+  pyproject = true;
- 
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "Fizzadar";
--    repo = pname;
-+    repo = "pyinfra";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-lzbFwAg1aLCfBnSnqq4oVteArpkRBa7hU8V3vB5ODa8=";
-+    hash = "sha256-Pjmh/aPsMIwGv5Agf+UGm1T3jv8i9jJQ7SEGc3vDxZg=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     click
-     colorama
-     configparser
-     distro
-     gevent
-     jinja2
-+    packaging
-     paramiko
-     python-dateutil
-     pywinrm
-     pyyaml
-     setuptools
--  ];
-+    typeguard
-+  ] ++ lib.optionals (pythonOlder "3.10") [ typing-extensions ];
- 
-   nativeCheckInputs = [ pytestCheckHook ];
- 
-@@ -56,7 +63,6 @@ buildPythonPackage rec {
- 
-   meta = with lib; {
-     description = "Python-based infrastructure automation";
--    mainProgram = "pyinfra";
-     longDescription = ''
-       pyinfra automates/provisions/manages/deploys infrastructure. It can be used for
-       ad-hoc command execution, service deployment, configuration management and more.
-@@ -64,7 +70,8 @@ buildPythonPackage rec {
-     homepage = "https://pyinfra.com";
-     downloadPage = "https://pyinfra.com/Fizzadar/pyinfra/releases";
-     changelog = "https://github.com/Fizzadar/pyinfra/blob/v${version}/CHANGELOG.md";
--    maintainers = with maintainers; [ totoroot ];
-     license = licenses.mit;
-+    maintainers = with maintainers; [ totoroot ];
-+    mainProgram = "pyinfra";
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333626
+base-commit: 33c40979a7ccf487d6c0e1a420ecf8e4ac2b676e

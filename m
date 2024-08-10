@@ -1,10 +1,12 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "Doron Behar" <doron.behar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nodePackages."@astrojs/language-server": fix alias
-Date: Sat, 10 Aug 2024 17:53:06 +0000
-Message-ID: <333736@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nodePackages."@astrojs/language-server": fix alias
+Date: Sat, 10 Aug 2024 17:53:07 +0000
+Message-ID: <333736.patch.ee74566fdd28@nixpkgs.nixlore.dev>
+In-Reply-To: <333736@nixpkgs.nixlore.dev>
+References: <333736@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333736
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333736/commits/ee74566fdd2898351faa2e70ed27d18024a7a18d
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -12,72 +14,107 @@ Content-Transfer-Encoding: 8bit
 
 After comment here:
 https://github.com/NixOS/nixpkgs/commit/d128948f8c908057d56078380c797df14b6c4237#commitcomment-145244043
-
-Before:
-```
-$ nix build --no-link --print-out-paths -Lf. nodePackages."@astrojs/language-server"
-error:
-       … while evaluating a branch condition
-
-         at /home/doron/repos/nixpkgs/pkgs/development/node-packages/aliases.nix:20:5:
-
-           19|   removeDistribute = alias: with lib;
-           20|     if isDerivation alias then
-             |     ^
-           21|       dontDistribute alias
-
-       … while evaluating a branch condition
-
-         at /home/doron/repos/nixpkgs/pkgs/development/node-packages/aliases.nix:13:5:
-
-           12|   removeRecurseForDerivations = alias: with lib;
-           13|     if alias.recurseForDerivations or false
-             |     ^
-           14|     then removeAttrs alias ["recurseForDerivations"]
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: Alias @astrojs/language-server is still in node-packages.nix
-```
-After:
-```
-$ nix build --no-link --print-out-paths -Lf. nodePackages."@astrojs/language-server"
-/nix/store/6pizaxb3ixh17y34i0zdmi9l9caijddm-astro-language-server-2.10.0
-$ nix build --no-link --print-out-paths -Lf. astro-language-server
-/nix/store/6pizaxb3ixh17y34i0zdmi9l9caijddm-astro-language-server-2.10.0
-```
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../node-packages/node-packages.nix           | 89 -------------------
+ 1 file changed, 89 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333736
-base-commit: 2d2404abaf133fe2e2438bff4b58a177ab35753d
+diff --git a/pkgs/development/node-packages/node-packages.nix b/pkgs/development/node-packages/node-packages.nix
+index 98d3632257cf..add29d5b90dc 100644
+--- a/pkgs/development/node-packages/node-packages.nix
++++ b/pkgs/development/node-packages/node-packages.nix
+@@ -57248,95 +57248,6 @@ in
+     bypassCache = true;
+     reconstructLock = true;
+   };
+-  "@astrojs/language-server" = nodeEnv.buildNodePackage {
+-    name = "_at_astrojs_slash_language-server";
+-    packageName = "@astrojs/language-server";
+-    version = "2.12.1";
+-    src = fetchurl {
+-      url = "https://registry.npmjs.org/@astrojs/language-server/-/language-server-2.12.1.tgz";
+-      sha512 = "CCibE6XwSmrZEKlPDr48LZJN7NWxOurOJK1yOzqZFMNV8Y6DIqF6s1e60gbNNHMZkthWYBNTPno4Ni/XyviinQ==";
+-    };
+-    dependencies = [
+-      sources."@astrojs/compiler-2.9.2"
+-      sources."@emmetio/abbreviation-2.3.3"
+-      sources."@emmetio/css-abbreviation-2.1.8"
+-      sources."@emmetio/css-parser-0.4.0"
+-      sources."@emmetio/html-matcher-1.3.0"
+-      sources."@emmetio/scanner-1.0.4"
+-      sources."@emmetio/stream-reader-2.2.0"
+-      sources."@emmetio/stream-reader-utils-0.1.0"
+-      sources."@jridgewell/sourcemap-codec-1.5.0"
+-      sources."@nodelib/fs.scandir-2.1.5"
+-      sources."@nodelib/fs.stat-2.0.5"
+-      sources."@nodelib/fs.walk-1.2.8"
+-      sources."@volar/kit-2.4.0-alpha.18"
+-      sources."@volar/language-core-2.4.0-alpha.18"
+-      sources."@volar/language-server-2.4.0-alpha.18"
+-      sources."@volar/language-service-2.4.0-alpha.18"
+-      sources."@volar/snapshot-document-2.4.0-alpha.18"
+-      sources."@volar/source-map-2.4.0-alpha.18"
+-      sources."@volar/typescript-2.4.0-alpha.18"
+-      (sources."@vscode/emmet-helper-2.9.3" // {
+-        dependencies = [
+-          sources."vscode-uri-2.1.2"
+-        ];
+-      })
+-      sources."@vscode/l10n-0.0.18"
+-      sources."braces-3.0.3"
+-      sources."emmet-2.4.7"
+-      sources."fast-glob-3.3.2"
+-      sources."fastq-1.17.1"
+-      sources."fill-range-7.1.1"
+-      sources."glob-parent-5.1.2"
+-      sources."is-extglob-2.1.1"
+-      sources."is-glob-4.0.3"
+-      sources."is-number-7.0.0"
+-      sources."jsonc-parser-2.3.1"
+-      sources."merge2-1.4.1"
+-      sources."micromatch-4.0.7"
+-      sources."muggle-string-0.4.1"
+-      sources."path-browserify-1.0.1"
+-      sources."picomatch-2.3.1"
+-      sources."prettier-3.3.3"
+-      sources."prettier-plugin-astro-0.14.1"
+-      sources."queue-microtask-1.2.3"
+-      sources."request-light-0.7.0"
+-      sources."reusify-1.0.4"
+-      sources."run-parallel-1.2.0"
+-      sources."s.color-0.0.15"
+-      sources."sass-formatter-0.7.9"
+-      sources."semver-7.6.3"
+-      sources."suf-log-2.5.3"
+-      sources."to-regex-range-5.0.1"
+-      sources."typesafe-path-0.2.2"
+-      sources."typescript-5.5.4"
+-      sources."typescript-auto-import-cache-0.3.3"
+-      sources."volar-service-css-0.0.59"
+-      sources."volar-service-emmet-0.0.59"
+-      sources."volar-service-html-0.0.59"
+-      sources."volar-service-prettier-0.0.59"
+-      sources."volar-service-typescript-0.0.59"
+-      sources."volar-service-typescript-twoslash-queries-0.0.59"
+-      sources."vscode-css-languageservice-6.3.0"
+-      sources."vscode-html-languageservice-5.3.0"
+-      sources."vscode-jsonrpc-8.2.0"
+-      sources."vscode-languageserver-9.0.1"
+-      sources."vscode-languageserver-protocol-3.17.5"
+-      sources."vscode-languageserver-textdocument-1.0.11"
+-      sources."vscode-languageserver-types-3.17.5"
+-      sources."vscode-nls-5.2.0"
+-      sources."vscode-uri-3.0.8"
+-    ];
+-    buildInputs = globalBuildInputs;
+-    meta = {
+-      description = "The Astro language server, implement the [language server protocol](https://microsoft.github.io/language-server-protocol/)";
+-      homepage = "https://github.com/withastro/language-tools#readme";
+-      license = "MIT";
+-    };
+-    production = true;
+-    bypassCache = true;
+-    reconstructLock = true;
+-  };
+   "@babel/cli" = nodeEnv.buildNodePackage {
+     name = "_at_babel_slash_cli";
+     packageName = "@babel/cli";

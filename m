@@ -1,24 +1,23 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] google-chrome: 127.0.6533.89 -> 127.0.6533.100, add darwin support
-Date: Fri, 09 Aug 2024 21:12:40 +0000
-Message-ID: <332229.c2278763649@nixpkgs.nixlore.dev>
-In-Reply-To: <332229@nixpkgs.nixlore.dev>
-References: <332229@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] singularity-tools: miscellaneous fixes
+Date: Sat, 10 Aug 2024 00:37:07 +0000
+Message-ID: <332437.rc1712428150@nixpkgs.nixlore.dev>
+In-Reply-To: <332437.patch.a1318915d360@nixpkgs.nixlore.dev>
+References: <332437@nixpkgs.nixlore.dev> <332437.patch.a1318915d360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332229#issuecomment-2278763649
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332437#discussion_r1712428150
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
+> @@ -105,14 +122,14 @@ rec {
+>  
+>              # Create runScript and link shell
+>              if [ ! -e bin/sh ]; then
+> -              ln -s ${runtimeShell} bin/sh
+> +              ln -s ${lib.getExe bashInteractive} bin/sh
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-332229-to-release-24.05 origin/release-24.05
-cd .worktree/backport-332229-to-release-24.05
-git switch --create backport-332229-to-release-24.05
-git cherry-pick -x dc77c81ef96259becaaa1cb7682919683b249256 9b47cd16eaba3f517db44769e3311c7911917d38
-```
+Why is `runtimeShell` wrong and `bashInteractive` right? I mean, seems to make sense, but I fail to spell it out

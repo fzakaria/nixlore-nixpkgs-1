@@ -1,135 +1,291 @@
 From: "Dominique Martinet" <asmadeus@codewreck.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] anki: fix for rust 1.80
-Date: Sat, 10 Aug 2024 04:48:22 +0000
-Message-ID: <333602.patch.f1389c6db114@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] anki: format with nixfmt-rfc-style
+Date: Sat, 10 Aug 2024 04:48:23 +0000
+Message-ID: <333602.patch.b3fe728bdc9a@nixpkgs.nixlore.dev>
 In-Reply-To: <333602@nixpkgs.nixlore.dev>
 References: <333602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333602/commits/f1389c6db114cd863b9b017f9fe36c2bbd107391
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333602/commits/b3fe728bdc9a822957ee4968f0e6f0e08460f5e0
 X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-rust 1.80 requires updating the 'time' crate to at least 0.3.35.
-
-That update is already in anki's master branch but it isn't anywhere
-close to time for a new release, so just bump time and only time
-manually for our tree.
-
-(This also fixes anki-sync-server which usese the same sources/Cargo
-deps, when removing the patch during the next update it will need to be
-removed from both files as written in comment)
-
-Link: https://github.com/NixOS/nixpkgs/issues/332957
 ---
- pkgs/games/anki/Cargo.lock                    |  8 ++--
- pkgs/games/anki/default.nix                   |  2 +
- ...Cargo.lock-update-time-for-rust-1.80.patch | 40 +++++++++++++++++++
- pkgs/games/anki/sync-server.nix               |  4 ++
- 4 files changed, 50 insertions(+), 4 deletions(-)
- create mode 100644 pkgs/games/anki/patches/Cargo.lock-update-time-for-rust-1.80.patch
+ pkgs/games/anki/default.nix | 229 +++++++++++++++++++-----------------
+ 1 file changed, 123 insertions(+), 106 deletions(-)
 
-diff --git a/pkgs/games/anki/Cargo.lock b/pkgs/games/anki/Cargo.lock
-index 9219317f2cea..17fb6f4a894c 100644
---- a/pkgs/games/anki/Cargo.lock
-+++ b/pkgs/games/anki/Cargo.lock
-@@ -5581,9 +5581,9 @@ dependencies = [
- 
- [[package]]
- name = "time"
--version = "0.3.34"
-+version = "0.3.36"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "c8248b6521bb14bc45b4067159b9b6ad792e2d6d754d6c41fb50e29fefe38749"
-+checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
- dependencies = [
-  "deranged",
-  "itoa",
-@@ -5602,9 +5602,9 @@ checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
- 
- [[package]]
- name = "time-macros"
--version = "0.2.17"
-+version = "0.2.18"
- source = "registry+https://github.com/rust-lang/crates.io-index"
--checksum = "7ba3a3ef41e6672a2f0f001392bb5dcd3ff0a9992d618ca761a11c3121547774"
-+checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
- dependencies = [
-  "num-conv",
-  "time-core",
 diff --git a/pkgs/games/anki/default.nix b/pkgs/games/anki/default.nix
-index 5903ec1b5665..e7684b25e636 100644
+index e7684b25e636..452dc77c468b 100644
 --- a/pkgs/games/anki/default.nix
 +++ b/pkgs/games/anki/default.nix
-@@ -130,6 +130,8 @@ python3.pkgs.buildPythonApplication {
-     ./patches/disable-auto-update.patch
-     ./patches/remove-the-gl-library-workaround.patch
-     ./patches/skip-formatting-python-code.patch
-+    # Also remove from anki/sync-server.nix on next update
-+    ./patches/Cargo.lock-update-time-for-rust-1.80.patch
-   ];
+@@ -1,29 +1,30 @@
+-{ lib
+-, stdenv
+-
+-, buildEnv
+-, cargo
+-, fetchFromGitHub
+-, fetchYarnDeps
+-, installShellFiles
+-, lame
+-, mpv-unwrapped
+-, ninja
+-, nixosTests
+-, nodejs
+-, nodejs-slim
+-, fixup-yarn-lock
+-, protobuf
+-, python3
+-, qt6
+-, rsync
+-, rustPlatform
+-, writeShellScriptBin
+-, yarn
+-
+-, AVKit
+-, CoreAudio
+-, swift
++{
++  lib,
++  stdenv,
++
++  buildEnv,
++  cargo,
++  fetchFromGitHub,
++  fetchYarnDeps,
++  installShellFiles,
++  lame,
++  mpv-unwrapped,
++  ninja,
++  nixosTests,
++  nodejs,
++  nodejs-slim,
++  fixup-yarn-lock,
++  protobuf,
++  python3,
++  qt6,
++  rsync,
++  rustPlatform,
++  writeShellScriptBin,
++  yarn,
++
++  AVKit,
++  CoreAudio,
++  swift,
+ }:
  
-   inherit cargoDeps yarnOfflineCache;
-diff --git a/pkgs/games/anki/patches/Cargo.lock-update-time-for-rust-1.80.patch b/pkgs/games/anki/patches/Cargo.lock-update-time-for-rust-1.80.patch
-new file mode 100644
-index 000000000000..58b6fc6f8d63
---- /dev/null
-+++ b/pkgs/games/anki/patches/Cargo.lock-update-time-for-rust-1.80.patch
-@@ -0,0 +1,40 @@
-+From 66d9c405bfe7cb431cc52a7aec038068b364f034 Mon Sep 17 00:00:00 2001
-+From: Dominique Martinet <asmadeus@codewreck.org>
-+Date: Sat, 10 Aug 2024 13:05:26 +0900
-+Subject: [PATCH] Cargo.lock: update time for rust 1.80
-+
-+---
-+ Cargo.lock | 8 ++++----
-+ 1 file changed, 4 insertions(+), 4 deletions(-)
-+
-+diff --git a/Cargo.lock b/Cargo.lock
-+index 9219317f2cea..17fb6f4a894c 100644
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -5581,9 +5581,9 @@ dependencies = [
-+ 
-+ [[package]]
-+ name = "time"
-+-version = "0.3.34"
-++version = "0.3.36"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "c8248b6521bb14bc45b4067159b9b6ad792e2d6d754d6c41fb50e29fefe38749"
-++checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
-+ dependencies = [
-+  "deranged",
-+  "itoa",
-+@@ -5602,9 +5602,9 @@ checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
-+ 
-+ [[package]]
-+ name = "time-macros"
-+-version = "0.2.17"
-++version = "0.2.18"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "7ba3a3ef41e6672a2f0f001392bb5dcd3ff0a9992d618ca761a11c3121547774"
-++checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
-+ dependencies = [
-+  "num-conv",
-+  "time-core",
-+-- 
-+2.45.2
-+
-diff --git a/pkgs/games/anki/sync-server.nix b/pkgs/games/anki/sync-server.nix
-index 248d3f34a06a..5900016c0b2b 100644
---- a/pkgs/games/anki/sync-server.nix
-+++ b/pkgs/games/anki/sync-server.nix
-@@ -13,6 +13,10 @@ rustPlatform.buildRustPackage {
-   pname = "anki-sync-server";
-   inherit (anki) version src cargoLock;
+ let
+@@ -53,9 +54,7 @@ let
+     hash = "sha256-Dbd7RtE0td7li7oqPPfBmAsbXPM8ed9NTAhM5gytpG8=";
+   };
  
-+  patches = [
-+    ./patches/Cargo.lock-update-time-for-rust-1.80.patch
+-  anki-build-python = python3.withPackages (ps: with ps; [
+-    mypy-protobuf
+-  ]);
++  anki-build-python = python3.withPackages (ps: with ps; [ mypy-protobuf ]);
+ 
+   # anki shells out to git to check its revision, and also to update submodules
+   # We don't actually need the submodules, so we stub that out
+@@ -122,7 +121,11 @@ in
+ python3.pkgs.buildPythonApplication {
+   inherit pname version;
+ 
+-  outputs = [ "out" "doc" "man" ];
++  outputs = [
++    "out"
++    "doc"
++    "man"
 +  ];
+ 
+   inherit src;
+ 
+@@ -154,63 +157,70 @@ python3.pkgs.buildPythonApplication {
+     qt6.qtsvg
+   ] ++ lib.optional stdenv.isLinux qt6.qtwayland;
+ 
+-  propagatedBuildInputs = with python3.pkgs; [
+-    # This rather long list came from running:
+-    #    grep --no-filename -oE "^[^ =]*" python/{requirements.base.txt,requirements.bundle.txt,requirements.qt6_lin.txt} | \
+-    #      sort | uniq | grep -v "^#$"
+-    # in their repo at the git tag for this version
+-    # There's probably a more elegant way, but the above extracted all the
+-    # names, without version numbers, of their python dependencies. The hope is
+-    # that nixpkgs versions are "close enough"
+-    # I then removed the ones the check phase failed on (pythonCatchConflictsPhase)
+-    attrs
+-    beautifulsoup4
+-    blinker
+-    build
+-    certifi
+-    charset-normalizer
+-    click
+-    colorama
+-    decorator
+-    flask
+-    flask-cors
+-    google-api-python-client
+-    idna
+-    importlib-metadata
+-    itsdangerous
+-    jinja2
+-    jsonschema
+-    markdown
+-    markupsafe
+-    orjson
+-    packaging
+-    pip
+-    pip-system-certs
+-    pip-tools
+-    protobuf
+-    pyproject-hooks
+-    pyqt6
+-    pyqt6-sip
+-    pyqt6-webengine
+-    pyrsistent
+-    pysocks
+-    requests
+-    send2trash
+-    setuptools
+-    soupsieve
+-    tomli
+-    urllib3
+-    waitress
+-    werkzeug
+-    wheel
+-    wrapt
+-    zipp
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    AVKit
+-    CoreAudio
+-  ];
++  propagatedBuildInputs =
++    with python3.pkgs;
++    [
++      # This rather long list came from running:
++      #    grep --no-filename -oE "^[^ =]*" python/{requirements.base.txt,requirements.bundle.txt,requirements.qt6_lin.txt} | \
++      #      sort | uniq | grep -v "^#$"
++      # in their repo at the git tag for this version
++      # There's probably a more elegant way, but the above extracted all the
++      # names, without version numbers, of their python dependencies. The hope is
++      # that nixpkgs versions are "close enough"
++      # I then removed the ones the check phase failed on (pythonCatchConflictsPhase)
++      attrs
++      beautifulsoup4
++      blinker
++      build
++      certifi
++      charset-normalizer
++      click
++      colorama
++      decorator
++      flask
++      flask-cors
++      google-api-python-client
++      idna
++      importlib-metadata
++      itsdangerous
++      jinja2
++      jsonschema
++      markdown
++      markupsafe
++      orjson
++      packaging
++      pip
++      pip-system-certs
++      pip-tools
++      protobuf
++      pyproject-hooks
++      pyqt6
++      pyqt6-sip
++      pyqt6-webengine
++      pyrsistent
++      pysocks
++      requests
++      send2trash
++      setuptools
++      soupsieve
++      tomli
++      urllib3
++      waitress
++      werkzeug
++      wheel
++      wrapt
++      zipp
++    ]
++    ++ lib.optionals stdenv.isDarwin [
++      AVKit
++      CoreAudio
++    ];
+ 
+-  nativeCheckInputs = with python3.pkgs; [ pytest mock astroid ];
++  nativeCheckInputs = with python3.pkgs; [
++    pytest
++    mock
++    astroid
++  ];
+ 
+   # tests fail with to many open files
+   # TODO: verify if this is still true (I can't, no mac)
+@@ -252,25 +262,29 @@ python3.pkgs.buildPythonApplication {
+   '';
+ 
+   # mimic https://github.com/ankitects/anki/blob/76d8807315fcc2675e7fa44d9ddf3d4608efc487/build/ninja_gen/src/python.rs#L232-L250
+-  checkPhase = let
+-    disabledTestsString = lib.pipe [
+-      # assumes / is not writeable, somehow fails on nix-portable brwap
+-      "test_create_open"
+-    ] [
+-      (lib.map (test: "not ${test}"))
+-      (lib.concatStringsSep " and ")
+-      lib.escapeShellArg
+-    ];
+-
+-  in ''
+-    runHook preCheck
+-    HOME=$TMP ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib \
+-      pytest -p no:cacheprovider pylib/tests -k ${disabledTestsString}
+-    HOME=$TMP ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib:$PWD/pylib:$PWD/out/qt \
+-      pytest -p no:cacheprovider qt/tests -k ${disabledTestsString}
+-    runHook postCheck
+-  '';
+-
++  checkPhase =
++    let
++      disabledTestsString =
++        lib.pipe
++          [
++            # assumes / is not writeable, somehow fails on nix-portable brwap
++            "test_create_open"
++          ]
++          [
++            (lib.map (test: "not ${test}"))
++            (lib.concatStringsSep " and ")
++            lib.escapeShellArg
++          ];
 +
-   # only build sync server
-   cargoBuildFlags = [
-     "--bin"
++    in
++    ''
++      runHook preCheck
++      HOME=$TMP ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib \
++        pytest -p no:cacheprovider pylib/tests -k ${disabledTestsString}
++      HOME=$TMP ANKI_TEST_MODE=1 PYTHONPATH=$PYTHONPATH:$PWD/out/pylib:$PWD/pylib:$PWD/out/qt \
++        pytest -p no:cacheprovider qt/tests -k ${disabledTestsString}
++      runHook postCheck
++    '';
+ 
+   preInstall = ''
+     mkdir dist
+@@ -316,7 +330,10 @@ python3.pkgs.buildPythonApplication {
+     homepage = "https://apps.ankiweb.net";
+     license = licenses.agpl3Plus;
+     platforms = platforms.mesaPlatforms;
+-    maintainers = with maintainers; [ euank oxij ];
++    maintainers = with maintainers; [
++      euank
++      oxij
++    ];
+     # Reported to crash at launch on darwin (as of 2.1.65)
+     broken = stdenv.isDarwin;
+   };

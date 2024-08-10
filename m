@@ -1,19 +1,19 @@
-From: "Bot-wxt1221" <Bot-wxt1221@users.noreply.github.com>
+From: "hraban" <hraban@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bilibili: refactor
-Date: Sat, 10 Aug 2024 15:41:28 +0000
-Message-ID: <332733.c2282189742@nixpkgs.nixlore.dev>
-In-Reply-To: <332733@nixpkgs.nixlore.dev>
-References: <332733@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] smc-fuzzer: init at 0-unstable-2020-12-23
+Date: Sat, 10 Aug 2024 15:42:01 +0000
+Message-ID: <332586.rc1712665023@nixpkgs.nixlore.dev>
+In-Reply-To: <332586.rc1704711140@nixpkgs.nixlore.dev>
+References: <332586@nixpkgs.nixlore.dev> <332586.rc1704711140@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332733#issuecomment-2282189742
-X-GitHub-Login: Bot-wxt1221
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332586#discussion_r1712665023
+X-GitHub-Login: hraban
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only bilibili will be rebuilt. Already tested.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
 
-I test it myself. nixpkgs-review is too slow without ofborg.
-![image](https://github.com/user-attachments/assets/2b74fa35-8cd7-4005-8e6a-bd90d68a6ba4)
-![image](https://github.com/user-attachments/assets/f04c09eb-9129-4dac-9612-16a6f4a6bf8e)
+> That's fair, and I'd approve either solution anyway. We should really have a CI check for a sorted `all-packages.nix` (or better yet: no `all-packages.nix` at all!) so contributors don't need to worry about it.
+
+This is also a good point you're right

@@ -1,84 +1,49 @@
-From: "Producer Matt" <58014742+ProducerMatt@users.noreply.github.com>
+From: "linsui" <linsui@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rsbkb: patch time crate for Rust 1.80
-Date: Sat, 10 Aug 2024 05:13:30 +0000
-Message-ID: <333605.patch.2d426e13972d@nixpkgs.nixlore.dev>
-In-Reply-To: <333605@nixpkgs.nixlore.dev>
-References: <333605@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] dotter: 0.13.2 -> 0.13.2-unstable-2024-08-02
+Date: Sat, 10 Aug 2024 05:19:15 +0000
+Message-ID: <333606@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333605/commits/2d426e13972d2efc02878d734cc5bd9aeeff76d9
-X-GitHub-Login: ProducerMatt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333606
+X-GitHub-Login: linsui
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/rsbkb/default.nix | 11 ++++++++---
- pkgs/tools/text/rsbkb/time.patch  | 28 ++++++++++++++++++++++++++++
- 2 files changed, 36 insertions(+), 3 deletions(-)
- create mode 100644 pkgs/tools/text/rsbkb/time.patch
+## Description of changes
 
-diff --git a/pkgs/tools/text/rsbkb/default.nix b/pkgs/tools/text/rsbkb/default.nix
-index c107739d704b..5da4d8dd2a34 100644
---- a/pkgs/tools/text/rsbkb/default.nix
-+++ b/pkgs/tools/text/rsbkb/default.nix
-@@ -4,9 +4,11 @@
- , enableAppletSymlinks ? true
- }:
- 
--rustPlatform.buildRustPackage rec {
--  pname = "rsbkb";
-+let
-   version = "1.4";
-+in rustPlatform.buildRustPackage {
-+  pname = "rsbkb";
-+  inherit version;
- 
-   src = fetchFromGitHub {
-     owner = "trou";
-@@ -15,7 +17,10 @@ rustPlatform.buildRustPackage rec {
-     hash = "sha256-c5+Q/y2tZfhXQIAs1W67/xfB+qz1Xn33tKXRGDAi3qs=";
-   };
- 
--  cargoHash = "sha256-kGxYH3frBcmvBCFeF2oxAS4FALcmnRyCH1fi0NF0wSo=";
-+  cargoPatches = [
-+    ./time.patch
-+  ];
-+  cargoHash = "sha256-jRkwfIEB9DEzoV5xogTDz1cHfdsvLM6E27E7hQBa9JY=";
- 
-   # Setup symlinks for all the utilities,
-   # busybox style
-diff --git a/pkgs/tools/text/rsbkb/time.patch b/pkgs/tools/text/rsbkb/time.patch
-new file mode 100644
-index 000000000000..0ff4f3aa6a2e
---- /dev/null
-+++ b/pkgs/tools/text/rsbkb/time.patch
-@@ -0,0 +1,28 @@
-+diff --git a/Cargo.lock b/Cargo.lock
-+index a23d825..183db77 100644
-+--- a/Cargo.lock
-++++ b/Cargo.lock
-+@@ -564,9 +564,9 @@ checksum = "3369f5ac52d5eb6ab48c6b4ffdc8efbcad6b89c765749064ba298f2c68a16a76"
-+
-+ [[package]]
-+ name = "time"
-+-version = "0.3.34"
-++version = "0.3.36"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "c8248b6521bb14bc45b4067159b9b6ad792e2d6d754d6c41fb50e29fefe38749"
-++checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
-+ dependencies = [
-+  "deranged",
-+  "itoa",
-+@@ -587,9 +587,9 @@ checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
-+
-+ [[package]]
-+ name = "time-macros"
-+-version = "0.2.17"
-++version = "0.2.18"
-+ source = "registry+https://github.com/rust-lang/crates.io-index"
-+-checksum = "7ba3a3ef41e6672a2f0f001392bb5dcd3ff0a9992d618ca761a11c3121547774"
-++checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
-+ dependencies = [
-+  "num-conv",
-+  "time-core",
+Fix for https://github.com/NixOS/nixpkgs/issues/332957
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333606
+base-commit: b267aa8c7da097519eb6743d38d69726db12cc43

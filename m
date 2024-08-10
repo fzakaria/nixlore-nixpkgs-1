@@ -1,17 +1,26 @@
-From: "geraldog" <geraldog@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add aiosonic and onecache dependency
-Date: Sat, 10 Aug 2024 16:09:58 +0000
-Message-ID: <332808.c2282196966@nixpkgs.nixlore.dev>
-In-Reply-To: <332808@nixpkgs.nixlore.dev>
-References: <332808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustup: 1.26.0 -> 1.27.1
+Date: Sat, 10 Aug 2024 16:24:15 +0000
+Message-ID: <332809.c2282200456@nixpkgs.nixlore.dev>
+In-Reply-To: <332809@nixpkgs.nixlore.dev>
+References: <332809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#issuecomment-2282196966
-X-GitHub-Login: geraldog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332809#issuecomment-2282200456
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hello @gador and thank you for your extensive and caring review!
+Yeah, running again on `x86_64-darwin`:
 
-I disagree on disabling tests that require network however. They only require local networking and disabling them is pretty much equal to no tests at all.
+```
+rustup> failures:
+rustup>     suite::cli_exact::default_none
+rustup>     suite::cli_misc::toolchains_symlink
+rustup>     suite::cli_misc::version_mentions_rustc_version_confusion
+rustup>     suite::cli_v2::remove_override_with_multiple_overrides
+rustup>     suite::cli_v2::remove_toolchain
+```
+
+I’ll just disable tests again on Darwin.

@@ -1,19 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flake.nix: add pinned devshell
-Date: Sat, 10 Aug 2024 23:00:54 +0000
-Message-ID: <333582.c2282306472@nixpkgs.nixlore.dev>
-In-Reply-To: <333582@nixpkgs.nixlore.dev>
-References: <333582@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ijq: 1.1.0 -> 1.1.1
+Date: Sat, 10 Aug 2024 23:04:47 +0000
+Message-ID: <333783.c2282307281@nixpkgs.nixlore.dev>
+In-Reply-To: <333783@nixpkgs.nixlore.dev>
+References: <333783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333582#issuecomment-2282306472
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333783#issuecomment-2282307281
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This would notably be really annoying with direnv 😅
-> 
-> Isn't `direnv` doing something similar already?
+Result of `nixpkgs-review pr 333783` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Don't think so, though iirc nix-direnv does some file-hash-based caching, though I think that's limited to `{default,shell}.nix`
+  1 package built:
+
+- ijq

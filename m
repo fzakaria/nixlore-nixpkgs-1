@@ -1,21 +1,23 @@
-From: "hraban" <hraban@users.noreply.github.com>
+From: "martinetd" <martinetd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] smc-fuzzer: init at 0-unstable-2020-12-23
-Date: Sat, 10 Aug 2024 04:13:10 +0000
-Message-ID: <332586.rc1712542003@nixpkgs.nixlore.dev>
-In-Reply-To: <332586.rc1704711140@nixpkgs.nixlore.dev>
-References: <332586@nixpkgs.nixlore.dev> <332586.rc1704711140@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Sat, 10 Aug 2024 04:14:44 +0000
+Message-ID: <332957.c2279065304@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332586#discussion_r1712542003
-X-GitHub-Login: hraban
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2279065304
+X-GitHub-Login: martinetd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+I have no problem updating the time dependency of a package, but I don't have the time to figure out how to test it actually works (yes it's in staging-next ~~but that doesn't have a binary cache afaik and I can't rebuild the world on my machine and 30889c3463e6 ("cargo,clippy,rustc,rustfmt: 1.79.0 -> 1.80.0") doesn't cherry-pick.~~ EDIT: which apparently has a cache, but it's still a pretty high barrier of execution)
 
-I'm gonna stick with the feedback I got from the nixpkgs maintainer at the time which was the opposite of this, but if a maintainer comes in and dictates otherwise I'll change my mind.
+Having rust 1.80 optionally in tree while that mess is sorted out would be greatly appreciated so one could just change the rust build input to test  (or alternatively if you have any other simple way of testing that doesn't require too much computing and storage I'll be happy to confirm...)
 
-Tbh I kind of agree with them: it's easier, I'm an unpaid volunteer so fewer PRs = less work, it's also less work to review, there is zero rush for this to get merged so the actual value of "not having to wait" is zero. 🤷  If I'm being honest with myself: at this point if I had to create a separate PR for every little change I'd just stop contributing little changes.
+In my particular case:
+ - `time` is listed in `cargo tree` for anki as well so I don't understand how anki-sync-server was listed here but not anki? Also something I can't test.
+ - upstream has already updated time as part of their routine updating and the next release will be fine, so just having a couple extra weeks might also have been enough to get a new release... The time span was just too short since the time update.
 
-(s/maintainer/committer/ but you get the idea)
+Anyway, I'll just open a PR anyway once the build finishes with rust 1.79 in a few hours...

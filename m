@@ -1,50 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/16] python312Packages.airgradient: use pytest-cov-stub
-Date: Sat, 10 Aug 2024 18:21:52 +0000
-Message-ID: <333745.patch.fe2b321deb9e@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/16] python312Packages.dio-chacon-wifi-api: 1.1.0 -> 1.2.0
+Date: Sat, 10 Aug 2024 18:21:53 +0000
+Message-ID: <333745.patch.579125c43144@nixpkgs.nixlore.dev>
 In-Reply-To: <333745@nixpkgs.nixlore.dev>
 References: <333745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333745/commits/fe2b321deb9eeca316a572c31e711c45890c800c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333745/commits/579125c431448b7b91bc73967ff1c0fec7481f29
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/cnico/dio-chacon-wifi-api/compare/v1.1.0...v1.2.0
 ---
- pkgs/development/python-modules/airgradient/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ .../python-modules/dio-chacon-wifi-api/default.nix            | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/airgradient/default.nix b/pkgs/development/python-modules/airgradient/default.nix
-index c735c1c7cd84..2eed753ffa90 100644
---- a/pkgs/development/python-modules/airgradient/default.nix
-+++ b/pkgs/development/python-modules/airgradient/default.nix
-@@ -8,6 +8,7 @@
-   orjson,
-   poetry-core,
-   pytest-asyncio,
-+  pytest-cov-stub,
-   pytestCheckHook,
-   pythonOlder,
-   syrupy,
-@@ -28,11 +29,6 @@ buildPythonPackage rec {
-     hash = "sha256-NONOfM61oCtiNgmKCXvkEvCzSjumwjaeuzg9l/7hX8M=";
+diff --git a/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix b/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
+index 3544725132b9..bc9bcd1f669b 100644
+--- a/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
++++ b/pkgs/development/python-modules/dio-chacon-wifi-api/default.nix
+@@ -17,14 +17,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "dio-chacon-wifi-api";
+-  version = "1.1.0";
++  version = "1.2.0";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "cnico";
+     repo = "dio-chacon-wifi-api";
+     rev = "v${version}";
+-    hash = "sha256-TeunMvkiQw4TzLb2dsAHAg49nUzD3DGiO0DuXKGcICU=";
++    hash = "sha256-iIDBHyZuI9qNLRmTY0nXOl5wplFKDoiKkqQb1m4uIxs=";
    };
  
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "--cov" ""
--  '';
--
    build-system = [ poetry-core ];
- 
-   dependencies = [
-@@ -45,6 +41,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     aioresponses
-     pytest-asyncio
-+    pytest-cov-stub
-     pytestCheckHook
-     syrupy
-   ];

@@ -1,44 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/16] python312Packages.zigpy-deconz: fix tests with zigpy 0.65.3
-Date: Sat, 10 Aug 2024 18:21:44 +0000
-Message-ID: <333745.patch.00e059756651@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/16] python312Packages.zha-quirks: fix test with zigpy 0.65.3
+Date: Sat, 10 Aug 2024 18:21:45 +0000
+Message-ID: <333745.patch.247b77874e27@nixpkgs.nixlore.dev>
 In-Reply-To: <333745@nixpkgs.nixlore.dev>
 References: <333745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333745/commits/00e059756651de766aa67556f1600c2dec698ce9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333745/commits/247b77874e27c111befb98111ffc7f41b87a9730
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/zigpy-deconz/default.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ .../python-modules/zha-quirks/default.nix            |  5 +++++
+ .../zha-quirks/zigpy-0.65.3-compat.patch             | 12 ++++++++++++
+ 2 files changed, 17 insertions(+)
+ create mode 100644 pkgs/development/python-modules/zha-quirks/zigpy-0.65.3-compat.patch
 
-diff --git a/pkgs/development/python-modules/zigpy-deconz/default.nix b/pkgs/development/python-modules/zigpy-deconz/default.nix
-index 83fae1faddba..04b8efb6f27f 100644
---- a/pkgs/development/python-modules/zigpy-deconz/default.nix
-+++ b/pkgs/development/python-modules/zigpy-deconz/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchFromGitHub,
-+  fetchpatch2,
-   pyserial,
-   pyserial-asyncio,
-   pytest-asyncio,
-@@ -25,6 +26,13 @@ buildPythonPackage rec {
-     hash = "sha256-z/QulOkvkV/1Z+M7EfzdfGvrrtkapYcvfz+3AijR46k=";
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index 6d96954257ce..17d50b428b7a 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -24,6 +24,11 @@ buildPythonPackage rec {
+     hash = "sha256-LudwIENP1KCX7+HwyklCUdAu5mRLDcnMEZBzbRH2FM0=";
    };
  
 +  patches = [
-+    (fetchpatch2 {
-+      url = "https://github.com/zigpy/zigpy-deconz/commit/86fdcd6be824f12ce3bf88b40217a6224cbf5a89.patch";
-+      hash = "sha256-iqpTSJPBMSBZXg5EVXXupxIFRsGCNuxU/oNHZ2VT0Jc=";
-+    })
++    # https://github.com/zigpy/zha-device-handlers/pull/3296
++    ./zigpy-0.65.3-compat.patch
 +  ];
 +
    postPatch = ''
      substituteInPlace pyproject.toml \
-       --replace ', "setuptools-git-versioning<2"' "" \
+       --replace-fail ', "setuptools-git-versioning<2"' "" \
+diff --git a/pkgs/development/python-modules/zha-quirks/zigpy-0.65.3-compat.patch b/pkgs/development/python-modules/zha-quirks/zigpy-0.65.3-compat.patch
+new file mode 100644
+index 000000000000..0c1f573ae433
+--- /dev/null
++++ b/pkgs/development/python-modules/zha-quirks/zigpy-0.65.3-compat.patch
+@@ -0,0 +1,12 @@
++diff --git a/tests/conftest.py b/tests/conftest.py
++index e64beb2..c1f0785 100644
++--- a/tests/conftest.py
+++++ b/tests/conftest.py
++@@ -88,7 +88,6 @@ class MockApp(zigpy.application.ControllerApplication):
++ def app_controller_mock():
++     """App controller mock."""
++     config = {"device": {"path": "/dev/ttyUSB0"}, "database": None}
++-    config = MockApp.SCHEMA(config)
++     app = MockApp(config)
++     return app
++ 

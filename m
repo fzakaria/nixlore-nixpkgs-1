@@ -1,17 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] haskellPackages: unbreak bytezap
-Date: Sat, 10 Aug 2024 09:02:26 +0000
-Message-ID: <333364.c2280466192@nixpkgs.nixlore.dev>
-In-Reply-To: <333364@nixpkgs.nixlore.dev>
-References: <333364@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] haxe: 4.3.5 -> 4.3.6
+Date: Sat, 10 Aug 2024 09:06:40 +0000
+Message-ID: <333319.merged.1723280800@nixpkgs.nixlore.dev>
+In-Reply-To: <333319@nixpkgs.nixlore.dev>
+References: <333319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333364#issuecomment-2280466192
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333319
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried this, but received a failure due to doctest failing some tests.
-
-Yeah OK. I made a fix for doctest here: [`be71573` (#333379)](https://github.com/NixOS/nixpkgs/pull/333379/commits/be7157314120f0134686bad20df14d5b8305f5e2)
+Merged into master as 041fe97d7e495f1067f332f912db76830167b8ce.

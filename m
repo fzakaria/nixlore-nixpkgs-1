@@ -1,13 +1,13 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dua: 2.29.0 -> 2.29.1
-Date: Sat, 10 Aug 2024 23:16:19 +0000
-Message-ID: <333637.rc1712800541@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2024 23:17:07 +0000
+Message-ID: <333637.rc1712800865@nixpkgs.nixlore.dev>
 In-Reply-To: <333637.rc1712798512@nixpkgs.nixlore.dev>
 References: <333637@nixpkgs.nixlore.dev> <333637.rc1712798512@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333637#discussion_r1712800541
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333637#discussion_r1712800865
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > -  cargoHash = "sha256-qn1QDiYHcygomOFwFEy00wsMykrQ9/84Ed4nAUTlA1k=";
 > +  cargoPatches = [ ./add-cargo-lock.patch ];
 
-I think `add-cargo-lock.patch` is perfectly descriptive in this case. We have to deal with this for a lot of Rust packages in Nixpkgs as upstreams lack or remove their lock files. However, in this case the patch is unnecessary now, as 2.29.2 restored the `Cargo.lock` file.
+Fair enough!

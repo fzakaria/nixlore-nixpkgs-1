@@ -1,20 +1,19 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "AtaraxiaSjel" <AtaraxiaSjel@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: mention nixf-tidy in contributing guide
-Date: Sat, 10 Aug 2024 17:45:32 +0000
-Message-ID: <332695.c2282223749@nixpkgs.nixlore.dev>
-In-Reply-To: <332695@nixpkgs.nixlore.dev>
-References: <332695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mullvad-vpn: 2024.3 -> 2024.4
+Date: Sat, 10 Aug 2024 18:45:10 +0000
+Message-ID: <332656.r2231571715@nixpkgs.nixlore.dev>
+In-Reply-To: <332656@nixpkgs.nixlore.dev>
+References: <332656@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695#issuecomment-2282223749
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332656#pullrequestreview-2231571715
+X-GitHub-Login: AtaraxiaSjel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Well, we didn't have a check before. Humans could give feedback on unused variables etc, and both authors and reviewer were free to dismiss it. This changes with a required CI check, which currently *must* be fixed by a contributor, making this a bigger toil than something that can be ignored.
+Approved.
 
-Anyways, I think this is going a bit offtopic, and probably also isn't a productive use of our time.
+lgtm, but don't tested as daemon.
 
-If you only want to disable the check in a week, and not before, that's your call ;-)
-The important part is it's easy to reintroduce it once the tooling and documentation issues for it have been addressed.
+Reviewed-by: AtaraxiaSjel <AtaraxiaSjel@users.noreply.github.com>

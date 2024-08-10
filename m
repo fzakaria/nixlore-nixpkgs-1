@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opentofu: 1.8.0 -> 1.8.1
-Date: Sat, 10 Aug 2024 00:19:59 +0000
-Message-ID: <333569.patch.9016bcdde112@nixpkgs.nixlore.dev>
-In-Reply-To: <333569@nixpkgs.nixlore.dev>
-References: <333569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tensorflow-bin: unbreak
+Date: Sat, 10 Aug 2024 00:23:57 +0000
+Message-ID: <333568.merged.1723249437@nixpkgs.nixlore.dev>
+In-Reply-To: <333568@nixpkgs.nixlore.dev>
+References: <333568@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333569/commits/9016bcdde112f788ccd14ebce329020a09b3ca82
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333568
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/opentofu/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/networking/cluster/opentofu/default.nix b/pkgs/applications/networking/cluster/opentofu/default.nix
-index d278663f7269..74d5fd9b30f2 100644
---- a/pkgs/applications/networking/cluster/opentofu/default.nix
-+++ b/pkgs/applications/networking/cluster/opentofu/default.nix
-@@ -14,13 +14,13 @@
- let
-   package =  buildGoModule rec {
-     pname = "opentofu";
--    version = "1.8.0";
-+    version = "1.8.1";
- 
-     src = fetchFromGitHub {
-       owner = "opentofu";
-       repo = "opentofu";
-       rev = "v${version}";
--      hash = "sha256-c12CkfJyA5NjsOm/85QS41RfpBRW4pDX/vH6lk+d+9M=";
-+      hash = "sha256-mMp3X2jXBQi/lRbqdiBa1UMYPKXl4jEvTHXxbPji5D8=";
-     };
- 
-     vendorHash = "sha256-cM2DSP2ss3vleUhPBIdyxKeWJxtHpdjL5b5HVS/iC6o=";
+Merged into master as e55a24ef5a32575c77aab64bd6310fa455c609c2.

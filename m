@@ -1,42 +1,32 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jfvillablanca" <jfvillablanca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] procs: 0.14.5 -> 0.14.6
-Date: Sat, 10 Aug 2024 11:43:21 +0000
-Message-ID: <333657.patch.a230d09c9cee@nixpkgs.nixlore.dev>
-In-Reply-To: <333657@nixpkgs.nixlore.dev>
-References: <333657@nixpkgs.nixlore.dev>
+Subject: Package request: pog
+Date: Sat, 10 Aug 2024 11:44:00 +0000
+Message-ID: <333658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333657/commits/a230d09c9cee6f6961d29263315cf7d1169a22ec
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333658
+X-GitHub-Login: jfvillablanca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/admin/procs/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/tools/admin/procs/default.nix b/pkgs/tools/admin/procs/default.nix
-index d8b501acc0b3..d4071186f988 100644
---- a/pkgs/tools/admin/procs/default.nix
-+++ b/pkgs/tools/admin/procs/default.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "procs";
--  version = "0.14.5";
-+  version = "0.14.6";
- 
-   src = fetchFromGitHub {
-     owner = "dalance";
-     repo = "procs";
-     rev = "v${version}";
--    hash = "sha256-9kxJrvlaEoEkPPoU4/9IlX2TvDUG9VZwtb4a3N9rAsc=";
-+    hash = "sha256-Dp0XdARZrDrZ9QOv+V2ZKYV7J89t135ie5LSWz/KKHY=";
-   };
- 
--  cargoHash = "sha256-2g+6FmcO4t9tjLq7xkBaLAgbzQoBgskr8csM/1tHbWI=";
-+  cargoHash = "sha256-EifER0wt2Nw7WrlVwc49tZHH/av4OkzTPYSzl9mVJI8=";
- 
-   nativeBuildInputs = [ installShellFiles ]
-     ++ lib.optionals stdenv.isDarwin [ rustPlatform.bindgenHook ];
+A Kmk firmware flashing and configuration tool
+
+**Metadata**
+
+* homepage URL: [pog.heaper.de/](https://pog.heaper.de/)
+* source URL: https://github.com/JanLunge/pog
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333658

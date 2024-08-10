@@ -1,17 +1,21 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Investigate packaging Rust crates separately
-Date: Sat, 10 Aug 2024 20:03:14 +0000
-Message-ID: <333702.c2282263375@nixpkgs.nixlore.dev>
-In-Reply-To: <333702@nixpkgs.nixlore.dev>
-References: <333702@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.cli.escapeShellArg{,s}: Only escape when necessary
+Date: Sat, 10 Aug 2024 20:10:18 +0000
+Message-ID: <333744.c2282265367@nixpkgs.nixlore.dev>
+In-Reply-To: <333744@nixpkgs.nixlore.dev>
+References: <333744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333702#issuecomment-2282263375
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333744#issuecomment-2282265367
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I am hoping that we can attach native libraries and other build instructions to the relevant crates. I am hopeful that if we deduplicate packages by SemVer major by default that will be all the sharing we need; we should carry as few incompatible versions as possible, and those are likely to differ enough that sharing is less of a concern.
+Oh this is nice!
 
-I think my attempt to nerd‐snipe someone into working on this has successfully boomeranged back onto me…
+I don't think we need a separate function for this actually. While the existing ones have `Shell` in their name, they actually specify bash in the description:
+
+> escapeShellArg: Quote `string` to be used safely within the Bourne shell.
+
+And even if we assume `escapeShellArg` to be POSIX shell specific, it's likely that almost (if not exactly) the same characters need escaping as with bash.

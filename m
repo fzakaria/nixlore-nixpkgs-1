@@ -1,21 +1,19 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: mention nixf-tidy in contributing guide
-Date: Sat, 10 Aug 2024 16:39:17 +0000
-Message-ID: <332695.c2282204401@nixpkgs.nixlore.dev>
-In-Reply-To: <332695@nixpkgs.nixlore.dev>
-References: <332695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add aiosonic and onecache dependency
+Date: Sat, 10 Aug 2024 16:49:51 +0000
+Message-ID: <332808.c2282207517@nixpkgs.nixlore.dev>
+In-Reply-To: <332808@nixpkgs.nixlore.dev>
+References: <332808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695#issuecomment-2282204401
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#issuecomment-2282207517
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > This either needs to get a better CLI frontend
->
-> I think @Aleksanaa is working on this :)
+> Hello @gador and thank you for your extensive and caring review!
+> 
+> I disagree on disabling tests that require network however. They only require local networking and disabling them is pretty much equal to no tests at all.
 
-I agree with @flokli that we need a local CLI frontend (and some docs on how to run it). I'd rather not leave this in limbo, so unless we know this will be completed in the near future (like within a week or so, is this doable?), I'd be in favor of disabling the workflow until then. Note that it's very easy to disable/reenable workflows in the UI: ![2024-08-10_18-26](https://github.com/user-attachments/assets/61ea00ba-4255-4f4e-9dc3-d001170f3809)
-
-I merged [the original addition](https://github.com/NixOS/nixpkgs/pull/330066) of the workflow fairly quickly and as experimental, so we should also not hesitate to acknowledge some flaws, work them out first, and then try again :)
+Not all tests are disabled. There is still a good number of tests which aren't skipped. You can check by applying those changes and watching the build log. I very much prefer some tests to no tests at all. This at least gives us a better chance to catch regressions caused by other packages (which get checked by `nixpkgs-review`)

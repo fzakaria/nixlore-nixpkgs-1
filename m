@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jtojnar" <jtojnar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] grafana-loki: 3.1.0 -> 3.1.1
-Date: Sat, 10 Aug 2024 22:40:14 +0000
-Message-ID: <333336.c2282302322@nixpkgs.nixlore.dev>
-In-Reply-To: <333336@nixpkgs.nixlore.dev>
-References: <333336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/gdm: add package option
+Date: Sat, 10 Aug 2024 22:40:18 +0000
+Message-ID: <333437.rc1712784322@nixpkgs.nixlore.dev>
+In-Reply-To: <333437.patch.2ba76c02c0e1@nixpkgs.nixlore.dev>
+References: <333437@nixpkgs.nixlore.dev> <333437.patch.2ba76c02c0e1@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333336#issuecomment-2282302322
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333437#discussion_r1712784322
+X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #333787
+> diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
+
+The de`with`ication looks good. Thanks.

@@ -1,27 +1,30 @@
-From: "ofalvai" <ofalvai@users.noreply.github.com>
+From: "Zercerium" <Zercerium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dua: 2.29.0 -> 2.29.1
-Date: Sat, 10 Aug 2024 09:23:06 +0000
-Message-ID: <333637.rc1712611462@nixpkgs.nixlore.dev>
-In-Reply-To: <333637.rc1712610922@nixpkgs.nixlore.dev>
-References: <333637@nixpkgs.nixlore.dev> <333637.rc1712610922@nixpkgs.nixlore.dev>
+Subject: docker fish completion not up to date
+Date: Sat, 10 Aug 2024 09:30:27 +0000
+Message-ID: <333641@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333637#discussion_r1712611462
-X-GitHub-Login: ofalvai
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333641
+X-GitHub-Login: Zercerium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/misc/dua/default.nix b/pkgs/tools/misc/dua/default.nix
-> @@ -3,32 +3,37 @@
-> [...]
->  
->    buildInputs = lib.optionals stdenv.isDarwin [
->      darwin.apple_sdk.frameworks.Foundation
->    ];
->  
->    doCheck = false;
->  
-> +  passthru.updateScript = nix-update-script { };
+https://github.com/NixOS/nixpkgs/blob/5e0ca22929f3342b19569b21b2f3462f053e497b/pkgs/applications/virtualization/docker/default.nix#L238
 
-Gotcha, removed it
+If I understand things correct, this completion file is not up-to-date (it doesn't support the new `docker compose` syntax) and the new way to install fish completions is to use: 
+
+```
+# https://docs.docker.com/config/completion/#fish
+mkdir -p ~/.config/fish/completions
+docker completion fish > ~/.config/fish/completions/docker.fish
+```
+
+after I used this command to add the completion to my user completions, the completion for docker with fish works fine
+
+(I'm quite unsure why this file contains to exist in the docker/cli repo while the project https://github.com/barnybug/docker-fish-completion is abandoned and there is the new cli completion generation method) 
+
+thanks a lot for looking into it!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333641

@@ -1,31 +1,15 @@
-From: "Alyssa Ross" <hi@alyssa.is>
+From: "yliceee" <yliceee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] pipewire: document enableSystemd maintainership
-Date: Sat, 10 Aug 2024 22:36:42 +0000
-Message-ID: <333784.patch.ab783af38b18@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] Merge pull request #329478 from trofi/libopenmpt-update
+Date: Sat, 10 Aug 2024 22:36:43 +0000
+Message-ID: <333784.patch.25f42d4535b3@nixpkgs.nixlore.dev>
 In-Reply-To: <333784@nixpkgs.nixlore.dev>
 References: <333784@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/ab783af38b189a73bcd455cfe9420ff934684464
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333784/commits/25f42d4535b3075a7f99ad6faa846b6084ba5272
 X-GitHub-Login: yliceee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/pipewire/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/pipewire/default.nix b/pkgs/development/libraries/pipewire/default.nix
-index 7e37b5400e1c..d9ddee2b1022 100644
---- a/pkgs/development/libraries/pipewire/default.nix
-+++ b/pkgs/development/libraries/pipewire/default.nix
-@@ -5,7 +5,7 @@
- , meson
- , ninja
- , systemd
--, enableSystemd ? true
-+, enableSystemd ? true # enableSystemd=false maintained by maintainers.qyliss.
- , pkg-config
- , docutils
- , doxygen
+[nixlore: commit 25f42d4535b3075a7f99ad6faa846b6084ba5272 is a merge and has no patch of its own.]

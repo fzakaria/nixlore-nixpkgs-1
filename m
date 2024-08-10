@@ -1,23 +1,47 @@
-From: "miallo" <miallo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `sudo nixos-rebuild list-generations` fails with exit code 141
-Date: Sat, 10 Aug 2024 20:30:22 +0000
-Message-ID: <333734.c2282269995@nixpkgs.nixlore.dev>
-In-Reply-To: <333734@nixpkgs.nixlore.dev>
-References: <333734@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] mealie: modernize
+Date: Sat, 10 Aug 2024 20:31:33 +0000
+Message-ID: <333765@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333734#issuecomment-2282269995
-X-GitHub-Login: miallo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333765
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Good find! I have to confess I usually only use it without sudo, but I am pretty sure that it worked before... 🤔 
-Nevertheless - the issue is with https://github.com/NixOS/nixpkgs/blob/bef98989a27429e1cb9e3d9c25701ba2da742af2/pkgs/os-specific/linux/nixos-rebuild/nixos-rebuild.sh#L733
+## Description of changes
 
-Diving a bit deeper: $PAGER seems to be defined, but empty, and since I went with `${PAGER:cat}` which only sets cat as default if the variable is undefined (no matter the value) instead of `${PAGER:-cat}` (which also sets cat if the value of the variable is non empty), there is no command to pipe into.
+## Things done
 
-The reason why I added the piping into the pager in the first place is that maybe people have many generations and if they are interested in the first one, it is annoying to scroll up...
-Having said that: personally I do not really like it, since you either have everything on one screen anyways and you need to leave less after looking at the results or you can use the scroll back buffer.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-So I would tend to vote to remove the line completely. Alternatively we could add the minus sign or try to figure out why the variable is set, but empty 🙃
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333765
+base-commit: e1d92cda6fd1bcec60e4938ce92fcee619eea793

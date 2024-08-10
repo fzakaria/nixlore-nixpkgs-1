@@ -1,20 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] discord: 0.0.62 -> 0.0.63
-Date: Sat, 10 Aug 2024 22:57:51 +0000
-Message-ID: <333792@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ijq: 1.1.0 -> 1.1.1
+Date: Sat, 10 Aug 2024 22:57:52 +0000
+Message-ID: <333783.c2282305798@nixpkgs.nixlore.dev>
+In-Reply-To: <333783@nixpkgs.nixlore.dev>
+References: <333783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333792
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333783#issuecomment-2282305798
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #333423.
+Result of `nixpkgs-review pr 333783` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+  1 package built:
 
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333792
-base-commit: b4d854c7802df5dfee772c63759ed52d7d49faa4
+- ijq

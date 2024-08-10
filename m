@@ -1,15 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] haxe: 4.3.5 -> 4.3.6
-Date: Sat, 10 Aug 2024 09:06:40 +0000
-Message-ID: <333319.merged.1723280800@nixpkgs.nixlore.dev>
-In-Reply-To: <333319@nixpkgs.nixlore.dev>
-References: <333319@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stats: build from source
+Date: Sat, 10 Aug 2024 09:33:46 +0000
+Message-ID: <333546.c2280617674@nixpkgs.nixlore.dev>
+In-Reply-To: <333546@nixpkgs.nixlore.dev>
+References: <333546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333319
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333546#issuecomment-2280617674
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 041fe97d7e495f1067f332f912db76830167b8ce.
+@DontEatOreo have you tried adding `swift` as a `nativeBuildInput`?

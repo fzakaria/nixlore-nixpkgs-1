@@ -1,15 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbhydra2: move to pkgs/by-name
-Date: Sat, 10 Aug 2024 09:49:17 +0000
-Message-ID: <333065.merged.1723283357@nixpkgs.nixlore.dev>
-In-Reply-To: <333065@nixpkgs.nixlore.dev>
-References: <333065@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] botan3: fix Darwin build by passing libSystem
+Date: Sat, 10 Aug 2024 09:49:54 +0000
+Message-ID: <333292.c2280696694@nixpkgs.nixlore.dev>
+In-Reply-To: <333292@nixpkgs.nixlore.dev>
+References: <333292@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333065
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333292#issuecomment-2280696694
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0b6d56d79d53fb14b2eaa383b846abf4c7c14567.
+@ofborg build botan3

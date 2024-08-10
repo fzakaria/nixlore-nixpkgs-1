@@ -1,13 +1,13 @@
-From: "aaronmondal" <aaronmondal@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] llvmPackages: improve gcc compatibility
-Date: Sat, 10 Aug 2024 21:14:24 +0000
-Message-ID: <330316.rc1712734721@nixpkgs.nixlore.dev>
+Date: Sat, 10 Aug 2024 21:41:40 +0000
+Message-ID: <330316.rc1712747702@nixpkgs.nixlore.dev>
 In-Reply-To: <330316.rc1694914368@nixpkgs.nixlore.dev>
 References: <330316@nixpkgs.nixlore.dev> <330316.rc1694914368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330316#discussion_r1712734721
-X-GitHub-Login: aaronmondal
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330316#discussion_r1712747702
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,8 +24,14 @@ Content-Transfer-Encoding: 8bit
 > +          ) [ "-L${targetLlvmLibraries.libunwind}/lib" ]
 > +            ++ lib.optional (lib.versionAtLeast metadata.release_version "17") "--undefined-version";
 
-This really shouldn't be disabled. Misconfigured version scripts can be considered a bug in application code, not just a bad practice https://reviews.llvm.org/D135402. Leaving symbols undefined causes crashes and undefined behavior if wrong/nonexistent symbols are called during runtime. In Gentoo there were ~10 cases where the warning flip broke:
+> Misconfigured version scripts can be considered a bug in application code,
 
-https://github.com/llvm/llvm-project/issues/61208#issuecomment-1456740248
+How do version script affect the runtime?
 
-Such issues have long been fixed so there shouldn't be a reason to disable this anymore, at least not by default. For instance, in zlib-ng this was fixed over a year ago https://github.com/zlib-ng/zlib-ng/issues/1427
+> Leaving symbols undefined causes crashes and undefined behavior if wrong/nonexistent symbols are called during runtime
+
+Wouldn't that affect the behavior under GCC as well?
+
+> Such issues have long been fixed so there shouldn't be a reason to disable this anymore, at least not by default.
+
+So we should use it only under packages which break? What should we do when packages refuse to fix it upstream?

@@ -1,43 +1,30 @@
 From: "Mathew Polzin" <matt.polzin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ijq: 1.1.0 -> 1.1.1
-Date: Sat, 10 Aug 2024 22:31:57 +0000
-Message-ID: <333783.patch.723e530faee9@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ijq: add mattpolzin as maintainer
+Date: Sat, 10 Aug 2024 22:31:58 +0000
+Message-ID: <333783.patch.4559a4d55105@nixpkgs.nixlore.dev>
 In-Reply-To: <333783@nixpkgs.nixlore.dev>
 References: <333783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333783/commits/723e530faee9313f2a57a94c037b4f4301043ca4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333783/commits/4559a4d5510579683c7f1cc8dcf1f30d71746c1d
 X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/gpanders/ijq/compare/v1.1.0...v1.1.1
 ---
- pkgs/development/tools/ijq/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/tools/ijq/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/tools/ijq/default.nix b/pkgs/development/tools/ijq/default.nix
-index bdca841eeccb..741f8f9f99e8 100644
+index 741f8f9f99e8..6c970736ac84 100644
 --- a/pkgs/development/tools/ijq/default.nix
 +++ b/pkgs/development/tools/ijq/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "ijq";
--  version = "1.1.0";
-+  version = "1.1.1";
- 
-   src = fetchFromSourcehut {
-     owner = "~gpanders";
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-KtWJwIofMKW+03DFY4UWf3ni1DKuH289svh8iOPo1so=";
-+    sha256 = "sha256-rnSpXMadZW6I+7tIYqr1Cb4z00gdREsqin/r6OXaDMA=";
+@@ -32,6 +32,6 @@ buildGoModule rec {
+     mainProgram = "ijq";
+     homepage = "https://git.sr.ht/~gpanders/ijq";
+     license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ justinas SuperSandro2000 ];
++    maintainers = with maintainers; [ justinas mattpolzin SuperSandro2000 ];
    };
- 
--  vendorHash = "sha256-oMkL4qZUS47h9izDad7Ar0Npd6toIZQuy1YIdEoJ2AM=";
-+  vendorHash = "sha256-zRa8MPWFvcoVm+LstbSAl1VY3oWMujZPjWS/ti1VXjE=";
- 
-   nativeBuildInputs = [ installShellFiles makeWrapper scdoc ];
- 
+ }

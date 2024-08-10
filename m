@@ -1,51 +1,86 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zk-shell: drop
-Date: Sat, 10 Aug 2024 16:34:14 +0000
-Message-ID: <333725@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zk-shell: drop
+Date: Sat, 10 Aug 2024 16:34:15 +0000
+Message-ID: <333725.patch.09e84d4cb19d@nixpkgs.nixlore.dev>
+In-Reply-To: <333725@nixpkgs.nixlore.dev>
+References: <333725@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333725
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333725/commits/09e84d4cb19d0c378e45563cf54d48416b88b682
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-#326513
-
-`zk-shell` wasn't maintained on nixpkgs, has is broken due to a variable called `async` (reserved keyword since python 3.5). Newer version also requires https://github.com/twitter-archive/commons which is archived since 2019.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/zk-shell/default.nix | 34 ---------------------
+ pkgs/top-level/aliases.nix                  |  1 +
+ pkgs/top-level/all-packages.nix             |  2 --
+ 3 files changed, 1 insertion(+), 36 deletions(-)
+ delete mode 100644 pkgs/applications/misc/zk-shell/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333725
-base-commit: 327996d14646b0b1725da0fc084412e7dbb4b89e
+diff --git a/pkgs/applications/misc/zk-shell/default.nix b/pkgs/applications/misc/zk-shell/default.nix
+deleted file mode 100644
+index b05c12227fc0..000000000000
+--- a/pkgs/applications/misc/zk-shell/default.nix
++++ /dev/null
+@@ -1,34 +0,0 @@
+-{ lib, fetchFromGitHub, python3Packages }:
+-
+-python3Packages.buildPythonApplication rec {
+-  pname = "zk-shell";
+-  version = "1.0.0";
+-
+-  src = fetchFromGitHub {
+-    owner = "rgs1";
+-    repo = "zk_shell";
+-    rev = "v${version}";
+-    sha256 = "0zisvvlclsf4sdh7dpqcl1149xbxw6pi1aqcwjbqblgf8m4nm0c7";
+-  };
+-
+-  propagatedBuildInputs = with python3Packages; [
+-    ansi
+-    kazoo
+-    nose
+-    six
+-    tabulate
+-    twitter
+-  ];
+-
+-  # requires a running zookeeper, don't know how to fix that for the moment
+-  doCheck = false;
+-
+-  meta = with lib; {
+-    description = "Powerful & scriptable shell for Apache ZooKeeper";
+-    mainProgram = "zk-shell";
+-    homepage = "https://github.com/rgs1/zk_shell";
+-    license = licenses.asl20;
+-    maintainers = [ maintainers.mahe ];
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 60aa4c9a1c5b..471a3763e938 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1608,6 +1608,7 @@ mapAliases ({
+   zfsStable = zfs; # Added 2024-02-26
+   zfsUnstable = zfs_unstable; # Added 2024-02-26
+   zinc = zincsearch; # Added 2023-05-28
++  zk-shell = throw "zk-shell has been removed as it was broken and unmaintained"; # Added 2024-08-10
+   zkg = throw "'zkg' has been replaced by 'zeek'";
+   zq = zed.overrideAttrs (old: { meta = old.meta // { mainProgram = "zq"; }; }); # Added 2023-02-06
+   zz = throw "'zz' has been removed because it was archived in 2022 and had no maintainer"; # added 2024-05-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 438a7e074836..f7ebe9d7b5c1 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39667,8 +39667,6 @@ with pkgs;
+ 
+   wtf = callPackage ../applications/misc/wtf { };
+ 
+-  zk-shell = callPackage ../applications/misc/zk-shell { };
+-
+   tora = libsForQt5.callPackage ../development/tools/tora { };
+ 
+   xrq = callPackage ../applications/misc/xrq { };

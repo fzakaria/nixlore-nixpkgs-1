@@ -1,19 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ijq: 1.1.0 -> 1.1.1
-Date: Sat, 10 Aug 2024 23:04:47 +0000
-Message-ID: <333783.c2282307281@nixpkgs.nixlore.dev>
-In-Reply-To: <333783@nixpkgs.nixlore.dev>
-References: <333783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] home-assistant: 2024.8.0 -> 2024.8.1
+Date: Sat, 10 Aug 2024 23:06:27 +0000
+Message-ID: <333745.merged.1723331187@nixpkgs.nixlore.dev>
+In-Reply-To: <333745@nixpkgs.nixlore.dev>
+References: <333745@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333783#issuecomment-2282307281
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333745
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333783` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- ijq
+Merged into staging-next as d1ded49d8b2a99365e2284ed6b070ab131f35e34.

@@ -1,15 +1,21 @@
-From: "felschr" <felschr@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pixelorama: 0.11.4 -> 1.0.1
-Date: Sat, 10 Aug 2024 20:26:02 +0000
-Message-ID: <330914.c2282269149@nixpkgs.nixlore.dev>
-In-Reply-To: <330914@nixpkgs.nixlore.dev>
-References: <330914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mpvScripts: Make more of occivink's scripts available
+Date: Sat, 10 Aug 2024 20:45:50 +0000
+Message-ID: <330944.r2231686244@nixpkgs.nixlore.dev>
+In-Reply-To: <330944@nixpkgs.nixlore.dev>
+References: <330944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330914#issuecomment-2282269149
-X-GitHub-Login: felschr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330944#pullrequestreview-2231686244
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since this is basically the first package in nixpkgs that depends on Godot 4, I thought you might wanna take a look @shiryel @superherointj.
+Approved.
+
+Changes look good thanks. Note that we're trying to get rid of periods in `meta.description` (see https://github.com/NixOS/nixpkgs/pull/317959 for prior effort).
+
+Don't want to bother you with this since I think it should be handled automatically by tooling and the `blacklistExtensions` description was misleading, so I'll merge this now and the descriptions can be fixed later. Thanks for contributing!
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

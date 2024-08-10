@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.scikit-tda: 1.0.0 -> 1.1.1
-Date: Sat, 10 Aug 2024 15:28:23 +0000
-Message-ID: <333612.merged.1723303703@nixpkgs.nixlore.dev>
-In-Reply-To: <333612@nixpkgs.nixlore.dev>
-References: <333612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] whatsie: init at 4.15.5
+Date: Sat, 10 Aug 2024 15:29:22 +0000
+Message-ID: <333700.r2231466347@nixpkgs.nixlore.dev>
+In-Reply-To: <333700@nixpkgs.nixlore.dev>
+References: <333700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333612
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333700#pullrequestreview-2231466347
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4ae480a4319750c47be49a9c0f979397c1747686.
+Changes requested.
+
+Would also changes this after @AndersonTorres suggestions

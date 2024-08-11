@@ -1,39 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_007/100]_gnome-characters:_46.0_=E2=86=92_47.alpha?=
-Date: Sun, 11 Aug 2024 13:54:49 +0000
-Message-ID: <333911.patch.4a8d910dc39f@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_008/100]_gnome-chess:_46.0_=E2=86=92_47.beta?=
+Date: Sun, 11 Aug 2024 13:54:50 +0000
+Message-ID: <333911.patch.e36a58f39ae9@nixpkgs.nixlore.dev>
 In-Reply-To: <333911@nixpkgs.nixlore.dev>
 References: <333911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911/commits/4a8d910dc39ffcb98d3b4da474c21337ff053fae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911/commits/e36a58f39ae963a235403cd89b2d4291a1bee582
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gnome-characters/-/compare/46.0...47.alpha
+https://gitlab.gnome.org/GNOME/gnome-chess/-/compare/46.0...47.beta
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/by-name/gn/gnome-characters/package.nix | 4 ++--
+ pkgs/by-name/gn/gnome-chess/package.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-characters/package.nix b/pkgs/by-name/gn/gnome-characters/package.nix
-index 04a5dac98cd4..1b50ce482d53 100644
---- a/pkgs/by-name/gn/gnome-characters/package.nix
-+++ b/pkgs/by-name/gn/gnome-characters/package.nix
+diff --git a/pkgs/by-name/gn/gnome-chess/package.nix b/pkgs/by-name/gn/gnome-chess/package.nix
+index 99acc2afb326..150e240f506b 100644
+--- a/pkgs/by-name/gn/gnome-chess/package.nix
++++ b/pkgs/by-name/gn/gnome-chess/package.nix
 @@ -22,11 +22,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "gnome-characters";
+   pname = "gnome-chess";
 -  version = "46.0";
-+  version = "47.alpha";
++  version = "47.beta";
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gnome-characters/${lib.versions.major version}/gnome-characters-${version}.tar.xz";
--    hash = "sha256-pOjixRC/SCBLmZSk581TeEQkbnTIqYb52+BOIj9dgnw=";
-+    hash = "sha256-+mra3MfwkiG9jcxZ5g65F+xsEg5NIzPQ51OJ5TtdavI=";
+     url = "mirror://gnome/sources/gnome-chess/${lib.versions.major version}/gnome-chess-${version}.tar.xz";
+-    hash = "sha256-oryQ4KdUMSxXibkZi0knMDd1tiWDqOlnbSxqlztG/ec=";
++    hash = "sha256-JIUP7lWMGLYm/iFYfgKTlfvYu3+pzpktMQ5kSJI1r6Y=";
    };
  
    nativeBuildInputs = [

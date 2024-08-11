@@ -1,13 +1,13 @@
-From: "reckenrode" <reckenrode@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xar: 1.6.1 -> 498
-Date: Sun, 11 Aug 2024 12:11:17 +0000
-Message-ID: <329721.rc1712973788@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2024 12:14:34 +0000
+Message-ID: <329721.rc1712974297@nixpkgs.nixlore.dev>
 In-Reply-To: <329721.rc1712951994@nixpkgs.nixlore.dev>
 References: <329721@nixpkgs.nixlore.dev> <329721.rc1712951994@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329721#discussion_r1712973788
-X-GitHub-Login: reckenrode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329721#discussion_r1712974297
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  withLzma ? true,
 > +  xz, # lzma
 
-`availableOn stdenv.hostPlatform e2fsprogs` should be true on Darwin then, shouldn’t it?
+Yes. My point is that both packages are `lib.platforms.unix`, so you might as well write `true` instead (and then perhaps not write the flag at all).

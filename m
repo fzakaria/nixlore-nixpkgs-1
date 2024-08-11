@@ -1,92 +1,65 @@
-From: "Silvan Mosberger" <contact@infinisil.com>
+From: "firecat53" <firecat53@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] lib.meta: Minor SPDX license function improvements
-Date: Sun, 11 Aug 2024 17:11:54 +0000
-Message-ID: <333953.patch.f55a4b99ef73@nixpkgs.nixlore.dev>
-In-Reply-To: <333953@nixpkgs.nixlore.dev>
-References: <333953@nixpkgs.nixlore.dev>
+Subject: Lubelogger runs but several features (image & document uploads, authentication, etc.) are non-functional
+Date: Sun, 11 Aug 2024 17:13:08 +0000
+Message-ID: <333954@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333953/commits/f55a4b99ef73df3b17ae5e951198949a880cf3ab
-X-GitHub-Login: mibmo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333954
+X-GitHub-Login: firecat53
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Expose `lib.licensesSpdx`
-- Create bindings for the needed internal functions
-- Mention that some SPDX licenses might be missing (in the future I hope
-  we can autogenerate the Nixpkgs license list from some SPDX endpoint
----
- lib/default.nix |  3 ++-
- lib/meta.nix    | 14 +++++++++-----
- 2 files changed, 11 insertions(+), 6 deletions(-)
+### Describe the bug
+Lubelogger is unable to use authentication, image or document uploads, or translations due to those directories being unable to be created in the  `/nix/store/<hash>-lubelogger-1.3.5/lib/lubelogger/wwwroot` directory. (as it's part of the Nix Store)
+```
+System.IO.IOException: Read-only file system : '/nix/store/qg3ybjq5xbgwpaff3jmry05f423a34f3-lubelogger-1.3.5/lib/lubelogger/wwwroot/temp/'
+```
+### Steps To Reproduce
 
-diff --git a/lib/default.nix b/lib/default.nix
-index 63a31101eee7..0ff3a3980745 100644
---- a/lib/default.nix
-+++ b/lib/default.nix
-@@ -123,7 +123,8 @@ let
-     inherit (self.derivations) lazyDerivation optionalDrvAttr;
-     inherit (self.meta) addMetaAttrs dontDistribute setName updateName
-       appendToName mapDerivationAttrset setPrio lowPrio lowPrioSet hiPrio
--      hiPrioSet getLicenseFromSpdxId getLicenseFromSpdxIdOr getExe getExe';
-+      hiPrioSet licensesSpdx getLicenseFromSpdxId getLicenseFromSpdxIdOr
-+      getExe getExe';
-     inherit (self.filesystem) pathType pathIsDirectory pathIsRegularFile
-       packagesFromDirectoryRecursive;
-     inherit (self.sources) cleanSourceFilter
-diff --git a/lib/meta.nix b/lib/meta.nix
-index ddd062f38c47..57f3a46d0698 100644
---- a/lib/meta.nix
-+++ b/lib/meta.nix
-@@ -7,6 +7,7 @@
- 
- let
-   inherit (lib) matchAttrs any all isDerivation getBin assertMsg;
-+  inherit (lib.attrsets) mapAttrs' filterAttrs;
-   inherit (builtins) isString match typeOf;
- 
- in
-@@ -289,7 +290,8 @@ rec {
-   /**
-     Mapping of SPDX ID to the attributes in lib.licenses.
- 
--    For SPDX IDs, see https://spdx.org/licenses
-+    For SPDX IDs, see https://spdx.org/licenses.
-+    Note that some SPDX licenses might be missing.
- 
-     # Examples
-     :::{.example}
-@@ -305,18 +307,19 @@ rec {
-     :::
-   */
-   licensesSpdx =
--    lib.attrsets.mapAttrs'
-+    mapAttrs'
-     (_key: license: {
-       name = license.spdxId;
-       value = license;
-     })
--    (lib.attrsets.filterAttrs (_key: license: license ? spdxId) lib.licenses);
-+    (filterAttrs (_key: license: license ? spdxId) lib.licenses);
- 
-   /**
-     Get the corresponding attribute in lib.licenses from the SPDX ID
-     or warn and fallback to `{ shortName = <license string>; }`.
- 
--    For SPDX IDs, see https://spdx.org/licenses
-+    For SPDX IDs, see https://spdx.org/licenses.
-+    Note that some SPDX licenses might be missing.
- 
-     # Type
- 
-@@ -351,7 +354,8 @@ rec {
-     Get the corresponding attribute in lib.licenses from the SPDX ID
-     or fallback to the given default value.
- 
--    For SPDX IDs, see https://spdx.org/licenses
-+    For SPDX IDs, see https://spdx.org/licenses.
-+    Note that some SPDX licenses might be missing.
- 
-     # Inputs
- 
+1. Start lubelogger
+```
+$ nix shell nixpkgs-unstable#lubelogger
+$ CarCareTracker
+```
+2. Attempt to upload an image when adding a new vehicle or upload a document as part of a repair record. This triggers the above error.
+
+### Expected behavior
+
+Image and document uploads work correctly.
+
+### Additional context
+
+When the app is run using Docker/podman, the following volumes are mounted:
+```
+      - config:/App/config
+      - data:/App/data
+      - translations:/App/wwwroot/translations
+      - documents:/App/wwwroot/documents
+      - images:/App/wwwroot/images
+      - temp:/App/wwwroot/temp
+      - log:/App/log
+      - keys:/root/.aspnet/DataProtection-Keys
+```
+The config and data directories will be created in the working directory from where the app is run. The other directories in wwwroot and /root/.aspnet cannot be created.
+
+### Notify maintainers
+
+@Samasaur1
+
+### Metadata
+(note: flakes enabled)
+```console
+$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.41, NixOS, 24.05 (Uakari), 24.05.20240810.a781ff3`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `""`
+ - nixpkgs: `/nix/store/61502m9h1jl40j7sxbcyjdm6qi1k7x97-source`
+```
+Thank you!
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333954

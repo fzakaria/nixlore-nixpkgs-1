@@ -1,46 +1,57 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] glasskube: 0.14.0 -> 0.16.0
-Date: Sun, 11 Aug 2024 05:02:59 +0000
-Message-ID: <333842.patch.964faac3ad49@nixpkgs.nixlore.dev>
-In-Reply-To: <333842@nixpkgs.nixlore.dev>
-References: <333842@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/8] singularity-tools: miscellaneous fixes (2nd round)
+Date: Sun, 11 Aug 2024 05:04:57 +0000
+Message-ID: <333843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333842/commits/964faac3ad494cc3b51d164d6c60897b375c10a3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333843
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gl/glasskube/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/by-name/gl/glasskube/package.nix b/pkgs/by-name/gl/glasskube/package.nix
-index 4fb25c51d9be..0406ba52e231 100644
---- a/pkgs/by-name/gl/glasskube/package.nix
-+++ b/pkgs/by-name/gl/glasskube/package.nix
-@@ -7,12 +7,12 @@
- }:
- 
- let
--  version = "0.14.0";
-+  version = "0.16.0";
-   gitSrc = fetchFromGitHub {
-     owner = "glasskube";
-     repo = "glasskube";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-k2PjdPPRPOZBr5AUGR25LJVN4/4jWaeTEX2ILLA3o10=";
-+    hash = "sha256-NZ7FQMJyQlJW5ZS8dNzsURhRcu0IQXyTn/6e91eGhEg=";
-   };
-   web-bundle = buildNpmPackage rec {
-     inherit version;
-@@ -40,7 +40,7 @@ in buildGoModule rec {
- 
-   src = gitSrc;
- 
--  vendorHash = "sha256-030lHyj3kkcz56S75l2wM3sVxTch7j9sKqUlkebStFo=";
-+  vendorHash = "sha256-bh1ZQhd3xYoz4AEe/EZ4baBryQx4WfdacTQDP1Roi2Y=";
- 
-   CGO_ENABLED = 0;
- 
+When rebasing #268199, I found some more minor issues. Here's what I do in this round of fixes:
+-   Include `bashInteractive` and `runScriptFile` into `closureInfo` and the resulting container image.
+-   Make `singularity-tools` extensible instead of using `rec`. This will be useful for #268199.
+-   Tidy up the VM disk image mounting code. Place the disk image outside "$out" instead of removing it.
+-   String-interpolate `contents` before copying (instead of `toString`) to ensure that path objects get appropriately included in the resulting image.
+-   Don't preserve ownership when copying store contents so that such copying won't require root privileges.
+-   Miscellaneous shell linting.
+
+Thank you, @SomeoneSerge, for being so patient in reviewing everything.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333843
+base-commit: 0f1874526206d8a2d6f0a3925618cc45ac83049f

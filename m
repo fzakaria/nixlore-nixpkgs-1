@@ -1,15 +1,29 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "crimeminister" <crimeminister@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] uhdm, surelog 1.83 -> 1.84
-Date: Sun, 11 Aug 2024 14:09:18 +0000
-Message-ID: <332963.c2282773669@nixpkgs.nixlore.dev>
-In-Reply-To: <332963@nixpkgs.nixlore.dev>
-References: <332963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.jinja2-strcase: init at 0.0.2
+Date: Sun, 11 Aug 2024 14:09:38 +0000
+Message-ID: <332802.rc1712994916@nixpkgs.nixlore.dev>
+In-Reply-To: <332802.rc1706920343@nixpkgs.nixlore.dev>
+References: <332802@nixpkgs.nixlore.dev> <332802.rc1706920343@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332963#issuecomment-2282773669
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332802#discussion_r1712994916
+X-GitHub-Login: crimeminister
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As discussed in [comment in #311846](https://github.com/NixOS/nixpkgs/pull/311846#issuecomment-2119457410) - also add myself to maintainers (separate commits).
+> diff --git a/pkgs/development/python-modules/jinja2-strcase/default.nix b/pkgs/development/python-modules/jinja2-strcase/default.nix
+> @@ -0,0 +1,40 @@
+> [...]
+> +  nativeCheckInputs = [
+> +    freezegun
+> +    pytestCheckHook
+> +  ];
+> +
+> +  pythonImportsCheck = [ "jinja2_strcase" ];
+> +
+> +  doCheck = false;
+
+> Could you leave a comment that there is no test?
+
+I edited the PR description to that effect.

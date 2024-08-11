@@ -1,21 +1,19 @@
-From: "cpu" <cpu@users.noreply.github.com>
+From: "Scrumplex" <Scrumplex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] blightmud-tts: 5.3.0 -> 5.3.1
-Date: Sun, 11 Aug 2024 14:35:04 +0000
-Message-ID: <333901.r2231829666@nixpkgs.nixlore.dev>
-In-Reply-To: <333901@nixpkgs.nixlore.dev>
-References: <333901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wlx-overlay-s: 0.4.3 -> 0.4.4
+Date: Sun, 11 Aug 2024 14:35:39 +0000
+Message-ID: <333924.c2282782119@nixpkgs.nixlore.dev>
+In-Reply-To: <333924@nixpkgs.nixlore.dev>
+References: <333924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333901#pullrequestreview-2231829666
-X-GitHub-Login: cpu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333924#issuecomment-2282782119
+X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 333924` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Tested both `blightmud` and `blightmud-tts` on Linux x86_64. LGTM!
- 
-Importantly this update unblocks https://github.com/NixOS/nixpkgs/issues/332957 by including the required upstream `time` crate build fix.
+  1 package built:
 
-Reviewed-by: cpu <cpu@users.noreply.github.com>
+- wlx-overlay-s

@@ -1,23 +1,17 @@
-From: "BashBandito" <BashBandito@users.noreply.github.com>
+From: "LoganBarnett" <LoganBarnett@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Betterbird not minimizing to system tray
-Date: Sat, 10 Aug 2024 03:47:28 +0000
-Message-ID: <268383.c2278965037@nixpkgs.nixlore.dev>
-In-Reply-To: <268383@nixpkgs.nixlore.dev>
-References: <268383@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] comfyui: init
+Date: Sun, 11 Aug 2024 18:37:09 +0000
+Message-ID: <268378.c2282849947@nixpkgs.nixlore.dev>
+In-Reply-To: <268378@nixpkgs.nixlore.dev>
+References: <268378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/268383#issuecomment-2278965037
-X-GitHub-Login: BashBandito
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/268378#issuecomment-2282849947
+X-GitHub-Login: LoganBarnett
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Very odd though because on my Arch system I use Wayland as well, but it works just fine. I suppose the betterbird AUR maintainer must've added a similar environment variable as a workaround.
-> 
-> We explicitly enable wayland for Mozilla applications, the AUR package probably does not.
-> 
-> https://github.com/NixOS/nixpkgs/blob/af3a3d81145a0eed6e6e690cfacf5b301aaa32db/pkgs/applications/networking/browsers/firefox/wrapper.nix#L326
+@Azeirah from my end this is presently on pause.  There's a few review items left, some trivial and some potentially large.  It's also been requested to move this into two separate PRs.  None of the asks are unreasonable but `$life` demands have become sufficiently high. 
 
-I added this environment variable to a custom desktop entry via home-manager and it worked. I now have the system tray working in Wayland.
-
-Thanks for your help.
+I don't have means of testing rcom support but that may change in the next few weeks.  That said, your problem there seems more related to rcom than anything the comfyui Nix package is doing.  If you believe that to be incorrect, then I'd need more info to go off of until I am able to test on my own hardware.

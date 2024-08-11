@@ -1,213 +1,133 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_077/100]_evolution-data-server:_3.52.4_=E2=86=92_3.53.2?=
-Date: Sun, 11 Aug 2024 13:55:59 +0000
-Message-ID: <333911.patch.29fa801e51c7@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_078/100]_evolution-ews:_3.52.4_=E2=86=92_3.53.2?=
+Date: Sun, 11 Aug 2024 13:56:00 +0000
+Message-ID: <333911.patch.94f65d53683a@nixpkgs.nixlore.dev>
 In-Reply-To: <333911@nixpkgs.nixlore.dev>
 References: <333911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911/commits/29fa801e51c7aea7a2f8cf337939f47c9796e5b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911/commits/94f65d53683a5a01b33c2160e0f00b368d418273
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution-data-server/-/compare/3.52.4...3.53.2
+https://gitlab.gnome.org/GNOME/evolution-ews/-/compare/3.52.4...3.53.2
 
-TZDIR environment variable is supported so we can drop the patch to hardcode tzdata path. On NixOS the environment variable will be set, and on non-NixOS there will be a system-wide tzdata installation in one of the hardcoded FHS path.
-
-Changelog-reviewed-by: Jan Tojnar <jtojnar@gmail.com>
+Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 ---
- .../ev/evolution-data-server/fix-paths.patch  | 11 --------
- .../hardcode-gsettings.patch                  | 28 +++++++++----------
- .../ev/evolution-data-server/package.nix      | 13 +++------
- 3 files changed, 18 insertions(+), 34 deletions(-)
- delete mode 100644 pkgs/by-name/ev/evolution-data-server/fix-paths.patch
+ .../evolution/evolution-ews/default.nix       |  4 +-
+ .../evolution-ews/hardcode-gsettings.patch    | 74 +++++++------------
+ 2 files changed, 27 insertions(+), 51 deletions(-)
 
-diff --git a/pkgs/by-name/ev/evolution-data-server/fix-paths.patch b/pkgs/by-name/ev/evolution-data-server/fix-paths.patch
-deleted file mode 100644
-index 334235516591..000000000000
---- a/pkgs/by-name/ev/evolution-data-server/fix-paths.patch
-+++ /dev/null
-@@ -1,11 +0,0 @@
----- a/src/calendar/libecal/e-cal-system-timezone.c
--+++ b/src/calendar/libecal/e-cal-system-timezone.c
--@@ -26,7 +26,7 @@
-- #ifdef HAVE_SOLARIS
-- #define SYSTEM_ZONEINFODIR "/usr/share/lib/zoneinfo/tab"
-- #else
---#define SYSTEM_ZONEINFODIR "/usr/share/zoneinfo"
--+#define SYSTEM_ZONEINFODIR "@tzdata@/share/zoneinfo"
-- #endif
-- 
-- #define ETC_TIMEZONE        "/etc/timezone"
-diff --git a/pkgs/by-name/ev/evolution-data-server/hardcode-gsettings.patch b/pkgs/by-name/ev/evolution-data-server/hardcode-gsettings.patch
-index a98612382f1f..5c8a196e4eb7 100644
---- a/pkgs/by-name/ev/evolution-data-server/hardcode-gsettings.patch
-+++ b/pkgs/by-name/ev/evolution-data-server/hardcode-gsettings.patch
-@@ -128,10 +128,10 @@ index e85a56b..59d3fe2 100644
-  	g_object_unref (settings);
-  
- diff --git a/src/addressbook/libedata-book/e-book-meta-backend.c b/src/addressbook/libedata-book/e-book-meta-backend.c
--index 5b4debf..77c8d9c 100644
-+index 3ab8908..6c4b210 100644
- --- a/src/addressbook/libedata-book/e-book-meta-backend.c
- +++ b/src/addressbook/libedata-book/e-book-meta-backend.c
--@@ -144,7 +144,18 @@ ebmb_is_power_saver_enabled (void)
-+@@ -146,7 +146,18 @@ ebmb_is_power_saver_enabled (void)
-  	GSettings *settings;
-  	gboolean enabled = FALSE;
-  
-@@ -242,10 +242,10 @@ index a83d3d3..dc7acac 100644
-  		g_signal_connect_object (
-  			watcher->priv->desktop_settings,
- diff --git a/src/calendar/libedata-cal/e-cal-meta-backend.c b/src/calendar/libedata-cal/e-cal-meta-backend.c
--index e0e9169..a44f52c 100644
-+index f19ab22..abd3263 100644
- --- a/src/calendar/libedata-cal/e-cal-meta-backend.c
- +++ b/src/calendar/libedata-cal/e-cal-meta-backend.c
--@@ -156,7 +156,18 @@ ecmb_is_power_saver_enabled (void)
-+@@ -158,7 +158,18 @@ ecmb_is_power_saver_enabled (void)
-  	GSettings *settings;
-  	gboolean enabled = FALSE;
-  
-@@ -265,7 +265,7 @@ index e0e9169..a44f52c 100644
-  
-  	if (g_settings_get_boolean (settings, "limit-operations-in-power-saver-mode")) {
-  		GPowerProfileMonitor *power_monitor;
--@@ -2627,7 +2638,20 @@ ecmb_receive_object_sync (ECalMetaBackend *meta_backend,
-+@@ -2629,7 +2640,20 @@ ecmb_receive_object_sync (ECalMetaBackend *meta_backend,
-  			if (is_declined) {
-  				GSettings *settings;
-  
-@@ -312,10 +312,10 @@ index d5a0823..2ae03f8 100644
-  	g_clear_object (&settings);
-  
- diff --git a/src/camel/camel-gpg-context.c b/src/camel/camel-gpg-context.c
--index cceba4a..d3c4da6 100644
-+index b09ded8..5fe1996 100644
- --- a/src/camel/camel-gpg-context.c
- +++ b/src/camel/camel-gpg-context.c
--@@ -747,7 +747,18 @@ gpg_ctx_get_executable_name (void)
-+@@ -744,7 +744,18 @@ gpg_ctx_get_executable_name (void)
-  		GSettings *settings;
-  		gchar *path;
-  
-@@ -361,7 +361,7 @@ index e61160c..b6553a4 100644
-  		G_CALLBACK (mi_user_headers_settings_changed_cb), NULL);
-  	G_UNLOCK (mi_user_headers);
- diff --git a/src/camel/providers/imapx/camel-imapx-server.c b/src/camel/providers/imapx/camel-imapx-server.c
--index 56429a9..a9cc62c 100644
-+index 396cf39..e31dc1a 100644
- --- a/src/camel/providers/imapx/camel-imapx-server.c
- +++ b/src/camel/providers/imapx/camel-imapx-server.c
- @@ -5682,7 +5682,18 @@ camel_imapx_server_do_old_flags_update (CamelFolder *folder)
-@@ -385,10 +385,10 @@ index 56429a9..a9cc62c 100644
-  		if (g_settings_get_boolean (eds_settings, "limit-operations-in-power-saver-mode")) {
-  			GPowerProfileMonitor *power_monitor;
- diff --git a/src/camel/providers/smtp/camel-smtp-transport.c b/src/camel/providers/smtp/camel-smtp-transport.c
--index 6556f1e..90f0a5e 100644
-+index 38bedb6..f799c29 100644
- --- a/src/camel/providers/smtp/camel-smtp-transport.c
- +++ b/src/camel/providers/smtp/camel-smtp-transport.c
--@@ -1471,7 +1471,18 @@ smtp_helo (CamelSmtpTransport *transport,
-+@@ -1472,7 +1472,18 @@ smtp_helo (CamelSmtpTransport *transport,
-  		transport->authtypes = NULL;
-  	}
-  
-@@ -433,7 +433,7 @@ index 188f276..939f89b 100644
-  		settings, "network-monitor-gio-name",
-  		object, "gio-name",
- diff --git a/src/libedataserver/e-oauth2-service-google.c b/src/libedataserver/e-oauth2-service-google.c
--index 1453410..a3f06b0 100644
-+index 9624d86..6baa019 100644
- --- a/src/libedataserver/e-oauth2-service-google.c
- +++ b/src/libedataserver/e-oauth2-service-google.c
- @@ -72,7 +72,18 @@ eos_google_read_settings (EOAuth2Service *service,
-@@ -457,7 +457,7 @@ index 1453410..a3f06b0 100644
-  		g_object_unref (settings);
-  
- diff --git a/src/libedataserver/e-oauth2-service-outlook.c b/src/libedataserver/e-oauth2-service-outlook.c
--index 734f194..5b05077 100644
-+index 7342577..915d8bd 100644
- --- a/src/libedataserver/e-oauth2-service-outlook.c
- +++ b/src/libedataserver/e-oauth2-service-outlook.c
- @@ -75,7 +75,18 @@ eos_outlook_read_settings (EOAuth2Service *service,
-@@ -481,7 +481,7 @@ index 734f194..5b05077 100644
-  		g_object_unref (settings);
-  
- diff --git a/src/libedataserver/e-oauth2-service-yahoo.c b/src/libedataserver/e-oauth2-service-yahoo.c
--index 3a9ce9c..f96b840 100644
-+index 3738359..f9ce2d9 100644
- --- a/src/libedataserver/e-oauth2-service-yahoo.c
- +++ b/src/libedataserver/e-oauth2-service-yahoo.c
- @@ -67,7 +67,18 @@ eos_yahoo_read_settings (EOAuth2Service *service,
-@@ -505,7 +505,7 @@ index 3a9ce9c..f96b840 100644
-  		g_object_unref (settings);
-  
- diff --git a/src/libedataserver/e-oauth2-service.c b/src/libedataserver/e-oauth2-service.c
--index af59b0b..0c7e75e 100644
-+index 29c1dd2..84d42b7 100644
- --- a/src/libedataserver/e-oauth2-service.c
- +++ b/src/libedataserver/e-oauth2-service.c
- @@ -94,7 +94,18 @@ eos_default_guess_can_process (EOAuth2Service *service,
-diff --git a/pkgs/by-name/ev/evolution-data-server/package.nix b/pkgs/by-name/ev/evolution-data-server/package.nix
-index 8dc34e210948..107fe4ba40b7 100644
---- a/pkgs/by-name/ev/evolution-data-server/package.nix
-+++ b/pkgs/by-name/ev/evolution-data-server/package.nix
-@@ -1,7 +1,6 @@
- { stdenv
- , lib
- , fetchurl
--, substituteAll
- , pkg-config
- , gnome
- , _experimental-update-script-combinators
-@@ -13,7 +12,6 @@
- , libsecret
- , icu
- , sqlite
--, tzdata
- , libcanberra-gtk3
- , p11-kit
- , db
-@@ -40,6 +38,7 @@
- , withGtk3 ? true
- , withGtk4 ? false
- , libphonenumber
-+, libuuid
- , gnome-online-accounts
- , libgweather
- , boost
-@@ -50,21 +49,16 @@
+diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
+index 3ad8b21567b0..e83391cd77dd 100644
+--- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
++++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
+@@ -22,11 +22,11 @@
  
  stdenv.mkDerivation rec {
-   pname = "evolution-data-server";
+   pname = "evolution-ews";
 -  version = "3.52.4";
 +  version = "3.53.2";
  
-   outputs = [ "out" "dev" ];
- 
    src = fetchurl {
-     url = "mirror://gnome/sources/evolution-data-server/${lib.versions.majorMinor version}/evolution-data-server-${version}.tar.xz";
--    hash = "sha256-GzaoOdscjYmAZuGb54uZWTCgovKohvFJ5PZOF1XwZPc=";
-+    hash = "sha256-QRhmMD/rQoac1mHXr+ygF/hh/ABHy4Dgmt8QXsqiIbU=";
+     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-QI1VBWyA5K1kR+PHeINodYIfbCYdNepxF1YocPAvY7o=";
++    hash = "sha256-rp+rw1FD7vz9mqMR4WScoZgqWXgV22U9CiFH8TiuyOY=";
    };
  
    patches = [
--    (substituteAll {
--      src = ./fix-paths.patch;
--      inherit tzdata;
--    })
--
-     # Avoid using wrapper function, which the hardcode gsettings
-     # patch generator cannot handle.
-     ./drop-tentative-settings-constructor.patch
-@@ -104,6 +98,7 @@ stdenv.mkDerivation rec {
-     libcanberra-gtk3
-     pcre
-     libphonenumber
-+    libuuid
-     boost
-     protobuf
-   ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
+index b8dae30a997a..2e1611cc942b 100644
+--- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
++++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
+@@ -1,28 +1,3 @@
+-diff --git a/src/EWS/calendar/e-cal-backend-ews-utils.c b/src/EWS/calendar/e-cal-backend-ews-utils.c
+-index 87b02c6..3fabca6 100644
+---- a/src/EWS/calendar/e-cal-backend-ews-utils.c
+-+++ b/src/EWS/calendar/e-cal-backend-ews-utils.c
+-@@ -2484,7 +2484,19 @@ e_cal_backend_ews_get_configured_evolution_icaltimezone (void)
+- 		if (schema) {
+- 			GSettings *settings;
+- 
+--			settings = g_settings_new ("org.gnome.evolution.calendar");
+-+			{
+-+				g_autoptr(GSettingsSchemaSource) schema_source;
+-+				g_autoptr(GSettingsSchema) schema;
+-+				schema_source = g_settings_schema_source_new_from_directory("@evo@",
+-+											    g_settings_schema_source_get_default(),
+-+											    TRUE,
+-+											    NULL);
+-+				schema = g_settings_schema_source_lookup(schema_source,
+-+									 "org.gnome.evolution.calendar",
+-+									 FALSE);
+-+				settings = g_settings_new_full(schema, NULL,
+-+							       NULL);
+-+			}
+- 
+- 			if (g_settings_get_boolean (settings, "use-system-timezone"))
+- 				location = e_cal_util_get_system_timezone_location ();
+ diff --git a/src/EWS/camel/camel-ews-utils.c b/src/EWS/camel/camel-ews-utils.c
+ index 44a20d6..90d5729 100644
+ --- a/src/EWS/camel/camel-ews-utils.c
+@@ -47,30 +22,6 @@ index 44a20d6..90d5729 100644
+  	strv = g_settings_get_strv (settings, "labels");
+  
+  	for (ii = 0; strv && strv[ii]; ii++) {
+-diff --git a/src/EWS/common/e-ews-calendar-utils.c b/src/EWS/common/e-ews-calendar-utils.c
+-index 6deda60..9b44cc7 100644
+---- a/src/EWS/common/e-ews-calendar-utils.c
+-+++ b/src/EWS/common/e-ews-calendar-utils.c
+-@@ -413,7 +413,18 @@ ews_get_configured_icaltimezone (void)
+- 	gchar *location;
+- 	ICalTimezone *zone = NULL;
+- 
+--	settings = g_settings_new ("org.gnome.evolution.calendar");
+-+	{
+-+		g_autoptr(GSettingsSchemaSource) schema_source;
+-+		g_autoptr(GSettingsSchema) schema;
+-+		schema_source = g_settings_schema_source_new_from_directory("@evo@",
+-+									    g_settings_schema_source_get_default(),
+-+									    TRUE,
+-+									    NULL);
+-+		schema = g_settings_schema_source_lookup(schema_source,
+-+							 "org.gnome.evolution.calendar",
+-+							 FALSE);
+-+		settings = g_settings_new_full(schema, NULL, NULL);
+-+	}
+- 	location = g_settings_get_string (settings, "timezone");
+- 	if (location) {
+- 		zone = i_cal_timezone_get_builtin_timezone (location);
+ diff --git a/src/Microsoft365/camel/camel-m365-store.c b/src/Microsoft365/camel/camel-m365-store.c
+ index 3db3564..a233d4d 100644
+ --- a/src/Microsoft365/camel/camel-m365-store.c
+@@ -119,3 +70,28 @@ index 7a1d7f4..3c0d5e1 100644
+  
+  	if (g_settings_get_boolean (settings, "use-system-timezone"))
+  		location = e_cal_util_get_system_timezone_location ();
++diff --git a/src/common/e-ews-common-utils.c b/src/common/e-ews-common-utils.c
++index 5017d40..34547e3 100644
++--- a/src/common/e-ews-common-utils.c
+++++ b/src/common/e-ews-common-utils.c
++@@ -218,7 +218,19 @@ e_ews_common_utils_get_configured_icaltimezone (void)
++ 		if (schema) {
++ 			GSettings *settings;
++ 
++-			settings = g_settings_new ("org.gnome.evolution.calendar");
+++			{
+++				g_autoptr(GSettingsSchemaSource) schema_source;
+++				g_autoptr(GSettingsSchema) schema;
+++				schema_source = g_settings_schema_source_new_from_directory("@evo@",
+++											    g_settings_schema_source_get_default(),
+++											    TRUE,
+++											    NULL);
+++				schema = g_settings_schema_source_lookup(schema_source,
+++									 "org.gnome.evolution.calendar",
+++									 FALSE);
+++				settings = g_settings_new_full(schema, NULL,
+++							       NULL);
+++			}
++ 
++ 			if (g_settings_get_boolean (settings, "use-system-timezone"))
++ 				location = e_cal_util_get_system_timezone_location ();

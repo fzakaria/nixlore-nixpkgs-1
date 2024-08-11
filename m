@@ -1,58 +1,44 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/7] electron_31-bin: init at 31.4.0
-Date: Sun, 11 Aug 2024 13:42:26 +0000
-Message-ID: <333907.patch.1cee8718b48a@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/7] electron-chromedriver_31: 31.3.0 -> 31.4.0
+Date: Sun, 11 Aug 2024 13:42:27 +0000
+Message-ID: <333907.patch.4dfe116d02e3@nixpkgs.nixlore.dev>
 In-Reply-To: <333907@nixpkgs.nixlore.dev>
 References: <333907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333907/commits/1cee8718b48a85c329e61b61bcf3e6eb5de27f82
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333907/commits/4dfe116d02e3a1e0067d569c51f69add34b5c59d
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Changelog: https://github.com/electron/electron/releases/tag/v31.0.0
-- Diff: https://github.com/electron/electron/compare/refs/tags/v31.0.0...v31.4.0
-
 Co-authored-by: Yureka <yuka@yuka.dev>
 ---
- pkgs/development/tools/electron/binary/info.json | 11 +++++++++++
- pkgs/top-level/all-packages.nix                  |  3 ++-
- 2 files changed, 13 insertions(+), 1 deletion(-)
+ .../tools/electron/chromedriver/info.json          | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/binary/info.json b/pkgs/development/tools/electron/binary/info.json
-index 0c7b5efaf7fb..787abe30ef57 100644
---- a/pkgs/development/tools/electron/binary/info.json
-+++ b/pkgs/development/tools/electron/binary/info.json
-@@ -53,5 +53,16 @@
-             "x86_64-linux": "94d7470d9dae2dd2376612c804068ea6514e5efe342de8946f49f93bf0ed50de"
-         },
-         "version": "30.3.1"
-+    },
-+    "31": {
-+        "hashes": {
-+            "aarch64-darwin": "4cd04f75e97f6cdfee1d166c7756b9a3c7341e51a7b12255c37bd46fa5a45da5",
-+            "aarch64-linux": "37fbede76b30bad461cbfa3efec8aef07a34f6991c71c50a69ac489623413098",
-+            "armv7l-linux": "7a6cba2d78ef3ff776d9482121f9b2400370da23b3065bfdafc4cd83c8bbe423",
+diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
+index 2a5d1f400cda..cbaf2f88922d 100644
+--- a/pkgs/development/tools/electron/chromedriver/info.json
++++ b/pkgs/development/tools/electron/chromedriver/info.json
+@@ -23,13 +23,13 @@
+     },
+     "31": {
+         "hashes": {
+-            "aarch64-darwin": "b2e85d41607d09d7645ca58c0243c8f00e15dcbe32f4ceeab9566235eadc7143",
+-            "aarch64-linux": "8ab96b6db830746a026b9eb4233ff51577b1880f5595a65aa38edd593e700f7e",
+-            "armv7l-linux": "e9cdc7e9d055a90932c2c739112bf89f85afe3125f72b8ae1ddb0eab3edcace2",
+-            "headers": "0bjhrhv9310kwl7q2klr7awwgjiwfhiycm59c5kzgh7wj221ll1v",
+-            "x86_64-darwin": "5b2b7426c735a4979acb4e341256ab2342b85e3bf42b9da0ba9780d21f0bda6b",
+-            "x86_64-linux": "9feeaac10629f79334ef14a668f653b2fda09fbf0fa1019c3a58d7e1d79c1d1a"
++            "aarch64-darwin": "bca203c7705e56baa5c7c2f972dd3a606ee80589514a3d83283960b67bad446c",
++            "aarch64-linux": "a040723dc5c7860527f2718e5b3aaf43d219e35ae391a3338c7a85de2d08afb7",
++            "armv7l-linux": "64306c594ad37c94e2562d3fe4832667191321f90ec797e41ceae4640da26289",
 +            "headers": "0iclnzcihiw7bnf7nn0p56m8zz8cwn951ccf6g52d7pfr791gbnv",
-+            "x86_64-darwin": "e177e9846bfe63eefea3ecd6a889e9865e1fba21b93179a0cde08bd7c94796ee",
-+            "x86_64-linux": "9b95e66cb4d55bb632e37bcb6083992a5d665f0b378466a771a2948c1aab57b7"
-+        },
++            "x86_64-darwin": "47a04768ed44c4f4128d1fe90818b58cbef6da63b1112acaf2bbb7c20d22ad7d",
++            "x86_64-linux": "61225378c9a6097974638c241730db60230c9d774a2c7242aa9f001299bccf4b"
+         },
+-        "version": "31.3.0"
 +        "version": "31.4.0"
      }
  }
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 23fe17e315b9..d1bb8891948d 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -17486,7 +17486,8 @@ with pkgs;
-     electron_27-bin
-     electron_28-bin
-     electron_29-bin
--    electron_30-bin;
-+    electron_30-bin
-+    electron_31-bin;
- 
-   inherit (callPackages ../development/tools/electron/chromedriver { })
-     electron-chromedriver_29

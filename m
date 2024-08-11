@@ -1,20 +1,16 @@
 From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] [Backport release-24.05] customtkinter: build from source
-Date: Sun, 11 Aug 2024 14:13:01 +0000
-Message-ID: <333916@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] customtkinter: build from source
+Date: Sun, 11 Aug 2024 14:13:02 +0000
+Message-ID: <333720.c2282775011@nixpkgs.nixlore.dev>
+In-Reply-To: <333720@nixpkgs.nixlore.dev>
+References: <333720@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333720#issuecomment-2282775011
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #333720.
-
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333916
-base-commit: a5d81094146e6b042c4e5f4c5e179c5c35c3ae28
+Successfully created backport PR for `release-24.05`:
+- #333916

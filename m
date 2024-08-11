@@ -1,33 +1,34 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] linux_testing: 6.11-rc1 -> 6.11-rc2
-Date: Sun, 11 Aug 2024 16:22:50 +0000
-Message-ID: <333944.patch.c0b682b7df13@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] linux_latest-libre: 19618 -> 19624
+Date: Sun, 11 Aug 2024 16:22:51 +0000
+Message-ID: <333944.patch.d978ec9bb1f8@nixpkgs.nixlore.dev>
 In-Reply-To: <333944@nixpkgs.nixlore.dev>
 References: <333944@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333944/commits/c0b682b7df13174966ae6ed66333d25445a240dd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333944/commits/d978ec9bb1f8b7c88a7395833431ae2b8577fbbc
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 8e3985427b4f185a3209966fffa53913b6687e3c)
+(cherry picked from commit 24495350b32e4340e67c6fee59c2fe65093a3385)
 ---
- pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
+ pkgs/os-specific/linux/kernel/linux-libre.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index e7150612fbe1..82fa7bb304bd 100644
---- a/pkgs/os-specific/linux/kernel/kernels-org.json
-+++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "6.11-rc1",
--        "hash": "sha256:0c9an2xlils8lk9yx883jb3li6ylj4k1jpbqp5k0z71xifa5fxb1"
-+        "version": "6.11-rc2",
-+        "hash": "sha256:1ssw0cfzssczykg47gvvnpkzk2nvq3sl258nvxgypk3an1xc4xzs"
-     },
-     "6.1": {
-         "version": "6.1.103",
+diff --git a/pkgs/os-specific/linux/kernel/linux-libre.nix b/pkgs/os-specific/linux/kernel/linux-libre.nix
+index 2793e4d9885c..a2ab4a5cbe8a 100644
+--- a/pkgs/os-specific/linux/kernel/linux-libre.nix
++++ b/pkgs/os-specific/linux/kernel/linux-libre.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, fetchsvn, linux
+ , scripts ? fetchsvn {
+     url = "https://www.fsfla.org/svn/fsfla/software/linux-libre/releases/branches/";
+-    rev = "19618";
+-    sha256 = "1qxk3q13azn8qnk5ciavs2mqmsz9kwyvd9zfya093ykibbj9iwcl";
++    rev = "19624";
++    sha256 = "0q3kg7dqvsiar3m70mvmn6bkkm4k1zn4fbh5r8ynib753wlhf504";
+   }
+ , ...
+ }:

@@ -1,15 +1,15 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] specialisation: limit the allowed characters in specialisation names
-Date: Sun, 11 Aug 2024 17:20:24 +0000
-Message-ID: <333952.c2282830065@nixpkgs.nixlore.dev>
-In-Reply-To: <333952@nixpkgs.nixlore.dev>
-References: <333952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.reorder-python-imports: 3.12.0 -> 3.13.0
+Date: Sun, 11 Aug 2024 17:23:45 +0000
+Message-ID: <333926.merged.1723397025@nixpkgs.nixlore.dev>
+In-Reply-To: <333926@nixpkgs.nixlore.dev>
+References: <333926@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333952#issuecomment-2282830065
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333926
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofBorg test nixos-rebuild-specialisations
+Merged into master as dccb64d1673b09787c155a8aee546ff72bef8489.

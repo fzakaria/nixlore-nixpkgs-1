@@ -1,33 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] php83: 8.3.9 -> 8.3.10
-Date: Sun, 11 Aug 2024 01:16:14 +0000
-Message-ID: <333811.patch.f20174de43f7@nixpkgs.nixlore.dev>
-In-Reply-To: <333811@nixpkgs.nixlore.dev>
-References: <333811@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.cli.escapeShellArg{,s}: Only escape when necessary
+Date: Sun, 11 Aug 2024 01:18:10 +0000
+Message-ID: <333744.rc1712850670@nixpkgs.nixlore.dev>
+In-Reply-To: <333744.rc1712715399@nixpkgs.nixlore.dev>
+References: <333744@nixpkgs.nixlore.dev> <333744.rc1712715399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333811/commits/f20174de43f75635cc32283b2ec95e7dabeb4a02
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333744#discussion_r1712850670
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/interpreters/php/8.3.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/lib/strings.nix b/lib/strings.nix
+> @@ -1080,6 +1080,67 @@ rec {
+> [...]
+> +    escapeBashArg "foobar"
+> +    => "foobar"
+> +    ```
+> +
+> +    :::
+> +  */
+> +  escapeBashArg = arg:
+> +    if match ".*[]\\[\"'[:space:]\\\\#$&(){}<>|;*?=!~].*" arg == null
 
-diff --git a/pkgs/development/interpreters/php/8.3.nix b/pkgs/development/interpreters/php/8.3.nix
-index 53c720a01346..c7cac06ad24c 100644
---- a/pkgs/development/interpreters/php/8.3.nix
-+++ b/pkgs/development/interpreters/php/8.3.nix
-@@ -2,8 +2,8 @@
- 
- let
-   base = callPackage ./generic.nix (_args // {
--    version = "8.3.9";
--    hash = "sha256-lu3G2Ct1A6ZlBUH8R3q9VFbfKN+qjJOI/54x2f4eMRI=";
-+    version = "8.3.10";
-+    hash = "sha256-5YQZnDULRjQ8NwabucwgrYk8sEx0fIme8bBercDuo7A=";
-   });
- in
- base.withExtensions ({ all, ... }: with all; ([
+How about `[[:alnum:],._+:@%/-]`?

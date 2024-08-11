@@ -1,53 +1,71 @@
-From: "mibmo" <mibmo@users.noreply.github.com>
+From: "mib" <mib@kanp.ai>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] lib.meta.licensesSpdx: mapping from SPDX ID to compatible licenses
-Date: Sun, 11 Aug 2024 17:11:52 +0000
-Message-ID: <333953@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] lib.meta.licensesSpdx: mapping from SPDX ID to licenses
+Date: Sun, 11 Aug 2024 17:11:53 +0000
+Message-ID: <333953.patch.d04697aee8ff@nixpkgs.nixlore.dev>
+In-Reply-To: <333953@nixpkgs.nixlore.dev>
+References: <333953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333953
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333953/commits/d04697aee8fff61578cf3480506f13a4747892d3
 X-GitHub-Login: mibmo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds a mapping from SPDX IDs to the licenses defined in `lib.licenses`, available in `lib.licenses-spdx`.
-
-I've needed this several times, so figured I'd add it to the lib. Do let me know if this is appropriate! :)
-
-This is my first non-package contribution to Nix, so of course any and all feedback is welcome! :) (although hopefully there isn't much to say about such a simple change)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/meta.nix | 34 +++++++++++++++++++++++++++++++---
+ 1 file changed, 31 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333953
-base-commit: bb16119a4a7639ebbc91ad0f516b324b0f7c9b68
+diff --git a/lib/meta.nix b/lib/meta.nix
+index 65d7bf99191a..ddd062f38c47 100644
+--- a/lib/meta.nix
++++ b/lib/meta.nix
+@@ -286,6 +286,32 @@ rec {
+     ((!pkg?meta.platforms) || any (platformMatch platform) pkg.meta.platforms) &&
+     all (elem: !platformMatch platform elem) (pkg.meta.badPlatforms or []);
+ 
++  /**
++    Mapping of SPDX ID to the attributes in lib.licenses.
++
++    For SPDX IDs, see https://spdx.org/licenses
++
++    # Examples
++    :::{.example}
++    ## `lib.meta.licensesSpdx` usage example
++
++    ```nix
++    lib.licensesSpdx.MIT == lib.licenses.mit
++    => true
++    lib.licensesSpdx."MY LICENSE"
++    => error: attribute 'MY LICENSE' missing
++    ```
++
++    :::
++  */
++  licensesSpdx =
++    lib.attrsets.mapAttrs'
++    (_key: license: {
++      name = license.spdxId;
++      value = license;
++    })
++    (lib.attrsets.filterAttrs (_key: license: license ? spdxId) lib.licenses);
++
+   /**
+     Get the corresponding attribute in lib.licenses from the SPDX ID
+     or warn and fallback to `{ shortName = <license string>; }`.
+@@ -361,10 +387,12 @@ rec {
+   */
+   getLicenseFromSpdxIdOr =
+     let
+-      spdxLicenses = lib.mapAttrs (id: ls: assert lib.length ls == 1; builtins.head ls)
+-        (lib.groupBy (l: lib.toLower l.spdxId) (lib.filter (l: l ? spdxId) (lib.attrValues lib.licenses)));
++      lowercaseLicenses = lib.mapAttrs' (name: value: {
++        name = lib.toLower name;
++        inherit value;
++      }) licensesSpdx;
+     in licstr: default:
+-      spdxLicenses.${ lib.toLower licstr } or default;
++      lowercaseLicenses.${ lib.toLower licstr } or default;
+ 
+   /**
+     Get the path to the main program of a package based on meta.mainProgram

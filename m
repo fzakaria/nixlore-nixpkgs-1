@@ -1,19 +1,20 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vivaldi: 6.8.3381.48 -> 6.8.3381.53
-Date: Sat, 10 Aug 2024 23:55:41 +0000
-Message-ID: <332105.r2231717764@nixpkgs.nixlore.dev>
-In-Reply-To: <332105@nixpkgs.nixlore.dev>
-References: <332105@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.numpy-groupies: init at 0.11.2
+Date: Sun, 11 Aug 2024 02:35:44 +0000
+Message-ID: <332158.r2231728585@nixpkgs.nixlore.dev>
+In-Reply-To: <332158@nixpkgs.nixlore.dev>
+References: <332158@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332105#pullrequestreview-2231717764
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332158#pullrequestreview-2231728585
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Built & tested briefly.
+LGTM, thank you.
+Welcome to nixpkgs!🎉
 
-Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

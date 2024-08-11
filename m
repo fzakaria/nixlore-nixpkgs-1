@@ -1,108 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_045/100]_tracker-miners:_3.7.3_=E2=86=92_3.8.beta_(local?= =?utf-8?q?search)?=
-Date: Sun, 11 Aug 2024 13:55:27 +0000
-Message-ID: <333911.patch.182c15df703e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_046/100]_baobab:_46.0_=E2=86=92_47.alpha?=
+Date: Sun, 11 Aug 2024 13:55:28 +0000
+Message-ID: <333911.patch.71ac84f70b26@nixpkgs.nixlore.dev>
 In-Reply-To: <333911@nixpkgs.nixlore.dev>
 References: <333911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911/commits/182c15df703e30579f9a75000317bc63994658bd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911/commits/71ac84f70b26cf3096577ea801e39ae5029b7db9
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/localsearch/-/compare/3.7.3...3.8.beta
-
-miner_rss is disabled by default.
+https://gitlab.gnome.org/GNOME/baobab/-/compare/46.0...47.alpha
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/by-name/tr/tracker-miners/package.nix | 23 +++++++++++-----------
- 1 file changed, 12 insertions(+), 11 deletions(-)
+ pkgs/by-name/ba/baobab/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/tr/tracker-miners/package.nix b/pkgs/by-name/tr/tracker-miners/package.nix
-index 963df6517e35..865e9f4125b7 100644
---- a/pkgs/by-name/tr/tracker-miners/package.nix
-+++ b/pkgs/by-name/tr/tracker-miners/package.nix
-@@ -20,6 +20,7 @@
- , exempi
- , giflib
- , glib
-+, gobject-introspection
- , gnome
- , gst_all_1
- , icu
-@@ -27,6 +28,7 @@
- , libcue
- , libexif
- , libgsf
-+, libgudev
- , libgxps
- , libiptcdata
- , libjpeg
-@@ -46,12 +48,12 @@
- }:
+diff --git a/pkgs/by-name/ba/baobab/package.nix b/pkgs/by-name/ba/baobab/package.nix
+index c57ea6c12942..4f80fe93c7e5 100644
+--- a/pkgs/by-name/ba/baobab/package.nix
++++ b/pkgs/by-name/ba/baobab/package.nix
+@@ -18,11 +18,11 @@
  
- stdenv.mkDerivation (finalAttrs: {
--  pname = "tracker-miners";
--  version = "3.7.3";
-+  pname = "localsearch";
-+  version = "3.8.beta";
+ stdenv.mkDerivation rec {
+   pname = "baobab";
+-  version = "46.0";
++  version = "47.alpha";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/tracker-miners/${lib.versions.majorMinor finalAttrs.version}/tracker-miners-${finalAttrs.version}.tar.xz";
--    hash = "sha256-50OIFUtcGXtLfuQvDc6MX7vd1NNhCT74jU+zA+M9pf4=";
-+    url = "mirror://gnome/sources/localsearch/${lib.versions.majorMinor finalAttrs.version}/localsearch-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-KPolJ/pOty5MBj3Jk1ydPQzvxB3O7HP8knQz3E7SBqk=";
+     url = "mirror://gnome/sources/baobab/${lib.versions.major version}/baobab-${version}.tar.xz";
+-    hash = "sha256-zk3vXILQVnGlAJ9768+FrJhnXZ2BYNKK2RgbJppy43w=";
++    hash = "sha256-02cVRFgJ6hGirSlwzqgLNdnRpycfCASWVCebR0ghRRw=";
    };
  
-   patches = [
-@@ -64,6 +66,7 @@ stdenv.mkDerivation (finalAttrs: {
-     docbook_xml_dtd_45
-     gettext
-     glib
-+    gobject-introspection
-     itstool
-     libxslt
-     meson
-@@ -95,6 +98,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libcue
-     libexif
-     libgsf
-+    libgudev
-     libgxps
-     libiptcdata
-     libjpeg
-@@ -117,11 +121,6 @@ stdenv.mkDerivation (finalAttrs: {
-   mesonFlags = [
-     # TODO: tests do not like our sandbox
-     "-Dfunctional_tests=false"
--
--    # libgrss is unmaintained and has no new releases since 2015, and an open
--    # security issue since then. Despite a patch now being availab, we're opting
--    # to be safe due to the general state of the project
--    "-Dminer_rss=false"
-   ] ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
-     "-Dbattery_detection=none"
-     "-Dnetwork_manager=disabled"
-@@ -134,15 +133,17 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   passthru = {
-     updateScript = gnome.updateScript {
--      packageName = "tracker-miners";
-+      packageName = "localsearch";
-+      attrPath = "tracker-miners";
-     };
-   };
- 
-   meta = {
--    homepage = "https://gitlab.gnome.org/GNOME/tracker-miners";
-+    homepage = "https://gitlab.gnome.org/GNOME/localsearch";
-     description = "Desktop-neutral user information store, search tool and indexer";
-     maintainers = lib.teams.gnome.members;
-     license = lib.licenses.gpl2Plus;
-     platforms = lib.platforms.unix;
-+    mainProgram = "localsearch";
-   };
- })
+   nativeBuildInputs = [

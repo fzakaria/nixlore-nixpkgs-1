@@ -1,15 +1,17 @@
 From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] retroarch-assets: 1.19.0-unstable-2024-05-30 -> 1.19.0-unstable-2024-08-08
-Date: Sun, 11 Aug 2024 10:49:49 +0000
-Message-ID: <333845.merged.1723373389@nixpkgs.nixlore.dev>
-In-Reply-To: <333845@nixpkgs.nixlore.dev>
-References: <333845@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.beetle-pce: unstable-2024-07-26 -> unstable-2024-08-09
+Date: Sun, 11 Aug 2024 10:50:02 +0000
+Message-ID: <333852.r2231790099@nixpkgs.nixlore.dev>
+In-Reply-To: <333852@nixpkgs.nixlore.dev>
+References: <333852@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333845
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333852#pullrequestreview-2231790099
 X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bd3c9a3faaa77e173a290283faa48d255d7a3c3.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

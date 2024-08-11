@@ -1,49 +1,46 @@
 From: "Guillaume Girol" <symphorien+git@xlumurb.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] samba: fix static build
-Date: Sun, 11 Aug 2024 14:25:22 +0000
-Message-ID: <333923.patch.065a1338241b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] dtc: fix static build
+Date: Sun, 11 Aug 2024 14:25:23 +0000
+Message-ID: <333923.patch.70c3f375a2d3@nixpkgs.nixlore.dev>
 In-Reply-To: <333923@nixpkgs.nixlore.dev>
 References: <333923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333923/commits/065a1338241baded47d872f407c373e26e63260e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333923/commits/70c3f375a2d31ba5833c5e31d1b6c3b0631c03f8
 X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/samba/4.x.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/compilers/dtc/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-diff --git a/pkgs/servers/samba/4.x.nix b/pkgs/servers/samba/4.x.nix
-index e2a9345d4c07..eae721f23e9f 100644
---- a/pkgs/servers/samba/4.x.nix
-+++ b/pkgs/servers/samba/4.x.nix
-@@ -124,7 +124,7 @@ stdenv.mkDerivation (finalAttrs: {
-     libtasn1
-     tdb
-     libxcrypt
--  ] ++ optionals stdenv.isLinux [ liburing systemd ]
-+  ] ++ optionals (stdenv.isLinux && !stdenv.hostPlatform.isStatic) [ liburing systemd ]
-     ++ optionals stdenv.isDarwin [ libiconv ]
-     ++ optionals enableLDAP [ openldap.dev python3Packages.markdown ]
-     ++ optionals (!enableLDAP && stdenv.isLinux) [ ldb talloc tevent ]
-@@ -207,7 +207,7 @@ stdenv.mkDerivation (finalAttrs: {
-   # Some libraries don't have /lib/samba in RPATH but need it.
-   # Use find -type f -executable -exec echo {} \; -exec sh -c 'ldd {} | grep "not found"' \;
-   # Looks like a bug in installer scripts.
--  postFixup = ''
-+  postFixup = (lib.optionalString (!stdenv.hostPlatform.isStatic) (''
-     export SAMBA_LIBS="$(find $out -type f -regex '.*\${stdenv.hostPlatform.extensions.sharedLibrary}\(\..*\)?' -exec dirname {} \; | sort | uniq)"
-     read -r -d "" SCRIPT << EOF || true
-     [ -z "\$SAMBA_LIBS" ] && exit 1;
-@@ -227,7 +227,7 @@ stdenv.mkDerivation (finalAttrs: {
-     EOF
-     find $out -type f -regex '.*\${stdenv.hostPlatform.extensions.sharedLibrary}\(\..*\)?' -exec $SHELL -c "$SCRIPT" \;
-     find $out/bin -type f -exec $SHELL -c "$SCRIPT" \;
--
-+  '')) + ''
-     # Fix PYTHONPATH for some tools
-     wrapPythonPrograms
+diff --git a/pkgs/development/compilers/dtc/default.nix b/pkgs/development/compilers/dtc/default.nix
+index 3bf938b75903..891460a32a0a 100644
+--- a/pkgs/development/compilers/dtc/default.nix
++++ b/pkgs/development/compilers/dtc/default.nix
+@@ -110,11 +110,23 @@ stdenv.mkDerivation (finalAttrs: {
+     # https://github.com/NixOS/nixpkgs/pull/118700#issuecomment-885892436
+     !stdenv.isDarwin &&
  
++    # tests attempt to link .so files
++    # https://github.com/dgibson/dtc/commit/dcef5f834ea34bcb9f8d0e86db1268fde52ead77
++    !stdenv.hostPlatform.isStatic &&
++
+     # we must explicitly disable this here so that mesonFlags receives
+     # `-Dtests=disabled`; without it meson will attempt to run
+     # hostPlatform binaries during the configurePhase.
+     (with stdenv; buildPlatform.canExecute hostPlatform);
+ 
++  strictDeps = true;
++
++  nativeCheckInputs = [ pkg-config ];
++  preCheck = ''
++    # remove on next release: https://github.com/dgibson/dtc/commit/dcef5f834ea34bcb9f8d0e86db1268fde52ead77
++    substituteInPlace ../tests/run_tests.sh --replace-fail pkg-config $PKG_CONFIG
++  '';
++
+   meta = with lib; {
+     description = "Device Tree Compiler";
+     homepage = "https://git.kernel.org/pub/scm/utils/dtc/dtc.git";

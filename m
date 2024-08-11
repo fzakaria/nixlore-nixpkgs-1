@@ -1,21 +1,29 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: emacs-macport hangs during dumping (`temacs`)
-Date: Sun, 11 Aug 2024 04:37:53 +0000
-Message-ID: <333731.c2282484016@nixpkgs.nixlore.dev>
-In-Reply-To: <333731@nixpkgs.nixlore.dev>
-References: <333731@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.lsp-tree-sitter: 0.0.15 -> 0.0.16
+Date: Sun, 11 Aug 2024 04:41:16 +0000
+Message-ID: <333617.rc1712906383@nixpkgs.nixlore.dev>
+In-Reply-To: <333617.rc1712842909@nixpkgs.nixlore.dev>
+References: <333617@nixpkgs.nixlore.dev> <333617.rc1712842909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333731#issuecomment-2282484016
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333617#discussion_r1712906383
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I closed this because the physical mac machines that we use for CI built emacs-macport just fine a few hours before you commented. It must therefore be an issue with your particular system rather than a general issue affecting all macs.
+> diff --git a/pkgs/development/python-modules/lsp-tree-sitter/default.nix b/pkgs/development/python-modules/lsp-tree-sitter/default.nix
+> @@ -14,21 +15,24 @@
+> [...]
+>  
+>    build-system = [
+>      setuptools-generate
+>      setuptools-scm
+> +    pythonRelaxDepsHook
+>    ];
+>  
+> +  pythonRelaxDeps = lib.optionals (lib.versionOlder tree-sitter.version "0.22") [ "tree-sitter" ];
 
-While I'll gladly attempt to help you troubleshoot a bit as there's still potential that there is *some* actual Nixpkgs issue at hand, keep in mind that the Nixpkgs issue tracker's purpose is to keep track of and discuss bugs and feature requests for Nixpkgs, not to provide tech support. The NixOS discourse would be a more appropriate place for this but you likely didn't know that it's a you-problem when creating this issue.
+> Can we make it unconditional?
 
-I'm not ignorant to the fact that such issues can be an incredibly helpful resource for third parties when troubleshooting which is why I'm not locking or deleting this but, for the purpose of tracking actual issues, this is just noise, so closing it is the best course of action.  
-
-If other users chime in and report the same issue, you can start figuring out commonalities that do not apply to our builders, figure out the root cause and turn this into an actual issue. Even if it's not our fault (as evidenced by it working in the builders), working around issues of commonly used external software and/or configurations can sometimes be prudent.
+Hmm I'm not sure about this... I think it is good for us to know about such constraints that upstream sets. So for example in a future attempt to update `lsp-tree-sitter`, if `tree-sitter` will have to be updated too, it will tell us so. Also, the fact that `autotools-language-server` works with `lsp-tree-sitter` 0.0.16 is surprising TBH. I was even thinking of changing the `python311`'s `packageOverrides` function in `autotools-language-server` to include this relaxation, and not add it here.

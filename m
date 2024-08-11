@@ -1,64 +1,39 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] nemo: 6.2.7 -> 6.2.8
-Date: Sun, 11 Aug 2024 05:49:00 +0000
-Message-ID: <333853.patch.a550001241fd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] cinnamon-common: 6.2.8 -> 6.2.9
+Date: Sun, 11 Aug 2024 05:49:01 +0000
+Message-ID: <333853.patch.dd711d9315f1@nixpkgs.nixlore.dev>
 In-Reply-To: <333853@nixpkgs.nixlore.dev>
 References: <333853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333853/commits/a550001241fd2ee450de1ad1e157e556f0464fd9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333853/commits/dd711d9315f130132b2554a8609725203c35a9e4
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/linuxmint/nemo/compare/6.2.7...6.2.8
+https://github.com/linuxmint/cinnamon/compare/6.2.8...6.2.9
 ---
- pkgs/by-name/ne/nemo/package.nix | 8 ++------
- 1 file changed, 2 insertions(+), 6 deletions(-)
+ pkgs/by-name/ci/cinnamon-common/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/ne/nemo/package.nix b/pkgs/by-name/ne/nemo/package.nix
-index ab74c829f580..e5dece818fe2 100644
---- a/pkgs/by-name/ne/nemo/package.nix
-+++ b/pkgs/by-name/ne/nemo/package.nix
-@@ -14,7 +14,6 @@
- , xapp
- , libexif
- , json-glib
--, gtk-layer-shell
- , exempi
- , intltool
- , shared-mime-info
-@@ -24,13 +23,13 @@
- 
+diff --git a/pkgs/by-name/ci/cinnamon-common/package.nix b/pkgs/by-name/ci/cinnamon-common/package.nix
+index 377d9e8d1ff6..076e7ca3f7c1 100644
+--- a/pkgs/by-name/ci/cinnamon-common/package.nix
++++ b/pkgs/by-name/ci/cinnamon-common/package.nix
+@@ -71,13 +71,13 @@ let
+ in
  stdenv.mkDerivation rec {
-   pname = "nemo";
--  version = "6.2.7";
-+  version = "6.2.8";
+   pname = "cinnamon-common";
+-  version = "6.2.8";
++  version = "6.2.9";
  
    src = fetchFromGitHub {
      owner = "linuxmint";
-     repo = pname;
+     repo = "cinnamon";
      rev = version;
--    sha256 = "sha256-wYzBrFRCgfmvmjSP6X1cCAFU5aFydO2FNl86j5rAfgA=";
-+    sha256 = "sha256-1GJLsUlptwXcZUWIOztskV0nHA9BnPmnVeTgUwJ+QDQ=";
+-    hash = "sha256-d1r+ouomcmiqTMHL/iHNL1kUJZvy35e2Qpv5j3bHDAA=";
++    hash = "sha256-CW87zZogjdTOCp6mx5ctV6T9YQVQGo3yw0lPTkiCNkE=";
    };
  
    patches = [
-@@ -52,7 +51,6 @@ stdenv.mkDerivation rec {
-     gvfs
-     libgsf
-     json-glib
--    gtk-layer-shell
-   ];
- 
-   nativeBuildInputs = [
-@@ -68,8 +66,6 @@ stdenv.mkDerivation rec {
-   mesonFlags = [
-     # use locales from cinnamon-translations
-     "--localedir=${cinnamon-translations}/share/locale"
--    # enabled by default in Mint packaging (see debian/rules)
--    "-Dgtk_layer_shell=true"
-   ];
- 
-   postInstall = ''

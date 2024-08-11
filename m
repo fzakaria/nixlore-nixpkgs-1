@@ -1,27 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] castor: 0.14.0 -> 0.17.1
-Date: Sun, 11 Aug 2024 17:37:08 +0000
-Message-ID: <332192.rc1713028668@nixpkgs.nixlore.dev>
-In-Reply-To: <332192.rc1703139730@nixpkgs.nixlore.dev>
-References: <332192@nixpkgs.nixlore.dev> <332192.rc1703139730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] postgresqlPackages.timescaledb_toolkit: fix on macos
+Date: Sun, 11 Aug 2024 18:16:14 +0000
+Message-ID: <332353.c2282844963@nixpkgs.nixlore.dev>
+In-Reply-To: <332353@nixpkgs.nixlore.dev>
+References: <332353@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332192#discussion_r1713028668
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332353#issuecomment-2282844963
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
-> @@ -10,28 +9,23 @@
-> [...]
-> -
-> -  vendorHash = "sha256-HfEjwlkozeuT4LDnYwiCu7T0spcf4GLhkd7Kc1VRnro=";
-> +  vendorHash = "sha256-E2NMWuUQXQ96NbKrcFnFGlxWR0tkd56MXk1bCL0N/sE=";
->  
->    nativeBuildInputs = [ installShellFiles ];
->  
-> +  postPatch = ''
-> +    patchShebangs bin/castor
+I've been investigating an build failure of pgvecto-rs and seems like this commit is the culprit (specifically, setting `RUSTFLAGS` to an empty string breaks the build).
+I'll submit a PR to workaround this issue, but just wanted to let you know.
 
-@jtojnar Do you have a clue for this? (since you're into PHP!)
+Related: https://github.com/NixOS/nixpkgs/pull/324127#issuecomment-2282753182

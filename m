@@ -1,51 +1,69 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "Sefa Eyeoglu" <contact@scrumplex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wlx-overlay-s: 0.4.3 -> 0.4.4
-Date: Sun, 11 Aug 2024 14:26:32 +0000
-Message-ID: <333924@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] wlx-overlay-s: 0.4.3 -> 0.4.4
+Date: Sun, 11 Aug 2024 14:26:33 +0000
+Message-ID: <333924.patch.026afcd73116@nixpkgs.nixlore.dev>
+In-Reply-To: <333924@nixpkgs.nixlore.dev>
+References: <333924@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333924
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333924/commits/026afcd7311648ddd47e5e64b28795b6ee9bccc5
 X-GitHub-Login: Scrumplex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/galister/wlx-overlay-s/releases/tag/v0.4.4
-
-https://github.com/galister/wlx-overlay-s/compare/v0.4.3...v0.4.4
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Sefa Eyeoglu <contact@scrumplex.net>
 ---
+ pkgs/by-name/wl/wlx-overlay-s/Cargo.lock  | 4 +++-
+ pkgs/by-name/wl/wlx-overlay-s/package.nix | 4 ++--
+ 2 files changed, 5 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333924
-base-commit: a663f5a0c93f35651edc6924ad3d47a4864ba576
+diff --git a/pkgs/by-name/wl/wlx-overlay-s/Cargo.lock b/pkgs/by-name/wl/wlx-overlay-s/Cargo.lock
+index e3a08fb2ad7d..2a9c2efe03bf 100644
+--- a/pkgs/by-name/wl/wlx-overlay-s/Cargo.lock
++++ b/pkgs/by-name/wl/wlx-overlay-s/Cargo.lock
+@@ -2682,6 +2682,7 @@ version = "0.10.0"
+ source = "git+https://github.com/galister/openxrs?rev=af4a55d#af4a55df60125491c80c61464c824219c6019b76"
+ dependencies = [
+  "libc",
++ "mint",
+ ]
+ 
+ [[package]]
+@@ -4573,7 +4574,7 @@ dependencies = [
+ 
+ [[package]]
+ name = "wlx-overlay-s"
+-version = "0.4.3"
++version = "0.4.4"
+ dependencies = [
+  "anyhow",
+  "ash",
+@@ -4599,6 +4600,7 @@ dependencies = [
+  "libmonado-rs",
+  "log",
+  "log-panics",
++ "mint",
+  "once_cell",
+  "openxr",
+  "ovr_overlay",
+diff --git a/pkgs/by-name/wl/wlx-overlay-s/package.nix b/pkgs/by-name/wl/wlx-overlay-s/package.nix
+index e60d2c825961..16dd0efc0f96 100644
+--- a/pkgs/by-name/wl/wlx-overlay-s/package.nix
++++ b/pkgs/by-name/wl/wlx-overlay-s/package.nix
+@@ -22,13 +22,13 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wlx-overlay-s";
+-  version = "0.4.3";
++  version = "0.4.4";
+ 
+   src = fetchFromGitHub {
+     owner = "galister";
+     repo = "wlx-overlay-s";
+     rev = "v${version}";
+-    hash = "sha256-zdm2ADBIsW0QGgxnuDkp2nQjWtMxe3pT9LXhw6juQ34=";
++    hash = "sha256-+pWhtaYOzh7LPSCQeUTlU+/IxtcQTqRci9X7xEUV18U=";
+   };
+ 
+   cargoLock = {

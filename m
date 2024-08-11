@@ -1,53 +1,134 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: bluetooth.target is enabled even hardware.bluetooth.enable is false
-Date: Sun, 11 Aug 2024 09:05:12 +0000
-Message-ID: <333885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.dkjson: fix hashes
+Date: Sun, 11 Aug 2024 09:05:55 +0000
+Message-ID: <333779.c2282685549@nixpkgs.nixlore.dev>
+In-Reply-To: <333779@nixpkgs.nixlore.dev>
+References: <333779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333885
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333779#issuecomment-2282685549
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-bluetooth.target is enabled even hardware.bluetooth.enable is false
+Result of `nixpkgs-review pr 333779` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-```
-[kcynk@87a9f8f3b6a231:~] grep -i bluetooth /etc/nixos/configuration.nix
-  hardware.bluetooth.enable = false;
-  
-[kcynk@87a9f8f3b6a231:~] systemctl status bluetooth.target
-● bluetooth.target - Bluetooth Support
-     Loaded: loaded (/etc/systemd/system/bluetooth.target; linked; preset: enabled)
-     Active: active since Sun 2024-08-11 10:18:55 CEST; 40min ago
- Invocation: b26809f8f7b546499693a09ff1de0b28
-       Docs: man:systemd.special(7)
-```
+  10 packages marked as broken and skipped:
 
-### Screenshots
-![Screenshot from 2024-08-11 11-03-58](https://github.com/user-attachments/assets/ef0511e7-a018-485c-9d67-963147aefa58)
+- lua52Packages.neotest
+- lua52Packages.nfd
+- lua53Packages.neotest
+- lua53Packages.nfd
+- lua54Packages.lua-lsp
+- lua54Packages.neotest
+- lua54Packages.nfd
+- luaPackages.neotest
+- luaPackages.nfd
+- luajitPackages.neotest
 
+  103 packages built:
 
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```
-[kcynk@87a9f8f3b6a231:~] sudo nix-shell -p nix-info --run "nix-info -m"
-Place your finger on the fingerprint reader
-this path will be fetched (0.01 MiB download, 0.05 MiB unpacked):
-  /nix/store/1r32fki5z5ivgaikgh8pq0r6vz3b0jpj-stdenv-linux
-copying path '/nix/store/1r32fki5z5ivgaikgh8pq0r6vz3b0jpj-stdenv-linux' from 'https://cache.nixos.org'...
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.44, NixOS, 24.11 (Vicuna), 24.11pre664135.5e0ca22929f3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-```
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/333885
+- lua51Packages.argparse
+- lua51Packages.busted
+- lua51Packages.cyan
+- lua51Packages.dkjson
+- lua51Packages.fzy
+- lua51Packages.haskell-tools-nvim
+- lua51Packages.llscheck
+- lua51Packages.lua-lsp
+- lua51Packages.luacheck
+- lua51Packages.luaprompt
+- lua51Packages.lz-n
+- lua51Packages.moonscript
+- lua51Packages.neotest
+- lua51Packages.nfd
+- lua51Packages.rocks-config-nvim
+- lua51Packages.rocks-dev-nvim
+- lua51Packages.rocks-git-nvim
+- lua51Packages.rocks-nvim
+- lua51Packages.rustaceanvim
+- lua51Packages.teal-language-server
+- lua51Packages.tl
+- lua51Packages.vusted
+- luaPackages.argparse (lua52Packages.argparse)
+- luaPackages.busted (lua52Packages.busted)
+- luaPackages.cyan (lua52Packages.cyan)
+- luaPackages.dkjson (lua52Packages.dkjson)
+- luaPackages.fzy (lua52Packages.fzy)
+- luaPackages.llscheck (lua52Packages.llscheck)
+- luaPackages.lua-lsp (lua52Packages.lua-lsp)
+- luaPackages.luacheck (lua52Packages.luacheck)
+- luaPackages.luaprompt (lua52Packages.luaprompt)
+- luaPackages.moonscript (lua52Packages.moonscript)
+- luaPackages.rocks-config-nvim (lua52Packages.rocks-config-nvim)
+- luaPackages.rocks-dev-nvim (lua52Packages.rocks-dev-nvim)
+- luaPackages.rocks-git-nvim (lua52Packages.rocks-git-nvim)
+- luaPackages.rocks-nvim (lua52Packages.rocks-nvim)
+- luaPackages.teal-language-server (lua52Packages.teal-language-server)
+- luaPackages.tl (lua52Packages.tl)
+- luaPackages.vusted (lua52Packages.vusted)
+- lua53Packages.argparse
+- lua53Packages.busted
+- lua53Packages.cyan
+- lua53Packages.dkjson
+- lua53Packages.fzy
+- lua53Packages.llscheck
+- lua53Packages.lua-lsp
+- lua53Packages.luacheck
+- lua53Packages.luaprompt
+- lua53Packages.moonscript
+- lua53Packages.rocks-config-nvim
+- lua53Packages.rocks-dev-nvim
+- lua53Packages.rocks-git-nvim
+- lua53Packages.rocks-nvim
+- lua53Packages.teal-language-server
+- lua53Packages.tl
+- lua53Packages.vusted
+- lua54Packages.argparse
+- lua54Packages.busted
+- lua54Packages.cyan
+- lua54Packages.dkjson
+- lua54Packages.fzy
+- lua54Packages.llscheck
+- lua54Packages.luacheck
+- lua54Packages.luaprompt
+- lua54Packages.moonscript
+- lua54Packages.rocks-config-nvim
+- lua54Packages.rocks-dev-nvim
+- lua54Packages.rocks-git-nvim
+- lua54Packages.rocks-nvim
+- lua54Packages.teal-language-server
+- lua54Packages.tl
+- lua54Packages.vusted
+- luajitPackages.argparse
+- luajitPackages.busted
+- luajitPackages.cyan
+- luajitPackages.dkjson
+- luajitPackages.fzy
+- luajitPackages.haskell-tools-nvim
+- luajitPackages.llscheck
+- luajitPackages.lua-lsp
+- luajitPackages.luacheck
+- luajitPackages.luaprompt
+- luajitPackages.lz-n
+- luajitPackages.moonscript
+- luajitPackages.nfd
+- luajitPackages.rocks-config-nvim
+- luajitPackages.rocks-dev-nvim
+- luajitPackages.rocks-git-nvim
+- luajitPackages.rocks-nvim
+- luajitPackages.rustaceanvim
+- luajitPackages.teal-language-server
+- luajitPackages.tl
+- luajitPackages.vusted
+- mpvScripts.mpv-webm
+- nelua
+- nvimpager
+- rehex
+- vimPlugins.haskell-tools-nvim
+- vimPlugins.lz-n
+- vimPlugins.nvim-teal-maker
+- vimPlugins.rocks-config-nvim
+- vimPlugins.rocks-nvim
+- vimPlugins.rustaceanvim

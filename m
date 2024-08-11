@@ -1,51 +1,71 @@
-From: "nadiaholmquist" <nadiaholmquist@users.noreply.github.com>
+From: "Nadia Holmquist Pedersen" <nadia@nhp.sh>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] melonDS: Update for recent upstream changes
-Date: Sun, 11 Aug 2024 03:20:15 +0000
-Message-ID: <333827@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] melonDS: Update for recent upstream changes
+Date: Sun, 11 Aug 2024 03:20:16 +0000
+Message-ID: <333827.patch.05de07ee2e0f@nixpkgs.nixlore.dev>
+In-Reply-To: <333827@nixpkgs.nixlore.dev>
+References: <333827@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333827/commits/05de07ee2e0f0b335af2dc4d66f071bc538bb60b
 X-GitHub-Login: nadiaholmquist
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updates the melonDS package for recent upstream changes, namely the merge of the `season3` local multiplayer branch and its additional dependency on `enet`.
-
-I also removed the `installPhase` for Darwin as I removed the need for it upstream while I was writing melonDS's flake. If there's anything else I can do to ease packaging, please let me know.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+* Added enet dependency
+* Remove Darwin-specific installPhase
 ---
+ pkgs/by-name/me/melonDS/package.nix | 15 +++++----------
+ 1 file changed, 5 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333827
-base-commit: fc440071c413ff2356f165424101324289116257
+diff --git a/pkgs/by-name/me/melonDS/package.nix b/pkgs/by-name/me/melonDS/package.nix
+index f9e6f089bab1..7a839de2860e 100644
+--- a/pkgs/by-name/me/melonDS/package.nix
++++ b/pkgs/by-name/me/melonDS/package.nix
+@@ -3,6 +3,7 @@
+   SDL2,
+   cmake,
+   extra-cmake-modules,
++  enet,
+   fetchFromGitHub,
+   libGL,
+   libarchive,
+@@ -26,13 +27,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "melonDS";
+-  version = "0.9.5-unstable-2024-08-05";
++  version = "0.9.5-unstable-2024-08-11";
+ 
+   src = fetchFromGitHub {
+     owner = "melonDS-emu";
+     repo = "melonDS";
+-    rev = "dd386d12a94252364b5e0706ec719c390faf90b8";
+-    hash = "sha256-pgTtRNifyziioY+GN4BQFVFHlKKK1Da5XioLUnGRGpQ=";
++    rev = "e290c42360f5f2ae7182c5430234545f3b066876";
++    hash = "sha256-idsUxEsR9MPAY3arH4UNEsB6Cds4yZUaZOilqUQCnDE";
+   };
+ 
+   nativeBuildInputs = [
+@@ -44,6 +45,7 @@ stdenv.mkDerivation (finalAttrs: {
+   buildInputs =
+     [
+       SDL2
++      enet
+       extra-cmake-modules
+       libarchive
+       libslirp
+@@ -74,13 +76,6 @@ stdenv.mkDerivation (finalAttrs: {
+       "--prefix DYLD_LIBRARY_PATH : ${lib.makeLibraryPath [ libpcap ]}"
+     ];
+ 
+-  installPhase = lib.optionalString stdenv.isDarwin ''
+-    runHook preInstall
+-    mkdir -p $out/Applications
+-    cp -r melonDS.app $out/Applications/
+-    runHook postInstall
+-  '';
+-
+   passthru = {
+     updateScript = unstableGitUpdater { };
+   };

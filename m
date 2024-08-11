@@ -1,40 +1,114 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] python312Packages.commitizen: 3.28.0 -> 3.29.0
-Date: Sun, 11 Aug 2024 18:59:18 +0000
-Message-ID: <333970.patch.39209e04a174@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] python312Packages.commitizen: format with nixfmt
+Date: Sun, 11 Aug 2024 18:59:19 +0000
+Message-ID: <333970.patch.75bde306d714@nixpkgs.nixlore.dev>
 In-Reply-To: <333970@nixpkgs.nixlore.dev>
 References: <333970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333970/commits/39209e04a17427974c228c602005dc2f1e832533
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333970/commits/75bde306d714a93415b626d6d18c26494200e296
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/commitizen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/commitizen/default.nix     | 75 ++++++++++---------
+ 1 file changed, 39 insertions(+), 36 deletions(-)
 
 diff --git a/pkgs/development/python-modules/commitizen/default.nix b/pkgs/development/python-modules/commitizen/default.nix
-index 7f2870ae493c..e48a95b98bcf 100644
+index e48a95b98bcf..636d6c7334b6 100644
 --- a/pkgs/development/python-modules/commitizen/default.nix
 +++ b/pkgs/development/python-modules/commitizen/default.nix
-@@ -30,7 +30,7 @@
+@@ -1,31 +1,32 @@
+-{ lib
+-, commitizen
+-, fetchFromGitHub
+-, buildPythonPackage
+-, git
+-, pythonOlder
+-, stdenv
+-, installShellFiles
+-, poetry-core
+-, nix-update-script
+-, testers
+-, argcomplete
+-, charset-normalizer
+-, colorama
+-, decli
+-, importlib-metadata
+-, jinja2
+-, packaging
+-, pyyaml
+-, questionary
+-, termcolor
+-, tomlkit
+-, py
+-, pytest-freezer
+-, pytest-mock
+-, pytest-regressions
+-, pytest7CheckHook
+-, deprecated
++{
++  lib,
++  commitizen,
++  fetchFromGitHub,
++  buildPythonPackage,
++  git,
++  pythonOlder,
++  stdenv,
++  installShellFiles,
++  poetry-core,
++  nix-update-script,
++  testers,
++  argcomplete,
++  charset-normalizer,
++  colorama,
++  decli,
++  importlib-metadata,
++  jinja2,
++  packaging,
++  pyyaml,
++  questionary,
++  termcolor,
++  tomlkit,
++  py,
++  pytest-freezer,
++  pytest-mock,
++  pytest-regressions,
++  pytest7CheckHook,
++  deprecated,
+ }:
  
  buildPythonPackage rec {
-   pname = "commitizen";
--  version = "3.28.0";
-+  version = "3.29.0";
-   format = "pyproject";
+@@ -108,13 +109,12 @@ buildPythonPackage rec {
+     let
+       register-python-argcomplete = lib.getExe' argcomplete "register-python-argcomplete";
+     in
+-    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform)
+-      ''
+-        installShellCompletion --cmd cz \
+-          --bash <(${register-python-argcomplete} --shell bash $out/bin/cz) \
+-          --zsh <(${register-python-argcomplete} --shell zsh $out/bin/cz) \
+-          --fish <(${register-python-argcomplete} --shell fish $out/bin/cz)
+-      '';
++    lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++      installShellCompletion --cmd cz \
++        --bash <(${register-python-argcomplete} --shell bash $out/bin/cz) \
++        --zsh <(${register-python-argcomplete} --shell zsh $out/bin/cz) \
++        --fish <(${register-python-argcomplete} --shell fish $out/bin/cz)
++    '';
  
-   disabled = pythonOlder "3.8";
-@@ -39,7 +39,7 @@ buildPythonPackage rec {
-     owner = "commitizen-tools";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Z/L8TvMoee3qB+P6HUJEQxqw3nDEbBQabQOUyx0iugw=";
-+    hash = "sha256-7EQFip8r2Ey7Rbbwns1gvhsBOj7Hjm94NYhq8aANDIo=";
+   passthru = {
+     updateScript = nix-update-script { };
+@@ -130,6 +130,9 @@ buildPythonPackage rec {
+     changelog = "https://github.com/commitizen-tools/commitizen/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     mainProgram = "cz";
+-    maintainers = with maintainers; [ lovesegfault anthonyroussel ];
++    maintainers = with maintainers; [
++      lovesegfault
++      anthonyroussel
++    ];
    };
- 
-   pythonRelaxDeps = [
+ }

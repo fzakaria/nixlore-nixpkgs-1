@@ -1,53 +1,30 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] lib/licenses: some corrections
-Date: Sun, 11 Aug 2024 14:07:21 +0000
-Message-ID: <333915@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] lib/licenses: busl add spdxid
+Date: Sun, 11 Aug 2024 14:07:22 +0000
+Message-ID: <333915.patch.c178b444fa70@nixpkgs.nixlore.dev>
+In-Reply-To: <333915@nixpkgs.nixlore.dev>
+References: <333915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333915
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333915/commits/c178b444fa707858f14c2eb48a9157e8b515b2d4
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Did the following corrections in lib.licenses:
-
-- Business Software License add SpdxID
-- rename zsh license to mit-modern because that's what it actually is.
-- remove libssh2 as it is just the BSD3 license
-- removed incorrect comment about MIT and X11
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/licenses.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333915
-base-commit: 3710bfc82cddf17241d122cfa520db2bd68bacfd
+diff --git a/lib/licenses.nix b/lib/licenses.nix
+index 67744b499d8a..dcadaa7216dc 100644
+--- a/lib/licenses.nix
++++ b/lib/licenses.nix
+@@ -229,6 +229,7 @@ lib.mapAttrs mkLicense ({
+   };
+ 
+   bsl11 = {
++    spdxId = "BUSL-1.1";
+     fullName = "Business Source License 1.1";
+     url = "https://mariadb.com/bsl11";
+     free = false;

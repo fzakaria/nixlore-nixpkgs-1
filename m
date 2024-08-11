@@ -1,51 +1,61 @@
-From: "roblabla" <roblabla@users.noreply.github.com>
+From: "roblabla" <unfiltered@roblab.la>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ghidra: Add ghidra-analyzeHeadless to PATH
-Date: Sun, 11 Aug 2024 21:42:22 +0000
-Message-ID: <333990@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ghidra: Add ghidra-analyzeHeadless to PATH
+Date: Sun, 11 Aug 2024 21:42:23 +0000
+Message-ID: <333990.patch.be6aa219ed01@nixpkgs.nixlore.dev>
+In-Reply-To: <333990@nixpkgs.nixlore.dev>
+References: <333990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333990
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333990/commits/be6aa219ed0104a60b20e3188b1d84789976fe45
 X-GitHub-Login: roblabla
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This PR adds a new binary, "ghidra-analyzeHeadless", to the bin folder of the ghidra packages (ghidra, ghidra-bin and ghidra with-extensions). It is an alias to the `support/analyzeHeadless` ghidra script, which is used to run ghidra scripts in a headless manner. This ghidra-analyzeHeadless name is also the one used by the ArchLinux package.
-
-Without this script, running ghidra in a headless manner is rather inconvenient, especially when combined with the ghidra extension setup.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+This new binary is an alias to the support/analyzeHeadless script, which
+is used to run ghidra scripts in a headless manner. This
+ghidra-analyzeHeadless name is also the one used by the ArchLinux
+package.
 ---
+ pkgs/tools/security/ghidra/build.nix           | 1 +
+ pkgs/tools/security/ghidra/default.nix         | 1 +
+ pkgs/tools/security/ghidra/with-extensions.nix | 2 ++
+ 3 files changed, 4 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333990
-base-commit: c93eee1f5f9b08ec32346fbd63d2dbed76ce8a42
+diff --git a/pkgs/tools/security/ghidra/build.nix b/pkgs/tools/security/ghidra/build.nix
+index 328720f44b38..e85b58cd57eb 100644
+--- a/pkgs/tools/security/ghidra/build.nix
++++ b/pkgs/tools/security/ghidra/build.nix
+@@ -160,6 +160,7 @@ stdenv.mkDerivation (finalAttrs: {
+   postFixup = ''
+     mkdir -p "$out/bin"
+     ln -s "${pkg_path}/ghidraRun" "$out/bin/ghidra"
++    ln -s "${pkg_path}/support/analyzeHeadless" "$out/bin/ghidra-analyzeHeadless"
+     wrapProgram "${pkg_path}/support/launch.sh" \
+       --set-default NIX_GHIDRAHOME "${pkg_path}/Ghidra" \
+       --prefix PATH : ${lib.makeBinPath [ openjdk21 ]}
+diff --git a/pkgs/tools/security/ghidra/default.nix b/pkgs/tools/security/ghidra/default.nix
+index fc5a7678d674..55f224da511b 100644
+--- a/pkgs/tools/security/ghidra/default.nix
++++ b/pkgs/tools/security/ghidra/default.nix
+@@ -66,6 +66,7 @@ stdenv.mkDerivation rec {
+   postFixup = ''
+     mkdir -p "$out/bin"
+     ln -s "${pkg_path}/ghidraRun" "$out/bin/ghidra"
++    ln -s "${pkg_path}/support/analyzeHeadless" "$out/bin/ghidra-analyzeHeadless"
+ 
+     wrapProgram "${pkg_path}/support/launch.sh" \
+       --prefix PATH : ${lib.makeBinPath [ openjdk17 ]}
+diff --git a/pkgs/tools/security/ghidra/with-extensions.nix b/pkgs/tools/security/ghidra/with-extensions.nix
+index 40abbdf62f1b..e1ddfed4a06a 100644
+--- a/pkgs/tools/security/ghidra/with-extensions.nix
++++ b/pkgs/tools/security/ghidra/with-extensions.nix
+@@ -32,6 +32,8 @@ let
+         ''
+           makeWrapper '${ghidra}/bin/ghidra' "$out/bin/ghidra" \
+             --set NIX_GHIDRAHOME "$out/lib/ghidra/Ghidra"
++          makeWrapper '${ghidra}/bin/ghidra-analyzeHeadless' "$out/bin/ghidra-analyzeHeadless" \
++            --set NIX_GHIDRAHOME "$out/lib/ghidra/Ghidra"
+           ln -s ${ghidra}/share $out/share
+         ''
+         + lib.optionalString stdenv.hostPlatform.isDarwin ''

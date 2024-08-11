@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "UnsolvedCypher" <UnsolvedCypher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hare: use _experimental-update-script-combinators
-Date: Sun, 11 Aug 2024 02:52:14 +0000
-Message-ID: <333278.merged.1723344734@nixpkgs.nixlore.dev>
-In-Reply-To: <333278@nixpkgs.nixlore.dev>
-References: <333278@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flameshot: 12.1.0-unstable-2024-07-02 -> 12.1.0-unstable-2024-08-02
+Date: Sun, 11 Aug 2024 02:52:33 +0000
+Message-ID: <333264.r2231729767@nixpkgs.nixlore.dev>
+In-Reply-To: <333264@nixpkgs.nixlore.dev>
+References: <333264@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333278
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333264#pullrequestreview-2231729767
+X-GitHub-Login: UnsolvedCypher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed25e10d4dd0463a4e2da01260f8d9f8f0fac9e8.
+Approved.
+
+Reviewed-by: UnsolvedCypher <UnsolvedCypher@users.noreply.github.com>

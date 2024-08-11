@@ -1,27 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "reckenrode" <reckenrode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xar: 1.6.1 -> 498
-Date: Sun, 11 Aug 2024 12:14:34 +0000
-Message-ID: <329721.rc1712974297@nixpkgs.nixlore.dev>
-In-Reply-To: <329721.rc1712951994@nixpkgs.nixlore.dev>
-References: <329721@nixpkgs.nixlore.dev> <329721.rc1712951994@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2024 12:15:20 +0000
+Message-ID: <329721.c2282740124@nixpkgs.nixlore.dev>
+In-Reply-To: <329721@nixpkgs.nixlore.dev>
+References: <329721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329721#discussion_r1712974297
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329721#issuecomment-2282740124
+X-GitHub-Login: reckenrode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xa/xar/package.nix b/pkgs/by-name/xa/xar/package.nix
-> @@ -0,0 +1,175 @@
-> [...]
-> +  withExt2 ? lib.meta.availableOn stdenv.hostPlatform e2fsprogs,
-> +  e2fsprogs,
-> +  withAcl ? lib.meta.availableOn stdenv.hostPlatform acl,
-> +  acl,
-> +  withBzip2 ? true,
-> +  bzip2,
-> +  withLzma ? true,
-> +  xz, # lzma
+> Have you considered forking the upstream repository so that other distros can source these fixes more easily and we don’t have to maintain them as a set of raw .patch files?
 
-Yes. My point is that both packages are `lib.platforms.unix`, so you might as well write `true` instead (and then perhaps not write the flag at all).
+There are two downsides to maintaining a fork:
+
+1. It’s effectively its own project. If the repo is public, people will submit issues and PRs. That’s potentially more work. I opted not to do that with my cctools and ld64 for that reason.
+2. Apple releases code dumps, which become increasingly difficult to integrate as patches diverge your fork from upstream (see also: cctools-port, which is having this problem). It’s easier to rebase patches on top of a new dump, but you can’t do that in a repo due to rewriting history.

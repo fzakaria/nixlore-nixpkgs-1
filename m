@@ -1,27 +1,27 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Sun, 11 Aug 2024 15:30:49 +0000
-Message-ID: <324127.rc1713008819@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2024 15:55:56 +0000
+Message-ID: <324127.rc1713012681@nixpkgs.nixlore.dev>
 In-Reply-To: <324127.patch.2900bc2f17e6@nixpkgs.nixlore.dev>
 References: <324127@nixpkgs.nixlore.dev> <324127.patch.2900bc2f17e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1713008819
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1713012681
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-> @@ -0,0 +1,351 @@
+> diff --git a/pkgs/by-name/im/immich/machine-learning.nix b/pkgs/by-name/im/immich/machine-learning.nix
+> @@ -0,0 +1,85 @@
 > [...]
-> +      substituteInPlace pyproject.toml --replace-fail 'fastapi-slim' 'fastapi'
 > +
-> +      # Allow immich to use pydantic v2
-> +      substituteInPlace app/schemas.py --replace-fail 'pydantic' 'pydantic.v1'
-> +      substituteInPlace app/main.py --replace-fail 'pydantic' 'pydantic.v1'
-> +      substituteInPlace app/config.py \
-> +        --replace-fail 'pydantic' 'pydantic.v1' \
-> +        --replace-fail '/cache' '/var/cache/immich'
+> +    makeWrapper ${lib.getExe python3.pkgs.gunicorn} $out/bin/machine-learning \
+> +      --prefix PYTHONPATH : "$out/${python3.sitePackages}:$PYTHONPATH" \
+> +      --set-default MACHINE_LEARNING_WORKERS 1 \
+> +      --set-default MACHINE_LEARNING_WORKER_TIMEOUT 120 \
+> +      --set-default MACHINE_LEARNING_CACHE_FOLDER /var/cache/immich \
+> +      --set-default IMMICH_HOST 127.0.0.1 \
+> +      --set-default IMMICH_PORT 3003 \
 
-We should instead set `MACHINE_LEARNING_CACHE_FOLDER` in the module.
+Wouldn't it be better to set these defaults in `services.immich.machine-learning.environment`?

@@ -1,17 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "kdhingra307" <kdhingra307@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] lrcget: init at 0.4.0
-Date: Sun, 11 Aug 2024 07:37:39 +0000
-Message-ID: <318068.r2231755772@nixpkgs.nixlore.dev>
-In-Reply-To: <318068@nixpkgs.nixlore.dev>
-References: <318068@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] flytectl: init at 0.9.1
+Date: Sun, 11 Aug 2024 20:08:48 +0000
+Message-ID: <318292.rc1713049950@nixpkgs.nixlore.dev>
+In-Reply-To: <318292.rc1662353649@nixpkgs.nixlore.dev>
+References: <318292@nixpkgs.nixlore.dev> <318292.rc1662353649@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318068#pullrequestreview-2231755772
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318292#discussion_r1713049950
+X-GitHub-Login: kdhingra307
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding the required frameworks enables the build on `aarch64-darwin`. I haven't tested the app yet (only that it compiles), because I don't have access to my darwin desktop until later today. 
+> diff --git a/pkgs/by-name/fl/flytectl/package.nix b/pkgs/by-name/fl/flytectl/package.nix
+> @@ -0,0 +1,30 @@
+> [...]
+> +, fetchzip
+> +}:
+> +
+> +buildGoModule rec {
+> +  pname = "flytectl";
+> +  version = "0.8.24";
+> +
+> +  src = fetchzip {
 
-EDIT: Tested on `aarch64-darwin` and works as expected
+@Aleksanaa done

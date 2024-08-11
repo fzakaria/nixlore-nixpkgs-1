@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.md2pdf: init at 1.0.1
-Date: Sun, 11 Aug 2024 18:16:37 +0000
-Message-ID: <333903.rc1713034224@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2024 18:17:19 +0000
+Message-ID: <333903.rc1713034286@nixpkgs.nixlore.dev>
 In-Reply-To: <333903.rc1713032949@nixpkgs.nixlore.dev>
 References: <333903@nixpkgs.nixlore.dev> <333903.rc1713032949@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333903#discussion_r1713034224
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333903#discussion_r1713034286
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postPatch = ''
 > +    substituteInPlace setup.py \
 
-No. That only works for `dependencies`.
+Fair enough!

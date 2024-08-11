@@ -1,15 +1,29 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libextractor: 1.11 -> 1.13
-Date: Sat, 10 Aug 2024 22:55:50 +0000
-Message-ID: <332051.merged.1723330550@nixpkgs.nixlore.dev>
-In-Reply-To: <332051@nixpkgs.nixlore.dev>
-References: <332051@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ctpl: 0.3.4 -> 0.3.5
+Date: Sun, 11 Aug 2024 00:19:21 +0000
+Message-ID: <331882.r2231719649@nixpkgs.nixlore.dev>
+In-Reply-To: <331882@nixpkgs.nixlore.dev>
+References: <331882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332051
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331882#pullrequestreview-2231719649
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f85a8003e54077268f97adeb8e54fad912bcce57.
+Approved.
+
+Result of `nixpkgs-review pr 331882` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package marked as broken and skipped:
+
+- valum
+
+  1 package built:
+
+- ctpl
+
+Built. Ran executable. Inspected out tree to confirm presense of headers and libraries.
+
+Reviewed-by: mattpolzin <mattpolzin@users.noreply.github.com>

@@ -1,13 +1,13 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] pkgs/README: Adjust version digit requirement from must to should
-Date: Sat, 10 Aug 2024 17:38:17 +0000
-Message-ID: <327160.rc1712679963@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2024 00:55:11 +0000
+Message-ID: <327160.rc1712841284@nixpkgs.nixlore.dev>
 In-Reply-To: <327160.rc1678014639@nixpkgs.nixlore.dev>
 References: <327160@nixpkgs.nixlore.dev> <327160.rc1678014639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327160#discussion_r1712679963
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327160#discussion_r1712841284
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -- The `version` attribute _must_ start with a digit e.g., `"0.3.1rc2"`.
 > +- The `version` attribute _should_ start with a digit e.g., `"0.3.1rc2"` or `"0-unstable-1970-01-01"`.
 
-https://github.com/NixOS/nixpkgs/pull/333041 is now merged, seems like this one can be closed?
+Yea, it seems like feedback for this PR has been mostly negative.

@@ -1,31 +1,32 @@
-From: "pasqui23" <pasqui23@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: pororoca
-Date: Sun, 11 Aug 2024 12:45:46 +0000
-Message-ID: <333898@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] singularity-tools: miscellaneous fixes (2nd round)
+Date: Sun, 11 Aug 2024 12:45:57 +0000
+Message-ID: <333843.rc1712980044@nixpkgs.nixlore.dev>
+In-Reply-To: <333843.patch.c2eb0aa56e90@nixpkgs.nixlore.dev>
+References: <333843@nixpkgs.nixlore.dev> <333843.patch.c2eb0aa56e90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333898
-X-GitHub-Login: pasqui23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333843#discussion_r1712980044
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
+> @@ -108,14 +116,14 @@ rec {
+> [...]
+> -            for c in ${toString contents} ; do
+> -              for f in $c/bin/* ; do
+> -                if [ ! -e bin/$(basename $f) ] ; then
+> -                  ln -s $f bin/
+> +            for c in ${lib.escapeShellArgs contents} ; do
+> +              for f in "$c"/bin/* ; do
+> +                if [ ! -e "bin/$(basename "$f")" ] ; then
+> +                  ln -s "$f" bin/
 
-Open source alternative to postman
+May not be in scope for the PR but it's maybe worth linking
 
-**Metadata**
+- https://github.com/NixOS/nixpkgs/issues/93122
+- https://github.com/NixOS/nixpkgs/pull/93082
 
-* homepage URL: hrrps://pororoca.io
-* source URL: https://github.com/alexandrehtrb/Pororoca
-* license: gpl3
-* platforms: all
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/333898
+...from here

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] forgejo-cli: init at 0.1.1
-Date: Sun, 11 Aug 2024 12:30:02 +0000
-Message-ID: <333198.c2282744473@nixpkgs.nixlore.dev>
-In-Reply-To: <333198@nixpkgs.nixlore.dev>
-References: <333198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart-mail: 0.9.0 -> 0.9.1
+Date: Sun, 11 Aug 2024 13:12:17 +0000
+Message-ID: <333507.c2282757158@nixpkgs.nixlore.dev>
+In-Reply-To: <333507@nixpkgs.nixlore.dev>
+References: <333507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333198#issuecomment-2282744473
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333507#issuecomment-2282757158
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1898
+Ofborg fails with an unrelated error on this run.

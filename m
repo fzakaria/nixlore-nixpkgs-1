@@ -1,124 +1,93 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 34/93] gnome.gnome-bluetooth: Format with nixfmt
-Date: Sun, 11 Aug 2024 14:14:04 +0000
-Message-ID: <333917.patch.fa14462bbb32@nixpkgs.nixlore.dev>
+Subject: [PATCH 35/93] gnome.gnome-color-manager: Format with nixfmt
+Date: Sun, 11 Aug 2024 14:14:05 +0000
+Message-ID: <333917.patch.3839d9787be9@nixpkgs.nixlore.dev>
 In-Reply-To: <333917@nixpkgs.nixlore.dev>
 References: <333917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333917/commits/fa14462bbb32901befe241436a6883aec793908e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333917/commits/3839d9787be953b9f5bbe7b2e2ba1bc7fac44801
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../gnome/core/gnome-bluetooth/default.nix    | 72 ++++++++++---------
- 1 file changed, 37 insertions(+), 35 deletions(-)
+ .../core/gnome-color-manager/default.nix      | 50 +++++++++----------
+ 1 file changed, 25 insertions(+), 25 deletions(-)
 
-diff --git a/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix b/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
-index f06954aec2fd..9e4944221c15 100644
---- a/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
-+++ b/pkgs/desktops/gnome/core/gnome-bluetooth/default.nix
-@@ -1,28 +1,29 @@
--{ lib
--, stdenv
+diff --git a/pkgs/desktops/gnome/core/gnome-color-manager/default.nix b/pkgs/desktops/gnome/core/gnome-color-manager/default.nix
+index 81681925b4cd..afdf6cf3fe92 100644
+--- a/pkgs/desktops/gnome/core/gnome-color-manager/default.nix
++++ b/pkgs/desktops/gnome/core/gnome-color-manager/default.nix
+@@ -1,22 +1,24 @@
+-{ lib, stdenv
 -, fetchurl
--, gnome
 -, meson
--, mesonEmulatorHook
 -, ninja
 -, pkg-config
--, gtk4
--, libadwaita
 -, gettext
--, glib
--, udev
--, upower
 -, itstool
--, libxml2
--, wrapGAppsHook4
--, libnotify
--, gsound
--, gobject-introspection
--, gtk-doc
--, docbook-xsl-nons
--, docbook_xml_dtd_43
--, python3
--, gsettings-desktop-schemas
+-, desktop-file-utils
+-, gnome
+-, glib
+-, gtk3
+-, libexif
+-, libtiff
+-, colord
+-, colord-gtk
+-, libcanberra-gtk3
+-, lcms2
+-, vte
+-, exiv2
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
-+  gnome,
 +  meson,
-+  mesonEmulatorHook,
 +  ninja,
 +  pkg-config,
-+  gtk4,
-+  libadwaita,
 +  gettext,
-+  glib,
-+  udev,
-+  upower,
 +  itstool,
-+  libxml2,
-+  wrapGAppsHook4,
-+  libnotify,
-+  gsound,
-+  gobject-introspection,
-+  gtk-doc,
-+  docbook-xsl-nons,
-+  docbook_xml_dtd_43,
-+  python3,
-+  gsettings-desktop-schemas,
++  desktop-file-utils,
++  gnome,
++  glib,
++  gtk3,
++  libexif,
++  libtiff,
++  colord,
++  colord-gtk,
++  libcanberra-gtk3,
++  lcms2,
++  vte,
++  exiv2,
  }:
  
  stdenv.mkDerivation rec {
-@@ -30,10 +31,15 @@ stdenv.mkDerivation rec {
-   version = "46.1";
- 
-   # TODO: split out "lib"
--  outputs = [ "out" "dev" "devdoc" "man" ];
-+  outputs = [
-+    "out"
-+    "dev"
-+    "devdoc"
-+    "man"
-+  ];
+@@ -24,13 +26,11 @@ stdenv.mkDerivation rec {
+   version = "3.32.0";
  
    src = fetchurl {
--    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
-+    url = "mirror://gnome/sources/gnome-bluetooth/${lib.versions.major version}/gnome-bluetooth-${version}.tar.xz";
-     hash = "sha256-VsRKFwNFmOlgdFivrhvnXz3l798OYjVfCbpY/HvDEqw=";
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
++    url = "mirror://gnome/sources/gnome-color-manager/${lib.versions.majorMinor version}/gnome-color-manager-${version}.tar.xz";
+     sha256 = "1vpxa2zjz3lkq9ldjg0fl65db9s6b4kcs8nyaqfz3jygma7ifg3w";
    };
  
-@@ -50,9 +56,7 @@ stdenv.mkDerivation rec {
-     docbook-xsl-nons
-     docbook_xml_dtd_43
-     python3
--  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
--    mesonEmulatorHook
+-  patches = [
+-    ./0001-Fix-build-with-Exiv2-0.28.patch
 -  ];
-+  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [ mesonEmulatorHook ];
++  patches = [ ./0001-Fix-build-with-Exiv2-0.28.patch ];
  
-   buildInputs = [
-     glib
-@@ -65,14 +69,12 @@ stdenv.mkDerivation rec {
-     gsettings-desktop-schemas
-   ];
- 
--  mesonFlags = [
--    "-Dgtk_doc=true"
--  ];
-+  mesonFlags = [ "-Dgtk_doc=true" ];
+   nativeBuildInputs = [
+     meson
+@@ -59,8 +59,8 @@ stdenv.mkDerivation rec {
  
    passthru = {
      updateScript = gnome.updateScript {
 -      packageName = pname;
 -      attrPath = "gnome.${pname}";
-+      packageName = "gnome-bluetooth";
-+      attrPath = "gnome.gnome-bluetooth";
++      packageName = "gnome-color-manager";
++      attrPath = "gnome.gnome-color-manager";
+       freeze = true;
      };
    };
- 

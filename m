@@ -1,15 +1,19 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "david-r-cox" <david-r-cox@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: 'lisp-modules' in the nixpkgs
-Date: Sun, 11 Aug 2024 23:00:32 +0000
-Message-ID: <334006.c2282916748@nixpkgs.nixlore.dev>
-In-Reply-To: <334006@nixpkgs.nixlore.dev>
-References: <334006@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-typify: 0.0.14 -> 0.1.0
+Date: Sun, 11 Aug 2024 23:04:48 +0000
+Message-ID: <333558.c2282918006@nixpkgs.nixlore.dev>
+In-Reply-To: <333558@nixpkgs.nixlore.dev>
+References: <333558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334006#issuecomment-2282916748
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333558#issuecomment-2282918006
+X-GitHub-Login: david-r-cox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please share your config
+Result of `nixpkgs-review pr 333558` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- cargo-typify

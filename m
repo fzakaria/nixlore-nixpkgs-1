@@ -1,12 +1,12 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/7] electron-chromedriver_31: 31.3.0 -> 31.4.0
-Date: Sun, 11 Aug 2024 13:42:27 +0000
-Message-ID: <333907.patch.4dfe116d02e3@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/7] electron: bump default version to v31
+Date: Sun, 11 Aug 2024 13:42:28 +0000
+Message-ID: <333907.patch.177ce4e87253@nixpkgs.nixlore.dev>
 In-Reply-To: <333907@nixpkgs.nixlore.dev>
 References: <333907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333907/commits/4dfe116d02e3a1e0067d569c51f69add34b5c59d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333907/commits/177ce4e87253781225df558c3341bb5d0abd623d
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -14,31 +14,23 @@ Content-Transfer-Encoding: 8bit
 
 Co-authored-by: Yureka <yuka@yuka.dev>
 ---
- .../tools/electron/chromedriver/info.json          | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/top-level/all-packages.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/tools/electron/chromedriver/info.json b/pkgs/development/tools/electron/chromedriver/info.json
-index 2a5d1f400cda..cbaf2f88922d 100644
---- a/pkgs/development/tools/electron/chromedriver/info.json
-+++ b/pkgs/development/tools/electron/chromedriver/info.json
-@@ -23,13 +23,13 @@
-     },
-     "31": {
-         "hashes": {
--            "aarch64-darwin": "b2e85d41607d09d7645ca58c0243c8f00e15dcbe32f4ceeab9566235eadc7143",
--            "aarch64-linux": "8ab96b6db830746a026b9eb4233ff51577b1880f5595a65aa38edd593e700f7e",
--            "armv7l-linux": "e9cdc7e9d055a90932c2c739112bf89f85afe3125f72b8ae1ddb0eab3edcace2",
--            "headers": "0bjhrhv9310kwl7q2klr7awwgjiwfhiycm59c5kzgh7wj221ll1v",
--            "x86_64-darwin": "5b2b7426c735a4979acb4e341256ab2342b85e3bf42b9da0ba9780d21f0bda6b",
--            "x86_64-linux": "9feeaac10629f79334ef14a668f653b2fda09fbf0fa1019c3a58d7e1d79c1d1a"
-+            "aarch64-darwin": "bca203c7705e56baa5c7c2f972dd3a606ee80589514a3d83283960b67bad446c",
-+            "aarch64-linux": "a040723dc5c7860527f2718e5b3aaf43d219e35ae391a3338c7a85de2d08afb7",
-+            "armv7l-linux": "64306c594ad37c94e2562d3fe4832667191321f90ec797e41ceae4640da26289",
-+            "headers": "0iclnzcihiw7bnf7nn0p56m8zz8cwn951ccf6g52d7pfr791gbnv",
-+            "x86_64-darwin": "47a04768ed44c4f4128d1fe90818b58cbef6da63b1112acaf2bbb7c20d22ad7d",
-+            "x86_64-linux": "61225378c9a6097974638c241730db60230c9d774a2c7242aa9f001299bccf4b"
-         },
--        "version": "31.3.0"
-+        "version": "31.4.0"
-     }
- }
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index d1bb8891948d..3db965d54aab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -17500,9 +17500,9 @@ with pkgs;
+   electron_29 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_29 then electron-source.electron_29 else electron_29-bin;
+   electron_30 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_30 then electron-source.electron_30 else electron_30-bin;
+   electron_31 = if lib.meta.availableOn stdenv.hostPlatform electron-source.electron_31 then electron-source.electron_31 else electron_31-bin;
+-  electron = electron_30;
+-  electron-bin = electron_30-bin;
+-  electron-chromedriver = electron-chromedriver_30;
++  electron = electron_31;
++  electron-bin = electron_31-bin;
++  electron-chromedriver = electron-chromedriver_31;
+ 
+   autobuild = callPackage ../development/tools/misc/autobuild { };
+ 

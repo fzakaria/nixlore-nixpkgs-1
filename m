@@ -1,37 +1,40 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/15] xen: ensure xsm-policy is being built when FLASK is enabled
-Date: Sun, 11 Aug 2024 17:00:02 +0000
-Message-ID: <333948.patch.59f88cc37ab1@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/15] xen: make meta.maintainers more friendly for new contributors
+Date: Sun, 11 Aug 2024 17:00:03 +0000
+Message-ID: <333948.patch.1a2e3c11388a@nixpkgs.nixlore.dev>
 In-Reply-To: <333948@nixpkgs.nixlore.dev>
 References: <333948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333948/commits/59f88cc37ab13246a21b00a18b709fa16c58754f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333948/commits/1a2e3c11388a75aab166ec95240f4a0803baf677
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Flask is disabled by default, but this will save someone an
-overrideAttrs overlay if they're using FLASK.
+From Peder Sundt:
+> I read maintainers = with lib.maintainers; [ ]; as a friendly open
+> invitation, while maintainers = [ ]; as a sad state of reality.
+> I want people to join the project hence I very much prefer the former.
+
+I don't plan on leaving anytime soon, but let's not make it
+more difficult for new maintainers to step up.
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- pkgs/applications/virtualization/xen/generic/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/applications/virtualization/xen/generic/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
-index a59c2f5aea06..32b9c5406046 100644
+index 32b9c5406046..3a0b3d263177 100644
 --- a/pkgs/applications/virtualization/xen/generic/default.nix
 +++ b/pkgs/applications/virtualization/xen/generic/default.nix
-@@ -342,7 +342,9 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.lists.optional withInternalOVMF "--enable-ovmf"
- 
-     ++ lib.lists.optional withIPXE "--with-system-ipxe=${ipxe}"
--    ++ lib.lists.optional withInternalIPXE "--enable-ipxe";
-+    ++ lib.lists.optional withInternalIPXE "--enable-ipxe"
-+
-+    ++ lib.lists.optional withFlask "--enable-xsmpolicy";
- 
-   makeFlags =
-     [
+@@ -664,7 +664,7 @@ stdenv.mkDerivation (finalAttrs: {
+       # Development headers in $dev/include.
+       mit
+     ];
+-    maintainers = [ lib.maintainers.sigmasquadron ];
++    maintainers = with lib.maintainers; [ sigmasquadron ];
+     mainProgram = "xl";
+     # Evaluates to x86_64-linux.
+     platforms = lib.lists.intersectLists lib.platforms.linux lib.platforms.x86_64;

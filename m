@@ -1,17 +1,17 @@
-From: "LuNeder" <LuNeder@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] alvr: build from source
-Date: Thu, 08 Aug 2024 20:17:23 +0000
-Message-ID: <308097.c2276583143@nixpkgs.nixlore.dev>
-In-Reply-To: <308097@nixpkgs.nixlore.dev>
-References: <308097@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] cups-idprt-{tspl, barcode, mt888, mt890, sp900}: init
+Date: Sun, 11 Aug 2024 23:35:41 +0000
+Message-ID: <308317.c2282926043@nixpkgs.nixlore.dev>
+In-Reply-To: <308317@nixpkgs.nixlore.dev>
+References: <308317@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308097#issuecomment-2276583143
-X-GitHub-Login: LuNeder
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308317#issuecomment-2282926043
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> so you would need to base it on the binary release or the flatpak, which both most likely just need some patchelf-ing.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-I saw they mentioning somewhere they eventually want to get rid from the flatpak version too if they can make the binary release work with steam flatpak, so the binary release is probably a better option
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4392

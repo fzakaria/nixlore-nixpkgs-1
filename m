@@ -1,1042 +1,387 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 82/93] gdm: Move from gnome scope to top-level
-Date: Sun, 11 Aug 2024 14:14:52 +0000
-Message-ID: <333917.patch.a0d15e0d04e8@nixpkgs.nixlore.dev>
+Subject: [PATCH 83/93] gnome-shell-extensions: Move from gnome scope to top-level
+Date: Sun, 11 Aug 2024 14:14:53 +0000
+Message-ID: <333917.patch.64438363f5c4@nixpkgs.nixlore.dev>
 In-Reply-To: <333917@nixpkgs.nixlore.dev>
 References: <333917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333917/commits/a0d15e0d04e8e8d3ac5a5ce21d19ba5e4ff15c7c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333917/commits/64438363f5c45363759b6c298249643aedbca5bf
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/x11/display-managers/gdm.nix     |   6 +-
- pkgs/by-name/gd/gdm/fix-paths.patch           |  93 ++++++++
- .../gdm/gdm-session-worker_forward-vars.patch |  31 +++
- .../gd/gdm/gdm-x-session_extra_args.patch     |  38 ++++
- .../gdm/gdm-x-session_session-wrapper.patch   |  40 ++++
- .../org.gnome.login-screen.gschema.override   |   2 +
- pkgs/by-name/gd/gdm/package.nix               | 204 +++++++++++++++++
- pkgs/by-name/gd/gdm/reset-environment.patch   |  20 ++
- pkgs/desktops/gnome/core/gdm/default.nix      | 207 ------------------
- pkgs/desktops/gnome/core/gdm/fix-paths.patch  |  93 --------
- .../gdm/gdm-session-worker_forward-vars.patch |  31 ---
- .../core/gdm/gdm-x-session_extra_args.patch   |  38 ----
- .../gdm/gdm-x-session_session-wrapper.patch   |  40 ----
- .../org.gnome.login-screen.gschema.override   |   2 -
- .../gnome/core/gdm/reset-environment.patch    |  20 --
- pkgs/desktops/gnome/default.nix               |   3 +-
- 16 files changed, 432 insertions(+), 436 deletions(-)
- create mode 100644 pkgs/by-name/gd/gdm/fix-paths.patch
- create mode 100644 pkgs/by-name/gd/gdm/gdm-session-worker_forward-vars.patch
- create mode 100644 pkgs/by-name/gd/gdm/gdm-x-session_extra_args.patch
- create mode 100644 pkgs/by-name/gd/gdm/gdm-x-session_session-wrapper.patch
- create mode 100644 pkgs/by-name/gd/gdm/org.gnome.login-screen.gschema.override
- create mode 100644 pkgs/by-name/gd/gdm/package.nix
- create mode 100644 pkgs/by-name/gd/gdm/reset-environment.patch
- delete mode 100644 pkgs/desktops/gnome/core/gdm/default.nix
- delete mode 100644 pkgs/desktops/gnome/core/gdm/fix-paths.patch
- delete mode 100644 pkgs/desktops/gnome/core/gdm/gdm-session-worker_forward-vars.patch
- delete mode 100644 pkgs/desktops/gnome/core/gdm/gdm-x-session_extra_args.patch
- delete mode 100644 pkgs/desktops/gnome/core/gdm/gdm-x-session_session-wrapper.patch
- delete mode 100644 pkgs/desktops/gnome/core/gdm/org.gnome.login-screen.gschema.override
- delete mode 100644 pkgs/desktops/gnome/core/gdm/reset-environment.patch
+ .../services/x11/desktop-managers/gnome.nix   |  4 +-
+ .../gn/gnome-shell-extensions/fix_gmenu.patch | 22 +++++
+ .../gn/gnome-shell-extensions/fix_gtop.patch  | 25 ++++++
+ .../gn/gnome-shell-extensions/package.nix     | 79 ++++++++++++++++++
+ pkgs/by-name/gn/gnome-tweaks/package.nix      |  3 +-
+ .../core/gnome-shell-extensions/default.nix   | 82 -------------------
+ .../gnome-shell-extensions/fix_gmenu.patch    | 22 -----
+ .../gnome-shell-extensions/fix_gtop.patch     | 25 ------
+ pkgs/desktops/gnome/default.nix               |  3 +-
+ 9 files changed, 131 insertions(+), 134 deletions(-)
+ create mode 100644 pkgs/by-name/gn/gnome-shell-extensions/fix_gmenu.patch
+ create mode 100644 pkgs/by-name/gn/gnome-shell-extensions/fix_gtop.patch
+ create mode 100644 pkgs/by-name/gn/gnome-shell-extensions/package.nix
+ delete mode 100644 pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
+ delete mode 100644 pkgs/desktops/gnome/core/gnome-shell-extensions/fix_gmenu.patch
+ delete mode 100644 pkgs/desktops/gnome/core/gnome-shell-extensions/fix_gtop.patch
 
-diff --git a/nixos/modules/services/x11/display-managers/gdm.nix b/nixos/modules/services/x11/display-managers/gdm.nix
-index fde97c92d61a..c4987f1b6322 100644
---- a/nixos/modules/services/x11/display-managers/gdm.nix
-+++ b/nixos/modules/services/x11/display-managers/gdm.nix
-@@ -3,7 +3,7 @@
- let
- 
-   cfg = config.services.xserver.displayManager;
--  gdm = pkgs.gnome.gdm;
-+  gdm = pkgs.gdm;
-   pamCfg = config.security.pam.services;
-   settingsFormat = pkgs.formats.ini { };
-   configFile = settingsFormat.generate "custom.conf" cfg.gdm.settings;
-@@ -310,7 +310,7 @@ in
-         auth      requisite     pam_nologin.so
-         auth      required      pam_succeed_if.so uid >= 1000 quiet
-         ${lib.optionalString pamCfg.login.enableGnomeKeyring ''
--          auth       [success=ok default=1]      ${pkgs.gnome.gdm}/lib/security/pam_gdm.so
-+          auth       [success=ok default=1]      ${gdm}/lib/security/pam_gdm.so
-           auth       optional                    ${pkgs.gnome-keyring}/lib/security/pam_gnome_keyring.so
-         ''}
-         auth      required      pam_permit.so
-@@ -334,7 +334,7 @@ in
-         auth       required                    ${pkgs.fprintd}/lib/security/pam_fprintd.so
-         auth       required                    pam_env.so
-         ${lib.optionalString pamCfg.login.enableGnomeKeyring ''
--          auth       [success=ok default=1]      ${pkgs.gnome.gdm}/lib/security/pam_gdm.so
-+          auth       [success=ok default=1]      ${gdm}/lib/security/pam_gdm.so
-           auth       optional                    ${pkgs.gnome-keyring}/lib/security/pam_gnome_keyring.so
-         ''}
- 
-diff --git a/pkgs/by-name/gd/gdm/fix-paths.patch b/pkgs/by-name/gd/gdm/fix-paths.patch
+diff --git a/nixos/modules/services/x11/desktop-managers/gnome.nix b/nixos/modules/services/x11/desktop-managers/gnome.nix
+index 043c7e1fdfbc..49c94760780e 100644
+--- a/nixos/modules/services/x11/desktop-managers/gnome.nix
++++ b/nixos/modules/services/x11/desktop-managers/gnome.nix
+@@ -312,7 +312,7 @@ in
+             pkgs.gnome.gnome-shell
+           ];
+           optionalPackages = [
+-            pkgs.gnome.gnome-shell-extensions
++            pkgs.gnome-shell-extensions
+           ];
+         in
+         mandatoryPackages
+@@ -378,7 +378,7 @@ in
+             gnome-bluetooth
+             pkgs.gnome-color-manager
+             gnome-control-center
+-            gnome-shell-extensions
++            pkgs.gnome-shell-extensions
+             pkgs.gnome-tour # GNOME Shell detects the .desktop file on first log-in.
+             pkgs.gnome-user-docs
+             pkgs.orca
+diff --git a/pkgs/by-name/gn/gnome-shell-extensions/fix_gmenu.patch b/pkgs/by-name/gn/gnome-shell-extensions/fix_gmenu.patch
 new file mode 100644
-index 000000000000..4ad417285f27
+index 000000000000..1254f532d611
 --- /dev/null
-+++ b/pkgs/by-name/gd/gdm/fix-paths.patch
-@@ -0,0 +1,93 @@
-+diff --git a/daemon/gdm-local-display-factory.c b/daemon/gdm-local-display-factory.c
-+index f2d8e155b..54b998826 100644
-+--- a/daemon/gdm-local-display-factory.c
-++++ b/daemon/gdm-local-display-factory.c
-+@@ -245,9 +245,9 @@ struct GdmDisplayServerConfiguration {
-+         const char *session_type;
-+ } display_server_configuration[] = {
-+ #ifdef ENABLE_WAYLAND_SUPPORT
-+-        { "wayland", GDM_KEY_WAYLAND_ENABLE, "/usr/bin/Xwayland", "wayland" },
-++        { "wayland", GDM_KEY_WAYLAND_ENABLE, "@xwayland@/bin/Xwayland", "wayland" },
-+ #endif
-+-        { "xorg", GDM_KEY_XORG_ENABLE, "/usr/bin/Xorg", "x11" },
-++        { "xorg", GDM_KEY_XORG_ENABLE, "@xorgserver@/bin/Xorg", "x11" },
-+         { NULL, NULL, NULL },
-+ };
++++ b/pkgs/by-name/gn/gnome-shell-extensions/fix_gmenu.patch
+@@ -0,0 +1,22 @@
++diff --git a/extensions/apps-menu/extension.js b/extensions/apps-menu/extension.js
++index 6eb58f1..28e1195 100644
++--- a/extensions/apps-menu/extension.js
+++++ b/extensions/apps-menu/extension.js
++@@ -10,7 +10,7 @@ import Atk from 'gi://Atk';
++ import Clutter from 'gi://Clutter';
++ import Gio from 'gi://Gio';
++ import GLib from 'gi://GLib';
++-import GMenu from 'gi://GMenu';
+++import GIRepository from 'gi://GIRepository';
++ import GObject from 'gi://GObject';
++ import Gtk from 'gi://Gtk';
++ import Meta from 'gi://Meta';
++@@ -25,6 +25,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
++ import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
++ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 + 
-+diff --git a/daemon/gdm-manager.c b/daemon/gdm-manager.c
-+index fc5aef6ac..c61e0046b 100644
-+--- a/daemon/gdm-manager.c
-++++ b/daemon/gdm-manager.c
-+@@ -151,7 +151,7 @@ plymouth_is_running (void)
-+         GError  *error;
+++GIRepository.Repository.prepend_search_path('@gmenu_path@');
+++const {default: GMenu} = await import('gi://GMenu');
++ const appSys = Shell.AppSystem.get_default();
 + 
-+         error = NULL;
-+-        res = g_spawn_command_line_sync ("plymouth --ping",
-++        res = g_spawn_command_line_sync ("@plymouth@/bin/plymouth --ping",
-+                                          NULL, NULL, &status, &error);
-+         if (! res) {
-+                 g_debug ("Could not ping plymouth: %s", error->message);
-+@@ -169,7 +169,7 @@ plymouth_prepare_for_transition (void)
-+         GError  *error;
-+ 
-+         error = NULL;
-+-        res = g_spawn_command_line_sync ("plymouth deactivate",
-++        res = g_spawn_command_line_sync ("@plymouth@/bin/plymouth deactivate",
-+                                          NULL, NULL, NULL, &error);
-+         if (! res) {
-+                 g_warning ("Could not deactivate plymouth: %s", error->message);
-+@@ -184,7 +184,7 @@ plymouth_quit_with_transition (void)
-+         GError  *error;
-+ 
-+         error = NULL;
-+-        res = g_spawn_command_line_async ("plymouth quit --retain-splash", &error);
-++        res = g_spawn_command_line_async ("@plymouth@/bin/plymouth quit --retain-splash", &error);
-+         if (! res) {
-+                 g_warning ("Could not quit plymouth: %s", error->message);
-+                 g_error_free (error);
-+@@ -200,7 +200,7 @@ plymouth_quit_without_transition (void)
-+         GError  *error;
-+ 
-+         error = NULL;
-+-        res = g_spawn_command_line_async ("plymouth quit", &error);
-++        res = g_spawn_command_line_async ("@plymouth@/bin/plymouth quit", &error);
-+         if (! res) {
-+                 g_warning ("Could not quit plymouth: %s", error->message);
-+                 g_error_free (error);
-+diff --git a/daemon/gdm-session.c b/daemon/gdm-session.c
-+index a4c4b2dcf..67416b204 100644
-+--- a/daemon/gdm-session.c
-++++ b/daemon/gdm-session.c
-+@@ -3193,16 +3193,16 @@ gdm_session_start_session (GdmSession *self,
-+                  */
-+                 if (run_launcher) {
-+                         if (is_x11) {
-+-                                program = g_strdup_printf (LIBEXECDIR "/gdm-x-session %s\"dbus-run-session -- %s\"",
-++                                program = g_strdup_printf (LIBEXECDIR "/gdm-x-session %s\"@dbus@/bin/dbus-run-session --dbus-daemon=@dbus@/bin/dbus-daemon -- %s\"",
-+                                                            register_session ? "--register-session " : "",
-+                                                            self->selected_program);
-+                         } else {
-+-                                program = g_strdup_printf (LIBEXECDIR "/gdm-wayland-session %s\"dbus-run-session -- %s\"",
-++                                program = g_strdup_printf (LIBEXECDIR "/gdm-wayland-session %s\"@dbus@/bin/dbus-run-session --dbus-daemon=@dbus@/bin/dbus-daemon -- %s\"",
-+                                                            register_session ? "--register-session " : "",
-+                                                            self->selected_program);
-+                         }
-+                 } else {
-+-                        program = g_strdup_printf ("dbus-run-session -- %s",
-++                        program = g_strdup_printf ("@dbus@/bin/dbus-run-session --dbus-daemon=@dbus@/bin/dbus-daemon -- %s",
-+                                                    self->selected_program);
-+                 }
-+         }
-+diff --git a/data/gdm.service.in b/data/gdm.service.in
-+index 17e8a8de8..afc709778 100644
-+--- a/data/gdm.service.in
-++++ b/data/gdm.service.in
-+@@ -26,7 +26,7 @@ Restart=always
-+ IgnoreSIGPIPE=no
-+ BusName=org.gnome.DisplayManager
-+ EnvironmentFile=-${LANG_CONFIG_FILE}
-+-ExecReload=/bin/kill -SIGHUP $MAINPID
-++ExecReload=@coreutils@/bin/kill -SIGHUP $MAINPID
-+ KeyringMode=shared
-+ 
-+ [Install]
-diff --git a/pkgs/by-name/gd/gdm/gdm-session-worker_forward-vars.patch b/pkgs/by-name/gd/gdm/gdm-session-worker_forward-vars.patch
++ const APPLICATION_ICON_SIZE = 32;
+diff --git a/pkgs/by-name/gn/gnome-shell-extensions/fix_gtop.patch b/pkgs/by-name/gn/gnome-shell-extensions/fix_gtop.patch
 new file mode 100644
-index 000000000000..401b6aea0c28
+index 000000000000..61c90f184d1e
 --- /dev/null
-+++ b/pkgs/by-name/gd/gdm/gdm-session-worker_forward-vars.patch
-@@ -0,0 +1,31 @@
-+diff --git a/daemon/gdm-session-worker.c b/daemon/gdm-session-worker.c
-+index 9ef4c5b..94da834 100644
-+--- a/daemon/gdm-session-worker.c
-++++ b/daemon/gdm-session-worker.c
-+@@ -1515,6 +1515,16 @@ gdm_session_worker_load_env_d (GdmSessionWorker *worker)
-+         g_object_unref (dir);
-+ }
++++ b/pkgs/by-name/gn/gnome-shell-extensions/fix_gtop.patch
+@@ -0,0 +1,25 @@
++diff --git a/extensions/system-monitor/extension.js b/extensions/system-monitor/extension.js
++index 37d2eb1..232d0d5 100644
++--- a/extensions/system-monitor/extension.js
+++++ b/extensions/system-monitor/extension.js
++@@ -6,9 +6,9 @@
 + 
-++static void
-++gdm_session_worker_forward_var (GdmSessionWorker *worker, char const *var)
-++{
-++        char const *value = g_getenv(var);
-++        if (value != NULL) {
-++                g_debug ("forwarding %s= %s", var, value);
-++                gdm_session_worker_set_environment_variable(worker, var, value);
-++        }
-++}
-++
-+ static gboolean
-+ gdm_session_worker_accredit_user (GdmSessionWorker  *worker,
-+                                   GError           **error)
-+@@ -1559,6 +1569,9 @@ gdm_session_worker_accredit_user (GdmSessionWorker  *worker,
-+                 goto out;
-+         }
++ import Clutter from 'gi://Clutter';
++ import Gio from 'gi://Gio';
+++import GIRepository from "gi://GIRepository";
++ import GLib from 'gi://GLib';
++ import GObject from 'gi://GObject';
++-import GTop from 'gi://GTop';
++ import Pango from 'gi://Pango';
++ import Shell from 'gi://Shell';
++ import St from 'gi://St';
++@@ -19,6 +19,9 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 + 
-++        gdm_session_worker_forward_var(worker, "GDM_X_SERVER_EXTRA_ARGS");
-++        gdm_session_worker_forward_var(worker, "GDM_X_SESSION_WRAPPER");
++ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
++ 
+++GIRepository.Repository.prepend_search_path('@gtop_path@');
+++const GTop = (await import("gi://GTop")).default;
 ++
-+         gdm_session_worker_update_environment_from_passwd_info (worker,
-+                                                                 uid,
-+                                                                 gid,
-diff --git a/pkgs/by-name/gd/gdm/gdm-x-session_extra_args.patch b/pkgs/by-name/gd/gdm/gdm-x-session_extra_args.patch
++ const THRESHOLD_HIGH = 0.80;
++ 
++ // adapted from load-graph.cpp in gnome-system-monitor
+diff --git a/pkgs/by-name/gn/gnome-shell-extensions/package.nix b/pkgs/by-name/gn/gnome-shell-extensions/package.nix
 new file mode 100644
-index 000000000000..66071aa4af80
+index 000000000000..dbcf91b5bc49
 --- /dev/null
-+++ b/pkgs/by-name/gd/gdm/gdm-x-session_extra_args.patch
-@@ -0,0 +1,38 @@
-+diff --git a/daemon/gdm-x-session.c.orig b/daemon/gdm-x-session.c
-+index d835b34..1f4b7f1 100644
-+--- a/daemon/gdm-x-session.c.orig
-++++ b/daemon/gdm-x-session.c
-+@@ -211,6 +211,7 @@ spawn_x_server (State        *state,
-+         char     *vt_string = NULL;
-+         char     *display_number;
-+         gsize     display_number_size;
-++        gchar   **xserver_extra_args = NULL;
-+ 
-+         auth_file = prepare_auth_file ();
-+ 
-+@@ -285,6 +286,17 @@ spawn_x_server (State        *state,
-+         if (state->debug_enabled) {
-+                 g_ptr_array_add (arguments, "-core");
-+         }
-++
-++        if (g_getenv ("GDM_X_SERVER_EXTRA_ARGS") != NULL) {
-++                g_debug ("using GDM_X_SERVER_EXTRA_ARGS: %s", g_getenv("GDM_X_SERVER_EXTRA_ARGS"));
-++                xserver_extra_args = g_strsplit(g_getenv("GDM_X_SERVER_EXTRA_ARGS"), " ", -1);
-++                for (gchar **extra_arg = xserver_extra_args; *extra_arg; extra_arg++) {
-++                        if (strlen(*extra_arg) < 1) continue;
-++			g_debug ("adding: %s", *extra_arg);
-++                        g_ptr_array_add (arguments, *extra_arg);
-++                }
-++        }
-++
-+         g_ptr_array_add (arguments, NULL);
-+ 
-+         subprocess = g_subprocess_launcher_spawnv (launcher,
-+@@ -332,6 +344,7 @@ spawn_x_server (State        *state,
-+ 
-+         is_running = TRUE;
-+ out:
-++	g_strfreev(xserver_extra_args);
-+         g_clear_pointer (&auth_file, g_free);
-+         g_clear_object (&data_stream);
-+         g_clear_object (&subprocess);
-diff --git a/pkgs/by-name/gd/gdm/gdm-x-session_session-wrapper.patch b/pkgs/by-name/gd/gdm/gdm-x-session_session-wrapper.patch
-new file mode 100644
-index 000000000000..58481f0730fa
---- /dev/null
-+++ b/pkgs/by-name/gd/gdm/gdm-x-session_session-wrapper.patch
-@@ -0,0 +1,40 @@
-+diff --git a/daemon/gdm-x-session.c b/daemon/gdm-x-session.c
-+index 88fe96f..b1b140a 100644
-+--- a/daemon/gdm-x-session.c
-++++ b/daemon/gdm-x-session.c
-+@@ -664,18 +664,34 @@ spawn_session (State        *state,
-+                                                           state->session_command,
-+                                                           NULL);
-+         } else {
-++                char const *session_wrapper;
-++                char *eff_session_command;
-+                 int ret;
-+                 char **argv;
-+ 
-+-                ret = g_shell_parse_argv (state->session_command,
-++                session_wrapper = g_getenv("GDM_X_SESSION_WRAPPER");
-++                if (session_wrapper != NULL) {
-++                        char *quoted_wrapper = g_shell_quote(session_wrapper);
-++                        eff_session_command = g_strjoin(" ", quoted_wrapper, state->session_command, NULL);
-++                        g_free(quoted_wrapper);
-++                } else {
-++                        eff_session_command = state->session_command;
-++                }
-++
-++                ret = g_shell_parse_argv (eff_session_command,
-+                                           NULL,
-+                                           &argv,
-+                                           &error);
-+ 
-++                if (session_wrapper != NULL) {
-++                        g_free(eff_session_command);
-++                }
-++
-+                 if (!ret) {
-+                         g_debug ("could not parse session arguments: %s", error->message);
-+                         goto out;
-+                 }
-++
-+                 subprocess = g_subprocess_launcher_spawnv (launcher,
-+                                                            (const char * const *) argv,
-+                                                            &error);
-diff --git a/pkgs/by-name/gd/gdm/org.gnome.login-screen.gschema.override b/pkgs/by-name/gd/gdm/org.gnome.login-screen.gschema.override
-new file mode 100644
-index 000000000000..8c17f494b0f2
---- /dev/null
-+++ b/pkgs/by-name/gd/gdm/org.gnome.login-screen.gschema.override
-@@ -0,0 +1,2 @@
-+[org.gnome.login-screen]
-+logo='@icon@'
-diff --git a/pkgs/by-name/gd/gdm/package.nix b/pkgs/by-name/gd/gdm/package.nix
-new file mode 100644
-index 000000000000..0055b0cd378b
---- /dev/null
-+++ b/pkgs/by-name/gd/gdm/package.nix
-@@ -0,0 +1,204 @@
++++ b/pkgs/by-name/gn/gnome-shell-extensions/package.nix
+@@ -0,0 +1,79 @@
 +{
 +  lib,
 +  stdenv,
 +  fetchurl,
-+  fetchpatch,
-+  substituteAll,
 +  meson,
 +  ninja,
++  gettext,
 +  pkg-config,
++  libgtop,
 +  glib,
-+  json-glib,
-+  itstool,
-+  xorg,
-+  accountsservice,
-+  libX11,
 +  gnome,
-+  systemd,
-+  dconf,
-+  gtk3,
-+  libcanberra-gtk3,
-+  pam,
-+  libgudev,
-+  libselinux,
-+  keyutils,
-+  audit,
-+  gobject-introspection,
-+  plymouth,
-+  coreutils,
-+  xorgserver,
-+  xwayland,
-+  dbus,
-+  nixos-icons,
-+  runCommand,
++  gnome-menus,
++  substituteAll,
 +}:
 +
-+let
-+
-+  override = substituteAll {
-+    src = ./org.gnome.login-screen.gschema.override;
-+    icon = "${nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg";
-+  };
-+
-+in
-+
 +stdenv.mkDerivation (finalAttrs: {
-+  pname = "gdm";
++  pname = "gnome-shell-extensions";
 +  version = "46.2";
 +
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
 +  src = fetchurl {
-+    url = "mirror://gnome/sources/gdm/${lib.versions.major finalAttrs.version}/gdm-${finalAttrs.version}.tar.xz";
-+    hash = "sha256-TuNFQioWU3FQzYQkUM2lKyyoaYS8Ue4gzcAl3PS9Jos=";
++    url = "mirror://gnome/sources/gnome-shell-extensions/${lib.versions.major finalAttrs.version}/gnome-shell-extensions-${finalAttrs.version}.tar.xz";
++    hash = "sha256-1ELp0mklEl/yFaXBNCkElWVTgHQdqvuzejqZ1vDH2G8=";
 +  };
 +
-+  mesonFlags = [
-+    "-Dgdm-xsession=true"
-+    # TODO: Setup a default-path? https://gitlab.gnome.org/GNOME/gdm/-/blob/6fc40ac6aa37c8ad87c32f0b1a5d813d34bf7770/meson_options.txt#L6
-+    "-Dinitial-vt=${finalAttrs.passthru.initialVT}"
-+    "-Dudev-dir=${placeholder "out"}/lib/udev/rules.d"
-+    "-Dsystemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
-+    "-Dsystemduserunitdir=${placeholder "out"}/lib/systemd/user"
-+    "--sysconfdir=/etc"
-+    "--localstatedir=/var"
++  patches = [
++    (substituteAll {
++      src = ./fix_gmenu.patch;
++      gmenu_path = "${gnome-menus}/lib/girepository-1.0";
++    })
++    (substituteAll {
++      src = ./fix_gtop.patch;
++      gtop_path = "${libgtop}/lib/girepository-1.0";
++    })
 +  ];
 +
 +  nativeBuildInputs = [
-+    dconf
-+    glib # for glib-compile-schemas
-+    itstool
 +    meson
 +    ninja
 +    pkg-config
-+    gobject-introspection
-+  ];
-+
-+  buildInputs = [
-+    accountsservice
-+    audit
++    gettext
 +    glib
-+    json-glib
-+    gtk3
-+    keyutils
-+    libX11
-+    libcanberra-gtk3
-+    libgudev
-+    libselinux
-+    pam
-+    plymouth
-+    systemd
-+    xorg.libXdmcp
 +  ];
 +
-+  patches = [
-+    # GDM fails to find g-s with the following error in the journal.
-+    # gdm-x-session[976]: dbus-run-session: failed to exec 'gnome-session': No such file or directory
-+    # https://gitlab.gnome.org/GNOME/gdm/-/merge_requests/92
-+    (fetchpatch {
-+      url = "https://gitlab.gnome.org/GNOME/gdm/-/commit/ccecd9c975d04da80db4cd547b67a1a94fa83292.patch";
-+      hash = "sha256-5hKS9wjjhuSAYwXct5vS0dPbmPRIINJoLC0Zm1naz6Q=";
-+      revert = true;
-+    })
++  mesonFlags = [ "-Dextension_set=all" ];
 +
-+    # Change hardcoded paths to nix store paths.
-+    (substituteAll {
-+      src = ./fix-paths.patch;
-+      inherit
-+        coreutils
-+        plymouth
-+        xorgserver
-+        xwayland
-+        dbus
-+        ;
-+    })
++  preFixup = ''
++    # Since we do not install the schemas to central location,
++    # let’s link them to where extensions installed
++    # through the extension portal would look for them.
++    # Adapted from export-zips.sh in the source.
 +
-+    # The following patches implement certain environment variables in GDM which are set by
-+    # the gdm configuration module (nixos/modules/services/x11/display-managers/gdm.nix).
++    extensiondir=$out/share/gnome-shell/extensions
++    schemadir=${glib.makeSchemaPath "$out" "$name"}
 +
-+    ./gdm-x-session_extra_args.patch
++    for f in $extensiondir/*; do
++      name=$(basename "''${f%%@*}")
++      schema=$schemadir/org.gnome.shell.extensions.$name.gschema.xml
++      schemas_compiled=$schemadir/gschemas.compiled
 +
-+    # Allow specifying a wrapper for running the session command.
-+    ./gdm-x-session_session-wrapper.patch
-+
-+    # Forwards certain environment variables to the gdm-x-session child process
-+    # to ensure that the above two patches actually work.
-+    ./gdm-session-worker_forward-vars.patch
-+
-+    # Set up the environment properly when launching sessions
-+    # https://github.com/NixOS/nixpkgs/issues/48255
-+    ./reset-environment.patch
-+  ];
-+
-+  postPatch = ''
-+    # Upstream checks some common paths to find an `X` binary. We already know it.
-+    echo #!/bin/sh > build-aux/find-x-server.sh
-+    echo "echo ${lib.getBin xorg.xorgserver}/bin/X" >> build-aux/find-x-server.sh
-+    patchShebangs build-aux/find-x-server.sh
-+  '';
-+
-+  preInstall = ''
-+    install -D ${override} "$DESTDIR/$out/share/glib-2.0/schemas/org.gnome.login-screen.gschema.override"
-+  '';
-+
-+  postInstall = ''
-+    # Move stuff from DESTDIR to proper location.
-+    for o in $(getAllOutputNames); do
-+        # debug is created later by _separateDebugInfo hook.
-+        if [[ "$o" = "debug" ]]; then continue; fi
-+        mv "$DESTDIR''${!o}" "$(dirname "''${!o}")"
++      if [[ -f $schema ]]; then
++        mkdir "$f/schemas"
++        ln -s "$schema" "$f/schemas"
++        ln -s "$schemas_compiled" "$f/schemas"
++      fi
 +    done
-+
-+    mv "$DESTDIR/etc" "$out"
-+
-+    # Ensure we did not forget to install anything.
-+    rmdir --parents --ignore-fail-on-non-empty "$DESTDIR${builtins.storeDir}"
-+    ! test -e "$DESTDIR"
-+
-+    # We are setting DESTDIR so the post-install script does not compile the schemas.
-+    glib-compile-schemas "$out/share/glib-2.0/schemas"
 +  '';
-+
-+  env = {
-+    # HACK: We want to install configuration files to $out/etc
-+    # but GDM should read them from /etc on a NixOS system.
-+    # With autotools, it was possible to override Make variables
-+    # at install time but Meson does not support this
-+    # so we need to convince it to install all files to a temporary
-+    # location using DESTDIR and then move it to proper one in postInstall.
-+    DESTDIR = "dest";
-+  };
-+
-+  separateDebugInfo = true;
 +
 +  passthru = {
-+    updateScript = gnome.updateScript { packageName = "gdm"; };
-+
-+    # Used in GDM NixOS module
-+    # Don't remove.
-+    initialVT = "7";
-+    dconfDb = "${finalAttrs.finalPackage}/share/gdm/greeter-dconf-defaults";
-+    dconfProfile = "user-db:user\nfile-db:${finalAttrs.passthru.dconfDb}";
-+
-+    tests = {
-+      profile = runCommand "gdm-profile-test" { } ''
-+        if test "${finalAttrs.passthru.dconfProfile}" != "$(cat ${finalAttrs.finalPackage}/share/dconf/profile/gdm)"; then
-+          echo "GDM dconf profile changed, please update gdm.nix"
-+          exit 1
-+        fi
-+        touch $out
-+      '';
-+    };
++    updateScript = gnome.updateScript { packageName = "gnome-shell-extensions"; };
 +  };
 +
 +  meta = with lib; {
-+    description = "Program that manages graphical display servers and handles graphical user logins";
-+    homepage = "https://gitlab.gnome.org/GNOME/gdm";
-+    license = licenses.gpl2Plus;
++    homepage = "https://gitlab.gnome.org/GNOME/gnome-shell-extensions";
++    description = "Modify and extend GNOME Shell functionality and behavior";
 +    maintainers = teams.gnome.members;
++    license = licenses.gpl2Plus;
 +    platforms = platforms.linux;
 +  };
 +})
-diff --git a/pkgs/by-name/gd/gdm/reset-environment.patch b/pkgs/by-name/gd/gdm/reset-environment.patch
-new file mode 100644
-index 000000000000..61defd9c4bc2
---- /dev/null
-+++ b/pkgs/by-name/gd/gdm/reset-environment.patch
-@@ -0,0 +1,20 @@
-+--- a/daemon/gdm-wayland-session.c
-++++ b/daemon/gdm-wayland-session.c
-+@@ -285,6 +285,7 @@ spawn_session (State        *state,
-+                                                     "WAYLAND_DISPLAY",
-+                                                     "WAYLAND_SOCKET",
-+                                                     "GNOME_SHELL_SESSION_MODE",
-++                                                    "__NIXOS_SET_ENVIRONMENT_DONE",
-+                                                     NULL };
-+ 
-+         g_debug ("Running wayland session");
-+--- a/daemon/gdm-x-session.c
-++++ b/daemon/gdm-x-session.c
-+@@ -610,6 +610,7 @@ spawn_session (State        *state,
-+                                                      "WAYLAND_DISPLAY",
-+                                                      "WAYLAND_SOCKET",
-+                                                      "GNOME_SHELL_SESSION_MODE",
-++                                                     "__NIXOS_SET_ENVIRONMENT_DONE",
-+                                                      NULL };
-+ 
-+         g_debug ("Running X session");
-diff --git a/pkgs/desktops/gnome/core/gdm/default.nix b/pkgs/desktops/gnome/core/gdm/default.nix
+diff --git a/pkgs/by-name/gn/gnome-tweaks/package.nix b/pkgs/by-name/gn/gnome-tweaks/package.nix
+index 3bbe91007b6d..0e3e44f345d5 100644
+--- a/pkgs/by-name/gn/gnome-tweaks/package.nix
++++ b/pkgs/by-name/gn/gnome-tweaks/package.nix
+@@ -8,6 +8,7 @@
+ , glib
+ , gnome
+ , gnome-desktop
++, gnome-shell-extensions
+ , gobject-introspection
+ , gsettings-desktop-schemas
+ , gtk4
+@@ -50,7 +51,7 @@ python3Packages.buildPythonApplication rec {
+     gnome.gnome-settings-daemon
+     gnome.gnome-shell
+     # Makes it possible to select user themes through the `user-theme` extension
+-    gnome.gnome-shell-extensions
++    gnome-shell-extensions
+     gnome.mutter
+     gsettings-desktop-schemas
+     gtk4
+diff --git a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix b/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
 deleted file mode 100644
-index 23d1a317167f..000000000000
---- a/pkgs/desktops/gnome/core/gdm/default.nix
+index cb5feb26e408..000000000000
+--- a/pkgs/desktops/gnome/core/gnome-shell-extensions/default.nix
 +++ /dev/null
-@@ -1,207 +0,0 @@
+@@ -1,82 +0,0 @@
 -{
 -  lib,
 -  stdenv,
 -  fetchurl,
--  fetchpatch,
--  substituteAll,
 -  meson,
 -  ninja,
+-  gettext,
 -  pkg-config,
+-  libgtop,
 -  glib,
--  json-glib,
--  itstool,
--  xorg,
--  accountsservice,
--  libX11,
 -  gnome,
--  systemd,
--  dconf,
--  gtk3,
--  libcanberra-gtk3,
--  pam,
--  libgudev,
--  libselinux,
--  keyutils,
--  audit,
--  gobject-introspection,
--  plymouth,
--  coreutils,
--  xorgserver,
--  xwayland,
--  dbus,
--  nixos-icons,
--  runCommand,
+-  gnome-menus,
+-  substituteAll,
 -}:
 -
--let
--
--  override = substituteAll {
--    src = ./org.gnome.login-screen.gschema.override;
--    icon = "${nixos-icons}/share/icons/hicolor/scalable/apps/nix-snowflake-white.svg";
--  };
--
--in
--
 -stdenv.mkDerivation (finalAttrs: {
--  pname = "gdm";
+-  pname = "gnome-shell-extensions";
 -  version = "46.2";
 -
--  outputs = [
--    "out"
--    "dev"
--  ];
--
 -  src = fetchurl {
--    url = "mirror://gnome/sources/gdm/${lib.versions.major finalAttrs.version}/gdm-${finalAttrs.version}.tar.xz";
--    hash = "sha256-TuNFQioWU3FQzYQkUM2lKyyoaYS8Ue4gzcAl3PS9Jos=";
+-    url = "mirror://gnome/sources/gnome-shell-extensions/${lib.versions.major finalAttrs.version}/gnome-shell-extensions-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-1ELp0mklEl/yFaXBNCkElWVTgHQdqvuzejqZ1vDH2G8=";
 -  };
 -
--  mesonFlags = [
--    "-Dgdm-xsession=true"
--    # TODO: Setup a default-path? https://gitlab.gnome.org/GNOME/gdm/-/blob/6fc40ac6aa37c8ad87c32f0b1a5d813d34bf7770/meson_options.txt#L6
--    "-Dinitial-vt=${finalAttrs.passthru.initialVT}"
--    "-Dudev-dir=${placeholder "out"}/lib/udev/rules.d"
--    "-Dsystemdsystemunitdir=${placeholder "out"}/lib/systemd/system"
--    "-Dsystemduserunitdir=${placeholder "out"}/lib/systemd/user"
--    "--sysconfdir=/etc"
--    "--localstatedir=/var"
+-  patches = [
+-    (substituteAll {
+-      src = ./fix_gmenu.patch;
+-      gmenu_path = "${gnome-menus}/lib/girepository-1.0";
+-    })
+-    (substituteAll {
+-      src = ./fix_gtop.patch;
+-      gtop_path = "${libgtop}/lib/girepository-1.0";
+-    })
 -  ];
 -
 -  nativeBuildInputs = [
--    dconf
--    glib # for glib-compile-schemas
--    itstool
 -    meson
 -    ninja
 -    pkg-config
--    gobject-introspection
--  ];
--
--  buildInputs = [
--    accountsservice
--    audit
+-    gettext
 -    glib
--    json-glib
--    gtk3
--    keyutils
--    libX11
--    libcanberra-gtk3
--    libgudev
--    libselinux
--    pam
--    plymouth
--    systemd
--    xorg.libXdmcp
 -  ];
 -
--  patches = [
--    # GDM fails to find g-s with the following error in the journal.
--    # gdm-x-session[976]: dbus-run-session: failed to exec 'gnome-session': No such file or directory
--    # https://gitlab.gnome.org/GNOME/gdm/-/merge_requests/92
--    (fetchpatch {
--      url = "https://gitlab.gnome.org/GNOME/gdm/-/commit/ccecd9c975d04da80db4cd547b67a1a94fa83292.patch";
--      hash = "sha256-5hKS9wjjhuSAYwXct5vS0dPbmPRIINJoLC0Zm1naz6Q=";
--      revert = true;
--    })
+-  mesonFlags = [ "-Dextension_set=all" ];
 -
--    # Change hardcoded paths to nix store paths.
--    (substituteAll {
--      src = ./fix-paths.patch;
--      inherit
--        coreutils
--        plymouth
--        xorgserver
--        xwayland
--        dbus
--        ;
--    })
+-  preFixup = ''
+-    # Since we do not install the schemas to central location,
+-    # let’s link them to where extensions installed
+-    # through the extension portal would look for them.
+-    # Adapted from export-zips.sh in the source.
 -
--    # The following patches implement certain environment variables in GDM which are set by
--    # the gdm configuration module (nixos/modules/services/x11/display-managers/gdm.nix).
+-    extensiondir=$out/share/gnome-shell/extensions
+-    schemadir=${glib.makeSchemaPath "$out" "$name"}
 -
--    ./gdm-x-session_extra_args.patch
+-    for f in $extensiondir/*; do
+-      name=$(basename "''${f%%@*}")
+-      schema=$schemadir/org.gnome.shell.extensions.$name.gschema.xml
+-      schemas_compiled=$schemadir/gschemas.compiled
 -
--    # Allow specifying a wrapper for running the session command.
--    ./gdm-x-session_session-wrapper.patch
--
--    # Forwards certain environment variables to the gdm-x-session child process
--    # to ensure that the above two patches actually work.
--    ./gdm-session-worker_forward-vars.patch
--
--    # Set up the environment properly when launching sessions
--    # https://github.com/NixOS/nixpkgs/issues/48255
--    ./reset-environment.patch
--  ];
--
--  postPatch = ''
--    # Upstream checks some common paths to find an `X` binary. We already know it.
--    echo #!/bin/sh > build-aux/find-x-server.sh
--    echo "echo ${lib.getBin xorg.xorgserver}/bin/X" >> build-aux/find-x-server.sh
--    patchShebangs build-aux/find-x-server.sh
--  '';
--
--  preInstall = ''
--    install -D ${override} "$DESTDIR/$out/share/glib-2.0/schemas/org.gnome.login-screen.gschema.override"
--  '';
--
--  postInstall = ''
--    # Move stuff from DESTDIR to proper location.
--    for o in $(getAllOutputNames); do
--        # debug is created later by _separateDebugInfo hook.
--        if [[ "$o" = "debug" ]]; then continue; fi
--        mv "$DESTDIR''${!o}" "$(dirname "''${!o}")"
+-      if [[ -f $schema ]]; then
+-        mkdir "$f/schemas"
+-        ln -s "$schema" "$f/schemas"
+-        ln -s "$schemas_compiled" "$f/schemas"
+-      fi
 -    done
--
--    mv "$DESTDIR/etc" "$out"
--
--    # Ensure we did not forget to install anything.
--    rmdir --parents --ignore-fail-on-non-empty "$DESTDIR${builtins.storeDir}"
--    ! test -e "$DESTDIR"
--
--    # We are setting DESTDIR so the post-install script does not compile the schemas.
--    glib-compile-schemas "$out/share/glib-2.0/schemas"
 -  '';
--
--  env = {
--    # HACK: We want to install configuration files to $out/etc
--    # but GDM should read them from /etc on a NixOS system.
--    # With autotools, it was possible to override Make variables
--    # at install time but Meson does not support this
--    # so we need to convince it to install all files to a temporary
--    # location using DESTDIR and then move it to proper one in postInstall.
--    DESTDIR = "dest";
--  };
--
--  separateDebugInfo = true;
 -
 -  passthru = {
 -    updateScript = gnome.updateScript {
--      packageName = "gdm";
--      attrPath = "gnome.gdm";
--    };
--
--    # Used in GDM NixOS module
--    # Don't remove.
--    initialVT = "7";
--    dconfDb = "${finalAttrs.finalPackage}/share/gdm/greeter-dconf-defaults";
--    dconfProfile = "user-db:user\nfile-db:${finalAttrs.passthru.dconfDb}";
--
--    tests = {
--      profile = runCommand "gdm-profile-test" { } ''
--        if test "${finalAttrs.passthru.dconfProfile}" != "$(cat ${finalAttrs.finalPackage}/share/dconf/profile/gdm)"; then
--          echo "GDM dconf profile changed, please update gdm.nix"
--          exit 1
--        fi
--        touch $out
--      '';
+-      packageName = "gnome-shell-extensions";
+-      attrPath = "gnome.gnome-shell-extensions";
 -    };
 -  };
 -
 -  meta = with lib; {
--    description = "Program that manages graphical display servers and handles graphical user logins";
--    homepage = "https://gitlab.gnome.org/GNOME/gdm";
--    license = licenses.gpl2Plus;
+-    homepage = "https://gitlab.gnome.org/GNOME/gnome-shell-extensions";
+-    description = "Modify and extend GNOME Shell functionality and behavior";
 -    maintainers = teams.gnome.members;
+-    license = licenses.gpl2Plus;
 -    platforms = platforms.linux;
 -  };
 -})
-diff --git a/pkgs/desktops/gnome/core/gdm/fix-paths.patch b/pkgs/desktops/gnome/core/gdm/fix-paths.patch
+diff --git a/pkgs/desktops/gnome/core/gnome-shell-extensions/fix_gmenu.patch b/pkgs/desktops/gnome/core/gnome-shell-extensions/fix_gmenu.patch
 deleted file mode 100644
-index 4ad417285f27..000000000000
---- a/pkgs/desktops/gnome/core/gdm/fix-paths.patch
+index 1254f532d611..000000000000
+--- a/pkgs/desktops/gnome/core/gnome-shell-extensions/fix_gmenu.patch
 +++ /dev/null
-@@ -1,93 +0,0 @@
--diff --git a/daemon/gdm-local-display-factory.c b/daemon/gdm-local-display-factory.c
--index f2d8e155b..54b998826 100644
----- a/daemon/gdm-local-display-factory.c
--+++ b/daemon/gdm-local-display-factory.c
--@@ -245,9 +245,9 @@ struct GdmDisplayServerConfiguration {
--         const char *session_type;
-- } display_server_configuration[] = {
-- #ifdef ENABLE_WAYLAND_SUPPORT
---        { "wayland", GDM_KEY_WAYLAND_ENABLE, "/usr/bin/Xwayland", "wayland" },
--+        { "wayland", GDM_KEY_WAYLAND_ENABLE, "@xwayland@/bin/Xwayland", "wayland" },
-- #endif
---        { "xorg", GDM_KEY_XORG_ENABLE, "/usr/bin/Xorg", "x11" },
--+        { "xorg", GDM_KEY_XORG_ENABLE, "@xorgserver@/bin/Xorg", "x11" },
--         { NULL, NULL, NULL },
-- };
+@@ -1,22 +0,0 @@
+-diff --git a/extensions/apps-menu/extension.js b/extensions/apps-menu/extension.js
+-index 6eb58f1..28e1195 100644
+---- a/extensions/apps-menu/extension.js
+-+++ b/extensions/apps-menu/extension.js
+-@@ -10,7 +10,7 @@ import Atk from 'gi://Atk';
+- import Clutter from 'gi://Clutter';
+- import Gio from 'gi://Gio';
+- import GLib from 'gi://GLib';
+--import GMenu from 'gi://GMenu';
+-+import GIRepository from 'gi://GIRepository';
+- import GObject from 'gi://GObject';
+- import Gtk from 'gi://Gtk';
+- import Meta from 'gi://Meta';
+-@@ -25,6 +25,8 @@ import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+- import * as PanelMenu from 'resource:///org/gnome/shell/ui/panelMenu.js';
+- import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
 - 
--diff --git a/daemon/gdm-manager.c b/daemon/gdm-manager.c
--index fc5aef6ac..c61e0046b 100644
----- a/daemon/gdm-manager.c
--+++ b/daemon/gdm-manager.c
--@@ -151,7 +151,7 @@ plymouth_is_running (void)
--         GError  *error;
+-+GIRepository.Repository.prepend_search_path('@gmenu_path@');
+-+const {default: GMenu} = await import('gi://GMenu');
+- const appSys = Shell.AppSystem.get_default();
 - 
--         error = NULL;
---        res = g_spawn_command_line_sync ("plymouth --ping",
--+        res = g_spawn_command_line_sync ("@plymouth@/bin/plymouth --ping",
--                                          NULL, NULL, &status, &error);
--         if (! res) {
--                 g_debug ("Could not ping plymouth: %s", error->message);
--@@ -169,7 +169,7 @@ plymouth_prepare_for_transition (void)
--         GError  *error;
-- 
--         error = NULL;
---        res = g_spawn_command_line_sync ("plymouth deactivate",
--+        res = g_spawn_command_line_sync ("@plymouth@/bin/plymouth deactivate",
--                                          NULL, NULL, NULL, &error);
--         if (! res) {
--                 g_warning ("Could not deactivate plymouth: %s", error->message);
--@@ -184,7 +184,7 @@ plymouth_quit_with_transition (void)
--         GError  *error;
-- 
--         error = NULL;
---        res = g_spawn_command_line_async ("plymouth quit --retain-splash", &error);
--+        res = g_spawn_command_line_async ("@plymouth@/bin/plymouth quit --retain-splash", &error);
--         if (! res) {
--                 g_warning ("Could not quit plymouth: %s", error->message);
--                 g_error_free (error);
--@@ -200,7 +200,7 @@ plymouth_quit_without_transition (void)
--         GError  *error;
-- 
--         error = NULL;
---        res = g_spawn_command_line_async ("plymouth quit", &error);
--+        res = g_spawn_command_line_async ("@plymouth@/bin/plymouth quit", &error);
--         if (! res) {
--                 g_warning ("Could not quit plymouth: %s", error->message);
--                 g_error_free (error);
--diff --git a/daemon/gdm-session.c b/daemon/gdm-session.c
--index a4c4b2dcf..67416b204 100644
----- a/daemon/gdm-session.c
--+++ b/daemon/gdm-session.c
--@@ -3193,16 +3193,16 @@ gdm_session_start_session (GdmSession *self,
--                  */
--                 if (run_launcher) {
--                         if (is_x11) {
---                                program = g_strdup_printf (LIBEXECDIR "/gdm-x-session %s\"dbus-run-session -- %s\"",
--+                                program = g_strdup_printf (LIBEXECDIR "/gdm-x-session %s\"@dbus@/bin/dbus-run-session --dbus-daemon=@dbus@/bin/dbus-daemon -- %s\"",
--                                                            register_session ? "--register-session " : "",
--                                                            self->selected_program);
--                         } else {
---                                program = g_strdup_printf (LIBEXECDIR "/gdm-wayland-session %s\"dbus-run-session -- %s\"",
--+                                program = g_strdup_printf (LIBEXECDIR "/gdm-wayland-session %s\"@dbus@/bin/dbus-run-session --dbus-daemon=@dbus@/bin/dbus-daemon -- %s\"",
--                                                            register_session ? "--register-session " : "",
--                                                            self->selected_program);
--                         }
--                 } else {
---                        program = g_strdup_printf ("dbus-run-session -- %s",
--+                        program = g_strdup_printf ("@dbus@/bin/dbus-run-session --dbus-daemon=@dbus@/bin/dbus-daemon -- %s",
--                                                    self->selected_program);
--                 }
--         }
--diff --git a/data/gdm.service.in b/data/gdm.service.in
--index 17e8a8de8..afc709778 100644
----- a/data/gdm.service.in
--+++ b/data/gdm.service.in
--@@ -26,7 +26,7 @@ Restart=always
-- IgnoreSIGPIPE=no
-- BusName=org.gnome.DisplayManager
-- EnvironmentFile=-${LANG_CONFIG_FILE}
---ExecReload=/bin/kill -SIGHUP $MAINPID
--+ExecReload=@coreutils@/bin/kill -SIGHUP $MAINPID
-- KeyringMode=shared
-- 
-- [Install]
-diff --git a/pkgs/desktops/gnome/core/gdm/gdm-session-worker_forward-vars.patch b/pkgs/desktops/gnome/core/gdm/gdm-session-worker_forward-vars.patch
+- const APPLICATION_ICON_SIZE = 32;
+diff --git a/pkgs/desktops/gnome/core/gnome-shell-extensions/fix_gtop.patch b/pkgs/desktops/gnome/core/gnome-shell-extensions/fix_gtop.patch
 deleted file mode 100644
-index 401b6aea0c28..000000000000
---- a/pkgs/desktops/gnome/core/gdm/gdm-session-worker_forward-vars.patch
+index 61c90f184d1e..000000000000
+--- a/pkgs/desktops/gnome/core/gnome-shell-extensions/fix_gtop.patch
 +++ /dev/null
-@@ -1,31 +0,0 @@
--diff --git a/daemon/gdm-session-worker.c b/daemon/gdm-session-worker.c
--index 9ef4c5b..94da834 100644
----- a/daemon/gdm-session-worker.c
--+++ b/daemon/gdm-session-worker.c
--@@ -1515,6 +1515,16 @@ gdm_session_worker_load_env_d (GdmSessionWorker *worker)
--         g_object_unref (dir);
-- }
+@@ -1,25 +0,0 @@
+-diff --git a/extensions/system-monitor/extension.js b/extensions/system-monitor/extension.js
+-index 37d2eb1..232d0d5 100644
+---- a/extensions/system-monitor/extension.js
+-+++ b/extensions/system-monitor/extension.js
+-@@ -6,9 +6,9 @@
 - 
--+static void
--+gdm_session_worker_forward_var (GdmSessionWorker *worker, char const *var)
--+{
--+        char const *value = g_getenv(var);
--+        if (value != NULL) {
--+                g_debug ("forwarding %s= %s", var, value);
--+                gdm_session_worker_set_environment_variable(worker, var, value);
--+        }
--+}
+- import Clutter from 'gi://Clutter';
+- import Gio from 'gi://Gio';
+-+import GIRepository from "gi://GIRepository";
+- import GLib from 'gi://GLib';
+- import GObject from 'gi://GObject';
+--import GTop from 'gi://GTop';
+- import Pango from 'gi://Pango';
+- import Shell from 'gi://Shell';
+- import St from 'gi://St';
+-@@ -19,6 +19,9 @@ import * as PopupMenu from 'resource:///org/gnome/shell/ui/popupMenu.js';
+- 
+- import * as Main from 'resource:///org/gnome/shell/ui/main.js';
+- 
+-+GIRepository.Repository.prepend_search_path('@gtop_path@');
+-+const GTop = (await import("gi://GTop")).default;
 -+
-- static gboolean
-- gdm_session_worker_accredit_user (GdmSessionWorker  *worker,
--                                   GError           **error)
--@@ -1559,6 +1569,9 @@ gdm_session_worker_accredit_user (GdmSessionWorker  *worker,
--                 goto out;
--         }
+- const THRESHOLD_HIGH = 0.80;
 - 
--+        gdm_session_worker_forward_var(worker, "GDM_X_SERVER_EXTRA_ARGS");
--+        gdm_session_worker_forward_var(worker, "GDM_X_SESSION_WRAPPER");
--+
--         gdm_session_worker_update_environment_from_passwd_info (worker,
--                                                                 uid,
--                                                                 gid,
-diff --git a/pkgs/desktops/gnome/core/gdm/gdm-x-session_extra_args.patch b/pkgs/desktops/gnome/core/gdm/gdm-x-session_extra_args.patch
-deleted file mode 100644
-index 66071aa4af80..000000000000
---- a/pkgs/desktops/gnome/core/gdm/gdm-x-session_extra_args.patch
-+++ /dev/null
-@@ -1,38 +0,0 @@
--diff --git a/daemon/gdm-x-session.c.orig b/daemon/gdm-x-session.c
--index d835b34..1f4b7f1 100644
----- a/daemon/gdm-x-session.c.orig
--+++ b/daemon/gdm-x-session.c
--@@ -211,6 +211,7 @@ spawn_x_server (State        *state,
--         char     *vt_string = NULL;
--         char     *display_number;
--         gsize     display_number_size;
--+        gchar   **xserver_extra_args = NULL;
-- 
--         auth_file = prepare_auth_file ();
-- 
--@@ -285,6 +286,17 @@ spawn_x_server (State        *state,
--         if (state->debug_enabled) {
--                 g_ptr_array_add (arguments, "-core");
--         }
--+
--+        if (g_getenv ("GDM_X_SERVER_EXTRA_ARGS") != NULL) {
--+                g_debug ("using GDM_X_SERVER_EXTRA_ARGS: %s", g_getenv("GDM_X_SERVER_EXTRA_ARGS"));
--+                xserver_extra_args = g_strsplit(g_getenv("GDM_X_SERVER_EXTRA_ARGS"), " ", -1);
--+                for (gchar **extra_arg = xserver_extra_args; *extra_arg; extra_arg++) {
--+                        if (strlen(*extra_arg) < 1) continue;
--+			g_debug ("adding: %s", *extra_arg);
--+                        g_ptr_array_add (arguments, *extra_arg);
--+                }
--+        }
--+
--         g_ptr_array_add (arguments, NULL);
-- 
--         subprocess = g_subprocess_launcher_spawnv (launcher,
--@@ -332,6 +344,7 @@ spawn_x_server (State        *state,
-- 
--         is_running = TRUE;
-- out:
--+	g_strfreev(xserver_extra_args);
--         g_clear_pointer (&auth_file, g_free);
--         g_clear_object (&data_stream);
--         g_clear_object (&subprocess);
-diff --git a/pkgs/desktops/gnome/core/gdm/gdm-x-session_session-wrapper.patch b/pkgs/desktops/gnome/core/gdm/gdm-x-session_session-wrapper.patch
-deleted file mode 100644
-index 58481f0730fa..000000000000
---- a/pkgs/desktops/gnome/core/gdm/gdm-x-session_session-wrapper.patch
-+++ /dev/null
-@@ -1,40 +0,0 @@
--diff --git a/daemon/gdm-x-session.c b/daemon/gdm-x-session.c
--index 88fe96f..b1b140a 100644
----- a/daemon/gdm-x-session.c
--+++ b/daemon/gdm-x-session.c
--@@ -664,18 +664,34 @@ spawn_session (State        *state,
--                                                           state->session_command,
--                                                           NULL);
--         } else {
--+                char const *session_wrapper;
--+                char *eff_session_command;
--                 int ret;
--                 char **argv;
-- 
---                ret = g_shell_parse_argv (state->session_command,
--+                session_wrapper = g_getenv("GDM_X_SESSION_WRAPPER");
--+                if (session_wrapper != NULL) {
--+                        char *quoted_wrapper = g_shell_quote(session_wrapper);
--+                        eff_session_command = g_strjoin(" ", quoted_wrapper, state->session_command, NULL);
--+                        g_free(quoted_wrapper);
--+                } else {
--+                        eff_session_command = state->session_command;
--+                }
--+
--+                ret = g_shell_parse_argv (eff_session_command,
--                                           NULL,
--                                           &argv,
--                                           &error);
-- 
--+                if (session_wrapper != NULL) {
--+                        g_free(eff_session_command);
--+                }
--+
--                 if (!ret) {
--                         g_debug ("could not parse session arguments: %s", error->message);
--                         goto out;
--                 }
--+
--                 subprocess = g_subprocess_launcher_spawnv (launcher,
--                                                            (const char * const *) argv,
--                                                            &error);
-diff --git a/pkgs/desktops/gnome/core/gdm/org.gnome.login-screen.gschema.override b/pkgs/desktops/gnome/core/gdm/org.gnome.login-screen.gschema.override
-deleted file mode 100644
-index 8c17f494b0f2..000000000000
---- a/pkgs/desktops/gnome/core/gdm/org.gnome.login-screen.gschema.override
-+++ /dev/null
-@@ -1,2 +0,0 @@
--[org.gnome.login-screen]
--logo='@icon@'
-diff --git a/pkgs/desktops/gnome/core/gdm/reset-environment.patch b/pkgs/desktops/gnome/core/gdm/reset-environment.patch
-deleted file mode 100644
-index 61defd9c4bc2..000000000000
---- a/pkgs/desktops/gnome/core/gdm/reset-environment.patch
-+++ /dev/null
-@@ -1,20 +0,0 @@
----- a/daemon/gdm-wayland-session.c
--+++ b/daemon/gdm-wayland-session.c
--@@ -285,6 +285,7 @@ spawn_session (State        *state,
--                                                     "WAYLAND_DISPLAY",
--                                                     "WAYLAND_SOCKET",
--                                                     "GNOME_SHELL_SESSION_MODE",
--+                                                    "__NIXOS_SET_ENVIRONMENT_DONE",
--                                                     NULL };
-- 
--         g_debug ("Running wayland session");
----- a/daemon/gdm-x-session.c
--+++ b/daemon/gdm-x-session.c
--@@ -610,6 +610,7 @@ spawn_session (State        *state,
--                                                      "WAYLAND_DISPLAY",
--                                                      "WAYLAND_SOCKET",
--                                                      "GNOME_SHELL_SESSION_MODE",
--+                                                     "__NIXOS_SET_ENVIRONMENT_DONE",
--                                                      NULL };
-- 
--         g_debug ("Running X session");
+- // adapted from load-graph.cpp in gnome-system-monitor
 diff --git a/pkgs/desktops/gnome/default.nix b/pkgs/desktops/gnome/default.nix
-index 8714314df445..b0c36527ca80 100644
+index b0c36527ca80..a1aad906e97c 100644
 --- a/pkgs/desktops/gnome/default.nix
 +++ b/pkgs/desktops/gnome/default.nix
-@@ -22,8 +22,6 @@ in
+@@ -34,8 +34,6 @@ in
  
-   caribou = callPackage ./core/caribou { };
+   gnome-shell = callPackage ./core/gnome-shell { };
  
--  gdm = callPackage ./core/gdm { };
+-  gnome-shell-extensions = callPackage ./core/gnome-shell-extensions { };
 -
-   gnome-bluetooth = callPackage ./core/gnome-bluetooth { };
+   gnome-settings-daemon = callPackage ./core/gnome-settings-daemon { };
  
-   gnome-bluetooth_1_0 = callPackage ./core/gnome-bluetooth/1.0 { };
-@@ -112,6 +110,7 @@ in
-   file-roller = lib.warn "The ‘gnome.file-roller’ was moved to top-level. Please use ‘pkgs.file-roller’ directly." pkgs.file-roller; # Added on 2024-06-13.
-   five-or-more = lib.warn "The ‘gnome.five-or-more’ was moved to top-level. Please use ‘pkgs.five-or-more’ directly." pkgs.five-or-more; # Added on 2024-08-11.
-   four-in-a-row = lib.warn "The ‘gnome.four-in-a-row’ was moved to top-level. Please use ‘pkgs.four-in-a-row’ directly." pkgs.four-in-a-row; # Added on 2024-08-11.
-+  gdm = lib.warn "The ‘gnome.gdm’ was moved to top-level. Please use ‘pkgs.gdm’ directly." pkgs.gdm; # Added on 2024-08-11.
-   geary = lib.warn "The ‘gnome.geary’ was moved to top-level. Please use ‘pkgs.geary’ directly." pkgs.geary; # Added on 2024-06-22.
-   ghex = lib.warn "The ‘gnome.ghex’ was moved to top-level. Please use ‘pkgs.ghex’ directly." pkgs.ghex; # Added on 2024-06-22.
-   gitg = lib.warn "The ‘gnome.gitg’ was moved to top-level. Please use ‘pkgs.gitg’ directly." pkgs.gitg; # Added on 2024-06-22.
+   # Using 43 to match Mutter used in Pantheon
+@@ -144,6 +142,7 @@ in
+   gnome-remote-desktop = lib.warn "The ‘gnome.gnome-remote-desktop’ was moved to top-level. Please use ‘pkgs.gnome-remote-desktop’ directly." pkgs.gnome-remote-desktop; # Added on 2024-08-11.
+   gnome-robots = lib.warn "The ‘gnome.gnome-robots’ was moved to top-level. Please use ‘pkgs.gnome-robots’ directly." pkgs.gnome-robots; # Added on 2024-08-11.
+   gnome-screenshot = lib.warn "The ‘gnome.gnome-screenshot’ was moved to top-level. Please use ‘pkgs.gnome-screenshot’ directly." pkgs.gnome-screenshot; # Added on 2024-06-22.
++  gnome-shell-extensions = lib.warn "The ‘gnome.gnome-shell-extensions’ was moved to top-level. Please use ‘pkgs.gnome-shell-extensions’ directly." pkgs.gnome-shell-extensions; # Added on 2024-08-11.
+   gnome-software = lib.warn "The ‘gnome.gnome-software’ was moved to top-level. Please use ‘pkgs.gnome-software’ directly." pkgs.gnome-software; # Added on 2024-08-11.
+   gnome-sound-recorder = lib.warn "The ‘gnome.gnome-sound-recorder’ was moved to top-level. Please use ‘pkgs.gnome-sound-recorder’ directly." pkgs.gnome-sound-recorder; # Added on 2024-08-11.
+   gnome-sudoku = lib.warn "The ‘gnome.gnome-sudoku’ was moved to top-level. Please use ‘pkgs.gnome-sudoku’ directly." pkgs.gnome-sudoku; # Added on 2024-08-11.

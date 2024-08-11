@@ -1,29 +1,15 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixpkgs-manual: Document `runCommandWith`, refactor `runCommand{,CC,Local}`
-Date: Sun, 11 Aug 2024 15:16:42 +0000
-Message-ID: <333262.rc1713006611@nixpkgs.nixlore.dev>
-In-Reply-To: <333262.rc1713004954@nixpkgs.nixlore.dev>
-References: <333262@nixpkgs.nixlore.dev> <333262.rc1713004954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] emacsPackages.ligo-mode: 1.7.1-unstable-2024-07-17 -> 1.7.0-unstable-2024-08-01
+Date: Sun, 11 Aug 2024 15:27:31 +0000
+Message-ID: <333433.c2282796626@nixpkgs.nixlore.dev>
+In-Reply-To: <333433@nixpkgs.nixlore.dev>
+References: <333433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333262#discussion_r1713006611
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333433#issuecomment-2282796626
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
-> @@ -3,32 +3,118 @@
-> [...]
-> +## `runCommandWith` {#trivial-builder-runCommandWith}
->  
-> -The result of `runCommand name drvAttrs buildCommand` is a derivation that is built by running the specified shell commands.
-> +The function `runCommand` returns a derivation built using the specified command(s), in a specified environment.
->  
-> -By default `runCommand` runs in a stdenv with no compiler environment, whereas [`runCommandCC`](#trivial-builder-runCommandCC) uses the default stdenv, `pkgs.stdenv`.
-> +It is a generalized version of `runCommand*`, whose behaviour is controlled via a single attribute set passed
-> +as the first argument, and allows specifying `stdenv` freely.
-
-We should do cross references, so it is easier to go back and forth between the functions.
-With that i mean links that go in both directions.
-runCommandWith <-> runCommand
+OK to me.

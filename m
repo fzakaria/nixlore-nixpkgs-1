@@ -1,15 +1,22 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] zotero: 6.0.35 -> 7.0
-Date: Sun, 11 Aug 2024 15:39:44 +0000
-Message-ID: <333878.merged.1723390784@nixpkgs.nixlore.dev>
-In-Reply-To: <333878@nixpkgs.nixlore.dev>
-References: <333878@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] lib/licenses: some corrections
+Date: Sun, 11 Aug 2024 15:45:40 +0000
+Message-ID: <333915.rc1713010994@nixpkgs.nixlore.dev>
+In-Reply-To: <333915.rc1713002089@nixpkgs.nixlore.dev>
+References: <333915@nixpkgs.nixlore.dev> <333915.rc1713002089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333878
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333915#discussion_r1713010994
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 3710bfc82cddf17241d122cfa520db2bd68bacfd.
+> diff --git a/lib/licenses.nix b/lib/licenses.nix
+> @@ -878,6 +872,11 @@ lib.mapAttrs mkLicense ({
+>      fullName = "feh License";
+>    };
+>  
+> +  mit-modern = { # Also known as Zsh license
+
+Formatted this section

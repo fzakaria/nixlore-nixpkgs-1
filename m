@@ -1,16 +1,27 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Linux kernels 2024-08-05
-Date: Sun, 11 Aug 2024 16:22:50 +0000
-Message-ID: <332511.c2282811282@nixpkgs.nixlore.dev>
-In-Reply-To: <332511@nixpkgs.nixlore.dev>
-References: <332511@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] castor: 0.14.0 -> 0.17.1
+Date: Sun, 11 Aug 2024 17:37:08 +0000
+Message-ID: <332192.rc1713028668@nixpkgs.nixlore.dev>
+In-Reply-To: <332192.rc1703139730@nixpkgs.nixlore.dev>
+References: <332192@nixpkgs.nixlore.dev> <332192.rc1703139730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332511#issuecomment-2282811282
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332192#discussion_r1713028668
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #333944
+> diff --git a/pkgs/development/php-packages/castor/default.nix b/pkgs/development/php-packages/castor/default.nix
+> @@ -10,28 +9,23 @@
+> [...]
+> -
+> -  vendorHash = "sha256-HfEjwlkozeuT4LDnYwiCu7T0spcf4GLhkd7Kc1VRnro=";
+> +  vendorHash = "sha256-E2NMWuUQXQ96NbKrcFnFGlxWR0tkd56MXk1bCL0N/sE=";
+>  
+>    nativeBuildInputs = [ installShellFiles ];
+>  
+> +  postPatch = ''
+> +    patchShebangs bin/castor
+
+@jtojnar Do you have a clue for this? (since you're into PHP!)

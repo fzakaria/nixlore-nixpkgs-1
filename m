@@ -1,15 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.reorder-python-imports: 3.12.0 -> 3.13.0
-Date: Sun, 11 Aug 2024 17:23:45 +0000
-Message-ID: <333926.merged.1723397025@nixpkgs.nixlore.dev>
-In-Reply-To: <333926@nixpkgs.nixlore.dev>
-References: <333926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] git-bug: add maintainer: sudoforge
+Date: Sun, 11 Aug 2024 17:38:54 +0000
+Message-ID: <333599.merged.1723397934@nixpkgs.nixlore.dev>
+In-Reply-To: <333599@nixpkgs.nixlore.dev>
+References: <333599@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333926
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333599
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dccb64d1673b09787c155a8aee546ff72bef8489.
+Merged into master as 6c0d9920630ef950b395c694eb67827edca08585.

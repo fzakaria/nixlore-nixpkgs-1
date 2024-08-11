@@ -1,21 +1,27 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] signal-desktop: 7.18.0 -> 7.19.0, signal-desktop(aarch64): 7.5.1 -> 7.19.0
-Date: Sun, 11 Aug 2024 12:31:02 +0000
-Message-ID: <333887.c2282744824@nixpkgs.nixlore.dev>
-In-Reply-To: <333887@nixpkgs.nixlore.dev>
-References: <333887@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] singularity-tools: miscellaneous fixes (2nd round)
+Date: Sun, 11 Aug 2024 12:37:49 +0000
+Message-ID: <333843.rc1712978553@nixpkgs.nixlore.dev>
+In-Reply-To: <333843.patch.c2eb0aa56e90@nixpkgs.nixlore.dev>
+References: <333843@nixpkgs.nixlore.dev> <333843.patch.c2eb0aa56e90@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333887#issuecomment-2282744824
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333843#discussion_r1712978553
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is a semi-automatic executed nixpkgs-review with [nixpkgs-review-checks extension](https://github.com/SuperSandro2000/nixpkgs-review-checks). It is checked by a human on a best effort basis and does not build all packages (e.g. lumo, tensorflow or pytorch).
+> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
+> @@ -108,14 +116,14 @@ rec {
+> [...]
+>              # Build /bin and copy across closure
+>              mkdir -p bin ./${builtins.storeDir}
+> -            for f in $(cat $layerClosure) ; do
+> -              cp -ar $f ./$f
+> -            done
+> +            while IFS= read -r f; do
+> +              cp -r "$f" "./$f"
+> +            done < "$layerClosure"
 
-Result of `nixpkgs-review pr 333887` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-1 package built:
-
-- signal-desktop
+`writeClosure` produces line-separated outputs? I guess we should mention this briefly either here or in the nix file

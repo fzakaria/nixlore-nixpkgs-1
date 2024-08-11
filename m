@@ -1,30 +1,61 @@
 From: "jopejoe1" <johannes@joens.email>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] lib/licenses: busl add spdxid
-Date: Sun, 11 Aug 2024 14:07:22 +0000
-Message-ID: <333915.patch.c178b444fa70@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] lib/licenses: correct zsh to mit-modern
+Date: Sun, 11 Aug 2024 14:07:23 +0000
+Message-ID: <333915.patch.0984590b4ebc@nixpkgs.nixlore.dev>
 In-Reply-To: <333915@nixpkgs.nixlore.dev>
 References: <333915@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333915/commits/c178b444fa707858f14c2eb48a9157e8b515b2d4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333915/commits/0984590b4ebc9a7af88df52ed80fe755fbe86544
 X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- lib/licenses.nix | 1 +
- 1 file changed, 1 insertion(+)
+ lib/licenses.nix                            | 11 ++++++-----
+ pkgs/shells/zsh/zsh-completions/default.nix |  2 +-
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
 diff --git a/lib/licenses.nix b/lib/licenses.nix
-index 67744b499d8a..dcadaa7216dc 100644
+index dcadaa7216dc..9f7297303074 100644
 --- a/lib/licenses.nix
 +++ b/lib/licenses.nix
-@@ -229,6 +229,7 @@ lib.mapAttrs mkLicense ({
+@@ -879,6 +879,12 @@ lib.mapAttrs mkLicense ({
+     fullName = "feh License";
    };
  
-   bsl11 = {
-+    spdxId = "BUSL-1.1";
-     fullName = "Business Source License 1.1";
-     url = "https://mariadb.com/bsl11";
-     free = false;
++  mit-modern = {
++    # Also known as Zsh license
++    spdxId = "MIT-Modern-Variant";
++    fullName = "MIT License Modern Variant";
++  };
++
+   mitAdvertising = {
+     spdxId = "MIT-advertising";
+     fullName = "Enlightenment License (e16)";
+@@ -1311,11 +1317,6 @@ lib.mapAttrs mkLicense ({
+     fullName = "zlib License";
+   };
+ 
+-  zsh = {
+-    url = "https://github.com/zsh-users/zsh/blob/master/LICENCE";
+-    fullName = "Zsh License";
+-  };
+-
+   zpl20 = {
+     spdxId = "ZPL-2.0";
+     fullName = "Zope Public License 2.0";
+diff --git a/pkgs/shells/zsh/zsh-completions/default.nix b/pkgs/shells/zsh/zsh-completions/default.nix
+index a32d56bedd1f..0bb2c8726719 100644
+--- a/pkgs/shells/zsh/zsh-completions/default.nix
++++ b/pkgs/shells/zsh/zsh-completions/default.nix
+@@ -27,7 +27,7 @@ stdenv.mkDerivation rec {
+       bsd3
+       isc
+       mit
+-      zsh
++      mit-modern
+     ];
+     platforms = lib.platforms.unix;
+     maintainers = [ lib.maintainers.olejorgenb ];

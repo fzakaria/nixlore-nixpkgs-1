@@ -1,49 +1,92 @@
-From: "rhoriguchi" <rhoriguchi@users.noreply.github.com>
+From: "Ryan Horiguchi" <ryan.horiguchi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] bazecor: 1.4.2 -> 1.4.4
-Date: Sun, 11 Aug 2024 18:34:53 +0000
-Message-ID: <333966@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] bazecor: 1.4.2 -> 1.4.4
+Date: Sun, 11 Aug 2024 18:34:54 +0000
+Message-ID: <333966.patch.f190f6e48815@nixpkgs.nixlore.dev>
+In-Reply-To: <333966@nixpkgs.nixlore.dev>
+References: <333966@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333966
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333966/commits/f190f6e4881546c6c07ecad8d27b34328fbee988
 X-GitHub-Login: rhoriguchi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Udev file was renamed https://github.com/Dygmalab/Bazecor/blob/39fe8f1d93d830faa7f5de0807ea00ef865894d1/src/main/utils/udev.ts#L23
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/bazecor/10-dygma.rules |  4 ----
+ pkgs/by-name/ba/bazecor/60-dygma.rules | 14 ++++++++++++++
+ pkgs/by-name/ba/bazecor/package.nix    | 10 +++++-----
+ 3 files changed, 19 insertions(+), 9 deletions(-)
+ delete mode 100644 pkgs/by-name/ba/bazecor/10-dygma.rules
+ create mode 100644 pkgs/by-name/ba/bazecor/60-dygma.rules
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333966
-base-commit: b4bc024641b3c877bd0ab7b45c34099da8279d53
+diff --git a/pkgs/by-name/ba/bazecor/10-dygma.rules b/pkgs/by-name/ba/bazecor/10-dygma.rules
+deleted file mode 100644
+index 6805e68c0644..000000000000
+--- a/pkgs/by-name/ba/bazecor/10-dygma.rules
++++ /dev/null
+@@ -1,4 +0,0 @@
+-SUBSYSTEMS=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="2201", MODE="0666"
+-SUBSYSTEMS=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="2200", MODE="0666"
+-SUBSYSTEMS=="usb", ATTRS{idVendor}=="35ef", MODE="0666"
+-KERNEL=="hidraw*", ATTRS{idVendor}=="35ef", MODE="0666"
+diff --git a/pkgs/by-name/ba/bazecor/60-dygma.rules b/pkgs/by-name/ba/bazecor/60-dygma.rules
+new file mode 100644
+index 000000000000..64ae68aac5ce
+--- /dev/null
++++ b/pkgs/by-name/ba/bazecor/60-dygma.rules
+@@ -0,0 +1,14 @@
++# Dygma Raise
++SUBSYSTEMS=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="2200", MODE="0660", TAG+="uaccess"
++# bootloader mode
++SUBSYSTEMS=="usb", ATTRS{idVendor}=="1209", ATTRS{idProduct}=="2201", MODE="0660", TAG+="uaccess"
++
++# Dygma USB Keyboards Vendor ID
++SUBSYSTEMS=="usb", ATTRS{idVendor}=="35ef", MODE="0660", TAG+="uaccess"
++# bootloader mode
++SUBSYSTEMS=="usb", ATTRS{idVendor}=="35ef", MODE="0660", TAG+="uaccess"
++
++# Dygma HID Keyboards Vendor ID
++KERNEL=="hidraw*", ATTRS{idVendor}=="35ef", MODE="0660", TAG+="uaccess"
++# bootloader mode
++KERNEL=="hidraw*", ATTRS{idVendor}=="35ef", MODE="0660", TAG+="uaccess"
+diff --git a/pkgs/by-name/ba/bazecor/package.nix b/pkgs/by-name/ba/bazecor/package.nix
+index dc74c867c64f..0d587882099f 100644
+--- a/pkgs/by-name/ba/bazecor/package.nix
++++ b/pkgs/by-name/ba/bazecor/package.nix
+@@ -6,12 +6,12 @@
+ }:
+ let
+   pname = "bazecor";
+-  version = "1.4.2";
++  version = "1.4.4";
+   src = appimageTools.extract {
+     inherit pname version;
+     src = fetchurl {
+       url = "https://github.com/Dygmalab/Bazecor/releases/download/v${version}/Bazecor-${version}-x64.AppImage";
+-      hash = "sha256-2/GX2p+YhN6XLXl8ORn5Vy5GYjPS1ZkKmSymeUjExLU=";
++      hash = "sha256-ep+3lqWdktyvbTKxfLcPiVq9/5f0xBHwKG1+BxDDBQA=";
+     };
+ 
+     # Workaround for https://github.com/Dygmalab/Bazecor/issues/370
+@@ -27,9 +27,9 @@ in
+ appimageTools.wrapAppImage {
+   inherit pname version src;
+ 
+-  # also make sure to update the udev rules in ./10-dygma.rules; most recently
++  # also make sure to update the udev rules in ./60-dygma.rules; most recently
+   # taken from
+-  # https://github.com/Dygmalab/Bazecor/blob/v1.3.11/src/main/utils/udev.ts#L6
++  # https://github.com/Dygmalab/Bazecor/blob/v1.4.4/src/main/utils/udev.ts#L6
+ 
+   extraPkgs = pkgs: [ pkgs.glib ];
+ 
+@@ -46,7 +46,7 @@ appimageTools.wrapAppImage {
+     install -m 444 -D ${src}/bazecor.png -t $out/share/pixmaps
+ 
+     mkdir -p $out/lib/udev/rules.d
+-    install -m 444 -D ${./10-dygma.rules} $out/lib/udev/rules.d/10-dygma.rules
++    install -m 444 -D ${./60-dygma.rules} $out/lib/udev/rules.d/60-dygma.rules
+ 
+     substituteInPlace $out/share/applications/Bazecor.desktop \
+       --replace-fail 'Exec=Bazecor' 'Exec=bazecor'

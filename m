@@ -1,15 +1,29 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Documentation: mention nixf-tidy in contributing guide
-Date: Sun, 11 Aug 2024 15:42:05 +0000
-Message-ID: <332695.c2282800624@nixpkgs.nixlore.dev>
-In-Reply-To: <332695@nixpkgs.nixlore.dev>
-References: <332695@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bitrise: init at 2.19.0
+Date: Sun, 11 Aug 2024 15:44:02 +0000
+Message-ID: <332816.rc1713010815@nixpkgs.nixlore.dev>
+In-Reply-To: <332816.patch.5a558cc13f11@nixpkgs.nixlore.dev>
+References: <332816@nixpkgs.nixlore.dev> <332816.patch.5a558cc13f11@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332695#issuecomment-2282800624
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332816#discussion_r1713010815
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Alright cool, I disabled the workflow manually for now, any committer can reenable it from https://github.com/NixOS/nixpkgs/actions/workflows/check-nixf-tidy.yml when ready :)
+> diff --git a/pkgs/by-name/bi/bitrise/package.nix b/pkgs/by-name/bi/bitrise/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  ];
+> +  CGO_ENABLED = 0;
+> +
+> +  passthru.updateScript = nix-update-script { };
+> +
+> +  meta = {
+> +    changelog = "https://github.com/bitrise-io/bitrise/releases/tag/${src.rev}";
+> +    description = "Bitrise runner CLI - run your automations on your Mac or Linux machine";
+
+```suggestion
+    description = "CLI for running your Workflows from Bitrise on your local machine";
+```

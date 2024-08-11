@@ -1,30 +1,20 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] recyclarr: fix passthru.tests
-Date: Sun, 11 Aug 2024 20:49:11 +0000
-Message-ID: <333983.patch.92e6575c9a81@nixpkgs.nixlore.dev>
-In-Reply-To: <333983@nixpkgs.nixlore.dev>
-References: <333983@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] unison-ucm: 0.5.24 -> 0.5.25
+Date: Sun, 11 Aug 2024 21:07:48 +0000
+Message-ID: <333984@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333983/commits/92e6575c9a810392043984116384a1b6012b62a0
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333984
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/video/recyclarr/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+Bot-based backport to `release-24.05`, triggered by a label in #329352.
 
-diff --git a/pkgs/tools/video/recyclarr/default.nix b/pkgs/tools/video/recyclarr/default.nix
-index aef05e2a731f..532a59a65667 100644
---- a/pkgs/tools/video/recyclarr/default.nix
-+++ b/pkgs/tools/video/recyclarr/default.nix
-@@ -74,6 +74,7 @@ stdenv.mkDerivation rec {
-     updateScript = ./update.sh;
-     tests.version = testers.testVersion {
-       package = recyclarr;
-+      version = "v${version}";
-     };
-   };
- 
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333984
+base-commit: a731b45590a5169542990c36ffcde6cebd9a3356

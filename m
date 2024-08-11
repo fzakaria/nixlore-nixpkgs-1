@@ -1,15 +1,15 @@
 From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linux-firmware: 20240709 -> 20240811
-Date: Sun, 11 Aug 2024 15:27:52 +0000
-Message-ID: <333929.c2282796710@nixpkgs.nixlore.dev>
-In-Reply-To: <333929@nixpkgs.nixlore.dev>
-References: <333929@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Kernel updates for 2024-08-11
+Date: Sun, 11 Aug 2024 15:28:09 +0000
+Message-ID: <333927.c2282796794@nixpkgs.nixlore.dev>
+In-Reply-To: <333927@nixpkgs.nixlore.dev>
+References: <333927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333929#issuecomment-2282796710
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333927#issuecomment-2282796794
 X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Deploying this + #333927 on the usual set of test machines.
+Deploying this + https://github.com/NixOS/nixpkgs/pull/333929 on the usual set of test machines.

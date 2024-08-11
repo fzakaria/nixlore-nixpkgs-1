@@ -1,47 +1,78 @@
-From: "david-r-cox" <david-r-cox@users.noreply.github.com>
+From: "David Cox" <david@integrated-reasoning.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] vimPlugins.codecompanion.nvim: init at 2024-10-09
-Date: Sun, 11 Aug 2024 23:25:42 +0000
-Message-ID: <334011@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] vimPlugins.codecompanion.nvim: init at 2024-10-09
+Date: Sun, 11 Aug 2024 23:25:43 +0000
+Message-ID: <334011.patch.e2b00fcccce4@nixpkgs.nixlore.dev>
+In-Reply-To: <334011@nixpkgs.nixlore.dev>
+References: <334011@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334011
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334011/commits/e2b00fcccce4c63bf7dd03fc6a597d2ffd7078b7
 X-GitHub-Login: david-r-cox
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [x] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/editors/vim/plugins/generated.nix  | 12 ++++++++++++
+ pkgs/applications/editors/vim/plugins/overrides.nix  | 12 ++++++++++++
+ .../editors/vim/plugins/vim-plugin-names             |  1 +
+ 3 files changed, 25 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334011
-base-commit: 6422c786dd51f95f66bb2f2ba91798faf08b02ae
+diff --git a/pkgs/applications/editors/vim/plugins/generated.nix b/pkgs/applications/editors/vim/plugins/generated.nix
+index 86aa4ca17269..dec7f908e79c 100644
+--- a/pkgs/applications/editors/vim/plugins/generated.nix
++++ b/pkgs/applications/editors/vim/plugins/generated.nix
+@@ -9570,6 +9570,18 @@ final: prev:
+     meta.homepage = "https://github.com/nomnivore/ollama.nvim/";
+   };
+ 
++  codecompanion-nvim = buildVimPlugin {
++    pname = "codecompanion.nvim";
++    version = "2024-10-09";
++    src = fetchFromGitHub {
++      owner = "olimorris";
++      repo = "codecompanion.nvim";
++      rev = "dba83b9c632d099a6f8acc3cc178f7b51156750f";
++      sha256 = "1m4qcyx9nx4h4vqn1wgardql5gm5gvnwrpaplfa46380fsz716si";
++    };
++    meta.homepage = "https://github.com/olimorris/codecompanion.nvim/";
++  };
++
+   omni-vim = buildVimPlugin {
+     pname = "omni.vim";
+     version = "2022-06-17";
+diff --git a/pkgs/applications/editors/vim/plugins/overrides.nix b/pkgs/applications/editors/vim/plugins/overrides.nix
+index bb74c4a41733..204c47c59739 100644
+--- a/pkgs/applications/editors/vim/plugins/overrides.nix
++++ b/pkgs/applications/editors/vim/plugins/overrides.nix
+@@ -478,6 +478,18 @@ in
+     src = "${nodePackages."@yaegassy/coc-nginx"}/lib/node_modules/@yaegassy/coc-nginx";
+   };
+ 
++  codecompanion-nvim = super.codecompanion-nvim.overrideAttrs {
++    buildInputs = [ curl ];
++    dependencies = with self; [
++      plenary-nvim
++      nvim-treesitter
++    ];
++    postFixup = ''
++      mkdir -p $target/binaries/${curl.version}
++      ln -s ${curl}/bin/ $target/binaries/${curl.version}/curl
++    '';
++  };
++
+   codeium-nvim =
+     let
+       # Update according to https://github.com/Exafunction/codeium.nvim/blob/main/lua/codeium/versions.json
+diff --git a/pkgs/applications/editors/vim/plugins/vim-plugin-names b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+index 4bb2712e70e3..621529b3f12a 100644
+--- a/pkgs/applications/editors/vim/plugins/vim-plugin-names
++++ b/pkgs/applications/editors/vim/plugins/vim-plugin-names
+@@ -194,6 +194,7 @@ https://github.com/coc-extensions/coc-svelte/,,
+ https://github.com/iamcco/coc-tailwindcss/,,
+ https://github.com/neoclide/coc.nvim/,release,
+ https://github.com/manicmaniac/coconut.vim/,HEAD,
++https://github.com/olimorris/codecompanion.nvim/,HEAD,
+ https://github.com/Exafunction/codeium.nvim/,HEAD,
+ https://github.com/Exafunction/codeium.vim/,HEAD,
+ https://github.com/mistricky/codesnap.nvim/,HEAD,

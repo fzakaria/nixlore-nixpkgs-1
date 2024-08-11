@@ -1,15 +1,15 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: 24.06.2 -> 24.06.3, rust 1.80 fix
-Date: Sun, 11 Aug 2024 07:55:38 +0000
-Message-ID: <333602.c2282661960@nixpkgs.nixlore.dev>
-In-Reply-To: <333602@nixpkgs.nixlore.dev>
-References: <333602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.laundrify-aio: 1.2.1 -> 1.2.2
+Date: Sun, 11 Aug 2024 07:55:43 +0000
+Message-ID: <333863.merged.1723362943@nixpkgs.nixlore.dev>
+In-Reply-To: <333863@nixpkgs.nixlore.dev>
+References: <333863@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333602#issuecomment-2282661960
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333863
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ignore me, I tried with such a second-level filesystem and that didn't help.
+Merged into master as a58bc8ad779655e790115244571758e8de055e3d.

@@ -1,15 +1,16 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "esclear" <esclear@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacsPackages.ligo-mode: 1.7.1-unstable-2024-07-17 -> 1.7.0-unstable-2024-08-01
-Date: Sun, 11 Aug 2024 11:11:45 +0000
-Message-ID: <333433.c2282721590@nixpkgs.nixlore.dev>
-In-Reply-To: <333433@nixpkgs.nixlore.dev>
-References: <333433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] stalwart-mail: 0.9.0 -> 0.9.1
+Date: Sun, 11 Aug 2024 11:23:18 +0000
+Message-ID: <333507.c2282724862@nixpkgs.nixlore.dev>
+In-Reply-To: <333507@nixpkgs.nixlore.dev>
+References: <333507@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333433#issuecomment-2282721590
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333507#issuecomment-2282724862
+X-GitHub-Login: esclear
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`ligo-mode` is added to Nixpkgs in https://github.com/NixOS/nixpkgs/pull/227531 by you @AndersonTorres.  Would you like to become its maintainer?  If not, I think it is better to remove its update script to avoid opening PRs which no one will test and merge.
+I noticed that the build for 0.9.0 failed in the test stage: https://hydra.nixos.org/build/268871650 
+Do you think this PR fixes this as well?

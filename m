@@ -1,15 +1,15 @@
-From: "Uthar" <Uthar@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Nyxt bundled dependencies
-Date: Fri, 09 Aug 2024 18:21:00 +0000
-Message-ID: <321845.c2278499745@nixpkgs.nixlore.dev>
-In-Reply-To: <321845@nixpkgs.nixlore.dev>
-References: <321845@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Cloneable
+Date: Sun, 11 Aug 2024 15:05:59 +0000
+Message-ID: <321583.c2282790696@nixpkgs.nixlore.dev>
+In-Reply-To: <321583@nixpkgs.nixlore.dev>
+References: <321583@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321845#issuecomment-2278499745
-X-GitHub-Login: Uthar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/321583#issuecomment-2282790696
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build nyxt
+It's been a while and got no response from upstream. Project isn't receiving updates.

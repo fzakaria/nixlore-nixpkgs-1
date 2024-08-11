@@ -1,84 +1,46 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 058/100] nixos/tinysparql: Format with nixfmt
-Date: Sun, 11 Aug 2024 13:55:40 +0000
-Message-ID: <333911.patch.f65d30431600@nixpkgs.nixlore.dev>
+Subject: [PATCH 059/100] libsystemtap: Fix cross
+Date: Sun, 11 Aug 2024 13:55:41 +0000
+Message-ID: <333911.patch.bcd9f660e07c@nixpkgs.nixlore.dev>
 In-Reply-To: <333911@nixpkgs.nixlore.dev>
 References: <333911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911/commits/f65d30431600eaf0d7a6f0bd9f93e3301e22d763
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911/commits/bcd9f660e07ccd56124e392ce41aec998aa60171
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-As requested by CI.
+configure: error: missing elfutils development headers/libraries
+(install elfutils-devel, libebl-dev, libdw-dev and/or libebl-devel)
 ---
- .../services/desktops/gnome/tinysparql.nix    | 41 +++++++++++++++----
- 1 file changed, 33 insertions(+), 8 deletions(-)
+ pkgs/development/libraries/libsystemtap/default.nix | 11 ++++++++++-
+ 1 file changed, 10 insertions(+), 1 deletion(-)
 
-diff --git a/nixos/modules/services/desktops/gnome/tinysparql.nix b/nixos/modules/services/desktops/gnome/tinysparql.nix
-index 6e751e23040f..13c19479f75e 100644
---- a/nixos/modules/services/desktops/gnome/tinysparql.nix
-+++ b/nixos/modules/services/desktops/gnome/tinysparql.nix
-@@ -1,6 +1,11 @@
- # TinySPARQL daemon.
+diff --git a/pkgs/development/libraries/libsystemtap/default.nix b/pkgs/development/libraries/libsystemtap/default.nix
+index 8290cee53a47..e0e5dd6aa0b4 100644
+--- a/pkgs/development/libraries/libsystemtap/default.nix
++++ b/pkgs/development/libraries/libsystemtap/default.nix
+@@ -16,11 +16,20 @@ stdenv.mkDerivation {
  
--{ config, pkgs, lib, ... }:
-+{
-+  config,
-+  pkgs,
-+  lib,
-+  ...
-+}:
+   dontBuild = true;
  
- let
-   cfg = config.services.gnome.tinysparql;
-@@ -12,12 +17,33 @@ in
-   };
+-  nativeBuildInputs = [ gettext python3 elfutils ];
++  nativeBuildInputs = [
++    gettext
++    python3
++  ];
++
++  buildInputs = [ elfutils ];
  
-   imports = [
--    (lib.mkRemovedOptionModule [ "services" "gnome" "tracker" "subcommandPackages" ] ''
--      This option is broken since 3.7 and since 3.8 tracker (tinysparql) no longer expect
--      CLI to be extended by external projects, note that tracker-miners (localsearch) now
--      provides its own CLI tool.
--    '')
--    (lib.mkRenamedOptionModule [ "services" "gnome" "tracker" "enable" ] [ "services" "gnome" "tinysparql" "enable" ])
-+    (lib.mkRemovedOptionModule
-+      [
-+        "services"
-+        "gnome"
-+        "tracker"
-+        "subcommandPackages"
-+      ]
-+      ''
-+        This option is broken since 3.7 and since 3.8 tracker (tinysparql) no longer expect
-+        CLI to be extended by external projects, note that tracker-miners (localsearch) now
-+        provides its own CLI tool.
-+      ''
-+    )
-+    (lib.mkRenamedOptionModule
-+      [
-+        "services"
-+        "gnome"
-+        "tracker"
-+        "enable"
-+      ]
-+      [
-+        "services"
-+        "gnome"
-+        "tinysparql"
-+        "enable"
-+      ]
-+    )
-   ];
+   installPhase = ''
++    runHook preInstall
++
+     mkdir -p $out/include
+     cp -r includes/* $out/include/
++
++    runHook postInstall
+   '';
  
-   ###### interface
-@@ -39,7 +65,6 @@ in
- 
-   };
- 
--
-   ###### implementation
- 
-   config = lib.mkIf cfg.enable {
+   meta = with lib; {

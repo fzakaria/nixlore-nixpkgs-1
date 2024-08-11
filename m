@@ -1,30 +1,39 @@
 From: "pinage404" <pinage404@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/6] masklint: package is built from source
-Date: Sun, 11 Aug 2024 16:10:31 +0000
-Message-ID: <333939.patch.6dcdce3142f6@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/6] git-igitt: add update script
+Date: Sun, 11 Aug 2024 16:10:32 +0000
+Message-ID: <333939.patch.d75527dd5e31@nixpkgs.nixlore.dev>
 In-Reply-To: <333939@nixpkgs.nixlore.dev>
 References: <333939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333939/commits/6dcdce3142f67b512d7166ce00323e5d68972bf0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333939/commits/d75527dd5e3132dbb2e97fd51cc4736b9792c4d1
 X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ma/masklint/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/by-name/gi/git-igitt/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/ma/masklint/package.nix b/pkgs/by-name/ma/masklint/package.nix
-index cdbe973621a4..64f8bace2d8c 100644
---- a/pkgs/by-name/ma/masklint/package.nix
-+++ b/pkgs/by-name/ma/masklint/package.nix
-@@ -27,6 +27,7 @@ rustPlatform.buildRustPackage {
-     description = "Lint your mask targets";
-     homepage = "https://github.com/brumhard/masklint";
-     license = lib.licenses.mit;
-+    sourceProvenance = [ lib.sourceTypes.fromSource ];
-     maintainers = [ lib.maintainers.pinage404 ];
-     mainProgram = "masklint";
+diff --git a/pkgs/by-name/gi/git-igitt/package.nix b/pkgs/by-name/gi/git-igitt/package.nix
+index 19183790b8ea..59a625bc6cc9 100644
+--- a/pkgs/by-name/gi/git-igitt/package.nix
++++ b/pkgs/by-name/gi/git-igitt/package.nix
+@@ -6,6 +6,7 @@
+   libgit2,
+   oniguruma,
+   zlib,
++  nix-update-script,
+ }:
+ 
+ let
+@@ -36,6 +37,8 @@ rustPlatform.buildRustPackage {
+     RUSTONIG_SYSTEM_LIBONIG = true;
    };
+ 
++  passthru.updateScript = nix-update-script { };
++
+   meta = {
+     description = "Interactive, cross-platform Git terminal application with clear git graphs arranged for your branching model";
+     homepage = "https://github.com/mlange-42/git-igitt";

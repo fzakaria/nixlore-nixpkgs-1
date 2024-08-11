@@ -1,15 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "DeeUnderscore" <DeeUnderscore@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacsPackages.ligo-mode: 1.7.1-unstable-2024-07-17 -> 1.7.0-unstable-2024-08-01
-Date: Sun, 11 Aug 2024 15:27:31 +0000
-Message-ID: <333433.c2282796626@nixpkgs.nixlore.dev>
-In-Reply-To: <333433@nixpkgs.nixlore.dev>
-References: <333433@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] python312Packages.{zlib-ng,isal,versioningit}: update
+Date: Sun, 11 Aug 2024 15:31:42 +0000
+Message-ID: <333483.r2231838910@nixpkgs.nixlore.dev>
+In-Reply-To: <333483@nixpkgs.nixlore.dev>
+References: <333483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333433#issuecomment-2282796626
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333483#pullrequestreview-2231838910
+X-GitHub-Login: DeeUnderscore
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-OK to me.
+Looks good to me, unless we think it should go to staging?

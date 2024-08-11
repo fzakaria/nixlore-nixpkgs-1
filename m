@@ -1,15 +1,19 @@
-From: "bobby285271" <bobby285271@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] GNOME updates 2024-08-06
-Date: Sun, 11 Aug 2024 05:46:43 +0000
-Message-ID: <332744.c2282629669@nixpkgs.nixlore.dev>
-In-Reply-To: <332744@nixpkgs.nixlore.dev>
-References: <332744@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xdp-tools: 1.4.2 -> 1.4.3
+Date: Sun, 11 Aug 2024 06:22:32 +0000
+Message-ID: <333035.r2231746089@nixpkgs.nixlore.dev>
+In-Reply-To: <333035@nixpkgs.nixlore.dev>
+References: <333035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332744#issuecomment-2282629669
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333035#pullrequestreview-2231746089
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[Builds fine on Hydra](https://hydra.nixos.org/job/nixpkgs/trunk/gnome.mutter.x86_64-linux), I assume you are overriding mutter?
+Approved.
+
+Release notes look safe (mostly tests, etc.), dependents build on x86_64-linux.
+
+Reviewed-by: vcunat <vcunat@users.noreply.github.com>

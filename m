@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Failing to boot on Raspberry Pi 3 from nixos-sd-image-24.11pre664135.5e0ca22929f3-aarch64-linux.img.zst
-Date: Sun, 11 Aug 2024 18:29:46 +0000
-Message-ID: <333865.closed.1723400986@nixpkgs.nixlore.dev>
-In-Reply-To: <333865@nixpkgs.nixlore.dev>
-References: <333865@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/prometheus-smartctl-exporter: fix NVMe scanning
+Date: Sun, 11 Aug 2024 18:32:18 +0000
+Message-ID: <333961.c2282848801@nixpkgs.nixlore.dev>
+In-Reply-To: <333961@nixpkgs.nixlore.dev>
+References: <333961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333865
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333961#issuecomment-2282848801
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+This patch differs from https://github.com/NixOS/nixpkgs/pull/205165 in that it doesn't change the root:root base ownership of the NVMe device, instead relying on POSIX ACLs and a supplementary group.

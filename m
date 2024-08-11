@@ -1,12 +1,12 @@
 From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/chromium: Make programs.chromium.enable install chromium
-Date: Sun, 11 Aug 2024 23:36:33 +0000
-Message-ID: <333240.rc1713079892@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2024 23:38:41 +0000
+Message-ID: <333240.rc1713080186@nixpkgs.nixlore.dev>
 In-Reply-To: <333240.rc1713078673@nixpkgs.nixlore.dev>
 References: <333240@nixpkgs.nixlore.dev> <333240.rc1713078673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333240#discussion_r1713079892
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333240#discussion_r1713080186
 X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 >      programs.chromium = {
 >        enable = lib.mkEnableOption "{command}`chromium` policies";
 
-Good catch. I'll submit a PR fixing this.
+https://github.com/NixOS/nixpkgs/pull/334012

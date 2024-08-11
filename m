@@ -1,51 +1,44 @@
 From: "Yueh-Shun Li" <shamrocklee@posteo.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] singularity-tools: quote shell variables
-Date: Sun, 11 Aug 2024 05:05:02 +0000
-Message-ID: <333843.patch.7487a6207d6e@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] singularity-tools: string-interpolate and and quote members in contents
+Date: Sun, 11 Aug 2024 05:05:03 +0000
+Message-ID: <333843.patch.5396a84b1dcf@nixpkgs.nixlore.dev>
 In-Reply-To: <333843@nixpkgs.nixlore.dev>
 References: <333843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333843/commits/7487a6207d6ecebf48e6376157ad6d581693f229
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333843/commits/5396a84b1dcf44b4edb32a56172a3aff677f2aae
 X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+String-interpolation converts path objects inside `contents` into store
+paths to ensure they are properly included in the result image.
+
+See tests.trivial-builders.references for the necessity of
+string-interpolation.
+
+Quote each string-interpolated content member to accomodates spaces
+inside.
 ---
- pkgs/build-support/singularity-tools/default.nix | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/build-support/singularity-tools/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
 diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
-index eb2c55c33354..4eed6abae016 100644
+index 4eed6abae016..12e35720faf6 100644
 --- a/pkgs/build-support/singularity-tools/default.nix
 +++ b/pkgs/build-support/singularity-tools/default.nix
-@@ -116,14 +116,14 @@ lib.makeExtensible (final: {
- 
-             # Build /bin and copy across closure
-             mkdir -p bin ./${builtins.storeDir}
--            for f in $(cat $layerClosure) ; do
--              cp -ar $f ./$f
-+            for f in $(cat "$layerClosure") ; do
-+              cp -ar "$f" "./$f"
+@@ -120,7 +120,12 @@ lib.makeExtensible (final: {
+               cp -ar "$f" "./$f"
              done
  
-             for c in ${toString contents} ; do
--              for f in $c/bin/* ; do
--                if [ ! -e bin/$(basename $f) ] ; then
--                  ln -s $f bin/
-+              for f in "$c"/bin/* ; do
-+                if [ ! -e "bin/$(basename "$f")" ] ; then
-+                  ln -s "$f" bin/
-                 fi
-               done
-             done
-@@ -143,7 +143,7 @@ lib.makeExtensible (final: {
-             mkdir -p /var/lib/${projectName}/mnt/session
-             echo "root:x:0:0:System administrator:/root:/bin/sh" > /etc/passwd
-             echo > /etc/resolv.conf
--            TMPDIR=$(pwd -P) ${projectName} build $out ./img
-+            TMPDIR="$(pwd -P)" ${projectName} build "$out" ./img
-           ''
-       );
- 
+-            for c in ${toString contents} ; do
++            # TODO(@ShamrockLee):
++            # Once vmTools.runInLinuxVMm works with `__structuredAttrs = true` (#334705),
++            # set __structuredAttrs = true and pass contents as an attribute
++            # so that we could loop with `for c in ''${contents[@]}`
++            # instead of expanding all the paths in contents into the Bash string.
++            for c in ${lib.escapeShellArgs contents} ; do
+               for f in "$c"/bin/* ; do
+                 if [ ! -e "bin/$(basename "$f")" ] ; then
+                   ln -s "$f" bin/

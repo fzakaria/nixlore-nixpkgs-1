@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "yzx9" <yzx9@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] colima: 0.6.10 -> 0.7.0
-Date: Sun, 11 Aug 2024 03:23:00 +0000
-Message-ID: <331742.merged.1723346580@nixpkgs.nixlore.dev>
-In-Reply-To: <331742@nixpkgs.nixlore.dev>
-References: <331742@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: add darwin support
+Date: Sun, 11 Aug 2024 05:27:22 +0000
+Message-ID: <331824.c2282588890@nixpkgs.nixlore.dev>
+In-Reply-To: <331824@nixpkgs.nixlore.dev>
+References: <331824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331742
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331824#issuecomment-2282588890
+X-GitHub-Login: yzx9
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e370a305d74f3a3dde000a9f68d9080448e7e824.
+@kirillrdy Hey, any updates? I suggest we prioritize adding Darwin support first. The platform support for Linux and Darwin is actually independent. That said, building Logseq from source is not a straightforward task, as I mentioned earlier.

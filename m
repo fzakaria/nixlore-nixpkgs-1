@@ -1,15 +1,19 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] glew: enable both EGL and GLX
-Date: Sun, 11 Aug 2024 08:51:41 +0000
-Message-ID: <333707.c2282680598@nixpkgs.nixlore.dev>
-In-Reply-To: <333707@nixpkgs.nixlore.dev>
-References: <333707@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nvme-cli: 2.10 -> 2.10.2
+Date: Sun, 11 Aug 2024 08:52:23 +0000
+Message-ID: <333882.r2231770830@nixpkgs.nixlore.dev>
+In-Reply-To: <333882@nixpkgs.nixlore.dev>
+References: <333882@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333707#issuecomment-2282680598
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333882#pullrequestreview-2231770830
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can go to master
+Approved.
+
+Upstream changes are minimal.
+
+Reviewed-by: vifino <vifino@users.noreply.github.com>

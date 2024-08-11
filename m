@@ -1,15 +1,20 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] minio: 2024-07-16T23-46-41Z -> 2024-08-03T04-33-23Z
-Date: Sun, 11 Aug 2024 16:33:02 +0000
-Message-ID: <333644.merged.1723393982@nixpkgs.nixlore.dev>
-In-Reply-To: <333644@nixpkgs.nixlore.dev>
-References: <333644@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Abandon castxml
+Date: Sun, 11 Aug 2024 16:36:00 +0000
+Message-ID: <333937.r2231853974@nixpkgs.nixlore.dev>
+In-Reply-To: <333937@nixpkgs.nixlore.dev>
+References: <333937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333644
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333937#pullrequestreview-2231853974
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b3f91d1356bf1c68df5130925da5f500a4a674a6.
+Approved.
+
+Thanks for maintaining this.
+Though, the obvious sockpuppeting by annalee should probably be brought up to moderation as well, if you haven't already.
+
+Reviewed-by: eclairevoyant <eclairevoyant@users.noreply.github.com>

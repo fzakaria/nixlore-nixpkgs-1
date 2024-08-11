@@ -1,18 +1,16 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] installShellFiles: rework and add installBin function
-Date: Sun, 11 Aug 2024 17:38:52 +0000
-Message-ID: <332612.c2282834991@nixpkgs.nixlore.dev>
-In-Reply-To: <332612@nixpkgs.nixlore.dev>
-References: <332612@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] userborn: init at 0.1.0
+Date: Sun, 11 Aug 2024 18:17:36 +0000
+Message-ID: <332719.c2282845263@nixpkgs.nixlore.dev>
+In-Reply-To: <332719@nixpkgs.nixlore.dev>
+References: <332719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332612#issuecomment-2282834991
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332719#issuecomment-2282845263
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two extra ideas:
-- rename this to `installArtifacts`,  since it is a more general name than `installShellFiles`
-  - green alias
-- include other artifact installers like `installDoc`
+Is systemd-homed in scope as well in the future?
+Also, if this gets merged, wouldn't it be wised to move the repo to under the NixOS-org?

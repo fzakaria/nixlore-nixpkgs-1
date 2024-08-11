@@ -1,44 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lefthook: 1.7.4 -> 1.7.12
-Date: Sun, 11 Aug 2024 11:42:20 +0000
-Message-ID: <333896.patch.9894658c7dfd@nixpkgs.nixlore.dev>
-In-Reply-To: <333896@nixpkgs.nixlore.dev>
-References: <333896@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.python-hosts: 1.0.6 -> 1.0.7
+Date: Sun, 11 Aug 2024 12:02:35 +0000
+Message-ID: <333893.c2282735859@nixpkgs.nixlore.dev>
+In-Reply-To: <333893@nixpkgs.nixlore.dev>
+References: <333893@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333896/commits/9894658c7dfde00abe5da74f1f54ef70cf88fcee
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333893#issuecomment-2282735859
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/le/lefthook/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 333893` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/le/lefthook/package.nix b/pkgs/by-name/le/lefthook/package.nix
-index 1df8d82650e5..f8933e0763d5 100644
---- a/pkgs/by-name/le/lefthook/package.nix
-+++ b/pkgs/by-name/le/lefthook/package.nix
-@@ -6,7 +6,7 @@
- 
- let
-   pname = "lefthook";
--  version = "1.7.4";
-+  version = "1.7.12";
- in
- buildGoModule {
-   inherit pname version;
-@@ -15,10 +15,10 @@ buildGoModule {
-     owner = "evilmartians";
-     repo = "lefthook";
-     rev = "v${version}";
--    hash = "sha256-KrTQrHPDDFCo9XG/wrY9ZNFpch12nMLg5CWYddV2OfA=";
-+    hash = "sha256-lPjxd3a97abPUJxazgL+BQmGOMqF9RlP/6qEgjS5aXw=";
-   };
- 
--  vendorHash = "sha256-ralnfqrP6R58Wjc/AWRf1motWZICPagZxHCkqVcwYoo=";
-+  vendorHash = "sha256-YrBFcRQoqZPe/USZj3oJK5KR7y0LimCVGS9w4uNMG6M=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+  6 packages built:
+
+- python311Packages.python-hosts
+- python311Packages.python-hosts.dist
+- python312Packages.python-hosts
+- python312Packages.python-hosts.dist
+- tunnelgraf
+- tunnelgraf.dist

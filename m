@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nvc: 1.13.1 -> 1.13.2
-Date: Sun, 11 Aug 2024 15:09:15 +0000
-Message-ID: <333914.merged.1723388955@nixpkgs.nixlore.dev>
-In-Reply-To: <333914@nixpkgs.nixlore.dev>
-References: <333914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ijq: 1.1.0 -> 1.1.1
+Date: Sun, 11 Aug 2024 15:11:33 +0000
+Message-ID: <333783.merged.1723389093@nixpkgs.nixlore.dev>
+In-Reply-To: <333783@nixpkgs.nixlore.dev>
+References: <333783@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333914
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333783
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a8a213ca64d18df7dd1bde6ef994eb37f2ec58b2.
+Merged into master as 770fe6989b66f559ef6240052ec6151a47d11a64.

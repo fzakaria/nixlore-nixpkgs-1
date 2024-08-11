@@ -1,49 +1,56 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Donovan Glover" <donovan@dglover.co>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] all-the-package-names: init at 2.0.2042
-Date: Sun, 11 Aug 2024 21:48:16 +0000
-Message-ID: <333991@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] all-the-package-names: init at 2.0.2042
+Date: Sun, 11 Aug 2024 21:48:17 +0000
+Message-ID: <333991.patch.8b88cf15ae17@nixpkgs.nixlore.dev>
+In-Reply-To: <333991@nixpkgs.nixlore.dev>
+References: <333991@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333991
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333991/commits/8b88cf15ae174551d46fe12ea22e4688cd8fa386
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds [all-the-package-names](https://github.com/nice-registry/all-the-package-names). Used for shell completions with `npm install`.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Used for shell completions with `npm install`.
 ---
+ .../al/all-the-package-names/package.nix      | 30 +++++++++++++++++++
+ 1 file changed, 30 insertions(+)
+ create mode 100644 pkgs/by-name/al/all-the-package-names/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333991
-base-commit: ecbb0f0766d08e7f89d0081c0cbbc65d60d83224
+diff --git a/pkgs/by-name/al/all-the-package-names/package.nix b/pkgs/by-name/al/all-the-package-names/package.nix
+new file mode 100644
+index 000000000000..35410e4611d3
+--- /dev/null
++++ b/pkgs/by-name/al/all-the-package-names/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  buildNpmPackage,
++  fetchFromGitHub,
++  nix-update-script,
++}:
++
++buildNpmPackage rec {
++  pname = "all-the-package-names";
++  version = "2.0.2042";
++
++  src = fetchFromGitHub {
++    owner = "nice-registry";
++    repo = "all-the-package-names";
++    tag = "v${version}";
++    hash = "sha256-663gKreskI6Fleg5YNYTmqXx0HBZS+as/yc/XGqtpVc=";
++  };
++
++  npmDepsHash = "sha256-YmSNf3rdQghHxNT/ziOqtpBx2MWAJb2NcG0KwPN6mmk=";
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "List of all the public package names on npm";
++    homepage = "https://github.com/nice-registry/all-the-package-names";
++    license = lib.licenses.mit;
++    mainProgram = "all-the-package-names";
++    maintainers = with lib.maintainers; [ donovanglover ];
++  };
++}

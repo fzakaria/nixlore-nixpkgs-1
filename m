@@ -1,13 +1,13 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/chromium: Make programs.chromium.enable install chromium
-Date: Sun, 11 Aug 2024 23:29:19 +0000
-Message-ID: <333240.rc1713078673@nixpkgs.nixlore.dev>
-In-Reply-To: <333240.patch.93b6400ff557@nixpkgs.nixlore.dev>
-References: <333240@nixpkgs.nixlore.dev> <333240.patch.93b6400ff557@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2024 23:36:33 +0000
+Message-ID: <333240.rc1713079892@nixpkgs.nixlore.dev>
+In-Reply-To: <333240.rc1713078673@nixpkgs.nixlore.dev>
+References: <333240@nixpkgs.nixlore.dev> <333240.rc1713078673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333240#discussion_r1713078673
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333240#discussion_r1713079892
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -17,4 +17,4 @@ Content-Transfer-Encoding: 8bit
 >      programs.chromium = {
 >        enable = lib.mkEnableOption "{command}`chromium` policies";
 
-That's changing the behaviour of this module, so this option description should also have been updated.
+Good catch. I'll submit a PR fixing this.

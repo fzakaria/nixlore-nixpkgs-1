@@ -1,80 +1,32 @@
-From: "Ignacio Marmolejo" <ignacio.marmolejo@oracle.com>
+From: "Mathew Polzin" <mpolzin@workwithopal.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/13] bruno: fix css issue with patch file
-Date: Sun, 11 Aug 2024 23:19:59 +0000
-Message-ID: <334010.patch.405f9e2fbe04@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/13] bruno: be explicit about darwin support
+Date: Sun, 11 Aug 2024 23:20:00 +0000
+Message-ID: <334010.patch.a047f521672a@nixpkgs.nixlore.dev>
 In-Reply-To: <334010@nixpkgs.nixlore.dev>
 References: <334010@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334010/commits/405f9e2fbe043460309275d7434cf17a2ef17368
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334010/commits/a047f521672a9c8ee5c2351c8fd368b9367c80e0
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit dd42ff820e5b0cb6ecb78b37d763b06dbb780d9c)
+(cherry picked from commit 4591e2868c7d2bde3f33e2414b23d4b6d8016894)
 ---
- pkgs/by-name/br/bruno/package.nix            |  5 +++
- pkgs/by-name/br/bruno/scroll-width-fix.patch | 37 ++++++++++++++++++++
- 2 files changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/br/bruno/scroll-width-fix.patch
+ pkgs/by-name/br/bruno/package.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/by-name/br/bruno/package.nix b/pkgs/by-name/br/bruno/package.nix
-index 3a3063842916..8aa0a3664773 100644
+index 8aa0a3664773..c5d8300db909 100644
 --- a/pkgs/by-name/br/bruno/package.nix
 +++ b/pkgs/by-name/br/bruno/package.nix
-@@ -73,6 +73,11 @@ buildNpmPackage' rec {
-     })
-   ];
- 
-+  patches = [
-+    # Workaround to fix css issue in bruno due to electron difference between Nix and mainstream. https://github.com/NixOS/nixpkgs/issues/324176
-+    ./scroll-width-fix.patch
-+  ];
-+
-   postPatch = ''
-     substituteInPlace scripts/build-electron.sh \
-       --replace-fail 'if [ "$1" == "snap" ]; then' 'exit 0; if [ "$1" == "snap" ]; then'
-diff --git a/pkgs/by-name/br/bruno/scroll-width-fix.patch b/pkgs/by-name/br/bruno/scroll-width-fix.patch
-new file mode 100644
-index 000000000000..e2a0326d1714
---- /dev/null
-+++ b/pkgs/by-name/br/bruno/scroll-width-fix.patch
-@@ -0,0 +1,37 @@
-+diff --git a/packages/bruno-app/src/globalStyles.js b/packages/bruno-app/src/globalStyles.js
-+index c2b16781..936449ed 100644
-+--- a/packages/bruno-app/src/globalStyles.js
-++++ b/packages/bruno-app/src/globalStyles.js
-+@@ -163,32 +163,6 @@ const GlobalStyle = createGlobalStyle`
-+   }
-+ 
-+ 
-+-  // scrollbar styling
-+-  // the below media query target non-macos devices
-+-  // (macos scrollbar styling is the ideal style reference)
-+-  @media not all and (pointer: coarse) {
-+-    * {
-+-      scrollbar-width: thin;
-+-      scrollbar-color: ${(props) => props.theme.scrollbar.color};
-+-    }
-+-    
-+-    *::-webkit-scrollbar {
-+-      width: 5px;
-+-    }
-+-    
-+-    *::-webkit-scrollbar-track {
-+-      background: transparent;
-+-      border-radius: 5px;
-+-    }
-+-    
-+-    *::-webkit-scrollbar-thumb {
-+-      background-color: ${(props) => props.theme.scrollbar.color};
-+-      border-radius: 14px;
-+-      border: 3px solid ${(props) => props.theme.scrollbar.color};
-+-    }
-+-  }
-+-
-+-
-+   // codemirror
-+   .CodeMirror {
-+     .cm-variable-valid {
+@@ -156,7 +156,7 @@ buildNpmPackage' rec {
+   meta = with lib; {
+     description = "Open-source IDE For exploring and testing APIs.";
+     homepage = "https://www.usebruno.com";
+-    inherit (electron.meta) platforms;
++    platforms = platforms.linux ++ platforms.darwin;
+     license = licenses.mit;
+     maintainers = with maintainers; [ gepbird kashw2 lucasew mattpolzin water-sucks ];
+     mainProgram = "bruno";

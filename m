@@ -1,16 +1,17 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] shellhub-agent: 0.15.1 -> 0.16.0
-Date: Sun, 11 Aug 2024 03:32:09 +0000
-Message-ID: <327884.c2282372945@nixpkgs.nixlore.dev>
-In-Reply-To: <327884@nixpkgs.nixlore.dev>
-References: <327884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pluginupdate: warn when github token isn't set
+Date: Sun, 11 Aug 2024 10:39:51 +0000
+Message-ID: <327878.r2231788188@nixpkgs.nixlore.dev>
+In-Reply-To: <327878@nixpkgs.nixlore.dev>
+References: <327878@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327884#issuecomment-2282372945
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327878#pullrequestreview-2231788188
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #333829
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

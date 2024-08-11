@@ -1,143 +1,132 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_043/100]_gjs:_1.80.2_=E2=86=92_1.81.2?=
-Date: Sun, 11 Aug 2024 13:55:25 +0000
-Message-ID: <333911.patch.00def89cb556@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_044/100]_tracker:_3.7.3_=E2=86=92_3.8.beta_(tinysparql)?=
+Date: Sun, 11 Aug 2024 13:55:26 +0000
+Message-ID: <333911.patch.b3c3b17fa709@nixpkgs.nixlore.dev>
 In-Reply-To: <333911@nixpkgs.nixlore.dev>
 References: <333911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911/commits/00def89cb556299fbc2d97c5e1013472ccee0c5b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911/commits/b3c3b17fa7099a06e4e4e5747084c2b876372584
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/gjs/-/compare/1.80.2...1.81.2
+https://gitlab.gnome.org/GNOME/tinysparql/-/compare/3.7.3...3.8.beta
 
-Note that https://gitlab.gnome.org/GNOME/gjs/-/merge_requests/923 ("object:
-Only accept plain-object property bags in GObject constructors") is a breaking
-change.
+Note that this drops libsoup2 support and changes the executable name,
+not sure how this will affect revdeps.
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/development/libraries/gjs/default.nix    |  8 +--
- .../libraries/gjs/installed-tests-path.patch  | 56 +++++++++++++------
- 2 files changed, 43 insertions(+), 21 deletions(-)
+ .../development/libraries/tracker/default.nix | 31 ++++++++++---------
+ 1 file changed, 16 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/development/libraries/gjs/default.nix b/pkgs/development/libraries/gjs/default.nix
-index b6cae32e92f8..1981cbfb14d7 100644
---- a/pkgs/development/libraries/gjs/default.nix
-+++ b/pkgs/development/libraries/gjs/default.nix
-@@ -9,7 +9,7 @@
- , gtk3
- , atk
- , gobject-introspection
--, spidermonkey_115
-+, spidermonkey_128
- , pango
- , cairo
- , readline
-@@ -32,13 +32,13 @@ let
-   ];
- in stdenv.mkDerivation (finalAttrs: {
-   pname = "gjs";
--  version = "1.80.2";
-+  version = "1.81.2";
+diff --git a/pkgs/development/libraries/tracker/default.nix b/pkgs/development/libraries/tracker/default.nix
+index d75bbdd542fe..0238578819f3 100644
+--- a/pkgs/development/libraries/tracker/default.nix
++++ b/pkgs/development/libraries/tracker/default.nix
+@@ -22,7 +22,6 @@
+ , gnome
+ , icu
+ , libuuid
+-, libsoup
+ , libsoup_3
+ , json-glib
+ , avahi
+@@ -33,14 +32,14 @@
+ }:
  
-   outputs = [ "out" "dev" "installedTests" ];
+ stdenv.mkDerivation (finalAttrs: {
+-  pname = "tracker";
+-  version = "3.7.3";
++  pname = "tinysparql";
++  version = "3.8.beta";
+ 
+   outputs = [ "out" "dev" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/gjs/${lib.versions.majorMinor finalAttrs.version}/gjs-${finalAttrs.version}.tar.xz";
--    hash = "sha256-E145xaxZEJYjPlV8/ld9ZAk/UFRBHUfLLiFLrX1Bmb0=";
-+    hash = "sha256-LwkwI5LXCI0B25YltzcfFypgE2Z7SuTPqNWgvRBUKdM=";
+-    url = with finalAttrs; "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
+-    hash = "sha256-qz1KUJN+BMXteEb227mZ4pCYGUAvOJylku5rd90o0fk=";
++    url = with finalAttrs; "mirror://gnome/sources/tinysparql/${lib.versions.majorMinor version}/tinysparql-${version}.tar.xz";
++    hash = "sha256-Xn3Fr+Py5XbUNyXXU8hpFiuhnoeCkW362+ILk8eIey4=";
    };
  
-   patches = [
-@@ -70,7 +70,7 @@ in stdenv.mkDerivation (finalAttrs: {
-     cairo
-     readline
-     libsysprof-capture
--    spidermonkey_115
-+    spidermonkey_128
+   strictDeps = true;
+@@ -72,7 +71,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libxml2
+     sqlite
+     icu
+-    libsoup
+     libsoup_3
+     libuuid
+     json-glib
+@@ -91,10 +89,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "-Ddocs=true"
+     (lib.mesonEnable "introspection" withIntrospection)
+     (lib.mesonEnable "vapi" withIntrospection)
+-    (lib.mesonBool "test_utils" withIntrospection)
+   ] ++ (
+     let
+-      # https://gitlab.gnome.org/GNOME/tracker/-/blob/master/meson.build#L159
++      # https://gitlab.gnome.org/GNOME/tinysparql/-/blob/3.7.3/meson.build#L170
+       crossFile = writeText "cross-file.conf" ''
+         [properties]
+         sqlite3_has_fts5 = '${lib.boolToString (lib.hasInfix "-DSQLITE_ENABLE_FTS3" sqlite.NIX_CFLAGS_COMPILE)}'
+@@ -108,10 +105,12 @@ stdenv.mkDerivation (finalAttrs: {
    ];
  
-   nativeCheckInputs = [
-diff --git a/pkgs/development/libraries/gjs/installed-tests-path.patch b/pkgs/development/libraries/gjs/installed-tests-path.patch
-index 09cd8eaff434..90d6ab4dfdad 100644
---- a/pkgs/development/libraries/gjs/installed-tests-path.patch
-+++ b/pkgs/development/libraries/gjs/installed-tests-path.patch
-@@ -1,35 +1,57 @@
- diff --git a/installed-tests/meson.build b/installed-tests/meson.build
--index 04c7910f..9647908c 100644
-+index 7a7c48ab..52508c2c 100644
- --- a/installed-tests/meson.build
- +++ b/installed-tests/meson.build
--@@ -1,7 +1,7 @@
-- ### Installed tests ############################################################
-+@@ -30,7 +30,7 @@ foreach test : simple_tests
-  
---installed_tests_execdir = get_option('prefix') / get_option('libexecdir') / 'installed-tests' / meson.project_name()
---installed_tests_metadir = abs_datadir / 'installed-tests' / meson.project_name()
--+installed_tests_execdir = get_option('installed_test_prefix') / 'libexec' / 'installed-tests' / meson.project_name()
--+installed_tests_metadir = get_option('installed_test_prefix') / 'share' / 'installed-tests' / meson.project_name()
-- 
-- # Simple shell script tests #
-+     test_description_subst = {
-+         'name': 'test@0@.sh'.format(test),
-+-        'installed_tests_execdir': prefix / installed_tests_execdir,
-++        'installed_tests_execdir': installed_tests_execdir,
-+     }
-+     configure_file(configuration: test_description_subst,
-+         input: 'script.test.in', output: 'test@0@.sh.test'.format(test),
-+@@ -85,7 +85,7 @@ foreach test : debugger_tests
-  
-+     test_description_subst = {
-+         'name': '@0@.debugger'.format(test),
-+-        'installed_tests_execdir': prefix / installed_tests_execdir,
-++        'installed_tests_execdir': installed_tests_execdir,
-+     }
-+     configure_file(configuration: test_description_subst,
-+         input: 'debugger.test.in',
- diff --git a/meson.build b/meson.build
--index 9ab29475..42ffe07f 100644
-+index 83dce932..9d3bca18 100644
- --- a/meson.build
- +++ b/meson.build
--@@ -557,7 +557,7 @@ install_data('installed-tests/extra/lsan.supp',
--     install_dir: get_option('datadir') / api_name / 'lsan')
-+@@ -25,8 +25,8 @@ datadir = get_option('datadir')
-+ libexecdir = get_option('libexecdir')
-+ gjsjsdir = datadir / api_name
-+ pkglibdir = libdir / meson.project_name()
-+-installed_tests_execdir = libexecdir / 'installed-tests' / meson.project_name()
-+-installed_tests_metadir = datadir / 'installed-tests' / meson.project_name()
-++installed_tests_execdir = get_option('installed_test_prefix') / libexecdir / 'installed-tests' / meson.project_name()
-++installed_tests_metadir = get_option('installed_test_prefix') / datadir / 'installed-tests' / meson.project_name()
-+ 
-+ ### Check for conflicting build options ########################################
-+ 
-+@@ -577,9 +577,9 @@ install_data('installed-tests/extra/gjs.supp', install_dir: gjsjsdir / 'valgrind
-+ install_data('installed-tests/extra/lsan.supp', install_dir: gjsjsdir / 'lsan')
-  
-  if get_option('installed_tests')
---    schemadir = abs_datadir / 'glib-2.0' / 'schemas'
--+    schemadir = get_option('installed_test_prefix') / 'share' / 'glib-2.0' / 'schemas'
-+-    schemadir = datadir / 'glib-2.0' / 'schemas'
-++    schemadir = get_option('installed_test_prefix') / datadir / 'glib-2.0' / 'schemas'
-      install_data('installed-tests/js/org.gnome.GjsTest.gschema.xml', install_dir: schemadir)
--     meson.add_install_script('build/compile-gschemas.py', schemadir)
-+-    meson.add_install_script(glib_compile_schemas, prefix / schemadir, skip_if_destdir: true)
-++    meson.add_install_script(glib_compile_schemas, schemadir, skip_if_destdir: true)
-  endif
-+ 
-+ ### Generate pkg-config file ###################################################
- diff --git a/meson_options.txt b/meson_options.txt
--index 825ba77a..21f0323c 100644
-+index fe425efd..29325756 100644
- --- a/meson_options.txt
- +++ b/meson_options.txt
--@@ -25,3 +25,5 @@ option('skip_gtk_tests', type: 'boolean', value: false,
-+@@ -24,3 +24,5 @@ option('skip_gtk_tests', type: 'boolean', value: false,
-      description: 'Skip tests that need a display connection')
-  option('verbose_logs', type: 'boolean', value: false,
-      description: 'Enable extra log messages that may decrease performance (not allowed in release builds)')
+   doCheck =
+-    # https://gitlab.gnome.org/GNOME/tracker/-/issues/402
++    # https://gitlab.gnome.org/GNOME/tinysparql/-/issues/402
+     !stdenv.hostPlatform.isDarwin
+-    # https://gitlab.gnome.org/GNOME/tracker/-/issues/398
+-    && !stdenv.hostPlatform.is32bit;
++    # https://gitlab.gnome.org/GNOME/tinysparql/-/issues/398
++    && !stdenv.hostPlatform.is32bit
++    # https://gitlab.gnome.org/GNOME/tinysparql/-/issues/474
++    && !stdenv.hostPlatform.isMusl;
+ 
+   postPatch = ''
+     chmod +x \
+@@ -138,16 +137,17 @@ stdenv.mkDerivation (finalAttrs: {
+       # though, so we need to replace the absolute path with a local one during build.
+       # We are using a symlink that will be overridden during installation.
+       mkdir -p $out/lib
+-      ln -s $PWD/src/libtracker-sparql/libtracker-sparql-3.0${darwinDot0}${extension} $out/lib/libtracker-sparql-3.0${darwinDot0}${extension}${linuxDot0}
++      ln -s $PWD/src/libtracker-sparql/libtinysparql-3.0${darwinDot0}${extension} $out/lib/libtinysparql-3.0${darwinDot0}${extension}${linuxDot0}
+     '';
+ 
+   checkPhase = ''
+     runHook preCheck
+ 
++    # The "tinysparql:core / service" test can take 180s+ when builder is in high load.
+     dbus-run-session \
+       --config-file=${dbus}/share/dbus-1/session.conf \
+       meson test \
+-        --timeout-multiplier 2 \
++        --timeout-multiplier 0 \
+         --print-errorlogs
+ 
+     runHook postCheck
+@@ -166,6 +166,7 @@ stdenv.mkDerivation (finalAttrs: {
+   passthru = {
+     updateScript = gnome.updateScript {
+       packageName = finalAttrs.pname;
++      attrPath = "tracker";
+     };
+     tests.pkg-config = testers.hasPkgConfigModules {
+       package = finalAttrs.finalPackage;
+@@ -175,10 +176,10 @@ stdenv.mkDerivation (finalAttrs: {
+   meta = with lib; {
+     homepage = "https://tracker.gnome.org/";
+     description = "Desktop-neutral user information store, search tool and indexer";
+-    mainProgram = "tracker3";
++    mainProgram = "tinysparql";
+     maintainers = teams.gnome.members;
+     license = licenses.gpl2Plus;
+     platforms = platforms.unix;
+-    pkgConfigModules = [ "tracker-sparql-3.0" "tracker-testutils-3.0" ];
++    pkgConfigModules = [ "tracker-sparql-3.0" "tinysparql-3.0" ];
+   };
+ })

@@ -1,15 +1,30 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "SFrijters" <SFrijters@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-psx-hw: unstable-2024-07-26 -> unstable-2024-08-09
-Date: Sun, 11 Aug 2024 10:51:26 +0000
-Message-ID: <333849.merged.1723373486@nixpkgs.nixlore.dev>
-In-Reply-To: <333849@nixpkgs.nixlore.dev>
-References: <333849@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.ziafont: 0.8 -> 0.9, python3Packages.ziamath: 0.10 -> 0.11
+Date: Sun, 11 Aug 2024 10:53:08 +0000
+Message-ID: <333889.c2282716610@nixpkgs.nixlore.dev>
+In-Reply-To: <333889@nixpkgs.nixlore.dev>
+References: <333889@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333849
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333889#issuecomment-2282716610
+X-GitHub-Login: SFrijters
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5d06d0d8dff5d5d12d9d098fe18cd6a55f9ca1f5.
+Result of `nixpkgs-review pr 333889` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  12 packages built:
+
+- python311Packages.schemdraw
+- python311Packages.schemdraw.dist
+- python311Packages.ziafont
+- python311Packages.ziafont.dist
+- python311Packages.ziamath
+- python311Packages.ziamath.dist
+- python312Packages.schemdraw
+- python312Packages.schemdraw.dist
+- python312Packages.ziafont
+- python312Packages.ziafont.dist
+- python312Packages.ziamath
+- python312Packages.ziamath.dist

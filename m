@@ -1,49 +1,85 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] Abandon castxml
-Date: Sun, 11 Aug 2024 16:05:29 +0000
-Message-ID: <333937@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] castxml: nixfmt-rfc-style
+Date: Sun, 11 Aug 2024 16:05:30 +0000
+Message-ID: <333937.patch.d3b5a5c64cab@nixpkgs.nixlore.dev>
+In-Reply-To: <333937@nixpkgs.nixlore.dev>
+References: <333937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333937
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333937/commits/d3b5a5c64cab4de9938a5c25432b56893c98d708
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Since the incidents from @ghost at https://github.com/NixOS/nixpkgs/pull/311950, I do not feel well about the weariful, boring and unworthy work of keeping this package for free.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ca/castxml/package.nix | 36 ++++++++++++-----------------
+ 1 file changed, 15 insertions(+), 21 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333937
-base-commit: aab5907b0bc33fea156876fcff468998ed22d76b
+diff --git a/pkgs/by-name/ca/castxml/package.nix b/pkgs/by-name/ca/castxml/package.nix
+index c4ce27fa9247..ec1710b7071f 100644
+--- a/pkgs/by-name/ca/castxml/package.nix
++++ b/pkgs/by-name/ca/castxml/package.nix
+@@ -1,7 +1,7 @@
+ {
++  lib,
+   cmake,
+   fetchFromGitHub,
+-  lib,
+   libffi,
+   libxml2,
+   llvmPackages,
+@@ -29,39 +29,33 @@ stdenv.mkDerivation (finalAttrs: {
+     hash = "sha256-J4Z/NjCVOq4QS7ncCi87P5YPgqRwFyDAc14uS5T7s6M=";
+   };
+ 
+-  nativeBuildInputs = [
+-    cmake
+-  ]
+-  ++ lib.optionals (withManual || withHTML) [
+-    sphinx
+-  ];
++  nativeBuildInputs = [ cmake ] ++ lib.optionals (withManual || withHTML) [ sphinx ];
+ 
+   buildInputs = [
+     libffi
+     libxml2
+     llvm
+     zlib
+-  ] ++ lib.optionals (!stdenv.isDarwin) [
+-    libclang
+-  ];
++  ] ++ lib.optionals (!stdenv.isDarwin) [ libclang ];
+ 
+-  cmakeFlags = [
+-    (lib.cmakeOptionType "path" "CLANG_RESOURCE_DIR"
+-       "${lib.getLib libclang}/lib/clang/${lib.versions.major libclang.version}")
++  cmakeFlags =
++    [
++      (lib.cmakeOptionType "path" "CLANG_RESOURCE_DIR"
++        "${lib.getLib libclang}/lib/clang/${lib.versions.major libclang.version}"
++      )
+ 
+-    (lib.cmakeBool "SPHINX_HTML" withHTML)
+-    (lib.cmakeBool "SPHINX_MAN" withManual)
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    (lib.cmakeOptionType "path" "Clang_DIR" "${lib.getDev libclang}/lib/cmake/clang")
+-  ];
++      (lib.cmakeBool "SPHINX_HTML" withHTML)
++      (lib.cmakeBool "SPHINX_MAN" withManual)
++    ]
++    ++ lib.optionals stdenv.isDarwin [
++      (lib.cmakeOptionType "path" "Clang_DIR" "${lib.getDev libclang}/lib/cmake/clang")
++    ];
+ 
+   doCheck = true;
+ 
+   strictDeps = true;
+ 
+-  passthru.tests = testers.testVersion {
+-    package = finalAttrs.finalPackage;
+-  };
++  passthru.tests = testers.testVersion { package = finalAttrs.finalPackage; };
+ 
+   meta = {
+     homepage = "https://github.com/CastXML/CastXML";

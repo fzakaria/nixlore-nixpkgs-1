@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] shellhub-agent: 0.15.1 -> 0.16.0
-Date: Sun, 11 Aug 2024 15:23:34 +0000
-Message-ID: <333829.merged.1723389814@nixpkgs.nixlore.dev>
-In-Reply-To: <333829@nixpkgs.nixlore.dev>
-References: <333829@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] srcOnly: make the `-source` suffix optional
+Date: Sun, 11 Aug 2024 15:24:00 +0000
+Message-ID: <333900.c2282795683@nixpkgs.nixlore.dev>
+In-Reply-To: <333900@nixpkgs.nixlore.dev>
+References: <333900@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333829
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333900#issuecomment-2282795683
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 780d0cb4c670a191dc4d7037f5f947a1a3511343.
+Okay but what do you do with the source code afterwards. Do you not put pass it on to a different derivation to perform some other build?

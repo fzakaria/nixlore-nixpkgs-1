@@ -1,33 +1,17 @@
-From: "Yueh-Shun Li" <shamrocklee@posteo.net>
+From: "jceb" <jceb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 8/8] singularity-tools: don't preserve store content ownership
-Date: Sun, 11 Aug 2024 05:05:05 +0000
-Message-ID: <333843.patch.c2eb0aa56e90@nixpkgs.nixlore.dev>
-In-Reply-To: <333843@nixpkgs.nixlore.dev>
-References: <333843@nixpkgs.nixlore.dev>
+Subject: Re: dmenu-rs: Activate all mainline plugins
+Date: Sun, 11 Aug 2024 05:07:05 +0000
+Message-ID: <333733.c2282546553@nixpkgs.nixlore.dev>
+In-Reply-To: <333733@nixpkgs.nixlore.dev>
+References: <333733@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333843/commits/c2eb0aa56e90cffbdcb82a54f3a9b1419e19c88b
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333733#issuecomment-2282546553
+X-GitHub-Login: jceb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Don't preserve store content ownership to prepare for unprivileged-build
-workflow.
----
- pkgs/build-support/singularity-tools/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> Were you able to get an overlay or something similar working locally that layers on plugins?
 
-diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
-index 66cb4943091a..249c3c8c85f1 100644
---- a/pkgs/build-support/singularity-tools/default.nix
-+++ b/pkgs/build-support/singularity-tools/default.nix
-@@ -118,7 +118,7 @@ lib.makeExtensible (final: {
-             mkdir -p bin ./${builtins.storeDir}
-             # Loop over the line-separated paths in $layerClosure
-             while IFS= read -r f; do
--              cp -ar "$f" "./$f"
-+              cp -r "$f" "./$f"
-             done < "$layerClosure"
- 
-             # TODO(@ShamrockLee):
+No, I failed to get things to work due to some weird compile errors that I couldn't figure out 🤦‍♂️

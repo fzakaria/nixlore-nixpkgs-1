@@ -1,133 +1,479 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_078/100]_evolution-ews:_3.52.4_=E2=86=92_3.53.2?=
-Date: Sun, 11 Aug 2024 13:56:00 +0000
-Message-ID: <333911.patch.94f65d53683a@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] localsearch: Renamed from tracker-miners
+Date: Sun, 11 Aug 2024 13:56:01 +0000
+Message-ID: <333911.patch.bd9782dc896c@nixpkgs.nixlore.dev>
 In-Reply-To: <333911@nixpkgs.nixlore.dev>
 References: <333911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911/commits/94f65d53683a5a01b33c2160e0f00b368d418273
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911/commits/bd9782dc896caafcf7b445d11abca1d093b17f9c
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.gnome.org/GNOME/evolution-ews/-/compare/3.52.4...3.53.2
+The project renamed in 3.8.
 
-Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
+This commit is done by hand.
 ---
- .../evolution/evolution-ews/default.nix       |  4 +-
- .../evolution-ews/hardcode-gsettings.patch    | 74 +++++++------------
- 2 files changed, 27 insertions(+), 51 deletions(-)
+ .../services/desktops/gnome/localsearch.nix   |   6 +-
+ .../graphics/gnome-photos/default.nix         |   4 +-
+ .../gn/gnome-control-center/package.nix       |   4 +-
+ pkgs/by-name/lo/localsearch/package.nix       | 146 +++++++++++++++++
+ ...racker-landlock-nix-store-permission.patch |  15 ++
+ pkgs/by-name/na/nautilus/package.nix          |   4 +-
+ pkgs/by-name/tr/tracker-miners/package.nix    | 149 ------------------
+ ...racker-landlock-nix-store-permission.patch |  15 --
+ pkgs/top-level/aliases.nix                    |   1 +
+ 9 files changed, 171 insertions(+), 173 deletions(-)
+ create mode 100644 pkgs/by-name/lo/localsearch/package.nix
+ create mode 100644 pkgs/by-name/lo/localsearch/tracker-landlock-nix-store-permission.patch
+ delete mode 100644 pkgs/by-name/tr/tracker-miners/package.nix
+ delete mode 100644 pkgs/by-name/tr/tracker-miners/tracker-landlock-nix-store-permission.patch
 
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-index 3ad8b21567b0..e83391cd77dd 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/default.nix
-@@ -22,11 +22,11 @@
+diff --git a/nixos/modules/services/desktops/gnome/localsearch.nix b/nixos/modules/services/desktops/gnome/localsearch.nix
+index 23eb363161ef..2b830f252f8c 100644
+--- a/nixos/modules/services/desktops/gnome/localsearch.nix
++++ b/nixos/modules/services/desktops/gnome/localsearch.nix
+@@ -35,11 +35,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "evolution-ews";
--  version = "3.52.4";
-+  version = "3.53.2";
+   config = lib.mkIf config.services.gnome.localsearch.enable {
  
-   src = fetchurl {
-     url = "mirror://gnome/sources/${pname}/${lib.versions.majorMinor version}/${pname}-${version}.tar.xz";
--    hash = "sha256-QI1VBWyA5K1kR+PHeINodYIfbCYdNepxF1YocPAvY7o=";
-+    hash = "sha256-rp+rw1FD7vz9mqMR4WScoZgqWXgV22U9CiFH8TiuyOY=";
+-    environment.systemPackages = [ pkgs.tracker-miners ];
++    environment.systemPackages = [ pkgs.localsearch ];
+ 
+-    services.dbus.packages = [ pkgs.tracker-miners ];
++    services.dbus.packages = [ pkgs.localsearch ];
+ 
+-    systemd.packages = [ pkgs.tracker-miners ];
++    systemd.packages = [ pkgs.localsearch ];
+ 
    };
  
-   patches = [
-diff --git a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
-index b8dae30a997a..2e1611cc942b 100644
---- a/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
-+++ b/pkgs/applications/networking/mailreaders/evolution/evolution-ews/hardcode-gsettings.patch
-@@ -1,28 +1,3 @@
--diff --git a/src/EWS/calendar/e-cal-backend-ews-utils.c b/src/EWS/calendar/e-cal-backend-ews-utils.c
--index 87b02c6..3fabca6 100644
----- a/src/EWS/calendar/e-cal-backend-ews-utils.c
--+++ b/src/EWS/calendar/e-cal-backend-ews-utils.c
--@@ -2484,7 +2484,19 @@ e_cal_backend_ews_get_configured_evolution_icaltimezone (void)
-- 		if (schema) {
-- 			GSettings *settings;
-- 
---			settings = g_settings_new ("org.gnome.evolution.calendar");
--+			{
--+				g_autoptr(GSettingsSchemaSource) schema_source;
--+				g_autoptr(GSettingsSchema) schema;
--+				schema_source = g_settings_schema_source_new_from_directory("@evo@",
--+											    g_settings_schema_source_get_default(),
--+											    TRUE,
--+											    NULL);
--+				schema = g_settings_schema_source_lookup(schema_source,
--+									 "org.gnome.evolution.calendar",
--+									 FALSE);
--+				settings = g_settings_new_full(schema, NULL,
--+							       NULL);
--+			}
-- 
-- 			if (g_settings_get_boolean (settings, "use-system-timezone"))
-- 				location = e_cal_util_get_system_timezone_location ();
- diff --git a/src/EWS/camel/camel-ews-utils.c b/src/EWS/camel/camel-ews-utils.c
- index 44a20d6..90d5729 100644
- --- a/src/EWS/camel/camel-ews-utils.c
-@@ -47,30 +22,6 @@ index 44a20d6..90d5729 100644
-  	strv = g_settings_get_strv (settings, "labels");
-  
-  	for (ii = 0; strv && strv[ii]; ii++) {
--diff --git a/src/EWS/common/e-ews-calendar-utils.c b/src/EWS/common/e-ews-calendar-utils.c
--index 6deda60..9b44cc7 100644
----- a/src/EWS/common/e-ews-calendar-utils.c
--+++ b/src/EWS/common/e-ews-calendar-utils.c
--@@ -413,7 +413,18 @@ ews_get_configured_icaltimezone (void)
-- 	gchar *location;
-- 	ICalTimezone *zone = NULL;
-- 
---	settings = g_settings_new ("org.gnome.evolution.calendar");
--+	{
--+		g_autoptr(GSettingsSchemaSource) schema_source;
--+		g_autoptr(GSettingsSchema) schema;
--+		schema_source = g_settings_schema_source_new_from_directory("@evo@",
--+									    g_settings_schema_source_get_default(),
--+									    TRUE,
--+									    NULL);
--+		schema = g_settings_schema_source_lookup(schema_source,
--+							 "org.gnome.evolution.calendar",
--+							 FALSE);
--+		settings = g_settings_new_full(schema, NULL, NULL);
--+	}
-- 	location = g_settings_get_string (settings, "timezone");
-- 	if (location) {
-- 		zone = i_cal_timezone_get_builtin_timezone (location);
- diff --git a/src/Microsoft365/camel/camel-m365-store.c b/src/Microsoft365/camel/camel-m365-store.c
- index 3db3564..a233d4d 100644
- --- a/src/Microsoft365/camel/camel-m365-store.c
-@@ -119,3 +70,28 @@ index 7a1d7f4..3c0d5e1 100644
-  
-  	if (g_settings_get_boolean (settings, "use-system-timezone"))
-  		location = e_cal_util_get_system_timezone_location ();
-+diff --git a/src/common/e-ews-common-utils.c b/src/common/e-ews-common-utils.c
-+index 5017d40..34547e3 100644
-+--- a/src/common/e-ews-common-utils.c
-++++ b/src/common/e-ews-common-utils.c
-+@@ -218,7 +218,19 @@ e_ews_common_utils_get_configured_icaltimezone (void)
-+ 		if (schema) {
-+ 			GSettings *settings;
-+ 
-+-			settings = g_settings_new ("org.gnome.evolution.calendar");
-++			{
-++				g_autoptr(GSettingsSchemaSource) schema_source;
-++				g_autoptr(GSettingsSchema) schema;
-++				schema_source = g_settings_schema_source_new_from_directory("@evo@",
-++											    g_settings_schema_source_get_default(),
-++											    TRUE,
-++											    NULL);
-++				schema = g_settings_schema_source_lookup(schema_source,
-++									 "org.gnome.evolution.calendar",
-++									 FALSE);
-++				settings = g_settings_new_full(schema, NULL,
-++							       NULL);
-++			}
-+ 
-+ 			if (g_settings_get_boolean (settings, "use-system-timezone"))
-+ 				location = e_cal_util_get_system_timezone_location ();
+diff --git a/pkgs/applications/graphics/gnome-photos/default.nix b/pkgs/applications/graphics/gnome-photos/default.nix
+index d816adeb26ad..87455fede558 100644
+--- a/pkgs/applications/graphics/gnome-photos/default.nix
++++ b/pkgs/applications/graphics/gnome-photos/default.nix
+@@ -28,7 +28,7 @@
+ , pkg-config
+ , python3
+ , tracker
+-, tracker-miners
++, localsearch
+ , wrapGAppsHook3
+ }:
+ 
+@@ -81,7 +81,7 @@ stdenv.mkDerivation rec {
+     libportal-gtk3
+     libhandy
+     tracker
+-    tracker-miners # For 'org.freedesktop.Tracker.Miner.Files' GSettings schema
++    localsearch # For 'org.freedesktop.Tracker.Miner.Files' GSettings schema
+ 
+     at-spi2-core # for tests
+   ];
+diff --git a/pkgs/by-name/gn/gnome-control-center/package.nix b/pkgs/by-name/gn/gnome-control-center/package.nix
+index c3f67a5a5098..e93caa6137c1 100644
+--- a/pkgs/by-name/gn/gnome-control-center/package.nix
++++ b/pkgs/by-name/gn/gnome-control-center/package.nix
+@@ -61,7 +61,7 @@
+   shared-mime-info,
+   sound-theme-freedesktop,
+   tracker,
+-  tracker-miners,
++  localsearch,
+   tzdata,
+   udisks2,
+   upower,
+@@ -145,7 +145,7 @@ stdenv.mkDerivation (finalAttrs: {
+     polkit
+     samba
+     tracker
+-    tracker-miners # for search locations dialog
++    localsearch # for search locations dialog
+     udisks2
+     upower
+     # For animations in Mouse panel.
+diff --git a/pkgs/by-name/lo/localsearch/package.nix b/pkgs/by-name/lo/localsearch/package.nix
+new file mode 100644
+index 000000000000..8f1185713c5a
+--- /dev/null
++++ b/pkgs/by-name/lo/localsearch/package.nix
+@@ -0,0 +1,146 @@
++{ stdenv
++, lib
++, fetchurl
++, asciidoc
++, docbook-xsl-nons
++, docbook_xml_dtd_45
++, gettext
++, itstool
++, libxslt
++, gexiv2
++, tracker
++, meson
++, mesonEmulatorHook
++, ninja
++, pkg-config
++, vala
++, wrapGAppsNoGuiHook
++, bzip2
++, dbus
++, exempi
++, giflib
++, glib
++, gobject-introspection
++, gnome
++, gst_all_1
++, icu
++, json-glib
++, libcue
++, libexif
++, libgsf
++, libgudev
++, libgxps
++, libiptcdata
++, libjpeg
++, libosinfo
++, libpng
++, libseccomp
++, libtiff
++, libuuid
++, libxml2
++, networkmanager
++, poppler
++, systemd
++, taglib
++, upower
++, totem-pl-parser
++, e2fsprogs
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "localsearch";
++  version = "3.8.beta";
++
++  src = fetchurl {
++    url = "mirror://gnome/sources/localsearch/${lib.versions.majorMinor finalAttrs.version}/localsearch-${finalAttrs.version}.tar.xz";
++    hash = "sha256-KPolJ/pOty5MBj3Jk1ydPQzvxB3O7HP8knQz3E7SBqk=";
++  };
++
++  patches = [
++    ./tracker-landlock-nix-store-permission.patch
++  ];
++
++  nativeBuildInputs = [
++    asciidoc
++    docbook-xsl-nons
++    docbook_xml_dtd_45
++    gettext
++    glib
++    gobject-introspection
++    itstool
++    libxslt
++    meson
++    ninja
++    pkg-config
++    vala
++    wrapGAppsNoGuiHook
++  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
++    mesonEmulatorHook
++  ];
++
++  # TODO: add libenca, libosinfo
++  buildInputs = [
++    bzip2
++    dbus
++    exempi
++    giflib
++    gexiv2
++    totem-pl-parser
++    tracker
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-plugins-bad
++    gst_all_1.gst-plugins-ugly
++    gst_all_1.gstreamer
++    gst_all_1.gst-libav
++    icu
++    json-glib
++    libcue
++    libexif
++    libgsf
++    libgudev
++    libgxps
++    libiptcdata
++    libjpeg
++    libosinfo
++    libpng
++    libtiff
++    libuuid
++    libxml2
++    poppler
++    taglib
++  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
++    libseccomp
++    networkmanager
++    systemd
++    upower
++  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
++    e2fsprogs
++  ];
++
++  mesonFlags = [
++    # TODO: tests do not like our sandbox
++    "-Dfunctional_tests=false"
++  ] ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
++    "-Dbattery_detection=none"
++    "-Dnetwork_manager=disabled"
++    "-Dsystemd_user_services=false"
++  ];
++
++  postInstall = ''
++    glib-compile-schemas "$out/share/glib-2.0/schemas"
++  '';
++
++  passthru = {
++    updateScript = gnome.updateScript { packageName = "localsearch"; };
++  };
++
++  meta = {
++    homepage = "https://gitlab.gnome.org/GNOME/localsearch";
++    description = "Desktop-neutral user information store, search tool and indexer";
++    maintainers = lib.teams.gnome.members;
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.unix;
++    mainProgram = "localsearch";
++  };
++})
+diff --git a/pkgs/by-name/lo/localsearch/tracker-landlock-nix-store-permission.patch b/pkgs/by-name/lo/localsearch/tracker-landlock-nix-store-permission.patch
+new file mode 100644
+index 000000000000..4715241ee628
+--- /dev/null
++++ b/pkgs/by-name/lo/localsearch/tracker-landlock-nix-store-permission.patch
+@@ -0,0 +1,15 @@
++diff --git a/src/libtracker-miners-common/tracker-landlock.c b/src/libtracker-miners-common/tracker-landlock.c
++index 6d4510be1..1de5d5a90 100644
++--- a/src/libtracker-miners-common/tracker-landlock.c
+++++ b/src/libtracker-miners-common/tracker-landlock.c
++@@ -184,6 +184,10 @@ gboolean
++ tracker_landlock_init (const gchar * const *indexed_folders)
++ {
++ 	TrackerLandlockRule stock_rules[] = {
+++		{ "/nix/store",
+++		 (LANDLOCK_ACCESS_FS_EXECUTE |
+++		  LANDLOCK_ACCESS_FS_READ_FILE |
+++		  LANDLOCK_ACCESS_FS_READ_DIR) },
++ 		/* Allow access to the executable itself */
++ 		{ LIBEXECDIR "/tracker-extract-3",
++ 		 LANDLOCK_ACCESS_FS_READ_FILE |
+diff --git a/pkgs/by-name/na/nautilus/package.nix b/pkgs/by-name/na/nautilus/package.nix
+index 8fd138e9f556..70a611cb50e7 100644
+--- a/pkgs/by-name/na/nautilus/package.nix
++++ b/pkgs/by-name/na/nautilus/package.nix
+@@ -26,7 +26,7 @@
+   librsvg,
+   webp-pixbuf-loader,
+   tracker,
+-  tracker-miners,
++  localsearch,
+   gexiv2,
+   libselinux,
+   libcloudproviders,
+@@ -90,7 +90,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libcloudproviders
+     shared-mime-info
+     tracker
+-    tracker-miners
++    localsearch
+     gnome-autoar
+   ];
+ 
+diff --git a/pkgs/by-name/tr/tracker-miners/package.nix b/pkgs/by-name/tr/tracker-miners/package.nix
+deleted file mode 100644
+index 865e9f4125b7..000000000000
+--- a/pkgs/by-name/tr/tracker-miners/package.nix
++++ /dev/null
+@@ -1,149 +0,0 @@
+-{ stdenv
+-, lib
+-, fetchurl
+-, asciidoc
+-, docbook-xsl-nons
+-, docbook_xml_dtd_45
+-, gettext
+-, itstool
+-, libxslt
+-, gexiv2
+-, tracker
+-, meson
+-, mesonEmulatorHook
+-, ninja
+-, pkg-config
+-, vala
+-, wrapGAppsNoGuiHook
+-, bzip2
+-, dbus
+-, exempi
+-, giflib
+-, glib
+-, gobject-introspection
+-, gnome
+-, gst_all_1
+-, icu
+-, json-glib
+-, libcue
+-, libexif
+-, libgsf
+-, libgudev
+-, libgxps
+-, libiptcdata
+-, libjpeg
+-, libosinfo
+-, libpng
+-, libseccomp
+-, libtiff
+-, libuuid
+-, libxml2
+-, networkmanager
+-, poppler
+-, systemd
+-, taglib
+-, upower
+-, totem-pl-parser
+-, e2fsprogs
+-}:
+-
+-stdenv.mkDerivation (finalAttrs: {
+-  pname = "localsearch";
+-  version = "3.8.beta";
+-
+-  src = fetchurl {
+-    url = "mirror://gnome/sources/localsearch/${lib.versions.majorMinor finalAttrs.version}/localsearch-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-KPolJ/pOty5MBj3Jk1ydPQzvxB3O7HP8knQz3E7SBqk=";
+-  };
+-
+-  patches = [
+-    ./tracker-landlock-nix-store-permission.patch
+-  ];
+-
+-  nativeBuildInputs = [
+-    asciidoc
+-    docbook-xsl-nons
+-    docbook_xml_dtd_45
+-    gettext
+-    glib
+-    gobject-introspection
+-    itstool
+-    libxslt
+-    meson
+-    ninja
+-    pkg-config
+-    vala
+-    wrapGAppsNoGuiHook
+-  ] ++ lib.optionals (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) [
+-    mesonEmulatorHook
+-  ];
+-
+-  # TODO: add libenca, libosinfo
+-  buildInputs = [
+-    bzip2
+-    dbus
+-    exempi
+-    giflib
+-    gexiv2
+-    totem-pl-parser
+-    tracker
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
+-    gst_all_1.gst-plugins-bad
+-    gst_all_1.gst-plugins-ugly
+-    gst_all_1.gstreamer
+-    gst_all_1.gst-libav
+-    icu
+-    json-glib
+-    libcue
+-    libexif
+-    libgsf
+-    libgudev
+-    libgxps
+-    libiptcdata
+-    libjpeg
+-    libosinfo
+-    libpng
+-    libtiff
+-    libuuid
+-    libxml2
+-    poppler
+-    taglib
+-  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    libseccomp
+-    networkmanager
+-    systemd
+-    upower
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    e2fsprogs
+-  ];
+-
+-  mesonFlags = [
+-    # TODO: tests do not like our sandbox
+-    "-Dfunctional_tests=false"
+-  ] ++ lib.optionals (!stdenv.hostPlatform.isLinux) [
+-    "-Dbattery_detection=none"
+-    "-Dnetwork_manager=disabled"
+-    "-Dsystemd_user_services=false"
+-  ];
+-
+-  postInstall = ''
+-    glib-compile-schemas "$out/share/glib-2.0/schemas"
+-  '';
+-
+-  passthru = {
+-    updateScript = gnome.updateScript {
+-      packageName = "localsearch";
+-      attrPath = "tracker-miners";
+-    };
+-  };
+-
+-  meta = {
+-    homepage = "https://gitlab.gnome.org/GNOME/localsearch";
+-    description = "Desktop-neutral user information store, search tool and indexer";
+-    maintainers = lib.teams.gnome.members;
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.unix;
+-    mainProgram = "localsearch";
+-  };
+-})
+diff --git a/pkgs/by-name/tr/tracker-miners/tracker-landlock-nix-store-permission.patch b/pkgs/by-name/tr/tracker-miners/tracker-landlock-nix-store-permission.patch
+deleted file mode 100644
+index 4715241ee628..000000000000
+--- a/pkgs/by-name/tr/tracker-miners/tracker-landlock-nix-store-permission.patch
++++ /dev/null
+@@ -1,15 +0,0 @@
+-diff --git a/src/libtracker-miners-common/tracker-landlock.c b/src/libtracker-miners-common/tracker-landlock.c
+-index 6d4510be1..1de5d5a90 100644
+---- a/src/libtracker-miners-common/tracker-landlock.c
+-+++ b/src/libtracker-miners-common/tracker-landlock.c
+-@@ -184,6 +184,10 @@ gboolean
+- tracker_landlock_init (const gchar * const *indexed_folders)
+- {
+- 	TrackerLandlockRule stock_rules[] = {
+-+		{ "/nix/store",
+-+		 (LANDLOCK_ACCESS_FS_EXECUTE |
+-+		  LANDLOCK_ACCESS_FS_READ_FILE |
+-+		  LANDLOCK_ACCESS_FS_READ_DIR) },
+- 		/* Allow access to the executable itself */
+- 		{ LIBEXECDIR "/tracker-extract-3",
+- 		 LANDLOCK_ACCESS_FS_READ_FILE |
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 3a78a94a5623..754dce675f90 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1612,6 +1612,7 @@ mapAliases {
+   transmission-qt = lib.warn (transmission3Warning {suffix = "-qt";}) transmission_3-qt; # Added 2024-06-10
+   treefmt = treefmt2; # 2024-06-28
+   libtransmission = lib.warn (transmission3Warning {prefix = "lib";}) libtransmission_3; # Added 2024-06-10
++  tracker-miners = lib.warn "tracker-miners has been renamed to localsearch" localsearch; # Added 2024-09-30
+   transfig = fig2dev; # Added 2022-02-15
+   transifex-client = transifex-cli; # Added 2023-12-29
+   trfl = throw "trfl has been removed, because it has not received an update for 3 years and was broken"; # Added 2024-07-25

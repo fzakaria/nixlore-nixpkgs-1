@@ -1,58 +1,50 @@
-From: "Fabian" <sehrtolleemailadresse@gmail.com>
+From: "9R" <9R@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] whitesur-gtk-theme: refactor
-Date: Sun, 11 Aug 2024 08:17:24 +0000
-Message-ID: <333875.patch.e663c52691b9@nixpkgs.nixlore.dev>
-In-Reply-To: <333875@nixpkgs.nixlore.dev>
-References: <333875@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] home-assistant-custom-components.moonraker: 1.2.2 -> 1.3.0
+Date: Sun, 11 Aug 2024 08:18:01 +0000
+Message-ID: <333876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333875/commits/e663c52691b9d534a9ceb56b9724f175f0742997
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333876
+X-GitHub-Login: 9R
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This change was made due to the missing option "--monterey" and since libadwaita applications (e.g. GNOME's Nautilus) were not adapting their appearance to this theme.
-Using the "--libadwaita" option was not possible before because - on the one hand - it was not one of the function's parameters and - on the other hand - the install script can - of course - not access the user's home directory.
----
- pkgs/data/themes/whitesur/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+## Description of changes
 
-diff --git a/pkgs/data/themes/whitesur/default.nix b/pkgs/data/themes/whitesur/default.nix
-index 969641b487dc..ea3f866c5e20 100644
---- a/pkgs/data/themes/whitesur/default.nix
-+++ b/pkgs/data/themes/whitesur/default.nix
-@@ -21,6 +21,7 @@
- , roundedMaxWindow ? false # default: false
- , nordColor ? false # default = false
- , darkerColor ? false # default = false
-+, montereyStyle ? false # default = false
- }:
- 
- let
-@@ -72,6 +73,9 @@ stdenv.mkDerivation rec {
- 
-     # Provides a dummy home directory
-     substituteInPlace shell/lib-core.sh --replace 'MY_HOME=$(getent passwd "''${MY_USERNAME}" | cut -d: -f6)' 'MY_HOME=/tmp'
-+
-+    # Place libadwaita files in a directory to be able to link them to ~/.config/gtk-4.0 correctly
-+    substituteInPlace shell/lib-install.sh --replace "\''${HOME}/.config/gtk-4.0" "$out/gtk4"
-   '';
- 
-   dontBuild = true;
-@@ -82,6 +86,7 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/share/themes
- 
-     ./install.sh  \
-+      --libadwaita \
-       ${toString (map (x: "--alt " + x) altVariants)} \
-       ${toString (map (x: "--color " + x) colorVariants)} \
-       ${toString (map (x: "--opacity " + x) opacityVariants)} \
-@@ -94,6 +99,7 @@ stdenv.mkDerivation rec {
-       ${lib.optionalString (roundedMaxWindow == true) "--roundedmaxwindow"} \
-       ${lib.optionalString (nordColor == true) "--nordcolor"} \
-       ${lib.optionalString (darkerColor == true) "--darkercolor"} \
-+      ${lib.optionalString (montereyStyle == true) "--monterey"} \
-       --dest $out/share/themes
- 
-     jdupes --quiet --link-soft --recurse $out/share
+Apply upstream version update.
+Tested basic functionality. Works as expected
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333876
+base-commit: 35e0ed8d1875d2303fab9930c6eb205654a2f6a3

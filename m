@@ -1,15 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fakeredis: 2.23.4 -> 2.23.5
-Date: Sun, 11 Aug 2024 18:20:33 +0000
-Message-ID: <333750.merged.1723400433@nixpkgs.nixlore.dev>
-In-Reply-To: <333750@nixpkgs.nixlore.dev>
-References: <333750@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ytmdesktop: StartupWMClass, desktopName Capitalisation
+Date: Sun, 11 Aug 2024 18:21:48 +0000
+Message-ID: <333742.merged.1723400508@nixpkgs.nixlore.dev>
+In-Reply-To: <333742@nixpkgs.nixlore.dev>
+References: <333742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333742
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 26e3a6bf04afade677c32c72fc6d509e836444b6.
+Merged into master as a4db725fd19f47ebccb7ecb684f8aaf598de2178.

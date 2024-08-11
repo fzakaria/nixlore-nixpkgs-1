@@ -1,47 +1,73 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: support flexit_bacnet component
-Date: Sun, 11 Aug 2024 13:32:31 +0000
-Message-ID: <333905@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.flexit-bacnet: init at 2.2.1
+Date: Sun, 11 Aug 2024 13:32:32 +0000
+Message-ID: <333905.patch.7f98feb90d80@nixpkgs.nixlore.dev>
+In-Reply-To: <333905@nixpkgs.nixlore.dev>
+References: <333905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333905
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333905/commits/7f98feb90d80c3cc197eb327e9cd175921c7dd0e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/flexit-bacnet/default.nix  | 34 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 36 insertions(+)
+ create mode 100644 pkgs/development/python-modules/flexit-bacnet/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333905
-base-commit: 182792a514ac294ccc9d835b77dfb9bfe49c2308
+diff --git a/pkgs/development/python-modules/flexit-bacnet/default.nix b/pkgs/development/python-modules/flexit-bacnet/default.nix
+new file mode 100644
+index 000000000000..1fdad51d39b0
+--- /dev/null
++++ b/pkgs/development/python-modules/flexit-bacnet/default.nix
+@@ -0,0 +1,34 @@
++{
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "flexit-bacnet";
++  version = "2.2.1";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "piotrbulinski";
++    repo = "flexit_bacnet";
++    rev = "refs/tags/${version}";
++    hash = "sha256-Cy/WHKtJoZWSFOs+9rBYSLqZTF/68WRM1HiYXDyb9KM=";
++  };
++
++  build-system = [ setuptools ];
++
++  pythonImportsCheck = [ "flexit_bacnet" ];
++
++  # upstream has no tests
++  doCheck = false;
++
++  meta = {
++    changelog = "https://github.com/piotrbulinski/flexit_bacnet/releases/tag/${version}";
++    description = "Client BACnet library for Flexit Nordic series of air handling units";
++    homepage = "https://github.com/piotrbulinski/flexit_bacnet";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 9abd47731678..4745b91ce5d0 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4530,6 +4530,8 @@ self: super: with self; {
+ 
+   flexcache = callPackage ../development/python-modules/flexcache { };
+ 
++  flexit-bacnet = callPackage ../development/python-modules/flexit-bacnet { };
++
+   flexmock = callPackage ../development/python-modules/flexmock { };
+ 
+   flexparser = callPackage ../development/python-modules/flexparser { };

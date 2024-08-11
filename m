@@ -1,13 +1,13 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "jvanbruegge" <jvanbruegge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Sun, 11 Aug 2024 15:19:33 +0000
-Message-ID: <324127.rc1713007062@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2024 15:20:55 +0000
+Message-ID: <324127.rc1713007279@nixpkgs.nixlore.dev>
 In-Reply-To: <324127.rc1712991167@nixpkgs.nixlore.dev>
 References: <324127@nixpkgs.nixlore.dev> <324127.rc1712991167@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1713007062
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1713007279
+X-GitHub-Login: jvanbruegge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +        ;
 > +      mainProgram = "machine-learning";
 
-~I don't see what's shared between cli and server.~ EDIT: I see, `preBuild` is. But that can be passed to the `cli.nix` expression.
-I suggest we have a `machine-learning.nix` and `cli.nix` because those two expressions are pretty long by themselves.
+the openapi package for example. The prebuild step as well

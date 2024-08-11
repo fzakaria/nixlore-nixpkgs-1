@@ -1,113 +1,182 @@
 From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/7] cc-wrapper: add support for ibt hardening flag on x86_64
-Date: Sun, 11 Aug 2024 11:30:57 +0000
-Message-ID: <333895.patch.2c99fc81b435@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/7] cc-wrapper hardeningFlags tests: add tests for ibt
+Date: Sun, 11 Aug 2024 11:30:58 +0000
+Message-ID: <333895.patch.ffad99195d3a@nixpkgs.nixlore.dev>
 In-Reply-To: <333895@nixpkgs.nixlore.dev>
 References: <333895@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333895/commits/2c99fc81b435e07eaa699af9b19675556ed3811b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333895/commits/ffad99195d3a9a8222733d9f17b9e988a8480183
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+includes tests covering use of ibt/shadowstack/pacret together
+as they have overlapping compiler flags on both x86_64 and
+aarch64 creating some potential for conflict
 ---
- .../build-support/cc-wrapper/add-hardening.sh | 27 +++++++++++++++----
- pkgs/build-support/cc-wrapper/default.nix     |  1 +
- pkgs/development/compilers/gcc/default.nix    |  7 ++++-
- .../compilers/llvm/common/clang/default.nix   |  5 ++--
- 4 files changed, 32 insertions(+), 8 deletions(-)
+ pkgs/test/cc-wrapper/hardening.nix | 109 +++++++++++++++++++++++++++++
+ 1 file changed, 109 insertions(+)
 
-diff --git a/pkgs/build-support/cc-wrapper/add-hardening.sh b/pkgs/build-support/cc-wrapper/add-hardening.sh
-index cd27086397b2..e4f2a183ecd2 100644
---- a/pkgs/build-support/cc-wrapper/add-hardening.sh
-+++ b/pkgs/build-support/cc-wrapper/add-hardening.sh
-@@ -77,7 +77,15 @@ for flag in "${!hardeningEnableMap[@]}"; do
-       ;;
-     shadowstack)
-       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling shadowstack >&2; fi
--      hardeningCFlagsBefore+=('-fcf-protection=return')
-+      # helpfully, and despite the suggestions of the documentation, multiple
-+      # uses of -fcf-protection don't appear to be composed, so if both shadowstack
-+      # and ibt are to be enabled, we need to handle them together.
-+      if [[ -n "${hardeningEnableMap[ibt]-}" ]] ; then
-+        if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling ibt >&2; fi
-+        hardeningCFlagsBefore+=('-fcf-protection=full')
-+      else
-+        hardeningCFlagsBefore+=('-fcf-protection=return')
-+      fi
-       ;;
-     pacret)
-       if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling pacret >&2; fi
-@@ -91,11 +99,20 @@ for flag in "${!hardeningEnableMap[@]}"; do
-       fi
-       ;;
-     ibt)
--      if [[ -z "${hardeningEnableMap[pacret]-}" ]] ; then
--        if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling ibt >&2; fi
--        hardeningCFlagsBefore+=('-mbranch-protection=bti')
-+      if (( @isMBranchProtectionTarget@ )) ; then
-+        if [[ -z "${hardeningEnableMap[pacret]-}" ]] ; then
-+          if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling ibt >&2; fi
-+          hardeningCFlagsBefore+=('-mbranch-protection=bti')
+diff --git a/pkgs/test/cc-wrapper/hardening.nix b/pkgs/test/cc-wrapper/hardening.nix
+index 9ab7e26ba0ca..5863383a4b37 100644
+--- a/pkgs/test/cc-wrapper/hardening.nix
++++ b/pkgs/test/cc-wrapper/hardening.nix
+@@ -4,6 +4,7 @@
+ , runCommandWith
+ , runCommandCC
+ , bintools
++, linkFarm
+ , hello
+ , debian-devscripts
+ }:
+@@ -159,6 +160,16 @@ let
+     instructionPresenceTest "pacret" "\\bpaciasp\\b" testBin expectFailure
+   );
+ 
++  # can't really use as a negative test because gcc at least freely
++  # includes endbr instructions whether or not we've asked for them.
++  ibtInstrTest = testBin: expectFailure: if stdenv.isAarch64
++    then overridePlatforms [ "aarch64-linux" ] (
++      instructionPresenceTest "ibt" "\\bbti\\b" testBin expectFailure
++    )
++    else overridePlatforms [ "x86_64-linux" ] (
++      instructionPresenceTest "ibt" "\\bendbr(32|64)\\b" testBin expectFailure
++    );
 +
-+          # else bti will be enabled during the handling of pacret
-+        fi
-+      else
-+        if [[ -z "${hardeningEnableMap[shadowstack]-}" ]] ; then
-+          if (( "${NIX_DEBUG:-0}" >= 1 )); then echo HARDENING: enabling ibt >&2; fi
-+          hardeningCFlagsBefore+=('-fcf-protection=branch')
+   elfNoteTest = label: pattern: testBin: expectFailure: runCommand "${label}-elf-note-test" {
+     nativeBuildInputs = [
+       bintools
+@@ -182,6 +193,20 @@ let
+     elfNoteTest "shadowstack" "\\bSHSTK\\b" testBin expectFailure
+   ));
  
--        # else bti will be enabled during the handling of pacret
-+          # else ibt will be enabled during the handling of shadowstack
-+        fi
-       fi
-       ;;
-     stackprotector)
-diff --git a/pkgs/build-support/cc-wrapper/default.nix b/pkgs/build-support/cc-wrapper/default.nix
-index 542accd8fa11..85150be598a1 100644
---- a/pkgs/build-support/cc-wrapper/default.nix
-+++ b/pkgs/build-support/cc-wrapper/default.nix
-@@ -745,6 +745,7 @@ stdenvNoCC.mkDerivation {
-     inherit libc_bin libc_dev libc_lib;
-     inherit darwinPlatformForCC darwinMinVersion darwinMinVersionVariable;
-     default_hardening_flags_str = builtins.toString defaultHardeningFlags;
-+    isMBranchProtectionTarget = targetPlatform.isAarch64;
-   };
++  ibtElfNoteTest = testBin: expectFailure: brokenIf stdenv.hostPlatform.isMusl (if stdenv.isAarch64
++    then overridePlatforms [ "aarch64-linux" ] (
++      elfNoteTest "ibt" "\\bBTI\\b" testBin expectFailure
++    )
++    else overridePlatforms [ "x86_64-linux" ] (
++      elfNoteTest "ibt" "\\bIBT\\b" testBin expectFailure
++    )
++  );
++
++  ibtTest = testBin: linkFarm "ibt-test" {
++    instr-test = ibtInstrTest testBin false;
++    elf-note-test = ibtElfNoteTest testBin false;
++  };
++
+ in nameDrvAfterAttrName ({
+   bindNowExplicitEnabled = brokenIf stdenv.hostPlatform.isStatic (checkTestBin (f2exampleWithStdEnv stdenv {
+     hardeningEnable = [ "bindnow" ];
+@@ -252,10 +277,50 @@ in nameDrvAfterAttrName ({
+     hardeningEnable = [ "pacret" ];
+   }) false;
  
-   meta =
-diff --git a/pkgs/development/compilers/gcc/default.nix b/pkgs/development/compilers/gcc/default.nix
-index 4c4b7c5eeb64..65665e666f72 100644
---- a/pkgs/development/compilers/gcc/default.nix
-+++ b/pkgs/development/compilers/gcc/default.nix
-@@ -442,7 +442,12 @@ pipe ((callFile ./common/builder.nix {}) ({
-         && targetPlatform.libc == "glibc"
-       )) "shadowstack"
-       ++ optional (!(atLeast9 && targetPlatform.isLinux && targetPlatform.isAarch64)) "pacret"
--      ++ optional (!(atLeast9 && targetPlatform.isLinux && targetPlatform.isAarch64)) "ibt"
-+      ++ optional (
-+        (!atLeast8)
-+        || (targetPlatform.isAarch64 && !atLeast9)
-+        || !(targetPlatform.isAarch64 || targetPlatform.isx86_64)
-+        || !targetPlatform.isLinux
-+      ) "ibt"
-       ++ optionals (langFortran) [ "fortify" "format" ];
-   };
++  pacRetExplicitEnabledIbtExplicitDisabled = pacRetTest (helloWithStdEnv stdenv {
++    hardeningEnable = [ "pacret" ];
++    hardeningDisable = [ "ibt" ];
++  }) false;
++
++  pacRetExplicitEnabledIbtExplicitEnabled = pacRetTest (helloWithStdEnv stdenv {
++    hardeningEnable = [ "pacret" "ibt" ];
++  }) false;
++
+   shadowStackExplicitEnabled = shadowStackTest (f1exampleWithStdEnv stdenv {
+     hardeningEnable = [ "shadowstack" ];
+   }) false;
  
-diff --git a/pkgs/development/compilers/llvm/common/clang/default.nix b/pkgs/development/compilers/llvm/common/clang/default.nix
-index 7ef9e1704f79..8129849dafec 100644
---- a/pkgs/development/compilers/llvm/common/clang/default.nix
-+++ b/pkgs/development/compilers/llvm/common/clang/default.nix
-@@ -149,8 +149,9 @@ let
-           || !targetPlatform.isLinux
-         ) "pacret"
-         ++ lib.optional (
--          (lib.versionOlder release_version "8")
--          || !targetPlatform.isAarch64
-+          (lib.versionOlder release_version "7")
-+          || (targetPlatform.isAarch64 && (lib.versionOlder release_version "8"))
-+          || !(targetPlatform.isAarch64 || targetPlatform.isx86_64)
-           || !targetPlatform.isLinux
-         ) "ibt"
-         ++ lib.optional (
++  shadowStackExplicitEnabledIbtExplicitDisabled = shadowStackTest (f1exampleWithStdEnv stdenv {
++    hardeningEnable = [ "shadowstack" ];
++    hardeningDisable = [ "ibt" ];
++  }) false;
++
++  shadowStackExplicitEnabledIbtExplicitEnabled = shadowStackTest (f1exampleWithStdEnv stdenv {
++    hardeningEnable = [ "shadowstack" "ibt" ];
++  }) false;
++
++  ibtExplicitEnabled = ibtTest (helloWithStdEnv stdenv {
++    hardeningEnable = [ "ibt" ];
++  });
++
++  ibtExplicitEnabledPacRetExplicitDisabled = ibtTest (helloWithStdEnv stdenv {
++    hardeningEnable = [ "ibt" ];
++    hardeningDisable = [ "pacret" ];
++  });
++
++  ibtExplicitEnabledPacRetExplicitEnabled = ibtTest (helloWithStdEnv stdenv {
++    hardeningEnable = [ "ibt" "pacret" ];
++  });
++
++  ibtExplicitEnabledShadowStackExplicitDisabled = ibtTest (helloWithStdEnv stdenv {
++    hardeningEnable = [ "ibt" ];
++    hardeningDisable = [ "shadowstack" ];
++  });
++
++  ibtExplicitEnabledShadowStackExplicitEnabled = ibtTest (helloWithStdEnv stdenv {
++    hardeningEnable = [ "ibt" "shadowstack" ];
++  });
++
+   bindNowExplicitDisabled = checkTestBin (f2exampleWithStdEnv stdenv {
+     hardeningDisable = [ "bindnow" ];
+   }) {
+@@ -327,10 +392,50 @@ in nameDrvAfterAttrName ({
+     hardeningDisable = [ "pacret" ];
+   }) true;
+ 
++  pacRetExplicitDisabledIbtExplicitDisabled = pacRetTest (f1exampleWithStdEnv stdenv {
++    hardeningDisable = [ "pacret" "ibt" ];
++  }) true;
++
++  pacRetExplicitDisabledIbtExplicitEnabled = pacRetTest (f1exampleWithStdEnv stdenv {
++    hardeningDisable = [ "pacret" ];
++    hardeningEnable = [ "ibt" ];
++  }) true;
++
+   shadowStackExplicitDisabled = shadowStackTest (f1exampleWithStdEnv stdenv {
+     hardeningDisable = [ "shadowstack" ];
+   }) true;
+ 
++  shadowStackExplicitDisabledIbtExplicitDisabled = shadowStackTest (f1exampleWithStdEnv stdenv {
++    hardeningDisable = [ "shadowstack" "ibt" ];
++  }) true;
++
++  shadowStackExplicitDisabledIbtExplicitEnabled = shadowStackTest (f1exampleWithStdEnv stdenv {
++    hardeningDisable = [ "shadowstack" ];
++    hardeningEnable = [ "ibt" ];
++  }) true;
++
++  ibtExplicitDisabled = ibtElfNoteTest (helloWithStdEnv stdenv {
++    hardeningDisable = [ "ibt" ];
++  }) true;
++
++  ibtExplicitDisabledPacRetExplicitDisabled = ibtElfNoteTest (helloWithStdEnv stdenv {
++    hardeningDisable = [ "ibt" "pacret" ];
++  }) true;
++
++  ibtExplicitDisabledPacRetExplicitEnabled = ibtElfNoteTest (helloWithStdEnv stdenv {
++    hardeningDisable = [ "ibt" ];
++    hardeningEnable = [ "pacret" ];
++  }) true;
++
++  ibtExplicitDisabledShadowStackExplicitDisabled = ibtElfNoteTest (helloWithStdEnv stdenv {
++    hardeningDisable = [ "ibt" "shadowstack" ];
++  }) true;
++
++  ibtExplicitDisabledShadowStackExplicitEnabled = ibtElfNoteTest (helloWithStdEnv stdenv {
++    hardeningDisable = [ "ibt" ];
++    hardeningEnable = [ "shadowstack" ];
++  }) true;
++
+   # most flags can't be "unsupported" by compiler alone and
+   # binutils doesn't have an accessible hardeningUnsupportedFlags
+   # mechanism, so can only test a couple of flags through altered
+@@ -540,4 +645,8 @@ in {
+   allExplicitDisabledShadowStack = shadowStackTest (f1exampleWithStdEnv stdenv {
+     hardeningDisable = [ "all" ];
+   }) true;
++
++  allExplicitDisabledIBT = ibtElfNoteTest (helloWithStdEnv stdenv {
++    hardeningDisable = [ "all" ];
++  }) true;
+ }))

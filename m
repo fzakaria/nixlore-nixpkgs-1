@@ -1,23 +1,15 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/chromium: make package option nullable
-Date: Sun, 11 Aug 2024 05:56:46 +0000
-Message-ID: <333685.rc1712914119@nixpkgs.nixlore.dev>
-In-Reply-To: <333685.rc1712744605@nixpkgs.nixlore.dev>
-References: <333685@nixpkgs.nixlore.dev> <333685.rc1712744605@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] php83Extensions.ast: 1.1.1 -> 1.1.2
+Date: Sun, 11 Aug 2024 06:00:51 +0000
+Message-ID: <333818.merged.1723356051@nixpkgs.nixlore.dev>
+In-Reply-To: <333818@nixpkgs.nixlore.dev>
+References: <333818@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333685#discussion_r1712914119
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333818
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/chromium.nix b/nixos/modules/programs/chromium.nix
-> @@ -122,7 +122,7 @@ in
->    ###### implementation
->  
->    config = lib.mkIf cfg.enable {
-> -    environment.systemPackages = [ cfg.package ];
-> +    environment.systemPackages = lib.optional (cfg.package != null) cfg.package;
-
-Yes most probably but, the style is not the point here.
+Merged into master as e64441f6aea17d244946e1e5e9975189531bbb67.

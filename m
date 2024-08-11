@@ -1,40 +1,38 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "ReLoneR1" <ReLoneR1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-update: 13.4.0 -> 14.0.0
-Date: Sun, 11 Aug 2024 00:33:48 +0000
-Message-ID: <333805.patch.a07066a031ad@nixpkgs.nixlore.dev>
-In-Reply-To: <333805@nixpkgs.nixlore.dev>
-References: <333805@nixpkgs.nixlore.dev>
+Subject: lutris: mouse capture issue in World of Warcraft
+Date: Sun, 11 Aug 2024 00:41:02 +0000
+Message-ID: <333806@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333805/commits/a07066a031adba3ecb1c03f92c691a9154f6793e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333806
+X-GitHub-Login: ReLoneR1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-update/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Basically i have the same problem, as described in [issue182813](https://github.com/NixOS/nixpkgs/issues/182813)
 
-diff --git a/pkgs/development/tools/rust/cargo-update/default.nix b/pkgs/development/tools/rust/cargo-update/default.nix
-index 45f5f93eea89..2d323753d74e 100644
---- a/pkgs/development/tools/rust/cargo-update/default.nix
-+++ b/pkgs/development/tools/rust/cargo-update/default.nix
-@@ -16,14 +16,14 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-update";
--  version = "13.4.0";
-+  version = "14.0.0";
- 
-   src = fetchCrate {
-     inherit pname version;
--    hash = "sha256-/9igT1/3ck8Roy2poq1urf+cLblentOB7S9Hh6uqIEw=";
-+    hash = "sha256-TSqvT5YjnlfXvNjsiG7lR4f8QIzFoTG9Z70Wy66MhNM=";
-   };
- 
--  cargoHash = "sha256-pdWVp9+CLnNO7+U0a8WXWHZ+EeGNYx9J7WWAI1MTDvc=";
-+  cargoHash = "sha256-hkKr/3mTrnznOWfySTWY+tmeWYjn7nAk+sP4ISPlqHs=";
- 
-   nativeBuildInputs = [
-     cmake
+when i play battle.net in Lutris - i have this in logs:
+
+
+1) DRM kernel driver 'nvidia-drm' in use. NVK requires nouveau.
+
+2) `ntlm_auth: /home/reloner/.local/share/lutris/runtime/Ubuntu-18.04-x86_64/libjansson.so.4: no version information available (required by /nix/store/4gcggjvzrbywi92r66p6l15hckxng2q0-samba-4.20.1/lib/samba/libcommon-auth-private-samba.so)`
+
+
+for 1st warning - i have one rtx gpu with stable 550 driver, and i am on X11. Setting  `VK_DRIVER_FILES=/run/opengl-driver/share/vulkan/icd.d/nvidia_icd.x86_64.json` variable fixed this warning, but the battle.net doesn't launch anymore.
+
+After deleting variable `VK_DRIVER_FILES` - 1st warning returns, but the battle.net actually launches now.
+
+So it just overall some strange behaviour, which cause a bug in the world of warcraft game (This issue doesn't appear in other distros - at least arch and tumbleweed for sure):
+
+-the bug is 'mouse-look lock' not working:
+
+-intendant behaviour: hold right click, cursor disappears, move mouse, release right click, cursor should appear on the same place where we initially pressed right click
+
+-bug behaviour: after releasing right click - in-game cursor appears under new position in which we moved our mouse in mouse-look mode
+
+PS: this issue fixes when using flatpak lutris
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333806

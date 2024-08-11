@@ -1,15 +1,19 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.80.0 breaks some packages
-Date: Sun, 11 Aug 2024 12:32:28 +0000
-Message-ID: <332957.c2282745286@nixpkgs.nixlore.dev>
-In-Reply-To: <332957@nixpkgs.nixlore.dev>
-References: <332957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] polonium: move to by-name, add HeitorAugustoLN to maintainers
+Date: Sun, 11 Aug 2024 13:23:18 +0000
+Message-ID: <333050.r2231816893@nixpkgs.nixlore.dev>
+In-Reply-To: <333050@nixpkgs.nixlore.dev>
+References: <333050@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2282745286
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333050#pullrequestreview-2231816893
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Opened https://github.com/NixOS/nixpkgs/pull/333897 for harmonia.
+Approved.
+
+LGTM
+
+Reviewed-by: gador <gador@users.noreply.github.com>

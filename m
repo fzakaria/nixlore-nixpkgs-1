@@ -1,95 +1,51 @@
-From: "lelgenio" <lelgenio@lelgenio.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kak-tree-sitter: init at 1.1.2
-Date: Sun, 11 Aug 2024 17:07:11 +0000
-Message-ID: <333951.patch.e81bb18a0f23@nixpkgs.nixlore.dev>
-In-Reply-To: <333951@nixpkgs.nixlore.dev>
-References: <333951@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] specialisation: limit the allowed characters in specialisation names
+Date: Sun, 11 Aug 2024 17:08:34 +0000
+Message-ID: <333952@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333951/commits/e81bb18a0f23dc88f08ccd58d526be969934a01c
-X-GitHub-Login: lelgenio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333952
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ka/kak-tree-sitter-unwrapped/package.nix  | 35 +++++++++++++++++++
- pkgs/by-name/ka/kak-tree-sitter/package.nix   | 27 ++++++++++++++
- 2 files changed, 62 insertions(+)
- create mode 100644 pkgs/by-name/ka/kak-tree-sitter-unwrapped/package.nix
- create mode 100644 pkgs/by-name/ka/kak-tree-sitter/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/ka/kak-tree-sitter-unwrapped/package.nix b/pkgs/by-name/ka/kak-tree-sitter-unwrapped/package.nix
-new file mode 100644
-index 000000000000..49c04df4dd03
---- /dev/null
-+++ b/pkgs/by-name/ka/kak-tree-sitter-unwrapped/package.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromSourcehut,
-+  nix-update-script,
-+  testers,
-+  kak-tree-sitter-unwrapped,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "kak-tree-sitter-unwrapped";
-+  version = "1.1.2";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~hadronized";
-+    repo = "kak-tree-sitter";
-+    rev = "kak-tree-sitter-v${version}";
-+    hash = "sha256-wBWfSyR8LGtug/mCD0bJ4lbdN3trIA/03AnCxZoEOSA=";
-+  };
-+
-+  cargoHash = "sha256-v0DNcWPoHdquOlyPoPLoFulz66yCPR1W1Z3uuTjli5k=";
-+
-+  passthru = {
-+    updateScript = nix-update-script { };
-+    tests.version = testers.testVersion { package = kak-tree-sitter-unwrapped; };
-+  };
-+
-+  meta = {
-+    homepage = "https://git.sr.ht/~hadronized/kak-tree-sitter";
-+    description = "Server that interfaces tree-sitter with kakoune";
-+    mainProgram = "kak-tree-sitter";
-+    license = with lib.licenses; [ bsd3 ];
-+    maintainers = with lib.maintainers; [ lelgenio ];
-+  };
-+}
-diff --git a/pkgs/by-name/ka/kak-tree-sitter/package.nix b/pkgs/by-name/ka/kak-tree-sitter/package.nix
-new file mode 100644
-index 000000000000..e80edb2f369e
---- /dev/null
-+++ b/pkgs/by-name/ka/kak-tree-sitter/package.nix
-@@ -0,0 +1,27 @@
-+{
-+  lib,
-+  makeWrapper,
-+  symlinkJoin,
-+  tinycc,
-+  kak-tree-sitter-unwrapped,
-+}:
-+
-+symlinkJoin rec {
-+  pname = lib.replaceStrings [ "-unwrapped" ] [ "" ] kak-tree-sitter-unwrapped.pname;
-+  inherit (kak-tree-sitter-unwrapped) version;
-+  name = "${pname}-${version}";
-+
-+  paths = [ kak-tree-sitter-unwrapped ];
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  # Tree-Sitter grammars are C programs that need to be compiled
-+  # Use tinycc as cc to reduce closure size
-+  postBuild = ''
-+    mkdir -p $out/libexec/tinycc/bin
-+    ln -s ${lib.getExe tinycc} $out/libexec/tinycc/bin/cc
-+    wrapProgram "$out/bin/ktsctl" \
-+      --suffix PATH : $out/libexec/tinycc/bin
-+  '';
-+
-+  inherit (kak-tree-sitter-unwrapped) meta;
-+}
+Since the systemd boot counting PR was merged, dashes in specialisation names cause issues when installing the boot loader entries, since dashes are also used as separator for the different components of the file name of the boot loader entries on disk.
+
+The assertion avoids this footgun which is pretty annoying to recover from.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333952
+base-commit: b3f91d1356bf1c68df5130925da5f500a4a674a6

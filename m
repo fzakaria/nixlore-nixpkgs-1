@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] svix-server: 1.13.0 -> 1.28.0
-Date: Sun, 11 Aug 2024 20:41:59 +0000
-Message-ID: <331866.merged.1723408919@nixpkgs.nixlore.dev>
-In-Reply-To: <331866@nixpkgs.nixlore.dev>
-References: <331866@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] certinfo: 1.0.21 -> 1.0.23
+Date: Sun, 11 Aug 2024 20:44:42 +0000
+Message-ID: <331740.c2282884353@nixpkgs.nixlore.dev>
+In-Reply-To: <331740@nixpkgs.nixlore.dev>
+References: <331740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331866
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331740#issuecomment-2282884353
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9da01cee594a2433fe4a7217900ca4f4e94ac0cd.
+x86 darwin error exists on hydra https://hydra.nixos.org/build/267799441

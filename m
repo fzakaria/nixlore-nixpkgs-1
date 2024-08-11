@@ -1,27 +1,20 @@
-From: "DSOverlord" <DSOverlord@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] niri: 0.1.7 -> 0.1.8
-Date: Sun, 11 Aug 2024 09:38:07 +0000
-Message-ID: <333708.rc1712948774@nixpkgs.nixlore.dev>
-In-Reply-To: <333708.rc1712678223@nixpkgs.nixlore.dev>
-References: <333708@nixpkgs.nixlore.dev> <333708.rc1712678223@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] signal-desktop: 7.18.0 -> 7.19.0, signal-desktop(aarch64): 7.5.1 -> 7.19.0
+Date: Sun, 11 Aug 2024 09:45:00 +0000
+Message-ID: <333887@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333708#discussion_r1712948774
-X-GitHub-Login: DSOverlord
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333887
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ni/niri/package.nix b/pkgs/by-name/ni/niri/package.nix
-> @@ -20,19 +20,20 @@
-> [...]
-> -    hash = "sha256-EdlOGL9RdO77HnZxv2UpPwrJdFH8qPrPSRtkBBV167s=";
-> +    rev = "refs/tags/v${version}";
-> +    hash = "sha256-13xynDWoOqogUKZTf6lz267hEQGdCE+BE6acs2G3j8k=";
->    };
->  
->    cargoLock = {
-> -    lockFile = ./Cargo.lock;
-> +    lockFile = "${src}/Cargo.lock";
+Bot-based backport to `release-24.05`, triggered by a label in #332947.
 
-Now I've checked, and no one in nixpkgs seems to be using "${src}/Cargo.lock", instead putting Cargo.lock in the package directory, so maybe I really rushed the replacement? Although I was able to build several packages in nixpkgs without errors by replacing lockFile with "${src}/Cargo.lock".
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333887
+base-commit: 4854d6a516bde09bf4a48247be2856c318a3a397

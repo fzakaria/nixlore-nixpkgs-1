@@ -1,17 +1,19 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libretro.beetle-pcfx: unstable-2024-06-28 -> unstable-2024-08-07
-Date: Sun, 11 Aug 2024 10:42:30 +0000
-Message-ID: <333847.r2231788755@nixpkgs.nixlore.dev>
-In-Reply-To: <333847@nixpkgs.nixlore.dev>
-References: <333847@nixpkgs.nixlore.dev>
+Subject: Re: Installing KDE Plasma 6 breaks existing GNOME installation
+Date: Sun, 11 Aug 2024 10:42:54 +0000
+Message-ID: <333747.c2282713871@nixpkgs.nixlore.dev>
+In-Reply-To: <333747@nixpkgs.nixlore.dev>
+References: <333747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333847#pullrequestreview-2231788755
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333747#issuecomment-2282713871
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> > I didn't expect it to completely nuke my existing one though...
+> 
+> Your existing Gnome install shouldn't be completely toast, I suspect you can just go into Gnome Tweaks and set your GTK theme to Adwaita again.
 
-Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>
+Indeed, GNOME Tweaks has an option to reset everything to the default. That will restore the cursor.

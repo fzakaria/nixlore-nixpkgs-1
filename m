@@ -1,24 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.clip-anytorch: add patch for setuptools
-Date: Sun, 11 Aug 2024 06:20:44 +0000
-Message-ID: <333860.c2282640743@nixpkgs.nixlore.dev>
-In-Reply-To: <333860@nixpkgs.nixlore.dev>
-References: <333860@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vkquake: 1.31.0 -> 1.31.1.1
+Date: Sun, 11 Aug 2024 06:21:06 +0000
+Message-ID: <333841.merged.1723357266@nixpkgs.nixlore.dev>
+In-Reply-To: <333841@nixpkgs.nixlore.dev>
+References: <333841@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333860#issuecomment-2282640743
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333841
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333860` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- python311Packages.clip-anytorch
-- python311Packages.clip-anytorch.dist
-- python311Packages.k-diffusion
-- python311Packages.k-diffusion.dist
-- python312Packages.clip-anytorch
-- python312Packages.clip-anytorch.dist
+Merged into master as 33b0207da65733251047c6f123e858b161b7dff7.

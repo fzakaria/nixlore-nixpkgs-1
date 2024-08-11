@@ -1,37 +1,24 @@
-From: "K900" <me@0upti.me>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] linux-firmware: 20240709 -> 20240811
-Date: Sun, 11 Aug 2024 16:19:00 +0000
-Message-ID: <333940.patch.be2751daf952@nixpkgs.nixlore.dev>
-In-Reply-To: <333940@nixpkgs.nixlore.dev>
-References: <333940@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] Kernel updates for 2024-08-11
+Date: Sun, 11 Aug 2024 16:19:08 +0000
+Message-ID: <333927.c2282810398@nixpkgs.nixlore.dev>
+In-Reply-To: <333927@nixpkgs.nixlore.dev>
+References: <333927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333940/commits/be2751daf952676b1a6ab43b3e62d6d1f5cfc7a4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333927#issuecomment-2282810398
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 10714388b1a7d0f7fb4fb987764cf588aa431ec9)
----
- pkgs/os-specific/linux/firmware/linux-firmware/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-diff --git a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-index f106f77626e5..0e8a42c2f2c5 100644
---- a/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/linux-firmware/default.nix
-@@ -7,11 +7,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "linux-firmware";
--  version = "20240709";
-+  version = "20240811";
- 
-   src = fetchzip {
-     url = "https://git.kernel.org/pub/scm/linux/kernel/git/firmware/linux-firmware.git/snapshot/linux-firmware-${version}.tar.gz";
--    hash = "sha256-BopPZDVQMmhLo9qTpozIea2amaZNQvwhgEIcpKMPAKs=";
-+    hash = "sha256-sfQIXXBU5oIDmTpWExDc0drO8QH9lBL8opPO3mSk98E=";
-   };
- 
-   nativeBuildInputs = [
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-333927-to-release-24.05 origin/release-24.05
+cd .worktree/backport-333927-to-release-24.05
+git switch --create backport-333927-to-release-24.05
+git cherry-pick -x 272e75f4c559df248f90e7b28e8a88d3fce26f1d 3769b612dad763a65467b87938b8c039fd4dd96e 6746c3b9ae0240c77529a919e78539855b647f43 2e3f858690815217c00569e47e6ce42031a7b9c5 55d8c38c92359c42b17dc996eaaf9fd572b9b524
+```

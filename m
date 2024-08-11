@@ -1,33 +1,33 @@
 From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/7] electron-bin: update maintainers
-Date: Sun, 11 Aug 2024 13:42:29 +0000
-Message-ID: <333907.patch.0436cbca030e@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/7] element-desktop: use electron version 31
+Date: Sun, 11 Aug 2024 13:42:30 +0000
+Message-ID: <333907.patch.819cce5ecab6@nixpkgs.nixlore.dev>
 In-Reply-To: <333907@nixpkgs.nixlore.dev>
 References: <333907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333907/commits/0436cbca030ea0b92e1f8cc8f16f05b53f88ccd2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333907/commits/819cce5ecab6c8f1d1d694e447d780c054057b7a
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Last contributions were in 2018 and 2015. Update list to de-facto
-maintainers.
+Upstream switched to electron 31 in version 1.11.70
+https://github.com/element-hq/element-desktop/commit/597f3562e4d470dc029a841cbb73759cc18ba5f7
 ---
- pkgs/development/tools/electron/binary/generic.nix | 2 +-
+ pkgs/top-level/all-packages.nix | 2 +-
  1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/development/tools/electron/binary/generic.nix b/pkgs/development/tools/electron/binary/generic.nix
-index a11baed163da..d90183bd7bc4 100644
---- a/pkgs/development/tools/electron/binary/generic.nix
-+++ b/pkgs/development/tools/electron/binary/generic.nix
-@@ -37,7 +37,7 @@ let
-     homepage = "https://github.com/electron/electron";
-     license = licenses.mit;
-     mainProgram = "electron";
--    maintainers = with maintainers; [ travisbhartwell manveru ];
-+    maintainers = with maintainers; [ yayayayaka teutat3s ];
-     platforms = [ "x86_64-darwin" "x86_64-linux" "armv7l-linux" "aarch64-linux" ]
-       ++ optionals (versionAtLeast version "11.0.0") [ "aarch64-darwin" ]
-       ++ optionals (versionOlder version "19.0.0") [ "i686-linux" ];
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 3db965d54aab..da0777e0baab 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -4978,7 +4978,7 @@ with pkgs;
+ 
+   element-desktop = callPackage ../applications/networking/instant-messengers/element/element-desktop.nix {
+     inherit (darwin.apple_sdk.frameworks) Security AppKit CoreServices;
+-    electron = electron_30;
++    electron = electron_31;
+   };
+   element-desktop-wayland = writeScriptBin "element-desktop" ''
+     #!/bin/sh

@@ -1,23 +1,37 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "edeetee" <edeetee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.laundrify-aio: 1.2.1 -> 1.2.2
-Date: Sun, 11 Aug 2024 06:45:41 +0000
-Message-ID: <333863.c2282645758@nixpkgs.nixlore.dev>
-In-Reply-To: <333863@nixpkgs.nixlore.dev>
-References: <333863@nixpkgs.nixlore.dev>
+Subject: Failing to boot on Raspberry Pi 3 from nixos-sd-image-24.11pre664135.5e0ca22929f3-aarch64-linux.img.zst
+Date: Sun, 11 Aug 2024 06:48:46 +0000
+Message-ID: <333865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333863#issuecomment-2282645758
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333865
+X-GitHub-Login: edeetee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333863` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+Raspberry Pi 3 is not completing boot from nixos-sd-image-24.11pre664135.5e0ca22929f3-aarch64-linux.img.zst.
+It shows the rainbow boot screen.
 
-  5 packages built:
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Download and extract the aarch64 image
+2. Copy to sdcard using `dd if=nixos-sd-image-24.11pre664135.5e0ca22929f3-aarch64-linux.img of=/dev/disk4`
+3. Start Raspberry Pi
 
-- home-assistant-component-tests.laundrify
-- python311Packages.laundrify-aio
-- python311Packages.laundrify-aio.dist
-- python312Packages.laundrify-aio
-- python312Packages.laundrify-aio.dist
+### Expected behavior
+Pi should boot
+
+### Additional context
+My pi is booting fine with Raspbian OS.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333865

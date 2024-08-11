@@ -1,54 +1,67 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/7] electron_31: init at 31.4.0, electron: bump default version to v31, electron-chromedriver_31: 31.3.0 -> 31.4.0
-Date: Sun, 11 Aug 2024 13:42:23 +0000
-Message-ID: <333907@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/7] electron-source: fix update script for electron >=31
+Date: Sun, 11 Aug 2024 13:42:24 +0000
+Message-ID: <333907.patch.7123b371edc6@nixpkgs.nixlore.dev>
+In-Reply-To: <333907@nixpkgs.nixlore.dev>
+References: <333907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333907
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333907/commits/7123b371edc645a626fe4c30f8e80fc2300c1478
 X-GitHub-Login: teutat3s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Huge thanks to @yu-re-ka for providing these patches.
-
-Also switches the default electron version to 31. The plan is to backport only the new version without touching the default for NixOS 24.05.
-
-Fixes https://github.com/NixOS/nixpkgs/issues/325428.
-
-Pinging @travisbhartwell @manveru for maintainer update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Co-authored-by: Yureka <yuka@yuka.dev>
 ---
+ pkgs/development/tools/electron/update.py | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333907
-base-commit: bf404fe6a660fe63bae144cc12cffc08fe826b79
+diff --git a/pkgs/development/tools/electron/update.py b/pkgs/development/tools/electron/update.py
+index 962ca0e34073..022306a2bacf 100755
+--- a/pkgs/development/tools/electron/update.py
++++ b/pkgs/development/tools/electron/update.py
+@@ -58,7 +58,7 @@ subprocess.check_call(
+         "--out",
+         depot_tools_checkout.name,
+         "--rev",
+-        "7a69b031d58081d51c9e8e89557b343bba8518b1",
++        "452fe3be37f78fbecefa1b4b0d359531bcd70d0d"
+     ]
+ )
+ sys.path.append(depot_tools_checkout.name)
+@@ -104,15 +104,15 @@ class Repo:
+         )
+ 
+         deps_file = self.get_file("DEPS")
+-        evaluated = gclient_eval.Parse(deps_file, filename="DEPS")
++        evaluated = gclient_eval.Parse(deps_file, vars_override=repo_vars, filename="DEPS")
+ 
+-        repo_vars = dict(evaluated["vars"]) | repo_vars
++        repo_vars = dict(evaluated.get("vars", {})) | repo_vars
+ 
+         prefix = f"{path}/" if evaluated.get("use_relative_paths", False) else ""
+ 
+         self.deps = {
+             prefix + dep_name: repo_from_dep(dep)
+-            for dep_name, dep in evaluated["deps"].items()
++            for dep_name, dep in evaluated.get("deps", {}).items()
+             if (
+                 gclient_eval.EvaluateCondition(dep["condition"], repo_vars)
+                 if "condition" in dep
+@@ -467,8 +467,14 @@ def get_electron_info(major_version: str) -> Tuple[str, str, GitHubRepo]:
+     electron_repo: GitHubRepo = GitHubRepo("electron", "electron", rev)
+     electron_repo.get_deps(
+         {
+-            f"checkout_{platform}": platform == "linux"
++            **{
++            f"checkout_{platform}": platform == "linux" or platform == "x64" or platform == "arm64" or platform == "arm"
+             for platform in ["ios", "chromeos", "android", "mac", "win", "linux"]
++            },
++            **{
++            f"checkout_{arch}": True
++            for arch in ["x64", "arm64", "arm", "x86", "mips", "mips64"]
++            },
+         },
+         "src/electron",
+     )

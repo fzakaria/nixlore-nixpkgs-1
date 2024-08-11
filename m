@@ -1,13 +1,13 @@
-From: "D4ndellion" <D4ndellion@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Sun, 11 Aug 2024 23:36:22 +0000
-Message-ID: <324127.rc1713079869@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2024 23:39:50 +0000
+Message-ID: <324127.rc1713080377@nixpkgs.nixlore.dev>
 In-Reply-To: <324127.rc1713012681@nixpkgs.nixlore.dev>
 References: <324127@nixpkgs.nixlore.dev> <324127.rc1713012681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1713079869
-X-GitHub-Login: D4ndellion
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1713080377
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +      --set-default IMMICH_HOST 127.0.0.1 \
 > +      --set-default IMMICH_PORT 3003 \
 
-If the package requires these to be set, it could still be a good idea to have them in the (or a) wrapper so the package could be ran without the NixOS module
+I don't think we have a precedent for wrapping packages with configuration envvars (other than ones we just made up ourselves, e.g. `NIXOS_OZONE_WL`). It'd be easy to cause subtle issues with the default upstream config and the user-set config by doing so, so I don't think we should start doing so, either.

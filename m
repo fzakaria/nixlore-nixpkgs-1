@@ -1,179 +1,165 @@
 From: "Jan Tojnar" <jtojnar@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/93] gnome-connections: Move to by-name
-Date: Sun, 11 Aug 2024 14:13:34 +0000
-Message-ID: <333917.patch.788630942d15@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/93] gnome.gnome-boxes: Format with nixfmt
+Date: Sun, 11 Aug 2024 14:13:35 +0000
+Message-ID: <333917.patch.f6245d22dc13@nixpkgs.nixlore.dev>
 In-Reply-To: <333917@nixpkgs.nixlore.dev>
 References: <333917@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333917/commits/788630942d1592e575224eddc02b9dd8acc356cc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333917/commits/f6245d22dc133c5ce612170830cc19704433b667
 X-GitHub-Login: jtojnar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gn/gnome-connections/package.nix | 66 +++++++++++++++++++
- .../gnome/apps/gnome-connections/default.nix  | 66 -------------------
- pkgs/top-level/all-packages.nix               |  2 -
- 3 files changed, 66 insertions(+), 68 deletions(-)
- create mode 100644 pkgs/by-name/gn/gnome-connections/package.nix
- delete mode 100644 pkgs/desktops/gnome/apps/gnome-connections/default.nix
+ .../gnome/apps/gnome-boxes/default.nix        | 114 +++++++++---------
+ 1 file changed, 60 insertions(+), 54 deletions(-)
 
-diff --git a/pkgs/by-name/gn/gnome-connections/package.nix b/pkgs/by-name/gn/gnome-connections/package.nix
-new file mode 100644
-index 000000000000..0ae01fc27aee
---- /dev/null
-+++ b/pkgs/by-name/gn/gnome-connections/package.nix
-@@ -0,0 +1,66 @@
+diff --git a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
+index 613dbe758f24..580a761bed7b 100644
+--- a/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
++++ b/pkgs/desktops/gnome/apps/gnome-boxes/default.nix
+@@ -1,50 +1,51 @@
+-{ stdenv
+-, lib
+-, fetchurl
+-, meson
+-, ninja
+-, wrapGAppsHook3
+-, pkg-config
+-, gettext
+-, itstool
+-, libvirt-glib
+-, glib
+-, gobject-introspection
+-, libxml2
+-, gtk3
+-, libvirt
+-, spice-gtk
+-, spice-protocol
+-, libhandy
+-, libsoup_3
+-, libosinfo
+-, systemd
+-, vala
+-, libcap
+-, yajl
+-, gmp
+-, gdbm
+-, cyrus_sasl
+-, gnome
+-, adwaita-icon-theme
+-, librsvg
+-, desktop-file-utils
+-, mtools
+-, cdrkit
+-, libcdio
+-, libusb1
+-, libarchive
+-, acl
+-, libgudev
+-, libcap_ng
+-, numactl
+-, libapparmor
+-, json-glib
+-, webkitgtk_4_1
+-, vte
+-, glib-networking
+-, qemu-utils
+-, libportal-gtk3
 +{
-+  lib,
 +  stdenv,
++  lib,
 +  fetchurl,
 +  meson,
 +  ninja,
++  wrapGAppsHook3,
 +  pkg-config,
-+  vala,
 +  gettext,
 +  itstool,
-+  desktop-file-utils,
-+  wrapGAppsHook3,
++  libvirt-glib,
 +  glib,
-+  gtk3,
-+  libhandy,
-+  libsecret,
++  gobject-introspection,
 +  libxml2,
-+  gtk-vnc,
-+  gtk-frdp,
++  gtk3,
++  libvirt,
++  spice-gtk,
++  spice-protocol,
++  libhandy,
++  libsoup_3,
++  libosinfo,
++  systemd,
++  vala,
++  libcap,
++  yajl,
++  gmp,
++  gdbm,
++  cyrus_sasl,
 +  gnome,
-+}:
-+
-+stdenv.mkDerivation rec {
-+  pname = "gnome-connections";
-+  version = "46.0";
-+
-+  src = fetchurl {
-+    url = "mirror://gnome/sources/gnome-connections/${lib.versions.major version}/gnome-connections-${version}.tar.xz";
-+    hash = "sha256-+xzqaOeTC73B2yi3zQqaN80xDUtOeHL+gU9QoWqNJdM=";
-+  };
-+
-+  nativeBuildInputs = [
-+    meson
-+    ninja
-+    pkg-config
-+    vala
-+    gettext
-+    itstool
-+    desktop-file-utils
-+    glib # glib-compile-resources
-+    wrapGAppsHook3
-+  ];
-+
-+  buildInputs = [
-+    glib
-+    gtk-vnc
-+    gtk3
-+    libhandy
-+    libsecret
-+    libxml2
-+    gtk-frdp
-+  ];
-+
-+  passthru = {
-+    updateScript = gnome.updateScript { packageName = "gnome-connections"; };
-+  };
-+
-+  meta = with lib; {
-+    homepage = "https://gitlab.gnome.org/GNOME/connections";
-+    description = "Remote desktop client for the GNOME desktop environment";
-+    mainProgram = "gnome-connections";
-+    maintainers = teams.gnome.members;
-+    license = licenses.gpl3Plus;
-+    platforms = platforms.linux;
-+  };
-+}
-diff --git a/pkgs/desktops/gnome/apps/gnome-connections/default.nix b/pkgs/desktops/gnome/apps/gnome-connections/default.nix
-deleted file mode 100644
-index 0ae01fc27aee..000000000000
---- a/pkgs/desktops/gnome/apps/gnome-connections/default.nix
-+++ /dev/null
-@@ -1,66 +0,0 @@
--{
--  lib,
--  stdenv,
--  fetchurl,
--  meson,
--  ninja,
--  pkg-config,
--  vala,
--  gettext,
--  itstool,
--  desktop-file-utils,
--  wrapGAppsHook3,
--  glib,
--  gtk3,
--  libhandy,
--  libsecret,
--  libxml2,
--  gtk-vnc,
--  gtk-frdp,
--  gnome,
--}:
--
--stdenv.mkDerivation rec {
--  pname = "gnome-connections";
--  version = "46.0";
--
--  src = fetchurl {
--    url = "mirror://gnome/sources/gnome-connections/${lib.versions.major version}/gnome-connections-${version}.tar.xz";
--    hash = "sha256-+xzqaOeTC73B2yi3zQqaN80xDUtOeHL+gU9QoWqNJdM=";
--  };
--
--  nativeBuildInputs = [
--    meson
--    ninja
--    pkg-config
--    vala
--    gettext
--    itstool
--    desktop-file-utils
--    glib # glib-compile-resources
--    wrapGAppsHook3
--  ];
--
--  buildInputs = [
--    glib
--    gtk-vnc
--    gtk3
--    libhandy
--    libsecret
--    libxml2
--    gtk-frdp
--  ];
--
--  passthru = {
--    updateScript = gnome.updateScript { packageName = "gnome-connections"; };
--  };
--
--  meta = with lib; {
--    homepage = "https://gitlab.gnome.org/GNOME/connections";
--    description = "Remote desktop client for the GNOME desktop environment";
--    mainProgram = "gnome-connections";
--    maintainers = teams.gnome.members;
--    license = licenses.gpl3Plus;
--    platforms = platforms.linux;
--  };
--}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index f038510a9820..7f7fc0bbcb04 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -36749,8 +36749,6 @@ with pkgs;
-     gnome46Extensions
-   ;
++  adwaita-icon-theme,
++  librsvg,
++  desktop-file-utils,
++  mtools,
++  cdrkit,
++  libcdio,
++  libusb1,
++  libarchive,
++  acl,
++  libgudev,
++  libcap_ng,
++  numactl,
++  libapparmor,
++  json-glib,
++  webkitgtk_4_1,
++  vte,
++  glib-networking,
++  qemu-utils,
++  libportal-gtk3,
+ }:
  
--  gnome-connections = callPackage ../desktops/gnome/apps/gnome-connections { };
--
-   gnome-extensions-cli = python3Packages.callPackage ../desktops/gnome/misc/gnome-extensions-cli { };
+ stdenv.mkDerivation rec {
+@@ -52,7 +53,7 @@ stdenv.mkDerivation rec {
+   version = "46.1";
  
-   gnome-text-editor = callPackage ../desktops/gnome/apps/gnome-text-editor { };
+   src = fetchurl {
+-    url = "mirror://gnome/sources/${pname}/${lib.versions.major version}/${pname}-${version}.tar.xz";
++    url = "mirror://gnome/sources/gnome-boxes/${lib.versions.major version}/gnome-boxes-${version}.tar.xz";
+     hash = "sha256-kAwXf2diZANwpmNM+efTzYIH5Jg2eopmemtzGwQRYDY=";
+   };
+ 
+@@ -80,9 +81,7 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   # Required for USB redirection PolicyKit rules file
+-  propagatedUserEnvPkgs = [
+-    spice-gtk
+-  ];
++  propagatedUserEnvPkgs = [ spice-gtk ];
+ 
+   buildInputs = [
+     acl
+@@ -118,13 +117,20 @@ stdenv.mkDerivation rec {
+   ];
+ 
+   preFixup = ''
+-    gappsWrapperArgs+=(--prefix PATH : "${lib.makeBinPath [ mtools cdrkit libcdio qemu-utils ]}")
++    gappsWrapperArgs+=(--prefix PATH : "${
++      lib.makeBinPath [
++        mtools
++        cdrkit
++        libcdio
++        qemu-utils
++      ]
++    }")
+   '';
+ 
+   passthru = {
+     updateScript = gnome.updateScript {
+-      packageName = pname;
+-      attrPath = "gnome.${pname}";
++      packageName = "gnome-boxes";
++      attrPath = "gnome.gnome-boxes";
+     };
+   };
+ 

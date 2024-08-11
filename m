@@ -1,53 +1,39 @@
-From: "gepbird" <gepbird@users.noreply.github.com>
+From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] dbeaver-bin: add gtk3 as a runtime dependency
-Date: Sun, 11 Aug 2024 14:16:28 +0000
-Message-ID: <333918@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] dbeaver-bin: add gtk3 as a runtime dependency
+Date: Sun, 11 Aug 2024 14:16:29 +0000
+Message-ID: <333918.patch.1d82f262cac3@nixpkgs.nixlore.dev>
+In-Reply-To: <333918@nixpkgs.nixlore.dev>
+References: <333918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333918
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333918/commits/1d82f262cac3230bc9d7090bbd181863cc3a5f2f
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes https://github.com/NixOS/nixpkgs/issues/330889.
-
-Thanks @francisek for your research in https://github.com/NixOS/nixpkgs/issues/330889#issuecomment-2282679185!
-
-Can you @spiage @gkze test whether dbeaver starts on this PR?
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/db/dbeaver-bin/package.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333918
-base-commit: 00704ea7b4ab6245ba02be99d334d2cfadb1b3df
+diff --git a/pkgs/by-name/db/dbeaver-bin/package.nix b/pkgs/by-name/db/dbeaver-bin/package.nix
+index 2ce474f5969f..8c91a6690895 100644
+--- a/pkgs/by-name/db/dbeaver-bin/package.nix
++++ b/pkgs/by-name/db/dbeaver-bin/package.nix
+@@ -8,6 +8,7 @@
+   gnused,
+   autoPatchelfHook,
+   wrapGAppsHook3,
++  gtk3,
+ }:
+ 
+ stdenvNoCC.mkDerivation (finalAttrs: {
+@@ -47,6 +48,8 @@ stdenvNoCC.mkDerivation (finalAttrs: {
+     ]
+     ++ lib.optionals stdenvNoCC.isDarwin [ undmg ];
+ 
++  buildInputs = [ gtk3 ];
++
+   dontConfigure = true;
+   dontBuild = true;
+ 

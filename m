@@ -1,22 +1,21 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cpu" <cpu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.reorder-python-imports: 3.12.0 -> 3.13.0
-Date: Sun, 11 Aug 2024 14:33:42 +0000
-Message-ID: <333926.c2282781595@nixpkgs.nixlore.dev>
-In-Reply-To: <333926@nixpkgs.nixlore.dev>
-References: <333926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] blightmud-tts: 5.3.0 -> 5.3.1
+Date: Sun, 11 Aug 2024 14:35:04 +0000
+Message-ID: <333901.r2231829666@nixpkgs.nixlore.dev>
+In-Reply-To: <333901@nixpkgs.nixlore.dev>
+References: <333901@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333926#issuecomment-2282781595
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333901#pullrequestreview-2231829666
+X-GitHub-Login: cpu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333926` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+Tested both `blightmud` and `blightmud-tts` on Linux x86_64. LGTM!
+ 
+Importantly this update unblocks https://github.com/NixOS/nixpkgs/issues/332957 by including the required upstream `time` crate build fix.
 
-- python311Packages.reorder-python-imports
-- python311Packages.reorder-python-imports.dist
-- python312Packages.reorder-python-imports
-- python312Packages.reorder-python-imports.dist
+Reviewed-by: cpu <cpu@users.noreply.github.com>

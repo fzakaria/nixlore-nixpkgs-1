@@ -1,32 +1,31 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] singularity-tools: miscellaneous fixes (2nd round)
-Date: Sun, 11 Aug 2024 12:45:57 +0000
-Message-ID: <333843.rc1712980044@nixpkgs.nixlore.dev>
-In-Reply-To: <333843.patch.c2eb0aa56e90@nixpkgs.nixlore.dev>
-References: <333843@nixpkgs.nixlore.dev> <333843.patch.c2eb0aa56e90@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] harmonia: 0.8.0 -> 1.0.0
+Date: Sun, 11 Aug 2024 12:46:20 +0000
+Message-ID: <333897.rc1712980121@nixpkgs.nixlore.dev>
+In-Reply-To: <333897.patch.a2f9b70f7909@nixpkgs.nixlore.dev>
+References: <333897@nixpkgs.nixlore.dev> <333897.patch.a2f9b70f7909@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333843#discussion_r1712980044
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333897#discussion_r1712980121
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
-> @@ -108,14 +116,14 @@ rec {
+> diff --git a/pkgs/by-name/ha/harmonia/package.nix b/pkgs/by-name/ha/harmonia/package.nix
+> @@ -11,27 +13,29 @@
 > [...]
-> -            for c in ${toString contents} ; do
-> -              for f in $c/bin/* ; do
-> -                if [ ! -e bin/$(basename $f) ] ; then
-> -                  ln -s $f bin/
-> +            for c in ${lib.escapeShellArgs contents} ; do
-> +              for f in "$c"/bin/* ; do
-> +                if [ ! -e "bin/$(basename "$f")" ] ; then
-> +                  ln -s "$f" bin/
+>    pname = "harmonia";
+> -  version = "0.8.0";
+> +  version = "1.0.0";
+>  
+>    src = fetchFromGitHub {
+>      owner = "nix-community";
+>      repo = pname;
+>      rev = "refs/tags/${pname}-v${version}";
 
-May not be in scope for the PR but it's maybe worth linking
-
-- https://github.com/NixOS/nixpkgs/issues/93122
-- https://github.com/NixOS/nixpkgs/pull/93082
-
-...from here
+```suggestion
+    repo = "harmonia";
+    rev = "refs/tags/harmonia-v${version}";
+```
+#277994

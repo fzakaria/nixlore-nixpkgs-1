@@ -1,75 +1,76 @@
 From: "Bobby Rong" <rjl931189261@126.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_020/100]_rygel:_0.42.6_=E2=86=92_0.43.0?=
-Date: Sun, 11 Aug 2024 13:55:02 +0000
-Message-ID: <333911.patch.fca7183b02c2@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_021/100]_gnome-builder:_46.3_=E2=86=92_47.beta?=
+Date: Sun, 11 Aug 2024 13:55:03 +0000
+Message-ID: <333911.patch.a3600bd38b79@nixpkgs.nixlore.dev>
 In-Reply-To: <333911@nixpkgs.nixlore.dev>
 References: <333911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911/commits/fca7183b02c2d2399a7cde13fd70106e9c1649b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333911/commits/a3600bd38b798504e9667de0340cbc0bd7eb1e5f
 X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/GNOME/rygel/compare/rygel-0.42.6..rygel-0.43.0
+https://gitlab.gnome.org/GNOME/gnome-builder/-/compare/46.3...47.beta
 
-Also build man pages.
+d-spy is now integrated by using g_app_info_launch instead of embedding the library.
+https://github.com/GNOME/gnome-builder/commit/244495b451fb7d97e057c4c92111c234713c7a79
 
 Changelog-reviewed-by: Bobby Rong <rjl931189261@126.com>
 ---
- pkgs/by-name/ry/rygel/package.nix | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ pkgs/applications/editors/gnome-builder/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/ry/rygel/package.nix b/pkgs/by-name/ry/rygel/package.nix
-index a0cf6b55cf22..a5216e839922 100644
---- a/pkgs/by-name/ry/rygel/package.nix
-+++ b/pkgs/by-name/ry/rygel/package.nix
-@@ -1,11 +1,14 @@
--{ lib, stdenv
-+{ stdenv
-+, lib
- , fetchurl
-+, docbook-xsl-nons
+diff --git a/pkgs/applications/editors/gnome-builder/default.nix b/pkgs/applications/editors/gnome-builder/default.nix
+index 769d5c68cbf7..f45fade8629d 100644
+--- a/pkgs/applications/editors/gnome-builder/default.nix
++++ b/pkgs/applications/editors/gnome-builder/default.nix
+@@ -12,6 +12,7 @@
+ , gobject-introspection
+ , enchant
+ , icu
++, gom
+ , gtk4
+ , gtksourceview5
+ , json-glib
+@@ -26,7 +27,6 @@
  , meson
  , ninja
+ , ostree
+-, d-spy
+ , pcre2
  , pkg-config
- , vala
- , gettext
- , libxml2
-+, libxslt
- , gobject-introspection
- , wrapGAppsHook3
  , python3
-@@ -28,14 +31,14 @@
+@@ -42,13 +42,13 @@
  
  stdenv.mkDerivation (finalAttrs: {
-   pname = "rygel";
--  version = "0.42.6";
-+  version = "0.43.0";
+   pname = "gnome-builder";
+-  version = "46.3";
++  version = "47.beta";
  
-   # TODO: split out lib
-   outputs = [ "out" "dev" ];
+   outputs = [ "out" "devdoc" ];
  
    src = fetchurl {
-     url = "mirror://gnome/sources/rygel/${lib.versions.majorMinor finalAttrs.version}/rygel-${finalAttrs.version}.tar.xz";
--    hash = "sha256-R9JXBLYQiDdeJqq6Vr5HwXGJRy5vgMdSq+hvAu9OMwQ=";
-+    hash = "sha256-kzqQiOSAkaeG/5gcGc48q2FpQL57J25DpvyG69IFCSw=";
+     url = "mirror://gnome/sources/gnome-builder/${lib.versions.major finalAttrs.version}/gnome-builder-${finalAttrs.version}.tar.xz";
+-    hash = "sha256-EvJ8DipKcxb59+IYWd9r8bd1cNKWb5V6QzBvaZ7FRhI=";
++    hash = "sha256-pkpH54aaJGcnPzo1HERDpXF5lpoM5KJhaTwtjZXVaZU=";
    };
  
    patches = [
-@@ -43,12 +46,14 @@ stdenv.mkDerivation (finalAttrs: {
-   ];
- 
-   nativeBuildInputs = [
-+    docbook-xsl-nons
-     meson
-     ninja
-     pkg-config
-     vala
-     gettext
+@@ -87,6 +87,7 @@ stdenv.mkDerivation (finalAttrs: {
+     vte-gtk4
+     enchant
+     icu
++    gom
+     gtk4
+     gtksourceview5
+     json-glib
+@@ -97,7 +98,6 @@ stdenv.mkDerivation (finalAttrs: {
+     libsysprof-capture
      libxml2
-+    libxslt # for xsltproc
-     gobject-introspection
-     wrapGAppsHook3
+     ostree
+-    d-spy
+     pcre2
      python3
+     template-glib

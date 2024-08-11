@@ -1,34 +1,52 @@
-From: "Anderson Torres" <torres.anderson.85@protonmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] castxml: abandon maintenance
-Date: Sun, 11 Aug 2024 16:05:31 +0000
-Message-ID: <333937.patch.d45e8e6ecac8@nixpkgs.nixlore.dev>
-In-Reply-To: <333937@nixpkgs.nixlore.dev>
-References: <333937@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.betamax-matchers: refactor
+Date: Sun, 11 Aug 2024 16:08:46 +0000
+Message-ID: <333938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333937/commits/d45e8e6ecac8de8290c3d8fecde5e8ee910f97e7
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333938
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since the incidents from @ghost at https://github.com/NixOS/nixpkgs/pull/311950,
-I do not feel well about the weariful, boring and unworthy work of keeping this
-package for free.
----
- pkgs/by-name/ca/castxml/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- enabel tests
+- disable on unsupported Python releases
+- add pythonImportsCheck
+- add changelog to meta
 
-diff --git a/pkgs/by-name/ca/castxml/package.nix b/pkgs/by-name/ca/castxml/package.nix
-index ec1710b7071f..88cbbec87c6d 100644
---- a/pkgs/by-name/ca/castxml/package.nix
-+++ b/pkgs/by-name/ca/castxml/package.nix
-@@ -62,7 +62,7 @@ stdenv.mkDerivation (finalAttrs: {
-     description = "C-family Abstract Syntax Tree XML Output";
-     license = lib.licenses.asl20;
-     mainProgram = "castxml";
--    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    maintainers = [ ];
-     platforms = lib.platforms.unix;
-   };
- })
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333938
+base-commit: aab5907b0bc33fea156876fcff468998ed22d76b

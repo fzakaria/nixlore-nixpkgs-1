@@ -1,17 +1,30 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] lrcget: init at 0.4.0
-Date: Sat, 10 Aug 2024 19:07:43 +0000
-Message-ID: <318068.c2282248947@nixpkgs.nixlore.dev>
-In-Reply-To: <318068@nixpkgs.nixlore.dev>
-References: <318068@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2024 07:34:22 +0000
+Message-ID: <318068.rc1712927312@nixpkgs.nixlore.dev>
+In-Reply-To: <318068.patch.7e0499d43b69@nixpkgs.nixlore.dev>
+References: <318068@nixpkgs.nixlore.dev> <318068.patch.7e0499d43b69@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318068#issuecomment-2282248947
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318068#discussion_r1712927312
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/lr/lrcget/package.nix b/pkgs/by-name/lr/lrcget/package.nix
+> @@ -0,0 +1,110 @@
+> [...]
+> +  fetchFromGitHub,
+> +  buildNpmPackage,
+> +  rustPlatform,
+> +  lib,
+> +  stdenv,
+> +  copyDesktopItems,
+> +  makeDesktopItem,
+> +  alsa-lib,
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1896
+```suggestion
+  alsa-lib,
+  darwin,
+```

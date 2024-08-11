@@ -1,27 +1,59 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.md2pdf: init at 1.0.1
-Date: Sun, 11 Aug 2024 18:07:36 +0000
-Message-ID: <333903.rc1713032949@nixpkgs.nixlore.dev>
-In-Reply-To: <333903.patch.a3495eb0c44b@nixpkgs.nixlore.dev>
-References: <333903@nixpkgs.nixlore.dev> <333903.patch.a3495eb0c44b@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/prometheus-smartctl-exporter: fix NVMe scanning
+Date: Sun, 11 Aug 2024 18:07:49 +0000
+Message-ID: <333961@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333903#discussion_r1713032949
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333961
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/md2pdf/default.nix b/pkgs/development/python-modules/md2pdf/default.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    owner = "jmaupetit";
-> +    repo = "md2pdf";
-> +    rev = "refs/tags/${version}";
-> +    hash = "sha256-9B1vVfcBHk+xdE2Xouu95j3Hp4xm9d5DgPv2zKwCvHY=";
-> +  };
-> +
-> +  postPatch = ''
-> +    substituteInPlace setup.py \
+## Description of changes
 
-I'm wondering if you could use `pythonRemoveDeps`. To be checked.
+smartctl_exporter already runs with SupplementaryGroups "disk", which
+gives full access to SATA drives, but NVMe devices are owned by
+root:root, resulting in no access:
+```
+[...] msg="Smartctl open device: /dev/nvme0 failed: Permission denied"
+```
+This patch introduces a "smartctl-exporter-nvme-access" supplementary
+group, and an udev rule with setfacl to give the exporter access to NVMe
+drives, without changing the base root:root ownership.
+
+Fixes https://github.com/NixOS/nixpkgs/issues/210041
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333961
+base-commit: 8ef21e88b600a3a2f7403da0275d54dab1400fef

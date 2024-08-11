@@ -1,40 +1,49 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] buildMozillaMach: backport cbindgen 0.27.0 compat
-Date: Sun, 11 Aug 2024 00:08:09 +0000
-Message-ID: <333802.patch.ec0a59d44c8f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] rust-cbindgen: test firefox and mesa in passthru
+Date: Sun, 11 Aug 2024 00:08:10 +0000
+Message-ID: <333802.patch.46fac414355b@nixpkgs.nixlore.dev>
 In-Reply-To: <333802@nixpkgs.nixlore.dev>
 References: <333802@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333802/commits/ec0a59d44c8fc1c5bfa36c7d833f0287085b1824
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333802/commits/46fac414355bca03e226a4c0d4717ee04a242ccd
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The preliminary assumption is that this will land in 131 and then get
-backported into the ESR releases. I don't plan to guess the correct
-version boundaries at this time.
 ---
- pkgs/applications/networking/browsers/firefox/common.nix | 8 ++++++++
- 1 file changed, 8 insertions(+)
+ pkgs/development/tools/rust/cbindgen/default.nix | 13 +++++++++++++
+ 1 file changed, 13 insertions(+)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/common.nix b/pkgs/applications/networking/browsers/firefox/common.nix
-index 438f0c3078d5..47937c661dbf 100644
---- a/pkgs/applications/networking/browsers/firefox/common.nix
-+++ b/pkgs/applications/networking/browsers/firefox/common.nix
-@@ -237,6 +237,14 @@ buildStdenv.mkDerivation {
-   patches = lib.optionals (lib.versionAtLeast version "111") [ ./env_var_for_system_dir-ff111.patch ]
-   ++ lib.optionals (lib.versionAtLeast version "96" && lib.versionOlder version "121") [ ./no-buildconfig-ffx96.patch ]
-   ++ lib.optionals (lib.versionAtLeast version "121") [ ./no-buildconfig-ffx121.patch ]
-+  ++ lib.optionals (lib.versionOlder version "131") [
-+    (fetchpatch {
-+      # https://bugzilla.mozilla.org/show_bug.cgi?id=1912663
-+      name = "cbindgen-0.27.0-compat.patch";
-+      url = "https://hg.mozilla.org/integration/autoland/raw-rev/98cd34c7ff57";
-+      hash = "sha256-MqgWHgbDedVzDOqY2/fvCCp+bGwFBHqmaJLi/mllZug=";
-+    })
-+  ]
-   ++ lib.optionals (lib.versionOlder version "122") [ ./bindgen-0.64-clang-18.patch  ]
-   ++ lib.optionals (lib.versionOlder version "123") [
-     (fetchpatch {
+diff --git a/pkgs/development/tools/rust/cbindgen/default.nix b/pkgs/development/tools/rust/cbindgen/default.nix
+index fe8566e7da56..95dacabcf5d2 100644
+--- a/pkgs/development/tools/rust/cbindgen/default.nix
++++ b/pkgs/development/tools/rust/cbindgen/default.nix
+@@ -5,6 +5,11 @@
+ , cmake
+ , python3Packages
+ , Security
++
++# tests
++, firefox-unwrapped
++, firefox-esr-unwrapped
++, mesa
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -41,6 +46,14 @@ rustPlatform.buildRustPackage rec {
+     "--skip test_body"
+   ];
+ 
++  passthru.tests = {
++    inherit
++      firefox-unwrapped
++      firefox-esr-unwrapped
++      mesa
++    ;
++  };
++
+   meta = with lib; {
+     changelog = "https://github.com/mozilla/cbindgen/blob/v${version}/CHANGES";
+     description = "Project for generating C bindings from Rust code";

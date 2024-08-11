@@ -1,49 +1,102 @@
-From: "plustik" <plustik@users.noreply.github.com>
+From: "plustik" <plustik@tecks.eu>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nixos/tt-rss: add email.passwordFile option, reformat
-Date: Sun, 11 Aug 2024 21:59:45 +0000
-Message-ID: <333995@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nixos/tt-rss: add email.passwordFile option
+Date: Sun, 11 Aug 2024 21:59:46 +0000
+Message-ID: <333995.patch.42ef6c267d44@nixpkgs.nixlore.dev>
+In-Reply-To: <333995@nixpkgs.nixlore.dev>
+References: <333995@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333995/commits/42ef6c267d443f7519a0e891b897edbdccd2fb73
 X-GitHub-Login: plustik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Add new `option services.tt-rss.email.passwordFile` as an alternative to `option services.tt-rss.email.password` to enable more secure password distribution methods.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Previously the SMTP password used by TTRSS needed to be specified clearly
+resulting in the password being stored in the nix store unencrypted.
+This change enables the usage of alternative password distribution
+methods like agenix.
+The new option services.tt-rss.email.passwordFile is implemented in the
+same way as services.tt-rss.database.passwordFile.
 ---
+ nixos/modules/services/web-apps/tt-rss.nix | 32 ++++++++++++++++++----
+ 1 file changed, 26 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/333995
-base-commit: f701f1d730c45f8b02d38d32cf7c60abbc3f18c1
+diff --git a/nixos/modules/services/web-apps/tt-rss.nix b/nixos/modules/services/web-apps/tt-rss.nix
+index 9826febb3c66..78f8ed10ab9a 100644
+--- a/nixos/modules/services/web-apps/tt-rss.nix
++++ b/nixos/modules/services/web-apps/tt-rss.nix
+@@ -18,7 +18,7 @@ let
+   pgsqlLocal = cfg.database.createLocally && cfg.database.type == "pgsql";
+ 
+   tt-rss-config = let
+-    password =
++    dbPassword =
+       if (cfg.database.password != null) then
+         "'${(escape ["'" "\\"] cfg.database.password)}'"
+       else if (cfg.database.passwordFile != null) then
+@@ -26,6 +26,14 @@ let
+       else
+         null
+       ;
++    smtpPassword =
++      if (cfg.email.password != null) then
++        "'${(escape ["'" "\\"] cfg.email.password)}'"
++      else if (cfg.email.passwordFile != null) then
++        "file_get_contents('${cfg.email.passwordFile}')"
++      else
++        null
++      ;
+   in pkgs.writeText "config.php" ''
+     <?php
+       putenv('TTRSS_PHP_EXECUTABLE=${phpPackage}/bin/php');
+@@ -42,7 +50,7 @@ let
+       putenv('TTRSS_DB_HOST=${optionalString (cfg.database.host != null) cfg.database.host}');
+       putenv('TTRSS_DB_USER=${cfg.database.user}');
+       putenv('TTRSS_DB_NAME=${cfg.database.name}');
+-      putenv('TTRSS_DB_PASS=' ${optionalString (password != null) ". ${password}"});
++      putenv('TTRSS_DB_PASS=' ${optionalString (dbPassword != null) ". ${dbPassword}"});
+       putenv('TTRSS_DB_PORT=${toString dbPort}');
+ 
+       putenv('TTRSS_AUTH_AUTO_CREATE=${boolToString cfg.auth.autoCreate}');
+@@ -89,7 +97,7 @@ let
+ 
+       putenv('TTRSS_SMTP_SERVER=${cfg.email.server}');
+       putenv('TTRSS_SMTP_LOGIN=${cfg.email.login}');
+-      putenv('TTRSS_SMTP_PASSWORD=${escape ["'" "\\"] cfg.email.password}');
++      putenv('TTRSS_SMTP_PASSWORD=${optionalString (smtpPassword != null) ". ${smtpPassword}"}');
+       putenv('TTRSS_SMTP_SECURE=${cfg.email.security}');
+ 
+       putenv('TTRSS_SMTP_FROM_NAME=${escape ["'" "\\"] cfg.email.fromName}');
+@@ -336,8 +344,16 @@ let
+         };
+ 
+         password = mkOption {
+-          type = types.str;
+-          default = "";
++          type = types.nullOr types.str;
++          default = null;
++          description = ''
++            SMTP authentication password used when sending outgoing mail.
++          '';
++        };
++
++        passwordFile = mkOption {
++          type = types.nullOr types.str;
++          default = null;
+           description = ''
+             SMTP authentication password used when sending outgoing mail.
+           '';
+@@ -538,7 +554,11 @@ let
+     assertions = [
+       {
+         assertion = cfg.database.password != null -> cfg.database.passwordFile == null;
+-        message = "Cannot set both password and passwordFile";
++        message = "Cannot set both database password and passwordFile";
++      }
++      {
++        assertion = cfg.email.password == null || cfg.email.passwordFile == null;
++        message = "Cannot set both email password and passwordFile";
+       }
+       {
+         assertion = cfg.database.createLocally -> cfg.database.name == cfg.user && cfg.database.user == cfg.user;

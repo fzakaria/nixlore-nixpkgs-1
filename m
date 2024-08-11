@@ -1,31 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "chewblacka" <chewblacka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] odin: dev-2025-01 -> dev-2025-04
-Date: Sun, 11 Aug 2024 21:55:42 +0000
-Message-ID: <333993.patch.5d7321ee41dd@nixpkgs.nixlore.dev>
-In-Reply-To: <333993@nixpkgs.nixlore.dev>
-References: <333993@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] remnote: 1.16.93 -> 1.16.96
+Date: Sun, 11 Aug 2024 21:56:49 +0000
+Message-ID: <333976.r2231897537@nixpkgs.nixlore.dev>
+In-Reply-To: <333976@nixpkgs.nixlore.dev>
+References: <333976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333993/commits/5d7321ee41dd7eba36b67b1c4afbfeda03ec586c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333976#pullrequestreview-2231897537
+X-GitHub-Login: chewblacka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/od/odin/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/by-name/od/odin/package.nix b/pkgs/by-name/od/odin/package.nix
-index 8b8ce9205098..962b81f8d8a3 100644
---- a/pkgs/by-name/od/odin/package.nix
-+++ b/pkgs/by-name/od/odin/package.nix
-@@ -15,7 +15,7 @@ let
- in
- stdenv.mkDerivation {
-   pname = "odin";
--  version = "dev-2025-01";
-+  version = "dev-2025-04";
- 
-   src = fetchFromGitHub {
-     owner = "odin-lang";
+LGTM
+
+Reviewed-by: chewblacka <chewblacka@users.noreply.github.com>

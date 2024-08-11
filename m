@@ -1,17 +1,31 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "pasqui23" <pasqui23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] signal-desktop: 7.18.0 -> 7.19.0, signal-desktop(aarch64): 7.5.1 -> 7.19.0
-Date: Sun, 11 Aug 2024 12:45:02 +0000
-Message-ID: <333887.r2231810350@nixpkgs.nixlore.dev>
-In-Reply-To: <333887@nixpkgs.nixlore.dev>
-References: <333887@nixpkgs.nixlore.dev>
+Subject: Package request: pororoca
+Date: Sun, 11 Aug 2024 12:45:46 +0000
+Message-ID: <333898@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333887#pullrequestreview-2231810350
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333898
+X-GitHub-Login: pasqui23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: gador <gador@users.noreply.github.com>
+Open source alternative to postman
+
+**Metadata**
+
+* homepage URL: hrrps://pororoca.io
+* source URL: https://github.com/alexandrehtrb/Pororoca
+* license: gpl3
+* platforms: all
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/333898

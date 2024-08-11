@@ -1,27 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Sun, 11 Aug 2024 14:48:34 +0000
-Message-ID: <324127.rc1713001936@nixpkgs.nixlore.dev>
-In-Reply-To: <324127.rc1712990698@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev> <324127.rc1712990698@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Suncord
+Date: Sun, 11 Aug 2024 15:04:26 +0000
+Message-ID: <324344.c2282790228@nixpkgs.nixlore.dev>
+In-Reply-To: <324344@nixpkgs.nixlore.dev>
+References: <324344@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1713001936
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324344#issuecomment-2282790228
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/im/immich/package.nix b/pkgs/by-name/im/immich/package.nix
-> @@ -0,0 +1,318 @@
-> [...]
-> +    inherit version;
-> +    src = "${src}/machine-learning";
-> +    pyproject = true;
-> +
-> +    postPatch = ''
-> +      substituteInPlace pyproject.toml --replace-fail 'fastapi-slim' 'fastapi'
-> +
-> +      # Allow immich to use pydantic v2
-
-You could at least file an upstream PR with this change.
+https://github.com/NixOS/nixpkgs/pull/329818#issuecomment-2259429672

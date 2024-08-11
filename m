@@ -1,155 +1,74 @@
 From: "Fernando Rodrigues" <alpha@sigmasquadron.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/15] xen: avoid writing upstreamPatches multiple times
-Date: Sun, 11 Aug 2024 17:00:09 +0000
-Message-ID: <333948.patch.28f1c8701c96@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/15] xen: only add maintainers if version is security-supported
+Date: Sun, 11 Aug 2024 17:00:10 +0000
+Message-ID: <333948.patch.70ff32c47bea@nixpkgs.nixlore.dev>
 In-Reply-To: <333948@nixpkgs.nixlore.dev>
 References: <333948@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333948/commits/28f1c8701c962ff203881152796635ce536e3f4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333948/commits/70ff32c47bea3ea8634ae97989d6a78aff0db014
 X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Use `with upstreamPatches;` instead.
+This prevents users browsing the package in search.nixos.org from
+messaging maintainers about an EOL Xen.
 
 Signed-off-by: Fernando Rodrigues <alpha@sigmasquadron.net>
 ---
- .../virtualization/xen/4.16/default.nix           | 13 ++++++++-----
- .../virtualization/xen/4.17/default.nix           | 15 +++++++++------
- .../virtualization/xen/4.18/default.nix           | 15 +++++++++------
- .../virtualization/xen/4.19/default.nix           | 13 ++++++++-----
- pkgs/applications/virtualization/xen/update.sh    |  9 ++++-----
- 5 files changed, 38 insertions(+), 27 deletions(-)
+ .../virtualization/xen/generic/default.nix            | 11 +++++++++--
+ pkgs/applications/virtualization/xen/update.sh        |  2 +-
+ 2 files changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/virtualization/xen/4.16/default.nix b/pkgs/applications/virtualization/xen/4.16/default.nix
-index a4e601fdc10a..27139ca06e8e 100644
---- a/pkgs/applications/virtualization/xen/4.16/default.nix
-+++ b/pkgs/applications/virtualization/xen/4.16/default.nix
-@@ -12,11 +12,14 @@ let
-     inherit fetchpatch;
+diff --git a/pkgs/applications/virtualization/xen/generic/default.nix b/pkgs/applications/virtualization/xen/generic/default.nix
+index fbd343ce057d..d273f9b1f381 100644
+--- a/pkgs/applications/virtualization/xen/generic/default.nix
++++ b/pkgs/applications/virtualization/xen/generic/default.nix
+@@ -97,12 +97,16 @@ let
+     which
+   ];
+ 
++  # Inherit attributes from a versionDefinition.
+   inherit (versionDefinition) pname;
+   inherit (versionDefinition) branch;
+   inherit (versionDefinition) version;
+   inherit (versionDefinition) latest;
+   inherit (versionDefinition) pkg;
+ 
++  # Mark versions older than minSupportedVersion as EOL.
++  minSupportedVersion = "4.16";
++
+   ## Pre-fetched Source Handling ##
+ 
+   # Main attribute set for sources needed to build tools and firmwares.
+@@ -700,11 +704,14 @@ stdenv.mkDerivation (finalAttrs: {
+       # Development headers in $dev/include.
+       mit
+     ];
+-    maintainers = with lib.maintainers; [ sigmasquadron ];
++    # This automatically removes maintainers from EOL versions of Xen, so we aren't bothered about versions we don't explictly support.
++    maintainers = lib.lists.optionals (lib.strings.versionAtLeast version minSupportedVersion) (
++      with lib.maintainers; [ sigmasquadron ]
++    );
+     mainProgram = "xl";
+     # Evaluates to x86_64-linux.
+     platforms = lib.lists.intersectLists lib.platforms.linux lib.platforms.x86_64;
+-    knownVulnerabilities = lib.lists.optionals (lib.strings.versionOlder version "4.16") [
++    knownVulnerabilities = lib.lists.optionals (lib.strings.versionOlder version minSupportedVersion) [
+       "Xen ${version} is no longer supported by the Xen Security Team. See https://xenbits.xenproject.org/docs/unstable/support-matrix.html"
+     ];
    };
- 
--  upstreamPatchList = lib.lists.flatten [
--    upstreamPatches.XSA_458
--    upstreamPatches.XSA_460
--    upstreamPatches.XSA_461
--  ];
-+  upstreamPatchList = lib.lists.flatten (
-+    with upstreamPatches;
-+    [
-+      XSA_458
-+      XSA_460
-+      XSA_461
-+    ]
-+  );
- in
- 
- callPackage (import ../generic/default.nix {
-diff --git a/pkgs/applications/virtualization/xen/4.17/default.nix b/pkgs/applications/virtualization/xen/4.17/default.nix
-index b1d97e824b7a..6887696fcfe9 100644
---- a/pkgs/applications/virtualization/xen/4.17/default.nix
-+++ b/pkgs/applications/virtualization/xen/4.17/default.nix
-@@ -12,12 +12,15 @@ let
-     inherit fetchpatch;
-   };
- 
--  upstreamPatchList = lib.lists.flatten [
--    upstreamPatches.QUBES_REPRODUCIBLE_BUILDS
--    upstreamPatches.XSA_458
--    upstreamPatches.XSA_460
--    upstreamPatches.XSA_461
--  ];
-+  upstreamPatchList = lib.lists.flatten (
-+    with upstreamPatches;
-+    [
-+      QUBES_REPRODUCIBLE_BUILDS
-+      XSA_458
-+      XSA_460
-+      XSA_461
-+    ]
-+  );
- in
- 
- callPackage (import ../generic/default.nix {
-diff --git a/pkgs/applications/virtualization/xen/4.18/default.nix b/pkgs/applications/virtualization/xen/4.18/default.nix
-index 39281f85cba3..ed2df662e26e 100644
---- a/pkgs/applications/virtualization/xen/4.18/default.nix
-+++ b/pkgs/applications/virtualization/xen/4.18/default.nix
-@@ -12,12 +12,15 @@ let
-     inherit fetchpatch;
-   };
- 
--  upstreamPatchList = lib.lists.flatten [
--    upstreamPatches.QUBES_REPRODUCIBLE_BUILDS
--    upstreamPatches.XSA_458
--    upstreamPatches.XSA_460
--    upstreamPatches.XSA_461
--  ];
-+  upstreamPatchList = lib.lists.flatten (
-+    with upstreamPatches;
-+    [
-+      QUBES_REPRODUCIBLE_BUILDS
-+      XSA_458
-+      XSA_460
-+      XSA_461
-+    ]
-+  );
- in
- 
- callPackage (import ../generic/default.nix {
-diff --git a/pkgs/applications/virtualization/xen/4.19/default.nix b/pkgs/applications/virtualization/xen/4.19/default.nix
-index 99a4d6d6c674..5b8cf5d21788 100644
---- a/pkgs/applications/virtualization/xen/4.19/default.nix
-+++ b/pkgs/applications/virtualization/xen/4.19/default.nix
-@@ -12,11 +12,14 @@ let
-     inherit fetchpatch;
-   };
- 
--  upstreamPatchList = lib.lists.flatten [
--    upstreamPatches.QUBES_REPRODUCIBLE_BUILDS
--    upstreamPatches.XSA_460
--    upstreamPatches.XSA_461
--  ];
-+  upstreamPatchList = lib.lists.flatten (
-+    with upstreamPatches;
-+    [
-+      QUBES_REPRODUCIBLE_BUILDS
-+      XSA_460
-+      XSA_461
-+    ]
-+  );
- in
- 
- callPackage (import ../generic/default.nix {
 diff --git a/pkgs/applications/virtualization/xen/update.sh b/pkgs/applications/virtualization/xen/update.sh
-index 893ed5fa34da..ade935aafc89 100755
+index ade935aafc89..6ac8ba5a825c 100755
 --- a/pkgs/applications/virtualization/xen/update.sh
 +++ b/pkgs/applications/virtualization/xen/update.sh
-@@ -120,11 +120,10 @@ for version in "${supportedVersions[@]}"; do
-     echo -e "Found the following patches:\n  \e[1;32mXen\e[0m:     \e[1;33m$discoveredXenPatchesEcho\e[0m\n  \e[1;36mQEMU\e[0m:    \e[1;33m$discoveredQEMUPatchesEcho\e[0m\n  \e[1;36mSeaBIOS\e[0m: \e[1;33m$discoveredSeaBIOSPatchesEcho\e[0m\n  \e[1;36mOVMF\e[0m:    \e[1;33m$discoveredOVMFPatchesEcho\e[0m\n  \e[1;36miPXE\e[0m:    \e[1;33m$discoveredIPXEPatchesEcho\e[0m"
+@@ -31,7 +31,7 @@ latestVersion=$(echo "$versionList" | tr ' ' '\n' | tail --lines=1)
+ branchList=($(echo "$versionList" | tr ' ' '\n' | sed s/\.[0-9]*$//g | awk '!seen[$0]++'))
  
-     # Prepare patches that are called in ./patches.nix.
--    defaultPatchListInit=("QUBES_REPRODUCIBLE_BUILDS" "XSA_458")
-+    defaultPatchListInit=("QUBES_REPRODUCIBLE_BUILDS" "XSA_458" "XSA_460" "XSA_461" )
-     read -r -a defaultPatchList -p $'\nWould you like to override the \e[1;34mupstreamPatches\e[0m list for \e[1;32mXen '"$version"$'\e[0m? If no, press \e[1;34menter\e[0m to use the default patch list: [ \e[1;34m'"${defaultPatchListInit[*]}"$' \e[0m]: '
-     defaultPatchList=(${defaultPatchList[@]:-${defaultPatchListInit[@]}})
--    spaceSeparatedPatchList=${defaultPatchList[*]}
--    upstreamPatches="upstreamPatches.${spaceSeparatedPatchList// / upstreamPatches.}"
-+    upstreamPatches=${defaultPatchList[*]}
+ # Figure out which versions we're actually going to install.
+-minSupportedBranch="$(grep "    knownVulnerabilities = lib.lists.optionals (lib.strings.versionOlder version " "$xenPath"/generic/default.nix | sed s/'    knownVulnerabilities = lib.lists.optionals (lib.strings.versionOlder version "'//g | sed s/'") \['//g)"
++minSupportedBranch="$(grep "  minSupportedVersion = " "$xenPath"/generic/default.nix | sed s/'  minSupportedVersion = "'//g | sed s/'";'//g)"
+ supportedBranches=($(for version in "${branchList[@]}"; do if [ "$(printf '%s\n' "$minSupportedBranch" "$version" | sort -V | head -n1)" = "$minSupportedBranch" ]; then echo "$version"; fi; done))
+ supportedVersions=($(for version in "${supportedBranches[@]}"; do echo "$versionList" | tr ' ' '\n' | grep "$version" | tail --lines=1; done))
  
-     # Write and format default.nix file.
-     echo -e "\nWriting updated \e[1;34mversionDefinition\e[0m..."
-@@ -143,9 +142,9 @@ let
-     inherit fetchpatch;
-   };
- 
--  upstreamPatchList = lib.lists.flatten [
-+  upstreamPatchList = lib.lists.flatten (with upstreamPatches; [
-     $upstreamPatches
--  ];
-+  ]);
- in
- 
- callPackage (import ../generic/default.nix {

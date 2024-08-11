@@ -1,61 +1,65 @@
-From: "Thiago-Assis-T" <Thiago-Assis-T@users.noreply.github.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: statusnotifier-systray-gtk4
-Date: Sun, 11 Aug 2024 22:43:31 +0000
-Message-ID: <334000.c2282912996@nixpkgs.nixlore.dev>
-In-Reply-To: <334000@nixpkgs.nixlore.dev>
-References: <334000@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] magic-wormhole: 0.14.0 -> 0.15.0
+Date: Sun, 11 Aug 2024 22:47:35 +0000
+Message-ID: <334003@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334000#issuecomment-2282912996
-X-GitHub-Login: Thiago-Assis-T
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334003
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also, if it is relevant: here is the link for the patch that has this as a dependencie:
-https://codeberg.org/dwl/dwl-patches/src/branch/main/patches/bar-systray
+## Description of changes
 
-and here is how I'm applying the patches:
-```nix
-    dwl = (pkgs.dwl.overrideAttrs (finalAttrs: previousAttrs: {
-      version = "v0.7";
-      src = inputs.dwl-src;
-      patches = with inputs; [
-        dwl-alwayscenter-patch
-        dwl-swallow-patch
-        dwl-bar-patch
-        #dwl-bar-systray-patch
-      ];
-      buildInputs = previousAttrs.buildInputs ++ [
-        pkgs.wlroots_0_18
-        pkgs.libdrm
-        pkgs.fcft
-        pkgs.pixman
-        #pkgs.gtk4
-        #pkgs.gtk4-layer-shell
-      ];
-      passthru.providedSessions = [ "dwl" ];
-      postInstall = let
-        dwlSession = ''
-          [Desktop Entry]
-          Name=dwl
-          Comment=dwm for Wayland
-          Exec=slstatus -s | dwl -s "dwlStart <&-"
-          Type=Application
-        '';
-      in ''
-        mkdir -p $out/share/wayland-sessions
-        echo "${dwlSession}" > $out/share/wayland-sessions/dwl.desktop
-      '';
-    })).override { configH = ./configs/dwl.h; };
+https://github.com/magic-wormhole/magic-wormhole/releases/tag/0.15.0
+https://github.com/magic-wormhole/magic-wormhole/compare/0.14.0...0.15.0
 
-```
-that is inside a `nixpkgs.config.packageOverrides = pkgs: { };`
+## Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-i'm supposed to install that package in the dwl source dir...
-![image](https://github.com/user-attachments/assets/0671b1bb-9f80-4300-8755-50da52dd9d8b)
- but I have no clue on how to do it... I was gonna try and package it first.
+  10 packages built:
 
- sorry for the inconvenient ping, but I suppose you would have some relevant input on how to handle this @AndersonTorres
+- gnome-keysign
+- gnome-keysign.dist
+- magic-wormhole (python312Packages.magic-wormhole)
+- magic-wormhole.dist (python312Packages.magic-wormhole.dist)
+- python311Packages.magic-wormhole
+- python311Packages.magic-wormhole.dist
+- tahoe-lafs
+- tahoe-lafs.dist
+- tahoe-lafs.doc
+- tahoe-lafs.info
 
- I imagine that this pkg would have to be put as a dependence for dwl and dwl would have to access it as a system lib? like it does wlroots...
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334003
+base-commit: 7370c67890fb6ae18bad28496a684294ec1b3f88

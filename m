@@ -1,15 +1,15 @@
-From: "acid-bong" <acid-bong@users.noreply.github.com>
+From: "jakuzure" <jakuzure@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Firefox (Librewolf) ignores the wrapper settings
-Date: Sun, 11 Aug 2024 08:43:23 +0000
-Message-ID: <333873.closed.1723365803@nixpkgs.nixlore.dev>
-In-Reply-To: <333873@nixpkgs.nixlore.dev>
-References: <333873@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] glasskube: 0.14.0 -> 0.16.0
+Date: Sun, 11 Aug 2024 08:44:45 +0000
+Message-ID: <333842.c2282678412@nixpkgs.nixlore.dev>
+In-Reply-To: <333842@nixpkgs.nixlore.dev>
+References: <333842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333873
-X-GitHub-Login: acid-bong
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333842#issuecomment-2282678412
+X-GitHub-Login: jakuzure
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@NixOS/nixpkgs-merge-bot merge

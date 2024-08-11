@@ -1,34 +1,56 @@
-From: "ovitus" <ovitus@users.noreply.github.com>
+From: "symphorien" <symphorien@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cannot build cabal-install
-Date: Sun, 11 Aug 2024 14:21:06 +0000
-Message-ID: <333921@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] compiler-rt: apply armv6l patches to llvm >= 15 where applicable
+Date: Sun, 11 Aug 2024 14:21:30 +0000
+Message-ID: <333922@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333921
-X-GitHub-Login: ovitus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333922
+X-GitHub-Login: symphorien
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-x86_64 system on the latest version of unstable nixpkgs:
-```
-error: builder for '/nix/store/jw974sp9r7shbmfbl2l9ry6lpgd21d67-semaphore-compat-1.0.0.drv' failed with exit code 1;
-       last 10 log lines:
-       > Running phase: configurePhase
-       > calling 'preConfigure' function hook '_multioutConfig'
-       > configureFlags: --verbose --prefix=/nix/store/j2q8h8idshjj7xzdk9k4f2r4hc5m8zjg-semaphore-compat-1.0.0 --libdir=$prefix/lib/$compiler --libsubdir=$abi/$libname --docdir=/nix/store/pabbis3vq2w8bmmkcspdygas0gg2qlw5-semaphore-compat-1.0.0-doc/share/doc/semaphore-compat-1.0.0 --with-gcc=gcc --package-db=/build/tmp.prFqGOmJqi/package.conf.d --ghc-option=-j8 --ghc-option=+RTS --ghc-option=-A64M --ghc-option=-RTS --enable-library-profiling --profiling-detail=exported-functions --disable-profiling --enable-shared --disable-coverage --enable-static --disable-executable-dynamic --enable-tests --disable-benchmarks --enable-library-vanilla --disable-library-for-ghci --enable-split-sections --enable-library-stripping --enable-executable-stripping --ghc-option=-haddock --extra-lib-dirs=/nix/store/2miqwqdkz7x8klqqyd49ld7ci6ymgmbx-ncurses-6.4.20221231/lib --extra-lib-dirs=/nix/store/nrr9qkx1pg9d3bypardwmz4q4n7cz2h4-libffi-3.4.6/lib --extra-lib-dirs=/nix/store/sk61fzp268wmi1f21viahz0kv1siydp9-gmp-with-cxx-6.3.0/lib
-       > Using Parsec parser
-       > Configuring semaphore-compat-1.0.0...
-       > CallStack (from HasCallStack):
-       >   withMetadata, called at libraries/Cabal/Cabal/src/Distribution/Simple/Utils.hs:370:14 in Cabal-3.8.1.0:Distribution.Simple.Utils
-       > Error: Setup: Encountered missing or private dependencies:
-       > unix >=2.8.1.0 && <2.9
-       >
-       For full logs, run 'nix log /nix/store/jw974sp9r7shbmfbl2l9ry6lpgd21d67-semaphore-compat-1.0.0.drv'.
-error: 1 dependencies of derivation '/nix/store/wkrpyn040kyiqwhk6i0afmr8rpa6z8pw-ghc-9.4.8-with-packages.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/p2xf2s7qr1b4biq0hssci7scripmykdc-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/hph94salkvr6g261b97nlafk3yx0wxdd-nixos-system-nixos-24.11.20240809.5e0ca22.drv' failed to build
-```
+Fixes armv6 build of compiler-rt.
+
+the patches were written for
+https://github.com/NixOS/nixpkgs/pull/205176 but not kept for llvm >= 15
+
+cc @lopsided98 as the author of https://github.com/NixOS/nixpkgs/pull/205176
+
+tested by cross compiling only.
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/333921
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/333922
+base-commit: 19fc536df88213774f4920331c9050b977070222

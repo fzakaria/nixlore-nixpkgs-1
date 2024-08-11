@@ -1,17 +1,19 @@
-From: "earldouglas" <earldouglas@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] dump1090: enable SoapySDR support
-Date: Sat, 10 Aug 2024 19:50:38 +0000
-Message-ID: <322294.r2231681744@nixpkgs.nixlore.dev>
+Date: Sun, 11 Aug 2024 21:04:10 +0000
+Message-ID: <322294.c2282889226@nixpkgs.nixlore.dev>
 In-Reply-To: <322294@nixpkgs.nixlore.dev>
 References: <322294@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322294#pullrequestreview-2231681744
-X-GitHub-Login: earldouglas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322294#issuecomment-2282889226
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 322294` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Reviewed-by: earldouglas <earldouglas@users.noreply.github.com>
+  1 package built:
+
+- dump1090

@@ -1,15 +1,17 @@
-From: "infinisil" <infinisil@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] nixos-rebuild, nixos-install: add support for --file and --attr flags
-Date: Sat, 10 Aug 2024 22:41:44 +0000
-Message-ID: <320462.c2282302565@nixpkgs.nixlore.dev>
-In-Reply-To: <320462@nixpkgs.nixlore.dev>
-References: <320462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] x265: 3.5 -> 3.6
+Date: Sun, 11 Aug 2024 05:06:17 +0000
+Message-ID: <320216.c2282544995@nixpkgs.nixlore.dev>
+In-Reply-To: <320216@nixpkgs.nixlore.dev>
+References: <320216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320462#issuecomment-2282302565
-X-GitHub-Login: infinisil
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320216#issuecomment-2282544995
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is awesome! I just opened https://github.com/NixOS/nixpkgs/pull/333788 to take this to the next step, but unfortunately I don't have the time to pull it through, so I'd appreciate if you could help out with that @amozeo :pray:
+- [x] Also (native) x86_64-darwin build fails now, though I don't have real evidence that the update is the cause:
+https://hydra.nixos.org/build/268803889
+-review says that it blocks ~3k builds.

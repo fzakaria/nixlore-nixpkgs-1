@@ -1,15 +1,52 @@
-From: "pspeter" <pspeter@users.noreply.github.com>
+From: "networkException" <git@nwex.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 049/100] Merge pull request #331178 from NixOS/backport-328658-to-release-24.05
-Date: Mon, 12 Aug 2024 20:27:55 +0000
-Message-ID: <334230.patch.f35679d2fb90@nixpkgs.nixlore.dev>
+Subject: [PATCH 050/100] restic-integrity: update src to fetch from git.nwex.de
+Date: Mon, 12 Aug 2024 20:27:56 +0000
+Message-ID: <334230.patch.0bfd3491dd9c@nixpkgs.nixlore.dev>
 In-Reply-To: <334230@nixpkgs.nixlore.dev>
 References: <334230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/f35679d2fb9086e1ff014ed222f5161b031bac92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/0bfd3491dd9c4dbb171e903f684f7f89b2f01e08
 X-GitHub-Login: pspeter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit f35679d2fb9086e1ff014ed222f5161b031bac92 is a merge and has no patch of its own.]
+the repository moved from gitlab.upi.li to git.nwex.de.
+
+(cherry picked from commit b320638f61b8a3762d61604cc29a0e38f7dc04e1)
+---
+ pkgs/applications/backup/restic-integrity/default.nix | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/backup/restic-integrity/default.nix b/pkgs/applications/backup/restic-integrity/default.nix
+index 9065f7f486c0..a318a83bef88 100644
+--- a/pkgs/applications/backup/restic-integrity/default.nix
++++ b/pkgs/applications/backup/restic-integrity/default.nix
+@@ -1,13 +1,14 @@
+ { lib
+ , rustPlatform
+-, fetchFromGitLab
++, fetchFromGitea
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "restic-integrity";
+   version = "1.2.1";
+-  src = fetchFromGitLab {
+-    domain = "gitlab.upi.li";
++
++  src = fetchFromGitea {
++    domain = "git.nwex.de";
+     owner = "networkException";
+     repo = "restic-integrity";
+     rev = version;
+@@ -18,7 +19,7 @@ rustPlatform.buildRustPackage rec {
+ 
+   meta = with lib; {
+     description = "A CLI tool to check the integrity of a restic repository without unlocking it";
+-    homepage = "https://gitlab.upi.li/networkException/restic-integrity";
++    homepage = "https://git.nwex.de/networkException/restic-integrity";
+     license = with licenses; [ bsd2 ];
+     maintainers = with maintainers; [ janik ];
+     mainProgram = "restic-integrity";

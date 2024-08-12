@@ -1,15 +1,17 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "raehik" <raehik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fuc: 2.1.0 -> 2.2.0
-Date: Mon, 12 Aug 2024 15:35:17 +0000
-Message-ID: <333455.c2284302959@nixpkgs.nixlore.dev>
-In-Reply-To: <333455@nixpkgs.nixlore.dev>
-References: <333455@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] haskellPackages: unbreak bytezap
+Date: Mon, 12 Aug 2024 15:41:37 +0000
+Message-ID: <333364.c2284316282@nixpkgs.nixlore.dev>
+In-Reply-To: <333364@nixpkgs.nixlore.dev>
+References: <333364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333455#issuecomment-2284302959
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333364#issuecomment-2284316282
+X-GitHub-Login: raehik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ah right, this version _requires_ 1.80.0.
+> I made a fix for doctest here: [`be71573` (#333379)](https://github.com/NixOS/nixpkgs/pull/333379/commits/be7157314120f0134686bad20df14d5b8305f5e2)
+
+Cheers. I shall wait my turn then :)

@@ -1,15 +1,19 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [24.05] vaultwarden: 1.30.5 -> 1.31.0 -> 1.32.0
-Date: Mon, 12 Aug 2024 11:11:10 +0000
-Message-ID: <334099.c2283683686@nixpkgs.nixlore.dev>
-In-Reply-To: <334099@nixpkgs.nixlore.dev>
-References: <334099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] aquamarine: 0.2.0 -> 0.3.1
+Date: Mon, 12 Aug 2024 11:21:57 +0000
+Message-ID: <334094.r2232723369@nixpkgs.nixlore.dev>
+In-Reply-To: <334094@nixpkgs.nixlore.dev>
+References: <334094@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334099#issuecomment-2283683686
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334094#pullrequestreview-2232723369
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test vaultwarden
+Approved.
+
+can't wait to see how new hyprland will work with aquamarine.
+
+Reviewed-by: s0me1newithhand7s <s0me1newithhand7s@users.noreply.github.com>

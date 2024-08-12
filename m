@@ -1,15 +1,27 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] graphviz: 10.0.1 -> 12.1.0
-Date: Mon, 12 Aug 2024 21:37:20 +0000
-Message-ID: <334241.r2234064722@nixpkgs.nixlore.dev>
-In-Reply-To: <334241@nixpkgs.nixlore.dev>
-References: <334241@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] libwacom{,-surface}: move tests to passthru, move to by-name, nixfmt, update all to 2.12.2
+Date: Mon, 12 Aug 2024 21:38:38 +0000
+Message-ID: <334218.rc1714396930@nixpkgs.nixlore.dev>
+In-Reply-To: <334218.rc1714316336@nixpkgs.nixlore.dev>
+References: <334218@nixpkgs.nixlore.dev> <334218.rc1714316336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334241#pullrequestreview-2234064722
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334218#discussion_r1714396930
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please target staging and squash your commits into one whose message follows the contributing guidelines.
+> diff --git a/pkgs/by-name/li/libwacom/package.nix b/pkgs/by-name/li/libwacom/package.nix
+> @@ -0,0 +1,94 @@
+> [...]
+> +  doCheck = false;
+> +  mesonFlags = [
+> +    testsDisabled
+> +    "--sysconfdir=/etc"
+> +  ];
+> +
+> +  passthru = {
+> +    tests = finalAttrs.finalPackage.overrideAttrs (prevAttrs: {
+
+Thanks, merged.

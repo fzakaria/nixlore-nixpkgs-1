@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "ambroisie" <ambroisie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Mon, 12 Aug 2024 08:35:57 +0000
-Message-ID: <324127.rc1713362615@nixpkgs.nixlore.dev>
-In-Reply-To: <324127.patch.2900bc2f17e6@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev> <324127.patch.2900bc2f17e6@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2024 08:47:46 +0000
+Message-ID: <324127.rc1713378437@nixpkgs.nixlore.dev>
+In-Reply-To: <324127.rc1713012681@nixpkgs.nixlore.dev>
+References: <324127@nixpkgs.nixlore.dev> <324127.rc1713012681@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1713362615
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1713378437
+X-GitHub-Login: ambroisie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/pkgs/by-name/im/immich/machine-learning.nix b/pkgs/by-name/im/immich/machine-learning.nix
 > @@ -0,0 +1,85 @@
 > [...]
-> +    ]
-> +    ++ uvicorn.optional-dependencies.standard;
 > +
-> +  doCheck = false;
-> +
-> +  postInstall = ''
-> +    mkdir -p $out/share
-> +    cp log_conf.json $out/share
+> +    makeWrapper ${lib.getExe python3.pkgs.gunicorn} $out/bin/machine-learning \
+> +      --prefix PYTHONPATH : "$out/${python3.sitePackages}:$PYTHONPATH" \
+> +      --set-default MACHINE_LEARNING_WORKERS 1 \
+> +      --set-default MACHINE_LEARNING_WORKER_TIMEOUT 120 \
+> +      --set-default MACHINE_LEARNING_CACHE_FOLDER /var/cache/immich \
+> +      --set-default IMMICH_HOST 127.0.0.1 \
+> +      --set-default IMMICH_PORT 3003 \
 
-Does `immich` support reading this file from under a project-specific prefix? E.g. `$out/share/immich/log_conf.json`? This can be helpful when merging packages using `symlinkJoin` or `environment.systemPackages`
+I'm also on team "do not set defaults in the wrapper". We should set those arguments in the module itself.

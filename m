@@ -1,19 +1,19 @@
-From: "DamienCassou" <DamienCassou@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] ledger-autosync: fix build with Python 3.12 and don't propagate ledger and hledger
-Date: Mon, 12 Aug 2024 19:49:18 +0000
-Message-ID: <334202.c2284789498@nixpkgs.nixlore.dev>
-In-Reply-To: <334202@nixpkgs.nixlore.dev>
-References: <334202@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tlsx: 1.1.6 -> 1.1.7
+Date: Mon, 12 Aug 2024 19:49:32 +0000
+Message-ID: <334165.r2233892499@nixpkgs.nixlore.dev>
+In-Reply-To: <334165@nixpkgs.nixlore.dev>
+References: <334165@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334202#issuecomment-2284789498
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334165#pullrequestreview-2233892499
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Perhaps we should just bump to the current Git HEAD
+Approved.
 
-I think this makes sense given the state of the project. I'm fine merging the PR as it is though.
+Change looks good to me.
 
-What do you say @dotlambda?
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

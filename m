@@ -1,32 +1,73 @@
 From: "Guilhem Saurel" <guilhem.saurel@laas.fr>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] doxygen: clean iconv
-Date: Mon, 12 Aug 2024 14:33:23 +0000
-Message-ID: <334150.patch.60d8424744c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python3Packages.doxmlparser: init at 1.12.0
+Date: Mon, 12 Aug 2024 14:33:24 +0000
+Message-ID: <334150.patch.8955bab27aff@nixpkgs.nixlore.dev>
 In-Reply-To: <334150@nixpkgs.nixlore.dev>
 References: <334150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334150/commits/60d8424744c2f2d575614234d0ce3ac1554364a7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334150/commits/8955bab27aff175d8b56f2fdaa0977244e0d3ab9
 X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-iconv is now properly found by CMake,
-ref. https://doxygen.nl/manual/changelog.html
+Co-authored-by: OTABI Tomoya <tomoya.otabi@gmail.com>
+Co-authored-by: Arne Keller <2012gdwu+github@posteo.de>
 ---
- pkgs/development/tools/documentation/doxygen/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ .../documentation/doxygen/doxmlparser.nix     | 32 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 34 insertions(+)
+ create mode 100644 pkgs/development/tools/documentation/doxygen/doxmlparser.nix
 
-diff --git a/pkgs/development/tools/documentation/doxygen/default.nix b/pkgs/development/tools/documentation/doxygen/default.nix
-index c566b8f287a1..4a081b615660 100644
---- a/pkgs/development/tools/documentation/doxygen/default.nix
-+++ b/pkgs/development/tools/documentation/doxygen/default.nix
-@@ -55,7 +55,6 @@ stdenv.mkDerivation (finalAttrs: {
-     ++ lib.optionals stdenv.hostPlatform.isDarwin [ CoreServices ];
+diff --git a/pkgs/development/tools/documentation/doxygen/doxmlparser.nix b/pkgs/development/tools/documentation/doxygen/doxmlparser.nix
+new file mode 100644
+index 000000000000..e2da763cb289
+--- /dev/null
++++ b/pkgs/development/tools/documentation/doxygen/doxmlparser.nix
+@@ -0,0 +1,32 @@
++{
++  buildPythonPackage,
++  doxygen,
++  lxml,
++  setuptools,
++  six,
++}:
++buildPythonPackage rec {
++  inherit (doxygen) version src;
++  pname = "doxmlparser";
++
++  sourceRoot = "${src.name}/addon/doxmlparser";
++
++  build-system = [ setuptools ];
++
++  dependencies = [
++    lxml
++    six
++  ];
++
++  pythonImportsCheck = [ "doxmlparser" ];
++
++  meta = {
++    inherit (doxygen.meta)
++      license
++      homepage
++      changelog
++      platforms
++      ;
++    description = "Library to parse the XML output produced by doxygen";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 7543f3ec1f8c..d4ad9223d82b 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -4058,6 +4058,8 @@ self: super: with self; {
  
-   cmakeFlags = [
--    "-DICONV_INCLUDE_DIR=${libiconv}/include"
-     "-Duse_sys_spdlog=ON"
-     "-Duse_sys_sqlite3=ON"
-   ] ++ lib.optional (qt5 != null) "-Dbuild_wizard=YES";
+   downloader-cli = callPackage ../development/python-modules/downloader-cli { };
+ 
++  doxmlparser = callPackage ../development/tools/documentation/doxygen/doxmlparser.nix { };
++
+   dparse = callPackage ../development/python-modules/dparse { };
+ 
+   dparse2 = callPackage ../development/python-modules/dparse2 { };

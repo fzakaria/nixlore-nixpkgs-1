@@ -1,59 +1,54 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 25/28] python311Packages.finvizfinance: modernize
-Date: Mon, 12 Aug 2024 02:01:59 +0000
-Message-ID: <334030.patch.bd15d3a0e9fa@nixpkgs.nixlore.dev>
+Subject: [PATCH 26/28] python311Packages.flake8-future-import: modernize
+Date: Mon, 12 Aug 2024 02:02:00 +0000
+Message-ID: <334030.patch.189b5c25812b@nixpkgs.nixlore.dev>
 In-Reply-To: <334030@nixpkgs.nixlore.dev>
 References: <334030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030/commits/bd15d3a0e9fa186684e111f1257f07782c686435
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030/commits/189b5c25812b32fb010a0e1599bb1a0833eb3e5b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/finvizfinance/default.nix           | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ .../python-modules/flake8-future-import/default.nix      | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/finvizfinance/default.nix b/pkgs/development/python-modules/finvizfinance/default.nix
-index 7e0ad12fd798..0c3ff788d468 100644
---- a/pkgs/development/python-modules/finvizfinance/default.nix
-+++ b/pkgs/development/python-modules/finvizfinance/default.nix
-@@ -3,6 +3,7 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
+diff --git a/pkgs/development/python-modules/flake8-future-import/default.nix b/pkgs/development/python-modules/flake8-future-import/default.nix
+index 88d7f959b89a..8ea9f8c7d73d 100644
+--- a/pkgs/development/python-modules/flake8-future-import/default.nix
++++ b/pkgs/development/python-modules/flake8-future-import/default.nix
+@@ -6,6 +6,7 @@
+   isPy38,
+   isPy39,
+   pythonAtLeast,
 +  setuptools,
-   beautifulsoup4,
-   datetime,
-   lxml,
-@@ -15,7 +16,7 @@
+   flake8,
+   six,
+   python,
+@@ -14,7 +15,7 @@
  buildPythonPackage rec {
-   pname = "finvizfinance";
-   version = "1.0.1";
+   pname = "flake8-future-import";
+   version = "0.4.7";
 -  format = "setuptools";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.5";
+   # PyPI tarball doesn't include the test suite
+   src = fetchFromGitHub {
+@@ -36,10 +37,12 @@ buildPythonPackage rec {
  
-@@ -26,17 +27,14 @@ buildPythonPackage rec {
-     hash = "sha256-4aR1x9GgbxnJUpn1+i95djZEVBFTAIzhMLxHe2FaciY=";
-   };
+   postPatch = ''
+     substituteInPlace "test_flake8_future_import.py" \
+-      --replace "'flake8'" "'${lib.getExe flake8}'"
++      --replace-fail "'flake8'" "'${lib.getExe flake8}'"
+   '';
  
--  postPatch = ''
--    substituteInPlace setup.py \
--      --replace "bs4" "beautifulsoup4"
--  '';
+-  propagatedBuildInputs = [ flake8 ];
 +  build-system = [ setuptools ];
++
++  dependencies = [ flake8 ];
  
-   nativeCheckInputs = [
-     pytest-mock
-     pytestCheckHook
-   ];
+   nativeCheckInputs = [ six ];
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     beautifulsoup4
-     datetime
-     lxml

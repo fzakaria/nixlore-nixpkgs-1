@@ -1,17 +1,17 @@
-From: "otavio" <otavio@users.noreply.github.com>
+From: "delliottxyz" <delliottxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/restic: fix issue with the 'rm' command for new instances
+Subject: [PATCH 0/1] Revert "ddns-updater: 2.7.0 -> 2.6.1"
 Date: Mon, 12 Aug 2024 19:01:23 +0000
-Message-ID: <334200.r2233811166@nixpkgs.nixlore.dev>
-In-Reply-To: <334200@nixpkgs.nixlore.dev>
-References: <334200@nixpkgs.nixlore.dev>
+Message-ID: <334207@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334200#pullrequestreview-2233811166
-X-GitHub-Login: otavio
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334207
+X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Reverts NixOS/nixpkgs#334101
 
-Reviewed-by: otavio <otavio@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334207
+base-commit: b180f997a619a776c7442a457d63ceea433f513d

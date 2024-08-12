@@ -1,13 +1,13 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/k3s: add containerdConfigTemplate option
-Date: Mon, 12 Aug 2024 21:57:55 +0000
-Message-ID: <332183.rc1714411045@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2024 22:02:42 +0000
+Message-ID: <332183.rc1714414624@nixpkgs.nixlore.dev>
 In-Reply-To: <332183.rc1712955306@nixpkgs.nixlore.dev>
 References: <332183@nixpkgs.nixlore.dev> <332183.rc1712955306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#discussion_r1714411045
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#discussion_r1714414624
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,6 @@ Content-Transfer-Encoding: 8bit
 > +
 > +    ${lib.optionalString ((cfg.containerdConfigTemplate or null) != null) ''
 
-Looking at some other NixOS modules, it seems the undefined check is not needed, so I removed it. Confirmed the both the new test and one of the older tests still passes.
+It is passing because `null` is defined at default:
+
+> default = null;

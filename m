@@ -1,38 +1,69 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 073/100] awscli: 1.33.11 -> 1.33.13
-Date: Mon, 12 Aug 2024 21:35:50 +0000
-Message-ID: <334241.patch.c7268a2aa9ef@nixpkgs.nixlore.dev>
+Subject: [PATCH 074/100] postgresql_12: 12.19 -> 12.20
+Date: Mon, 12 Aug 2024 21:35:51 +0000
+Message-ID: <334241.patch.84a940056470@nixpkgs.nixlore.dev>
 In-Reply-To: <334241@nixpkgs.nixlore.dev>
 References: <334241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334241/commits/c7268a2aa9efb0230e4066d0ffa3ed9332deb549
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334241/commits/84a940056470c81cf80777ea87ee408ecfe48cb1
 X-GitHub-Login: iplusplus42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/aws/aws-cli/blob/1.33.13/CHANGELOG.rst
+https://www.postgresql.org/support/security/CVE-2024-7348/
+Fixes CVE-2024-7348
 ---
- pkgs/tools/admin/awscli/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/sql/postgresql/12.nix      |  4 ++--
+ pkgs/servers/sql/postgresql/generic.nix | 19 +------------------
+ 2 files changed, 3 insertions(+), 20 deletions(-)
 
-diff --git a/pkgs/tools/admin/awscli/default.nix b/pkgs/tools/admin/awscli/default.nix
-index f3e5fc97e323..d7fc15a173cf 100644
---- a/pkgs/tools/admin/awscli/default.nix
-+++ b/pkgs/tools/admin/awscli/default.nix
-@@ -13,12 +13,12 @@ let
-     pname = "awscli";
-     # N.B: if you change this, change botocore and boto3 to a matching version too
-     # check e.g. https://github.com/aws/aws-cli/blob/1.33.21/setup.py
--    version = "1.33.11";
-+    version = "1.33.13";
-     pyproject = true;
+diff --git a/pkgs/servers/sql/postgresql/12.nix b/pkgs/servers/sql/postgresql/12.nix
+index 74098e91f2eb..42e8ef960d42 100644
+--- a/pkgs/servers/sql/postgresql/12.nix
++++ b/pkgs/servers/sql/postgresql/12.nix
+@@ -1,4 +1,4 @@
+ import ./generic.nix {
+-  version = "12.19";
+-  hash = "sha256-YX495Swi6CL09X0B1bIkBQPhmKnsyvWYqFEQm9GOb7s=";
++  version = "12.20";
++  hash = "sha256-LVQ68wCf7H/VrzX3pwyVCF0+72tQjlF6qUk+mbFenqk=";
+ }
+diff --git a/pkgs/servers/sql/postgresql/generic.nix b/pkgs/servers/sql/postgresql/generic.nix
+index 907646dc722b..61ffe38d8999 100644
+--- a/pkgs/servers/sql/postgresql/generic.nix
++++ b/pkgs/servers/sql/postgresql/generic.nix
+@@ -19,7 +19,7 @@ let
+       , version, hash, muslPatches ? {}
  
-     src = fetchPypi {
-       inherit pname version;
--      hash = "sha256-Q8qtGChOnscOm7m3s7bWwUFmrUwMua9N6uz1Lyc8QIY=";
-+      hash = "sha256-utRALEoP+CWlmkPnbgByFSSX9Nr39iyTdv5uABT6Kps=";
-     };
+       # for tests
+-      , testers, nixosTests
++      , testers
  
-     pythonRelaxDeps = [
+       # JIT
+       , jitSupport
+@@ -119,23 +119,6 @@ let
+         src = ./patches/locale-binary-path.patch;
+         locale = "${if stdenv.isDarwin then darwin.adv_cmds else lib.getBin stdenv.cc.libc}/bin/locale";
+       })
+-
+-      (
+-        if atLeast "16" then
+-          fetchpatch {
+-            name = "libxml2-2.13-compat.patch";
+-            # This one is for 16 branch upstream.
+-            url = "https://github.com/postgres/postgres/commit/f85c91a1867b45742bb28e4578ca2b4a0976383f.diff";
+-            hash = "sha256-4YcXfo98uVuCu+ybVw3bM4x8Y0I1xfjdjBZOlhyF21w=";
+-          }
+-        else
+-          fetchpatch {
+-            name = "libxml2-2.13-compat.patch";
+-            # This one is for 15 branch upstream, but it also applies well to all our older branches.
+-            url = "https://github.com/postgres/postgres/commit/f68d6aabb7e2c803818185b49a3d356bdb2b2974.diff";
+-            hash = "sha256-Nelb0mbjx0Xq9UJuVv7cs3ifCtUPP7UZraPMPGb2wyQ=";
+-          }
+-      )
+     ] ++ lib.optionals stdenv'.hostPlatform.isMusl (
+       # Using fetchurl instead of fetchpatch on purpose: https://github.com/NixOS/nixpkgs/issues/240141
+       map fetchurl (lib.attrValues muslPatches)

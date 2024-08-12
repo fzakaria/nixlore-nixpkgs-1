@@ -1,39 +1,40 @@
 From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] pavucontrol-qt: remove `with lib;` from meta
-Date: Mon, 12 Aug 2024 14:42:10 +0000
-Message-ID: <334155.patch.78e8739f0947@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] pavucontrol-qt: add missing `qtsvg` dependency
+Date: Mon, 12 Aug 2024 14:42:11 +0000
+Message-ID: <334155.patch.bee9f561686e@nixpkgs.nixlore.dev>
 In-Reply-To: <334155@nixpkgs.nixlore.dev>
 References: <334155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334155/commits/78e8739f0947338c7f583a9e002c278d1523779a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334155/commits/bee9f561686ecd915d1d32e6e863a384f1770b98
 X-GitHub-Login: eljamm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+For qt6, `qtsvg` needs to be explicitly installed for the icons to work
+properly.
 ---
- pkgs/desktops/lxqt/pavucontrol-qt/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/desktops/lxqt/pavucontrol-qt/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
 diff --git a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
-index 9a488258ed66..bffef9975fc6 100644
+index bffef9975fc6..208d741a9a61 100644
 --- a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
 +++ b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
-@@ -40,12 +40,12 @@ stdenv.mkDerivation rec {
+@@ -7,6 +7,7 @@
+   lxqt-build-tools,
+   pkg-config,
+   qtbase,
++  qtsvg,
+   qttools,
+   qtwayland,
+   wrapQtAppsHook,
+@@ -35,6 +36,7 @@ stdenv.mkDerivation rec {
+   buildInputs = [
+     libpulseaudio
+     qtbase
++    qtsvg
+     qtwayland
+   ];
  
-   passthru.updateScript = gitUpdater { };
- 
--  meta = with lib; {
-+  meta = {
-     homepage = "https://github.com/lxqt/pavucontrol-qt";
-     description = "Pulseaudio mixer in Qt (port of pavucontrol)";
-     mainProgram = "pavucontrol-qt";
--    license = licenses.gpl2Plus;
--    platforms = with platforms; linux;
--    maintainers = teams.lxqt.members;
-+    license = lib.licenses.gpl2Plus;
-+    platforms = with lib.platforms; linux;
-+    maintainers = lib.teams.lxqt.members;
-   };
- }

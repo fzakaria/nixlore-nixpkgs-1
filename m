@@ -1,15 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "liff" <liff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/nvidia: softdep on nvidia-uvm fails with the open driver (breaks CUDA)
-Date: Mon, 12 Aug 2024 17:14:48 +0000
-Message-ID: <334180.c2284535323@nixpkgs.nixlore.dev>
-In-Reply-To: <334180@nixpkgs.nixlore.dev>
-References: <334180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fend: 1.5.0 -> 1.5.1
+Date: Mon, 12 Aug 2024 17:18:46 +0000
+Message-ID: <334181.r2233630435@nixpkgs.nixlore.dev>
+In-Reply-To: <334181@nixpkgs.nixlore.dev>
+References: <334181@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334180#issuecomment-2284535323
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334181#pullrequestreview-2233630435
+X-GitHub-Login: liff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The EGL error seems unrelated. But also I don't quite understand how could `nvidia-uvm` it not be loaded when `nvidia` is (EDIT: and when manual `modprobe nvidia_uvm` helps)
+Approved.
+
+Reviewed-by: liff <liff@users.noreply.github.com>

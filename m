@@ -1,54 +1,76 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] python312Packages.openhomedevice: 2.3 -> 2.3.1
-Date: Mon, 12 Aug 2024 21:35:59 +0000
-Message-ID: <334241.patch.304da313a676@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python312Packages.webmin-xmlrpc: init at 0.0.2
+Date: Mon, 12 Aug 2024 21:36:00 +0000
+Message-ID: <334241.patch.6a727db79955@nixpkgs.nixlore.dev>
 In-Reply-To: <334241@nixpkgs.nixlore.dev>
 References: <334241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334241/commits/304da313a6762db4c3d9fc75e876a71051ff5040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334241/commits/6a727db79955ca9420d95ca0f76b4261add82bb3
 X-GitHub-Login: iplusplus42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bazwilliams/openhomedevice/releases/tag/2.3.1
 ---
- .../python-modules/openhomedevice/default.nix          | 10 ++--------
- 1 file changed, 2 insertions(+), 8 deletions(-)
+ .../python-modules/webmin-xmlrpc/default.nix  | 37 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 39 insertions(+)
+ create mode 100644 pkgs/development/python-modules/webmin-xmlrpc/default.nix
 
-diff --git a/pkgs/development/python-modules/openhomedevice/default.nix b/pkgs/development/python-modules/openhomedevice/default.nix
-index eba21e895985..b5f60e565262 100644
---- a/pkgs/development/python-modules/openhomedevice/default.nix
-+++ b/pkgs/development/python-modules/openhomedevice/default.nix
-@@ -12,7 +12,7 @@
+diff --git a/pkgs/development/python-modules/webmin-xmlrpc/default.nix b/pkgs/development/python-modules/webmin-xmlrpc/default.nix
+new file mode 100644
+index 000000000000..4735007ab722
+--- /dev/null
++++ b/pkgs/development/python-modules/webmin-xmlrpc/default.nix
+@@ -0,0 +1,37 @@
++{
++  aiohttp,
++  buildPythonPackage,
++  fetchFromGitHub,
++  lib,
++  setuptools,
++}:
++
++buildPythonPackage rec {
++  pname = "webmin-xmlrpc";
++  version = "0.0.2";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "autinerd";
++    repo = "webmin-xmlrpc";
++    rev = "refs/tags/${version}";
++    hash = "sha256-qCS5YV3o7ozO7fDaJucQvU0dEyTbxTivtTDKQVY4pkM=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ aiohttp ];
++
++  pythonImportsCheck = [ "webmin_xmlrpc" ];
++
++  # upstream has no tests
++  doCheck = false;
++
++  meta = {
++    changelog = "https://github.com/autinerd/webmin-xmlrpc/releases/tag/${version}";
++    description = "Python interface to interact with the Webmin XML-RPC API";
++    homepage = "https://github.com/autinerd/webmin-xmlrpc";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 2db166c95e91..129c5a205fc5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -17348,6 +17348,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "openhomedevice";
--  version = "2.3";
-+  version = "2.3.1";
-   pyproject = true;
+   webexteamssdk = callPackage ../development/python-modules/webexteamssdk { };
  
-   disabled = pythonOlder "3.6";
-@@ -21,7 +21,7 @@ buildPythonPackage rec {
-     owner = "bazwilliams";
-     repo = "openhomedevice";
-     rev = "refs/tags/${version}";
--    hash = "sha256-q8UG+PYtJ7lLlnw2Rt5O/SxOrUtYmwO1cEG1WocaQ7M=";
-+    hash = "sha256-u05aciRFCnqMJRClUMApAPDLpXOKn4wUTLgvR7BVZTA=";
-   };
++  webmin-xmlrpc = callPackage ../development/python-modules/webmin-xmlrpc { };
++
+   webob = callPackage ../development/python-modules/webob { };
  
-   build-system = [ setuptools ];
-@@ -36,12 +36,6 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # https://github.com/bazwilliams/openhomedevice/issues/23
--    "test_two"
--    "test_three"
--  ];
--
-   pythonImportsCheck = [ "openhomedevice" ];
- 
-   pytestFlagsArray = [ "tests/*.py" ];
+   webrtc-noise-gain = callPackage ../development/python-modules/webrtc-noise-gain { };

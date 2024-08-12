@@ -1,54 +1,58 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/29] python311Packages.jupyter-c-kernel: modernize
-Date: Mon, 12 Aug 2024 00:49:58 +0000
-Message-ID: <334019.patch.b52da3f4f907@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/29] python311Packages.jupyterhub-systemdspawner: modernize
+Date: Mon, 12 Aug 2024 00:49:59 +0000
+Message-ID: <334019.patch.a6d7f4bbadcf@nixpkgs.nixlore.dev>
 In-Reply-To: <334019@nixpkgs.nixlore.dev>
 References: <334019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/b52da3f4f9078f1622f18fa8428f733597e19385
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/a6d7f4bbadcfa3dfef29199ab309291acb9a341b
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/jupyter-c-kernel/default.nix          | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../jupyterhub-systemdspawner/default.nix            | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/jupyter-c-kernel/default.nix b/pkgs/development/python-modules/jupyter-c-kernel/default.nix
-index 77c3f6379f16..ba5b3ff85d40 100644
---- a/pkgs/development/python-modules/jupyter-c-kernel/default.nix
-+++ b/pkgs/development/python-modules/jupyter-c-kernel/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
-   buildPythonPackage,
+diff --git a/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix b/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
+index 216beb5fc5fe..c40866fd3d82 100644
+--- a/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
++++ b/pkgs/development/python-modules/jupyterhub-systemdspawner/default.nix
+@@ -5,13 +5,14 @@
+   fetchFromGitHub,
+   jupyterhub,
+   pythonOlder,
 +  setuptools,
-   fetchPypi,
-   ipykernel,
-   gcc,
-@@ -9,7 +10,7 @@
+   tornado,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "jupyter-c-kernel";
-   version = "1.2.2";
+   pname = "jupyterhub-systemdspawner";
+   version = "1.0.1";
 -  format = "setuptools";
 +  pyproject = true;
  
-   src = fetchPypi {
-     pname = "jupyter_c_kernel";
-@@ -19,10 +20,12 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.8";
+ 
+@@ -23,16 +24,13 @@ buildPythonPackage rec {
+   };
  
    postPatch = ''
-     substituteInPlace jupyter_c_kernel/kernel.py \
--      --replace "'gcc'" "'${gcc}/bin/gcc'"
-+      --replace-fail "'gcc'" "'${gcc}/bin/gcc'"
+-    substituteInPlace systemdspawner/systemd.py \
+-      --replace "/bin/bash" "${bash}/bin/bash"
+-
+     substituteInPlace systemdspawner/systemdspawner.py \
+-      --replace "/bin/bash" "${bash}/bin/bash"
++      --replace-fail "/bin/bash" "${bash}/bin/bash"
    '';
  
--  propagatedBuildInputs = [ ipykernel ];
+-  buildInputs = [ bash ];
 +  build-system = [ setuptools ];
-+
-+  dependencies = [ ipykernel ];
  
-   # no tests in repository
-   doCheck = false;
+-  propagatedBuildInputs = [
++  dependencies = [
+     jupyterhub
+     tornado
+   ];

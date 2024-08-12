@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] vaultwarden-mysql: 1.31.0 -> 1.32.0
+Subject: [PATCH 1/1] vaultwarden-postgresql: 1.31.0 -> 1.32.0
 Date: Mon, 12 Aug 2024 03:25:39 +0000
-Message-ID: <334046.patch.cbcecb9b7f2c@nixpkgs.nixlore.dev>
-In-Reply-To: <334046@nixpkgs.nixlore.dev>
-References: <334046@nixpkgs.nixlore.dev>
+Message-ID: <334047.patch.c89638cc9617@nixpkgs.nixlore.dev>
+In-Reply-To: <334047@nixpkgs.nixlore.dev>
+References: <334047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334046/commits/cbcecb9b7f2c6a2352bc1a679640c61df13fdedf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334047/commits/c89638cc961739d0b51c0e5c7d1ef8a7a4903e3b
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

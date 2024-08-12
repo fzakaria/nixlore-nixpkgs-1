@@ -1,38 +1,130 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] pack: 0.35.0 -> 0.35.1
-Date: Mon, 12 Aug 2024 02:19:23 +0000
-Message-ID: <334033.patch.fe954cfbd07d@nixpkgs.nixlore.dev>
-In-Reply-To: <334033@nixpkgs.nixlore.dev>
-References: <334033@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/28] treewide: modernize python packages
+Date: Mon, 12 Aug 2024 02:21:49 +0000
+Message-ID: <334030.c2283013459@nixpkgs.nixlore.dev>
+In-Reply-To: <334030@nixpkgs.nixlore.dev>
+References: <334030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334033/commits/fe954cfbd07d38f568123fac76417b8485f7e9c4
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030#issuecomment-2283013459
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pa/pack/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 334030` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/pa/pack/package.nix b/pkgs/by-name/pa/pack/package.nix
-index 01703d5b1289..8a608af06b42 100644
---- a/pkgs/by-name/pa/pack/package.nix
-+++ b/pkgs/by-name/pa/pack/package.nix
-@@ -9,13 +9,13 @@
- 
- buildGoModule rec {
-   pname = "pack";
--  version = "0.35.0";
-+  version = "0.35.1";
- 
-   src = fetchFromGitHub {
-     owner = "buildpacks";
-     repo = "pack";
-     rev = "v${version}";
--    hash = "sha256-Y6weRD3MrWEL/KYBMb/bJd6NKfcRELG+RQAhmh/gsuo=";
-+    hash = "sha256-iQkYtnobhAt73JMRrejk0DkOH1ZW2bqfZx05ZrDG5bA=";
-   };
- 
-   vendorHash = "sha256-gp6Hd0MZxtUX0yYshFIGwrm6yY2pdSOtUs6xmzXBqc4=";
+  112 packages built:
+
+- python311Packages.acme-tiny
+- python311Packages.acme-tiny.dist
+- python311Packages.adb-enhanced
+- python311Packages.adb-enhanced.dist
+- python311Packages.aiolip
+- python311Packages.aiolip.dist
+- python311Packages.ambee
+- python311Packages.ambee.dist
+- python311Packages.atc-ble
+- python311Packages.atc-ble.dist
+- python311Packages.autarco
+- python311Packages.autarco.dist
+- python311Packages.avro3k
+- python311Packages.avro3k.dist
+- python311Packages.azure-mgmt-commerce
+- python311Packages.azure-mgmt-commerce.dist
+- python311Packages.azure-mgmt-consumption
+- python311Packages.azure-mgmt-consumption.dist
+- python311Packages.azure-mgmt-relay
+- python311Packages.azure-mgmt-relay.dist
+- python311Packages.batchgenerators
+- python311Packages.batchgenerators.dist
+- python311Packages.block-io
+- python311Packages.block-io.dist
+- python311Packages.boiboite-opener-framework
+- python311Packages.boiboite-opener-framework.dist
+- python311Packages.cemm
+- python311Packages.cemm.dist
+- python311Packages.ciscoconfparse
+- python311Packages.ciscoconfparse.dist
+- python311Packages.databricks-connect
+- python311Packages.databricks-connect.dist
+- python311Packages.django-payments
+- python311Packages.django-payments.dist
+- python311Packages.django-scim2
+- python311Packages.django-scim2.dist
+- python311Packages.eiswarnung
+- python311Packages.eiswarnung.dist
+- python311Packages.entrance
+- python311Packages.entrance-with-router-features
+- python311Packages.entrance-with-router-features.dist
+- python311Packages.entrance.dist
+- python311Packages.envoy-reader
+- python311Packages.envoy-reader.dist
+- python311Packages.fastapi-mail
+- python311Packages.fastapi-mail.dist
+- python311Packages.fhir-py
+- python311Packages.fhir-py.dist
+- python311Packages.finvizfinance
+- python311Packages.finvizfinance.dist
+- python311Packages.flake8-future-import
+- python311Packages.flake8-future-import.dist
+- python311Packages.flake8-polyfill
+- python311Packages.flake8-polyfill.dist
+- python311Packages.flask-gravatar
+- python311Packages.flask-gravatar.dist
+- python312Packages.acme-tiny
+- python312Packages.acme-tiny.dist
+- python312Packages.adb-enhanced
+- python312Packages.adb-enhanced.dist
+- python312Packages.aiolip
+- python312Packages.aiolip.dist
+- python312Packages.ambee
+- python312Packages.ambee.dist
+- python312Packages.atc-ble
+- python312Packages.atc-ble.dist
+- python312Packages.autarco
+- python312Packages.autarco.dist
+- python312Packages.avro3k
+- python312Packages.avro3k.dist
+- python312Packages.azure-mgmt-commerce
+- python312Packages.azure-mgmt-commerce.dist
+- python312Packages.azure-mgmt-consumption
+- python312Packages.azure-mgmt-consumption.dist
+- python312Packages.azure-mgmt-relay
+- python312Packages.azure-mgmt-relay.dist
+- python312Packages.batchgenerators
+- python312Packages.batchgenerators.dist
+- python312Packages.block-io
+- python312Packages.block-io.dist
+- python312Packages.boiboite-opener-framework
+- python312Packages.boiboite-opener-framework.dist
+- python312Packages.cemm
+- python312Packages.cemm.dist
+- python312Packages.ciscoconfparse
+- python312Packages.ciscoconfparse.dist
+- python312Packages.databricks-connect
+- python312Packages.databricks-connect.dist
+- python312Packages.django-payments
+- python312Packages.django-payments.dist
+- python312Packages.django-scim2
+- python312Packages.django-scim2.dist
+- python312Packages.eiswarnung
+- python312Packages.eiswarnung.dist
+- python312Packages.entrance
+- python312Packages.entrance-with-router-features
+- python312Packages.entrance-with-router-features.dist
+- python312Packages.entrance.dist
+- python312Packages.envoy-reader
+- python312Packages.envoy-reader.dist
+- python312Packages.fastapi-mail
+- python312Packages.fastapi-mail.dist
+- python312Packages.fhir-py
+- python312Packages.fhir-py.dist
+- python312Packages.finvizfinance
+- python312Packages.finvizfinance.dist
+- python312Packages.flake8-future-import
+- python312Packages.flake8-future-import.dist
+- python312Packages.flake8-polyfill
+- python312Packages.flake8-polyfill.dist
+- python312Packages.flask-gravatar
+- python312Packages.flask-gravatar.dist

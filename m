@@ -1,49 +1,64 @@
-From: "vbgl" <vbgl@users.noreply.github.com>
+From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_0/4]_ocamlPackages.tls:_0.17.3_=E2=86=92_0.17.5_and_rela?= =?utf-8?q?ted_updates?=
-Date: Mon, 12 Aug 2024 05:16:45 +0000
-Message-ID: <334060@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] ocamlPackages.cohttp-mirage: remove at 5.3.1
+Date: Mon, 12 Aug 2024 05:16:46 +0000
+Message-ID: <334060.patch.d363ef10f01e@nixpkgs.nixlore.dev>
+In-Reply-To: <334060@nixpkgs.nixlore.dev>
+References: <334060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334060
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334060/commits/d363ef10f01ed152afc4d315e647d130828faf49
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Also removes a few legacy libraries that are not compatible with this update.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../ocaml-modules/cohttp/mirage.nix           | 25 -------------------
+ pkgs/top-level/ocaml-packages.nix             |  2 --
+ 2 files changed, 27 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/cohttp/mirage.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334060
-base-commit: ceb07508cb5753ab1986fc13ba4f3f504c922ae8
+diff --git a/pkgs/development/ocaml-modules/cohttp/mirage.nix b/pkgs/development/ocaml-modules/cohttp/mirage.nix
+deleted file mode 100644
+index 3b1c82194973..000000000000
+--- a/pkgs/development/ocaml-modules/cohttp/mirage.nix
++++ /dev/null
+@@ -1,25 +0,0 @@
+-{ buildDunePackage, cohttp, cohttp-lwt
+-, mirage-flow, mirage-channel, mirage-kv
+-, conduit, conduit-mirage, lwt
+-, astring, magic-mime
+-, ppx_sexp_conv
+-}:
+-
+-buildDunePackage {
+-  pname = "cohttp-mirage";
+-
+-  inherit (cohttp) version src;
+-
+-  duneVersion = "3";
+-
+-  nativeBuildInputs = [ ppx_sexp_conv ];
+-
+-  propagatedBuildInputs = [
+-    mirage-flow mirage-channel conduit conduit-mirage mirage-kv
+-    lwt cohttp cohttp-lwt astring magic-mime
+-  ];
+-
+-  meta = cohttp.meta // {
+-    description = "CoHTTP implementation for the MirageOS unikernel";
+-  };
+-}
+diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
+index a4124e665121..caf3856f2f19 100644
+--- a/pkgs/top-level/ocaml-packages.nix
++++ b/pkgs/top-level/ocaml-packages.nix
+@@ -225,8 +225,6 @@ let
+ 
+     cohttp-lwt-unix = callPackage ../development/ocaml-modules/cohttp/lwt-unix.nix { };
+ 
+-    cohttp-mirage = callPackage ../development/ocaml-modules/cohttp/mirage.nix { };
+-
+     cohttp-top = callPackage ../development/ocaml-modules/cohttp/top.nix { };
+ 
+     coin =  callPackage ../development/ocaml-modules/coin { };

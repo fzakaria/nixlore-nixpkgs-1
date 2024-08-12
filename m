@@ -1,27 +1,18 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "James-E-A" <James-E-A@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosa: 1.2.39 -> 1.2.43
-Date: Mon, 12 Aug 2024 18:30:51 +0000
-Message-ID: <334162.rc1714213021@nixpkgs.nixlore.dev>
-In-Reply-To: <334162.patch.96f040ea07be@nixpkgs.nixlore.dev>
-References: <334162@nixpkgs.nixlore.dev> <334162.patch.96f040ea07be@nixpkgs.nixlore.dev>
+Subject: Re: OpenCL "Clover" Mesa drivers not being picked up by tooling
+Date: Mon, 12 Aug 2024 18:31:12 +0000
+Message-ID: <334189.c2284663040@nixpkgs.nixlore.dev>
+In-Reply-To: <334189@nixpkgs.nixlore.dev>
+References: <334189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334162#discussion_r1714213021
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334189#issuecomment-2284663040
+X-GitHub-Login: James-E-A
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ro/rosa/package.nix b/pkgs/by-name/ro/rosa/package.nix
-> @@ -1,17 +1,25 @@
-> [...]
->      rev = "v${version}";
-> -    hash = "sha256-K1FGiUNXSyCTmF//dculpnkTyn3hfqWrOiMUGk9kHrA=";
-> +    hash = "sha256-1/go7mL2uRzzV/iiTXsgZHGNW8EIONwEnb4jcMiKkv4=";
->    };
->    vendorHash = null;
->  
-> +  patches = [
-> +    # https://github.com/openshift/rosa/pull/2326/
+I've added this to the wiki; the existing page says it's got a focus on GCN1 and newer GPUs, but there wasn't any existing page for AMD GPUs generally, or for OpenCL, or for the "radeon" driver.
 
-Can you please add a comment mentioning that it should be removed at the next bump ?
+~~https://nixos.wiki/wiki/AMD_GPU#Older_GPUs_.28TeraScale.29~~
+https://wiki.nixos.org/wiki/AMD_GPU#Older_GPUs_%28TeraScale%29

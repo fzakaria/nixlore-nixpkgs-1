@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1208 -> 3.0.1209
-Date: Mon, 12 Aug 2024 06:53:05 +0000
-Message-ID: <334073.c2283226510@nixpkgs.nixlore.dev>
-In-Reply-To: <334073@nixpkgs.nixlore.dev>
-References: <334073@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-valgrind: 2.1.1 -> 2.1.0
+Date: Mon, 12 Aug 2024 06:55:40 +0000
+Message-ID: <334068.r2232168491@nixpkgs.nixlore.dev>
+In-Reply-To: <334068@nixpkgs.nixlore.dev>
+References: <334068@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334073#issuecomment-2283226510
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334068#pullrequestreview-2232168491
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334073` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
-
-- python311Packages.tencentcloud-sdk-python
-- python311Packages.tencentcloud-sdk-python.dist
-- python312Packages.tencentcloud-sdk-python
-- python312Packages.tencentcloud-sdk-python.dist
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

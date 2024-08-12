@@ -1,19 +1,15 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minetest: 5.8.0 -> 5.9.0
-Date: Mon, 12 Aug 2024 21:20:17 +0000
-Message-ID: <334206.r2234040971@nixpkgs.nixlore.dev>
-In-Reply-To: <334206@nixpkgs.nixlore.dev>
-References: <334206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.23.1 -> 1.24.0
+Date: Mon, 12 Aug 2024 21:22:24 +0000
+Message-ID: <334187.c2284929275@nixpkgs.nixlore.dev>
+In-Reply-To: <334187@nixpkgs.nixlore.dev>
+References: <334187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334206#pullrequestreview-2234040971
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334187#issuecomment-2284929275
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Thanks everyone!
-
-Reviewed-by: fpletz <fpletz@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

@@ -1,56 +1,56 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.wirerope: init at 0.4.7
-Date: Mon, 12 Aug 2024 12:50:01 +0000
-Message-ID: <334128.patch.20e16537470c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.methodtools: init at 0.4.7
+Date: Mon, 12 Aug 2024 12:50:02 +0000
+Message-ID: <334128.patch.be71cac470b0@nixpkgs.nixlore.dev>
 In-Reply-To: <334128@nixpkgs.nixlore.dev>
 References: <334128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334128/commits/20e16537470cfbe45290e061284b5e7665acd707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334128/commits/be71cac470b002d988ce5b3d945cf8809b2fcb9e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/wirerope/default.nix       | 41 +++++++++++++++++++
+ .../python-modules/methodtools/default.nix    | 41 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
  2 files changed, 43 insertions(+)
- create mode 100644 pkgs/development/python-modules/wirerope/default.nix
+ create mode 100644 pkgs/development/python-modules/methodtools/default.nix
 
-diff --git a/pkgs/development/python-modules/wirerope/default.nix b/pkgs/development/python-modules/wirerope/default.nix
+diff --git a/pkgs/development/python-modules/methodtools/default.nix b/pkgs/development/python-modules/methodtools/default.nix
 new file mode 100644
-index 000000000000..d63f70905372
+index 000000000000..88898db177ee
 --- /dev/null
-+++ b/pkgs/development/python-modules/wirerope/default.nix
++++ b/pkgs/development/python-modules/methodtools/default.nix
 @@ -0,0 +1,41 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  setuptools,
-+  six,
++  wirerope,
 +  pytestCheckHook,
 +  pytest-cov-stub,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "wirerope";
++  pname = "methodtools";
 +  version = "0.4.7";
 +  pyproject = true;
 +
 +  src = fetchFromGitHub {
 +    owner = "youknowone";
-+    repo = "wirerope";
++    repo = "methodtools";
 +    rev = version;
-+    hash = "sha256-Xi6I/TXttjCregknmZUhV5GAiNR/HmEi4wCZiCmp0DQ=";
++    hash = "sha256-Y5VdYVSb3A+32waUUoIDDGW+AhRapN71pebTTlJC0es=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [ six ];
++  dependencies = [ wirerope ];
 +
-+  pythonImportsCheck = [ "wirerope" ];
++  pythonImportsCheck = [ "methodtools" ];
 +
 +  nativeCheckInputs = [
 +    pytestCheckHook
@@ -58,23 +58,23 @@ index 000000000000..d63f70905372
 +  ];
 +
 +  meta = with lib; {
-+    description = "Wrappers for class callables";
-+    homepage = "https://github.com/youknowone/wirerope";
-+    changelog = "https://github.com/youknowone/wirerope/releases/tag/${version}";
++    description = "Expands the functools lru_cache to classes";
++    homepage = "https://github.com/youknowone/methodtools";
++    changelog = "https://github.com/youknowone/methodtools/releases/tag/${version}";
 +    license = licenses.bsd2WithViews;
 +    maintainers = with maintainers; [ pbsds ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 814d2b1bf33d..2ba8645f626f 100644
+index 2ba8645f626f..ae8f20bceb26 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -17457,6 +17457,8 @@ self: super: with self; {
+@@ -7685,6 +7685,8 @@ self: super: with self; {
  
-   winsspi = callPackage ../development/python-modules/winsspi { };
+   meteofrance-api = callPackage ../development/python-modules/meteofrance-api { };
  
-+  wirerope = callPackage ../development/python-modules/wirerope { };
++  methodtools = callPackage ../development/python-modules/methodtools { };
 +
-   withings-api = callPackage ../development/python-modules/withings-api { };
+   mezzanine = callPackage ../development/python-modules/mezzanine { };
  
-   withings-sync = callPackage ../development/python-modules/withings-sync { };
+   mf2py = callPackage ../development/python-modules/mf2py { };

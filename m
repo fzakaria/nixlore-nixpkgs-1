@@ -1,57 +1,57 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "gaelj" <gaelj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.fritzconnection: 1.13.2 -> 1.14.0
-Date: Mon, 12 Aug 2024 20:04:38 +0000
-Message-ID: <334219.patch.56860ec738bc@nixpkgs.nixlore.dev>
-In-Reply-To: <334219@nixpkgs.nixlore.dev>
-References: <334219@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] azuredatastudio: 1.48.1 -> 1.49.0 (fixes hash mismatch)
+Date: Mon, 12 Aug 2024 20:05:48 +0000
+Message-ID: <334220@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334219/commits/56860ec738bc1ac4e4e56ba878936fb4a924b386
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334220
+X-GitHub-Login: gaelj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/kbr/fritzconnection/compare/refs/tags/1.13.2...1.14.0
+## Description of changes
 
-Changelog: https://fritzconnection.readthedocs.io/en/1.14.0/sources/version_history.html
+Dear maintainer @xavierzwirtz
+
+I got a hash mismatch error when trying to install azure data studio on unstable.
+
+After fixing the hash error (and remaining on the same version, `1.48.1`), I got a new error about `sqltoolsservicePath` not being found (because it was expecting version `5.0.20240724.1` instead of `4.11.1.1`), so I corrected it as well.
+
+This got it working on my machine, a QEmu x64 VM.
+
+Then I noticed that the installed version was actually `1.49.0`, even though the download link was pointing to `1.48.1`. So I corrected the version tag as well.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/fritzconnection/default.nix      | 13 ++++++++-----
- 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/fritzconnection/default.nix b/pkgs/development/python-modules/fritzconnection/default.nix
-index 9e49e8c420c8..84afd730f495 100644
---- a/pkgs/development/python-modules/fritzconnection/default.nix
-+++ b/pkgs/development/python-modules/fritzconnection/default.nix
-@@ -6,23 +6,26 @@
-   pytestCheckHook,
-   requests,
-   segno,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "fritzconnection";
--  version = "1.13.2";
--  format = "setuptools";
-+  version = "1.14.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "kbr";
--    repo = pname;
-+    repo = "fritzconnection";
-     rev = "refs/tags/${version}";
--    hash = "sha256-nWXtXhF2pUBxHdrivi4DA7+bFiZPyxb2nqsiN3j4HdI=";
-+    hash = "sha256-1LLfSEOKqUIhWIR/RQEG0Bp41d908hAKDlslJlWCHys=";
-   };
- 
--  propagatedBuildInputs = [ requests ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ requests ];
- 
-   optional-dependencies = {
-     qr = [ segno ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334220
+base-commit: 35e0ed8d1875d2303fab9930c6eb205654a2f6a3

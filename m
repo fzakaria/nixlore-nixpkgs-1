@@ -1,35 +1,69 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/29] python311Packages.keyring-pass: modernize
-Date: Mon, 12 Aug 2024 00:50:03 +0000
-Message-ID: <334019.patch.eed233f455ee@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/29] python311Packages.keyrings-cryptfile: modernize
+Date: Mon, 12 Aug 2024 00:50:04 +0000
+Message-ID: <334019.patch.70e5f69810c5@nixpkgs.nixlore.dev>
 In-Reply-To: <334019@nixpkgs.nixlore.dev>
 References: <334019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/eed233f455ee8658ef77a128a81e96be8c7be51f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/70e5f69810c5c3d99f7f40dfef31a31b576a6db6
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/keyring-pass/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../keyrings-cryptfile/default.nix               | 16 +++++++++-------
+ 1 file changed, 9 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/keyring-pass/default.nix b/pkgs/development/python-modules/keyring-pass/default.nix
-index bf618e9a136a..0409bd995c99 100644
---- a/pkgs/development/python-modules/keyring-pass/default.nix
-+++ b/pkgs/development/python-modules/keyring-pass/default.nix
-@@ -24,10 +24,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/keyrings-cryptfile/default.nix b/pkgs/development/python-modules/keyrings-cryptfile/default.nix
+index d9cd3f4a0e04..4db10bd0ed5a 100644
+--- a/pkgs/development/python-modules/keyrings-cryptfile/default.nix
++++ b/pkgs/development/python-modules/keyrings-cryptfile/default.nix
+@@ -3,16 +3,18 @@
+   argon2-cffi,
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   keyring,
+   pycryptodome,
+   pytestCheckHook,
++  pytest-cov-stub,
+   pythonOlder,
+ }:
  
-   postPatch = ''
-     substituteInPlace keyring_pass/__init__.py \
--      --replace 'pass_binary = "pass"' 'pass_binary = "${lib.getExe pass}"'
-+      --replace-fail 'pass_binary = "pass"' 'pass_binary = "${lib.getExe pass}"'
-   '';
+ buildPythonPackage rec {
+   pname = "keyrings-cryptfile";
+   version = "1.3.9";
+-  format = "setuptools";
++  pyproject = true;
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
+   disabled = pythonOlder "3.5";
  
-   nativeCheckInputs = [
+@@ -22,12 +24,9 @@ buildPythonPackage rec {
+     hash = "sha256-fCpFPKuZhUJrjCH3rVSlfkn/joGboY4INAvYgBrPAJE=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "-s --cov=keyrings/cryptfile" ""
+-  '';
++  build-system = [ setuptools ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     argon2-cffi
      keyring
+     pycryptodome
+@@ -35,7 +34,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "keyrings.cryptfile" ];
+ 
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov-stub
++  ];
+ 
+   disabledTests = [
+     # FileNotFoundError: [Errno 2] No such file or directory: '/build/...

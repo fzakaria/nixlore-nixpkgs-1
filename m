@@ -1,27 +1,34 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ornicar" <ornicar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minetest: 5.8.0 -> 5.9.0
-Date: Mon, 12 Aug 2024 19:41:32 +0000
-Message-ID: <334206.rc1714285177@nixpkgs.nixlore.dev>
-In-Reply-To: <334206.rc1714283099@nixpkgs.nixlore.dev>
-References: <334206@nixpkgs.nixlore.dev> <334206.rc1714283099@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fishnet: 2.7.1 -> 2.9.3
+Date: Mon, 12 Aug 2024 19:41:40 +0000
+Message-ID: <334214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334206#discussion_r1714285177
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334214
+X-GitHub-Login: ornicar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/minetest/default.nix b/pkgs/games/minetest/default.nix
-> @@ -29,37 +27,33 @@
-> [...]
->  , OpenAL ? openal
->  , Carbon
->  , Cocoa
-> -, withTouchSupport ? false
-> +, Kernel
->  , buildClient ? true
->  , buildServer ? true
->  }:
+Fishnet now uses 2 NNUE files.
+The `postBuild` hook is now superfluous, I removed it.
 
-That’s worse for splicing and pointless churn because the SDK refactor will make those dependencies unnecessary by 24.11.
+In my [previous attempt](https://github.com/NixOS/nixpkgs/pull/330860) I used pre-compiled binaries, but here I sticked to compilation from sources instead.
+
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334214
+base-commit: 6f0fa657078836d1ba7e358262edff6381254fc9

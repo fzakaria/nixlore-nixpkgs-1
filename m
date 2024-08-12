@@ -1,23 +1,42 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fflogs: 8.12.0 -> 8.12.19
-Date: Mon, 12 Aug 2024 17:55:02 +0000
-Message-ID: <334058.r2233700001@nixpkgs.nixlore.dev>
-In-Reply-To: <334058@nixpkgs.nixlore.dev>
-References: <334058@nixpkgs.nixlore.dev>
+Subject: Packaging request: mkdocs-windmill
+Date: Mon, 12 Aug 2024 17:55:13 +0000
+Message-ID: <334193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334058#pullrequestreview-2233700001
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334193
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+### Describe the bug
+Nix is not able to find python package:  mkdocs-windmill
 
-Result of `nixpkgs-review pr 334058` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
+```
+systemd.services."mkdocs" = {
+    serviceConfig.Type = "simple";
+    script = ''
+      cd /home/kcynk/MkDocs/Notes
+      ${pkgs.python312Packages.mkdocs-windmill}/bin/mkdocs serve
+       '';
+  };
+```
 
-  1 package built:
+```
+ (stack trace truncated; use '--show-trace' to show the full trace)
 
-- fflogs
+       error: attribute 'mkdocs-windmill' missing
 
-Reviewed-by: keysmashes <keysmashes@users.noreply.github.com>
+       at /etc/nixos/configuration.nix:134:9:
+
+          133|       cd /home/kcynk/MkDocs/Notes
+          134|       ${pkgs.python312Packages.mkdocs-windmill}/bin/mkdocs-windmill serve
+             |         ^
+          135|       '';
+
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334193

@@ -1,138 +1,57 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] treewide: modernize python packages
-Date: Mon, 12 Aug 2024 01:55:13 +0000
-Message-ID: <334019.c2282996765@nixpkgs.nixlore.dev>
-In-Reply-To: <334019@nixpkgs.nixlore.dev>
-References: <334019@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/28] treewide: modernize python packages
+Date: Mon, 12 Aug 2024 02:01:34 +0000
+Message-ID: <334030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019#issuecomment-2282996765
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334019` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  120 packages built:
+Same as in #334019, I grepped for `--replace ` and:
 
-- python311Packages.hydrus-api
-- python311Packages.hydrus-api.dist
-- python311Packages.imagecorruptions
-- python311Packages.imagecorruptions.dist
-- python311Packages.imantics
-- python311Packages.imantics.dist
-- python311Packages.jupyter-c-kernel
-- python311Packages.jupyter-c-kernel.dist
-- python311Packages.jupyterhub-systemdspawner
-- python311Packages.jupyterhub-systemdspawner.dist
-- python311Packages.jupyterlab-execute-time
-- python311Packages.jupyterlab-execute-time.dist
-- python311Packages.karton-autoit-ripper
-- python311Packages.karton-autoit-ripper.dist
-- python311Packages.karton-classifier
-- python311Packages.karton-classifier.dist
-- python311Packages.keyring-pass
-- python311Packages.keyring-pass.dist
-- python311Packages.keyrings-cryptfile
-- python311Packages.keyrings-cryptfile.dist
-- python311Packages.kneed
-- python311Packages.kneed.dist
-- python311Packages.libais
-- python311Packages.libais.dist
-- python311Packages.libpurecool
-- python311Packages.libpurecool.dist
-- python311Packages.limnoria
-- python311Packages.limnoria.dist
-- python311Packages.markdown-macros
-- python311Packages.markdown-macros.dist
-- python311Packages.marshmallow-polyfield
-- python311Packages.marshmallow-polyfield.dist
-- python311Packages.matplotlib-sixel
-- python311Packages.matplotlib-sixel.dist
-- python311Packages.mayim
-- python311Packages.mayim.dist
-- python311Packages.mesonpep517
-- python311Packages.mesonpep517.dist
-- python311Packages.mkdocs-jupyter
-- python311Packages.mkdocs-jupyter.dist
-- python311Packages.mlrose
-- python311Packages.mlrose.dist
-- python311Packages.monai-deploy
-- python311Packages.monai-deploy.dist
-- python311Packages.nameko
-- python311Packages.nameko.dist
-- python311Packages.niworkflows
-- python311Packages.niworkflows.dist
-- python311Packages.nix-kernel
-- python311Packages.nix-kernel.dist
-- python311Packages.notifications-python-client
-- python311Packages.notifications-python-client.dist
-- python311Packages.packet-python
-- python311Packages.packet-python.dist
-- python311Packages.pglast
-- python311Packages.pglast.dist
-- python311Packages.pika-pool
-- python311Packages.pika-pool.dist
-- python311Packages.podcats
-- python311Packages.podcats.dist
-- python312Packages.hydrus-api
-- python312Packages.hydrus-api.dist
-- python312Packages.imagecorruptions
-- python312Packages.imagecorruptions.dist
-- python312Packages.imantics
-- python312Packages.imantics.dist
-- python312Packages.jupyter-c-kernel
-- python312Packages.jupyter-c-kernel.dist
-- python312Packages.jupyterhub-systemdspawner
-- python312Packages.jupyterhub-systemdspawner.dist
-- python312Packages.jupyterlab-execute-time
-- python312Packages.jupyterlab-execute-time.dist
-- python312Packages.karton-autoit-ripper
-- python312Packages.karton-autoit-ripper.dist
-- python312Packages.karton-classifier
-- python312Packages.karton-classifier.dist
-- python312Packages.keyring-pass
-- python312Packages.keyring-pass.dist
-- python312Packages.keyrings-cryptfile
-- python312Packages.keyrings-cryptfile.dist
-- python312Packages.kneed
-- python312Packages.kneed.dist
-- python312Packages.libais
-- python312Packages.libais.dist
-- python312Packages.libpurecool
-- python312Packages.libpurecool.dist
-- python312Packages.limnoria
-- python312Packages.limnoria.dist
-- python312Packages.markdown-macros
-- python312Packages.markdown-macros.dist
-- python312Packages.marshmallow-polyfield
-- python312Packages.marshmallow-polyfield.dist
-- python312Packages.matplotlib-sixel
-- python312Packages.matplotlib-sixel.dist
-- python312Packages.mayim
-- python312Packages.mayim.dist
-- python312Packages.mesonpep517
-- python312Packages.mesonpep517.dist
-- python312Packages.mkdocs-jupyter
-- python312Packages.mkdocs-jupyter.dist
-- python312Packages.mlrose
-- python312Packages.mlrose.dist
-- python312Packages.monai-deploy
-- python312Packages.monai-deploy.dist
-- python312Packages.nameko
-- python312Packages.nameko.dist
-- python312Packages.niworkflows
-- python312Packages.niworkflows.dist
-- python312Packages.nix-kernel
-- python312Packages.nix-kernel.dist
-- python312Packages.notifications-python-client
-- python312Packages.notifications-python-client.dist
-- python312Packages.packet-python
-- python312Packages.packet-python.dist
-- python312Packages.pglast
-- python312Packages.pglast.dist
-- python312Packages.pika-pool
-- python312Packages.pika-pool.dist
-- python312Packages.podcats
-- python312Packages.podcats.dist
+* use `pyproject = true;`
+* use `build-system` and `dependencies`
+* use `--replace-fail`, or either delete or use other means ...
+* like `pytest-cov-stub` and `pythonRelaxDeps`
+* remove `repo = pname;`
+
+I do separate PRs to reduce impact of merge conflicts
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334030
+base-commit: 16ec3be15bef939c61639d3dae3fe67c651006e1

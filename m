@@ -1,19 +1,15 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ffmpeg: add shine option
-Date: Mon, 12 Aug 2024 20:56:22 +0000
-Message-ID: <333671.r2234004644@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2024 20:56:28 +0000
+Message-ID: <333671.merged.1723496188@nixpkgs.nixlore.dev>
 In-Reply-To: <333671@nixpkgs.nixlore.dev>
 References: <333671@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333671#pullrequestreview-2234004644
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333671
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Doesn't appear to be faster than mp3lame but why not.
-
-Reviewed-by: Atemu <Atemu@users.noreply.github.com>
+Merged into staging as 79f7a3140827ec881fc73b811c77000d18324034.

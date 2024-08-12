@@ -1,47 +1,86 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] home-assistant: support imgw_pib component
-Date: Mon, 12 Aug 2024 21:11:56 +0000
-Message-ID: <334239@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.imgw-pib: init at 1.0.5
+Date: Mon, 12 Aug 2024 21:11:57 +0000
+Message-ID: <334239.patch.a2ba2b72865a@nixpkgs.nixlore.dev>
+In-Reply-To: <334239@nixpkgs.nixlore.dev>
+References: <334239@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334239
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334239/commits/a2ba2b72865a9ab0b4dc26072671bf424be0ba74
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/imgw-pib/default.nix       | 47 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 49 insertions(+)
+ create mode 100644 pkgs/development/python-modules/imgw-pib/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334239
-base-commit: 11cb8aefe3124465e4cd634ff9bf918174225be2
+diff --git a/pkgs/development/python-modules/imgw-pib/default.nix b/pkgs/development/python-modules/imgw-pib/default.nix
+new file mode 100644
+index 000000000000..f7ca3a58c29a
+--- /dev/null
++++ b/pkgs/development/python-modules/imgw-pib/default.nix
+@@ -0,0 +1,47 @@
++{
++  aiohttp,
++  aioresponses,
++  buildPythonPackage,
++  fetchFromGitHub,
++  freezegun,
++  lib,
++  pytest-asyncio,
++  pytestCheckHook,
++  setuptools,
++  syrupy,
++}:
++
++buildPythonPackage rec {
++  pname = "imgw-pib";
++  version = "1.0.5";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "bieniu";
++    repo = "imgw-pib";
++    rev = "refs/tags/${version}";
++    hash = "sha256-2t1dzumDVUr+Lma1lnri8l2x6fUx1LKEQne7Qzh7pwc=";
++  };
++
++  build-system = [ setuptools ];
++
++  dependencies = [ aiohttp ];
++
++  pythonImportsCheck = [ "imgw_pib" ];
++
++  nativeCheckInputs = [
++    aioresponses
++    freezegun
++    pytest-asyncio
++    pytestCheckHook
++    syrupy
++  ];
++
++  meta = {
++    changelog = "https://github.com/bieniu/imgw-pib/releases/tag/${version}";
++    description = "Python async wrapper for IMGW-PIB API";
++    homepage = "https://github.com/bieniu/imgw-pib";
++    license = lib.licenses.asl20;
++    maintainers = with lib.maintainers; [ dotlambda ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 006e1ff7133d..facfa2eda2f5 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -5936,6 +5936,8 @@ self: super: with self; {
+ 
+   imgtool = callPackage ../development/python-modules/imgtool { };
+ 
++  imgw-pib = callPackage ../development/python-modules/imgw-pib { };
++
+   imia = callPackage ../development/python-modules/imia { };
+ 
+   iminuit = callPackage ../development/python-modules/iminuit { };

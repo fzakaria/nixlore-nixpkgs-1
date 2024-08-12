@@ -1,34 +1,28 @@
-From: "K900" <me@0upti.me>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 100/100] linuxManualConfig: remove "$src is not a directory" logspam
-Date: Mon, 12 Aug 2024 20:28:46 +0000
-Message-ID: <334230.patch.15b5259787a7@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] polybar-pulseaudio-control: Fix runtime dependencies
+Date: Mon, 12 Aug 2024 20:29:14 +0000
+Message-ID: <334230.c2284850904@nixpkgs.nixlore.dev>
 In-Reply-To: <334230@nixpkgs.nixlore.dev>
 References: <334230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/15b5259787a70edd84ec67a288e6fca83da3adde
-X-GitHub-Login: pspeter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230#issuecomment-2284850904
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 959058c2c87978acd350227692151e4a0316c72b)
----
- pkgs/os-specific/linux/kernel/manual-config.nix | 4 ++++
- 1 file changed, 4 insertions(+)
+It looks like you accidentally mass-pinged a bunch of people, which are now subscribed
+and getting notifications for everything in this pull request. Unfortunately, they
+cannot be automatically unsubscribed from the issue (removing review request does not
+unsubscribe), therefore development cannot continue in this pull request anymore.
 
-diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
-index cab04ad0c7d8..dde97da30c5f 100644
---- a/pkgs/os-specific/linux/kernel/manual-config.nix
-+++ b/pkgs/os-specific/linux/kernel/manual-config.nix
-@@ -199,6 +199,10 @@ let
-         for i in $(find arch -name install.sh); do
-             patchShebangs "$i"
-         done
-+
-+        # unset $src because the build system tries to use it and spams a bunch of warnings
-+        # see: https://github.com/torvalds/linux/commit/b1992c3772e69a6fd0e3fc81cd4d2820c8b6eca0
-+        unset src
-       '';
- 
-       configurePhase = ''
+Please create a new pull request, link back to this one and ping the
+people actually involved in here over there. For the next time, remember to set your PR to draft status before rebasing. In draft status, you can preview the list of maintainers that are about to be requested for review, which allows you to sidestep this issue.
+
+In order to avoid this in the future, there are instructions for how to properly
+rebase between branches in our [contribution guidelines](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#rebasing-between-branches-ie-from-master-to-staging).
+Setting your pull request to draft prior to rebasing is strongly recommended.
+In draft status, you can preview the list of people that are about to be requested
+for review, which allows you to sidestep this issue.
+This is not a bulletproof method, though, as OfBorg still does review requests even on draft PRs.

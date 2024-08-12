@@ -1,37 +1,37 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 07/29] python311Packages.karton-autoit-ripper: modernize
-Date: Mon, 12 Aug 2024 00:50:01 +0000
-Message-ID: <334019.patch.485e36875125@nixpkgs.nixlore.dev>
+Subject: [PATCH 08/29] python311Packages.karton-classifier: modernize
+Date: Mon, 12 Aug 2024 00:50:02 +0000
+Message-ID: <334019.patch.35db852051d2@nixpkgs.nixlore.dev>
 In-Reply-To: <334019@nixpkgs.nixlore.dev>
 References: <334019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/485e36875125f0cfa6f10ce5f1938fc1be86de67
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/35db852051d2d4808002055bfb586368872879b3
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../karton-autoit-ripper/default.nix          | 22 ++++++++++---------
- 1 file changed, 12 insertions(+), 10 deletions(-)
+ .../karton-classifier/default.nix             | 20 ++++++++++---------
+ 1 file changed, 11 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/karton-autoit-ripper/default.nix b/pkgs/development/python-modules/karton-autoit-ripper/default.nix
-index 7974ad57c49e..b71bd366ad41 100644
---- a/pkgs/development/python-modules/karton-autoit-ripper/default.nix
-+++ b/pkgs/development/python-modules/karton-autoit-ripper/default.nix
+diff --git a/pkgs/development/python-modules/karton-classifier/default.nix b/pkgs/development/python-modules/karton-classifier/default.nix
+index 21bd3f5679d8..8e98ab9d1d2b 100644
+--- a/pkgs/development/python-modules/karton-classifier/default.nix
++++ b/pkgs/development/python-modules/karton-classifier/default.nix
 @@ -3,6 +3,7 @@
-   autoit-ripper,
    buildPythonPackage,
+   chardet,
    fetchFromGitHub,
 +  setuptools,
    karton-core,
-   malduck,
-   pythonOlder,
-@@ -12,31 +13,32 @@
+   pytestCheckHook,
+   python-magic,
+@@ -12,18 +13,25 @@
  buildPythonPackage rec {
-   pname = "karton-autoit-ripper";
-   version = "1.2.0";
+   pname = "karton-classifier";
+   version = "2.0.0";
 -  format = "setuptools";
 +  pyproject = true;
  
@@ -40,34 +40,33 @@ index 7974ad57c49e..b71bd366ad41 100644
    src = fetchFromGitHub {
      owner = "CERT-Polska";
 -    repo = pname;
-+    repo = "karton-autoit-ripper";
++    repo = "karton-classifier";
      rev = "refs/tags/v${version}";
-     hash = "sha256-D+M3JsIN8LUWg8GVweEzySHI7KaBb6cNHHn4pXoq55M=";
+     hash = "sha256-DH8I4Lbbs2TVMvYlvh/P2I/7O4+VechP2JDDVHNsTSg=";
    };
  
 -  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
 +  pythonRelaxDeps = [
-+    "autoit-ripper"
-+    "malduck"
-+    "regex"
++    "chardet"
++    "python-magic"
 +  ];
 +
++  build-system = [ setuptools ];
++
 +  dependencies = [
-     autoit-ripper
+     chardet
      karton-core
-     malduck
-     regex
-   ];
+     python-magic
+@@ -31,12 +39,6 @@ buildPythonPackage rec {
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
  
 -  postPatch = ''
 -    substituteInPlace requirements.txt \
--      --replace "autoit-ripper==" "autoit-ripper>=" \
--      --replace "malduck==" "malduck>=" \
--      --replace "regex==" "regex>="
+-      --replace "chardet==3.0.4" "chardet" \
+-      --replace "python-magic==0.4.18" "python-magic"
 -  '';
 -
-   # Module has no tests
-   doCheck = false;
+   pythonImportsCheck = [ "karton.classifier" ];
  
+   disabledTests = [

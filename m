@@ -1,15 +1,16 @@
-From: "4evy" <4evy@users.noreply.github.com>
+From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stats: build from source
-Date: Mon, 12 Aug 2024 09:56:44 +0000
-Message-ID: <333546.c2283548672@nixpkgs.nixlore.dev>
-In-Reply-To: <333546@nixpkgs.nixlore.dev>
-References: <333546@nixpkgs.nixlore.dev>
+Subject: Re: crackmapexec: Fails to run with python 3.12 due to missing imp module
+Date: Mon, 12 Aug 2024 10:08:34 +0000
+Message-ID: <333529.c2283570941@nixpkgs.nixlore.dev>
+In-Reply-To: <333529@nixpkgs.nixlore.dev>
+References: <333529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333546#issuecomment-2283548672
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333529#issuecomment-2283570941
+X-GitHub-Login: AkechiShiro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@matteo-pacini Yeah, that's unfortunate. AFAIK we can't really use the Apple Xcode on Nix? I made the commands more "friendly" to Facebook's `xcbuild`, which doesn't have the `archive` feature but does have the `build` one. It's also more "friendly" to Nix since I got rid of Ditto.
+I ran into this issue where `cme` didn't have it, it is just a minor issue so it's alright on my side, but not sure if there will be any more issues I'll ran into later : 
+https://github.com/Pennyw0rth/NetExec/issues/395

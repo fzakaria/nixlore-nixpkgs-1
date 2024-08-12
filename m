@@ -1,22 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.commitizen: 3.28.0 -> 3.29.0
-Date: Mon, 12 Aug 2024 20:47:57 +0000
-Message-ID: <333970.c2284879738@nixpkgs.nixlore.dev>
-In-Reply-To: <333970@nixpkgs.nixlore.dev>
-References: <333970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ffmpeg: add rubberband option
+Date: Mon, 12 Aug 2024 20:53:22 +0000
+Message-ID: <333714.r2233998325@nixpkgs.nixlore.dev>
+In-Reply-To: <333714@nixpkgs.nixlore.dev>
+References: <333714@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333970#issuecomment-2284879738
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333714#pullrequestreview-2233998325
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333970` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  4 packages built:
+I'm not sure what the filter is supposed to do but it is successfully modulating the brown noise I give it.
 
-- commitizen (python312Packages.commitizen)
-- commitizen.dist (python312Packages.commitizen.dist)
-- python311Packages.commitizen
-- python311Packages.commitizen.dist
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

@@ -1,53 +1,74 @@
-From: "idlip" <idlip@users.noreply.github.com>
+From: "Dilip" <igoldlip@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.textblob: init at 0.18.0
-Date: Mon, 12 Aug 2024 13:14:17 +0000
-Message-ID: <334134@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.textblob: init at 0.18.0
+Date: Mon, 12 Aug 2024 13:14:18 +0000
+Message-ID: <334134.patch.dfd7c6738445@nixpkgs.nixlore.dev>
+In-Reply-To: <334134@nixpkgs.nixlore.dev>
+References: <334134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334134
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334134/commits/dfd7c673844567412dbcf2a9f9bb16e4e00c95a6
 X-GitHub-Login: idlip
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Home: https://textblob.readthedocs.io/
-
-Simple, Pythonic text processing. Sentiment analysis, part-of-speech tagging, noun phrase parsing, and more.
-
-Its a text mining that goes hand in hand with common natural language processing by using `python3Packages.nltk`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/textblob/default.nix       | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/textblob/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334134
-base-commit: aa4e34969baa92fcc227f880d82b1f5a6cc1d343
+diff --git a/pkgs/development/python-modules/textblob/default.nix b/pkgs/development/python-modules/textblob/default.nix
+new file mode 100644
+index 000000000000..0cf523eecea6
+--- /dev/null
++++ b/pkgs/development/python-modules/textblob/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  fetchPypi,
++  buildPythonPackage,
++  setuptools,
++  flit-core,
++  nltk,
++}:
++
++buildPythonPackage rec {
++  pname = "textblob";
++  version = "0.18.0";
++  pyproject = true;
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-61B7Yr8ig6cfVr7T4PxO7H04jvdrA2mc+ZQWZXKo2vM=";
++  };
++
++  build-system = [ flit-core ];
++
++  dependencies = [ nltk ];
++
++  doCheck = true;
++
++  pythonImportsCheck = [ "textblob" ];
++
++  meta = with lib; {
++    changelog = "https://github.com/sloria/TextBlob/releases/tag/${version}";
++    description = "Simplified Text processing";
++    homepage = "https://textblob.readthedocs.io/";
++    license = licenses.mit;
++    maintainers = with maintainers; [ idlip ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 814d2b1bf33d..d4322e81bd59 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -15470,6 +15470,8 @@ self: super: with self; {
+ 
+   texsoup = callPackage ../development/python-modules/texsoup { };
+ 
++  textblob = callPackage ../development/python-modules/textblob { };
++
+   textfsm = callPackage ../development/python-modules/textfsm { };
+ 
+   textile = callPackage ../development/python-modules/textile { };

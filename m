@@ -1,17 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-gamble: init at 2.9.0
-Date: Mon, 12 Aug 2024 11:22:04 +0000
-Message-ID: <332592.c2283703412@nixpkgs.nixlore.dev>
-In-Reply-To: <332592@nixpkgs.nixlore.dev>
-References: <332592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.22.1 -> 0.23.0
+Date: Mon, 12 Aug 2024 11:25:21 +0000
+Message-ID: <332683.merged.1723461921@nixpkgs.nixlore.dev>
+In-Reply-To: <332683@nixpkgs.nixlore.dev>
+References: <332683@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332592#issuecomment-2283703412
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332683
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Do there is a way to reuse the flake output in nixpkgs ?
-
-Not without import-from-derivation (IFD) which is disallowed in nixpkgs.
+Merged into release-24.05 as 9162c966ce324e06b763f3b336d187f8db449668.

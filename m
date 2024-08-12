@@ -1,15 +1,19 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "pbek" <pbek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapNeovimUnstable: fix meta.position
-Date: Mon, 12 Aug 2024 05:10:07 +0000
-Message-ID: <334036.merged.1723439407@nixpkgs.nixlore.dev>
-In-Reply-To: <334036@nixpkgs.nixlore.dev>
-References: <334036@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qownnotes: 24.8.3 -> 24.8.4
+Date: Mon, 12 Aug 2024 05:10:56 +0000
+Message-ID: <333997.r2232055994@nixpkgs.nixlore.dev>
+In-Reply-To: <333997@nixpkgs.nixlore.dev>
+References: <333997@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334036
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333997#pullrequestreview-2232055994
+X-GitHub-Login: pbek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 84bc876c9be81cd94121f4323c63e6bba54bb0e5.
+Approved.
+
+Looks good to me.
+
+Reviewed-by: pbek <pbek@users.noreply.github.com>

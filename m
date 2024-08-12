@@ -1,49 +1,40 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Tristan Ross" <tristan.ross@midstall.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/lib/qemu-common.nix: add i686-linux and support x86_64 outside x86_64
-Date: Mon, 12 Aug 2024 05:43:37 +0000
-Message-ID: <334064@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/lib/qemu-common.nix: add i686-linux and support x86_64 outside x86_64
+Date: Mon, 12 Aug 2024 05:43:38 +0000
+Message-ID: <334064.patch.0de8ca7e9023@nixpkgs.nixlore.dev>
+In-Reply-To: <334064@nixpkgs.nixlore.dev>
+References: <334064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334064
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334064/commits/0de8ca7e902355188f09610d48455f69f4736c5f
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Necessary because `qemu-kvm` appears to only supports the host machine. This does not help when an aarch64 machine wants to emulate an x86_64 machine but ends up trying `qemu-kvm` which runs an QEMU ARM virt machine.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ nixos/lib/qemu-common.nix | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334064
-base-commit: 164d4463dfeda1c15594e72e60a2c7e80962aa7c
+diff --git a/nixos/lib/qemu-common.nix b/nixos/lib/qemu-common.nix
+index f1e19c5b3b72..8df0bd6df742 100644
+--- a/nixos/lib/qemu-common.nix
++++ b/nixos/lib/qemu-common.nix
+@@ -30,14 +30,15 @@ rec {
+       guestSystem = pkgs.stdenv.hostPlatform.system;
+ 
+       linuxHostGuestMatrix = {
+-        x86_64-linux = "${qemuPkg}/bin/qemu-kvm -cpu max";
++        i686-linux = "${qemuPkg}/bin/qemu-system-i386 -machine type=q35,accel=hvf:tcg -cpu max";
++        x86_64-linux = "${qemuPkg}/bin/qemu-system-x86_64 -machine type=q35,accel=hvf:tcg -cpu max";
+         armv7l-linux = "${qemuPkg}/bin/qemu-system-arm -machine virt,accel=kvm:tcg -cpu max";
+         aarch64-linux = "${qemuPkg}/bin/qemu-system-aarch64 -machine virt,gic-version=max,accel=kvm:tcg -cpu max";
+         powerpc64le-linux = "${qemuPkg}/bin/qemu-system-ppc64 -machine powernv";
+         powerpc64-linux = "${qemuPkg}/bin/qemu-system-ppc64 -machine powernv";
+         riscv32-linux = "${qemuPkg}/bin/qemu-system-riscv32 -machine virt";
+         riscv64-linux = "${qemuPkg}/bin/qemu-system-riscv64 -machine virt";
+-        x86_64-darwin = "${qemuPkg}/bin/qemu-kvm -cpu max";
++        x86_64-darwin = "${qemuPkg}/bin/qemu-system-x86_64 -machine type=q35,accel=hvf:tcg -cpu max";
+       };
+       otherHostGuestMatrix = {
+         aarch64-darwin = {

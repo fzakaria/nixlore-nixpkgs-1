@@ -1,19 +1,23 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stats: build from source
-Date: Mon, 12 Aug 2024 08:13:56 +0000
-Message-ID: <333546.c2283353390@nixpkgs.nixlore.dev>
-In-Reply-To: <333546@nixpkgs.nixlore.dev>
-References: <333546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] casadi: build on darwin
+Date: Mon, 12 Aug 2024 08:15:31 +0000
+Message-ID: <333314.rc1713335304@nixpkgs.nixlore.dev>
+In-Reply-To: <333314.rc1712749190@nixpkgs.nixlore.dev>
+References: <333314@nixpkgs.nixlore.dev> <333314.rc1712749190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333546#issuecomment-2283353390
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333314#discussion_r1713335304
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@DontEatOreo not sure what the problem is here, but plenty of Darwin apps I tried to compile from source failed because of `xcbuild`, which doesn't exactly work like Xcode's (https://github.com/facebookarchive/xcbuild, it's an archived project, last updated 5YA).
+> diff --git a/pkgs/by-name/ca/casadi/package.nix b/pkgs/by-name/ca/casadi/package.nix
+> @@ -30,7 +30,7 @@
+>    #sundials,
+>    superscs,
+>    spral,
+> -  swig,
 
-Could you please push your latest changes here so I can have a look? 
-
-It would also be great to mark this PR as a draft for the time being.
+it is not: swig 3 generated code contains things in C++ std which were removed in C++17, so it won't build on darwin.
+But you're totally right: it looks like it is separate, so I'm adding a comment to document that.

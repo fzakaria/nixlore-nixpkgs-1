@@ -1,31 +1,21 @@
-From: "Atemu" <git@atemu.net>
+From: "mattpolzin" <mattpolzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/10] libwacom: use lib.mesonOption
-Date: Mon, 12 Aug 2024 20:02:08 +0000
-Message-ID: <334218.patch.dbdbd72fc67f@nixpkgs.nixlore.dev>
-In-Reply-To: <334218@nixpkgs.nixlore.dev>
-References: <334218@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bruno: 1.23.1 -> 1.24.0
+Date: Mon, 12 Aug 2024 20:03:39 +0000
+Message-ID: <334187.c2284812090@nixpkgs.nixlore.dev>
+In-Reply-To: <334187@nixpkgs.nixlore.dev>
+References: <334187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334218/commits/dbdbd72fc67facb72fe0e028c1bec23d5c6a2105
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334187#issuecomment-2284812090
+X-GitHub-Login: mattpolzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/li/libwacom/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Result of `nixpkgs-review pr 334187` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/li/libwacom/package.nix b/pkgs/by-name/li/libwacom/package.nix
-index 54a0ca4d8f0f..e8bf5c74f71d 100644
---- a/pkgs/by-name/li/libwacom/package.nix
-+++ b/pkgs/by-name/li/libwacom/package.nix
-@@ -49,7 +49,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   mesonFlags = [
-     (lib.mesonEnable "tests" finalAttrs.doCheck)
--    "--sysconfdir=/etc"
-+    (lib.mesonOption "sysconfdir" "/etc")
-   ];
- 
-   # Tests are in the `tests` pass-through derivation because one of them is flaky, frequently causing build failures.
+  1 package built:
+
+- bruno
+
+Built & tested.

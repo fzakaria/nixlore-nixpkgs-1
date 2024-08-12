@@ -1,17 +1,15 @@
-From: "Vinetos" <Vinetos@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nova-password: 0.5.6 -> 0.5.7
-Date: Mon, 12 Aug 2024 15:49:05 +0000
-Message-ID: <327783.r2233441182@nixpkgs.nixlore.dev>
-In-Reply-To: <327783@nixpkgs.nixlore.dev>
-References: <327783@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sozu: 0.15.19 -> 1.0.4
+Date: Mon, 12 Aug 2024 21:40:18 +0000
+Message-ID: <328007.merged.1723498818@nixpkgs.nixlore.dev>
+In-Reply-To: <328007@nixpkgs.nixlore.dev>
+References: <328007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327783#pullrequestreview-2233441182
-X-GitHub-Login: Vinetos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328007
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: Vinetos <Vinetos@users.noreply.github.com>
+Merged into master as 8839e5b9f0eaf6c1228189cc9074c51a628cf84f.

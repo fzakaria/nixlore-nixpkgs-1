@@ -1,15 +1,17 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] soplex: init at 7.1.0
-Date: Sun, 11 Aug 2024 10:41:20 +0000
-Message-ID: <273296.merged.1723372880@nixpkgs.nixlore.dev>
-In-Reply-To: <273296@nixpkgs.nixlore.dev>
-References: <273296@nixpkgs.nixlore.dev>
+Subject: Re: Implicit attribute defaults/overrides inside package definition
+Date: Mon, 12 Aug 2024 09:54:45 +0000
+Message-ID: <273534.c2283544882@nixpkgs.nixlore.dev>
+In-Reply-To: <273534@nixpkgs.nixlore.dev>
+References: <273534@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/273296
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/273534#issuecomment-2283544882
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as efdfa4f659e325d48c3d4d0104aa02639b36d9f7.
+This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/why-does-the-nixos-infrastructure-have-to-be-hosted-in-a-centralized-way/46789/49

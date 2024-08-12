@@ -1,23 +1,17 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "geraldog" <geraldog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: python312Packages.twisted
-Date: Mon, 12 Aug 2024 19:04:35 +0000
-Message-ID: <332982.c2284718621@nixpkgs.nixlore.dev>
-In-Reply-To: <332982@nixpkgs.nixlore.dev>
-References: <332982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add aiosonic and onecache dependency
+Date: Mon, 12 Aug 2024 19:52:56 +0000
+Message-ID: <332808.c2284795128@nixpkgs.nixlore.dev>
+In-Reply-To: <332808@nixpkgs.nixlore.dev>
+References: <332808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332982#issuecomment-2284718621
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#issuecomment-2284795128
+X-GitHub-Login: geraldog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hmm, my sandbox lines in `/etc/nix/nix.conf` are:
-```
-  17   │ sandbox = false
-  18   │ sandbox-fallback = false
-```
-and my nix is `2.23.3`.
+> I tried your suggestion with enabling `__darwinAllowLocalNetworking = true;`. This works and allows to more test to run on `darwin`. So I'm fine adding this again 👍
 
-PS. I'd gladly try to help and fix this issue but I'd need some guidance. I don't know anything about twisted.
-There's also [this PR](https://github.com/NixOS/nixpkgs/pull/331793) which somehow builds fine for darwin, but fails for linux 😅 but it's scoped to MUSL
+Great to hear. I'm on Linux by the way and I don't think the tests that require local networking need to be disabled for Linux either - I'd guess local networking is enabled by default on Linux, it's just Darwin that needs that line to permit local networking.

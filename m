@@ -1,25 +1,20 @@
-From: "sysedwinistrator" <sysedwinistrator@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minetest: 5.8.0 -> 5.9.0
-Date: Mon, 12 Aug 2024 20:50:19 +0000
-Message-ID: <334206.rc1714353788@nixpkgs.nixlore.dev>
-In-Reply-To: <334206.rc1714333083@nixpkgs.nixlore.dev>
-References: <334206@nixpkgs.nixlore.dev> <334206.rc1714333083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] git-credential-keepassxc: 0.14.0 -> 0.14.1
+Date: Mon, 12 Aug 2024 20:53:27 +0000
+Message-ID: <334235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334206#discussion_r1714353788
-X-GitHub-Login: sysedwinistrator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334235
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20960,10 +20960,6 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) Cocoa OpenGL IOKit;
->    };
->  
-> -  irrlichtmt = callPackage ../development/libraries/irrlichtmt {
-> -    inherit  (darwin.apple_sdk.frameworks) Cocoa Kernel;
-> -  };
-> -
+Bot-based backport to `release-24.05`, triggered by a label in #334138.
 
-Done
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334235
+base-commit: a97dc6f7ff04801d8d83215d7ebaa41ef9b5a909

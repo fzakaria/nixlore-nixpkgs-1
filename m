@@ -1,16 +1,19 @@
-From: "makefu" <makefu@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/navidrome: support dns through systemd-resolved
-Date: Mon, 29 Jul 2024 19:58:52 +0000
-Message-ID: <290901.c2256788349@nixpkgs.nixlore.dev>
-In-Reply-To: <290901@nixpkgs.nixlore.dev>
-References: <290901@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/borgmatic: added test
+Date: Mon, 12 Aug 2024 13:36:49 +0000
+Message-ID: <290913.r2233061622@nixpkgs.nixlore.dev>
+In-Reply-To: <290913@nixpkgs.nixlore.dev>
+References: <290913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290901#issuecomment-2256788349
-X-GitHub-Login: makefu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290913#pullrequestreview-2233061622
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Anything blocking this PR? i had the same issue today, Issue seems to be the same as described in https://github.com/navidrome/navidrome/issues/1766 from June 2022.
-I tested the changes locally and the fix works at least for listenbrainz integration
+Approved.
+
+LGTM. Tested locally in a VM
+
+Reviewed-by: gador <gador@users.noreply.github.com>

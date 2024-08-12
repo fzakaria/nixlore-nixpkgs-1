@@ -1,17 +1,17 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubeone: 1.8.1 -> 1.8.2
-Date: Mon, 12 Aug 2024 05:26:50 +0000
-Message-ID: <333340.r2232068049@nixpkgs.nixlore.dev>
-In-Reply-To: <333340@nixpkgs.nixlore.dev>
-References: <333340@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: botan on x86_64-darwin
+Date: Mon, 12 Aug 2024 05:34:15 +0000
+Message-ID: <333492.c2283141968@nixpkgs.nixlore.dev>
+In-Reply-To: <333492@nixpkgs.nixlore.dev>
+References: <333492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333340#pullrequestreview-2232068049
-X-GitHub-Login: lblasc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333492#issuecomment-2283141968
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> This is an exact duplicate of #333114 right?
 
-Reviewed-by: lblasc <lblasc@users.noreply.github.com>
+Indeed it is, sorry for the useless issue.

@@ -1,25 +1,15 @@
-From: "sysedwinistrator" <sysedwinistrator@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minetest: 5.8.0 -> 5.9.0
-Date: Mon, 12 Aug 2024 20:35:14 +0000
-Message-ID: <334206.rc1714338600@nixpkgs.nixlore.dev>
-In-Reply-To: <334206.rc1714333083@nixpkgs.nixlore.dev>
-References: <334206@nixpkgs.nixlore.dev> <334206.rc1714333083@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trustymail: 0.8.3 -> 1.0.0
+Date: Mon, 12 Aug 2024 20:35:24 +0000
+Message-ID: <334074.merged.1723494924@nixpkgs.nixlore.dev>
+In-Reply-To: <334074@nixpkgs.nixlore.dev>
+References: <334074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334206#discussion_r1714338600
-X-GitHub-Login: sysedwinistrator
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334074
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20960,10 +20960,6 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) Cocoa OpenGL IOKit;
->    };
->  
-> -  irrlichtmt = callPackage ../development/libraries/irrlichtmt {
-> -    inherit  (darwin.apple_sdk.frameworks) Cocoa Kernel;
-> -  };
-> -
-
-No other package is using irrlichtmt, I checked. Even Voxelands is using upstream irrlicht.
+Merged into master as c7c82690465637b0af651885236c0a85d7483095.

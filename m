@@ -1,51 +1,61 @@
-From: "lblasc" <lblasc@users.noreply.github.com>
+From: "Luka Blaskovic" <lblasc@tvbeat.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mountpoint-s3: 1.6.0 -> 1.8.0
-Date: Mon, 12 Aug 2024 11:02:52 +0000
-Message-ID: <334112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mountpoint-s3: 1.6.0 -> 1.8.0
+Date: Mon, 12 Aug 2024 11:02:53 +0000
+Message-ID: <334112.patch.0ef306f2eb7b@nixpkgs.nixlore.dev>
+In-Reply-To: <334112@nixpkgs.nixlore.dev>
+References: <334112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334112/commits/0ef306f2eb7b1dc27ca69888f64e78a9cc3024eb
 X-GitHub-Login: lblasc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes compilation with rust >= 1.80
-
-Update to dodge https://github.com/NixOS/nixpkgs/issues/332957
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/mo/mountpoint-s3/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334112
-base-commit: 2e11a22606820ece544b1b7f14de9ae32392ef9a
+diff --git a/pkgs/by-name/mo/mountpoint-s3/package.nix b/pkgs/by-name/mo/mountpoint-s3/package.nix
+index 4d4b3cedc006..127b623d2713 100644
+--- a/pkgs/by-name/mo/mountpoint-s3/package.nix
++++ b/pkgs/by-name/mo/mountpoint-s3/package.nix
+@@ -8,17 +8,17 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "mountpoint-s3";
+-  version = "1.6.0";
++  version = "1.8.0";
+ 
+   src = fetchFromGitHub {
+     owner = "awslabs";
+     repo = "mountpoint-s3";
+     rev = "v${version}";
+-    hash = "sha256-1d2PPbTheUcHw2xS5LEcdchnfwu7szBApv+FnPaxt+I=";
++    hash = "sha256-0SygSRp2HXgLhW0BscRhH3H/WUstAf6VbQPJ35ffrRM=";
+     fetchSubmodules = true;
+   };
+ 
+-  cargoHash = "sha256-tBi41kdaa4mVHh0MkXJ8kaG1e3CQURIKVk9Lboy1N8Y=";
++  cargoHash = "sha256-nkTvVfbpi5yvWpRd1Tm6INi3PrR6mP8VkBpIVeCEkw0=";
+ 
+   # thread 'main' panicked at cargo-auditable/src/collect_audit_data.rs:77:9:
+   # cargo metadata failure: error: none of the selected packages contains these features: libfuse3
+@@ -31,9 +31,17 @@ rustPlatform.buildRustPackage rec {
+     #thread 's3_crt_client::tests::test_expected_bucket_owner' panicked at mountpoint-s3-client/src/s3_crt_client.rs:1123:47:
+     #Create test client: ProviderFailure(Error(1173, "aws-c-io: AWS_IO_TLS_ERROR_DEFAULT_TRUST_STORE_NOT_FOUND, Default TLS trust store not found on this system. Trusted CA certificates must be installed, or \"override default trust store\" must be used while creating the TLS context."))
+     #
++    "--skip=s3_crt_client::tests::client_new_fails_with_greater_part_size"
++    "--skip=s3_crt_client::tests::client_new_fails_with_smaller_part_size"
++    "--skip=s3_crt_client::tests::test_endpoint_favors_env_variable"
++    "--skip=s3_crt_client::tests::test_endpoint_favors_parameter_over_env_variable"
++    "--skip=s3_crt_client::tests::test_endpoint_with_invalid_env_variable"
+     "--skip=s3_crt_client::tests::test_expected_bucket_owner"
+     "--skip=s3_crt_client::tests::test_user_agent_with_prefix"
+     "--skip=s3_crt_client::tests::test_user_agent_without_prefix"
++    "--skip=test_lookup_throttled_mock::head_object"
++    "--skip=test_lookup_throttled_mock::list_object"
++    "--skip=test_lookup_unhandled_error_mock"
+     "--skip=tests::smoke"
+     # fuse module not available on build machine ?
+     #

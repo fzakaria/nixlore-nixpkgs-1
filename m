@@ -1,13 +1,13 @@
-From: "ambroisie" <ambroisie@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Mon, 12 Aug 2024 08:47:46 +0000
-Message-ID: <324127.rc1713378437@nixpkgs.nixlore.dev>
-In-Reply-To: <324127.rc1713012681@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev> <324127.rc1713012681@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2024 08:49:05 +0000
+Message-ID: <324127.rc1713380333@nixpkgs.nixlore.dev>
+In-Reply-To: <324127.patch.2900bc2f17e6@nixpkgs.nixlore.dev>
+References: <324127@nixpkgs.nixlore.dev> <324127.patch.2900bc2f17e6@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1713378437
-X-GitHub-Login: ambroisie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#discussion_r1713380333
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -16,12 +16,16 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,85 @@
 > [...]
 > +
+> +  postInstall = ''
+> +    mkdir -p $out/share
+> +    cp log_conf.json $out/share
+> +
+> +    cp -r ann $out/${python3.sitePackages}/
+> +
 > +    makeWrapper ${lib.getExe python3.pkgs.gunicorn} $out/bin/machine-learning \
-> +      --prefix PYTHONPATH : "$out/${python3.sitePackages}:$PYTHONPATH" \
-> +      --set-default MACHINE_LEARNING_WORKERS 1 \
-> +      --set-default MACHINE_LEARNING_WORKER_TIMEOUT 120 \
-> +      --set-default MACHINE_LEARNING_CACHE_FOLDER /var/cache/immich \
-> +      --set-default IMMICH_HOST 127.0.0.1 \
-> +      --set-default IMMICH_PORT 3003 \
 
-I'm also on team "do not set defaults in the wrapper". We should set those arguments in the module itself.
+You could also accommodate for an overridable set of `outputs` by using variables such as
+
+```suggestion
+    makeWrapper ${lib.getExe python3.pkgs.gunicorn} "''${!outputBin}"/bin/machine-learning \
+```

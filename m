@@ -1,112 +1,66 @@
-From: "embr" <git@liclac.eu>
+From: "James-E-A" <James-E-A@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kakoune-lsp: 16.0.0 -> 17.1.1
-Date: Mon, 12 Aug 2024 17:35:56 +0000
-Message-ID: <334188.patch.6e937f9b9186@nixpkgs.nixlore.dev>
-In-Reply-To: <334188@nixpkgs.nixlore.dev>
-References: <334188@nixpkgs.nixlore.dev>
+Subject: OpenCL "Clover" Mesa drivers not being picked up by tooling
+Date: Mon, 12 Aug 2024 17:38:27 +0000
+Message-ID: <334189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334188/commits/6e937f9b9186f0c2537cfac12bd67be4a3b9e01e
-X-GitHub-Login: liclac
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334189
+X-GitHub-Login: James-E-A
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../ka/kakoune-lsp/Use-full-Perl-path.patch   | 39 +++++++++++++------
- pkgs/by-name/ka/kakoune-lsp/package.nix       |  6 +--
- 2 files changed, 30 insertions(+), 15 deletions(-)
+### Describe the bug
+For Clover-supported \(non-ROCm-supported\) hardware, `clinfo` isn't picking up on the drivers that `mesa.opencl` exposes.
 
-diff --git a/pkgs/by-name/ka/kakoune-lsp/Use-full-Perl-path.patch b/pkgs/by-name/ka/kakoune-lsp/Use-full-Perl-path.patch
-index 38f0d38cb215..d4e7b8e4b203 100644
---- a/pkgs/by-name/ka/kakoune-lsp/Use-full-Perl-path.patch
-+++ b/pkgs/by-name/ka/kakoune-lsp/Use-full-Perl-path.patch
-@@ -1,31 +1,46 @@
--From b93660cfa8a80a5e5bf72e1f06fb7bf95272c7e4 Mon Sep 17 00:00:00 2001
--From: PoweredByPie <poweredbypie@users.noreply.github.com>
--Date: Fri, 8 Dec 2023 04:39:01 -0800
-+From e03d7653823d2f6903f795ce30515088241054c3 Mon Sep 17 00:00:00 2001
-+From: embr <git@liclac.eu>
-+Date: Mon, 12 Aug 2024 19:06:57 +0200
- Subject: [PATCH] Use full Perl path
- 
-+Based on this patch by PoweredByPie: https://github.com/NixOS/nixpkgs/blob/33c8b1a7202d4c22d74f4db73666e9a868069d2c/pkgs/by-name/ka/kakoune-lsp/Use-full-Perl-path.patch
- ---
-- rc/lsp.kak | 7 +------
-- 1 file changed, 1 insertion(+), 6 deletions(-)
-+ rc/lsp.kak | 13 ++-----------
-+ 1 file changed, 2 insertions(+), 11 deletions(-)
- 
- diff --git a/rc/lsp.kak b/rc/lsp.kak
--index d695a2e..7c6a436 100644
-+index 306b405..78e9374 100644
- --- a/rc/lsp.kak
- +++ b/rc/lsp.kak
--@@ -2339,11 +2339,6 @@ define-command -hidden lsp-snippets-insert-completion -params 1 %{ evaluate-comm
-+@@ -280,12 +280,8 @@ define-command -hidden lsp-menu -params 1.. %{
-+ }
-+ define-command -hidden lsp-menu-impl %{
-+     evaluate-commands %sh{
-+-        if ! command -v perl > /dev/null; then
-+-            echo "lsp-show-error %{'perl' must be installed to use the 'lsp-menu' command}"
-+-            exit
-+-        fi
-+         echo >$kak_command_fifo "echo -to-file $kak_response_fifo -quoting kakoune -- %reg{a}"
-+-        perl < $kak_response_fifo -we '
-++        @perlPath@/bin/perl < $kak_response_fifo -we '
-+             use strict;
-+             my $Q = "'\''";
-+             my @args = ();
-+@@ -2467,11 +2463,6 @@ define-command -hidden lsp-snippets-insert-completion -params 1 %{ evaluate-comm
-  }}
-  
-  define-command lsp-snippets-insert -hidden -params 1 %[
- -    evaluate-commands %sh{
---        if ! command -v perl > /dev/null 2>&1; then
---            printf "fail '''perl'' must be installed to use the ''snippets-insert'' command'"
-+-        if ! command -v perl > /dev/null; then
-+-            printf "fail %{'perl' must be installed to use the 'lsp-snippets-insert' command'}"
- -        fi
- -    }
-      evaluate-commands -draft -save-regs '^"' %[
-          set-register '"' %arg{1}
-          execute-keys <a-P>
--@@ -2397,7 +2392,7 @@ define-command lsp-snippets-insert -hidden -params 1 %[
-- 
-+@@ -2526,7 +2517,7 @@ define-command lsp-snippets-insert -hidden -params 1 %[
-  define-command -hidden lsp-snippets-insert-perl-impl %[
-+     set-register x nop
-      evaluate-commands %sh[ # $kak_quoted_selections
- -        perl -e '
- +        @perlPath@/bin/perl -e '
-@@ -33,5 +48,5 @@ index d695a2e..7c6a436 100644
-  use warnings;
-  use Text::ParseWords();
- -- 
--2.42.0
-+2.45.1
- 
-diff --git a/pkgs/by-name/ka/kakoune-lsp/package.nix b/pkgs/by-name/ka/kakoune-lsp/package.nix
-index 8e8406587f1c..a258c5eb8b6b 100644
---- a/pkgs/by-name/ka/kakoune-lsp/package.nix
-+++ b/pkgs/by-name/ka/kakoune-lsp/package.nix
-@@ -2,16 +2,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "kakoune-lsp";
--  version = "16.0.0";
-+  version = "17.1.1";
- 
-   src = fetchFromGitHub {
-     owner = pname;
-     repo = pname;
-     rev = "v${version}";
--    sha256 = "sha256-d4Tc6iYp20uOKMd+T2LhWgXWZzvzq1E+VWqjhhiIiHE=";
-+    sha256 = "sha256-XBH2pMDiHJNXrx90Lt0IcsbMFUM+X7GAHgiHpdlIdR4=";
-   };
- 
--  cargoHash = "sha256-kV8d0PwIWS6gyfCtv70iv8MrL91ZOZbwYznhc3lUw0U=";
-+  cargoHash = "sha256-Yi+T+9E3Wvce4kDLsRgZ07RAGLrq7dkinKpvvGeLeS0=";
- 
-   buildInputs = [ perl ] ++ lib.optionals stdenv.isDarwin [ CoreServices Security SystemConfiguration ];
- 
+### Steps To Reproduce
+Steps to reproduce the behavior:
+1. Install NixOS 24.05 on any system with a TeraScale 3 or older AMD GPU — that is, any system using the `radeon` driver
+2. ```bash
+   nix-shell -p clinfo mesa mesa.opencl strace
+   ```
+3. Observe that the necessary libraries **really have been built**:
+   ```bash
+   find ${buildInputs} \( -name 'libMesaOpenCL.so' -o -name 'pipe_*.so' \)
+   ```
+4. Observe that `clinfo` checks for these libraries *only* within `"/nix/store/…-ocl-icd-2.3.2/lib/"` — so fails to find the Clover drivers, resulting in 0 available OpenCL platforms:
+   ```bash
+   strace clinfo 2>&1 | grep -E '(libOpenCL.so|pipe_*.so|Number of platforms)'
+   ```
+
+### Expected behavior
+I expected clinfo to correctly pick up the presence of these drivers, which are available in Ubuntu as ["mesa-opencl-icd"](https://packages.ubuntu.com/noble/amd64/mesa-opencl-icd/filelist) and are available in Arch as ["opencl-clover-mesa"](https://archlinux.org/packages/extra/x86_64/opencl-clover-mesa/#pkgfiles).
+
+### Additional context
+- https://github.com/NixOS/nixpkgs/issues/62933
+- I do not currently have access to any GCN 1 or newer AMD GPU, so I cannot check whether [`rocmPackages.clr.icd`](https://github.com/NixOS/nixpkgs/blob/24.05/pkgs/development/rocm-modules/6/clr/default.nix#L157) would have resolved this error.
+  * \(For good measure, I tried the "Steps to reproduce" again including that package anyway; it did not affect the results.\)
+- My TeraScale 2 GPU *is* working with OpenGL, reporting renderer string `AMD TURKS (DRM 2.50.0 / 6.6.44, LLVM 17.0.6)`.
+
+### Notify maintainers
+
+@sbruder  
+@Madouura  
+@K900
+
+### Metadata
+```console
+[lain@CNU352DG8J-nxo:~]$ nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.44, NixOS, 24.05 (Uakari), 24.05.3690.21cc704b5e91`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"home-manager-24.05.tar.gz, nixos-24.05"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334189

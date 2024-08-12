@@ -1,15 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "antholeole" <antholeole@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgit2: introduce libgit2_1_8 attribute and init at 1.8.1; cargo-generate: 0.21.1 -> 0.21.3
-Date: Mon, 12 Aug 2024 22:05:09 +0000
-Message-ID: <333660.c2284982043@nixpkgs.nixlore.dev>
-In-Reply-To: <333660@nixpkgs.nixlore.dev>
-References: <333660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune: restore the ability to find ambient programs
+Date: Mon, 12 Aug 2024 22:11:35 +0000
+Message-ID: <333642.c2284989838@nixpkgs.nixlore.dev>
+In-Reply-To: <333642@nixpkgs.nixlore.dev>
+References: <333642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333660#issuecomment-2284982043
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333642#issuecomment-2284989838
+X-GitHub-Login: antholeole
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hydra built fine on `x86_64-linux` so thankfully we’re fine there.
+Sorry for breaking, thanks for the fix :/ let me take a look and double check. If it does work fine, I'll submit a PR to remove the PATH change. 
+
+> LGTM. (This should really not be in `share`…)
+
+@emilazy I'm curious about this comment: what does "this" refer to in the comment?  Are we claiming that hop-kak does not belong in `share/kak/bin`? If we can think of a better place to put it, I'd be happy to move it.

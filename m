@@ -1,29 +1,17 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/azure: add Gen 2 VM, aarch64 and accelerated networking support
-Date: Mon, 12 Aug 2024 20:40:06 +0000
-Message-ID: <333508.rc1714343200@nixpkgs.nixlore.dev>
-In-Reply-To: <333508.patch.94683f9e55d4@nixpkgs.nixlore.dev>
-References: <333508@nixpkgs.nixlore.dev> <333508.patch.94683f9e55d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] casadi: build on darwin
+Date: Mon, 12 Aug 2024 20:42:01 +0000
+Message-ID: <333314.c2284870701@nixpkgs.nixlore.dev>
+In-Reply-To: <333314@nixpkgs.nixlore.dev>
+References: <333314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333508#discussion_r1714343200
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333314#issuecomment-2284870701
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/azure-common.nix b/nixos/modules/virtualisation/azure-common.nix
-> @@ -1,67 +1,88 @@
-> [...]
-> +
-> +    # Generate a GRUB menu.
-> +    boot.loader.grub.device = "/dev/sda";
-> +    boot.loader.timeout = 0;
-> +
-> +    boot.growPartition = true;
-> +
-> +    # Don't put old configurations in the GRUB menu.  The user has no
+> Does `casadi` have `meta.platforms` set?
 
-I disagree here, see : https://learn.microsoft.com/en-us/troubleshoot/azure/virtual-machines/linux/serial-console-grub-single-user-mode#general-grub-access
-
-However I'm not sure which way would work on Azure
+no. But I can find `165/165 Test #165: example-py-casadi-quadrotor-ocp ....................   Passed    7.15 sec` in `nix log .#python3Packages.pinocchio` on aarch64-darwin, so I think this is fine.

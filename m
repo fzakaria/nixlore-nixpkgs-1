@@ -1,56 +1,34 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 12/28] python311Packages.block-io: modernize
-Date: Mon, 12 Aug 2024 02:01:46 +0000
-Message-ID: <334030.patch.8d409110a5cb@nixpkgs.nixlore.dev>
+Subject: [PATCH 13/28] python311Packages.boiboite-opener-framework: modernize
+Date: Mon, 12 Aug 2024 02:01:47 +0000
+Message-ID: <334030.patch.3acdcfb661d5@nixpkgs.nixlore.dev>
 In-Reply-To: <334030@nixpkgs.nixlore.dev>
 References: <334030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030/commits/8d409110a5cb76a77e66ab62e79b7c52aa2e3b21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030/commits/3acdcfb661d5e2f63c717f3f987e288f0e3d9dc1
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/python-modules/block-io/default.nix | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ .../python-modules/boiboite-opener-framework/default.nix     | 5 +----
+ 1 file changed, 1 insertion(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/block-io/default.nix b/pkgs/development/python-modules/block-io/default.nix
-index 65190dcca668..d3a7b7213d6b 100644
---- a/pkgs/development/python-modules/block-io/default.nix
-+++ b/pkgs/development/python-modules/block-io/default.nix
-@@ -13,7 +13,7 @@
- buildPythonPackage rec {
-   pname = "block-io";
-   version = "2.0.6";
--  format = "setuptools";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.6";
- 
-@@ -22,7 +22,11 @@ buildPythonPackage rec {
-     hash = "sha256-M7czfpagXqoWWSu4enB3Z2hc2GtAaskI6cnJzJdpC8I=";
+diff --git a/pkgs/development/python-modules/boiboite-opener-framework/default.nix b/pkgs/development/python-modules/boiboite-opener-framework/default.nix
+index d9936a7593e9..9be58802c5e3 100644
+--- a/pkgs/development/python-modules/boiboite-opener-framework/default.nix
++++ b/pkgs/development/python-modules/boiboite-opener-framework/default.nix
+@@ -23,10 +23,7 @@ buildPythonPackage rec {
+     hash = "sha256-atKqHRX24UjF/9Dy0aYXAN+80nBJKCd07FmaR5Vl1q4=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  pythonRelaxDeps = [ "base58" ];
-+
-+  dependencies = [
-     base58
-     bitcoin-utils-fork-minimal
-     pycryptodome
-@@ -30,11 +34,6 @@ buildPythonPackage rec {
-     setuptools
-   ];
- 
--  preConfigure = ''
+-  postPatch = ''
 -    substituteInPlace setup.py \
--      --replace "base58==2.1.0" "base58>=2.1.0"
+-      --replace "scapy==2.5.0rc1" "scapy"
 -  '';
--
-   # Tests needs a BlockIO API key to run properly
-   # https://github.com/BlockIo/block_io-python/blob/79006bc8974544b70a2d8e9f19c759941d32648e/test.py#L18
-   doCheck = false;
++  pythonRelaxDeps = [ "scapy" ];
+ 
+   build-system = [ setuptools ];
+ 

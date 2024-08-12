@@ -1,17 +1,15 @@
-From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_Heroic_2.14.1_=E2=86=92_2.15.1?=
-Date: Mon, 12 Aug 2024 11:07:15 +0000
-Message-ID: <333956.c2283676813@nixpkgs.nixlore.dev>
-In-Reply-To: <333956@nixpkgs.nixlore.dev>
-References: <333956@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPgrxExtension: avoid empty RUSTFLAGS
+Date: Mon, 12 Aug 2024 11:10:51 +0000
+Message-ID: <333982.c2283683161@nixpkgs.nixlore.dev>
+In-Reply-To: <333982@nixpkgs.nixlore.dev>
+References: <333982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333956#issuecomment-2283676813
-X-GitHub-Login: s0me1newithhand7s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333982#issuecomment-2283683161
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Need to wait for #333907 to be merged, because upstream depends on Electron 31, but the latest currently in nixpkgs is 30.
-
-you can make draft PR and wait :D
+You could do a RUSTFLAGS="$RUSTFLAGS...." if you wanted. Addiyionaly, im happy to run a nixpkgs-rewiew on my old intel darwin if you want to try that change

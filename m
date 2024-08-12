@@ -1,15 +1,15 @@
 From: "pspeter" <pspeter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 052/100] Merge pull request #319398 from NixOS/backport-319044-to-release-24.05
-Date: Mon, 12 Aug 2024 20:27:58 +0000
-Message-ID: <334230.patch.930c6cf5da54@nixpkgs.nixlore.dev>
+Subject: [PATCH 053/100] Merge pull request #331803 from networkException/restic-integrity-stable
+Date: Mon, 12 Aug 2024 20:27:59 +0000
+Message-ID: <334230.patch.15ed5d4537fd@nixpkgs.nixlore.dev>
 In-Reply-To: <334230@nixpkgs.nixlore.dev>
 References: <334230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/930c6cf5da5433b1c7774baf1696447bfd211ace
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/15ed5d4537fd46399513bb040bf98415c825281b
 X-GitHub-Login: pspeter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 930c6cf5da5433b1c7774baf1696447bfd211ace is a merge and has no patch of its own.]
+[nixlore: commit 15ed5d4537fd46399513bb040bf98415c825281b is a merge and has no patch of its own.]

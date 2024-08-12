@@ -1,27 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "cab404" <cab404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Stockfish update: 16 -> 16.1
-Date: Mon, 12 Aug 2024 09:14:31 +0000
-Message-ID: <333634.rc1713411677@nixpkgs.nixlore.dev>
-In-Reply-To: <333634.patch.529157ef2892@nixpkgs.nixlore.dev>
-References: <333634@nixpkgs.nixlore.dev> <333634.patch.529157ef2892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.can: Rename to python-can
+Date: Mon, 12 Aug 2024 09:23:20 +0000
+Message-ID: <334041.r2232453471@nixpkgs.nixlore.dev>
+In-Reply-To: <334041@nixpkgs.nixlore.dev>
+References: <334041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333634#discussion_r1713411677
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334041#pullrequestreview-2232453471
+X-GitHub-Login: cab404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/stockfish/default.nix b/pkgs/games/stockfish/default.nix
-> @@ -11,29 +11,38 @@ let
-> [...]
-> +    sha256 = "sha256-xTtjfJgEHF0SQT9Fw/9RLZA0Quh00jrIbihr7IYCm2U=";
->    };
->  
->    postUnpack = ''
->      sourceRoot+=/src
-> -    echo ${nnue}
-> -    cp "${nnue}" "$sourceRoot/${nnueFile}"
-> +    echo ${nnueBig}
+Approved.
 
-Is there a technical reason to `echo`?
+Reviewed-by: cab404 <cab404@users.noreply.github.com>

@@ -1,27 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minetest: 5.8.0 -> 5.9.0
-Date: Mon, 12 Aug 2024 20:40:18 +0000
-Message-ID: <334206.rc1714343360@nixpkgs.nixlore.dev>
-In-Reply-To: <334206.rc1714333083@nixpkgs.nixlore.dev>
-References: <334206@nixpkgs.nixlore.dev> <334206.rc1714333083@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] libs3: fix cross compilation, pkgs/by-name migration
+Date: Mon, 12 Aug 2024 20:43:05 +0000
+Message-ID: <334233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334206#discussion_r1714343360
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334233
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20960,10 +20960,6 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) Cocoa OpenGL IOKit;
->    };
->  
-> -  irrlichtmt = callPackage ../development/libraries/irrlichtmt {
-> -    inherit  (darwin.apple_sdk.frameworks) Cocoa Kernel;
-> -  };
-> -
+libs3: fix cross compilation
+- refactor:
+  - migrate to pkgs/by-name
+  - remove nested with
+  - order derivation attributes by phases order and attrs by alphabetical order
+  - minor format adaptations
 
-Okay, there is [an out‐of‐tree user](https://github.com/lizelive/minetest-nix/blob/11dc2be18e6ded7b7ec9ce6a4d0f3d414587e46c/package/minetest.nix), although it might be broken for other reasons.
+Tested with:
+> nix build .#pkgsCross.aarch64-multiplatform.libs3
 
-If it wouldn’t be too much trouble to just add a `throw "irrlichtmt was removed because blah blah blah";`, it’d be best practice to do so.
+CC @NickCao (for liking cross compilation fixes)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334233
+base-commit: e2b97086fe19839ceb7f3bac470b8a744298b4a9

@@ -1,51 +1,41 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.numpy-groupies: remove broken updateScript
-Date: Mon, 12 Aug 2024 08:23:50 +0000
-Message-ID: <334084@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.numpy-groupies: remove broken updateScript
+Date: Mon, 12 Aug 2024 08:23:51 +0000
+Message-ID: <334084.patch.84fc8e02b4ca@nixpkgs.nixlore.dev>
+In-Reply-To: <334084@nixpkgs.nixlore.dev>
+References: <334084@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334084
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334084/commits/84fc8e02b4caf7efd5d2752a5eb8b1426a8de919
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The python package has an updateScript by default, and in most simple cases, we don't need to add it.
-
-reported in https://github.com/NixOS/nixpkgs/pull/332158#discussion_r1713102734
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+The python package has an updateScript by default, and in most simple
+cases, we don't need to add it.
 ---
+ pkgs/development/python-modules/numpy-groupies/default.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334084
-base-commit: fbed97f97223fe8c3688ea9f9fb1beef78774d93
+diff --git a/pkgs/development/python-modules/numpy-groupies/default.nix b/pkgs/development/python-modules/numpy-groupies/default.nix
+index e09ce3abb7ba..73d56a69305b 100644
+--- a/pkgs/development/python-modules/numpy-groupies/default.nix
++++ b/pkgs/development/python-modules/numpy-groupies/default.nix
+@@ -8,7 +8,6 @@
+   numpy,
+   numba,
+   pandas,
+-  gitUpdater,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -38,8 +37,6 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "numpy_groupies" ];
+ 
+-  passthru.updateScript = gitUpdater { tagPrefix = "v"; };
+-
+   meta = with lib; {
+     homepage = "https://github.com/ml31415/numpy-groupies";
+     changelog = "https://github.com/ml31415/numpy-groupies/releases/tag/v${version}";

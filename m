@@ -1,30 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "happysalada" <happysalada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.dask-expr: update source hash
-Date: Mon, 12 Aug 2024 11:22:14 +0000
-Message-ID: <334079.c2283703690@nixpkgs.nixlore.dev>
-In-Reply-To: <334079@nixpkgs.nixlore.dev>
-References: <334079@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.23.0 -> 0.23.1
+Date: Mon, 12 Aug 2024 11:24:55 +0000
+Message-ID: <334070.merged.1723461895@nixpkgs.nixlore.dev>
+In-Reply-To: <334070@nixpkgs.nixlore.dev>
+References: <334070@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334079#issuecomment-2283703690
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334070
+X-GitHub-Login: happysalada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334079` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  12 packages built:
-
-- python311Packages.dask-expr
-- python311Packages.dask-expr.dist
-- python311Packages.dask-ml
-- python311Packages.dask-ml.dist
-- python311Packages.streamz
-- python311Packages.streamz.dist
-- python312Packages.dask-expr
-- python312Packages.dask-expr.dist
-- python312Packages.dask-ml
-- python312Packages.dask-ml.dist
-- python312Packages.streamz
-- python312Packages.streamz.dist
+Merged into master as 3ec86a20ef5922f608a5d0d35cfb6be603f7167a.

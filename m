@@ -1,17 +1,27 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchPypiLegacy: pass NETRC via impureEnvVars if inPureEval
-Date: Mon, 12 Aug 2024 05:17:48 +0000
-Message-ID: <334059.r2232061254@nixpkgs.nixlore.dev>
-In-Reply-To: <334059@nixpkgs.nixlore.dev>
-References: <334059@nixpkgs.nixlore.dev>
+Subject: Package request: folderpreview
+Date: Mon, 12 Aug 2024 05:29:15 +0000
+Message-ID: <334061@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334059#pullrequestreview-2232061254
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334061
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: Mic92 <Mic92@users.noreply.github.com>
+Generates folder thumbs using child files thumbs.
+
+**Metadata**
+
+* homepage URL: https://gitlab.com/hxss-linux/folderpreview
+* source URL: https://gitlab.com/hxss-linux/folderpreview
+* license: mit
+* platforms: linux
+
+Keywords: folder, thumbnail, thumbnailer, tumbler, thunar, pcmanfm, nautilus, spacefm, xfe
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334061

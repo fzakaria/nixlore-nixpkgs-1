@@ -1,36 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python312Packages.pylutron: 0.2.13 -> 0.2.15
-Date: Mon, 12 Aug 2024 21:35:03 +0000
-Message-ID: <334241.patch.193a32d75dec@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python312Packages.pynx584: 0.8.1. -> 0.8.2
+Date: Mon, 12 Aug 2024 21:35:04 +0000
+Message-ID: <334241.patch.074f0675b737@nixpkgs.nixlore.dev>
 In-Reply-To: <334241@nixpkgs.nixlore.dev>
 References: <334241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334241/commits/193a32d75decd5303010b4a461bf0880c28e7e8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334241/commits/074f0675b7376c01038ef415b310d05bcddda4fc
 X-GitHub-Login: iplusplus42
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/thecynic/pylutron/releases/tag/0.2.14
-https://github.com/thecynic/pylutron/releases/tag/0.2.15
 ---
- pkgs/development/python-modules/pylutron/default.nix | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ .../python-modules/pynx584/default.nix         | 18 +++++++++++-------
+ 1 file changed, 11 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pylutron/default.nix b/pkgs/development/python-modules/pylutron/default.nix
-index 5bbc8577b89a..f051004a490c 100644
---- a/pkgs/development/python-modules/pylutron/default.nix
-+++ b/pkgs/development/python-modules/pylutron/default.nix
-@@ -29,7 +29,10 @@ buildPythonPackage rec {
-     description = "Python library for controlling a Lutron RadioRA 2 system";
-     homepage = "https://github.com/thecynic/pylutron";
-     changelog = "https://github.com/thecynic/pylutron/releases/tag/${version}";
--    license = with licenses; [ mit ];
-+    license = with licenses; [
-+      mit
-+      psfl
-+    ];
-     maintainers = with maintainers; [ fab ];
+diff --git a/pkgs/development/python-modules/pynx584/default.nix b/pkgs/development/python-modules/pynx584/default.nix
+index 49aaf6eabcb2..759798439767 100644
+--- a/pkgs/development/python-modules/pynx584/default.nix
++++ b/pkgs/development/python-modules/pynx584/default.nix
+@@ -2,6 +2,7 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitHub,
++  setuptools,
+   flask,
+   mock,
+   prettytable,
+@@ -12,20 +13,23 @@
+   stevedore,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "pynx584";
+-  version = "0.8.1";
+-  format = "setuptools";
++  version = "0.8.2";
++  pyproject = true;
++
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchFromGitHub {
+     owner = "kk7ds";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-nF8+LbKqy/GrnPpykS5wEQMPoFYxi40pfM3Ys/UXCeo=";
++    repo = "pynx584";
++    rev = "refs/tags/0.8.2";
++    hash = "sha256-q5ra7tH4kaBrw0VAiyMsmWOkVhA7Y6bRuFP8dlxQjsE=";
    };
- }
+ 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     flask
+     prettytable
+     pyserial

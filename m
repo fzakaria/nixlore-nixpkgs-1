@@ -1,15 +1,15 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: botan on x86_64-darwin
-Date: Mon, 12 Aug 2024 03:10:51 +0000
-Message-ID: <333492.c2283042280@nixpkgs.nixlore.dev>
-In-Reply-To: <333492@nixpkgs.nixlore.dev>
-References: <333492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] katago: 1.14.1 -> 1.15.3
+Date: Mon, 12 Aug 2024 04:17:39 +0000
+Message-ID: <333318.c2283086076@nixpkgs.nixlore.dev>
+In-Reply-To: <333318@nixpkgs.nixlore.dev>
+References: <333318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333492#issuecomment-2283042280
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333318#issuecomment-2283086076
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This is an exact duplicate of #333114 right?
+@pbsds I would have appreciated when my comment would have been addressed before merging

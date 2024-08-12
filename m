@@ -1,54 +1,56 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/29] python311Packages.matplotlib-sixel: modernize
-Date: Mon, 12 Aug 2024 00:50:11 +0000
-Message-ID: <334019.patch.7b60a1f42e07@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/29] python311Packages.mayim: modernize
+Date: Mon, 12 Aug 2024 00:50:12 +0000
+Message-ID: <334019.patch.cef790b54f83@nixpkgs.nixlore.dev>
 In-Reply-To: <334019@nixpkgs.nixlore.dev>
 References: <334019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/7b60a1f42e074ad78cbbcb1f9087eff62972854c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/cef790b54f83db9094a92d3ae1c92ccf14a3d460
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/matplotlib-sixel/default.nix          | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mayim/default.nix | 9 +++------
+ 1 file changed, 3 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/matplotlib-sixel/default.nix b/pkgs/development/python-modules/matplotlib-sixel/default.nix
-index ac1b1a256370..98da9405ad1b 100644
---- a/pkgs/development/python-modules/matplotlib-sixel/default.nix
-+++ b/pkgs/development/python-modules/matplotlib-sixel/default.nix
-@@ -2,6 +2,7 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
-+  setuptools,
-   imagemagick,
-   matplotlib,
- }:
-@@ -9,18 +10,20 @@
- buildPythonPackage rec {
-   pname = "matplotlib-sixel";
-   version = "0.0.2";
--  format = "setuptools";
-+  pyproject = true;
+diff --git a/pkgs/development/python-modules/mayim/default.nix b/pkgs/development/python-modules/mayim/default.nix
+index ee383cbb7ca9..49d4a23c80e1 100644
+--- a/pkgs/development/python-modules/mayim/default.nix
++++ b/pkgs/development/python-modules/mayim/default.nix
+@@ -11,6 +11,7 @@
  
-   src = fetchPypi {
-     inherit pname version;
-     hash = "sha256-JXOb1/IacJV8bhDvF+OPs2Yg1tgRDOqwiAQfiSKTlew=";
+   # test
+   pytest-asyncio,
++  pytest-cov-stub,
+ 
+   pytestCheckHook,
+ }:
+@@ -27,16 +28,11 @@ buildPythonPackage rec {
+     hash = "sha256-nb0E9kMEJUihaCp8RnqGh0nSyDQo50eL1C4K5lBPlPQ=";
    };
  
--  propagatedBuildInputs = [ matplotlib ];
-+  build-system = [ setuptools ];
-+
-+  dependencies = [ matplotlib ];
+-  nativeBuildInputs = [
++  build-system = [
+     setuptools
+     wheel
+   ];
  
-   postPatch = ''
-     substituteInPlace sixel/sixel.py \
--      --replace 'Popen(["convert",' 'Popen(["${imagemagick}/bin/convert",'
-+      --replace-fail 'Popen(["convert",' 'Popen(["${imagemagick}/bin/convert",'
-   '';
- 
-   pythonImportsCheck = [ "sixel" ];
+-  postPatch = ''
+-    substituteInPlace pyproject.toml \
+-      --replace "--cov=src --cov-append --cov-report term-missing" ""
+-  '';
+-
+   passthru.optional-dependencies = {
+     postgres = [ psycopg ] ++ psycopg.optional-dependencies.pool;
+     mysql = [ asyncmy ];
+@@ -47,6 +43,7 @@ buildPythonPackage rec {
+     [
+       pytestCheckHook
+       pytest-asyncio
++      pytest-cov-stub
+     ]
+     ++ (with passthru.optional-dependencies; [
+       postgres

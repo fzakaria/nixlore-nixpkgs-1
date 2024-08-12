@@ -1,17 +1,19 @@
-From: "wegank" <wegank@users.noreply.github.com>
+From: "Cynerd" <Cynerd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] casadi: build on darwin
-Date: Mon, 12 Aug 2024 19:09:49 +0000
-Message-ID: <333314.c2284726904@nixpkgs.nixlore.dev>
-In-Reply-To: <333314@nixpkgs.nixlore.dev>
-References: <333314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.asyncinotify: 4.0.6 -> 4.0.9
+Date: Mon, 12 Aug 2024 19:17:16 +0000
+Message-ID: <333203.r2233838439@nixpkgs.nixlore.dev>
+In-Reply-To: <333203@nixpkgs.nixlore.dev>
+References: <333203@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333314#issuecomment-2284726904
-X-GitHub-Login: wegank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333203#pullrequestreview-2233838439
+X-GitHub-Login: Cynerd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't understand why nixpkgs-review does not list casadi on aarch64-darwin, but everything seems fine.
+Approved.
 
-Does `casadi` have `meta.platforms` set?
+LGTM 👍
+
+Reviewed-by: Cynerd <Cynerd@users.noreply.github.com>

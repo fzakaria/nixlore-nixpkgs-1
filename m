@@ -1,59 +1,53 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/29] python311Packages.limnoria: modernize
-Date: Mon, 12 Aug 2024 00:50:08 +0000
-Message-ID: <334019.patch.da0073b4cbec@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/29] python311Packages.markdown-macros: modernize
+Date: Mon, 12 Aug 2024 00:50:09 +0000
+Message-ID: <334019.patch.2571cbf3bac3@nixpkgs.nixlore.dev>
 In-Reply-To: <334019@nixpkgs.nixlore.dev>
 References: <334019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/da0073b4cbeced1238282f44547ae37c6fa31bc7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/2571cbf3bac3cf85d080b28384b0de6ab70d2fa7
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/limnoria/default.nix | 9 ++++++---
+ .../python-modules/markdown-macros/default.nix           | 9 ++++++---
  1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/limnoria/default.nix b/pkgs/development/python-modules/limnoria/default.nix
-index edc94e07471c..4c19f6e772c9 100644
---- a/pkgs/development/python-modules/limnoria/default.nix
-+++ b/pkgs/development/python-modules/limnoria/default.nix
-@@ -1,6 +1,7 @@
- {
-   lib,
+diff --git a/pkgs/development/python-modules/markdown-macros/default.nix b/pkgs/development/python-modules/markdown-macros/default.nix
+index cc524efb5aa1..aad691159b69 100644
+--- a/pkgs/development/python-modules/markdown-macros/default.nix
++++ b/pkgs/development/python-modules/markdown-macros/default.nix
+@@ -3,13 +3,14 @@
    buildPythonPackage,
+   fetchPypi,
+   fetchpatch,
 +  setuptools,
-   chardet,
-   cryptography,
-   feedparser,
-@@ -17,7 +18,7 @@
+   markdown,
+ }:
+ 
  buildPythonPackage rec {
-   pname = "limnoria";
-   version = "2024.5.30";
+   pname = "markdown-macros";
+   version = "0.1.2";
 -  format = "setuptools";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.6";
+   src = fetchPypi {
+     inherit pname version;
+@@ -27,10 +28,12 @@ buildPythonPackage rec {
+   ];
  
-@@ -26,7 +27,9 @@ buildPythonPackage rec {
-     hash = "sha256-uKJMeC1dXhQp1CGbtdnqmELFO64VWblhABGfpKHGCZQ=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     chardet
-     cryptography
-     feedparser
-@@ -40,7 +43,7 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace setup.py \
--      --replace "version=version" 'version="${version}"'
-+      --replace-fail "version=version" 'version="${version}"'
+   prePatch = ''
+-    substituteInPlace setup.py --replace "distribute" "setuptools"
++    substituteInPlace setup.py --replace-fail "distribute" "setuptools"
    '';
  
-   checkPhase = ''
+-  propagatedBuildInputs = [ markdown ];
++  build-system = [ setuptools ];
++
++  dependencies = [ markdown ];
+ 
+   doCheck = false;
+ 

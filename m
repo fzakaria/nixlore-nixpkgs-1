@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "delliottxyz" <delliottxyz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.influxdb-client: 1.44.0 -> 1.45.0
-Date: Mon, 12 Aug 2024 19:52:16 +0000
-Message-ID: <334157.merged.1723492336@nixpkgs.nixlore.dev>
-In-Reply-To: <334157@nixpkgs.nixlore.dev>
-References: <334157@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ddns-updater: 2.7.0 -> 2.6.1
+Date: Mon, 12 Aug 2024 19:53:19 +0000
+Message-ID: <334101.c2284795731@nixpkgs.nixlore.dev>
+In-Reply-To: <334101@nixpkgs.nixlore.dev>
+References: <334101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334157
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334101#issuecomment-2284795731
+X-GitHub-Login: delliottxyz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as dd342395a24d51886ce0fd7a454cac8fd43d6df2.
+PR should hopefully prevent this nonsense again.

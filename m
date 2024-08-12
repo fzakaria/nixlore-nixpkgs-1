@@ -1,38 +1,42 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 23/29] python311Packages.nameko: modernize
-Date: Mon, 12 Aug 2024 00:50:17 +0000
-Message-ID: <334019.patch.9e4692ca288a@nixpkgs.nixlore.dev>
+Subject: [PATCH 24/29] python311Packages.niworkflows: modernize
+Date: Mon, 12 Aug 2024 00:50:18 +0000
+Message-ID: <334019.patch.52e111e252db@nixpkgs.nixlore.dev>
 In-Reply-To: <334019@nixpkgs.nixlore.dev>
 References: <334019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/9e4692ca288ae3f03c9a6b65e3d97ae462551ab2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/52e111e252db4901945aa7c7bc4a600ba76f859d
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/nameko/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/niworkflows/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nameko/default.nix b/pkgs/development/python-modules/nameko/default.nix
-index b5d445c33f44..11730ac66487 100644
---- a/pkgs/development/python-modules/nameko/default.nix
-+++ b/pkgs/development/python-modules/nameko/default.nix
-@@ -32,12 +32,12 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/niworkflows/default.nix b/pkgs/development/python-modules/niworkflows/default.nix
+index d6eb920d36d4..1816cdbd20a3 100644
+--- a/pkgs/development/python-modules/niworkflows/default.nix
++++ b/pkgs/development/python-modules/niworkflows/default.nix
+@@ -40,16 +40,14 @@ buildPythonPackage rec {
+     hash = "sha256-29ZxLuKrvgCIOMMCUpi0HHhlNlgqUrUrSCiikwecmKw=";
    };
  
-   postPatch = ''
--    substituteInPlace setup.py --replace "path.py" "path"
-+    substituteInPlace setup.py --replace-fail "path.py" "path"
-   '';
+-  postPatch = ''
+-    substituteInPlace pyproject.toml --replace '"traits < 6.4"' '"traits"'
+-  '';
++  pythonRelaxDeps = [ "traits" ];
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+-  nativeBuildInputs = [
++  build-system = [
+     hatch-vcs
+     hatchling
+   ];
  
 -  propagatedBuildInputs = [
 +  dependencies = [
-     dnspython
-     eventlet
-     kombu
+     attrs
+     importlib-resources
+     jinja2

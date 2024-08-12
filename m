@@ -1,40 +1,15 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "pspeter" <pspeter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] imagemagick: 7.1.1-35 -> 7.1.1-36
-Date: Mon, 12 Aug 2024 20:27:40 +0000
-Message-ID: <334230.patch.688d0d21f51e@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] Merge pull request #331483 from torgeirsh/release-24.05
+Date: Mon, 12 Aug 2024 20:27:41 +0000
+Message-ID: <334230.patch.bf7434e56d38@nixpkgs.nixlore.dev>
 In-Reply-To: <334230@nixpkgs.nixlore.dev>
 References: <334230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/688d0d21f51e8febfea51cd500e5c7606f97c499
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/bf7434e56d3833d3469a8116e913380629ec95f7
 X-GitHub-Login: pspeter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/ImageMagick/ImageMagick/releases/tag/7.1.1-36
-(cherry picked from commit 948d7ba778d15784ece26deae70d4d46506726db)
----
- pkgs/applications/graphics/ImageMagick/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/applications/graphics/ImageMagick/default.nix b/pkgs/applications/graphics/ImageMagick/default.nix
-index 5309a161aff3..952a13726f7a 100644
---- a/pkgs/applications/graphics/ImageMagick/default.nix
-+++ b/pkgs/applications/graphics/ImageMagick/default.nix
-@@ -51,13 +51,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "imagemagick";
--  version = "7.1.1-35";
-+  version = "7.1.1-36";
- 
-   src = fetchFromGitHub {
-     owner = "ImageMagick";
-     repo = "ImageMagick";
-     rev = finalAttrs.version;
--    hash = "sha256-ac0xvCwwH/qsdewBAO6POcPY74kBPkcnW6ywVvnegKw=";
-+    hash = "sha256-Y/tj8IAhsCFK7Yd0MXZ8X6AOLxICyVOIaSaQveMf17k=";
-   };
- 
-   outputs = [ "out" "dev" "doc" ]; # bin/ isn't really big
+[nixlore: commit bf7434e56d3833d3469a8116e913380629ec95f7 is a merge and has no patch of its own.]

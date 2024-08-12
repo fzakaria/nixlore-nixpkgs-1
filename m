@@ -1,55 +1,52 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/28] python311Packages.aiolip: modernize
-Date: Mon, 12 Aug 2024 02:01:37 +0000
-Message-ID: <334030.patch.aa94f8c8cfc3@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/28] python311Packages.ambee: modernize
+Date: Mon, 12 Aug 2024 02:01:38 +0000
+Message-ID: <334030.patch.8b13d1ccb6b8@nixpkgs.nixlore.dev>
 In-Reply-To: <334030@nixpkgs.nixlore.dev>
 References: <334030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030/commits/aa94f8c8cfc3b43c7e9a8a131f22379cc1d46337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030/commits/8b13d1ccb6b897a681da8aabd60d5949e9f5f1b6
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiolip/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/ambee/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiolip/default.nix b/pkgs/development/python-modules/aiolip/default.nix
-index 5baebc529b02..06c23bc68bea 100644
---- a/pkgs/development/python-modules/aiolip/default.nix
-+++ b/pkgs/development/python-modules/aiolip/default.nix
-@@ -3,26 +3,29 @@
-   buildPythonPackage,
-   fetchFromGitHub,
-   pytestCheckHook,
-+  setuptools,
-   pythonOlder,
- }:
- 
- buildPythonPackage rec {
-   pname = "aiolip";
-   version = "1.1.6";
--  format = "setuptools";
+diff --git a/pkgs/development/python-modules/ambee/default.nix b/pkgs/development/python-modules/ambee/default.nix
+index 45dbce4ff1d4..91cf9f27b2e1 100644
+--- a/pkgs/development/python-modules/ambee/default.nix
++++ b/pkgs/development/python-modules/ambee/default.nix
+@@ -16,7 +16,7 @@ buildPythonPackage rec {
+   pname = "ambee";
+   version = "0.4.0";
+   disabled = pythonOlder "3.8";
+-  format = "pyproject";
 +  pyproject = true;
-   disabled = pythonOlder "3.5";
  
    src = fetchFromGitHub {
-     owner = "bdraco";
--    repo = pname;
-+    repo = "aiolip";
-     rev = version;
-     sha256 = "1bgmcl8q1p6f2xm3w2qylvla6vf6bd1p2hfwj4l8w6w0w04vr02g";
+     owner = "frenck";
+@@ -25,9 +25,9 @@ buildPythonPackage rec {
+     hash = "sha256-2wX2CLr6kdVw2AGPW6DmYI2OBfQFI/iWVorok2d3wx4=";
    };
  
-+  build-system = [ setuptools ];
-+
-   nativeCheckInputs = [ pytestCheckHook ];
+-  nativeBuildInputs = [ poetry-core ];
++  build-system = [ poetry-core ];
  
+-  propagatedBuildInputs = [
++  dependencies = [
+     aiohttp
+     yarl
+   ];
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
    postPatch = ''
--    substituteInPlace setup.py --replace "'pytest-runner'," ""
-+    substituteInPlace setup.py --replace-fail "'pytest-runner'," ""
+     # Upstream doesn't set a version for the pyproject.toml
+     substituteInPlace pyproject.toml \
+-      --replace "0.0.0" "${version}"
++      --replace-fail "0.0.0" "${version}"
    '';
  
-   pythonImportsCheck = [ "aiolip" ];
+   pythonImportsCheck = [ "ambee" ];

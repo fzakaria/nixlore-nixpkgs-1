@@ -1,44 +1,18 @@
-From: "meditans" <meditans@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Tabby (ai coding assistant) segmentation fault
-Date: Mon, 12 Aug 2024 10:17:04 +0000
-Message-ID: <333538.c2283587135@nixpkgs.nixlore.dev>
-In-Reply-To: <333538@nixpkgs.nixlore.dev>
-References: <333538@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] casadi: build on darwin
+Date: Mon, 12 Aug 2024 11:08:03 +0000
+Message-ID: <333314.c2283678176@nixpkgs.nixlore.dev>
+In-Reply-To: <333314@nixpkgs.nixlore.dev>
+References: <333314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333538#issuecomment-2283587135
-X-GitHub-Login: meditans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333314#issuecomment-2283678176
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree with @wsxiaoys on this, also because since we already have `ollama` packaged in nix as a daemon, it's very easy to just offload the inference part to that. In fact, locally, I built tabby with the flake below, and I'm relying on ollama for inference via tabby's configuration option.
-```nix
-{
-  description = "tabbyML build";
+@doronbehar : thanks a lot for your review !
+I think I addressed every point. 
 
-  inputs = {
-    nixpkgs.url = "nixpkgs/nixos-unstable";
-  };
-
-  outputs =
-    { self, nixpkgs }:
-    let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system; };
-    in
-    {
-      devShells.${system}.default = pkgs.mkShell {
-        buildInputs = with pkgs; [
-          rustc
-          cargo
-          protobuf
-          sqlite
-          graphviz
-          openssl.dev
-          pkg-config
-        ];
-      };
-    };
-}
-```
+nixpkgs-review new results should be posted soon on aarch64-darwin & x86_64-linux.

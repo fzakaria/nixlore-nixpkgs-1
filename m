@@ -1,67 +1,59 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/28] python311Packages.eiswarnung: modernize
-Date: Mon, 12 Aug 2024 02:01:54 +0000
-Message-ID: <334030.patch.8d6345577a61@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/28] python311Packages.entrance: modernize
+Date: Mon, 12 Aug 2024 02:01:55 +0000
+Message-ID: <334030.patch.0b0107407342@nixpkgs.nixlore.dev>
 In-Reply-To: <334030@nixpkgs.nixlore.dev>
 References: <334030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030/commits/8d6345577a61cf173711de7ae9a755023dd26869
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030/commits/0b0107407342ee4f2ec16077c131723c285a76ee
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/eiswarnung/default.nix          | 14 ++++++++------
- 1 file changed, 8 insertions(+), 6 deletions(-)
+ pkgs/development/python-modules/entrance/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/eiswarnung/default.nix b/pkgs/development/python-modules/eiswarnung/default.nix
-index 0806d423a4b8..ff5fb07f11c0 100644
---- a/pkgs/development/python-modules/eiswarnung/default.nix
-+++ b/pkgs/development/python-modules/eiswarnung/default.nix
-@@ -6,6 +6,7 @@
-   fetchFromGitHub,
-   poetry-core,
-   pytest-asyncio,
-+  pytest-cov-stub,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/entrance/default.nix b/pkgs/development/python-modules/entrance/default.nix
+index 121c57a89106..960e629d1474 100644
+--- a/pkgs/development/python-modules/entrance/default.nix
++++ b/pkgs/development/python-modules/entrance/default.nix
+@@ -4,6 +4,7 @@
+   buildPythonPackage,
    pythonOlder,
-   pytz,
-@@ -15,7 +16,7 @@
+   routerFeatures,
++  setuptools,
+   janus,
+   ncclient,
+   paramiko,
+@@ -18,7 +19,7 @@ let
+     if routerFeatures then
+       {
+         prePatch = ''
+-          substituteInPlace ./setup.py --replace "extra_deps = []" "extra_deps = router_feature_deps"
++          substituteInPlace ./setup.py --replace-fail "extra_deps = []" "extra_deps = router_feature_deps"
+         '';
+         extraBuildInputs = [
+           janus
+@@ -36,7 +37,7 @@ in
  buildPythonPackage rec {
-   pname = "eiswarnung";
-   version = "2.0.0";
--  format = "pyproject";
+   pname = "entrance";
+   version = "1.1.20";
+-  format = "setuptools";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.11";
- 
-@@ -30,14 +31,14 @@ buildPythonPackage rec {
- 
-   postPatch = ''
-     substituteInPlace pyproject.toml \
--      --replace '"0.0.0"' '"${version}"' \
--      --replace 'addopts = "--cov"' "" \
--      --replace 'pytz = ">=2022.7.1,<2024.0.0"' 'pytz = "*"'
-+      --replace-fail '"0.0.0"' '"${version}"'
-   '';
- 
--  nativeBuildInputs = [ poetry-core ];
-+  pythonRelaxDeps = [ "pytz" ];
+   src = fetchPypi {
+     inherit pname version;
+@@ -49,7 +50,9 @@ buildPythonPackage rec {
+   # No useful tests
+   doCheck = false;
  
 -  propagatedBuildInputs = [
-+  build-system = [ poetry-core ];
++  build-system = [ setuptools ];
 +
 +  dependencies = [
-     aiohttp
-     pytz
-     yarl
-@@ -46,6 +47,7 @@ buildPythonPackage rec {
-   nativeCheckInputs = [
-     aresponses
-     pytest-asyncio
-+    pytest-cov-stub
-     pytestCheckHook
-   ];
- 
+     pyyaml
+     sanic
+   ] ++ opts.extraBuildInputs;

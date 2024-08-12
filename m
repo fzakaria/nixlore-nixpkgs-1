@@ -1,25 +1,17 @@
-From: "cab404" <cab404@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] quodlibet: fix build; python.senf: init at 1.5.0
-Date: Mon, 12 Aug 2024 15:19:43 +0000
-Message-ID: <333086.rc1713977688@nixpkgs.nixlore.dev>
-In-Reply-To: <333086.rc1713952349@nixpkgs.nixlore.dev>
-References: <333086@nixpkgs.nixlore.dev> <333086.rc1713952349@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] hyprland: 0.41.2 -> 0.42.0; aquamarine: 0.2.0 -> 0.3.1
+Date: Mon, 12 Aug 2024 15:24:47 +0000
+Message-ID: <333074.c2284277419@nixpkgs.nixlore.dev>
+In-Reply-To: <333074@nixpkgs.nixlore.dev>
+References: <333074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333086#discussion_r1713977688
-X-GitHub-Login: cab404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333074#issuecomment-2284277419
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/audio/quodlibet/default.nix b/pkgs/applications/audio/quodlibet/default.nix
-> @@ -46,7 +45,7 @@
->    xvfb-run,
->  }:
->  
-> -python3.pkgs.buildPythonApplication rec {
-> +python3.pkgs.buildPythonApplication {
->    pname = "quodlibet${tag}";
->    version = "4.6.0";
+@NixOS/nixpkgs-merge-bot merge
 
-yeah, nice catch!
+I wonder if the merge queue is implemented

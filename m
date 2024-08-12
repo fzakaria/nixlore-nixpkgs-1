@@ -1,27 +1,22 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "geraldog" <geraldog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] autoPatchelfHook: add keep_libc flag
-Date: Mon, 12 Aug 2024 21:56:39 +0000
-Message-ID: <332617.rc1714410138@nixpkgs.nixlore.dev>
-In-Reply-To: <332617.patch.fffe7afc229f@nixpkgs.nixlore.dev>
-References: <332617@nixpkgs.nixlore.dev> <332617.patch.fffe7afc229f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add aiosonic and onecache dependency
+Date: Mon, 12 Aug 2024 22:48:00 +0000
+Message-ID: <332808.c2285028051@nixpkgs.nixlore.dev>
+In-Reply-To: <332808@nixpkgs.nixlore.dev>
+References: <332808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332617#discussion_r1714410138
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#issuecomment-2285028051
+X-GitHub-Login: geraldog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/setup-hooks/auto-patchelf.py b/pkgs/build-support/setup-hooks/auto-patchelf.py
-> @@ -267,16 +267,21 @@ def auto_patchelf_file(path: Path, runtime_deps: list[Path], append_rpaths: list
-> [...]
-> +            is_libc = (libc_lib / candidate).is_file()
-> +
->              if candidate.is_absolute() and candidate.is_file():
->                  was_found = True
->                  break
-> +            elif is_libc and not keep_libc:
-> +                was_found = True
-> +                break
+> > > I tried your suggestion with enabling `__darwinAllowLocalNetworking = true;`. This works and allows to more test to run on `darwin`. So I'm fine adding this again 👍
+> > 
+> > 
+> > Great to hear. I'm on Linux by the way and I don't think the tests that require local networking need to be disabled for Linux either - I'd guess local networking is enabled by default on Linux, it's just Darwin that needs that line to permit local networking.
+> 
+> Mmh, the tests had to be disabled on my system to not fail on NixOS (x86_64-linux)
 
-Can you add to the comment above to include this condition?
+Hmm, thank you for the information and for the guidance so far.

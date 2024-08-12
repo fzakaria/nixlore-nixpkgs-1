@@ -1,59 +1,62 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/28] python311Packages.acme-tiny: modernize
-Date: Mon, 12 Aug 2024 02:01:35 +0000
-Message-ID: <334030.patch.c79d2d8a7500@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/28] python311Packages.adb-enhanced: modernize
+Date: Mon, 12 Aug 2024 02:01:36 +0000
+Message-ID: <334030.patch.5cf2740f074c@nixpkgs.nixlore.dev>
 In-Reply-To: <334030@nixpkgs.nixlore.dev>
 References: <334030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030/commits/c79d2d8a7500cf93f53a1e9b24a8d4ed0dcd5fef
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030/commits/5cf2740f074c20fc589044621700dcbda29b24fb
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/acme-tiny/default.nix           | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+ .../python-modules/adb-enhanced/default.nix           | 11 +++++++----
+ 1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/acme-tiny/default.nix b/pkgs/development/python-modules/acme-tiny/default.nix
-index c0ddb81a1920..368bb2cc2f85 100644
---- a/pkgs/development/python-modules/acme-tiny/default.nix
-+++ b/pkgs/development/python-modules/acme-tiny/default.nix
-@@ -2,6 +2,7 @@
-   lib,
+diff --git a/pkgs/development/python-modules/adb-enhanced/default.nix b/pkgs/development/python-modules/adb-enhanced/default.nix
+index 7ef10347207c..ad33e08ef8a9 100644
+--- a/pkgs/development/python-modules/adb-enhanced/default.nix
++++ b/pkgs/development/python-modules/adb-enhanced/default.nix
+@@ -3,6 +3,7 @@
    buildPythonPackage,
-   fetchPypi,
+   docopt,
+   fetchFromGitHub,
 +  setuptools,
-   setuptools-scm,
-   fusepy,
-   fuse,
-@@ -11,7 +12,7 @@
+   jdk11,
+   psutil,
+   pythonOlder,
+@@ -11,25 +12,27 @@
  buildPythonPackage rec {
-   pname = "acme-tiny";
-   version = "5.0.1";
+   pname = "adb-enhanced";
+   version = "2.5.24";
 -  format = "setuptools";
 +  pyproject = true;
  
-   src = fetchPypi {
-     inherit pname version;
-@@ -19,12 +20,15 @@ buildPythonPackage rec {
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "ashishb";
+-    repo = pname;
++    repo = "adb-enhanced";
+     rev = "refs/tags/${version}";
+     hash = "sha256-0HxeL6VGM+HTiAxs3NFRcEFbmH9q+0/pJdGyF1hl4hU=";
    };
  
-   patchPhase = ''
--    substituteInPlace acme_tiny.py --replace '"openssl"' '"${openssl.bin}/bin/openssl"'
--    substituteInPlace tests/test_module.py --replace '"openssl"' '"${openssl.bin}/bin/openssl"'
--    substituteInPlace tests/utils.py --replace /etc/ssl/openssl.cnf ${openssl.out}/etc/ssl/openssl.cnf
-+    substituteInPlace acme_tiny.py --replace-fail '"openssl"' '"${openssl.bin}/bin/openssl"'
-+    substituteInPlace tests/test_module.py --replace-fail '"openssl"' '"${openssl.bin}/bin/openssl"'
-+    substituteInPlace tests/utils.py --replace-fail /etc/ssl/openssl.cnf ${openssl.out}/etc/ssl/openssl.cnf
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     psutil
+     docopt
+   ];
+ 
+   postPatch = ''
+     substituteInPlace adbe/adb_enhanced.py \
+-      --replace "cmd = 'java" "cmd = '${jdk11}/bin/java"
++      --replace-fail "cmd = 'java" "cmd = '${jdk11}/bin/java"
    '';
  
--  buildInputs = [ setuptools-scm ];
-+  build-system = [
-+    setuptools
-+    setuptools-scm
-+  ];
- 
-   nativeCheckInputs = [
-     fusepy
+   # Disable tests because they require a dedicated Android emulator

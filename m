@@ -1,58 +1,53 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/5] python311Packages.oslo-config: 9.4.0 -> 9.5.0
-Date: Mon, 12 Aug 2024 22:01:21 +0000
-Message-ID: <334247.patch.0ecfa2b92131@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/5] python311Packages.oslo-log: 6.0.0 -> 6.1.1
+Date: Mon, 12 Aug 2024 22:01:22 +0000
+Message-ID: <334247.patch.3367e5dca249@nixpkgs.nixlore.dev>
 In-Reply-To: <334247@nixpkgs.nixlore.dev>
 References: <334247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334247/commits/0ecfa2b92131ed9c6d45bfef32f0cb129582d708
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334247/commits/3367e5dca2495c48dff373f9ab241a85a1b9f07f
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openstack/oslo.config/compare/9.4.0...9.5.0
+https://github.com/openstack/oslo.log/compare/6.0.0...6.1.1
 ---
- .../python-modules/oslo-config/default.nix            | 11 +++++++----
+ pkgs/development/python-modules/oslo-log/default.nix | 11 +++++++----
  1 file changed, 7 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/oslo-config/default.nix b/pkgs/development/python-modules/oslo-config/default.nix
-index 172c7a56b9a7..c799b6c67f30 100644
---- a/pkgs/development/python-modules/oslo-config/default.nix
-+++ b/pkgs/development/python-modules/oslo-config/default.nix
-@@ -9,19 +9,20 @@
-   pyyaml,
-   requests,
-   rfc3986,
+diff --git a/pkgs/development/python-modules/oslo-log/default.nix b/pkgs/development/python-modules/oslo-log/default.nix
+index 736267272ef1..7f0944134f18 100644
+--- a/pkgs/development/python-modules/oslo-log/default.nix
++++ b/pkgs/development/python-modules/oslo-log/default.nix
+@@ -14,22 +14,25 @@
+   python-dateutil,
+   pytestCheckHook,
+   pythonOlder,
 +  setuptools,
-   stevedore,
-   callPackage,
  }:
  
  buildPythonPackage rec {
-   pname = "oslo-config";
--  version = "9.4.0";
+   pname = "oslo-log";
+-  version = "6.0.0";
 -  format = "setuptools";
-+  version = "9.5.0";
++  version = "6.1.1";
 +  pyproject = true;
  
-   src = fetchPypi {
-     pname = "oslo.config";
-     inherit version;
--    hash = "sha256-NbEaZhtgjttQMF2tkeTjCBnZDveUt9fbpb2LLvLrjA0=";
-+    hash = "sha256-qlAARIhrbFX3ZXfLWpNJKkWWxfkoM3Z2DqeFLMScmaM=";
-   };
+   disabled = pythonOlder "3.8";
  
-   postPatch = ''
-@@ -30,7 +31,9 @@ buildPythonPackage rec {
-     rm test-requirements.txt
-   '';
+   src = fetchPypi {
+     pname = "oslo.log";
+     inherit version;
+-    hash = "sha256-ifDW+iy6goH4m1CKf+Sb+5far1XFJ4GH1FowaZceaH8=";
++    hash = "sha256-41oSz+TK0T/7Cu2pn8yiCnBdD2lKhMLvewe0WWD4j7Q=";
+   };
  
 -  propagatedBuildInputs = [
 +  build-system = [ setuptools ];
 +
 +  dependencies = [
-     debtcollector
-     netaddr
-     oslo-i18n
+     oslo-config
+     oslo-context
+     oslo-serialization

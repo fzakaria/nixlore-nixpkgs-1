@@ -1,15 +1,34 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "offby0point5" <offby0point5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] acme: fix test
-Date: Mon, 12 Aug 2024 13:01:16 +0000
-Message-ID: <334121.merged.1723467676@nixpkgs.nixlore.dev>
-In-Reply-To: <334121@nixpkgs.nixlore.dev>
-References: <334121@nixpkgs.nixlore.dev>
+Subject: Package request: wireguard-ui
+Date: Mon, 12 Aug 2024 13:04:43 +0000
+Message-ID: <334129@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334121
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334129
+X-GitHub-Login: offby0point5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0ed621ef5de3bcc34bfb09a81d8ad68139fbe56c.
+**Project description**
+
+Web application that generates WireGuard configurations for server and clients.
+It  also includes a Wake-on-LAN feature for hosts in the servers network.
+Written in Go.
+
+**Metadata**
+
+* homepage URL: https://github.com/ngoduykhanh/wireguard-ui
+* source URL: https://github.com/ngoduykhanh/wireguard-ui
+* license: mit
+* platforms: linux, darwin, (bsd)
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334129

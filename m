@@ -1,57 +1,49 @@
-From: "Flakebi" <flakebi@t-online.de>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.captcha: 0.5.0 -> 0.6.0
-Date: Mon, 12 Aug 2024 12:29:19 +0000
-Message-ID: <334125.patch.ab756849c09c@nixpkgs.nixlore.dev>
-In-Reply-To: <334125@nixpkgs.nixlore.dev>
-References: <334125@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_meme-bingo-web:_1.0.1_=E2=86=92_1.1.0?=
+Date: Mon, 12 Aug 2024 12:29:22 +0000
+Message-ID: <334126@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334125/commits/ab756849c09c35312bbb8d595fb64cf443e9ac7d
-X-GitHub-Login: Flakebi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334126
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also build with pyproject and fix other remarks.
----
- .../python-modules/captcha/default.nix           | 16 +++++++++-------
- 1 file changed, 9 insertions(+), 7 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/captcha/default.nix b/pkgs/development/python-modules/captcha/default.nix
-index fae80969824c..b7d7e55ad4e2 100644
---- a/pkgs/development/python-modules/captcha/default.nix
-+++ b/pkgs/development/python-modules/captcha/default.nix
-@@ -5,24 +5,26 @@
-   buildPythonPackage,
-   pillow,
-   pytestCheckHook,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "captcha";
--  version = "0.5.0";
-+  version = "0.6.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
--  format = "setuptools";
--
-   src = fetchFromGitHub {
-     owner = "lepture";
--    repo = pname;
--    rev = "v${version}";
--    hash = "sha256-TPPuf0BRZPSHPSF0HuGxhjhoSyZQ7r86kSjkrztgZ5w=";
-+    repo = "captcha";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-5d5gts+BXS5OKVziR9cLczsD2QMXZ/n31sPEq+gPlxk=";
-   };
- 
--  propagatedBuildInputs = [ pillow ];
-+  dependencies = [ pillow ];
-+
-+  nativeBuildInputs = [ setuptools ];
- 
-   pythonImportsCheck = [ "captcha" ];
- 
+Updated to 1.1.0 to fix build error on Rust 1.80.1.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334126
+base-commit: 2d8b5bc8b35dd0c61f8254ebf5102ef861ae574e

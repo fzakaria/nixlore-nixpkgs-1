@@ -1,49 +1,37 @@
-From: "Adam Stephens" <adam@valkor.net>
+From: "hlad" <hladma@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 027/100] forgejo: 7.0.5 -> 7.0.6
-Date: Mon, 12 Aug 2024 20:27:33 +0000
-Message-ID: <334230.patch.d924c79a8eb9@nixpkgs.nixlore.dev>
+Subject: [PATCH 028/100] gajim: 1.9.2 -> 1.9.3
+Date: Mon, 12 Aug 2024 20:27:34 +0000
+Message-ID: <334230.patch.05405724efa1@nixpkgs.nixlore.dev>
 In-Reply-To: <334230@nixpkgs.nixlore.dev>
 References: <334230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/d924c79a8eb9fa7d81e6b3b8927c2bf24dc361a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/05405724efa137a0b899cce5ab4dde463b4fd30b
 X-GitHub-Login: pspeter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://codeberg.org/forgejo/forgejo/src/commit/3d3ddd7704714be330d7039115a2d699a7525289/RELEASE-NOTES.md#7-0-6
+(cherry picked from commit b9b694e40f70b1555674ebb560582b10017d5507)
 ---
- pkgs/by-name/fo/forgejo/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../networking/instant-messengers/gajim/default.nix           | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/fo/forgejo/package.nix b/pkgs/by-name/fo/forgejo/package.nix
-index 6d5b3a3dc878..fc26472096f1 100644
---- a/pkgs/by-name/fo/forgejo/package.nix
-+++ b/pkgs/by-name/fo/forgejo/package.nix
-@@ -25,7 +25,7 @@ let
-     pname = "forgejo-frontend";
-     inherit (forgejo) src version;
+diff --git a/pkgs/applications/networking/instant-messengers/gajim/default.nix b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+index 35f2bb3bf812..c596cbc68b0c 100644
+--- a/pkgs/applications/networking/instant-messengers/gajim/default.nix
++++ b/pkgs/applications/networking/instant-messengers/gajim/default.nix
+@@ -21,11 +21,11 @@
  
--    npmDepsHash = "sha256-Nu9aOjJpEAuCWWnJfZXy/GayiUDiyc3hOu6Bx7GxfxA=";
-+    npmDepsHash = "sha256-OqtYRjftwGxgW1JgMxyWd+9DndpEkd3LdQHSECc40yU=";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "gajim";
+-  version = "1.9.2";
++  version = "1.9.3";
  
-     patches = [
-       ./package-json-npm-build-frontend.patch
-@@ -40,14 +40,14 @@ let
- in
- buildGoModule rec {
-   pname = "forgejo";
--  version = "7.0.5";
-+  version = "7.0.6";
- 
-   src = fetchFromGitea {
-     domain = "codeberg.org";
-     owner = "forgejo";
-     repo = "forgejo";
-     rev = "v${version}";
--    hash = "sha256-Y/Ita5dr3COACffAIAjcqHHcdKiUWWEb/f/MPzMG200=";
-+    hash = "sha256-Y8H85HMKnzNSXnrLOxhzOBSfedivGvcQ3MOAp31Kvno=";
+   src = fetchurl {
+     url = "https://gajim.org/downloads/${lib.versions.majorMinor version}/gajim-${version}.tar.gz";
+-    hash = "sha256-nxSYXVliK+x3RbaXxZ2MA2PZ3bX6UYyctCKNCcdqPDM=";
++    hash = "sha256-TxWyUDoBvscKa2ogPrFlzLC2q+5RMyMnAiOpQdpFP4M=";
    };
  
-   vendorHash = "sha256-hfbNyCQMQzDzJxFc2MPAR4+v/qNcnORiQNbwbbIA4Nw=";
+   format = "pyproject";

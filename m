@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] rocmPackages.rocm-docs-core: 0.34.0 -> 1.11.0
-Date: Sun, 04 Aug 2024 08:18:35 +0000
-Message-ID: <277582.c2267422669@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2024 07:03:35 +0000
+Message-ID: <277582.c2283240811@nixpkgs.nixlore.dev>
 In-Reply-To: <277582@nixpkgs.nixlore.dev>
 References: <277582@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277582#issuecomment-2267422669
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/277582#issuecomment-2283240811
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for rocmPackages.rocm-docs-core is: https://github.com/ROCm/rocm-d
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/ROCm/rocm-docs-core/releases/tag/v1.6.1)
+- [Release on GitHub](https://github.com/ROCm/rocm-docs-core/releases/tag/v1.6.2)
 
-- [Compare changes on GitHub](https://github.com/ROCm/rocm-docs-core/compare/v0.34.0...v1.6.1)
+- [Compare changes on GitHub](https://github.com/ROCm/rocm-docs-core/compare/v0.34.0...v1.6.2)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for rocmPackages.rocm-docs-core is: https://github.com/ROCm/rocm-d
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 1.6.1 with grep in /nix/store/083dl5zq20v6ndjzmrd3z67536pwramz-python3.12-rocm-docs-core-1.6.1
-- found 1.6.1 in filename of file in /nix/store/083dl5zq20v6ndjzmrd3z67536pwramz-python3.12-rocm-docs-core-1.6.1
+- found 1.6.2 with grep in /nix/store/cacf3inxqwipbj5qj0v38v07kgmzc5vj-python3.12-rocm-docs-core-1.6.2
+- found 1.6.2 in filename of file in /nix/store/cacf3inxqwipbj5qj0v38v07kgmzc5vj-python3.12-rocm-docs-core-1.6.2
 
 ---
 
@@ -56,7 +56,7 @@ rocmPackages_6.rocm-docs-core
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/083dl5zq20v6ndjzmrd3z67536pwramz-python3.12-rocm-docs-core-1.6.1 \
+nix-store -r /nix/store/cacf3inxqwipbj5qj0v38v07kgmzc5vj-python3.12-rocm-docs-core-1.6.2 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -68,16 +68,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A rocmPackages.rocm-docs-core https://github.com/r-ryantm/nixpkgs/archive/d3ea3f1734433cee99ccb5b2d111baed4098b74e.tar.gz
+nix-build -A rocmPackages.rocm-docs-core https://github.com/r-ryantm/nixpkgs/archive/de13c0d8ee72c4c6df5193ac791353adc9a75fed.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/d3ea3f1734433cee99ccb5b2d111baed4098b74e#rocmPackages.rocm-docs-core
+nix build github:r-ryantm/nixpkgs/de13c0d8ee72c4c6df5193ac791353adc9a75fed#rocmPackages.rocm-docs-core
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/083dl5zq20v6ndjzmrd3z67536pwramz-python3.12-rocm-docs-core-1.6.1
-ls -la /nix/store/083dl5zq20v6ndjzmrd3z67536pwramz-python3.12-rocm-docs-core-1.6.1/bin
+ls -la /nix/store/cacf3inxqwipbj5qj0v38v07kgmzc5vj-python3.12-rocm-docs-core-1.6.2
+ls -la /nix/store/cacf3inxqwipbj5qj0v38v07kgmzc5vj-python3.12-rocm-docs-core-1.6.2/bin
 ```
 ---
 
@@ -102,3 +102,10 @@ Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixp
 ###### Maintainer pings
 
 cc @Madouura @Flakebi @mschwaig for [testing](https://github.com/ryantm/nixpkgs-update/blob/main/doc/nixpkgs-maintainer-faq.md#r-ryantm-opened-a-pr-for-my-package-what-do-i-do).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc

@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ddns-updater: 2.7.0 -> 2.6.1
-Date: Mon, 12 Aug 2024 18:43:47 +0000
-Message-ID: <334101.merged.1723488227@nixpkgs.nixlore.dev>
-In-Reply-To: <334101@nixpkgs.nixlore.dev>
-References: <334101@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] ledger-autosync: fix build with Python 3.12 and don't propagate ledger and hledger
+Date: Mon, 12 Aug 2024 18:44:28 +0000
+Message-ID: <334202.c2284685933@nixpkgs.nixlore.dev>
+In-Reply-To: <334202@nixpkgs.nixlore.dev>
+References: <334202@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334101
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334202#issuecomment-2284685933
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1e0e05b9460f977290625cfe8b898594ee780058.
+What do we need 3.11 for here? Upstream doesn’t actually mention nose at all, so I was hoping we could keep this running on 3.12 and move it over to `pytestCheckHook`.

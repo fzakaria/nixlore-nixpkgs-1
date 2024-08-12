@@ -1,20 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "paparodeo" <paparodeo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gallia: 1.7.0 -> 1.8.0
-Date: Mon, 12 Aug 2024 20:06:37 +0000
-Message-ID: <334217.c2284816692@nixpkgs.nixlore.dev>
-In-Reply-To: <334217@nixpkgs.nixlore.dev>
-References: <334217@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [staging-next] qt6.qtdeclarative: slightly less bad hack to make it build on Darwin again
+Date: Mon, 12 Aug 2024 20:08:16 +0000
+Message-ID: <334087.c2284819259@nixpkgs.nixlore.dev>
+In-Reply-To: <334087@nixpkgs.nixlore.dev>
+References: <334087@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334217#issuecomment-2284816692
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334087#issuecomment-2284819259
+X-GitHub-Login: paparodeo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334217` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> > FWIW i was unable to reproduce on x64 darwin (big sur) building with and without the sandbox enabled.
+> 
+> Might be on the wrong branch? This is targeting staging-next. https://hydra.nixos.org/eval/1808219?filter=qt6.qtdeclarative&compare=1808209&full=
 
-  2 packages built:
-
-- gallia
-- gallia.dist
+i did check i was on staging-next and that the cmake changes were in the tree i was using. will double check once i have access to the machine later.

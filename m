@@ -1,27 +1,15 @@
-From: "ornicar" <ornicar@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Stockfish update: 16 -> 16.1
-Date: Mon, 12 Aug 2024 13:14:37 +0000
-Message-ID: <333634.rc1713747468@nixpkgs.nixlore.dev>
-In-Reply-To: <333634.rc1713411677@nixpkgs.nixlore.dev>
-References: <333634@nixpkgs.nixlore.dev> <333634.rc1713411677@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: fprintd
+Date: Mon, 12 Aug 2024 13:30:16 +0000
+Message-ID: <333946.c2284002148@nixpkgs.nixlore.dev>
+In-Reply-To: <333946@nixpkgs.nixlore.dev>
+References: <333946@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333634#discussion_r1713747468
-X-GitHub-Login: ornicar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333946#issuecomment-2284002148
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/games/stockfish/default.nix b/pkgs/games/stockfish/default.nix
-> @@ -11,29 +11,38 @@ let
-> [...]
-> +    sha256 = "sha256-xTtjfJgEHF0SQT9Fw/9RLZA0Quh00jrIbihr7IYCm2U=";
->    };
->  
->    postUnpack = ''
->      sourceRoot+=/src
-> -    echo ${nnue}
-> -    cp "${nnue}" "$sourceRoot/${nnueFile}"
-> +    echo ${nnueBig}
-
-done!
+Is it possible for us to skip this specific test? I've had fprintd fail to build multiple times because of flakey tests and it's getting quite annoying.

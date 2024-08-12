@@ -1,34 +1,17 @@
-From: "offby0point5" <offby0point5@users.noreply.github.com>
+From: "nim65s" <nim65s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: wireguard-ui
-Date: Mon, 12 Aug 2024 13:04:43 +0000
-Message-ID: <334129@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.pinocchio: fix strict deps
+Date: Mon, 12 Aug 2024 13:05:07 +0000
+Message-ID: <334116.c2283933475@nixpkgs.nixlore.dev>
+In-Reply-To: <334116@nixpkgs.nixlore.dev>
+References: <334116@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334129
-X-GitHub-Login: offby0point5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334116#issuecomment-2283933475
+X-GitHub-Login: nim65s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+The issue comes from `  /nix/store/ags5qrlnil2vmmc06bvxdfm0ks0ys1kl-python3.11-eigenpy-3.7.0-dev/lib/cmake/eigenpy/eigenpyConfig.cmake:146 (FINDPYTHON)`, so maybe we should propagate from there ?
 
-Web application that generates WireGuard configurations for server and clients.
-It  also includes a Wake-on-LAN feature for hosts in the servers network.
-Written in Go.
-
-**Metadata**
-
-* homepage URL: https://github.com/ngoduykhanh/wireguard-ui
-* source URL: https://github.com/ngoduykhanh/wireguard-ui
-* license: mit
-* platforms: linux, darwin, (bsd)
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/334129
+Otherwise I guess we would have to do this on every reverse dep of eigenpy, ie. hpp-fcl, pinocchio, example-robot-data, crocoddyl, and more to come.

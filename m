@@ -1,53 +1,53 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/29] python311Packages.markdown-macros: modernize
-Date: Mon, 12 Aug 2024 00:50:09 +0000
-Message-ID: <334019.patch.2571cbf3bac3@nixpkgs.nixlore.dev>
+Subject: [PATCH 16/29] python311Packages.marshmallow-polyfield: modernize
+Date: Mon, 12 Aug 2024 00:50:10 +0000
+Message-ID: <334019.patch.cdfe7cc796c9@nixpkgs.nixlore.dev>
 In-Reply-To: <334019@nixpkgs.nixlore.dev>
 References: <334019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/2571cbf3bac3cf85d080b28384b0de6ab70d2fa7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/cdfe7cc796c94706d2b7db35fed03b5f23f542a6
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/markdown-macros/default.nix           | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ .../marshmallow-polyfield/default.nix             | 15 +++++++--------
+ 1 file changed, 7 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/markdown-macros/default.nix b/pkgs/development/python-modules/markdown-macros/default.nix
-index cc524efb5aa1..aad691159b69 100644
---- a/pkgs/development/python-modules/markdown-macros/default.nix
-+++ b/pkgs/development/python-modules/markdown-macros/default.nix
-@@ -3,13 +3,14 @@
-   buildPythonPackage,
-   fetchPypi,
-   fetchpatch,
-+  setuptools,
-   markdown,
+diff --git a/pkgs/development/python-modules/marshmallow-polyfield/default.nix b/pkgs/development/python-modules/marshmallow-polyfield/default.nix
+index 0852091f4774..28fea8cedaf6 100644
+--- a/pkgs/development/python-modules/marshmallow-polyfield/default.nix
++++ b/pkgs/development/python-modules/marshmallow-polyfield/default.nix
+@@ -5,6 +5,7 @@
+   marshmallow,
+   pythonOlder,
+   pytestCheckHook,
++  pytest-cov-stub,
+   setuptools,
  }:
  
- buildPythonPackage rec {
-   pname = "markdown-macros";
-   version = "0.1.2";
--  format = "setuptools";
-+  pyproject = true;
+@@ -22,16 +23,14 @@ buildPythonPackage rec {
+     hash = "sha256-jbpeyih2Ccw1Rk+QcXRO9AfN5B/DhZmxa/M6FzXHqqs=";
+   };
  
-   src = fetchPypi {
-     inherit pname version;
-@@ -27,10 +28,12 @@ buildPythonPackage rec {
-   ];
- 
-   prePatch = ''
--    substituteInPlace setup.py --replace "distribute" "setuptools"
-+    substituteInPlace setup.py --replace-fail "distribute" "setuptools"
-   '';
- 
--  propagatedBuildInputs = [ markdown ];
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "--cov=marshmallow_polyfield" ""
+-  '';
 +  build-system = [ setuptools ];
-+
-+  dependencies = [ markdown ];
  
-   doCheck = false;
+-  nativeBuildInputs = [ setuptools ];
++  dependencies = [ marshmallow ];
+ 
+-  propagatedBuildInputs = [ marshmallow ];
+-
+-  nativeCheckInputs = [ pytestCheckHook ];
++  nativeCheckInputs = [
++    pytestCheckHook
++    pytest-cov-stub
++  ];
+ 
+   pythonImportsCheck = [ "marshmallow" ];
  

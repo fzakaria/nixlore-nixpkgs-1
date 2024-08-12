@@ -1,17 +1,17 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cassandra cqlsh is not working
-Date: Mon, 12 Aug 2024 18:40:28 +0000
-Message-ID: <329864.c2284678042@nixpkgs.nixlore.dev>
-In-Reply-To: <329864@nixpkgs.nixlore.dev>
-References: <329864@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sonar-scanner-cli: 4.7.0.2747 -> 6.2.1.4610
+Date: Mon, 12 Aug 2024 21:33:22 +0000
+Message-ID: <329764.c2284943861@nixpkgs.nixlore.dev>
+In-Reply-To: <329764@nixpkgs.nixlore.dev>
+References: <329764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329864#issuecomment-2284678042
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329764#issuecomment-2284943861
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Suggest you use `wrapPythonPrograms` for `cqlsh` instead of plain `wrapProgram`, and supply the `cassandra-driver` in its pythonpath - grep nixpkgs to see usage examples.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Though I suggest taking note of the dependency footprint the `cassandra-driver` package will add to this.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4396

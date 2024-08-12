@@ -1,21 +1,27 @@
-From: "lasandell" <lasandell@users.noreply.github.com>
+From: "csarn" <csarn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/sdrplay: blacklist conflicting kernel modules
-Date: Sat, 10 Aug 2024 20:38:01 +0000
-Message-ID: <267173.r2231685553@nixpkgs.nixlore.dev>
-In-Reply-To: <267173@nixpkgs.nixlore.dev>
-References: <267173@nixpkgs.nixlore.dev>
+Subject: Re: localectl list-locales has empty output
+Date: Mon, 12 Aug 2024 20:24:53 +0000
+Message-ID: <267101.c2284844496@nixpkgs.nixlore.dev>
+In-Reply-To: <267101@nixpkgs.nixlore.dev>
+References: <267101@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/267173#pullrequestreview-2231685553
-X-GitHub-Login: lasandell
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/267101#issuecomment-2284844496
+X-GitHub-Login: csarn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-For reference, here is a forum post where SDRplay Support suggests blacklisting these same modules: https://www.sdrplay.com/community/viewtopic.php?t=2169#p6468.
-
-This is good to merge IMO.
-
-Reviewed-by: lasandell <lasandell@users.noreply.github.com>
+I experienced the same bug. `strace` shows that `localectl` wants to read `/usr/lib/locales/locales-archive`, so I gave that to it:
+```nix
+  systemd.tmpfiles.rules = [
+    "L /usr/lib/locale/locale-archive - - - - /run/current-system/sw/lib/locale/locale-archive"
+  ];
+```
+Now the output is correct:
+```bash
+$ localectl list-locales 
+de_DE.UTF-8
+en_US.UTF-8
+```
+And after the next login, I can successfully change the language settings in plasma desktop.

@@ -1,32 +1,34 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "K900" <me@0upti.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 099/100] nixos/deconz: mention RaspBee hardware
-Date: Mon, 12 Aug 2024 20:28:45 +0000
-Message-ID: <334230.patch.fea54e56e7c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 100/100] linuxManualConfig: remove "$src is not a directory" logspam
+Date: Mon, 12 Aug 2024 20:28:46 +0000
+Message-ID: <334230.patch.15b5259787a7@nixpkgs.nixlore.dev>
 In-Reply-To: <334230@nixpkgs.nixlore.dev>
 References: <334230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/fea54e56e7c33446364dc5ed078d50e0e14d6d49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/15b5259787a70edd84ec67a288e6fca83da3adde
 X-GitHub-Login: pspeter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 849492e6e2fae04a8add2e2fe692503f96ad1587)
+(cherry picked from commit 959058c2c87978acd350227692151e4a0316c72b)
 ---
- nixos/modules/services/networking/deconz.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/kernel/manual-config.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/nixos/modules/services/networking/deconz.nix b/nixos/modules/services/networking/deconz.nix
-index 6dca499ee099..d8908470bb23 100644
---- a/nixos/modules/services/networking/deconz.nix
-+++ b/nixos/modules/services/networking/deconz.nix
-@@ -14,7 +14,7 @@ in
- {
-   options.services.deconz = {
+diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+index cab04ad0c7d8..dde97da30c5f 100644
+--- a/pkgs/os-specific/linux/kernel/manual-config.nix
++++ b/pkgs/os-specific/linux/kernel/manual-config.nix
+@@ -199,6 +199,10 @@ let
+         for i in $(find arch -name install.sh); do
+             patchShebangs "$i"
+         done
++
++        # unset $src because the build system tries to use it and spams a bunch of warnings
++        # see: https://github.com/torvalds/linux/commit/b1992c3772e69a6fd0e3fc81cd4d2820c8b6eca0
++        unset src
+       '';
  
--    enable = lib.mkEnableOption "deCONZ, a Zigbee gateway for use with ConBee hardware (https://phoscon.de/)";
-+    enable = lib.mkEnableOption "deCONZ, a Zigbee gateway for use with ConBee/RaspBee hardware (https://phoscon.de/)";
- 
-     package = lib.mkOption {
-       type = lib.types.package;
+       configurePhase = ''

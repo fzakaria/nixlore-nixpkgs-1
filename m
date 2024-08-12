@@ -1,77 +1,31 @@
-From: "teutat3s" <teutat3s@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] electron_31: init at 31.4.0, electron: bump default version to v31, electron-chromedriver_31: 31.3.0 -> 31.4.0
-Date: Mon, 12 Aug 2024 06:47:25 +0000
-Message-ID: <333907.c2283219335@nixpkgs.nixlore.dev>
-In-Reply-To: <333907@nixpkgs.nixlore.dev>
-References: <333907@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] npiet: add tests, cleanup
+Date: Mon, 12 Aug 2024 07:12:48 +0000
+Message-ID: <333766.rc1713264829@nixpkgs.nixlore.dev>
+In-Reply-To: <333766.rc1712745970@nixpkgs.nixlore.dev>
+References: <333766@nixpkgs.nixlore.dev> <333766.rc1712745970@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333907#issuecomment-2283219335
-X-GitHub-Login: teutat3s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333766#discussion_r1713264829
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333907` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/np/npiet/package.nix b/pkgs/by-name/np/npiet/package.nix
+> @@ -40,6 +47,7 @@ stdenv.mkDerivation rec {
+>      homepage = "https://www.bertnase.de/npiet/";
+>      license = licenses.gpl2Only;
+>      platforms = platforms.unix;
+> +    mainProgram = "npiet";
+>      maintainers = with maintainers; [ Luflosi ];
 
-  4 packages failed to build:
+> In my opinion this use of `with lib;` is perfectly fine since the scope is small and there is no confusion where the variables come from. Is it documented anywhere that `with lib;` should not be used for `meta`?
 
-- bilibili
-- bitwarden-directory-connector
-- redisinsight
-- threema-desktop
+Yea this is slightly debatable, See examples:
 
-  52 packages built:
+- https://github.com/NixOS/nixpkgs/pull/293767
+- https://github.com/NixOS/nixpkgs/issues/208242
+- https://github.com/NixOS/nixpkgs/issues/292468
 
-- affine
-- antimatter-dimensions
-- blockbench
-- bruno
-- camunda-modeler
-- chatd
-- drawio
-- drawio-headless
-- electron (electron_31)
-- electron-bin (electron_31-bin)
-- electron-chromedriver (electron-chromedriver_31)
-- fcast-receiver
-- freetube
-- goofcord
-- headset
-- itch
-- jitsi-meet-electron
-- koodo-reader
-- mattermost-desktop
-- mqtt-explorer
-- nix-tour
-- obsidian
-- open-stage-control
-- pandoc-drawio-filter
-- pandoc-drawio-filter.dist
-- podman-desktop
-- pritunl-client
-- proton-pass
-- protonmail-desktop
-- python311Packages.mkdocs-drawio-exporter
-- python311Packages.mkdocs-drawio-exporter.dist
-- python312Packages.mkdocs-drawio-exporter
-- python312Packages.mkdocs-drawio-exporter.dist
-- r2modman
-- revolt-desktop
-- ride
-- sharedown
-- siyuan
-- standardnotes
-- stretchly
-- super-productivity
-- terra-station
-- tetrio-desktop
-- thedesk
-- uhk-agent
-- uhk-udev-rules
-- uivonim
-- vesktop
-- vieb
-- webtorrent_desktop
-- youtube-music
-- ytdownloader
+Feel free to leave this as is, or if you decide to not change your opinion, cc me and I'll merge it as is.

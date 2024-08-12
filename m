@@ -1,36 +1,71 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "nviets" <nviets@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wrapNeovimUnstable: fix meta.position
-Date: Mon, 12 Aug 2024 02:58:18 +0000
-Message-ID: <334036.c2283034704@nixpkgs.nixlore.dev>
-In-Reply-To: <334036@nixpkgs.nixlore.dev>
-References: <334036@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] xgboost: 2.0.3 -> 2.1.1
+Date: Mon, 12 Aug 2024 03:00:01 +0000
+Message-ID: <334044@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334036#issuecomment-2283034704
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334044
+X-GitHub-Login: nviets
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/blob/4e7d996aa858660e3261b4834ab00415cfe9b0fe/pkgs/stdenv/generic/make-derivation.nix#L522-L527
+## Description of changes
 
-Technically we could also `removeAttrs` the description and then set it again below:
+Updates xgboost to 2.1.1. Release notes:
+- https://github.com/dmlc/xgboost/releases/tag/v2.1.1
+- https://github.com/dmlc/xgboost/releases/tag/v2.1.0
 
+The build with cudaSupport is failing, and the NCCL support option needs an update because the package switched to sourcing from pypi.
 
 ```
-$ bat --style numbers -r '204:210' pkgs/applications/editors/neovim/wrapper.nix
- 204 ~ │     meta = (builtins.removeAttrs neovim-unwrapped.meta ["description" "position" "outputsToInstall"]) // {
- 205   │       # To prevent builds on hydra
- 206   │       hydraPlatforms = [];
- 207   │       # prefer wrapper over the package
- 208   │       priority = (neovim-unwrapped.meta.priority or 0) - 1;
- 209 + │       description = "silly test";
- 210   │     };
-
-$ nix eval --impure --expr 'with import ./. {}; neovim.meta.position'
-"/mnt/scratch/nixpkgs/pkgs/applications/editors/neovim/wrapper.nix:209"
+nix build --expr "with import ./. { }; xgboost.override{ cudaSupport = true; }" --impure
 ```
 
- but I thought that was kind of silly.
+```
+...
+-- xgboost VERSION: 2.1.1
+-- Configured CUDA host compiler: /nix/store/sv0iw9ywmg44qp6i6iiizh51lnkkwx4a-gcc-wrapper-12.4.0/bin/g++
+CMake Error at /nix/store/aqckch626lg0vxh41dabyzrq0jx7gdk5-cmake-3.29.6/share/cmake-3.29/Modules/CMakeDetermineCompilerId.cmake:814 (message):
+  Compiling the CUDA compiler identification source file
+  "CMakeCUDACompilerId.cu" failed.
 
-EDIT: I guess we wouldn't have to `removeAttrs` it at that point, eh
+  Compiler:
+  /nix/store/sivx7lk3c3pirp851g8rkgaqf0khx87f-cuda-merged-12.2/bin/nvcc
+...
+  /nix/store/qsx2xqqm0lp6d8hi86r4y0rz5v9m62wn-binutils-2.42/bin/ld: cannot
+  find -lcudadevrt: No such file or directory
+
+  /nix/store/qsx2xqqm0lp6d8hi86r4y0rz5v9m62wn-binutils-2.42/bin/ld: cannot
+  find -lcudart_static: No such file or directory
+
+
+  collect2: error: ld returned 1 exit status
+
+  # --error 0x1 --
+
+
+
+
+
+Call Stack (most recent call first):
+  /nix/store/aqckch626lg0vxh41dabyzrq0jx7gdk5-cmake-3.29.6/share/cmake-3.29/Modules/CMakeDetermineCompilerId.cmake:8 (CMAKE_DETERMINE_COMPILER_ID_BUILD)
+  /nix/store/aqckch626lg0vxh41dabyzrq0jx7gdk5-cmake-3.29.6/share/cmake-3.29/Modules/CMakeDetermineCompilerId.cmake:53 (__determine_compiler_id_test)
+  /nix/store/aqckch626lg0vxh41dabyzrq0jx7gdk5-cmake-3.29.6/share/cmake-3.29/Modules/CMakeDetermineCUDACompiler.cmake:131 (CMAKE_DETERMINE_COMPILER_ID)
+  CMakeLists.txt:217 (enable_language)
+
+
+-- Configuring incomplete, errors occurred!
+```
+
+@SomeoneSerge - The cuda build is newly failing, but nothing appears to have changed in the xgboost build instructions or nixpkgs derivation. Any tips on what I should look at in the build? Looks like cudatoolkit isn't getting picked up by the linker.
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334044
+base-commit: 4e7d996aa858660e3261b4834ab00415cfe9b0fe

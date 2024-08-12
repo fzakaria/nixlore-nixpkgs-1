@@ -1,27 +1,17 @@
-From: "hsjobeki" <hsjobeki@users.noreply.github.com>
+From: "atbarry" <atbarry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doc: lib.composeExtensions reference to overlays
-Date: Sun, 11 Aug 2024 15:30:46 +0000
-Message-ID: <325479.rc1713008796@nixpkgs.nixlore.dev>
-In-Reply-To: <325479.rc1712755553@nixpkgs.nixlore.dev>
-References: <325479@nixpkgs.nixlore.dev> <325479.rc1712755553@nixpkgs.nixlore.dev>
+Subject: Re: airshipper not launching
+Date: Mon, 12 Aug 2024 01:05:27 +0000
+Message-ID: <325248.c2282968077@nixpkgs.nixlore.dev>
+In-Reply-To: <325248@nixpkgs.nixlore.dev>
+References: <325248@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325479#discussion_r1713008796
-X-GitHub-Login: hsjobeki
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/325248#issuecomment-2282968077
+X-GitHub-Login: atbarry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
-> @@ -311,63 +316,141 @@ rec {
-> [...]
->      ```
-> +
-> +    # Examples
-> +    :::{.example}
-> +    ## `lib.fixedPoints.composeManyExtensions` usage example without `lib.extends`
-> +
-> +    The following usage of `lib.fixedPoints.composeManyExtensions` without `lib.extends` demonstrates overlays as an atomic concept.
-> +    In nixpkgs however, it is required to use `lib.extends` such that the original function becomes part of the fixed point as shown in the next example.
-
-Yea agreed. I'd remove this sentence and replace it with the warning admonition that i posted below.
+I had the same issue and it appears to only run on x11 currently.
+`WINIT_UNIX_BACKEND=x11 airshipper`
+allowed it to run albeit with a bunch of warning messages

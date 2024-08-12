@@ -1,41 +1,48 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] koboldcpp: 1.70.1 -> 1.71.1
-Date: Mon, 12 Aug 2024 20:27:11 +0000
-Message-ID: <334230.patch.9cfced9334a7@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] matrix-synapse: 1.111.0 -> 1.112.0
+Date: Mon, 12 Aug 2024 20:27:12 +0000
+Message-ID: <334230.patch.639d85b63243@nixpkgs.nixlore.dev>
 In-Reply-To: <334230@nixpkgs.nixlore.dev>
 References: <334230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/9cfced9334a769339aee609419fb3a6a433f59e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/639d85b6324386c8b715f8aaaa05462dc0d66ad1
 X-GitHub-Login: pspeter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/LostRuins/koboldcpp/releases/tag/v1.71.1
-Diff: https://github.com/LostRuins/koboldcpp/compare/v1.70.1...v1.71.1
-(cherry picked from commit cf1df147c5d4befae1240c13a1a7d280000aa0f6)
+https://github.com/element-hq/synapse/releases/tag/v1.112.0
+(cherry picked from commit 2e663d5b97d9cc216c1f8ab1f8ddef5620ea9176)
 ---
- pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/servers/matrix-synapse/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
-index 90a2e57bb515..0a9bce944ef3 100644
---- a/pkgs/by-name/ko/koboldcpp/package.nix
-+++ b/pkgs/by-name/ko/koboldcpp/package.nix
-@@ -53,13 +53,13 @@ let
+diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
+index ab7573c683e5..72d89fd0111d 100644
+--- a/pkgs/servers/matrix-synapse/default.nix
++++ b/pkgs/servers/matrix-synapse/default.nix
+@@ -17,20 +17,20 @@ let
  in
- effectiveStdenv.mkDerivation (finalAttrs: {
-   pname = "koboldcpp";
--  version = "1.70.1";
-+  version = "1.71.1";
+ python3.pkgs.buildPythonApplication rec {
+   pname = "matrix-synapse";
+-  version = "1.111.0";
++  version = "1.112.0";
+   format = "pyproject";
  
    src = fetchFromGitHub {
-     owner = "LostRuins";
-     repo = "koboldcpp";
-     rev = "refs/tags/v${finalAttrs.version}";
--    sha256 = "sha256-wtSkmjx5mzESMvIflqH+QEavH5oeBgKBz8/JjU+CASo=";
-+    hash = "sha256-69iqpXzG9NXrqv08lJ36hlHWXwXUJs6yqcaGr32cHPw=";
+     owner = "element-hq";
+     repo = "synapse";
+     rev = "v${version}";
+-    hash = "sha256-CgoJJK2pqkHU8X6oisY19uN6zyjGL8W3irTsraFOYQM=";
++    hash = "sha256-8iXw9C91kPWDlzo/3AA/iVCQqq47eGSORMTzEQTTS+8=";
    };
  
-   enableParallelBuilding = true;
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-uKyy2m3bvo6U++Qx6t7maeIp84QfMzslPGV1so4ZT3U=";
++    hash = "sha256-hx/IMOxk4vUHXMMIcnxnC3RJcIvJL+IooZnf+m+VKSs=";
+   };
+ 
+   postPatch = ''

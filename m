@@ -1,25 +1,15 @@
-From: "fgaz" <fgaz@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minetest: 5.8.0 -> 5.9.0
-Date: Mon, 12 Aug 2024 20:30:41 +0000
-Message-ID: <334206.rc1714333083@nixpkgs.nixlore.dev>
-In-Reply-To: <334206.patch.873934134d0a@nixpkgs.nixlore.dev>
-References: <334206@nixpkgs.nixlore.dev> <334206.patch.873934134d0a@nixpkgs.nixlore.dev>
+Subject: Re: Update request: pika-backup
+Date: Mon, 12 Aug 2024 20:31:07 +0000
+Message-ID: <334226.c2284853899@nixpkgs.nixlore.dev>
+In-Reply-To: <334226@nixpkgs.nixlore.dev>
+References: <334226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334206#discussion_r1714333083
-X-GitHub-Login: fgaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334226#issuecomment-2284853899
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -20960,10 +20960,6 @@ with pkgs;
->      inherit (darwin.apple_sdk.frameworks) Cocoa OpenGL IOKit;
->    };
->  
-> -  irrlichtmt = callPackage ../development/libraries/irrlichtmt {
-> -    inherit  (darwin.apple_sdk.frameworks) Cocoa Kernel;
-> -  };
-> -
-
-Usually we add an entry to aliases.nix explaining why the package was removed. In this case I think it's fine either way since afaik irrlichtmt is only used by minetest and its forks.
+@KCynk Please ping the package maintainers next time!

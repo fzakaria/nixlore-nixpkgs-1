@@ -1,21 +1,20 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] minetest: 5.8.0 -> 5.9.0
-Date: Mon, 12 Aug 2024 19:44:40 +0000
-Message-ID: <334206.r2233884733@nixpkgs.nixlore.dev>
-In-Reply-To: <334206@nixpkgs.nixlore.dev>
-References: <334206@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] trustymail: 0.8.3 -> 1.0.0
+Date: Mon, 12 Aug 2024 19:45:36 +0000
+Message-ID: <334074.c2284783635@nixpkgs.nixlore.dev>
+In-Reply-To: <334074@nixpkgs.nixlore.dev>
+References: <334074@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334206#pullrequestreview-2233884733
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334074#issuecomment-2284783635
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 334074` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I’ve confirmed that this starts up successfully for me on `x86_64-darwin` 🎉
+  2 packages built:
 
-Glad to see a Darwin Mesa dependency go away.
-
-Reviewed-by: emilazy <emilazy@users.noreply.github.com>
+- trustymail
+- trustymail.dist

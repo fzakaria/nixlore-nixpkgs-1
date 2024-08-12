@@ -1,17 +1,17 @@
-From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
+From: "rumpelsepp" <rumpelsepp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPgrxExtension: avoid empty RUSTFLAGS
-Date: Mon, 12 Aug 2024 09:41:05 +0000
-Message-ID: <333982.c2283518511@nixpkgs.nixlore.dev>
-In-Reply-To: <333982@nixpkgs.nixlore.dev>
-References: <333982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.can: Rename to python-can
+Date: Mon, 12 Aug 2024 09:45:27 +0000
+Message-ID: <334041.r2232498928@nixpkgs.nixlore.dev>
+In-Reply-To: <334041@nixpkgs.nixlore.dev>
+References: <334041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333982#issuecomment-2283518511
-X-GitHub-Login: diogotcorreia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334041#pullrequestreview-2232498928
+X-GitHub-Login: rumpelsepp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@eclairevoyant I would agree with that, but I don't have a darwin machine to test, so can't know for sure it doesn't break anything.
+Approved.
 
-Also, just changing the `=` to `+=` would require adding a space before (to separate what was there previously, if any), which would result in the same problem this PR is trying to fix (but for darwin this time). It would have to be conditional concatenation, not sure how to do that with bash.
+Reviewed-by: rumpelsepp <rumpelsepp@users.noreply.github.com>

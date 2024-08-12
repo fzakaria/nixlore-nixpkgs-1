@@ -1,17 +1,19 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgit2: introduce libgit2_1_8 attribute and init at 1.8.1; cargo-generate: 0.21.1 -> 0.21.3
-Date: Mon, 12 Aug 2024 20:07:42 +0000
-Message-ID: <333660.c2284818378@nixpkgs.nixlore.dev>
-In-Reply-To: <333660@nixpkgs.nixlore.dev>
-References: <333660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] jupyter updates 2024-08-12
+Date: Mon, 12 Aug 2024 20:12:03 +0000
+Message-ID: <334052.r2233928290@nixpkgs.nixlore.dev>
+In-Reply-To: <334052@nixpkgs.nixlore.dev>
+References: <334052@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333660#issuecomment-2284818378
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334052#pullrequestreview-2233928290
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Okay so after discussing on Matrix, it uh… turns out that we already bumped libgit2 to 1.8 this staging cycle! I’m sorry for wasting your time by not having checked that at the start here. Those regressions are already issues that we’ll have to deal with separately.
+Approved.
 
-We should be able to just bump `cargo-generate` on its own as long as the PR targets `staging-next`.
+Looks good, thanks!
+
+Reviewed-by: thomasjm <thomasjm@users.noreply.github.com>

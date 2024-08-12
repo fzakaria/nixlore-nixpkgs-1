@@ -1,20 +1,15 @@
-From: "Pandapip1" <Pandapip1@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/chromium: Make programs.chromium.enable install chromium
-Date: Sun, 11 Aug 2024 23:38:41 +0000
-Message-ID: <333240.rc1713080186@nixpkgs.nixlore.dev>
-In-Reply-To: <333240.rc1713078673@nixpkgs.nixlore.dev>
-References: <333240@nixpkgs.nixlore.dev> <333240.rc1713078673@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: botan on x86_64-darwin
+Date: Mon, 12 Aug 2024 03:10:51 +0000
+Message-ID: <333492.c2283042280@nixpkgs.nixlore.dev>
+In-Reply-To: <333492@nixpkgs.nixlore.dev>
+References: <333492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333240#discussion_r1713080186
-X-GitHub-Login: Pandapip1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333492#issuecomment-2283042280
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/programs/chromium.nix b/nixos/modules/programs/chromium.nix
-> @@ -19,6 +19,8 @@ in
->      programs.chromium = {
->        enable = lib.mkEnableOption "{command}`chromium` policies";
-
-https://github.com/NixOS/nixpkgs/pull/334012
+This is an exact duplicate of #333114 right?

@@ -1,22 +1,15 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fprintd: disable flaky test
-Date: Mon, 12 Aug 2024 17:09:57 +0000
-Message-ID: <334172.c2284525747@nixpkgs.nixlore.dev>
-In-Reply-To: <334172@nixpkgs.nixlore.dev>
-References: <334172@nixpkgs.nixlore.dev>
+Subject: Re: nixos/nvidia: softdep on nvidia-uvm fails with the open driver (breaks CUDA)
+Date: Mon, 12 Aug 2024 17:11:34 +0000
+Message-ID: <334180.c2284528812@nixpkgs.nixlore.dev>
+In-Reply-To: <334180@nixpkgs.nixlore.dev>
+References: <334180@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334172#issuecomment-2284525747
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334180#issuecomment-2284528812
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334172` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- fprintd
-- fprintd-tod
-- fprintd-tod.devdoc
-- fprintd.devdoc
+Maybe we can start by choosing between `softdep` and eager `boot.kernelModules` based on `hardware.nvidia.open` since, I think, the workflow in https://github.com/NixOS/nixpkgs/pull/267335 concerns the proprietary driver. Then we'll need somebody to confirm whether eager-loading works correctly with the opensource driver on Azure

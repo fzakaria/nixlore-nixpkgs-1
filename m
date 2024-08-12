@@ -1,56 +1,89 @@
 From: "Francesco Gazzetta" <fgaz@fgaz.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] skia: fix missing SkFontMgr_New_FontConfig
-Date: Mon, 12 Aug 2024 14:32:02 +0000
-Message-ID: <334149.patch.e4b42b703505@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] ladybird: 0-unstable-2024-07-11 -> 0-unstable-2024-08-12
+Date: Mon, 12 Aug 2024 14:32:03 +0000
+Message-ID: <334149.patch.29c66fb4c686@nixpkgs.nixlore.dev>
 In-Reply-To: <334149@nixpkgs.nixlore.dev>
 References: <334149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334149/commits/e4b42b703505835e67b396aa73afeaa228c25a5e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334149/commits/29c66fb4c686e7abe32a6f6fd2cce26166d807e3
 X-GitHub-Login: fgaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../sk/skia/export-SkFontMgr_New_FontConfig.patch    | 12 ++++++++++++
- pkgs/by-name/sk/skia/package.nix                     |  7 +++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/by-name/sk/skia/export-SkFontMgr_New_FontConfig.patch
+ .../networking/browsers/ladybird/default.nix  | 25 ++++++++++++++++---
+ 1 file changed, 22 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/sk/skia/export-SkFontMgr_New_FontConfig.patch b/pkgs/by-name/sk/skia/export-SkFontMgr_New_FontConfig.patch
-new file mode 100644
-index 000000000000..1609e7347fde
---- /dev/null
-+++ b/pkgs/by-name/sk/skia/export-SkFontMgr_New_FontConfig.patch
-@@ -0,0 +1,12 @@
-+diff --git a/src/ports/SkFontMgr_fontconfig.cpp b/src/ports/SkFontMgr_fontconfig.cpp
-+index 7d6fd62..2cca01d 100644
-+--- a/src/ports/SkFontMgr_fontconfig.cpp
-++++ b/src/ports/SkFontMgr_fontconfig.cpp
-+@@ -16,6 +16,7 @@
-+ #include "include/core/SkString.h"
-+ #include "include/core/SkTypeface.h"
-+ #include "include/core/SkTypes.h"
-++#include "include/ports/SkFontMgr_fontconfig.h"
-+ #include "include/private/base/SkDebug.h"
-+ #include "include/private/base/SkMutex.h"
-+ #include "include/private/base/SkTArray.h"
-diff --git a/pkgs/by-name/sk/skia/package.nix b/pkgs/by-name/sk/skia/package.nix
-index d6fb1940efbe..af417a06ad09 100644
---- a/pkgs/by-name/sk/skia/package.nix
-+++ b/pkgs/by-name/sk/skia/package.nix
-@@ -35,6 +35,13 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-zHfv4OZK/nVJc2rl+dBSCc4f6qndpAKcFZtThw06+LY=";
+diff --git a/pkgs/applications/networking/browsers/ladybird/default.nix b/pkgs/applications/networking/browsers/ladybird/default.nix
+index 033b20dca5ad..5ed685bcf183 100644
+--- a/pkgs/applications/networking/browsers/ladybird/default.nix
++++ b/pkgs/applications/networking/browsers/ladybird/default.nix
+@@ -13,12 +13,16 @@
+ , pkg-config
+ , libaom
+ , libavif
++, libjxl
++, libtiff
++, libwebp
+ , libxcrypt
+ , libyuv
+ , python3
+ , qt6Packages
+ , woff2
+ , ffmpeg
++, simdutf
+ , skia
+ , nixosTests
+ , AppKit
+@@ -57,13 +61,13 @@ let
+ in
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "ladybird";
+-  version = "0-unstable-2024-07-11";
++  version = "0-unstable-2024-08-12";
+ 
+   src = fetchFromGitHub {
+     owner = "LadybirdWebBrowser";
+     repo = "ladybird";
+-    rev = "da8633b2d0ab3b9d8f1cdad39a8ad85ca2accf03";
+-    hash = "sha256-NJSuhJWxeGPOVotK+s/mG2bfq19su08wBoxFDs/H9JU=";
++    rev = "7e57cc7b090455e93261c847064f12a61d686ff3";
++    hash = "sha256-8rkgxEfRH8ERuC7iplQKOzKb1EJ4+SNGDX5gTGpOmQo=";
    };
  
-+  patches = [
-+    # Package ladybird uses SkFontMgr_New_FontConfig, but this version of skia
-+    # does not export it.
-+    # https://skia.googlesource.com/skia/+/4bf56844d4a661d7317882cc545ecd978715a11e%5E!/?
-+    ./export-SkFontMgr_New_FontConfig.patch
-+  ];
-+
    postPatch = ''
-     # System zlib detection bug workaround
-     substituteInPlace BUILD.gn \
+@@ -73,6 +77,18 @@ stdenv.mkDerivation (finalAttrs: {
+     substituteInPlace Meta/CMake/lagom_install_options.cmake \
+       --replace-fail "\''${CMAKE_INSTALL_BINDIR}" "bin" \
+       --replace-fail "\''${CMAKE_INSTALL_LIBDIR}" "lib"
++
++    # libwebp is not built with cmake support yet
++    # https://github.com/NixOS/nixpkgs/issues/334148
++    cat > Meta/CMake/FindWebP.cmake <<'EOF'
++    find_package(PkgConfig)
++    pkg_check_modules(WEBP libwebp REQUIRED)
++    include_directories(''${WEBP_INCLUDE_DIRS})
++    link_directories(''${WEBP_LIBRARY_DIRS})
++    EOF
++    substituteInPlace Userland/Libraries/LibGfx/CMakeLists.txt \
++      --replace-fail 'WebP::' "" \
++      --replace-fail libwebpmux webpmux
+   '';
+ 
+   preConfigure = ''
+@@ -125,10 +141,13 @@ stdenv.mkDerivation (finalAttrs: {
+     ffmpeg
+     libaom
+     libavif
++    libjxl
++    libwebp
+     libxcrypt
+     libyuv
+     qtbase
+     qtmultimedia
++    simdutf
+     skia
+     woff2
+   ] ++ lib.optional stdenv.isLinux [

@@ -1,25 +1,25 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/28] python311Packages.azure-mgmt-commerce: modernize
-Date: Mon, 12 Aug 2024 02:01:42 +0000
-Message-ID: <334030.patch.614bc023d211@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/28] python311Packages.azure-mgmt-consumption: modernize
+Date: Mon, 12 Aug 2024 02:01:43 +0000
+Message-ID: <334030.patch.2488c2733ec2@nixpkgs.nixlore.dev>
 In-Reply-To: <334030@nixpkgs.nixlore.dev>
 References: <334030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030/commits/614bc023d2115e180e03812d3ad171b7e0cea9ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030/commits/2488c2733ec24d3dd6228e146d40c9137bfcafbb
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/azure-mgmt-commerce/default.nix  | 13 ++++++-------
- 1 file changed, 6 insertions(+), 7 deletions(-)
+ .../python-modules/azure-mgmt-consumption/default.nix    | 9 +++++----
+ 1 file changed, 5 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/azure-mgmt-commerce/default.nix b/pkgs/development/python-modules/azure-mgmt-commerce/default.nix
-index 8668ecb99d52..93875a62e84e 100644
---- a/pkgs/development/python-modules/azure-mgmt-commerce/default.nix
-+++ b/pkgs/development/python-modules/azure-mgmt-commerce/default.nix
+diff --git a/pkgs/development/python-modules/azure-mgmt-consumption/default.nix b/pkgs/development/python-modules/azure-mgmt-consumption/default.nix
+index b300fe7f17b6..5e47775d2b1e 100644
+--- a/pkgs/development/python-modules/azure-mgmt-consumption/default.nix
++++ b/pkgs/development/python-modules/azure-mgmt-consumption/default.nix
 @@ -2,6 +2,7 @@
    lib,
    buildPythonPackage,
@@ -30,15 +30,15 @@ index 8668ecb99d52..93875a62e84e 100644
    azure-mgmt-core,
 @@ -11,7 +12,7 @@
  buildPythonPackage rec {
-   pname = "azure-mgmt-commerce";
-   version = "6.0.0";
+   pname = "azure-mgmt-consumption";
+   version = "10.0.0";
 -  format = "setuptools";
 +  pyproject = true;
  
    src = fetchPypi {
      inherit pname version;
 @@ -19,7 +20,9 @@ buildPythonPackage rec {
-     sha256 = "6f5447395503b2318f451d24f8021ee08db1cac44f1c3337ea690700419626b6";
+     hash = "sha256-BqCGQ2wXN/d6uGiU1R9Zc7bg+l7fVlWOTCllieurkTA=";
    };
  
 -  propagatedBuildInputs = [
@@ -50,20 +50,10 @@ index 8668ecb99d52..93875a62e84e 100644
      azure-mgmt-core
 @@ -28,8 +31,6 @@ buildPythonPackage rec {
  
-   prePatch = ''
-     rm -f azure_bdist_wheel.py tox.ini
--    substituteInPlace setup.py \
--      --replace "wheel==0.30.0" "wheel"
-     sed -i "/azure-namespace-package/c\ " setup.cfg
+   preBuild = ''
+     rm -f azure_bdist_wheel.py
+-    substituteInPlace setup.cfg \
+-      --replace "azure-namespace-package = azure-mgmt-nspkg" ""
    '';
  
-@@ -43,8 +44,6 @@ buildPythonPackage rec {
-     description = "This is the Microsoft Azure Commerce Management Client Library";
-     homepage = "https://github.com/Azure/azure-sdk-for-python";
-     license = licenses.mit;
--    maintainers = with maintainers; [
--      maxwilson
--    ];
-+    maintainers = with maintainers; [ maxwilson ];
-   };
- }
+   pythonNamespaces = [ "azure.mgmt" ];

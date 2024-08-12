@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] opendht: 3.1.11 -> 3.2.0
-Date: Mon, 12 Aug 2024 01:44:36 +0000
-Message-ID: <334028.patch.bd20a788d644@nixpkgs.nixlore.dev>
-In-Reply-To: <334028@nixpkgs.nixlore.dev>
-References: <334028@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/29] treewide: modernize python packages
+Date: Mon, 12 Aug 2024 01:45:29 +0000
+Message-ID: <334019.c2282990048@nixpkgs.nixlore.dev>
+In-Reply-To: <334019@nixpkgs.nixlore.dev>
+References: <334019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334028/commits/bd20a788d6443621635a5901b3ccbea8ed17989f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019#issuecomment-2282990048
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/opendht/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/opendht/default.nix b/pkgs/development/libraries/opendht/default.nix
-index 3bd5c76e5692..322885ac8606 100644
---- a/pkgs/development/libraries/opendht/default.nix
-+++ b/pkgs/development/libraries/opendht/default.nix
-@@ -21,13 +21,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "opendht";
--  version = "3.1.11";
-+  version = "3.2.0";
- 
-   src = fetchFromGitHub {
-     owner = "savoirfairelinux";
-     repo = "opendht";
-     rev = "v${version}";
--    hash = "sha256-lJaQGkhpKfSSNVbP+NqommagtoWyi8CdauVxEhiI9Bc=";
-+    hash = "sha256-s172Sj1EvV7Lmnmd+xyKmYF2cDEa8Bot10ovggEsOFg=";
-   };
- 
-   nativeBuildInputs = [
+Feel free to add me as a reviewer when this is ready.

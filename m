@@ -1,43 +1,29 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python311Packages.keras: 3.4.1 -> 3.5.0, python311Packages.tf-keras: 2.16.0 -> 2.17.0
-Date: Mon, 12 Aug 2024 21:03:01 +0000
-Message-ID: <334236.c2284901598@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2024 21:03:22 +0000
+Message-ID: <334236.c2284902109@nixpkgs.nixlore.dev>
 In-Reply-To: <334236@nixpkgs.nixlore.dev>
 References: <334236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334236#issuecomment-2284901598
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334236#issuecomment-2284902109
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334236` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 334236` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  134 packages marked as broken and skipped:
+  114 packages marked as broken and skipped:
 
 - python311Packages.bambi
 - python311Packages.bambi.dist
 - python311Packages.cleanlab
 - python311Packages.cleanlab.dist
-- python311Packages.dalle-mini
-- python311Packages.dalle-mini.dist
-- python311Packages.distrax
-- python311Packages.distrax.dist
-- python311Packages.dm-haiku
-- python311Packages.dm-haiku.dist
 - python311Packages.edward
 - python311Packages.edward.dist
-- python311Packages.elegy
-- python311Packages.elegy.dist
-- python311Packages.evosax
-- python311Packages.evosax.dist
 - python311Packages.fastai
 - python311Packages.fastai.dist
-- python311Packages.flax
-- python311Packages.flax.dist
-- python311Packages.flowmc
-- python311Packages.flowmc.dist
 - python311Packages.k-diffusion
 - python311Packages.k-diffusion.dist
 - python311Packages.keras
@@ -120,8 +106,6 @@ Result of `nixpkgs-review pr 334236` run on aarch64-darwin [1](https://github.co
 - python311Packages.pymc.dist
 - python311Packages.pytensor
 - python311Packages.pytensor.dist
-- python311Packages.rlax
-- python311Packages.rlax.dist
 - python311Packages.skrl
 - python311Packages.skrl.dist
 - python311Packages.spacy
@@ -142,11 +126,7 @@ Result of `nixpkgs-review pr 334236` run on aarch64-darwin [1](https://github.co
 - python311Packages.tf-keras.dist
 - python311Packages.tf2onnx
 - python311Packages.tf2onnx.dist
-- python311Packages.treex
-- python311Packages.treex.dist
 - python311Packages.trfl
 - python311Packages.trfl.dist
-- python311Packages.vqgan-jax
-- python311Packages.vqgan-jax.dist
 - python311Packages.wandb
 - python311Packages.wandb.dist

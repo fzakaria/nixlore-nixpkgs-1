@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] xar: 1.6.1 -> 498
-Date: Mon, 12 Aug 2024 10:12:58 +0000
-Message-ID: <329721.rc1713482739@nixpkgs.nixlore.dev>
-In-Reply-To: <329721.rc1712951459@nixpkgs.nixlore.dev>
-References: <329721@nixpkgs.nixlore.dev> <329721.rc1712951459@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2024 10:15:04 +0000
+Message-ID: <329721.rc1713485016@nixpkgs.nixlore.dev>
+In-Reply-To: <329721.rc1712952278@nixpkgs.nixlore.dev>
+References: <329721@nixpkgs.nixlore.dev> <329721.rc1712952278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329721#discussion_r1713482739
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329721#discussion_r1713485016
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -16,14 +16,14 @@ Content-Transfer-Encoding: 8bit
 > @@ -0,0 +1,175 @@
 > [...]
 > +
-> +  nativeBuildInputs = [ autoreconfHook ];
-> +
-> +  # For some reason libxml2 package headers are in subdirectory and thus aren’t
-> +  # picked up by stdenv’s C compiler wrapper (see ccWrapper_addCVars). This
-> +  # doesn’t really belong here and either should be part of libxml2 package or
-> +  # libxml2 in Nixpkgs can just fix their header paths.
-> +  env.NIX_CFLAGS_COMPILE = "-isystem ${libxml2.dev}/include/libxml2";
+> +    smokeTest =
+> +      runCommand "xar-tests-smoke-test"
+> +        {
+> +          inherit src;
+> +          depsBuildBuild = [
+> +            buildPackages.stdenv.cc
+> +            xar
 
-Uh, yeah, that does indeed sound messed up and we should fix it. Sorry for assuming something more normal was going on here.
+Fair enough. I’d personally lean towards avoiding a false sense of security from testing a version that isn’t actually to be deployed – especially since it results in an additional build of `xar` (albeit one that is likely cached) – but if it’s common for other packages to be doing this kind of thing and we don’t have an ideal solution I certainly won’t block on it.
 
-I guess this happens to work because most things use `pkg-config` to find the headers?
+It would be nice if we could just make the tests native to the host platform but condition them on the availability of a builder for that platform, which is more nuanced than `buildPlatform.canExecute`, but I guess that would be pretty impure.

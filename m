@@ -1,92 +1,49 @@
-From: "Colin" <colin@uninsane.org>
+From: "uninsane" <uninsane@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ffado: remove dead patch
-Date: Mon, 12 Aug 2024 09:53:04 +0000
-Message-ID: <334096.patch.9e6e56d4f072@nixpkgs.nixlore.dev>
-In-Reply-To: <334096@nixpkgs.nixlore.dev>
-References: <334096@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] passt: support cross compilation
+Date: Mon, 12 Aug 2024 09:58:58 +0000
+Message-ID: <334097@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334096/commits/9e6e56d4f0728a53afd9855eb6c09644b2ddae8a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334097
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-it was removed from the package in the
-[2.4.8 -> 2.4.9 upgrade](https://github.com/NixOS/nixpkgs/pull/306407)
-but never removed from git.
----
- pkgs/os-specific/linux/ffado/fix-build.patch | 64 --------------------
- 1 file changed, 64 deletions(-)
- delete mode 100644 pkgs/os-specific/linux/ffado/fix-build.patch
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/ffado/fix-build.patch b/pkgs/os-specific/linux/ffado/fix-build.patch
-deleted file mode 100644
-index db4c47fa38d5..000000000000
---- a/pkgs/os-specific/linux/ffado/fix-build.patch
-+++ /dev/null
-@@ -1,64 +0,0 @@
--From b0f2b20b23780dd2e67a01c15462070dd86c4ac1 Mon Sep 17 00:00:00 2001
--From: Jan Tojnar <jtojnar@gmail.com>
--Date: Sun, 3 Mar 2019 11:50:27 +0100
--Subject: [PATCH] build: Add datadir option for /usr/share
--
--Hardcoded /usr/share does not work for platforms that do not have global /usr like Nix.
--Let’s introduce a new DATADIR option, that allows overriding the directory and use it for metainfodir.
--
--While at it, let’s also use it for SHAREDIR and MANDIR for consistency,
--following the GNU directory convention:
--https://www.gnu.org/prep/standards/html_node/Directory-Variables.html
-----
-- SConstruct | 2 +-
-- 1 file changed, 1 insertion(+), 1 deletion(-)
--
--diff --git a/SConstruct b/SConstruct
--index 05755e4b..3fbdc1d8 100644
----- a/SConstruct
--+++ b/SConstruct
--@@ -49,9 +49,10 @@
--     PathVariable( "BINDIR", "Overwrite the directory where apps are installed to.", "$PREFIX/bin", PathVariable.PathAccept ),
--     PathVariable( "LIBDIR", "Overwrite the directory where libs are installed to.", "$PREFIX/lib", PathVariable.PathAccept ),
--     PathVariable( "INCLUDEDIR", "Overwrite the directory where headers are installed to.", "$PREFIX/include", PathVariable.PathAccept ),
---    PathVariable( "SHAREDIR", "Overwrite the directory where misc shared files are installed to.", "$PREFIX/share/libffado", PathVariable.PathAccept ),
--+    PathVariable( "DATADIR", "Overwrite the directory where platform-independent files are installed to.", "$PREFIX/share", PathVariable.PathAccept ),
--+    PathVariable( "SHAREDIR", "Overwrite the directory where misc shared files are installed to.", "$DATADIR/libffado", PathVariable.PathAccept ),
--     PathVariable( "LIBDATADIR", "Location for architecture-dependent data.", "$LIBDIR/libffado", PathVariable.PathAccept ),
---    PathVariable( "MANDIR", "Overwrite the directory where manpages are installed", "$PREFIX/man", PathVariable.PathAccept ),
--+    PathVariable( "MANDIR", "Overwrite the directory where manpages are installed", "$DATADIR/man", PathVariable.PathAccept ),
--     PathVariable( "PYPKGDIR", "The directory where the python modules get installed.",
--         distutils.sysconfig.get_python_lib( prefix="$PREFIX" ), PathVariable.PathAccept ),
--     PathVariable( "UDEVDIR", "Overwrite the directory where udev rules are installed to.", "/lib/udev/rules.d/", PathVariable.PathAccept ),
--@@ -523,6 +524,7 @@
-- env['BINDIR'] = Template( env['BINDIR'] ).safe_substitute( env )
-- env['LIBDIR'] = Template( env['LIBDIR'] ).safe_substitute( env )
-- env['INCLUDEDIR'] = Template( env['INCLUDEDIR'] ).safe_substitute( env )
--+env['DATADIR'] = Template( env['DATADIR'] ).safe_substitute( env )
-- env['SHAREDIR'] = Template( env['SHAREDIR'] ).safe_substitute( env )
-- env['LIBDATADIR'] = Template( env['LIBDATADIR'] ).safe_substitute( env )
-- env['UDEVDIR'] = Template( env['UDEVDIR'] ).safe_substitute( env )
--@@ -531,18 +533,21 @@
-- env['bindir'] = Template( env.destdir + env['BINDIR'] ).safe_substitute( env )
-- env['libdir'] = Template( env.destdir + env['LIBDIR'] ).safe_substitute( env )
-- env['includedir'] = Template( env.destdir + env['INCLUDEDIR'] ).safe_substitute( env )
--+env['datadir'] = Template( env.destdir + env['DATADIR'] ).safe_substitute( env )
-- env['sharedir'] = Template( env.destdir + env['SHAREDIR'] ).safe_substitute( env )
-- env['libdatadir'] = Template( env.destdir + env['LIBDATADIR'] ).safe_substitute( env )
-- env['mandir'] = Template( env.destdir + env['MANDIR'] ).safe_substitute( env )
-- env['pypkgdir'] = Template( env.destdir + env['PYPKGDIR'] ).safe_substitute( env )
-- env['udevdir'] = Template( env.destdir + env['UDEVDIR'] ).safe_substitute( env )
-- env['PYPKGDIR'] = Template( env['PYPKGDIR'] ).safe_substitute( env )
---env['metainfodir'] = Template( env.destdir + "/usr/share/metainfo" ).safe_substitute( env )
---
--+env['metainfodir'] = Template( env.destdir + env['DATADIR'] + "/metainfo" ).safe_substitute( env )
--+
--+env.Command( target=env['datadir'], source="", action=Mkdir( env['datadir'] ) )
-- env.Command( target=env['sharedir'], source="", action=Mkdir( env['sharedir'] ) )
-- 
-- env.Alias( "install", env['libdir'] )
-- env.Alias( "install", env['includedir'] )
--+env.Alias( "install", env['datadir'] )
-- env.Alias( "install", env['sharedir'] )
-- env.Alias( "install", env['libdatadir'] )
-- env.Alias( "install", env['bindir'] )
+- `nix-build -A pkgsCross.aarch64-multiplatform.passt`
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334097
+base-commit: ae7ca545228325cba57ae00910eb8b1a9ea22b7e

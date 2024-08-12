@@ -1,20 +1,32 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubihsm-shell: fix linking to pcsclite.h
-Date: Mon, 12 Aug 2024 20:24:59 +0000
-Message-ID: <334216.c2284844636@nixpkgs.nixlore.dev>
-In-Reply-To: <334216@nixpkgs.nixlore.dev>
-References: <334216@nixpkgs.nixlore.dev>
+Subject: Package request: vscode-extensions.codeium.codeium
+Date: Mon, 12 Aug 2024 20:25:59 +0000
+Message-ID: <334229@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334216#issuecomment-2284844636
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334229
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334216` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  2 packages built:
+The modern coding superpower: free AI code acceleration plugin for your favorite languages. Type less. Code more. Ship faster.
 
-- step-kms-plugin
-- yubihsm-shell
+**Metadata**
+
+* homepage URL: https://marketplace.visualstudio.com/items?itemName=Codeium.codeium
+* source URL: 
+* license: proprietary
+* platforms: unix
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334229

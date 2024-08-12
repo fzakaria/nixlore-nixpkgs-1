@@ -1,27 +1,34 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "HaskellHegemonie" <HaskellHegemonie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpactor: format with nixfmt-rfc-style; simplify shell completion installation
-Date: Mon, 12 Aug 2024 11:56:16 +0000
-Message-ID: <334118.rc1713620602@nixpkgs.nixlore.dev>
-In-Reply-To: <334118.patch.67dc98c20d4e@nixpkgs.nixlore.dev>
-References: <334118@nixpkgs.nixlore.dev> <334118.patch.67dc98c20d4e@nixpkgs.nixlore.dev>
+Subject: Update request: haskellPackages.atto-lisp
+Date: Mon, 12 Aug 2024 11:57:12 +0000
+Message-ID: <334119@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334118#discussion_r1713620602
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334119
+X-GitHub-Login: HaskellHegemonie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ph/phpactor/package.nix b/pkgs/by-name/ph/phpactor/package.nix
-> @@ -19,13 +20,9 @@ php.buildComposerProject (finalAttrs: {
-> [...]
-> -  postPatch = ''
-> -    patchShebangs bin/phpactor
-> -  '';
-> -
->    postInstall = ''
->      installShellCompletion --cmd phpactor \
-> -      --bash <($out/bin/phpactor completion bash)
-> +    --bash <(php $out/bin/phpactor completion bash)
+- Package name: atto-lisp
+- Latest released version: 0.2.2.3
 
-phpactor provides only completion for bash
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+#138407 mentions this package
+  
+  
+**Notify maintainers**
+
+Package is in public archive since 2023 [source repo](https://github.com/nominolo/atto-lisp).
+I've played around and `nix-build` now builds successfully on my [fork](https://github.com/HaskellHegemonie/atto-lisp).
+I don't know what to do next.
+I'd be willing to adopt this package if the owner lets me
+
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334119

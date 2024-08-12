@@ -1,25 +1,19 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "thomasjm" <thomasjm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/k3s: add containerdConfigTemplate option
-Date: Mon, 12 Aug 2024 22:02:42 +0000
-Message-ID: <332183.rc1714414624@nixpkgs.nixlore.dev>
-In-Reply-To: <332183.rc1712955306@nixpkgs.nixlore.dev>
-References: <332183@nixpkgs.nixlore.dev> <332183.rc1712955306@nixpkgs.nixlore.dev>
+Date: Mon, 12 Aug 2024 22:03:58 +0000
+Message-ID: <332183.c2284980734@nixpkgs.nixlore.dev>
+In-Reply-To: <332183@nixpkgs.nixlore.dev>
+References: <332183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#discussion_r1714414624
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#issuecomment-2284980734
+X-GitHub-Login: thomasjm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
-> @@ -119,6 +120,11 @@ let
->      ${builtins.concatStringsSep "\n" (map linkManifestEntry enabledManifests)}
->      ${builtins.concatStringsSep "\n" (lib.mapAttrsToList linkChartEntry cfg.charts)}
->      ${builtins.concatStringsSep "\n" (map linkImageEntry cfg.images)}
-> +
-> +    ${lib.optionalString ((cfg.containerdConfigTemplate or null) != null) ''
+> How often do your nodes change from being able to run kata containers to not being able to?
 
-It is passing because `null` is defined at default:
+Probably not often, but I'd like the workflow of creating a cluster and then later enabling Kata Containers to work. Thanks for the `service.k3s.manifests` suggestion, I'll have to think about that.
 
-> default = null;
+I think this PR is ready to go?

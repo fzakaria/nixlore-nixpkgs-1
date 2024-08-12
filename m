@@ -1,38 +1,15 @@
-From: "Guanran Wang" <guanran928@outlook.com>
+From: "pspeter" <pspeter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] element-desktop: 1.11.71 -> 1.11.72
-Date: Mon, 12 Aug 2024 20:27:38 +0000
-Message-ID: <334230.patch.a918b4678b19@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] Merge pull request #331525 from adamcstephens/forgejo/7.0.6-bp
+Date: Mon, 12 Aug 2024 20:27:39 +0000
+Message-ID: <334230.patch.6c65243d9984@nixpkgs.nixlore.dev>
 In-Reply-To: <334230@nixpkgs.nixlore.dev>
 References: <334230@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/a918b4678b198ba93e7efa651599468c60852562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334230/commits/6c65243d9984e3f43c3ac136f92e862384849bdb
 X-GitHub-Login: pspeter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d568a2899ed30dca28605c516e01700256e265ee)
----
- .../networking/instant-messengers/element/pin.nix      | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
-
-diff --git a/pkgs/applications/networking/instant-messengers/element/pin.nix b/pkgs/applications/networking/instant-messengers/element/pin.nix
-index 18da218ebec9..842610401d51 100644
---- a/pkgs/applications/networking/instant-messengers/element/pin.nix
-+++ b/pkgs/applications/networking/instant-messengers/element/pin.nix
-@@ -1,9 +1,9 @@
- {
--  "version" = "1.11.71";
-+  "version" = "1.11.72";
-   "hashes" = {
--    "desktopSrcHash" = "sha256-eS2GU6LRn/697Z4KmBSeYhKT/Bvh2IptbqZ4x7iMj3A=";
--    "desktopYarnHash" = "0s51309ndra50h08ga1hm0ldmnrqadsm74s6k4hnn7pmb20av0as";
--    "webSrcHash" = "sha256-UzSqChCa94LqaQpMzwQGPX3G2xxOpP3jp5OvR1iBzRs=";
--    "webYarnHash" = "096bl6hgxg9xmqfgmdff4cdh6cpzgk7k9gyv2549dgkvvi95709k";
-+    "desktopSrcHash" = "sha256-eNK63Q3fWnc7+hQAKkvsjJ2DUL7AmtexvGTOox0dVVs=";
-+    "desktopYarnHash" = "10a409klzzvm6dm27803c2cgwpx1aj035ad1mdnsqyhnd4nsigpw";
-+    "webSrcHash" = "sha256-ZLSCbt00R3azFz2lOuj8yqaLFyobnmGmQKYOYLHCA1w=";
-+    "webYarnHash" = "13w3j5k48540sr7rgcj0b3kma4b4bybw56k58ral0d7izs7dgmgc";
-   };
- }
+[nixlore: commit 6c65243d9984e3f43c3ac136f92e862384849bdb is a merge and has no patch of its own.]

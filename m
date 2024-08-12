@@ -1,15 +1,15 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustup: 1.26.0 -> 1.27.1
-Date: Mon, 12 Aug 2024 18:16:01 +0000
-Message-ID: <332809.merged.1723486561@nixpkgs.nixlore.dev>
-In-Reply-To: <332809@nixpkgs.nixlore.dev>
-References: <332809@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Mon, 12 Aug 2024 18:22:43 +0000
+Message-ID: <332957.c2284649126@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332809
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2284649126
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 730aa60b270fc39216d58aa3ca7b50598b74d76e.
+Opened https://github.com/Screenly/cli/pull/205 (cc @vpetersson). Will follow up with a nixpkgs PR once merged.

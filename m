@@ -1,15 +1,17 @@
-From: "EdenEast" <EdenEast@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxmux: change tuxmux version to correct format
-Date: Mon, 12 Aug 2024 18:12:28 +0000
-Message-ID: <333981.c2284632548@nixpkgs.nixlore.dev>
-In-Reply-To: <333981@nixpkgs.nixlore.dev>
-References: <333981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] planify: 4.10.5 -> 4.10.7
+Date: Mon, 12 Aug 2024 18:41:14 +0000
+Message-ID: <334055.r2233778252@nixpkgs.nixlore.dev>
+In-Reply-To: <334055@nixpkgs.nixlore.dev>
+References: <334055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333981#issuecomment-2284632548
-X-GitHub-Login: EdenEast
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334055#pullrequestreview-2233778252
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have updated the title to reflect the correct format. Yes they both point to the same commit https://github.com/EdenEast/tuxmux/commit/9f5203c77cd5e9580f7720d60e04de7fdf82b4c4
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

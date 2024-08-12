@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] rust-cbindgen: 0.26.0 -> 0.27.0
-Date: Mon, 12 Aug 2024 15:20:11 +0000
-Message-ID: <333802.merged.1723476011@nixpkgs.nixlore.dev>
-In-Reply-To: <333802@nixpkgs.nixlore.dev>
-References: <333802@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yeahconsole: init at 0.1.3
+Date: Mon, 12 Aug 2024 15:40:44 +0000
+Message-ID: <333748.merged.1723477244@nixpkgs.nixlore.dev>
+In-Reply-To: <333748@nixpkgs.nixlore.dev>
+References: <333748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333802
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333748
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 1db2a140b3959829efcd88e1b1c4d64d934997aa.
+Merged into master as c865becfbe458e3418f217898454d310192a76af.

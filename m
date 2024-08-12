@@ -1,15 +1,31 @@
 From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] treewide: modernize python packages
-Date: Mon, 12 Aug 2024 01:45:29 +0000
-Message-ID: <334019.c2282990048@nixpkgs.nixlore.dev>
-In-Reply-To: <334019@nixpkgs.nixlore.dev>
-References: <334019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Recyclarr: build from source
+Date: Mon, 12 Aug 2024 01:50:21 +0000
+Message-ID: <334009.rc1713109663@nixpkgs.nixlore.dev>
+In-Reply-To: <334009.patch.aaba7b83709e@nixpkgs.nixlore.dev>
+References: <334009@nixpkgs.nixlore.dev> <334009.patch.aaba7b83709e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019#issuecomment-2282990048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334009#discussion_r1713109663
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Feel free to add me as a reviewer when this is ready.
+> diff --git a/pkgs/by-name/re/recyclarr/package.nix b/pkgs/by-name/re/recyclarr/package.nix
+> @@ -0,0 +1,83 @@
+> [...]
+> +        openssl
+> +      ]
+> +    }"
+> +  ];
+> +
+> +  passthru = {
+> +    updateScript = ./update.sh;
+> +    tests.version = testers.testVersion { package = recyclarr; };
+
+```suggestion
+    tests.version = testers.testVersion { package = finalAttrs.finalPackage; };
+```
+
+we have finalAttrs support for dotnet since  #331398, please use that here

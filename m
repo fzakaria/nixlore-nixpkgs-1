@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.anthropic: 0.32.0 -> 0.33.0
-Date: Mon, 12 Aug 2024 08:28:56 +0000
-Message-ID: <333930.merged.1723451336@nixpkgs.nixlore.dev>
-In-Reply-To: <333930@nixpkgs.nixlore.dev>
-References: <333930@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-fhs: init
+Date: Mon, 12 Aug 2024 08:52:24 +0000
+Message-ID: <334032.r2232298817@nixpkgs.nixlore.dev>
+In-Reply-To: <334032@nixpkgs.nixlore.dev>
+References: <334032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333930
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334032#pullrequestreview-2232298817
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as bc22320212edaf18ad86b541106560a98170eafa.
+Changes requested.

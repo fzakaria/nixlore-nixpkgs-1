@@ -1,21 +1,25 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] protonmail-desktop: 1.0.5 -> 1.0.6
-Date: Mon, 12 Aug 2024 07:36:00 +0000
-Message-ID: <334056.c2283288753@nixpkgs.nixlore.dev>
-In-Reply-To: <334056@nixpkgs.nixlore.dev>
-References: <334056@nixpkgs.nixlore.dev>
+Subject: Package request: thunar-shares-plugin
+Date: Mon, 12 Aug 2024 07:36:02 +0000
+Message-ID: <334080@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334056#issuecomment-2283288753
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334080
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Works on `aarch64-darwin` too
+**Project description**
 
-Result of `nixpkgs-review pr 334056` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+The Thunar Shares Plugin (thunar-shares-plugin) allows you to quickly share a folder using Samba from Thunar (the Xfce file manager) without requiring root access.
 
-  1 package built:
+**Metadata**
 
-- protonmail-desktop
+* homepage URL: https://gitlab.xfce.org/thunar-plugins/thunar-shares-plugin
+* source URL: https://gitlab.xfce.org/thunar-plugins/thunar-shares-plugin
+* license: gpl2+
+* platforms: linux
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334080

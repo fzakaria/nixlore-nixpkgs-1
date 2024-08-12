@@ -1,15 +1,17 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] hyprland: 0.41.2 -> 0.42.0; aquamarine: 0.2.0 -> 0.3.1
-Date: Mon, 12 Aug 2024 16:31:47 +0000
-Message-ID: <333074.merged.1723480307@nixpkgs.nixlore.dev>
-In-Reply-To: <333074@nixpkgs.nixlore.dev>
-References: <333074@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-generate: 0.21.1 -> 0.21.3
+Date: Mon, 12 Aug 2024 16:39:20 +0000
+Message-ID: <333488.r2233551768@nixpkgs.nixlore.dev>
+In-Reply-To: <333488@nixpkgs.nixlore.dev>
+References: <333488@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333074
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333488#pullrequestreview-2233551768
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 33c8b1a7202d4c22d74f4db73666e9a868069d2c.
+Approved.
+
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

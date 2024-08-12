@@ -1,15 +1,16 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "RAVENz46" <RAVENz46@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] compiler-rt: apply armv6l patches to llvm >= 15 where applicable
-Date: Mon, 12 Aug 2024 05:51:25 +0000
-Message-ID: <333922.c2283156531@nixpkgs.nixlore.dev>
-In-Reply-To: <333922@nixpkgs.nixlore.dev>
-References: <333922@nixpkgs.nixlore.dev>
+Subject: Re: stdenv.isNixos
+Date: Mon, 12 Aug 2024 05:52:00 +0000
+Message-ID: <333977.c2283156980@nixpkgs.nixlore.dev>
+In-Reply-To: <333977@nixpkgs.nixlore.dev>
+References: <333977@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333922#issuecomment-2283156531
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333977#issuecomment-2283156980
+X-GitHub-Login: RAVENz46
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, I was just wondering because there's work to slim down our patches by removing duplicates and changing `getVersionFile` to branch based on the file path and version.
+@eclairevoyant and @TanvirOnGH don't like it so I gave it up and make my own option instead.
+I'm not Nix expert and IDK why is it a bad idea but I don't care it anymore.

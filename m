@@ -1,40 +1,17 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] pavucontrol-qt: add missing `qtsvg` dependency
-Date: Mon, 12 Aug 2024 14:42:11 +0000
-Message-ID: <334155.patch.bee9f561686e@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pavucontrol-qt: add missing `qtsvg` dependency
+Date: Mon, 12 Aug 2024 14:43:17 +0000
+Message-ID: <334155.c2284177181@nixpkgs.nixlore.dev>
 In-Reply-To: <334155@nixpkgs.nixlore.dev>
 References: <334155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334155/commits/bee9f561686ecd915d1d32e6e863a384f1770b98
-X-GitHub-Login: eljamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334155#issuecomment-2284177181
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-For qt6, `qtsvg` needs to be explicitly installed for the icons to work
-properly.
----
- pkgs/desktops/lxqt/pavucontrol-qt/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
-index bffef9975fc6..208d741a9a61 100644
---- a/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
-+++ b/pkgs/desktops/lxqt/pavucontrol-qt/default.nix
-@@ -7,6 +7,7 @@
-   lxqt-build-tools,
-   pkg-config,
-   qtbase,
-+  qtsvg,
-   qttools,
-   qtwayland,
-   wrapQtAppsHook,
-@@ -35,6 +36,7 @@ stdenv.mkDerivation rec {
-   buildInputs = [
-     libpulseaudio
-     qtbase
-+    qtsvg
-     qtwayland
-   ];
- 
+https://discourse.nixos.org/t/struggling-to-configure-gtk-qt-theme-on-laptop/42268/28

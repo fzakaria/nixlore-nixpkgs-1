@@ -1,15 +1,26 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] phpactor: format with nixfmt-rfc-style; simplify shell completion installation
-Date: Mon, 12 Aug 2024 13:20:50 +0000
-Message-ID: <334118.c2283976521@nixpkgs.nixlore.dev>
-In-Reply-To: <334118@nixpkgs.nixlore.dev>
-References: <334118@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pygame-ce: 2.5.0 -> 2.5.1
+Date: Mon, 12 Aug 2024 13:23:44 +0000
+Message-ID: <334133.c2283985391@nixpkgs.nixlore.dev>
+In-Reply-To: <334133@nixpkgs.nixlore.dev>
+References: <334133@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334118#issuecomment-2283976521
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334133#issuecomment-2283985391
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you!
+Result of `nixpkgs-review pr 334133` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python311Packages.pygame-ce
+- python311Packages.pygame-ce.dist
+- python311Packages.pygame-gui
+- python311Packages.pygame-gui.dist
+- python312Packages.pygame-ce
+- python312Packages.pygame-ce.dist
+- python312Packages.pygame-gui
+- python312Packages.pygame-gui.dist

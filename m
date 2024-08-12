@@ -1,31 +1,17 @@
-From: "Julien Malka" <julien@malka.sh>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lib: fix merging of functions
-Date: Mon, 12 Aug 2024 12:06:50 +0000
-Message-ID: <334120.patch.fd38f55c96d6@nixpkgs.nixlore.dev>
-In-Reply-To: <334120@nixpkgs.nixlore.dev>
-References: <334120@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lean4: add maintainer danielbritten
+Date: Mon, 12 Aug 2024 12:07:16 +0000
+Message-ID: <334111.c2283795588@nixpkgs.nixlore.dev>
+In-Reply-To: <334111@nixpkgs.nixlore.dev>
+References: <334111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334120/commits/fd38f55c96d633da672027960aa8212a1c6c86e2
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334111#issuecomment-2283795588
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- lib/options.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+OfBorg seems to be having a moment.
 
-diff --git a/lib/options.nix b/lib/options.nix
-index f4d0d9d36cfc..8c9899a58e8c 100644
---- a/lib/options.nix
-+++ b/lib/options.nix
-@@ -246,7 +246,7 @@ rec {
-   mergeDefaultOption = loc: defs:
-     let list = getValues defs; in
-     if length list == 1 then head list
--    else if all isFunction list then x: mergeDefaultOption loc (map (f: f x) list)
-+    else if all isFunction list then x: mergeDefaultOption loc (map (def: def // { value = def.value x; }) defs)
-     else if all isList list then concatLists list
-     else if all isAttrs list then foldl' lib.mergeAttrs {} list
-     else if all isBool list then foldl' lib.or false list
+@ofborg eval

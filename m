@@ -1,17 +1,19 @@
-From: "geraldog" <geraldog@users.noreply.github.com>
+From: "hauskens" <hauskens@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Add aiosonic and onecache dependency
-Date: Mon, 12 Aug 2024 19:52:56 +0000
-Message-ID: <332808.c2284795128@nixpkgs.nixlore.dev>
-In-Reply-To: <332808@nixpkgs.nixlore.dev>
-References: <332808@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] infisical: 0.26.1 -> 0.27.0
+Date: Mon, 12 Aug 2024 19:56:19 +0000
+Message-ID: <332682.c2284800587@nixpkgs.nixlore.dev>
+In-Reply-To: <332682@nixpkgs.nixlore.dev>
+References: <332682@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#issuecomment-2284795128
-X-GitHub-Login: geraldog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332682#issuecomment-2284800587
+X-GitHub-Login: hauskens
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I tried your suggestion with enabling `__darwinAllowLocalNetworking = true;`. This works and allows to more test to run on `darwin`. So I'm fine adding this again 👍
+Result of `nixpkgs-review pr 332682` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Great to hear. I'm on Linux by the way and I don't think the tests that require local networking need to be disabled for Linux either - I'd guess local networking is enabled by default on Linux, it's just Darwin that needs that line to permit local networking.
+  1 package built:
+
+- infisical

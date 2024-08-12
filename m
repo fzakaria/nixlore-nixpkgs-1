@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "James-E-A" <James-E-A@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rosa: 1.2.39 -> 1.2.43
-Date: Mon, 12 Aug 2024 18:03:32 +0000
-Message-ID: <334162.r2233714574@nixpkgs.nixlore.dev>
-In-Reply-To: <334162@nixpkgs.nixlore.dev>
-References: <334162@nixpkgs.nixlore.dev>
+Subject: Re: OpenCL "Clover" Mesa drivers not being picked up by tooling
+Date: Mon, 12 Aug 2024 18:03:33 +0000
+Message-ID: <334189.c2284617529@nixpkgs.nixlore.dev>
+In-Reply-To: <334189@nixpkgs.nixlore.dev>
+References: <334189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334162#pullrequestreview-2233714574
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334189#issuecomment-2284617529
+X-GitHub-Login: James-E-A
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I see... after adding `hardware.opengl.extraPackages = [ pkgs.mesa.opencl ];` to my hardware configuration file and rebooting, `clinfo` is functioning!
+
+-----
+
+Why did this *not* work when the very same package was only included with my original `nix-shell` command? What's different about `nixos-rebuild`?

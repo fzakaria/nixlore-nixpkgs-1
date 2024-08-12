@@ -1,16 +1,19 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] x265: fix build on x86_64-darwin
-Date: Mon, 12 Aug 2024 21:54:59 +0000
-Message-ID: <333985.c2284970311@nixpkgs.nixlore.dev>
-In-Reply-To: <333985@nixpkgs.nixlore.dev>
-References: <333985@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kakoune: restore the ability to find ambient programs
+Date: Mon, 12 Aug 2024 21:59:27 +0000
+Message-ID: <333642.c2284975434@nixpkgs.nixlore.dev>
+In-Reply-To: <333642@nixpkgs.nixlore.dev>
+References: <333642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333985#issuecomment-2284970311
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333642#issuecomment-2284975434
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also proposed to apply this patch unconditionally in `staging` as:
-- https://github.com/NixOS/nixpkgs/pull/334246
+> LGTM. (This should really not be in `share`…)
+
+Agree. I should have pushed the change to `PATH` out of #328538 after [this comment](https://github.com/NixOS/nixpkgs/pull/328538#discussion_r1694307649).
+
+@antholeole, what do you think about just removing this line, since `hop-kak` by your report works sans the PATH adjustment?

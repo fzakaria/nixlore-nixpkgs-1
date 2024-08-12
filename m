@@ -1,15 +1,20 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ARC4991" <ARC4991@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] jetbrains.aqua: init at 2024.1
-Date: Mon, 05 Aug 2024 16:20:40 +0000
-Message-ID: <304506.c2269448599@nixpkgs.nixlore.dev>
-In-Reply-To: <304506@nixpkgs.nixlore.dev>
-References: <304506@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: mindustry
+Date: Mon, 12 Aug 2024 16:11:22 +0000
+Message-ID: <304185.c2284381625@nixpkgs.nixlore.dev>
+In-Reply-To: <304185@nixpkgs.nixlore.dev>
+References: <304185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304506#issuecomment-2269448599
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304185#issuecomment-2284381625
+X-GitHub-Login: ARC4991
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There's been a new release in the interim. https://www.jetbrains.com/aqua/download/#section=linux
+You can try to access [this](https://maven.xpdustry.com/) website and downloading these jar files(freetype-v146.jar,flabel-v146.jar,arc-core-v146.jar,packer-v146.jar,arcnet-v146.jar,fx-v146.jar,g3d-v146.jar)
+
+Finally, you need to modify file build.gradle
+https://github.com/user-attachments/assets/b5c1a9e3-1e3d-4041-b2dc-a7003af7f9fb
+https://github.com/user-attachments/assets/134f976f-2cfc-4770-9eb2-219d6bb36ec6
+https://github.com/user-attachments/assets/d154f609-7a0a-4333-904e-7431b0986387

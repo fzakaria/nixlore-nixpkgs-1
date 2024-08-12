@@ -1,49 +1,55 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/29] python311Packages.hydrus-api: modernize
-Date: Mon, 12 Aug 2024 00:49:55 +0000
-Message-ID: <334019.patch.bc6f638fa084@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/29] python311Packages.imagecorruptions: modernize
+Date: Mon, 12 Aug 2024 00:49:56 +0000
+Message-ID: <334019.patch.a8f9398b683c@nixpkgs.nixlore.dev>
 In-Reply-To: <334019@nixpkgs.nixlore.dev>
 References: <334019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/bc6f638fa084f90e06eb692fc07b983847109031
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019/commits/a8f9398b683c6935377156041b3a4b9724edf610
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/hydrus-api/default.nix            | 12 +++---------
- 1 file changed, 3 insertions(+), 9 deletions(-)
+ .../python-modules/imagecorruptions/default.nix      | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hydrus-api/default.nix b/pkgs/development/python-modules/hydrus-api/default.nix
-index 0ce083570536..9d62af64cea7 100644
---- a/pkgs/development/python-modules/hydrus-api/default.nix
-+++ b/pkgs/development/python-modules/hydrus-api/default.nix
-@@ -10,7 +10,7 @@
+diff --git a/pkgs/development/python-modules/imagecorruptions/default.nix b/pkgs/development/python-modules/imagecorruptions/default.nix
+index 37a7e1e7056b..fa92484160e1 100644
+--- a/pkgs/development/python-modules/imagecorruptions/default.nix
++++ b/pkgs/development/python-modules/imagecorruptions/default.nix
+@@ -1,6 +1,7 @@
+ {
+   buildPythonPackage,
+   fetchPypi,
++  setuptools,
+   numpy,
+   scikit-image,
+   lib,
+@@ -10,19 +11,18 @@
  buildPythonPackage rec {
-   pname = "hydrus-api";
-   version = "5.0.1";
--  format = "pyproject";
+   pname = "imagecorruptions";
+   version = "1.1.2";
+-  format = "setuptools";
 +  pyproject = true;
  
-   disabled = pythonOlder "3.9";
- 
-@@ -20,15 +20,9 @@ buildPythonPackage rec {
-     hash = "sha256-3Roeab9/woGF/aZYm9nbqrcyYN8CKA1k66cTRxx6jM4=";
+   src = fetchPypi {
+     inherit pname version;
+     sha256 = "044e173f24d5934899bdbf3596bfbec917e8083e507eed583ab217abebbe084d";
    };
  
 -  postPatch = ''
--    substituteInPlace pyproject.toml --replace \
--      "poetry.masonry.api" \
--      "poetry.core.masonry.api"
+-    substituteInPlace setup.py \
+-      --replace "'opencv-python >= 3.4.5'," ""
 -  '';
-+  build-system = [ poetry-core ];
++  pythonRemoveDeps = [ "opencv-python" ];
  
--  nativeBuildInputs = [ poetry-core ];
--
--  propagatedBuildInputs = [ requests ];
-+  dependencies = [ requests ];
- 
-   pythonImportsCheck = [ "hydrus_api" ];
- 
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     numpy
+     scikit-image
+     opencv4

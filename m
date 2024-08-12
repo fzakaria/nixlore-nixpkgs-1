@@ -1,57 +1,71 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/5] python311Packages.python-openstackclient: 6.6.0 -> 7.0.0
-Date: Mon, 12 Aug 2024 22:01:23 +0000
-Message-ID: <334247.patch.ac75d2ec78c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/5] python311Packages.osc-lib: 2.8.0 -> 3.1.0
+Date: Mon, 12 Aug 2024 22:01:24 +0000
+Message-ID: <334247.patch.913a7502c076@nixpkgs.nixlore.dev>
 In-Reply-To: <334247@nixpkgs.nixlore.dev>
 References: <334247@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334247/commits/ac75d2ec78c77f5fcba0a18b5479803b9d66ab80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334247/commits/913a7502c0769be033c8d758c795a5a9fbc9d18f
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/openstack/python-openstackclient/compare/6.6.0...7.0.0
+https://github.com/openstack/osc-lib/compare/2.8.0...3.1.0
 ---
- .../python-modules/python-openstackclient/default.nix     | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../python-modules/osc-lib/default.nix        | 21 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/python-modules/python-openstackclient/default.nix b/pkgs/development/python-modules/python-openstackclient/default.nix
-index e3dd953e93b0..114b2aae444b 100644
---- a/pkgs/development/python-modules/python-openstackclient/default.nix
-+++ b/pkgs/development/python-modules/python-openstackclient/default.nix
-@@ -13,9 +13,9 @@
-   python-ironicclient,
-   python-keystoneclient,
-   python-manilaclient,
--  python-novaclient,
-   python-openstackclient,
+diff --git a/pkgs/development/python-modules/osc-lib/default.nix b/pkgs/development/python-modules/osc-lib/default.nix
+index 7e03de25fabf..db1ecc6d51d2 100644
+--- a/pkgs/development/python-modules/osc-lib/default.nix
++++ b/pkgs/development/python-modules/osc-lib/default.nix
+@@ -7,34 +7,41 @@
+   oslo-utils,
+   openstacksdk,
+   pbr,
++  pythonOlder,
    requests-mock,
+-  simplejson,
++  setuptools,
 +  requests,
-   setuptools,
-   sphinxHook,
-   sphinxcontrib-apidoc,
-@@ -25,12 +25,12 @@
+   stestr,
+ }:
  
  buildPythonPackage rec {
-   pname = "python-openstackclient";
--  version = "6.6.0";
-+  version = "7.0.0";
-   pyproject = true;
+   pname = "osc-lib";
+-  version = "2.8.0";
+-  format = "setuptools";
++  version = "3.1.0";
++  pyproject = true;
++
++  disabled = pythonOlder "3.8";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-u+8e00gpxBBSsuyiZIDinKH3K+BY0UMNpTQexExPKVw=";
-+    hash = "sha256-1HDjWYySnZI/12j9+Gb1G9NKkb+xfrcMoTY/q7aL0uA=";
+   src = fetchFromGitHub {
+     owner = "openstack";
+     repo = "osc-lib";
+     rev = version;
+-    hash = "sha256-ijL/m9BTAgDUjqy77nkl3rDppeUPBycmEqlL6uMruIA=";
++    hash = "sha256-DDjWM4hjHPXYDeAJ6FDZZPzi65DG1rJ3efs8MouX1WY=";
    };
  
-   build-system = [
-@@ -47,7 +47,7 @@ buildPythonPackage rec {
-     pbr
-     python-cinderclient
-     python-keystoneclient
--    python-novaclient
+   # fake version to make pbr.packaging happy and not reject it...
+   PBR_VERSION = version;
+ 
+-  nativeBuildInputs = [ pbr ];
++  build-system = [
++    pbr
++    setuptools
++  ];
+ 
+-  propagatedBuildInputs = [
++  dependencies = [
+     cliff
+     openstacksdk
+     oslo-i18n
+     oslo-utils
+-    simplejson
 +    requests
    ];
  

@@ -1,54 +1,67 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 19/28] python311Packages.django-scim2: modernize
-Date: Mon, 12 Aug 2024 02:01:53 +0000
-Message-ID: <334030.patch.9007b0b8fc5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 20/28] python311Packages.eiswarnung: modernize
+Date: Mon, 12 Aug 2024 02:01:54 +0000
+Message-ID: <334030.patch.8d6345577a61@nixpkgs.nixlore.dev>
 In-Reply-To: <334030@nixpkgs.nixlore.dev>
 References: <334030@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030/commits/9007b0b8fc5f326f94fc153e1c48db5282c24879
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334030/commits/8d6345577a61cf173711de7ae9a755023dd26869
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/django-scim2/default.nix          | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ .../python-modules/eiswarnung/default.nix          | 14 ++++++++------
+ 1 file changed, 8 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/django-scim2/default.nix b/pkgs/development/python-modules/django-scim2/default.nix
-index 2c9c2922f481..bb4b5d7c508c 100644
---- a/pkgs/development/python-modules/django-scim2/default.nix
-+++ b/pkgs/development/python-modules/django-scim2/default.nix
-@@ -19,11 +19,11 @@
+diff --git a/pkgs/development/python-modules/eiswarnung/default.nix b/pkgs/development/python-modules/eiswarnung/default.nix
+index 0806d423a4b8..ff5fb07f11c0 100644
+--- a/pkgs/development/python-modules/eiswarnung/default.nix
++++ b/pkgs/development/python-modules/eiswarnung/default.nix
+@@ -6,6 +6,7 @@
+   fetchFromGitHub,
+   poetry-core,
+   pytest-asyncio,
++  pytest-cov-stub,
+   pytestCheckHook,
+   pythonOlder,
+   pytz,
+@@ -15,7 +16,7 @@
  buildPythonPackage rec {
-   pname = "django-scim2";
-   version = "0.19.0";
+   pname = "eiswarnung";
+   version = "2.0.0";
 -  format = "pyproject";
 +  pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "15five";
--    repo = pname;
-+    repo = "django-scim2";
-     rev = "refs/tags/${version}";
-     hash = "sha256-larDh4f9/xVr11/n/WfkJ2Tx45DMQqyK3ZzkWAvzeig=";
-   };
-@@ -31,13 +31,13 @@ buildPythonPackage rec {
-   # remove this when upstream releases a new version > 0.19.0
+   disabled = pythonOlder "3.11";
+ 
+@@ -30,14 +31,14 @@ buildPythonPackage rec {
+ 
    postPatch = ''
      substituteInPlace pyproject.toml \
--      --replace "poetry>=0.12" "poetry-core>=1.5.2" \
--      --replace "poetry.masonry.api" "poetry.core.masonry.api"
-+      --replace-fail "poetry>=0.12" "poetry-core>=1.5.2" \
-+      --replace-fail "poetry.masonry.api" "poetry.core.masonry.api"
+-      --replace '"0.0.0"' '"${version}"' \
+-      --replace 'addopts = "--cov"' "" \
+-      --replace 'pytz = ">=2022.7.1,<2024.0.0"' 'pytz = "*"'
++      --replace-fail '"0.0.0"' '"${version}"'
    '';
  
 -  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
++  pythonRelaxDeps = [ "pytz" ];
  
 -  propagatedBuildInputs = [
++  build-system = [ poetry-core ];
++
 +  dependencies = [
-     django
-     scim2-filter-parser
+     aiohttp
+     pytz
+     yarl
+@@ -46,6 +47,7 @@ buildPythonPackage rec {
+   nativeCheckInputs = [
+     aresponses
+     pytest-asyncio
++    pytest-cov-stub
+     pytestCheckHook
    ];
+ 

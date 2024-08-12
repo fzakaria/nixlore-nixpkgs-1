@@ -1,17 +1,20 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "diogotcorreia" <diogotcorreia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] specialisation: limit the allowed characters in specialisation names
-Date: Mon, 12 Aug 2024 11:23:56 +0000
-Message-ID: <333952.c2283706704@nixpkgs.nixlore.dev>
-In-Reply-To: <333952@nixpkgs.nixlore.dev>
-References: <333952@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPgrxExtension: avoid empty RUSTFLAGS
+Date: Mon, 12 Aug 2024 11:25:22 +0000
+Message-ID: <333982.c2283711308@nixpkgs.nixlore.dev>
+In-Reply-To: <333982@nixpkgs.nixlore.dev>
+References: <333982@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333952#issuecomment-2283706704
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333982#issuecomment-2283711308
+X-GitHub-Login: diogotcorreia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This broke the ACME test:
+@happysalada 
+> Addiyionaly, im happy to run a nixpkgs-rewiew on my old intel darwin if you want to try that change
 
-> Invalid specialisation names: caddy-change-acme-conf, concurrency-limit, httpd-change-acme-conf, httpd-remove-alias, lego-server, nginx-change-acme-conf, nginx-remove-alias, ocsp-stapling, slow-startup
+I'd appreciate it!
+
+Also, it'd be nice if you could check if pgvecto-rs builds on darwin now that `buildPgrxExtension` sets `RUSTFLAGS`, but I doubt it does.

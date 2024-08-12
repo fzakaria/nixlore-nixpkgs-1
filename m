@@ -1,27 +1,17 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] passt: support cross compilation
-Date: Mon, 12 Aug 2024 21:23:29 +0000
-Message-ID: <334097.rc1714384170@nixpkgs.nixlore.dev>
-In-Reply-To: <334097.rc1714228921@nixpkgs.nixlore.dev>
-References: <334097@nixpkgs.nixlore.dev> <334097.rc1714228921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubihsm-shell: fix linking to pcsclite.h
+Date: Mon, 12 Aug 2024 21:28:19 +0000
+Message-ID: <334216.c2284937083@nixpkgs.nixlore.dev>
+In-Reply-To: <334216@nixpkgs.nixlore.dev>
+References: <334216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334097#discussion_r1714384170
-X-GitHub-Login: uninsane
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334216#issuecomment-2284937083
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pa/passt/package.nix b/pkgs/by-name/pa/passt/package.nix
-> @@ -14,6 +16,12 @@ stdenv.mkDerivation (finalAttrs: {
-> [...]
->    };
->  
-> +  postPatch = lib.optionalString (!stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
-> +    substituteInPlace Makefile --replace-fail \
-> +      'PAGE_SIZE=$(shell getconf PAGE_SIZE)' \
-> +      "PAGE_SIZE=$(${stdenv.hostPlatform.emulator buildPackages} ${lib.getExe getconf} PAGE_SIZE)"
-> +  '';
-> +
+> If it is failing in one of the dependencies, we should rather propagate pcslite there to fix this universally.
 
-✅ done
+I *think* it's failing in the yubihsm-shell build itself, unless I'm mistaken.

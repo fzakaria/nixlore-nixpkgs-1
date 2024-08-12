@@ -1,64 +1,68 @@
 From: "Vincent Laporte" <Vincent.Laporte@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] ocamlPackages.cohttp-mirage: remove at 5.3.1
-Date: Mon, 12 Aug 2024 05:16:46 +0000
-Message-ID: <334060.patch.d363ef10f01e@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] ocamlPackages.mirage-channel: remove at 4.1.0
+Date: Mon, 12 Aug 2024 05:16:47 +0000
+Message-ID: <334060.patch.05672b40bbf3@nixpkgs.nixlore.dev>
 In-Reply-To: <334060@nixpkgs.nixlore.dev>
 References: <334060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334060/commits/d363ef10f01ed152afc4d315e647d130828faf49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334060/commits/05672b40bbf3d9dc4982a05f319c0b0506bf8f1b
 X-GitHub-Login: vbgl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../ocaml-modules/cohttp/mirage.nix           | 25 -------------------
+ .../ocaml-modules/mirage-channel/default.nix  | 29 -------------------
  pkgs/top-level/ocaml-packages.nix             |  2 --
- 2 files changed, 27 deletions(-)
- delete mode 100644 pkgs/development/ocaml-modules/cohttp/mirage.nix
+ 2 files changed, 31 deletions(-)
+ delete mode 100644 pkgs/development/ocaml-modules/mirage-channel/default.nix
 
-diff --git a/pkgs/development/ocaml-modules/cohttp/mirage.nix b/pkgs/development/ocaml-modules/cohttp/mirage.nix
+diff --git a/pkgs/development/ocaml-modules/mirage-channel/default.nix b/pkgs/development/ocaml-modules/mirage-channel/default.nix
 deleted file mode 100644
-index 3b1c82194973..000000000000
---- a/pkgs/development/ocaml-modules/cohttp/mirage.nix
+index 74ff38f9a70a..000000000000
+--- a/pkgs/development/ocaml-modules/mirage-channel/default.nix
 +++ /dev/null
-@@ -1,25 +0,0 @@
--{ buildDunePackage, cohttp, cohttp-lwt
--, mirage-flow, mirage-channel, mirage-kv
--, conduit, conduit-mirage, lwt
--, astring, magic-mime
--, ppx_sexp_conv
+@@ -1,29 +0,0 @@
+-{ lib, fetchurl, buildDunePackage
+-, cstruct, logs, lwt, mirage-flow
+-, alcotest, mirage-flow-combinators
 -}:
 -
--buildDunePackage {
--  pname = "cohttp-mirage";
+-buildDunePackage rec {
+-  pname = "mirage-channel";
+-  version = "4.1.0";
 -
--  inherit (cohttp) version src;
--
+-  minimalOCamlVersion = "4.07";
 -  duneVersion = "3";
 -
--  nativeBuildInputs = [ ppx_sexp_conv ];
+-  src = fetchurl {
+-    url = "https://github.com/mirage/mirage-channel/releases/download/v${version}/mirage-channel-${version}.tbz";
+-    hash = "sha256-sBdoUdTd9ZeNcHK0IBGBeOYDDqULM7EYX+Pz2f2nIQA=";
+-  };
 -
--  propagatedBuildInputs = [
--    mirage-flow mirage-channel conduit conduit-mirage mirage-kv
--    lwt cohttp cohttp-lwt astring magic-mime
--  ];
+-  propagatedBuildInputs = [ cstruct logs lwt mirage-flow ];
 -
--  meta = cohttp.meta // {
--    description = "CoHTTP implementation for the MirageOS unikernel";
+-  doCheck = true;
+-  checkInputs = [ alcotest mirage-flow-combinators ];
+-
+-  meta = {
+-    description = "Buffered channels for MirageOS FLOW types";
+-    license = lib.licenses.isc;
+-    maintainers = [ lib.maintainers.vbgl ];
+-    homepage = "https://github.com/mirage/mirage-channel";
 -  };
 -}
 diff --git a/pkgs/top-level/ocaml-packages.nix b/pkgs/top-level/ocaml-packages.nix
-index a4124e665121..caf3856f2f19 100644
+index caf3856f2f19..27250510a45c 100644
 --- a/pkgs/top-level/ocaml-packages.nix
 +++ b/pkgs/top-level/ocaml-packages.nix
-@@ -225,8 +225,6 @@ let
+@@ -1115,8 +1115,6 @@ let
  
-     cohttp-lwt-unix = callPackage ../development/ocaml-modules/cohttp/lwt-unix.nix { };
+     mirage-bootvar-xen = callPackage ../development/ocaml-modules/mirage-bootvar-xen { };
  
--    cohttp-mirage = callPackage ../development/ocaml-modules/cohttp/mirage.nix { };
+-    mirage-channel = callPackage ../development/ocaml-modules/mirage-channel { };
 -
-     cohttp-top = callPackage ../development/ocaml-modules/cohttp/top.nix { };
+     mirage-clock = callPackage ../development/ocaml-modules/mirage-clock { };
  
-     coin =  callPackage ../development/ocaml-modules/coin { };
+     mirage-clock-solo5 = callPackage ../development/ocaml-modules/mirage-clock/solo5.nix { };

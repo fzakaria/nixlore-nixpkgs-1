@@ -1,38 +1,36 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sickgear: 3.32.3 -> 3.32.7
-Date: Mon, 12 Aug 2024 02:56:59 +0000
-Message-ID: <334043.patch.0b9248aa2586@nixpkgs.nixlore.dev>
-In-Reply-To: <334043@nixpkgs.nixlore.dev>
-References: <334043@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wrapNeovimUnstable: fix meta.position
+Date: Mon, 12 Aug 2024 02:58:18 +0000
+Message-ID: <334036.c2283034704@nixpkgs.nixlore.dev>
+In-Reply-To: <334036@nixpkgs.nixlore.dev>
+References: <334036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334043/commits/0b9248aa2586346e2d7d01bd6ba38fbbc26df76e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334036#issuecomment-2283034704
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/sickbeard/sickgear.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+https://github.com/NixOS/nixpkgs/blob/4e7d996aa858660e3261b4834ab00415cfe9b0fe/pkgs/stdenv/generic/make-derivation.nix#L522-L527
 
-diff --git a/pkgs/servers/sickbeard/sickgear.nix b/pkgs/servers/sickbeard/sickgear.nix
-index f01358146197..8210e252bdab 100644
---- a/pkgs/servers/sickbeard/sickgear.nix
-+++ b/pkgs/servers/sickbeard/sickgear.nix
-@@ -4,13 +4,13 @@ let
-   pythonEnv = python3.withPackages(ps: with ps; [ cheetah3 lxml ]);
- in stdenv.mkDerivation rec {
-   pname = "sickgear";
--  version = "3.32.3";
-+  version = "3.32.7";
- 
-   src = fetchFromGitHub {
-     owner = "SickGear";
-     repo = "SickGear";
-     rev = "release_${version}";
--    hash = "sha256-Qqemee13V5+k56Q4hPOKjRsw6pmfALGRcKi4gHBj6eI=";
-+    hash = "sha256-7kVT/aBL9EAx7oGeXEY9eL72dZGtuJUGlQ7bPyt/JZg=";
-   };
- 
-   patches = [
+Technically we could also `removeAttrs` the description and then set it again below:
+
+
+```
+$ bat --style numbers -r '204:210' pkgs/applications/editors/neovim/wrapper.nix
+ 204 ~ │     meta = (builtins.removeAttrs neovim-unwrapped.meta ["description" "position" "outputsToInstall"]) // {
+ 205   │       # To prevent builds on hydra
+ 206   │       hydraPlatforms = [];
+ 207   │       # prefer wrapper over the package
+ 208   │       priority = (neovim-unwrapped.meta.priority or 0) - 1;
+ 209 + │       description = "silly test";
+ 210   │     };
+
+$ nix eval --impure --expr 'with import ./. {}; neovim.meta.position'
+"/mnt/scratch/nixpkgs/pkgs/applications/editors/neovim/wrapper.nix:209"
+```
+
+ but I thought that was kind of silly.
+
+EDIT: I guess we wouldn't have to `removeAttrs` it at that point, eh

@@ -1,37 +1,19 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] warp-terminal: 0.2024.07.30.08.02.stable_01 -> 0.2024.08.06.08.01.stable_00
-Date: Tue, 13 Aug 2024 10:22:06 +0000
-Message-ID: <334350.patch.ef857f7b1dcd@nixpkgs.nixlore.dev>
-In-Reply-To: <334350@nixpkgs.nixlore.dev>
-References: <334350@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanata: fix hash mismatch on case-insensitive filesystems
+Date: Tue, 13 Aug 2024 10:26:54 +0000
+Message-ID: <334347.c2285910360@nixpkgs.nixlore.dev>
+In-Reply-To: <334347@nixpkgs.nixlore.dev>
+References: <334347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334350/commits/ef857f7b1dcdac474ac218056aa1ecef732b6bb8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334347#issuecomment-2285910360
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/wa/warp-terminal/versions.json | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+CC @toonn for review since this is [suggested][1] by you.
+CC @thefloweringash for review since the duplicated files are found by you.  BTW, could you share the way you use to find that?
 
-diff --git a/pkgs/by-name/wa/warp-terminal/versions.json b/pkgs/by-name/wa/warp-terminal/versions.json
-index d9f80e1c2bb0..fc84813cd6bc 100644
---- a/pkgs/by-name/wa/warp-terminal/versions.json
-+++ b/pkgs/by-name/wa/warp-terminal/versions.json
-@@ -1,10 +1,10 @@
- {
-   "darwin": {
--    "hash": "sha256-xTvLT6bYWBxF2mkICBGEKorGW/gFQ+9GNwnhfvqm8NE=",
--    "version": "0.2024.07.30.08.02.stable_01"
-+    "hash": "sha256-+v4yqJ6L1wKKkKE3wVnt0MQswZR3Dla5XnjHQgLMeoo=",
-+    "version": "0.2024.08.06.08.01.stable_00"
-   },
-   "linux": {
--    "hash": "sha256-z/EpRHn+P2QOn0dFzoa4EfhIGceX9VJXWdqLAZ45aK4=",
--    "version": "0.2024.07.30.08.02.stable_01"
-+    "hash": "sha256-PwpoUDvy3uXzvRgx7xTVS3vf5qar+fgp6pY+OP2HYhY=",
-+    "version": "0.2024.08.06.08.01.stable_00"
-   }
- }
+[1]: https://github.com/NixOS/nixpkgs/pull/306546#discussion_r1584797778
+[2]: https://github.com/NixOS/nixpkgs/pull/306546#discussion_r1584771680

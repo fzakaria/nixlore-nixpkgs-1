@@ -1,90 +1,56 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 05/55] image_optim: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:26:27 +0000
-Message-ID: <334470.patch.3d9fb1e6a369@nixpkgs.nixlore.dev>
+Subject: [PATCH 06/55] rx: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:26:28 +0000
+Message-ID: <334470.patch.80e5c0f6a552@nixpkgs.nixlore.dev>
 In-Reply-To: <334470@nixpkgs.nixlore.dev>
 References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/3d9fb1e6a3692d41b5d37873e69ced1e59239a88
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/80e5c0f6a5522998f02b2a9c02536f5a757cd915
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../graphics/image_optim/default.nix          | 52 +++++++++----------
- 1 file changed, 25 insertions(+), 27 deletions(-)
+ pkgs/applications/graphics/rx/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/graphics/image_optim/default.nix b/pkgs/applications/graphics/image_optim/default.nix
-index 1d9048cafaa6..feceb00c31e8 100644
---- a/pkgs/applications/graphics/image_optim/default.nix
-+++ b/pkgs/applications/graphics/image_optim/default.nix
-@@ -13,34 +13,32 @@
-   withSvgo ? true,           svgo
- }:
+diff --git a/pkgs/applications/graphics/rx/default.nix b/pkgs/applications/graphics/rx/default.nix
+index c2561ed82ae5..5b7162299952 100644
+--- a/pkgs/applications/graphics/rx/default.nix
++++ b/pkgs/applications/graphics/rx/default.nix
+@@ -3,8 +3,6 @@
+ , xorg ? null
+ , libGL ? null }:
  
 -with lib;
 -
- let
--  optionalDepsPath = optional withPngcrush pngcrush
--    ++ optional withPngout pngout
--    ++ optional withAdvpng advancecomp
--    ++ optional withOptipng optipng
--    ++ optional withPngquant pngquant
--    ++ optional withOxipng oxipng
--    ++ optional withJhead jhead
--    ++ optional withJpegoptim jpegoptim
--    ++ optional withJpegrecompress jpeg-archive
--    ++ optional withJpegtran libjpeg
--    ++ optional withGifsicle gifsicle
--    ++ optional withSvgo svgo;
-+  optionalDepsPath = lib.optional withPngcrush pngcrush
-+    ++ lib.optional withPngout pngout
-+    ++ lib.optional withAdvpng advancecomp
-+    ++ lib.optional withOptipng optipng
-+    ++ lib.optional withPngquant pngquant
-+    ++ lib.optional withOxipng oxipng
-+    ++ lib.optional withJhead jhead
-+    ++ lib.optional withJpegoptim jpegoptim
-+    ++ lib.optional withJpegrecompress jpeg-archive
-+    ++ lib.optional withJpegtran libjpeg
-+    ++ lib.optional withGifsicle gifsicle
-+    ++ lib.optional withSvgo svgo;
+ rustPlatform.buildRustPackage rec {
+   pname = "rx";
+   version = "0.5.2";
+@@ -20,7 +18,7 @@ rustPlatform.buildRustPackage rec {
  
--  disabledWorkersFlags = optional (!withPngcrush) "--no-pngcrush"
--    ++ optional (!withPngout) "--no-pngout"
--    ++ optional (!withAdvpng) "--no-advpng"
--    ++ optional (!withOptipng) "--no-optipng"
--    ++ optional (!withPngquant) "--no-pngquant"
--    ++ optional (!withOxipng) "--no-oxipng"
--    ++ optional (!withJhead) "--no-jhead"
--    ++ optional (!withJpegoptim) "--no-jpegoptim"
--    ++ optional (!withJpegrecompress) "--no-jpegrecompress"
--    ++ optional (!withJpegtran) "--no-jpegtran"
--    ++ optional (!withGifsicle) "--no-gifsicle"
--    ++ optional (!withSvgo) "--no-svgo";
-+  disabledWorkersFlags = lib.optional (!withPngcrush) "--no-pngcrush"
-+    ++ lib.optional (!withPngout) "--no-pngout"
-+    ++ lib.optional (!withAdvpng) "--no-advpng"
-+    ++ lib.optional (!withOptipng) "--no-optipng"
-+    ++ lib.optional (!withPngquant) "--no-pngquant"
-+    ++ lib.optional (!withOxipng) "--no-oxipng"
-+    ++ lib.optional (!withJhead) "--no-jhead"
-+    ++ lib.optional (!withJpegoptim) "--no-jpegoptim"
-+    ++ lib.optional (!withJpegrecompress) "--no-jpegrecompress"
-+    ++ lib.optional (!withJpegtran) "--no-jpegtran"
-+    ++ lib.optional (!withGifsicle) "--no-gifsicle"
-+    ++ lib.optional (!withSvgo) "--no-svgo";
- in
+   nativeBuildInputs = [ cmake pkg-config makeWrapper ];
  
- bundlerApp {
-@@ -53,7 +51,7 @@ bundlerApp {
+-  buildInputs = optionals stdenv.isLinux
++  buildInputs = lib.optionals stdenv.isLinux
+   (with xorg; [
+     # glfw-sys dependencies:
+     libX11 libXrandr libXinerama libXcursor libXi libXext
+@@ -29,13 +27,13 @@ rustPlatform.buildRustPackage rec {
+   # FIXME: GLFW (X11) requires DISPLAY env variable for all tests
+   doCheck = false;
  
-   postBuild = ''
-     wrapProgram $out/bin/image_optim \
--      --prefix PATH : ${lib.escapeShellArg (makeBinPath optionalDepsPath)} \
-+      --prefix PATH : ${lib.escapeShellArg (lib.makeBinPath optionalDepsPath)} \
-       --add-flags "${lib.concatStringsSep " " disabledWorkersFlags}"
+-  postInstall = optionalString stdenv.isLinux ''
++  postInstall = lib.optionalString stdenv.isLinux ''
+     mkdir -p $out/share/applications
+     cp $src/rx.desktop $out/share/applications
+     wrapProgram $out/bin/rx --prefix LD_LIBRARY_PATH : ${libGL}/lib
    '';
  
+-  meta = {
++  meta = with lib; {
+     description = "Modern and extensible pixel editor implemented in Rust";
+     mainProgram = "rx";
+     homepage = "https://rx.cloudhead.io/";

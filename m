@@ -1,24 +1,15 @@
-From: "Dan-Theriault" <Dan-Theriault@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/miniflux: make admin provisioning optional
-Date: Tue, 13 Aug 2024 22:57:33 +0000
-Message-ID: <334257.rc1716062837@nixpkgs.nixlore.dev>
-In-Reply-To: <334257.rc1715825796@nixpkgs.nixlore.dev>
-References: <334257@nixpkgs.nixlore.dev> <334257.rc1715825796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: Fix build by fully vendoring old cryptography version nix files.
+Date: Tue, 13 Aug 2024 22:58:09 +0000
+Message-ID: <334286.c2287339330@nixpkgs.nixlore.dev>
+In-Reply-To: <334286@nixpkgs.nixlore.dev>
+References: <334286@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334257#discussion_r1716062837
-X-GitHub-Login: Dan-Theriault
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334286#issuecomment-2287339330
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/web-apps/miniflux.nix b/nixos/modules/services/web-apps/miniflux.nix
-> @@ -61,11 +62,16 @@ in
->    };
->  
->    config = mkIf cfg.enable {
-> +    assertions = [
-> +      { assertion = cfg.config.CREATE_ADMIN == 0 || cfg.adminCredentialsFile != null;
-> +        message = "Admin credentials must be provided if admin creation is enabled.";
-
-Thanks for the review. Fixed.
+Would you be comfortable with vendoring the Python libraries under the Ceph directory and importing them in a `let` rather than an exposed attribute? That way nobody is likely to stumble into using a version they really ought not to by just using `cryptography_40` the first time they get a dependency error with some other outdated software.

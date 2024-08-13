@@ -1,20 +1,19 @@
-From: "ahoneybun" <ahoneybun@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Fix incomplete COSMIC updates
-Date: Tue, 13 Aug 2024 17:51:24 +0000
-Message-ID: <334399.c2286803099@nixpkgs.nixlore.dev>
-In-Reply-To: <334399@nixpkgs.nixlore.dev>
-References: <334399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: interim fix for open driver's nvidia-uvm softdep
+Date: Tue, 13 Aug 2024 17:52:04 +0000
+Message-ID: <334340.rc1715700820@nixpkgs.nixlore.dev>
+In-Reply-To: <334340.rc1715687275@nixpkgs.nixlore.dev>
+References: <334340@nixpkgs.nixlore.dev> <334340.rc1715687275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334399#issuecomment-2286803099
-X-GitHub-Login: ahoneybun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334340#discussion_r1715700820
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Built and tested on x86_64:
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
 
-- [x] COSMIC Edit
-- [x] COSMIC Term
-- [x] COSMIC Store : this does not display any data since it is looking for `apt` and `flatpak`
-- [ ] COSMIC Settings
+That is a great point, in fact I think `nvidia_x11` too needs to be disentangled from `services.xserver` entirely, and also this guard we use in this PR should be more along the lines of `nvidia.enable && nvidia.open && cuda.enable`; xserver.enable and videoDrivers should be setting `nvidia.enable`, not whichever way around it is right now.
+
+For the scope of this PR though, we should just respect whatever guard was in place.

@@ -1,51 +1,72 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.imageio: 2.34.2 -> 2.35.0
-Date: Tue, 13 Aug 2024 05:48:17 +0000
-Message-ID: <334313@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.imageio: 2.34.2 -> 2.35.0
+Date: Tue, 13 Aug 2024 05:48:18 +0000
+Message-ID: <334313.patch.da46eba50d17@nixpkgs.nixlore.dev>
+In-Reply-To: <334313@nixpkgs.nixlore.dev>
+References: <334313@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334313
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334313/commits/da46eba50d1722d18f59d607843db2a3bbf2d811
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/imageio/imageio/compare/refs/tags/v2.34.2...v2.35.0
 
 Changelog: https://github.com/imageio/imageio/blob/v2.35.0/CHANGELOG.md
-
-cc @Luflosi
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/imageio/default.nix        | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334313
-base-commit: a709e7cb7c99dac3d9a478a65bc5eb3775cd356e
+diff --git a/pkgs/development/python-modules/imageio/default.nix b/pkgs/development/python-modules/imageio/default.nix
+index 929ca2abefa3..4dfa1816e56a 100644
+--- a/pkgs/development/python-modules/imageio/default.nix
++++ b/pkgs/development/python-modules/imageio/default.nix
+@@ -32,7 +32,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "imageio";
+-  version = "2.34.2";
++  version = "2.35.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -41,7 +41,7 @@ buildPythonPackage rec {
+     owner = "imageio";
+     repo = "imageio";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-1q/LPEdo9rzcIR1ZD+bIP8MIKe7PmxRd8UX6c5C0V5k=";
++    hash = "sha256-mmd3O7vvqKiHISASE5xRnBzuYon9HeEYRZGyDKy7n9o=";
+   };
+ 
+   patches = lib.optionals (!stdenv.isDarwin) [
+@@ -58,7 +58,7 @@ buildPythonPackage rec {
+     pillow
+   ];
+ 
+-  passthru.optional-dependencies = {
++  optional-dependencies = {
+     bsdf = [ ];
+     dicom = [ ];
+     feisem = [ ];
+@@ -79,14 +79,11 @@ buildPythonPackage rec {
+     heif = [ pillow-heif ];
+   };
+ 
+-  nativeCheckInputs =
+-    [
+-      fsspec
+-      psutil
+-      pytestCheckHook
+-    ]
+-    ++ fsspec.optional-dependencies.github
+-    ++ lib.flatten (builtins.attrValues passthru.optional-dependencies);
++  nativeCheckInputs = [
++    fsspec
++    psutil
++    pytestCheckHook
++  ] ++ fsspec.optional-dependencies.github ++ lib.flatten (builtins.attrValues optional-dependencies);
+ 
+   pytestFlagsArray = [ "-m 'not needs_internet'" ];
+ 

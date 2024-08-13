@@ -1,33 +1,15 @@
-From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/5] postgresql_16: 16.3 -> 16.4
-Date: Tue, 13 Aug 2024 21:10:52 +0000
-Message-ID: <334479.patch.d3f26700a763@nixpkgs.nixlore.dev>
-In-Reply-To: <334479@nixpkgs.nixlore.dev>
-References: <334479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot-builder: Allow characters like before
+Date: Tue, 13 Aug 2024 21:12:38 +0000
+Message-ID: <334473.c2287147109@nixpkgs.nixlore.dev>
+In-Reply-To: <334473@nixpkgs.nixlore.dev>
+References: <334473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334479/commits/d3f26700a763d75aa6244c6aa0b31b9c326656b5
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334473#issuecomment-2287147109
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.postgresql.org/support/security/CVE-2024-7348/
-Fixes CVE-2024-7348
-
-(cherry picked from commit 632c9dd1c1876c311547ba4feea2cf7b90c57406)
----
- pkgs/servers/sql/postgresql/16.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/servers/sql/postgresql/16.nix b/pkgs/servers/sql/postgresql/16.nix
-index c964fc5800c8..569ef4b9e08b 100644
---- a/pkgs/servers/sql/postgresql/16.nix
-+++ b/pkgs/servers/sql/postgresql/16.nix
-@@ -1,4 +1,4 @@
- import ./generic.nix {
--  version = "16.3";
--  hash = "sha256-Mxlj1dPcTK9CFqBJ+kC2bWvLjHMGFYWUEblRh2TmBYU=";
-+  version = "16.4";
-+  hash = "sha256-lxdm1kWqc+k7nvTjvkQgG09FtUdwlbBJElQD+fM4bW8=";
- }
+Hm.... Well, in theory we could modify the regex to something more complicated like `(.+?)(\+\d(-\d)?)?` to match the name followed by an optional boot count like `+2-1`, so that `+` can be in the specialisation name, because [the boot loader specification](https://uapi-group.org/specifications/specs/boot_loader_specification/) technically says that's allowed. But the actual implementation [in systemd-boot](https://github.com/systemd/systemd/blob/c5903cde63bb21a37c3e841c160d1fa060ccf7f2/src/boot/efi/util.c#L423) would bug out if you had such a boot entry file name; the linked code would see the first `+`, fail to parse a boot count, and miss the real boot count later in the name.

@@ -1,184 +1,220 @@
-From: "harrys522" <hsackman@protonmail.com>
+From: "J" <j@openmesh.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] Created service module for Xnode Admin service package.
-Date: Tue, 13 Aug 2024 06:39:35 +0000
-Message-ID: <334319.patch.acd0c6bd2c83@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] Add netboot capability (including iPXE support)
+Date: Tue, 13 Aug 2024 06:39:36 +0000
+Message-ID: <334319.patch.a25e46d10eba@nixpkgs.nixlore.dev>
 In-Reply-To: <334319@nixpkgs.nixlore.dev>
 References: <334319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/acd0c6bd2c83cad8b0df4b498a89b8b58a8df927
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/a25e46d10ebabd74bbb2b5f1c2dac2d6612da992
 X-GitHub-Login: dowdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- packages/iso.nix                         |  5 ++-
- packages/xnode-admin-service/default.nix | 35 -----------------
- packages/xnode-admin/default.nix         | 35 +++++++++++++++++
- services/xnode-admin.nix                 | 48 ++++++++++++++++++++++++
- 4 files changed, 86 insertions(+), 37 deletions(-)
- delete mode 100644 packages/xnode-admin-service/default.nix
- create mode 100644 packages/xnode-admin/default.nix
- create mode 100644 services/xnode-admin.nix
+ .github/workflows/xnodeos-build-netboot.yml | 36 +++++++++++++++++
+ Makefile                                    | 13 +++---
+ README.md                                   | 11 +++++-
+ flake.nix                                   |  1 +
+ packages/image/format/netboot.nix           | 33 ++++++++++++++++
+ packages/netboot.nix                        | 44 +++++++++++++++++++++
+ 6 files changed, 130 insertions(+), 8 deletions(-)
+ create mode 100644 .github/workflows/xnodeos-build-netboot.yml
+ create mode 100644 packages/image/format/netboot.nix
+ create mode 100644 packages/netboot.nix
 
-diff --git a/packages/iso.nix b/packages/iso.nix
-index 233e2b00f456..c3b09108df85 100644
---- a/packages/iso.nix
-+++ b/packages/iso.nix
-@@ -35,8 +35,8 @@ let
-         makeUsbBootable = true;
-       };
-       environment = {
--        systemPackages = with pkgs; [
--          prometheus grafana 
-+        systemPackages = [
-+          pkgs.prometheus pkgs.grafana pkgs.kubo #pkgs.openmesh-core
-         ];
-       };
-       networking = {
-@@ -61,3 +61,4 @@ inputs.nixos-generators.nixosGenerate {
-     isoModule
-   ];
- }
-+  
-\ No newline at end of file
-diff --git a/packages/xnode-admin-service/default.nix b/packages/xnode-admin-service/default.nix
-deleted file mode 100644
-index 09a29d351c4d..000000000000
---- a/packages/xnode-admin-service/default.nix
-+++ /dev/null
-@@ -1,35 +0,0 @@
--{ pkgs ? import <nixpkgs> { system = builtins.currentSystem; }
--, lib ? pkgs.lib
--, stdenv ? pkgs.stdenv
--, python3Packages ? pkgs.python3Packages
--, fetchFromGitHub ? pkgs.fetchFromGitHub
--}:
--
--python3Packages.buildPythonPackage rec {
--  pname = "xnode-admin";
--  version = "0.0.0";
--  format = "pyproject";
--
--  src = fetchFromGitHub {
--    owner = "Openmesh-Network";
--    repo = pname;
--    rev = "8a6e20a74ee62ea88d3374d94de3dad7fa1abdb6";
--    sha256 = "1a16kf0rxvjmwhwgmflk3qffjcs82h3svm3z81xm9cqb7mhj4vbq"; # Unfinished commit
--  };
--
--  nativeBuildInputs = [
--    pkgs.python311Packages.hatchling
--  ];
--
--  propagatedBuildInputs = [
--    pkgs.python311Packages.gitpython
--  ];
--
--
--  meta = with lib; {
--      homepage = "https://openmesh.network/";
--      description = "Agent service for Xnode reconfiguration and management";
--      #license = with licenses; [ x ];
--      maintainers = with maintainers; [ harrys522 ];
--    };
--}
-\ No newline at end of file
-diff --git a/packages/xnode-admin/default.nix b/packages/xnode-admin/default.nix
+diff --git a/.github/workflows/xnodeos-build-netboot.yml b/.github/workflows/xnodeos-build-netboot.yml
 new file mode 100644
-index 000000000000..09a29d351c4d
+index 000000000000..d10440cbca22
 --- /dev/null
-+++ b/packages/xnode-admin/default.nix
-@@ -0,0 +1,35 @@
-+{ pkgs ? import <nixpkgs> { system = builtins.currentSystem; }
-+, lib ? pkgs.lib
-+, stdenv ? pkgs.stdenv
-+, python3Packages ? pkgs.python3Packages
-+, fetchFromGitHub ? pkgs.fetchFromGitHub
-+}:
++++ b/.github/workflows/xnodeos-build-netboot.yml
+@@ -0,0 +1,36 @@
++---
 +
-+python3Packages.buildPythonPackage rec {
-+  pname = "xnode-admin";
-+  version = "0.0.0";
-+  format = "pyproject";
++on:
++  push:
++    branches:
++      - main
++      - dev
 +
-+  src = fetchFromGitHub {
-+    owner = "Openmesh-Network";
-+    repo = pname;
-+    rev = "8a6e20a74ee62ea88d3374d94de3dad7fa1abdb6";
-+    sha256 = "1a16kf0rxvjmwhwgmflk3qffjcs82h3svm3z81xm9cqb7mhj4vbq"; # Unfinished commit
++jobs:
++  build:
++    name: Build XnodeOS ISO Image
++    runs-on: ubuntu-22.04
++    steps:
++      - name: Git checkout
++        uses: actions/checkout@v3
++      - name: Install Nix
++        uses: cachix/install-nix-action@v22
++        with:
++          nix_path: nixpkgs=channel:nixos-unstable
++      - name: Build XnodeOS Netboot Image
++        run: make netboot
++      - name: Archive iPXE Chainload Script as Build Artifact
++        uses: actions/upload-artifact@v4
++        with:
++          name: ipxe
++          path: result/ipxe
++      - name: Archive XnodeOS Linux Kernel Image as Build Artifact
++        uses: actions/upload-artifact@v4
++        with:
++          name: kernel
++          path: result/kernel
++      - name: Archive XnodeOS Initial Ramdisk Image as Build Artifact
++        uses: actions/upload-artifact@v4
++        with:
++          name: initrd
++          path: result/initrd
+diff --git a/Makefile b/Makefile
+index fe568e014eb4..0187d6da93e7 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1,12 +1,13 @@
+-.PHONY: clean iso all
++.PHONY: clean iso ipxe install all default
++
++default:
++	echo 'you must choose one of: clean, iso, or netboot'
+ 
+ clean:
+ 	rm -rf result
+ 
+ iso:
+-	nix --extra-experimental-features nix-command --extra-experimental-features flakes build '.#iso'
+-
+-install:
+-	sudo cp result/iso/nixos.iso ~/Downloads/nixos.iso
++	nix build --extra-experimental-features nix-command --extra-experimental-features flakes -L --print-out-paths '.#iso'
+ 
+-all: clean iso
++netboot:
++	nix build --extra-experimental-features nix-command --extra-experimental-features flakes -L --print-out-paths '.#netboot'
+diff --git a/README.md b/README.md
+index ff8b4b7543b5..04f86c5ccb61 100644
+--- a/README.md
++++ b/README.md
+@@ -1,13 +1,20 @@
+ # XnodeOS
+-XnodeOS is a modularised configurable operating-system for servers built on NixOS, you can find all of our nix flakes and modules here.
++XnodeOS is a modularised opinionated-yet-configurable operating system for Xnodes based on NixOS.
+ 
+ ## building
+ 1. `make clean`
+-2. `make iso`
++2. `make iso` or `make netboot`
+ 
+ ## requirements
+ You must have the nix package installed for this build to work.
+ 
++## testing netboot
++```
++$ make clean netboot
++$ cd result
++$ python3 -m http.server&
++$ qemu-system-x86_64 -enable-kvm -m 2G -cpu 2 -serial mon:stdio -net user,bootfile="http://localhost:8000/ipxe" -net nic -msg timestamp=on
++```
+ 
+ ### FEATURE: SSH-Keys
+ In the local environment where you are running make iso you need to pass the key in by one of the following methods:
+diff --git a/flake.nix b/flake.nix
+index cf09f6339976..3043c7d83300 100644
+--- a/flake.nix
++++ b/flake.nix
+@@ -14,6 +14,7 @@
+       packages = {
+         x86_64-linux = {
+           iso = import ./packages/iso.nix flakeContext;
++          netboot = import ./packages/netboot.nix flakeContext;
+         };
+       };
+     };
+diff --git a/packages/image/format/netboot.nix b/packages/image/format/netboot.nix
+new file mode 100644
+index 000000000000..a68a426648e2
+--- /dev/null
++++ b/packages/image/format/netboot.nix
+@@ -0,0 +1,33 @@
++{modulesPath, pkgs, config, ... }: {
++
++  imports = [
++    "${toString modulesPath}/installer/netboot/netboot-minimal.nix"
++  ];
++
++  system.build = rec {
++    image = pkgs.runCommand "image" { buildInputs = [ pkgs.nukeReferences ]; } ''
++      mkdir $out
++      cp ${config.system.build.kernel}/${config.system.boot.loader.kernelFile} $out/kernel
++      cp ${config.system.build.netbootRamdisk}/initrd $out/initrd
++      cp ${config.system.build.ipxe_script} $out/ipxe
++      echo "init=${builtins.unsafeDiscardStringContext config.system.build.toplevel}/init ${toString config.boot.kernelParams}" > $out/cmdline
++
++      nuke-refs $out/kernel
++    '';
++
++    ipxe_script = pkgs.writeTextFile {
++      executable = false;
++      name = "ipxe";
++      text = ''
++        #!ipxe
++        # TODO: MAKE CONFIGURABLE WITH iPXE VARS for CHAINLOAD
++        kernel http://localhost:8000/kernel initrd=initrd init=${builtins.unsafeDiscardStringContext config.system.build.toplevel}/init ${toString config.boot.kernelParams}
++        initrd http://localhost:8000/initrd
++        boot
++      '';
++    };
++
 +  };
 +
-+  nativeBuildInputs = [
-+    pkgs.python311Packages.hatchling
-+  ];
-+
-+  propagatedBuildInputs = [
-+    pkgs.python311Packages.gitpython
-+  ];
-+
-+
-+  meta = with lib; {
-+      homepage = "https://openmesh.network/";
-+      description = "Agent service for Xnode reconfiguration and management";
-+      #license = with licenses; [ x ];
-+      maintainers = with maintainers; [ harrys522 ];
-+    };
++  formatAttr = "image";
 +}
-\ No newline at end of file
-diff --git a/services/xnode-admin.nix b/services/xnode-admin.nix
+diff --git a/packages/netboot.nix b/packages/netboot.nix
 new file mode 100644
-index 000000000000..8fa597e1a5a5
+index 000000000000..a1b23e6ff0e8
 --- /dev/null
-+++ b/services/xnode-admin.nix
-@@ -0,0 +1,48 @@
-+{ config, lib, pkgs, ... }:
-+
-+with lib;
-+
++++ b/packages/netboot.nix
+@@ -0,0 +1,44 @@
++{ inputs, ... }@flakeContext:
 +let
-+  cfg = config.services.xnode-admin;
-+  package = cfg.package;
-+
-+in 
-+{
-+  meta.maintainers = with maintainers; [ harrys522 ];
-+
-+  options.services.xnode-admin = {
-+    enable = mkEnableOption "Management service for Xnode";
-+
-+    localDir = mkOption {
-+      type = types.str;
-+      default = "/xnode/config";
-+      description = "Local repository for nix configurations, typically a cloned git repository.";
-+    };
-+
-+    package = mkOption {
-+      type = types.package;
-+      default = pkgs.xnode.pkgs.xnode-admin;
-+      description = "Specify xnode-admin package to use";
-+    };
-+
-+    remoteDir = mkOption {
-+      type = types.str;
-+      default = "openmesh.network/xnode/";
-+      description = "The remote repository to pull down a configuration from.";
-+    };
-+
-+    searchInterval = mkOption {
-+      type = types.int;
-+      default = 120;
-+      description = "Number of seconds between fetching for changes to configuration.";
-+    };
-+
-+    serviceConfig = {
-+      DynamicUser = true;
-+      Restart = "always";
-+      ExecStart = "${package}/src/nix_rebuilder.py \
-+                  ${localDir} ${remoteDir} ${searchInterval}         
-+                  ";
++  netboot = { config, lib, pkgs, ... }: {
++    config = {
++      documentation = {
++        nixos = {
++          enable = false;
++        };
++        doc = {
++          enable = false;
++        };
++      };
++      services = {
++        getty = {
++          greetingLine = ''<<< Welcome to Openmesh Xnode/OS ${config.system.nixos.label} (\m) - \l >>>'';
++        };
++      };
++      environment = {
++        systemPackages = [
++          pkgs.nyancat
++        ];
++      };
++      networking = {
++        hostName = "xnode";
++      };
++      users = {
++        users = {
++          xnode = {
++            isNormalUser = true;
++            password = "xnode";
++          };
++        };
++      };
 +    };
 +  };
++in
++inputs.nixos-generators.nixosGenerate {
++  system = "x86_64-linux";
++  customFormats = { "netboot" = import ./image/format/netboot.nix; };
++  format = "netboot";
++  modules = [
++    netboot
++  ];
 +}
-\ No newline at end of file

@@ -1,67 +1,48 @@
-From: "idlip" <idlip@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pymol
-Date: Tue, 13 Aug 2024 13:08:57 +0000
-Message-ID: <334382@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nodePackages.yarn: drop
+Date: Tue, 13 Aug 2024 13:09:19 +0000
+Message-ID: <334383@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334382
-X-GitHub-Login: idlip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334383
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+## Description of changes
+see https://github.com/NixOS/nixpkgs/issues/229475
 
-Steps to reproduce the behavior:
-1. build *pymol*
+## Things done
 
-### Build log
-```nix
-error: builder for '/nix/store/gg8pqrzsw5bnmwpwdby41cb2yn5jd9xh-pymol-3.0.0.drv' failed with exit code 2;
-       last 20 log lines:
-       > ============================= test session starts ==============================
-       > platform linux -- Python 3.12.4, pytest-8.2.2, pluggy-1.5.0
-       > rootdir: /build/source/testing
-       > configfile: pytest.ini
-       > testpaths: tests
-       > collected 979 items / 1 error / 8 deselected / 971 selected                    
-       >
-       > ==================================== ERRORS ====================================
-       > __________________ ERROR collecting tests/system/pymolwin.py ___________________
-       > ImportError while importing test module '/build/source/testing/tests/system/pymolwin.py'.
-       > Hint: make sure your test modules/packages have valid Python names.
-       > Traceback:
-       > tests/system/pymolwin.py:10: in <module>
-       >     from distutils.spawn import find_executable
-       > E   ModuleNotFoundError: No module named 'distutils'
-       > =========================== short test summary info ============================
-       > ERROR tests/system/pymolwin.py
-       > !!!!!!!!!!!!!!!!!!!! Interrupted: 1 error during collection !!!!!!!!!!!!!!!!!!!!
-       > ======================== 8 deselected, 1 error in 3.66s ========================
-       > /nix/store/1r32fki5z5ivgaikgh8pq0r6vz3b0jpj-stdenv-linux/setup: line 1655: pop_var_context: head of shell_variables not a function context
-       For full logs, run 'nix log /nix/store/gg8pqrzsw5bnmwpwdby41cb2yn5jd9xh-pymol-3.0.0.drv'.
-```
-### Additional context
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-Add any other context about the problem here.
-
-### Notify maintainers
-
-@natsukium @samlich
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/334382
+GitHub: https://github.com/NixOS/nixpkgs/pull/334383
+base-commit: 6264da49ab004873576c62e7bb4bd35e0230b994

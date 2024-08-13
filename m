@@ -1,48 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "peigongdsd" <peigong2013@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] k9s: 0.32.4 -> 0.32.5
-Date: Tue, 13 Aug 2024 10:30:54 +0000
-Message-ID: <334351.patch.c4bea3d4c4be@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] yggdrasil: 0.5.6 -> 0.5.7
+Date: Tue, 13 Aug 2024 10:30:55 +0000
+Message-ID: <334351.patch.cf643970ee1c@nixpkgs.nixlore.dev>
 In-Reply-To: <334351@nixpkgs.nixlore.dev>
 References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/c4bea3d4c4bef5fafe76b1028766af3776c6c64e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/cf643970ee1c998a2b97342b43fc956e8be279ed
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 330d634b541138ad644d5ce719e2cb525f3849b1)
+(cherry picked from commit 241e8188b1809537ea1516c818776761a114e2d9)
 ---
- pkgs/applications/networking/cluster/k9s/default.nix | 6 +++---
+ pkgs/by-name/yg/yggdrasil/package.nix | 6 +++---
  1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
-index 274bff5d253f..c83566170d0f 100644
---- a/pkgs/applications/networking/cluster/k9s/default.nix
-+++ b/pkgs/applications/networking/cluster/k9s/default.nix
-@@ -2,13 +2,13 @@
+diff --git a/pkgs/by-name/yg/yggdrasil/package.nix b/pkgs/by-name/yg/yggdrasil/package.nix
+index 747328170622..e4dc72a0cf70 100644
+--- a/pkgs/by-name/yg/yggdrasil/package.nix
++++ b/pkgs/by-name/yg/yggdrasil/package.nix
+@@ -2,16 +2,16 @@
  
  buildGoModule rec {
-   pname = "k9s";
--  version = "0.32.4";
-+  version = "0.32.5";
+   pname = "yggdrasil";
+-  version = "0.5.6";
++  version = "0.5.7";
  
    src = fetchFromGitHub {
-     owner = "derailed";
-     repo = "k9s";
+     owner = "yggdrasil-network";
+     repo = "yggdrasil-go";
      rev = "v${version}";
--    hash = "sha256-0MAnN1ekzHLs25EspDN3xacmDvwXGwKO/5RsCMMwTI8=";
-+    hash = "sha256-H0PimkPXs2/iirOpN82az3Bge71k1RZOhMtr0UmGOy8=";
+-    sha256 = "sha256-LiQKAkFN9JRdl7P3TMIzEeRxKBysidFWMWGGW8jEm/E=";
++    sha256 = "sha256-hKgZejK7q0rySVBz3amC1wPhZsxCDexVECJWBMRQTDc=";
    };
  
-   ldflags = [
-@@ -23,7 +23,7 @@ buildGoModule rec {
+-  vendorHash = "sha256-Bfq8AjOljSg/mWHUwTSKwslukW3aZXOFi4KigUsIogc=";
++  vendorHash = "sha256-HBl30BnSERivIHb3dbfhDwwBvs3MUkltDf+R790vSGE=";
  
-   proxyVendor = true;
+   subPackages = [ "cmd/genkeys" "cmd/yggdrasil" "cmd/yggdrasilctl" ];
  
--  vendorHash = "sha256-Eaz56iU862KDAlVPuMo8qPuWSFCxEFcJ3Qubl9TUiyI=";
-+  vendorHash = "sha256-U/tIsYpoog3S8V2yQGGqaQ+Av7TfvCYt3zn74qWuQKs=";
- 
-   # TODO investigate why some config tests are failing
-   doCheck = !(stdenv.isDarwin && stdenv.isAarch64);

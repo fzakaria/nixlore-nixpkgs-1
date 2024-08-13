@@ -1,168 +1,187 @@
 From: "shivaraj-bh" <sbh69840@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] open-webui: init at 0.2.4
-Date: Tue, 13 Aug 2024 10:30:16 +0000
-Message-ID: <334351.patch.334aa65d010d@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] nixos/open-webui: init
+Date: Tue, 13 Aug 2024 10:30:17 +0000
+Message-ID: <334351.patch.85028398e189@nixpkgs.nixlore.dev>
 In-Reply-To: <334351@nixpkgs.nixlore.dev>
 References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/334aa65d010dc61ba118d3bce3f77b6889601014
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/85028398e189bc32d2803797ae13100ce2fa3bc0
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 1860d7862be0fb8a7c240234befd3250f1ce773f)
+(cherry picked from commit f66cb82fef9d3f02cb1f72744e9493116aa41408)
 ---
- pkgs/by-name/op/open-webui/package.nix | 142 +++++++++++++++++++++++++
- 1 file changed, 142 insertions(+)
- create mode 100644 pkgs/by-name/op/open-webui/package.nix
+ nixos/modules/module-list.nix              |  1 +
+ nixos/modules/services/misc/open-webui.nix | 94 ++++++++++++++++++++++
+ nixos/tests/all-tests.nix                  |  1 +
+ nixos/tests/open-webui.nix                 | 33 ++++++++
+ 4 files changed, 129 insertions(+)
+ create mode 100644 nixos/modules/services/misc/open-webui.nix
+ create mode 100644 nixos/tests/open-webui.nix
 
-diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+diff --git a/nixos/modules/module-list.nix b/nixos/modules/module-list.nix
+index 2479b219a3bc..9f061bd78294 100644
+--- a/nixos/modules/module-list.nix
++++ b/nixos/modules/module-list.nix
+@@ -773,6 +773,7 @@
+   ./services/misc/octoprint.nix
+   ./services/misc/ollama.nix
+   ./services/misc/ombi.nix
++  ./services/misc/open-webui.nix
+   ./services/misc/osrm.nix
+   ./services/misc/owncast.nix
+   ./services/misc/packagekit.nix
+diff --git a/nixos/modules/services/misc/open-webui.nix b/nixos/modules/services/misc/open-webui.nix
 new file mode 100644
-index 000000000000..735c61184146
+index 000000000000..de61ff80e922
 --- /dev/null
-+++ b/pkgs/by-name/op/open-webui/package.nix
-@@ -0,0 +1,142 @@
++++ b/nixos/modules/services/misc/open-webui.nix
+@@ -0,0 +1,94 @@
 +{
++  config,
 +  lib,
-+  buildNpmPackage,
-+  fetchFromGitHub,
-+  python3,
-+  nixosTests,
++  pkgs,
++  ...
 +}:
 +let
-+  pname = "open-webui";
-+  version = "0.2.4";
++  inherit (lib) types;
 +
-+  src = fetchFromGitHub {
-+    owner = "open-webui";
-+    repo = "open-webui";
-+    rev = "v${version}";
-+    hash = "sha256-jWO0mo26C+QTIX5j3ucDk/no+vQnAh7Q6JwB3lLM83k=";
-+  };
-+
-+  frontend = buildNpmPackage {
-+    inherit pname version src;
-+
-+    npmDepsHash = "sha256-QIgYHZusuq2QD8p8MGsNVhCbz6fR+qP9UuU/kbBkadc=";
-+
-+    # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
-+    # Until this is solved, running python packages from the browser will not work.
-+    postPatch = ''
-+      substituteInPlace package.json \
-+        --replace-fail "npm run pyodide:fetch && vite build" "vite build" \
-+    '';
-+
-+    env.CYPRESS_INSTALL_BINARY = "0"; # disallow cypress from downloading binaries in sandbox
-+
-+    installPhase = ''
-+      runHook preInstall
-+
-+      mkdir -p $out/share
-+      cp -a build $out/share/open-webui
-+
-+      runHook postInstall
-+    '';
-+  };
++  cfg = config.services.open-webui;
 +in
-+python3.pkgs.buildPythonApplication rec {
-+  inherit pname version src;
-+  pyproject = true;
++{
++  options = {
++    services.open-webui = {
++      enable = lib.mkEnableOption "Enable open-webui, an interactive chat web app";
++      package = lib.mkPackageOption pkgs "open-webui" { };
 +
-+  # The custom hook tries to run `npm install` in `buildPhase`.
-+  # We don't have to worry, as nodejs depedencies are managed by `frontend` drv.
-+  postPatch = ''
-+    substituteInPlace pyproject.toml \
-+      --replace-fail '[tool.hatch.build.hooks.custom]' "" \
-+      --replace-fail ', build = "open_webui/frontend"' ""
-+  '';
++      stateDir = lib.mkOption {
++        type = types.path;
++        default = "/var/lib/open-webui";
++        description = "State directory of open-webui.";
++      };
 +
-+  pythonRelaxDeps = true;
++      host = lib.mkOption {
++        type = types.str;
++        default = "localhost";
++        description = "Host of open-webui";
++      };
 +
-+  pythonRemoveDeps = [
-+    # using `psycopg2` instead
-+    "psycopg2-binary"
-+    # using `opencv4`
-+    "opencv-python-headless"
-+    # package request: https://github.com/NixOS/nixpkgs/issues/317065
-+    "rapidocr-onnxruntime"
-+    # package request: https://github.com/NixOS/nixpkgs/issues/317066
-+    "langfuse"
-+    # package request: https://github.com/NixOS/nixpkgs/issues/317068
-+    "langchain-chroma"
-+  ];
++      port = lib.mkOption {
++        type = types.port;
++        default = 8080;
++        description = "Port of open-webui";
++      };
 +
-+  dependencies = with python3.pkgs; [
-+    beautifulsoup4
-+    fastapi
-+    uvicorn
-+    python-multipart
-+    flask
-+    flask-cors
-+    python-socketio
-+    python-jose
-+    passlib
-+    requests
-+    aiohttp
-+    peewee
-+    peewee-migrate
-+    psycopg2
-+    pymysql
-+    bcrypt
-+    litellm
-+    boto3
-+    argon2-cffi
-+    apscheduler
-+    google-generativeai
-+    langchain
-+    langchain-community
-+    fake-useragent
-+    chromadb
-+    sentence-transformers
-+    pypdf
-+    docx2txt
-+    python-pptx
-+    unstructured
-+    markdown
-+    pypandoc
-+    pandas
-+    openpyxl
-+    pyxlsb
-+    xlrd
-+    validators
-+    opencv4
-+    fpdf2
-+    rank-bm25
-+    faster-whisper
-+    pyjwt
-+    black
-+    youtube-transcript-api
-+    pytube
-+  ];
-+
-+  build-system = with python3.pkgs; [
-+    hatchling
-+    pythonRelaxDepsHook
-+  ];
-+
-+  pythonImportsCheck = [ "open_webui" ];
-+
-+  postInstall = ''
-+    wrapProgram $out/bin/open-webui \
-+      --set FRONTEND_BUILD_DIR "${frontend}/share/open-webui"
-+  '';
-+
-+  passthru.tests = {
-+    inherit (nixosTests) open-webui;
++      environment = lib.mkOption {
++        type = types.attrsOf types.str;
++        default = { };
++        example = ''
++          {
++            OLLAMA_API_BASE_URL = "http://localhost:11434";
++            # Disable authentication
++            WEBUI_AUTH = "False";
++          }
++        '';
++        description = "Extra environment variables for open-webui";
++      };
++    };
 +  };
 +
-+  meta = {
-+    description = "Full-stack of open-webui. open-webui is a user-friendly WebUI for LLMs (Formerly Ollama WebUI)";
-+    homepage = "https://github.com/open-webui/open-webui";
-+    changelog = "https://github.com/open-webui/open-webui/blob/${src.rev}/CHANGELOG.md";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ shivaraj-bh ];
-+    mainProgram = "open-webui";
++  config = lib.mkIf cfg.enable {
++    systemd.services.open-webui = {
++      description = "User-friendly WebUI for LLMs (Formerly Ollama WebUI)";
++      wantedBy = [ "multi-user.target" ];
++      after = [ "network.target" ];
++
++      preStart = ''
++        mkdir -p ${cfg.stateDir}/static
++      '';
++
++      environment = {
++        STATIC_DIR = "${cfg.stateDir}/static";
++        DATA_DIR = "${cfg.stateDir}";
++      } // cfg.environment;
++
++      serviceConfig = {
++        ExecStart = "${lib.getExe cfg.package} serve --host ${cfg.host} --port ${toString cfg.port}";
++        WorkingDirectory = cfg.stateDir;
++        StateDirectory = "open-webui";
++        RuntimeDirectory = "open-webui";
++        RuntimeDirectoryMode = "0755";
++        PrivateTmp = true;
++        DynamicUser = true;
++        DevicePolicy = "closed";
++        LockPersonality = true;
++        MemoryDenyWriteExecute = false; # onnxruntime/capi/onnxruntime_pybind11_state.so: cannot enable executable stack as shared object requires: Permission Denied
++        PrivateUsers = true;
++        ProtectHome = true;
++        ProtectHostname = true;
++        ProtectKernelLogs = true;
++        ProtectKernelModules = true;
++        ProtectKernelTunables = true;
++        ProtectControlGroups = true;
++        ProcSubset = "all"; # Error in cpuinfo: failed to parse processor information from /proc/cpuinfo
++        RestrictNamespaces = true;
++        RestrictRealtime = true;
++        SystemCallArchitectures = "native";
++        UMask = "0077";
++      };
++    };
 +  };
++
++  meta.maintainers = with lib.maintainers; [ shivaraj-bh ];
++}
+diff --git a/nixos/tests/all-tests.nix b/nixos/tests/all-tests.nix
+index 08f67d16b5c5..3a8a87a6edbc 100644
+--- a/nixos/tests/all-tests.nix
++++ b/nixos/tests/all-tests.nix
+@@ -694,6 +694,7 @@ in {
+   outline = handleTest ./outline.nix {};
+   image-contents = handleTest ./image-contents.nix {};
+   openvscode-server = handleTest ./openvscode-server.nix {};
++  open-webui = runTest ./open-webui.nix;
+   orangefs = handleTest ./orangefs.nix {};
+   os-prober = handleTestOn ["x86_64-linux"] ./os-prober.nix {};
+   osquery = handleTestOn ["x86_64-linux"] ./osquery.nix {};
+diff --git a/nixos/tests/open-webui.nix b/nixos/tests/open-webui.nix
+new file mode 100644
+index 000000000000..f10ef1ad98fb
+--- /dev/null
++++ b/nixos/tests/open-webui.nix
+@@ -0,0 +1,33 @@
++{ lib, ... }:
++let
++  mainPort = "8080";
++in
++{
++  name = "open-webui";
++  meta = with lib.maintainers; {
++    maintainers = [ shivaraj-bh ];
++  };
++
++  nodes = {
++    machine =
++      { ... }:
++      {
++        services.open-webui = {
++          enable = true;
++          environment = {
++            # Requires network connection
++            RAG_EMBEDDING_MODEL = "";
++          };
++        };
++      };
++  };
++
++  testScript = ''
++    machine.start()
++
++    machine.wait_for_unit("open-webui.service")
++    machine.wait_for_open_port(${mainPort})
++
++    machine.succeed("curl http://127.0.0.1:${mainPort}")
++  '';
 +}

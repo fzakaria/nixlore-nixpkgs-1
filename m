@@ -1,50 +1,107 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/55] sxiv: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:26:30 +0000
-Message-ID: <334470.patch.46a68285e670@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/55] hadoop: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:26:31 +0000
+Message-ID: <334470.patch.1c983182cd10@nixpkgs.nixlore.dev>
 In-Reply-To: <334470@nixpkgs.nixlore.dev>
 References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/46a68285e6703a11f7fd7df65db10cda18f32421
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/1c983182cd10e70c5f77453daab185af2b8466d9
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/graphics/sxiv/default.nix | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
+ .../networking/cluster/hadoop/default.nix     | 34 +++++++++----------
+ 1 file changed, 16 insertions(+), 18 deletions(-)
 
-diff --git a/pkgs/applications/graphics/sxiv/default.nix b/pkgs/applications/graphics/sxiv/default.nix
-index f3d7086d4a09..09855af551fe 100644
---- a/pkgs/applications/graphics/sxiv/default.nix
-+++ b/pkgs/applications/graphics/sxiv/default.nix
-@@ -1,7 +1,5 @@
- { lib, stdenv, fetchFromGitHub, libXft, imlib2, giflib, libexif, conf ? null }:
+diff --git a/pkgs/applications/networking/cluster/hadoop/default.nix b/pkgs/applications/networking/cluster/hadoop/default.nix
+index e02525e48f0a..d9f20411a5a0 100644
+--- a/pkgs/applications/networking/cluster/hadoop/default.nix
++++ b/pkgs/applications/networking/cluster/hadoop/default.nix
+@@ -23,9 +23,7 @@
+ , callPackage
+ }:
  
 -with lib;
 -
- stdenv.mkDerivation rec {
-   pname = "sxiv";
-   version = "26";
-@@ -13,8 +11,8 @@ stdenv.mkDerivation rec {
-     sha256 = "0xaawlfdy7b277m38mgg4423kd7p1ffn0dq4hciqs6ivbb3q9c4f";
-   };
+-assert elem stdenv.system [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
++assert lib.elem stdenv.system [ "x86_64-linux" "x86_64-darwin" "aarch64-linux" "aarch64-darwin" ];
  
--  configFile = optionalString (conf!=null) (builtins.toFile "config.def.h" conf);
--  preBuild = optionalString (conf!=null) "cp ${configFile} config.def.h";
-+  configFile = lib.optionalString (conf!=null) (builtins.toFile "config.def.h" conf);
-+  preBuild = lib.optionalString (conf!=null) "cp ${configFile} config.def.h";
+ let
+   common = { pname, platformAttrs, jdk, tests }:
+@@ -34,7 +32,7 @@ let
+       version = platformAttrs.${stdenv.system}.version or (throw "Unsupported system: ${stdenv.system}");
+       src = fetchurl {
+         url = "mirror://apache/hadoop/common/hadoop-${finalAttrs.version}/hadoop-${finalAttrs.version}"
+-              + optionalString stdenv.isAarch64 "-aarch64" + ".tar.gz";
++              + lib.optionalString stdenv.isAarch64 "-aarch64" + ".tar.gz";
+         inherit (platformAttrs.${stdenv.system} or (throw "Unsupported system: ${stdenv.system}")) hash;
+       };
+       doCheck = true;
+@@ -47,24 +45,24 @@ let
+       }) else "";
  
-   buildInputs = [ libXft imlib2 giflib libexif ];
+       nativeBuildInputs = [ makeWrapper ]
+-                          ++ optionals stdenv.isLinux [ autoPatchelfHook ];
+-      buildInputs = optionals stdenv.isLinux [ stdenv.cc.cc.lib openssl protobuf zlib snappy libtirpc ];
++                          ++ lib.optionals stdenv.isLinux [ autoPatchelfHook ];
++      buildInputs = lib.optionals stdenv.isLinux [ stdenv.cc.cc.lib openssl protobuf zlib snappy libtirpc ];
  
-@@ -24,7 +22,7 @@ stdenv.mkDerivation rec {
-     install -Dt $out/share/applications sxiv.desktop
-   '';
+       installPhase = ''
+         mkdir $out
+         mv * $out/
+-      '' + optionalString stdenv.isLinux ''
++      '' + lib.optionalString stdenv.isLinux ''
+         for n in $(find ${finalAttrs.containerExecutor}/bin -type f); do
+           ln -sf "$n" $out/bin
+         done
  
--  meta = {
-+  meta = with lib; {
-     description = "Simple X Image Viewer";
-     homepage = "https://github.com/muennich/sxiv";
-     license = lib.licenses.gpl2Plus;
+         # these libraries are loaded at runtime by the JVM
+-        ln -s ${getLib cyrus_sasl}/lib/libsasl2.so $out/lib/native/libsasl2.so.2
+-        ln -s ${getLib openssl}/lib/libcrypto.so $out/lib/native/
+-        ln -s ${getLib zlib}/lib/libz.so.1 $out/lib/native/
+-        ln -s ${getLib zstd}/lib/libzstd.so.1 $out/lib/native/
+-        ln -s ${getLib bzip2}/lib/libbz2.so.1 $out/lib/native/
+-        ln -s ${getLib snappy}/lib/libsnappy.so.1 $out/lib/native/
++        ln -s ${lib.getLib cyrus_sasl}/lib/libsasl2.so $out/lib/native/libsasl2.so.2
++        ln -s ${lib.getLib openssl}/lib/libcrypto.so $out/lib/native/
++        ln -s ${lib.getLib zlib}/lib/libz.so.1 $out/lib/native/
++        ln -s ${lib.getLib zstd}/lib/libzstd.so.1 $out/lib/native/
++        ln -s ${lib.getLib bzip2}/lib/libbz2.so.1 $out/lib/native/
++        ln -s ${lib.getLib snappy}/lib/libsnappy.so.1 $out/lib/native/
+ 
+         # libjvm.so is in different paths for java 8 and 11
+         # libnativetask.so in hadooop 3 and libhdfs.so in hadoop 2 depend on it
+@@ -76,7 +74,7 @@ let
+         # hadoop 3.3+ depends on protobuf 3.18, 3.2 depends on 3.8
+         find $out/lib/native -name 'libhdfspp.so*' | \
+           xargs -r -n1 patchelf --replace-needed libprotobuf.so.${
+-            if (versionAtLeast finalAttrs.version "3.3") then "18"
++            if (lib.versionAtLeast finalAttrs.version "3.3") then "18"
+             else "8"
+           } libprotobuf.so
+ 
+@@ -90,17 +88,17 @@ let
+             --set-default HADOOP_HOME $out/\
+             --run "test -d /etc/hadoop-conf && export HADOOP_CONF_DIR=\''${HADOOP_CONF_DIR-'/etc/hadoop-conf/'}"\
+             --set-default HADOOP_CONF_DIR $out/etc/hadoop/\
+-            --prefix PATH : "${makeBinPath [ bash coreutils which]}"\
+-            --prefix JAVA_LIBRARY_PATH : "${makeLibraryPath finalAttrs.buildInputs}"
++            --prefix PATH : "${lib.makeBinPath [ bash coreutils which]}"\
++            --prefix JAVA_LIBRARY_PATH : "${lib.makeLibraryPath finalAttrs.buildInputs}"
+         done
+-      '' + (optionalString sparkSupport ''
++      '' + (lib.optionalString sparkSupport ''
+         # Add the spark shuffle service jar to YARN
+         cp ${spark.src}/yarn/spark-${spark.version}-yarn-shuffle.jar $out/share/hadoop/yarn/
+       '');
+ 
+       passthru = { inherit tests; };
+ 
+-      meta = recursiveUpdate {
++      meta = with lib; recursiveUpdate {
+         homepage = "https://hadoop.apache.org/";
+         description = "Framework for distributed processing of large data sets across clusters of computers";
+         license = licenses.asl20;

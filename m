@@ -1,40 +1,41 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] python312Packages.nettigo-air-monitor: 3.2.0 -> 3.3.0
-Date: Tue, 13 Aug 2024 15:22:41 +0000
-Message-ID: <334412.patch.b670725df91b@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] python312Packages.pydaikin: 2.13.0 -> 2.13.1
+Date: Tue, 13 Aug 2024 15:22:42 +0000
+Message-ID: <334412.patch.8e7f693f681d@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/b670725df91b3a609f891b1842652d9660509854
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/8e7f693f681d5a7799381eca66d162bace9a0a23
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/fredrike/pydaikin/releases/tag/v2.13.1
 ---
- .../python-modules/nettigo-air-monitor/default.nix            | 4 ++--
+ pkgs/development/python-modules/pydaikin/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/nettigo-air-monitor/default.nix b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-index 11c6592526cc..347f256921dd 100644
---- a/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-+++ b/pkgs/development/python-modules/nettigo-air-monitor/default.nix
-@@ -17,7 +17,7 @@
+diff --git a/pkgs/development/python-modules/pydaikin/default.nix b/pkgs/development/python-modules/pydaikin/default.nix
+index 4693e97e7627..407bc398f9b6 100644
+--- a/pkgs/development/python-modules/pydaikin/default.nix
++++ b/pkgs/development/python-modules/pydaikin/default.nix
+@@ -15,7 +15,7 @@
  
  buildPythonPackage rec {
-   pname = "nettigo-air-monitor";
--  version = "3.2.0";
-+  version = "3.3.0";
+   pname = "pydaikin";
+-  version = "2.13.0";
++  version = "2.13.1";
    pyproject = true;
  
    disabled = pythonOlder "3.11";
-@@ -26,7 +26,7 @@ buildPythonPackage rec {
-     owner = "bieniu";
-     repo = "nettigo-air-monitor";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2INL6ZXi7f4HD0ilhQLSivk8TfYh3qRSPRsCCtCLAP8=";
-+    hash = "sha256-u4BfmdSP7UbwuS04MzsKRTWIsztBoNawcLXwhy4P4YA=";
+@@ -24,7 +24,7 @@ buildPythonPackage rec {
+     owner = "fredrike";
+     repo = "pydaikin";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-t4SyFAgrLpXlDx464OHBWT8b+vGfIGZH6lKjX0k6tNw=";
++    hash = "sha256-UOHNMYcgf8NYwbmr+YcCKZvcrXnz38VKxLAYnpoKiVo=";
    };
  
    build-system = [ setuptools ];

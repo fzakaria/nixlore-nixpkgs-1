@@ -1,15 +1,15 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: 24.06.2 -> 24.06.3, rust 1.80 fix
-Date: Tue, 13 Aug 2024 10:56:36 +0000
-Message-ID: <333602.c2285961516@nixpkgs.nixlore.dev>
-In-Reply-To: <333602@nixpkgs.nixlore.dev>
-References: <333602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] libgit2: introduce libgit2_1_8 attribute and init at 1.8.1; cargo-generate: 0.21.1 -> 0.21.3
+Date: Tue, 13 Aug 2024 10:59:00 +0000
+Message-ID: <333660.c2285965368@nixpkgs.nixlore.dev>
+In-Reply-To: <333660@nixpkgs.nixlore.dev>
+References: <333660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333602#issuecomment-2285961516
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333660#issuecomment-2285965368
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yeah, the timing test seems eminently skippable. The Unicode normalization thing worries me because of the different results, but if it’s not because of this update I guess it shouldn’t matter.
+Yeah, there are still regressions (e.g. `guile-git` broke `guix`), but probably different ones, so it’s mostly just a job for perusing https://malob.github.io/nix-review-tools-reports/ and coordinating on Matrix.

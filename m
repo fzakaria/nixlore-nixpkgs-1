@@ -1,16 +1,15 @@
-From: "nim65s" <nim65s@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] casadi: build on darwin
-Date: Tue, 13 Aug 2024 19:24:18 +0000
-Message-ID: <333314.c2286973595@nixpkgs.nixlore.dev>
-In-Reply-To: <333314@nixpkgs.nixlore.dev>
-References: <333314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] authelia: 4.38.9 -> 4.38.10
+Date: Tue, 13 Aug 2024 20:09:50 +0000
+Message-ID: <333375.merged.1723579790@nixpkgs.nixlore.dev>
+In-Reply-To: <333375@nixpkgs.nixlore.dev>
+References: <333375@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333314#issuecomment-2286973595
-X-GitHub-Login: nim65s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333375
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Done.
-There are ~20 tests with the same name, so all are disabled, but I guess this is fine.
+Merged into master as 47545f901183755a6fecbb3971d0bd843251c51d.

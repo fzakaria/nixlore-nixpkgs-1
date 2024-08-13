@@ -1,15 +1,15 @@
-From: "emhamm" <emhamm@users.noreply.github.com>
+From: "CohenCyril" <CohenCyril@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cpplint: bump to latest head (2.0-unreleased)
-Date: Tue, 13 Aug 2024 08:19:55 +0000
-Message-ID: <331088.c2285649100@nixpkgs.nixlore.dev>
-In-Reply-To: <331088@nixpkgs.nixlore.dev>
-References: <331088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] coqPackages.mathcomp: 1 -> 2
+Date: Tue, 13 Aug 2024 08:38:04 +0000
+Message-ID: <331530.c2285685391@nixpkgs.nixlore.dev>
+In-Reply-To: <331530@nixpkgs.nixlore.dev>
+References: <331530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331088#issuecomment-2285649100
-X-GitHub-Login: emhamm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331530#issuecomment-2285685391
+X-GitHub-Login: CohenCyril
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@bhipple do you have an opinion on this MR? What could be done better?
+@vbgl merge?

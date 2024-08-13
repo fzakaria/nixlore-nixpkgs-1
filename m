@@ -1,39 +1,38 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] fail2ban: passthru nixos test
-Date: Tue, 13 Aug 2024 22:42:17 +0000
-Message-ID: <334491.patch.fc25b0982e4f@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] gerrit: passthru nixos test
+Date: Tue, 13 Aug 2024 22:42:18 +0000
+Message-ID: <334491.patch.5e40c2565a1b@nixpkgs.nixlore.dev>
 In-Reply-To: <334491@nixpkgs.nixlore.dev>
 References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/fc25b0982e4fe5a52ed315809e65c0cf892a7ac9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/5e40c2565a1bc5b853f7acd130ee84ad90dd3ce3
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/fa/fail2ban/package.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/ge/gerrit/package.nix | 5 ++++-
+ 1 file changed, 4 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/fa/fail2ban/package.nix b/pkgs/by-name/fa/fail2ban/package.nix
-index 00ea39b40a2b..6425f814f2d5 100644
---- a/pkgs/by-name/fa/fail2ban/package.nix
-+++ b/pkgs/by-name/fa/fail2ban/package.nix
-@@ -4,6 +4,7 @@
- , fetchpatch
- , python3
- , installShellFiles
-+, nixosTests
- }:
+diff --git a/pkgs/by-name/ge/gerrit/package.nix b/pkgs/by-name/ge/gerrit/package.nix
+index 1a905bd1fc39..c837ce497980 100644
+--- a/pkgs/by-name/ge/gerrit/package.nix
++++ b/pkgs/by-name/ge/gerrit/package.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl }:
++{ lib, stdenv, fetchurl, nixosTests }:
  
- python3.pkgs.buildPythonApplication rec {
-@@ -87,6 +88,8 @@ python3.pkgs.buildPythonApplication rec {
-       rm -r "${sitePackages}/usr"
-     '';
+ stdenv.mkDerivation rec {
+   pname = "gerrit";
+@@ -30,6 +30,9 @@ stdenv.mkDerivation rec {
+       "singleusergroup"
+       "webhooks"
+     ];
++    tests = {
++      inherit (nixosTests) gerrit;
++    };
+   };
  
-+  passthru.tests = { inherit (nixosTests) fail2ban; };
-+
    meta = with lib; {
-     homepage = "https://www.fail2ban.org/";
-     description = "Program that scans log files for repeated failing login attempts and bans IP addresses";

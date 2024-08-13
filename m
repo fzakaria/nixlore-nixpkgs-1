@@ -1,64 +1,36 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] python312Packages.httpretty: fix build
-Date: Tue, 13 Aug 2024 15:21:41 +0000
-Message-ID: <334412.patch.96c7496c7063@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] python312Packages.sure: propagate mock
+Date: Tue, 13 Aug 2024 15:21:42 +0000
+Message-ID: <334412.patch.2ebc3e291299@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/96c7496c70637cc943b16c5ae9d2e9ecc68aa2f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/2ebc3e29129965f272dd5cad789783646bbc0b2a
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Used but undeclared runtime dependency.
 ---
- .../python-modules/httpretty/default.nix       | 18 +++++++++---------
- 1 file changed, 9 insertions(+), 9 deletions(-)
+ pkgs/development/python-modules/sure/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/python-modules/httpretty/default.nix b/pkgs/development/python-modules/httpretty/default.nix
-index ea38f414e32a..0eb948bea474 100644
---- a/pkgs/development/python-modules/httpretty/default.nix
-+++ b/pkgs/development/python-modules/httpretty/default.nix
-@@ -2,32 +2,32 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  sure,
--  six,
-+  setuptools,
+diff --git a/pkgs/development/python-modules/sure/default.nix b/pkgs/development/python-modules/sure/default.nix
+index 45d3c055634f..f4ca02501d00 100644
+--- a/pkgs/development/python-modules/sure/default.nix
++++ b/pkgs/development/python-modules/sure/default.nix
+@@ -28,7 +28,11 @@ buildPythonPackage rec {
+   '';
+ 
+   build-system = [ setuptools ];
+-  dependencies = [ six ];
 +
-+  # tests
-   freezegun,
-+  mock,
-   pytestCheckHook,
-+  sure,
- }:
- 
- buildPythonPackage rec {
-   pname = "httpretty";
-   version = "1.1.4";
--  format = "setuptools";
--
--  # drop this for version > 0.9.7
--  # Flaky tests: https://github.com/gabrielfalcao/HTTPretty/pull/394
--  doCheck = lib.versionAtLeast version "0.9.8";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "20de0e5dd5a18292d36d928cc3d6e52f8b2ac73daec40d41eb62dee154933b68";
-   };
- 
--  propagatedBuildInputs = [ six ];
-+  build-system = [ setuptools ];
++  dependencies = [
++    mock
++    six
++  ];
  
    nativeCheckInputs = [
--    sure
-     freezegun
-+    mock
      pytestCheckHook
-+    sure
-   ];
- 
-   disabledTestPaths = [

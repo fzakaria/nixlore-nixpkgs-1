@@ -1,19 +1,31 @@
 From: "Gordon-BP" <gordynumberone@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python3Packages.oschmod: init at 0.3.12
-Date: Tue, 13 Aug 2024 18:29:08 +0000
-Message-ID: <334452.patch.eab0cd0f81cf@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] azure-cli-extensions.ssh: init at 2.0.5
+Date: Tue, 13 Aug 2024 18:29:09 +0000
+Message-ID: <334452.patch.b61aaa74ae54@nixpkgs.nixlore.dev>
 In-Reply-To: <334452@nixpkgs.nixlore.dev>
 References: <334452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334452/commits/eab0cd0f81cfff59dbe7d303d3f370186ceb4751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334452/commits/b61aaa74ae549f47c3ba90f5f76e346a2107b2ad
 X-GitHub-Login: Gordon-BP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-
 ---
-[nixlore: this commit changes 2189 files, too many to show as a patch.]
+ pkgs/by-name/az/azure-cli/extensions-manual.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-The whole patch: https://github.com/NixOS/nixpkgs/commit/eab0cd0f81cfff59dbe7d303d3f370186ceb4751.patch
+diff --git a/pkgs/by-name/az/azure-cli/extensions-manual.nix b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+index d26314e6f6b0..caf2bc59bd9f 100644
+--- a/pkgs/by-name/az/azure-cli/extensions-manual.nix
++++ b/pkgs/by-name/az/azure-cli/extensions-manual.nix
+@@ -68,7 +68,7 @@
+       (with python3Packages; [
+         oras
+         oschmod
+-      ])
++      ]);
+     meta.maintainers = with lib.maintainers; [ gordon-bp ];
+   };
+   storage-preview = mkAzExtension rec {

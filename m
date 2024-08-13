@@ -1,50 +1,73 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] python312Packages.deebot-client: 8.2.0 -> 8.3.0
-Date: Tue, 13 Aug 2024 15:22:34 +0000
-Message-ID: <334412.patch.645948e10a12@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] python312Packages.doorbirdpy: 2.2.2 -> 3.0.2
+Date: Tue, 13 Aug 2024 15:22:35 +0000
+Message-ID: <334412.patch.96e6c8105318@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/645948e10a12efece4fbc8dc4741bc6ae1d07980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/96e6c810531899bad25357591f33eb375cb19ebb
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/DeebotUniverse/client.py/releases/tag/8.3.0
----
- pkgs/development/python-modules/deebot-client/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+Diff: https://gitlab.com/klikini/doorbirdpy/-/compare/2.2.2...3.0.2
 
-diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
-index ed70dd98468c..64b3f1db8ba4 100644
---- a/pkgs/development/python-modules/deebot-client/default.nix
-+++ b/pkgs/development/python-modules/deebot-client/default.nix
-@@ -21,7 +21,7 @@
+Changelog: https://gitlab.com/klikini/doorbirdpy/-/tags/3.0.0
+---
+ .../python-modules/doorbirdpy/default.nix     | 22 ++++++++++++-------
+ 1 file changed, 14 insertions(+), 8 deletions(-)
+
+diff --git a/pkgs/development/python-modules/doorbirdpy/default.nix b/pkgs/development/python-modules/doorbirdpy/default.nix
+index b673e19ca483..6ec81ea67fbe 100644
+--- a/pkgs/development/python-modules/doorbirdpy/default.nix
++++ b/pkgs/development/python-modules/doorbirdpy/default.nix
+@@ -2,33 +2,39 @@
+   lib,
+   buildPythonPackage,
+   fetchFromGitLab,
+-  requests,
++  setuptools,
++  aiohttp,
++  aioresponses,
++  pytest-asyncio,
+   pytestCheckHook,
+-  requests-mock,
+ }:
  
  buildPythonPackage rec {
-   pname = "deebot-client";
--  version = "8.2.0";
-+  version = "8.3.0";
-   pyproject = true;
+   pname = "doorbirdpy";
+-  version = "2.2.2";
+-  format = "setuptools";
++  version = "3.0.2";
++  pyproject = true;
  
-   disabled = pythonOlder "3.12";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "DeebotUniverse";
-     repo = "client.py";
-     rev = "refs/tags/${version}";
--    hash = "sha256-foIRWZcv+i/UZMMr1LjNiUpvJVD9UOWHPKHpcGHXfxQ=";
-+    hash = "sha256-a6gFy+w+5FEs4YwS2Pfcyiv0grLcSzFpxxbcZ0AYIL4=";
+   src = fetchFromGitLab {
+     owner = "klikini";
+     repo = "doorbirdpy";
+-    rev = version;
+-    hash = "sha256-pgL4JegD1gANefp7jLYb74N9wgpkDgQc/Fe+NyLBrkA=";
++    rev = "refs/tags/${version}";
++    hash = "sha256-6B4EMK41vEpmLoQLD+XN9yStLdxyHHk/Mym9J0o7Qvc=";
    };
  
-   build-system = [
-@@ -38,6 +38,8 @@ buildPythonPackage rec {
-     setuptools-scm
+-  propagatedBuildInputs = [ requests ];
++  build-system = [ setuptools ];
++
++  dependencies = [ aiohttp ];
+ 
+   nativeCheckInputs = [
++    aioresponses
++    pytest-asyncio
+     pytestCheckHook
+-    requests-mock
    ];
  
-+  pythonRelaxDeps = [ "aiohttp" ];
-+
-   dependencies = [
-     aiohttp
-     aiomqtt
+   pythonImportsCheck = [ "doorbirdpy" ];
+ 
+   meta = with lib; {
++    changelog = "https://gitlab.com/klikini/doorbirdpy/-/tags/${version}";
+     description = "Python wrapper for the DoorBird LAN API";
+     homepage = "https://gitlab.com/klikini/doorbirdpy";
+     license = licenses.mit;

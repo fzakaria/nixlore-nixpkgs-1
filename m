@@ -1,51 +1,27 @@
-From: "Sumner Evans" <me@sumnerevans.com>
+From: "RoyDubnium" <RoyDubnium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] matrix-synapse-unwrapped: 1.112.0 -> 1.113.0
-Date: Tue, 13 Aug 2024 15:49:40 +0000
-Message-ID: <334420.patch.f25d0ec63b07@nixpkgs.nixlore.dev>
-In-Reply-To: <334420@nixpkgs.nixlore.dev>
-References: <334420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] qdiskinfo: init at 0.2
+Date: Tue, 13 Aug 2024 15:50:44 +0000
+Message-ID: <334388.rc1715539988@nixpkgs.nixlore.dev>
+In-Reply-To: <334388.rc1715424724@nixpkgs.nixlore.dev>
+References: <334388@nixpkgs.nixlore.dev> <334388.rc1715424724@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334420/commits/f25d0ec63b077b50c6a4b38c9c7960fc9cf4ded8
-X-GitHub-Login: sumnerevans
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334388#discussion_r1715539988
+X-GitHub-Login: RoyDubnium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/element-hq/synapse/releases/tag/v1.113.0
+> diff --git a/pkgs/by-name/qd/qdiskinfo/package.nix b/pkgs/by-name/qd/qdiskinfo/package.nix
+> @@ -0,0 +1,50 @@
+> [...]
+> +
+> +  nativeBuildInputs = [
+> +    cmake
+> +    qt6.wrapQtAppsHook
+> +  ];
+> +
+> +  buildInputs = [
+> +    qt6.full
 
-Closes #334409
-
-Signed-off-by: Sumner Evans <me@sumnerevans.com>
----
- pkgs/servers/matrix-synapse/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/matrix-synapse/default.nix b/pkgs/servers/matrix-synapse/default.nix
-index 72d89fd0111d..c5179d10f848 100644
---- a/pkgs/servers/matrix-synapse/default.nix
-+++ b/pkgs/servers/matrix-synapse/default.nix
-@@ -17,20 +17,20 @@ let
- in
- python3.pkgs.buildPythonApplication rec {
-   pname = "matrix-synapse";
--  version = "1.112.0";
-+  version = "1.113.0";
-   format = "pyproject";
- 
-   src = fetchFromGitHub {
-     owner = "element-hq";
-     repo = "synapse";
-     rev = "v${version}";
--    hash = "sha256-8iXw9C91kPWDlzo/3AA/iVCQqq47eGSORMTzEQTTS+8=";
-+    hash = "sha256-8Ts2QOSugPU8Do1Mpusez9tSqiaB+UzCWWY4XJk/KRM=";
-   };
- 
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-hx/IMOxk4vUHXMMIcnxnC3RJcIvJL+IooZnf+m+VKSs=";
-+    hash = "sha256-Jlnv3GAobrXaO5fBq6oI9Gq8phz2/jFc+QIUYsUyeNo=";
-   };
- 
-   postPatch = ''
+It would appear so. The derivation builds with just qtbase.

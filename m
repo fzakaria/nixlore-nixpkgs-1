@@ -1,22 +1,15 @@
-From: "sikmir" <sikmir@users.noreply.github.com>
+From: "Gordon-BP" <Gordon-BP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_python3Packages.stravalib:_1.6_=E2=86=92_2.0?=
+Subject: [PATCH 050/100] Merge pull request #328686 from NixOS/backport-326950-to-release-24.05
 Date: Tue, 13 Aug 2024 16:04:19 +0000
-Message-ID: <334398.c2286609875@nixpkgs.nixlore.dev>
-In-Reply-To: <334398@nixpkgs.nixlore.dev>
-References: <334398@nixpkgs.nixlore.dev>
+Message-ID: <334423.patch.8486f4d48f79@nixpkgs.nixlore.dev>
+In-Reply-To: <334423@nixpkgs.nixlore.dev>
+References: <334423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334398#issuecomment-2286609875
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423/commits/8486f4d48f79272b445899bf604e578c2965d9f7
+X-GitHub-Login: Gordon-BP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334398` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.stravalib
-- python311Packages.stravalib.dist
-- python312Packages.stravalib
-- python312Packages.stravalib.dist
+[nixlore: commit 8486f4d48f79272b445899bf604e578c2965d9f7 is a merge and has no patch of its own.]

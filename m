@@ -1,46 +1,60 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 41/55] mwprocapture: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:27:03 +0000
-Message-ID: <334470.patch.737bb9858173@nixpkgs.nixlore.dev>
+Subject: [PATCH 42/55] setools: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:27:04 +0000
+Message-ID: <334470.patch.bb4290c3671f@nixpkgs.nixlore.dev>
 In-Reply-To: <334470@nixpkgs.nixlore.dev>
 References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/737bb985817357a288abaf96bb1d026a995ab0a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/bb4290c3671f15d7ee2091cf90caccb81329b1cb
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/mwprocapture/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ pkgs/os-specific/linux/setools/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/mwprocapture/default.nix b/pkgs/os-specific/linux/mwprocapture/default.nix
-index 711a14845df7..b0513f5663d4 100644
---- a/pkgs/os-specific/linux/mwprocapture/default.nix
-+++ b/pkgs/os-specific/linux/mwprocapture/default.nix
-@@ -1,13 +1,11 @@
- { lib, stdenv, fetchurl, kernel, alsa-lib }:
+diff --git a/pkgs/os-specific/linux/setools/default.nix b/pkgs/os-specific/linux/setools/default.nix
+index 5a2f180a0ad9..7442815f3a7d 100644
+--- a/pkgs/os-specific/linux/setools/default.nix
++++ b/pkgs/os-specific/linux/setools/default.nix
+@@ -3,10 +3,7 @@
+ , withGraphics ? false
+ }:
  
 -with lib;
+-with python3.pkgs;
 -
- let
-   bits =
-     if stdenv.is64bit then "64"
-     else "32";
+-buildPythonApplication rec {
++python3.pkgs.buildPythonApplication rec {
+   pname = "setools";
+   version = "4.5.1";
  
--  libpath = makeLibraryPath [ stdenv.cc.cc stdenv.cc.libc alsa-lib ];
-+  libpath = lib.makeLibraryPath [ stdenv.cc.cc stdenv.cc.libc alsa-lib ];
+@@ -17,12 +14,12 @@ buildPythonApplication rec {
+     hash = "sha256-/6dOzSz2Do4d6TSS50fuak0CysoQ532zJ0bJ532BUCE=";
+   };
  
- in
- stdenv.mkDerivation rec {
-@@ -56,7 +54,7 @@ stdenv.mkDerivation rec {
-       "$out"/bin/mwcap-info
+-  nativeBuildInputs = [ cython ];
++  nativeBuildInputs = [ python3.pkgs.cython ];
+   buildInputs = [ libsepol ];
+-  propagatedBuildInputs = [ enum34 libselinux networkx setuptools ]
+-    ++ optionals withGraphics [ pyqt5 ];
++  propagatedBuildInputs = with python3.pkgs; [ enum34 libselinux networkx setuptools ]
++    ++ lib.optionals withGraphics [ pyqt5 ];
+ 
+-  nativeCheckInputs = [ tox checkpolicy ];
++  nativeCheckInputs = [ python3.pkgs.tox checkpolicy ];
+   preCheck = ''
+     export CHECKPOLICY=${checkpolicy}/bin/checkpolicy
+   '';
+@@ -33,7 +30,7 @@ buildPythonApplication rec {
+     export SEPOL="${lib.getLib libsepol}/lib/libsepol.a"
    '';
  
 -  meta = {
 +  meta = with lib; {
-     homepage = "https://www.magewell.com/";
-     description = "Linux driver for the Magewell Pro Capture family";
-     license = licenses.unfreeRedistributable;
+     description = "SELinux Policy Analysis Tools";
+     homepage = "https://github.com/SELinuxProject/setools";
+     license = licenses.gpl2Only;

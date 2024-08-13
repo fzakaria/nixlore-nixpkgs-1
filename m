@@ -1,36 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] jenkins: 2.452.3 -> 2.462.1
-Date: Tue, 13 Aug 2024 08:41:06 +0000
-Message-ID: <334333.patch.b1a830f5c1c4@nixpkgs.nixlore.dev>
-In-Reply-To: <334333@nixpkgs.nixlore.dev>
-References: <334333@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python311Packages.keras: 3.4.1 -> 3.5.0, python311Packages.tf-keras: 2.16.0 -> 2.17.0
+Date: Tue, 13 Aug 2024 08:41:19 +0000
+Message-ID: <334236.r2234905709@nixpkgs.nixlore.dev>
+In-Reply-To: <334236@nixpkgs.nixlore.dev>
+References: <334236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334333/commits/b1a830f5c1c4a33a5137fb4c2c43f74d12826113
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334236#pullrequestreview-2234905709
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/continuous-integration/jenkins/default.nix          | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/tools/continuous-integration/jenkins/default.nix b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-index 6bf019819afd..46b5e25ef66b 100644
---- a/pkgs/development/tools/continuous-integration/jenkins/default.nix
-+++ b/pkgs/development/tools/continuous-integration/jenkins/default.nix
-@@ -4,11 +4,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "jenkins";
--  version = "2.452.3";
-+  version = "2.462.1";
- 
-   src = fetchurl {
-     url = "https://get.jenkins.io/war-stable/${version}/jenkins.war";
--    hash = "sha256-Rf0rh3+XCaUrmE2cfW9DW8Bfat7mEpHSLTC18ej9jFk=";
-+    hash = "sha256-DyHCX9b6+0NfG1TTlTuiCoQl6ZWaNaeoQD6KARksDfw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

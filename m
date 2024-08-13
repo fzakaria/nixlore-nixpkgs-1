@@ -1,20 +1,15 @@
-From: "rorosen" <rorosen@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-runtime: init at 3.7.0
-Date: Tue, 13 Aug 2024 19:34:56 +0000
-Message-ID: <334274.rc1715826588@nixpkgs.nixlore.dev>
-In-Reply-To: <334274.patch.4a8caa04a807@nixpkgs.nixlore.dev>
-References: <334274@nixpkgs.nixlore.dev> <334274.patch.4a8caa04a807@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: interim fix for open driver's nvidia-uvm softdep
+Date: Tue, 13 Aug 2024 19:35:46 +0000
+Message-ID: <334340.merged.1723577746@nixpkgs.nixlore.dev>
+In-Reply-To: <334340@nixpkgs.nixlore.dev>
+References: <334340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334274#discussion_r1715826588
-X-GitHub-Login: rorosen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334340
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
-> @@ -0,0 +1,95 @@
-> +# Derived from https://github.com/colemickens/nixpkgs-kubernetes
-> +{ stdenv
-
-`stdenv` Unused binding
+Merged into master as f9a85112f579497df0b9523dd69f6c42370d7455.

@@ -1,15 +1,15 @@
-From: "knl" <knl@users.noreply.github.com>
+From: "frontsideair" <frontsideair@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `openssh_hnpWithKerberos` is broken after 9.8p1 upgrade
-Date: Tue, 13 Aug 2024 13:19:50 +0000
-Message-ID: <334154.c2286237753@nixpkgs.nixlore.dev>
-In-Reply-To: <334154@nixpkgs.nixlore.dev>
-References: <334154@nixpkgs.nixlore.dev>
+Subject: Re: Relicense yarn2nix under MIT
+Date: Tue, 13 Aug 2024 13:19:55 +0000
+Message-ID: <334374.c2286237918@nixpkgs.nixlore.dev>
+In-Reply-To: <334374@nixpkgs.nixlore.dev>
+References: <334374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334154#issuecomment-2286237753
-X-GitHub-Login: knl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2286237918
+X-GitHub-Login: frontsideair
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Adding `#include "channels.h"` to `sshd.c` fixes the issue for me, I'm now trying to figure out why it only shows up on darwin-aarch64.
+I agree to license all of my past contributions to https://github.com/mayflower/yarn2nix-moretea, https://github.com/nix-community/yarn2nix, and the pkgs/development/tools/yarn2nix-moretea directory of https://github.com/NixOS/nixpkgs under the MIT license used by Nixpkgs.

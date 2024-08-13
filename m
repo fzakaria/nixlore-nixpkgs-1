@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Guanran928" <Guanran928@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.sourcery.sourcery: 1.21.0 -> 1.22.0
-Date: Tue, 13 Aug 2024 18:45:39 +0000
-Message-ID: <334302.merged.1723574739@nixpkgs.nixlore.dev>
-In-Reply-To: <334302@nixpkgs.nixlore.dev>
-References: <334302@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hugo: 0.131.0 -> 0.132.1
+Date: Tue, 13 Aug 2024 18:45:51 +0000
+Message-ID: <334372.c2286898301@nixpkgs.nixlore.dev>
+In-Reply-To: <334372@nixpkgs.nixlore.dev>
+References: <334372@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334302
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334372#issuecomment-2286898301
+X-GitHub-Login: Guanran928
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9f35a24211ddc7fb2ccb197e93d93522446d0ed1.
+Result of `nixpkgs-review pr 334372` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- hugo

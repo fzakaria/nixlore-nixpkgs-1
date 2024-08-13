@@ -1,51 +1,52 @@
-From: "clanktron" <clanktron@users.noreply.github.com>
+From: "pancaek" <pancaek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: xdg-desktop-portal-gtk is broken when installed alongside gnome and used outside of gnome
-Date: Mon, 12 Aug 2024 23:59:40 +0000
-Message-ID: <334260@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] komika-fonts: init at 0-unstable-2024-08-12
+Date: Tue, 13 Aug 2024 00:02:32 +0000
+Message-ID: <334261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334260
-X-GitHub-Login: clanktron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334261
+X-GitHub-Login: pancaek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-When gnome is installed via `services.xserver.desktopManager.gnome.enable` it installs xdg-desktop-portal-gnome and xdg-desktop-portal-gtk. However it passes an override flag to the gtk portal to disable a number of interfaces that are instead provided by the gnome portal. 
+## Description of changes
+Added the komika font family, with extensive styles for comic artists.
 
-https://github.com/NixOS/nixpkgs/blob/6cbec70756cb7de1542f668a3807ca7808f62547/nixos/modules/services/x11/desktop-managers/gnome.nix#L284-L290
+The homepage, which is an archive of the Lab project Komika was a part of: http://moorstation.org/typoasis/designers/lab
 
-https://github.com/NixOS/nixpkgs/blob/6cbec70756cb7de1542f668a3807ca7808f62547/pkgs/development/libraries/xdg-desktop-portal-gtk/default.nix#L45-L50
+Font sources: https://www.1001fonts.com and https://www.1001freefonts.com (while the archive in the homepage contains most fonts, it is entirely missing the Komika Text set, and these should be far less prone to going defunct).
 
-This is fine if you're only using gnome. However if you're relying on the gtk portal for other window mangers/DE (any/all gnome/gtk4 apps use such), then the gtk portal can only provide a small subset of its intended functionality (missing settings, online accounts, etc).
+## Things done
 
-I'm not sure if the gtk portal and gnome portal will have conflicts when the `disabled` flags are removed. If they do, then the user would need two gtk portals (one with the disabled flags that'll only run under gnome, and another with everything enabled that should run under other window managers/DE). If anyone has extra insight on this I'm all ears.
-
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. enable gnome in configuration.nix 
-3. have another DE/window manager installed
-4. boot to said other DE/window manager and attempt to use any gtk4 or gnome-reliant apps
-
-### Expected behavior
-GTK4/Gnome apps should have access to online accounts, dark mode preferences, etc.
-
-### Additional Context
-- probably the root cause of https://github.com/NixOS/nixpkgs/issues/274554
-
-### Metadata
-```console
-[I] clayton@nixos ~ [1]> nix-shell -p nix-info --run "nix-info -m"
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.44, NixOS, 24.05 (Uakari), 24.05.3690.21cc704b5e91`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos-24.05"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
-
-```
----
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/334260
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334261
+base-commit: 9914e64a47a123a5ac02592784d8df190893a873

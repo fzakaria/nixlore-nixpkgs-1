@@ -1,39 +1,40 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 30/55] i3blocks: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:26:52 +0000
-Message-ID: <334470.patch.a7bc147fad47@nixpkgs.nixlore.dev>
+Subject: [PATCH 31/55] deepin.dde-gsettings-schemas: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:26:53 +0000
+Message-ID: <334470.patch.19e9c5e4fb6f@nixpkgs.nixlore.dev>
 In-Reply-To: <334470@nixpkgs.nixlore.dev>
 References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/a7bc147fad479c8b0c09d9eef7e72812acd2f5d9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/19e9c5e4fb6fb83733883fa03bf6af1478e8d34c
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/window-managers/i3/blocks.nix | 4 +---
+ pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix | 4 +---
  1 file changed, 1 insertion(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/window-managers/i3/blocks.nix b/pkgs/applications/window-managers/i3/blocks.nix
-index d9ed823400d6..ad495723b6db 100644
---- a/pkgs/applications/window-managers/i3/blocks.nix
-+++ b/pkgs/applications/window-managers/i3/blocks.nix
-@@ -1,7 +1,5 @@
- { fetchFromGitHub, fetchpatch, lib, stdenv, autoreconfHook, pkg-config }:
+diff --git a/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix b/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix
+index b211250bc9cf..46fb6480ca4d 100644
+--- a/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix
++++ b/pkgs/desktops/deepin/core/dde-gsettings-schemas/default.nix
+@@ -27,8 +27,6 @@ let
+   ] ++ extraGSettingsOverridePackages;
  
+ in
 -with lib;
 -
- stdenv.mkDerivation {
-   pname = "i3blocks";
-   version = "1.5";
-@@ -24,7 +22,7 @@ stdenv.mkDerivation {
+ # TODO: Having https://github.com/NixOS/nixpkgs/issues/54150 would supersede this
+ runCommand "nixos-gsettings-desktop-schemas" { preferLocalBuild = true; }
+ ''
+@@ -37,7 +35,7 @@ runCommand "nixos-gsettings-desktop-schemas" { preferLocalBuild = true; }
  
-   nativeBuildInputs = [ autoreconfHook pkg-config ];
+     mkdir -p $schema_dir
  
--  meta = {
-+  meta = with lib; {
-     description = "Flexible scheduler for your i3bar blocks";
-     mainProgram = "i3blocks";
-     homepage = "https://github.com/vivien/i3blocks";
+-    ${concatMapStringsSep "\n" (pkg: "cp -rf \"${glib.getSchemaPath pkg}\"/*.xml \"$schema_dir\"") gsettingsOverridePackages}
++    ${lib.concatMapStringsSep "\n" (pkg: "cp -rf \"${glib.getSchemaPath pkg}\"/*.xml \"$schema_dir\"") gsettingsOverridePackages}
+ 
+     chmod -R a+w "$data_dir"
+ 

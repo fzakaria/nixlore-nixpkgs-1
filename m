@@ -1,15 +1,15 @@
-From: "krad246" <krad246@users.noreply.github.com>
+From: "ToasterUwU" <ToasterUwU@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Another call for Darwin maintainers
-Date: Mon, 12 Aug 2024 17:16:34 +0000
-Message-ID: <323144.c2284538439@nixpkgs.nixlore.dev>
-In-Reply-To: <323144@nixpkgs.nixlore.dev>
-References: <323144@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] quickgui: 1.2.8 -> 1.2.10
+Date: Tue, 13 Aug 2024 21:11:02 +0000
+Message-ID: <323381.c2287144932@nixpkgs.nixlore.dev>
+In-Reply-To: <323381@nixpkgs.nixlore.dev>
+References: <323381@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/323144#issuecomment-2284538439
-X-GitHub-Login: krad246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323381#issuecomment-2287144932
+X-GitHub-Login: ToasterUwU
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Likewise, I really like porting Nix on MacOS, got some cool stuff like Linux builders setup and I'd like to update unions-fuse for example
+@flexiondotorg Please force push every change in a single commit again with the proper formatting of the description ( "quickgui: 1.2.8 -> 1.2.10" )

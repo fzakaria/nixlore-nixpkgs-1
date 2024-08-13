@@ -1,12 +1,12 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ollama-cuda: 0.3.4 -> 0.3.5
+Subject: [PATCH 1/1] ollama: 0.3.4 -> 0.3.5
 Date: Tue, 13 Aug 2024 03:41:25 +0000
-Message-ID: <334289.patch.a1fcdc66c1b2@nixpkgs.nixlore.dev>
-In-Reply-To: <334289@nixpkgs.nixlore.dev>
-References: <334289@nixpkgs.nixlore.dev>
+Message-ID: <334290.patch.5ed78401298a@nixpkgs.nixlore.dev>
+In-Reply-To: <334290@nixpkgs.nixlore.dev>
+References: <334290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334289/commits/a1fcdc66c1b214d8a1fff7f033cc1a1c17cbd8ca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334290/commits/5ed78401298a75e5e9a34ebed9c8a65c6f4e6150
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

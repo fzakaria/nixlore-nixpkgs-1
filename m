@@ -1,51 +1,93 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] paraview: 5.12.0 -> 5.12.1
-Date: Tue, 13 Aug 2024 17:23:59 +0000
-Message-ID: <334441@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] paraview: apply nixfmt
+Date: Tue, 13 Aug 2024 17:24:00 +0000
+Message-ID: <334441.patch.a8f5edc39c75@nixpkgs.nixlore.dev>
+In-Reply-To: <334441@nixpkgs.nixlore.dev>
+References: <334441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334441
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334441/commits/a8f5edc39c753953dd88a1fb560d16f6379cc140
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Routine update; refactor `meta` and add changelog; apply `nixfmt`.
-
-[Changelog](https://www.kitware.com/paraview-5-12-1-release-notes/)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../graphics/paraview/default.nix             | 46 +++++++++++++++----
+ 1 file changed, 38 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334441
-base-commit: ab23487d00723106c2b7ad9a97308ae266e3d2c0
+diff --git a/pkgs/applications/graphics/paraview/default.nix b/pkgs/applications/graphics/paraview/default.nix
+index 3394fc6825c7..a8961ac49b6f 100644
+--- a/pkgs/applications/graphics/paraview/default.nix
++++ b/pkgs/applications/graphics/paraview/default.nix
+@@ -1,8 +1,28 @@
+-{ lib, stdenv, fetchFromGitLab, fetchurl
+-, boost, cmake, ffmpeg, wrapQtAppsHook, qtbase, qtx11extras
+-, qttools, qtxmlpatterns, qtsvg, gdal, gfortran, libXt, makeWrapper
+-, ninja, mpi, python3, tbb, libGLU, libGL
+-, withDocs ? true
++{
++  lib,
++  stdenv,
++  fetchFromGitLab,
++  fetchurl,
++  boost,
++  cmake,
++  ffmpeg,
++  wrapQtAppsHook,
++  qtbase,
++  qtx11extras,
++  qttools,
++  qtxmlpatterns,
++  qtsvg,
++  gdal,
++  gfortran,
++  libXt,
++  makeWrapper,
++  ninja,
++  mpi,
++  python3,
++  tbb,
++  libGLU,
++  libGL,
++  withDocs ? true,
+ }:
+ 
+ let
+@@ -26,7 +46,8 @@ let
+     })
+   ];
+ 
+-in stdenv.mkDerivation rec {
++in
++stdenv.mkDerivation rec {
+   pname = "paraview";
+   inherit version;
+ 
+@@ -86,7 +107,10 @@ in stdenv.mkDerivation rec {
+     qtsvg
+   ];
+ 
+-  postInstall = let docDir = "$out/share/paraview-${lib.versions.majorMinor version}/doc"; in
++  postInstall =
++    let
++      docDir = "$out/share/paraview-${lib.versions.majorMinor version}/doc";
++    in
+     lib.optionalString withDocs ''
+       mkdir -p ${docDir};
+       for docFile in ${lib.concatStringsSep " " docFiles}; do
+@@ -95,7 +119,13 @@ in stdenv.mkDerivation rec {
+     '';
+ 
+   propagatedBuildInputs = [
+-    (python3.withPackages (ps: with ps; [ numpy matplotlib mpi4py ]))
++    (python3.withPackages (
++      ps: with ps; [
++        numpy
++        matplotlib
++        mpi4py
++      ]
++    ))
+   ];
+ 
+   meta = with lib; {

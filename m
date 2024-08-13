@@ -1,15 +1,15 @@
-From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
+From: "jcaesar" <jcaesar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stdenv: allow for jobservers across multiple nix builds
-Date: Mon, 12 Aug 2024 09:56:10 +0000
-Message-ID: <314888.c2283547675@nixpkgs.nixlore.dev>
-In-Reply-To: <314888@nixpkgs.nixlore.dev>
-References: <314888@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] qemu: add user space emulator only variant
+Date: Tue, 13 Aug 2024 11:13:05 +0000
+Message-ID: <314998.c2285989376@nixpkgs.nixlore.dev>
+In-Reply-To: <314998@nixpkgs.nixlore.dev>
+References: <314998@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314888#issuecomment-2283547675
-X-GitHub-Login: yu-re-ka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/314998#issuecomment-2285989376
+X-GitHub-Login: jcaesar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I have some patches lying around locally to make it work with ninja, so anyone interested in picking this up, feel free to write me about it.
+I assume we're waiting on aarch64-darwin? x86_64-darwin timed out. Should I do something about that? (Not I'd know what…)

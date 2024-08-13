@@ -1,30 +1,29 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jianpu-ly: init at 1.801
-Date: Tue, 13 Aug 2024 09:04:38 +0000
-Message-ID: <328894.rc1714938319@nixpkgs.nixlore.dev>
-In-Reply-To: <328894@nixpkgs.nixlore.dev>
-References: <328894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kakounePlugins.kakoune-catppuccin: init at 2024-03-29
+Date: Tue, 13 Aug 2024 21:38:11 +0000
+Message-ID: <328730.rc1715956508@nixpkgs.nixlore.dev>
+In-Reply-To: <328730.patch.3212a3719697@nixpkgs.nixlore.dev>
+References: <328730@nixpkgs.nixlore.dev> <328730.patch.3212a3719697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328894#discussion_r1714938319
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328730#discussion_r1715956508
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/scalene/default.nix b/pkgs/development/python-modules/scalene/default.nix
-> @@ -37,9 +39,13 @@ buildPythonPackage rec {
+> diff --git a/pkgs/applications/editors/kakoune/plugins/overrides.nix b/pkgs/applications/editors/kakoune/plugins/overrides.nix
+> @@ -158,4 +158,21 @@ declare-option -hidden str ansi_filter %{'"$out"'/bin/kak-ansi-filter}
 > [...]
->      rich
-> -  ];
-> +    pynvml
-> +  ] ++ lib.optionals stdenv.hostPlatform.isLinux [ nvidia-ml-py ];
-> +
-> +  pythonRemoveDeps = [
-> +    "nvidia-ml-py3"
-> +  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ "nvidia-ml-py" ];
+> +  kakoune-catppuccin = buildKakounePluginFrom2Nix {
+> +    pname = "kakoune-catppuccin";
+> +    version = "2024-03-29";
+> +    src = fetchFromGitHub {
+> +      owner = "catppuccin";
+> +      repo = "kakoune";
+> +      rev = "7f187d9da2867a7fda568b2135d29b9c00cfbb94";
+> +      sha256 = "0vfpkmm111srkxshvchqfayv26qbfs85gifv5460nckww914xh39";
 
 ```suggestion
-  ] ++ lib.optionals (!stdenv.hostPlatform.isLinux) [ "nvidia-ml-py" ];
-
+      hash = "sha256-acBOQuJ8MgsMKdvFV5B2CxuxvXIYsg11n1mHEGqd120=";
 ```

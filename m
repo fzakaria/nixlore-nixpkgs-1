@@ -1,27 +1,15 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] qdiskinfo: init at 0.2
-Date: Tue, 13 Aug 2024 14:43:05 +0000
-Message-ID: <334388.rc1715424724@nixpkgs.nixlore.dev>
-In-Reply-To: <334388.patch.745c7c016504@nixpkgs.nixlore.dev>
-References: <334388@nixpkgs.nixlore.dev> <334388.patch.745c7c016504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Fix incomplete COSMIC updates
+Date: Tue, 13 Aug 2024 14:43:46 +0000
+Message-ID: <334399.c2286435400@nixpkgs.nixlore.dev>
+In-Reply-To: <334399@nixpkgs.nixlore.dev>
+References: <334399@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334388#discussion_r1715424724
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334399#issuecomment-2286435400
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qd/qdiskinfo/package.nix b/pkgs/by-name/qd/qdiskinfo/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +
-> +  nativeBuildInputs = [
-> +    cmake
-> +    qt6.wrapQtAppsHook
-> +  ];
-> +
-> +  buildInputs = [
-> +    qt6.full
-
-is this needed? Isn't there a small set of subpackages?
+The update to `cosmic-settings` needs rust `1.80.0`, it won't build on master.

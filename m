@@ -1,49 +1,91 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "techknowlogick" <techknowlogick@gitea.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] hop-cli: remove pkg
-Date: Tue, 13 Aug 2024 15:32:53 +0000
-Message-ID: <334418@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] hop-cli: remove pkg
+Date: Tue, 13 Aug 2024 15:32:54 +0000
+Message-ID: <334418.patch.e30a879e01d2@nixpkgs.nixlore.dev>
+In-Reply-To: <334418@nixpkgs.nixlore.dev>
+References: <334418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334418
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334418/commits/e30a879e01d206e09d220f9321a96f1c84c6ba0d
 X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-hop.io has been shutdown, and so this CLI is no longer functional
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/admin/hop-cli/default.nix | 50 ----------------------------
+ pkgs/top-level/all-packages.nix      |  4 +--
+ 2 files changed, 1 insertion(+), 53 deletions(-)
+ delete mode 100644 pkgs/tools/admin/hop-cli/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334418
-base-commit: 6bf2a1180b788ff167d10ea61284b38e44b059c3
+diff --git a/pkgs/tools/admin/hop-cli/default.nix b/pkgs/tools/admin/hop-cli/default.nix
+deleted file mode 100644
+index 35afd0546fe1..000000000000
+--- a/pkgs/tools/admin/hop-cli/default.nix
++++ /dev/null
+@@ -1,50 +0,0 @@
+-{ lib
+-, rustPlatform
+-, fetchFromGitHub
+-, pkg-config
+-, openssl
+-, stdenv
+-, CoreServices
+-, Security
+-, SystemConfiguration
+-}:
+-
+-rustPlatform.buildRustPackage rec {
+-  pname = "hop-cli";
+-  version = "0.2.61";
+-
+-  src = fetchFromGitHub {
+-    owner = "hopinc";
+-    repo = "cli";
+-    rev = "v${version}";
+-    hash = "sha256-omKLUe4JxF3SN4FHbO6YpIRt97f8wWY3oy7VHfvONRc=";
+-  };
+-
+-  cargoHash = "sha256-yZKTVF810v27CnjwocEE2KYtrXggdEFPbKH5/4MMMhQ=";
+-
+-  nativeBuildInputs = [
+-    pkg-config
+-  ];
+-
+-  buildInputs = [
+-    openssl
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    CoreServices Security SystemConfiguration
+-  ];
+-
+-  OPENSSL_NO_VENDOR = 1;
+-
+-  checkFlags = [
+-    # This test fails on read-only filesystems
+-    "--skip=commands::volumes::utils::test::test_parse_target_from_path_like"
+-  ];
+-
+-  meta = with lib; {
+-    mainProgram = "hop";
+-    description = "Interact with Hop in your terminal";
+-    homepage = "https://github.com/hopinc/cli";
+-    changelog = "https://github.com/hopinc/cli/releases/tag/v${version}";
+-    license = licenses.mpl20;
+-    maintainers = with maintainers; [ techknowlogick ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac8a7d3cce8b..740f29c2eee0 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -15479,9 +15479,7 @@ with pkgs;
+ 
+   hop = callPackage ../development/compilers/hop { };
+ 
+-  hop-cli = callPackage ../tools/admin/hop-cli {
+-    inherit (darwin.apple_sdk.frameworks) CoreServices Security SystemConfiguration;
+-  };
++  hop-cli = throw "hop-cli has been removed as the service has been shut-down"; #Added 2024-08-13
+ 
+   falcon = callPackage ../development/interpreters/falcon {
+     stdenv = gcc10Stdenv;

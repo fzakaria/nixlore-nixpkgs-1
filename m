@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "johnchildren" <johnchildren@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tinymist: 0.11.18 -> 0.11.19
-Date: Tue, 13 Aug 2024 12:44:06 +0000
-Message-ID: <334353.merged.1723553046@nixpkgs.nixlore.dev>
-In-Reply-To: <334353@nixpkgs.nixlore.dev>
-References: <334353@nixpkgs.nixlore.dev>
+Subject: Re: Relicense yarn2nix under MIT
+Date: Tue, 13 Aug 2024 12:48:40 +0000
+Message-ID: <334374.c2286184196@nixpkgs.nixlore.dev>
+In-Reply-To: <334374@nixpkgs.nixlore.dev>
+References: <334374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334353
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2286184196
+X-GitHub-Login: johnchildren
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0972c7d0124cc865be8803af49b979e5d44fc577.
+I agree to license all of my past contributions to https://github.com/mayflower/yarn2nix-moretea, https://github.com/nix-community/yarn2nix, and the pkgs/development/tools/yarn2nix-moretea directory of https://github.com/NixOS/nixpkgs under the MIT license used by Nixpkgs.

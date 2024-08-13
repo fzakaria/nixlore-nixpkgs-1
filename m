@@ -1,34 +1,27 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "altsalt" <altsalt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] immich: init at 1.115.0; nixos/immich: init module
-Date: Tue, 13 Aug 2024 15:02:44 +0000
-Message-ID: <324127.r2235757143@nixpkgs.nixlore.dev>
-In-Reply-To: <324127@nixpkgs.nixlore.dev>
-References: <324127@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] joplin-desktop: 2.14.17 -> 3.0.12
+Date: Tue, 13 Aug 2024 16:56:42 +0000
+Message-ID: <324551.c2286705201@nixpkgs.nixlore.dev>
+In-Reply-To: <324551@nixpkgs.nixlore.dev>
+References: <324551@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324127#pullrequestreview-2235757143
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324551#issuecomment-2286705201
+X-GitHub-Login: altsalt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I had a very hard time getting a dump of the docker-compose-based setup I currently have to work with a native deployment:
+Still impacted by this and haven't yet bitten the bullet to update to the unstable version. That said, I figured I'd respond to a couple of the suggestions with concerns as this will likely not be the only package that faces this problematic pattern.
 
-1. All used extensions must be set up manually beforehand. (See review comment.)
-2. The owner must be set to the `immich` role instead of the `postgres` role used in docker-compose. (Can be hacked by passing the dump through `sed 's/OWNER TO postgres/OWNER TO immich/g'` but you could probably also write a fancy SQL statement to change it after the fact.)
-3. Upload locations are relative but the immich executable runs in the root of its output path; causing it to never find any images you restore from backup.
-4. The dump overrides the search path to `''` causing it to fail to find some things the statements in the dump itself define because they assume the `public` schema to be in the `search_path`.
-5. The dump attempts to create the `public` schema which already exists.
-6. The dump attempts to change the `public` schema's ownership which it's not allowed to because the schema is owned by the `postgres` role.
+> I think the proper solution is just to pick certain packages from unstable, even if all your other packages are from 24.05. It works fine, NixOS is designed with this sort of thing in mind.
 
-When you edit the dump to have the correct search path, not attempt to modify the `public` schema, apply the below patch and process owner names and original locations, it finally works.
+One of the problems with this solution is that you may forget to remove the unstable version and an update comes down the pipe which puts things out of sync again in a future stable release.
 
-    sed 's/OWNER TO postgres/OWNER TO immich/g' < /var/tmp/immich_dump_public.sql | sed 's|upload/library/|/var/lib/immich/upload/library/|g' | sudo -Hu immich psql -v ON_ERROR_STOP=1 immich
+> For 24.05 we could backport it as a `joplin_3` package
 
-(Dump must be done on only the public schema like this:
+This solution may have a similar problem. Migrating to a higher version needs to be taken into account by whoever is maintaining the future named-version packages.
 
-    pg_dump -h localhost --user postgres immich -n public
+---
 
-)
-
-We should look into why the immich executable has the output path set as its working directory; that's wrong. Interestingly, setting `WorkingDirectory = cfg.mediaLocation;` did not achieve the desired effect either.
+p.s. Is there an accessible write-up on how packages get flagged for addition to stable and such? Figure that having a set of rules that can be pointed to, and then updated to handle these sorts of edge cases, would be an easy response in the future.

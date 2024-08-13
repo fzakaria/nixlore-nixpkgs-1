@@ -1,23 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "chrismwendt" <chrismwendt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] updated description based on upstream
-Date: Tue, 13 Aug 2024 18:53:41 +0000
-Message-ID: <334451.r2236336349@nixpkgs.nixlore.dev>
-In-Reply-To: <334451@nixpkgs.nixlore.dev>
-References: <334451@nixpkgs.nixlore.dev>
+Subject: Re: Relicense yarn2nix under MIT
+Date: Tue, 13 Aug 2024 18:55:54 +0000
+Message-ID: <334374.c2286921631@nixpkgs.nixlore.dev>
+In-Reply-To: <334374@nixpkgs.nixlore.dev>
+References: <334374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334451#pullrequestreview-2236336349
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2286921631
+X-GitHub-Login: chrismwendt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hello!
-
-Thanks for your first contribution.
-
-Could you please update the PR title and make sure your commit log message match the PR title so that the CI can build the package.
-
-Please read the contribution guide to learn a bit how to effectively contribute.
+I agree to license all of my past contributions to https://github.com/mayflower/yarn2nix-moretea, https://github.com/nix-community/yarn2nix, and the pkgs/development/tools/yarn2nix-moretea directory of https://github.com/NixOS/nixpkgs under the MIT license used by Nixpkgs.

@@ -1,15 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Minor LLVM improvements
-Date: Tue, 13 Aug 2024 18:46:00 +0000
-Message-ID: <333146.c2286898590@nixpkgs.nixlore.dev>
-In-Reply-To: <333146@nixpkgs.nixlore.dev>
-References: <333146@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/10] llvmPackages_{12,13,14,15,16,17,18,19,git}: commonify patches
+Date: Tue, 13 Aug 2024 18:47:39 +0000
+Message-ID: <333521.r2236321525@nixpkgs.nixlore.dev>
+In-Reply-To: <333521@nixpkgs.nixlore.dev>
+References: <333521@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333146#issuecomment-2286898590
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333521#pullrequestreview-2236321525
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @Ericson2314 for feedback
+Approved.
+
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

@@ -1,15 +1,19 @@
-From: "frontsideair" <frontsideair@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Relicense yarn2nix under MIT
-Date: Tue, 13 Aug 2024 13:19:55 +0000
-Message-ID: <334374.c2286237918@nixpkgs.nixlore.dev>
-In-Reply-To: <334374@nixpkgs.nixlore.dev>
-References: <334374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ollama: 0.3.4 -> 0.3.5
+Date: Tue, 13 Aug 2024 13:20:08 +0000
+Message-ID: <334290.r2235537945@nixpkgs.nixlore.dev>
+In-Reply-To: <334290@nixpkgs.nixlore.dev>
+References: <334290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2286237918
-X-GitHub-Login: frontsideair
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334290#pullrequestreview-2235537945
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree to license all of my past contributions to https://github.com/mayflower/yarn2nix-moretea, https://github.com/nix-community/yarn2nix, and the pkgs/development/tools/yarn2nix-moretea directory of https://github.com/NixOS/nixpkgs under the MIT license used by Nixpkgs.
+Approved.
+
+Tested `ollama` and `ollama-rocm`.
+
+Reviewed-by: abysssol <abysssol@users.noreply.github.com>

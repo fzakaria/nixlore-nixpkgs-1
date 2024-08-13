@@ -1,44 +1,68 @@
-From: "Michael Evans" <michaelgrahamevans@gmail.com>
+From: "e1mo" <git@e1mo.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] switcheroo: add missing imagemagick dependency
-Date: Tue, 13 Aug 2024 10:29:46 +0000
-Message-ID: <334351.patch.2f27f57ad895@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] borgbackup: 1.2.8 -> 1.4.0
+Date: Tue, 13 Aug 2024 10:29:47 +0000
+Message-ID: <334351.patch.e9d5b706fd14@nixpkgs.nixlore.dev>
 In-Reply-To: <334351@nixpkgs.nixlore.dev>
 References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/2f27f57ad8957959e0d6e83cda07cc75acdf074a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/e9d5b706fd14fb0250eaee8bc17453eb8af94c6a
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7985734e0fafdba50aded28b956074699d7ad433)
----
- pkgs/by-name/sw/switcheroo/package.nix | 7 +++++++
- 1 file changed, 7 insertions(+)
+Various fixes, new `BORG_EXIT_CODES=modern` and `borg version`,
+documentation improvements.
 
-diff --git a/pkgs/by-name/sw/switcheroo/package.nix b/pkgs/by-name/sw/switcheroo/package.nix
-index aa132910b1c2..85b794ed1d42 100644
---- a/pkgs/by-name/sw/switcheroo/package.nix
-+++ b/pkgs/by-name/sw/switcheroo/package.nix
-@@ -6,6 +6,7 @@
- , fetchFromGitLab
- , glib
- , gtk4
-+, imagemagick
- , libadwaita
- , meson
- , ninja
-@@ -53,6 +54,12 @@ stdenv.mkDerivation (finalAttrs: {
-     darwin.apple_sdk.frameworks.Foundation
-   ];
+Changelog:
+<https://github.com/borgbackup/borg/blob/1.4.0/docs/changes.rst>
+
+> If you currently use borg 1.2.5+: no upgrade steps needed
+> (if you already did them when upgrading to that version, otherwise see below).
+
+Upgrade notes: https://github.com/borgbackup/borg/blob/1.4.0/docs/changes.rst#upgrade-notes
+
+(cherry picked from commit bf3af291600ea04bd5ce1da15cec4b50165542e1)
+---
+ pkgs/tools/backup/borgbackup/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/tools/backup/borgbackup/default.nix b/pkgs/tools/backup/borgbackup/default.nix
+index 778f5a5aad9f..ab43dfbef0ce 100644
+--- a/pkgs/tools/backup/borgbackup/default.nix
++++ b/pkgs/tools/backup/borgbackup/default.nix
+@@ -19,14 +19,14 @@ let
+ in
+ python.pkgs.buildPythonApplication rec {
+   pname = "borgbackup";
+-  version = "1.2.8";
++  version = "1.4.0";
+   pyproject = true;
  
-+  preFixup = ''
-+    gappsWrapperArgs+=(
-+      --prefix PATH : "${lib.makeBinPath [ imagemagick ]}"
-+    )
-+  '';
+   src = fetchFromGitHub {
+     owner = "borgbackup";
+     repo = "borg";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-+FHqOVuHlY9QUjCrYVnrMBZPMFH9Z2U7eZ6eUSINSrw=";
++    hash = "sha256-n1hCM7Sp0t2bOJEzErEd1PS/Xc7c+KDmJ4PjQuuF140=";
+   };
+ 
+   postPatch = ''
+@@ -82,7 +82,6 @@ python.pkgs.buildPythonApplication rec {
+   nativeCheckInputs = with python.pkgs; [
+     e2fsprogs
+     py
+-    python-dateutil
+     pytest-benchmark
+     pytest-xdist
+     pytestCheckHook
+@@ -121,6 +120,8 @@ python.pkgs.buildPythonApplication rec {
+ 
+   outputs = [ "out" "doc" "man" ];
+ 
++  disabled = python.pythonOlder "3.9";
 +
-   # Workaround for the gettext-sys issue
-   # https://github.com/Koka/gettext-rs/issues/114
-   env.NIX_CFLAGS_COMPILE = lib.optionalString
+   meta = with lib; {
+     changelog = "https://github.com/borgbackup/borg/blob/${src.rev}/docs/changes.rst";
+     description = "Deduplicating archiver with compression and encryption";

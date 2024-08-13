@@ -1,12 +1,12 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/nvidia: interim fix for open driver's nvidia-uvm softdep
-Date: Tue, 13 Aug 2024 10:51:26 +0000
-Message-ID: <334340.rc1715087737@nixpkgs.nixlore.dev>
+Date: Tue, 13 Aug 2024 10:51:43 +0000
+Message-ID: <334340.rc1715088028@nixpkgs.nixlore.dev>
 In-Reply-To: <334340.rc1715050894@nixpkgs.nixlore.dev>
 References: <334340@nixpkgs.nixlore.dev> <334340.rc1715050894@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334340#discussion_r1715087737
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334340#discussion_r1715088028
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +              # See https://github.com/NixOS/nixpkgs/issues/334180
 > +              ++ lib.optionals cfg.open [ "nvidia_uvm" ]
 
-Yes it's ok
+s/need to //

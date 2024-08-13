@@ -1,121 +1,531 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 010/100] python312Packages.scikit-build: 0.17.6 -> 0.18.0
-Date: Tue, 13 Aug 2024 15:21:15 +0000
-Message-ID: <334412.patch.ab0e29728635@nixpkgs.nixlore.dev>
+Subject: [PATCH 011/100] python312Packages.pytest-fixture-config: patch out tests_require
+Date: Tue, 13 Aug 2024 15:21:16 +0000
+Message-ID: <334412.patch.1b87ff961d8f@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/ab0e29728635f2c48cd5f3c7b75ee299528c8616
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/1b87ff961d8ff66f948735b3e975d170b89353a0
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/scikit-build/scikit-build/releases/tag/0.18.0
+The source is also reused in pytest-server-fixtures, pytest-shutil and
+pytest-virtualenv, which now inherit the patch.
 ---
- .../python-modules/scikit-build/default.nix   | 21 ++++------
- .../python312-compatibility.patch             | 40 -------------------
- 2 files changed, 8 insertions(+), 53 deletions(-)
- delete mode 100644 pkgs/development/python-modules/scikit-build/python312-compatibility.patch
+ .../pytest-fixture-config/default.nix         |   8 +-
+ .../setuptools-72.0-compat.patch              | 396 ++++++++++++++++++
+ .../pytest-server-fixtures/default.nix        |   8 +-
+ .../python-modules/pytest-shutil/default.nix  |  13 +-
+ .../pytest-virtualenv/default.nix             |   8 +-
+ 5 files changed, 419 insertions(+), 14 deletions(-)
+ create mode 100644 pkgs/development/python-modules/pytest-fixture-config/setuptools-72.0-compat.patch
 
-diff --git a/pkgs/development/python-modules/scikit-build/default.nix b/pkgs/development/python-modules/scikit-build/default.nix
-index 2071f2ca4dec..f5c54e856e24 100644
---- a/pkgs/development/python-modules/scikit-build/default.nix
-+++ b/pkgs/development/python-modules/scikit-build/default.nix
-@@ -24,27 +24,22 @@
+diff --git a/pkgs/development/python-modules/pytest-fixture-config/default.nix b/pkgs/development/python-modules/pytest-fixture-config/default.nix
+index ebc3fcdc4ba4..3c94e6de6c98 100644
+--- a/pkgs/development/python-modules/pytest-fixture-config/default.nix
++++ b/pkgs/development/python-modules/pytest-fixture-config/default.nix
+@@ -7,7 +7,7 @@
+   pytest,
+ }:
  
- buildPythonPackage rec {
-   pname = "scikit-build";
--  version = "0.17.6";
--  format = "pyproject";
-+  version = "0.18.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchPypi {
-     pname = "scikit_build";
-     inherit version;
--    hash = "sha256-tRpRo2s3xCZQmUtQR5EvWbIuMhCyPjIfKHYR+e9uXJ0=";
-+    hash = "sha256-caE69GfRo4UQw0lHhuLttz6tU+qSK95uUZ3FNyqmUJY=";
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "pytest-fixture-config";
+   version = "1.7.1-unstable-2022-10-03";
+   pyproject = true;
+@@ -19,7 +19,11 @@ buildPythonPackage rec {
+     hash = "sha256-huN3RzwtfVf4iMJ96VRP/ldOxTUlUMF1wJIdbcGXHn4=";
    };
  
-   patches = [
--    # https://github.com/scikit-build/scikit-build/pull/1032
--    # https://github.com/scikit-build/scikit-build/issues/1047
--    ./python312-compatibility.patch
--
-     (fetchpatch2 {
--      # https://github.com/scikit-build/scikit-build/pull/1073
--      name = "skbuild-suppress-permissionerror.patch";
--      url = "https://github.com/scikit-build/scikit-build/commit/41183413e4f5ef29cf3d21e470a2cfa2305733f8.patch";
--      hash = "sha256-M5Sbt4CBuiAeGgN0D/toglVi1V2GlA9hPIOMzcqOwdo=";
-+      name = "setuptools-70.2.0-compat.patch";
-+      url = "https://github.com/scikit-build/scikit-build/commit/7005897053bc5c71d823c36bbd89bd43121670f1.patch";
-+      hash = "sha256-YGNCS1AXnqHQMd40CDePVNAzLe5gQ/nJxASAZafsxK8=";
-     })
-   ];
+-  sourceRoot = "${src.name}/pytest-fixture-config";
++  patches = [ ./setuptools-72.0-compat.patch ];
++
++  postPatch = ''
++    cd pytest-fixture-config
++  '';
  
-@@ -54,13 +49,13 @@ buildPythonPackage rec {
-     sed -i "/'error',/d" pyproject.toml
-   '';
- 
--  nativeBuildInputs = [
-+  build-system = [
-     hatch-fancy-pypi-readme
-     hatch-vcs
-     hatchling
-   ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     distro
-     packaging
+   nativeBuildInputs = [
      setuptools
-diff --git a/pkgs/development/python-modules/scikit-build/python312-compatibility.patch b/pkgs/development/python-modules/scikit-build/python312-compatibility.patch
-deleted file mode 100644
-index 8e86eccf010b..000000000000
---- a/pkgs/development/python-modules/scikit-build/python312-compatibility.patch
-+++ /dev/null
-@@ -1,40 +0,0 @@
--diff --git a/skbuild/resources/cmake/FindPythonExtensions.cmake b/skbuild/resources/cmake/FindPythonExtensions.cmake
--index 59b30c2..62298d5 100644
----- a/skbuild/resources/cmake/FindPythonExtensions.cmake
--+++ b/skbuild/resources/cmake/FindPythonExtensions.cmake
--@@ -254,19 +254,23 @@ endif()
-- include(targetLinkLibrariesWithDynamicLookup)
-- 
-- set(_command "
---import distutils.sysconfig
--+import sys
--+
--+if sys.version_info >= (3,10):
--+  import sysconfig
--+else:
--+  from distutils import sysconfig
-- import itertools
-- import os
-- import os.path
-- import site
---import sys
-- 
-- result = None
-- rel_result = None
-- candidate_lists = []
-- 
-- try:
---    candidate_lists.append((distutils.sysconfig.get_python_lib(),))
--+    candidate_lists.append((sysconfig.get_python_lib(),))
-- except AttributeError: pass
-- 
-- try:
--@@ -293,7 +297,7 @@ sys.stdout.write(\";\".join((
--     sys.prefix,
--     result,
--     rel_result,
---    distutils.sysconfig.get_config_var('EXT_SUFFIX')
--+    sysconfig.get_config_var('EXT_SUFFIX')
-- )))
-- ")
-- 
+diff --git a/pkgs/development/python-modules/pytest-fixture-config/setuptools-72.0-compat.patch b/pkgs/development/python-modules/pytest-fixture-config/setuptools-72.0-compat.patch
+new file mode 100644
+index 000000000000..d44180e5957d
+--- /dev/null
++++ b/pkgs/development/python-modules/pytest-fixture-config/setuptools-72.0-compat.patch
+@@ -0,0 +1,396 @@
++diff --git a/common_setup.py b/common_setup.py
++index 002952b..11ca9c9 100644
++--- a/common_setup.py
+++++ b/common_setup.py
++@@ -1,45 +1,5 @@
++ # Common setup.py code shared between all the projects in this repository
++-import sys
++ import os
++-import logging
++-
++-from setuptools.command.test import test as TestCommand
++-from setuptools.command.egg_info import egg_info as EggInfoCommand
++-
++-
++-class PyTest(TestCommand):
++-    pytest_args = []
++-    src_dir = None
++-
++-    def initialize_options(self):
++-        TestCommand.initialize_options(self)
++-
++-    def finalize_options(self):
++-        TestCommand.finalize_options(self)
++-        self.test_args = []
++-        self.test_suite = True
++-
++-    def run_tests(self):
++-        global pytest_args
++-        logging.basicConfig(format='%(asctime)s %(levelname)s %(name)s %(message)s', level='DEBUG')
++-
++-        # import here, cause outside the eggs aren't loaded
++-        import pytest
++-
++-        self.pytest_args.extend(['--junitxml', 'junit.xml'])
++-        errno = pytest.main(self.pytest_args)
++-        sys.exit(errno)
++-
++-
++-class EggInfo(EggInfoCommand):
++-    """ Customisation of the package metadata creation. Changes are:
++-         - Save the test requirements into an extra called 'tests'
++-    """
++-    def run(self):
++-        if self.distribution.extras_require is None:
++-            self.distribution.extras_require = {}
++-        self.distribution.extras_require['tests'] = self.distribution.tests_require
++-        EggInfoCommand.run(self)
++ 
++ 
++ def common_setup(src_dir):
++@@ -57,13 +17,6 @@ def common_setup(src_dir):
++         long_description = open(readme_file).read()
++         changelog = open(changelog_file).read()
++ 
++-    # Gather trailing arguments for pytest, this can't be done using setuptools' api
++-    if 'test' in sys.argv:
++-        PyTest.pytest_args = sys.argv[sys.argv.index('test') + 1:]
++-        if PyTest.pytest_args:
++-            sys.argv = sys.argv[:-len(PyTest.pytest_args)]
++-    PyTest.src_dir = src_dir
++-
++     return dict(
++             # Version is shared between all the projects in this repo
++             version=open(version_file).read().strip(),
++@@ -71,6 +24,5 @@ def common_setup(src_dir):
++             url='https://github.com/manahl/pytest-plugins',
++             license='MIT license',
++             platforms=['unix', 'linux'],
++-            cmdclass={'test': PyTest, 'egg_info': EggInfo},
++             include_package_data=True
++             )
++diff --git a/pytest-devpi-server/setup.py b/pytest-devpi-server/setup.py
++index 8891130..22b460f 100644
++--- a/pytest-devpi-server/setup.py
+++++ b/pytest-devpi-server/setup.py
++@@ -27,8 +27,6 @@ install_requires = ['pytest-server-fixtures',
++                     'ruamel.yaml>=0.15;python_version > "3.4"',
++                     ]
++ 
++-tests_require = []
++-
++ entry_points = {
++     'pytest11': [
++         'devpi_server = _pytest_devpi_server',
++@@ -44,7 +42,6 @@ if __name__ == '__main__':
++         author_email='eeaston@gmail.com',
++         classifiers=classifiers,
++         install_requires=install_requires,
++-        tests_require=tests_require,
++         packages=find_packages(exclude='tests'),
++         entry_points=entry_points,
++     ))
++diff --git a/pytest-fixture-config/setup.py b/pytest-fixture-config/setup.py
++index 164ad33..15a9e16 100644
++--- a/pytest-fixture-config/setup.py
+++++ b/pytest-fixture-config/setup.py
++@@ -20,8 +20,9 @@ classifiers = [
++ 
++ install_requires = ['pytest']
++ 
++-tests_require = ['six',
++-                 ]
+++extras_require = {
+++    'test': ["six"]
+++}
++ 
++ if __name__ == '__main__':
++     kwargs = common_setup('pytest_fixture_config')
++@@ -32,7 +33,7 @@ if __name__ == '__main__':
++         author_email='eeaston@gmail.com',
++         classifiers=classifiers,
++         install_requires=install_requires,
++-        tests_require=tests_require,
+++        extras_require=extras_require,
++         py_modules=['pytest_fixture_config'],
++     ))
++     setup(**kwargs)
++diff --git a/pytest-git/setup.py b/pytest-git/setup.py
++index 8f4a1d3..9c4557a 100644
++--- a/pytest-git/setup.py
+++++ b/pytest-git/setup.py
++@@ -27,9 +27,6 @@ install_requires = ['pytest',
++                     'gitpython',
++                     ]
++ 
++-tests_require = [
++-                 ]
++-
++ entry_points = {
++     'pytest11': [
++         'git_repo = pytest_git',
++@@ -46,7 +43,6 @@ if __name__ == '__main__':
++         author_email='eeaston@gmail.com',
++         classifiers=classifiers,
++         install_requires=install_requires,
++-        tests_require=tests_require,
++         py_modules=['pytest_git'],
++         entry_points=entry_points,
++     ))
++diff --git a/pytest-listener/setup.py b/pytest-listener/setup.py
++index 3ce8897..dcde454 100644
++--- a/pytest-listener/setup.py
+++++ b/pytest-listener/setup.py
++@@ -23,8 +23,6 @@ install_requires = ['six',
++                     'pytest-server-fixtures'
++                     ]
++ 
++-tests_require = []
++-
++ entry_points = {
++     'pytest11': [
++         'listener = pytest_listener',
++@@ -40,7 +38,6 @@ if __name__ == '__main__':
++         author_email='drtimcouper@gmail.com',
++         classifiers=classifiers,
++         install_requires=install_requires,
++-        tests_require=tests_require,
++         packages=find_packages(exclude='tests'),
++         entry_points=entry_points,
++     ))
++diff --git a/pytest-profiling/setup.py b/pytest-profiling/setup.py
++index 612899a..fa412da 100644
++--- a/pytest-profiling/setup.py
+++++ b/pytest-profiling/setup.py
++@@ -22,9 +22,9 @@ install_requires = ['six',
++                     'gprof2dot',
++                     ]
++ 
++-tests_require = [
++-                 'pytest-virtualenv',
++-                 ]
+++extras_require = {
+++    'tests': ['pytest-virtualenv']
+++}
++ 
++ entry_points = {
++     'pytest11': [
++@@ -41,7 +41,7 @@ if __name__ == '__main__':
++         author_email='ed@catmur.co.uk',
++         classifiers=classifiers,
++         install_requires=install_requires,
++-        tests_require=tests_require,
+++        extras_require=extras_require,
++         py_modules=['pytest_profiling'],
++         entry_points=entry_points,
++     ))
++diff --git a/pytest-pyramid-server/setup.py b/pytest-pyramid-server/setup.py
++index f6fbea0..a02587a 100644
++--- a/pytest-pyramid-server/setup.py
+++++ b/pytest-pyramid-server/setup.py
++@@ -26,9 +26,9 @@ install_requires = ['pytest-server-fixtures',
++                     'six',
++                     ]
++ 
++-tests_require = [
++-                 'pyramid-debugtoolbar',
++-                 ]
+++extras_require = {
+++    'tests': ['pyramid-debugtoolbar']
+++}
++ 
++ entry_points = {
++     'pytest11': [
++@@ -48,7 +48,7 @@ if __name__ == '__main__':
++         author_email='eeaston@gmail.com',
++         classifiers=classifiers,
++         install_requires=install_requires,
++-        tests_require=tests_require,
+++        extras_require=extras_require,
++         py_modules=['pytest_pyramid_server', 'pyramid_server_test'],
++         entry_points=entry_points,
++     ))
++diff --git a/pytest-qt-app/setup.py b/pytest-qt-app/setup.py
++index 27f367a..3170aaf 100644
++--- a/pytest-qt-app/setup.py
+++++ b/pytest-qt-app/setup.py
++@@ -22,8 +22,9 @@ install_requires = ['pytest',
++                     'pytest-shutil',
++                     ]
++ 
++-tests_require = ['pytest-cov'
++-                 ]
+++extras_require = {
+++    'tests': ['pytest-cov']
+++}
++ 
++ entry_points = {
++     'pytest11': [
++@@ -40,7 +41,7 @@ if __name__ == '__main__':
++         author_email='eeaston@gmail.com',
++         classifiers=classifiers,
++         install_requires=install_requires,
++-        tests_require=tests_require,
+++        extras_require=extras_require,
++         py_modules=['pytest_qt_app'],
++         entry_points=entry_points,
++     ))
++diff --git a/pytest-server-fixtures/setup.py b/pytest-server-fixtures/setup.py
++index 065c1c2..88af64c 100644
++--- a/pytest-server-fixtures/setup.py
+++++ b/pytest-server-fixtures/setup.py
++@@ -36,13 +36,12 @@ extras_require = {
++     's3': ["boto3"],
++     'docker': ["docker"],
++     'kubernetes': ["kubernetes"],
+++    'tests': [
+++        'mock; python_version<"3.3"',
+++        'psutil',
+++    ],
++ }
++ 
++-tests_require = [
++-                 'mock; python_version<"3.3"',
++-                 'psutil',
++-                 ]
++-
++ entry_points = {
++     'pytest11': [
++         'httpd_server = pytest_server_fixtures.httpd',
++@@ -66,7 +65,6 @@ if __name__ == '__main__':
++         classifiers=classifiers,
++         install_requires=install_requires,
++         extras_require=extras_require,
++-        tests_require=tests_require,
++         packages=find_packages(exclude='tests'),
++         entry_points=entry_points,
++     ))
++diff --git a/pytest-shutil/setup.py b/pytest-shutil/setup.py
++index 43ed91e..e1d9e56 100644
++--- a/pytest-shutil/setup.py
+++++ b/pytest-shutil/setup.py
++@@ -27,8 +27,10 @@ install_requires = ['six',
++                     'termcolor'
++                     ]
++ 
++-tests_require = ['pytest',
++-                 ]
+++
+++extras_require = {
+++    'tests':  ["pytest"],
+++}
++ 
++ entry_points = {
++     'pytest11': [
++@@ -45,7 +47,7 @@ if __name__ == '__main__':
++         author_email='eeaston@gmail.com',
++         classifiers=classifiers,
++         install_requires=install_requires,
++-        tests_require=tests_require,
+++        extras_require=extras_require,
++         packages=find_packages(exclude='tests'),
++         entry_points=entry_points,
++     ))
++diff --git a/pytest-svn/setup.py b/pytest-svn/setup.py
++index 470181f..9d4d272 100644
++--- a/pytest-svn/setup.py
+++++ b/pytest-svn/setup.py
++@@ -21,9 +21,6 @@ install_requires = ['pytest',
++                     'pytest-shutil',
++                     ]
++ 
++-tests_require = [
++-                 ]
++-
++ entry_points = {
++     'pytest11': [
++         'svn_repo = pytest_svn',
++@@ -40,7 +37,6 @@ if __name__ == '__main__':
++         author_email='eeaston@gmail.com',
++         classifiers=classifiers,
++         install_requires=install_requires,
++-        tests_require=tests_require,
++         py_modules=['pytest_svn'],
++         entry_points=entry_points,
++     ))
++diff --git a/pytest-verbose-parametrize/setup.py b/pytest-verbose-parametrize/setup.py
++index ae0a482..b6fa5e1 100644
++--- a/pytest-verbose-parametrize/setup.py
+++++ b/pytest-verbose-parametrize/setup.py
++@@ -21,10 +21,11 @@ install_requires = ['pytest',
++                     'six',
++                     ]
++ 
++-tests_require = ['mock; python_version<"3.3"',
++-                 'pytest-virtualenv',
++-                 'coverage',
++-                 ]
+++extras_require = {
+++    'tests': ['mock; python_version<"3.3"',
+++              'pytest-virtualenv',
+++              'coverage']
+++}
++ 
++ entry_points = {
++     'pytest11': [
++@@ -41,7 +42,7 @@ if __name__ == '__main__':
++         author_email='eeaston@gmail.com',
++         classifiers=classifiers,
++         install_requires=install_requires,
++-        tests_require=tests_require,
+++        extras_require=extras_require,
++         py_modules=['pytest_verbose_parametrize'],
++         entry_points=entry_points,
++     ))
++diff --git a/pytest-virtualenv/setup.py b/pytest-virtualenv/setup.py
++index 815b59c..55f97e3 100644
++--- a/pytest-virtualenv/setup.py
+++++ b/pytest-virtualenv/setup.py
++@@ -25,9 +25,9 @@ install_requires = ['pytest-fixture-config',
++                     'importlib-metadata',
++                     ]
++ 
++-tests_require = [
++-                 'mock; python_version<"3.3"'
++-                 ]
+++extras_require = {
+++    'tests': ['mock; python_version<"3.3"']
+++}
++ 
++ entry_points = {
++     'pytest11': [
++@@ -44,7 +44,7 @@ if __name__ == '__main__':
++         author_email='eeaston@gmail.com',
++         classifiers=classifiers,
++         install_requires=install_requires,
++-        tests_require=tests_require,
+++        extras_require=extras_require,
++         py_modules=['pytest_virtualenv'],
++         entry_points=entry_points,
++     ))
++diff --git a/pytest-webdriver/setup.py b/pytest-webdriver/setup.py
++index 280818a..afb618b 100644
++--- a/pytest-webdriver/setup.py
+++++ b/pytest-webdriver/setup.py
++@@ -23,8 +23,10 @@ install_requires = ['py',
++                     'selenium',
++                     ]
++ 
++-tests_require = ['mock; python_version<"3.3"',
++-                 ]
+++
+++extras_require = {
+++    'tests':  ['mock; python_version,"3.3"'],
+++}
++ 
++ entry_points = {
++     'pytest11': [
++@@ -41,7 +43,7 @@ if __name__ == '__main__':
++         author_email='eeaston@gmail.com',
++         classifiers=classifiers,
++         install_requires=install_requires,
++-        tests_require=tests_require,
+++        extras_require=extras_require,
++         py_modules=['pytest_webdriver'],
++         entry_points=entry_points,
++     ))
+diff --git a/pkgs/development/python-modules/pytest-server-fixtures/default.nix b/pkgs/development/python-modules/pytest-server-fixtures/default.nix
+index bc66d607c775..eddc3fc06fa9 100644
+--- a/pkgs/development/python-modules/pytest-server-fixtures/default.nix
++++ b/pkgs/development/python-modules/pytest-server-fixtures/default.nix
+@@ -12,12 +12,14 @@
+   setuptools,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "pytest-server-fixtures";
+-  inherit (pytest-fixture-config) version src;
++  inherit (pytest-fixture-config) version src patches;
+   pyproject = true;
+ 
+-  sourceRoot = "${src.name}/pytest-server-fixtures";
++  postPatch = ''
++    cd pytest-server-fixtures
++  '';
+ 
+   build-system = [ setuptools ];
+ 
+diff --git a/pkgs/development/python-modules/pytest-shutil/default.nix b/pkgs/development/python-modules/pytest-shutil/default.nix
+index 613b3e382d40..d8bde90932bf 100644
+--- a/pkgs/development/python-modules/pytest-shutil/default.nix
++++ b/pkgs/development/python-modules/pytest-shutil/default.nix
+@@ -21,22 +21,23 @@
+   pytestCheckHook,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "pytest-shutil";
+   inherit (pytest-fixture-config) version src;
+   pyproject = true;
+ 
+-  sourceRoot = "${src.name}/pytest-shutil";
+-
+   # imp was removed in Python 3.12
+   patches = [
+     (fetchpatch {
+       name = "stop-using-imp.patch";
+       url = "https://build.opensuse.org/public/source/openSUSE:Factory/python-pytest-shutil/stop-using-imp.patch?rev=10";
+-      hash = "sha256-L8tXoQ9q8o6aP3TpJY/sUVVbUd/ebw0h6de6dBj1WNY=";
+-      stripLen = 1;
++      hash = "sha256-ZsfOic6VmKIlK+HeAlUwiM4fXgw9wHo445dP9j5/h8Q=";
+     })
+-  ];
++  ] ++ pytest-fixture-config.patches;
++
++  postPatch = ''
++    cd pytest-shutil
++  '';
+ 
+   build-system = [
+     setuptools
+diff --git a/pkgs/development/python-modules/pytest-virtualenv/default.nix b/pkgs/development/python-modules/pytest-virtualenv/default.nix
+index fa276e748cdd..fc027dd93929 100644
+--- a/pkgs/development/python-modules/pytest-virtualenv/default.nix
++++ b/pkgs/development/python-modules/pytest-virtualenv/default.nix
+@@ -12,12 +12,14 @@
+   virtualenv,
+ }:
+ 
+-buildPythonPackage rec {
++buildPythonPackage {
+   pname = "pytest-virtualenv";
+-  inherit (pytest-fixture-config) version src;
++  inherit (pytest-fixture-config) version src patches;
+   pyproject = true;
+ 
+-  sourceRoot = "${src.name}/pytest-virtualenv";
++  postPatch = ''
++    cd pytest-virtualenv
++  '';
+ 
+   build-system = [ setuptools ];
+ 

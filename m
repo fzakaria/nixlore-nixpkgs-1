@@ -1,49 +1,59 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] tarsnapper: drop nose dependency
-Date: Tue, 13 Aug 2024 19:56:09 +0000
-Message-ID: <334462@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] tarsnapper: drop nose dependency
+Date: Tue, 13 Aug 2024 19:56:10 +0000
+Message-ID: <334462.patch.303f998cbb4c@nixpkgs.nixlore.dev>
+In-Reply-To: <334462@nixpkgs.nixlore.dev>
+References: <334462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334462
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334462/commits/303f998cbb4c531fe16def584811554504d4ebaa
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- #326513
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/backup/tarsnapper/default.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334462
-base-commit: 6dd55ce8180617141176809b8fceb36957c8f16a
+diff --git a/pkgs/tools/backup/tarsnapper/default.nix b/pkgs/tools/backup/tarsnapper/default.nix
+index 58ab9640f5e6..204c1ffd7b47 100644
+--- a/pkgs/tools/backup/tarsnapper/default.nix
++++ b/pkgs/tools/backup/tarsnapper/default.nix
+@@ -23,6 +23,11 @@ python3Packages.buildPythonApplication rec {
+       url = "https://github.com/miracle2k/tarsnapper/commit/2ee33ce748b9bb42d559cc2c0104115732cb4150.patch";
+       hash = "sha256-fEXGhzlfB+J5lw1pcsC5Ne7I8UMnDzwyyCx/zm15+fU=";
+     })
++    # Migrate to pytest, see: https://github.com/miracle2k/tarsnapper/pull/73
++    (fetchpatch {
++      url = "https://github.com/miracle2k/tarsnapper/commit/eace01f3085fba8a6421d4f19110b814511e5170.patch?full_index=1";
++      hash = "sha256-2YPb7iaAusT1DkISfOWs72jr/GBY/qG5qFyRlnVt0IY=";
++    })
+   ];
+ 
+   nativeBuildInputs = with python3Packages; [
+@@ -35,10 +40,8 @@ python3Packages.buildPythonApplication rec {
+     pexpect
+   ];
+ 
+-  doCheck = python3Packages.pythonOlder "3.12";
+-
+   nativeCheckInputs = with python3Packages; [
+-    nose
++    pytestCheckHook
+   ];
+ 
+   # Remove standard module argparse from requirements
+@@ -46,12 +49,6 @@ python3Packages.buildPythonApplication rec {
+ 
+   makeWrapperArgs = [ "--prefix PATH : ${lib.makeBinPath [ tarsnap ]}" ];
+ 
+-  checkPhase = ''
+-    runHook preCheck
+-    nosetests tests
+-    runHook postCheck
+-  '';
+-
+   pythonImportsCheck = [ "tarsnapper" ];
+ 
+   meta = with lib; {

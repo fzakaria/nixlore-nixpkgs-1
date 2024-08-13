@@ -1,17 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mongodb-ce: init at 7.0.12
-Date: Tue, 13 Aug 2024 10:29:41 +0000
-Message-ID: <333623.rc1715061585@nixpkgs.nixlore.dev>
-In-Reply-To: <333623@nixpkgs.nixlore.dev>
-References: <333623@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] npiet: add tests, cleanup
+Date: Tue, 13 Aug 2024 10:38:35 +0000
+Message-ID: <333766.merged.1723545515@nixpkgs.nixlore.dev>
+In-Reply-To: <333766@nixpkgs.nixlore.dev>
+References: <333766@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333623#discussion_r1715061585
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333766
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mongodb-ce-bin/package.nix b/pkgs/by-name/mo/mongodb-ce-bin/package.nix
-
-We don't have a package named mongo-ce, so we don't need to append the -bin suffix
+Merged into master as 102b1152a6ea69f4be9d66bde3cb3141d5642b6c.

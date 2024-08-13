@@ -1,15 +1,29 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "msanft" <msanft@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] ollama: 0.3.4 -> 0.3.5
-Date: Tue, 13 Aug 2024 13:21:05 +0000
-Message-ID: <334290.merged.1723555265@nixpkgs.nixlore.dev>
-In-Reply-To: <334290@nixpkgs.nixlore.dev>
-References: <334290@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] gossip: 0.9 -> 0.11.3
+Date: Tue, 13 Aug 2024 13:21:16 +0000
+Message-ID: <334369.rc1715283489@nixpkgs.nixlore.dev>
+In-Reply-To: <334369.patch.c30fa83d3e52@nixpkgs.nixlore.dev>
+References: <334369@nixpkgs.nixlore.dev> <334369.patch.c30fa83d3e52@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334290
-X-GitHub-Login: abysssol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334369#discussion_r1715283489
+X-GitHub-Login: msanft
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 11555c7701430cc60e7fc48d5fac47fdda2bda00.
+> diff --git a/pkgs/by-name/go/gossip/package.nix b/pkgs/by-name/go/gossip/package.nix
+> @@ -18,29 +18,28 @@
+> [...]
+>  
+>    src = fetchFromGitHub {
+> -    hash = "sha256-m0bIpalH12GK7ORcIk+UXwmBORMKXN5AUtdEogtkTRM=";
+> +    hash = "sha256-ZDpPoGLcI6ModRq0JEcibHerOrPOA3je1uE5yXsLeeg=";
+>      owner = "mikedilger";
+>      repo = "gossip";
+> -    rev = version;
+> +    rev = "v${version}";
+
+```suggestion
+    rev = "refs/tags/v${version}";
+```

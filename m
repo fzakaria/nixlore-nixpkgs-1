@@ -1,15 +1,15 @@
-From: "eessmann" <eessmann@users.noreply.github.com>
+From: "OPNA2608" <OPNA2608@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: parmetis
-Date: Tue, 13 Aug 2024 12:15:13 +0000
-Message-ID: <331492.c2286105338@nixpkgs.nixlore.dev>
-In-Reply-To: <331492@nixpkgs.nixlore.dev>
-References: <331492@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] [Backport release-24.05] lomiri.lomiri-camera-app: init at 4.0.6
+Date: Tue, 13 Aug 2024 12:45:49 +0000
+Message-ID: <331273.c2286178420@nixpkgs.nixlore.dev>
+In-Reply-To: <331273@nixpkgs.nixlore.dev>
+References: <331273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331492#issuecomment-2286105338
-X-GitHub-Login: eessmann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331273#issuecomment-2286178420
+X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you very much, it is working with the fix.
+@ofborg eval

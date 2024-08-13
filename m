@@ -1,72 +1,76 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 18/55] simgrid: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:26:40 +0000
-Message-ID: <334470.patch.a60e00a1823d@nixpkgs.nixlore.dev>
+Subject: [PATCH 19/55] rxvt-unicode: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:26:41 +0000
+Message-ID: <334470.patch.914b062b8565@nixpkgs.nixlore.dev>
 In-Reply-To: <334470@nixpkgs.nixlore.dev>
 References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/a60e00a1823d40823834d7341b5fc03ce4d7d8df
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/914b062b8565cab59b171b6b92fb51480b51d16b
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/misc/simgrid/default.nix          | 20 +++++++++----------
- 1 file changed, 9 insertions(+), 11 deletions(-)
+ .../rxvt-unicode/default.nix                   | 18 ++++++++----------
+ 1 file changed, 8 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/applications/science/misc/simgrid/default.nix b/pkgs/applications/science/misc/simgrid/default.nix
-index a2b04e1877f8..8d9373278e94 100644
---- a/pkgs/applications/science/misc/simgrid/default.nix
-+++ b/pkgs/applications/science/misc/simgrid/default.nix
-@@ -12,8 +12,6 @@
- , withoutBin ? false
- }:
+diff --git a/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix b/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
+index e932fcdea05f..f28694db2949 100644
+--- a/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
++++ b/pkgs/applications/terminal-emulators/rxvt-unicode/default.nix
+@@ -33,8 +33,6 @@ let
+     };
+ in
  
 -with lib;
 -
- let
-   optionOnOff = option: if option then "on" else "off";
- in
-@@ -32,15 +30,15 @@ stdenv.mkDerivation rec {
+ stdenv.mkDerivation {
+   name = "${pname}-unwrapped-${version}";
+   inherit pname version;
+@@ -49,8 +47,8 @@ stdenv.mkDerivation {
+     [ libX11 libXt libXft ncurses  # required to build the terminfo file
+       fontconfig freetype libXrender
+       libptytty
+-    ] ++ optionals perlSupport [ perl libXext ]
+-      ++ optional gdkPixbufSupport gdk-pixbuf;
++    ] ++ lib.optionals perlSupport [ perl libXext ]
++      ++ lib.optional gdkPixbufSupport gdk-pixbuf;
  
-   propagatedBuildInputs = [ boost ];
-   nativeBuildInputs = [ cmake perl python3 ]
--    ++ optionals fortranSupport [ gfortran ]
--    ++ optionals buildJavaBindings [ openjdk ]
--    ++ optionals buildPythonBindings [ python3Packages.pybind11 ]
--    ++ optionals buildDocumentation [ fig2dev ghostscript doxygen ]
--    ++ optionals bmfSupport [ eigen ]
--    ++ optionals modelCheckingSupport [ libunwind libevent elfutils ];
-+    ++ lib.optionals fortranSupport [ gfortran ]
-+    ++ lib.optionals buildJavaBindings [ openjdk ]
-+    ++ lib.optionals buildPythonBindings [ python3Packages.pybind11 ]
-+    ++ lib.optionals buildDocumentation [ fig2dev ghostscript doxygen ]
-+    ++ lib.optionals bmfSupport [ eigen ]
-+    ++ lib.optionals modelCheckingSupport [ libunwind libevent elfutils ];
+   outputs = [ "out" "terminfo" ];
  
-   outputs = [ "out" ]
--    ++ optionals buildPythonBindings [ "python" ];
-+    ++ lib.optionals buildPythonBindings [ "python" ];
+@@ -73,19 +71,19 @@ stdenv.mkDerivation {
+     ./patches/9.06-font-width.patch
+   ]) ++ [
+     ./patches/256-color-resources.patch
+-  ] ++ optional (perlSupport && versionAtLeast perl.version "5.38") (fetchpatch {
++  ] ++ lib.optional (perlSupport && lib.versionAtLeast perl.version "5.38") (fetchpatch {
+     name = "perl538-locale-c.patch";
+     url = "https://github.com/exg/rxvt-unicode/commit/16634bc8dd5fc4af62faf899687dfa8f27768d15.patch";
+     excludes = [ "Changes" ];
+     sha256 = "sha256-JVqzYi3tcWIN2j5JByZSztImKqbbbB3lnfAwUXrumHM=";
+-  }) ++ optional stdenv.isDarwin ./patches/makefile-phony.patch;
++  }) ++ lib.optional stdenv.isDarwin ./patches/makefile-phony.patch;
  
-   # "Release" does not work. non-debug mode is Debug compiled with optimization
-   cmakeBuildType = "Debug";
-@@ -69,7 +67,7 @@ stdenv.mkDerivation rec {
-     # RPATH of binary /nix/store/.../bin/... contains a forbidden reference to /build/
-     "-DCMAKE_SKIP_BUILD_RPATH=ON"
-   ];
--  makeFlags = optional debug "VERBOSE=1";
-+  makeFlags = lib.optional debug "VERBOSE=1";
+   configureFlags = [
+     "--with-terminfo=${placeholder "terminfo"}/share/terminfo"
+     "--enable-256-color"
+-    (enableFeature perlSupport "perl")
+-    (enableFeature unicode3Support "unicode3")
+-  ] ++ optional emojiSupport "--enable-wide-glyphs";
++    (lib.enableFeature perlSupport "perl")
++    (lib.enableFeature unicode3Support "unicode3")
++  ] ++ lib.optional emojiSupport "--enable-wide-glyphs";
  
-   # needed to run tests and to ensure correct shabangs in output scripts
-   preBuild = ''
-@@ -106,7 +104,7 @@ stdenv.mkDerivation rec {
-   hardeningDisable = lib.optionals debug [ "fortify" ];
-   dontStrip = debug;
+   LDFLAGS = [ "-lfontconfig" "-lXrender" "-lpthread" ];
+   CFLAGS = [ "-I${freetype.dev}/include/freetype2" ];
+@@ -111,7 +109,7 @@ stdenv.mkDerivation {
+ 
+   passthru.tests.test = nixosTests.terminal-emulators.urxvt;
  
 -  meta = {
 +  meta = with lib; {
-     description = "Framework for the simulation of distributed applications";
-     longDescription = ''
-       SimGrid is a toolkit that provides core functionalities for the
+     inherit description;
+     homepage = "http://software.schmorp.de/pkg/rxvt-unicode.html";
+     downloadPage = "http://dist.schmorp.de/rxvt-unicode/Attic/";

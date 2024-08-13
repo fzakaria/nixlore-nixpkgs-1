@@ -1,15 +1,15 @@
-From: "HippieMitch" <HippieMitch@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: vimPlugins.rustaceanvim due to Lua module dependency dkjson hash mismatch.
-Date: Tue, 13 Aug 2024 16:02:38 +0000
-Message-ID: <334393.c2286606629@nixpkgs.nixlore.dev>
-In-Reply-To: <334393@nixpkgs.nixlore.dev>
-References: <334393@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: avoid dashes in specialisation names
+Date: Tue, 13 Aug 2024 16:03:23 +0000
+Message-ID: <334379.c2286608082@nixpkgs.nixlore.dev>
+In-Reply-To: <334379@nixpkgs.nixlore.dev>
+References: <334379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334393#issuecomment-2286606629
-X-GitHub-Login: HippieMitch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334379#issuecomment-2286608082
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the recommendations.  I think I got most of it updated.  I may have been in a bit of a hurry.
+Yea, the only issue with that is that *technically* it would break on names including `\x2d`, unless we implemented an entire escaper (or find a pre-existing one). That's, of course, a very esoteric use case though.

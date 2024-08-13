@@ -1,36 +1,48 @@
-From: "peigongdsd" <peigong2013@outlook.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 096/100] maintainers: add peigongdsd
-Date: Tue, 13 Aug 2024 10:30:53 +0000
-Message-ID: <334351.patch.6b83de84cb84@nixpkgs.nixlore.dev>
+Subject: [PATCH 097/100] k9s: 0.32.4 -> 0.32.5
+Date: Tue, 13 Aug 2024 10:30:54 +0000
+Message-ID: <334351.patch.c4bea3d4c4be@nixpkgs.nixlore.dev>
 In-Reply-To: <334351@nixpkgs.nixlore.dev>
 References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/6b83de84cb849b39c4d5d300ffc76b19c5c0d117
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/c4bea3d4c4bef5fafe76b1028766af3776c6c64e
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7633d03f354a0f7e9813471496bf3e917fbf7c65)
+(cherry picked from commit 330d634b541138ad644d5ce719e2cb525f3849b1)
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/applications/networking/cluster/k9s/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index c84cbde5a0ea..3a712d191b42 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -15240,6 +15240,12 @@
-     githubId = 920910;
-     name = "peelz";
+diff --git a/pkgs/applications/networking/cluster/k9s/default.nix b/pkgs/applications/networking/cluster/k9s/default.nix
+index 274bff5d253f..c83566170d0f 100644
+--- a/pkgs/applications/networking/cluster/k9s/default.nix
++++ b/pkgs/applications/networking/cluster/k9s/default.nix
+@@ -2,13 +2,13 @@
+ 
+ buildGoModule rec {
+   pname = "k9s";
+-  version = "0.32.4";
++  version = "0.32.5";
+ 
+   src = fetchFromGitHub {
+     owner = "derailed";
+     repo = "k9s";
+     rev = "v${version}";
+-    hash = "sha256-0MAnN1ekzHLs25EspDN3xacmDvwXGwKO/5RsCMMwTI8=";
++    hash = "sha256-H0PimkPXs2/iirOpN82az3Bge71k1RZOhMtr0UmGOy8=";
    };
-+  peigongdsd = {
-+    email = "peigong2013@outlook.com";
-+    github = "peigongdsd";
-+    githubId = 51317171;
-+    name = "Peilin Lee";
-+  };
-   pelme = {
-     email = "andreas@pelme.se";
-     github = "pelme";
+ 
+   ldflags = [
+@@ -23,7 +23,7 @@ buildGoModule rec {
+ 
+   proxyVendor = true;
+ 
+-  vendorHash = "sha256-Eaz56iU862KDAlVPuMo8qPuWSFCxEFcJ3Qubl9TUiyI=";
++  vendorHash = "sha256-U/tIsYpoog3S8V2yQGGqaQ+Av7TfvCYt3zn74qWuQKs=";
+ 
+   # TODO investigate why some config tests are failing
+   doCheck = !(stdenv.isDarwin && stdenv.isAarch64);

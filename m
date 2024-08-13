@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] cups-idprt-{tspl, barcode, mt888, mt890, sp900}: init
-Date: Sun, 11 Aug 2024 23:35:41 +0000
-Message-ID: <308317.c2282926043@nixpkgs.nixlore.dev>
-In-Reply-To: <308317@nixpkgs.nixlore.dev>
-References: <308317@nixpkgs.nixlore.dev>
+Subject: Re: `cargoHash` might be different on linux and darwin systems
+Date: Tue, 13 Aug 2024 09:16:42 +0000
+Message-ID: <308089.c2285767537@nixpkgs.nixlore.dev>
+In-Reply-To: <308089@nixpkgs.nixlore.dev>
+References: <308089@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308317#issuecomment-2282926043
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308089#issuecomment-2285767537
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4392
+Two related upstream issues are added.

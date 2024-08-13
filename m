@@ -1,37 +1,41 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 051/100] ndppd: passthru nixos test
-Date: Tue, 13 Aug 2024 22:41:31 +0000
-Message-ID: <334491.patch.b54145f1f45e@nixpkgs.nixlore.dev>
+Subject: [PATCH 052/100] nexus: passthru nixos test
+Date: Tue, 13 Aug 2024 22:41:32 +0000
+Message-ID: <334491.patch.c05eb64349a8@nixpkgs.nixlore.dev>
 In-Reply-To: <334491@nixpkgs.nixlore.dev>
 References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/b54145f1f45eca83059ec5f561d9edf1ee4112bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/c05eb64349a866f7f3c4f54ca2b6a6c4574c91db
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/ndppd/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/ne/nexus/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/applications/networking/ndppd/default.nix b/pkgs/applications/networking/ndppd/default.nix
-index e5ea298a8dc9..65b5ee1269ee 100644
---- a/pkgs/applications/networking/ndppd/default.nix
-+++ b/pkgs/applications/networking/ndppd/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, gzip }:
-+{ lib, stdenv, fetchFromGitHub, gzip, nixosTests }:
+diff --git a/pkgs/by-name/ne/nexus/package.nix b/pkgs/by-name/ne/nexus/package.nix
+index 00e4e7325e04..68822ba5dcb8 100644
+--- a/pkgs/by-name/ne/nexus/package.nix
++++ b/pkgs/by-name/ne/nexus/package.nix
+@@ -5,6 +5,7 @@
+   makeWrapper,
+   jre_headless,
+   gawk,
++  nixosTests,
+ }:
  
  stdenv.mkDerivation rec {
-   pname = "ndppd";
-@@ -26,6 +26,8 @@ stdenv.mkDerivation rec {
-     cp ndppd.conf-dist $out/etc/ndppd.conf
+@@ -49,6 +50,10 @@ stdenv.mkDerivation rec {
+     runHook postInstall
    '';
  
-+  passthru.tests = { inherit (nixosTests) ndppd; };
++  passthru.tests = {
++    inherit (nixosTests) nexus;
++  };
 +
-   meta = with lib; {
-     description = "Daemon that proxies NDP (Neighbor Discovery Protocol) messages between interfaces";
-     homepage = "https://github.com/DanielAdolfsson/ndppd";
+   meta = {
+     description = "Repository manager for binary software components";
+     homepage = "https://www.sonatype.com/products/sonatype-nexus-oss";

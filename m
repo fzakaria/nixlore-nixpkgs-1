@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/tailscale: add extraSetFlags to configure daemon
-Date: Wed, 07 Aug 2024 17:59:13 +0000
-Message-ID: <309551.c2274028033@nixpkgs.nixlore.dev>
-In-Reply-To: <309551@nixpkgs.nixlore.dev>
-References: <309551@nixpkgs.nixlore.dev>
+Subject: Re: GDM + GNOME crashes after 20 seconds with autologin, systemd initrd, and plymouth enabled.
+Date: Tue, 13 Aug 2024 14:23:18 +0000
+Message-ID: <309190.c2286388219@nixpkgs.nixlore.dev>
+In-Reply-To: <309190@nixpkgs.nixlore.dev>
+References: <309190@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/309551#issuecomment-2274028033
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/309190#issuecomment-2286388219
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #333049
+Is there a related GDM upstream report?
+
+I'm not offended by the patch, even though yes, it is inscrutable.
+
+Unblocking systemd in stage1 seems worth it for some patch jank.

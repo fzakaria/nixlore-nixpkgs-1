@@ -1,24 +1,50 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Updating azure-cli extensions and extension version numbers
+Subject: [PATCH 089/100] python312Packages.deebot-client: 8.2.0 -> 8.3.0
 Date: Tue, 13 Aug 2024 15:22:34 +0000
-Message-ID: <334410.rc1715492747@nixpkgs.nixlore.dev>
-In-Reply-To: <334410.patch.1427934dea7c@nixpkgs.nixlore.dev>
-References: <334410@nixpkgs.nixlore.dev> <334410.patch.1427934dea7c@nixpkgs.nixlore.dev>
+Message-ID: <334412.patch.645948e10a12@nixpkgs.nixlore.dev>
+In-Reply-To: <334412@nixpkgs.nixlore.dev>
+References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334410#discussion_r1715492747
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/645948e10a12efece4fbc8dc4741bc6ae1d07980
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
-> @@ -839,6 +839,13 @@
->      sha256 = "ab19142c9a2e06190b6dac272d8cf29e179c9e283f965f8e3a4d29275b847ce5";
->      description = "Microsoft Azure Command-Line Tools SiteRecovery Extension";
->    };
-> +  ssh = mkAzExtension rec {
-> +    pname = "ssh";
-> +    version = "1.1.3";
+https://github.com/DeebotUniverse/client.py/releases/tag/8.3.0
+---
+ pkgs/development/python-modules/deebot-client/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Thanks for this PR! How did you choose `2.26.0` as the version to use in the `query-extension-index.sh` script? I think 2.60.0 is the latest CLI version included in nixpkgs. This is probably why `1.1.3` is the version for the ssh extension is chosen, and not 2.0.5: https://github.com/Azure/azure-cli-extensions/blob/main/src/ssh/setup.py#L10
+diff --git a/pkgs/development/python-modules/deebot-client/default.nix b/pkgs/development/python-modules/deebot-client/default.nix
+index ed70dd98468c..64b3f1db8ba4 100644
+--- a/pkgs/development/python-modules/deebot-client/default.nix
++++ b/pkgs/development/python-modules/deebot-client/default.nix
+@@ -21,7 +21,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "deebot-client";
+-  version = "8.2.0";
++  version = "8.3.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.12";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "DeebotUniverse";
+     repo = "client.py";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-foIRWZcv+i/UZMMr1LjNiUpvJVD9UOWHPKHpcGHXfxQ=";
++    hash = "sha256-a6gFy+w+5FEs4YwS2Pfcyiv0grLcSzFpxxbcZ0AYIL4=";
+   };
+ 
+   build-system = [
+@@ -38,6 +38,8 @@ buildPythonPackage rec {
+     setuptools-scm
+   ];
+ 
++  pythonRelaxDeps = [ "aiohttp" ];
++
+   dependencies = [
+     aiohttp
+     aiomqtt

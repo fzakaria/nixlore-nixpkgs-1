@@ -1,62 +1,45 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 012/100] undmg: format
-Date: Tue, 13 Aug 2024 10:29:29 +0000
-Message-ID: <334351.patch.6c0d3318c54a@nixpkgs.nixlore.dev>
+Subject: [PATCH 013/100] undmg: refactor meta
+Date: Tue, 13 Aug 2024 10:29:30 +0000
+Message-ID: <334351.patch.041fcb2ee1ef@nixpkgs.nixlore.dev>
 In-Reply-To: <334351@nixpkgs.nixlore.dev>
 References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/6c0d3318c54a99306215592ee2073c4f6214adcb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/041fcb2ee1ef97fb5011c6e0bcf0038b9c66c01e
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 53774f1026255aa65c31be8cd09e21dda128cfd6)
+(cherry picked from commit d7bf713fbe2eaabf8494c5717ae2acb2bf1e43f8)
 ---
- pkgs/tools/archivers/undmg/default.nix | 21 ++++++++++++++++++---
- 1 file changed, 18 insertions(+), 3 deletions(-)
+ pkgs/tools/archivers/undmg/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
 diff --git a/pkgs/tools/archivers/undmg/default.nix b/pkgs/tools/archivers/undmg/default.nix
-index 9fe61d594416..9c28024b56e6 100644
+index 9c28024b56e6..4d6127826a0f 100644
 --- a/pkgs/tools/archivers/undmg/default.nix
 +++ b/pkgs/tools/archivers/undmg/default.nix
-@@ -1,4 +1,12 @@
--{ lib, stdenv, fetchFromGitHub, zlib, bzip2, lzfse, pkg-config }:
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  zlib,
-+  bzip2,
-+  lzfse,
-+  pkg-config,
-+}:
+@@ -31,15 +31,15 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-   version = "1.1.0";
-@@ -13,7 +21,11 @@ stdenv.mkDerivation rec {
+   makeFlags = [ "PREFIX=$(out)" ];
  
-   nativeBuildInputs = [ pkg-config ];
- 
--  buildInputs = [ zlib bzip2 lzfse ];
-+  buildInputs = [
-+    zlib
-+    bzip2
-+    lzfse
-+  ];
- 
-   setupHook = ./setup-hook.sh;
- 
-@@ -24,7 +36,10 @@ stdenv.mkDerivation rec {
+-  meta = with lib; {
+-    homepage = "https://github.com/matthewbauer/undmg";
++  meta = {
      description = "Extract a DMG file";
-     license = licenses.gpl3;
-     platforms = platforms.all;
--    maintainers = with maintainers; [ matthewbauer lnl7 ];
-+    maintainers = with maintainers; [
-+      matthewbauer
-+      lnl7
-+    ];
-     mainProgram = "undmg";
+-    license = licenses.gpl3;
+-    platforms = platforms.all;
+-    maintainers = with maintainers; [
++    homepage = "https://github.com/matthewbauer/undmg";
++    license = lib.licenses.gpl3;
++    mainProgram = "undmg";
++    maintainers = with lib.maintainers; [
+       matthewbauer
+       lnl7
+     ];
+-    mainProgram = "undmg";
++    platforms = lib.platforms.all;
    };
  }

@@ -1,43 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] python312Packages.async-upnp-client: 0.39.0 -> 0.40.0
-Date: Tue, 13 Aug 2024 15:21:29 +0000
-Message-ID: <334412.patch.9cce6b2c487f@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] python312Packages.mocket: disable test failing due to DNS lookup
+Date: Tue, 13 Aug 2024 15:21:30 +0000
+Message-ID: <334412.patch.7983e66e0e8f@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/9cce6b2c487fbd25ac90411fd4bda3d12d8f70d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/7983e66e0e8fbdaffd4b5ee07746d0301988ac53
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/StevenLooman/async_upnp_client/compare/refs/tags/0.39.0...0.40.0
-
-Changelog: https://github.com/StevenLooman/async_upnp_client/blob/0.40.0/CHANGES.rst
 ---
- pkgs/development/python-modules/async-upnp-client/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/mocket/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/async-upnp-client/default.nix b/pkgs/development/python-modules/async-upnp-client/default.nix
-index 7c87735f7472..18969f48233d 100644
---- a/pkgs/development/python-modules/async-upnp-client/default.nix
-+++ b/pkgs/development/python-modules/async-upnp-client/default.nix
-@@ -23,7 +23,7 @@
- 
- buildPythonPackage rec {
-   pname = "async-upnp-client";
--  version = "0.39.0";
-+  version = "0.40.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "StevenLooman";
-     repo = "async_upnp_client";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2A46/j6DkZ7rz/B64aBAp0NvRG5TBuL4VwMVS50+fQs=";
-+    hash = "sha256-KaX1TNP6IP2wAijR2y9cqI+Pyc+Ygk3LqKwu5Yrv5LM=";
-   };
- 
-   pythonRelaxDeps = [ "defusedxml" ];
+diff --git a/pkgs/development/python-modules/mocket/default.nix b/pkgs/development/python-modules/mocket/default.nix
+index 323633d3a439..eb5ffb2b244f 100644
+--- a/pkgs/development/python-modules/mocket/default.nix
++++ b/pkgs/development/python-modules/mocket/default.nix
+@@ -91,6 +91,7 @@ buildPythonPackage rec {
+   disabledTests = [
+     # tests that require network access (like DNS lookups)
+     "test_truesendall_with_dump_from_recording"
++    "test_aiohttp"
+     "test_asyncio_record_replay"
+     "test_gethostbyname"
+     # httpx read failure

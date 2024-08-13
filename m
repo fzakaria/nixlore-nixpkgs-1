@@ -1,23 +1,15 @@
-From: "euank" <euank@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: 24.06.2 -> 24.06.3, rust 1.80 fix
-Date: Tue, 13 Aug 2024 02:38:33 +0000
-Message-ID: <333602.r2234369914@nixpkgs.nixlore.dev>
-In-Reply-To: <333602@nixpkgs.nixlore.dev>
-References: <333602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpf-linker: 0.9.12 -> 0.9.12-unstable-2024-07-31
+Date: Tue, 13 Aug 2024 03:08:43 +0000
+Message-ID: <334004.c2285257503@nixpkgs.nixlore.dev>
+In-Reply-To: <334004@nixpkgs.nixlore.dev>
+References: <334004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333602#pullrequestreview-2234369914
-X-GitHub-Login: euank
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334004#issuecomment-2285257503
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-I'm not sure if the flaky tests are new/related to this change or not, but regardless, the update itself seems fine to me.
-
-I verified it launches and works as I expected off this PR, and the diff makes sense to me.
-
-Thanks for updating it!
-
-Reviewed-by: euank <euank@users.noreply.github.com>
+cc @l2dy @nbdd0121 @cpick

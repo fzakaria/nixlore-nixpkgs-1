@@ -1,31 +1,66 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] python312Packages.starlette: fix tests
-Date: Tue, 13 Aug 2024 15:21:33 +0000
-Message-ID: <334412.patch.003b09912e7f@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] python312Packages.av: 12.2.0 -> 12.3.0
+Date: Tue, 13 Aug 2024 15:21:34 +0000
+Message-ID: <334412.patch.da270cd57597@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/003b09912e7f931133afeede3544729fccb9a513
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/da270cd5759771ced8331f7a3b48d2d36e93145b
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/starlette/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+Diff: https://github.com/mikeboers/PyAV/compare/refs/tags/v12.2.0...v12.3.0
 
-diff --git a/pkgs/development/python-modules/starlette/default.nix b/pkgs/development/python-modules/starlette/default.nix
-index 73fb920314c9..21551a5786da 100644
---- a/pkgs/development/python-modules/starlette/default.nix
-+++ b/pkgs/development/python-modules/starlette/default.nix
-@@ -63,6 +63,8 @@ buildPythonPackage rec {
-     "ignore::DeprecationWarning"
-     "-W"
-     "ignore::trio.TrioDeprecationWarning"
-+    "-W"
-+    "ignore::ResourceWarning" # FIXME remove once test suite is fully compatible with anyio 4.4.0
+Changelog: https://github.com/PyAV-Org/PyAV/blob/v12.3.0/CHANGELOG.rst
+---
+ pkgs/development/python-modules/av/default.nix | 15 ++++++++-------
+ 1 file changed, 8 insertions(+), 7 deletions(-)
+
+diff --git a/pkgs/development/python-modules/av/default.nix b/pkgs/development/python-modules/av/default.nix
+index e50028415d8a..57fca04c0a4b 100644
+--- a/pkgs/development/python-modules/av/default.nix
++++ b/pkgs/development/python-modules/av/default.nix
+@@ -17,24 +17,25 @@
+ 
+ buildPythonPackage rec {
+   pname = "av";
+-  version = "12.2.0";
++  version = "12.3.0";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.7";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+-    owner = "mikeboers";
++    owner = "PyAV-Org";
+     repo = "PyAV";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-yPVAtL71pL/ok3bli+r/IruCrmmhNyv98pr7z3m8sbo=";
++    hash = "sha256-ezeYv55UzNnnYDjrMz5YS5g2pV6U/Fxx3e2bCoPP3eI=";
+   };
+ 
+-  nativeBuildInputs = [
++  build-system = [
+     cython
+-    pkg-config
+     setuptools
    ];
  
-   pythonImportsCheck = [ "starlette" ];
++  nativeBuildInputs = [ pkg-config ];
++
+   buildInputs = [ ffmpeg_6-headless ];
+ 
+   preCheck =
+@@ -95,7 +96,7 @@ buildPythonPackage rec {
+   meta = with lib; {
+     description = "Pythonic bindings for FFmpeg/Libav";
+     mainProgram = "pyav";
+-    homepage = "https://github.com/mikeboers/PyAV/";
++    homepage = "https://github.com/PyAV-Org/PyAV";
+     changelog = "https://github.com/PyAV-Org/PyAV/blob/v${version}/CHANGELOG.rst";
+     license = licenses.bsd2;
+     maintainers = [ ];

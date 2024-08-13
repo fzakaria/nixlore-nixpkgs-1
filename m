@@ -1,39 +1,27 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "heywoodlh" <heywoodlh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.gtts: 2.5.2 -> 2.5.3
-Date: Tue, 13 Aug 2024 22:10:23 +0000
-Message-ID: <334486.patch.a2e091225efa@nixpkgs.nixlore.dev>
-In-Reply-To: <334486@nixpkgs.nixlore.dev>
-References: <334486@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ts-warp: init 1.5.4
+Date: Tue, 13 Aug 2024 22:13:15 +0000
+Message-ID: <334469.rc1715997336@nixpkgs.nixlore.dev>
+In-Reply-To: <334469.rc1715966012@nixpkgs.nixlore.dev>
+References: <334469@nixpkgs.nixlore.dev> <334469.rc1715966012@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334486/commits/a2e091225efa65785aa833bf67cda7516909635e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334469#discussion_r1715997336
+X-GitHub-Login: heywoodlh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gtts/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/ts/ts-warp/package.nix b/pkgs/by-name/ts/ts-warp/package.nix
+> @@ -0,0 +1,34 @@
+> [...]
+> +    hash = "sha256-iozjUHdiiP9Wg86W/LGUucd3sLC8gHMcYAbyAHT7WrQ=";
+> +  };
+> +
+> +  nativeBuildInputs = [ which ];
+> +
+> +  PREFIX = "$(out)";
+> +
+> +  installFlags = [ "PREFIX=$(out)" ];
 
-diff --git a/pkgs/development/python-modules/gtts/default.nix b/pkgs/development/python-modules/gtts/default.nix
-index a2533376cc5f..d4d724c4b8c5 100644
---- a/pkgs/development/python-modules/gtts/default.nix
-+++ b/pkgs/development/python-modules/gtts/default.nix
-@@ -17,14 +17,14 @@
- 
- buildPythonPackage rec {
-   pname = "gtts";
--  version = "2.5.2";
-+  version = "2.5.3";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "pndurette";
-     repo = "gTTS";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-4GIrj5pIk27euo2gzSKpRQaXNyI6aH0E6HNAivJthCE=";
-+    hash = "sha256-8FPKAMVXqw/4X050tAnOAx/wGboZPPJs72VwwaOEamE=";
-   };
- 
-   build-system = [ setuptools ];
+For some reason, the configure phase always tries checking for the default PREFIX (which is `/usr/local /opt $HOME`) which doesn't exist on NixOS and totally ignores the `makeFlagsArray` `$PREFIX`. So the check phase fails on NixOS if I don't set the `$PREFIX` environment variable the way I did. Is there a better way to set an environment variable?

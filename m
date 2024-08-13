@@ -1,48 +1,90 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/55] monosat: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:26:35 +0000
-Message-ID: <334470.patch.e9dd9432c7e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/55] z3: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:26:36 +0000
+Message-ID: <334470.patch.92641c50006f@nixpkgs.nixlore.dev>
 In-Reply-To: <334470@nixpkgs.nixlore.dev>
 References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/e9dd9432c7e0d7390684f3b1137feda69e8445c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/92641c50006fa80ec3d29008fa29a386ea81638e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/science/logic/monosat/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../applications/science/logic/z3/default.nix | 28 +++++++++----------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/monosat/default.nix b/pkgs/applications/science/logic/monosat/default.nix
-index 067ba8ceb1b3..1bd2d29d4505 100644
---- a/pkgs/applications/science/logic/monosat/default.nix
-+++ b/pkgs/applications/science/logic/monosat/default.nix
-@@ -3,8 +3,6 @@
-   # annoying and break the python library, so let's not bother for now
-   includeJava ? !stdenv.hostPlatform.isDarwin, includeGplCode ? true }:
+diff --git a/pkgs/applications/science/logic/z3/default.nix b/pkgs/applications/science/logic/z3/default.nix
+index 2db1fc95f797..a17cc5561cf2 100644
+--- a/pkgs/applications/science/logic/z3/default.nix
++++ b/pkgs/applications/science/logic/z3/default.nix
+@@ -16,8 +16,6 @@
+ assert javaBindings -> jdk != null;
+ assert ocamlBindings -> ocaml != null && findlib != null && zarith != null;
  
 -with lib;
 -
- let
-   boolToCmake = x: if x then "ON" else "OFF";
+ let common = { version, sha256, patches ? [ ], tag ? "z3" }:
+   stdenv.mkDerivation rec {
+     pname = "z3";
+@@ -32,25 +30,25 @@ let common = { version, sha256, patches ? [ ], tag ? "z3" }:
+     strictDeps = true;
  
-@@ -52,14 +50,14 @@ let
-       "-DCMAKE_SKIP_BUILD_RPATH=ON"
-     ];
+     nativeBuildInputs = [ python ]
+-      ++ optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
+-      ++ optional javaBindings jdk
+-      ++ optionals ocamlBindings [ ocaml findlib ]
++      ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
++      ++ lib.optional javaBindings jdk
++      ++ lib.optionals ocamlBindings [ ocaml findlib ]
+     ;
+     propagatedBuildInputs = [ python.pkgs.setuptools ]
+-      ++ optionals ocamlBindings [ zarith ];
++      ++ lib.optionals ocamlBindings [ zarith ];
+     enableParallelBuilding = true;
  
--    postInstall = optionalString includeJava ''
-+    postInstall = lib.optionalString includeJava ''
-       mkdir -p $out/share/java
-       cp monosat.jar $out/share/java
+-    postPatch = optionalString ocamlBindings ''
++    postPatch = lib.optionalString ocamlBindings ''
+       export OCAMLFIND_DESTDIR=$ocaml/lib/ocaml/${ocaml.version}/site-lib
+       mkdir -p $OCAMLFIND_DESTDIR/stublibs
      '';
  
-     passthru = { inherit python; };
+-    configurePhase = concatStringsSep " "
++    configurePhase = lib.concatStringsSep " "
+       (
+         [ "${python.pythonOnBuildForHost.interpreter} scripts/mk_make.py --prefix=$out" ]
+-          ++ optional javaBindings "--java"
+-          ++ optional ocamlBindings "--ml"
+-          ++ optional pythonBindings "--python --pypkgdir=$out/${python.sitePackages}"
++          ++ lib.optional javaBindings "--java"
++          ++ lib.optional ocamlBindings "--ml"
++          ++ lib.optional pythonBindings "--python --pypkgdir=$out/${python.sitePackages}"
+       ) + "\n" + "cd build";
  
--    meta = {
-+    meta = with lib; {
-       description = "SMT solver for Monotonic Theories";
-       mainProgram = "monosat";
-       platforms   = platforms.unix;
+     doCheck = true;
+@@ -63,19 +61,19 @@ let common = { version, sha256, patches ? [ ], tag ? "z3" }:
+       mkdir -p $dev $lib
+       mv $out/lib $lib/lib
+       mv $out/include $dev/include
+-    '' + optionalString pythonBindings ''
++    '' + lib.optionalString pythonBindings ''
+       mkdir -p $python/lib
+       mv $lib/lib/python* $python/lib/
+       ln -sf $lib/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary} $python/${python.sitePackages}/z3/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary}
+-    '' + optionalString javaBindings ''
++    '' + lib.optionalString javaBindings ''
+       mkdir -p $java/share/java
+       mv com.microsoft.z3.jar $java/share/java
+       moveToOutput "lib/libz3java.${stdenv.hostPlatform.extensions.sharedLibrary}" "$java"
+     '';
+ 
+     outputs = [ "out" "lib" "dev" "python" ]
+-      ++ optional javaBindings "java"
+-      ++ optional ocamlBindings "ocaml";
++      ++ lib.optional javaBindings "java"
++      ++ lib.optional ocamlBindings "ocaml";
+ 
+     meta = with lib; {
+       description = "High-performance theorem prover and SMT solver";

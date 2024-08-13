@@ -1,25 +1,19 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lixVersions.lix_2_91: init
-Date: Tue, 13 Aug 2024 07:29:27 +0000
-Message-ID: <334269.rc1714808834@nixpkgs.nixlore.dev>
-In-Reply-To: <334269.patch.c03be88f05cf@nixpkgs.nixlore.dev>
-References: <334269@nixpkgs.nixlore.dev> <334269.patch.c03be88f05cf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubihsm-shell: fix linking to pcsclite.h
+Date: Tue, 13 Aug 2024 07:31:34 +0000
+Message-ID: <334216.c2285548069@nixpkgs.nixlore.dev>
+In-Reply-To: <334216@nixpkgs.nixlore.dev>
+References: <334216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334269#discussion_r1714808834
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334216#issuecomment-2285548069
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/package-management/lix/default.nix b/pkgs/tools/package-management/lix/default.nix
-> @@ -33,6 +33,9 @@ let
->          requiredSystemFeatures = [ ];
->        };
-> 
-> +  # Since Lix 2.91 does not use boost coroutines, it does not need boehmgc patches either.
-> +  needsBoehmgcPatches = version: builtins.compareVersions version "2.91" < 0;
+Okay, based on the following from https://wiki.nixos.org/wiki/C:
 
-```suggestion
-  needsBoehmgcPatches = version: lib.versionOlder version "2.91";
-```
+> However, while the $out/include folder will be included by default, it may sometimes not be enough when the lib puts the header in a subfolder (for instance, gtk2 and gtk3 uses subdirectories like $out/include/gtk-2.0 instead to avoid conflict between versions). To deal with this kind of libraries, one can use `pkg-config`: the idea is simply to add `pkg-config` in the nativeBuildInputs, and then to start the buildPhase with: \`
+
+I think this can be merged? I'll leave here for a while to allow some time for @SuperSandro2000 / @eclairevoyant to respond before doing so :)

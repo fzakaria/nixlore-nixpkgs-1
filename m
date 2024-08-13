@@ -1,19 +1,19 @@
-From: "spikespaz" <spikespaz@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tidal-hifi: 5.15.0 -> 5.16.0
-Date: Tue, 13 Aug 2024 08:59:07 +0000
-Message-ID: <333713.c2285729705@nixpkgs.nixlore.dev>
-In-Reply-To: <333713@nixpkgs.nixlore.dev>
-References: <333713@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] anki: 24.06.2 -> 24.06.3, rust 1.80 fix
+Date: Tue, 13 Aug 2024 09:15:12 +0000
+Message-ID: <333602.r2234984869@nixpkgs.nixlore.dev>
+In-Reply-To: <333602@nixpkgs.nixlore.dev>
+References: <333602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333713#issuecomment-2285729705
-X-GitHub-Login: spikespaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333602#pullrequestreview-2234984869
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Perhaps just me, but could someone see if you get
-```
-(tidal-hifi:1020013): Gtk-WARNING **: 01:58:28.103: Could not load a pixbuf from icon theme.
-This may indicate that pixbuf loaders or the mime database could not be found.
-```
+Approved.
+
+LGTM
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

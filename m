@@ -1,53 +1,32 @@
-From: "harrys522" <hsackman@protonmail.com>
+From: "J" <j@openmesh.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 059/100] fetch from dpl backend staging
-Date: Tue, 13 Aug 2024 06:40:08 +0000
-Message-ID: <334319.patch.bcfd8749dccb@nixpkgs.nixlore.dev>
+Subject: [PATCH 060/100] Initial netboot configuration for dynamic agent module import
+Date: Tue, 13 Aug 2024 06:40:09 +0000
+Message-ID: <334319.patch.7c09d93cc89f@nixpkgs.nixlore.dev>
 In-Reply-To: <334319@nixpkgs.nixlore.dev>
 References: <334319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/bcfd8749dccbaca503abd0b7923c981df6735eb1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/7c09d93cc89f15f7544b67a93ae6ffdbb1b1eaee
 X-GitHub-Login: dowdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- repo/modules/services/openmesh/xnode/admin.nix | 4 ++--
- systems/netboot.nix                            | 1 +
- 2 files changed, 3 insertions(+), 2 deletions(-)
+ systems/netboot.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/repo/modules/services/openmesh/xnode/admin.nix b/repo/modules/services/openmesh/xnode/admin.nix
-index dccf86f83300..6c78b1674a9d 100644
---- a/repo/modules/services/openmesh/xnode/admin.nix
-+++ b/repo/modules/services/openmesh/xnode/admin.nix
-@@ -14,7 +14,7 @@ in
- 
-     stateDir = mkOption {
-       type = types.str;
--      default = "/var/lib/openmesh-xnode-admin";
-+      default = "/var/lib/openmesh-xnode-admin/default.nix";
-       description = "State storage directory.";
-     };
- 
-@@ -32,7 +32,7 @@ in
- 
-     remoteDir = mkOption {
-       type = types.str;
--      default = "openmesh.network/xnodes/functions";
-+      default = "https://openmesh.network/xnodes/functions";
-       description = "The remote repository to pull down a configuration from.";
-     };
- 
 diff --git a/systems/netboot.nix b/systems/netboot.nix
-index d5204f16656b..f35a05693654 100644
+index d5204f16656b..ef1407484afc 100644
 --- a/systems/netboot.nix
 +++ b/systems/netboot.nix
-@@ -18,6 +18,7 @@ let
-           xnode = {
-             admin = {
-               enable = true;
-+              remoteDir = "https://dpl-backend-staging.up.railway.app/xnodes/functions";
-             };
-           };
-         };
+@@ -33,6 +33,9 @@ let
+       netboot = {
+         squashfsCompression = "gzip -Xcompression-level 1";
+       };
++      boot = {
++        postBootCommands = ''nixos-generate-config && echo '{config,lib,pkgs,...}:{imports=[./hardware-configuration.nix] ++ lib.optional (builtins.pathExists ./local-configuration.nix) ./local-configuration.nix; boot.loader.grub.enable=false;}' > /etc/nixos/configuration.nix'';
++      };
+       networking = {
+         hostName = "xnode";
+       };

@@ -1,43 +1,62 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 011/100] yggdrasil: 0.5.5 -> 0.5.6
-Date: Tue, 13 Aug 2024 10:29:28 +0000
-Message-ID: <334351.patch.704b2f6673ab@nixpkgs.nixlore.dev>
+Subject: [PATCH 012/100] undmg: format
+Date: Tue, 13 Aug 2024 10:29:29 +0000
+Message-ID: <334351.patch.6c0d3318c54a@nixpkgs.nixlore.dev>
 In-Reply-To: <334351@nixpkgs.nixlore.dev>
 References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/704b2f6673ab7e8b4bfa001b665b69cbb26dc9f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/6c0d3318c54a99306215592ee2073c4f6214adcb
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 9188748d07d5ceb68592ca326d2d45a91309f722)
+(cherry picked from commit 53774f1026255aa65c31be8cd09e21dda128cfd6)
 ---
- pkgs/by-name/yg/yggdrasil/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/tools/archivers/undmg/default.nix | 21 ++++++++++++++++++---
+ 1 file changed, 18 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/yg/yggdrasil/package.nix b/pkgs/by-name/yg/yggdrasil/package.nix
-index 70e352e73092..747328170622 100644
---- a/pkgs/by-name/yg/yggdrasil/package.nix
-+++ b/pkgs/by-name/yg/yggdrasil/package.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/tools/archivers/undmg/default.nix b/pkgs/tools/archivers/undmg/default.nix
+index 9fe61d594416..9c28024b56e6 100644
+--- a/pkgs/tools/archivers/undmg/default.nix
++++ b/pkgs/tools/archivers/undmg/default.nix
+@@ -1,4 +1,12 @@
+-{ lib, stdenv, fetchFromGitHub, zlib, bzip2, lzfse, pkg-config }:
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  zlib,
++  bzip2,
++  lzfse,
++  pkg-config,
++}:
  
- buildGoModule rec {
-   pname = "yggdrasil";
--  version = "0.5.5";
-+  version = "0.5.6";
+ stdenv.mkDerivation rec {
+   version = "1.1.0";
+@@ -13,7 +21,11 @@ stdenv.mkDerivation rec {
  
-   src = fetchFromGitHub {
-     owner = "yggdrasil-network";
-     repo = "yggdrasil-go";
-     rev = "v${version}";
--    sha256 = "sha256-ZInSgHjur2C+G6h/VcYtlCt0YLWwMIrz84UkDBbR73s=";
-+    sha256 = "sha256-LiQKAkFN9JRdl7P3TMIzEeRxKBysidFWMWGGW8jEm/E=";
+   nativeBuildInputs = [ pkg-config ];
+ 
+-  buildInputs = [ zlib bzip2 lzfse ];
++  buildInputs = [
++    zlib
++    bzip2
++    lzfse
++  ];
+ 
+   setupHook = ./setup-hook.sh;
+ 
+@@ -24,7 +36,10 @@ stdenv.mkDerivation rec {
+     description = "Extract a DMG file";
+     license = licenses.gpl3;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ matthewbauer lnl7 ];
++    maintainers = with maintainers; [
++      matthewbauer
++      lnl7
++    ];
+     mainProgram = "undmg";
    };
- 
--  vendorHash = "sha256-Ar0mWVFgLP1eYeKalaazZLKaLMXoe2bOGYkruzaKW88=";
-+  vendorHash = "sha256-Bfq8AjOljSg/mWHUwTSKwslukW3aZXOFi4KigUsIogc=";
- 
-   subPackages = [ "cmd/genkeys" "cmd/yggdrasil" "cmd/yggdrasilctl" ];
- 
+ }

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: zig.hook causes AccessDenied in development shells
-Date: Sat, 10 Aug 2024 19:57:32 +0000
-Message-ID: <270415.c2282261773@nixpkgs.nixlore.dev>
-In-Reply-To: <270415@nixpkgs.nixlore.dev>
-References: <270415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lib.packagesFromDirectoryRecursive: init
+Date: Tue, 13 Aug 2024 14:43:45 +0000
+Message-ID: <270537.c2286435381@nixpkgs.nixlore.dev>
+In-Reply-To: <270537@nixpkgs.nixlore.dev>
+References: <270537@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/270415#issuecomment-2282261773
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/270537#issuecomment-2286435381
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/zig-cli-usually-fails-with-error-accessdenied/50428/4
+I really love this function. Thanks for adding it @9999years. 🙇🏻

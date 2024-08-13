@@ -1,50 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] python312Packages.moto: 5.0.9 -> 5.0.12
-Date: Tue, 13 Aug 2024 15:21:47 +0000
-Message-ID: <334412.patch.eb93fae73019@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] python312Packages.sqlalchemy: 2.0.31 -> 2.0.32
+Date: Tue, 13 Aug 2024 15:21:48 +0000
+Message-ID: <334412.patch.9d4242c75994@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/eb93fae730190239110db07771f5d72699f8e17a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/9d4242c7599440bf1f8f0fa86b5d0bb62d63e048
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/getmoto/moto/blob/5.0.12/CHANGELOG.md
+https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_32
 ---
- pkgs/development/python-modules/moto/default.nix | 7 +++++--
- 1 file changed, 5 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/sqlalchemy/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/moto/default.nix b/pkgs/development/python-modules/moto/default.nix
-index a013da79a922..3f5ae8133936 100644
---- a/pkgs/development/python-modules/moto/default.nix
-+++ b/pkgs/development/python-modules/moto/default.nix
-@@ -44,14 +44,14 @@
+diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
+index a40b2897cdab..426be56eea9d 100644
+--- a/pkgs/development/python-modules/sqlalchemy/default.nix
++++ b/pkgs/development/python-modules/sqlalchemy/default.nix
+@@ -41,8 +41,8 @@
  
  buildPythonPackage rec {
-   pname = "moto";
--  version = "5.0.9";
-+  version = "5.0.12";
-   pyproject = true;
+   pname = "sqlalchemy";
+-  version = "2.0.31";
+-  format = "pyproject";
++  version = "2.0.32";
++  pyproject = true;
  
-   disabled = pythonOlder "3.6";
+   disabled = pythonOlder "3.7";
  
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-63Hxy6AccP/x8WCGrLJNbZrrMoMNZG2JifmKKa6uJLo=";
-+    hash = "sha256-EL1DS/2jKWOf6VKUcMTCeTgGTBOZhAJOamJRPlCv9Cc=";
+@@ -50,11 +50,14 @@ buildPythonPackage rec {
+     owner = "sqlalchemy";
+     repo = "sqlalchemy";
+     rev = "refs/tags/rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-+bF7pdz8bxkR+mbrOI773qLoZVzBHpzKOENWPEuVFt8=";
++    hash = "sha256-B0T4GsTIis2ZZykRnNOFfhyfW4qU/waXeP0BS5+G1IM=";
    };
  
-   build-system = [ setuptools ];
-@@ -159,6 +159,9 @@ buildPythonPackage rec {
- 
-     # https://github.com/getmoto/moto/issues/7786
-     "tests/test_dynamodb/test_dynamodb_import_table.py"
+   postPatch = ''
+     sed -i '/tag_build = dev/d' setup.cfg
 +
-+    # Infinite recursion with pycognito
-+    "tests/test_cognitoidp/test_cognitoidp.py"
-   ];
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools>=61.0,<69.3" "setuptools"
+   '';
  
-   meta = with lib; {
+   nativeBuildInputs = [ setuptools ] ++ lib.optionals (!isPyPy) [ cython ];

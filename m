@@ -1,15 +1,22 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] emacsPackages.ligo-mode: 1.7.1-unstable-2024-07-17 -> 1.7.0-unstable-2024-08-01
-Date: Mon, 12 Aug 2024 23:40:58 +0000
-Message-ID: <333433.merged.1723506058@nixpkgs.nixlore.dev>
-In-Reply-To: <333433@nixpkgs.nixlore.dev>
-References: <333433@nixpkgs.nixlore.dev>
+Subject: Re: nmap fails on darwin: liblinear.so.5 not loaded
+Date: Tue, 13 Aug 2024 00:00:22 +0000
+Message-ID: <333530.c2285095917@nixpkgs.nixlore.dev>
+In-Reply-To: <333530@nixpkgs.nixlore.dev>
+References: <333530@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333433
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333530#issuecomment-2285095917
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ed6b94f94c37b556039876a82d6c372e241b6ae9.
+This is probably related to 271ef65cb88de00e25afabec5e94147de50ebdaa but liblinear is found correctly on Linux:
+
+```
+$ ldd /etc/profiles/per-user/fpletz/bin/nmap
+[…]
+	liblinear.so.5 => /nix/store/7b5d8wikr2b6239w63x58p7bcsjqynmc-liblinear-2.47/lib/liblinear.so.5 (0x0000723047e44000)
+[…]
+```

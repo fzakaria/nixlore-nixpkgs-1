@@ -1,39 +1,39 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] watchdogd: passthru nixos test
-Date: Tue, 13 Aug 2024 22:42:06 +0000
-Message-ID: <334491.patch.2400b0545c05@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] webos.novacomd: passthru nixos test
+Date: Tue, 13 Aug 2024 22:42:07 +0000
+Message-ID: <334491.patch.e8fb1e854663@nixpkgs.nixlore.dev>
 In-Reply-To: <334491@nixpkgs.nixlore.dev>
 References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/2400b0545c05c200d461462e21b350e89e8bf2bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/e8fb1e8546633af83fdcebaa855178b403a926f8
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/wa/watchdogd/package.nix | 3 +++
+ pkgs/development/mobile/webos/novacomd.nix | 3 +++
  1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/wa/watchdogd/package.nix b/pkgs/by-name/wa/watchdogd/package.nix
-index 34567dbe566d..4781257c88f9 100644
---- a/pkgs/by-name/wa/watchdogd/package.nix
-+++ b/pkgs/by-name/wa/watchdogd/package.nix
-@@ -6,6 +6,7 @@
- , libite
- , libuev
- , libconfuse
-+, nixosTests
- }:
- stdenv.mkDerivation rec {
-   pname = "watchdogd";
-@@ -21,6 +22,8 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config autoreconfHook ];
-   buildInputs = [ libite libuev libconfuse ];
+diff --git a/pkgs/development/mobile/webos/novacomd.nix b/pkgs/development/mobile/webos/novacomd.nix
+index 390b201d93c6..7095dbaf9dfa 100644
+--- a/pkgs/development/mobile/webos/novacomd.nix
++++ b/pkgs/development/mobile/webos/novacomd.nix
+@@ -1,6 +1,7 @@
+ { lib, stdenv,
+ fetchFromGitHub, fetchpatch,
+ webos, cmake, pkg-config,
++nixosTests,
+ libusb-compat-0_1 }:
  
-+  passthru.tests = { inherit (nixosTests) watchdogd; };
+ stdenv.mkDerivation rec {
+@@ -36,6 +37,8 @@ stdenv.mkDerivation rec {
+ 
+   cmakeFlags = [ "-DWEBOS_TARGET_MACHINE_IMPL=host" ];
+ 
++  passthru.tests = { inherit (nixosTests) novacomd; };
 +
    meta = with lib; {
-     description = "Advanced system & process supervisor for Linux";
-     homepage = "https://troglobit.com/watchdogd.html";
+     description = "Daemon for communicating with WebOS devices";
+     mainProgram = "novacomd";

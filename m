@@ -1,19 +1,15 @@
-From: "Naxdy" <Naxdy@users.noreply.github.com>
+From: "eessmann" <eessmann@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] kvmfr: backport security patch for potential buffer overflow & build fix for linux_6_10
-Date: Tue, 13 Aug 2024 08:47:18 +0000
-Message-ID: <331206.r2234919056@nixpkgs.nixlore.dev>
-In-Reply-To: <331206@nixpkgs.nixlore.dev>
-References: <331206@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: parmetis
+Date: Tue, 13 Aug 2024 12:15:13 +0000
+Message-ID: <331492.c2286105338@nixpkgs.nixlore.dev>
+In-Reply-To: <331492@nixpkgs.nixlore.dev>
+References: <331492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331206#pullrequestreview-2234919056
-X-GitHub-Login: Naxdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331492#issuecomment-2286105338
+X-GitHub-Login: eessmann
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Kernel module builds.
-
-Reviewed-by: Naxdy <Naxdy@users.noreply.github.com>
+Thank you very much, it is working with the fix.

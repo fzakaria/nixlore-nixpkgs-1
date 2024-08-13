@@ -1,114 +1,53 @@
-From: "Sigmanificient" <edhyjox@gmail.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.wsme: drop nose dependency, modernize, adopt
-Date: Tue, 13 Aug 2024 20:36:48 +0000
-Message-ID: <334472.patch.4845c345c1eb@nixpkgs.nixlore.dev>
-In-Reply-To: <334472@nixpkgs.nixlore.dev>
-References: <334472@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/systemd-boot-builder: Allow characters like before
+Date: Tue, 13 Aug 2024 20:37:30 +0000
+Message-ID: <334473@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334472/commits/4845c345c1eb64e0d97157b738d6f143353c71c9
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334473
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/wsme/default.nix           | 45 ++++++++-----------
- 1 file changed, 18 insertions(+), 27 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/wsme/default.nix b/pkgs/development/python-modules/wsme/default.nix
-index d961eaf9fb35..31c2ebd9aae9 100644
---- a/pkgs/development/python-modules/wsme/default.nix
-+++ b/pkgs/development/python-modules/wsme/default.nix
-@@ -2,24 +2,19 @@
-   lib,
-   buildPythonPackage,
-   fetchPypi,
--  pythonAtLeast,
-   pbr,
-   setuptools,
--  six,
-+  importlib-metadata,
-   simplegeneric,
-   netaddr,
--  pytz,
--  webob,
-   # Test inputs
--  cherrypy,
-   flask,
-   flask-restful,
--  glibcLocales,
--  nose,
-   pecan,
-   sphinx,
-   transaction,
-   webtest,
-+  pytestCheckHook,
- }:
- 
- buildPythonPackage rec {
-@@ -27,48 +22,44 @@ buildPythonPackage rec {
-   version = "0.12.1";
-   pyproject = true;
- 
--  disabled = pythonAtLeast "3.9";
--
-   src = fetchPypi {
-     pname = "WSME";
-     inherit version;
-     hash = "sha256-m36yJErzxwSskUte0iGVS7aK3QqLKy84okSwZ7M3mS0=";
-   };
- 
--  nativeBuildInputs = [
--    pbr
--    setuptools
--  ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
--    netaddr
--    pytz
-+  nativeBuildInputs = [ pbr ];
-+
-+  dependencies = [
-+    importlib-metadata
-     simplegeneric
--    six
--    webob
-+    netaddr
-   ];
- 
-   nativeCheckInputs = [
--    nose
--    cherrypy
-+    pytestCheckHook
-     flask
-     flask-restful
--    glibcLocales
-     pecan
-     sphinx
-     transaction
-     webtest
-   ];
- 
--  # from tox.ini, tests don't work with pytest
--  checkPhase = ''
--    nosetests wsme/tests tests/pecantest tests/test_sphinxext.py tests/test_flask.py --verbose
--  '';
-+  pytestFlagsArray = [
-+    "wsme/tests"
-+    "tests/pecantest"
-+    "tests/test_sphinxext.py"
-+    "tests/test_flask.py"
-+  ];
- 
--  meta = with lib; {
-+  meta = {
-     description = "Simplify the writing of REST APIs, and extend them with additional protocols";
-     homepage = "https://pythonhosted.org/WSME/";
-     changelog = "https://pythonhosted.org/WSME/changes.html";
--    license = licenses.mit;
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ sigmanificient ];
-   };
- }
+Reverts #333952
+
+Modify the regex in `systemd-boot-builder.py` to match specialisation names correctly.
+
+Similar to #333857, but this regex works with boot counting, I've reverted the faulty mitigation that was merged in the meantime, and I've added a test.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334473
+base-commit: 39b9c5cda7c4f957b687d887c941e637bec38f86

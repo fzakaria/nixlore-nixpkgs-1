@@ -1,41 +1,51 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/55] stabber: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:26:57 +0000
-Message-ID: <334470.patch.9fb93de39fb3@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/55] sundtek: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:26:58 +0000
+Message-ID: <334470.patch.114574aae92c@nixpkgs.nixlore.dev>
 In-Reply-To: <334470@nixpkgs.nixlore.dev>
 References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/9fb93de39fb35f30aabb48fc74ace51a8b54c6c7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/114574aae92cce3b3322a704757c1681d2fc1161
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/stabber/default.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/misc/drivers/sundtek/default.nix | 8 ++------
+ 1 file changed, 2 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/misc/stabber/default.nix b/pkgs/misc/stabber/default.nix
-index c0b34982303d..fd64b3942b5a 100644
---- a/pkgs/misc/stabber/default.nix
-+++ b/pkgs/misc/stabber/default.nix
-@@ -1,9 +1,6 @@
- { lib, stdenv, fetchFromGitHub, autoreconfHook, pkg-config, glib, expat
- , libmicrohttpd, darwin
- }:
+diff --git a/pkgs/misc/drivers/sundtek/default.nix b/pkgs/misc/drivers/sundtek/default.nix
+index da2852e70d56..3cba4a5f15c8 100644
+--- a/pkgs/misc/drivers/sundtek/default.nix
++++ b/pkgs/misc/drivers/sundtek/default.nix
+@@ -1,10 +1,7 @@
+ { fetchurl, lib, stdenv }:
 -
 -with lib;
 -
- stdenv.mkDerivation {
-   pname = "stabber-unstable";
-   version = "2020-06-08";
-@@ -28,7 +25,7 @@ stdenv.mkDerivation {
-   buildInputs = [ glib expat libmicrohttpd ] ++
-     lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.Security ];
+ let
+   version = "2016-01-26";
+-  rpath = makeLibraryPath [ "$out/lib" "$out/bin" ];
++  rpath = lib.makeLibraryPath [ "$out/lib" "$out/bin" ];
+   platform = with stdenv;
+     if isx86_64 then "64bit"
+     else
+@@ -13,7 +10,6 @@ let
+   sha256 = with stdenv;
+     if isx86_64 then "1jfsng5n3phw5rqpkid9m5j7m7zgj5bifh7swvba7f97y6imdaax"
+     else "15y6r5w306pcq4g1rn9f7vf70f3a7qhq237ngaf0wxh2nr0aamxp";
+-
+ in
+   stdenv.mkDerivation {
+     src = fetchurl {
+@@ -42,7 +38,7 @@ in
  
--  meta = {
-+  meta = with lib; {
-     description = "Stubbed XMPP Server";
-     mainProgram = "stabber";
-     homepage = "https://github.com/profanity-im/stabber";
+     preferLocalBuild = true;
+ 
+-    meta = {
++    meta = with lib; {
+       description = "Sundtek MediaTV driver";
+       maintainers = [ maintainers.simonvandel ];
+       sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];

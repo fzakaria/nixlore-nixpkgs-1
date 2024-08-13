@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "yellowhat" <yellowhat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mkDerivation: don't override meta.position
-Date: Tue, 13 Aug 2024 15:59:20 +0000
-Message-ID: <329900.closed.1723564760@nixpkgs.nixlore.dev>
-In-Reply-To: <329900@nixpkgs.nixlore.dev>
-References: <329900@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubernetes: 1.30.2 -> 1.30.3
+Date: Tue, 13 Aug 2024 18:24:35 +0000
+Message-ID: <329590.c2286861841@nixpkgs.nixlore.dev>
+In-Reply-To: <329590@nixpkgs.nixlore.dev>
+References: <329590@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329900
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329590#issuecomment-2286861841
+X-GitHub-Login: yellowhat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Super seeded by: https://github.com/NixOS/nixpkgs/pull/334417

@@ -1,43 +1,37 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] flyctl: 0.2.101 -> 0.2.104
-Date: Tue, 13 Aug 2024 16:04:47 +0000
-Message-ID: <334423.patch.4a4d57ad6a49@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] trafficserver: 9.2.4 -> 9.2.5
+Date: Tue, 13 Aug 2024 16:04:48 +0000
+Message-ID: <334423.patch.50e3d02a4697@nixpkgs.nixlore.dev>
 In-Reply-To: <334423@nixpkgs.nixlore.dev>
 References: <334423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423/commits/4a4d57ad6a494586c9811a2d7c3fcb60e092b4ba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423/commits/50e3d02a46978933462fe7fee3ea2df19400dd80
 X-GitHub-Login: Gordon-BP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 94d463fd07c0e7415a716e1cb0a428a80ff7db1b)
+(cherry picked from commit 616338ffeecd363913fd1bd598e0c6dcb3e38397)
 ---
- pkgs/development/web/flyctl/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/servers/http/trafficserver/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/web/flyctl/default.nix b/pkgs/development/web/flyctl/default.nix
-index aeb4ee710079..2b9e137ad6e1 100644
---- a/pkgs/development/web/flyctl/default.nix
-+++ b/pkgs/development/web/flyctl/default.nix
-@@ -2,16 +2,16 @@
+diff --git a/pkgs/servers/http/trafficserver/default.nix b/pkgs/servers/http/trafficserver/default.nix
+index 3a12a34c93f5..927ee7246c31 100644
+--- a/pkgs/servers/http/trafficserver/default.nix
++++ b/pkgs/servers/http/trafficserver/default.nix
+@@ -49,11 +49,11 @@
  
- buildGoModule rec {
-   pname = "flyctl";
--  version = "0.2.101";
-+  version = "0.2.104";
+ stdenv.mkDerivation rec {
+   pname = "trafficserver";
+-  version = "9.2.4";
++  version = "9.2.5";
  
-   src = fetchFromGitHub {
-     owner = "superfly";
-     repo = "flyctl";
-     rev = "v${version}";
--    hash = "sha256-Ceep71qyQXX+UQzI7VP64WRk5wMF7QADxs3on75cBic=";
-+    hash = "sha256-WMWOXgFsUOdN2MivOlfrN2X9RRiTp3iXv2D3hKGenWM=";
+   src = fetchzip {
+     url = "mirror://apache/trafficserver/trafficserver-${version}.tar.bz2";
+-    hash = "sha256-oB3Wv4F6d0+lT1zIDUemgOJzwj+9Nz3uTklkXiWTBKg=";
++    hash = "sha256-RwhTI31LyupkAbXHsNrjcJqUjVoVpX3/2Ofxl2NdasU=";
    };
  
--  vendorHash = "sha256-l1Pt1eMgj/ZlOhV/yOVnJek9qm86n3iTKIQi3B3Kweo=";
-+  vendorHash = "sha256-Q9GQyIEdTp0ua7pa8sQth61lM149th96sFQesYHPvtI=";
- 
-   subPackages = [ "." ];
- 
+   # NOTE: The upstream README indicates that flex is needed for some features,

@@ -1,17 +1,19 @@
-From: "jbedo" <jbedo@users.noreply.github.com>
+From: "infinisil" <infinisil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] rPackages: migrate code generation to use JSON
-Date: Tue, 13 Aug 2024 00:57:45 +0000
-Message-ID: <328272.c2285148615@nixpkgs.nixlore.dev>
+Date: Tue, 13 Aug 2024 01:49:26 +0000
+Message-ID: <328272.r2234312273@nixpkgs.nixlore.dev>
 In-Reply-To: <328272@nixpkgs.nixlore.dev>
 References: <328272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#issuecomment-2285148615
-X-GitHub-Login: jbedo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328272#pullrequestreview-2234312273
+X-GitHub-Login: infinisil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note: after this PR, `cran-packages.json` will become the second largest file in the repo, previously `cran-packages.nix` was the third largest.
+Approved.
 
-I'm happy to merge this if the size changes are acceptable. The compressed difference seems reasonable.
+Looks fine to me too!
+
+Reviewed-by: infinisil <infinisil@users.noreply.github.com>

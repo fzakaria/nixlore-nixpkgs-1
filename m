@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linkerd_edge: 24.7.5 -> 24.8.2
-Date: Tue, 13 Aug 2024 20:11:59 +0000
-Message-ID: <333365.merged.1723579919@nixpkgs.nixlore.dev>
-In-Reply-To: <333365@nixpkgs.nixlore.dev>
-References: <333365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.okta: 2.9.7 -> 2.9.8
+Date: Tue, 13 Aug 2024 20:13:07 +0000
+Message-ID: <333354.r2236490492@nixpkgs.nixlore.dev>
+In-Reply-To: <333354@nixpkgs.nixlore.dev>
+References: <333354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333354#pullrequestreview-2236490492
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4fba6ad7c09e266abc93d67f8c1a7695a8ed0dbe.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

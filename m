@@ -1,40 +1,50 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] python312Packages.aiohttp-fast-zlib: 0.1.1 -> 0.1.1
-Date: Tue, 13 Aug 2024 15:21:44 +0000
-Message-ID: <334412.patch.ae24278745ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] python312Packages.chacha20poly1305-reuseable: 0.12.2 -> 0.13.2
+Date: Tue, 13 Aug 2024 15:21:45 +0000
+Message-ID: <334412.patch.f22f05aa079a@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/ae24278745eda31a5960bc3a4a7ec151c6394168
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/f22f05aa079a0944bbddb8092501cd6a0cc446d5
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/bdraco/aiohttp-fast-zlib/blob/v0.1.1/CHANGELOG.md
+https://github.com/bdraco/chacha20poly1305-reuseable/blob/v0.13.2/CHANGELOG.md
 ---
- pkgs/development/python-modules/aiohttp-fast-zlib/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/chacha20poly1305-reuseable/default.nix   | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix b/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
-index e320648df3c7..3cea7804918e 100644
---- a/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
-+++ b/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
-@@ -11,14 +11,14 @@
+diff --git a/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix b/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix
+index 6f306f46211b..f0acd8ea7dab 100644
+--- a/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix
++++ b/pkgs/development/python-modules/chacha20poly1305-reuseable/default.nix
+@@ -18,7 +18,7 @@
  
- buildPythonPackage rec {
-   pname = "aiohttp-fast-zlib";
--  version = "0.1.0";
-+  version = "0.1.1";
-   pyproject = true;
+ let
+   pname = "chacha20poly1305-reuseable";
+-  version = "0.12.2";
++  version = "0.13.2";
+ in
  
-   src = fetchFromGitHub {
+ buildPythonPackage {
+@@ -31,7 +31,7 @@ buildPythonPackage {
      owner = "bdraco";
-     repo = "aiohttp-fast-zlib";
-     rev = "v${version}";
--    hash = "sha256-nR/0hVe5zAhLXu+kBOBH+whIjUV44c5yuNOj+Zl+eFo=";
-+    hash = "sha256-uPmttfEiWmEtQrBZYwiSjLTMmXhZ0MmaAQJMXTSQj+U=";
+     repo = pname;
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-RESSkMWkmlmYarLOI8pX5mwgcr8xAigbp1mrAQP/QNU=";
++    hash = "sha256-i6bhqfYo+gFTf3dqOBSQqGN4WPqbUR05StdwZvrVckI=";
    };
  
-   postPatch = ''
+   nativeBuildInputs = [
+@@ -46,7 +46,7 @@ buildPythonPackage {
+ 
+   preCheck = ''
+     substituteInPlace pyproject.toml \
+-      --replace "--cov=chacha20poly1305_reuseable --cov-report=term-missing:skip-covered" ""
++      --replace-fail "--cov=chacha20poly1305_reuseable --cov-report=term-missing:skip-covered" ""
+   '';
+ 
+   nativeCheckInputs = [ pytestCheckHook ];

@@ -1,40 +1,14 @@
 From: "J" <j@openmesh.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 075/100] update staging URL
-Date: Tue, 13 Aug 2024 06:40:24 +0000
-Message-ID: <334319.patch.37ffad4523ed@nixpkgs.nixlore.dev>
+Subject: [PATCH 076/100] Initial commit.
+Date: Tue, 13 Aug 2024 06:40:25 +0000
+Message-ID: <334319.patch.61b9f894f24e@nixpkgs.nixlore.dev>
 In-Reply-To: <334319@nixpkgs.nixlore.dev>
 References: <334319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/37ffad4523ed0ead64a22a54c6d7826abf14c707
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/61b9f894f24e704e7a404cd90e4fb2c8cfb97287
 X-GitHub-Login: dowdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- systems/netboot.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/systems/netboot.nix b/systems/netboot.nix
-index c52ec304aac8..c1129bef6d2f 100644
---- a/systems/netboot.nix
-+++ b/systems/netboot.nix
-@@ -21,7 +21,7 @@ let
-           xnode = {
-             admin = {
-               enable = true;
--              remoteDir = "https://dpl-backend-staging.up.railway.app/xnodes/functions";
-+              remoteDir = "http://dpl-staging.openmesh.network/xnodes/functions";
-             };
-           };
-         };
-@@ -50,7 +50,7 @@ let
-                                 nixpkgs.config.allowUnfree = true;
-                                 services.openmesh.xnode.admin = {
-                                   enable = true;
--                                  remoteDir = "https://dpl-backend-staging.up.railway.app/xnodes/functions";
-+                                  remoteDir = "https://dpl-staging.openmesh.network/xnodes/functions";
-                                 };
-                                 users.users = {
-                                   "xnode" = {

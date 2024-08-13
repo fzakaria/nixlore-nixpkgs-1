@@ -1,39 +1,90 @@
-From: "martinetd" <martinetd@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] anki: 24.06.2 -> 24.06.3, rust 1.80 fix
-Date: Tue, 13 Aug 2024 06:15:02 +0000
-Message-ID: <333602.c2285417074@nixpkgs.nixlore.dev>
-In-Reply-To: <333602@nixpkgs.nixlore.dev>
-References: <333602@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.auditwheel: 6.0.0 -> 6.1.0
+Date: Tue, 13 Aug 2024 06:20:02 +0000
+Message-ID: <333968.c2285423825@nixpkgs.nixlore.dev>
+In-Reply-To: <333968@nixpkgs.nixlore.dev>
+References: <333968@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333602#issuecomment-2285417074
-X-GitHub-Login: martinetd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333968#issuecomment-2285423825
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the review!
-I'm pretty sure they're not related to either the update or the change unfortunately :(
+Result of `nixpkgs-review pr 333968` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
+  72 packages built:
 
-I've had a second look at the second failed test and it looks like they're using millisecond timestamps in the database, so if the test creation and update all happened within the same millisecond on the server that'd fail the test. I think that's what the community builder has hit here, and that'd explain why my slower machine cannot reproduce as the test takes ~10-20ms to runs here that laptop is an order of magnitude slower than recent hardware (since it's just part of the test probably a couple times faster might be enough, I don't know)
-
-Anyway, I feel no responsibility to actually try to figure out how to best fix these tests; especially since I'm afraid the later "test runs in less than 1ms" might affect other tests (all tests in media check?), so I'll leave that to upstream...
-
-And for now, I've just disabled these two tests through `checkFlags`... We can add more if any pop up.
-```
-anki-sync-server> test result: ok. 289 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 1.07s
-```
-
-By the way, this made me notice both anki and anki-sync-server run the same (lib) tests as most of the tests are there; anki-sync-server itself has no (cargo) test:
-```
-     Running unittests main.rs (target/debug/deps/anki_sync_server-6fe8ec7a9a27965e)
-
-running 0 tests
-
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-That's probably not a problem (more chance to notice flaky tests, yay?), and if anki-sync-server ever does adds tests it's probably overkill to disable them here as I definitely won't notice, so leaving it at that.
-
-And now, back to work; enough getting side-tracked for today. Will reply tomorrow if there is anything else to fix, that'll leave ofborg time to run the test.
+- auditwheel (python312Packages.auditwheel)
+- auditwheel.dist (python312Packages.auditwheel.dist)
+- changedetection-io
+- changedetection-io.dist
+- lacus
+- lacus.dist
+- pentestgpt
+- pentestgpt.dist
+- playwright (python312Packages.playwright)
+- playwright.dist (python312Packages.playwright.dist)
+- python311Packages.auditwheel
+- python311Packages.auditwheel.dist
+- python311Packages.batchspawner
+- python311Packages.batchspawner.dist
+- python311Packages.dockerspawner
+- python311Packages.dockerspawner.dist
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-ldapauthenticator.dist
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-systemdspawner.dist
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.jupyterhub-tmpauthenticator.dist
+- python311Packages.jupyterhub.dist
+- python311Packages.lacuscore
+- python311Packages.lacuscore.dist
+- python311Packages.oauthenticator
+- python311Packages.oauthenticator.dist
+- python311Packages.playwright
+- python311Packages.playwright-stealth
+- python311Packages.playwright-stealth.dist
+- python311Packages.playwright.dist
+- python311Packages.playwrightcapture
+- python311Packages.playwrightcapture.dist
+- python311Packages.pycookiecheat
+- python311Packages.pycookiecheat.dist
+- python311Packages.pytest-playwright
+- python311Packages.pytest-playwright.dist
+- python311Packages.shiny
+- python311Packages.shiny.dist
+- python312Packages.batchspawner
+- python312Packages.batchspawner.dist
+- python312Packages.dockerspawner
+- python312Packages.dockerspawner.dist
+- python312Packages.jupyterhub
+- python312Packages.jupyterhub-ldapauthenticator
+- python312Packages.jupyterhub-ldapauthenticator.dist
+- python312Packages.jupyterhub-systemdspawner
+- python312Packages.jupyterhub-systemdspawner.dist
+- python312Packages.jupyterhub-tmpauthenticator
+- python312Packages.jupyterhub-tmpauthenticator.dist
+- python312Packages.jupyterhub.dist
+- python312Packages.lacuscore
+- python312Packages.lacuscore.dist
+- python312Packages.oauthenticator
+- python312Packages.oauthenticator.dist
+- python312Packages.playwright-stealth
+- python312Packages.playwright-stealth.dist
+- python312Packages.playwrightcapture
+- python312Packages.playwrightcapture.dist
+- python312Packages.pycookiecheat
+- python312Packages.pycookiecheat.dist
+- python312Packages.pytest-playwright
+- python312Packages.pytest-playwright.dist
+- python312Packages.shiny
+- python312Packages.shiny.dist
+- shot-scraper
+- shot-scraper.dist
+- theharvester
+- theharvester.dist
+- urlwatch
+- urlwatch.dist

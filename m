@@ -1,57 +1,86 @@
-From: "J" <j@openmesh.network>
+From: "harrys522" <hsackman@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 004/100] Ensure ISO image can USB, EFI, and BIOS boot. Brand with Xnode/OS on getty
-Date: Tue, 13 Aug 2024 06:39:13 +0000
-Message-ID: <334319.patch.5d14c9add536@nixpkgs.nixlore.dev>
+Subject: [PATCH 005/100] Added variable that can be passed in as environment variable or with the --args parameter.
+Date: Tue, 13 Aug 2024 06:39:14 +0000
+Message-ID: <334319.patch.2ad107083a82@nixpkgs.nixlore.dev>
 In-Reply-To: <334319@nixpkgs.nixlore.dev>
 References: <334319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/5d14c9add53610c9181a9b96ec1b2801fc8ecb1d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/2ad107083a826665f06225fefad644f342686d47
 X-GitHub-Login: dowdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- packages/iso.nix | 21 ++++++++++++++++++++-
- 1 file changed, 20 insertions(+), 1 deletion(-)
+ Makefile         |  2 +-
+ README.md        | 13 +++++++++++++
+ packages/iso.nix | 12 ++++++++++--
+ 3 files changed, 24 insertions(+), 3 deletions(-)
 
+diff --git a/Makefile b/Makefile
+index 2dc66c193469..fe568e014eb4 100644
+--- a/Makefile
++++ b/Makefile
+@@ -4,7 +4,7 @@ clean:
+ 	rm -rf result
+ 
+ iso:
+-	nix build '.#iso'
++	nix --extra-experimental-features nix-command --extra-experimental-features flakes build '.#iso'
+ 
+ install:
+ 	sudo cp result/iso/nixos.iso ~/Downloads/nixos.iso
+diff --git a/README.md b/README.md
+index d51d8431f56f..747277614d91 100644
+--- a/README.md
++++ b/README.md
+@@ -4,3 +4,16 @@ XnodeOS is a modularised configurable operating-system for servers built on NixO
+ ## building
+ 1. `make clean`
+ 2. `make iso`
++
++## requirements
++You must have the nix package installed for this build to work.
++
++
++### FEATURE: SSH-Keys
++In the local environment where you are running make iso you need to pass the key in by one of the following methods:
++Export an environment Variable
++`export sshPublicKey="ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC ..."`
++CLI Parameter (in Makefile under make iso)
++`nix-build --arg sshPublicKey "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC ..."`
++
++Note/to-do: Testing inadequate so far due to a VM networking issue.
 diff --git a/packages/iso.nix b/packages/iso.nix
-index e493409c1213..0eeea991a01f 100644
+index 0eeea991a01f..7e3b56cd9943 100644
 --- a/packages/iso.nix
 +++ b/packages/iso.nix
-@@ -2,14 +2,33 @@
+@@ -1,4 +1,4 @@
+-{ inputs, ... }@flakeContext:
++{ inputs, sshPubKey ? "", ... }@flakeContext:
  let
    isoModule = { config, lib, pkgs, ... }: {
      config = {
-+      documentation = {
-+        nixos = {
-+          enable = false;
-+        };
-+        doc = {
-+          enable = false;
-+        };
-+      };
-+      services = {
-+        getty = {
-+          greetingLine = ''<<< Welcome to Openmesh Xnode/OS ${config.system.nixos.label} (\m) - \l >>>'';
-+        };
-+      };
-       boot = {
-         loader = {
-           timeout = lib.mkForce 1;
-           grub = {
--            timeoutStyle = "countdown";
-+            timeoutStyle = lib.mkForce "countdown";
+@@ -39,12 +39,20 @@ let
+       };
+       users = {
+         users = {
+-          xnode = {
++          "xnode" = {
+             isNormalUser = true;
+             password = "xnode";
++            openssh.authorizedKeys.keys = [ sshPubKey ]; # Inject a key from environment or through --args
            };
          };
        };
-+      isoImage = {
-+        forceTextMode = true;
-+        makeBiosBootable = true;
-+        makeEfiBootable = true;
-+        makeUsbBootable = true;
++      services = {
++        openssh = {
++          enable = true;
++          settings.PasswordAuthentication = false;
++          settings.KbdInteractiveAuthentication = false;
++        };
 +      };
-       environment = {
-         systemPackages = [
-           pkgs.nyancat
+     };
+   };
+ in

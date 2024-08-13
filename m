@@ -1,44 +1,95 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] nixos/release-small: stop building amazon image
-Date: Tue, 13 Aug 2024 16:04:34 +0000
-Message-ID: <334423.patch.8b4b8ea9cf3b@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] discord: add darwin to disable-breaking-updates.py
+Date: Tue, 13 Aug 2024 16:04:35 +0000
+Message-ID: <334423.patch.60d00beca0ac@nixpkgs.nixlore.dev>
 In-Reply-To: <334423@nixpkgs.nixlore.dev>
 References: <334423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423/commits/8b4b8ea9cf3b784ce96ed090809fc0259d72120a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423/commits/60d00beca0ac7985f553088f7c67b6c806c60efe
 X-GitHub-Login: Gordon-BP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Rebuilding images multiple times on the small channels is too expensive
-and makes them slower than they could be. Consuming the image from the
-full release channel is probably good enough.
-
-(cherry picked from commit 9426d90c6784aa19f11a8cfc5171a46f0b21cd94)
+(cherry picked from commit 7421ff3aa29d1a7da7bf0302b9e640cab064fb67)
 ---
- nixos/release-small.nix | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+ .../instant-messengers/discord/darwin.nix     | 20 +++++++++++++++++--
+ .../discord/disable-breaking-updates.py       | 17 +++++++++++-----
+ 2 files changed, 30 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/release-small.nix b/nixos/release-small.nix
-index b87a58f5eee8..126cd345874c 100644
---- a/nixos/release-small.nix
-+++ b/nixos/release-small.nix
-@@ -32,7 +32,7 @@ let
- in rec {
+diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
+index c6f901639693..aff995a1cee4 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/darwin.nix
++++ b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
+@@ -1,8 +1,21 @@
+-{ pname, version, src, meta, stdenv, binaryName, desktopName, lib, undmg, makeWrapper, writeScript
++{ pname, version, src, meta, stdenv, binaryName, desktopName, lib, undmg, makeWrapper, writeScript, python3, runCommand
+ , branch
+ , withOpenASAR ? false, openasar
+ , withVencord ? false, vencord }:
  
-   nixos = {
--    inherit (nixos') channel manual options iso_minimal amazonImage dummy;
-+    inherit (nixos') channel manual options iso_minimal dummy;
-     tests = {
-       inherit (nixos'.tests)
-         acme
-@@ -115,7 +115,6 @@ in rec {
-       (map onSupported [
-         "nixos.dummy"
-         "nixos.iso_minimal"
--        "nixos.amazonImage"
-         "nixos.manual"
-         "nixos.tests.acme"
-         "nixos.tests.boot.uefiCdrom"
++let
++  disableBreakingUpdates = runCommand "disable-breaking-updates.py"
++    {
++      pythonInterpreter = "${python3.interpreter}";
++      configDirName = lib.toLower binaryName;
++      meta.mainProgram = "disable-breaking-updates.py";
++    } ''
++    mkdir -p $out/bin
++    cp ${./disable-breaking-updates.py} $out/bin/disable-breaking-updates.py
++    substituteAllInPlace $out/bin/disable-breaking-updates.py
++    chmod +x $out/bin/disable-breaking-updates.py
++  '';
++in
+ stdenv.mkDerivation {
+   inherit pname version src meta;
+ 
+@@ -18,7 +31,8 @@ stdenv.mkDerivation {
+ 
+     # wrap executable to $out/bin
+     mkdir -p $out/bin
+-    makeWrapper "$out/Applications/${desktopName}.app/Contents/MacOS/${binaryName}" "$out/bin/${binaryName}"
++    makeWrapper "$out/Applications/${desktopName}.app/Contents/MacOS/${binaryName}" "$out/bin/${binaryName}" \
++      --run ${lib.getExe disableBreakingUpdates}
+ 
+     runHook postInstall
+   '';
+@@ -33,6 +47,8 @@ stdenv.mkDerivation {
+   '';
+ 
+   passthru = {
++    # make it possible to run disableBreakingUpdates standalone
++    inherit disableBreakingUpdates;
+     updateScript = writeScript "discord-update-script" ''
+       #!/usr/bin/env nix-shell
+       #!nix-shell -i bash -p curl gnugrep common-updater-scripts
+diff --git a/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py b/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
+index fca1b7694173..a7ffd8405ad6 100644
+--- a/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
++++ b/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
+@@ -17,12 +17,19 @@ import os
+ import sys
+ from pathlib import Path
+ 
+-XDG_CONFIG_HOME = os.environ.get("XDG_CONFIG_HOME") or os.path.join(
+-    os.path.expanduser("~"), ".config"
+-)
++config_home = {
++    "darwin": os.path.join(os.path.expanduser("~"), "Library", "Application Support"),
++    "linux": os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
++}.get(sys.platform, None)
+ 
+-settings_path = Path(f"{XDG_CONFIG_HOME}/@configDirName@/settings.json")
+-settings_path_temp = Path(f"{XDG_CONFIG_HOME}/@configDirName@/settings.json.tmp")
++if config_home is None:
++    print("[Nix] Unsupported operating system.")
++    sys.exit(1)
++
++config_dir_name = "@configDirName@".replace(" ", "") if sys.platform == "darwin" else "@configDirName@"
++
++settings_path = Path(f"{config_home}/{config_dir_name}/settings.json")
++settings_path_temp = Path(f"{config_home}/{config_dir_name}/settings.json.tmp")
+ 
+ if os.path.exists(settings_path):
+     with settings_path.open(encoding="utf-8") as settings_file:

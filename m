@@ -1,27 +1,34 @@
-From: "nixupp" <nixupp@users.noreply.github.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 000/100] nixos/open-webui: add link to description
-Date: Tue, 13 Aug 2024 10:29:17 +0000
-Message-ID: <334351@nixpkgs.nixlore.dev>
+Subject: [PATCH 001/100] linux_xanmod_latest: 6.9.11 -> 6.9.12
+Date: Tue, 13 Aug 2024 10:29:18 +0000
+Message-ID: <334351.patch.9a0987f50b64@nixpkgs.nixlore.dev>
+In-Reply-To: <334351@nixpkgs.nixlore.dev>
+References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/9a0987f50b649372eddab6b167453e72d5601ed2
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I hope this helps.
-@shivaraj-bh thanks for adding it to 24.05 once again!
-
-EDIT: is this the right branch to PR to?
-
+(cherry picked from commit f8766a076245f8af0a1297468900f9a5979eb29f)
 ---
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334351
-base-commit: aa4e34969baa92fcc227f880d82b1f5a6cc1d343
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index c1a2ca16166e..06f909c59cda 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -12,8 +12,8 @@ let
+   };
+ 
+   mainVariant = {
+-    version = "6.9.11";
+-    hash = "sha256-c6Mkk37SFoC9hJfh/iQqyNzGJJjN0W28VLta/nayCgc=";
++    version = "6.9.12";
++    hash = "sha256-ysnu/6q2Zc0b+MNRdjQDLNmmjU+nWKpb/CcPOSSmotM=";
+     variant = "main";
+   };
+ 

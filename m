@@ -1,15 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "sith-lord-vader" <sith-lord-vader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] attic-client,attic-server: 0-unstable-2024-02-08 -> 0-unstable-2024-08-01
-Date: Tue, 13 Aug 2024 13:40:46 +0000
-Message-ID: <334348.merged.1723556446@nixpkgs.nixlore.dev>
-In-Reply-To: <334348@nixpkgs.nixlore.dev>
-References: <334348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pymssql: init at 2.3.0
+Date: Tue, 13 Aug 2024 13:40:59 +0000
+Message-ID: <334385.rc1715314981@nixpkgs.nixlore.dev>
+In-Reply-To: <334385.rc1715308223@nixpkgs.nixlore.dev>
+References: <334385@nixpkgs.nixlore.dev> <334385.rc1715308223@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334348
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334385#discussion_r1715314981
+X-GitHub-Login: sith-lord-vader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b546c4d1070a6b67d33acb68207c85f02fdbe45d.
+> diff --git a/pkgs/development/python-modules/pymssql/default.nix b/pkgs/development/python-modules/pymssql/default.nix
+> @@ -0,0 +1,55 @@
+> [...]
+> +    cython
+> +    setuptools-scm
+> +    tomli
+> +  ];
+> +
+> +  buildInputs = [
+> +    freetds
+> +    krb5
+
+Yes. I'll also explicitly inherit krb5 from pkgs

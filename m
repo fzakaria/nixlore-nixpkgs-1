@@ -1,81 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] python312Packages.dsmr-parser: 1.4.1 -> 1.4.2
-Date: Tue, 13 Aug 2024 15:22:36 +0000
-Message-ID: <334412.patch.c5394e00f53c@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] python312Packages.hassil: 1.7.1 -> 1.7.4
+Date: Tue, 13 Aug 2024 15:22:37 +0000
+Message-ID: <334412.patch.5256f72f25c0@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/c5394e00f53c270e0d60a7702c4f7d9a988b941a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/5256f72f25c030bed90186b7c4ee4c8d2fcf96b4
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/ndokter/dsmr_parser/compare/refs/tags/v1.4.1...v1.4.2
-
-Changelog: https://github.com/ndokter/dsmr_parser/releases/tag/v1.4.2
+https://github.com/home-assistant/hassil/blob/1.7.4/CHANGELOG.md
 ---
- .../python-modules/dsmr-parser/default.nix    | 19 ++++++++++++-------
- 1 file changed, 12 insertions(+), 7 deletions(-)
+ pkgs/development/python-modules/hassil/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/dsmr-parser/default.nix b/pkgs/development/python-modules/dsmr-parser/default.nix
-index 70cc28459df3..81d5e0376b58 100644
---- a/pkgs/development/python-modules/dsmr-parser/default.nix
-+++ b/pkgs/development/python-modules/dsmr-parser/default.nix
-@@ -4,18 +4,19 @@
-   dlms-cosem,
-   fetchFromGitHub,
-   pyserial,
--  pyserial-asyncio,
-+  pyserial-asyncio-fast,
-   pytestCheckHook,
-   pythonAtLeast,
-   pythonOlder,
-   pytz,
-+  setuptools,
-   tailer,
- }:
+diff --git a/pkgs/development/python-modules/hassil/default.nix b/pkgs/development/python-modules/hassil/default.nix
+index 42c46fc3383a..30b18f830366 100644
+--- a/pkgs/development/python-modules/hassil/default.nix
++++ b/pkgs/development/python-modules/hassil/default.nix
+@@ -17,7 +17,7 @@
  
- buildPythonPackage rec {
-   pname = "dsmr-parser";
--  version = "1.4.1";
--  format = "setuptools";
-+  version = "1.4.2";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-@@ -23,13 +24,17 @@ buildPythonPackage rec {
-     owner = "ndokter";
-     repo = "dsmr_parser";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-lP4KU3k7dGYHv24uNffTNe60u11Xg7YG05F/joVZu/Q=";
-+    hash = "sha256-NfleByW9MF7FS4n/cMv297382LucP6Z629CuA6chm20=";
+ let
+   pname = "hassil";
+-  version = "1.7.1";
++  version = "1.7.4";
+ in
+ buildPythonPackage {
+   inherit pname version;
+@@ -29,7 +29,7 @@ buildPythonPackage {
+     owner = "home-assistant";
+     repo = "hassil";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-yrjzsJzyUFqTauEcNEOCQx2YxomkNS4J0JfQEQQ5m3E=";
++    hash = "sha256-FRP5iVE2KBiHVriWhnYxWFff0y4q2/gC9iO8ZzN3AbI=";
    };
  
--  propagatedBuildInputs = [
-+  pythonRelaxDeps = [ "dlms-cosem" ];
-+
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     dlms-cosem
-     pyserial
--    pyserial-asyncio
-+    pyserial-asyncio-fast
-     pytz
-     tailer
-   ];
-@@ -42,10 +47,10 @@ buildPythonPackage rec {
+   build-system = [ setuptools ];
+@@ -42,7 +42,7 @@ buildPythonPackage {
+   nativeCheckInputs = [ pytestCheckHook ];
  
    meta = with lib; {
-     description = "Python module to parse Dutch Smart Meter Requirements (DSMR)";
--    mainProgram = "dsmr_console";
-     homepage = "https://github.com/ndokter/dsmr_parser";
-     changelog = "https://github.com/ndokter/dsmr_parser/releases/tag/v${version}";
-     license = with licenses; [ mit ];
-     maintainers = with maintainers; [ fab ];
-+    mainProgram = "dsmr_console";
-   };
- }
+-    changelog = "https://github.com/home-assistant/hassil/blob/v${version}/CHANGELOG.md";
++    changelog = "https://github.com/home-assistant/hassil/blob/${version}/CHANGELOG.md";
+     description = "Intent parsing for Home Assistant";
+     mainProgram = "hassil";
+     homepage = "https://github.com/home-assistant/hassil";

@@ -1,17 +1,36 @@
-From: "mrshmllow" <mrshmllow@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] komika-fonts: init at 0-unstable-2024-08-12
-Date: Tue, 13 Aug 2024 07:14:50 +0000
-Message-ID: <334261.r2234702437@nixpkgs.nixlore.dev>
-In-Reply-To: <334261@nixpkgs.nixlore.dev>
-References: <334261@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubihsm-shell: fix linking to pcsclite.h
+Date: Tue, 13 Aug 2024 07:15:12 +0000
+Message-ID: <334216.c2285516044@nixpkgs.nixlore.dev>
+In-Reply-To: <334216@nixpkgs.nixlore.dev>
+References: <334216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334261#pullrequestreview-2234702437
-X-GitHub-Login: mrshmllow
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334216#issuecomment-2285516044
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It also looks like the pkg-config file has been installed in the `dev` output:
 
-Reviewed-by: mrshmllow <mrshmllow@users.noreply.github.com>
+```
+/nix/store/rr2bj6yaa3xn23bakcrhsz756vawyzb0-pcsclite-2.2.3-dev 
+❯ tree
+.
+├── bin
+│  └── pcsc-spy
+├── include
+│  └── PCSC
+│     ├── debuglog.h
+│     ├── ifdhandler.h
+│     ├── pcsclite.h
+│     ├── reader.h
+│     ├── winscard.h
+│     └── wintypes.h
+├── lib
+│  └── pkgconfig
+│     └── libpcsclite.pc
+└── nix-support
+   └── propagated-build-inputs
+```

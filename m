@@ -1,48 +1,70 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pymol: use python311Packages
-Date: Tue, 13 Aug 2024 14:40:17 +0000
-Message-ID: <334401@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pymol: use python311Packages
+Date: Tue, 13 Aug 2024 14:40:18 +0000
+Message-ID: <334401.patch.38688506b8d5@nixpkgs.nixlore.dev>
+In-Reply-To: <334401@nixpkgs.nixlore.dev>
+References: <334401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334401
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334401/commits/38688506b8d58c4ca33d1068d6afe1e49bdc6b59
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-fixes https://github.com/NixOS/nixpkgs/issues/334382
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+It depends on distutils and tests/jira/PYMOL-3260.py segfaults on Python
+3.12.
 ---
+ pkgs/applications/science/chemistry/pymol/default.nix | 7 +++----
+ pkgs/top-level/all-packages.nix                       | 4 +++-
+ 2 files changed, 6 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334401
-base-commit: 3f116e615d70fcbd032e4cb53f84dac9421d8dfa
+diff --git a/pkgs/applications/science/chemistry/pymol/default.nix b/pkgs/applications/science/chemistry/pymol/default.nix
+index 1733ba2f236c..295ac7e14cb2 100644
+--- a/pkgs/applications/science/chemistry/pymol/default.nix
++++ b/pkgs/applications/science/chemistry/pymol/default.nix
+@@ -2,7 +2,6 @@
+ , lib
+ , fetchFromGitHub
+ , makeDesktopItem
+-, python3
+ , python3Packages
+ , netcdf
+ , glew
+@@ -50,7 +49,7 @@ python3Packages.buildPythonApplication rec {
+ 
+   postPatch = ''
+     substituteInPlace setup.py \
+-      --replace-fail "self.install_libbase" '"${placeholder "out"}/${python3.sitePackages}"'
++      --replace-fail "self.install_libbase" '"${placeholder "out"}/${python3Packages.python.sitePackages}"'
+   '';
+ 
+   build-system = [
+@@ -63,10 +62,10 @@ python3Packages.buildPythonApplication rec {
+ 
+   postInstall = with python3Packages; ''
+     wrapProgram $out/bin/pymol \
+-      --prefix PYTHONPATH : ${lib.makeSearchPathOutput "lib" python3.sitePackages [ pyqt5 pyqt5.pyqt5-sip ]}
++      --prefix PYTHONPATH : ${lib.makeSearchPathOutput "lib" python3Packages.python.sitePackages [ pyqt5 pyqt5.pyqt5-sip ]}
+ 
+     mkdir -p "$out/share/icons/"
+-    ln -s $out/${python3.sitePackages}/pymol/pymol_path/data/pymol/icons/icon2.svg "$out/share/icons/pymol.svg"
++    ln -s $out/${python3Packages.python.sitePackages}/pymol/pymol_path/data/pymol/icons/icon2.svg "$out/share/icons/pymol.svg"
+   '' + lib.optionalString stdenv.hostPlatform.isLinux ''
+     cp -r "${desktopItem}/share/applications/" "$out/share/"
+   '';
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2a8e717d4047..d022666500d9 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -36829,7 +36829,9 @@ with pkgs;
+ 
+   pdb2pqr = with python3Packages; toPythonApplication pdb2pqr;
+ 
+-  pymol = callPackage ../applications/science/chemistry/pymol { };
++  pymol = callPackage ../applications/science/chemistry/pymol {
++    python3Packages = python311Packages;
++  };
+ 
+   quantum-espresso = callPackage ../applications/science/chemistry/quantum-espresso {
+     hdf5 = hdf5-fortran;

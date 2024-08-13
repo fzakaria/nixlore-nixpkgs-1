@@ -1,17 +1,15 @@
-From: "coastalwhite" <coastalwhite@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python3Packages.polars: 0.20.15 -> 1.5.0
-Date: Tue, 13 Aug 2024 08:25:12 +0000
-Message-ID: <329226.c2285659594@nixpkgs.nixlore.dev>
+Date: Tue, 13 Aug 2024 08:47:19 +0000
+Message-ID: <329226.c2285705218@nixpkgs.nixlore.dev>
 In-Reply-To: <329226@nixpkgs.nixlore.dev>
 References: <329226@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329226#issuecomment-2285659594
-X-GitHub-Login: coastalwhite
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329226#issuecomment-2285705218
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Another thing that is a bit difficult is the standard target features. Polars is quite depended on CPU extensions. The target features enabled by default are listed [here](https://github.com/pola-rs/polars/blob/fac700d9670feb57f1df32beaeee38377725fccf/.github/workflows/release-python.yml#L148). There is also an `polars-lts-cpu` package that does not include these target cpu extension for older cpus.
-
-In general, I would say that these features should be enabled for this package. The performance difference is quite clear.
+Fair enough, but would that fix the package? As it is now it doesn't compile. Is it a matter of using rust nightly? Because from my reading, we shouldn't be using overlays in nixpkgs and could only rely on `rustc_bootstrap = 1;`, however that's already set and it still doesn't compile. What else could we try?

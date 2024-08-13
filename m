@@ -1,48 +1,49 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 20/55] git-octopus: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:26:42 +0000
-Message-ID: <334470.patch.b29d3c7ba619@nixpkgs.nixlore.dev>
+Subject: [PATCH 21/55] gitkraken: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:26:43 +0000
+Message-ID: <334470.patch.72c90f92b17b@nixpkgs.nixlore.dev>
 In-Reply-To: <334470@nixpkgs.nixlore.dev>
 References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/b29d3c7ba61988ba13b56114a197209549b75d34
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/72c90f92b17b6360ee78d9aeb4f673ae778b7ba9
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/version-management/git-octopus/default.nix | 6 ++----
+ pkgs/applications/version-management/gitkraken/default.nix | 6 ++----
  1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/version-management/git-octopus/default.nix b/pkgs/applications/version-management/git-octopus/default.nix
-index 877c795e205d..3865c9ac83b8 100644
---- a/pkgs/applications/version-management/git-octopus/default.nix
-+++ b/pkgs/applications/version-management/git-octopus/default.nix
-@@ -1,7 +1,5 @@
- { lib, stdenv, fetchFromGitHub, git, perl, makeWrapper }:
+diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
+index 80c890046895..66bab500c664 100644
+--- a/pkgs/applications/version-management/gitkraken/default.nix
++++ b/pkgs/applications/version-management/gitkraken/default.nix
+@@ -55,8 +55,6 @@
+   cacert,
+ }:
  
 -with lib;
 -
- stdenv.mkDerivation rec {
-   pname = "git-octopus";
-   version = "1.4";
-@@ -13,7 +11,7 @@ stdenv.mkDerivation rec {
-   # perl provides shasum
-   postInstall = ''
-     for f in $out/bin/*; do
--      wrapProgram $f --prefix PATH : ${makeBinPath [ git perl ]}
-+      wrapProgram $f --prefix PATH : ${lib.makeBinPath [ git perl ]}
-     done
-   '';
+ let
+   pname = "gitkraken";
+   version = "10.2.0";
+@@ -82,7 +80,7 @@ let
  
-@@ -24,7 +22,7 @@ stdenv.mkDerivation rec {
-     sha256 = "14p61xk7jankp6gc26xciag9fnvm7r9vcbhclcy23f4ghf4q4sj1";
-   };
+   src = srcs.${stdenv.hostPlatform.system} or throwSystem;
  
 -  meta = {
 +  meta = with lib; {
-     homepage = "https://github.com/lesfurets/git-octopus";
-     description = "Continuous merge workflow";
-     license = licenses.lgpl3;
+     homepage = "https://www.gitkraken.com/git-client";
+     description = "Simplifying Git for any OS";
+     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+@@ -108,7 +106,7 @@ let
+     dontBuild = true;
+     dontConfigure = true;
+ 
+-    libPath = makeLibraryPath [
++    libPath = lib.makeLibraryPath [
+       stdenv.cc.cc.lib
+       curlWithGnuTls
+       udev

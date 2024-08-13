@@ -1,41 +1,41 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] python311Packages.carbon: passthru nixos test
-Date: Tue, 13 Aug 2024 22:41:46 +0000
-Message-ID: <334491.patch.955d992f7a1b@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] python311Packages.etebase: passthru nixos test
+Date: Tue, 13 Aug 2024 22:41:47 +0000
+Message-ID: <334491.patch.89eb7688a202@nixpkgs.nixlore.dev>
 In-Reply-To: <334491@nixpkgs.nixlore.dev>
 References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/955d992f7a1b6824d69f17581ed913207d7dfeca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/89eb7688a2025614af3a426e442ebffa578213b3
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/carbon/default.nix | 5 +++++
+ pkgs/development/python-modules/etebase/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/carbon/default.nix b/pkgs/development/python-modules/carbon/default.nix
-index 3cfbf3c213f9..74440cc504de 100644
---- a/pkgs/development/python-modules/carbon/default.nix
-+++ b/pkgs/development/python-modules/carbon/default.nix
-@@ -7,6 +7,7 @@
-   txamqp,
-   cachetools,
-   urllib3,
+diff --git a/pkgs/development/python-modules/etebase/default.nix b/pkgs/development/python-modules/etebase/default.nix
+index ffdad6347628..18d5488bee36 100644
+--- a/pkgs/development/python-modules/etebase/default.nix
++++ b/pkgs/development/python-modules/etebase/default.nix
+@@ -13,6 +13,7 @@
+   Security,
+   msgpack,
+   fetchpatch,
 +  nixosTests,
  }:
  
  buildPythonPackage rec {
-@@ -31,6 +32,10 @@ buildPythonPackage rec {
-     urllib3
-   ];
+@@ -70,6 +71,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "etebase" ];
  
 +  passthru.tests = {
-+    inherit (nixosTests) graphite;
++    inherit (nixosTests) etebase-server;
 +  };
 +
    meta = with lib; {
-     homepage = "http://graphiteapp.org/";
-     description = "Backend data caching and persistence daemon for Graphite";
+     broken = stdenv.isDarwin;
+     homepage = "https://www.etebase.com/";

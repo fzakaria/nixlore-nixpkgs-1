@@ -1,32 +1,15 @@
-From: "Shawn8901" <shawn8901@googlemail.com>
+From: "Gordon-BP" <Gordon-BP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] linux_xanmod: set RCU_BOOST_DELAY to 100ms
-Date: Tue, 13 Aug 2024 16:04:56 +0000
-Message-ID: <334423.patch.ac3f64ca4523@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] Merge pull request #332549 from NixOS/backport-329893-to-release-24.05
+Date: Tue, 13 Aug 2024 16:04:57 +0000
+Message-ID: <334423.patch.cdb0ad996522@nixpkgs.nixlore.dev>
 In-Reply-To: <334423@nixpkgs.nixlore.dev>
 References: <334423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423/commits/ac3f64ca4523349c179656ca60e6c33c19ca7a28
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423/commits/cdb0ad9965229d3493e17e6f45d477a172286674
 X-GitHub-Login: Gordon-BP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5e098f6fac47182cb512346b9a11f1a9338b6ce1)
----
- pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index 3b534c11819e..b16de3a740a3 100644
---- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-+++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -51,7 +51,7 @@ let
-       RCU_FANOUT = freeform "64";
-       RCU_FANOUT_LEAF = freeform "16";
-       RCU_BOOST = yes;
--      RCU_BOOST_DELAY = freeform "0";
-+      RCU_BOOST_DELAY = freeform "100";
-       RCU_EXP_KTHREAD = yes;
-     };
- 
+[nixlore: commit cdb0ad9965229d3493e17e6f45d477a172286674 is a merge and has no patch of its own.]

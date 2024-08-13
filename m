@@ -1,37 +1,38 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] writefreely: passthru nixos test
-Date: Tue, 13 Aug 2024 22:42:09 +0000
-Message-ID: <334491.patch.7c9821ff2e6a@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] xautolock: passthru nixos test
+Date: Tue, 13 Aug 2024 22:42:10 +0000
+Message-ID: <334491.patch.4c48fac59d5f@nixpkgs.nixlore.dev>
 In-Reply-To: <334491@nixpkgs.nixlore.dev>
 References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/7c9821ff2e6ad9fd2bffab76dfb8f53ce03fd8ce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/4c48fac59d5f44808c385bbc771558b27a9fd40e
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/writefreely/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/misc/screensavers/xautolock/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/applications/misc/writefreely/default.nix b/pkgs/applications/misc/writefreely/default.nix
-index d505ae2e380a..0f8d3b6fac29 100644
---- a/pkgs/applications/misc/writefreely/default.nix
-+++ b/pkgs/applications/misc/writefreely/default.nix
-@@ -1,4 +1,4 @@
--{ lib, buildGoModule, fetchFromGitHub }:
-+{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
+diff --git a/pkgs/misc/screensavers/xautolock/default.nix b/pkgs/misc/screensavers/xautolock/default.nix
+index c7934125a7ae..e0fd83897e80 100644
+--- a/pkgs/misc/screensavers/xautolock/default.nix
++++ b/pkgs/misc/screensavers/xautolock/default.nix
+@@ -1,5 +1,6 @@
+ { lib, stdenv, fetchFromGitHub
+ , imake, gccmakedep, libX11, libXext, libXScrnSaver, xorgproto
++, nixosTests
+ }:
  
- buildGoModule rec {
-   pname = "writefreely";
-@@ -23,6 +23,8 @@ buildGoModule rec {
+ stdenv.mkDerivation (finalAttrs: {
+@@ -25,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
  
-   subPackages = [ "cmd/writefreely" ];
+   installTargets = [ "install" "install.man" ];
  
-+  passthru.tests = { inherit (nixosTests) writefreely; };
++  passthru.tests = { inherit (nixosTests) xautolock; };
 +
    meta = with lib; {
-     description = "Build a digital writing community";
-     homepage = "https://github.com/writefreely/writefreely";
+     description = "Launch a given program when your X session has been idle for a given time";
+     homepage = "http://www.ibiblio.org/pub/linux/X11/screensavers";

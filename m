@@ -1,42 +1,79 @@
 From: "Jon Seager" <jon@sgrs.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] screenly-cli: 0.2.7 -> 0.2.8
-Date: Tue, 13 Aug 2024 13:29:17 +0000
-Message-ID: <334390.patch.47ccc7b32c6c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] screenly-cli: format with nixfmt-rfc-style
+Date: Tue, 13 Aug 2024 13:29:18 +0000
+Message-ID: <334390.patch.5584442fab72@nixpkgs.nixlore.dev>
 In-Reply-To: <334390@nixpkgs.nixlore.dev>
 References: <334390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334390/commits/47ccc7b32c6c97efdda738d2ab5064af1ddda735
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334390/commits/5584442fab7232060f733eeeb9ec9ae4a378aa4f
 X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/sc/screenly-cli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/by-name/sc/screenly-cli/package.nix | 40 +++++++++++++-----------
+ 1 file changed, 22 insertions(+), 18 deletions(-)
 
 diff --git a/pkgs/by-name/sc/screenly-cli/package.nix b/pkgs/by-name/sc/screenly-cli/package.nix
-index 6306edc5731c..b88788460f63 100644
+index b88788460f63..f508ebdf7d2a 100644
 --- a/pkgs/by-name/sc/screenly-cli/package.nix
 +++ b/pkgs/by-name/sc/screenly-cli/package.nix
-@@ -11,16 +11,16 @@
+@@ -1,12 +1,13 @@
+-{ darwin
+-, fetchFromGitHub
+-, lib
+-, perl
+-, pkg-config
+-, openssl
+-, rustPlatform
+-, stdenv
+-, nix-update-script
++{
++  darwin,
++  fetchFromGitHub,
++  lib,
++  perl,
++  pkg-config,
++  openssl,
++  rustPlatform,
++  stdenv,
++  nix-update-script,
+ }:
  
  rustPlatform.buildRustPackage rec {
-   pname = "screenly-cli";
--  version = "0.2.7";
-+  version = "0.2.8";
+@@ -27,14 +28,14 @@ rustPlatform.buildRustPackage rec {
+     perl
+   ];
  
-   src = fetchFromGitHub {
-     owner = "screenly";
-     repo = "cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ls8QnOfWRBAkW3q7eFKyoxvHlcI6j/zwIZNn8SMNzy8=";
-+    hash = "sha256-WAdQWOrrC85DBgkZ0bU91TJgYOTdxNukis5DJngHI1s=";
+-  buildInputs = [
+-    openssl
+-  ] ++ lib.optionals stdenv.isDarwin [
+-    darwin.apple_sdk.frameworks.CoreFoundation
+-    darwin.apple_sdk.frameworks.CoreServices
+-    darwin.apple_sdk.frameworks.Security
+-    darwin.apple_sdk.frameworks.SystemConfiguration
+-  ];
++  buildInputs =
++    [ openssl ]
++    ++ lib.optionals stdenv.isDarwin [
++      darwin.apple_sdk.frameworks.CoreFoundation
++      darwin.apple_sdk.frameworks.CoreServices
++      darwin.apple_sdk.frameworks.Security
++      darwin.apple_sdk.frameworks.SystemConfiguration
++    ];
+ 
+   passthru.updateScript = nix-update-script { };
+ 
+@@ -44,6 +45,9 @@ rustPlatform.buildRustPackage rec {
+     changelog = "https://github.com/Screenly/cli/releases/tag/v${version}";
+     license = lib.licenses.mit;
+     mainProgram = "screenly";
+-    maintainers = with lib.maintainers; [ jnsgruk vpetersson ];
++    maintainers = with lib.maintainers; [
++      jnsgruk
++      vpetersson
++    ];
    };
- 
--  cargoHash = "sha256-rRH9bmsVylGZqMy7qIZlOk4kWBzj7uCruj30/z1nqEE=";
-+  cargoHash = "sha256-fGUwMDSs5jJsAZmeHwYghXuOZFWHG6/NClhV0YcPQVg=";
- 
-   nativeBuildInputs = [
-     pkg-config
+ }

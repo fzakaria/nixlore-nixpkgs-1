@@ -1,33 +1,34 @@
 From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] linux_6_10: 6.10.2 -> 6.10.3
-Date: Tue, 13 Aug 2024 10:29:39 +0000
-Message-ID: <334351.patch.3b831e65232b@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] linux_6_6: 6.6.43 -> 6.6.44
+Date: Tue, 13 Aug 2024 10:29:40 +0000
+Message-ID: <334351.patch.ae9f70329e15@nixpkgs.nixlore.dev>
 In-Reply-To: <334351@nixpkgs.nixlore.dev>
 References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/3b831e65232b20a7a324b97e7e6e5a89da90671a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/ae9f70329e15533c92f558b559b155425533820e
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 4fc54045c8b41d093dd815a7bbc0809f55a98098)
+(cherry picked from commit 1b6d60d0901284433ded00f3667ee8262f37c505)
 ---
  pkgs/os-specific/linux/kernel/kernels-org.json | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index 3506d0937af8..c6d2c5f91d13 100644
+index c6d2c5f91d13..07405bbe1a34 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -36,7 +36,7 @@
-         "hash": "sha256:08ngskni7d9wi93vlwcmbdg7sb2jl1drhhzn62k9nsrg1r7crrss"
+@@ -24,8 +24,8 @@
+         "hash": "sha256:0c7bhb31hpbbw1is1ykppk9lm0x025yyd4hrmlg1s6yg75rxqkal"
      },
-     "6.10": {
--        "version": "6.10.2",
--        "hash": "sha256:0w4vsb0c8bp34j90l89qms50nx6r6mmyf23jbvyar9fbv46m5n3k"
-+        "version": "6.10.3",
-+        "hash": "sha256:1666dypfg193l5460maadki4hc291hr7k9fw74nq21fxczyj4pzs"
-     }
- }
+     "6.6": {
+-        "version": "6.6.43",
+-        "hash": "sha256:0pha226h5011kl5r2iiddxi0rib3xraslmcdjjnil2kq38d3pn0a"
++        "version": "6.6.44",
++        "hash": "sha256:1n6ckxx0i4dbq018b56q1wkwq944jhjy225swrpn65a9jfb848ck"
+     },
+     "6.8": {
+         "version": "6.8.12",

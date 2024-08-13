@@ -1,84 +1,82 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] python312Packages.atpublic: 4.1.0 -> 5.0
-Date: Tue, 13 Aug 2024 15:21:31 +0000
-Message-ID: <334412.patch.c8dd37a2a796@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] python312Packages.anyio: 4.3.0 -> 4.4.0
+Date: Tue, 13 Aug 2024 15:21:32 +0000
+Message-ID: <334412.patch.c3dacd86f095@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/c8dd37a2a79659a3d6d7890133d1f982d3bedc83
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/c3dacd86f095e325888d6dc91b1beef5bc5eafe6
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://gitlab.com/warsaw/public/-/compare/refs/tags/4.1.0...5.0
+Diff: https://github.com/agronholm/anyio/compare/refs/tags/4.3.0...4.4.0
 
-Changelog: https://gitlab.com/warsaw/public/-/blob/5.0/docs/NEWS.rst
+Changelog: https://github.com/agronholm/anyio/blob/refs/tags/4.4.0/docs/versionhistory.rst
 ---
- .../python-modules/atpublic/default.nix       | 31 +++++++------------
- 1 file changed, 11 insertions(+), 20 deletions(-)
+ .../python-modules/anyio/default.nix          | 19 ++++++-------------
+ 1 file changed, 6 insertions(+), 13 deletions(-)
 
-diff --git a/pkgs/development/python-modules/atpublic/default.nix b/pkgs/development/python-modules/atpublic/default.nix
-index cf752f0a59c5..9789b8c47122 100644
---- a/pkgs/development/python-modules/atpublic/default.nix
-+++ b/pkgs/development/python-modules/atpublic/default.nix
-@@ -1,47 +1,38 @@
- {
-   lib,
-   buildPythonPackage,
--  fetchPypi,
-+  fetchFromGitLab,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/anyio/default.nix b/pkgs/development/python-modules/anyio/default.nix
+index 3c1492c98223..296fbcdc3563 100644
+--- a/pkgs/development/python-modules/anyio/default.nix
++++ b/pkgs/development/python-modules/anyio/default.nix
+@@ -6,7 +6,6 @@
    pythonOlder,
-   hatchling,
-   sybil,
--  typing-extensions,
- }:
+ 
+   # build-system
+-  setuptools,
+   setuptools-scm,
+ 
+   # dependencies
+@@ -33,24 +32,21 @@
  
  buildPythonPackage rec {
-   pname = "atpublic";
--  version = "4.1.0";
--  format = "pyproject";
-+  version = "5.0";
-+  pyproject = true;
+   pname = "anyio";
+-  version = "4.3.0";
++  version = "4.4.0";
+   pyproject = true;
  
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.8";
+   disabled = pythonOlder "3.8";
  
--  src = fetchPypi {
--    inherit pname version;
--    hash = "sha256-0cjNkxr3Rh9tGLxgYzg+hlTZ6e8Z1Y7m3AHoUVu/Vd8=";
-+  src = fetchFromGitLab {
-+    owner = "warsaw";
-+    repo = "public";
-+    rev = "refs/tags/${version}";
-+    hash = "sha256-cqum+4hREu0jO9iFoUUzfzn597BoMAhG+aanwnh8hb8=";
+   src = fetchFromGitHub {
+     owner = "agronholm";
+-    repo = pname;
++    repo = "anyio";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-y58DQiTD0ZKaBNf0cA3MFE+7F68Svrl+Idz6BZY7HWQ=";
++    hash = "sha256-Sz/wWOT59T7LOAq68fBujgkTaY9ydMsIoSxeP3fBaoY=";
    };
  
--  nativeBuildInputs = [ hatchling ];
--
--  propagatedBuildInputs = lib.optionals (pythonOlder "3.8") [ typing-extensions ];
-+  build-system = [ hatchling ];
+-  nativeBuildInputs = [
+-    setuptools
+-    setuptools-scm
+-  ];
++  build-system = [ setuptools-scm ];
  
+-  propagatedBuildInputs =
++  dependencies =
+     [
+       idna
+       sniffio
+@@ -64,9 +60,6 @@ buildPythonPackage rec {
+     trio = [ trio ];
+   };
+ 
+-  # trustme uses pyopenssl
+-  doCheck = !(stdenv.isDarwin && stdenv.isAarch64);
+-
    nativeCheckInputs = [
-     pytestCheckHook
-     sybil
+     exceptiongroup
+     hypothesis
+@@ -85,7 +78,7 @@ buildPythonPackage rec {
+     "'not network'"
    ];
  
--  pytestFlagsArray = [
--    # TypeError: FixtureManager.getfixtureclosure() missing 1 required positional argument: 'ignore_args'
--    "--ignore=docs/using.rst"
--  ];
--
--  postPatch = ''
--    sed -i '/cov=public/d' pyproject.toml
--  '';
--
-   pythonImportsCheck = [ "public" ];
- 
-   meta = with lib; {
-+    changelog = "https://gitlab.com/warsaw/public/-/blob/${version}/docs/NEWS.rst";
-     description = "Python decorator and function which populates a module's __all__ and globals";
-     homepage = "https://public.readthedocs.io/";
-     longDescription = ''
+-  disabledTests = lib.optionals (stdenv.isx86_64 && stdenv.isDarwin) [
++  disabledTests = lib.optionals stdenv.isDarwin [
+     # PermissionError: [Errno 1] Operation not permitted: '/dev/console'
+     "test_is_block_device"
+   ];

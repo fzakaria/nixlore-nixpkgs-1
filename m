@@ -1,40 +1,19 @@
-From: "Nicolas Benes" <nbenes.gh@xandea.de>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open62541: 1.4.2 -> 1.4.4
-Date: Tue, 13 Aug 2024 15:55:41 +0000
-Message-ID: <334421.patch.8b15b3f84a04@nixpkgs.nixlore.dev>
-In-Reply-To: <334421@nixpkgs.nixlore.dev>
-References: <334421@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: avoid dashes in specialisation names
+Date: Tue, 13 Aug 2024 15:57:00 +0000
+Message-ID: <334379.c2286595410@nixpkgs.nixlore.dev>
+In-Reply-To: <334379@nixpkgs.nixlore.dev>
+References: <334379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334421/commits/8b15b3f84a044abb11c25837ae558c15edd0e4db
-X-GitHub-Login: panicgh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334379#issuecomment-2286595410
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/open62541/open62541/releases/tag/v1.4.4
-https://github.com/open62541/open62541/releases/tag/v1.4.3
----
- pkgs/by-name/op/open62541/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+My main point is that simply asserting that no specialisation has a dash in its name doesn't actually fix problems for users. Their old generations will still generate errors during `nixos-rebuild` as the `systemd-boot-builder.py` processes the old generations' specialisations.
 
-diff --git a/pkgs/by-name/op/open62541/package.nix b/pkgs/by-name/op/open62541/package.nix
-index 832d376145e1..cad730b4b32a 100644
---- a/pkgs/by-name/op/open62541/package.nix
-+++ b/pkgs/by-name/op/open62541/package.nix
-@@ -30,13 +30,13 @@ in
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "open62541";
--  version = "1.4.2";
-+  version = "1.4.4";
- 
-   src = fetchFromGitHub {
-     owner = "open62541";
-     repo = "open62541";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-ziKtRojc/MqRPG//HPESzJa0W0YaHOlz2Mi35UujOkU=";
-+    hash = "sha256-S0hMxP+jIosI6siw0vt2KO84AQuL7JIPLPTBBXZPwpQ=";
-     fetchSubmodules = true;
-   };
- 
+@JulienMalka @Mic92 If we can't *fix* this problem, then I think we have to revert boot counting again until we think of something that works.
+
+My *extremely crude* solution is to base64 encode specialisation names in the file name to make it easy to match correctly. This would work correctly but is really ugly because the file names become incomprehensible. I think we need something of similar nature, but preferably less ugly; i.e. just something that removes the dashes in a reversible way.

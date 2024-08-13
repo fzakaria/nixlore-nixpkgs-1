@@ -1,45 +1,19 @@
-From: "Nikolay Korotkiy" <sikmir@disroot.org>
+From: "Kiskae" <Kiskae@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] meld: add darwin bundle
-Date: Tue, 13 Aug 2024 17:38:21 +0000
-Message-ID: <334443.patch.a41d3827acd3@nixpkgs.nixlore.dev>
-In-Reply-To: <334443@nixpkgs.nixlore.dev>
-References: <334443@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/nvidia: interim fix for open driver's nvidia-uvm softdep
+Date: Tue, 13 Aug 2024 17:40:09 +0000
+Message-ID: <334340.rc1715687275@nixpkgs.nixlore.dev>
+In-Reply-To: <334340.patch.4548c3928621@nixpkgs.nixlore.dev>
+References: <334340@nixpkgs.nixlore.dev> <334340.patch.4548c3928621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334443/commits/a41d3827acd36acaea4ae9331b491a11e9c84d7c
-X-GitHub-Login: sikmir
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334340#discussion_r1715687275
+X-GitHub-Login: Kiskae
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/version-management/meld/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/nixos/modules/hardware/video/nvidia.nix b/nixos/modules/hardware/video/nvidia.nix
 
-diff --git a/pkgs/applications/version-management/meld/default.nix b/pkgs/applications/version-management/meld/default.nix
-index 681da8792f39..1fcc3c235816 100644
---- a/pkgs/applications/version-management/meld/default.nix
-+++ b/pkgs/applications/version-management/meld/default.nix
-@@ -1,4 +1,5 @@
- { lib
-+, stdenv
- , fetchurl
- , gettext
- , itstool
-@@ -15,6 +16,7 @@
- , gnome
- , adwaita-icon-theme
- , gsettings-desktop-schemas
-+, desktopToDarwinBundle
- }:
- 
- python3.pkgs.buildPythonApplication rec {
-@@ -39,7 +41,7 @@ python3.pkgs.buildPythonApplication rec {
-     gobject-introspection
-     wrapGAppsHook3
-     gtk3 # for gtk-update-icon-cache
--  ];
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ desktopToDarwinBundle ];
- 
-   buildInputs = [
-     gtk3
+I was actually curious why the `services.xserver.enable` is there at all, since this class was refactored to split the datacenter driver and x11 driver into separate definitions.
+
+My question is that if the `videoDrivers` is correctly set, which then causes the modules to be included in the build, does it make sense that setting `services.xserver.enable` to false makes it not load those kernel modules?

@@ -1,107 +1,75 @@
 From: "Abhishek Adhikari" <abhiayush23@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] pymssql: init at 2.3.0
-Date: Tue, 13 Aug 2024 07:37:03 +0000
-Message-ID: <334326.patch.512c97f78ae1@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] pymssql: format
+Date: Tue, 13 Aug 2024 07:37:04 +0000
+Message-ID: <334326.patch.892daf95d5db@nixpkgs.nixlore.dev>
 In-Reply-To: <334326@nixpkgs.nixlore.dev>
 References: <334326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334326/commits/512c97f78ae166eef6acaa0f7d250a5167df980e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334326/commits/892daf95d5dbde24bbed61b216a8205a7d830059
 X-GitHub-Login: sith-lord-vader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix               |  6 +++
- .../python-modules/pymssql/default.nix        | 50 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 3 files changed, 58 insertions(+)
- create mode 100644 pkgs/development/python-modules/pymssql/default.nix
+ .../python-modules/pymssql/default.nix        | 37 ++++---------------
+ 1 file changed, 8 insertions(+), 29 deletions(-)
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 289dc3e6f775..0d562792ceb2 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -19017,6 +19017,12 @@
-     githubId = 74413170;
-     name = "Johannes Klein";
-   };
-+  sith-lord-vader = {
-+    email = "abhiayush23@gmail.com";
-+    github = "sith-lord-vader";
-+    githubId = 24388085;
-+    name = "Abhishek Adhikari";
-+  };
-   sivteck = {
-     email = "sivaram1992@gmail.com";
-     github = "sivteck";
 diff --git a/pkgs/development/python-modules/pymssql/default.nix b/pkgs/development/python-modules/pymssql/default.nix
-new file mode 100644
-index 000000000000..e0c93c40a744
---- /dev/null
+index e0c93c40a744..4dc8a292664d 100644
+--- a/pkgs/development/python-modules/pymssql/default.nix
 +++ b/pkgs/development/python-modules/pymssql/default.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  fetchPypi,
-+  freetds,
-+  krb5,
-+  openssl,
-+  cython,
-+  setuptools-scm,
-+  sqlparse,
-+  tomli
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "pymssql";
-+  version = "2.3.0";
-+  format = "pyproject";
-+
-+  src = fetchPypi {
-+    inherit pname version;
-+    hash = "sha256-8DTka1aAYdFxSPHe3qZI+dX2tzQOjP/g7bqhcTy0q6s=";
-+  };
-+
-+  build-system = [
-+    setuptools-scm
-+    tomli
-+    cython
-+  ];
-+
-+  buildInputs = [
-+    krb5
-+    openssl
-+    freetds
-+  ];
-+
-+  propagatedBuildInputs = [
-+    sqlparse
-+  ];
-+
-+  pythonImportsCheck = [
-+    "pymssql"
-+  ];
-+
-+  meta = with lib; {
-+    description = "A simple database interface for Python that builds on top of FreeTDS to provide a Python DB-API (PEP-249) interface to Microsoft SQL Server.";
-+    homepage = "https://github.com/pymssql/pymssql";
-+    license = licenses.lgpl21;
-+    maintainers = [ maintainers.sith-lord-vader ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 4b610e7c7013..9ba4342cb8db 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -11829,6 +11829,8 @@ self: super: with self; {
+@@ -1,15 +1,5 @@
+-{
+-  lib,
+-  buildPythonPackage,
+-  fetchPypi,
+-  freetds,
+-  krb5,
+-  openssl,
+-  cython,
+-  setuptools-scm,
+-  sqlparse,
+-  tomli
+-}:
++{ lib, buildPythonPackage, fetchPypi, freetds, krb5, openssl, cython
++, setuptools-scm, sqlparse, tomli }:
  
-   pymvglive = callPackage ../development/python-modules/pymvglive { };
+ buildPythonPackage rec {
+   pname = "pymssql";
+@@ -21,28 +11,17 @@ buildPythonPackage rec {
+     hash = "sha256-8DTka1aAYdFxSPHe3qZI+dX2tzQOjP/g7bqhcTy0q6s=";
+   };
  
-+  pymssql = callPackage ../development/python-modules/pymssql { };
-+
-   pymysensors = callPackage ../development/python-modules/pymysensors { };
+-  build-system = [
+-    setuptools-scm
+-    tomli
+-    cython
+-  ];
++  build-system = [ setuptools-scm tomli cython ];
  
-   pymysql = callPackage ../development/python-modules/pymysql { };
+-  buildInputs = [
+-    krb5
+-    openssl
+-    freetds
+-  ];
++  buildInputs = [ krb5 openssl freetds ];
+ 
+-  propagatedBuildInputs = [
+-    sqlparse
+-  ];
++  propagatedBuildInputs = [ sqlparse ];
+ 
+-  pythonImportsCheck = [
+-    "pymssql"
+-  ];
++  pythonImportsCheck = [ "pymssql" ];
+ 
+   meta = with lib; {
+-    description = "A simple database interface for Python that builds on top of FreeTDS to provide a Python DB-API (PEP-249) interface to Microsoft SQL Server.";
++    description =
++      "A simple database interface for Python that builds on top of FreeTDS to provide a Python DB-API (PEP-249) interface to Microsoft SQL Server.";
+     homepage = "https://github.com/pymssql/pymssql";
+     license = licenses.lgpl21;
+     maintainers = [ maintainers.sith-lord-vader ];

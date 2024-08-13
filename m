@@ -1,17 +1,17 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bootstrap tools cross add s390x
-Date: Tue, 13 Aug 2024 05:51:59 +0000
-Message-ID: <332462.c2285389635@nixpkgs.nixlore.dev>
-In-Reply-To: <332462@nixpkgs.nixlore.dev>
-References: <332462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/k3s: add containerdConfigTemplate option
+Date: Tue, 13 Aug 2024 07:01:14 +0000
+Message-ID: <332183.r2234672012@nixpkgs.nixlore.dev>
+In-Reply-To: <332183@nixpkgs.nixlore.dev>
+References: <332183@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332462#issuecomment-2285389635
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#pullrequestreview-2234672012
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/bootstrap-files-updates-amplifiy-exploit-of-any-package-into-exploit-of-every-package/50534/1
+Reviewed-by: rorosen <rorosen@users.noreply.github.com>

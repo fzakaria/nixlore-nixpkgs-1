@@ -1,21 +1,15 @@
-From: "qbit" <qbit@users.noreply.github.com>
+From: "tbaggaley" <tbaggaley@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ladybird: 0-unstable-2024-07-11 -> 0-unstable-2024-08-12
-Date: Tue, 13 Aug 2024 13:03:05 +0000
-Message-ID: <334149.c2286212251@nixpkgs.nixlore.dev>
-In-Reply-To: <334149@nixpkgs.nixlore.dev>
-References: <334149@nixpkgs.nixlore.dev>
+Subject: Re: Relicense yarn2nix under MIT
+Date: Tue, 13 Aug 2024 13:03:56 +0000
+Message-ID: <334374.c2286213472@nixpkgs.nixlore.dev>
+In-Reply-To: <334374@nixpkgs.nixlore.dev>
+References: <334374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334149#issuecomment-2286212251
-X-GitHub-Login: qbit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2286213472
+X-GitHub-Login: tbaggaley
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Builds fine but doesn't seem to load any pages:
-> 
-> It works for me. Are you on NixOS, and if so did you enable the ladybird option?
-
-ugh. right. I have been here before :P I had it disabled because of https://github.com/NixOS/nixpkgs/pull/331105 .
-
-It's pretty frustrating that you need to enable the option to make it work.
+I agree to license all of my past contributions to https://github.com/mayflower/yarn2nix-moretea, https://github.com/nix-community/yarn2nix, and the pkgs/development/tools/yarn2nix-moretea directory of https://github.com/NixOS/nixpkgs under the MIT license used by Nixpkgs.

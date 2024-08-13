@@ -1,41 +1,41 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 067/100] python311Packages.etebase: passthru nixos test
-Date: Tue, 13 Aug 2024 22:41:47 +0000
-Message-ID: <334491.patch.89eb7688a202@nixpkgs.nixlore.dev>
+Subject: [PATCH 068/100] python311Packages.graphite-web: passthru nixos test
+Date: Tue, 13 Aug 2024 22:41:48 +0000
+Message-ID: <334491.patch.1b51e8f6ade9@nixpkgs.nixlore.dev>
 In-Reply-To: <334491@nixpkgs.nixlore.dev>
 References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/89eb7688a2025614af3a426e442ebffa578213b3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/1b51e8f6ade9537a79cb8fe80fc3ff6fad816d44
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/etebase/default.nix | 5 +++++
+ pkgs/development/python-modules/graphite-web/default.nix | 5 +++++
  1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/etebase/default.nix b/pkgs/development/python-modules/etebase/default.nix
-index ffdad6347628..18d5488bee36 100644
---- a/pkgs/development/python-modules/etebase/default.nix
-+++ b/pkgs/development/python-modules/etebase/default.nix
-@@ -13,6 +13,7 @@
-   Security,
-   msgpack,
-   fetchpatch,
+diff --git a/pkgs/development/python-modules/graphite-web/default.nix b/pkgs/development/python-modules/graphite-web/default.nix
+index 2a861bd8d339..cda30828836d 100644
+--- a/pkgs/development/python-modules/graphite-web/default.nix
++++ b/pkgs/development/python-modules/graphite-web/default.nix
+@@ -17,6 +17,7 @@
+   txamqp,
+   urllib3,
+   whisper,
 +  nixosTests,
  }:
  
  buildPythonPackage rec {
-@@ -70,6 +71,10 @@ buildPythonPackage rec {
+@@ -94,6 +95,10 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "etebase" ];
+   pythonImportsCheck = [ "graphite" ];
  
 +  passthru.tests = {
-+    inherit (nixosTests) etebase-server;
++    inherit (nixosTests) graphite;
 +  };
 +
    meta = with lib; {
-     broken = stdenv.isDarwin;
-     homepage = "https://www.etebase.com/";
+     description = "Enterprise scalable realtime graphing";
+     homepage = "http://graphiteapp.org/";

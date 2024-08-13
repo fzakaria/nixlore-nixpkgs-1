@@ -1,50 +1,47 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] python312Packages.sqlalchemy: 2.0.31 -> 2.0.32
-Date: Tue, 13 Aug 2024 15:21:48 +0000
-Message-ID: <334412.patch.9d4242c75994@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] python312Packages.sqlalchemy_1_4: 1.4.52 -> 1.4.53
+Date: Tue, 13 Aug 2024 15:21:49 +0000
+Message-ID: <334412.patch.90f0d98ccf27@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/9d4242c7599440bf1f8f0fa86b5d0bb62d63e048
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/90f0d98ccf279d47db6483292d6ddd98d74a86b0
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_2_0_32
+https://github.com/sqlalchemy/sqlalchemy/releases/tag/rel_1_4_53
 ---
- pkgs/development/python-modules/sqlalchemy/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/sqlalchemy/1_4.nix | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/sqlalchemy/default.nix b/pkgs/development/python-modules/sqlalchemy/default.nix
-index a40b2897cdab..426be56eea9d 100644
---- a/pkgs/development/python-modules/sqlalchemy/default.nix
-+++ b/pkgs/development/python-modules/sqlalchemy/default.nix
-@@ -41,8 +41,8 @@
+diff --git a/pkgs/development/python-modules/sqlalchemy/1_4.nix b/pkgs/development/python-modules/sqlalchemy/1_4.nix
+index 376570156dbd..45664292350c 100644
+--- a/pkgs/development/python-modules/sqlalchemy/1_4.nix
++++ b/pkgs/development/python-modules/sqlalchemy/1_4.nix
+@@ -36,18 +36,21 @@
  
  buildPythonPackage rec {
    pname = "sqlalchemy";
--  version = "2.0.31";
--  format = "pyproject";
-+  version = "2.0.32";
-+  pyproject = true;
+-  version = "1.4.52";
++  version = "1.4.53";
+   pyproject = true;
  
-   disabled = pythonOlder "3.7";
- 
-@@ -50,11 +50,14 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "sqlalchemy";
      repo = "sqlalchemy";
-     rev = "refs/tags/rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-+bF7pdz8bxkR+mbrOI773qLoZVzBHpzKOENWPEuVFt8=";
-+    hash = "sha256-B0T4GsTIis2ZZykRnNOFfhyfW4qU/waXeP0BS5+G1IM=";
+     rev = "rel_${lib.replaceStrings [ "." ] [ "_" ] version}";
+-    hash = "sha256-3JiPDOI6KDQwtBtISvHi3d+Rdm0pz1d9cnZu3+f4jYE=";
++    hash = "sha256-CpFvL0W/X7/4N/FpufAdud5o11LHBuox8m+8EailqXg=";
    };
  
    postPatch = ''
      sed -i '/tag_build = dev/d' setup.cfg
 +
 +    substituteInPlace pyproject.toml \
-+      --replace-fail "setuptools>=61.0,<69.3" "setuptools"
++      --replace-fail "setuptools>=44,<69.3" "setuptools"
    '';
  
-   nativeBuildInputs = [ setuptools ] ++ lib.optionals (!isPyPy) [ cython ];
+   nativeBuildInputs = [ setuptools ];

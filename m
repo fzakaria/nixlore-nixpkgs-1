@@ -1,102 +1,31 @@
-From: "harrys522" <hsackman@protonmail.com>
+From: "J" <j@openmesh.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 044/100] Service implementation for xnode admin service.
-Date: Tue, 13 Aug 2024 06:39:53 +0000
-Message-ID: <334319.patch.580f13a4a6c7@nixpkgs.nixlore.dev>
+Subject: [PATCH 045/100] Adapt GitHub workflows for updated image build results.
+Date: Tue, 13 Aug 2024 06:39:54 +0000
+Message-ID: <334319.patch.60222ec1b394@nixpkgs.nixlore.dev>
 In-Reply-To: <334319@nixpkgs.nixlore.dev>
 References: <334319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/580f13a4a6c74f117b935baea00231f032340a17
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/60222ec1b394d0a5cc8eabb57718a5fd7ff12624
 X-GitHub-Login: dowdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/openmesh/xnode/admin.nix | 31 +++++++++----------
- systems/iso.nix                               |  6 ++++
- 2 files changed, 21 insertions(+), 16 deletions(-)
+ .github/workflows/xnodeos-build-netboot.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/repo/modules/services/openmesh/xnode/admin.nix b/repo/modules/services/openmesh/xnode/admin.nix
-index 5cd8abbd11c5..5c112a793af6 100644
---- a/repo/modules/services/openmesh/xnode/admin.nix
-+++ b/repo/modules/services/openmesh/xnode/admin.nix
-@@ -14,7 +14,7 @@ in
+diff --git a/.github/workflows/xnodeos-build-netboot.yml b/.github/workflows/xnodeos-build-netboot.yml
+index d10440cbca22..8feb9c8f3673 100644
+--- a/.github/workflows/xnodeos-build-netboot.yml
++++ b/.github/workflows/xnodeos-build-netboot.yml
+@@ -8,7 +8,7 @@ on:
  
-     localDir = mkOption {
-       type = types.str;
--      default = "/xnode/config.nix";
-+      default = "/var/lib/openmesh/config.nix";
-       description = "Local repository for nix configurations, typically a cloned git repository.";
-     };
- 
-@@ -26,31 +26,30 @@ in
- 
-     remoteDir = mkOption {
-       type = types.str;
--      default = "openmesh.network/xnode/";
-+      default = "openmesh.network/xnodes/functions";
-       description = "The remote repository to pull down a configuration from.";
-     };
- 
-     searchInterval = mkOption {
-       type = types.int;
--      default = 120;
-+      default = 0;
-       description = "Number of seconds between fetching for changes to configuration.";
-     };
--
--    serviceConfig = {
--      DynamicUser = true;
--      Restart = "always";
--      ExecStart = "${package}/src/nix_rebuilder.py \
--                  ${localDir} ${remoteDir} ${searchInterval}         
--                  ";
--    };
-+    # Todo: UUID + PSK implementation
-   };
- 
-   config = lib.mkIf cfg.enable {
--    environment.systemPackages = [ cfg.package ];
--
--#    systemd.services.openmesh-xnode-admin = {
--#      serviceConfig = cfg.serviceConfig
--#    }
-+    #environment.systemPackages = [ cfg.package ];
-+
-+    systemd.services.openmesh-xnode-admin = {
-+      serviceConfig = {
-+        DynamicUser = true;
-+        Restart = "always";
-+        ExecStart = "${cfg.package}/src/nix_rebuilder.py \
-+                    ${cfg.localDir} ${cfg.remoteDir} ${toString cfg.searchInterval}
-+                    "; 
-+      };
-+    };
- 
-   };
- }
-diff --git a/systems/iso.nix b/systems/iso.nix
-index 8e45b1717b0a..9b27b62a7234 100644
---- a/systems/iso.nix
-+++ b/systems/iso.nix
-@@ -1,6 +1,9 @@
- { inputs, ... }@flakeContext:
- let
-   isoModule = { config, lib, pkgs, ... }: {
-+    imports = [
-+      ../repo/modules/services/openmesh/xnode/admin.nix
-+    ];
-     config = {
-       documentation = {
-         nixos = {
-@@ -14,6 +17,9 @@ let
-         getty = {
-           greetingLine = ''<<< Welcome to Openmesh Xnode/OS ${config.system.nixos.label} (\m) - \l >>>'';
-         };
-+        openmesh.xnode.admin = {
-+          enable = true;
-+        };
-       };
-       boot = {
-         loader = {
+ jobs:
+   build:
+-    name: Build XnodeOS ISO Image
++    name: Build XnodeOS Netboot/iPXE Image and Support Files
+     runs-on: ubuntu-22.04
+     steps:
+       - name: Git checkout

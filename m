@@ -1,66 +1,68 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 029/100] python312Packages.av: 12.2.0 -> 12.3.0
-Date: Tue, 13 Aug 2024 15:21:34 +0000
-Message-ID: <334412.patch.da270cd57597@nixpkgs.nixlore.dev>
+Subject: [PATCH 030/100] python311Packages.python-ulid: 2.2.0 -> 2.7.0
+Date: Tue, 13 Aug 2024 15:21:35 +0000
+Message-ID: <334412.patch.e340c59f5eb3@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/da270cd5759771ced8331f7a3b48d2d36e93145b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/e340c59f5eb3983e44a6a7aeed148ce80e3e1f25
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/mikeboers/PyAV/compare/refs/tags/v12.2.0...v12.3.0
+Diff: https://github.com/mdomke/python-ulid/compare/refs/tags/2.2.0...2.7.0
 
-Changelog: https://github.com/PyAV-Org/PyAV/blob/v12.3.0/CHANGELOG.rst
+Changelog: https://github.com/mdomke/python-ulid/blob/refs/tags/2.7.0/CHANGELOG.rst
 ---
- pkgs/development/python-modules/av/default.nix | 15 ++++++++-------
- 1 file changed, 8 insertions(+), 7 deletions(-)
+ .../python-modules/python-ulid/default.nix          | 13 +++++++++----
+ 1 file changed, 9 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/python-modules/av/default.nix b/pkgs/development/python-modules/av/default.nix
-index e50028415d8a..57fca04c0a4b 100644
---- a/pkgs/development/python-modules/av/default.nix
-+++ b/pkgs/development/python-modules/av/default.nix
-@@ -17,24 +17,25 @@
+diff --git a/pkgs/development/python-modules/python-ulid/default.nix b/pkgs/development/python-modules/python-ulid/default.nix
+index 59c07c6453c8..9dc439fde706 100644
+--- a/pkgs/development/python-modules/python-ulid/default.nix
++++ b/pkgs/development/python-modules/python-ulid/default.nix
+@@ -6,13 +6,14 @@
+   hatch-fancy-pypi-readme,
+   hatch-vcs,
+   hatchling,
++  pydantic,
+   freezegun,
+   pytestCheckHook,
+ }:
  
  buildPythonPackage rec {
-   pname = "av";
--  version = "12.2.0";
-+  version = "12.3.0";
+   pname = "python-ulid";
+-  version = "2.2.0";
++  version = "2.7.0";
    pyproject = true;
  
--  disabled = pythonOlder "3.7";
-+  disabled = pythonOlder "3.8";
- 
-   src = fetchFromGitHub {
--    owner = "mikeboers";
-+    owner = "PyAV-Org";
-     repo = "PyAV";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-yPVAtL71pL/ok3bli+r/IruCrmmhNyv98pr7z3m8sbo=";
-+    hash = "sha256-ezeYv55UzNnnYDjrMz5YS5g2pV6U/Fxx3e2bCoPP3eI=";
+   disabled = pythonOlder "3.9";
+@@ -21,19 +22,23 @@ buildPythonPackage rec {
+     owner = "mdomke";
+     repo = "python-ulid";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-d5jCPxWUOfw/OCtbA9Db9+s1D5DAdL+vbPR8zavgbbo=";
++    hash = "sha256-Z9rYqekhrYa8ab17AVmKyObvq4HTOij7+LMlvRSqUQM=";
    };
  
 -  nativeBuildInputs = [
 +  build-system = [
-     cython
--    pkg-config
-     setuptools
+     hatch-fancy-pypi-readme
+     hatch-vcs
+     hatchling
    ];
  
-+  nativeBuildInputs = [ pkg-config ];
++  optional-dependencies = {
++    pydantic = [ pydantic ];
++  };
 +
-   buildInputs = [ ffmpeg_6-headless ];
+   nativeCheckInputs = [
+     freezegun
+     pytestCheckHook
+-  ];
++  ] ++ optional-dependencies.pydantic;
  
-   preCheck =
-@@ -95,7 +96,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "Pythonic bindings for FFmpeg/Libav";
-     mainProgram = "pyav";
--    homepage = "https://github.com/mikeboers/PyAV/";
-+    homepage = "https://github.com/PyAV-Org/PyAV";
-     changelog = "https://github.com/PyAV-Org/PyAV/blob/v${version}/CHANGELOG.rst";
-     license = licenses.bsd2;
-     maintainers = [ ];
+   pythonImportsCheck = [ "ulid" ];
+ 

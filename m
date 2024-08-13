@@ -1,32 +1,41 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] nixos/deconz: mention RaspBee hardware
-Date: Tue, 13 Aug 2024 10:30:02 +0000
-Message-ID: <334351.patch.fea54e56e7c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 046/100] koboldcpp: 1.71.1 -> 1.72
+Date: Tue, 13 Aug 2024 10:30:03 +0000
+Message-ID: <334351.patch.cf43f4adf8c8@nixpkgs.nixlore.dev>
 In-Reply-To: <334351@nixpkgs.nixlore.dev>
 References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/fea54e56e7c33446364dc5ed078d50e0e14d6d49
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/cf43f4adf8c8224d3288b79bf729a07915b6e28f
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 849492e6e2fae04a8add2e2fe692503f96ad1587)
+Changelog: https://github.com/LostRuins/koboldcpp/releases/tag/v1.72
+Diff: https://github.com/LostRuins/koboldcpp/compare/v1.71.1...v1.72
+(cherry picked from commit 4a7c396766098b2f2f756dc477d2821d2e9efd57)
 ---
- nixos/modules/services/networking/deconz.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/by-name/ko/koboldcpp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/nixos/modules/services/networking/deconz.nix b/nixos/modules/services/networking/deconz.nix
-index 6dca499ee099..d8908470bb23 100644
---- a/nixos/modules/services/networking/deconz.nix
-+++ b/nixos/modules/services/networking/deconz.nix
-@@ -14,7 +14,7 @@ in
- {
-   options.services.deconz = {
+diff --git a/pkgs/by-name/ko/koboldcpp/package.nix b/pkgs/by-name/ko/koboldcpp/package.nix
+index 0a9bce944ef3..acb2341ab20b 100644
+--- a/pkgs/by-name/ko/koboldcpp/package.nix
++++ b/pkgs/by-name/ko/koboldcpp/package.nix
+@@ -53,13 +53,13 @@ let
+ in
+ effectiveStdenv.mkDerivation (finalAttrs: {
+   pname = "koboldcpp";
+-  version = "1.71.1";
++  version = "1.72";
  
--    enable = lib.mkEnableOption "deCONZ, a Zigbee gateway for use with ConBee hardware (https://phoscon.de/)";
-+    enable = lib.mkEnableOption "deCONZ, a Zigbee gateway for use with ConBee/RaspBee hardware (https://phoscon.de/)";
+   src = fetchFromGitHub {
+     owner = "LostRuins";
+     repo = "koboldcpp";
+     rev = "refs/tags/v${finalAttrs.version}";
+-    hash = "sha256-69iqpXzG9NXrqv08lJ36hlHWXwXUJs6yqcaGr32cHPw=";
++    hash = "sha256-DePcBVNXIWIlOXyNeNMUFFIQxQuwqG8KBUh2/X7R6X8=";
+   };
  
-     package = lib.mkOption {
-       type = lib.types.package;
+   enableParallelBuilding = true;

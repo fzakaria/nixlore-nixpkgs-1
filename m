@@ -1,27 +1,29 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] importNpmLock.buildNodeModules: init
-Date: Tue, 13 Aug 2024 23:37:58 +0000
-Message-ID: <333137.rc1716102166@nixpkgs.nixlore.dev>
-In-Reply-To: <333137.rc1716074404@nixpkgs.nixlore.dev>
-References: <333137@nixpkgs.nixlore.dev> <333137.rc1716074404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] nixpkgs-manual: Document `runCommandWith`, refactor `runCommand{,CC,Local}`
+Date: Tue, 13 Aug 2024 23:44:27 +0000
+Message-ID: <333262.rc1716108132@nixpkgs.nixlore.dev>
+In-Reply-To: <333262.patch.9e5d56e8c64e@nixpkgs.nixlore.dev>
+References: <333262@nixpkgs.nixlore.dev> <333262.patch.9e5d56e8c64e@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333137#discussion_r1716102166
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333262#discussion_r1716108132
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/import-npm-lock/default.nix b/pkgs/build-support/node/import-npm-lock/default.nix
-> @@ -127,8 +127,54 @@ in
+> diff --git a/doc/build-helpers/trivial-build-helpers.chapter.md b/doc/build-helpers/trivial-build-helpers.chapter.md
+> @@ -3,32 +3,118 @@
 > [...]
-> +    let
-> +      cleanAttrs = lib.flip removeAttrs [ "npmRoot" "package" "packageLock" "nodejs" ];
-> +    in
-> +    { npmRoot ? null
-> +    , package ? importJSON (npmRoot + "/package.json")
-> +    , packageLock ? importJSON (npmRoot + "/package-lock.json")
-> +    , nodejs
-> +    , ...
+> +```nix
+> +runCommandWith {
+> +  name = "example";
+> +  derivationArgs.nativeBuildInputs = [ cowsay ];
+> +} ''
+> +  cowsay > $out <<EOMOO
+> +  'runCommandWith' is a bit cumbersome,
+> +  so we have more-ergonomic wrappers.
 
-It's not the best but in this case I don't see how it can be avoided.
+```suggestion
+  so we have more ergonomic wrappers.
+```

@@ -1,22 +1,17 @@
-From: "gracicot" <gracicot@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] vcpkg: support builtin-baseline without git
-Date: Tue, 13 Aug 2024 19:51:54 +0000
-Message-ID: <329939.rc1715843770@nixpkgs.nixlore.dev>
-In-Reply-To: <329939.rc1692718164@nixpkgs.nixlore.dev>
-References: <329939@nixpkgs.nixlore.dev> <329939.rc1692718164@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.{torch,torch-bin}: 2.3.1 -> 2.4.0
+Date: Tue, 13 Aug 2024 20:27:11 +0000
+Message-ID: <329836.rc1715888984@nixpkgs.nixlore.dev>
+In-Reply-To: <329836.rc1714981550@nixpkgs.nixlore.dev>
+References: <329836@nixpkgs.nixlore.dev> <329836.rc1714981550@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329939#discussion_r1715843770
-X-GitHub-Login: gracicot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329836#discussion_r1715888984
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/vc/vcpkg/package.nix b/pkgs/by-name/vc/vcpkg/package.nix
-> @@ -41,6 +41,7 @@ stdenvNoCC.mkDerivation (finalAttrs: {
->        ''}
->  
->        ln -s "$out/bin/vcpkg" "$out/share/vcpkg/vcpkg"
-> +      echo '{ "readonly": true, "usegitregistry": true, "deployment": "Git", "embeddedsha": "f7423ee180c4b7f40d43402c2feb3859161ef625" }' > "$out/share/vcpkg/vcpkg-bundle.json"
+> diff --git a/pkgs/development/python-modules/torch/fix-cmake-cuda-toolkit.patch b/pkgs/development/python-modules/torch/fix-cmake-cuda-toolkit.patch
 
-@Jayman2000 I applied the fixup, seems to work great
+Yeah but this is the INSTALL part, not the dependency part. This fails because it tries to install the stupid vendored versions of cmake modules

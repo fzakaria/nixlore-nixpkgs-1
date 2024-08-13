@@ -1,31 +1,15 @@
-From: "J" <j@openmesh.network>
+From: "dowdt" <dowdt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 045/100] Adapt GitHub workflows for updated image build results.
-Date: Tue, 13 Aug 2024 06:39:54 +0000
-Message-ID: <334319.patch.60222ec1b394@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_046/100]_Merge_pull_request_#2_from_Openmesh-Network/fea?= =?utf-8?q?ture/openmesh-core-adm=E2=80=A6?=
+Date: Tue, 13 Aug 2024 06:39:55 +0000
+Message-ID: <334319.patch.c4db72438aea@nixpkgs.nixlore.dev>
 In-Reply-To: <334319@nixpkgs.nixlore.dev>
 References: <334319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/60222ec1b394d0a5cc8eabb57718a5fd7ff12624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/c4db72438aeaff69b76b2776e2bea9abbcaae05f
 X-GitHub-Login: dowdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .github/workflows/xnodeos-build-netboot.yml | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/.github/workflows/xnodeos-build-netboot.yml b/.github/workflows/xnodeos-build-netboot.yml
-index d10440cbca22..8feb9c8f3673 100644
---- a/.github/workflows/xnodeos-build-netboot.yml
-+++ b/.github/workflows/xnodeos-build-netboot.yml
-@@ -8,7 +8,7 @@ on:
- 
- jobs:
-   build:
--    name: Build XnodeOS ISO Image
-+    name: Build XnodeOS Netboot/iPXE Image and Support Files
-     runs-on: ubuntu-22.04
-     steps:
-       - name: Git checkout
+[nixlore: commit c4db72438aeaff69b76b2776e2bea9abbcaae05f is a merge and has no patch of its own.]

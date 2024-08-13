@@ -1,68 +1,34 @@
-From: "e1mo" <git@e1mo.de>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 030/100] borgbackup: 1.2.8 -> 1.4.0
-Date: Tue, 13 Aug 2024 10:29:47 +0000
-Message-ID: <334351.patch.e9d5b706fd14@nixpkgs.nixlore.dev>
+Subject: [PATCH 031/100] signal-desktop: 7.17.0 -> 7.18.0
+Date: Tue, 13 Aug 2024 10:29:48 +0000
+Message-ID: <334351.patch.4cccbb8fdb3e@nixpkgs.nixlore.dev>
 In-Reply-To: <334351@nixpkgs.nixlore.dev>
 References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/e9d5b706fd14fb0250eaee8bc17453eb8af94c6a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/4cccbb8fdb3e69634715fb8f54485618f0acc709
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Various fixes, new `BORG_EXIT_CODES=modern` and `borg version`,
-documentation improvements.
-
-Changelog:
-<https://github.com/borgbackup/borg/blob/1.4.0/docs/changes.rst>
-
-> If you currently use borg 1.2.5+: no upgrade steps needed
-> (if you already did them when upgrading to that version, otherwise see below).
-
-Upgrade notes: https://github.com/borgbackup/borg/blob/1.4.0/docs/changes.rst#upgrade-notes
-
-(cherry picked from commit bf3af291600ea04bd5ce1da15cec4b50165542e1)
+https://github.com/signalapp/Signal-Desktop/releases/tag/v7.18.0
+(cherry picked from commit a57d965604c291fdf4c1b8d493bf65877c193092)
 ---
- pkgs/tools/backup/borgbackup/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ .../instant-messengers/signal-desktop/signal-desktop.nix      | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/tools/backup/borgbackup/default.nix b/pkgs/tools/backup/borgbackup/default.nix
-index 778f5a5aad9f..ab43dfbef0ce 100644
---- a/pkgs/tools/backup/borgbackup/default.nix
-+++ b/pkgs/tools/backup/borgbackup/default.nix
-@@ -19,14 +19,14 @@ let
- in
- python.pkgs.buildPythonApplication rec {
-   pname = "borgbackup";
--  version = "1.2.8";
-+  version = "1.4.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "borgbackup";
-     repo = "borg";
-     rev = "refs/tags/${version}";
--    hash = "sha256-+FHqOVuHlY9QUjCrYVnrMBZPMFH9Z2U7eZ6eUSINSrw=";
-+    hash = "sha256-n1hCM7Sp0t2bOJEzErEd1PS/Xc7c+KDmJ4PjQuuF140=";
-   };
- 
-   postPatch = ''
-@@ -82,7 +82,6 @@ python.pkgs.buildPythonApplication rec {
-   nativeCheckInputs = with python.pkgs; [
-     e2fsprogs
-     py
--    python-dateutil
-     pytest-benchmark
-     pytest-xdist
-     pytestCheckHook
-@@ -121,6 +120,8 @@ python.pkgs.buildPythonApplication rec {
- 
-   outputs = [ "out" "doc" "man" ];
- 
-+  disabled = python.pythonOlder "3.9";
-+
-   meta = with lib; {
-     changelog = "https://github.com/borgbackup/borg/blob/${src.rev}/docs/changes.rst";
-     description = "Deduplicating archiver with compression and encryption";
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
+index ebe2cbc9d9a2..58250efb2b12 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop.nix
+@@ -2,7 +2,7 @@
+ callPackage ./generic.nix { } rec {
+   pname = "signal-desktop";
+   dir = "Signal";
+-  version = "7.17.0";
++  version = "7.18.0";
+   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop/signal-desktop_${version}_amd64.deb";
+-  hash = "sha256-4Yp81aBY01cVZ/KDSqPO3R3HglLup/+sczQ5XNtQn84=";
++  hash = "sha256-xI3GCs9ZekENktuSf9NNxoOOGuYtKrOV8Ng3eFy493M=";
+ }

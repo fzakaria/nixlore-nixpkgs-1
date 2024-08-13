@@ -1,15 +1,43 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] Merge master into staging-next
-Date: Tue, 13 Aug 2024 15:21:52 +0000
-Message-ID: <334412.patch.5ca672015222@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] python312Packages.aiohttp: 3.10.0 -> 3.10.1
+Date: Tue, 13 Aug 2024 15:21:53 +0000
+Message-ID: <334412.patch.12dd25621793@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/5ca672015222fe92e916d3f08537260591af2838
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/12dd2562179379ad7d4f7896672b901c4fd484e0
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 5ca672015222fe92e916d3f08537260591af2838 is a merge and has no patch of its own.]
+Diff: https://github.com/aio-libs/aiohttp/compare/refs/tags/v3.10.0...v3.10.1
+
+Changelog: https://github.com/aio-libs/aiohttp/blob/v3.10.1/CHANGES.rst
+---
+ pkgs/development/python-modules/aiohttp/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aiohttp/default.nix b/pkgs/development/python-modules/aiohttp/default.nix
+index b0682cec1be7..83b35614aa4e 100644
+--- a/pkgs/development/python-modules/aiohttp/default.nix
++++ b/pkgs/development/python-modules/aiohttp/default.nix
+@@ -33,7 +33,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiohttp";
+-  version = "3.10.0";
++  version = "3.10.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -42,7 +42,7 @@ buildPythonPackage rec {
+     owner = "aio-libs";
+     repo = "aiohttp";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-8B5WyG3XUAxjoY08PTbkNM11K/ytlvdplhf2VV+I+JU=";
++    hash = "sha256-+1Qu5Y1FwrsqWuvhOANdYXamxZJ9Z41EXaiEhyvtFUE=";
+   };
+ 
+   patches = [

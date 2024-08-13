@@ -1,55 +1,42 @@
-From: "YooLc" <YooLc@users.noreply.github.com>
+From: =?utf-8?q?=E6=9D=8E=E6=99=A8=E6=BD=87?= <3220101835@zju.edu.cn>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] termius: 8.12.9 -> 9.3.2, add update script, and fix icon problem
-Date: Tue, 13 Aug 2024 16:09:02 +0000
-Message-ID: <334424@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] termius: 8.12.9 -> 9.3.1
+Date: Tue, 13 Aug 2024 16:09:03 +0000
+Message-ID: <334424.patch.0606bc575096@nixpkgs.nixlore.dev>
+In-Reply-To: <334424@nixpkgs.nixlore.dev>
+References: <334424@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334424
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334424/commits/0606bc57509649f9cb335e78a3a1ed9d7b0d9aac
 X-GitHub-Login: YooLc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-1. Updated Termius from 8.12.9 to 9.3.1.
-2. Added an update script to automate the process described above.
-3. Fixed a bug in the install script that caused the icon unable to be recognized by desktop environments (the script created a folder with the same name as the logo).
-
-It's my first time writing an update script, so I took [skypeforlinux](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/sk/skypeforlinux/package.nix), which is also built from a Snap Store package, as reference.
-
-I've tested the update script using `nix-shell maintainers/scripts/update.nix --argstr package termius`, and it works fine 😊
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/networking/termius/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334424
-base-commit: ed11cfc1fbe561b33860c897099a6e9de80ce140
+diff --git a/pkgs/applications/networking/termius/default.nix b/pkgs/applications/networking/termius/default.nix
+index 38e5a50b339a..505f79449500 100644
+--- a/pkgs/applications/networking/termius/default.nix
++++ b/pkgs/applications/networking/termius/default.nix
+@@ -14,7 +14,7 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "termius";
+-  version = "8.12.9";
++  version = "9.3.1";
+ 
+   src = fetchurl {
+     # find the latest version with
+@@ -23,8 +23,8 @@ stdenv.mkDerivation rec {
+     # curl -H 'X-Ubuntu-Series: 16' https://api.snapcraft.io/api/v1/snaps/details/termius-app | jq '.download_url' -r
+     # and the sha512 with
+     # curl -H 'X-Ubuntu-Series: 16' https://api.snapcraft.io/api/v1/snaps/details/termius-app | jq '.download_sha512' -r
+-    url = "https://api.snapcraft.io/api/v1/snaps/download/WkTBXwoX81rBe3s3OTt3EiiLKBx2QhuS_194.snap";
+-    hash = "sha512-48SHa0KQzbDRD9Z6qb63jH+8/jcjGefSjqsCK52Ob2vnzDDBdsmrRLmFDs/K/FBIjzFV4GAjQx61v9jQtvAsmA==";
++    url = "https://api.snapcraft.io/api/v1/snaps/download/WkTBXwoX81rBe3s3OTt3EiiLKBx2QhuS_199.snap";
++    hash = "sha512-CYbJDNtJV71kL1cH1D+8nk8VQQWbHY7a8Yaiva5PI4wFxKNWRDpty6DETtOPz03vxpjnEcHjt3b4d7eya8aGfA==";
+   };
+ 
+   desktopItem = makeDesktopItem {

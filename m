@@ -1,38 +1,37 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] orangefs: passthru nixos test
-Date: Tue, 13 Aug 2024 22:41:36 +0000
-Message-ID: <334491.patch.47425419a96f@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] pgjwt: passthru nixos test
+Date: Tue, 13 Aug 2024 22:41:37 +0000
+Message-ID: <334491.patch.0f258b96db5d@nixpkgs.nixlore.dev>
 In-Reply-To: <334491@nixpkgs.nixlore.dev>
 References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/47425419a96ffad942d4f15e35c1c9ed8a8360a0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/0f258b96db5dbef019d8e97b99e9c52021ce3ff8
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/orangefs/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/servers/sql/postgresql/ext/pgjwt.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/filesystems/orangefs/default.nix b/pkgs/tools/filesystems/orangefs/default.nix
-index 235639457a31..0566a8a4c129 100644
---- a/pkgs/tools/filesystems/orangefs/default.nix
-+++ b/pkgs/tools/filesystems/orangefs/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchurl, fetchpatch, bison, flex, autoreconfHook
- , openssl, db, attr, perl, tcsh
-+, nixosTests
- } :
+diff --git a/pkgs/servers/sql/postgresql/ext/pgjwt.nix b/pkgs/servers/sql/postgresql/ext/pgjwt.nix
+index 7134c052363d..be088b81f861 100644
+--- a/pkgs/servers/sql/postgresql/ext/pgjwt.nix
++++ b/pkgs/servers/sql/postgresql/ext/pgjwt.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchFromGitHub, postgresql, unstableGitUpdater }:
++{ lib, stdenv, fetchFromGitHub, postgresql, unstableGitUpdater, nixosTests }:
  
- stdenv.mkDerivation rec {
-@@ -60,6 +61,8 @@ stdenv.mkDerivation rec {
-     sed -i 's:openssl:${openssl}/bin/openssl:' $out/bin/pvfs2-gen-keys.sh
-   '';
+ stdenv.mkDerivation {
+   pname = "pgjwt";
+@@ -19,6 +19,8 @@ stdenv.mkDerivation {
  
-+  passthru.tests = { inherit (nixosTests) orangefs; };
+   passthru.updateScript = unstableGitUpdater { };
+ 
++  passthru.tests = { inherit (nixosTests) pgjwt; };
 +
    meta = with lib; {
-     description = "Scale-out network file system for use on high-end computing systems";
-     homepage = "http://www.orangefs.org/";
+     description = "PostgreSQL implementation of JSON Web Tokens";
+     longDescription = ''

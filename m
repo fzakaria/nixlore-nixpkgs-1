@@ -1,13 +1,13 @@
-From: "thatsmydoing" <thatsmydoing@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Relicense yarn2nix under MIT
-Date: Tue, 13 Aug 2024 12:50:37 +0000
-Message-ID: <334374.c2286188208@nixpkgs.nixlore.dev>
+Date: Tue, 13 Aug 2024 12:50:38 +0000
+Message-ID: <334374.c2286188244@nixpkgs.nixlore.dev>
 In-Reply-To: <334374@nixpkgs.nixlore.dev>
 References: <334374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2286188208
-X-GitHub-Login: thatsmydoing
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2286188244
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

@@ -1,41 +1,54 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 097/100] python312Packages.pydaikin: 2.13.0 -> 2.13.1
-Date: Tue, 13 Aug 2024 15:22:42 +0000
-Message-ID: <334412.patch.8e7f693f681d@nixpkgs.nixlore.dev>
+Subject: [PATCH 098/100] python312Packages.pyhomeworks: 0.0.6 -> 1.1.0
+Date: Tue, 13 Aug 2024 15:22:43 +0000
+Message-ID: <334412.patch.d65319e64ed9@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/8e7f693f681d5a7799381eca66d162bace9a0a23
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/d65319e64ed989e587f8efa9b49f4e04560c8f26
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/fredrike/pydaikin/releases/tag/v2.13.1
 ---
- pkgs/development/python-modules/pydaikin/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/pyhomeworks/default.nix         | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pydaikin/default.nix b/pkgs/development/python-modules/pydaikin/default.nix
-index 4693e97e7627..407bc398f9b6 100644
---- a/pkgs/development/python-modules/pydaikin/default.nix
-+++ b/pkgs/development/python-modules/pydaikin/default.nix
-@@ -15,7 +15,7 @@
+diff --git a/pkgs/development/python-modules/pyhomeworks/default.nix b/pkgs/development/python-modules/pyhomeworks/default.nix
+index 13aad86b2121..5cb1d95c26d1 100644
+--- a/pkgs/development/python-modules/pyhomeworks/default.nix
++++ b/pkgs/development/python-modules/pyhomeworks/default.nix
+@@ -3,20 +3,28 @@
+   buildPythonPackage,
+   fetchPypi,
+   pythonOlder,
++  setuptools,
+ }:
  
  buildPythonPackage rec {
-   pname = "pydaikin";
--  version = "2.13.0";
-+  version = "2.13.1";
-   pyproject = true;
+   pname = "pyhomeworks";
+-  version = "0.0.6";
+-  format = "setuptools";
++  version = "1.1.0";
++  pyproject = true;
  
-   disabled = pythonOlder "3.11";
-@@ -24,7 +24,7 @@ buildPythonPackage rec {
-     owner = "fredrike";
-     repo = "pydaikin";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-t4SyFAgrLpXlDx464OHBWT8b+vGfIGZH6lKjX0k6tNw=";
-+    hash = "sha256-UOHNMYcgf8NYwbmr+YcCKZvcrXnz38VKxLAYnpoKiVo=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    sha256 = "Eqbm8274B2hBuF+mREe8lqGhpzZExPJ29jzvwB5RNR8=";
++    hash = "sha256-9S0SYn4e/qaCRgdwlU4gPaj0eKAQJrYigvAP6eaPzRM=";
    };
  
-   build-system = [ setuptools ];
++  postPatch = ''
++    substituteInPlace pyproject.toml \
++      --replace-fail "setuptools~=69.2.0" "setuptools"
++  '';
++
++  build-system = [ setuptools ];
++
+   # Project has no real tests
+   doCheck = false;
+ 

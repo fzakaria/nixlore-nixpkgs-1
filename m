@@ -1,58 +1,54 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "Gordon-BP" <Gordon-BP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] polaris: fetch cargo.lock update
-Date: Tue, 13 Aug 2024 16:03:28 +0000
-Message-ID: <334422.patch.9405132ea0b8@nixpkgs.nixlore.dev>
-In-Reply-To: <334422@nixpkgs.nixlore.dev>
-References: <334422@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] Update azure-cli-extensions versions
+Date: Tue, 13 Aug 2024 16:03:29 +0000
+Message-ID: <334423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334422/commits/9405132ea0b81a76ab66a2576e12cc8145311a8f
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423
+X-GitHub-Login: Gordon-BP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/polaris/default.nix | 15 +++++++++++----
- 1 file changed, 11 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/servers/polaris/default.nix b/pkgs/servers/polaris/default.nix
-index 35ebd2d66d88..b19eb1c47e7d 100644
---- a/pkgs/servers/polaris/default.nix
-+++ b/pkgs/servers/polaris/default.nix
-@@ -4,6 +4,7 @@
- , rustPlatform
- , nix-update-script
- , polaris-web
-+, fetchpatch
- , darwin
- , nixosTests
- }:
-@@ -30,7 +31,15 @@ rustPlatform.buildRustPackage rec {
-     '';
-   };
- 
--  cargoHash = "sha256-+4WN6TTIzVu3Jj0SfPq2jnYh0oWRo/C4qDMeJLrj1kk=";
-+  cargoPatches = [
-+    (fetchpatch { # https://github.com/agersant/polaris/pull/213
-+      name = "bump-time-crate.patch";
-+      url = "https://github.com/agersant/polaris/commit/f625c57d203bdd3f2d7fcd99ccce1032f04d9b91.patch";
-+      hash = "sha256-ICScYbSv4sCMbfZN2thhZMXGPcDX89xIhZqBJpGOzrY=";
-+    })
-+  ];
-+
-+  cargoHash = "sha256-PnNLSL6YIpM6b3+oCh2eNRNPpCKyvnWEW7uNaYTKzAU=";
- 
-   buildInputs = lib.optionals stdenv.isDarwin [
-     darwin.Security
-@@ -55,9 +64,7 @@ rustPlatform.buildRustPackage rec {
-   __darwinAllowLocalNetworking = true;
- 
-   passthru.tests = nixosTests.polaris;
--  passthru.updateScript = nix-update-script {
--    attrPath = pname;
--  };
-+  passthru.updateScript = nix-update-script { };
- 
-   meta = with lib; {
-     description = "Self-host your music collection, and access it from any computer and mobile device";
+The azure-cli tool [recently updated to 2.63.0](https://learn.microsoft.com/en-us/cli/azure/release-notes-azure-cli) and this included some new extensions [like ssh](https://learn.microsoft.com/en-us/cli/azure/ssh?view=azure-cli-latest) that aren't currently available. This PR updates the `extensions-generated.nix` file with new version numbers for existing packages, and declarations for new packages.
+
+## Things done
+1. Ran the included bash script to generate configurations for azure extensions:
+
+`bash query-extension-index.sh --cli-version=2.63.0 --requirements=false --cli-version=2.63.0 --download --nix`
+
+2. Copied the output and pasted it into the appropriate part of `extensions-generated.nix`
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334423
+base-commit: 16ec3be15bef939c61639d3dae3fe67c651006e1

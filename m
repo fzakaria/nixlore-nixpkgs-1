@@ -1,15 +1,17 @@
-From: "zowoq" <zowoq@users.noreply.github.com>
+From: "mrshmllow" <mrshmllow@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] telegraf: 1.31.2 -> 1.31.3
-Date: Tue, 13 Aug 2024 07:11:43 +0000
-Message-ID: <334305.merged.1723533103@nixpkgs.nixlore.dev>
-In-Reply-To: <334305@nixpkgs.nixlore.dev>
-References: <334305@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] komika-fonts: init at 0-unstable-2024-08-12
+Date: Tue, 13 Aug 2024 07:14:50 +0000
+Message-ID: <334261.r2234702437@nixpkgs.nixlore.dev>
+In-Reply-To: <334261@nixpkgs.nixlore.dev>
+References: <334261@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334305
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334261#pullrequestreview-2234702437
+X-GitHub-Login: mrshmllow
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 02a8f81ccbc8fee8f0be9daf1b1e56830e78382c.
+Approved.
+
+Reviewed-by: mrshmllow <mrshmllow@users.noreply.github.com>

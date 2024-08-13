@@ -1,19 +1,19 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "timothyklim" <timothyklim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixosTests.taskchampion-sync-server: init
-Date: Tue, 13 Aug 2024 03:39:12 +0000
-Message-ID: <318892.r2150495434@nixpkgs.nixlore.dev>
-In-Reply-To: <318892@nixpkgs.nixlore.dev>
-References: <318892@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_bazel=5F7_7.1.2_=E2=86=92_7.3.x?=
+Date: Tue, 13 Aug 2024 05:04:44 +0000
+Message-ID: <318833.c2285346756@nixpkgs.nixlore.dev>
+In-Reply-To: <318833@nixpkgs.nixlore.dev>
+References: <318833@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318892#pullrequestreview-2150495434
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/318833#issuecomment-2285346756
+X-GitHub-Login: timothyklim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> Bazel 7.3 will have a fully functional vendoring command!
+> 
+> https://github.com/bazelbuild/bazel/releases/tag/7.3.0rc1
 
-I left a few comments, but none of them were critical.
-
-Reviewed-by: herberteuler <herberteuler@users.noreply.github.com>
+Released 12 hours ago https://github.com/bazelbuild/bazel/releases/tag/7.3.0

@@ -1,15 +1,36 @@
-From: "nixupp" <nixupp@users.noreply.github.com>
+From: "peigongdsd" <peigong2013@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] Merge pull request #332653 from NixOS/backport-330857-to-release-24.05
-Date: Tue, 13 Aug 2024 10:30:52 +0000
-Message-ID: <334351.patch.a417f8889471@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] maintainers: add peigongdsd
+Date: Tue, 13 Aug 2024 10:30:53 +0000
+Message-ID: <334351.patch.6b83de84cb84@nixpkgs.nixlore.dev>
 In-Reply-To: <334351@nixpkgs.nixlore.dev>
 References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/a417f8889471cb2193ab0e721c662987b31b51fd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/6b83de84cb849b39c4d5d300ffc76b19c5c0d117
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit a417f8889471cb2193ab0e721c662987b31b51fd is a merge and has no patch of its own.]
+(cherry picked from commit 7633d03f354a0f7e9813471496bf3e917fbf7c65)
+---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index c84cbde5a0ea..3a712d191b42 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -15240,6 +15240,12 @@
+     githubId = 920910;
+     name = "peelz";
+   };
++  peigongdsd = {
++    email = "peigong2013@outlook.com";
++    github = "peigongdsd";
++    githubId = 51317171;
++    name = "Peilin Lee";
++  };
+   pelme = {
+     email = "andreas@pelme.se";
+     github = "pelme";

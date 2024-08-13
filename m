@@ -1,34 +1,31 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] python312Packages.aiohappyeyeballs: enable previously broken test
-Date: Tue, 13 Aug 2024 15:21:26 +0000
-Message-ID: <334412.patch.1957bde1fb62@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] python312Packages.aiohttp-fast-url-dispatcher: unpin aiohttp
+Date: Tue, 13 Aug 2024 15:21:27 +0000
+Message-ID: <334412.patch.6bd87a30bfcf@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/1957bde1fb62c161a0382d02d4480f5de8de9c43
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/6bd87a30bfcf9435de577f15c200e656aac05366
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiohappyeyeballs/default.nix | 5 -----
- 1 file changed, 5 deletions(-)
+ .../python-modules/aiohttp-fast-url-dispatcher/default.nix      | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aiohappyeyeballs/default.nix b/pkgs/development/python-modules/aiohappyeyeballs/default.nix
-index 550d1d69133e..7a778be238be 100644
---- a/pkgs/development/python-modules/aiohappyeyeballs/default.nix
-+++ b/pkgs/development/python-modules/aiohappyeyeballs/default.nix
-@@ -60,11 +60,6 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/aiohttp-fast-url-dispatcher/default.nix b/pkgs/development/python-modules/aiohttp-fast-url-dispatcher/default.nix
+index 8e4cd760a5f7..e65e3fea31d7 100644
+--- a/pkgs/development/python-modules/aiohttp-fast-url-dispatcher/default.nix
++++ b/pkgs/development/python-modules/aiohttp-fast-url-dispatcher/default.nix
+@@ -30,6 +30,8 @@ buildPythonPackage rec {
  
-   pythonImportsCheck = [ "aiohappyeyeballs" ];
+   nativeBuildInputs = [ poetry-core ];
  
--  disabledTestPaths = [
--    # https://github.com/bdraco/aiohappyeyeballs/issues/30
--    "tests/test_impl.py"
--  ];
--
-   meta = with lib; {
-     description = "Happy Eyeballs for pre-resolved hosts";
-     homepage = "https://github.com/bdraco/aiohappyeyeballs";
++  pythonRelaxDeps = [ "aiohttp" ];
++
+   propagatedBuildInputs = [ aiohttp ];
+ 
+   nativeCheckInputs = [

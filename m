@@ -1,39 +1,40 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 065/100] firefox-devedition-unwrapped: 128.0b3 -> 129.0b9
-Date: Tue, 13 Aug 2024 10:30:22 +0000
-Message-ID: <334351.patch.6d281121d3b3@nixpkgs.nixlore.dev>
+Subject: [PATCH 066/100] grafana-loki: 3.0.0 -> 3.1.0
+Date: Tue, 13 Aug 2024 10:30:23 +0000
+Message-ID: <334351.patch.e378a9181dd2@nixpkgs.nixlore.dev>
 In-Reply-To: <334351@nixpkgs.nixlore.dev>
 References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/6d281121d3b379da876acec249be7f06058bf89b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/e378a9181dd288530110466017f762cdeacddf3c
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit f1a28f09dba1ef34bb92e0ce9e056706740cd3b6)
+(cherry picked from commit d61ae81374e634293a2cc23345b2fa8233a92fa6)
 ---
- pkgs/applications/networking/browsers/firefox/packages.nix | 4 ++--
+ pkgs/servers/monitoring/loki/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/firefox/packages.nix b/pkgs/applications/networking/browsers/firefox/packages.nix
-index c1d7f19b551d..e6b1e7286e0d 100644
---- a/pkgs/applications/networking/browsers/firefox/packages.nix
-+++ b/pkgs/applications/networking/browsers/firefox/packages.nix
-@@ -62,13 +62,13 @@
+diff --git a/pkgs/servers/monitoring/loki/default.nix b/pkgs/servers/monitoring/loki/default.nix
+index 0cf35895ca6c..e0036633399a 100644
+--- a/pkgs/servers/monitoring/loki/default.nix
++++ b/pkgs/servers/monitoring/loki/default.nix
+@@ -10,14 +10,14 @@
+ }:
  
-   firefox-devedition = buildMozillaMach rec {
-     pname = "firefox-devedition";
--    version = "128.0b3";
-+    version = "129.0b9";
-     applicationName = "Mozilla Firefox Developer Edition";
-     requireSigning = false;
-     branding = "browser/branding/aurora";
-     src = fetchurl {
-       url = "mirror://mozilla/devedition/releases/${version}/source/firefox-${version}.source.tar.xz";
--      sha512 = "b1313d35218adac5b81059f605b788188454f064c3192a6bb91a7c7b361fb2e087ac49177c48f23de517551b563489adfc7486bc4e6b95e5ae4aeac49aa5ac97";
-+      sha512 = "225c7abd58b7dd1e6c54e4a5172b7dc4ea19f9f90930d6823d15f2f80524f4f910eb4cb7cf3f863722490447ac8f146654ab129ee89766306b4a6992e2706b20";
-     };
+ buildGoModule rec {
+-  version = "3.0.0";
++  version = "3.1.0";
+   pname = "grafana-loki";
  
-     meta = {
+   src = fetchFromGitHub {
+     owner = "grafana";
+     repo = "loki";
+     rev = "v${version}";
+-    hash = "sha256-2+OST6bKIjuhrXJKA+8vUERKT1/min7tN8oFxKn3L74=";
++    hash = "sha256-HISDW6qxpfJpOFweUQo6T+8aV5mvB3o3jnx8CZxweJo=";
+   };
+ 
+   vendorHash = null;

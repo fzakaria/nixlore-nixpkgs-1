@@ -1,56 +1,40 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/55] gogs: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:26:44 +0000
-Message-ID: <334470.patch.91421d1faf9a@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/55] mpvScripts: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:26:45 +0000
+Message-ID: <334470.patch.1da103b1902a@nixpkgs.nixlore.dev>
 In-Reply-To: <334470@nixpkgs.nixlore.dev>
 References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/91421d1faf9a4945fc5c006e73c169b0909667c3
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/1da103b1902a84a7019281c08bfe333377583a9c
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/version-management/gogs/default.nix | 12 +++++-------
- 1 file changed, 5 insertions(+), 7 deletions(-)
+ pkgs/applications/video/mpv/scripts/default.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gogs/default.nix b/pkgs/applications/version-management/gogs/default.nix
-index 534fd288d43e..5b7a986cf206 100644
---- a/pkgs/applications/version-management/gogs/default.nix
-+++ b/pkgs/applications/version-management/gogs/default.nix
-@@ -4,8 +4,6 @@
- , pamSupport ? true
- }:
+diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
+index af321e094b20..873010ca3f5a 100644
+--- a/pkgs/applications/video/mpv/scripts/default.nix
++++ b/pkgs/applications/video/mpv/scripts/default.nix
+@@ -140,13 +140,12 @@ let
+   };
+ in
  
 -with lib;
--
- buildGoModule rec {
-   pname = "gogs";
-   version = "0.13.0";
-@@ -27,19 +25,19 @@ buildGoModule rec {
- 
-   nativeBuildInputs = [ makeWrapper openssh ];
- 
--  buildInputs = optional pamSupport pam;
-+  buildInputs = lib.optional pamSupport pam;
- 
-   tags =
--    (  optional sqliteSupport "sqlite"
--    ++ optional pamSupport "pam");
-+    (  lib.optional sqliteSupport "sqlite"
-+    ++ lib.optional pamSupport "pam");
- 
-   postInstall = ''
- 
-     wrapProgram $out/bin/gogs \
--      --prefix PATH : ${makeBinPath [ bash git gzip openssh ]}
-+      --prefix PATH : ${lib.makeBinPath [ bash git gzip openssh ]}
-   '';
- 
--  meta = {
-+  meta = with lib; {
-     description = "Painless self-hosted Git service";
-     homepage = "https://gogs.io";
-     license = licenses.mit;
+-pipe scope [
+-  (makeScope newScope)
++lib.pipe scope [
++  (lib.makeScope newScope)
+   (
+     self:
+     assert builtins.intersectAttrs self aliases == { };
+-    self // optionalAttrs config.allowAliases aliases
++    self // lib.optionalAttrs config.allowAliases aliases
+   )
+-  recurseIntoAttrs
++  lib.recurseIntoAttrs
+ ]

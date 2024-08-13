@@ -1,76 +1,38 @@
-From: "D3vil0p3r" <vozaanthony@gmail.com>
+From: "Maximilian Bosch" <maximilian@mbosch.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 089/100] villain: init at 2.1.0
-Date: Tue, 13 Aug 2024 16:04:58 +0000
-Message-ID: <334423.patch.d0ee6253a86b@nixpkgs.nixlore.dev>
+Subject: [PATCH 090/100] roundcube: 1.6.7 -> 1.6.8, fix CVE-2024-42009 & CVE-2024-42008 & CVE-2024-42010
+Date: Tue, 13 Aug 2024 16:04:59 +0000
+Message-ID: <334423.patch.9e2f16514b23@nixpkgs.nixlore.dev>
 In-Reply-To: <334423@nixpkgs.nixlore.dev>
 References: <334423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423/commits/d0ee6253a86b42f4afd8d7164af9ab6753178776
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423/commits/9e2f16514b23963621325d93920c9f896ec54ca3
 X-GitHub-Login: Gordon-BP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 3c282dcb850e40041d4aefd8584896634f786488)
+ChangeLog: https://github.com/roundcube/roundcubemail/releases/tag/1.6.8
+(cherry picked from commit 3fbb4e9c42602fb3aeb08d4a8b2edd6d5dc9187a)
 ---
- pkgs/by-name/vi/villain/package.nix | 50 +++++++++++++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/vi/villain/package.nix
+ pkgs/servers/roundcube/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/vi/villain/package.nix b/pkgs/by-name/vi/villain/package.nix
-new file mode 100644
-index 000000000000..35db4e3d3b7f
---- /dev/null
-+++ b/pkgs/by-name/vi/villain/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3,
-+  python3Packages,
-+  makeWrapper,
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "villain";
-+  version = "2.1.0";
-+  pyproject = false;
-+
-+  src = fetchFromGitHub {
-+    owner = "t3l3machus";
-+    repo = "Villain";
-+    rev = "v${version}";
-+    hash = "sha256-8MOpbyw4HEJMcv84bNkNLBSZfEmIm3RDSUi0s62t9ko=";
-+  };
-+
-+  nativeBuildInputs = [ makeWrapper ];
-+
-+  dependencies = with python3Packages; [
-+    gnureadline
-+    netifaces
-+    pycryptodomex
-+    pyperclip
-+    requests
-+  ];
-+
-+  installPhase = ''
-+    runHook preInstall
-+    mkdir -p $out/{bin,share/villain}
-+    rm README.md requirements.txt LICENSE.md
-+    cp -a * $out/share/villain/
-+    makeWrapper ${python3}/bin/python $out/bin/villain \
-+      --add-flags "$out/share/villain/Villain.py" \
-+      --prefix PYTHONPATH : ${python3Packages.makePythonPath dependencies}
-+    runHook postInstall
-+  '';
-+
-+  meta = {
-+    description = "High level stage 0/1 C2 framework that can handle multiple TCP socket & HoaxShell-based reverse shells";
-+    homepage = "https://github.com/t3l3machus/Villain";
-+    license = lib.licenses.cc-by-nc-nd-40;
-+    mainProgram = "villain";
-+    maintainers = with lib.maintainers; [ d3vil0p3r ];
-+    platforms = lib.platforms.unix;
-+  };
-+}
+diff --git a/pkgs/servers/roundcube/default.nix b/pkgs/servers/roundcube/default.nix
+index a092473a6a77..6ec9c8c378f2 100644
+--- a/pkgs/servers/roundcube/default.nix
++++ b/pkgs/servers/roundcube/default.nix
+@@ -2,11 +2,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "roundcube";
+-  version = "1.6.7";
++  version = "1.6.8";
+ 
+   src = fetchurl {
+     url = "https://github.com/roundcube/roundcubemail/releases/download/${version}/roundcubemail-${version}-complete.tar.gz";
+-    sha256 = "sha256-z1JRXmWygYywL9eiAsdmNnuMVNi3/qJ92pyBqnzh06Y=";
++    sha256 = "sha256-hGi+AgSnNMV0re9L4BV4x9xPq5wv40ADvzQaK9IO/So=";
+   };
+ 
+   patches = [ ./0001-Don-t-resolve-symlinks-when-trying-to-find-INSTALL_P.patch ];

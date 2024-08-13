@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] git-gamble: init at 2.9.0
-Date: Tue, 13 Aug 2024 15:42:10 +0000
-Message-ID: <332592.c2286563879@nixpkgs.nixlore.dev>
-In-Reply-To: <332592@nixpkgs.nixlore.dev>
-References: <332592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport staging-24.05] python312Packages.django: 4.2.14 -> 4.2.15
+Date: Tue, 13 Aug 2024 16:50:18 +0000
+Message-ID: <332858.merged.1723567818@nixpkgs.nixlore.dev>
+In-Reply-To: <332858@nixpkgs.nixlore.dev>
+References: <332858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332592#issuecomment-2286563879
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332858
+X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thank you for providing insightful context, @pbsds, very helpful and much appreciated 👍
+Merged into staging-24.05 as 0e0c469b6501c1a5774b4d82330b4c2632cf1c67.

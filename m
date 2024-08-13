@@ -1,23 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aiovlc: 0.3.2 -> 0.4.0
-Date: Tue, 13 Aug 2024 06:55:44 +0000
-Message-ID: <334321.c2285479873@nixpkgs.nixlore.dev>
-In-Reply-To: <334321@nixpkgs.nixlore.dev>
-References: <334321@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubihsm-shell: fix linking to pcsclite.h
+Date: Tue, 13 Aug 2024 07:02:47 +0000
+Message-ID: <334216.c2285492223@nixpkgs.nixlore.dev>
+In-Reply-To: <334216@nixpkgs.nixlore.dev>
+References: <334216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334321#issuecomment-2285479873
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334216#issuecomment-2285492223
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> I'm reading this as a header file in pcsclite.dev failing to find another header in that package
 
-  5 packages built:
+Interesting, yet I can see them side-by-side in the nix store, any idea how that might get resolved? 
 
-- home-assistant-component-tests.vlc_telnet
-- python311Packages.aiovlc
-- python311Packages.aiovlc.dist
-- python312Packages.aiovlc
-- python312Packages.aiovlc.dist
+```
+❯ ls -la /nix/store/rr2bj6yaa3xn23bakcrhsz756vawyzb0-pcsclite-2.2.3-dev/include/PCSC
+.r--r--r-- 5.4k root root  1 Jan  1970 debuglog.h
+.r--r--r--  31k root root  1 Jan  1970 ifdhandler.h
+.r--r--r--  16k root root  1 Jan  1970 pcsclite.h
+.r--r--r--  16k root root  1 Jan  1970 reader.h
+.r--r--r-- 4.2k root root  1 Jan  1970 winscard.h
+.r--r--r-- 3.1k root root  1 Jan  1970 wintypes.h
+```

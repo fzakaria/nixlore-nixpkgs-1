@@ -1,20 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "chpatrick" <chpatrick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-runtime: init at 3.7.0
-Date: Tue, 13 Aug 2024 14:46:26 +0000
-Message-ID: <334274.rc1715429984@nixpkgs.nixlore.dev>
-In-Reply-To: <334274.patch.4a8caa04a807@nixpkgs.nixlore.dev>
-References: <334274@nixpkgs.nixlore.dev> <334274.patch.4a8caa04a807@nixpkgs.nixlore.dev>
+Subject: Re: Relicense yarn2nix under MIT
+Date: Tue, 13 Aug 2024 14:47:32 +0000
+Message-ID: <334374.c2286443730@nixpkgs.nixlore.dev>
+In-Reply-To: <334374@nixpkgs.nixlore.dev>
+References: <334374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334274#discussion_r1715429984
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2286443730
+X-GitHub-Login: chpatrick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
-> @@ -0,0 +1,95 @@
-> +# Derived from https://github.com/colemickens/nixpkgs-kubernetes
-> +{ stdenv
-
-Use `nixfmt` rfc.
+I agree to license all of my past contributions to https://github.com/mayflower/yarn2nix-moretea, https://github.com/nix-community/yarn2nix, and the pkgs/development/tools/yarn2nix-moretea directory of https://github.com/NixOS/nixpkgs under the MIT license used by Nixpkgs.

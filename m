@@ -1,64 +1,142 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] rustPlatform: improve composability when the other builder defines a phase
-Date: Tue, 13 Aug 2024 21:07:05 +0000
-Message-ID: <334476@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] rust: WIP improve composiability when the other builder defines a phase
+Date: Tue, 13 Aug 2024 21:07:06 +0000
+Message-ID: <334476.patch.f2cff9a4f162@nixpkgs.nixlore.dev>
+In-Reply-To: <334476@nixpkgs.nixlore.dev>
+References: <334476@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334476
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334476/commits/f2cff9a4f1627b069ccf8866c12b222b71679aeb
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-### Motivation: improve composability between the rust builder and Emacs lisp builders
-
 Previously, if the other builder defines a phase, Rust hooks do
 nothing, which is not desirable.  With this patch applied, if the
 other builder defines a phase, Rust hooks will use pre hoooks instead.
 
-### Review notes
-
-- `emacsPackages.lspce` is an Emacs lisp package with a dynamic module written in Rust.  The commit rewriting it is an example of the improvement this PR brings.
-- `emacsPackages.lspce` builds.
-- The effect on Rust packages have not been tested, so this is a draft PR.
-
-### TODO
-
-- [ ] Check the impact of this PR on Rust packages.
-- [ ] Maybe also change `cargoNextestHook` and `maturinBuildHook`.  I am not familiar with them though, so help is appreciated.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+TODO: maybe also change the other 3 hooks
 ---
+ .../rust/hooks/cargo-build-hook.sh            | 20 ++++++++++++------
+ .../rust/hooks/cargo-check-hook.sh            | 16 ++++++++++----
+ .../rust/hooks/cargo-install-hook.sh          | 21 +++++++++++++------
+ 3 files changed, 41 insertions(+), 16 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334476
-base-commit: e7df119289a0bf5a4139c4a3da287e28e8adf899
+diff --git a/pkgs/build-support/rust/hooks/cargo-build-hook.sh b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
+index 26dde914f22a..b538cd040c85 100644
+--- a/pkgs/build-support/rust/hooks/cargo-build-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-build-hook.sh
+@@ -3,8 +3,6 @@ declare -a cargoBuildFlags
+ cargoBuildHook() {
+     echo "Executing cargoBuildHook"
+ 
+-    runHook preBuild
+-
+     # Let stdenv handle stripping, for consistency and to not break
+     # separateDebugInfo.
+     export "CARGO_PROFILE_${cargoBuildType@U}_STRIP"=false
+@@ -50,11 +48,21 @@ cargoBuildHook() {
+         popd
+     fi
+ 
+-    runHook postBuild
+-
+     echo "Finished cargoBuildHook"
+ }
+ 
+-if [ -z "${dontCargoBuild-}" ] && [ -z "${buildPhase-}" ]; then
+-  buildPhase=cargoBuildHook
++cargoBuildPhase() {
++    runHook preBuild
++
++    cargoBuildHook
++
++    runHook postBuild
++}
++
++if [ -z "${dontCargoBuild-}" ]; then
++    if [ -z "${buildPhase-}" ]; then
++        buildPhase=cargoBuildPhase
++    else
++        preBuildHooks+=(cargoBuildHook)
++    fi
+ fi
+diff --git a/pkgs/build-support/rust/hooks/cargo-check-hook.sh b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+index 96b87dbf15b4..2e06978531e2 100644
+--- a/pkgs/build-support/rust/hooks/cargo-check-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-check-hook.sh
+@@ -4,8 +4,6 @@ declare -a cargoTestFlags
+ cargoCheckHook() {
+     echo "Executing cargoCheckHook"
+ 
+-    runHook preCheck
+-
+     if [[ -n "${buildAndTestSubdir-}" ]]; then
+         pushd "${buildAndTestSubdir}"
+     fi
+@@ -46,10 +44,20 @@ cargoCheckHook() {
+     fi
+ 
+     echo "Finished cargoCheckHook"
++}
++
++cargoCheckPhase() {
++    runHook preCheck
++
++    cargoCheckHook
+ 
+     runHook postCheck
+ }
+ 
+-if [ -z "${dontCargoCheck-}" ] && [ -z "${checkPhase-}" ]; then
+-  checkPhase=cargoCheckHook
++if [ -z "${dontCargoCheck-}" ]; then
++    if [ -z "${checkPhase-}" ]; then
++        checkPhase=cargoCheckPhase
++    else
++        preCheckHooks+=(cargoCheckHook)
++    fi
+ fi
+diff --git a/pkgs/build-support/rust/hooks/cargo-install-hook.sh b/pkgs/build-support/rust/hooks/cargo-install-hook.sh
+index 24a6e6fa9eb3..49d6ff349a68 100644
+--- a/pkgs/build-support/rust/hooks/cargo-install-hook.sh
++++ b/pkgs/build-support/rust/hooks/cargo-install-hook.sh
+@@ -17,8 +17,6 @@ cargoInstallPostBuildHook() {
+ cargoInstallHook() {
+     echo "Executing cargoInstallHook"
+ 
+-    runHook preInstall
+-
+     # rename the output dir to a architecture independent one
+ 
+     releaseDir=target/@targetSubdirectory@/$cargoBuildType
+@@ -37,13 +35,24 @@ cargoInstallHook() {
+       -regex ".*\.\(so.[0-9.]+\|so\|a\|dylib\)" \
+       -print0 | xargs -r -0 cp -t $out/lib
+     rmdir --ignore-fail-on-non-empty $out/lib $out/bin
+-    runHook postInstall
+ 
+     echo "Finished cargoInstallHook"
+ }
+ 
++cargoInstallPhase() {
++    runHook preInstall
++
++    cargoInstallHook
++
++    runHook postInstall
++}
++
+ 
+-if [ -z "${dontCargoInstall-}" ] && [ -z "${installPhase-}" ]; then
+-  installPhase=cargoInstallHook
+-  postBuildHooks+=(cargoInstallPostBuildHook)
++if [ -z "${dontCargoInstall-}" ]; then
++    if [ -z "${installPhase-}" ]; then
++        installPhase=cargoInstallPhase
++    else
++        preInstallHooks+=(cargoInstallHook)
++    fi
++    postBuildHooks+=(cargoInstallPostBuildHook)
+ fi

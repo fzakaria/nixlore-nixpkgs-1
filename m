@@ -1,54 +1,121 @@
-From: "Lillecarl" <Lillecarl@users.noreply.github.com>
+From: "Carl Hjerpe" <git@hjerpe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/23] postgresql: Implement automatic extension preloading
-Date: Tue, 13 Aug 2024 11:39:00 +0000
-Message-ID: <334365@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/23] postgresql: Implement automatic extension preloading
+Date: Tue, 13 Aug 2024 11:39:01 +0000
+Message-ID: <334365.patch.5bd833d99a11@nixpkgs.nixlore.dev>
+In-Reply-To: <334365@nixpkgs.nixlore.dev>
+References: <334365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334365/commits/5bd833d99a11f4c9c76f0ff72c1ae868abb6b042
 X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Implement `passthru.shared_preload_library` -> `services.postgresql.settings.shared_preload_libraries` with option to disable.
-This is good because you don't have to wade through documentation just to enable an extension, making it easier for newcomers to have a really pimped out postgresql. A pimped postgres makes for happy nerds!
-
-So for those reading that don't know what shared_preload_libraries is. Some pg extensions require being loaded when pg starts rather than arbitrarily (global state <3). If they have these requirements I see no reason not to export this information to the end user by automating the process entirely. My implementation is subject to change if a nixos module master swings by.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Plugins can now supply passthru.shared_preload_library which will be passed into postgresql
+Allows for easier operation for beginners.
 ---
+ .../modules/services/databases/postgresql.nix | 50 ++++++++++++++++---
+ 1 file changed, 44 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
-@markuskowa This is one of those things i said "meta" was underutilized for! 😄
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334365
-base-commit: 44312de8c22befaaf044cb6861f238335148925f
+diff --git a/nixos/modules/services/databases/postgresql.nix b/nixos/modules/services/databases/postgresql.nix
+index 55b3dd282ec4..e494876dfd6d 100644
+--- a/nixos/modules/services/databases/postgresql.nix
++++ b/nixos/modules/services/databases/postgresql.nix
+@@ -50,7 +50,7 @@ let
+     else builtins.toString value;
+ 
+   # The main PostgreSQL configuration file.
+-  configFile = pkgs.writeTextDir "postgresql.conf" (concatStringsSep "\n" (mapAttrsToList (n: v: "${n} = ${toStr v}") (filterAttrs (const (x: x != null)) cfg.settings)));
++  configFile = pkgs.writeTextDir "postgresql.conf" (concatStringsSep "\n" (mapAttrsToList (n: v: "${n} = ${toStr v}") (filterAttrs (const (x: x != null)) cfg.finalSettings)));
+ 
+   configFileCheck = pkgs.runCommand "postgresql-configfile-check" {} ''
+     ${cfg.package}/bin/postgres -D${configFile} -C config_file >/dev/null
+@@ -379,12 +379,28 @@ in
+         '';
+       };
+ 
++      autoloadPlugins = mkOption {
++        type = types.bool;
++        default = true;
++        description = ''
++          Whether to automatically load plugins from the `extraPlugins` list into shared_preload_libraries.
++        '';
++      };
++
++      finalSettings = mkOption {
++        type = types.anything;
++        readOnly = true;
++        description = ''
++          Post-processed settings for the PostgreSQL server.
++        '';
++      };
++
+       settings = mkOption {
+         type = with types; submodule {
+           freeformType = attrsOf (oneOf [ bool float int str ]);
+           options = {
+             shared_preload_libraries = mkOption {
+-              type = nullOr (coercedTo (listOf str) (concatStringsSep ", ") str);
++              type = nullOr (listOf str);
+               default = null;
+               example = literalExpression ''[ "auto_explain" "anon" ]'';
+               description = ''
+@@ -451,7 +467,7 @@ in
+           PostgreSQL superuser account to use for various operations. Internal since changing
+           this value would lead to breakage while setting up databases.
+         '';
+-        };
++      };
+     };
+ 
+   };
+@@ -481,7 +497,29 @@ in
+         jit = mkDefault (if cfg.enableJIT then "on" else "off");
+       };
+ 
+-    services.postgresql.package = let
++    services.postgresql.finalSettings =
++      let
++        found_libs =
++          (builtins.map (plugMap: plugMap.passthru.shared_preload_library)
++            (builtins.filter (plugFilter: (plugFilter.passthru.shared_preload_library or null) != null)
++              (cfg.extraPlugins { postgresql = cfg.package; })));
++
++        all_libs =
++          (cfg.settings.shared_preload_libraries or [ ]) ++
++          (if cfg.autoloadPlugins then found_libs else [ ]);
++      in
++      cfg.settings // {
++        shared_preload_libraries =
++          if all_libs == [ ]
++          then null
++          else
++            lib.concatStringsSep
++              (", ")
++              (lib.unique all_libs);
++      };
++
++    services.postgresql.package =
++      let
+         mkThrow = ver: throw "postgresql_${ver} was removed, please upgrade your postgresql version.";
+         base = if versionAtLeast config.system.stateVersion "24.11" then pkgs.postgresql_16
+             else if versionAtLeast config.system.stateVersion "23.11" then pkgs.postgresql_15
+@@ -523,7 +561,7 @@ in
+     environment.systemPackages = [ postgresql ];
+ 
+     environment.pathsToLink = [
+-     "/share/postgresql"
++      "/share/postgresql"
+     ];
+ 
+     system.checks = lib.optional (cfg.checkConfig && pkgs.stdenv.hostPlatform == pkgs.stdenv.buildPlatform) configFileCheck;
+@@ -561,7 +599,7 @@ in
+         # Wait for PostgreSQL to be ready to accept connections.
+         postStart =
+           ''
+-            PSQL="psql --port=${builtins.toString cfg.settings.port}"
++            PSQL="psql --port=${builtins.toString cfg.finalSettings.port}"
+ 
+             while ! $PSQL -d postgres -c "" 2> /dev/null; do
+                 if ! kill -0 "$MAINPID"; then exit 1; fi

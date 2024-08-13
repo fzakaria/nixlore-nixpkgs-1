@@ -1,366 +1,146 @@
-From: "Jeremy Kolb" <kjeremy@gmail.com>
+From: "getreu" <getreu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] open-vm-tools: move to package by name and format
-Date: Tue, 13 Aug 2024 14:26:19 +0000
-Message-ID: <334396.patch.3f7a7124b8f4@nixpkgs.nixlore.dev>
-In-Reply-To: <334396@nixpkgs.nixlore.dev>
-References: <334396@nixpkgs.nixlore.dev>
+Subject: Can not sign with package `qdigidoc` and eID card
+Date: Tue, 13 Aug 2024 14:27:57 +0000
+Message-ID: <334397@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334396/commits/3f7a7124b8f4d6aaa21818edf1085083afad838a
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334397
+X-GitHub-Login: getreu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../virtualization/open-vm-tools/default.nix  | 150 ----------------
- pkgs/by-name/op/open-vm-tools/package.nix     | 170 ++++++++++++++++++
- pkgs/top-level/all-packages.nix               |   1 -
- 3 files changed, 170 insertions(+), 151 deletions(-)
- delete mode 100644 pkgs/applications/virtualization/open-vm-tools/default.nix
- create mode 100644 pkgs/by-name/op/open-vm-tools/package.nix
+Hello,
 
-diff --git a/pkgs/applications/virtualization/open-vm-tools/default.nix b/pkgs/applications/virtualization/open-vm-tools/default.nix
-deleted file mode 100644
-index 63abcad60a5d..000000000000
---- a/pkgs/applications/virtualization/open-vm-tools/default.nix
-+++ /dev/null
-@@ -1,150 +0,0 @@
--{ stdenv
--, lib
--, fetchFromGitHub
--, makeWrapper
--, autoreconfHook
--, bash
--, fuse3
--, libmspack
--, openssl
--, pam
--, xercesc
--, icu
--, libdnet
--, procps
--, libtirpc
--, rpcsvc-proto
--, libX11
--, libXext
--, libXinerama
--, libXi
--, libXrender
--, libXrandr
--, libXtst
--, libxcrypt
--, libxml2
--, pkg-config
--, glib
--, gdk-pixbuf-xlib
--, gtk3
--, gtkmm3
--, iproute2
--, dbus
--, systemd
--, which
--, libdrm
--, udev
--, util-linux
--, xmlsec
--, withX ? true
--}:
--
--stdenv.mkDerivation (finalAttrs: {
--  pname = "open-vm-tools";
--  version = "12.4.5";
--
--  src = fetchFromGitHub {
--    owner = "vmware";
--    repo = "open-vm-tools";
--    rev = "stable-${finalAttrs.version}";
--    hash = "sha256-VMnxWKGBgwnkP9eSVm///d6THzzWgUe5kNj/lGVBVlc=";
--  };
--
--  sourceRoot = "${finalAttrs.src.name}/open-vm-tools";
--
--  outputs = [ "out" "dev" ];
--
--  nativeBuildInputs = [
--    autoreconfHook
--    makeWrapper
--    pkg-config
--  ];
--
--  buildInputs = [
--    fuse3
--    glib
--    icu
--    libdnet
--    libdrm
--    libmspack
--    libtirpc
--    libxcrypt
--    libxml2
--    openssl
--    pam
--    procps
--    rpcsvc-proto
--    udev
--    xercesc
--    xmlsec
--  ] ++ lib.optionals withX [
--    gdk-pixbuf-xlib
--    gtk3
--    gtkmm3
--    libX11
--    libXext
--    libXinerama
--    libXi
--    libXrender
--    libXrandr
--    libXtst
--  ];
--
--  postPatch = ''
--    sed -i Makefile.am \
--      -e 's,etc/vmware-tools,''${prefix}/etc/vmware-tools,'
--    sed -i scripts/Makefile.am \
--      -e 's,^confdir = ,confdir = ''${prefix},' \
--      -e 's,usr/bin,''${prefix}/usr/bin,'
--    sed -i services/vmtoolsd/Makefile.am \
--      -e 's,etc/vmware-tools,''${prefix}/etc/vmware-tools,' \
--      -e 's,$(PAM_PREFIX),''${prefix}/$(PAM_PREFIX),'
--    sed -i vgauth/service/Makefile.am \
--      -e 's,/etc/vmware-tools/vgauth/schemas,''${prefix}/etc/vmware-tools/vgauth/schemas,' \
--      -e 's,$(DESTDIR)/etc/vmware-tools/vgauth.conf,''${prefix}/etc/vmware-tools/vgauth.conf,'
--
--    # don't abort on any warning
--    sed -i 's,CFLAGS="$CFLAGS -Werror",,' configure.ac
--
--    # Make reboot work, shutdown is not in /sbin on NixOS
--    sed -i 's,/sbin/shutdown,shutdown,' lib/system/systemLinux.c
--
--    # Fix paths to fuse3 (we do not use fuse2 so that is not modified)
--    sed -i 's,/bin/fusermount3,${fuse3}/bin/fusermount3,' vmhgfs-fuse/config.c
--
--    substituteInPlace services/plugins/vix/foundryToolsDaemon.c \
--     --replace "/usr/bin/vmhgfs-fuse" "${placeholder "out"}/bin/vmhgfs-fuse" \
--     --replace "/bin/mount" "${util-linux}/bin/mount"
--  '';
--
--  configureFlags = [
--    "--without-kernel-modules"
--    "--with-udev-rules-dir=${placeholder "out"}/lib/udev/rules.d"
--    "--with-fuse=fuse3"
--  ] ++ lib.optional (!withX) "--without-x";
--
--  enableParallelBuilding = true;
--
--  preConfigure = ''
--    mkdir -p ${placeholder "out"}/lib/udev/rules.d
--  '';
--
--  postInstall = ''
--    wrapProgram "$out/etc/vmware-tools/scripts/vmware/network" \
--      --prefix PATH ':' "${lib.makeBinPath [ iproute2 dbus systemd which ]}"
--    substituteInPlace "$out/lib/udev/rules.d/99-vmware-scsi-udev.rules" --replace "/bin/sh" "${bash}/bin/sh"
--  '';
--
--  meta = with lib; {
--    homepage = "https://github.com/vmware/open-vm-tools";
--    changelog = "https://github.com/vmware/open-vm-tools/releases/tag/stable-${finalAttrs.version}";
--    description = "Set of tools for VMWare guests to improve host-guest interaction";
--    longDescription = ''
--      A set of services and modules that enable several features in VMware products for
--      better management of, and seamless user interactions with, guests.
--    '';
--    license = licenses.gpl2;
--    platforms = [ "x86_64-linux" "i686-linux" "aarch64-linux" ];
--    maintainers = with maintainers; [ joamaki kjeremy ];
--  };
--})
-diff --git a/pkgs/by-name/op/open-vm-tools/package.nix b/pkgs/by-name/op/open-vm-tools/package.nix
-new file mode 100644
-index 000000000000..d660cd64bb34
---- /dev/null
-+++ b/pkgs/by-name/op/open-vm-tools/package.nix
-@@ -0,0 +1,170 @@
-+{
-+  stdenv,
-+  lib,
-+  fetchFromGitHub,
-+  makeWrapper,
-+  autoreconfHook,
-+  bash,
-+  fuse3,
-+  libmspack,
-+  openssl,
-+  pam,
-+  xercesc,
-+  icu,
-+  libdnet,
-+  procps,
-+  libtirpc,
-+  rpcsvc-proto,
-+  libX11,
-+  libXext,
-+  libXinerama,
-+  libXi,
-+  libXrender,
-+  libXrandr,
-+  libXtst,
-+  libxcrypt,
-+  libxml2,
-+  pkg-config,
-+  glib,
-+  gdk-pixbuf-xlib,
-+  gtk3,
-+  gtkmm3,
-+  iproute2,
-+  dbus,
-+  systemd,
-+  which,
-+  libdrm,
-+  udev,
-+  util-linux,
-+  xmlsec,
-+  withX ? true,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "open-vm-tools";
-+  version = "12.4.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "vmware";
-+    repo = "open-vm-tools";
-+    rev = "stable-${finalAttrs.version}";
-+    hash = "sha256-VMnxWKGBgwnkP9eSVm///d6THzzWgUe5kNj/lGVBVlc=";
-+  };
-+
-+  sourceRoot = "${finalAttrs.src.name}/open-vm-tools";
-+
-+  outputs = [
-+    "out"
-+    "dev"
-+  ];
-+
-+  nativeBuildInputs = [
-+    autoreconfHook
-+    makeWrapper
-+    pkg-config
-+  ];
-+
-+  buildInputs =
-+    [
-+      fuse3
-+      glib
-+      icu
-+      libdnet
-+      libdrm
-+      libmspack
-+      libtirpc
-+      libxcrypt
-+      libxml2
-+      openssl
-+      pam
-+      procps
-+      rpcsvc-proto
-+      udev
-+      xercesc
-+      xmlsec
-+    ]
-+    ++ lib.optionals withX [
-+      gdk-pixbuf-xlib
-+      gtk3
-+      gtkmm3
-+      libX11
-+      libXext
-+      libXinerama
-+      libXi
-+      libXrender
-+      libXrandr
-+      libXtst
-+    ];
-+
-+  postPatch = ''
-+    sed -i Makefile.am \
-+      -e 's,etc/vmware-tools,''${prefix}/etc/vmware-tools,'
-+    sed -i scripts/Makefile.am \
-+      -e 's,^confdir = ,confdir = ''${prefix},' \
-+      -e 's,usr/bin,''${prefix}/usr/bin,'
-+    sed -i services/vmtoolsd/Makefile.am \
-+      -e 's,etc/vmware-tools,''${prefix}/etc/vmware-tools,' \
-+      -e 's,$(PAM_PREFIX),''${prefix}/$(PAM_PREFIX),'
-+    sed -i vgauth/service/Makefile.am \
-+      -e 's,/etc/vmware-tools/vgauth/schemas,''${prefix}/etc/vmware-tools/vgauth/schemas,' \
-+      -e 's,$(DESTDIR)/etc/vmware-tools/vgauth.conf,''${prefix}/etc/vmware-tools/vgauth.conf,'
-+
-+    # don't abort on any warning
-+    sed -i 's,CFLAGS="$CFLAGS -Werror",,' configure.ac
-+
-+    # Make reboot work, shutdown is not in /sbin on NixOS
-+    sed -i 's,/sbin/shutdown,shutdown,' lib/system/systemLinux.c
-+
-+    # Fix paths to fuse3 (we do not use fuse2 so that is not modified)
-+    sed -i 's,/bin/fusermount3,${fuse3}/bin/fusermount3,' vmhgfs-fuse/config.c
-+
-+    substituteInPlace services/plugins/vix/foundryToolsDaemon.c \
-+     --replace "/usr/bin/vmhgfs-fuse" "${placeholder "out"}/bin/vmhgfs-fuse" \
-+     --replace "/bin/mount" "${util-linux}/bin/mount"
-+  '';
-+
-+  configureFlags = [
-+    "--without-kernel-modules"
-+    "--with-udev-rules-dir=${placeholder "out"}/lib/udev/rules.d"
-+    "--with-fuse=fuse3"
-+  ] ++ lib.optional (!withX) "--without-x";
-+
-+  enableParallelBuilding = true;
-+
-+  preConfigure = ''
-+    mkdir -p ${placeholder "out"}/lib/udev/rules.d
-+  '';
-+
-+  postInstall = ''
-+    wrapProgram "$out/etc/vmware-tools/scripts/vmware/network" \
-+      --prefix PATH ':' "${
-+        lib.makeBinPath [
-+          iproute2
-+          dbus
-+          systemd
-+          which
-+        ]
-+      }"
-+    substituteInPlace "$out/lib/udev/rules.d/99-vmware-scsi-udev.rules" --replace "/bin/sh" "${bash}/bin/sh"
-+  '';
-+
-+  meta = with lib; {
-+    homepage = "https://github.com/vmware/open-vm-tools";
-+    changelog = "https://github.com/vmware/open-vm-tools/releases/tag/stable-${finalAttrs.version}";
-+    description = "Set of tools for VMWare guests to improve host-guest interaction";
-+    longDescription = ''
-+      A set of services and modules that enable several features in VMware products for
-+      better management of, and seamless user interactions with, guests.
-+    '';
-+    license = licenses.gpl2;
-+    platforms = [
-+      "x86_64-linux"
-+      "i686-linux"
-+      "aarch64-linux"
-+    ];
-+    maintainers = with maintainers; [
-+      joamaki
-+      kjeremy
-+    ];
-+  };
-+})
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index ac8a7d3cce8b..f786ef1ca9a8 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -26878,7 +26878,6 @@ with pkgs;
- 
-   ocf-resource-agents = callPackage ../os-specific/linux/ocf-resource-agents { };
- 
--  open-vm-tools = callPackage ../applications/virtualization/open-vm-tools { };
-   open-vm-tools-headless = open-vm-tools.override { withX = false; };
- 
-   oxtools = callPackage ../os-specific/linux/oxtools { };
+please find below a bug report about the Nix package qdidgidoc: 
+
+## Description
+
+I can not sign any more since the  24.5 update. 
+
+## Error message
+
+Failed to sign container. Please check the access to signing services
+and network settings.
+
+ASiC_E.cpp:371 Failed to sign container.
+Connect.cpp:95 Failed to connect to host: 'dd-at.ria.ee:80'
+DECODER routines:0 error:1E08010C:DECODER routines::unsupported
+BIO routines:0 error:10080002:BIO routines::system lib
+
+## Additional tests
+
+I also checked if I am able to authenticate with https://web-eid.eu/ .
+Both, authentication and singing works.
+
+
+## Diagnostic output
+
+For completeness, here my diagnostics output:
+
+Locale: English / en_US.UTF-8
+
+Application version: 4.5.1.0 (64 bit)
+OS: NixOS 24.05 (Uakari) (x86_64/x86_64)
+CPU: AMD Ryzen 5 PRO 4650U with Radeon Graphics
+Kernel: Linux 6.6.44 #1-NixOS SMP PREEMPT_DYNAMIC Sat Aug 3 06:54:42
+UTC 2024 x86_64
+
+Libraries:
+QT (5.15.14)
+OpenSSL build (OpenSSL 3.0.14 4 Jun 2024)
+OpenSSL current (OpenSSL 3.0.14 4 Jun 2024)
+
+
+Arguments: qdigidoc4
+Library paths: /run/wrappers/lib/qt-
+5.15.14/plugins;/home/getreu/.local/share/flatpak/exports/lib/qt-
+5.15.14/plugins;/var/lib/flatpak/exports/lib/qt-
+5.15.14/plugins;/home/getreu/.nix-profile/lib/qt-
+5.15.14/plugins;/nix/profile/lib/qt-
+5.15.14/plugins;/home/getreu/.local/state/nix/profile/lib/qt-
+5.15.14/plugins;/etc/profiles/per-user/getreu/lib/qt-
+5.15.14/plugins;/nix/var/nix/profiles/default/lib/qt-
+5.15.14/plugins;/run/current-system/sw/lib/qt-
+5.15.14/plugins;/nix/store/h8m7pcd6d20jsx7hn81rsgkq0h884893-qtwayland-
+5.15.14-bin/lib/qt-
+5.15.14/plugins;/nix/store/vc9wklk5w3cskkymp52g7js83my4d9ch-qttools-
+5.15.14-bin/lib/qt-
+5.15.14/plugins;/nix/store/plix80gx31963j2qpsws7rid1gfr6cyn-
+qtdeclarative-5.15.14-bin/lib/qt-
+5.15.14/plugins;/nix/store/h32d5q8ngcy68nddbw5vja3r316s20p3-qtsvg-
+5.15.14-bin/lib/qt-
+5.15.14/plugins;/nix/store/fbddznz5ln765jbl2i2mfnf8h7rkkmd9-qtbase-
+5.15.14-bin/lib/qt-
+5.15.14/plugins;/nix/store/h4li58h9pni11wigz8xldad9kgzc0q3c-qdigidoc-
+4.5.1/bin
+URLs:
+CONFIG_URL: https://id.eesti.ee/config.json
+SID-PROXY-URL: https://dd-sid.ria.ee/v1
+SIDV2-PROXY-URL: https://dd-sid.ria.ee/v1
+SID-SK-URL: https://dd-sid.ria.ee/v1
+SIDV2-SK-URL: https://dd-sid.ria.ee/v1
+MID-PROXY-URL: https://dd-mid.ria.ee/mid-api
+MID-SK-URL: https://dd-mid.ria.ee/mid-api
+RPUUID: is set by default
+TSL_URL: https://ec.europa.eu/tools/lotl/eu-lotl.xml
+TSA_URL: http://dd-at.ria.ee/tsa
+SIVA_URL: https://siva.eesti.ee/V3/validate
+CDOC2:
+CDOC2-DEFAULT: false
+CDOC2-USE-KEYSERVER: true
+CDOC2-DEFAULT-KEYSERVER: ria-test
+
+TSL signing certs:
+Patrick Kremer (Signature)
+European Commission
+European Commission
+JEROEN ARNOLD L RATHE
+APOSTOLOS APLADAS
+CONSTANTIN-ADRIAN CROITORU
+
+TSL cache:
+EE.xml (65)
+eu-lotl-pivot-335.xml (335)
+eu-lotl-pivot-341.xml (341)
+eu-lotl.xml (343)
+g0xdp6w34ric1mdh8g7r0v8h85idkcg1-eu-lotl-pivot-300.xml (300)
+
+Central Configuration:
+
+```
+Smart Card service status: Running
+Smart Card readers:
+Alcor Micro AU9540 00 00 max APDU size 65536
+Reader state: PRESENT, INUSE
+ATR cold - 3BD...
+ATR warm - 3BD...
+AID35: 6a86
+UPDATER_AID: 6a86
+AID_IDEMIA: 9000 (OK)
+ID - 3...
+USB info:
+Bus 001 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 002 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 002 Device 002: ID 5986:2130 Bison Electronics Inc. Integrated
+Camera
+Bus 003 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 004 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 004 Device 002: ID 058f:9540 Alcor Micro Corp. AU9540 Smartcard
+Reader
+Bus 005 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+Bus 006 Device 001: ID 1d6b:0002 Linux Foundation 2.0 root hub
+Bus 006 Device 002: ID 0489:e0cd Foxconn / Hon Hai MediaTek Bluetooth
+Adapter
+Bus 007 Device 001: ID 1d6b:0003 Linux Foundation 3.0 root hub
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334397

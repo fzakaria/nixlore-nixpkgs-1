@@ -1,55 +1,79 @@
 From: "Anthony ROUSSEL" <anthony@roussel.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] cowsay: 3.7.0 -> 3.8.1
-Date: Tue, 13 Aug 2024 19:28:20 +0000
-Message-ID: <334458.patch.960ba4dcf909@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] cowsay: format with nixfmt-rfc-style
+Date: Tue, 13 Aug 2024 19:28:21 +0000
+Message-ID: <334458.patch.0cb6287b21eb@nixpkgs.nixlore.dev>
 In-Reply-To: <334458@nixpkgs.nixlore.dev>
 References: <334458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334458/commits/960ba4dcf90966c628aeb769da301110cd3830f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334458/commits/0cb6287b21eb0e3de118e6528a66f0df91ea289c
 X-GitHub-Login: anthonyroussel
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/cowsay-org/cowsay/releases/tag/v3.8.1
-https://github.com/cowsay-org/cowsay/compare/v3.7.0...v3.8.1
 ---
- pkgs/tools/misc/cowsay/default.nix | 15 +++------------
- 1 file changed, 3 insertions(+), 12 deletions(-)
+ pkgs/tools/misc/cowsay/default.nix | 27 ++++++++++++++++++++-------
+ 1 file changed, 20 insertions(+), 7 deletions(-)
 
 diff --git a/pkgs/tools/misc/cowsay/default.nix b/pkgs/tools/misc/cowsay/default.nix
-index 38a7c3f39867..5888e439a589 100644
+index 5888e439a589..b3a4cd87cb1c 100644
 --- a/pkgs/tools/misc/cowsay/default.nix
 +++ b/pkgs/tools/misc/cowsay/default.nix
-@@ -1,8 +1,8 @@
--{ lib, stdenv, perl, fetchFromGitHub, fetchpatch, makeWrapper, nix-update-script, testers }:
-+{ lib, stdenv, perl, fetchFromGitHub, makeWrapper, nix-update-script, testers }:
+@@ -1,10 +1,21 @@
+-{ lib, stdenv, perl, fetchFromGitHub, makeWrapper, nix-update-script, testers }:
++{
++  lib,
++  fetchFromGitHub,
++  makeWrapper,
++  nix-update-script,
++  perl,
++  stdenv,
++  testers,
++}:
  
  stdenv.mkDerivation (finalAttrs: {
    pname = "cowsay";
--  version = "3.7.0";
-+  version = "3.8.1";
+   version = "3.8.1";
  
-   outputs = [ "out" "man" ];
+-  outputs = [ "out" "man" ];
++  outputs = [
++    "out"
++    "man"
++  ];
  
-@@ -10,18 +10,9 @@ stdenv.mkDerivation (finalAttrs: {
+   src = fetchFromGitHub {
      owner = "cowsay-org";
-     repo = "cowsay";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-t1grmCPQhRgwS64RjEwkK61F2qxxMBKuv0/DzBTnL3s=";
-+    hash = "sha256-4y+k1CzgTFq48g9gCzPTHdQFf3zgGTBm6tZTEXb7uTU=";
+@@ -14,17 +25,16 @@ stdenv.mkDerivation (finalAttrs: {
    };
  
--  patches = [
--    # Install cowthink as a symlink, not a copy
--    # See https://github.com/cowsay-org/cowsay/pull/18
--    (fetchpatch {
--      url = "https://github.com/cowsay-org/cowsay/commit/9e129fa0933cf1837672c97f5ae5ad4a1a10ec11.patch";
--      hash = "sha256-zAYEUAM5MkyMONAl5BXj8hBHRalQVAOdpxgiM+Ewmlw=";
--    })
--  ];
--
    nativeBuildInputs = [ makeWrapper ];
++
    buildInputs = [ perl ];
  
++  makeFlags = [ "prefix=${placeholder "out"}" ];
++
+   postInstall = ''
+     wrapProgram $out/bin/cowsay \
+       --suffix COWPATH : $out/share/cowsay/cows
+   '';
+ 
+-  makeFlags = [
+-    "prefix=${placeholder "out"}"
+-  ];
+-
+   passthru = {
+     updateScript = nix-update-script { };
+     tests.version = testers.testVersion {
+@@ -39,7 +49,10 @@ stdenv.mkDerivation (finalAttrs: {
+     changelog = "https://github.com/cowsay-org/cowsay/releases/tag/v${finalAttrs.version}";
+     license = licenses.gpl3Only;
+     platforms = platforms.all;
+-    maintainers = with maintainers; [ rob anthonyroussel ];
++    maintainers = with maintainers; [
++      rob
++      anthonyroussel
++    ];
+     mainProgram = "cowsay";
+   };
+ })

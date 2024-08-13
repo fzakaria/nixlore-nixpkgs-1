@@ -1,15 +1,25 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "phanirithvij" <phanirithvij@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] haskellPackages.doctest: Skip failing cabal-doctest tests
-Date: Tue, 13 Aug 2024 04:57:38 +0000
-Message-ID: <333379.c2285340851@nixpkgs.nixlore.dev>
-In-Reply-To: <333379@nixpkgs.nixlore.dev>
-References: <333379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] paperless-ngx: 2.11.2 -> 2.11.4
+Date: Tue, 13 Aug 2024 06:02:00 +0000
+Message-ID: <333435.rc1714709820@nixpkgs.nixlore.dev>
+In-Reply-To: <333435.patch.07a9153247d5@nixpkgs.nixlore.dev>
+References: <333435@nixpkgs.nixlore.dev> <333435.patch.07a9153247d5@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333379#issuecomment-2285340851
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333435#discussion_r1714709820
+X-GitHub-Login: phanirithvij
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @cdepillabout.
+> diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
+> @@ -24,13 +24,13 @@
+>  }:
+>  
+>  let
+> -  version = "2.11.2";
+> +  version = "2.11.3";
+
+```suggestion
+  version = "2.11.4";
+```

@@ -1,37 +1,39 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 028/100] incron: passthru nixos test
-Date: Tue, 13 Aug 2024 22:41:08 +0000
-Message-ID: <334491.patch.71a66983ae22@nixpkgs.nixlore.dev>
+Subject: [PATCH 029/100] jackett: passthru nixos test
+Date: Tue, 13 Aug 2024 22:41:09 +0000
+Message-ID: <334491.patch.aa764a034d1a@nixpkgs.nixlore.dev>
 In-Reply-To: <334491@nixpkgs.nixlore.dev>
 References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/71a66983ae222bbc4423231138a808cc6aade162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/aa764a034d1a4c10dfdc75d4af6a99a776c36151
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/system/incron/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/servers/jackett/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/tools/system/incron/default.nix b/pkgs/tools/system/incron/default.nix
-index 5c26235f8452..bf0299de2030 100644
---- a/pkgs/tools/system/incron/default.nix
-+++ b/pkgs/tools/system/incron/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, bash }:
-+{ lib, stdenv, fetchFromGitHub, bash, nixosTests }:
+diff --git a/pkgs/servers/jackett/default.nix b/pkgs/servers/jackett/default.nix
+index 06c1df68e3e2..64ce9873f45f 100644
+--- a/pkgs/servers/jackett/default.nix
++++ b/pkgs/servers/jackett/default.nix
+@@ -5,6 +5,7 @@
+ , dotnetCorePackages
+ , openssl
+ , mono
++, nixosTests
+ }:
  
- stdenv.mkDerivation rec {
-   pname = "incron";
-@@ -27,6 +27,8 @@ stdenv.mkDerivation rec {
-     cp incrond incrontab $out/bin/
+ buildDotnetModule rec {
+@@ -38,6 +39,8 @@ buildDotnetModule rec {
    '';
+   passthru.updateScript = ./updater.sh;
  
-+  passthru.tests = { inherit (nixosTests) incron; };
++  passthru.tests = { inherit (nixosTests) jackett; };
 +
    meta = with lib; {
-     description = "Cron-like daemon which handles filesystem events";
-     homepage = "https://github.com/ar-/incron";
+     description = "API Support for your favorite torrent trackers";
+     homepage = "https://github.com/Jackett/Jackett/";

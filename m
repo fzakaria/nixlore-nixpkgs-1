@@ -1,134 +1,17 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/29] treewide: modernize python packages
-Date: Tue, 13 Aug 2024 16:15:20 +0000
-Message-ID: <334019.c2286631292@nixpkgs.nixlore.dev>
-In-Reply-To: <334019@nixpkgs.nixlore.dev>
-References: <334019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] lib.meta.licensesSpdx: mapping from SPDX ID to compatible licenses
+Date: Tue, 13 Aug 2024 16:23:57 +0000
+Message-ID: <333953.c2286647164@nixpkgs.nixlore.dev>
+In-Reply-To: <333953@nixpkgs.nixlore.dev>
+References: <333953@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334019#issuecomment-2286631292
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333953#issuecomment-2286647164
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334019` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+If we could go back in time, I might prefer `lib.licenses-spdx` over the function.
 
-  116 packages built:
-
-- python311Packages.hydrus-api
-- python311Packages.hydrus-api.dist
-- python311Packages.imagecorruptions
-- python311Packages.imagecorruptions.dist
-- python311Packages.imantics
-- python311Packages.imantics.dist
-- python311Packages.jupyter-c-kernel
-- python311Packages.jupyter-c-kernel.dist
-- python311Packages.jupyterhub-systemdspawner
-- python311Packages.jupyterhub-systemdspawner.dist
-- python311Packages.jupyterlab-execute-time
-- python311Packages.jupyterlab-execute-time.dist
-- python311Packages.karton-autoit-ripper
-- python311Packages.karton-autoit-ripper.dist
-- python311Packages.karton-classifier
-- python311Packages.karton-classifier.dist
-- python311Packages.keyring-pass
-- python311Packages.keyring-pass.dist
-- python311Packages.keyrings-cryptfile
-- python311Packages.keyrings-cryptfile.dist
-- python311Packages.kneed
-- python311Packages.kneed.dist
-- python311Packages.libais
-- python311Packages.libais.dist
-- python311Packages.libpurecool
-- python311Packages.libpurecool.dist
-- python311Packages.limnoria
-- python311Packages.limnoria.dist
-- python311Packages.markdown-macros
-- python311Packages.markdown-macros.dist
-- python311Packages.marshmallow-polyfield
-- python311Packages.marshmallow-polyfield.dist
-- python311Packages.matplotlib-sixel
-- python311Packages.matplotlib-sixel.dist
-- python311Packages.mayim
-- python311Packages.mayim.dist
-- python311Packages.mesonpep517
-- python311Packages.mesonpep517.dist
-- python311Packages.mkdocs-jupyter
-- python311Packages.mkdocs-jupyter.dist
-- python311Packages.mlrose
-- python311Packages.mlrose.dist
-- python311Packages.monai-deploy
-- python311Packages.monai-deploy.dist
-- python311Packages.nameko
-- python311Packages.nameko.dist
-- python311Packages.niworkflows
-- python311Packages.niworkflows.dist
-- python311Packages.nix-kernel
-- python311Packages.nix-kernel.dist
-- python311Packages.packet-python
-- python311Packages.packet-python.dist
-- python311Packages.pglast
-- python311Packages.pglast.dist
-- python311Packages.pika-pool
-- python311Packages.pika-pool.dist
-- python311Packages.podcats
-- python311Packages.podcats.dist
-- python312Packages.hydrus-api
-- python312Packages.hydrus-api.dist
-- python312Packages.imagecorruptions
-- python312Packages.imagecorruptions.dist
-- python312Packages.imantics
-- python312Packages.imantics.dist
-- python312Packages.jupyter-c-kernel
-- python312Packages.jupyter-c-kernel.dist
-- python312Packages.jupyterhub-systemdspawner
-- python312Packages.jupyterhub-systemdspawner.dist
-- python312Packages.jupyterlab-execute-time
-- python312Packages.jupyterlab-execute-time.dist
-- python312Packages.karton-autoit-ripper
-- python312Packages.karton-autoit-ripper.dist
-- python312Packages.karton-classifier
-- python312Packages.karton-classifier.dist
-- python312Packages.keyring-pass
-- python312Packages.keyring-pass.dist
-- python312Packages.keyrings-cryptfile
-- python312Packages.keyrings-cryptfile.dist
-- python312Packages.kneed
-- python312Packages.kneed.dist
-- python312Packages.libais
-- python312Packages.libais.dist
-- python312Packages.libpurecool
-- python312Packages.libpurecool.dist
-- python312Packages.limnoria
-- python312Packages.limnoria.dist
-- python312Packages.markdown-macros
-- python312Packages.markdown-macros.dist
-- python312Packages.marshmallow-polyfield
-- python312Packages.marshmallow-polyfield.dist
-- python312Packages.matplotlib-sixel
-- python312Packages.matplotlib-sixel.dist
-- python312Packages.mayim
-- python312Packages.mayim.dist
-- python312Packages.mesonpep517
-- python312Packages.mesonpep517.dist
-- python312Packages.mkdocs-jupyter
-- python312Packages.mkdocs-jupyter.dist
-- python312Packages.mlrose
-- python312Packages.mlrose.dist
-- python312Packages.monai-deploy
-- python312Packages.monai-deploy.dist
-- python312Packages.nameko
-- python312Packages.nameko.dist
-- python312Packages.niworkflows
-- python312Packages.niworkflows.dist
-- python312Packages.nix-kernel
-- python312Packages.nix-kernel.dist
-- python312Packages.packet-python
-- python312Packages.packet-python.dist
-- python312Packages.pglast
-- python312Packages.pglast.dist
-- python312Packages.pika-pool
-- python312Packages.pika-pool.dist
-- python312Packages.podcats
-- python312Packages.podcats.dist
+@infinisil Is there an idiomatic approach in Nixpkgs when referencing an attribute set mapping?

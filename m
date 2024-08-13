@@ -1,30 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] python312Packages.proxy-py: disable failing test
-Date: Tue, 13 Aug 2024 15:21:43 +0000
-Message-ID: <334412.patch.73e448164887@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] python312Packages.aiohttp-fast-zlib: 0.1.1 -> 0.1.1
+Date: Tue, 13 Aug 2024 15:21:44 +0000
+Message-ID: <334412.patch.ae24278745ed@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/73e448164887d069e6586fc0c02f03885757f5af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/ae24278745eda31a5960bc3a4a7ec151c6394168
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/bdraco/aiohttp-fast-zlib/blob/v0.1.1/CHANGELOG.md
 ---
- pkgs/development/python-modules/proxy-py/default.nix | 1 +
- 1 file changed, 1 insertion(+)
+ pkgs/development/python-modules/aiohttp-fast-zlib/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/proxy-py/default.nix b/pkgs/development/python-modules/proxy-py/default.nix
-index aa940d50ed01..c15880933905 100644
---- a/pkgs/development/python-modules/proxy-py/default.nix
-+++ b/pkgs/development/python-modules/proxy-py/default.nix
-@@ -76,6 +76,7 @@ buildPythonPackage rec {
-     "web_server"
-     # Location is not writable
-     "test_gen_csr"
-+    "test_gen_public_key"
-     # Tests run into a timeout
-     "integration"
-   ];
+diff --git a/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix b/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
+index e320648df3c7..3cea7804918e 100644
+--- a/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
++++ b/pkgs/development/python-modules/aiohttp-fast-zlib/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "aiohttp-fast-zlib";
+-  version = "0.1.0";
++  version = "0.1.1";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "bdraco";
+     repo = "aiohttp-fast-zlib";
+     rev = "v${version}";
+-    hash = "sha256-nR/0hVe5zAhLXu+kBOBH+whIjUV44c5yuNOj+Zl+eFo=";
++    hash = "sha256-uPmttfEiWmEtQrBZYwiSjLTMmXhZ0MmaAQJMXTSQj+U=";
+   };
+ 
+   postPatch = ''

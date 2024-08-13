@@ -1,37 +1,15 @@
-From: "Titaniumtown" <Titaniumtown@users.noreply.github.com>
+From: "xrelkd" <xrelkd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_ALVR_20.6.1_=E2=86=92_20.9.1?=
-Date: Tue, 13 Aug 2024 06:06:21 +0000
-Message-ID: <334314@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wit-bindgen: 0.29.0 -> 0.30.0
+Date: Tue, 13 Aug 2024 06:07:27 +0000
+Message-ID: <334306.c2285406809@nixpkgs.nixlore.dev>
+In-Reply-To: <334306@nixpkgs.nixlore.dev>
+References: <334306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334314
-X-GitHub-Login: Titaniumtown
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334306#issuecomment-2285406809
+X-GitHub-Login: xrelkd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: ALVR
-- Latest released version: 20.9.1
-
-- Current version on the unstable channel: 20.6.1
-- Current version on the stable/release channel: 20.6.1
-
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-
-@PassiveLemon
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/334314
+@NixOS/nixpkgs-merge-bot merge

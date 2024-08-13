@@ -1,54 +1,49 @@
-From: =?utf-8?q?Christina_S=C3=B8rensen?= <christina@cafkafk.com>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] kubernetes: 1.30.2 -> 1.31.0
-Date: Tue, 13 Aug 2024 15:31:41 +0000
-Message-ID: <334417.patch.31321be124c9@nixpkgs.nixlore.dev>
-In-Reply-To: <334417@nixpkgs.nixlore.dev>
-References: <334417@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] hop-cli: remove pkg
+Date: Tue, 13 Aug 2024 15:32:53 +0000
+Message-ID: <334418@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334417/commits/31321be124c9c3889b5b5f0f80fd6825e60c8d2d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334418
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Updates feature gate tests to feature gates introduces in 1.31, assuming
-they'll be around for a while.
----
- nixos/tests/kubernetes/base.nix                             | 2 +-
- pkgs/applications/networking/cluster/kubernetes/default.nix | 4 ++--
- 2 files changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/nixos/tests/kubernetes/base.nix b/nixos/tests/kubernetes/base.nix
-index c75610723ea4..870142017a31 100644
---- a/nixos/tests/kubernetes/base.nix
-+++ b/nixos/tests/kubernetes/base.nix
-@@ -62,7 +62,7 @@ let
-                 # NOTE: what featureGates are useful for testing might change in
-                 # the future, see link below to find new ones
-                 # https://kubernetes.io/docs/reference/command-line-tools-reference/feature-gates/
--                featureGates = {CPUManager = true; AppArmor= false;};
-+                featureGates = {AnonymousAuthConfigurableEndpoints = true; ConsistentListFromCache = false;};
-                 masterAddress = "${masterName}.${config.networking.domain}";
-               };
-             }
-diff --git a/pkgs/applications/networking/cluster/kubernetes/default.nix b/pkgs/applications/networking/cluster/kubernetes/default.nix
-index 08823ff29b0b..8fbeda219ad6 100644
---- a/pkgs/applications/networking/cluster/kubernetes/default.nix
-+++ b/pkgs/applications/networking/cluster/kubernetes/default.nix
-@@ -20,13 +20,13 @@
- 
- buildGoModule rec {
-   pname = "kubernetes";
--  version = "1.30.2";
-+  version = "1.31.0";
- 
-   src = fetchFromGitHub {
-     owner = "kubernetes";
-     repo = "kubernetes";
-     rev = "v${version}";
--    hash = "sha256-cxWltHCwb01QsIRSieXwYtImrSfvJLBhN3VIJkxOzX8=";
-+    hash = "sha256-Oy638nIuz2xWVvMGWHUeI4T7eycXIfT+XHp0U7h8G9w=";
-   };
- 
-   vendorHash = null;
+hop.io has been shutdown, and so this CLI is no longer functional
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334418
+base-commit: 6bf2a1180b788ff167d10ea61284b38e44b059c3

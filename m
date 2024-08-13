@@ -1,41 +1,48 @@
-From: "Panakotta00" <panakotta00@gmail.com>
+From: "sith-lord-vader" <sith-lord-vader@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] sdrpp: Fix SoapySDR dependency
-Date: Tue, 13 Aug 2024 13:17:05 +0000
-Message-ID: <334384.patch.c206b4a28be2@nixpkgs.nixlore.dev>
-In-Reply-To: <334384@nixpkgs.nixlore.dev>
-References: <334384@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.pymssql: init at 2.3.0
+Date: Tue, 13 Aug 2024 13:17:12 +0000
+Message-ID: <334385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334384/commits/c206b4a28be2d18de12609f2f840bace1bf6ad57
-X-GitHub-Login: Panakotta00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334385
+X-GitHub-Login: sith-lord-vader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the SoapySDR dependency of SDR++ to use the package `soapysdr-with-plugins` which follows correct usage of SoapySDR.
----
- pkgs/applications/radio/sdrpp/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
+Added the ***[pymssql](https://github.com/pymssql/pymssql)*** Python package to nixpkgs.
 
-diff --git a/pkgs/applications/radio/sdrpp/default.nix b/pkgs/applications/radio/sdrpp/default.nix
-index 1ae5c028d28e..3ce8f1f7f4ff 100644
---- a/pkgs/applications/radio/sdrpp/default.nix
-+++ b/pkgs/applications/radio/sdrpp/default.nix
-@@ -13,7 +13,7 @@
- , rtl_sdr_source ? true, rtl-sdr-osmocom, libusb1  # osmocom better w/ rtlsdr v4
- , rtl_tcp_source ? true
- , sdrplay_source ? false, sdrplay
--, soapy_source ? true, soapysdr
-+, soapy_source ? true, soapysdr-with-plugins
- , spyserver_source ? true
- , usrp_source	? false, uhd, boost
- 
-@@ -79,7 +79,7 @@ stdenv.mkDerivation rec {
-     ++ lib.optional limesdr_source limesuite
-     ++ lib.optionals rtl_sdr_source [ rtl-sdr-osmocom libusb1 ]
-     ++ lib.optional sdrplay_source sdrplay
--    ++ lib.optional soapy_source soapysdr
-+    ++ lib.optional soapy_source soapysdr-with-plugins
-     ++ lib.optionals plutosdr_source [ libiio libad9361 ]
-     ++ lib.optionals usrp_source [ uhd boost ]
-     ++ lib.optional audio_sink rtaudio
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [x] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334385
+base-commit: 8ac49328a86116d9a4917baf828328dec594cd7d

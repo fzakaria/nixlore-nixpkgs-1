@@ -1,39 +1,41 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] webos.novacomd: passthru nixos test
-Date: Tue, 13 Aug 2024 22:42:07 +0000
-Message-ID: <334491.patch.e8fb1e854663@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] workout-tracker: passthru nixos test
+Date: Tue, 13 Aug 2024 22:42:08 +0000
+Message-ID: <334491.patch.0745bcce0113@nixpkgs.nixlore.dev>
 In-Reply-To: <334491@nixpkgs.nixlore.dev>
 References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/e8fb1e8546633af83fdcebaa855178b403a926f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/0745bcce0113c6f29b488f5a9550f46630d2b78f
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/mobile/webos/novacomd.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/by-name/wo/workout-tracker/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/mobile/webos/novacomd.nix b/pkgs/development/mobile/webos/novacomd.nix
-index 390b201d93c6..7095dbaf9dfa 100644
---- a/pkgs/development/mobile/webos/novacomd.nix
-+++ b/pkgs/development/mobile/webos/novacomd.nix
-@@ -1,6 +1,7 @@
- { lib, stdenv,
- fetchFromGitHub, fetchpatch,
- webos, cmake, pkg-config,
-+nixosTests,
- libusb-compat-0_1 }:
+diff --git a/pkgs/by-name/wo/workout-tracker/package.nix b/pkgs/by-name/wo/workout-tracker/package.nix
+index 349048008769..533f85a3f4a3 100644
+--- a/pkgs/by-name/wo/workout-tracker/package.nix
++++ b/pkgs/by-name/wo/workout-tracker/package.nix
+@@ -3,6 +3,7 @@
+   buildGoModule,
+   fetchFromGitHub,
+   nix-update-script,
++  nixosTests,
+   ...
+ }:
  
- stdenv.mkDerivation rec {
-@@ -36,6 +37,8 @@ stdenv.mkDerivation rec {
+@@ -21,6 +22,10 @@ buildGoModule rec {
  
-   cmakeFlags = [ "-DWEBOS_TARGET_MACHINE_IMPL=host" ];
+   passthru.updateScript = nix-update-script { };
  
-+  passthru.tests = { inherit (nixosTests) novacomd; };
++  passthru.tests = {
++    inherit (nixosTests) workout-tracker;
++  };
 +
-   meta = with lib; {
-     description = "Daemon for communicating with WebOS devices";
-     mainProgram = "novacomd";
+   meta = {
+     changelog = "https://github.com/jovandeginste/workout-tracker/releases/tag/v${version}";
+     description = "Workout tracking web application for personal use";

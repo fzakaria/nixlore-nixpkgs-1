@@ -1,95 +1,64 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "Emily Trau" <emily@downunderctf.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 066/100] discord: add darwin to disable-breaking-updates.py
-Date: Tue, 13 Aug 2024 16:04:35 +0000
-Message-ID: <334423.patch.60d00beca0ac@nixpkgs.nixlore.dev>
+Subject: [PATCH 067/100] gowall: init at 0.1.5
+Date: Tue, 13 Aug 2024 16:04:36 +0000
+Message-ID: <334423.patch.146b61c4152f@nixpkgs.nixlore.dev>
 In-Reply-To: <334423@nixpkgs.nixlore.dev>
 References: <334423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423/commits/60d00beca0ac7985f553088f7c67b6c806c60efe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423/commits/146b61c4152fdab934cc67977b2d95e344db2997
 X-GitHub-Login: Gordon-BP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 7421ff3aa29d1a7da7bf0302b9e640cab064fb67)
+(cherry picked from commit de378c8df8276d7da4c5ae9427451f904cf542e3)
 ---
- .../instant-messengers/discord/darwin.nix     | 20 +++++++++++++++++--
- .../discord/disable-breaking-updates.py       | 17 +++++++++++-----
- 2 files changed, 30 insertions(+), 7 deletions(-)
+ pkgs/by-name/go/gowall/package.nix | 38 ++++++++++++++++++++++++++++++
+ 1 file changed, 38 insertions(+)
+ create mode 100644 pkgs/by-name/go/gowall/package.nix
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/darwin.nix b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-index c6f901639693..aff995a1cee4 100644
---- a/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/darwin.nix
-@@ -1,8 +1,21 @@
--{ pname, version, src, meta, stdenv, binaryName, desktopName, lib, undmg, makeWrapper, writeScript
-+{ pname, version, src, meta, stdenv, binaryName, desktopName, lib, undmg, makeWrapper, writeScript, python3, runCommand
- , branch
- , withOpenASAR ? false, openasar
- , withVencord ? false, vencord }:
- 
-+let
-+  disableBreakingUpdates = runCommand "disable-breaking-updates.py"
-+    {
-+      pythonInterpreter = "${python3.interpreter}";
-+      configDirName = lib.toLower binaryName;
-+      meta.mainProgram = "disable-breaking-updates.py";
-+    } ''
-+    mkdir -p $out/bin
-+    cp ${./disable-breaking-updates.py} $out/bin/disable-breaking-updates.py
-+    substituteAllInPlace $out/bin/disable-breaking-updates.py
-+    chmod +x $out/bin/disable-breaking-updates.py
+diff --git a/pkgs/by-name/go/gowall/package.nix b/pkgs/by-name/go/gowall/package.nix
+new file mode 100644
+index 000000000000..f84635e6879a
+--- /dev/null
++++ b/pkgs/by-name/go/gowall/package.nix
+@@ -0,0 +1,38 @@
++{
++  lib,
++  stdenv,
++  buildGoModule,
++  fetchFromGitHub,
++  installShellFiles,
++}:
++
++buildGoModule rec {
++  pname = "gowall";
++  version = "0.1.5";
++
++  src = fetchFromGitHub {
++    owner = "Achno";
++    repo = "gowall";
++    rev = "v${version}";
++    hash = "sha256-4h7vRu1aqCGccKx2UiLSFNloqf22QUml4BHkKzzdwYA=";
++  };
++
++  vendorHash = "sha256-jNx4ehew+IBx7M6ey/rT0vb53+9OBVYSEDJv8JWfZIw=";
++
++  nativeBuildInputs = [ installShellFiles ];
++  postInstall = lib.optionalString (stdenv.buildPlatform.canExecute stdenv.hostPlatform) ''
++    installShellCompletion --cmd gowall \
++      --bash <($out/bin/gowall completion bash) \
++      --fish <($out/bin/gowall completion fish) \
++      --zsh <($out/bin/gowall completion zsh)
 +  '';
-+in
- stdenv.mkDerivation {
-   inherit pname version src meta;
- 
-@@ -18,7 +31,8 @@ stdenv.mkDerivation {
- 
-     # wrap executable to $out/bin
-     mkdir -p $out/bin
--    makeWrapper "$out/Applications/${desktopName}.app/Contents/MacOS/${binaryName}" "$out/bin/${binaryName}"
-+    makeWrapper "$out/Applications/${desktopName}.app/Contents/MacOS/${binaryName}" "$out/bin/${binaryName}" \
-+      --run ${lib.getExe disableBreakingUpdates}
- 
-     runHook postInstall
-   '';
-@@ -33,6 +47,8 @@ stdenv.mkDerivation {
-   '';
- 
-   passthru = {
-+    # make it possible to run disableBreakingUpdates standalone
-+    inherit disableBreakingUpdates;
-     updateScript = writeScript "discord-update-script" ''
-       #!/usr/bin/env nix-shell
-       #!nix-shell -i bash -p curl gnugrep common-updater-scripts
-diff --git a/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py b/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
-index fca1b7694173..a7ffd8405ad6 100644
---- a/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
-+++ b/pkgs/applications/networking/instant-messengers/discord/disable-breaking-updates.py
-@@ -17,12 +17,19 @@ import os
- import sys
- from pathlib import Path
- 
--XDG_CONFIG_HOME = os.environ.get("XDG_CONFIG_HOME") or os.path.join(
--    os.path.expanduser("~"), ".config"
--)
-+config_home = {
-+    "darwin": os.path.join(os.path.expanduser("~"), "Library", "Application Support"),
-+    "linux": os.environ.get("XDG_CONFIG_HOME") or os.path.join(os.path.expanduser("~"), ".config")
-+}.get(sys.platform, None)
- 
--settings_path = Path(f"{XDG_CONFIG_HOME}/@configDirName@/settings.json")
--settings_path_temp = Path(f"{XDG_CONFIG_HOME}/@configDirName@/settings.json.tmp")
-+if config_home is None:
-+    print("[Nix] Unsupported operating system.")
-+    sys.exit(1)
 +
-+config_dir_name = "@configDirName@".replace(" ", "") if sys.platform == "darwin" else "@configDirName@"
-+
-+settings_path = Path(f"{config_home}/{config_dir_name}/settings.json")
-+settings_path_temp = Path(f"{config_home}/{config_dir_name}/settings.json.tmp")
- 
- if os.path.exists(settings_path):
-     with settings_path.open(encoding="utf-8") as settings_file:
++  meta = {
++    changelog = "https://github.com/Achno/gowall/releases/tag/v${version}";
++    description = "Tool to convert a Wallpaper's color scheme / palette";
++    homepage = "https://github.com/Achno/gowall";
++    license = lib.licenses.mit;
++    mainProgram = "gowall";
++    maintainers = with lib.maintainers; [ emilytrau ];
++  };
++}

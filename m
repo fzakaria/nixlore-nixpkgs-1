@@ -1,15 +1,34 @@
-From: "nixupp" <nixupp@users.noreply.github.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] Merge pull request #332439 from NixOS/backport-332324-to-release-24.05
-Date: Tue, 13 Aug 2024 10:30:44 +0000
-Message-ID: <334351.patch.ddb545d74fca@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] linux_xanmod: 6.6.43 -> 6.6.44
+Date: Tue, 13 Aug 2024 10:30:45 +0000
+Message-ID: <334351.patch.20aec8b8cab9@nixpkgs.nixlore.dev>
 In-Reply-To: <334351@nixpkgs.nixlore.dev>
 References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/ddb545d74fca0faec659cf7dcd95f83529f976a2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/20aec8b8cab984fee13c30e45c1e29097362c260
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ddb545d74fca0faec659cf7dcd95f83529f976a2 is a merge and has no patch of its own.]
+(cherry picked from commit 5a4fee62f89d26f4695f827fa1cb8ca8eb2ecbfc)
+---
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 06f909c59cda..249e6170a4f2 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -6,8 +6,8 @@ let
+   # NOTE: When updating these, please also take a look at the changes done to
+   # kernel config in the xanmod version commit
+   ltsVariant = {
+-    version = "6.6.43";
+-    hash = "sha256-4o8qdAkqFjlRFS2k2zW9weSB1JQ5BFuDdcv26v9qYoA=";
++    version = "6.6.44";
++    hash = "sha256-kRMx0NVZNZ0xcEq+Bg9NkzHgRCnblbamxLKUbzfp6h0=";
+     variant = "lts";
+   };
+ 

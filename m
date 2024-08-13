@@ -1,15 +1,26 @@
-From: "r-vdp" <r-vdp@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] treewide: avoid dashes in specialisation names
-Date: Tue, 13 Aug 2024 13:07:39 +0000
-Message-ID: <334379.c2286216962@nixpkgs.nixlore.dev>
-In-Reply-To: <334379@nixpkgs.nixlore.dev>
-References: <334379@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.proxmoxer: 2.0.1 -> 2.1.0
+Date: Tue, 13 Aug 2024 13:08:29 +0000
+Message-ID: <334378.c2286217650@nixpkgs.nixlore.dev>
+In-Reply-To: <334378@nixpkgs.nixlore.dev>
+References: <334378@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334379#issuecomment-2286216962
-X-GitHub-Login: r-vdp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334378#issuecomment-2286217650
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@OfBorg test switchTest activation-etc-overlay-mutable activation-etc-overlay-mutable caddy initrd-luks-empty-passphrase systemd-initrd-luks-fido2 systemd-initrd-btrfs-raid systemd-initrd-luks-keyfile systemd-initrd-luks-password systemd-sysusers-immutable systemd-sysusers-mutable taskserver thanos
+Result of `nixpkgs-review pr 334378` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- prometheus-pve-exporter
+- prometheus-pve-exporter.dist
+- proxmove
+- proxmove.dist
+- python311Packages.proxmoxer
+- python311Packages.proxmoxer.dist
+- python312Packages.proxmoxer
+- python312Packages.proxmoxer.dist

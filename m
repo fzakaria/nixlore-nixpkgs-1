@@ -1,15 +1,17 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] npiet: add tests, cleanup
-Date: Tue, 13 Aug 2024 10:38:35 +0000
-Message-ID: <333766.merged.1723545515@nixpkgs.nixlore.dev>
-In-Reply-To: <333766@nixpkgs.nixlore.dev>
-References: <333766@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-ce: init at 7.0.12
+Date: Tue, 13 Aug 2024 10:39:16 +0000
+Message-ID: <333623.rc1715072961@nixpkgs.nixlore.dev>
+In-Reply-To: <333623.rc1715061585@nixpkgs.nixlore.dev>
+References: <333623@nixpkgs.nixlore.dev> <333623.rc1715061585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333766
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333623#discussion_r1715072961
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 102b1152a6ea69f4be9d66bde3cb3141d5642b6c.
+> diff --git a/pkgs/by-name/mo/mongodb-ce-bin/package.nix b/pkgs/by-name/mo/mongodb-ce-bin/package.nix
+
+Maybe you should get in sync with @emilazy who advised me to add the `-bin` suffix in https://github.com/NixOS/nixpkgs/pull/333623#issuecomment-2282206858

@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] home-assistant: support imgw_pib component
-Date: Tue, 13 Aug 2024 00:36:19 +0000
-Message-ID: <334239.merged.1723509379@nixpkgs.nixlore.dev>
-In-Reply-To: <334239@nixpkgs.nixlore.dev>
-References: <334239@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] hyprlandPlugins.hypr-dynamic-cursors: 0-unstable-2024-07-06 -> 0-unstable-2024-08-01
+Date: Tue, 13 Aug 2024 00:36:30 +0000
+Message-ID: <334186.merged.1723509390@nixpkgs.nixlore.dev>
+In-Reply-To: <334186@nixpkgs.nixlore.dev>
+References: <334186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334239
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334186
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-next as fdb51ab3fbfd6000e91e4615220025177777bce8.
+Merged into master as fff01c2f44388f44807177caea95a65c92196d14.

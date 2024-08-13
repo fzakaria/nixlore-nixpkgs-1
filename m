@@ -1,16 +1,17 @@
-From: "robsliwi" <robsliwi@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] buildPgrxExtension: avoid empty RUSTFLAGS
-Date: Tue, 13 Aug 2024 11:32:44 +0000
-Message-ID: <333982.c2286022204@nixpkgs.nixlore.dev>
-In-Reply-To: <333982@nixpkgs.nixlore.dev>
-References: <333982@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-ce: init at 7.0.12
+Date: Tue, 13 Aug 2024 12:12:16 +0000
+Message-ID: <333623.rc1715188751@nixpkgs.nixlore.dev>
+In-Reply-To: <333623.rc1715061585@nixpkgs.nixlore.dev>
+References: <333623@nixpkgs.nixlore.dev> <333623.rc1715061585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333982#issuecomment-2286022204
-X-GitHub-Login: robsliwi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333623#discussion_r1715188751
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Can verify, https://github.com/NixOS/nixpkgs/commit/2a13929e1f191b3690dd2f2db13098b04adb9043 broke build of some extensions on our end.
-This commit let us build them again.
+> diff --git a/pkgs/by-name/mo/mongodb-ce-bin/package.nix b/pkgs/by-name/mo/mongodb-ce-bin/package.nix
+
+So do we have a consensus here?

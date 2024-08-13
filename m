@@ -1,27 +1,19 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] fetchPypiLegacy: pass NETRC via impureEnvVars if inPureEval
-Date: Tue, 13 Aug 2024 13:44:38 +0000
-Message-ID: <334059.rc1715320674@nixpkgs.nixlore.dev>
-In-Reply-To: <334059.patch.482a26382fc8@nixpkgs.nixlore.dev>
-References: <334059@nixpkgs.nixlore.dev> <334059.patch.482a26382fc8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] screenly-cli: 0.2.7 -> 0.2.8
+Date: Tue, 13 Aug 2024 13:44:59 +0000
+Message-ID: <334390.c2286294911@nixpkgs.nixlore.dev>
+In-Reply-To: <334390@nixpkgs.nixlore.dev>
+References: <334390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334059#discussion_r1715320674
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334390#issuecomment-2286294911
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/fetchpypilegacy/default.nix b/pkgs/build-support/fetchpypilegacy/default.nix
-> @@ -18,28 +33,31 @@
-> [...]
-> -    outputHashMode = "flat";
-> -    # if hash is empty select a default algo to let nix propose the actual hash.
-> -    outputHashAlgo = if hash == "" then "sha256" else null;
-> -    outputHash = hash;
-> -    NETRC = netrc_file;
-> -  }
-> -  // (lib.optionalAttrs (name != null) {inherit name;}))
-> +assert urls' != [ ];
+Result of `nixpkgs-review pr 334390` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Future: use lib.assertMsg to integrate the comment into the guidance.
+  1 package built:
+
+- screenly-cli

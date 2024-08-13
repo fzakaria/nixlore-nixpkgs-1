@@ -1,37 +1,61 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Tobias Poschwatta" <tp@fonz.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 082/100] trafficserver: 9.2.4 -> 9.2.5
-Date: Tue, 13 Aug 2024 10:30:39 +0000
-Message-ID: <334351.patch.50e3d02a4697@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] duff: 2014-07-03 -> 2024-02-16
+Date: Tue, 13 Aug 2024 10:30:40 +0000
+Message-ID: <334351.patch.4ca4fbccad71@nixpkgs.nixlore.dev>
 In-Reply-To: <334351@nixpkgs.nixlore.dev>
 References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/50e3d02a46978933462fe7fee3ea2df19400dd80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/4ca4fbccad71b5b6bc3a86f211a77db7c224a9f9
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 616338ffeecd363913fd1bd598e0c6dcb3e38397)
----
- pkgs/servers/http/trafficserver/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This updates duff to the latest commit, removing links to a now
+hostile domain.
 
-diff --git a/pkgs/servers/http/trafficserver/default.nix b/pkgs/servers/http/trafficserver/default.nix
-index 3a12a34c93f5..927ee7246c31 100644
---- a/pkgs/servers/http/trafficserver/default.nix
-+++ b/pkgs/servers/http/trafficserver/default.nix
-@@ -49,11 +49,11 @@
+(cherry picked from commit c5daea8c9783f40240013e0a52a6de55d16fc70e)
+---
+ pkgs/tools/filesystems/duff/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
+
+diff --git a/pkgs/tools/filesystems/duff/default.nix b/pkgs/tools/filesystems/duff/default.nix
+index 4c6f3caff79a..1059f89ea5d3 100644
+--- a/pkgs/tools/filesystems/duff/default.nix
++++ b/pkgs/tools/filesystems/duff/default.nix
+@@ -2,13 +2,11 @@
  
- stdenv.mkDerivation rec {
-   pname = "trafficserver";
--  version = "9.2.4";
-+  version = "9.2.5";
+ stdenv.mkDerivation {
+   pname = "duff";
+-  # The last release (0.5.2) is more than 2 years old and lacks features like -D,
+-  # limiting its usefulness. Upstream appears comatose if not dead.
+-  version = "2014-07-03";
++  version = "2024-02-16";
  
-   src = fetchzip {
-     url = "mirror://apache/trafficserver/trafficserver-${version}.tar.bz2";
--    hash = "sha256-oB3Wv4F6d0+lT1zIDUemgOJzwj+9Nz3uTklkXiWTBKg=";
-+    hash = "sha256-RwhTI31LyupkAbXHsNrjcJqUjVoVpX3/2Ofxl2NdasU=";
+   src = fetchFromGitHub {
+-    sha256 = "1k2dx38pjzc5d624vw1cs5ipj9fprsm5vqv55agksc29m63lswnx";
+-    rev = "f26d4837768b062a3f98fa075c791d9c8a0bb75c";
++    sha256 = "9lS4th+qeglsoA+1s45uEE2UGmlE3YtSy4/uGqWKU/k=";
++    rev = "c1baefa4f4d5cefbbbc7bfefc0c18356752c8a1b";
+     repo = "duff";
+     owner = "elmindreda";
    };
+@@ -23,6 +21,8 @@ stdenv.mkDerivation {
+     ./gettextize
+     sed 's@po/Makefile.in\( .*\)po/Makefile.in@po/Makefile.in \1@' \
+       -i configure.ac
++    # src/main.c is utf8, not ascii
++    sed '/^XGETTEXT_OPTIONS =/ s,$, --from-code=utf-8,' -i po/Makevars
+   '';
  
-   # NOTE: The upstream README indicates that flex is needed for some features,
+   enableParallelBuilding = true;
+@@ -34,7 +34,7 @@ stdenv.mkDerivation {
+       Duff is a Unix command-line utility for quickly finding duplicates in
+       a given set of files.
+     '';
+-    homepage = "https://duff.dreda.org/";
++    homepage = "https://github.com/elmindreda/duff";
+     license = licenses.zlib;
+     platforms = platforms.all;
+   };

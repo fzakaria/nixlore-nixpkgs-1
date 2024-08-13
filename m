@@ -1,51 +1,75 @@
-From: "RoyDubnium" <RoyDubnium@users.noreply.github.com>
+From: "RoyDubnium" <72664566+RoyDubnium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] qdiskinfo: init at 0.2
-Date: Tue, 13 Aug 2024 13:20:52 +0000
-Message-ID: <334388@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] qdiskinfo: init at 0.2
+Date: Tue, 13 Aug 2024 13:20:53 +0000
+Message-ID: <334388.patch.a1553e1c2753@nixpkgs.nixlore.dev>
+In-Reply-To: <334388@nixpkgs.nixlore.dev>
+References: <334388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334388
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334388/commits/a1553e1c2753c418ccbfde68c969510e43056675
 X-GitHub-Login: RoyDubnium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A native linux alternative to CrystalDiskInfo. Provides SMART information about ATA and NVMe drives.
-https://github.com/edisionnano/QDiskInfo
-
-Resubmit of #325304
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/qd/qdiskinfo/package.nix | 50 +++++++++++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/qd/qdiskinfo/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334388
-base-commit: 277791ce4807886384b39174ee883ad39dd285b0
+diff --git a/pkgs/by-name/qd/qdiskinfo/package.nix b/pkgs/by-name/qd/qdiskinfo/package.nix
+new file mode 100644
+index 000000000000..bc51e1880b74
+--- /dev/null
++++ b/pkgs/by-name/qd/qdiskinfo/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  smartmontools,
++  fetchFromGitHub,
++  cmake,
++  qt6,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "QDiskInfo";
++  version = "0.2";
++
++  src = fetchFromGitHub {
++    owner = "edisionnano";
++    repo = "QDiskInfo";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-YLNpQOmh/exBJDuYRUEvzNv/El4x+PttEoj+aCur9wg=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    qt6.wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    qt6.qtbase
++    qt6.qtwayland
++    smartmontools
++  ];
++
++  cmakeFlags = [
++    "-DCMAKE_BUILD_TYPE:STRING=MinSizeRel"
++    "-DQT_VERSION_MAJOR=6"
++  ];
++
++  postInstall = ''
++    wrapProgram $out/bin/QDiskInfo \
++      --prefix PATH : ${smartmontools}/bin
++  '';
++
++  meta = {
++    description = "CrystalDiskInfo alternative for Linux";
++    homepage = "https://github.com/edisionnano/QDiskInfo";
++    license = lib.licenses.gpl3Plus;
++    maintainers = with lib.maintainers; [ roydubnium ];
++    platforms = lib.platforms.linux;
++    mainProgram = "QDiskInfo";
++  };
++})

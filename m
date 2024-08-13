@@ -1,19 +1,15 @@
-From: "soispha" <soispha@users.noreply.github.com>
+From: "kirillrdy" <kirillrdy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] isync: 1.4.4 -> 1.5.0
-Date: Tue, 13 Aug 2024 07:23:15 +0000
-Message-ID: <331813.r2234721978@nixpkgs.nixlore.dev>
-In-Reply-To: <331813@nixpkgs.nixlore.dev>
-References: <331813@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] logseq: add darwin support
+Date: Tue, 13 Aug 2024 08:30:53 +0000
+Message-ID: <331824.merged.1723537853@nixpkgs.nixlore.dev>
+In-Reply-To: <331824@nixpkgs.nixlore.dev>
+References: <331824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331813#pullrequestreview-2234721978
-X-GitHub-Login: soispha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331824
+X-GitHub-Login: kirillrdy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Looks good to me. (Minor nit: You should also add the link to the mailing list either to the commit message or the comment over `-DQPRINTF_BUFF` so it's not vendor locked to the GitHub pr)
-
-Reviewed-by: soispha <soispha@users.noreply.github.com>
+Merged into master as 5b14f256727767604b3245ca15e7c6d1f4a89cef.

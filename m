@@ -1,41 +1,30 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.pdoc3: run tests
-Date: Tue, 13 Aug 2024 11:29:55 +0000
-Message-ID: <334364.patch.8105df6639c4@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.pdoc3: add meta.mainProgram
+Date: Tue, 13 Aug 2024 11:29:56 +0000
+Message-ID: <334364.patch.febbe99e7834@nixpkgs.nixlore.dev>
 In-Reply-To: <334364@nixpkgs.nixlore.dev>
 References: <334364@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334364/commits/8105df6639c414b1c72d224b3fc9332cfb62628f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334364/commits/febbe99e783477dc62a10748af0b15a7fd76b743
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/pdoc3/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ pkgs/development/python-modules/pdoc3/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
 diff --git a/pkgs/development/python-modules/pdoc3/default.nix b/pkgs/development/python-modules/pdoc3/default.nix
-index c568605b16f1..cbdbf7464236 100644
+index cbdbf7464236..72604e5af492 100644
 --- a/pkgs/development/python-modules/pdoc3/default.nix
 +++ b/pkgs/development/python-modules/pdoc3/default.nix
-@@ -7,6 +7,7 @@
-   markdown,
-   setuptools-git,
-   setuptools-scm,
-+  unittestCheckHook,
- }:
- 
- buildPythonPackage rec {
-@@ -32,6 +33,10 @@ buildPythonPackage rec {
-     markdown
-   ];
- 
-+  pythonImportsCheck = [ "pdoc" ];
-+
-+  nativeCheckInputs = [ unittestCheckHook ];
-+
-   meta = {
-     changelog = "https://github.com/pdoc3/pdoc/blob/${src.rev}/CHANGELOG";
+@@ -42,6 +42,7 @@ buildPythonPackage rec {
      description = "Auto-generate API documentation for Python projects";
+     homepage = "https://pdoc3.github.io/pdoc/";
+     license = lib.licenses.agpl3Plus;
++    mainProgram = "pdoc";
+     maintainers = with lib.maintainers; [ catern ];
+   };
+ }

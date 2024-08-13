@@ -1,19 +1,27 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "nixupp" <nixupp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] kanata: fix hash mismatch on case-insensitive filesystems
-Date: Tue, 13 Aug 2024 10:26:54 +0000
-Message-ID: <334347.c2285910360@nixpkgs.nixlore.dev>
-In-Reply-To: <334347@nixpkgs.nixlore.dev>
-References: <334347@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] nixos/open-webui: add link to description
+Date: Tue, 13 Aug 2024 10:29:17 +0000
+Message-ID: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334347#issuecomment-2285910360
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351
+X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-CC @toonn for review since this is [suggested][1] by you.
-CC @thefloweringash for review since the duplicated files are found by you.  BTW, could you share the way you use to find that?
+I hope this helps.
+@shivaraj-bh thanks for adding it to 24.05 once again!
 
-[1]: https://github.com/NixOS/nixpkgs/pull/306546#discussion_r1584797778
-[2]: https://github.com/NixOS/nixpkgs/pull/306546#discussion_r1584771680
+EDIT: is this the right branch to PR to?
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334351
+base-commit: aa4e34969baa92fcc227f880d82b1f5a6cc1d343

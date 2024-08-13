@@ -1,15 +1,15 @@
-From: "phryneas" <phryneas@users.noreply.github.com>
+From: "a-kenji" <a-kenji@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Relicense yarn2nix under MIT
-Date: Tue, 13 Aug 2024 18:00:03 +0000
-Message-ID: <334374.c2286818993@nixpkgs.nixlore.dev>
-In-Reply-To: <334374@nixpkgs.nixlore.dev>
-References: <334374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-semver-checks: 0.33.0 -> 0.33.0-unstable-2024-08-04
+Date: Tue, 13 Aug 2024 18:03:11 +0000
+Message-ID: <334394.c2286824411@nixpkgs.nixlore.dev>
+In-Reply-To: <334394@nixpkgs.nixlore.dev>
+References: <334394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2286818993
-X-GitHub-Login: phryneas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334394#issuecomment-2286824411
+X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree to license all of my past contributions to https://github.com/mayflower/yarn2nix-moretea, https://github.com/nix-community/yarn2nix, and the pkgs/development/tools/yarn2nix-moretea directory of https://github.com/NixOS/nixpkgs under the MIT license used by Nixpkgs.
+I will close the PR then, if the maintainer prefers a broken package.

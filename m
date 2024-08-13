@@ -1,37 +1,59 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 063/100] postgresql12JitPackages.timescaledb-apache: passthru nixos test
-Date: Tue, 13 Aug 2024 22:41:43 +0000
-Message-ID: <334491.patch.946785b046e0@nixpkgs.nixlore.dev>
+Subject: [PATCH 064/100] private-gpt: passthru nixos test
+Date: Tue, 13 Aug 2024 22:41:44 +0000
+Message-ID: <334491.patch.3c5d48b76fe3@nixpkgs.nixlore.dev>
 In-Reply-To: <334491@nixpkgs.nixlore.dev>
 References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/946785b046e0a00c037c54e4774c9568e51524ed
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/3c5d48b76fe3d485e321a0ce24a278206f8dadae
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/timescaledb.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ pkgs/by-name/pr/private-gpt/package.nix                 | 6 ++++--
+ pkgs/development/python-modules/private-gpt/default.nix | 5 +++++
+ 2 files changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/timescaledb.nix b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-index cf75d52e7ac7..0e5651085ea1 100644
---- a/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-+++ b/pkgs/servers/sql/postgresql/ext/timescaledb.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, cmake, postgresql, openssl, libkrb5, enableUnfree ? true }:
-+{ lib, stdenv, fetchFromGitHub, cmake, postgresql, openssl, libkrb5, nixosTests, enableUnfree ? true }:
+diff --git a/pkgs/by-name/pr/private-gpt/package.nix b/pkgs/by-name/pr/private-gpt/package.nix
+index 1b717cc2bfb8..4912c42212c8 100644
+--- a/pkgs/by-name/pr/private-gpt/package.nix
++++ b/pkgs/by-name/pr/private-gpt/package.nix
+@@ -5,8 +5,10 @@
+ python3Packages.toPythonApplication (python3Packages.private-gpt.overrideAttrs (oldAttrs: {
+   nativeBuildInputs = oldAttrs.nativeBuildInputs ++ [ makeBinaryWrapper ];
  
- stdenv.mkDerivation rec {
-   pname = "timescaledb${lib.optionalString (!enableUnfree) "-apache"}";
-@@ -32,6 +32,8 @@ stdenv.mkDerivation rec {
-     done
-   '';
+-  passthru.cl100k_base = {
+-    inherit (python3Packages.private-gpt.cl100k_base) tiktoken;
++  passthru = (oldAttrs.passthru or {}) // {
++    cl100k_base = {
++      inherit (python3Packages.private-gpt.cl100k_base) tiktoken;
++    };
+   };
  
-+  passthru.tests = { inherit (nixosTests) timescaledb; };
+   postInstall = ''
+diff --git a/pkgs/development/python-modules/private-gpt/default.nix b/pkgs/development/python-modules/private-gpt/default.nix
+index 8c4c1545c350..2824587d7c25 100644
+--- a/pkgs/development/python-modules/private-gpt/default.nix
++++ b/pkgs/development/python-modules/private-gpt/default.nix
+@@ -17,6 +17,7 @@
+   gradio,
+   fetchurl,
+   fetchpatch,
++  nixosTests,
+ }:
+ 
+ buildPythonPackage rec {
+@@ -87,6 +88,10 @@ buildPythonPackage rec {
+ 
+   pythonImportsCheck = [ "private_gpt" ];
+ 
++  passthru.tests = {
++    inherit (nixosTests) private-gpt;
++  };
 +
-   meta = with lib; {
-     description = "Scales PostgreSQL for time-series data via automatic partitioning across time and space";
-     homepage = "https://www.timescale.com/";
+   meta = {
+     changelog = "https://github.com/zylon-ai/private-gpt/blob/${src.rev}/CHANGELOG.md";
+     description = "Interact with your documents using the power of GPT, 100% privately, no data leaks";

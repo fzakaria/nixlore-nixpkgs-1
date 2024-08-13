@@ -1,33 +1,33 @@
 From: "Carl Hjerpe" <git@hjerpe.xyz>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/23] postgresql: pg_ivm self registers shared_preload_libraries
-Date: Tue, 13 Aug 2024 11:39:09 +0000
-Message-ID: <334365.patch.7866e0241b60@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/23] postgresql: pg_net self registers shared_preload_libraries
+Date: Tue, 13 Aug 2024 11:39:10 +0000
+Message-ID: <334365.patch.7b69b58e97ea@nixpkgs.nixlore.dev>
 In-Reply-To: <334365@nixpkgs.nixlore.dev>
 References: <334365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334365/commits/7866e0241b6071217006f1cdfa0cca81fae54b3f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334365/commits/7b69b58e97ea166cd971ac219c718854aac4a664
 X-GitHub-Login: Lillecarl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/sql/postgresql/ext/pg_ivm.nix | 4 ++++
+ pkgs/servers/sql/postgresql/ext/pg_net.nix | 4 ++++
  1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/servers/sql/postgresql/ext/pg_ivm.nix b/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-index 46c01251d503..f5c8a6705bcd 100644
---- a/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-+++ b/pkgs/servers/sql/postgresql/ext/pg_ivm.nix
-@@ -19,6 +19,10 @@ stdenv.mkDerivation rec {
-     install -D -t $out/share/postgresql/extension *.control
+diff --git a/pkgs/servers/sql/postgresql/ext/pg_net.nix b/pkgs/servers/sql/postgresql/ext/pg_net.nix
+index a86f53eeef05..4a1dc4f914dc 100644
+--- a/pkgs/servers/sql/postgresql/ext/pg_net.nix
++++ b/pkgs/servers/sql/postgresql/ext/pg_net.nix
+@@ -23,6 +23,10 @@ stdenv.mkDerivation rec {
+     cp *.control $out/share/postgresql/extension
    '';
  
 +  passthru = {
-+    shared_preload_library = "pg_ivm";
++    shared_preload_library = "pg_net";
 +  };
 +
    meta = with lib; {
-     description = "Materialized views with IVM (Incremental View Maintenance) for PostgreSQL";
-     homepage = "https://github.com/sraoss/pg_ivm";
+     description = "Async networking for Postgres";
+     homepage    = "https://github.com/supabase/pg_net";

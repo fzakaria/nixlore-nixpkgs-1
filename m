@@ -1,41 +1,15 @@
-From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ceph: Add patch to fix broken cryptsetup version parsing. Fixes #334227
-Date: Tue, 13 Aug 2024 02:20:17 +0000
-Message-ID: <334275.patch.e0751fa3ba2f@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: Add patches for 2 runtime crashes
+Date: Tue, 13 Aug 2024 02:20:27 +0000
+Message-ID: <334275.c2285218197@nixpkgs.nixlore.dev>
 In-Reply-To: <334275@nixpkgs.nixlore.dev>
 References: <334275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334275/commits/e0751fa3ba2f4c1d255fce1456b7579d75be7a9b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334275#issuecomment-2285218197
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/filesystems/ceph/default.nix | 12 ++++++++++++
- 1 file changed, 12 insertions(+)
-
-diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-index 4b1e140867f8..29f5cdbe31de 100644
---- a/pkgs/tools/filesystems/ceph/default.nix
-+++ b/pkgs/tools/filesystems/ceph/default.nix
-@@ -328,6 +328,18 @@ in rec {
-         name = "ceph-mgr-python-fix-packaging-import.patch";
-         hash = "sha256-3Yl1X6UfTf0XCXJxgRnM/Js9sz8tS+hsqViY6gDExoI=";
-       })
-+
-+      # Fixes cryptesetup version parsing regex, see
-+      # * https://github.com/NixOS/nixpkgs/issues/334227
-+      # * https://www.mail-archive.com/ceph-users@ceph.io/msg26309.html
-+      # * https://github.com/ceph/ceph/pull/58997
-+      # Remove once we're on the next version of Ceph 18, when this should be in:
-+      # https://github.com/ceph/ceph/pull/58997
-+      (fetchpatch {
-+        url = "https://github.com/ceph/ceph/commit/6ae874902b63652fa199563b6e7950cd75151304.patch";
-+        name = "ceph-reef-ceph-volume-fix-set_dmcrypt_no_workqueue.patch";
-+        hash = "sha256-r+7hcCz2WF/rJfgKwTatKY9unJlE8Uw3fmOyaY5jVH0=";
-+      })
-     ];
- 
-     postPatch = ''
+(I'm currently building it)

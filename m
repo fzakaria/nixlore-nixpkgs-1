@@ -1,80 +1,34 @@
-From: "Sean Buckley" <sean.bck@gmail.com>
+From: "teutat3s" <10206665+teutat3s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] brave: 1.67.134 -> 1.68.134
-Date: Tue, 13 Aug 2024 10:29:49 +0000
-Message-ID: <334351.patch.2ae80141911b@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] signal-desktop-beta: 7.18.0-beta1 -> 7.19.0-beta1
+Date: Tue, 13 Aug 2024 10:29:50 +0000
+Message-ID: <334351.patch.af302448820f@nixpkgs.nixlore.dev>
 In-Reply-To: <334351@nixpkgs.nixlore.dev>
 References: <334351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/2ae80141911b469a4e9b4abcf778ed7157638c9a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334351/commits/af302448820f0f9ade5f4e581d886b42bb67a895
 X-GitHub-Login: nixupp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://community.brave.com/t/release-channel-1-68-134/560701
-(cherry picked from commit dc696e8084dbd13b915357ff51920253927cfc3c)
+https://github.com/signalapp/Signal-Desktop/releases/tag/v7.19.0-beta.1
+(cherry picked from commit 4ce55aef1cbce8e8af7d412924354ce2b27bc3e8)
 ---
- .../networking/browsers/brave/default.nix        | 16 ++++++++--------
- .../networking/browsers/brave/update.sh          |  8 ++++----
- 2 files changed, 12 insertions(+), 12 deletions(-)
+ .../instant-messengers/signal-desktop/signal-desktop-beta.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index abb49edcc0dc..923a23c489b9 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -4,19 +4,19 @@
- callPackage ./make-brave.nix (removeAttrs args [ "callPackage" ])
-   (
-     if stdenv.isAarch64 then
--      {
-+      rec {
-         pname = "brave";
--        version = "1.67.134";
--        url = "https://github.com/brave/brave-browser/releases/download/v1.67.134/brave-browser_1.67.134_arm64.deb";
--        hash = "sha256-5wa4y+3PlcrT+U7xiPjkXqhpFz1rC+wyH6q9blmjaCI=";
-+        version = "1.68.134";
-+        url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
-+        hash = "sha256-FP+Afk62/aiKd6ZPX0zy76bzO3pJjm4pqauxluFYEl8=";
-         platform = "aarch64-linux";
-       }
-     else if stdenv.isx86_64 then
--      {
-+      rec {
-         pname = "brave";
--        version = "1.67.134";
--        url = "https://github.com/brave/brave-browser/releases/download/v1.67.134/brave-browser_1.67.134_amd64.deb";
--        hash = "sha256-OJYPV3yJkqGh4OdX4lFZNrOxv33ysFQSTwYmlToXOq8=";
-+        version = "1.68.134";
-+        url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
-+        hash = "sha256-l07sbkM5gDMcXeMoWiWH/8nU+Y0ShyB2jIHsqEFaoew=";
-         platform = "x86_64-linux";
-       }
-     else
-diff --git a/pkgs/applications/networking/browsers/brave/update.sh b/pkgs/applications/networking/browsers/brave/update.sh
-index c0b8d7cff415..04fbbc349419 100755
---- a/pkgs/applications/networking/browsers/brave/update.sh
-+++ b/pkgs/applications/networking/browsers/brave/update.sh
-@@ -24,18 +24,18 @@ cat > $SCRIPT_DIR/default.nix << EOF
- callPackage ./make-brave.nix (removeAttrs args [ "callPackage" ])
-   (
-     if stdenv.isAarch64 then
--      {
-+      rec {
-         pname = "brave";
-         version = "${latestVersionAarch64}";
--        url = "https://github.com/brave/brave-browser/releases/download/v${latestVersionAarch64}/brave-browser_${latestVersionAmd64}_arm64.deb";
-+        url = "https://github.com/brave/brave-browser/releases/download/v\${version}/brave-browser_\${version}_arm64.deb";
-         hash = "${hashAarch64}";
-         platform = "aarch64-linux";
-       }
-     else if stdenv.isx86_64 then
--      {
-+      rec {
-         pname = "brave";
-         version = "${latestVersionAmd64}";
--        url = "https://github.com/brave/brave-browser/releases/download/v${latestVersionAmd64}/brave-browser_${latestVersionAmd64}_amd64.deb";
-+        url = "https://github.com/brave/brave-browser/releases/download/v\${version}/brave-browser_\${version}_amd64.deb";
-         hash = "${hashAmd64}";
-         platform = "x86_64-linux";
-       }
+diff --git a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
+index 79c501a2e6ce..ffb73d9e9150 100644
+--- a/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
++++ b/pkgs/applications/networking/instant-messengers/signal-desktop/signal-desktop-beta.nix
+@@ -2,7 +2,7 @@
+ callPackage ./generic.nix { } rec {
+   pname = "signal-desktop-beta";
+   dir = "Signal Beta";
+-  version = "7.18.0-beta.1";
++  version = "7.19.0-beta.1";
+   url = "https://updates.signal.org/desktop/apt/pool/s/signal-desktop-beta/signal-desktop-beta_${version}_amd64.deb";
+-  hash = "sha256-ZNFssB0SiNAAW7SupxNqdbEtEpemrv+IoyfdWVKu8CI=";
++  hash = "sha256-kD08xke+HYhwAZG7jmU1ILo013556vNcvAFc/+9BTjg=";
+ }

@@ -1,82 +1,78 @@
 From: "Ben Darwin" <bcdarwin@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.medvol: init at 0.0.15
-Date: Tue, 13 Aug 2024 20:31:06 +0000
-Message-ID: <334471.patch.879717af9459@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.napari-nifti: init at 0.0.17
+Date: Tue, 13 Aug 2024 20:31:07 +0000
+Message-ID: <334471.patch.b17b5e480591@nixpkgs.nixlore.dev>
 In-Reply-To: <334471@nixpkgs.nixlore.dev>
 References: <334471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334471/commits/879717af94590275594975dcf594a804005d1e54
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334471/commits/b17b5e480591f099939336b37542e9812fc32619
 X-GitHub-Login: bcdarwin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../python-modules/medvol/default.nix         | 43 +++++++++++++++++++
+ .../python-modules/napari-nifti/default.nix   | 39 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 45 insertions(+)
- create mode 100644 pkgs/development/python-modules/medvol/default.nix
+ 2 files changed, 41 insertions(+)
+ create mode 100644 pkgs/development/python-modules/napari-nifti/default.nix
 
-diff --git a/pkgs/development/python-modules/medvol/default.nix b/pkgs/development/python-modules/medvol/default.nix
+diff --git a/pkgs/development/python-modules/napari-nifti/default.nix b/pkgs/development/python-modules/napari-nifti/default.nix
 new file mode 100644
-index 000000000000..79eec9d2cb64
+index 000000000000..c6f2f67abb10
 --- /dev/null
-+++ b/pkgs/development/python-modules/medvol/default.nix
-@@ -0,0 +1,43 @@
++++ b/pkgs/development/python-modules/napari-nifti/default.nix
+@@ -0,0 +1,39 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  pythonOlder,
 +  fetchFromGitHub,
 +  setuptools,
-+  numpy,
-+  simpleitk,
++  medvol,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "medvol";
-+  version = "0.0.15";
++  pname = "napari-nifti";
++  version = "0.0.17";
 +  pyproject = true;
 +
 +  disabled = pythonOlder "3.8";
 +
 +  src = fetchFromGitHub {
 +    owner = "MIC-DKFZ";
-+    repo = "medvol";
-+    rev = "v${version}";
-+    hash = "sha256-JOw0ODx5yuBY5FyXy9z5C/NE/iok5GwiInalgXW/1J8=";
++    repo = "napari-nifti";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-JDyJMg6rsGkfEHBwqKc2L6oRO5Y1MJJlEjUuuqp7URQ=";
 +  };
 +
 +  build-system = [ setuptools ];
 +
-+  dependencies = [
-+    numpy
-+    simpleitk
-+  ];
++  dependencies = [ medvol ];
++
++  pythonImportsCheck = [ "napari_nifti" ];
 +
 +  doCheck = false; # no tests
 +
-+  pythonImportsCheck = [ "medvol" ];
-+
 +  meta = {
-+    description = "Wrapper for loading medical 3D image volumes such as NIFTI or NRRD images";
-+    homepage = "https://github.com/MIC-DKFZ/medvol";
-+    changelog = "https://github.com/MIC-DKFZ/MedVol/releases/tag/v${version}";
++    description = "Napari plugin for reading and writing NIFTI files";
++    homepage = "https://github.com/MIC-DKFZ/napari-nifti";
++    changelog = "https://github.com/MIC-DKFZ/napari-nifti/releases/tag/v${version}";
 +    license = lib.licenses.asl20;
 +    maintainers = with lib.maintainers; [ bcdarwin ];
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index b98b90954c29..01b118d830b7 100644
+index 01b118d830b7..7579546d7652 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
-@@ -7975,6 +7975,8 @@ self: super: with self; {
+@@ -8964,6 +8964,8 @@ self: super: with self; {
  
-   medpy = callPackage ../development/python-modules/medpy { };
+   napari-console = callPackage ../development/python-modules/napari-console { };
  
-+  medvol = callPackage ../development/python-modules/medvol { };
++  napari-nifti = callPackage ../development/python-modules/napari-nifti { };
 +
-   meeko = callPackage ../development/python-modules/meeko { };
+   napari-npe2 = callPackage ../development/python-modules/napari-npe2 { };
  
-   meep = callPackage ../development/python-modules/meep { };
+   napari-plugin-engine = callPackage ../development/python-modules/napari-plugin-engine { };

@@ -1,49 +1,107 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mbutil: drop nose dependency
-Date: Tue, 13 Aug 2024 22:43:47 +0000
-Message-ID: <334492@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mbutil: drop nose dependency
+Date: Tue, 13 Aug 2024 22:43:48 +0000
+Message-ID: <334492.patch.d90ab78b6eb9@nixpkgs.nixlore.dev>
+In-Reply-To: <334492@nixpkgs.nixlore.dev>
+References: <334492@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334492
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334492/commits/d90ab78b6eb9898cf4a3f592edccca3c6e433629
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- #326513
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/mbutil/default.nix     | 31 +++++++++++++------
+ .../misc/mbutil/migrate_to_pytest.patch       | 30 ++++++++++++++++++
+ 2 files changed, 51 insertions(+), 10 deletions(-)
+ create mode 100644 pkgs/applications/misc/mbutil/migrate_to_pytest.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334492
-base-commit: 6852bdc3491ad10a5687ef30c2bbb8d5a0872db4
+diff --git a/pkgs/applications/misc/mbutil/default.nix b/pkgs/applications/misc/mbutil/default.nix
+index a33fe7d07cff..962df1d4dfb9 100644
+--- a/pkgs/applications/misc/mbutil/default.nix
++++ b/pkgs/applications/misc/mbutil/default.nix
+@@ -1,25 +1,36 @@
+-{ lib, buildPythonApplication, fetchFromGitHub, nose }:
++{
++  lib,
++  buildPythonApplication,
++  fetchFromGitHub,
++  setuptools,
++  pytestCheckHook,
++}:
+ 
+ buildPythonApplication rec {
+   pname = "mbutil";
+   version = "0.3.0";
++  pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "mapbox";
+-    repo = pname;
+-    rev = "v${version}";
+-    sha256 = "06d62r89h026asaa4ryzb23m86j0cmbvy54kf4zl5f35sgiha45z";
++    repo = "mbutil";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-vxAF49NluEI/cZMUv1dlQBpUh1jfZ6KUVkYAmFAWphk=";
+   };
+ 
+-  nativeCheckInputs = [ nose ];
+-  checkPhase = "nosetests";
++  patches = [ ./migrate_to_pytest.patch ];
+ 
+-  meta = with lib; {
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ pytestCheckHook ];
++  pytestFlagsArray = [ "test/test.py" ];
++
++  meta = {
+     description = "Importer and exporter for MBTiles";
+     mainProgram = "mb-util";
+     homepage = "https://github.com/mapbox/mbutil";
+-    license = licenses.bsd3;
+-    platforms = platforms.unix;
+-    maintainers = with maintainers; [ sikmir ];
++    license = lib.licenses.bsd3;
++    platforms = lib.platforms.unix;
++    maintainers = with lib.maintainers; [ sikmir ];
+   };
+ }
+diff --git a/pkgs/applications/misc/mbutil/migrate_to_pytest.patch b/pkgs/applications/misc/mbutil/migrate_to_pytest.patch
+new file mode 100644
+index 000000000000..dd47f777b928
+--- /dev/null
++++ b/pkgs/applications/misc/mbutil/migrate_to_pytest.patch
+@@ -0,0 +1,30 @@
++diff --git a/test/test.py b/test/test.py
++index e02e259..1452fda 100644
++--- a/test/test.py
+++++ b/test/test.py
++@@ -1,13 +1,24 @@
++ import os, shutil
++ import sys
++ import json
++-from nose import with_setup
++ from mbutil import mbtiles_to_disk, disk_to_mbtiles
++ 
++ def clear_data():
++     try: shutil.rmtree('test/output')
++     except Exception: pass
++ 
+++
+++def with_setup(setup_func, teardown_func):
+++    def wrapper(func):
+++        def wrapped(*args, **kwargs):
+++            setup_func()
+++            func(*args, **kwargs)
+++            teardown_func()
+++
+++        return wrapped
+++    return wrapper
+++
+++
++ @with_setup(clear_data, clear_data)
++ def test_mbtiles_to_disk():
++     mbtiles_to_disk('test/data/one_tile.mbtiles', 'test/output')

@@ -1,38 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] organicmaps: 2024.07.29-2 -> 2024.08.16-5
-Date: Tue, 13 Aug 2024 06:52:50 +0000
-Message-ID: <334322.patch.91d9eee346be@nixpkgs.nixlore.dev>
-In-Reply-To: <334322@nixpkgs.nixlore.dev>
-References: <334322@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiovlc: 0.3.2 -> 0.4.0
+Date: Tue, 13 Aug 2024 06:55:44 +0000
+Message-ID: <334321.c2285479873@nixpkgs.nixlore.dev>
+In-Reply-To: <334321@nixpkgs.nixlore.dev>
+References: <334321@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334322/commits/91d9eee346be90077a5931f58e46d9a2ca2b8a1b
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334321#issuecomment-2285479873
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/misc/organicmaps/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 334321` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/applications/misc/organicmaps/default.nix b/pkgs/applications/misc/organicmaps/default.nix
-index b3cbfce55e22..06014f6f479d 100644
---- a/pkgs/applications/misc/organicmaps/default.nix
-+++ b/pkgs/applications/misc/organicmaps/default.nix
-@@ -30,13 +30,13 @@ let
-   };
- in stdenv.mkDerivation rec {
-   pname = "organicmaps";
--  version = "2024.07.29-2";
-+  version = "2024.08.16-5";
- 
-   src = fetchFromGitHub {
-     owner = "organicmaps";
-     repo = "organicmaps";
-     rev = "${version}-android";
--    hash = "sha256-cAoG/4vuA664+JcLTUdlLMMRggAznqHh3NA0Pk8RcFc=";
-+    hash = "sha256-qVLeZySVdncHEwA0aTiScGJ/RAIpvVVVse3O/sXLto0=";
-     fetchSubmodules = true;
-   };
- 
+  5 packages built:
+
+- home-assistant-component-tests.vlc_telnet
+- python311Packages.aiovlc
+- python311Packages.aiovlc.dist
+- python312Packages.aiovlc
+- python312Packages.aiovlc.dist

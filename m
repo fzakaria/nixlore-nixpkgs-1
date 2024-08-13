@@ -1,15 +1,29 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Relicense yarn2nix under MIT
-Date: Tue, 13 Aug 2024 14:49:30 +0000
-Message-ID: <334374.c2286447914@nixpkgs.nixlore.dev>
-In-Reply-To: <334374@nixpkgs.nixlore.dev>
-References: <334374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kata-runtime: init at 3.7.0
+Date: Tue, 13 Aug 2024 14:49:44 +0000
+Message-ID: <334274.rc1715435305@nixpkgs.nixlore.dev>
+In-Reply-To: <334274.patch.4a8caa04a807@nixpkgs.nixlore.dev>
+References: <334274@nixpkgs.nixlore.dev> <334274.patch.4a8caa04a807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2286447914
-X-GitHub-Login: nh2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334274#discussion_r1715435305
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree to license all of my past contributions to https://github.com/mayflower/yarn2nix-moretea, https://github.com/nix-community/yarn2nix, and the pkgs/development/tools/yarn2nix-moretea directory of https://github.com/NixOS/nixpkgs under the MIT license used by Nixpkgs.
+> diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +  '';
+> +
+> +  passthru = {
+> +    inherit kata-images;
+> +  };
+> +
+> +  meta = {
+> +    description = "Kata Containers is an open source project and community working to build a standard implementation of lightweight Virtual Machines (VMs) that feel and perform like containers, but provide the workload isolation and security advantages of VMs.";
+
+```suggestion
+    description = "Provides a Lightweight Virtual Machine like containers but with workload isolation and security advantages of VMs";
+```

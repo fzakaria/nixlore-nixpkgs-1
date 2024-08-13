@@ -1,40 +1,78 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] python312Packages.pillow: 10.3.0 -> 10.4.0
-Date: Tue, 13 Aug 2024 15:21:39 +0000
-Message-ID: <334412.patch.26414d70afde@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] python312Packages.fastapi: 0.111.0 -> 0.112.0
+Date: Tue, 13 Aug 2024 15:21:40 +0000
+Message-ID: <334412.patch.3c26a3a49568@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/26414d70afde6fa0c7443b7f9c0641b47f21a9ae
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/3c26a3a495680ffa496b836ed9f0baf884782565
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/tiangolo/fastapi/releases/tag/0.112.0
 ---
- pkgs/development/python-modules/pillow/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/fastapi/default.nix           | 16 +++++++++++-----
+ 1 file changed, 11 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
-index 87e982491fe8..b5257f5101d2 100644
---- a/pkgs/development/python-modules/pillow/default.nix
-+++ b/pkgs/development/python-modules/pillow/default.nix
-@@ -35,7 +35,7 @@
- import ./generic.nix (
-   rec {
-     pname = "pillow";
--    version = "10.3.0";
-+    version = "10.4.0";
-     format = "pyproject";
+diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
+index 83f0eb95438a..f4e5b5cb513f 100644
+--- a/pkgs/development/python-modules/fastapi/default.nix
++++ b/pkgs/development/python-modules/fastapi/default.nix
+@@ -17,9 +17,9 @@
+   dirty-equals,
+   flask,
+   passlib,
++  pyjwt,
+   pytest-asyncio,
+   pytestCheckHook,
+-  python-jose,
+   sqlalchemy,
+   trio,
  
-     disabled = pythonOlder "3.8";
-@@ -43,7 +43,7 @@ import ./generic.nix (
-     src = fetchPypi {
-       pname = "pillow";
-       inherit version;
--      hash = "sha256-nSRV+/RMkUhAx5PomqgtDhdjoUJToAB0NxmuWUaBSy0=";
-+      hash = "sha256-Fmwc1NJDCbMNYfefSpEUt7IxPXRQkSJ3hV/139fNSgY=";
-     };
+@@ -39,7 +39,7 @@
  
-     passthru.tests = {
+ buildPythonPackage rec {
+   pname = "fastapi";
+-  version = "0.111.0";
++  version = "0.112.0";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+@@ -48,7 +48,7 @@ buildPythonPackage rec {
+     owner = "tiangolo";
+     repo = "fastapi";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-DQYjK1dZuL7cF6quyNkgdd/GYmWm7k6YlF7YEjObQlI=";
++    hash = "sha256-M09yte0BGC5w3AZSwDUr9qKUrotqVklO8mwyms9B95Y=";
+   };
+ 
+   build-system = [ pdm-backend ];
+@@ -87,17 +87,23 @@ buildPythonPackage rec {
+     dirty-equals
+     flask
+     passlib
++    pyjwt
+     pytestCheckHook
+     pytest-asyncio
+-    python-jose
+     trio
+     sqlalchemy
+-  ] ++ optional-dependencies.all ++ python-jose.optional-dependencies.cryptography;
++  ] ++ optional-dependencies.all;
+ 
+   pytestFlagsArray = [
+     # ignoring deprecation warnings to avoid test failure from
+     # tests/test_tutorial/test_testing/test_tutorial001.py
+     "-W ignore::DeprecationWarning"
++    "-W ignore::pytest.PytestUnraisableExceptionWarning"
++  ];
++
++  disabledTests = [
++    # Coverage test
++    "test_fastapi_cli"
+   ];
+ 
+   disabledTestPaths = [

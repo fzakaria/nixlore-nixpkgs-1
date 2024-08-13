@@ -1,70 +1,47 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.proxmoxer: 2.0.1 -> 2.1.0
-Date: Tue, 13 Aug 2024 12:56:22 +0000
-Message-ID: <334378.patch.074fc8fc4228@nixpkgs.nixlore.dev>
-In-Reply-To: <334378@nixpkgs.nixlore.dev>
-References: <334378@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] treewide: avoid dashes in specialisation names
+Date: Tue, 13 Aug 2024 12:59:10 +0000
+Message-ID: <334379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334378/commits/074fc8fc42288ccd1fedc543d7fb202327ac12e5
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334379
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/proxmoxer/proxmoxer/compare/refs/tags/2.0.1...2.1.0
+## Description of changes
 
-Changelog: https://github.com/proxmoxer/proxmoxer/releases/tag/2.1.0
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/proxmoxer/default.nix      | 20 +++++++++++++------
- 1 file changed, 14 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/proxmoxer/default.nix b/pkgs/development/python-modules/proxmoxer/default.nix
-index 229634d64d59..8f3ff8621fc8 100644
---- a/pkgs/development/python-modules/proxmoxer/default.nix
-+++ b/pkgs/development/python-modules/proxmoxer/default.nix
-@@ -8,23 +8,26 @@
-   requests,
-   requests-toolbelt,
-   responses,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "proxmoxer";
--  version = "2.0.1";
--  format = "setuptools";
-+  version = "2.1.0";
-+  pyproject = true;
- 
-   disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
--    owner = pname;
--    repo = pname;
-+    owner = "proxmoxer";
-+    repo = "proxmoxer";
-     rev = "refs/tags/${version}";
--    hash = "sha256-kwD6yJhVTaVAAUVA6k4r6HZy4w+MPDF7DfJBS8wGE/c=";
-+    hash = "sha256-bwNv9eBuatMAWZ/ZOoF4VUZFIYAxJDEEwGQaAwPWcHY=";
-   };
- 
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     paramiko
-     requests
-   ];
-@@ -40,6 +43,11 @@ buildPythonPackage rec {
-     "tests/test_openssh.py"
-   ];
- 
-+  disabledTests = [
-+    # Tests require openssh_wrapper which is outdated and not available
-+    "test_repr_openssh"
-+  ];
-+
-   pythonImportsCheck = [ "proxmoxer" ];
- 
-   meta = with lib; {
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334379
+base-commit: 0f10078f7ece7e372bd6f24d6559d7323d4b7037

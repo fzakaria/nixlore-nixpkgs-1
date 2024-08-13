@@ -1,15 +1,40 @@
-From: "andresilva" <andresilva@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 078/100] Merge master into staging-next
-Date: Tue, 13 Aug 2024 15:22:23 +0000
-Message-ID: <334412.patch.7b86eb63e7d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 079/100] python312Packages.aioairzone: 0.7.7 -> 0.8.1
+Date: Tue, 13 Aug 2024 15:22:24 +0000
+Message-ID: <334412.patch.dc0e4f9ec5f9@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/7b86eb63e7d72143d4fe240922da010fa9767965
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/dc0e4f9ec5f97e9516ec2877929c42c49caffd42
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit 7b86eb63e7d72143d4fe240922da010fa9767965 is a merge and has no patch of its own.]
+---
+ pkgs/development/python-modules/aioairzone/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/python-modules/aioairzone/default.nix b/pkgs/development/python-modules/aioairzone/default.nix
+index 49684006ca86..5f9c16e8d110 100644
+--- a/pkgs/development/python-modules/aioairzone/default.nix
++++ b/pkgs/development/python-modules/aioairzone/default.nix
+@@ -9,7 +9,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "aioairzone";
+-  version = "0.7.7";
++  version = "0.8.1";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.11";
+@@ -18,7 +18,7 @@ buildPythonPackage rec {
+     owner = "Noltari";
+     repo = "aioairzone";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-0YChwHxxINwvhOAmDPn0IUMOItMDDRx6mGbsz6uSIEU=";
++    hash = "sha256-mi8zRnZ9fZEOzX+ZqKsQ+OpvzGRKa4qyInENh+KVoNg=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];

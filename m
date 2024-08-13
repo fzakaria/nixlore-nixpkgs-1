@@ -1,12 +1,12 @@
 From: "harrys522" <hsackman@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 005/100] Added variable that can be passed in as environment variable or with the --args parameter.
-Date: Tue, 13 Aug 2024 06:39:14 +0000
-Message-ID: <334319.patch.2ad107083a82@nixpkgs.nixlore.dev>
+Subject: [PATCH 006/100] Added variable that can be passed in as environment variable or with the --args parameter.
+Date: Tue, 13 Aug 2024 06:39:15 +0000
+Message-ID: <334319.patch.a72d58691a90@nixpkgs.nixlore.dev>
 In-Reply-To: <334319@nixpkgs.nixlore.dev>
 References: <334319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/2ad107083a826665f06225fefad644f342686d47
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/a72d58691a90ac10364985ca2b8eb088aefa2391
 X-GitHub-Login: dowdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

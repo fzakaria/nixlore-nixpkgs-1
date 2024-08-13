@@ -1,52 +1,86 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] {liboop,lsh}: drop
-Date: Tue, 13 Aug 2024 23:09:34 +0000
-Message-ID: <334495@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] liboop: drop
+Date: Tue, 13 Aug 2024 23:09:35 +0000
+Message-ID: <334495.patch.422d853079c4@nixpkgs.nixlore.dev>
+In-Reply-To: <334495@nixpkgs.nixlore.dev>
+References: <334495@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334495
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334495/commits/422d853079c4a33223444e990c4842e87ce2165c
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+fix
 
-From http://www.lysator.liu.se/liboop/:
-
-> *7 July 2010*
-> *Dan Egnor transfers maintainership of liboop to Niels M�ller and Per Cederqvist.*
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+liboop: drop
 ---
+ nixos/modules/rename.nix                      |  1 +
+ pkgs/development/libraries/liboop/default.nix | 18 ------------------
+ pkgs/top-level/aliases.nix                    |  1 +
+ pkgs/top-level/all-packages.nix               |  2 --
+ 4 files changed, 2 insertions(+), 20 deletions(-)
+ delete mode 100644 pkgs/development/libraries/liboop/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334495
-base-commit: 7c125753a51d950d3e8b8bece2cb0c565e5f10c2
+diff --git a/nixos/modules/rename.nix b/nixos/modules/rename.nix
+index df6090e41d7d..628da0d5567a 100644
+--- a/nixos/modules/rename.nix
++++ b/nixos/modules/rename.nix
+@@ -37,6 +37,7 @@ in
+       The xow package was removed from nixpkgs. Upstream has deprecated
+       the project and users are urged to switch to xone.
+     '')
++    (mkRemovedOptionModule [ "networking" "liboop" ] "The corresponding package was removed from nixpkgs.")
+     (mkRemovedOptionModule [ "networking" "vpnc" ] "Use environment.etc.\"vpnc/service.conf\" instead.")
+     (mkRemovedOptionModule [ "networking" "wicd" ] "The corresponding package was removed from nixpkgs.")
+     (mkRemovedOptionModule [ "programs" "gnome-documents" ] "The corresponding package was removed from nixpkgs.")
+diff --git a/pkgs/development/libraries/liboop/default.nix b/pkgs/development/libraries/liboop/default.nix
+deleted file mode 100644
+index 7a5d38db0d36..000000000000
+--- a/pkgs/development/libraries/liboop/default.nix
++++ /dev/null
+@@ -1,18 +0,0 @@
+-{lib, stdenv, fetchurl}:
+-
+-stdenv.mkDerivation {
+-  pname = "liboop";
+-  version = "1.0";
+-
+-  src = fetchurl {
+-    url = "http://download.ofb.net/liboop/liboop.tar.gz";
+-    sha256 = "34d83c6e0f09ee15cb2bc3131e219747c3b612bb57cf7d25318ab90da9a2d97c";
+-  };
+-
+-  meta = {
+-    description = "Event loop library";
+-    homepage = "http://liboop.ofb.net/";
+-    license = "LGPL";
+-    platforms = lib.platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 9c57df4f68d6..f7141ba74865 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -766,6 +766,7 @@ mapAliases ({
+   libjpeg_drop = libjpeg_original; # Added 2020-06-05
+   liblastfm = libsForQt5.liblastfm; # Added 2020-06-14
+   libmongo-client = throw "'libmongo-client' has been removed, upstream gone"; # Added 2023-06-22
++  liboop = throw "liboop has been removed as it is unmaintained upstream."; # Added 2024-08-14
+   libpulseaudio-vanilla = libpulseaudio; # Added 2022-04-20
+   libquotient = libsForQt5.libquotient; # Added 2023-11-11
+   librarian-puppet-go = throw "'librarian-puppet-go' has been removed, as it's upstream is unmaintained"; # Added 2024-06-10
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index af96e0487b56..4b8cbe849bdb 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22081,8 +22081,6 @@ with pkgs;
+ 
+   libomxil-bellagio = callPackage ../development/libraries/libomxil-bellagio { };
+ 
+-  liboop = callPackage ../development/libraries/liboop { };
+-
+   libopenaptx = callPackage ../development/libraries/libopenaptx { };
+ 
+   libopenglrecorder = callPackage ../development/libraries/libopenglrecorder { };

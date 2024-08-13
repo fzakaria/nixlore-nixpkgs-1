@@ -1,29 +1,18 @@
-From: "phanirithvij" <phanirithvij@users.noreply.github.com>
+From: "BarrOff" <BarrOff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: 2.11.2 -> 2.11.4
-Date: Tue, 13 Aug 2024 06:02:03 +0000
-Message-ID: <333435.rc1714709873@nixpkgs.nixlore.dev>
-In-Reply-To: <333435.patch.07a9153247d5@nixpkgs.nixlore.dev>
-References: <333435@nixpkgs.nixlore.dev> <333435.patch.07a9153247d5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] add ypbind-mt package
+Date: Tue, 13 Aug 2024 06:13:21 +0000
+Message-ID: <333099.c2285414268@nixpkgs.nixlore.dev>
+In-Reply-To: <333099@nixpkgs.nixlore.dev>
+References: <333099@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333435#discussion_r1714709873
-X-GitHub-Login: phanirithvij
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333099#issuecomment-2285414268
+X-GitHub-Login: BarrOff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/office/paperless-ngx/default.nix b/pkgs/applications/office/paperless-ngx/default.nix
-> @@ -24,13 +24,13 @@
-> [...]
-> +  version = "2.11.3";
->  
->    src = fetchFromGitHub {
->      owner = "paperless-ngx";
->      repo = "paperless-ngx";
->      rev = "refs/tags/v${version}";
-> -    hash = "sha256-2VmV8Z8TDacc4qZePG87ZgnBydLdm+anpmk8gFKbSLM=";
-> +    hash = "sha256-ZHPazQxMW2hTpHaXAlLBkjW+AzVTQMQ03xWLrGiXgiU=";
+Just to make sure I understand correctly how to proceed:
 
-```suggestion
-    hash = "sha256-qqOTW7qgaZfNFYgVIDdwVh9KlT3Z6g8EALMOv39aRVc=";
-```
+1. I should do a rebase of all my commits to adjust the commit messages, then force push to my branch?
+2. Am I supposed to squash some commits where suitable?

@@ -1,41 +1,40 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 033/100] python312Packages.hypothesis: 6.103.0 -> 6.108.5
-Date: Tue, 13 Aug 2024 15:21:38 +0000
-Message-ID: <334412.patch.287943d6ddc2@nixpkgs.nixlore.dev>
+Subject: [PATCH 034/100] python312Packages.pillow: 10.3.0 -> 10.4.0
+Date: Tue, 13 Aug 2024 15:21:39 +0000
+Message-ID: <334412.patch.26414d70afde@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/287943d6ddc23a04118bfb778475eeccf061cbcc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/26414d70afde6fa0c7443b7f9c0641b47f21a9ae
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://hypothesis.readthedocs.io/en/latest/changes.html#v6-108-5
 ---
- pkgs/development/python-modules/hypothesis/default.nix | 4 ++--
+ pkgs/development/python-modules/pillow/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/hypothesis/default.nix b/pkgs/development/python-modules/hypothesis/default.nix
-index 9590857b3480..4379303f3dba 100644
---- a/pkgs/development/python-modules/hypothesis/default.nix
-+++ b/pkgs/development/python-modules/hypothesis/default.nix
-@@ -23,7 +23,7 @@
+diff --git a/pkgs/development/python-modules/pillow/default.nix b/pkgs/development/python-modules/pillow/default.nix
+index 87e982491fe8..b5257f5101d2 100644
+--- a/pkgs/development/python-modules/pillow/default.nix
++++ b/pkgs/development/python-modules/pillow/default.nix
+@@ -35,7 +35,7 @@
+ import ./generic.nix (
+   rec {
+     pname = "pillow";
+-    version = "10.3.0";
++    version = "10.4.0";
+     format = "pyproject";
  
- buildPythonPackage rec {
-   pname = "hypothesis";
--  version = "6.103.0";
-+  version = "6.108.5";
-   pyproject = true;
+     disabled = pythonOlder "3.8";
+@@ -43,7 +43,7 @@ import ./generic.nix (
+     src = fetchPypi {
+       pname = "pillow";
+       inherit version;
+-      hash = "sha256-nSRV+/RMkUhAx5PomqgtDhdjoUJToAB0NxmuWUaBSy0=";
++      hash = "sha256-Fmwc1NJDCbMNYfefSpEUt7IxPXRQkSJ3hV/139fNSgY=";
+     };
  
-   disabled = pythonOlder "3.7";
-@@ -32,7 +32,7 @@ buildPythonPackage rec {
-     owner = "HypothesisWorks";
-     repo = "hypothesis";
-     rev = "hypothesis-python-${version}";
--    hash = "sha256-sll0GAI1nvBQvRqgpTkLpj7GQI988AftDQHV1zh2t1w=";
-+    hash = "sha256-APZTI7AxbtLT+2mkxUapr1sPcq4ViMXy1J6g0I30s5A=";
-   };
- 
-   # I tried to package sphinx-selective-exclude, but it throws
+     passthru.tests = {

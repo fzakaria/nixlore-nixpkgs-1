@@ -1,23 +1,20 @@
-From: "kjeremy" <kjeremy@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] open-vm-tools: move to package by name
-Date: Tue, 13 Aug 2024 14:46:16 +0000
-Message-ID: <334396.rc1715429723@nixpkgs.nixlore.dev>
-In-Reply-To: <334396.rc1715414168@nixpkgs.nixlore.dev>
-References: <334396@nixpkgs.nixlore.dev> <334396.rc1715414168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kata-runtime: init at 3.7.0
+Date: Tue, 13 Aug 2024 14:46:26 +0000
+Message-ID: <334274.rc1715429984@nixpkgs.nixlore.dev>
+In-Reply-To: <334274.patch.4a8caa04a807@nixpkgs.nixlore.dev>
+References: <334274@nixpkgs.nixlore.dev> <334274.patch.4a8caa04a807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334396#discussion_r1715429723
-X-GitHub-Login: kjeremy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334274#discussion_r1715429984
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-> @@ -26878,8 +26878,7 @@ with pkgs;
->  
->    ocf-resource-agents = callPackage ../os-specific/linux/ocf-resource-agents { };
->  
-> -  open-vm-tools = callPackage ../applications/virtualization/open-vm-tools { };
-> -  open-vm-tools-headless = open-vm-tools.override { withX = false; };
+> diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
+> @@ -0,0 +1,95 @@
+> +# Derived from https://github.com/colemickens/nixpkgs-kubernetes
+> +{ stdenv
 
-The readme made me think that I needed to use `callPackage`. Is that incorrect?
+Use `nixfmt` rfc.

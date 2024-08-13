@@ -1,49 +1,56 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/55] gitkraken: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:26:43 +0000
-Message-ID: <334470.patch.72c90f92b17b@nixpkgs.nixlore.dev>
+Subject: [PATCH 22/55] gogs: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:26:44 +0000
+Message-ID: <334470.patch.91421d1faf9a@nixpkgs.nixlore.dev>
 In-Reply-To: <334470@nixpkgs.nixlore.dev>
 References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/72c90f92b17b6360ee78d9aeb4f673ae778b7ba9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/91421d1faf9a4945fc5c006e73c169b0909667c3
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/version-management/gitkraken/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+ .../applications/version-management/gogs/default.nix | 12 +++++-------
+ 1 file changed, 5 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/applications/version-management/gitkraken/default.nix b/pkgs/applications/version-management/gitkraken/default.nix
-index 80c890046895..66bab500c664 100644
---- a/pkgs/applications/version-management/gitkraken/default.nix
-+++ b/pkgs/applications/version-management/gitkraken/default.nix
-@@ -55,8 +55,6 @@
-   cacert,
+diff --git a/pkgs/applications/version-management/gogs/default.nix b/pkgs/applications/version-management/gogs/default.nix
+index 534fd288d43e..5b7a986cf206 100644
+--- a/pkgs/applications/version-management/gogs/default.nix
++++ b/pkgs/applications/version-management/gogs/default.nix
+@@ -4,8 +4,6 @@
+ , pamSupport ? true
  }:
  
 -with lib;
 -
- let
-   pname = "gitkraken";
-   version = "10.2.0";
-@@ -82,7 +80,7 @@ let
+ buildGoModule rec {
+   pname = "gogs";
+   version = "0.13.0";
+@@ -27,19 +25,19 @@ buildGoModule rec {
  
-   src = srcs.${stdenv.hostPlatform.system} or throwSystem;
+   nativeBuildInputs = [ makeWrapper openssh ];
+ 
+-  buildInputs = optional pamSupport pam;
++  buildInputs = lib.optional pamSupport pam;
+ 
+   tags =
+-    (  optional sqliteSupport "sqlite"
+-    ++ optional pamSupport "pam");
++    (  lib.optional sqliteSupport "sqlite"
++    ++ lib.optional pamSupport "pam");
+ 
+   postInstall = ''
+ 
+     wrapProgram $out/bin/gogs \
+-      --prefix PATH : ${makeBinPath [ bash git gzip openssh ]}
++      --prefix PATH : ${lib.makeBinPath [ bash git gzip openssh ]}
+   '';
  
 -  meta = {
 +  meta = with lib; {
-     homepage = "https://www.gitkraken.com/git-client";
-     description = "Simplifying Git for any OS";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
-@@ -108,7 +106,7 @@ let
-     dontBuild = true;
-     dontConfigure = true;
- 
--    libPath = makeLibraryPath [
-+    libPath = lib.makeLibraryPath [
-       stdenv.cc.cc.lib
-       curlWithGnuTls
-       udev
+     description = "Painless self-hosted Git service";
+     homepage = "https://gogs.io";
+     license = licenses.mit;

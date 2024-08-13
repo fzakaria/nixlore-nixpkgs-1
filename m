@@ -1,17 +1,25 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php81Extensions.blackfire: 1.92.21 -> 1.92.22
-Date: Tue, 13 Aug 2024 07:48:25 +0000
-Message-ID: <334327.r2234784166@nixpkgs.nixlore.dev>
-In-Reply-To: <334327@nixpkgs.nixlore.dev>
-References: <334327@nixpkgs.nixlore.dev>
+Subject: Package request: snet-cli
+Date: Tue, 13 Aug 2024 07:50:54 +0000
+Message-ID: <334328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334327#pullrequestreview-2234784166
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334328
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+**Project description**
 
-Reviewed-by: shyim <shyim@users.noreply.github.com>
+[SingularityNET](https://singularitynet.io/) CLI for interacting with SNET blockchain contracts and deployed services.
+
+**Metadata**
+
+* homepage URL: https://github.com/singnet/snet-cli
+* source URL: https://github.com/singnet/snet-cli
+* license: mit
+* platforms: linux, darwin
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334328

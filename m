@@ -1,15 +1,20 @@
-From: "thiagokokada" <thiagokokada@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] live555: 2024.05.30 -> 2024.06.26
-Date: Tue, 13 Aug 2024 14:34:40 +0000
-Message-ID: <332628.merged.1723559680@nixpkgs.nixlore.dev>
-In-Reply-To: <332628@nixpkgs.nixlore.dev>
-References: <332628@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Tue, 13 Aug 2024 14:35:19 +0000
+Message-ID: <332957.c2286416453@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332628
-X-GitHub-Login: thiagokokada
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2286416453
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 00d9377462bfe1d30047c59a8ca87b28e5e25abf.
+- [x] rustic @NobbZ https://github.com/NixOS/nixpkgs/pull/334683
+- [ ] uair @@thled
+- [x] xen-guest-agent @matdibu https://github.com/NixOS/nixpkgs/pull/332306
+- [x] mozillavpn @andersk https://github.com/NixOS/nixpkgs/pull/334528
+- [x] cosmic-edit @ahoneybun @nyabinary https://github.com/NixOS/nixpkgs/pull/334399
+- [x] cosmic-term @ahoneybun @nyabinary https://github.com/NixOS/nixpkgs/pull/334399

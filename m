@@ -1,15 +1,25 @@
-From: "sith-lord-vader" <sith-lord-vader@users.noreply.github.com>
+From: "Panakotta00" <Panakotta00@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pymssql: init at 2.3.0
+Subject: [PATCH 0/1] sdrpp: Fix SoapySDR dependency
 Date: Tue, 13 Aug 2024 13:17:04 +0000
-Message-ID: <334343.closed.1723555024@nixpkgs.nixlore.dev>
-In-Reply-To: <334343@nixpkgs.nixlore.dev>
-References: <334343@nixpkgs.nixlore.dev>
+Message-ID: <334384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334343
-X-GitHub-Login: sith-lord-vader
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334384
+X-GitHub-Login: Panakotta00
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+## Description of changes
+
+SDR++ currently uses the `soapysdr` package which is intended to be used by module integrations.
+Instead software depending on the full `soapysdr`-Suite should rely on `soapysdr-with-plugins`.
+This is necessary to allow adding additional SoapySDR Plugins using overlays/overrides, otherwise SDR++ will try to use SoapySDR with no Plugins available.
+
+## Things done
+
+Changed the `soapysdr` dependency with `soapysdr-with-plugins`.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334384
+base-commit: 629a4897b4958007685be4ebd8e47a0bcdc2cd3b

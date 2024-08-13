@@ -1,48 +1,31 @@
 From: "J" <j@openmesh.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] Ensure flakes are properly formatted and obey flake-checker rules
-Date: Tue, 13 Aug 2024 06:39:16 +0000
-Message-ID: <334319.patch.347624fe99c5@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] GitHub supports only Ubuntu 22.04 for hosted actions runners
+Date: Tue, 13 Aug 2024 06:39:17 +0000
+Message-ID: <334319.patch.6748d952c128@nixpkgs.nixlore.dev>
 In-Reply-To: <334319@nixpkgs.nixlore.dev>
 References: <334319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/347624fe99c59344b52b4a2f92b2b6e59a8db914
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/6748d952c1282b98c711bb71b2b27e10bbb90227
 X-GitHub-Login: dowdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .github/workflows/nix-checks.yml | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
- create mode 100644 .github/workflows/nix-checks.yml
+ .github/workflows/nix-checks.yml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/.github/workflows/nix-checks.yml b/.github/workflows/nix-checks.yml
-new file mode 100644
-index 000000000000..1b288f6cb5f3
---- /dev/null
+index 1b288f6cb5f3..085b50d0ea64 100644
+--- a/.github/workflows/nix-checks.yml
 +++ b/.github/workflows/nix-checks.yml
-@@ -0,0 +1,23 @@
-+---
-+
-+on:
-+  pull_request:
-+  push:
-+    branches:
-+      - main
-+      - dev
-+
-+jobs:
-+  build:
-+    name: Build Nix targets
-+    runs-on: ubuntu-24.04
-+    steps:
-+      - name: Git checkout
-+        uses: actions/checkout@v3
-+      - name: Install Nix
-+        uses: cachix/install-nix-action@v22
-+      - name: Check Nix flake inputs
-+        uses: DeterminateSystems/flake-checker-action@v5
-+        with:
-+          ignore-missing-flake-lock: false
-+          fail-mode: true
+@@ -10,7 +10,7 @@ on:
+ jobs:
+   build:
+     name: Build Nix targets
+-    runs-on: ubuntu-24.04
++    runs-on: ubuntu-22.04
+     steps:
+       - name: Git checkout
+         uses: actions/checkout@v3

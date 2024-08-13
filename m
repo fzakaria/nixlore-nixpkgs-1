@@ -1,44 +1,29 @@
-From: "yshui" <yshui@users.noreply.github.com>
+From: "xzfc" <xzfc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: python311Packages.bitsandbytes
-Date: Tue, 13 Aug 2024 05:14:11 +0000
-Message-ID: <334309@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] qdrant-web-ui: 0.1.29 -> 0.1.30
+Date: Tue, 13 Aug 2024 05:18:01 +0000
+Message-ID: <334295.r2234518995@nixpkgs.nixlore.dev>
+In-Reply-To: <334295@nixpkgs.nixlore.dev>
+References: <334295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334309
-X-GitHub-Login: yshui
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334295#pullrequestreview-2234518995
+X-GitHub-Login: xzfc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Approved.
 
-### Build log
+Checked on `x86_64-linux`.
 
-```
-python3.11-bitsandbytes> Running phase: patchPhase
-python3.11-bitsandbytes> evaling implicit 'postPatch' string hook
-python3.11-bitsandbytes> substitute(): ERROR: file 'Makefile' does not exist
-python3.11-bitsandbytes> /nix/store/1r32fki5z5ivgaikgh8pq0r6vz3b0jpj-stdenv-linux/setup: line 193: pop_var_context: head of shell_variables not a function context
-```
+For the reference, how to run/test:
+1. Either:
+    1. Enable `qdrant` in NixOS config: `services.qdrant.enable = true;`.
+    2. Or build and run `qdrant` + `qdrant-web-ui` with Nix:
+       ```
+       nix-build -A qdrant-web-ui -A qdrant https://github.com/r-ryantm/nixpkgs/archive/a852862f536fa49f46fff48081d5ad8feb0b7ef0.tar.gz
+       QDRANT__SERVICE__STATIC_CONTENT_DIR=$PWD/result ./result-2/bin/qdrant
+       ```
+2. Access the dashboard at http://127.0.0.1:6333/dashboard.
 
-### Notify maintainers
-
-@bcdarwin 
-
-### Metadata
-
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/334309
+Reviewed-by: xzfc <xzfc@users.noreply.github.com>

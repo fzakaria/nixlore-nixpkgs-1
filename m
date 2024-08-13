@@ -1,15 +1,17 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `cargoHash` might be different on linux and darwin systems
-Date: Tue, 13 Aug 2024 09:16:42 +0000
-Message-ID: <308089.c2285767537@nixpkgs.nixlore.dev>
-In-Reply-To: <308089@nixpkgs.nixlore.dev>
-References: <308089@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] build-support/php: init `buildComposerProject2` and `mkComposerRepository2`
+Date: Tue, 13 Aug 2024 18:21:26 +0000
+Message-ID: <308059.r2236267203@nixpkgs.nixlore.dev>
+In-Reply-To: <308059@nixpkgs.nixlore.dev>
+References: <308059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/308089#issuecomment-2285767537
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308059#pullrequestreview-2236267203
+X-GitHub-Login: piotrkwiecinski
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Two related upstream issues are added.
+Approved.
+
+Reviewed-by: piotrkwiecinski <piotrkwiecinski@users.noreply.github.com>

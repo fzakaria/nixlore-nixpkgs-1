@@ -1,15 +1,15 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuxmux: change tuxmux version to correct format
-Date: Tue, 13 Aug 2024 00:36:59 +0000
-Message-ID: <333981.c2285130668@nixpkgs.nixlore.dev>
-In-Reply-To: <333981@nixpkgs.nixlore.dev>
-References: <333981@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodiPackages.jellyfin: 1.0.4 -> 1.0.5
+Date: Tue, 13 Aug 2024 00:39:45 +0000
+Message-ID: <334025.merged.1723509585@nixpkgs.nixlore.dev>
+In-Reply-To: <334025@nixpkgs.nixlore.dev>
+References: <334025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333981#issuecomment-2285130668
-X-GitHub-Login: eclairevoyant
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334025
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please update the commit message as well
+Merged into master as 60dfaff009e440faefbaeb20d8dda3239ba4a439.

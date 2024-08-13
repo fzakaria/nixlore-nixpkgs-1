@@ -1,15 +1,15 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Relicense yarn2nix under MIT
-Date: Tue, 13 Aug 2024 15:58:22 +0000
-Message-ID: <334374.c2286598078@nixpkgs.nixlore.dev>
-In-Reply-To: <334374@nixpkgs.nixlore.dev>
-References: <334374@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: avoid dashes in specialisation names
+Date: Tue, 13 Aug 2024 15:58:38 +0000
+Message-ID: <334379.c2286598564@nixpkgs.nixlore.dev>
+In-Reply-To: <334379@nixpkgs.nixlore.dev>
+References: <334379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2286598078
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334379#issuecomment-2286598564
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I agree to license all of my past contributions to https://github.com/mayflower/yarn2nix-moretea, https://github.com/nix-community/yarn2nix, and the pkgs/development/tools/yarn2nix-moretea directory of https://github.com/NixOS/nixpkgs under the MIT license used by Nixpkgs.
+We could replace the dashes by `\x2d` like systemd does for paths.

@@ -1,29 +1,25 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/6] nixosTests.taskchampion-sync-server: init
-Date: Tue, 13 Aug 2024 14:55:00 +0000
-Message-ID: <318892.rc1715443995@nixpkgs.nixlore.dev>
-In-Reply-To: <318892.rc1714623838@nixpkgs.nixlore.dev>
-References: <318892@nixpkgs.nixlore.dev> <318892.rc1714623838@nixpkgs.nixlore.dev>
+Date: Tue, 13 Aug 2024 14:59:22 +0000
+Message-ID: <318892.rc1715451259@nixpkgs.nixlore.dev>
+In-Reply-To: <318892.rc1714618853@nixpkgs.nixlore.dev>
+References: <318892@nixpkgs.nixlore.dev> <318892.rc1714618853@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318892#discussion_r1715443995
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318892#discussion_r1715451259
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/taskchampion-sync-server.nix b/nixos/tests/taskchampion-sync-server.nix
-> @@ -0,0 +1,48 @@
-> [...]
-> +        client.succeed("echo sync.server.client_id=${uuid} >> ~/.taskrc")
-> +        client.succeed("echo sync.encryption_secret=${password} >> ~/.taskrc")
-> +        client.succeed("task add hello world")
-> +        client.succeed("task sync")
-> +
-> +        # Useful for debugging
-> +        client.copy_from_vm("/root/.task", "client")
-> +        server.copy_from_vm("${cfg.dataDir}", "server")
+> diff --git a/nixos/tests/taskserver.nix b/nixos/tests/taskserver.nix
+> @@ -81,7 +81,7 @@ in {
+>      };
+>  
+>      client1 = { pkgs, ... }: {
+> -      environment.systemPackages = [ pkgs.taskwarrior pkgs.gnutls ];
+> +      environment.systemPackages = [ pkgs.taskwarrior2 pkgs.gnutls ];
 
-> Do we need to compare the copied data and somehow check for their equivalence?
+> Perhaps this `taskserver.nix` should be renamed to `taskserver2.nix` to highlight its purpose of testing version 2 of TaskWarrior?
 
-The server's data and the client's data are not stored in the same format, so there is no natural way to compare between them...
+Hmm I was thinking about it, but that involves a lot of option renames, and upstream still calls this old implementation simply "Taskserver". I did revise though the `taskserver/README.md` to mention Taskwarrior 3 a bit more. I also wrote 2 release-notes lines about this in a separate commit.

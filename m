@@ -1,175 +1,128 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] python312Packages.requests: fix ca loading regression in 2.32.3
-Date: Tue, 13 Aug 2024 15:21:36 +0000
-Message-ID: <334412.patch.633d642f4672@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] python312Packages.pytest: 8.2.2 -> 8.3.2
+Date: Tue, 13 Aug 2024 15:21:37 +0000
+Message-ID: <334412.patch.717e520fa077@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/633d642f4672e0c9451e761c32263d6ea6699fc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/717e520fa0778701162c68add4969d7c0efdbe56
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requests in 2.32.3 caused a regression in the code path that loads the
-default certificate authorities, breaking downstream consumers like
-httpie in the process.
-
-The patch series fixing this is currently still a draft, since tests are
-missing, but it at least fixes the reproducer and httpie.
+https://github.com/pytest-dev/pytest/releases/tag/8.3.0
+https://github.com/pytest-dev/pytest/releases/tag/8.3.1
+https://github.com/pytest-dev/pytest/releases/tag/8.3.2
 ---
- .../requests/ca-load-regression.patch         | 126 ++++++++++++++++++
- .../python-modules/requests/default.nix       |   6 +
- 2 files changed, 132 insertions(+)
- create mode 100644 pkgs/development/python-modules/requests/ca-load-regression.patch
+ .../8.2.2-unittest-testcase-regression.patch  | 72 -------------------
+ .../python-modules/pytest/default.nix         | 10 +--
+ 2 files changed, 2 insertions(+), 80 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/pytest/8.2.2-unittest-testcase-regression.patch
 
-diff --git a/pkgs/development/python-modules/requests/ca-load-regression.patch b/pkgs/development/python-modules/requests/ca-load-regression.patch
-new file mode 100644
-index 000000000000..e20d213cd23a
---- /dev/null
-+++ b/pkgs/development/python-modules/requests/ca-load-regression.patch
-@@ -0,0 +1,126 @@
-+From 2769cb607d4e696e2fe70802d4246ccc5abd64a8 Mon Sep 17 00:00:00 2001
-+From: Nate Prewitt <nate.prewitt@gmail.com>
-+Date: Wed, 29 May 2024 12:48:48 -0700
-+Subject: [PATCH 1/3] Consider cert settings when using default context
-+
-+---
-+ src/requests/adapters.py | 26 ++++++++++++++++++--------
-+ 1 file changed, 18 insertions(+), 8 deletions(-)
-+
-+diff --git a/src/requests/adapters.py b/src/requests/adapters.py
-+index 9a58b16025..991b7e21c9 100644
-+--- a/src/requests/adapters.py
-++++ b/src/requests/adapters.py
-+@@ -87,6 +87,23 @@ def SOCKSProxyManager(*args, **kwargs):
-+     _preloaded_ssl_context = None
-+ 
-+ 
-++def _should_use_default_context(
-++    verify: "bool | str | None",
-++    client_cert: "typing.Tuple[str, str] | str | None",
-++    poolmanager_kwargs: typing.Dict[str, typing.Any],
-++) -> bool:
-++    # Determine if we have and should use our default SSLContext
-++    # to optimize performance on standard requests.
-++    has_poolmanager_ssl_context = poolmanager_kwargs.get("ssl_context")
-++    should_use_default_ssl_context = (
-++        verify is True
-++        and _preloaded_ssl_context is not None
-++        and not has_poolmanager_ssl_context
-++        and client_cert is None
-++    )
-++    return should_use_default_ssl_context
-++
-++
-+ def _urllib3_request_context(
-+     request: "PreparedRequest",
-+     verify: "bool | str | None",
-+@@ -98,19 +115,12 @@ def _urllib3_request_context(
-+     parsed_request_url = urlparse(request.url)
-+     scheme = parsed_request_url.scheme.lower()
-+     port = parsed_request_url.port
-+-
-+-    # Determine if we have and should use our default SSLContext
-+-    # to optimize performance on standard requests.
-+     poolmanager_kwargs = getattr(poolmanager, "connection_pool_kw", {})
-+-    has_poolmanager_ssl_context = poolmanager_kwargs.get("ssl_context")
-+-    should_use_default_ssl_context = (
-+-        _preloaded_ssl_context is not None and not has_poolmanager_ssl_context
-+-    )
-+ 
-+     cert_reqs = "CERT_REQUIRED"
-+     if verify is False:
-+         cert_reqs = "CERT_NONE"
-+-    elif verify is True and should_use_default_ssl_context:
-++    elif _should_use_default_context(verify, client_cert, poolmanager_kwargs):
-+         pool_kwargs["ssl_context"] = _preloaded_ssl_context
-+     elif isinstance(verify, str):
-+         if not os.path.isdir(verify):
-+
-+From e341df3efa0323072fab5d16307e2a20295675b9 Mon Sep 17 00:00:00 2001
-+From: Nate Prewitt <nate.prewitt@gmail.com>
-+Date: Fri, 31 May 2024 11:41:48 -0700
-+Subject: [PATCH 2/3] Set default ca_cert bundle if verify is True
-+
-+---
-+ src/requests/adapters.py | 14 +++++++++++---
-+ 1 file changed, 11 insertions(+), 3 deletions(-)
-+
-+diff --git a/src/requests/adapters.py b/src/requests/adapters.py
-+index 991b7e21c9..ba5a0ec4f0 100644
-+--- a/src/requests/adapters.py
-++++ b/src/requests/adapters.py
-+@@ -118,15 +118,23 @@ def _urllib3_request_context(
-+     poolmanager_kwargs = getattr(poolmanager, "connection_pool_kw", {})
-+ 
-+     cert_reqs = "CERT_REQUIRED"
-++    cert_loc = None
-+     if verify is False:
-+         cert_reqs = "CERT_NONE"
-+     elif _should_use_default_context(verify, client_cert, poolmanager_kwargs):
-+         pool_kwargs["ssl_context"] = _preloaded_ssl_context
-++    elif verify is True:
-++        # Set default ca cert location if none provided
-++        cert_loc = extract_zipped_paths(DEFAULT_CA_BUNDLE_PATH)
-+     elif isinstance(verify, str):
-+-        if not os.path.isdir(verify):
-+-            pool_kwargs["ca_certs"] = verify
-++        cert_loc = verify
-++
-++    if cert_loc is not None:
-++        if not os.path.isdir(cert_loc):
-++            pool_kwargs["ca_certs"] = cert_loc
-+         else:
-+-            pool_kwargs["ca_cert_dir"] = verify
-++            pool_kwargs["ca_cert_dir"] = cert_loc
-++
-+     pool_kwargs["cert_reqs"] = cert_reqs
-+     if client_cert is not None:
-+         if isinstance(client_cert, tuple) and len(client_cert) == 2:
-+
-+From da96a92e2eb6dfe7c74704267bcb8f9fd6fb92b0 Mon Sep 17 00:00:00 2001
-+From: Nate Prewitt <nate.prewitt@gmail.com>
-+Date: Fri, 31 May 2024 12:20:11 -0700
-+Subject: [PATCH 3/3] Correct comment to match actual behavior
-+
-+---
-+ src/requests/adapters.py | 6 ++----
-+ 1 file changed, 2 insertions(+), 4 deletions(-)
-+
-+diff --git a/src/requests/adapters.py b/src/requests/adapters.py
-+index ba5a0ec4f0..54143f9e6b 100644
-+--- a/src/requests/adapters.py
-++++ b/src/requests/adapters.py
-+@@ -334,10 +334,8 @@ def cert_verify(self, conn, url, verify, cert):
-+         if url.lower().startswith("https") and verify:
-+             conn.cert_reqs = "CERT_REQUIRED"
-+ 
-+-            # Only load the CA certificates if 'verify' is a string indicating the CA bundle to use.
-+-            # Otherwise, if verify is a boolean, we don't load anything since
-+-            # the connection will be using a context with the default certificates already loaded,
-+-            # and this avoids a call to the slow load_verify_locations()
-++            # Only load the CA certificates if `verify` is a
-++            # string indicating the CA bundle to use.
-+             if verify is not True:
-+                 # `verify` must be a str with a path then
-+                 cert_loc = verify
-diff --git a/pkgs/development/python-modules/requests/default.nix b/pkgs/development/python-modules/requests/default.nix
-index a483d0069518..c8ec3c490ecf 100644
---- a/pkgs/development/python-modules/requests/default.nix
-+++ b/pkgs/development/python-modules/requests/default.nix
-@@ -30,6 +30,12 @@ buildPythonPackage rec {
-     hash = "sha256-VTZUF3NOsYJVWQqf+euX6eHaho1MzWQCOZ6vaK8gp2A=";
+diff --git a/pkgs/development/python-modules/pytest/8.2.2-unittest-testcase-regression.patch b/pkgs/development/python-modules/pytest/8.2.2-unittest-testcase-regression.patch
+deleted file mode 100644
+index 1d127b191f81..000000000000
+--- a/pkgs/development/python-modules/pytest/8.2.2-unittest-testcase-regression.patch
++++ /dev/null
+@@ -1,72 +0,0 @@
+-From de47b73520fd9b7e41272701d7fd4663357af046 Mon Sep 17 00:00:00 2001
+-From: Ran Benita <ran@unusedvar.com>
+-Date: Fri, 7 Jun 2024 09:49:29 +0300
+-Subject: [PATCH] unittest: fix assertion errors on unittest reruns
+-
+-This fixes unittest test reruns when using plugins like
+-pytest-rerunfailures.
+-
+-The `instance` property uses AttributeError to check if the instance
+-needs to be initialized, so `del` is the correct way to clear it, not
+-setting to `None`.
+-
+-Regressed in 8.2.2.
+----
+- changelog/12424.bugfix.rst                            |  1 +
+- src/_pytest/unittest.py                               |  2 +-
+- .../pytest_rerunfailures_integration.py               | 11 +++++++++++
+- tox.ini                                               |  2 +-
+- 4 files changed, 14 insertions(+), 2 deletions(-)
+- create mode 100644 changelog/12424.bugfix.rst
+- create mode 100644 testing/plugins_integration/pytest_rerunfailures_integration.py
+-
+-diff --git a/changelog/12424.bugfix.rst b/changelog/12424.bugfix.rst
+-new file mode 100644
+-index 00000000000..7ad1126858b
+---- /dev/null
+-+++ b/changelog/12424.bugfix.rst
+-@@ -0,0 +1 @@
+-+Fix crash with `assert testcase is not None` assertion failure when re-running unittest tests using plugins like pytest-rerunfailures. Regressed in 8.2.2.
+-diff --git a/src/_pytest/unittest.py b/src/_pytest/unittest.py
+-index 643443f08c6..ca82ac5c14a 100644
+---- a/src/_pytest/unittest.py
+-+++ b/src/_pytest/unittest.py
+-@@ -222,7 +222,7 @@ def teardown(self) -> None:
+-             self._explicit_tearDown()
+-             self._explicit_tearDown = None
+-         self._obj = None
+--        self._instance = None
+-+        del self._instance
+-         super().teardown()
+- 
+-     def startTest(self, testcase: "unittest.TestCase") -> None:
+-diff --git a/testing/plugins_integration/pytest_rerunfailures_integration.py b/testing/plugins_integration/pytest_rerunfailures_integration.py
+-new file mode 100644
+-index 00000000000..9a13a3279a9
+---- /dev/null
+-+++ b/testing/plugins_integration/pytest_rerunfailures_integration.py
+-@@ -0,0 +1,11 @@
+-+import unittest
+-+
+-+
+-+class MyTestCase(unittest.TestCase):
+-+    first_time = True
+-+
+-+    def test_fail_the_first_time(self) -> None:
+-+        """Regression test for issue #12424."""
+-+        if self.first_time:
+-+            type(self).first_time = False
+-+            self.fail()
+-diff --git a/tox.ini b/tox.ini
+-index 0a3f0acf5b8..35b335a015d 100644
+---- a/tox.ini
+-+++ b/tox.ini
+-@@ -141,7 +141,7 @@ commands =
+-     pytest --cov=. simple_integration.py
+-     pytest --ds=django_settings simple_integration.py
+-     pytest --html=simple.html simple_integration.py
+--    pytest --reruns 5 simple_integration.py
+-+    pytest --reruns 5 simple_integration.py pytest_rerunfailures_integration.py
+-     pytest pytest_anyio_integration.py
+-     pytest pytest_asyncio_integration.py
+-     pytest pytest_mock_integration.py
+diff --git a/pkgs/development/python-modules/pytest/default.nix b/pkgs/development/python-modules/pytest/default.nix
+index 38675d502277..fc5ca9c2a37b 100644
+--- a/pkgs/development/python-modules/pytest/default.nix
++++ b/pkgs/development/python-modules/pytest/default.nix
+@@ -29,20 +29,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pytest";
+-  version = "8.2.2";
++  version = "8.3.2";
+   pyproject = true;
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-3ku4EE4gGTnM3GiLJ6iae+IHmyLivSsH+Aa2unEReXc=";
++    hash = "sha256-wTI0XRLOVRJCyHJp3oEkg/W8yHzbtHIuSEh7oZT5/c4=";
    };
  
-+  patches = [
-+    # https://github.com/psf/requests/issues/6730
-+    # https://github.com/psf/requests/pull/6731
-+    ./ca-load-regression.patch
-+  ];
-+
-   dependencies = [
-     brotlicffi
-     certifi
+-  patches = [
+-    # https://github.com/pytest-dev/pytest/issues/12424
+-    # https://github.com/pytest-dev/pytest/pull/12436
+-    ./8.2.2-unittest-testcase-regression.patch
+-  ];
+-
+   outputs = [
+     "out"
+     "testout"

@@ -1,38 +1,41 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] gocd-agent: passthru nixos test
-Date: Tue, 13 Aug 2024 22:41:01 +0000
-Message-ID: <334491.patch.b69cb4b4bd46@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] guix: passthru nixos test
+Date: Tue, 13 Aug 2024 22:41:02 +0000
+Message-ID: <334491.patch.7c8426261fd4@nixpkgs.nixlore.dev>
 In-Reply-To: <334491@nixpkgs.nixlore.dev>
 References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/b69cb4b4bd4697ad92c08b17d66815d0b7b7d617
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/7c8426261fd431eb8a75ba299831f96087bbfdef
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/continuous-integration/gocd-agent/default.nix      | 5 ++++-
- 1 file changed, 4 insertions(+), 1 deletion(-)
+ pkgs/by-name/gu/guix/package.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/tools/continuous-integration/gocd-agent/default.nix b/pkgs/development/tools/continuous-integration/gocd-agent/default.nix
-index 314dd38c0795..adb2839de1d8 100644
---- a/pkgs/development/tools/continuous-integration/gocd-agent/default.nix
-+++ b/pkgs/development/tools/continuous-integration/gocd-agent/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, unzip }:
-+{ lib, stdenv, fetchurl, unzip, nixosTests }:
+diff --git a/pkgs/by-name/gu/guix/package.nix b/pkgs/by-name/gu/guix/package.nix
+index 8f9e4e4836b9..d3ea63a41311 100644
+--- a/pkgs/by-name/gu/guix/package.nix
++++ b/pkgs/by-name/gu/guix/package.nix
+@@ -29,6 +29,7 @@
+ , bzip2
+ , libgcrypt
+ , sqlite
++, nixosTests
  
- stdenv.mkDerivation rec {
-   pname = "gocd-agent";
-@@ -9,6 +9,9 @@ stdenv.mkDerivation rec {
-     url = "https://download.go.cd/binaries/${version}-${rev}/generic/go-agent-${version}-${rev}.zip";
-     sha256 = "sha256-L2MOkbVHoQu99lKrbnsNkhuU0SZ8VANSK72GZrGLbiQ=";
-   };
-+
-+  passthru.tests = { inherit (nixosTests) gocd-agent; };
+ , stateDir ? "/var"
+ , storeDir ? "/gnu/store"
+@@ -134,6 +135,10 @@ stdenv.mkDerivation rec {
+     done
+   '';
+ 
++  passthru.tests = {
++    inherit (nixosTests) guix;
++  };
 +
    meta = with lib; {
-     description = "Continuous delivery server specializing in advanced workflow modeling and visualization";
-     homepage = "http://www.go.cd";
+     description = "Functional package manager with a Scheme interface";
+     longDescription = ''

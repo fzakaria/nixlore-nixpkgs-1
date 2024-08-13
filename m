@@ -1,22 +1,15 @@
-From: "austinbutler" <austinbutler@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.awslambdaric: 2.0.11 -> 2.1.0
-Date: Tue, 13 Aug 2024 20:22:52 +0000
-Message-ID: <323651.c2287061514@nixpkgs.nixlore.dev>
-In-Reply-To: <323651@nixpkgs.nixlore.dev>
-References: <323651@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] aider-chat: init at 0.50.0 + python3Packages.pypager: init at 3.0.1
+Date: Tue, 13 Aug 2024 20:37:20 +0000
+Message-ID: <323927.c2287095677@nixpkgs.nixlore.dev>
+In-Reply-To: <323927@nixpkgs.nixlore.dev>
+References: <323927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323651#issuecomment-2287061514
-X-GitHub-Login: austinbutler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323927#issuecomment-2287095677
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 323651` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  4 packages built:
-
-- python311Packages.awslambdaric
-- python311Packages.awslambdaric.dist
-- python312Packages.awslambdaric
-- python312Packages.awslambdaric.dist
+And 0.50.0 just dropped an hour ago. Upstream is moving VERY quickly!

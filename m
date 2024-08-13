@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "yu-re-ka" <yu-re-ka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maintainers: add sith-lord-vader
-Date: Tue, 13 Aug 2024 12:52:48 +0000
-Message-ID: <334376.closed.1723553568@nixpkgs.nixlore.dev>
-In-Reply-To: <334376@nixpkgs.nixlore.dev>
-References: <334376@nixpkgs.nixlore.dev>
+Subject: Re: Relicense yarn2nix under MIT
+Date: Tue, 13 Aug 2024 12:52:50 +0000
+Message-ID: <334374.c2286192789@nixpkgs.nixlore.dev>
+In-Reply-To: <334374@nixpkgs.nixlore.dev>
+References: <334374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334376
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2286192789
+X-GitHub-Login: yu-re-ka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I agree to license all of my past contributions to https://github.com/mayflower/yarn2nix-moretea, https://github.com/nix-community/yarn2nix, and the pkgs/development/tools/yarn2nix-moretea directory of https://github.com/NixOS/nixpkgs under the MIT license used by Nixpkgs.

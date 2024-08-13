@@ -1,39 +1,38 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] libpulseaudio: passthru nixos test
-Date: Tue, 13 Aug 2024 22:41:16 +0000
-Message-ID: <334491.patch.9ebec90e8996@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] lightdm: passthru nixos test
+Date: Tue, 13 Aug 2024 22:41:17 +0000
+Message-ID: <334491.patch.4a8549fd96a9@nixpkgs.nixlore.dev>
 In-Reply-To: <334491@nixpkgs.nixlore.dev>
 References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/9ebec90e8996caafa7fc81850e45f3e3c8050a0d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/4a8549fd96a933fff8db3cb0ef4bc6b5d0096785
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/pulseaudio/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/display-managers/lightdm/default.nix | 2 ++
+ 1 file changed, 2 insertions(+)
 
-diff --git a/pkgs/servers/pulseaudio/default.nix b/pkgs/servers/pulseaudio/default.nix
-index 331d1d3c71ac..0186de73fddf 100644
---- a/pkgs/servers/pulseaudio/default.nix
-+++ b/pkgs/servers/pulseaudio/default.nix
-@@ -7,6 +7,7 @@
- , gst_all_1
- , check, libintl, meson, ninja, m4, wrapGAppsHook3
- , fetchpatch2
+diff --git a/pkgs/applications/display-managers/lightdm/default.nix b/pkgs/applications/display-managers/lightdm/default.nix
+index f5d856ec1770..820477861bb5 100644
+--- a/pkgs/applications/display-managers/lightdm/default.nix
++++ b/pkgs/applications/display-managers/lightdm/default.nix
+@@ -28,6 +28,7 @@
+ , qtbase
+ , yelp-tools
+ , yelp-xsl
 +, nixosTests
+ }:
  
- , x11Support ? false
+ stdenv.mkDerivation rec {
+@@ -115,6 +116,7 @@ stdenv.mkDerivation rec {
  
-@@ -182,6 +183,8 @@ stdenv.mkDerivation rec {
-     done
-   '';
+   passthru = {
+     updateScript = nix-update-script { };
++    tests = { inherit (nixosTests) lightdm; };
+   };
  
-+  passthru.tests = { inherit (nixosTests) pulseaudio; };
-+
-   meta = {
-     description = "Sound server for POSIX and Win32 systems";
-     homepage    = "http://www.pulseaudio.org/";
+ 

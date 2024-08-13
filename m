@@ -1,51 +1,44 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/55] treewide/pkgs: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:26:22 +0000
-Message-ID: <334470@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/55] xcpc: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:26:23 +0000
+Message-ID: <334470.patch.a16b2fa62477@nixpkgs.nixlore.dev>
+In-Reply-To: <334470@nixpkgs.nixlore.dev>
+References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/a16b2fa62477a5f26ccba1cf5d26ae20a7454e4a
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-part of #208242
-
-my goal was to remove all single-line `with lib;` from `pkgs/`
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/emulators/xcpc/default.nix | 7 +++----
+ 1 file changed, 3 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334470
-base-commit: 83132a9a1bcddcb19d98c2fdb6f5912f77f73b00
+diff --git a/pkgs/applications/emulators/xcpc/default.nix b/pkgs/applications/emulators/xcpc/default.nix
+index d2d946c400fd..d5a2a6a50fe1 100644
+--- a/pkgs/applications/emulators/xcpc/default.nix
++++ b/pkgs/applications/emulators/xcpc/default.nix
+@@ -3,7 +3,6 @@
+   , motifSupport ? false, lesstif
+ }:
+ 
+-with lib;
+ stdenv.mkDerivation rec {
+   version = "20070122";
+   pname = "xcpc";
+@@ -16,10 +15,10 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ pkg-config ];
+ 
+   buildInputs = [ glib libdsk libXaw libX11 libXext ]
+-    ++ optional libDSKSupport libdsk
+-    ++ optional motifSupport lesstif;
++    ++ lib.optional libDSKSupport libdsk
++    ++ lib.optional motifSupport lesstif;
+ 
+-  meta = {
++  meta = with lib; {
+     description = "Portable Amstrad CPC 464/664/6128 emulator written in C";
+     homepage = "https://www.xcpc-emulator.net";
+     license = licenses.gpl2Plus;

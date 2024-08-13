@@ -1,50 +1,84 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] flatpak: support cross compilation
-Date: Tue, 13 Aug 2024 07:17:55 +0000
-Message-ID: <334324@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] flatpak: support cross compilation
+Date: Tue, 13 Aug 2024 07:17:56 +0000
+Message-ID: <334324.patch.ed69a27320f7@nixpkgs.nixlore.dev>
+In-Reply-To: <334324@nixpkgs.nixlore.dev>
+References: <334324@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334324
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334324/commits/ed69a27320f7fd1253bdffd580d02bc5035a03ac
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- `nix-build -A pkgsCross.aarch64-multiplatform.flatpak`
-- note that `--enable-selinux-module=no` **was already being inferred** on native builds: grep `nix log $(nix-build -A flatpak)` for `Build selinux module`. `configure` just requires this to be explicit when cross compiling.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fl/flatpak/package.nix | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334324
-base-commit: 764056c6d40f0aafd5f8157537341fb7ff3c2eaa
+diff --git a/pkgs/by-name/fl/flatpak/package.nix b/pkgs/by-name/fl/flatpak/package.nix
+index 226ea755e184..73de30ad7eea 100644
+--- a/pkgs/by-name/fl/flatpak/package.nix
++++ b/pkgs/by-name/fl/flatpak/package.nix
+@@ -54,6 +54,7 @@
+   xorg,
+   xz,
+   zstd,
++  withGtkDoc ? stdenv.buildPlatform.canExecute stdenv.hostPlatform,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+@@ -147,6 +148,7 @@ stdenv.mkDerivation (finalAttrs: {
+     libarchive
+     libcap
+     libseccomp
++    libxml2
+     xz
+     zstd
+     polkit
+@@ -157,7 +159,7 @@ stdenv.mkDerivation (finalAttrs: {
+     gsettings-desktop-schemas
+     glib-networking
+     librsvg # for flatpak-validate-icon
+-  ];
++  ] ++ lib.optionals withGtkDoc [ gtk-doc ];
+ 
+   # Required by flatpak.pc
+   propagatedBuildInputs = [
+@@ -169,6 +171,7 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   # TODO: some issues with temporary files
+   doCheck = false;
++  strictDeps = true;
+ 
+   NIX_LDFLAGS = "-lpthread";
+ 
+@@ -182,8 +185,9 @@ stdenv.mkDerivation (finalAttrs: {
+     "--with-profile-dir=${placeholder "out"}/etc/profile.d"
+     "--localstatedir=/var"
+     "--sysconfdir=/etc"
+-    "--enable-gtk-doc"
++    "--enable-gtk-doc=${if withGtkDoc then "yes" else "no"}"
+     "--enable-installed-tests"
++    "--enable-selinux-module=no"
+   ];
+ 
+   makeFlags = [
+@@ -193,12 +197,16 @@ stdenv.mkDerivation (finalAttrs: {
+ 
+   postPatch =
+     let
+-      vsc-py = python3.withPackages (pp: [ pp.pyparsing ]);
++      vsc-py = python3.pythonOnBuildForHost.withPackages (pp: [ pp.pyparsing ]);
+     in
+     ''
+       patchShebangs buildutil
+       patchShebangs tests
+       PATH=${lib.makeBinPath [ vsc-py ]}:$PATH patchShebangs --build subprojects/variant-schema-compiler/variant-schema-compiler
++
++      substituteInPlace configure.ac \
++        --replace-fail '$BWRAP --version' 'echo ${bubblewrap.version}' \
++        --replace-fail '$DBUS_PROXY --version' 'echo ${xdg-dbus-proxy.version}'
+     '';
+ 
+   passthru = {

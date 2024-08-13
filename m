@@ -1,48 +1,107 @@
-From: "sith-lord-vader" <sith-lord-vader@users.noreply.github.com>
+From: "Abhishek Adhikari" <abhiayush23@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] pymssql: init at 2.3.0
-Date: Tue, 13 Aug 2024 07:37:02 +0000
-Message-ID: <334326@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] pymssql: init at 2.3.0
+Date: Tue, 13 Aug 2024 07:37:03 +0000
+Message-ID: <334326.patch.512c97f78ae1@nixpkgs.nixlore.dev>
+In-Reply-To: <334326@nixpkgs.nixlore.dev>
+References: <334326@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334326
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334326/commits/512c97f78ae166eef6acaa0f7d250a5167df980e
 X-GitHub-Login: sith-lord-vader
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Added the ***[pymssql](https://github.com/pymssql/pymssql)*** Python package to nixpkgs.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix               |  6 +++
+ .../python-modules/pymssql/default.nix        | 50 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 3 files changed, 58 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pymssql/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334326
-base-commit: 6d8150cc53b5efaa17b389e56b8376e66c905c3c
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 289dc3e6f775..0d562792ceb2 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -19017,6 +19017,12 @@
+     githubId = 74413170;
+     name = "Johannes Klein";
+   };
++  sith-lord-vader = {
++    email = "abhiayush23@gmail.com";
++    github = "sith-lord-vader";
++    githubId = 24388085;
++    name = "Abhishek Adhikari";
++  };
+   sivteck = {
+     email = "sivaram1992@gmail.com";
+     github = "sivteck";
+diff --git a/pkgs/development/python-modules/pymssql/default.nix b/pkgs/development/python-modules/pymssql/default.nix
+new file mode 100644
+index 000000000000..e0c93c40a744
+--- /dev/null
++++ b/pkgs/development/python-modules/pymssql/default.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchPypi,
++  freetds,
++  krb5,
++  openssl,
++  cython,
++  setuptools-scm,
++  sqlparse,
++  tomli
++}:
++
++buildPythonPackage rec {
++  pname = "pymssql";
++  version = "2.3.0";
++  format = "pyproject";
++
++  src = fetchPypi {
++    inherit pname version;
++    hash = "sha256-8DTka1aAYdFxSPHe3qZI+dX2tzQOjP/g7bqhcTy0q6s=";
++  };
++
++  build-system = [
++    setuptools-scm
++    tomli
++    cython
++  ];
++
++  buildInputs = [
++    krb5
++    openssl
++    freetds
++  ];
++
++  propagatedBuildInputs = [
++    sqlparse
++  ];
++
++  pythonImportsCheck = [
++    "pymssql"
++  ];
++
++  meta = with lib; {
++    description = "A simple database interface for Python that builds on top of FreeTDS to provide a Python DB-API (PEP-249) interface to Microsoft SQL Server.";
++    homepage = "https://github.com/pymssql/pymssql";
++    license = licenses.lgpl21;
++    maintainers = [ maintainers.sith-lord-vader ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 4b610e7c7013..9ba4342cb8db 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -11829,6 +11829,8 @@ self: super: with self; {
+ 
+   pymvglive = callPackage ../development/python-modules/pymvglive { };
+ 
++  pymssql = callPackage ../development/python-modules/pymssql { };
++
+   pymysensors = callPackage ../development/python-modules/pymysensors { };
+ 
+   pymysql = callPackage ../development/python-modules/pymysql { };

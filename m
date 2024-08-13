@@ -1,242 +1,183 @@
 From: "J" <j@openmesh.network>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] Revert "refactored duplicate nix code"
-Date: Tue, 13 Aug 2024 06:39:48 +0000
-Message-ID: <334319.patch.80de5d79b7c3@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] Get openmesh xnode admin and core packages wired in. Commented out for now as they don't build yet.
+Date: Tue, 13 Aug 2024 06:39:49 +0000
+Message-ID: <334319.patch.ad0c93b73266@nixpkgs.nixlore.dev>
 In-Reply-To: <334319@nixpkgs.nixlore.dev>
 References: <334319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/80de5d79b7c3d8ace2e14fc982d7dd1b38a96ec6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/ad0c93b7326684deab7c8c23cc95e7b754b449d6
 X-GitHub-Login: dowdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This reverts commit 05e3e246e76b75fc0d0f0a2d6351814d8950aabd.
 ---
- README.md            |  8 +++----
- flake.nix            |  2 --
- packages/default.nix |  4 ----
- packages/iso.nix     | 56 ++++++++++++++++++++++++++++++++++++++++++--
- packages/netboot.nix | 36 ++++++++++++++++++++++++++--
- xnode.nix            | 55 -------------------------------------------
- 6 files changed, 92 insertions(+), 69 deletions(-)
- delete mode 100644 packages/default.nix
- delete mode 100644 xnode.nix
+ packages/iso.nix                   | 13 +++----
+ packages/netboot.nix               |  2 +
+ packages/openmesh-core/default.nix | 61 +++++++++++++-----------------
+ packages/xnode-admin/default.nix   |  7 ++--
+ 4 files changed, 37 insertions(+), 46 deletions(-)
 
-diff --git a/README.md b/README.md
-index d95a3ff4f53a..6fad9d97e434 100644
---- a/README.md
-+++ b/README.md
-@@ -10,10 +10,10 @@ You must have the nix package installed for this build to work.
- 
- ## testing netboot
- ```
--make clean netboot
--cd result
--python3 -m http.server&
--qemu-system-x86_64 -enable-kvm -m 2G -cpu 2 -serial mon:stdio -net user,bootfile="http://127.0.0.1:8000/ipxe" -net nic -msg timestamp=on
-+$ make clean netboot
-+$ cd result
-+$ python3 -m http.server&
-+$ qemu-system-x86_64 -enable-kvm -m 2G -cpu 2 -serial mon:stdio -net user,bootfile="http://127.0.0.1:8000/ipxe" -net nic -msg timestamp=on
- ```
- 
- ### FEATURE: SSH-Keys
-diff --git a/flake.nix b/flake.nix
-index bd101b9fa1b9..3043c7d83300 100644
---- a/flake.nix
-+++ b/flake.nix
-@@ -6,9 +6,7 @@
-   };
-   outputs = inputs:
-     let
--      xnode =  import ./xnode.nix;
-       flakeContext = {
--        inherit xnode;
-         inherit inputs;
-       };
-     in
-diff --git a/packages/default.nix b/packages/default.nix
-deleted file mode 100644
-index d7ee2ba6b894..000000000000
---- a/packages/default.nix
-+++ /dev/null
-@@ -1,4 +0,0 @@
--{ pkgs, ...}:
--rec {
--  openmesh-core = pkgs.callPackage ./openmesh-core { };
--}
-\ No newline at end of file
 diff --git a/packages/iso.nix b/packages/iso.nix
-index 9107966341ae..233e2b00f456 100644
+index 233e2b00f456..8e45b1717b0a 100644
 --- a/packages/iso.nix
 +++ b/packages/iso.nix
-@@ -1,6 +1,58 @@
--{ inputs, sshPubKey ? "", xnode, ... }@flakeContext:
-+{ inputs, sshPubKey ? "", ... }@flakeContext:
- let
--  isoModule = xnode;
-+  isoModule = { config, lib, pkgs, ... }: {
-+    config = {
-+      documentation = {
-+        nixos = {
-+          enable = false;
-+        };
-+        doc = {
-+          enable = false;
-+        };
-+      };
-+      services = {
-+        getty = {
-+          greetingLine = ''<<< Welcome to Openmesh Xnode/OS ${config.system.nixos.label} (\m) - \l >>>'';
-+        };
-+        openssh = {
-+          enable = true;
-+          settings.PasswordAuthentication = false;
-+          settings.KbdInteractiveAuthentication = false;
-+        };
-+      };
-+      boot = {
-+        loader = {
-+          timeout = lib.mkForce 1;
-+          grub = {
-+            timeoutStyle = lib.mkForce "countdown";
-+          };
-+        };
-+      };
-+      isoImage = {
-+        forceTextMode = true;
-+        makeBiosBootable = true;
-+        makeEfiBootable = true;
-+        makeUsbBootable = true;
-+      };
-+      environment = {
-+        systemPackages = with pkgs; [
-+          prometheus grafana 
-+        ];
-+      };
-+      networking = {
-+        hostName = "xnode";
-+      };
-+      users = {
-+        users = {
-+          "xnode" = {
-+            isNormalUser = true;
-+            password = "xnode";
-+            openssh.authorizedKeys.keys = [ sshPubKey ]; # Inject a key from environment or through --args
-+          };
-+        };
-+      };
-+    };
-+  };
- in
- inputs.nixos-generators.nixosGenerate {
-   system = "x86_64-linux";
-diff --git a/packages/netboot.nix b/packages/netboot.nix
-index 25a16f34efbe..a1b23e6ff0e8 100644
---- a/packages/netboot.nix
-+++ b/packages/netboot.nix
-@@ -1,6 +1,38 @@
--{ inputs, xnode, ... }@flakeContext:
+@@ -1,4 +1,4 @@
+-{ inputs, sshPubKey ? "", ... }@flakeContext:
 +{ inputs, ... }@flakeContext:
  let
--  netboot = xnode;
-+  netboot = { config, lib, pkgs, ... }: {
-+    config = {
-+      documentation = {
-+        nixos = {
-+          enable = false;
-+        };
-+        doc = {
-+          enable = false;
-+        };
-+      };
-+      services = {
-+        getty = {
-+          greetingLine = ''<<< Welcome to Openmesh Xnode/OS ${config.system.nixos.label} (\m) - \l >>>'';
-+        };
-+      };
-+      environment = {
-+        systemPackages = [
-+          pkgs.nyancat
-+        ];
-+      };
-+      networking = {
-+        hostName = "xnode";
-+      };
-+      users = {
-+        users = {
-+          xnode = {
-+            isNormalUser = true;
-+            password = "xnode";
-+          };
-+        };
-+      };
-+    };
-+  };
- in
- inputs.nixos-generators.nixosGenerate {
-   system = "x86_64-linux";
-diff --git a/xnode.nix b/xnode.nix
-deleted file mode 100644
-index fe790be92caa..000000000000
---- a/xnode.nix
-+++ /dev/null
-@@ -1,55 +0,0 @@
--{ config, lib, pkgs ? import ./packages, ... }: {
+   isoModule = { config, lib, pkgs, ... }: {
+     config = {
+@@ -14,11 +14,6 @@ let
+         getty = {
+           greetingLine = ''<<< Welcome to Openmesh Xnode/OS ${config.system.nixos.label} (\m) - \l >>>'';
+         };
+-        openssh = {
+-          enable = true;
+-          settings.PasswordAuthentication = false;
+-          settings.KbdInteractiveAuthentication = false;
+-        };
+       };
+       boot = {
+         loader = {
+@@ -36,7 +31,10 @@ let
+       };
+       environment = {
+         systemPackages = with pkgs; [
+-          prometheus grafana 
++          prometheus
++          grafana
++#          (callPackage ./xnode-admin {})
++#          (callPackage ./openmesh-core {})
+         ];
+       };
+       networking = {
+@@ -47,7 +45,6 @@ let
+           "xnode" = {
+             isNormalUser = true;
+             password = "xnode";
+-            openssh.authorizedKeys.keys = [ sshPubKey ]; # Inject a key from environment or through --args
+           };
+         };
+       };
+diff --git a/packages/netboot.nix b/packages/netboot.nix
+index a1b23e6ff0e8..408b76846e62 100644
+--- a/packages/netboot.nix
++++ b/packages/netboot.nix
+@@ -18,6 +18,8 @@ let
+       environment = {
+         systemPackages = [
+           pkgs.nyancat
++#          (pkgs.callPackage ./xnode-admin {})
++#          (pkgs.callPackage ./openmesh-core {})
+         ];
+       };
+       networking = {
+diff --git a/packages/openmesh-core/default.nix b/packages/openmesh-core/default.nix
+index 2ee52611c144..3bddcfd2b94c 100644
+--- a/packages/openmesh-core/default.nix
++++ b/packages/openmesh-core/default.nix
+@@ -1,46 +1,39 @@
+ { 
+-  pkgs ? import <nixpkgs> { system = builtins.currentSystem; }
++  pkgs
+ , lib ? pkgs.lib
+ , stdenv ? pkgs.stdenv
+-, buildGoModule ? pkgs.buildGoModule
+-, fetchFromGithub ? pkgs.fetchFromGitHub
+ }:
+ 
+-let
+-  bins = [ 
+-    "core"
+-  ];
++pkgs.buildGoModule rec {
++  pname = "openmesh-core";
++  version = "0.0.0";
+ 
+-  in buildGoModule rec {
+-    pname = "openmesh-core";
+-    version = "0.0.0";
 -
--  config = {
--    
--    isoImage = {
--        forceTextMode = true;
--        makeBiosBootable = true;
--        makeEfiBootable = true;
--        makeUsbBootable = true;
--      };
--    documentation = {
--      nixos = {
--        enable = false;
--      };
--      doc = {
--        enable = false;
--      };
+-    src = fetchFromGitHub {
+-      owner = "Openmesh-Network";
+-      repo = "core";
+-      rev = "55a5e37ef2b750b1b775aff3200c3fc001b163a8";
+-      sha256 = "1wjmpjrvv4k0c8pjgyacyr1gfr08q1ff1m1hcmnm35z2akz7n5rx"; # Unfinished commit
 -    };
--    services = {
--      getty = {
--        greetingLine = ''<<< Welcome to Openmesh Xnode/OS ${config.system.nixos.label} (\m) - \l >>>'';
--      };
--      openssh = {
--        enable = true;
--        settings.PasswordAuthentication = false;
--        settings.KbdInteractiveAuthentication = false;
--      };
++  src = pkgs.fetchFromGitHub {
++    owner = "Openmesh-Network";
++    repo = "core";
++    rev = "55a5e37ef2b750b1b775aff3200c3fc001b163a8";
++    sha256 = "1wjmpjrvv4k0c8pjgyacyr1gfr08q1ff1m1hcmnm35z2akz7n5rx"; # Unfinished commit
++  };
+     
+-    #vendorHash = lib.fakeHash;
+-    vendorHash = "sha256-DlbPQgYo/pjTAbI1Fxi7atPxRUtWu5rF2tRtCP/XYTs=";
+-    doCheck = false;
+-    outputs = [ "out" ] ++ bins;
++  #vendorHash = lib.fakeHash;
++  vendorHash = "sha256-DlbPQgYo/pjTAbI1Fxi7atPxRUtWu5rF2tRtCP/XYTs=";
++  doCheck = false;
++  outputs = [ "out" "core" ];
+ 
+     # Move binaries to separate outputs and symlink them back to $out
+-    postInstall = lib.concatStringsSep "\n" (
+-      builtins.map (bin: "mkdir -p \$${bin}/bin && mv $out/bin/${bin} \$${bin}/bin/ && ln -s \$${bin}/bin/${bin} $out/bin/ && 
+-      cp -r cbft-home $out/bin/cbft-home && cp config.yml $out/bin/config.yml && [cometbft init cmd]"
+-      ) bins
+-    );
++  postInstall = lib.concatStringsSep "\n" (
++    builtins.map (bin: "mkdir -p \$${bin}/bin && mv $out/bin/${bin} \$${bin}/bin/ && ln -s \$${bin}/bin/${bin} $out/bin/ && 
++    cp -r cbft-home $out/bin/cbft-home && cp config.yml $out/bin/config.yml && [cometbft init cmd]"
++    ) [ "core" ]
++  );
+ 
+ 
+-    tags = [ "xnode" "openmesh" ];
++  tags = [ "xnode" "openmesh" ];
+ 
+-    meta = with lib; {
+-      homepage = "https://openmesh.network/";
+-      description = "Implementation of an Openmesh Network node";
+-      license = with licenses; [ asl20 ];
+-      maintainers = with maintainers; [ harrys522 ];
 -    };
--    boot = {
--      loader = {
--        timeout = lib.mkForce 1;
--        grub = {
--          timeoutStyle = lib.mkForce "countdown";
--        };
--      };
--    };
--    environment = {
--      systemPackages = with pkgs; [
--        prometheus grafana #openmesh-core
--      ];
--    };
--    networking = {
--      hostName = "xnode";
--    };
--    users = {
--      users = {
--        "xnode" = {
--          isNormalUser = true;
--          password = "xnode";
--          #openssh.authorizedKeys.keys = [ sshPubKey ]; # Inject a key from environment or through --args
--        };
--      };
--    };
--  };
+-  }
+\ No newline at end of file
++  meta = with lib; {
++    homepage = "https://openmesh.network/";
++    description = "Implementation of an Openmesh Network node";
++    license = with licenses; [ asl20 ];
++    maintainers = with maintainers; [ harrys522 ];
++  };
++}
+diff --git a/packages/xnode-admin/default.nix b/packages/xnode-admin/default.nix
+index 585fbff535c1..a948994ce7bd 100644
+--- a/packages/xnode-admin/default.nix
++++ b/packages/xnode-admin/default.nix
+@@ -1,4 +1,4 @@
+-{ pkgs ? import <nixpkgs> { system = builtins.currentSystem; }
++{ pkgs
+ , lib ? pkgs.lib
+ , stdenv ? pkgs.stdenv
+ , python3Packages ? pkgs.python3Packages
+@@ -14,9 +14,8 @@ python3Packages.buildPythonPackage rec {
+     owner = "Openmesh-Network";
+     repo = pname;
+     rev = "572ef943713fda0ef7a90f59b43980b7307f2b15";
+-    sha256 = "18bhc64yyrcmbb6fblg1b6a6nmmy01hyalnphl01jawki83mrfbi";
++    sha256 = "u6zZKe+E9QgbcJfAJzrCakLsny8tb+b54mIpozRx0Vc=";
+   };
+-
+   nativeBuildInputs = [
+     pkgs.python311Packages.hatchling
+   ];
+@@ -31,4 +30,4 @@ python3Packages.buildPythonPackage rec {
+       #license = with licenses; [ x ];
+       maintainers = with maintainers; [ harrys522 ];
+     };
 -}
 \ No newline at end of file
++}

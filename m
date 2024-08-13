@@ -1,49 +1,35 @@
-From: "matt1432" <matt1432@users.noreply.github.com>
+From: "matt1432" <matt@nelim.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] nixos/pr-tracker: init module
-Date: Tue, 13 Aug 2024 21:36:04 +0000
-Message-ID: <334482@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] maintainers: add matt1432
+Date: Tue, 13 Aug 2024 21:36:05 +0000
+Message-ID: <334482.patch.0c06fe4dd9c1@nixpkgs.nixlore.dev>
+In-Reply-To: <334482@nixpkgs.nixlore.dev>
+References: <334482@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334482
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334482/commits/0c06fe4dd9c19bbed402c56722da2b12885350fe
 X-GitHub-Login: matt1432
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Made a module for https://git.qyliss.net/pr-tracker @alyssais
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix | 6 ++++++
+ 1 file changed, 6 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334482
-base-commit: 97e5ddb3eb176ecf7b3928e54ff36cce1193d2f7
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 90ac8b9459f1..90bf2fa8ff74 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -13516,6 +13516,12 @@
+     github = "matrss";
+     githubId = 9308656;
+   };
++  matt1432 = {
++    email = "matt@nelim.org";
++    github = "matt1432";
++    githubId = 98562002;
++    name = "Mathis H.";
++  };
+   mattchrist = {
+     email = "nixpkgs-matt@christ.systems";
+     github = "mattchrist";

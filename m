@@ -1,19 +1,19 @@
-From: "bolives-hax" <bolives-hax@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] Bootstrap tools cross add s390x
-Date: Tue, 13 Aug 2024 09:03:52 +0000
-Message-ID: <332462.c2285739957@nixpkgs.nixlore.dev>
-In-Reply-To: <332462@nixpkgs.nixlore.dev>
-References: <332462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mariadb-galera: 26.4.19 -> 26.4.20
+Date: Tue, 13 Aug 2024 13:54:44 +0000
+Message-ID: <332445.c2286319396@nixpkgs.nixlore.dev>
+In-Reply-To: <332445@nixpkgs.nixlore.dev>
+References: <332445@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332462#issuecomment-2285739957
-X-GitHub-Login: bolives-hax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332445#issuecomment-2286319396
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Note that in order for fetch to work reliably the tarballs need to be manually uploaded to `tarballs.nixos.org`: https://github.com/NixOS/nixpkgs/tree/master/maintainers/scripts/bootstrap-files#how-to-request-the-bootstrap-seed-update
-> 
-> Can you re-generate the commit again? It should place the exact commands uploader needs to run to get the files to `tarballs.nixos.org`. A separate PR should be fine.
+Result of `nixpkgs-review pr 332445` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-please check https://github.com/NixOS/nixpkgs/pull/334334 though it may take 1-2 days until hydra builds this.
+  1 package built:
+
+- mariadb-galera

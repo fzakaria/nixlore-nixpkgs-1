@@ -1,15 +1,15 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vscode-extensions.fill-labs.dependi: 0.7.5 -> 0.7.7
-Date: Tue, 13 Aug 2024 15:07:50 +0000
-Message-ID: <333362.merged.1723561670@nixpkgs.nixlore.dev>
-In-Reply-To: <333362@nixpkgs.nixlore.dev>
-References: <333362@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] forgejo-cli: init at 0.1.1
+Date: Tue, 13 Aug 2024 15:10:13 +0000
+Message-ID: <333198.merged.1723561813@nixpkgs.nixlore.dev>
+In-Reply-To: <333198@nixpkgs.nixlore.dev>
+References: <333198@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333362
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333198
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 67a3c14419a7bd004d5c59f18aa40986c0167cfb.
+Merged into master as 02fb4b6d0bc21157cf5912f1135941f5a4c0c7a0.

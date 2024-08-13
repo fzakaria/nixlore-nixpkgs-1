@@ -1,35 +1,42 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] python312Packages.myst-parser: disable failing tests
-Date: Tue, 13 Aug 2024 15:21:18 +0000
-Message-ID: <334412.patch.7195f7421f50@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] python312Packages.pdm-backend: 2.3.1 -> 2.3.3
+Date: Tue, 13 Aug 2024 15:21:19 +0000
+Message-ID: <334412.patch.ccd56ee7c3c9@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/7195f7421f50886002064f4656733693a20bb213
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/ccd56ee7c3c92ea0ca97c692153409600a8dd019
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/pdm-project/pdm-backend/releases/tag/2.3.2
+https://github.com/pdm-project/pdm-backend/releases/tag/2.3.3
 ---
- pkgs/development/python-modules/myst-parser/default.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/development/python-modules/pdm-backend/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/myst-parser/default.nix b/pkgs/development/python-modules/myst-parser/default.nix
-index c5b7736c113a..c17dfe1510e0 100644
---- a/pkgs/development/python-modules/myst-parser/default.nix
-+++ b/pkgs/development/python-modules/myst-parser/default.nix
-@@ -55,6 +55,12 @@ buildPythonPackage rec {
-     pytestCheckHook
-   ] ++ markdown-it-py.optional-dependencies.linkify;
+diff --git a/pkgs/development/python-modules/pdm-backend/default.nix b/pkgs/development/python-modules/pdm-backend/default.nix
+index 889c36936afc..64ad22dd1651 100644
+--- a/pkgs/development/python-modules/pdm-backend/default.nix
++++ b/pkgs/development/python-modules/pdm-backend/default.nix
+@@ -17,14 +17,14 @@
  
-+  disabledTests = [
-+    # sphinx 7.4 compat
-+    "test_gettext"
-+    "test_gettext_additional_targets"
-+  ];
-+
-   pythonImportsCheck = [ "myst_parser" ];
+ buildPythonPackage rec {
+   pname = "pdm-backend";
+-  version = "2.3.1";
+-  format = "pyproject";
++  version = "2.3.3";
++  pyproject = true;
  
-   pythonRelaxDeps = [ "docutils" ];
+   src = fetchFromGitHub {
+     owner = "pdm-project";
+     repo = "pdm-backend";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-I1bAjryLDXzlstIHK4cD6/HPJBGGskRUVp7B2PDwXhc=";
++    hash = "sha256-gM8Sx6nMiq84e3sLJn35shF2jy6Ce1qPlERi2XpS89k=";
+   };
+ 
+   env.PDM_BUILD_SCM_VERSION = version;

@@ -1,15 +1,15 @@
-From: "jnsgruk" <jnsgruk@users.noreply.github.com>
+From: "JulienMalka" <JulienMalka@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] yubihsm-shell: fix linking to pcsclite.h
-Date: Tue, 13 Aug 2024 16:53:36 +0000
-Message-ID: <334216.c2286699417@nixpkgs.nixlore.dev>
-In-Reply-To: <334216@nixpkgs.nixlore.dev>
-References: <334216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: avoid dashes in specialisation names
+Date: Tue, 13 Aug 2024 16:56:07 +0000
+Message-ID: <334379.c2286704075@nixpkgs.nixlore.dev>
+In-Reply-To: <334379@nixpkgs.nixlore.dev>
+References: <334379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334216#issuecomment-2286699417
-X-GitHub-Login: jnsgruk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334379#issuecomment-2286704075
+X-GitHub-Login: JulienMalka
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@SuperSandro2000 any ideas here? My Cmake/pkg-config foo has run out!
+For complete reference, there is also https://github.com/NixOS/nixpkgs/pull/333857 that might be fixing the issue. Unfortunately, I am in holidays and cannot be in the proper conditions to give the necessary attention to the problem and produce a fix that is not going to blow up on us again. If the short term solution is a revert of boot counting, then let's revert. I agree that we should not break the generations of everyone that uses a dash in their specialisations names.

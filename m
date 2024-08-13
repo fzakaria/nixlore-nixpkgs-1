@@ -1,27 +1,17 @@
-From: "AkechiShiro" <AkechiShiro@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] nixos/azure: add Gen 2 VM, aarch64 and accelerated networking support
-Date: Tue, 13 Aug 2024 15:01:39 +0000
-Message-ID: <333508.rc1715454842@nixpkgs.nixlore.dev>
-In-Reply-To: <333508.patch.94683f9e55d4@nixpkgs.nixlore.dev>
-References: <333508@nixpkgs.nixlore.dev> <333508.patch.94683f9e55d4@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode-extensions.fill-labs.dependi: 0.7.5 -> 0.7.7
+Date: Tue, 13 Aug 2024 15:07:44 +0000
+Message-ID: <333362.r2235838206@nixpkgs.nixlore.dev>
+In-Reply-To: <333362@nixpkgs.nixlore.dev>
+References: <333362@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333508#discussion_r1715454842
-X-GitHub-Login: AkechiShiro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333362#pullrequestreview-2235838206
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/virtualisation/azure-common.nix b/nixos/modules/virtualisation/azure-common.nix
-> @@ -1,67 +1,88 @@
-> -{ lib, pkgs, ... }:
-> +{ config, lib, pkgs, ... }:
->  
->  with lib;
-> +let
-> +  cfg = config.virtualisation.azure;
-> +  mlxDrivers = [ "mlx4_en" "mlx4_core" "mlx5_core" ];
+Approved.
 
-Could you let us know what these drivers are for ? Accelerated networking ?
-
-EDIT : Re read the rest of the code and yeah they do serve for that purpose.
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

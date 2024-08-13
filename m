@@ -1,40 +1,56 @@
 From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] python312Packages.knx-frontend: 2024.7.25.204106 -> 2024.8.6.211307
-Date: Tue, 13 Aug 2024 15:22:39 +0000
-Message-ID: <334412.patch.8c44163621eb@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] python312Packages.laundrify-aio: 1.2.1 -> 1.2.2
+Date: Tue, 13 Aug 2024 15:22:40 +0000
+Message-ID: <334412.patch.1b9248fb525a@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/8c44163621eb8c8b454d0b23c663166be96e45e1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/1b9248fb525a267473bff4a774fabe3b16e448cb
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/XKNX/knx-frontend/releases/tag/2024.8.6.211307
 ---
- pkgs/development/python-modules/knx-frontend/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/laundrify-aio/default.nix        | 13 ++++++++-----
+ 1 file changed, 8 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/development/python-modules/knx-frontend/default.nix b/pkgs/development/python-modules/knx-frontend/default.nix
-index 2ef44b3cfcfb..c25a3d2aad6d 100644
---- a/pkgs/development/python-modules/knx-frontend/default.nix
-+++ b/pkgs/development/python-modules/knx-frontend/default.nix
-@@ -7,14 +7,14 @@
+diff --git a/pkgs/development/python-modules/laundrify-aio/default.nix b/pkgs/development/python-modules/laundrify-aio/default.nix
+index a34e6a533fd3..e6ccf3531af2 100644
+--- a/pkgs/development/python-modules/laundrify-aio/default.nix
++++ b/pkgs/development/python-modules/laundrify-aio/default.nix
+@@ -3,25 +3,28 @@
+   buildPythonPackage,
+   fetchFromGitHub,
+   pythonOlder,
++  setuptools,
+   aiohttp,
+   pyjwt,
+ }:
  
  buildPythonPackage rec {
-   pname = "knx-frontend";
--  version = "2024.7.25.204106";
-+  version = "2024.8.6.211307";
-   format = "pyproject";
+   pname = "laundrify-aio";
+-  version = "1.2.1";
+-  format = "setuptools";
++  version = "1.2.2";
++  pyproject = true;
  
-   # TODO: source build, uses yarn.lock
-   src = fetchPypi {
-     pname = "knx_frontend";
-     inherit version;
--    hash = "sha256-uy5by/abVeYTLpZM4fh1+3AUxhnkFtzcabf86LnC9SY=";
-+    hash = "sha256-WHZW3EXsLrbQZgmDRJK0yFUPgY2B9UgNfvenXHh2z9g=";
+   disabled = pythonOlder "3.7";
+ 
+   src = fetchFromGitHub {
+     owner = "laundrify";
+     repo = "laundrify-pypi";
+-    rev = "v${version}";
+-    hash = "sha256-XhdIKitUyC5RWW/o98ZyhG7BuVCINsiNWlh3liITKCs=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-iFQ0396BkGWM7Ma/I0gbXucd2/yPmEVF4IC3/bMK2SA=";
    };
  
-   nativeBuildInputs = [ setuptools ];
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     aiohttp
+     pyjwt
+   ];

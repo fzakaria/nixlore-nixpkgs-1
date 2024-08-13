@@ -1,90 +1,65 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/55] z3: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:26:36 +0000
-Message-ID: <334470.patch.92641c50006f@nixpkgs.nixlore.dev>
+Subject: [PATCH 15/55] ripser: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:26:37 +0000
+Message-ID: <334470.patch.2acc5406f538@nixpkgs.nixlore.dev>
 In-Reply-To: <334470@nixpkgs.nixlore.dev>
 References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/92641c50006fa80ec3d29008fa29a386ea81638e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/2acc5406f538b89b5cf43f62b10c72ec1853745b
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../applications/science/logic/z3/default.nix | 28 +++++++++----------
- 1 file changed, 13 insertions(+), 15 deletions(-)
+ .../science/math/ripser/default.nix           | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/pkgs/applications/science/logic/z3/default.nix b/pkgs/applications/science/logic/z3/default.nix
-index 2db1fc95f797..a17cc5561cf2 100644
---- a/pkgs/applications/science/logic/z3/default.nix
-+++ b/pkgs/applications/science/logic/z3/default.nix
-@@ -16,8 +16,6 @@
- assert javaBindings -> jdk != null;
- assert ocamlBindings -> ocaml != null && findlib != null && zarith != null;
+diff --git a/pkgs/applications/science/math/ripser/default.nix b/pkgs/applications/science/math/ripser/default.nix
+index 3f536f25aa11..38a00d504406 100644
+--- a/pkgs/applications/science/math/ripser/default.nix
++++ b/pkgs/applications/science/math/ripser/default.nix
+@@ -5,14 +5,11 @@
+ , fileFormat ? "lowerTriangularCsv"
+ }:
  
 -with lib;
 -
- let common = { version, sha256, patches ? [ ], tag ? "z3" }:
-   stdenv.mkDerivation rec {
-     pname = "z3";
-@@ -32,25 +30,25 @@ let common = { version, sha256, patches ? [ ], tag ? "z3" }:
-     strictDeps = true;
+-assert assertOneOf "fileFormat" fileFormat
++assert lib.assertOneOf "fileFormat" fileFormat
+   ["lowerTriangularCsv" "upperTriangularCsv" "dipha"];
+ assert useGoogleHashmap -> sparsehash != null;
  
-     nativeBuildInputs = [ python ]
--      ++ optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
--      ++ optional javaBindings jdk
--      ++ optionals ocamlBindings [ ocaml findlib ]
-+      ++ lib.optional stdenv.hostPlatform.isDarwin fixDarwinDylibNames
-+      ++ lib.optional javaBindings jdk
-+      ++ lib.optionals ocamlBindings [ ocaml findlib ]
-     ;
-     propagatedBuildInputs = [ python.pkgs.setuptools ]
--      ++ optionals ocamlBindings [ zarith ];
-+      ++ lib.optionals ocamlBindings [ zarith ];
-     enableParallelBuilding = true;
+ let
+-  inherit (lib) optional;
+   version = "1.2.1";
+ in
+ stdenv.mkDerivation {
+@@ -26,19 +23,19 @@ stdenv.mkDerivation {
+     sha256 = "sha256-BxmkPQ/nl5cF+xwQMTjXnLgkLgdmT/39y7Kzl2wDfpE=";
+   };
  
--    postPatch = optionalString ocamlBindings ''
-+    postPatch = lib.optionalString ocamlBindings ''
-       export OCAMLFIND_DESTDIR=$ocaml/lib/ocaml/${ocaml.version}/site-lib
-       mkdir -p $OCAMLFIND_DESTDIR/stublibs
-     '';
+-  buildInputs = optional useGoogleHashmap sparsehash;
++  buildInputs = lib.optional useGoogleHashmap sparsehash;
  
--    configurePhase = concatStringsSep " "
-+    configurePhase = lib.concatStringsSep " "
-       (
-         [ "${python.pythonOnBuildForHost.interpreter} scripts/mk_make.py --prefix=$out" ]
--          ++ optional javaBindings "--java"
--          ++ optional ocamlBindings "--ml"
--          ++ optional pythonBindings "--python --pypkgdir=$out/${python.sitePackages}"
-+          ++ lib.optional javaBindings "--java"
-+          ++ lib.optional ocamlBindings "--ml"
-+          ++ lib.optional pythonBindings "--python --pypkgdir=$out/${python.sitePackages}"
-       ) + "\n" + "cd build";
+   buildFlags = [
+     "-std=c++11"
+     "-O3"
+     "-D NDEBUG"
+   ]
+-  ++ optional useCoefficients "-D USE_COEFFICIENTS"
+-  ++ optional indicateProgress "-D INDICATE_PROGRESS"
+-  ++ optional useGoogleHashmap "-D USE_GOOGLE_HASHMAP"
+-  ++ optional (fileFormat == "lowerTriangularCsv") "-D FILE_FORMAT_LOWER_TRIANGULAR_CSV"
+-  ++ optional (fileFormat == "upperTriangularCsv") "-D FILE_FORMAT_UPPER_TRIANGULAR_CSV"
+-  ++ optional (fileFormat == "dipha") "-D FILE_FORMAT_DIPHA"
++  ++ lib.optional useCoefficients "-D USE_COEFFICIENTS"
++  ++ lib.optional indicateProgress "-D INDICATE_PROGRESS"
++  ++ lib.optional useGoogleHashmap "-D USE_GOOGLE_HASHMAP"
++  ++ lib.optional (fileFormat == "lowerTriangularCsv") "-D FILE_FORMAT_LOWER_TRIANGULAR_CSV"
++  ++ lib.optional (fileFormat == "upperTriangularCsv") "-D FILE_FORMAT_UPPER_TRIANGULAR_CSV"
++  ++ lib.optional (fileFormat == "dipha") "-D FILE_FORMAT_DIPHA"
+   ;
  
-     doCheck = true;
-@@ -63,19 +61,19 @@ let common = { version, sha256, patches ? [ ], tag ? "z3" }:
-       mkdir -p $dev $lib
-       mv $out/lib $lib/lib
-       mv $out/include $dev/include
--    '' + optionalString pythonBindings ''
-+    '' + lib.optionalString pythonBindings ''
-       mkdir -p $python/lib
-       mv $lib/lib/python* $python/lib/
-       ln -sf $lib/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary} $python/${python.sitePackages}/z3/lib/libz3${stdenv.hostPlatform.extensions.sharedLibrary}
--    '' + optionalString javaBindings ''
-+    '' + lib.optionalString javaBindings ''
-       mkdir -p $java/share/java
-       mv com.microsoft.z3.jar $java/share/java
-       moveToOutput "lib/libz3java.${stdenv.hostPlatform.extensions.sharedLibrary}" "$java"
-     '';
- 
-     outputs = [ "out" "lib" "dev" "python" ]
--      ++ optional javaBindings "java"
--      ++ optional ocamlBindings "ocaml";
-+      ++ lib.optional javaBindings "java"
-+      ++ lib.optional ocamlBindings "ocaml";
- 
-     meta = with lib; {
-       description = "High-performance theorem prover and SMT solver";
+   buildPhase = "c++ ripser.cpp -o ripser $buildFlags";

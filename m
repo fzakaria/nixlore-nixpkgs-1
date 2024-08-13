@@ -1,20 +1,60 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skia: fix cross build
+Subject: [PATCH 017/100] python312Packages.python-daemon: fix build
 Date: Tue, 13 Aug 2024 15:21:22 +0000
-Message-ID: <334339.c2286518801@nixpkgs.nixlore.dev>
-In-Reply-To: <334339@nixpkgs.nixlore.dev>
-References: <334339@nixpkgs.nixlore.dev>
+Message-ID: <334412.patch.cc2b171ac7f1@nixpkgs.nixlore.dev>
+In-Reply-To: <334412@nixpkgs.nixlore.dev>
+References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334339#issuecomment-2286518801
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/cc2b171ac7f140cf562a42eabfe1794ce94f10ba
+X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334339` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Accessing packaging via setuptools.extern is dead.
+---
+ .../python-modules/python-daemon/default.nix       | 14 +++++++++++---
+ 1 file changed, 11 insertions(+), 3 deletions(-)
 
-  2 packages built:
-
-- ladybird
-- skia
+diff --git a/pkgs/development/python-modules/python-daemon/default.nix b/pkgs/development/python-modules/python-daemon/default.nix
+index 2adf0060dfb6..e8e8e2c018f7 100644
+--- a/pkgs/development/python-modules/python-daemon/default.nix
++++ b/pkgs/development/python-modules/python-daemon/default.nix
+@@ -4,17 +4,18 @@
+   fetchPypi,
+   docutils,
+   lockfile,
++  packaging,
+   pytestCheckHook,
+   testscenarios,
+   testtools,
+-  twine,
++  setuptools,
+   pythonOlder,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "python-daemon";
+   version = "3.0.1";
+-  format = "setuptools";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.7";
+ 
+@@ -23,7 +24,14 @@ buildPythonPackage rec {
+     hash = "sha256-bFdFI3L36v9Ak0ocA60YJr9eeTVY6H/vSRMeZGS02uU=";
+   };
+ 
+-  nativeBuildInputs = [ twine ];
++  postPatch = ''
++    sed -i "s/setuptools\.extern\.//g" version.py test_version.py
++  '';
++
++  nativeBuildInputs = [
++    setuptools
++    packaging
++  ];
+ 
+   propagatedBuildInputs = [
+     docutils

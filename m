@@ -1,15 +1,15 @@
-From: "Gordon-BP" <Gordon-BP@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] Updating azure-cli extensions and extension version numbers
+Subject: Re: [PATCH 000/100] Update azure-cli-extensions versions
 Date: Tue, 13 Aug 2024 16:04:41 +0000
-Message-ID: <334410.closed.1723565081@nixpkgs.nixlore.dev>
-In-Reply-To: <334410@nixpkgs.nixlore.dev>
-References: <334410@nixpkgs.nixlore.dev>
+Message-ID: <334423.c2286610541@nixpkgs.nixlore.dev>
+In-Reply-To: <334423@nixpkgs.nixlore.dev>
+References: <334423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334410
-X-GitHub-Login: Gordon-BP
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423#issuecomment-2286610541
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I assume you hit the wrong base branch? Try again in a new PR.

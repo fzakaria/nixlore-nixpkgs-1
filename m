@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] mongodb-ce: init at 7.0.12
-Date: Tue, 13 Aug 2024 17:27:58 +0000
-Message-ID: <333623.rc1715670949@nixpkgs.nixlore.dev>
-In-Reply-To: <333623.rc1715061585@nixpkgs.nixlore.dev>
-References: <333623@nixpkgs.nixlore.dev> <333623.rc1715061585@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.blackjax: 1.2.2 -> 1.2.3
+Date: Tue, 13 Aug 2024 18:20:04 +0000
+Message-ID: <333635.merged.1723573204@nixpkgs.nixlore.dev>
+In-Reply-To: <333635@nixpkgs.nixlore.dev>
+References: <333635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333623#discussion_r1715670949
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333635
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/mo/mongodb-ce-bin/package.nix b/pkgs/by-name/mo/mongodb-ce-bin/package.nix
-
-OK, no feedback any more, I'll consider this as resolved.
+Merged into master as ff84999b7e8c89fe4ca76f7cbec867f3a27c8a15.

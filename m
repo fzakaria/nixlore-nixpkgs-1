@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] noto-fonts-cjk-serif: 2.002 -> 2.003
-Date: Tue, 13 Aug 2024 20:11:03 +0000
-Message-ID: <333370.merged.1723579863@nixpkgs.nixlore.dev>
-In-Reply-To: <333370@nixpkgs.nixlore.dev>
-References: <333370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linkerd_edge: 24.7.5 -> 24.8.2
+Date: Tue, 13 Aug 2024 20:11:54 +0000
+Message-ID: <333365.r2236488316@nixpkgs.nixlore.dev>
+In-Reply-To: <333365@nixpkgs.nixlore.dev>
+References: <333365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333370
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333365#pullrequestreview-2236488316
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e90d868245388a377314a1684e6795fb80aeae34.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

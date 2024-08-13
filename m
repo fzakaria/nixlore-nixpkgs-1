@@ -1,41 +1,27 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "cdepillabout" <cdepillabout@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3.pkgs.can: Rename to python-can
-Date: Tue, 13 Aug 2024 06:35:27 +0000
-Message-ID: <334041.c2285444523@nixpkgs.nixlore.dev>
-In-Reply-To: <334041@nixpkgs.nixlore.dev>
-References: <334041@nixpkgs.nixlore.dev>
+Subject: Re: cannot build cabal-install
+Date: Tue, 13 Aug 2024 07:03:43 +0000
+Message-ID: <333921.c2285493933@nixpkgs.nixlore.dev>
+In-Reply-To: <333921@nixpkgs.nixlore.dev>
+References: <333921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334041#issuecomment-2285444523
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333921#issuecomment-2285493933
+X-GitHub-Login: cdepillabout
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334041` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> x86_64 system on the latest version of unstable nixpkgs
 
-  23 packages built:
+When you have trouble building a package, please, please, please make sure you give the exact commit of Nixpkgs you're using.
 
-- expliot
-- expliot.dist
-- gallia
-- gallia.dist
-- klipper
-- python311Packages.canopen
-- python311Packages.canopen.dist
-- python311Packages.cantools
-- python311Packages.cantools.dist
-- python311Packages.pycyphal
-- python311Packages.pycyphal.dist
-- python311Packages.python-can
-- python311Packages.python-can.dist
-- python312Packages.canopen
-- python312Packages.canopen.dist
-- python312Packages.cantools
-- python312Packages.cantools.dist
-- python312Packages.pycyphal
-- python312Packages.pycyphal.dist
-- python312Packages.python-can
-- python312Packages.python-can.dist
-- yakut
-- yakut.dist
+On nixpkgs-unstable e1d92cda6fd1bcec60e4938ce92fcee619eea793 x86_64-linux, cabal-install is available from hydra, so it is definitely buildable:
+
+```console
+$ nix-build -A cabal-install
+these 25 paths will be fetched (18.56 MiB download, 89.30 MiB unpacked):
+...
+  /nix/store/133z8zilcav6b03bw6sp4fc5a2v72fb9-cabal-install-3.12.1.0
+...
+```

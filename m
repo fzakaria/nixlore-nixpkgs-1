@@ -1,31 +1,17 @@
-From: "Damien Cassou" <damien@cassou.me>
+From: "r-vdp" <r-vdp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] signaturepdf: add missing lib/ directory to result
-Date: Tue, 13 Aug 2024 18:18:51 +0000
-Message-ID: <334448.patch.b4074d89a63e@nixpkgs.nixlore.dev>
-In-Reply-To: <334448@nixpkgs.nixlore.dev>
-References: <334448@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: avoid dashes in specialisation names
+Date: Tue, 13 Aug 2024 18:19:34 +0000
+Message-ID: <334379.c2286853752@nixpkgs.nixlore.dev>
+In-Reply-To: <334379@nixpkgs.nixlore.dev>
+References: <334379@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334448/commits/b4074d89a63e3871a7b6b3f7dbd6d04d2ac111df
-X-GitHub-Login: DamienCassou
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334379#issuecomment-2286853752
+X-GitHub-Login: r-vdp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/si/signaturepdf/package.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+> For complete reference, there is also https://github.com/NixOS/nixpkgs/pull/333857 that might be fixing the issue. Unfortunately, I am in holidays and cannot be in the proper conditions to give the necessary attention to the problem and produce a fix that is not going to blow up on us again. If the short term solution is a revert of boot counting, then let's revert. I agree that we should not break the generations of everyone that uses a dash in their specialisations names.
 
-diff --git a/pkgs/by-name/si/signaturepdf/package.nix b/pkgs/by-name/si/signaturepdf/package.nix
-index a152f87b3bc9..011d25f349bc 100644
---- a/pkgs/by-name/si/signaturepdf/package.nix
-+++ b/pkgs/by-name/si/signaturepdf/package.nix
-@@ -31,7 +31,7 @@ stdenv.mkDerivation rec {
-     mkdir -p $out/share/signaturepdf $out/bin
- 
-     cp --target-directory=$out/share/signaturepdf --recursive \
--      app.php config locale public templates vendor
-+      app.php config locale public templates vendor lib
- 
-     makeWrapper ${lib.getExe php} $out/bin/signaturepdf \
-       --inherit-argv0 \
+If we merge that one, then we should probably revert the earlier PR that added an assertion to disallow dashes.

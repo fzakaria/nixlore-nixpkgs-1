@@ -1,15 +1,23 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] heroku: 9.0.0 -> 9.1.0
-Date: Tue, 13 Aug 2024 18:47:20 +0000
-Message-ID: <334147.merged.1723574840@nixpkgs.nixlore.dev>
-In-Reply-To: <334147@nixpkgs.nixlore.dev>
-References: <334147@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] updated description based on upstream
+Date: Tue, 13 Aug 2024 18:53:41 +0000
+Message-ID: <334451.r2236336349@nixpkgs.nixlore.dev>
+In-Reply-To: <334451@nixpkgs.nixlore.dev>
+References: <334451@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334147
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334451#pullrequestreview-2236336349
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 780229b5753377bf243e725d2b88dfe6ae71eda9.
+Changes requested.
+
+Hello!
+
+Thanks for your first contribution.
+
+Could you please update the PR title and make sure your commit log message match the PR title so that the CI can build the package.
+
+Please read the contribution guide to learn a bit how to effectively contribute.

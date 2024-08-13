@@ -1,15 +1,15 @@
-From: "bachp" <bachp@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] paperless-ngx: 2.11.2 -> 2.11.4
-Date: Tue, 13 Aug 2024 14:34:18 +0000
-Message-ID: <333435.merged.1723559658@nixpkgs.nixlore.dev>
-In-Reply-To: <333435@nixpkgs.nixlore.dev>
-References: <333435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs.writers: improve and document {makeScriptWriter,makeScriptWriterBin}
+Date: Tue, 13 Aug 2024 14:37:46 +0000
+Message-ID: <333270.c2286421802@nixpkgs.nixlore.dev>
+In-Reply-To: <333270@nixpkgs.nixlore.dev>
+References: <333270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333435
-X-GitHub-Login: bachp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333270#issuecomment-2286421802
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 1efd4ecfee8d93d95d916c6ff1121bf8fc5dc7df.
+I would really loved it, if the formatting commit and the doc changes would be separate which would have made it easier to rebase my patches on top of this.

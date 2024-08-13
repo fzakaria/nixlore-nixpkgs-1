@@ -1,15 +1,19 @@
-From: "turboMaCk" <turboMaCk@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] libgit2: introduce libgit2_1_8 attribute and init at 1.8.1; cargo-generate: 0.21.1 -> 0.21.3
-Date: Tue, 13 Aug 2024 07:13:46 +0000
-Message-ID: <333660.c2285513511@nixpkgs.nixlore.dev>
-In-Reply-To: <333660@nixpkgs.nixlore.dev>
-References: <333660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3.pkgs.can: Rename to python-can
+Date: Tue, 13 Aug 2024 07:36:33 +0000
+Message-ID: <334041.r2234755450@nixpkgs.nixlore.dev>
+In-Reply-To: <334041@nixpkgs.nixlore.dev>
+References: <334041@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333660#issuecomment-2285513511
-X-GitHub-Login: turboMaCk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334041#pullrequestreview-2234755450
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-likely but in statging-next right? We need to deal with these separetely...
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

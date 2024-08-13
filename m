@@ -1,38 +1,106 @@
 From: "harrys522" <hsackman@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] Updated commit and output config to the same directory as the binary.
-Date: Tue, 13 Aug 2024 06:39:23 +0000
-Message-ID: <334319.patch.7f02291da006@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] Basic python skeleton for admin service
+Date: Tue, 13 Aug 2024 06:39:24 +0000
+Message-ID: <334319.patch.32476e9138c1@nixpkgs.nixlore.dev>
 In-Reply-To: <334319@nixpkgs.nixlore.dev>
 References: <334319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/7f02291da006ecebb4f0a438a4a72d03e2d8ca57
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/32476e9138c174fd875078a87fa02dc87ad389a3
 X-GitHub-Login: dowdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- packages/openmesh-core/default.nix | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+ packages/openmesh-core/default.nix | 46 ++++++++++++++++++++++++++++++
+ xnode-admin-service/default.nix    | 25 ++++++++++++++++
+ 2 files changed, 71 insertions(+)
+ create mode 100644 packages/openmesh-core/default.nix
+ create mode 100644 xnode-admin-service/default.nix
 
 diff --git a/packages/openmesh-core/default.nix b/packages/openmesh-core/default.nix
-index 0536fa50b658..336230e88482 100644
---- a/packages/openmesh-core/default.nix
+new file mode 100644
+index 000000000000..2ee52611c144
+--- /dev/null
 +++ b/packages/openmesh-core/default.nix
-@@ -18,11 +18,12 @@ let
-     src = fetchFromGitHub {
-       owner = "Openmesh-Network";
-       repo = "core";
--      rev = "v${version}";
--      sha256 = "1v23liwbdljbib4rkvfbd3bj0qf4js5p36krqwwiav11vq0ac9a8"; # Unfinished commit
-+      rev = "f7eaee0cf13824b4fc0f7f4dccdd6d31db5b5728";
-+      sha256 = "050rp4qyy12m7vqhlf7m08srxcrxc6d67l64clral9fc11rfg064"; # Unfinished commit
-     };
-     
--    vendorHash = lib.fakeHash;
+@@ -0,0 +1,46 @@
++{ 
++  pkgs ? import <nixpkgs> { system = builtins.currentSystem; }
++, lib ? pkgs.lib
++, stdenv ? pkgs.stdenv
++, buildGoModule ? pkgs.buildGoModule
++, fetchFromGithub ? pkgs.fetchFromGitHub
++}:
++
++let
++  bins = [ 
++    "core"
++  ];
++
++  in buildGoModule rec {
++    pname = "openmesh-core";
++    version = "0.0.0";
++
++    src = fetchFromGitHub {
++      owner = "Openmesh-Network";
++      repo = "core";
++      rev = "55a5e37ef2b750b1b775aff3200c3fc001b163a8";
++      sha256 = "1wjmpjrvv4k0c8pjgyacyr1gfr08q1ff1m1hcmnm35z2akz7n5rx"; # Unfinished commit
++    };
++    
 +    #vendorHash = lib.fakeHash;
 +    vendorHash = "sha256-DlbPQgYo/pjTAbI1Fxi7atPxRUtWu5rF2tRtCP/XYTs=";
- 
-     outputs = [ "out" ] ++ bins;
- 
++    doCheck = false;
++    outputs = [ "out" ] ++ bins;
++
++    # Move binaries to separate outputs and symlink them back to $out
++    postInstall = lib.concatStringsSep "\n" (
++      builtins.map (bin: "mkdir -p \$${bin}/bin && mv $out/bin/${bin} \$${bin}/bin/ && ln -s \$${bin}/bin/${bin} $out/bin/ && 
++      cp -r cbft-home $out/bin/cbft-home && cp config.yml $out/bin/config.yml && [cometbft init cmd]"
++      ) bins
++    );
++
++
++    tags = [ "xnode" "openmesh" ];
++
++    meta = with lib; {
++      homepage = "https://openmesh.network/";
++      description = "Implementation of an Openmesh Network node";
++      license = with licenses; [ asl20 ];
++      maintainers = with maintainers; [ harrys522 ];
++    };
++  }
+\ No newline at end of file
+diff --git a/xnode-admin-service/default.nix b/xnode-admin-service/default.nix
+new file mode 100644
+index 000000000000..d791f6c74ee4
+--- /dev/null
++++ b/xnode-admin-service/default.nix
+@@ -0,0 +1,25 @@
++{ pkgs, lib, stdenv, buildPythonPackage, fetchFromGitHub, py,  }:
++
++buildPythonPackage rec {
++  pname = "xnode-admin";
++  version = "0.0.0";
++  format = "pyproject";
++
++  src = fetchFromGitHub {
++    owner = "Openmesh-Network";
++    repo = pname;
++    rev = "v${version}";
++    sha256 = "09lr38d9f9y9dk7g0mjhwx3qsg8dv12pdrpqb888k2njjk7a862r"; # Unfinished commit
++  };
++
++  propagatedBuildInputs = [
++    gitpython
++  ];
++
++  meta = with lib; {
++      homepage = "https://openmesh.network/";
++      description = "Agent service for Xnode reconfiguration and management";
++      license = with licenses; [ x ];
++      maintainers = with maintainers; [ harrys522 ];
++    };
++}
+\ No newline at end of file

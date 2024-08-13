@@ -1,28 +1,51 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 48/55] rtl8192su-firmware: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:27:10 +0000
-Message-ID: <334470.patch.60913800eb19@nixpkgs.nixlore.dev>
+Subject: [PATCH 49/55] cygwin-setup: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:27:11 +0000
+Message-ID: <334470.patch.b41669eb7e59@nixpkgs.nixlore.dev>
 In-Reply-To: <334470@nixpkgs.nixlore.dev>
 References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/60913800eb199dc267763e791454ad4eb12bc33a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/b41669eb7e593e104faf910b8d075be9b9e69b6d
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/firmware/rtl8192su-firmware/default.nix | 1 -
- 1 file changed, 1 deletion(-)
+ pkgs/os-specific/windows/cygwin-setup/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/firmware/rtl8192su-firmware/default.nix b/pkgs/os-specific/linux/firmware/rtl8192su-firmware/default.nix
-index 53f32ac31f9d..49a3b9c13ac4 100644
---- a/pkgs/os-specific/linux/firmware/rtl8192su-firmware/default.nix
-+++ b/pkgs/os-specific/linux/firmware/rtl8192su-firmware/default.nix
-@@ -1,5 +1,4 @@
- { lib, stdenvNoCC, fetchFromGitHub }:
+diff --git a/pkgs/os-specific/windows/cygwin-setup/default.nix b/pkgs/os-specific/windows/cygwin-setup/default.nix
+index 074157c182c3..a88d802c5cf7 100644
+--- a/pkgs/os-specific/windows/cygwin-setup/default.nix
++++ b/pkgs/os-specific/windows/cygwin-setup/default.nix
+@@ -2,8 +2,6 @@
+ , zlib, bzip2, xz, libgcrypt
+ }:
+ 
 -with lib;
- stdenvNoCC.mkDerivation {
-   pname = "rtl8192su";
-   version = "unstable-2016-10-05";
+-
+ stdenv.mkDerivation rec {
+   pname = "cygwin-setup";
+   version = "20131101";
+@@ -18,9 +16,9 @@ stdenv.mkDerivation rec {
+   nativeBuildInputs = [ autoconf automake libtool flex bison pkg-config ];
+ 
+   buildInputs = let
+-    mkStatic = flip overrideDerivation (o: {
++    mkStatic = lib.flip lib.overrideDerivation (o: {
+       dontDisableStatic = true;
+-      configureFlags = toList (o.configureFlags or []) ++ [ "--enable-static" ];
++      configureFlags = lib.toList (o.configureFlags or []) ++ [ "--enable-static" ];
+       buildInputs = map mkStatic (o.buildInputs or []);
+       propagatedBuildInputs = map mkStatic (o.propagatedBuildInputs or []);
+     });
+@@ -41,6 +39,6 @@ stdenv.mkDerivation rec {
+   meta = {
+     homepage = "https://sourceware.org/cygwin-apps/setup.html";
+     description = "Tool for installing Cygwin";
+-    license = licenses.gpl2Plus;
++    license = lib.licenses.gpl2Plus;
+   };
+ }

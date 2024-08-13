@@ -1,39 +1,37 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] moosefs: passthru nixos test
-Date: Tue, 13 Aug 2024 22:41:26 +0000
-Message-ID: <334491.patch.af79d6d9dbb5@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] morty: passthru nixos test
+Date: Tue, 13 Aug 2024 22:41:27 +0000
+Message-ID: <334491.patch.272ded336c19@nixpkgs.nixlore.dev>
 In-Reply-To: <334491@nixpkgs.nixlore.dev>
 References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/af79d6d9dbb58de8fa5669bbe2f4d177a8d5a3ab
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/272ded336c19fed868a5d5600d775c18e6d546dc
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/tools/filesystems/moosefs/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/servers/web-apps/morty/default.nix | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/tools/filesystems/moosefs/default.nix b/pkgs/tools/filesystems/moosefs/default.nix
-index 48ec4cea7c98..54a78f89c399 100644
---- a/pkgs/tools/filesystems/moosefs/default.nix
-+++ b/pkgs/tools/filesystems/moosefs/default.nix
-@@ -5,6 +5,7 @@
- , pkg-config
- , libpcap
- , zlib
-+, nixosTests
- }:
+diff --git a/pkgs/servers/web-apps/morty/default.nix b/pkgs/servers/web-apps/morty/default.nix
+index b44d2e03bf16..6ee57abc028a 100644
+--- a/pkgs/servers/web-apps/morty/default.nix
++++ b/pkgs/servers/web-apps/morty/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, buildGoModule, fetchFromGitHub }:
++{ lib, buildGoModule, fetchFromGitHub, nixosTests }:
  
- stdenv.mkDerivation rec {
-@@ -47,6 +48,8 @@ stdenv.mkDerivation rec {
+ buildGoModule {
+   pname = "morty";
+@@ -13,6 +13,8 @@ buildGoModule {
  
-   doCheck = true;
+   vendorHash = "sha256-3sllcoTDYQBAyAT7e9KeKNrlTEbgnoZc0Vt0ksQByvo=";
  
-+  passthru.tests = { inherit (nixosTests) moosefs; };
++  passthru.tests = { inherit (nixosTests) morty; };
 +
    meta = with lib; {
-     homepage = "https://moosefs.com";
-     description = "Open Source, Petabyte, Fault-Tolerant, Highly Performing, Scalable Network Distributed File System";
+     description = "Privacy aware web content sanitizer proxy as a service";
+     mainProgram = "morty";

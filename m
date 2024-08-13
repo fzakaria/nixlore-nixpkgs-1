@@ -1,69 +1,24 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "techknowlogick" <techknowlogick@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python312Packages.bluetooth-data-tools: 1.19.3 -> 1.19.4
-Date: Tue, 13 Aug 2024 15:22:33 +0000
-Message-ID: <334412.patch.0af9ccec78db@nixpkgs.nixlore.dev>
-In-Reply-To: <334412@nixpkgs.nixlore.dev>
-References: <334412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Updating azure-cli extensions and extension version numbers
+Date: Tue, 13 Aug 2024 15:22:34 +0000
+Message-ID: <334410.rc1715492747@nixpkgs.nixlore.dev>
+In-Reply-To: <334410.patch.1427934dea7c@nixpkgs.nixlore.dev>
+References: <334410@nixpkgs.nixlore.dev> <334410.patch.1427934dea7c@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/0af9ccec78db5c28d8f1021cf9f24d2896b69658
-X-GitHub-Login: andresilva
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334410#discussion_r1715492747
+X-GitHub-Login: techknowlogick
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Bluetooth-Devices/bluetooth-data-tools/blob/v1.19.4/CHANGELOG.md
----
- .../bluetooth-data-tools/default.nix            | 17 ++++++++++-------
- 1 file changed, 10 insertions(+), 7 deletions(-)
+> diff --git a/pkgs/tools/admin/azure-cli/extensions-generated.nix b/pkgs/tools/admin/azure-cli/extensions-generated.nix
+> @@ -839,6 +839,13 @@
+>      sha256 = "ab19142c9a2e06190b6dac272d8cf29e179c9e283f965f8e3a4d29275b847ce5";
+>      description = "Microsoft Azure Command-Line Tools SiteRecovery Extension";
+>    };
+> +  ssh = mkAzExtension rec {
+> +    pname = "ssh";
+> +    version = "1.1.3";
 
-diff --git a/pkgs/development/python-modules/bluetooth-data-tools/default.nix b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-index 9b10c329ce15..12b9d8f048c8 100644
---- a/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-+++ b/pkgs/development/python-modules/bluetooth-data-tools/default.nix
-@@ -5,6 +5,8 @@
-   cryptography,
-   cython,
-   poetry-core,
-+  pytest-benchmark,
-+  pytest-cov-stub,
-   pytestCheckHook,
-   pythonOlder,
-   setuptools,
-@@ -12,7 +14,7 @@
- 
- buildPythonPackage rec {
-   pname = "bluetooth-data-tools";
--  version = "1.19.3";
-+  version = "1.19.4";
-   format = "pyproject";
- 
-   disabled = pythonOlder "3.9";
-@@ -21,7 +23,7 @@ buildPythonPackage rec {
-     owner = "Bluetooth-Devices";
-     repo = pname;
-     rev = "refs/tags/v${version}";
--    hash = "sha256-ofcGdHHd1P+R9ykJGtwHURTzHCeiJ603EqtgUgLPnmM=";
-+    hash = "sha256-VoldKrlD/1Crw0tJcHoMGiLR8uTUI25IlwZ/1AICx84=";
-   };
- 
-   # The project can build both an optimized cython version and an unoptimized
-@@ -36,12 +38,13 @@ buildPythonPackage rec {
- 
-   propagatedBuildInputs = [ cryptography ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytest-benchmark
-+    pytest-cov-stub
-+    pytestCheckHook
-+  ];
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace " --cov=bluetooth_data_tools --cov-report=term-missing:skip-covered" ""
--  '';
-+  pytestFlagsArray = [ "--benchmark-disable" ];
- 
-   pythonImportsCheck = [ "bluetooth_data_tools" ];
- 
+Thanks for this PR! How did you choose `2.26.0` as the version to use in the `query-extension-index.sh` script? I think 2.60.0 is the latest CLI version included in nixpkgs. This is probably why `1.1.3` is the version for the ssh extension is chosen, and not 2.0.5: https://github.com/Azure/azure-cli-extensions/blob/main/src/ssh/setup.py#L10

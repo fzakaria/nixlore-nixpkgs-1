@@ -1,15 +1,27 @@
-From: "RoyDubnium" <RoyDubnium@users.noreply.github.com>
+From: "hsjobeki" <hsjobeki@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] qdiskinfo: init at 0.2
-Date: Tue, 13 Aug 2024 13:27:35 +0000
-Message-ID: <325304.c2286254776@nixpkgs.nixlore.dev>
-In-Reply-To: <325304@nixpkgs.nixlore.dev>
-References: <325304@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] doc: lib.composeExtensions reference to overlays
+Date: Tue, 13 Aug 2024 13:54:34 +0000
+Message-ID: <325479.rc1715337373@nixpkgs.nixlore.dev>
+In-Reply-To: <325479.rc1712761558@nixpkgs.nixlore.dev>
+References: <325479@nixpkgs.nixlore.dev> <325479.rc1712761558@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325304#issuecomment-2286254776
-X-GitHub-Login: RoyDubnium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325479#discussion_r1715337373
+X-GitHub-Login: hsjobeki
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Resubmitted at #334388
+> diff --git a/lib/fixed-points.nix b/lib/fixed-points.nix
+> @@ -311,63 +316,141 @@ rec {
+> [...]
+> +        cPrev = prev.c; # The value of c before overlayB
+> +      };
+> +
+> +      extensions = composeManyExtensions [ overlayA overlayB ];
+> +
+> +      # Calculate the fixed point of all composed overlays.
+> +      # With an empty attribute set as the initial value.
+> +      fixedpoint = lib.fix (final: extensions final {});
+
+Ok. Agreed. api/reference documentation should contain one minimal working example.

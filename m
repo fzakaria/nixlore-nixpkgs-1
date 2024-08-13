@@ -1,49 +1,221 @@
-From: "paveloom" <paveloom@users.noreply.github.com>
+From: "Pavel Sobolev" <contact@paveloom.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] picard: 2.12 -> 2.12.1 + other changes
-Date: Tue, 13 Aug 2024 18:03:38 +0000
-Message-ID: <334446@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] picard: move to `pkgs/by-name`
+Date: Tue, 13 Aug 2024 18:03:39 +0000
+Message-ID: <334446.patch.55347f7840af@nixpkgs.nixlore.dev>
+In-Reply-To: <334446@nixpkgs.nixlore.dev>
+References: <334446@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334446
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334446/commits/55347f7840afc606ff6d74a77f49d90a8a71b038
 X-GitHub-Login: paveloom
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://github.com/metabrainz/picard/releases/tag/release-2.12.1
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/picard/default.nix | 87 ----------------------
+ pkgs/by-name/pi/picard/package.nix         | 87 ++++++++++++++++++++++
+ pkgs/top-level/all-packages.nix            |  2 -
+ 3 files changed, 87 insertions(+), 89 deletions(-)
+ delete mode 100644 pkgs/applications/audio/picard/default.nix
+ create mode 100644 pkgs/by-name/pi/picard/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334446
-base-commit: 19674872444bb3e0768249e724d99c8649c3bd78
+diff --git a/pkgs/applications/audio/picard/default.nix b/pkgs/applications/audio/picard/default.nix
+deleted file mode 100644
+index 75d5dc09a613..000000000000
+--- a/pkgs/applications/audio/picard/default.nix
++++ /dev/null
+@@ -1,87 +0,0 @@
+-{ lib
+-# Python 3.12 demonstrates a peculiar segmentation fault with pyqt5. Using
+-# pyqt6 with Python 3.12 should work, but this is not released yet.
+-, python311Packages
+-, fetchFromGitHub
+-
+-, chromaprint
+-, gettext
+-, qt5
+-
+-, enablePlayback ? true
+-, gst_all_1
+-}:
+-
+-let
+-  pythonPackages = python311Packages;
+-  pyqt5 =
+-    if enablePlayback then
+-      pythonPackages.pyqt5-multimedia
+-    else
+-      pythonPackages.pyqt5;
+-in
+-pythonPackages.buildPythonApplication rec {
+-  pname = "picard";
+-  # nix-update --commit picard --version-regex 'release-(.*)'
+-  version = "2.12";
+-  format = "setuptools";
+-
+-  src = fetchFromGitHub {
+-    owner = "metabrainz";
+-    repo = "picard";
+-    rev = "refs/tags/release-${version}";
+-    hash = "sha256-+++NDJzXw4tA5eQd24r+l3UK3YS8Jy1t9WNiEU9sH0Q=";
+-  };
+-
+-  nativeBuildInputs = [
+-    gettext
+-    qt5.wrapQtAppsHook
+-  ] ++ lib.optionals (pyqt5.multimediaEnabled) [
+-    gst_all_1.gst-libav
+-    gst_all_1.gst-plugins-base
+-    gst_all_1.gst-plugins-good
+-    gst_all_1.gst-vaapi
+-    gst_all_1.gstreamer
+-  ];
+-
+-  buildInputs = [
+-    qt5.qtbase
+-    qt5.qtwayland
+-  ] ++ lib.optionals (pyqt5.multimediaEnabled) [
+-    qt5.qtmultimedia.bin
+-  ];
+-
+-  propagatedBuildInputs = with pythonPackages; [
+-    chromaprint
+-    discid
+-    fasteners
+-    markdown
+-    mutagen
+-    pyjwt
+-    pyqt5
+-    python-dateutil
+-    pyyaml
+-  ];
+-
+-  setupPyGlobalFlags = [ "build" "--disable-autoupdate" "--localedir=$out/share/locale" ];
+-
+-  preCheck = ''
+-    export HOME=$(mktemp -d)
+-  '';
+-
+-  # In order to spare double wrapping, we use:
+-  preFixup = ''
+-    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
+-  '' + lib.optionalString (pyqt5.multimediaEnabled) ''
+-    makeWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
+-  '';
+-
+-  meta = with lib; {
+-    homepage = "https://picard.musicbrainz.org";
+-    changelog = "https://picard.musicbrainz.org/changelog";
+-    description = "Official MusicBrainz tagger";
+-    mainProgram = "picard";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.all;
+-  };
+-}
+diff --git a/pkgs/by-name/pi/picard/package.nix b/pkgs/by-name/pi/picard/package.nix
+new file mode 100644
+index 000000000000..75d5dc09a613
+--- /dev/null
++++ b/pkgs/by-name/pi/picard/package.nix
+@@ -0,0 +1,87 @@
++{ lib
++# Python 3.12 demonstrates a peculiar segmentation fault with pyqt5. Using
++# pyqt6 with Python 3.12 should work, but this is not released yet.
++, python311Packages
++, fetchFromGitHub
++
++, chromaprint
++, gettext
++, qt5
++
++, enablePlayback ? true
++, gst_all_1
++}:
++
++let
++  pythonPackages = python311Packages;
++  pyqt5 =
++    if enablePlayback then
++      pythonPackages.pyqt5-multimedia
++    else
++      pythonPackages.pyqt5;
++in
++pythonPackages.buildPythonApplication rec {
++  pname = "picard";
++  # nix-update --commit picard --version-regex 'release-(.*)'
++  version = "2.12";
++  format = "setuptools";
++
++  src = fetchFromGitHub {
++    owner = "metabrainz";
++    repo = "picard";
++    rev = "refs/tags/release-${version}";
++    hash = "sha256-+++NDJzXw4tA5eQd24r+l3UK3YS8Jy1t9WNiEU9sH0Q=";
++  };
++
++  nativeBuildInputs = [
++    gettext
++    qt5.wrapQtAppsHook
++  ] ++ lib.optionals (pyqt5.multimediaEnabled) [
++    gst_all_1.gst-libav
++    gst_all_1.gst-plugins-base
++    gst_all_1.gst-plugins-good
++    gst_all_1.gst-vaapi
++    gst_all_1.gstreamer
++  ];
++
++  buildInputs = [
++    qt5.qtbase
++    qt5.qtwayland
++  ] ++ lib.optionals (pyqt5.multimediaEnabled) [
++    qt5.qtmultimedia.bin
++  ];
++
++  propagatedBuildInputs = with pythonPackages; [
++    chromaprint
++    discid
++    fasteners
++    markdown
++    mutagen
++    pyjwt
++    pyqt5
++    python-dateutil
++    pyyaml
++  ];
++
++  setupPyGlobalFlags = [ "build" "--disable-autoupdate" "--localedir=$out/share/locale" ];
++
++  preCheck = ''
++    export HOME=$(mktemp -d)
++  '';
++
++  # In order to spare double wrapping, we use:
++  preFixup = ''
++    makeWrapperArgs+=("''${qtWrapperArgs[@]}")
++  '' + lib.optionalString (pyqt5.multimediaEnabled) ''
++    makeWrapperArgs+=(--prefix GST_PLUGIN_SYSTEM_PATH_1_0 : "$GST_PLUGIN_SYSTEM_PATH_1_0")
++  '';
++
++  meta = with lib; {
++    homepage = "https://picard.musicbrainz.org";
++    changelog = "https://picard.musicbrainz.org/changelog";
++    description = "Official MusicBrainz tagger";
++    mainProgram = "picard";
++    license = licenses.gpl2Plus;
++    platforms = platforms.all;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index ac8a7d3cce8b..d3654361ac83 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -32871,8 +32871,6 @@ with pkgs;
+ 
+   pianoteq = callPackage ../applications/audio/pianoteq { };
+ 
+-  picard = callPackage ../applications/audio/picard { };
+-
+   picocom = callPackage ../tools/misc/picocom {
+     inherit (darwin.apple_sdk.frameworks) IOKit;
+   };

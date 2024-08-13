@@ -1,72 +1,46 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 40/55] wpa_supplicant: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:27:02 +0000
-Message-ID: <334470.patch.3f341012837f@nixpkgs.nixlore.dev>
+Subject: [PATCH 41/55] mwprocapture: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:27:03 +0000
+Message-ID: <334470.patch.737bb9858173@nixpkgs.nixlore.dev>
 In-Reply-To: <334470@nixpkgs.nixlore.dev>
 References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/3f341012837fe1d7ae7aea7224aea51b5991b6af
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/737bb985817357a288abaf96bb1d026a995ab0a2
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/wpa_supplicant/default.nix | 15 +++++++--------
- 1 file changed, 7 insertions(+), 8 deletions(-)
+ pkgs/os-specific/linux/mwprocapture/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/wpa_supplicant/default.nix b/pkgs/os-specific/linux/wpa_supplicant/default.nix
-index 617eadbcc59f..4770f0956d56 100644
---- a/pkgs/os-specific/linux/wpa_supplicant/default.nix
-+++ b/pkgs/os-specific/linux/wpa_supplicant/default.nix
-@@ -5,7 +5,6 @@
- , withPcsclite ? !stdenv.hostPlatform.isStatic, pcsclite
- }:
+diff --git a/pkgs/os-specific/linux/mwprocapture/default.nix b/pkgs/os-specific/linux/mwprocapture/default.nix
+index 711a14845df7..b0513f5663d4 100644
+--- a/pkgs/os-specific/linux/mwprocapture/default.nix
++++ b/pkgs/os-specific/linux/mwprocapture/default.nix
+@@ -1,13 +1,11 @@
+ { lib, stdenv, fetchurl, kernel, alsa-lib }:
  
 -with lib;
- stdenv.mkDerivation rec {
-   version = "2.11";
+-
+ let
+   bits =
+     if stdenv.is64bit then "64"
+     else "32";
  
-@@ -70,12 +69,12 @@ stdenv.mkDerivation rec {
-     CONFIG_WPS_NFS=y
-     CONFIG_SUITEB=y
-     CONFIG_SUITEB192=y
--  '' + optionalString withPcsclite ''
-+  '' + lib.optionalString withPcsclite ''
-     CONFIG_EAP_SIM=y
-     CONFIG_EAP_AKA=y
-     CONFIG_EAP_AKA_PRIME=y
-     CONFIG_PCSC=y
--  '' + optionalString dbusSupport ''
-+  '' + lib.optionalString dbusSupport ''
-     CONFIG_CTRL_IFACE_DBUS=y
-     CONFIG_CTRL_IFACE_DBUS_NEW=y
-     CONFIG_CTRL_IFACE_DBUS_INTRO=y
-@@ -84,7 +83,7 @@ stdenv.mkDerivation rec {
-     # not =n, as one may expect, but undefine.
-     #
-     # This config is sourced into makefile.
--    + optionalString (!dbusSupport) ''
-+    + lib.optionalString (!dbusSupport) ''
-     undefine CONFIG_CTRL_IFACE_DBUS
-     undefine CONFIG_CTRL_IFACE_DBUS_NEW
-     undefine CONFIG_CTRL_IFACE_DBUS_INTRO
-@@ -105,13 +104,13 @@ stdenv.mkDerivation rec {
-     substituteInPlace Makefile --replace /usr/local $out
-     export NIX_CFLAGS_COMPILE="$NIX_CFLAGS_COMPILE \
-       -I$(echo "${lib.getDev libnl}"/include/libnl*/) \
--      ${optionalString withPcsclite "-I${lib.getDev pcsclite}/include/PCSC/"}"
-+      ${lib.optionalString withPcsclite "-I${lib.getDev pcsclite}/include/PCSC/"}"
+-  libpath = makeLibraryPath [ stdenv.cc.cc stdenv.cc.libc alsa-lib ];
++  libpath = lib.makeLibraryPath [ stdenv.cc.cc stdenv.cc.libc alsa-lib ];
+ 
+ in
+ stdenv.mkDerivation rec {
+@@ -56,7 +54,7 @@ stdenv.mkDerivation rec {
+       "$out"/bin/mwcap-info
    '';
  
-   buildInputs = [ openssl libnl ]
--    ++ optional dbusSupport dbus
--    ++ optional withReadline readline
--    ++ optional withPcsclite pcsclite;
-+    ++ lib.optional dbusSupport dbus
-+    ++ lib.optional withReadline readline
-+    ++ lib.optional withPcsclite pcsclite;
- 
-   nativeBuildInputs = [ pkg-config ];
- 
+-  meta = {
++  meta = with lib; {
+     homepage = "https://www.magewell.com/";
+     description = "Linux driver for the Magewell Pro Capture family";
+     license = licenses.unfreeRedistributable;

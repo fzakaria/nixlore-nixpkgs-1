@@ -1,53 +1,62 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] fedimint: 0.3.3 -> 0.4.1
-Date: Tue, 13 Aug 2024 13:21:38 +0000
-Message-ID: <334389@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] fedimint: 0.3.3 -> 0.4.1
+Date: Tue, 13 Aug 2024 13:21:39 +0000
+Message-ID: <334389.patch.331af287b5b5@nixpkgs.nixlore.dev>
+In-Reply-To: <334389@nixpkgs.nixlore.dev>
+References: <334389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334389
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334389/commits/331af287b5b573d4af8f78e6747a523584ed0d7b
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-[Required to build with Rust 1.80.][1]
+Required to build with Rust 1.80[1].
 
 recoverytool has now been renamed to fedimint-recoverytool upstream.
 
 [1]: https://github.com/rust-lang/rust/issues/127343
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fe/fedimint/package.nix | 12 ++++--------
+ 1 file changed, 4 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334389
-base-commit: 11555c7701430cc60e7fc48d5fac47fdda2bda00
+diff --git a/pkgs/by-name/fe/fedimint/package.nix b/pkgs/by-name/fe/fedimint/package.nix
+index 0872a4b9a90e..be8bc1f602e3 100644
+--- a/pkgs/by-name/fe/fedimint/package.nix
++++ b/pkgs/by-name/fe/fedimint/package.nix
+@@ -24,16 +24,16 @@ let
+ in
+ buildRustPackage rec {
+   pname = "fedimint";
+-  version = "0.3.3";
++  version = "0.4.1";
+ 
+   src = fetchFromGitHub {
+     owner = "fedimint";
+     repo = "fedimint";
+     rev = "v${version}";
+-    hash = "sha256-0SsIuMCdsZdYSRA1yT1axMe6+p+tIpXyN71V+1B7jYc=";
++    hash = "sha256-udQxFfLkAysDtD6P3TsW0xEcENA77l+GaDUSnkIBGXo=";
+   };
+ 
+-  cargoHash = "sha256-nQvEcgNOT04H5OgMHfN1713A4nbEaKK2KDx9E3qxcbM=";
++  cargoHash = "sha256-w1yQOEoumyam4JsDarAQffTs8Ype4VUyGJ0vgJfuHaU=";
+ 
+   nativeBuildInputs = [
+     protobuf
+@@ -62,13 +62,9 @@ buildRustPackage rec {
+     keepPattern=''${keepPattern:1}
+     find "$out/bin" -maxdepth 1 -type f | grep -Ev "(''${keepPattern})" | xargs rm -f
+ 
+-    # fix the upstream name
+-    mv $out/bin/recoverytool $out/bin/fedimint-recoverytool
+-
+-
+     cp -a $releaseDir/fedimint-cli  $fedimintCli/bin/
+     cp -a $releaseDir/fedimint-dbtool  $fedimintCli/bin/
+-    cp -a $releaseDir/recoverytool  $fedimintCli/bin/fedimint-recoverytool
++    cp -a $releaseDir/fedimint-recoverytool  $fedimintCli/bin/
+ 
+     cp -a $releaseDir/fedimintd  $fedimint/bin/
+ 

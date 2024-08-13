@@ -1,44 +1,50 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/55] xcpc: remove 'with lib;'
-Date: Tue, 13 Aug 2024 20:26:23 +0000
-Message-ID: <334470.patch.a16b2fa62477@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/55] noice: remove 'with lib;'
+Date: Tue, 13 Aug 2024 20:26:24 +0000
+Message-ID: <334470.patch.c67a17678295@nixpkgs.nixlore.dev>
 In-Reply-To: <334470@nixpkgs.nixlore.dev>
 References: <334470@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/a16b2fa62477a5f26ccba1cf5d26ae20a7454e4a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470/commits/c67a17678295969021bd6a171588f0957ef2a78e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/emulators/xcpc/default.nix | 7 +++----
- 1 file changed, 3 insertions(+), 4 deletions(-)
+ pkgs/applications/file-managers/noice/default.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/emulators/xcpc/default.nix b/pkgs/applications/emulators/xcpc/default.nix
-index d2d946c400fd..d5a2a6a50fe1 100644
---- a/pkgs/applications/emulators/xcpc/default.nix
-+++ b/pkgs/applications/emulators/xcpc/default.nix
-@@ -3,7 +3,6 @@
-   , motifSupport ? false, lesstif
- }:
+diff --git a/pkgs/applications/file-managers/noice/default.nix b/pkgs/applications/file-managers/noice/default.nix
+index d41c12faad8d..7421a3816d29 100644
+--- a/pkgs/applications/file-managers/noice/default.nix
++++ b/pkgs/applications/file-managers/noice/default.nix
+@@ -1,7 +1,5 @@
+ { lib, stdenv, fetchgit, ncurses, conf ? null }:
  
 -with lib;
+-
  stdenv.mkDerivation rec {
-   version = "20070122";
-   pname = "xcpc";
-@@ -16,10 +15,10 @@ stdenv.mkDerivation rec {
-   nativeBuildInputs = [ pkg-config ];
+   pname = "noice";
+   version = "0.8";
+@@ -18,8 +16,8 @@ stdenv.mkDerivation rec {
+     substituteInPlace noice.c --replace 'printw(str);' 'printw("%s", str);'
+   '';
  
-   buildInputs = [ glib libdsk libXaw libX11 libXext ]
--    ++ optional libDSKSupport libdsk
--    ++ optional motifSupport lesstif;
-+    ++ lib.optional libDSKSupport libdsk
-+    ++ lib.optional motifSupport lesstif;
+-  configFile = optionalString (conf!=null) (builtins.toFile "config.def.h" conf);
+-  preBuild = optionalString (conf!=null) "cp ${configFile} config.def.h";
++  configFile = lib.optionalString (conf!=null) (builtins.toFile "config.def.h" conf);
++  preBuild = lib.optionalString (conf!=null) "cp ${configFile} config.def.h";
+ 
+   buildInputs = [ ncurses ];
+ 
+@@ -27,7 +25,7 @@ stdenv.mkDerivation rec {
+ 
+   installFlags = [ "DESTDIR=$(out)" "PREFIX=" ];
  
 -  meta = {
 +  meta = with lib; {
-     description = "Portable Amstrad CPC 464/664/6128 emulator written in C";
-     homepage = "https://www.xcpc-emulator.net";
-     license = licenses.gpl2Plus;
+     description = "Small ncurses-based file browser";
+     homepage = "https://git.2f30.org/noice/";
+     license = licenses.bsd2;

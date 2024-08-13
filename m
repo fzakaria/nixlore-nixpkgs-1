@@ -1,15 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "steve-chavez" <steve-chavez@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] aider-chat: init at 0.50.0 + python3Packages.pypager: init at 3.0.1
-Date: Tue, 13 Aug 2024 15:13:08 +0000
-Message-ID: <323927.c2286500704@nixpkgs.nixlore.dev>
-In-Reply-To: <323927@nixpkgs.nixlore.dev>
-References: <323927@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] STC: init at 4.2
+Date: Tue, 13 Aug 2024 17:01:24 +0000
+Message-ID: <323686.c2286713658@nixpkgs.nixlore.dev>
+In-Reply-To: <323686@nixpkgs.nixlore.dev>
+References: <323686@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323927#issuecomment-2286500704
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323686#issuecomment-2286713658
+X-GitHub-Login: steve-chavez
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Looks like ofborg wasn't able to build this on x64-darwin?
+Fixed the formatting issue, I used `nixfmt-rfc-style` instead of `nixfmt`.

@@ -1,15 +1,19 @@
-From: "sysvinit" <sysvinit@users.noreply.github.com>
+From: "nbdd0121" <nbdd0121@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [release-24.05] github-runner: 2.317.0 -> 2.319.1
-Date: Tue, 13 Aug 2024 09:26:32 +0000
-Message-ID: <333767.c2285787542@nixpkgs.nixlore.dev>
-In-Reply-To: <333767@nixpkgs.nixlore.dev>
-References: <333767@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bpf-linker: 0.9.12 -> 0.9.12-unstable-2024-07-31
+Date: Tue, 13 Aug 2024 10:29:38 +0000
+Message-ID: <334004.r2235172868@nixpkgs.nixlore.dev>
+In-Reply-To: <334004@nixpkgs.nixlore.dev>
+References: <334004@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333767#issuecomment-2285787542
-X-GitHub-Login: sysvinit
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334004#pullrequestreview-2235172868
+X-GitHub-Login: nbdd0121
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I've attempted to build github-runner from the commit in this PR, and there's a small search-and-replace error in the deps update -- it's accidentally matched the name of the `System.IO.Hashing` module, which has been mangled into `System.IO.sha256ing`, which causes a build failure.
+Approved.
+
+Tested locally and seems to be working fine
+
+Reviewed-by: nbdd0121 <nbdd0121@users.noreply.github.com>

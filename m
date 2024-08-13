@@ -1,94 +1,43 @@
-From: =?utf-8?q?Johannes_J=C3=B6ns?= <34899572+jopejoe1@users.noreply.github.com>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 036/100] discord: updates (#332018)
-Date: Tue, 13 Aug 2024 16:04:05 +0000
-Message-ID: <334423.patch.ba6744f5109f@nixpkgs.nixlore.dev>
+Subject: [PATCH 037/100] laurel: 0.6.2 -> 0.6.3
+Date: Tue, 13 Aug 2024 16:04:06 +0000
+Message-ID: <334423.patch.e3f68ec7ec77@nixpkgs.nixlore.dev>
 In-Reply-To: <334423@nixpkgs.nixlore.dev>
 References: <334423@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423/commits/ba6744f5109fe965924f692bb1263e169a32b1ad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334423/commits/e3f68ec7ec778f1fc90782143b71cd2385ba0a11
 X-GitHub-Login: Gordon-BP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-* discord: 0.0.61 -> 0.0.62
-
-* discord-ptb: 0.0.95 -> 0.0.98
-
-* discord-canary: 0.0.455 -> 0.0.465
-
-* pkgsCross.aarch64-darwin.discord: 0.0.311 -> 0.0.313
-
-* pkgsCross.aarch64-darwin.discord-ptb: 0.0.124 -> 0.0.127
-
-* pkgsCross.aarch64-darwin.discord-canary: 0.0.562 -> 0.0.574
-
-(cherry picked from commit e17a38ddc27fc9c7a81b986c5866f83238d8b23e)
+(cherry picked from commit 5e1a7105f53fe14eeeb983ec85928691b164cf2d)
 ---
- .../instant-messengers/discord/default.nix    | 24 +++++++++----------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+ pkgs/servers/monitoring/laurel/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/discord/default.nix b/pkgs/applications/networking/instant-messengers/discord/default.nix
-index 6826a5f834bc..270b26d336f0 100644
---- a/pkgs/applications/networking/instant-messengers/discord/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/discord/default.nix
-@@ -2,14 +2,14 @@
- let
-   versions =
-     if stdenv.isLinux then {
--      stable = "0.0.61";
--      ptb = "0.0.95";
--      canary = "0.0.455";
-+      stable = "0.0.62";
-+      ptb = "0.0.98";
-+      canary = "0.0.465";
-       development = "0.0.24";
-     } else {
--      stable = "0.0.311";
--      ptb = "0.0.124";
--      canary = "0.0.562";
-+      stable = "0.0.313";
-+      ptb = "0.0.127";
-+      canary = "0.0.574";
-       development = "0.0.45";
-     };
-   version = versions.${branch};
-@@ -17,15 +17,15 @@ let
-     x86_64-linux = {
-       stable = fetchurl {
-         url = "https://dl.discordapp.net/apps/linux/${version}/discord-${version}.tar.gz";
--        hash = "sha256-jJapVZ67nqLSNhti7LkfsGNV3JzglZjQkHhTwJvPO98=";
-+        hash = "sha256-gtoTcTcZYJdclEqi1BcxlhVJqU2POdk7XpDq7Dt5YMg=";
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/linux/${version}/discord-ptb-${version}.tar.gz";
--        hash = "sha256-AtGfukiFT07i655wW4/9p6NHkjtgHlE9rSp6owXhT5k=";
-+        hash = "sha256-aJx5ruZRCnBTf/Qon1uFfxMX2a25Xg2AzbnN/UtDe8w=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/linux/${version}/discord-canary-${version}.tar.gz";
--        hash = "sha256-SDw0LaRIOq/sd7Qz9XZMikuMkau/lFrCtKv6MBvhzWs=";
-+        hash = "sha256-h4ULLPRhtGy6FZHKfj3AF0hjPhidVvJEbHOVgCh+6JQ=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/linux/${version}/discord-development-${version}.tar.gz";
-@@ -35,15 +35,15 @@ let
-     x86_64-darwin = {
-       stable = fetchurl {
-         url = "https://dl.discordapp.net/apps/osx/${version}/Discord.dmg";
--        hash = "sha256-k/PEywycex/3Z+QRgM13vGoIf33vSeaZPbBwdETPsvE=";
-+        hash = "sha256-eQLPtwSX24+DOxvQcS2tFOMI6HNYedycl/U5GnzR6w0=";
-       };
-       ptb = fetchurl {
-         url = "https://dl-ptb.discordapp.net/apps/osx/${version}/DiscordPTB.dmg";
--        hash = "sha256-6OVcvDo4fTpuT/dq8zphSITwuw4DMdFNCnCdi7wqvpQ=";
-+        hash = "sha256-Z2b4I8WzBaubb5oGEGpqC6VlVvObyQwKOH+mxCPMuMw=";
-       };
-       canary = fetchurl {
-         url = "https://dl-canary.discordapp.net/apps/osx/${version}/DiscordCanary.dmg";
--        hash = "sha256-MxV2RZkDbio78Od8lEvJHEoKEN4xxSSie8QuviCUjSk=";
-+        hash = "sha256-ZKjZf716RPOcXkZEFzvb4ojafafccVpjlLoEZv/GGec=";
-       };
-       development = fetchurl {
-         url = "https://dl-development.discordapp.net/apps/osx/${version}/DiscordDevelopment.dmg";
+diff --git a/pkgs/servers/monitoring/laurel/default.nix b/pkgs/servers/monitoring/laurel/default.nix
+index c96de249f5e5..56bbfc09cb52 100644
+--- a/pkgs/servers/monitoring/laurel/default.nix
++++ b/pkgs/servers/monitoring/laurel/default.nix
+@@ -6,16 +6,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "laurel";
+-  version = "0.6.2";
++  version = "0.6.3";
+ 
+   src = fetchFromGitHub {
+     owner = "threathunters-io";
+     repo = "laurel";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-1V5VonSH631bS5sIYkHC3lk4yumDCJ+LZHE00Kbx+J8=";
++    hash = "sha256-vasu4ffSdiyeXGV8JUZYL3I/04UvZ/mOImdE45la9y8=";
+   };
+ 
+-  cargoHash = "sha256-GhgGMETOOPjG6ANwwavI5lhMmByq73KDHvcO5pnADHE=";
++  cargoHash = "sha256-uQs+BUBWdbSoE3UqrSjqImVm5uwYf7XiTFtGG1BcFZI=";
+ 
+   nativeBuildInputs = [ rustPlatform.bindgenHook ];
+   buildInputs = [ acl ];

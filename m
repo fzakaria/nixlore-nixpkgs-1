@@ -1,53 +1,49 @@
-From: "nh2" <nh2@users.noreply.github.com>
+From: =?utf-8?q?Niklas_Hamb=C3=BCchen?= <mail@nh2.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] ceph: Add patches for 2 runtime crashes
-Date: Tue, 13 Aug 2024 02:20:15 +0000
-Message-ID: <334275@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] ceph: Add patch to fix Python `packaging` import (runtime semi-crash).
+Date: Tue, 13 Aug 2024 02:20:16 +0000
+Message-ID: <334275.patch.6db7ec170400@nixpkgs.nixlore.dev>
+In-Reply-To: <334275@nixpkgs.nixlore.dev>
+References: <334275@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334275
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334275/commits/6db7ec170400f2ea1ff5c5df9ed7c3902e29192c
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes:
-
-* The missing patch from: https://github.com/NixOS/nixpkgs/pull/330226#issuecomment-2285200773, CC @NukaDuka
-* Also hopefully, CC @benaryorg:
-  * https://github.com/NixOS/nixpkgs/issues/334227
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+See https://github.com/NixOS/nixpkgs/pull/330226#issuecomment-2268421031
 ---
+ pkgs/tools/filesystems/ceph/default.nix | 12 ++++++++++++
+ 1 file changed, 12 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334275
-base-commit: 1e2364cc5522630fb2ac659e296c9f7a8d63fe6f
+diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+index ab96126b1013..4b1e140867f8 100644
+--- a/pkgs/tools/filesystems/ceph/default.nix
++++ b/pkgs/tools/filesystems/ceph/default.nix
+@@ -4,6 +4,7 @@
+ , fetchurl
+ , fetchFromGitHub
+ , fetchPypi
++, fetchpatch
+ 
+ # Build time
+ , cmake
+@@ -318,6 +319,17 @@ in rec {
+     pname = "ceph";
+     inherit src version;
+ 
++    patches = [
++      # Fixes mgr not being able to import `packaging` due to autotools >= 70.
++      # Remove once https://github.com/ceph/ceph/pull/58624 is merged, see
++      # https://github.com/NixOS/nixpkgs/pull/330226#issuecomment-2268421031
++      (fetchpatch {
++        url = "https://github.com/ceph/ceph/commit/8da2d857fa8fdfedd7aad0ca90e1780a3ed085c9.patch";
++        name = "ceph-mgr-python-fix-packaging-import.patch";
++        hash = "sha256-3Yl1X6UfTf0XCXJxgRnM/Js9sz8tS+hsqViY6gDExoI=";
++      })
++    ];
++
+     postPatch = ''
+       substituteInPlace cmake/modules/Finduring.cmake \
+         --replace-fail "liburing.a liburing" "uring"

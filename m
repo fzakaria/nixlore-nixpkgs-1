@@ -1,50 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] python312Packages.aioesphomeapi: 24.6.1 -> 25.0.0
-Date: Tue, 13 Aug 2024 15:22:28 +0000
-Message-ID: <334412.patch.a0e49d9d2ff8@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] python312Packages.aiohomekit: 3.1.5 -> 3.2.1
+Date: Tue, 13 Aug 2024 15:22:29 +0000
+Message-ID: <334412.patch.ab33b20d0774@nixpkgs.nixlore.dev>
 In-Reply-To: <334412@nixpkgs.nixlore.dev>
 References: <334412@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/a0e49d9d2ff843a295f7f47a6e54914c03e68b21
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334412/commits/ab33b20d07748adb49470583e9fd3d3cf2ddf3bf
 X-GitHub-Login: andresilva
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/esphome/aioesphomeapi/releases/tag/v25.0.0
 ---
- pkgs/development/python-modules/aioesphomeapi/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+ pkgs/development/python-modules/aiohomekit/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioesphomeapi/default.nix b/pkgs/development/python-modules/aioesphomeapi/default.nix
-index fa2ee1ee7e46..4dd437724542 100644
---- a/pkgs/development/python-modules/aioesphomeapi/default.nix
-+++ b/pkgs/development/python-modules/aioesphomeapi/default.nix
-@@ -26,7 +26,7 @@
+diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
+index 94bd0c7dcd07..03b73922d4f5 100644
+--- a/pkgs/development/python-modules/aiohomekit/default.nix
++++ b/pkgs/development/python-modules/aiohomekit/default.nix
+@@ -21,7 +21,7 @@
  
  buildPythonPackage rec {
-   pname = "aioesphomeapi";
--  version = "24.6.1";
-+  version = "25.0.0";
+   pname = "aiohomekit";
+-  version = "3.1.5";
++  version = "3.2.1";
    pyproject = true;
  
-   disabled = pythonOlder "3.9";
-@@ -35,7 +35,7 @@ buildPythonPackage rec {
-     owner = "esphome";
-     repo = "aioesphomeapi";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-wvfAkV+EjGytPog3ik7NAC0rW8nkHufenGfapeQr1X0=";
-+    hash = "sha256-XV7hVBtruQxhJ154/hPrsjqxwI9nBfBgvcgGWW6BBKk=";
+   disabled = pythonOlder "3.10";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "Jc2k";
+     repo = "aiohomekit";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-F3PhZsuIgT3x1Y3/kx9juPwN2WKxvdbahrRm+r6ZPps=";
++    hash = "sha256-bv+xt6rp3cs8FhAw8b8Que5ABeD5+7z+LOb5C1PbzXI=";
    };
  
-   build-system = [
-@@ -43,6 +43,8 @@ buildPythonPackage rec {
-     cython
-   ];
- 
-+  pythonRelaxDeps = [ "cryptography" ];
-+
-   dependencies = [
-     aiohappyeyeballs
-     async-interrupt
+   nativeBuildInputs = [ poetry-core ];

@@ -1,49 +1,68 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] kanata: fix hash mismatch on case-insensitive filesystems
-Date: Tue, 13 Aug 2024 10:14:39 +0000
-Message-ID: <334347@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] kanata: fix hash mismatch on case-insensitive filesystems
+Date: Tue, 13 Aug 2024 10:14:40 +0000
+Message-ID: <334347.patch.df75cd268a3e@nixpkgs.nixlore.dev>
+In-Reply-To: <334347@nixpkgs.nixlore.dev>
+References: <334347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334347
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334347/commits/df75cd268a3e1d4472e93c459c22cb17d0cdaf3d
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+The code is stolen from samply[1] and slippy[2].
 
-related https://github.com/NixOS/nixpkgs/issues/308089
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+[1]: https://github.com/NixOS/nixpkgs/blob/4877ea239f4d02410c3516101faf35a81af0c30e/pkgs/development/tools/misc/samply/default.nix#L21-L42
+[2]: https://github.com/NixOS/nixpkgs/blob/4877ea239f4d02410c3516101faf35a81af0c30e/pkgs/applications/misc/slippy/default.nix#L25-L44
 ---
+ pkgs/tools/system/kanata/default.nix | 28 ++++++++++++++++++++++++----
+ 1 file changed, 24 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334347
-base-commit: f38b1bf1e219212755295f57cfa721d962595b96
+diff --git a/pkgs/tools/system/kanata/default.nix b/pkgs/tools/system/kanata/default.nix
+index d7fe6cdc7dd3..76c6e5ac8097 100644
+--- a/pkgs/tools/system/kanata/default.nix
++++ b/pkgs/tools/system/kanata/default.nix
+@@ -3,6 +3,8 @@
+ , darwin
+ , rustPlatform
+ , fetchFromGitHub
++, jq
++, moreutils
+ , withCmd ? false
+ }:
+ 
+@@ -17,10 +19,28 @@ rustPlatform.buildRustPackage rec {
+     sha256 = "sha256-eDeGVmh1gI/DhiP6gxJyGH9G9LNH1NHW0+DNuOPUnBY=";
+   };
+ 
+-  cargoHash =
+-    if stdenv.isLinux
+-    then "sha256-gRJdfvb3Q+G7pXpOyKrgozrZPJJbDajC63Kk5QtgX00="
+-    else "sha256-i9eY8dvteOLYmM+ad1nw+fohec2SPGCGqColXNamEBo=";
++  cargoHash = "sha256-Om9Thyr10wc39J6adSWgmXtvjckaEW0z68sWxUqa4wc=";
++
++  # the dependency native-windows-gui contains both README.md and readme.md,
++  # which causes a hash mismatch on systems with a case-insensitive filesystem
++  # this removes the readme files and updates cargo's checksum file accordingly
++  depsExtraArgs = {
++    nativeBuildInputs = [
++      jq
++      moreutils
++    ];
++
++    postBuild = ''
++      pushd $name/native-windows-gui
++
++      rm --force --verbose README.md readme.md
++      jq 'del(.files."README.md") | del(.files."readme.md")' \
++        .cargo-checksum.json -c \
++        | sponge .cargo-checksum.json
++
++      popd
++    '';
++  };
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [ darwin.apple_sdk.frameworks.IOKit ];
+ 

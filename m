@@ -1,38 +1,40 @@
 From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 090/100] xautolock: passthru nixos test
-Date: Tue, 13 Aug 2024 22:42:10 +0000
-Message-ID: <334491.patch.4c48fac59d5f@nixpkgs.nixlore.dev>
+Subject: [PATCH 091/100] xrdp: passthru nixos test
+Date: Tue, 13 Aug 2024 22:42:11 +0000
+Message-ID: <334491.patch.387f2689f5ad@nixpkgs.nixlore.dev>
 In-Reply-To: <334491@nixpkgs.nixlore.dev>
 References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/4c48fac59d5f44808c385bbc771558b27a9fd40e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491/commits/387f2689f5ad73f8ecc1e32ae582837a5ded783d
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/misc/screensavers/xautolock/default.nix | 3 +++
- 1 file changed, 3 insertions(+)
+ pkgs/applications/networking/remote/xrdp/default.nix | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-diff --git a/pkgs/misc/screensavers/xautolock/default.nix b/pkgs/misc/screensavers/xautolock/default.nix
-index c7934125a7ae..e0fd83897e80 100644
---- a/pkgs/misc/screensavers/xautolock/default.nix
-+++ b/pkgs/misc/screensavers/xautolock/default.nix
-@@ -1,5 +1,6 @@
- { lib, stdenv, fetchFromGitHub
- , imake, gccmakedep, libX11, libXext, libXScrnSaver, xorgproto
+diff --git a/pkgs/applications/networking/remote/xrdp/default.nix b/pkgs/applications/networking/remote/xrdp/default.nix
+index 6e2f10ee8e47..ff301d690941 100644
+--- a/pkgs/applications/networking/remote/xrdp/default.nix
++++ b/pkgs/applications/networking/remote/xrdp/default.nix
+@@ -21,6 +21,7 @@
+ , libjpeg_turbo
+ , _experimental-update-script-combinators
+ , gitUpdater
 +, nixosTests
  }:
  
- stdenv.mkDerivation (finalAttrs: {
-@@ -25,6 +26,8 @@ stdenv.mkDerivation (finalAttrs: {
+ let
+@@ -159,6 +160,9 @@ let
+         { command = ["rm" "update-git-commits.txt"]; }
+         (gitUpdater { rev-prefix = "v"; attrPath = "xrdp.xorgxrdp"; })
+       ]);
++      tests = {
++        inherit (nixosTests) xrdp;
++      };
+     };
  
-   installTargets = [ "install" "install.man" ];
- 
-+  passthru.tests = { inherit (nixosTests) xautolock; };
-+
-   meta = with lib; {
-     description = "Launch a given program when your X session has been idle for a given time";
-     homepage = "http://www.ibiblio.org/pub/linux/X11/screensavers";
+     meta = with lib; {

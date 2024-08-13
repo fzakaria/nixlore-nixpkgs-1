@@ -1,15 +1,27 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] krane: 3.6.0 -> 3.6.1
-Date: Tue, 13 Aug 2024 15:24:44 +0000
-Message-ID: <333088.merged.1723562684@nixpkgs.nixlore.dev>
-In-Reply-To: <333088@nixpkgs.nixlore.dev>
-References: <333088@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python312Packages.beniget: 0.4.1 -> 0.4.2.post1
+Date: Tue, 13 Aug 2024 15:50:01 +0000
+Message-ID: <333208.rc1715538994@nixpkgs.nixlore.dev>
+In-Reply-To: <333208.rc1715435623@nixpkgs.nixlore.dev>
+References: <333208@nixpkgs.nixlore.dev> <333208.rc1715435623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333088
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333208#discussion_r1715538994
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6bf2a1180b788ff167d10ea61284b38e44b059c3.
+> diff --git a/pkgs/development/python-modules/beniget/default.nix b/pkgs/development/python-modules/beniget/default.nix
+> @@ -1,25 +1,36 @@
+> [...]
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+>  
+>    meta = {
+>      description = "Extract semantic information about static Python code";
+>      homepage = "https://github.com/serge-sans-paille/beniget";
+>      license = lib.licenses.bsd3;
+> +    maintainers = [ ];
+
+No thanks

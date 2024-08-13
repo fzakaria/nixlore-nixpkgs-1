@@ -1,13 +1,13 @@
-From: "chrismwendt" <chrismwendt@users.noreply.github.com>
+From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Relicense yarn2nix under MIT
-Date: Tue, 13 Aug 2024 18:55:54 +0000
-Message-ID: <334374.c2286921631@nixpkgs.nixlore.dev>
+Date: Tue, 13 Aug 2024 18:56:55 +0000
+Message-ID: <334374.c2286924248@nixpkgs.nixlore.dev>
 In-Reply-To: <334374@nixpkgs.nixlore.dev>
 References: <334374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2286921631
-X-GitHub-Login: chrismwendt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334374#issuecomment-2286924248
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit

@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lldap-cli: init at 0-unstable-2024-05-15
-Date: Tue, 06 Aug 2024 15:24:57 +0000
-Message-ID: <304721.closed.1722957897@nixpkgs.nixlore.dev>
-In-Reply-To: <304721@nixpkgs.nixlore.dev>
-References: <304721@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: libuv (riscv64)
+Date: Tue, 13 Aug 2024 22:38:42 +0000
+Message-ID: <304666.c2287285338@nixpkgs.nixlore.dev>
+In-Reply-To: <304666@nixpkgs.nixlore.dev>
+References: <304666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304721
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/304666#issuecomment-2287285338
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I got the same error with an aarch64 LLVM compiler target using the cpuModel PR by Tristan.

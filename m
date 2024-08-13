@@ -1,61 +1,38 @@
 From: "harrys522" <hsackman@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 013/100] Minor changes for ssh key related parameter. Might not be correct approach to handling access.
-Date: Tue, 13 Aug 2024 06:39:22 +0000
-Message-ID: <334319.patch.06c5fa7a4a11@nixpkgs.nixlore.dev>
+Subject: [PATCH 014/100] Updated commit and output config to the same directory as the binary.
+Date: Tue, 13 Aug 2024 06:39:23 +0000
+Message-ID: <334319.patch.7f02291da006@nixpkgs.nixlore.dev>
 In-Reply-To: <334319@nixpkgs.nixlore.dev>
 References: <334319@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/06c5fa7a4a115c34a7f9b783106fc3f71bdf10ee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334319/commits/7f02291da006ecebb4f0a438a4a72d03e2d8ca57
 X-GitHub-Login: dowdt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- packages/iso.nix | 18 ++++++++----------
- 1 file changed, 8 insertions(+), 10 deletions(-)
+ packages/openmesh-core/default.nix | 7 ++++---
+ 1 file changed, 4 insertions(+), 3 deletions(-)
 
-diff --git a/packages/iso.nix b/packages/iso.nix
-index 7e3b56cd9943..c272a4a07668 100644
---- a/packages/iso.nix
-+++ b/packages/iso.nix
-@@ -14,6 +14,11 @@ let
-         getty = {
-           greetingLine = ''<<< Welcome to Openmesh Xnode/OS ${config.system.nixos.label} (\m) - \l >>>'';
-         };
-+        openssh = {
-+          enable = true;
-+          settings.PasswordAuthentication = false;
-+          settings.KbdInteractiveAuthentication = false;
-+        };
-       };
-       boot = {
-         loader = {
-@@ -30,9 +35,9 @@ let
-         makeUsbBootable = true;
-       };
-       environment = {
--        systemPackages = [
--          pkgs.nyancat
--        ];
-+        systemPackages = with pkgs; [
-+          prometheus grafana 
-+        ]
-       };
-       networking = {
-         hostName = "xnode";
-@@ -46,13 +51,6 @@ let
-           };
-         };
-       };
--      services = {
--        openssh = {
--          enable = true;
--          settings.PasswordAuthentication = false;
--          settings.KbdInteractiveAuthentication = false;
--        };
--      };
+diff --git a/packages/openmesh-core/default.nix b/packages/openmesh-core/default.nix
+index 0536fa50b658..336230e88482 100644
+--- a/packages/openmesh-core/default.nix
++++ b/packages/openmesh-core/default.nix
+@@ -18,11 +18,12 @@ let
+     src = fetchFromGitHub {
+       owner = "Openmesh-Network";
+       repo = "core";
+-      rev = "v${version}";
+-      sha256 = "1v23liwbdljbib4rkvfbd3bj0qf4js5p36krqwwiav11vq0ac9a8"; # Unfinished commit
++      rev = "f7eaee0cf13824b4fc0f7f4dccdd6d31db5b5728";
++      sha256 = "050rp4qyy12m7vqhlf7m08srxcrxc6d67l64clral9fc11rfg064"; # Unfinished commit
      };
-   };
- in
+     
+-    vendorHash = lib.fakeHash;
++    #vendorHash = lib.fakeHash;
++    vendorHash = "sha256-DlbPQgYo/pjTAbI1Fxi7atPxRUtWu5rF2tRtCP/XYTs=";
+ 
+     outputs = [ "out" ] ++ bins;
+ 

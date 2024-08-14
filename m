@@ -1,12 +1,12 @@
 From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] gensort: init at 1.5
-Date: Wed, 14 Aug 2024 17:41:07 +0000
-Message-ID: <333774.rc1717328412@nixpkgs.nixlore.dev>
+Date: Wed, 14 Aug 2024 17:41:35 +0000
+Message-ID: <333774.rc1717329081@nixpkgs.nixlore.dev>
 In-Reply-To: <333774.patch.24111b41c55b@nixpkgs.nixlore.dev>
 References: <333774@nixpkgs.nixlore.dev> <333774.patch.24111b41c55b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333774#discussion_r1717328412
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333774#discussion_r1717329081
 X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,9 +18,8 @@ Content-Transfer-Encoding: 8bit
 > +  fetchurl,
 > +  lib,
 > +  pkgs,
-> +  stdenvNoCC,
 
 ```suggestion
-  stdenv,
+  zlib,
 ```
-No need for `NoCC` since the program uses C
+Don't use `pkgs` here

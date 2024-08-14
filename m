@@ -1,45 +1,30 @@
-From: "Emily" <vcs@emily.moe>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_3/3]_cargo-semver-checks:_don=E2=80=99t_require_Git_for_?= =?utf-8?q?tests?=
-Date: Wed, 14 Aug 2024 22:32:55 +0000
-Message-ID: <334718.patch.fcea203a7006@nixpkgs.nixlore.dev>
-In-Reply-To: <334718@nixpkgs.nixlore.dev>
-References: <334718@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pagefind: update time crate, unbreak
+Date: Wed, 14 Aug 2024 22:39:17 +0000
+Message-ID: <334635.rc1717626104@nixpkgs.nixlore.dev>
+In-Reply-To: <334635.rc1717041336@nixpkgs.nixlore.dev>
+References: <334635@nixpkgs.nixlore.dev> <334635.rc1717041336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334718/commits/fcea203a7006402d7bb72fb20f380b6201444756
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334635#discussion_r1717626104
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../tools/rust/cargo-semver-checks/default.nix           | 9 ++++-----
- 1 file changed, 4 insertions(+), 5 deletions(-)
+> diff --git a/pkgs/applications/misc/pagefind/default.nix b/pkgs/applications/misc/pagefind/default.nix
+> @@ -32,7 +33,15 @@ rustPlatform.buildRustPackage rec {
+>      hash = "sha256-pcgcu9zylSTjj5rxNff+afFBWVpN5sGtlpadG1wb93M=";
+>    };
+>  
+> -  cargoHash = "sha256-E4gjG5GrVWkMKgjQiAvEiSy2/tx/yHKe+5isveMZ9tU=";
+> +  cargoPatches = [
+> +    (fetchpatch { # https://github.com/CloudCannon/pagefind/pull/680
+> +      name = "cargo-update-time.patch";
+> +      url = "https://github.com/CloudCannon/pagefind/commit/e6778572d225316803180db822f5cc12a936acd2.patch";
 
-diff --git a/pkgs/development/tools/rust/cargo-semver-checks/default.nix b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-index 704ec34e654e..a219cbd41d1d 100644
---- a/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-+++ b/pkgs/development/tools/rust/cargo-semver-checks/default.nix
-@@ -31,10 +31,6 @@ rustPlatform.buildRustPackage rec {
-     darwin.apple_sdk.frameworks.SystemConfiguration
-   ];
- 
--  nativeCheckInputs = [
--    git
--  ];
--
-   checkFlags = [
-     # requires internet access
-     "--skip=detects_target_dependencies"
-@@ -42,7 +38,10 @@ rustPlatform.buildRustPackage rec {
- 
-   preCheck = ''
-     patchShebangs scripts/regenerate_test_rustdocs.sh
--    git init
-+    substituteInPlace scripts/regenerate_test_rustdocs.sh \
-+      --replace-fail \
-+        'TOPLEVEL="$(git rev-parse --show-toplevel)"' \
-+        "TOPLEVEL=$PWD"
-     scripts/regenerate_test_rustdocs.sh
-   '';
- 
+This is news to me, i've yet to experience github to stop resolving the commit even if the PR is closed and the branch deleted, and a plethora of packages in nixpkgs fetch commits from open PRs. 
+
+There is also the recommendation from https://github.com/NixOS/nixpkgs/tree/c55e2908deb848d0e94d8170cb4b0a1e9bc30c8c/pkgs#reviewing-contributions which reads:
+
+> patches that are remotely available are fetched rather than vendored

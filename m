@@ -1,93 +1,147 @@
 From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/16] proton-vpn-network-manager-wireguard: init at 0.4.1
-Date: Wed, 14 Aug 2024 17:39:52 +0000
-Message-ID: <334674.patch.b287e96043c8@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/16] protonvpn-gui: 4.3.0 -> 4.4.4, add sebtm as maintainer
+Date: Wed, 14 Aug 2024 17:39:53 +0000
+Message-ID: <334674.patch.27c4af822bfc@nixpkgs.nixlore.dev>
 In-Reply-To: <334674@nixpkgs.nixlore.dev>
 References: <334674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334674/commits/b287e96043c88c3dd4e9cb81fa2a0b8e524bf017
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334674/commits/27c4af822bfcf7f82b6ea9387a1ba37c9d7f205f
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 54 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 56 insertions(+)
- create mode 100644 pkgs/development/python-modules/proton-vpn-network-manager-wireguard/default.nix
+ .../networking/protonvpn-gui/default.nix      | 80 +++++++++----------
+ 1 file changed, 37 insertions(+), 43 deletions(-)
 
-diff --git a/pkgs/development/python-modules/proton-vpn-network-manager-wireguard/default.nix b/pkgs/development/python-modules/proton-vpn-network-manager-wireguard/default.nix
-new file mode 100644
-index 000000000000..516b3306fc6b
---- /dev/null
-+++ b/pkgs/development/python-modules/proton-vpn-network-manager-wireguard/default.nix
-@@ -0,0 +1,54 @@
+diff --git a/pkgs/applications/networking/protonvpn-gui/default.nix b/pkgs/applications/networking/protonvpn-gui/default.nix
+index abeabcd1610f..f0349f09b720 100644
+--- a/pkgs/applications/networking/protonvpn-gui/default.nix
++++ b/pkgs/applications/networking/protonvpn-gui/default.nix
+@@ -1,47 +1,46 @@
+-{ lib
+-, buildPythonApplication
+-, fetchFromGitHub
+-, gobject-introspection
+-, setuptools
+-, wrapGAppsHook3
+-, dbus-python
+-, packaging
+-, proton-core
+-, proton-keyring-linux
+-, proton-keyring-linux-secretservice
+-, proton-vpn-api-core
+-, proton-vpn-connection
+-, proton-vpn-killswitch
+-, proton-vpn-killswitch-network-manager
+-, proton-vpn-logger
+-, proton-vpn-network-manager
+-, proton-vpn-network-manager-openvpn
+-, proton-vpn-session
+-, pycairo
+-, pygobject3
+-, pytest-cov-stub
+-, pytestCheckHook
+-, withIndicator ? true
+-, libappindicator-gtk3
+-, libayatana-appindicator
 +{
 +  lib,
-+  buildPythonPackage,
++  buildPythonApplication,
 +  fetchFromGitHub,
 +  gobject-introspection,
 +  setuptools,
++  wrapGAppsHook3,
++  dbus-python,
++  packaging,
 +  proton-core,
-+  proton-vpn-killswitch-network-manager-wireguard,
++  proton-keyring-linux,
++  proton-keyring-linux-secretservice,
++  proton-vpn-api-core,
++  proton-vpn-connection,
++  proton-vpn-killswitch,
++  proton-vpn-killswitch-network-manager,
++  proton-vpn-logger,
 +  proton-vpn-network-manager,
-+  pytestCheckHook,
-+  pytest-cov-stub,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "proton-vpn-network-manager-wireguard";
-+  version = "0.4.1";
-+  pyproject = true;
-+
-+  src = fetchFromGitHub {
-+    owner = "ProtonVPN";
-+    repo = "python-proton-vpn-network-manager-wireguard";
-+    rev = "v${version}";
-+    hash = "sha256-DZXixcm2VwXhbN4buABlkybDgXIg/mbeUVHOpdoj0Kw=";
-+  };
-+
-+  nativeBuildInputs = [
-+    # Solves Namespace NM not available
-+    gobject-introspection
++  proton-vpn-network-manager-openvpn,
++  proton-vpn-network-manager-wireguard,
++  proton-vpn-session,
++  pycairo,
++  pygobject3,
++  withIndicator ? true,
++  libappindicator-gtk3,
++  libayatana-appindicator,
+ }:
+ 
+ buildPythonApplication rec {
+   pname = "protonvpn-gui";
+-  version = "4.3.0";
++  version = "4.4.4";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ProtonVPN";
+     repo = "proton-vpn-gtk-app";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-H4m4u9zksab47W5aIsQZPQTPEYiXbmrVCnT67b+A5Tc=";
++    hash = "sha256-e581FgXrk1cfjsl/UaG9M+3VBYXcV0mggeLeEW9s9KM=";
+   };
+ 
+   nativeBuildInputs = [
+     # Needed for the NM namespace
+     gobject-introspection
+-    setuptools
+     wrapGAppsHook3
+   ];
+ 
+@@ -52,6 +51,10 @@ buildPythonApplication rec {
+     libayatana-appindicator
+   ];
+ 
++  build-system = [
 +    setuptools
 +  ];
 +
-+  propagatedBuildInputs = [
-+    proton-core
-+    proton-vpn-killswitch-network-manager-wireguard
-+    proton-vpn-network-manager
-+  ];
-+
-+  preCheck = ''
-+    # Needed for Permission denied: '/homeless-shelter'
-+    export HOME=$(mktemp -d)
-+  '';
-+
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    pytest-cov-stub
-+  ];
-+
+   propagatedBuildInputs = [
+     dbus-python
+     packaging
+@@ -65,6 +68,7 @@ buildPythonApplication rec {
+     proton-vpn-logger
+     proton-vpn-network-manager
+     proton-vpn-network-manager-openvpn
++    proton-vpn-network-manager-wireguard
+     proton-vpn-session
+     pycairo
+     pygobject3
+@@ -76,25 +80,15 @@ buildPythonApplication rec {
+     install -Dm 644 ${src}/rpmbuild/SOURCES/proton-vpn-logo.svg $out/share/pixmaps
+   '';
+ 
+-  nativeCheckInputs = [
+-    pytest-cov-stub
+-    pytestCheckHook
+-  ];
+-
+-  preCheck = ''
+-    # Needed for Permission denied: '/homeless-shelter'
+-    export HOME=$(mktemp -d)
+-  '';
+-
+   # Gets a segmentation fault after the widgets test
+   doCheck = false;
+ 
+-  meta = with lib; {
 +  meta = {
-+    description = "Adds support for the Wireguard protocol using NetworkManager";
-+    homepage = "https://github.com/ProtonVPN/python-proton-vpn-network-manager-wireguard";
-+    license = lib.licenses.gpl3Only;
+     description = "Proton VPN GTK app for Linux";
+     homepage = "https://github.com/ProtonVPN/proton-vpn-gtk-app";
+-    license = licenses.gpl3Plus;
+-    platforms = platforms.linux;
++    license = lib.licenses.gpl3Plus;
++    platforms = lib.platforms.linux;
+     mainProgram = "protonvpn-app";
+-    maintainers = [ ];
 +    maintainers = with lib.maintainers; [ sebtm ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 113a7cd492b1..1be455a2bbe8 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10615,6 +10615,8 @@ self: super: with self; {
- 
-   proton-vpn-network-manager-openvpn = callPackage ../development/python-modules/proton-vpn-network-manager-openvpn { };
- 
-+  proton-vpn-network-manager-wireguard = callPackage ../development/python-modules/proton-vpn-network-manager-wireguard { };
-+
-   proton-vpn-session = callPackage ../development/python-modules/proton-vpn-session { };
- 
-   protonup-ng = callPackage ../development/python-modules/protonup-ng { };
+   };
+ }

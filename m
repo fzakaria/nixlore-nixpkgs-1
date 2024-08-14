@@ -1,49 +1,68 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] olm: mark as vulnerable
-Date: Wed, 14 Aug 2024 14:24:53 +0000
-Message-ID: <334638@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] olm: mark as vulnerable
+Date: Wed, 14 Aug 2024 14:24:54 +0000
+Message-ID: <334638.patch.e4767b472758@nixpkgs.nixlore.dev>
+In-Reply-To: <334638@nixpkgs.nixlore.dev>
+References: <334638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334638
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334638/commits/e4767b4727589567da29a90a71947c2bdbe43988
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 See <https://soatok.blog/2024/08/14/security-issues-in-matrixs-olm-library/>.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/libraries/olm/default.nix | 39 ++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334638
-base-commit: d58a8f4fd9c3bfb205fbe985e82329c2c8a71c27
+diff --git a/pkgs/development/libraries/olm/default.nix b/pkgs/development/libraries/olm/default.nix
+index bb7553c2eb3e..f95574198710 100644
+--- a/pkgs/development/libraries/olm/default.nix
++++ b/pkgs/development/libraries/olm/default.nix
+@@ -27,5 +27,44 @@ stdenv.mkDerivation rec {
+     homepage = "https://gitlab.matrix.org/matrix-org/olm";
+     license = licenses.asl20;
+     maintainers = with maintainers; [ tilpner oxzi ];
++    knownVulnerabilities = [ ''
++      The libolm end‐to‐end encryption library used in many Matrix
++      clients and Jitsi Meet has been deprecated upstream, and relies
++      on a cryptography library that has known side‐channel issues and
++      disclaims that its implementations are not cryptographically secure
++      and should not be used when cryptographic security is required.
++
++      It is not known that the issues can be exploited over the network in
++      practical conditions. Upstream has stated that the library should
++      not be used going forwards, and there are no plans to move to a
++      another cryptography implementation or otherwise further maintain
++      the library at all.
++
++      You should make an informed decision about whether to override this
++      security warning, especially if you critically rely on end‐to‐end
++      encryption. If you don’t care about that, or don’t use the Matrix
++      functionality of a multi‐protocol client depending on libolm,
++      then there should be no additional risk.
++
++      Some clients are investigating migrating away from libolm to maintained
++      libraries without known vulnerabilities.
++
++      For further information, see:
++
++      * The libolm deprecation notice:
++        <https://gitlab.matrix.org/matrix-org/olm/-/blob/6d4b5b07887821a95b144091c8497d09d377f985/README.md#important-libolm-is-now-deprecated>
++
++      * The warning from the cryptography code used by libolm:
++        <https://gitlab.matrix.org/matrix-org/olm/-/blob/6d4b5b07887821a95b144091c8497d09d377f985/lib/crypto-algorithms/README.md>
++
++      * The blog post disclosing the details of the known vulnerabilities:
++        <https://soatok.blog/2024/08/14/security-issues-in-matrixs-olm-library/>
++
++      * The Matrix.org project lead’s response to the disclosure:
++        <https://news.ycombinator.com/item?id=41249371>
++
++      * A (likely incomplete) aggregation of client tracking issue links:
++        <https://github.com/NixOS/nixpkgs/pull/334638#issuecomment-2289025802>
++    '' ];
+   };
+ }

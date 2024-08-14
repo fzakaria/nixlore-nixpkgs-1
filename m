@@ -1,15 +1,19 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kanata: 1.6.1 -> 1.7.0-prerelease-1
-Date: Wed, 14 Aug 2024 12:17:34 +0000
-Message-ID: <333614.merged.1723637854@nixpkgs.nixlore.dev>
-In-Reply-To: <333614@nixpkgs.nixlore.dev>
-References: <333614@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-ce: init at 7.0.12
+Date: Wed, 14 Aug 2024 12:21:52 +0000
+Message-ID: <333623.rc1716828062@nixpkgs.nixlore.dev>
+In-Reply-To: <333623.rc1715061585@nixpkgs.nixlore.dev>
+References: <333623@nixpkgs.nixlore.dev> <333623.rc1715061585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333614
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333623#discussion_r1716828062
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3aa7b8938b17aebd2deecf7be0636000d62a2b9.
+> diff --git a/pkgs/by-name/mo/mongodb-ce-bin/package.nix b/pkgs/by-name/mo/mongodb-ce-bin/package.nix
+
+Alright. No matter which decision we take, one of you two would have been disappointed anyway.
+
+Therefore, I decided to remove the `-bin` prefix and move on. I also added a `longDescription` to the package, mentioning that this is the pre-compiled binary version.

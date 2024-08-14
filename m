@@ -1,21 +1,29 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "boozedog" <boozedog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] samba: 4.20.1 -> 4.20.4
-Date: Wed, 14 Aug 2024 08:17:04 +0000
-Message-ID: <328355.c2288127035@nixpkgs.nixlore.dev>
-In-Reply-To: <328355@nixpkgs.nixlore.dev>
-References: <328355@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] Bump fprintd-tod and libfprintd-tod
+Date: Wed, 14 Aug 2024 15:36:31 +0000
+Message-ID: <328139.rc1717159790@nixpkgs.nixlore.dev>
+In-Reply-To: <328139.rc1697158595@nixpkgs.nixlore.dev>
+References: <328139@nixpkgs.nixlore.dev> <328139.rc1697158595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328355#issuecomment-2288127035
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328139#discussion_r1717159790
+X-GitHub-Login: boozedog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Meanwhile, Samba 4.20.3 and 4.20.4 have already been released:
-> 
-> * https://www.samba.org/samba/history/samba-4.20.3.html
-> * https://www.samba.org/samba/history/samba-4.20.4.html
->   It would make sense to either update this PR or just wait for a superseding one now...
+> diff --git a/pkgs/development/libraries/libfprint-tod/default.nix b/pkgs/development/libraries/libfprint-tod/default.nix
+> @@ -5,9 +5,11 @@
+> [...]
+>  # for the curious, "tod" means "Touch OEM Drivers" meaning it can load
+>  # external .so's.
+> -libfprint.overrideAttrs ({ postPatch ? "", mesonFlags ? [], ... }: let
+> -  version = "1.90.7+git20210222+tod1";
+> -in  {
+> +libfprint.overrideAttrs ({ postPatch ? "", mesonFlags ? [ ], ... }:
+> +let
+> +  version = "1.94.7+tod1";
 
-Good catch. Updated to `4.20.4`.
+> @hmenke Are we still waiting for the confirmation from @boozedog ? I'm running this setup for 2 weeks successfully, I'm not pushing but rather curious how long should we wait before merging this; since longer we wait the more drift accumulates (there is already 1.94.7 available)?
+
+Please don't wait on me for this one -- I no longer have relevant hardware for this issue!

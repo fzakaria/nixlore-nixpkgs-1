@@ -1,29 +1,21 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] azure-cli-extensions.ssh: init at 2.0.5
-Date: Wed, 14 Aug 2024 05:30:42 +0000
-Message-ID: <334452.rc1716329995@nixpkgs.nixlore.dev>
-In-Reply-To: <334452@nixpkgs.nixlore.dev>
-References: <334452@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pkgs/README: recommend & redirect to pkgs/by-name in versioning section
+Date: Wed, 14 Aug 2024 05:33:00 +0000
+Message-ID: <334413.c2287889737@nixpkgs.nixlore.dev>
+In-Reply-To: <334413@nixpkgs.nixlore.dev>
+References: <334413@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334452#discussion_r1716329995
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334413#issuecomment-2287889737
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/oschmod/default.nix b/pkgs/development/python-modules/oschmod/default.nix
-> @@ -0,0 +1,25 @@
-> [...]
-> +  src = fetchPypi {
-> +    inherit pname version;
-> +    sha256 = "sha256-vsmSFvMWFe5lOypch8rPtOS2GEwOn3HaGGMA2srpdPM=";
-> +  };
-> +  build-system = [ setuptools ];
-> +
-> +  meta = {
-> +    description = "oschmod is a Python package to change file permissions on Windows, macOS, and Linux";
+> This doesn't work very well in general, see [`master`/pkgs/by-name/README.md#recommendation-for-new-packages-with-multiple-versions](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/README.md?rgh-link-date=2024-08-13T17%3A12%3A25Z#recommendation-for-new-packages-with-multiple-versions)
+> 
+> Related: [discourse.nixos.org/t/rfc-for-multiversioned-packages/50532](https://discourse.nixos.org/t/rfc-for-multiversioned-packages/50532)
 
-```suggestion
-    description = "Change file permissions on Windows, macOS, and Linux";
-```
+I understand there are multiple ways of adding versioned packages, but I don't understand what exactly is it that "this doesn't work"? Are you talking about sharing Nix expressions between the different versions? Which will not work if you also have to make directories refer to each other, and that is not allowed? I can modify the docs to mention that issue with `pkgs/by-name`...
+
+In general, there is some duplicate content between the `pkgs`' `README.md` and `pkgs/by-name` README...

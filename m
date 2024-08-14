@@ -1,24 +1,22 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] importNpmLock.buildNodeModules: init
-Date: Wed, 14 Aug 2024 03:53:21 +0000
-Message-ID: <333137.rc1716275494@nixpkgs.nixlore.dev>
-In-Reply-To: <333137.rc1716064781@nixpkgs.nixlore.dev>
-References: <333137@nixpkgs.nixlore.dev> <333137.rc1716064781@nixpkgs.nixlore.dev>
+Date: Wed, 14 Aug 2024 03:59:27 +0000
+Message-ID: <333137.rc1716278276@nixpkgs.nixlore.dev>
+In-Reply-To: <333137.patch.9c7ff7277cdc@nixpkgs.nixlore.dev>
+References: <333137@nixpkgs.nixlore.dev> <333137.patch.9c7ff7277cdc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333137#discussion_r1716275494
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333137#discussion_r1716278276
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -287,6 +287,34 @@ buildNpmPackage {
->  }
->  ```
+> diff --git a/pkgs/build-support/node/import-npm-lock/default.nix b/pkgs/build-support/node/import-npm-lock/default.nix
+> @@ -52,11 +52,17 @@ let
+>        else null
+>      );
 >  
-> +#### importNpmLock.buildNodeModules {#javascript-buildNpmPackage-importNpmLock.buildNodeModules}
-> +
-> +`importNpmLock.buildNodeModules` is a Nix function that requires the following optional arguments:
+> +  # Remove link
 
-Do you have a suggestion for precise wording?
+With the other comments, this is now superfluous.

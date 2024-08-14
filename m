@@ -1,38 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] python312Packages.saneyaml: add changelog to meta
-Date: Wed, 14 Aug 2024 15:58:29 +0000
-Message-ID: <334652.patch.e504dff21e10@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] python312Packages.saneyaml: refactor
+Date: Wed, 14 Aug 2024 15:58:30 +0000
+Message-ID: <334652.patch.8406a2dc5e28@nixpkgs.nixlore.dev>
 In-Reply-To: <334652@nixpkgs.nixlore.dev>
 References: <334652@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334652/commits/e504dff21e106af8f2b5ca4ea38c3c6372b7f61d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334652/commits/8406a2dc5e28b4192ea029bd645cd79a7ec5b880
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/saneyaml/default.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ pkgs/development/python-modules/saneyaml/default.nix | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/saneyaml/default.nix b/pkgs/development/python-modules/saneyaml/default.nix
-index b9f98b3b2e08..761bde70f06b 100644
+index 761bde70f06b..1f27c46dd641 100644
 --- a/pkgs/development/python-modules/saneyaml/default.nix
 +++ b/pkgs/development/python-modules/saneyaml/default.nix
-@@ -6,6 +6,7 @@
+@@ -5,12 +5,16 @@
+   setuptools-scm,
    pyyaml,
    pytestCheckHook,
++  pythonOlder,
++  setuptools,
  }:
-+
+ 
  buildPythonPackage rec {
    pname = "saneyaml";
    version = "0.6.1";
-@@ -29,6 +30,7 @@ buildPythonPackage rec {
-   meta = with lib; {
-     description = "PyYaml wrapper with sane behaviour to read and write readable YAML safely";
-     homepage = "https://github.com/nexB/saneyaml";
-+    changelog = "https://github.com/aboutcode-org/saneyaml/blob/v${version}/CHANGELOG.rst";
-     license = licenses.asl20;
-     maintainers = [ ];
-   };
+-  format = "setuptools";
++  pyproject = true;
++
++  disabled = pythonOlder "3.7";
+ 
+   src = fetchPypi {
+     inherit pname version;
+@@ -19,9 +23,9 @@ buildPythonPackage rec {
+ 
+   dontConfigure = true;
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
++  build-system = [ setuptools-scm ];
+ 
+-  propagatedBuildInputs = [ pyyaml ];
++  dependencies = [ pyyaml ];
+ 
+   nativeCheckInputs = [ pytestCheckHook ];
+ 

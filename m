@@ -1,15 +1,15 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-init: 0.3.0 -> 0.3.1
-Date: Wed, 14 Aug 2024 07:11:02 +0000
-Message-ID: <334545.c2288013241@nixpkgs.nixlore.dev>
-In-Reply-To: <334545@nixpkgs.nixlore.dev>
-References: <334545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] [24.05] postgresql: 12.19 -> 12.20, 13.15 -> 13.16, 14.12 -> 14.13, 15.7 -> 15.8, 16.3 -> 16.4
+Date: Wed, 14 Aug 2024 07:15:45 +0000
+Message-ID: <334479.c2288020657@nixpkgs.nixlore.dev>
+In-Reply-To: <334479@nixpkgs.nixlore.dev>
+References: <334479@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334545#issuecomment-2288013241
-X-GitHub-Login: a-kenji
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334479#issuecomment-2288020657
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reference: #332957
+Ready to review/merge now :)

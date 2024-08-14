@@ -1,38 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ton: 2024.06 -> 2024.08
-Date: Wed, 14 Aug 2024 07:41:15 +0000
-Message-ID: <334560.patch.db6b2be0eee3@nixpkgs.nixlore.dev>
-In-Reply-To: <334560@nixpkgs.nixlore.dev>
-References: <334560@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-melt: fix build for rust 1.80
+Date: Wed, 14 Aug 2024 07:46:05 +0000
+Message-ID: <334556.rc1716458866@nixpkgs.nixlore.dev>
+In-Reply-To: <334556.patch.1d28ed3c3ad3@nixpkgs.nixlore.dev>
+References: <334556@nixpkgs.nixlore.dev> <334556.patch.1d28ed3c3ad3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334560/commits/db6b2be0eee3da27cb82d4950be401704996cdc8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334556#discussion_r1716458866
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/blockchains/ton/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/tools/nix/nix-melt/default.nix b/pkgs/tools/nix/nix-melt/default.nix
+> @@ -1,5 +1,6 @@
+>  { lib
+>  , rustPlatform
+> +, fetchpatch2
 
-diff --git a/pkgs/applications/blockchains/ton/default.nix b/pkgs/applications/blockchains/ton/default.nix
-index 07be7664acba..517e18ff941e 100644
---- a/pkgs/applications/blockchains/ton/default.nix
-+++ b/pkgs/applications/blockchains/ton/default.nix
-@@ -17,13 +17,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "ton";
--  version = "2024.06";
-+  version = "2024.08";
- 
-   src = fetchFromGitHub {
-     owner = "ton-blockchain";
-     repo = "ton";
-     rev = "v${version}";
--    hash = "sha256-5fuRdVayvmM+yK1WsdtWlCZpxz7KKBs+ZRfnueP0Ny0=";
-+    hash = "sha256-OV/1//zIHebc3eLUxtUVV0TMuDdB25M7TT5y58x2Z68=";
-     fetchSubmodules = true;
-   };
- 
+This line can be dropped.

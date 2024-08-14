@@ -1,15 +1,62 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_meme-bingo-web:_1.0.1_=E2=86=92_1.1.0?=
-Date: Wed, 14 Aug 2024 03:13:27 +0000
-Message-ID: <334126.merged.1723605207@nixpkgs.nixlore.dev>
-In-Reply-To: <334126@nixpkgs.nixlore.dev>
-References: <334126@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3pkgs: Add missing maintainers field
+Date: Wed, 14 Aug 2024 03:13:43 +0000
+Message-ID: <334527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334126
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334527
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2c0f35a6a8dec40462962e03c5de7564efb7e926.
+This pr aim to give more discoverability to packages that where missing `maintainers` meta's field, for bash expression such as `grep -rP "maintainers = \[ \];"` or [through github search](https://github.com/search?q=repo%3ANixOS%2Fnixpkgs%20maintainers%20%3D%20%5B%20%5D%3B&type=code).
+
+It also remove ambiguity by showing a clear empty maintainer list, inviting for someone to put their name in.
+I hope this may lead to an adoption of somes, previously invisible to interested maintainers.
+
+Used the following command to edit each derivation, and either append the missing field or discard (some invalid scenoria where meta is inherited):
+```
+grep -rP "version\s+=\s+" pkgs/development/python-modules               \
+    | nix run github:sigmanificient/filterpath                          \
+    | grep ".nix" | uniq                                                \
+    | xargs -i sh -c 'grep -P "maintainers" {} >/dev/null || echo "{}"' \
+    | xargs -i nvim {}
+```
+If you are looking at this pr, consider taking a bit of time to see if anything interest you in this list
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334527
+base-commit: f069d542234727fa1821ed96a69360474a7a2abf

@@ -1,55 +1,51 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "Alexandru Scvortov" <code@scvalex.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] labplot: 2.10.1 -> 2.11.1
-Date: Wed, 14 Aug 2024 11:04:38 +0000
-Message-ID: <334597@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] labplot: 2.10.1 -> 2.11.1
+Date: Wed, 14 Aug 2024 11:04:39 +0000
+Message-ID: <334597.patch.d656924c439c@nixpkgs.nixlore.dev>
+In-Reply-To: <334597@nixpkgs.nixlore.dev>
+References: <334597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334597
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334597/commits/d656924c439c03fb7649590f4a2411079b75c21d
 X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Bump LabPlot to 2.11.1.
-
-Changelog:
-- https://labplot.kde.org/2024/07/16/labplot-2-11-released/
-- https://github.com/KDE/labplot/blob/master/ChangeLog
-
-I've also removed [the patch since it was merged in 2.11.0](https://github.com/KDE/labplot/commit/d6142308ffa492d9f7cea00fad3b4cd1babfd00c).
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/science/math/labplot/default.nix | 12 ++----------
+ 1 file changed, 2 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334597
-base-commit: 9c752a774c464e3618df39424692a2e2d7296fb1
+diff --git a/pkgs/applications/science/math/labplot/default.nix b/pkgs/applications/science/math/labplot/default.nix
+index 7b1a54e46666..89b8ec8cf937 100644
+--- a/pkgs/applications/science/math/labplot/default.nix
++++ b/pkgs/applications/science/math/labplot/default.nix
+@@ -44,11 +44,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "labplot";
+-  version = "2.10.1";
++  version = "2.11.1";
+ 
+   src = fetchurl {
+     url = "mirror://kde/stable/labplot/labplot-${version}.tar.xz";
+-    sha256 = "sha256-K24YFRfPtuDf/3uJXz6yDHzjWeZzLThUXgdXya6i2u8=";
++    sha256 = "sha256-U6pqyN85Mk2ZRj5g2I3iU0azko2luw8hCwVjSJBGZ50=";
+   };
+ 
+   cmakeFlags = [
+@@ -56,14 +56,6 @@ stdenv.mkDerivation rec {
+     "-DENABLE_VECTOR_BLF=OFF"
+   ];
+ 
+-  patches = [
+-    (fetchpatch {
+-      name = "matio-fix-compilation-for-latest-version-1.5.27.patch";
+-      url = "https://github.com/KDE/labplot/commit/d6142308ffa492d9f7cea00fad3b4cd1babfd00c.patch";
+-      hash = "sha256-qD5jj6GxBKbQezKJb1Z8HnwFO84WJBGQDawS/6o/wHE=";
+-    })
+-  ];
+-
+   nativeBuildInputs = [
+     cmake
+     extra-cmake-modules

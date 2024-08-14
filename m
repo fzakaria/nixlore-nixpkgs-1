@@ -1,20 +1,15 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-runtime: init at 3.7.0
-Date: Wed, 14 Aug 2024 01:15:57 +0000
-Message-ID: <334274.rc1716176520@nixpkgs.nixlore.dev>
-In-Reply-To: <334274.rc1715429984@nixpkgs.nixlore.dev>
-References: <334274@nixpkgs.nixlore.dev> <334274.rc1715429984@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] fetchPypiLegacy: pass NETRC via impureEnvVars if inPureEval
+Date: Wed, 14 Aug 2024 01:16:46 +0000
+Message-ID: <334059.merged.1723598206@nixpkgs.nixlore.dev>
+In-Reply-To: <334059@nixpkgs.nixlore.dev>
+References: <334059@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334274#discussion_r1716176520
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334059
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
-> @@ -0,0 +1,95 @@
-> +# Derived from https://github.com/colemickens/nixpkgs-kubernetes
-> +{ stdenv
-
-Done
+Merged into master as e5d7d560f83fa515c7d7e02cc660d00cb5736aaa.

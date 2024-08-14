@@ -1,27 +1,20 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-runtime: init at 3.7.0
-Date: Wed, 14 Aug 2024 01:17:18 +0000
-Message-ID: <334274.rc1716177715@nixpkgs.nixlore.dev>
-In-Reply-To: <334274.rc1715435305@nixpkgs.nixlore.dev>
-References: <334274@nixpkgs.nixlore.dev> <334274.rc1715435305@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] fetchPypiLegacy: pass NETRC via impureEnvVars if inPureEval
+Date: Wed, 14 Aug 2024 01:18:12 +0000
+Message-ID: <334506@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334274#discussion_r1716177715
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334506
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
-> @@ -0,0 +1,95 @@
-> [...]
-> +  '';
-> +
-> +  passthru = {
-> +    inherit kata-images;
-> +  };
-> +
-> +  meta = {
-> +    description = "Kata Containers is an open source project and community working to build a standard implementation of lightweight Virtual Machines (VMs) that feel and perform like containers, but provide the workload isolation and security advantages of VMs.";
+Bot-based backport to `release-24.05`, triggered by a label in #334059.
 
-I usually take this string from the description on GitHub. Does your alternate string come from somewhere official?
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334506
+base-commit: aa33c58bd83da9909792a3b381c5d39a2b200f08

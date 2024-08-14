@@ -1,15 +1,23 @@
-From: "Qyriad" <Qyriad@users.noreply.github.com>
+From: "mrcjkb" <mrcjkb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: `cinny-desktop` : Failed to load.
-Date: Wed, 14 Aug 2024 17:26:44 +0000
-Message-ID: <334631.c2289401927@nixpkgs.nixlore.dev>
-In-Reply-To: <334631@nixpkgs.nixlore.dev>
-References: <334631@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] luaPackages.luarocks-build-treesitter-parser-cpp: 1.0.0 -> 2.0.0
+Date: Wed, 14 Aug 2024 17:27:19 +0000
+Message-ID: <334668.c2289402924@nixpkgs.nixlore.dev>
+In-Reply-To: <334668@nixpkgs.nixlore.dev>
+References: <334668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334631#issuecomment-2289401927
-X-GitHub-Login: Qyriad
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334668#issuecomment-2289402924
+X-GitHub-Login: mrcjkb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixed by https://github.com/NixOS/nixpkgs/pull/331078
+Result of `nixpkgs-review pr 334668` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- lua51Packages.luarocks-build-treesitter-parser-cpp
+- lua52Packages.luarocks-build-treesitter-parser-cpp
+- lua53Packages.luarocks-build-treesitter-parser-cpp
+- lua54Packages.luarocks-build-treesitter-parser-cpp
+- luajitPackages.luarocks-build-treesitter-parser-cpp

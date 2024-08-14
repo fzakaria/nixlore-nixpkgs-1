@@ -1,17 +1,17 @@
-From: "astro" <astro@users.noreply.github.com>
+From: "guitargeek" <guitargeek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] crosvm: 126.0 -> 127.0
-Date: Wed, 14 Aug 2024 22:14:44 +0000
-Message-ID: <334676.r2239283436@nixpkgs.nixlore.dev>
-In-Reply-To: <334676@nixpkgs.nixlore.dev>
-References: <334676@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] root: 6.32.02 -> 6.32.04
+Date: Wed, 14 Aug 2024 22:19:51 +0000
+Message-ID: <334647.c2290017554@nixpkgs.nixlore.dev>
+In-Reply-To: <334647@nixpkgs.nixlore.dev>
+References: <334647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334676#pullrequestreview-2239283436
-X-GitHub-Login: astro
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334647#issuecomment-2290017554
+X-GitHub-Login: guitargeek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Awesome, thanks! Looks like it can work for me too!
 
-Reviewed-by: astro <astro@users.noreply.github.com>
+By the way, I have made another change to the configuration flags, enabling `mathmore`. Probably the package was always meant to be built with it, because GSL is already one of the inputs. It's just that since ROOT 6.30, it's not enable by default anymore, so we have to do it manually.

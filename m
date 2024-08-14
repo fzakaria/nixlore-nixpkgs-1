@@ -1,39 +1,51 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "jecaro" <jecaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] publicsuffix-list: 0-unstable-2024-06-19 -> 0-unstable-2024-08-21
-Date: Wed, 14 Aug 2024 12:31:24 +0000
-Message-ID: <334608.patch.6c166ced4217@nixpkgs.nixlore.dev>
-In-Reply-To: <334608@nixpkgs.nixlore.dev>
-References: <334608@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] slimserver: Fix bug in scanner
+Date: Wed, 14 Aug 2024 12:33:37 +0000
+Message-ID: <334609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334608/commits/6c166ced421740ee6c108d546e350aa8899a623a
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334609
+X-GitHub-Login: jecaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/data/misc/publicsuffix-list/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/data/misc/publicsuffix-list/default.nix b/pkgs/data/misc/publicsuffix-list/default.nix
-index 95cab65aa61b..3a46cc980bc3 100644
---- a/pkgs/data/misc/publicsuffix-list/default.nix
-+++ b/pkgs/data/misc/publicsuffix-list/default.nix
-@@ -2,13 +2,13 @@
- 
- stdenvNoCC.mkDerivation {
-   pname = "publicsuffix-list";
--  version = "0-unstable-2024-06-19";
-+  version = "0-unstable-2024-08-21";
- 
-   src = fetchFromGitHub {
-     owner = "publicsuffix";
-     repo = "list";
--    rev = "92c74a6cde6092a5e80531c0662e1055abeb975e";
--    hash = "sha256-fkfjR2A2nf3/F16Pn0hCwXtAd26TbUVA5gIv+J4DOjc=";
-+    rev = "30c3fc2db5ec0ecbc2efbb798b12459e9a22fffd";
-+    hash = "sha256-RmSlBl6lHFFvEEG2rsnwMpF9X8tv0VhPwhnke4UxUmA=";
-   };
- 
-   dontBuild = true;
+The nixpkgs version of FileNext Perl package (1.18) is incompatible with slimserver. Using it make the scanner skips most of the file. See https://github.com/LMS-Community/slimserver/pull/1140
+
+Using the vendor version (1.06) fixes the issue.
+
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [X] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [X] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334609
+base-commit: c3aa7b8938b17aebd2deecf7be0636000d62a2b9

@@ -1,28 +1,15 @@
-From: "Guanran928" <Guanran928@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xorg.*: update
-Date: Tue, 13 Aug 2024 18:44:43 +0000
-Message-ID: <330963.c2286896126@nixpkgs.nixlore.dev>
-In-Reply-To: <330963@nixpkgs.nixlore.dev>
-References: <330963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] flashrom: 1.3.0 -> 1.4.0
+Date: Wed, 14 Aug 2024 01:26:53 +0000
+Message-ID: <330581.c2287657655@nixpkgs.nixlore.dev>
+In-Reply-To: <330581@nixpkgs.nixlore.dev>
+References: <330581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330963#issuecomment-2286896126
-X-GitHub-Login: Guanran928
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330581#issuecomment-2287657655
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 330963` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  10 packages built:
-
-- caffeine-ng
-- deepin.deepin-screensaver
-- lumina.lumina
-- nixpkgs-manual
-- xorg.appres
-- xorg.xconsole
-- xorg.xfs
-- xscreensaver
-- xscreensaver.man
-- xsecurelock
+Still failing on Darwin.

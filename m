@@ -1,54 +1,90 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/11] nodejs: do not copy lib headers
-Date: Wed, 14 Aug 2024 16:40:58 +0000
-Message-ID: <334662.patch.c6394ef6a780@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/11] nodejs: move libv8 hack to separate file
+Date: Wed, 14 Aug 2024 16:40:59 +0000
+Message-ID: <334662.patch.9f766209ff21@nixpkgs.nixlore.dev>
 In-Reply-To: <334662@nixpkgs.nixlore.dev>
 References: <334662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334662/commits/c6394ef6a780358c1853deca00d6522c8af932db
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334662/commits/9f766209ff21869f9481c334dfb33eb2382448d2
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Ideally, we should be using propagatedBuildInputs if we really need
-these headers for dependent packages, but it looks like we actually
-don’t need them at all.
 ---
- pkgs/development/web/nodejs/default.nix | 15 ---------------
- 1 file changed, 15 deletions(-)
+ pkgs/development/web/nodejs/default.nix | 30 +++++--------------------
+ pkgs/development/web/nodejs/libv8.sh    | 23 +++++++++++++++++++
+ 2 files changed, 29 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/development/web/nodejs/libv8.sh
 
 diff --git a/pkgs/development/web/nodejs/default.nix b/pkgs/development/web/nodejs/default.nix
-index 7422706c0443..227075f81609 100644
+index 227075f81609..c82304d66b6f 100644
 --- a/pkgs/development/web/nodejs/default.nix
 +++ b/pkgs/development/web/nodejs/default.nix
-@@ -28,17 +28,6 @@
- }:
- 
- let
--  # FIXME: add dev output and use propagatedBuildInputs instead of copying
--  # headers. Delaying this change since it is a significant refactor. Also
--  # Nixpkgs currently uses Node.js package as a provider for libv8 (because
--  # actual v8 package is outdated). We should instead update the v8 package
--  # and remove libv8 output from Node.js…
--  copyLibHeaders = map (p: "${lib.getDev p}/include/*") [
--    openssl
--    zlib
--    libuv
--  ];
--
-   inherit (darwin.apple_sdk.frameworks) CoreServices ApplicationServices;
- 
-   # Currently stdenv sets CC/LD/AR/etc environment variables to program names
-@@ -365,10 +354,6 @@ let
+@@ -353,30 +353,12 @@ let
+             done
            done
          ''
-         + ''
--          # install the missing headers for node-gyp
--          # FIXME: add dev output and use propagatedBuildInputs instead of copying headers.
--          cp -r ${lib.concatStringsSep " " copyLibHeaders} $out/include/node
+-        + ''
+-          # assemble a static v8 library and put it in the 'libv8' output
+-          mkdir -p $libv8/lib
+-          pushd out/Release/obj
+-          find . -path "./torque_*/**/*.o" -or -path "./v8*/**/*.o" | sort -u >files
+-          $AR -cqs $libv8/lib/libv8.a @files
+-          popd
 -
-           # assemble a static v8 library and put it in the 'libv8' output
-           mkdir -p $libv8/lib
-           pushd out/Release/obj
+-          # copy v8 headers
+-          cp -r deps/v8/include $libv8/
+-
+-          # create a pkgconfig file for v8
+-          major=$(grep V8_MAJOR_VERSION deps/v8/include/v8-version.h | cut -d ' ' -f 3)
+-          minor=$(grep V8_MINOR_VERSION deps/v8/include/v8-version.h | cut -d ' ' -f 3)
+-          patch=$(grep V8_PATCH_LEVEL deps/v8/include/v8-version.h | cut -d ' ' -f 3)
+-          mkdir -p $libv8/lib/pkgconfig
+-          cat >$libv8/lib/pkgconfig/v8.pc <<EOF
+-          Name: v8
+-          Description: V8 JavaScript Engine
+-          Version: $major.$minor.$patch
+-          Libs: -L$libv8/lib -lv8 -pthread -licui18n -licuuc
+-          Cflags: -I$libv8/include
+-          EOF
+-        '';
++        # Some packages currently use Node.js as v8 library provider because the
++        # actual v8 package is extremely outdated. This is wrong and we should
++        # instead update v8 package in Nixpkgs.
++        # TODO: remove after v8 package is up-to-date and there are no users of
++        # libv8 output in Nixpkgs.
++        + builtins.readFile ./libv8.sh;
+ 
+       passthru.tests = {
+         version = testers.testVersion {
+diff --git a/pkgs/development/web/nodejs/libv8.sh b/pkgs/development/web/nodejs/libv8.sh
+new file mode 100644
+index 000000000000..8d6a17917bed
+--- /dev/null
++++ b/pkgs/development/web/nodejs/libv8.sh
+@@ -0,0 +1,23 @@
++# A hack to assemble a static v8 library and put it in the 'libv8' output.
++
++mkdir -p "$libv8"/lib
++pushd out/Release/obj
++find . -path "./torque_*/**/*.o" -or -path "./v8*/**/*.o" | sort -u >files
++$AR -cqs $libv8/lib/libv8.a @files
++popd
++
++# copy v8 headers
++cp -r deps/v8/include $libv8/
++
++# create a pkgconfig file for v8
++major=$(grep V8_MAJOR_VERSION deps/v8/include/v8-version.h | cut -d ' ' -f 3)
++minor=$(grep V8_MINOR_VERSION deps/v8/include/v8-version.h | cut -d ' ' -f 3)
++patch=$(grep V8_PATCH_LEVEL deps/v8/include/v8-version.h | cut -d ' ' -f 3)
++mkdir -p $libv8/lib/pkgconfig
++cat >$libv8/lib/pkgconfig/v8.pc <<EOF
++Name: v8
++Description: V8 JavaScript Engine
++Version: $major.$minor.$patch
++Libs: -L$libv8/lib -lv8 -pthread -licui18n -licuuc
++Cflags: -I$libv8/include
++EOF

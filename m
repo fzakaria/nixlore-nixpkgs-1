@@ -1,15 +1,17 @@
-From: "appsforartists" <appsforartists@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Phosh runs on top of Steam
-Date: Sun, 28 Jul 2024 02:15:01 +0000
-Message-ID: <278204.reopened.1722132901@nixpkgs.nixlore.dev>
-In-Reply-To: <278204@nixpkgs.nixlore.dev>
-References: <278204@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gnutls: enable ktls support
+Date: Wed, 14 Aug 2024 21:17:03 +0000
+Message-ID: <278235.r2239213903@nixpkgs.nixlore.dev>
+In-Reply-To: <278235@nixpkgs.nixlore.dev>
+References: <278235@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/278204
-X-GitHub-Login: appsforartists
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/278235#pullrequestreview-2239213903
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+Approved.
+
+Reviewed-by: SuperSandro2000 <SuperSandro2000@users.noreply.github.com>

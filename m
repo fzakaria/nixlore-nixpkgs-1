@@ -1,23 +1,15 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/pgbouncer: add services.pgbouncer.settings option
-Date: Thu, 08 Aug 2024 02:56:06 +0000
-Message-ID: <308700.rc1708483592@nixpkgs.nixlore.dev>
-In-Reply-To: <308700.rc1599971346@nixpkgs.nixlore.dev>
-References: <308700@nixpkgs.nixlore.dev> <308700.rc1599971346@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] circt: fix darwin linking issues
+Date: Wed, 14 Aug 2024 01:53:08 +0000
+Message-ID: <308669.c2287683192@nixpkgs.nixlore.dev>
+In-Reply-To: <308669@nixpkgs.nixlore.dev>
+References: <308669@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308700#discussion_r1708483592
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/308669#issuecomment-2287683192
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2405.section.md b/nixos/doc/manual/release-notes/rl-2405.section.md
-> @@ -412,7 +412,7 @@ The pre-existing [services.ankisyncd](#opt-services.ankisyncd.enable) has been m
->    `wants`), because the dependency that `multi-user.target` has on
->    `network-online.target` is planned for removal.
->  
-> -- `services.pgbouncer` now has systemd support enabled and will log to journald. The default setting for `services.pgbouncer.logFile` is now `null` to disable logging to a separate log file.
-> +- `services.pgbouncer` now has systemd support enabled and will log to journald. The systemd service is configured with `Type=notify-reload` and allows reloading configuration without process restart. PgBouncer configuration options were moved to the free-form type option named [`services.pgbouncer.settings`](#opt-services.pgbouncer.settings) according to the NixOS RFC 0042.
-
-Moved to 24.11 release notes.
+Solved by #308504

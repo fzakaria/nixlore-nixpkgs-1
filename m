@@ -1,42 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] golangci-lint: 1.59.1 -> 1.60.1
-Date: Wed, 14 Aug 2024 05:23:22 +0000
-Message-ID: <334546.patch.bccd4daa473f@nixpkgs.nixlore.dev>
-In-Reply-To: <334546@nixpkgs.nixlore.dev>
-References: <334546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] azure-cli-extensions.ssh: init at 2.0.5
+Date: Wed, 14 Aug 2024 05:28:12 +0000
+Message-ID: <334452.c2287884918@nixpkgs.nixlore.dev>
+In-Reply-To: <334452@nixpkgs.nixlore.dev>
+References: <334452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334546/commits/bccd4daa473f3a1af92d6239a261a839d6f12dc7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334452#issuecomment-2287884918
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/golangci-lint/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Hi @Gordon-BP, thanks for you contribution! Some points regarding the commit structure:
 
-diff --git a/pkgs/development/tools/golangci-lint/default.nix b/pkgs/development/tools/golangci-lint/default.nix
-index 88194442e8da..55b3b6ba0407 100644
---- a/pkgs/development/tools/golangci-lint/default.nix
-+++ b/pkgs/development/tools/golangci-lint/default.nix
-@@ -2,16 +2,16 @@
- 
- buildGoModule rec {
-   pname = "golangci-lint";
--  version = "1.59.1";
-+  version = "1.60.1";
- 
-   src = fetchFromGitHub {
-     owner = "golangci";
-     repo = "golangci-lint";
-     rev = "v${version}";
--    hash = "sha256-VFU/qGyKBMYr0wtHXyaMjS5fXKAHWe99wDZuSyH8opg=";
-+    hash = "sha256-+F/t5UJjyqOsabi2J4M9g5JvAqfKjOvlzdhNozRCv70=";
-   };
- 
--  vendorHash = "sha256-yYwYISK1wM/mSlAcDSIwYRo8sRWgw2u+SsvgjH+Z/7M=";
-+  vendorHash = "sha256-elDDSAeEpKXn6fhBFB218mWsSq0mo+GcfQsTDOAPSCI=";
- 
-   subPackages = [ "cmd/golangci-lint" ];
- 
+1. Adding yourself as maintainer should be done in a separate commit, this should be the first commit of this PR. Commit title should be `maintainers: add gordon-bp`
+2. Add the oschmod dependency next. There is a colon missing in the commit title.
+3. Then add the extension you want to package, commit title `azure-cli-extensions.ssh: init at 2.0.5`
+
+Regarding the update of generated extensions: this has already be done for 2.63.0. Of cause, the extensions get updated continuously, but I don't think we need to update these that often without a concrete reason. Each extension still needs to be updated in a separate commit with a correct commit title. There is a helper script in the package dir, but it usually also requires some manual work.

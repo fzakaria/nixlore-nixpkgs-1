@@ -1,47 +1,70 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/11] python312Packages.langchain: 0.2.9 -> 0.2.14
-Date: Wed, 14 Aug 2024 22:07:07 +0000
-Message-ID: <334715@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/11] python312Packages.openai: 1.39.0 -> 1.40.8
+Date: Wed, 14 Aug 2024 22:07:08 +0000
+Message-ID: <334715.patch.cd077fee9632@nixpkgs.nixlore.dev>
+In-Reply-To: <334715@nixpkgs.nixlore.dev>
+References: <334715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715/commits/cd077fee963272681ed549f3313789b9983a2690
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/openai/default.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334715
-base-commit: bffee014a141b8dca216d2b1c6def9be04977739
+diff --git a/pkgs/development/python-modules/openai/default.nix b/pkgs/development/python-modules/openai/default.nix
+index 39344e65cd5d..c8dbfdf7816b 100644
+--- a/pkgs/development/python-modules/openai/default.nix
++++ b/pkgs/development/python-modules/openai/default.nix
+@@ -8,11 +8,13 @@
+   fetchFromGitHub,
+   hatch-fancy-pypi-readme,
+   hatchling,
++  jiter,
+   httpx,
+   numpy,
+   pandas,
+   pandas-stubs,
+   pydantic,
++  inline-snapshot,
+   pytest-asyncio,
+   pytest-mock,
+   pytestCheckHook,
+@@ -25,7 +27,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "openai";
+-  version = "1.39.0";
++  version = "1.40.8";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.7.1";
+@@ -34,7 +36,7 @@ buildPythonPackage rec {
+     owner = "openai";
+     repo = "openai-python";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-jOtJu5Luvwnel2GLBjZHDP3MuXTWXFZKYHQfdmyEyTs=";
++    hash = "sha256-T9TdZWPC8exIY7FoLQkz+QfzWFT5BxCBHxP9SXQeT0I=";
+   };
+ 
+   build-system = [
+@@ -43,6 +45,7 @@ buildPythonPackage rec {
+   ];
+ 
+   dependencies = [
++    jiter
+     httpx
+     pydantic
+     typing-extensions
+@@ -63,6 +66,7 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "openai" ];
+ 
+   nativeCheckInputs = [
++    inline-snapshot
+     pytestCheckHook
+     pytest-asyncio
+     pytest-mock

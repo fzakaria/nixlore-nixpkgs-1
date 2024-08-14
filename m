@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 24.1.6 -> 24.2.1, now with 100% less Libgbm Thing(tm)
-Date: Wed, 14 Aug 2024 18:58:01 +0000
-Message-ID: <332413.c2289609154@nixpkgs.nixlore.dev>
-In-Reply-To: <332413@nixpkgs.nixlore.dev>
-References: <332413@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] freeswitch: 1.10.11 -> 1.10.12
+Date: Wed, 14 Aug 2024 21:02:18 +0000
+Message-ID: <332127.merged.1723669338@nixpkgs.nixlore.dev>
+In-Reply-To: <332127@nixpkgs.nixlore.dev>
+References: <332127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332413#issuecomment-2289609154
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332127
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Have we talked to upstream about the patch yet?
+Merged into master as fab59f0ba24a57f4815502fba6cdfa3cb7a37e1b.

@@ -1,55 +1,225 @@
-From: "OPNA2608" <OPNA2608@users.noreply.github.com>
+From: "OPNA2608" <opna2608@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] lomiri.lomiri-gallery-app: init at 3.0.2
-Date: Wed, 14 Aug 2024 14:05:43 +0000
-Message-ID: <334629@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] lomiri.lomiri-gallery-app: init at 3.0.2
+Date: Wed, 14 Aug 2024 14:05:44 +0000
+Message-ID: <334629.patch.8ef8e7fd8aba@nixpkgs.nixlore.dev>
+In-Reply-To: <334629@nixpkgs.nixlore.dev>
+References: <334629@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334629
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334629/commits/8ef8e7fd8abadc05e92f7869541e2a03bbeaa96d
 X-GitHub-Login: OPNA2608
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Working towards #99090.
-
-[Lomiri Gallery App](https://gitlab.com/ubports/development/apps/lomiri-gallery-app), an image viewing app. It's a content-hub peer for image selection and can dispatch to external apps for viewing non-image files like videos.
-
-![Bildschirmfoto_2024-08-14_15-57-38](https://github.com/user-attachments/assets/6b302772-a0df-4fbf-862c-007bec6c9d95)
-
-I couldn't get its `video://` URI dispatching to work. `xdg-open` would delegate to `gio open`, which doesn't know how to deal with that. I tried to register `mpv` as a handler for `video://` thinking that maybe this registration is missing, but mpv didn't manage to handle the URI. Maybe this is still missing something I'm not aware of (`[media-hub](https://gitlab.com/ubports/development/core/media-hub)`?), but sticking to `file://` seems to work fine for now.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../lomiri-gallery-app/default.nix            | 187 ++++++++++++++++++
+ pkgs/desktops/lomiri/default.nix              |   1 +
+ 2 files changed, 188 insertions(+)
+ create mode 100644 pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334629
-base-commit: d2fca016fef96f8a2deb0aec06627304d5bf5c56
+diff --git a/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix b/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
+new file mode 100644
+index 000000000000..cdff3e2c60e7
+--- /dev/null
++++ b/pkgs/desktops/lomiri/applications/lomiri-gallery-app/default.nix
+@@ -0,0 +1,187 @@
++{
++  stdenv,
++  lib,
++  fetchFromGitLab,
++  fetchpatch,
++  gitUpdater,
++  cmake,
++  content-hub,
++  exiv2,
++  imagemagick,
++  libglvnd,
++  libmediainfo,
++  lomiri-thumbnailer,
++  lomiri-ui-extras,
++  lomiri-ui-toolkit,
++  pkg-config,
++  qqc2-suru-style,
++  qtbase,
++  qtdeclarative,
++  qtmultimedia,
++  qtsvg,
++  wrapQtAppsHook,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "lomiri-gallery-app";
++  version = "3.0.2";
++
++  src = fetchFromGitLab {
++    owner = "ubports";
++    repo = "development/apps/lomiri-gallery-app";
++    rev = "v${finalAttrs.version}";
++    hash = "sha256-nX9dTL4W0WxrwvszGd4AUIx4yUrghMM7ZMtGZLhZE/8=";
++  };
++
++  patches = [
++    # Remove when version > 3.0.2
++    (fetchpatch {
++      name = "0001-lomiri-gallery-app-Newer-Evix2-compat.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/afa019b5e9071fbafaa9afb3b4effdae6e0774c5.patch";
++      hash = "sha256-gBc++6EQ7t3VcBZTknkIpC0bJ/P15oI+G0YoQWtjnSY=";
++    })
++
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/147 merged & in release
++    (fetchpatch {
++      name = "0002-lomiri-gallery-app-Stop-using-qt5_use_modules.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/0149c8d422c3e0889d7d523789dc65776a52c4f9.patch";
++      hash = "sha256-jS81F7KNbAn5J8sDDXzhXARNYAu6dEKcbNHpHp/3MaI=";
++    })
++
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/148 merged & in release
++    (fetchpatch {
++      name = "0003-lomiri-gallery-app-Fix-GNUInstallDirs.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/805121b362a9b486094e570053884b9ffa92b152.patch";
++      hash = "sha256-fyAqKjZ0g7Sw7fWP1IW4SpZ+g0xi/pH6RJie1K3doP0=";
++    })
++
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/149 merged & in release
++    (fetchpatch {
++      name = "0004-lomiri-gallery-app-Fix-icons.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/906966536363e80fe9906dee935d991955e8f842.patch";
++      hash = "sha256-LJ+ILhokceXFUvP/G1BEBE/J1/XUAmNBxu551x0Q6nk=";
++    })
++
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/150 merged & in release
++    (fetchpatch {
++      name = "0005-lomiri-gallery-app-Add-ENABLE_WERROR.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/fe32a3453b88cc3563e53ab124f669ce307e9688.patch";
++      hash = "sha256-nFCtY3857D5e66rIME+lj6x4exEfx9D2XGEgyWhemgI=";
++    })
++
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/151 merged & in release
++    (fetchpatch {
++      name = "0006-lomiri-gallery-app-BUILD_TESTING.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/51f3d5e643db5576b051da63c58ba3492c851e44.patch";
++      hash = "sha256-5aGx2xfCDgq/khgkzGsvUOmTIYALjyfn6W7IR5dldr8=";
++    })
++    (fetchpatch {
++      name = "0007-lomiri-gallery-app-Top-level-Qt5Test.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/c308c689c2841d71554ff6397a110d1a12016b70.patch";
++      hash = "sha256-fXVOKjnj4EPeby9iEp3mZRqx9MLqdF8SUVEouCkyDRc=";
++    })
++
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/152 merged & in release
++    (fetchpatch {
++      name = "0008-lomiri-gallery-app-bindtextdomain.patch";
++      url = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/commit/90a79972741ee0c5dc734dba6c42afeb3ee6a699.patch";
++      hash = "sha256-YAmH0he5/rZYKWFyPzUFAKJuHhUTxB3q8zbLL7Spz/c=";
++    })
++  ];
++
++  postPatch = ''
++    # 0003-lomiri-gallery-app-Fix-icons.patch cannot be fully applied via patches due to binary diffs
++    # Remove when https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/merge_requests/149 merged & in release
++    for size in 64x64 128x128 256x256; do
++      rm desktop/icons/hicolor/"$size"/apps/gallery-app.png
++      magick desktop/lomiri-gallery-app.svg -resize "$size" desktop/icons/hicolor/"$size"/apps/lomiri-gallery-app.png
++    done
++
++    # Make splash path in desktop file relative
++    substituteInPlace desktop/lomiri-gallery-app.desktop.in.in \
++      --replace-fail 'X-Lomiri-Splash-Image=@SPLASH@' 'X-Lomiri-Splash-Image=lomiri-app-launch/splash/lomiri-gallery-app.svg'
++
++    # Tried to open videos via 'gio open video://', don't know how this is supposed to be set up yet
++    # Just leave it as file:// schema, which resolves fine
++    substituteInPlace rc/qml/MediaViewer/SingleMediaViewer.qml \
++      --replace-fail '"file://", "video://"' '"file://", "file://"'
++
++    # This makes it harder to see what went wrong in the tests
++    substituteInPlace tests/unittests/mediaobjectfactory/CMakeLists.txt \
++      --replace-fail ' -xunitxml -o test_mediaobjectfactory.xml' ""
++  '';
++
++  strictDeps = true;
++
++  nativeBuildInputs = [
++    cmake
++    imagemagick
++    pkg-config
++    wrapQtAppsHook
++  ];
++
++  buildInputs = [
++    exiv2
++    libglvnd
++    libmediainfo
++    qtbase
++    qtdeclarative
++    qtsvg
++
++    # QML
++    content-hub
++    lomiri-thumbnailer
++    lomiri-ui-extras
++    lomiri-ui-toolkit
++    qqc2-suru-style
++    qtmultimedia
++  ];
++
++  cmakeFlags = [
++    (lib.cmakeBool "CLICK_MODE" false)
++    (lib.cmakeBool "INSTALL_TESTS" false)
++    (lib.cmakeFeature "OpenGL_GL_PREFERENCE" "GLVND")
++  ];
++
++  doCheck = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++
++  preCheck =
++    let
++      listToQtVar = suffix: lib.makeSearchPathOutput "bin" suffix;
++    in
++    ''
++      export QT_PLUGIN_PATH=${
++        listToQtVar qtbase.qtPluginPrefix [
++          qtbase
++          qtsvg
++        ]
++      }
++      export XDG_RUNTIME_DIR=$TMP
++    '';
++
++  postInstall = ''
++    # Link splash to splash dir
++    mkdir -p $out/share/lomiri-app-launch/splash
++    ln -s $out/share/{lomiri-gallery-app/lomiri-gallery-app-splash.svg,lomiri-app-launch/splash/lomiri-gallery-app.svg}
++
++    # Old name
++    mv $out/share/content-hub/peers/{,lomiri-}gallery-app
++  '';
++
++  passthru = {
++    updateScript = gitUpdater { rev-prefix = "v"; };
++  };
++
++  meta = {
++    description = "Photo gallery application for Ubuntu Touch devices";
++    homepage = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app";
++    changelog = "https://gitlab.com/ubports/development/apps/lomiri-gallery-app/-/blob/v${finalAttrs.version}/ChangeLog";
++    license = with lib.licenses; [
++      gpl3Only
++      cc-by-sa-30
++    ];
++    maintainers = lib.teams.lomiri.members;
++    mainProgram = "lomiri-gallery-app";
++    platforms = lib.platforms.linux;
++  };
++})
+diff --git a/pkgs/desktops/lomiri/default.nix b/pkgs/desktops/lomiri/default.nix
+index ab8adb6d97f8..f905c77dfb53 100644
+--- a/pkgs/desktops/lomiri/default.nix
++++ b/pkgs/desktops/lomiri/default.nix
+@@ -18,6 +18,7 @@ let
+       lomiri-camera-app = callPackage ./applications/lomiri-camera-app { };
+       lomiri-clock-app = callPackage ./applications/lomiri-clock-app { };
+       lomiri-filemanager-app = callPackage ./applications/lomiri-filemanager-app { };
++      lomiri-gallery-app = callPackage ./applications/lomiri-gallery-app { };
+       lomiri-system-settings-unwrapped = callPackage ./applications/lomiri-system-settings { };
+       lomiri-system-settings = callPackage ./applications/lomiri-system-settings/wrapper.nix { };
+       lomiri-terminal-app = callPackage ./applications/lomiri-terminal-app { };

@@ -1,34 +1,19 @@
-From: "StridBot" <StridBot@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libs3: fix cross compilation, pkgs/by-name migration
-Date: Wed, 14 Aug 2024 06:42:41 +0000
-Message-ID: <334233.c2287972310@nixpkgs.nixlore.dev>
-In-Reply-To: <334233@nixpkgs.nixlore.dev>
-References: <334233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pymol: use python311Packages
+Date: Wed, 14 Aug 2024 06:45:40 +0000
+Message-ID: <334401.r2237294541@nixpkgs.nixlore.dev>
+In-Reply-To: <334401@nixpkgs.nixlore.dev>
+References: <334401@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334233#issuecomment-2287972310
-X-GitHub-Login: StridBot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334401#pullrequestreview-2237294541
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  16 packages built:
+Thank you.
 
-- ceph (ceph-dev)
-- ceph-client
-- ceph-csi
-- ceph.dev (ceph-dev.dev)
-- ceph.doc (ceph-dev.doc)
-- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
-- ceph.man (ceph-dev.man)
-- libs3
-- qemu_full
-- qemu_full.debug
-- qemu_full.ga
-- quickemu
-- quickgui
-- sambaFull (samba4Full)
-- sambaFull.dev (samba4Full.dev)
-- sambaFull.man (samba4Full.man)
+Reviewed-by: natsukium <natsukium@users.noreply.github.com>

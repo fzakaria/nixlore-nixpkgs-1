@@ -1,15 +1,15 @@
-From: "Ma27" <Ma27@users.noreply.github.com>
+From: "gracicot" <gracicot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/mailpit: init
-Date: Wed, 14 Aug 2024 15:37:55 +0000
-Message-ID: <329657.merged.1723649875@nixpkgs.nixlore.dev>
-In-Reply-To: <329657@nixpkgs.nixlore.dev>
-References: <329657@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] vcpkg: support builtin-baseline without git
+Date: Wed, 14 Aug 2024 17:46:14 +0000
+Message-ID: <329939.c2289455553@nixpkgs.nixlore.dev>
+In-Reply-To: <329939@nixpkgs.nixlore.dev>
+References: <329939@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329657
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329939#issuecomment-2289455553
+X-GitHub-Login: gracicot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d86f963742633b54631103b00fab728cd2b004e0.
+@smancill I rebased after the update merge

@@ -1,15 +1,15 @@
-From: "xrelkd" <xrelkd@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] solana-validator: install cargo-build-sbf
-Date: Sat, 10 Aug 2024 06:56:13 +0000
-Message-ID: <304009.closed.1723272973@nixpkgs.nixlore.dev>
-In-Reply-To: <304009@nixpkgs.nixlore.dev>
-References: <304009@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Emacs with Ccache.
+Date: Wed, 14 Aug 2024 11:49:53 +0000
+Message-ID: <303625.c2288535757@nixpkgs.nixlore.dev>
+In-Reply-To: <303625@nixpkgs.nixlore.dev>
+References: <303625@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/304009
-X-GitHub-Login: xrelkd
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303625#issuecomment-2288535757
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+This should be closed by https://github.com/NixOS/nixpkgs/pull/333235.  If not, please reopen it.

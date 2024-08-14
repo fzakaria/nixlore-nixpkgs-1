@@ -1,22 +1,26 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] yarnInstallHook: init
-Date: Wed, 14 Aug 2024 05:21:28 +0000
-Message-ID: <328544.rc1716324233@nixpkgs.nixlore.dev>
+Date: Wed, 14 Aug 2024 05:22:36 +0000
+Message-ID: <328544.rc1716324883@nixpkgs.nixlore.dev>
 In-Reply-To: <328544.patch.7783e118afc7@nixpkgs.nixlore.dev>
 References: <328544@nixpkgs.nixlore.dev> <328544.patch.7783e118afc7@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328544#discussion_r1716324233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328544#discussion_r1716324883
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -381,6 +381,7 @@ Yarn based projects use a `yarn.lock` file instead of a `package-lock.json` to p
+> @@ -439,9 +438,15 @@ This script by default runs `yarn --offline build`, and it relies upon the proje
+>  - `yarnBuildScript`: Sets a different `yarn --offline` subcommand (defaults to `build`).
+>  - `yarnBuildFlags`: Single string list of additional flags to pass the above command, or a Nix list of such additional flags.
 >  
->  - `yarnConfigHook`: Fetches the dependencies from the offline cache and installs them into `node_modules`.
->  - `yarnBuildHook`: Runs `yarn build` or a specified `yarn` command that builds the project.
-> +- `yarnInstallHook`: Runs `yarn install --production` to prune dependencies and installs the project into `$out`.
+> +#### `yarnInstallHook` arguments {#javascript-yarninstallhook}
+> +
+> +To install the package `yarnInstallHook` uses both `npm` and `yarn` to cleanup project files and dependencies. To disable this phase, you can set `dontYarnInstall = true` or override the `installPhase`. Below is a list of additional `mkDerivation` arguments read by this hook:
+> +
+> +- `dontYarnPrune`: Disables the removal of devDependencies from `node_modules` before installation.
 
-Nit: This commit could be squashed to the 1st commit.
+I am still confused regarding this... https://yarnpkg.com/cli/install doesn't mention the word `devDependencies`, or the word prune. It'd also be nice to find a single example where this argument is needed, and explain like that why is that.

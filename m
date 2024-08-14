@@ -1,71 +1,103 @@
 From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 11/16] proton-vpn-network-manager-openvpn: 0.0.7 -> 0.1.0, use pytest-cov-stub, add sebtm as maintainer
-Date: Wed, 14 Aug 2024 17:39:50 +0000
-Message-ID: <334674.patch.ae79f1a82c00@nixpkgs.nixlore.dev>
+Subject: [PATCH 12/16] proton-vpn-killswitch-network-manager-wireguard: init at 0.1.4
+Date: Wed, 14 Aug 2024 17:39:51 +0000
+Message-ID: <334674.patch.f497d48d2972@nixpkgs.nixlore.dev>
 In-Reply-To: <334674@nixpkgs.nixlore.dev>
 References: <334674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334674/commits/ae79f1a82c0083288ada84507979a9a2278a9930
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334674/commits/f497d48d2972d412c1273a2e9af2abf33b780854
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../default.nix                               | 21 +++++++++----------
- 1 file changed, 10 insertions(+), 11 deletions(-)
+ .../default.nix                               | 64 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 66 insertions(+)
+ create mode 100644 pkgs/development/python-modules/proton-vpn-killswitch-network-manager-wireguard/default.nix
 
-diff --git a/pkgs/development/python-modules/proton-vpn-network-manager-openvpn/default.nix b/pkgs/development/python-modules/proton-vpn-network-manager-openvpn/default.nix
-index c10b489ed6b0..3cdbc53aa6e8 100644
---- a/pkgs/development/python-modules/proton-vpn-network-manager-openvpn/default.nix
-+++ b/pkgs/development/python-modules/proton-vpn-network-manager-openvpn/default.nix
-@@ -7,18 +7,19 @@
-   proton-core,
-   proton-vpn-network-manager,
-   pytestCheckHook,
+diff --git a/pkgs/development/python-modules/proton-vpn-killswitch-network-manager-wireguard/default.nix b/pkgs/development/python-modules/proton-vpn-killswitch-network-manager-wireguard/default.nix
+new file mode 100644
+index 000000000000..e5dcedfb6d3b
+--- /dev/null
++++ b/pkgs/development/python-modules/proton-vpn-killswitch-network-manager-wireguard/default.nix
+@@ -0,0 +1,64 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  gobject-introspection,
++  setuptools,
++  networkmanager,
++  proton-vpn-api-core,
++  proton-vpn-killswitch,
++  proton-vpn-logger,
++  pycairo,
++  pygobject3,
++  pytestCheckHook,
++  iproute2,
 +  pytest-cov-stub,
- }:
- 
- buildPythonPackage rec {
-   pname = "proton-vpn-network-manager-openvpn";
--  version = "0.0.7";
-+  version = "0.1.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ProtonVPN";
-     repo = "python-proton-vpn-network-manager-openvpn";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-AHG4jEEv1ihpboQwz6FmNtlqCE83qyOeGzBDHQcvD6o=";
-+    hash = "sha256-eDBcpuz37crfAFX6oysB4FCkSmVLyfLJ0R2L0cZgjRo=";
-   };
- 
-   nativeBuildInputs = [
-@@ -32,19 +33,17 @@ buildPythonPackage rec {
-     proton-vpn-network-manager
-   ];
- 
--  postPatch = ''
--    substituteInPlace setup.cfg \
--      --replace "--cov=proton.vpn.backend.linux.networkmanager.protocol.openvpn --cov-report html --cov-report term" ""
--  '';
--
-   pythonImportsCheck = [ "proton.vpn.backend.linux.networkmanager.protocol" ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
++}:
++
++buildPythonPackage rec {
++  pname = "proton-vpn-killswitch-network-manager-wireguard";
++  version = "0.1.4";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "ProtonVPN";
++    repo = "python-proton-vpn-killswitch-network-manager-wireguard";
++    rev = "v${version}";
++    hash = "sha256-4sYD2X1U066FMjrtbTb31wvkCDWAw+eXod+pi0gGsCQ=";
++  };
++
++  nativeBuildInputs = [
++    # Solves ImportError: cannot import name NM, introspection typelib not found
++    gobject-introspection
++    setuptools
++  ];
++
++  propagatedBuildInputs = [
++    # Needed here for the NM namespace
++    networkmanager
++    proton-vpn-api-core
++    proton-vpn-killswitch
++    proton-vpn-logger
++    pycairo
++    pygobject3
++  ];
++
++  postPatch = ''
++    substituteInPlace proton/vpn/killswitch/backend/linux/wireguard/killswitch_connection_handler.py \
++      --replace '/usr/sbin/ip' '${iproute2}/bin/ip'
++  '';
++
++  pythonImportsCheck = [ "proton.vpn.killswitch.backend.linux.wireguard" ];
++
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +    pytest-cov-stub
 +  ];
- 
--  meta = with lib; {
++
 +  meta = {
-     description = "Adds support for the OpenVPN protocol using NetworkManager";
-     homepage = "https://github.com/ProtonVPN/python-proton-vpn-network-manager-openvpn";
--    license = licenses.gpl3Only;
--    maintainers = [ ];
++    description = "Implementation of the proton-vpn-killswitch interface using Network Manager with wireguard-protocol";
++    homepage = "https://github.com/ProtonVPN/proton-vpn-killswitch-network-manager-wireguard";
 +    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ sebtm ];
-   };
- }
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index fb1c6cdddf59..113a7cd492b1 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10607,6 +10607,8 @@ self: super: with self; {
+ 
+   proton-vpn-killswitch-network-manager = callPackage ../development/python-modules/proton-vpn-killswitch-network-manager { };
+ 
++  proton-vpn-killswitch-network-manager-wireguard = callPackage ../development/python-modules/proton-vpn-killswitch-network-manager-wireguard { };
++
+   proton-vpn-logger = callPackage ../development/python-modules/proton-vpn-logger { };
+ 
+   proton-vpn-network-manager = callPackage ../development/python-modules/proton-vpn-network-manager { };

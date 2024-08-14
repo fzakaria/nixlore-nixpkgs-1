@@ -1,198 +1,22 @@
-From: "piotrkwiecinski" <piotrkwiecinski@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php84: 8.4.0alpha4 -> 8.4.0beta3
-Date: Wed, 14 Aug 2024 14:44:12 +0000
-Message-ID: <334628.c2289006219@nixpkgs.nixlore.dev>
-In-Reply-To: <334628@nixpkgs.nixlore.dev>
-References: <334628@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] olm: mark as vulnerable
+Date: Wed, 14 Aug 2024 14:45:56 +0000
+Message-ID: <334638.c2289020728@nixpkgs.nixlore.dev>
+In-Reply-To: <334638@nixpkgs.nixlore.dev>
+References: <334638@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334628#issuecomment-2289006219
-X-GitHub-Login: piotrkwiecinski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334638#issuecomment-2289020728
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334628` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 334638` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  13 packages failed to build:
+48 packages removed:
+chatty (†0.8.4) cinny-unwrapped (†4.1.0) cinny-unwrapped (†4.1.0) fluffychat-linux (†1.20.0) fluffychat-web (†1.20.0) go-neb-unstable (†2021-07-21) gomuks (†0.3.1) heisenbridge (†1.14.6) homeassistant-test-matrix (†2024.8.1) itinerary (†23.08.5) itinerary (†24.05.2) libquotient (†0.8.2) libquotient (†0.8.2) matrix-commander (†7.6.2) maubot (†0.4.2) mautrix-discord (†0.7.0) mautrix-googlechat (†0.5.1) mautrix-meta (†0.3.2) mautrix-signal (†0.6.3) mautrix-whatsapp (†0.10.9) mtxclient (†0.10.0) neochat (†23.08.5) neochat (†24.05.2) nheko (†0.12.0) olm (†3.2.16) pantalaimon (†0.10.5) pantalaimon (†0.10.5) purple-matrix-unstable (†2019-06-06) python3.11-matrix-nio (†0.24.0) python3.11-mautrix (†0.20.6) python3.11-mautrix (†0.20.6) python3.11-python-olm (†3.2.16) python3.11-zulip (†0.9.0) python3.12-matrix-nio (†0.24.0) python3.12-maubot (†0.4.2) python3.12-mautrix (†0.20.6) python3.12-mautrix (†0.20.6) python3.12-mautrix-facebook (†0.5.1) python3.12-mautrix-telegram (†0.15.2) python3.12-opsdroid (†0.30.0) python3.12-python-olm (†3.2.16) python3.12-weechat-matrix (†0.3.0) python3.12-zulip (†0.9.0) quaternion (†0.0.96.1) quaternion (†0.0.96.1) visidata (†3.0.2) weechat-matrix-bridge-unstable (†2018-11-19) zulip-term (†0.7.0)
 
-- php84Extensions.couchbase
-- php84Extensions.datadog_trace
-- php84Extensions.opentelemetry
-- php84Extensions.pcov
-- php84Extensions.pdo_oci
-- php84Extensions.phalcon
-- php84Extensions.redis
-- php84Extensions.snuffleupagus
-- php84Extensions.spx
-- php84Extensions.swoole
-- php84Extensions.vld
-- php84Extensions.xdebug
-- php84Packages.psalm
+😢
 
-  162 packages built:
-
-- php84
-- php84Extensions.amqp
-- php84Extensions.apcu
-- php84Extensions.apcu.dev
-- php84Extensions.ast
-- php84Extensions.bcmath
-- php84Extensions.bcmath.dev
-- php84Extensions.bz2
-- php84Extensions.bz2.dev
-- php84Extensions.calendar
-- php84Extensions.calendar.dev
-- php84Extensions.ctype
-- php84Extensions.ctype.dev
-- php84Extensions.curl
-- php84Extensions.curl.dev
-- php84Extensions.dba
-- php84Extensions.dba.dev
-- php84Extensions.dom
-- php84Extensions.dom.dev
-- php84Extensions.ds
-- php84Extensions.enchant
-- php84Extensions.enchant.dev
-- php84Extensions.event
-- php84Extensions.exif
-- php84Extensions.exif.dev
-- php84Extensions.ffi
-- php84Extensions.ffi.dev
-- php84Extensions.fileinfo
-- php84Extensions.fileinfo.dev
-- php84Extensions.filter
-- php84Extensions.filter.dev
-- php84Extensions.ftp
-- php84Extensions.ftp.dev
-- php84Extensions.gd
-- php84Extensions.gd.dev
-- php84Extensions.gettext
-- php84Extensions.gettext.dev
-- php84Extensions.gmp
-- php84Extensions.gmp.dev
-- php84Extensions.gnupg
-- php84Extensions.grpc
-- php84Extensions.iconv
-- php84Extensions.iconv.dev
-- php84Extensions.igbinary
-- php84Extensions.igbinary.dev
-- php84Extensions.imagick
-- php84Extensions.imap
-- php84Extensions.inotify
-- php84Extensions.intl
-- php84Extensions.intl.dev
-- php84Extensions.ldap
-- php84Extensions.ldap.dev
-- php84Extensions.mailparse
-- php84Extensions.maxminddb
-- php84Extensions.mbstring
-- php84Extensions.mbstring.dev
-- php84Extensions.memcache
-- php84Extensions.memcached
-- php84Extensions.meminfo
-- php84Extensions.memprof
-- php84Extensions.mongodb
-- php84Extensions.msgpack
-- php84Extensions.mysqli
-- php84Extensions.mysqli.dev
-- php84Extensions.mysqlnd
-- php84Extensions.mysqlnd.dev
-- php84Extensions.oci8
-- php84Extensions.opcache
-- php84Extensions.opcache.dev
-- php84Extensions.openssl
-- php84Extensions.openssl.dev
-- php84Extensions.openswoole
-- php84Extensions.pcntl
-- php84Extensions.pcntl.dev
-- php84Extensions.pdlib
-- php84Extensions.pdo
-- php84Extensions.pdo.dev
-- php84Extensions.pdo_dblib
-- php84Extensions.pdo_dblib.dev
-- php84Extensions.pdo_mysql
-- php84Extensions.pdo_mysql.dev
-- php84Extensions.pdo_odbc
-- php84Extensions.pdo_odbc.dev
-- php84Extensions.pdo_pgsql
-- php84Extensions.pdo_pgsql.dev
-- php84Extensions.pdo_sqlite
-- php84Extensions.pdo_sqlite.dev
-- php84Extensions.pdo_sqlsrv
-- php84Extensions.pgsql
-- php84Extensions.pgsql.dev
-- php84Extensions.pinba
-- php84Extensions.posix
-- php84Extensions.posix.dev
-- php84Extensions.protobuf
-- php84Extensions.pspell
-- php84Extensions.rdkafka
-- php84Extensions.readline
-- php84Extensions.readline.dev
-- php84Extensions.rrd
-- php84Extensions.session
-- php84Extensions.session.dev
-- php84Extensions.shmop
-- php84Extensions.shmop.dev
-- php84Extensions.simplexml
-- php84Extensions.simplexml.dev
-- php84Extensions.smbclient
-- php84Extensions.snmp
-- php84Extensions.snmp.dev
-- php84Extensions.soap
-- php84Extensions.soap.dev
-- php84Extensions.sockets
-- php84Extensions.sockets.dev
-- php84Extensions.sodium
-- php84Extensions.sodium.dev
-- php84Extensions.sqlite3
-- php84Extensions.sqlite3.dev
-- php84Extensions.sqlsrv
-- php84Extensions.ssh2
-- php84Extensions.sysvmsg
-- php84Extensions.sysvmsg.dev
-- php84Extensions.sysvsem
-- php84Extensions.sysvsem.dev
-- php84Extensions.sysvshm
-- php84Extensions.sysvshm.dev
-- php84Extensions.tidy
-- php84Extensions.tidy.dev
-- php84Extensions.tokenizer
-- php84Extensions.tokenizer.dev
-- php84Extensions.uv
-- php84Extensions.xml
-- php84Extensions.xml.dev
-- php84Extensions.xmlreader
-- php84Extensions.xmlreader.dev
-- php84Extensions.xmlwriter
-- php84Extensions.xmlwriter.dev
-- php84Extensions.xsl
-- php84Extensions.xsl.dev
-- php84Extensions.yaml
-- php84Extensions.zend_test
-- php84Extensions.zend_test.dev
-- php84Extensions.zip
-- php84Extensions.zip.dev
-- php84Extensions.zlib
-- php84Extensions.zlib.dev
-- php84Extensions.zstd
-- php84Packages.castor
-- php84Packages.composer
-- php84Packages.composer-local-repo-plugin
-- php84Packages.cyclonedx-php-composer
-- php84Packages.deployer
-- php84Packages.grumphp
-- php84Packages.phan
-- php84Packages.phing
-- php84Packages.phive
-- php84Packages.php-codesniffer
-- php84Packages.php-cs-fixer
-- php84Packages.php-parallel-lint
-- php84Packages.phpinsights
-- php84Packages.phpmd
-- php84Packages.phpspy
-- php84Packages.phpstan
-- php84Packages.psysh
-
-Extension failures are expected at this stage.
+~~Hopefully going forwards we can disable `libolm` support for as many of these as possible so that users can still use them without overriding the security warning and get E2E support with Pantalaimon (lol Pantalaimon is vulnerable too),~~ *(I no longer think this is a good idea)* or even more hopefully upstream will actually fix the issues or there’ll be an active fork, or even more hopefully these clients will move to something that actually has security support and no known vulnerabilities.

@@ -1,27 +1,29 @@
-From: "hehongbo" <hehongbo@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
-Date: Wed, 14 Aug 2024 09:57:44 +0000
-Message-ID: <324911.r2237702702@nixpkgs.nixlore.dev>
+Date: Wed, 14 Aug 2024 10:55:17 +0000
+Message-ID: <324911.c2288442454@nixpkgs.nixlore.dev>
 In-Reply-To: <324911@nixpkgs.nixlore.dev>
 References: <324911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#pullrequestreview-2237702702
-X-GitHub-Login: hehongbo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#issuecomment-2288442454
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fantastic work!
+> on my spare testing device (i7-9700K with B360M chipset, NixOS booted via EFI)
 
-I tried deploying `08641fb` on my spare testing device (i7-9700K with B360M chipset, NixOS booted via EFI), and everything works with the exception of the systemd unit `xendriverdomain.service` which was left there with a failed status (exited with `1`, no logs available through `journalctl` aside from a sudden exit). This does not prevent me from creating and booting DomUs though.
+That's *exactly* my test bench too, though it also worked on my main PC.
 
-Things I've tried:
-- Build the system with `virtualisation.xen.enable = true;` and options in `dom0Resources` set to appropriate values.
-- Build another NixOS image and dump that into an LVM LV, boot it as a PVH guest with grub-pvh, and interact with it via `xl console`
-- Boot the same thing as a PV guest, with grub-pv.
-- Boot the same thing as an HVM guest, and VNC into it to make sure everything works.
+> and everything works with the exception of the systemd unit `xendriverdomain.service` which was left there with a failed status (exited with `1`). This does not prevent me from creating and booting DomUs though.
 
-Seeing Xen not being a broken state in Nixpkgs/NixOS anymore is truly a piece of awesome news for someone like me, whose infrastructure relies on NixOS and Xen at the same time. Really looking forward to running this in production in the near future, though I want to apologize that I might not have enough knowledge to understand every line of the PR.
+I've gotten the exact same error, though I have no idea why. Running `xl devd` magically works, and in my testing, the systemd service never had logs to present; it only started, failed, and refused to elaborate.
 
-Feel free to ping me if further testings are needed.
+> * Build another NixOS image and dump that into an LVM LV, boot it as a PVH guest with grub-pvh, and interact with it via `xl console`
+
+Wait, GRUB PVH just works? I thought we still needed to build the appropriate image in #121514.
+
+> Really looking forward to running this in production in the near future, though I want to apologize that I might not have enough knowledge to understand every line of the PR.
+
+No need! Thanks for testing this as thoroughly.

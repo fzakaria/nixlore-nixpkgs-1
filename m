@@ -1,13 +1,13 @@
-From: "boozedog" <boozedog@users.noreply.github.com>
+From: "ymatsiuk" <ymatsiuk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] Bump fprintd-tod and libfprintd-tod
-Date: Wed, 14 Aug 2024 15:36:31 +0000
-Message-ID: <328139.rc1717159790@nixpkgs.nixlore.dev>
+Date: Wed, 14 Aug 2024 16:25:44 +0000
+Message-ID: <328139.rc1717230966@nixpkgs.nixlore.dev>
 In-Reply-To: <328139.rc1697158595@nixpkgs.nixlore.dev>
 References: <328139@nixpkgs.nixlore.dev> <328139.rc1697158595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328139#discussion_r1717159790
-X-GitHub-Login: boozedog
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328139#discussion_r1717230966
+X-GitHub-Login: ymatsiuk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,6 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +let
 > +  version = "1.94.7+tod1";
 
-> @hmenke Are we still waiting for the confirmation from @boozedog ? I'm running this setup for 2 weeks successfully, I'm not pushing but rather curious how long should we wait before merging this; since longer we wait the more drift accumulates (there is already 1.94.7 available)?
-
-Please don't wait on me for this one -- I no longer have relevant hardware for this issue!
+Thanks for the heads-up @boozedog :+1:

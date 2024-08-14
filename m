@@ -1,15 +1,27 @@
-From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] systemd-boot: Revert boot counting again
-Date: Wed, 14 Aug 2024 12:55:34 +0000
-Message-ID: <334526.c2288666083@nixpkgs.nixlore.dev>
-In-Reply-To: <334526@nixpkgs.nixlore.dev>
-References: <334526@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kata-runtime: init at 3.7.0
+Date: Wed, 14 Aug 2024 12:57:06 +0000
+Message-ID: <334274.rc1716879529@nixpkgs.nixlore.dev>
+In-Reply-To: <334274.rc1715435305@nixpkgs.nixlore.dev>
+References: <334274@nixpkgs.nixlore.dev> <334274.rc1715435305@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334526#issuecomment-2288666083
-X-GitHub-Login: ElvishJerricco
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334274#discussion_r1716879529
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-And the specialisation bug was platform independent
+> diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
+> @@ -0,0 +1,95 @@
+> [...]
+> +  '';
+> +
+> +  passthru = {
+> +    inherit kata-images;
+> +  };
+> +
+> +  meta = {
+> +    description = "Kata Containers is an open source project and community working to build a standard implementation of lightweight Virtual Machines (VMs) that feel and perform like containers, but provide the workload isolation and security advantages of VMs.";
+
+It's too long. You can re-word it if you wish but it needs to be concise.

@@ -1,32 +1,22 @@
-From: "StayBlue" <StayBlue@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: rustlings
-Date: Wed, 14 Aug 2024 10:54:58 +0000
-Message-ID: <334595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1210 -> 3.0.1211
+Date: Wed, 14 Aug 2024 10:57:14 +0000
+Message-ID: <334587.c2288445786@nixpkgs.nixlore.dev>
+In-Reply-To: <334587@nixpkgs.nixlore.dev>
+References: <334587@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334595
-X-GitHub-Login: StayBlue
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334587#issuecomment-2288445786
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+Result of `nixpkgs-review pr 334587` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-This project is used by programmers looking to explore the Rust programming language and learn more about it while doing exercises. These exercises are meant to get you comfortable with the language itself and its features.
+  4 packages built:
 
-**Metadata**
-
-* homepage URL: https://rustlings.cool/
-* source URL: https://github.com/rust-lang/rustlings
-* license: MIT
-* platforms: MacOS, Linux
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/334595
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

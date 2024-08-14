@@ -1,17 +1,22 @@
-From: "herberteuler" <herberteuler@users.noreply.github.com>
+From: "yodaldevoid" <yodaldevoid@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] nixosTests.taskchampion-sync-server: init
-Date: Tue, 13 Aug 2024 23:53:14 +0000
-Message-ID: <318892.r2236861474@nixpkgs.nixlore.dev>
-In-Reply-To: <318892@nixpkgs.nixlore.dev>
-References: <318892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ups: run upsmon as non-root user "nutmon" by default
+Date: Wed, 14 Aug 2024 00:05:35 +0000
+Message-ID: <318630.c2287460297@nixpkgs.nixlore.dev>
+In-Reply-To: <318630@nixpkgs.nixlore.dev>
+References: <318630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318892#pullrequestreview-2236861474
-X-GitHub-Login: herberteuler
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318630#issuecomment-2287460297
+X-GitHub-Login: yodaldevoid
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+> @yodaldevoid: Do you have a working config with non-root user?
 
-There seems to be a typo.
+Yes, on stable you can use `lib.mkForce` to force the setting. e.g.
+```
+power.ups.upsmon.settings.RUN_AS_USER = lib.mkForce config.users.users.nutmonitor.name;
+```
+
+After PR is merged, the `lib.mkForce` is no longer needed.

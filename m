@@ -1,17 +1,20 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pymupdf: mark as broken
-Date: Wed, 14 Aug 2024 14:18:11 +0000
-Message-ID: <334318.c2288910732@nixpkgs.nixlore.dev>
-In-Reply-To: <334318@nixpkgs.nixlore.dev>
-References: <334318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.graphrag: 0.2.2 -> 0.3.0
+Date: Wed, 14 Aug 2024 14:24:23 +0000
+Message-ID: <334547.c2288927487@nixpkgs.nixlore.dev>
+In-Reply-To: <334547@nixpkgs.nixlore.dev>
+References: <334547@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334318#issuecomment-2288910732
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334547#issuecomment-2288927487
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If we already have a fix PR which is likely merged soon, we don't need to throw the author a merge conflict into the wheels.
+Result of `nixpkgs-review pr 334547` at b9dba9c0 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Indeed, this makes sense.
+  2 packages built successfully:
+
+- python311Packages.graphrag
+- python312Packages.graphrag

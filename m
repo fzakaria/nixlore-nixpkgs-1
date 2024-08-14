@@ -1,15 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "vifino" <vifino@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] libphonenumber: 8.13.40 -> 8.13.43
-Date: Wed, 14 Aug 2024 02:57:44 +0000
-Message-ID: <328816.merged.1723604264@nixpkgs.nixlore.dev>
-In-Reply-To: <328816@nixpkgs.nixlore.dev>
-References: <328816@nixpkgs.nixlore.dev>
+Subject: Re: homepage-dashboard: Failed to update prerender cache
+Date: Wed, 14 Aug 2024 12:22:18 +0000
+Message-ID: <328621.c2288599553@nixpkgs.nixlore.dev>
+In-Reply-To: <328621@nixpkgs.nixlore.dev>
+References: <328621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328816
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328621#issuecomment-2288599553
+X-GitHub-Login: vifino
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c2285d968a0e7c06428e349cb447706c09bbfe22.
+Hi, I am also affected by this. I only use `settings.title` and `services`, so far from a complex configuration.
+
+I cannot update my config once the initial deployment happened. Restarting does nothing.

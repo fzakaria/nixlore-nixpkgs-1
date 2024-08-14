@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] josh: 23.12.04 -> 24.08.14
-Date: Wed, 14 Aug 2024 10:42:29 +0000
-Message-ID: <334583.r2237792930@nixpkgs.nixlore.dev>
-In-Reply-To: <334583@nixpkgs.nixlore.dev>
-References: <334583@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dvc: fix build
+Date: Wed, 14 Aug 2024 10:42:47 +0000
+Message-ID: <334588.merged.1723632167@nixpkgs.nixlore.dev>
+In-Reply-To: <334588@nixpkgs.nixlore.dev>
+References: <334588@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334583#pullrequestreview-2237792930
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334588
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: alyssais <alyssais@users.noreply.github.com>
+Merged into master as eff9cc9ccb2a219425b71b026d3ce483bd4ffdda.

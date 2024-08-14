@@ -1,17 +1,16 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "benaryorg" <benaryorg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Can not sign with package `qdigidoc` and eID card
-Date: Wed, 14 Aug 2024 10:55:04 +0000
-Message-ID: <334397.c2288442046@nixpkgs.nixlore.dev>
-In-Reply-To: <334397@nixpkgs.nixlore.dev>
-References: <334397@nixpkgs.nixlore.dev>
+Subject: Re: ceph 18.2.4 broken with cryptsetup/dmcrypt
+Date: Wed, 14 Aug 2024 11:13:26 +0000
+Message-ID: <334227.c2288473049@nixpkgs.nixlore.dev>
+In-Reply-To: <334227@nixpkgs.nixlore.dev>
+References: <334227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334397#issuecomment-2288442046
-X-GitHub-Login: flokli
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334227#issuecomment-2288473049
+X-GitHub-Login: benaryorg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@getreu I got a link to https://github.com/open-eid/DigiDoc4-Client/issues/1276, mentioning a workaround.
-
-However it looks like the libdigidocpp changes linked there are not a sufficient fix, so I cannot patch this in nixpkgs, and it for now requires each user to manually set that address and import certificates.
+@nh2 looking at [the current master branch patches](https://github.com/NixOS/nixpkgs/blob/55f73f0566d8db00b8ec108e7351f5fd01e98990/pkgs/tools/filesystems/ceph/default.nix#L323-L344) I do not see the mentioned third patch required to make this work as mentioned in both of my prior comments.
+Am I missing something or was the third patch omitted by mistake?

@@ -1,15 +1,19 @@
 From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python312Packages.beniget: 0.4.1 -> 0.4.2.post1
-Date: Wed, 14 Aug 2024 04:52:15 +0000
-Message-ID: <333208.merged.1723611135@nixpkgs.nixlore.dev>
-In-Reply-To: <333208@nixpkgs.nixlore.dev>
-References: <333208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] casadi: build on darwin
+Date: Wed, 14 Aug 2024 05:01:19 +0000
+Message-ID: <333314.r2237173499@nixpkgs.nixlore.dev>
+In-Reply-To: <333314@nixpkgs.nixlore.dev>
+References: <333314@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333314#pullrequestreview-2237173499
 X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 07cdc1d32e3e7085c8511fbc407aa072ea8cb256.
+Approved.
+
+Changes look good. CI is green now for both Linux architectures, and it was green before the last aarch64-linux commit for x86_64-darwin, and nixpkgs-review was happy as well.
+
+Reviewed-by: doronbehar <doronbehar@users.noreply.github.com>

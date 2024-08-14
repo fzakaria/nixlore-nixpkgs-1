@@ -1,27 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "geraldog" <geraldog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] installShellFiles: rework and add installBin function
-Date: Wed, 14 Aug 2024 01:14:35 +0000
-Message-ID: <332612.rc1716175083@nixpkgs.nixlore.dev>
-In-Reply-To: <332612.rc1716004344@nixpkgs.nixlore.dev>
-References: <332612@nixpkgs.nixlore.dev> <332612.rc1716004344@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add aiosonic and onecache dependency
+Date: Wed, 14 Aug 2024 01:21:20 +0000
+Message-ID: <332808.c2287642465@nixpkgs.nixlore.dev>
+In-Reply-To: <332808@nixpkgs.nixlore.dev>
+References: <332808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332612#discussion_r1716175083
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#issuecomment-2287642465
+X-GitHub-Login: geraldog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/installShellFiles/setup-hook.sh b/pkgs/by-name/in/installShellFiles/setup-hook.sh
-> @@ -233,3 +233,26 @@ installShellCompletion() {
-> [...]
-> +        fi
-> +        local basename
-> +        basename=$(stripHash "$path") # use stripHash in case it's a nix store path
-> +
-> +        local outRoot
-> +        outRoot=${!outputBin:?}
-> +
-> +        install -Dm755 -T "$path" "${outRoot}/bin/$basename" || return
+@gador That's some extensive work you've done. And no, I believe it would put unnecessary burden on maintenance to substitute localhost to 127.0.0.1 automatically, as in my opinion regex patterns tend to be prone to eventual breakage.
 
-Well, this is the same construction on `installManPage`.
+Therefore I would like to keep your contributions as-is and keep the tests disabled for Linux. It's a shame we don't get coverage on Linux just Darwin but in the end this has to be solved package-wide anyway.

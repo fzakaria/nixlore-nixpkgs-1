@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/55] treewide/pkgs: remove 'with lib;'
-Date: Wed, 14 Aug 2024 00:08:59 +0000
-Message-ID: <334470.r2236886286@nixpkgs.nixlore.dev>
-In-Reply-To: <334470@nixpkgs.nixlore.dev>
-References: <334470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ffmpeg: add ilbc options
+Date: Wed, 14 Aug 2024 00:11:15 +0000
+Message-ID: <334478.c2287465453@nixpkgs.nixlore.dev>
+In-Reply-To: <334478@nixpkgs.nixlore.dev>
+References: <334478@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470#pullrequestreview-2236886286
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334478#issuecomment-2287465453
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Let's fix up the [ofBorg eval failures](https://gist.github.com/GrahamcOfBorg/0667c42628d93d563349e7c08c776a15) first, then I'll do the work of reading through it.
+Do you have a use case for this that makes it worth packaging the library for? It seems like one of the many codecs that is basically obsoleted by more modern speech codecs and I’d assume that there aren’t many files in this format lying around (but maybe an application might want to process it with FFmpeg as a library?).

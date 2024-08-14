@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] aider-chat: init at 0.50.0 + python3Packages.pypager: init at 3.0.1
-Date: Wed, 14 Aug 2024 00:09:53 +0000
-Message-ID: <323927.rc1716131033@nixpkgs.nixlore.dev>
-In-Reply-To: <323927.rc1715985321@nixpkgs.nixlore.dev>
-References: <323927@nixpkgs.nixlore.dev> <323927.rc1715985321@nixpkgs.nixlore.dev>
+Date: Wed, 14 Aug 2024 00:10:21 +0000
+Message-ID: <323927.rc1716131330@nixpkgs.nixlore.dev>
+In-Reply-To: <323927.rc1715984222@nixpkgs.nixlore.dev>
+References: <323927@nixpkgs.nixlore.dev> <323927.rc1715984222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323927#discussion_r1716131033
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323927#discussion_r1716131330
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -18,7 +18,5 @@ Content-Transfer-Encoding: 8bit
 > +  lib,
 > +  stdenv,
 > +  python311,
-> +  fetchFromGitHub,
-> +  git,
 
-Fine then can we use `gitMinimal`?
+Fair enough!

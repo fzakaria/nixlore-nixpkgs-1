@@ -1,15 +1,19 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "matrss" <matrss@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] php83Packages.phan: 5.4.4 -> 5.4.5
-Date: Wed, 14 Aug 2024 10:03:41 +0000
-Message-ID: <334544.merged.1723629821@nixpkgs.nixlore.dev>
-In-Reply-To: <334544@nixpkgs.nixlore.dev>
-References: <334544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] getoptions: 3.3.0 -> 3.3.1
+Date: Wed, 14 Aug 2024 10:06:03 +0000
+Message-ID: <334529.r2237720514@nixpkgs.nixlore.dev>
+In-Reply-To: <334529@nixpkgs.nixlore.dev>
+References: <334529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334544
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334529#pullrequestreview-2237720514
+X-GitHub-Login: matrss
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e192ae9b6cc06814f5e043e33c127a79a3e50198.
+Approved.
+
+LGTM, Thanks!
+
+Reviewed-by: matrss <matrss@users.noreply.github.com>

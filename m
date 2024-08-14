@@ -1,15 +1,29 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] postgresqlPackages.postgis: enable tests
-Date: Wed, 14 Aug 2024 20:17:10 +0000
-Message-ID: <331876.c2289796436@nixpkgs.nixlore.dev>
-In-Reply-To: <331876@nixpkgs.nixlore.dev>
-References: <331876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] earlyoom: use upstream systemd service and add proper test
+Date: Wed, 14 Aug 2024 22:24:16 +0000
+Message-ID: <331580.rc1717612953@nixpkgs.nixlore.dev>
+In-Reply-To: <331580.rc1701019369@nixpkgs.nixlore.dev>
+References: <331580@nixpkgs.nixlore.dev> <331580.rc1701019369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331876#issuecomment-2289796436
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331580#discussion_r1717612953
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/NixOS/nixpkgs/pull/332764 has landed in master
+> diff --git a/pkgs/by-name/ea/earlyoom/package.nix b/pkgs/by-name/ea/earlyoom/package.nix
+> @@ -24,22 +23,22 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    installShellFiles
+> -    pandoc
+> -  ];
+> +  nativeBuildInputs = lib.optionals withManpage [ pandoc ];
+>  
+>    makeFlags = [
+>      "VERSION=${finalAttrs.version}"
+> +    "DESTDIR=${placeholder "out"}"
+
+I forgot that PREFIX should not be propagated. Here is another patch sent upstream:
+
+https://github.com/rfjakob/earlyoom/pull/324

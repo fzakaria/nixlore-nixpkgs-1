@@ -1,15 +1,15 @@
 From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] wiki-tui: fix compilation with rust 1.80
-Date: Wed, 14 Aug 2024 09:04:42 +0000
-Message-ID: <334569.r2237577733@nixpkgs.nixlore.dev>
-In-Reply-To: <334569@nixpkgs.nixlore.dev>
-References: <334569@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-melt: fix build for rust 1.80
+Date: Wed, 14 Aug 2024 09:05:11 +0000
+Message-ID: <334556.merged.1723626311@nixpkgs.nixlore.dev>
+In-Reply-To: <334556@nixpkgs.nixlore.dev>
+References: <334556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334569#pullrequestreview-2237577733
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334556
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Formatting changes should be done in an extra commit.
+Merged into master as 6c6d28888bb2f496f8bc9a8730c921f065b8dc7a.

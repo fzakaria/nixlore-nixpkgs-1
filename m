@@ -1,15 +1,17 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rpcs3: 0.0.32-16711-501e9260b -> 0.0.32-16784-03a612487
-Date: Wed, 14 Aug 2024 16:23:53 +0000
-Message-ID: <333368.merged.1723652633@nixpkgs.nixlore.dev>
-In-Reply-To: <333368@nixpkgs.nixlore.dev>
-References: <333368@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] okteto: 2.29.3 -> 2.30.1
+Date: Wed, 14 Aug 2024 16:37:46 +0000
+Message-ID: <333215.r2238689513@nixpkgs.nixlore.dev>
+In-Reply-To: <333215@nixpkgs.nixlore.dev>
+References: <333215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333368
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333215#pullrequestreview-2238689513
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7627268f359127fad99b2761ca16524caa2aa096.
+Approved.
+
+Reviewed-by: donovanglover <donovanglover@users.noreply.github.com>

@@ -1,45 +1,20 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] xfce.xfce4-notifyd: 0.9.4 -> 0.9.6
-Date: Wed, 14 Aug 2024 13:28:45 +0000
-Message-ID: <334618.patch.0da1fedd66f7@nixpkgs.nixlore.dev>
-In-Reply-To: <334618@nixpkgs.nixlore.dev>
-References: <334618@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] matrix-synapse-unwrapped: 1.112.0 -> 1.113.0
+Date: Wed, 14 Aug 2024 13:28:49 +0000
+Message-ID: <334619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334618/commits/0da1fedd66f7688663b208535e30ecf984cc1113
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334619
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://gitlab.xfce.org/apps/xfce4-notifyd/-/compare/xfce4-notifyd-0.9.4...xfce4-notifyd-0.9.6
----
- pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix | 6 ++----
- 1 file changed, 2 insertions(+), 4 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #334420.
 
-diff --git a/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix b/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
-index c7a1f94177e8..1ef2a37f7b8c 100644
---- a/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
-+++ b/pkgs/desktops/xfce/applications/xfce4-notifyd/default.nix
-@@ -17,10 +17,10 @@
- mkXfceDerivation {
-   category = "apps";
-   pname = "xfce4-notifyd";
--  version = "0.9.4";
-+  version = "0.9.6";
-   odd-unstable = false;
- 
--  sha256 = "sha256-oDvP2xE/KvIKl7D5hAwROxhqpli7G/UNd51YCdT7Dv4=";
-+  sha256 = "sha256-TxVz9fUvuS5bl9eq9isalez3/Pro366TGFMBQ2DfIVI=";
- 
-   buildInputs = [
-     dbus
-@@ -37,8 +37,6 @@ mkXfceDerivation {
-     xfconf
-   ];
- 
--  env.NIX_CFLAGS_COMPILE = "-I${glib.dev}/include/gio-unix-2.0";
--
-   configureFlags = [
-     "--enable-dbus-start-daemon"
-     "--enable-sound"
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334619
+base-commit: 011bcfa63a022ddb0890ab87ede4e898a7692800

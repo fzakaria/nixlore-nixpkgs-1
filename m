@@ -1,36 +1,32 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "griffi-gh" <griffi-gh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dvc: fix build
-Date: Wed, 14 Aug 2024 10:06:53 +0000
-Message-ID: <334588.c2288357203@nixpkgs.nixlore.dev>
-In-Reply-To: <334588@nixpkgs.nixlore.dev>
-References: <334588@nixpkgs.nixlore.dev>
+Subject: Package request: ludisavi
+Date: Wed, 14 Aug 2024 10:13:32 +0000
+Message-ID: <334589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334588#issuecomment-2288357203
-X-GitHub-Login: Sigmanificient
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334589
+X-GitHub-Login: griffi-gh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334588` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Project description**
 
-  18 packages built:
+Backup tool for PC game saves
 
-- dvc (python312Packages.dvc)
-- dvc-with-remotes
-- dvc-with-remotes.dist
-- dvc.dist (python312Packages.dvc.dist)
-- python311Packages.dvc
-- python311Packages.dvc-gdrive
-- python311Packages.dvc-gdrive.dist
-- python311Packages.dvc-hdfs
-- python311Packages.dvc-hdfs.dist
-- python311Packages.dvc.dist
-- python311Packages.dvclive
-- python311Packages.dvclive.dist
-- python312Packages.dvc-gdrive
-- python312Packages.dvc-gdrive.dist
-- python312Packages.dvc-hdfs
-- python312Packages.dvc-hdfs.dist
-- python312Packages.dvclive
-- python312Packages.dvclive.dist
+**Metadata**
+
+* homepage URL: https://github.com/mtkennerly/ludusavi
+* source URL: https://github.com/mtkennerly/ludusavi
+* license: mit
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334589

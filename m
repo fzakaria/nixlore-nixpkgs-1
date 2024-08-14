@@ -1,26 +1,25 @@
-From: "mksafavi" <mksafavi@users.noreply.github.com>
+From: "ahydronous" <ahydronous@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Option request: LACT systemd service
-Date: Wed, 14 Aug 2024 15:18:43 +0000
-Message-ID: <317544.c2289094848@nixpkgs.nixlore.dev>
+Date: Wed, 14 Aug 2024 17:23:08 +0000
+Message-ID: <317544.c2289395725@nixpkgs.nixlore.dev>
 In-Reply-To: <317544@nixpkgs.nixlore.dev>
 References: <317544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317544#issuecomment-2289094848
-X-GitHub-Login: mksafavi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317544#issuecomment-2289395725
+X-GitHub-Login: ahydronous
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ahydronous 
-Oh. you're right. 👍
-The config that I sent wasn't enough to autostart the service. I personally only start it manually so I never noticed it. 
-I think overriding the config file isn't necessary. It's only missing the wantedBy argument.
-Could you try this:
+That works!
+Although, since `enable` is true by default, you can get away with the oneliner of `systemd.services.lactd.wantedBy = ["multi-user.target"];`
+
+This brings the total to make LACT work a three-liner:
 ```
+  environment.systemPackages = with pkgs; [ lact ];
   systemd.packages = with pkgs; [ lact ];
-  systemd.services.lactd = {
-    enable = true;
-    wantedBy = [ "multi-user.target" ];
-  };
-  ```
+  systemd.services.lactd.wantedBy = ["multi-user.target"];
+```
+
+Also in case anyone stumbles on this in the future (and perhaps it should even be included in `programs.lact.enable`?), `boot.kernelParams = [ "amdgpu.ppfeaturemask=0xfffd7fff" ];` is needed to unlock voltage and clock control. Alternatively `0xffffffff` can be used, although that featuremask is occasionally reported to cause flickering.

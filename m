@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ovitus" <ovitus@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fetchPypiLegacy: Pass cacert to enable TLS verification when username/password is used
-Date: Wed, 14 Aug 2024 02:22:10 +0000
-Message-ID: <333679.c2287710269@nixpkgs.nixlore.dev>
-In-Reply-To: <333679@nixpkgs.nixlore.dev>
-References: <333679@nixpkgs.nixlore.dev>
+Subject: Re: cannot build cabal-install
+Date: Wed, 14 Aug 2024 02:46:50 +0000
+Message-ID: <333921.c2287731141@nixpkgs.nixlore.dev>
+In-Reply-To: <333921@nixpkgs.nixlore.dev>
+References: <333921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333679#issuecomment-2287710269
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333921#issuecomment-2287731141
+X-GitHub-Login: ovitus
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #334516
+Ok, I'll post about it over there. Thanks for your help!

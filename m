@@ -1,26 +1,15 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "winterqt" <winterqt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/5] yarnInstallHook: init
-Date: Wed, 14 Aug 2024 05:22:36 +0000
-Message-ID: <328544.rc1716324883@nixpkgs.nixlore.dev>
-In-Reply-To: <328544.patch.7783e118afc7@nixpkgs.nixlore.dev>
-References: <328544@nixpkgs.nixlore.dev> <328544.patch.7783e118afc7@nixpkgs.nixlore.dev>
+Date: Wed, 14 Aug 2024 05:25:54 +0000
+Message-ID: <328544.c2287882629@nixpkgs.nixlore.dev>
+In-Reply-To: <328544@nixpkgs.nixlore.dev>
+References: <328544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328544#discussion_r1716324883
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328544#issuecomment-2287882629
+X-GitHub-Login: winterqt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/languages-frameworks/javascript.section.md b/doc/languages-frameworks/javascript.section.md
-> @@ -439,9 +438,15 @@ This script by default runs `yarn --offline build`, and it relies upon the proje
->  - `yarnBuildScript`: Sets a different `yarn --offline` subcommand (defaults to `build`).
->  - `yarnBuildFlags`: Single string list of additional flags to pass the above command, or a Nix list of such additional flags.
->  
-> +#### `yarnInstallHook` arguments {#javascript-yarninstallhook}
-> +
-> +To install the package `yarnInstallHook` uses both `npm` and `yarn` to cleanup project files and dependencies. To disable this phase, you can set `dontYarnInstall = true` or override the `installPhase`. Below is a list of additional `mkDerivation` arguments read by this hook:
-> +
-> +- `dontYarnPrune`: Disables the removal of devDependencies from `node_modules` before installation.
-
-I am still confused regarding this... https://yarnpkg.com/cli/install doesn't mention the word `devDependencies`, or the word prune. It'd also be nice to find a single example where this argument is needed, and explain like that why is that.
+I have no spoons for this, sorry.

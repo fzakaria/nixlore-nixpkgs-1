@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "obi1kenobi" <obi1kenobi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] litmusctl: 1.7.0 -> 1.8.0
-Date: Wed, 14 Aug 2024 19:04:00 +0000
-Message-ID: <334512.merged.1723662240@nixpkgs.nixlore.dev>
-In-Reply-To: <334512@nixpkgs.nixlore.dev>
-References: <334512@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cargo-semver-checks: 0.33.0 -> 0.33.0-unstable-2024-08-04
+Date: Wed, 14 Aug 2024 19:12:33 +0000
+Message-ID: <334394.c2289644688@nixpkgs.nixlore.dev>
+In-Reply-To: <334394@nixpkgs.nixlore.dev>
+References: <334394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334512
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334394#issuecomment-2289644688
+X-GitHub-Login: obi1kenobi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as da4ddb3be94a3b328f146d90462d2fbbfd543ca3.
+The new release has finished building and is live now: https://github.com/obi1kenobi/cargo-semver-checks/releases/tag/v0.34.0

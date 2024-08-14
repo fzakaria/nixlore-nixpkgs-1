@@ -1,17 +1,21 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nzbhydra2: restored tests
-Date: Wed, 14 Aug 2024 07:27:43 +0000
-Message-ID: <333994.c2288039819@nixpkgs.nixlore.dev>
-In-Reply-To: <333994@nixpkgs.nixlore.dev>
-References: <333994@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-ce: init at 7.0.12
+Date: Wed, 14 Aug 2024 08:55:52 +0000
+Message-ID: <333623.rc1716555535@nixpkgs.nixlore.dev>
+In-Reply-To: <333623.rc1715061585@nixpkgs.nixlore.dev>
+References: <333623@nixpkgs.nixlore.dev> <333623.rc1715061585@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333994#issuecomment-2288039819
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333623#discussion_r1716555535
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/by-name/mo/mongodb-ce-bin/package.nix b/pkgs/by-name/mo/mongodb-ce-bin/package.nix
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1903
+I am not sitting the entire day in my GitHub notifications.
+
+We have meta.sourceProvenance to convey whether a package is built from source (the implicit default) or if it is from binary. We don't need to rely on the package name like ArchLinux for that. If a package has only one option, then we don't add another suffix because why should we? Some packages like tensorflow or firefox have two variants because they have different features sets, optimizations or the source variants are hard to maintain (I am looking at you bazel).
+
+If there is not such reason, we should not add a -bin suffix.

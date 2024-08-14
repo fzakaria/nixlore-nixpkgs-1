@@ -1,38 +1,23 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] python312Packages.gradio-pdf: 0.0.11 -> 0.0.13
-Date: Wed, 14 Aug 2024 22:45:24 +0000
-Message-ID: <334719.patch.cf53a50fea9b@nixpkgs.nixlore.dev>
-In-Reply-To: <334719@nixpkgs.nixlore.dev>
-References: <334719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/tests/pleroma: fix timeout
+Date: Wed, 14 Aug 2024 22:48:37 +0000
+Message-ID: <334688.c2290070260@nixpkgs.nixlore.dev>
+In-Reply-To: <334688@nixpkgs.nixlore.dev>
+References: <334688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334719/commits/cf53a50fea9bc7e960698ec444cb1161a2afdfab
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334688#issuecomment-2290070260
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/gradio-pdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+From failed ofborg run:
+https://logs.ofborg.org/?attempt_id=49467058-feb0-420d-9795-7c2ad3cce214&key=nixos%2Fnixpkgs.334688
+```text
+pleroma # ++ cp /nix/store/8ajixz4nnhlf1rrwza0nxgbin8h1azjv-secrets.exs /var/lib/pleroma/secrets.exs
+pleroma # cp: cannot create regular file '/var/lib/pleroma/secrets.exs': No such file or directory
+```
+there might be a race between creating `/var/lib/pleroma`(first run of systemd service) and running `provision-secrets`
 
-diff --git a/pkgs/development/python-modules/gradio-pdf/default.nix b/pkgs/development/python-modules/gradio-pdf/default.nix
-index fc32e80a8c1b..47c175697586 100644
---- a/pkgs/development/python-modules/gradio-pdf/default.nix
-+++ b/pkgs/development/python-modules/gradio-pdf/default.nix
-@@ -11,13 +11,13 @@
- 
- buildPythonPackage rec {
-   pname = "gradio-pdf";
--  version = "0.0.11";
-+  version = "0.0.13";
-   format = "pyproject";
- 
-   src = fetchPypi {
-     pname = "gradio_pdf";
-     inherit version;
--    hash = "sha256-HCfjJdd9DIRqm/dS00xlU9AYGM7U/b3zNo2IgZHtasc=";
-+    hash = "sha256-lxfbQSJavJQSYMGqxG7zmg/XT8V8TU2I3zGiq+B/dnw=";
-   };
- 
-   nativeBuildInputs = [
+Added `pleroma.wait_for_file("/var/lib/pleroma")` before `provision-secrets`

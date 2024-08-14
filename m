@@ -1,29 +1,15 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gensort: init at 1.5
-Date: Wed, 14 Aug 2024 18:08:42 +0000
-Message-ID: <333774.rc1717361125@nixpkgs.nixlore.dev>
-In-Reply-To: <333774.patch.24111b41c55b@nixpkgs.nixlore.dev>
-References: <333774@nixpkgs.nixlore.dev> <333774.patch.24111b41c55b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] buildPython*: Deprecate and remove (buildPython* { ... }).override
+Date: Wed, 14 Aug 2024 18:12:01 +0000
+Message-ID: <333670.c2289509566@nixpkgs.nixlore.dev>
+In-Reply-To: <333670@nixpkgs.nixlore.dev>
+References: <333670@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333774#discussion_r1717361125
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333670#issuecomment-2289509566
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ge/gensort/package.nix b/pkgs/by-name/ge/gensort/package.nix
-> @@ -0,0 +1,57 @@
-> [...]
-> +    pkgs.gcc
-> +    pkgs.zlib
-> +  ];
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +    cd ${name}-${version}
-> +    make CFLAGS="-O3 -Wall -Wno-unused-result -Wno-maybe-uninitialized -Wno-format-security"
-
-```suggestion
-```
-`stdenv` automatically uses the Makefile
+Cc: @FRidh @natsukium

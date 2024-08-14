@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] squawk: 0.28.0 -> 0.29.0
-Date: Wed, 14 Aug 2024 19:12:54 +0000
-Message-ID: <334669.merged.1723662774@nixpkgs.nixlore.dev>
-In-Reply-To: <334669@nixpkgs.nixlore.dev>
-References: <334669@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] basedpyright: 1.15.2 -> 1.16.0
+Date: Wed, 14 Aug 2024 19:12:58 +0000
+Message-ID: <334621.merged.1723662778@nixpkgs.nixlore.dev>
+In-Reply-To: <334621@nixpkgs.nixlore.dev>
+References: <334621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334669
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334621
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 30fdf94ddbc7d49043b5fc9dd21250c44fc9a5b0.
+Merged into master as 406e7f30bf47691107127888d0d5179cea75a242.

@@ -1,28 +1,55 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "rorosen" <rorosen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] hwinfo: fix runtime dependencies
-Date: Wed, 14 Aug 2024 14:22:17 +0000
-Message-ID: <334633.rc1717031113@nixpkgs.nixlore.dev>
-In-Reply-To: <334633.patch.c53178613a94@nixpkgs.nixlore.dev>
-References: <334633@nixpkgs.nixlore.dev> <334633.patch.c53178613a94@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] k3s_1_29: 1.29.6+k3s2 -> 1.29.7+k3s1
+Date: Wed, 14 Aug 2024 14:22:52 +0000
+Message-ID: <334637@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334633#discussion_r1717031113
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334637
+X-GitHub-Login: rorosen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/system/hwinfo/default.nix b/pkgs/tools/system/hwinfo/default.nix
-> @@ -37,15 +42,27 @@ stdenv.mkDerivation rec {
->      substituteInPlace Makefile --replace "/sbin" "/bin" --replace "/usr/" "/"
->      substituteInPlace src/isdn/cdb/Makefile --replace "lex isdn_cdb.lex" "flex isdn_cdb.lex"
->      substituteInPlace hwinfo.pc.in --replace "prefix=/usr" "prefix=$out"
-> +
-> +    # replace absolute paths with relative, we will prefix PATH later
-> +    substituteInPlace src/hd/hd_int.h --replace "/sbin/" ""
-> +    substituteInPlace src/hd/hd_int.h --replace "/usr/bin/" ""
+https://github.com/k3s-io/k3s/releases/tag/v1.29.7%2Bk3s1
 
-```suggestion
-    substituteInPlace src/hd/hd_int.h \
-      --replace-fail "/sbin/" "" --replace-fail "/usr/bin/" ""
-```
+## Description of changes
+
+1 package updated:
+k3s_1_29 (1.29.6+k3s2 → 1.29.7+k3s1)
+
+1 package built:
+k3s_1_29
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334637
+base-commit: a6bd8a34f5222d5754ea1f533659e20103f54dc1

@@ -1,15 +1,15 @@
-From: "BANanaD3V" <BANanaD3V@users.noreply.github.com>
+From: "IogaMaster" <IogaMaster@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] cloak-pt: init at 2.9.0
-Date: Wed, 14 Aug 2024 09:22:11 +0000
-Message-ID: <294662.c2288270530@nixpkgs.nixlore.dev>
+Date: Wed, 14 Aug 2024 17:54:25 +0000
+Message-ID: <294662.c2289477453@nixpkgs.nixlore.dev>
 In-Reply-To: <294662@nixpkgs.nixlore.dev>
 References: <294662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294662#issuecomment-2288270530
-X-GitHub-Login: BANanaD3V
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/294662#issuecomment-2289477453
+X-GitHub-Login: IogaMaster
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@IogaMaster may we merge?
+I don't have merge rights, and I dont think merge bot does any but r-ryantm prs

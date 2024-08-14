@@ -1,35 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] bilibili: refactor
-Date: Wed, 14 Aug 2024 16:58:04 +0000
-Message-ID: <332733.rc1717271713@nixpkgs.nixlore.dev>
-In-Reply-To: <332733.patch.c671a808fedf@nixpkgs.nixlore.dev>
-References: <332733@nixpkgs.nixlore.dev> <332733.patch.c671a808fedf@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustup: 1.26.0 -> 1.27.1
+Date: Wed, 14 Aug 2024 17:12:28 +0000
+Message-ID: <332809.c2289359448@nixpkgs.nixlore.dev>
+In-Reply-To: <332809@nixpkgs.nixlore.dev>
+References: <332809@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332733#discussion_r1717271713
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332809#issuecomment-2289359448
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/bi/bilibili/package.nix b/pkgs/by-name/bi/bilibili/package.nix
-> @@ -1,26 +1,33 @@
-> [...]
->    unpackPhase = ''
-> -    runHook preUnpack
-> -
-> -    ar x $src
-> -    tar -I ${zstd}/bin/zstd -xvf data.tar.zst
-> -
-> -    runHook postUnpack
-> +    ${dpkg}/bin/dpkg -x $src ./
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-```suggestion
-    runHook preUnpack
-    
-    ${dpkg}/bin/dpkg -x $src ./
-    
-    runHook postUnpack
-```
-
-Minor thing, but it's a good idea to add the `pre`/`post` hooks when overriding phases.
+https://discourse.nixos.org/t/why-is-rustup-1-26-the-newest-available-version-of-rustup/50605/2

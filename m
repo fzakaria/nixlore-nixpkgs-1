@@ -1,48 +1,80 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] rustlings: init at 6.2.0
-Date: Wed, 14 Aug 2024 12:34:04 +0000
-Message-ID: <334610@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] rustlings: init at 6.2.0
+Date: Wed, 14 Aug 2024 12:34:05 +0000
+Message-ID: <334610.patch.bc9cbcde0ec2@nixpkgs.nixlore.dev>
+In-Reply-To: <334610@nixpkgs.nixlore.dev>
+References: <334610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334610
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334610/commits/bc9cbcde0ec2d8086422c46e7904537270c39d50
 X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Closes  #334595
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ru/rustlings/package.nix | 55 +++++++++++++++++++++++++++
+ 1 file changed, 55 insertions(+)
+ create mode 100644 pkgs/by-name/ru/rustlings/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334610
-base-commit: 84e77f1c87a0c8d1a6382231165442f74b561a9c
+diff --git a/pkgs/by-name/ru/rustlings/package.nix b/pkgs/by-name/ru/rustlings/package.nix
+new file mode 100644
+index 000000000000..1d2e83b9739f
+--- /dev/null
++++ b/pkgs/by-name/ru/rustlings/package.nix
+@@ -0,0 +1,55 @@
++{
++  lib,
++  rustPlatform,
++  fetchFromGitHub,
++  pkg-config,
++  cargo,
++  rustc,
++  clippy,
++  makeWrapper,
++}:
++let
++  pname = "rustlings";
++  version = "6.2.0";
++in
++rustPlatform.buildRustPackage {
++  inherit pname version;
++  src = fetchFromGitHub {
++    owner = "rust-lang";
++    repo = "rustlings";
++    rev = "v${version}";
++    hash = "sha256-BVmiMIIx8YEO57FO0ZpsCQcim68mn7NHpAOO86dZqlI=";
++  };
++
++  cargoHash = "sha256-ZupwPw/bfeN+s7IWXbY21K/ODXSaYef+IDDpBVCi3Ek=";
++
++  # Disabled test that does not work well in an isolated environment
++  checkFlags = [
++    "--skip=run_compilation_success"
++    "--skip=run_test_success"
++  ];
++
++  nativeBuildInputs = [
++    pkg-config
++    makeWrapper
++  ];
++
++  postFixup = ''
++    wrapProgram $out/bin/rustlings --suffix PATH : ${
++      lib.makeBinPath [
++        cargo
++        rustc
++        clippy
++      ]
++    }
++  '';
++
++  meta = {
++    description = "Explore the Rust programming language and learn more about it while doing exercises";
++    homepage = "https://rustlings.cool/";
++    changelog = "https://github.com/rust-lang/rustlings/releases";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
++    mainProgram = "rustlings";
++  };
++}

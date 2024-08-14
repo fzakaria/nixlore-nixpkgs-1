@@ -1,12 +1,12 @@
 From: "Alyssa Ross" <hi@alyssa.is>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] linux_testing: 6.11-rc2 -> 6.11-rc3
-Date: Wed, 14 Aug 2024 13:21:51 +0000
-Message-ID: <334617.patch.8171cae3587c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] linux_6_6: 6.6.45 -> 6.6.46
+Date: Wed, 14 Aug 2024 13:21:52 +0000
+Message-ID: <334617.patch.2614d49974d8@nixpkgs.nixlore.dev>
 In-Reply-To: <334617@nixpkgs.nixlore.dev>
 References: <334617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334617/commits/8171cae3587c3b631cfabc75f1dd25b68f48a5bb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334617/commits/2614d49974d8e5765ed2e8a419edd237785ed722
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -17,16 +17,17 @@ Content-Transfer-Encoding: 8bit
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/kernels-org.json b/pkgs/os-specific/linux/kernel/kernels-org.json
-index b28f208bcf31..259b0c8035f7 100644
+index 259b0c8035f7..9b022fb15bcd 100644
 --- a/pkgs/os-specific/linux/kernel/kernels-org.json
 +++ b/pkgs/os-specific/linux/kernel/kernels-org.json
-@@ -1,7 +1,7 @@
- {
-     "testing": {
--        "version": "6.11-rc2",
--        "hash": "sha256:1ssw0cfzssczykg47gvvnpkzk2nvq3sl258nvxgypk3an1xc4xzs"
-+        "version": "6.11-rc3",
-+        "hash": "sha256:12434r4y6gwjykwbjzp2chqlkdvl8449a9mrhn3wlr6ixazfg9fm"
+@@ -24,8 +24,8 @@
+         "hash": "sha256:0c7bhb31hpbbw1is1ykppk9lm0x025yyd4hrmlg1s6yg75rxqkal"
      },
-     "6.1": {
-         "version": "6.1.104",
+     "6.6": {
+-        "version": "6.6.45",
+-        "hash": "sha256:0ygiqh4zdg9ndqgyv9fiv4h0cgmgxa7ff28nkjas1r370wjfs6qj"
++        "version": "6.6.46",
++        "hash": "sha256:1wj5vn8dj0ln85n1xr5xi0hw35zpirm254fsxr6diiyrjqir6bq5"
+     },
+     "6.8": {
+         "version": "6.8.12",

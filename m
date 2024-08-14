@@ -1,40 +1,33 @@
-From: "Ayman Bagabas" <ayman.bagabas@gmail.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] bazarr: allow overriding package in module
-Date: Wed, 14 Aug 2024 02:52:50 +0000
-Message-ID: <334521.patch.762a9d42a10f@nixpkgs.nixlore.dev>
-In-Reply-To: <334521@nixpkgs.nixlore.dev>
-References: <334521@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: Fix build by fully vendoring old cryptography version nix files.
+Date: Wed, 14 Aug 2024 02:54:27 +0000
+Message-ID: <334286.rc1716246096@nixpkgs.nixlore.dev>
+In-Reply-To: <334286.patch.36459caf6823@nixpkgs.nixlore.dev>
+References: <334286@nixpkgs.nixlore.dev> <334286.patch.36459caf6823@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334521/commits/762a9d42a10f6dd135b39af68f817c4ab140b743
-X-GitHub-Login: aymanbagabas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334286#discussion_r1716246096
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/bazarr.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+> @@ -201,35 +203,7 @@ let
+> [...]
+> -          ./python-cryptography-Cherry-pick-fix-for-CVE-2023-49083-on-cryptography-40.patch
+> -        ];
+> -
+> -        # Tests would require overriding `cryptography-vectors`, which is not currently
+> -        # possible/desired, see: https://github.com/NixOS/nixpkgs/pull/281858#pullrequestreview-1841421866
+> -        doCheck = false;
+> -      });
+> +      cryptography = self.cryptography_40;
 
-diff --git a/nixos/modules/services/misc/bazarr.nix b/nixos/modules/services/misc/bazarr.nix
-index e81b5d2b736e..0bf326a19386 100644
---- a/nixos/modules/services/misc/bazarr.nix
-+++ b/nixos/modules/services/misc/bazarr.nix
-@@ -7,6 +7,8 @@ in
-     services.bazarr = {
-       enable = lib.mkEnableOption "bazarr, a subtitle manager for Sonarr and Radarr";
- 
-+      package = lib.mkPackageOption pkgs "bazarr" { };
-+
-       openFirewall = lib.mkOption {
-         type = lib.types.bool;
-         default = false;
-@@ -46,7 +48,7 @@ in
-         StateDirectory = "bazarr";
-         SyslogIdentifier = "bazarr";
-         ExecStart = pkgs.writeShellScript "start-bazarr" ''
--          ${pkgs.bazarr}/bin/bazarr \
-+          ${cfg.package}/bin/bazarr \
-             --config '/var/lib/${StateDirectory}' \
-             --port ${toString cfg.listenPort} \
-             --no-update True
+Why not just call the package from here?
+
+```
+cryptography = self.callPackage ./cryptography.nix {};
+```
+
+And with my Python maintainer hat on: I really don't want an old cryptography package in the python package set. People will ignore the warnings and reuse it not matter what. Comments do not help and there are too many PRs touching python packages to gatekeep this properly.

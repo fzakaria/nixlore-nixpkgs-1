@@ -1,54 +1,163 @@
-From: "litchipi" <litchipi@users.noreply.github.com>
+From: "Litchi Pi" <litchi.pi@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] ifm-web: init at 4.0.2
-Date: Wed, 14 Aug 2024 07:37:07 +0000
-Message-ID: <334559@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] ifm-web: init at 4.0.2
+Date: Wed, 14 Aug 2024 07:37:08 +0000
+Message-ID: <334559.patch.ef03964b9274@nixpkgs.nixlore.dev>
+In-Reply-To: <334559@nixpkgs.nixlore.dev>
+References: <334559@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334559
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334559/commits/ef03964b9274afcc858ffbed0e50e55ee8c1226c
 X-GitHub-Login: litchipi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Context: https://github.com/NixOS/nixpkgs/pull/328205#pullrequestreview-2236375650
-
-Create a proper package for `ifm`, with the name `ifm-web` as ifm was already taken.
-Allows for more meta informations, as well as licensing
-
-Also creates a serve script, that allowed to greatly improve the module serving script.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Litchi Pi <litchi.pi@proton.me>
 ---
+ .../manual/release-notes/rl-2411.section.md   |  2 +-
+ nixos/modules/services/web-apps/ifm.nix       | 30 ++++------
+ pkgs/by-name/if/ifm-web/package.nix           | 55 +++++++++++++++++++
+ 3 files changed, 67 insertions(+), 20 deletions(-)
+ create mode 100644 pkgs/by-name/if/ifm-web/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334559
-base-commit: 33eb787a58ace630f7f6b20f21e536b23aab6d60
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 702d33d38899..042cfaa20d88 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -79,7 +79,7 @@
+ 
+ - [Misskey](https://misskey-hub.net/en/), an interplanetary microblogging platform. Available as [services.misskey](options.html#opt-services.misskey).
+ 
+-- [Improved File Manager](https://github.com/misterunknown/ifm), or IFM, a single-file web-based file manager.
++- [Improved File Manager](https://github.com/misterunknown/ifm), or IFM, a single-file web-based file manager. Available as [services.ifm](options.html#opt-services.ifm.enable)
+ 
+ - [OpenGFW](https://github.com/apernet/OpenGFW), an implementation of the Great Firewall on Linux. Available as [services.opengfw](#opt-services.opengfw.enable).
+ 
+diff --git a/nixos/modules/services/web-apps/ifm.nix b/nixos/modules/services/web-apps/ifm.nix
+index d5621866a9a3..747a7469cd92 100644
+--- a/nixos/modules/services/web-apps/ifm.nix
++++ b/nixos/modules/services/web-apps/ifm.nix
+@@ -1,21 +1,19 @@
+-{ config, lib, pkgs, ...}:
++{
++  config,
++  lib,
++  pkgs,
++  ...
++}:
+ let
+   cfg = config.services.ifm;
+-
+-  version = "4.0.2";
+-  src = pkgs.fetchurl {
+-    url = "https://github.com/misterunknown/ifm/releases/download/v${version}/cdn.ifm.php";
+-    hash = "sha256-37WbRM6D7JGmd//06zMhxMGIh8ioY8vRUmxX4OHgqBE=";
+-  };
+-
+-  php = pkgs.php83;
+-in {
++in
++{
+   options.services.ifm = {
+     enable = lib.mkEnableOption ''
+       Improved file manager, a single-file web-based filemanager
+ 
+       Lightweight and minimal, served using PHP's built-in server
+-  '';
++    '';
+ 
+     dataDir = lib.mkOption {
+       type = lib.types.str;
+@@ -37,7 +35,7 @@ in {
+ 
+     settings = lib.mkOption {
+       type = with lib.types; attrsOf anything;
+-      default = {};
++      default = { };
+       description = ''
+         Configuration of the IFM service.
+ 
+@@ -58,21 +56,15 @@ in {
+       wantedBy = [ "multi-user.target" ];
+ 
+       environment = {
+-        IFM_ROOT_DIR = "/data";
+       } // (builtins.mapAttrs (_: val: toString val) cfg.settings);
+ 
+-      script = ''
+-        mkdir -p /tmp/ifm
+-        ln -s ${src} /tmp/ifm/index.php
+-        ${lib.getExe php} -S ${cfg.listenAddress}:${builtins.toString cfg.port} -t /tmp/ifm
+-      '';
+-
+       serviceConfig = {
+         DynamicUser = true;
+         User = "ifm";
+         StandardOutput = "journal";
+         BindPaths = "${cfg.dataDir}:/data";
+         PrivateTmp = true;
++        ExecStart = "${lib.getExe pkgs.ifm-web} ${lib.escapeShellArg cfg.listenAddress} ${builtins.toString cfg.port} /data";
+       };
+     };
+   };
+diff --git a/pkgs/by-name/if/ifm-web/package.nix b/pkgs/by-name/if/ifm-web/package.nix
+new file mode 100644
+index 000000000000..330334cb4284
+--- /dev/null
++++ b/pkgs/by-name/if/ifm-web/package.nix
+@@ -0,0 +1,55 @@
++{
++  fetchurl,
++  stdenv,
++  lib,
++  php83,
++  writeShellScript,
++  nixosTests,
++}:
++let
++  version = "4.0.2";
++  src = fetchurl {
++    url = "https://github.com/misterunknown/ifm/releases/download/v${version}/cdn.ifm.php";
++    hash = "sha256-37WbRM6D7JGmd//06zMhxMGIh8ioY8vRUmxX4OHgqBE=";
++  };
++
++  serve_script = writeShellScript "ifm-serve" ''
++    if [ $# -ne 3 ]; then
++      echo "Usage: $0 <listen address> <port> <data directory>";
++      exit 1;
++    fi
++
++    SERVE_DIR=$(dirname "$0")/../php/
++    IFM_ROOT_DIR="$3" ${lib.getExe php83} -S "$1:$2" -t "$SERVE_DIR"
++  '';
++in
++stdenv.mkDerivation {
++  pname = "ifm";
++  inherit version src;
++
++  dontUnpack = true;
++
++  installPhase = ''
++    runHook preInstall
++    mkdir -p $out/bin $out/php
++    cp $src $out/php/index.php
++    cp ${serve_script} $out/bin/ifm
++    runHook postInstall
++  '';
++
++  passthru.tests = {
++    inherit (nixosTests) ifm;
++  };
++
++  meta = {
++    description = "Improved File Manager, a single-file web-based filemanager";
++    longDescription = ''
++      The IFM is a web-based filemanager, which comes as a single file solution using HTML5, CSS3, JavaScript and PHP.
++    '';
++    homepage = "https://github.com/misterunknown/ifm";
++    changelog = "https://github.com/misterunknown/ifm/releases/tag/v${version}";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ litchipi ];
++    mainProgram = "ifm";
++  };
++}

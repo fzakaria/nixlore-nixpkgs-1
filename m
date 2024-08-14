@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "knl" <knl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/pr-tracker: init module
-Date: Wed, 14 Aug 2024 08:11:23 +0000
-Message-ID: <334482.r2237451273@nixpkgs.nixlore.dev>
-In-Reply-To: <334482@nixpkgs.nixlore.dev>
-References: <334482@nixpkgs.nixlore.dev>
+Subject: Re: `openssh_hnpWithKerberos` is broken after 9.8p1 upgrade
+Date: Wed, 14 Aug 2024 08:51:11 +0000
+Message-ID: <334154.c2288209540@nixpkgs.nixlore.dev>
+In-Reply-To: <334154@nixpkgs.nixlore.dev>
+References: <334154@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334482#pullrequestreview-2237451273
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334154#issuecomment-2288209540
+X-GitHub-Login: knl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+I'm now trying to fix this upstream, in freebsd ports, where we pull hpn patches from.

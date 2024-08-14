@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "stigtsp" <stigtsp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] golangci-lint: 1.59.1 -> 1.60.1
-Date: Wed, 14 Aug 2024 11:37:47 +0000
-Message-ID: <334546.merged.1723635467@nixpkgs.nixlore.dev>
-In-Reply-To: <334546@nixpkgs.nixlore.dev>
-References: <334546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yamlscript: 0.1.69 -> 0.1.71
+Date: Wed, 14 Aug 2024 11:38:01 +0000
+Message-ID: <334359.merged.1723635481@nixpkgs.nixlore.dev>
+In-Reply-To: <334359@nixpkgs.nixlore.dev>
+References: <334359@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334546
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334359
+X-GitHub-Login: stigtsp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b2b18c9a1afed54d7475f964a260c0a43b0c9b2e.
+Merged into master as 1b32829cb3d212794ccc9ff5ff84d9ed20922ed8.

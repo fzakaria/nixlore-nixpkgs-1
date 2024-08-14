@@ -1,49 +1,109 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "Lin Jian" <me@linj.tech>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] emacsPackages.notdeft: make the native binary overridable
-Date: Wed, 14 Aug 2024 16:53:32 +0000
-Message-ID: <334663@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] emacsPackages.notdeft: make the native binary overridable
+Date: Wed, 14 Aug 2024 16:53:33 +0000
+Message-ID: <334663.patch.6d0653579f7c@nixpkgs.nixlore.dev>
+In-Reply-To: <334663@nixpkgs.nixlore.dev>
+References: <334663@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334663
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334663/commits/6d0653579f7c31c91e473761aa1d86ee02a14687
 X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Please see commit messages for more info.
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Without this patch, users cannot override the source of the native
+binary notdeft-xapian.  This patch fixes that issue by rewriting
+notdeft as a single derivation.
 ---
+ .../manual-packages/notdeft/package.nix       | 57 +++++++------------
+ 1 file changed, 19 insertions(+), 38 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334663
-base-commit: e23c9918ed3e75a2f5aefea64b217253485eaca5
+diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/notdeft/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/notdeft/package.nix
+index 324db6dede1f..f1772ac0a404 100644
+--- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/notdeft/package.nix
++++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/notdeft/package.nix
+@@ -16,7 +16,7 @@
+   withIvy ? false,
+ }:
+ 
+-let
++melpaBuild {
+   pname = "notdeft";
+   version = "0-unstable-2021-12-04";
+ 
+@@ -27,47 +27,12 @@ let
+     hash = "sha256-LMMLJFVpmoE/y3MqrgY2fmsehmzk6TkLsVoHmFUxiSw=";
+   };
+ 
+-  # Xapian bindings for NotDeft
+-  notdeft-xapian = stdenv.mkDerivation {
+-    pname = "notdeft-xapian";
+-    inherit version src;
+-
+-    strictDeps = true;
+-
+-    nativeBuildInputs = [ pkg-config ];
+-
+-    buildInputs = [
+-      tclap
+-      xapian
+-    ];
+-
+-    buildPhase = ''
+-      runHook preBuild
+-
+-      $CXX -std=c++11 -o notdeft-xapian xapian/notdeft-xapian.cc -lxapian
+-
+-      runHook postBuild
+-    '';
+-
+-    installPhase = ''
+-      runHook preInstall
+-
+-      mkdir -p $out/bin
+-      cp notdeft-xapian $out/bin
+-
+-      runHook postInstall
+-    '';
+-  };
+-in
+-melpaBuild {
+-  inherit pname version src;
+-
+   packageRequires = lib.optional withHydra hydra ++ lib.optional withIvy ivy;
+ 
+   postPatch = ''
+     substituteInPlace notdeft-xapian.el \
+       --replace 'defcustom notdeft-xapian-program nil' \
+-                "defcustom notdeft-xapian-program \"${notdeft-xapian}/bin/notdeft-xapian\""
++                "defcustom notdeft-xapian-program \"$out/bin/notdeft-xapian\""
+   '';
+ 
+   files = ''
+@@ -77,8 +42,24 @@ melpaBuild {
+      ${lib.optionalString withIvy ''"extras/notdeft-ivy.el"''})
+   '';
+ 
++  strictDeps = true;
++
++  nativeBuildInputs = [ pkg-config ];
++
++  buildInputs = [
++    tclap
++    xapian
++  ];
++
++  preBuild = ''
++    $CXX -std=c++11 -o notdeft-xapian xapian/notdeft-xapian.cc -lxapian
++  '';
++
++  preInstall = ''
++    install -D --target-directory=$out/bin source/notdeft-xapian
++  '';
++
+   passthru = {
+-    inherit notdeft-xapian;
+     updateScript = unstableGitUpdater { hardcodeZeroVersion = true; };
+   };
+ 

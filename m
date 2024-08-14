@@ -1,16 +1,33 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] matrix-synapse-unwrapped: 1.112.0 -> 1.113.0
-Date: Wed, 14 Aug 2024 13:28:50 +0000
-Message-ID: <334420.c2288748126@nixpkgs.nixlore.dev>
-In-Reply-To: <334420@nixpkgs.nixlore.dev>
-References: <334420@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] yubihsm-shell: fix linking to pcsclite.h
+Date: Wed, 14 Aug 2024 13:29:50 +0000
+Message-ID: <334216.c2288751863@nixpkgs.nixlore.dev>
+In-Reply-To: <334216@nixpkgs.nixlore.dev>
+References: <334216@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334420#issuecomment-2288748126
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334216#issuecomment-2288751863
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #334619
+I think that's a good call. I did manage to make this work by patching the `pcsclite` package to manually fiddle the pkgconfig file, but that doesn't feel like a better route...
+
+```diff
+diff --git a/pkgs/tools/security/pcsclite/default.nix b/pkgs/tools/security/pcsclite/default.nix
+index eedec6b239fd..82f79202181d 100644
+--- a/pkgs/tools/security/pcsclite/default.nix
++++ b/pkgs/tools/security/pcsclite/default.nix
+@@ -85,6 +85,10 @@ stdenv.mkDerivation (finalAttrs: {
+     moveToOutput bin/pcsc-spy "$dev"
+   '';
+ 
++  postFixup = ''
++    sed -i "/^includedir=/s|=''${dev}/include|=''${dev}/include/PCSC|" $dev/lib/pkgconfig/libpcsclite.pc
++  '';
++
+   nativeBuildInputs = [
+     meson
+     ninja
+```

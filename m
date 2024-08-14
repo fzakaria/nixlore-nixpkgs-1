@@ -1,30 +1,32 @@
-From: "OPNA2608" <opna2608@protonmail.com>
+From: "TomaSajt" <TomaSajt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rcu: Properly keep src alive
-Date: Wed, 14 Aug 2024 17:50:55 +0000
-Message-ID: <334678.patch.5aa8ddf7e526@nixpkgs.nixlore.dev>
-In-Reply-To: <334678@nixpkgs.nixlore.dev>
-References: <334678@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pdf-sign: Fix program name in help text
+Date: Wed, 14 Aug 2024 17:53:07 +0000
+Message-ID: <334657.r2238851027@nixpkgs.nixlore.dev>
+In-Reply-To: <334657@nixpkgs.nixlore.dev>
+References: <334657@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334678/commits/5aa8ddf7e52637c7cb997e76818c94afb4bce274
-X-GitHub-Login: OPNA2608
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334657#pullrequestreview-2238851027
+X-GitHub-Login: TomaSajt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/rc/rcu/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+Thanks for creating this PR, I didn't catch that the help menu was wrong.
 
-diff --git a/pkgs/by-name/rc/rcu/package.nix b/pkgs/by-name/rc/rcu/package.nix
-index ea319d0d8b19..d792eee00af3 100644
---- a/pkgs/by-name/rc/rcu/package.nix
-+++ b/pkgs/by-name/rc/rcu/package.nix
-@@ -27,6 +27,7 @@ python3Packages.buildPythonApplication rec {
-   in runCommand "${src-tarball.name}-unpacked" {} ''
-     gunzip -ck ${src-tarball} | tar -xvf-
-     mv rcu $out
-+    ln -s ${src-tarball} $out/src
-   '';
- 
-   patches = [
+Your solution uses `sed`, however I think that using `substituteInPlace` with `--replace-fail` is a bit better, since it will fail if there's nothing to substitute.
+
+```
+substituteInPlace $exe \
+  --replace-fail "ArgumentParser(" "ArgumentParser(prog='$exe',"
+```
+
+something like this should work.
+
+---
+
+Another solution would be to keep the unwrapped scripts in a different directory, so that they can have the same name, thus not messing up the displayed name.
+
+---
+
+Also, please add a comment into the script saying why we're doing this replacement.

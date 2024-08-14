@@ -1,53 +1,109 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "Bryan Lai" <bryanlais@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-melt: fix build for rust 1.80
-Date: Wed, 14 Aug 2024 06:58:01 +0000
-Message-ID: <334556@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-melt: fix build for rust 1.80
+Date: Wed, 14 Aug 2024 06:58:02 +0000
+Message-ID: <334556.patch.1d28ed3c3ad3@nixpkgs.nixlore.dev>
+In-Reply-To: <334556@nixpkgs.nixlore.dev>
+References: <334556@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334556
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334556/commits/1d28ed3c3ad38590ff4d9cd99cd25b9339a498e8
 X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-`cargo update time` to fix build for rust 1.80. See:
-- https://github.com/NixOS/nixpkgs/issues/332957
-- https://github.com/nix-community/nix-melt/pull/195
-
-The upstream patch linked here does not apply cleanly on top of `v0.1.2` so I have opted to vendor a patch for the moment.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [x] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../0001-fix-build-for-rust-1.80.patch        | 66 +++++++++++++++++++
+ pkgs/tools/nix/nix-melt/default.nix           |  6 +-
+ 2 files changed, 71 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/tools/nix/nix-melt/0001-fix-build-for-rust-1.80.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334556
-base-commit: 187f4f0739fa9f32ca6ef05c9239509abca68c3a
+diff --git a/pkgs/tools/nix/nix-melt/0001-fix-build-for-rust-1.80.patch b/pkgs/tools/nix/nix-melt/0001-fix-build-for-rust-1.80.patch
+new file mode 100644
+index 000000000000..a88a5ef14a97
+--- /dev/null
++++ b/pkgs/tools/nix/nix-melt/0001-fix-build-for-rust-1.80.patch
+@@ -0,0 +1,66 @@
++From 472d60ff5d0f7e1cbfe4ec92cf7e985eefb68a92 Mon Sep 17 00:00:00 2001
++From: Bryan Lai <bryanlais@gmail.com>
++Date: Wed, 14 Aug 2024 14:23:10 +0800
++Subject: [PATCH] deps: bump `time`, fix build for rust 1.80
++
++---
++ Cargo.lock | 22 ++++++++++++++++------
++ 1 file changed, 16 insertions(+), 6 deletions(-)
++
++diff --git a/Cargo.lock b/Cargo.lock
++index 5bd0f35..dabe0d1 100644
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -372,6 +372,15 @@ dependencies = [
++  "syn 1.0.109",
++ ]
++ 
+++[[package]]
+++name = "deranged"
+++version = "0.3.11"
+++source = "registry+https://github.com/rust-lang/crates.io-index"
+++checksum = "b42b6fa04a440b495c8b04d0e71b707c585f83cb9cb28cf8cd0d976c315e31b4"
+++dependencies = [
+++ "serde",
+++]
+++
++ [[package]]
++ name = "errno"
++ version = "0.3.1"
++@@ -1041,10 +1050,11 @@ dependencies = [
++ 
++ [[package]]
++ name = "time"
++-version = "0.3.20"
+++version = "0.3.26"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "cd0cbfecb4d19b5ea75bb31ad904eb5b9fa13f21079c3b92017ebdf4999a5890"
+++checksum = "a79d09ac6b08c1ab3906a2f7cc2e81a0e27c7ae89c63812df75e52bef0751e07"
++ dependencies = [
+++ "deranged",
++  "itoa",
++  "libc",
++  "num_threads",
++@@ -1055,15 +1065,15 @@ dependencies = [
++ 
++ [[package]]
++ name = "time-core"
++-version = "0.1.0"
+++version = "0.1.1"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "2e153e1f1acaef8acc537e68b44906d2db6436e2b35ac2c6b42640fff91f00fd"
+++checksum = "7300fbefb4dadc1af235a9cef3737cea692a9d97e1b9cbcd4ebdae6f8868e6fb"
++ 
++ [[package]]
++ name = "time-macros"
++-version = "0.2.8"
+++version = "0.2.12"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "fd80a657e71da814b8e5d60d3374fc6d35045062245d80224748ae522dd76f36"
+++checksum = "75c65469ed6b3a4809d987a41eb1dc918e9bc1d92211cbad7ae82931846f7451"
++ dependencies = [
++  "time-core",
++ ]
++-- 
++2.45.2
++
+diff --git a/pkgs/tools/nix/nix-melt/default.nix b/pkgs/tools/nix/nix-melt/default.nix
+index 3371eaf82fea..b88246b4f304 100644
+--- a/pkgs/tools/nix/nix-melt/default.nix
++++ b/pkgs/tools/nix/nix-melt/default.nix
+@@ -15,7 +15,11 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-5V9sPbBb9t4B6yiLrYF+hx6YokGDH6+UsVQBhgqxMbY=";
+   };
+ 
+-  cargoHash = "sha256-yBoaLqynvYC9ebC0zjd2FmSSd53xzn4ralihtCFubAw=";
++  cargoPatches = [
++    ./0001-fix-build-for-rust-1.80.patch
++  ];
++
++  cargoHash = "sha256-SzBsSr8bpzhc0GIcTkm9LZgJ66LEBe3QA8I7NdaJ0T8=";
+ 
+   nativeBuildInputs = [
+     installShellFiles

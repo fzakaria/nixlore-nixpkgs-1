@@ -1,33 +1,25 @@
-From: "adisbladis" <adisbladis@users.noreply.github.com>
+From: "codgician" <codgician@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] importNpmLock.buildNodeModules: init
-Date: Tue, 13 Aug 2024 23:54:35 +0000
-Message-ID: <333137.rc1716117169@nixpkgs.nixlore.dev>
-In-Reply-To: <333137.rc1716077796@nixpkgs.nixlore.dev>
-References: <333137@nixpkgs.nixlore.dev> <333137.rc1716077796@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] nixos/azure: add Gen 2 VM, aarch64 and accelerated networking support
+Date: Wed, 14 Aug 2024 00:21:56 +0000
+Message-ID: <333508.rc1716138164@nixpkgs.nixlore.dev>
+In-Reply-To: <333508.rc1715454842@nixpkgs.nixlore.dev>
+References: <333508@nixpkgs.nixlore.dev> <333508.rc1715454842@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333137#discussion_r1716117169
-X-GitHub-Login: adisbladis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333508#discussion_r1716138164
+X-GitHub-Login: codgician
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/node/import-npm-lock/default.nix b/pkgs/build-support/node/import-npm-lock/default.nix
-> @@ -127,8 +127,54 @@ in
-> [...]
-> +    in
-> +    { npmRoot ? null
-> +    , package ? importJSON (npmRoot + "/package.json")
-> +    , packageLock ? importJSON (npmRoot + "/package-lock.json")
-> +    , nodejs
-> +    , ...
-> +    }@attrs:
-> +    stdenv.mkDerivation (cleanAttrs attrs // {
+> diff --git a/nixos/modules/virtualisation/azure-common.nix b/nixos/modules/virtualisation/azure-common.nix
+> @@ -1,67 +1,88 @@
+> -{ lib, pkgs, ... }:
+> +{ config, lib, pkgs, ... }:
+>  
+>  with lib;
+> +let
+> +  cfg = config.virtualisation.azure;
+> +  mlxDrivers = [ "mlx4_en" "mlx4_core" "mlx5_core" ];
 
-`derivationArgs` is indeed nicer, but makes for a little bit more awkward code because of ordering.
-
-Flipping the merge order from: `passed // computed` to `computed // passed` means we have to add a third attrset merge: `computed // passed // computed+passed`.
-Otherwise a user passing `nativeBuildInputs` or `passAsFile` would erase the computed ones.
-
-I'm not to keen on telling users to use `overrideAttrs` instead of passing things up-front.
-With `derivationArgs` you could easily pass options up-front or use `overrideAttrs`, whatever is easier.
+Yes, these are added following the official documentation of enabling accelerated networking for custom VM images: https://learn.microsoft.com/en-us/azure/virtual-network/accelerated-networking-overview?tabs=redhat#custom-vm-images

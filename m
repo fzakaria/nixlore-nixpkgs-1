@@ -1,17 +1,17 @@
-From: "DerRockWolf" <DerRockWolf@users.noreply.github.com>
+From: "felipeqq2" <felipeqq2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] calamares: 3.3.8, calamares-nixos-extensions: 0.3.18
-Date: Tue, 13 Aug 2024 22:10:22 +0000
-Message-ID: <331607.c2287226865@nixpkgs.nixlore.dev>
-In-Reply-To: <331607@nixpkgs.nixlore.dev>
-References: <331607@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] isync: 1.4.4 -> 1.5.0
+Date: Wed, 14 Aug 2024 01:11:02 +0000
+Message-ID: <331813.c2287595371@nixpkgs.nixlore.dev>
+In-Reply-To: <331813@nixpkgs.nixlore.dev>
+References: <331813@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331607#issuecomment-2287226865
-X-GitHub-Login: DerRockWolf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331813#issuecomment-2287595371
+X-GitHub-Login: felipeqq2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-#322342 is closed because this PR contains the upstream fix (https://github.com/NixOS/calamares-nixos-extensions/pull/36).
+> Looks good to me. (Minor nit: You should also add the link to the mailing list either to the commit message or the comment over `-DQPRINTF_BUFF` so it's not vendor locked to the GitHub pr)
 
-So, yes creating a swap partition via the graphical installer should work again.
+Thanks for your review and tip! The link was added to the commit message :)

@@ -1,140 +1,98 @@
-From: "Marcello Sylvester Bauer" <marcello.bauer@9elements.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] chipsec: 1.10.6 -> 1.13.4
-Date: Wed, 14 Aug 2024 13:56:54 +0000
-Message-ID: <334626.patch.43fe5a12b1c6@nixpkgs.nixlore.dev>
-In-Reply-To: <334626@nixpkgs.nixlore.dev>
-References: <334626@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] olm: mark vulnerable
+Date: Wed, 14 Aug 2024 14:00:40 +0000
+Message-ID: <334627@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334626/commits/43fe5a12b1c66d0763ec82c8f840a43a2c6d0fea
-X-GitHub-Login: sylv-io
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334627
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Marcello Sylvester Bauer <sylv@sylv.io>
----
- pkgs/tools/security/chipsec/default.nix       | 34 ++++++++++++++-----
- .../security/chipsec/fix-setup-copytree.diff  | 22 ++++++++++++
- pkgs/tools/security/chipsec/ko-path.diff      |  8 ++---
- 3 files changed, 51 insertions(+), 13 deletions(-)
- create mode 100644 pkgs/tools/security/chipsec/fix-setup-copytree.diff
+https://soatok.blog/2024/08/14/security-issues-in-matrixs-olm-library/
 
-diff --git a/pkgs/tools/security/chipsec/default.nix b/pkgs/tools/security/chipsec/default.nix
-index 304b10ca8abb..5d39736a27b1 100644
---- a/pkgs/tools/security/chipsec/default.nix
-+++ b/pkgs/tools/security/chipsec/default.nix
-@@ -10,7 +10,7 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "chipsec";
--  version = "1.10.6";
-+  version = "1.13.4";
- 
-   disabled = !stdenv.isLinux;
- 
-@@ -18,15 +18,10 @@ python3.pkgs.buildPythonApplication rec {
-     owner = "chipsec";
-     repo = "chipsec";
-     rev = version;
--    hash = "sha256-+pbFG1SmSO/cnt1e+kel7ereC0I1OCJKKsS0KaJDWdc=";
-+    hash = "sha256-MIfWdnVP1p4MrsTXa5phVLYr7fPltaZxspr3mCn1WZQ=";
-   };
- 
--  patches = lib.optionals withDriver [ ./ko-path.diff ./compile-ko.diff ];
--
--  postPatch = ''
--    substituteInPlace tests/software/util.py \
--      --replace-fail "assertRegexpMatches" "assertRegex"
--  '';
-+  patches = lib.optionals withDriver [ ./ko-path.diff ./compile-ko.diff ./fix-setup-copytree.diff ];
- 
-   KSRC = lib.optionalString withDriver "${kernel.dev}/lib/modules/${kernel.modDirVersion}/build";
- 
-@@ -38,7 +33,7 @@ python3.pkgs.buildPythonApplication rec {
- 
-   nativeCheckInputs = with python3.pkgs; [
-     distro
--    pytestCheckHook
-+    unittestCheckHook
-   ];
- 
-   preBuild = lib.optionalString withDriver ''
-@@ -57,6 +52,27 @@ python3.pkgs.buildPythonApplication rec {
-       $out/${python3.pkgs.python.sitePackages}/drivers/linux/chipsec.ko
-   '';
- 
-+  postInstall = ''
-+    mv $out/${python3.pkgs.python.sitePackages}/chipsec/library/module_ids.json $out/${python3.pkgs.python.sitePackages}/chipsec/library/module_ids_default.json
-+    ln -s /var/lib/chipsec/module_ids.json $out/${python3.pkgs.python.sitePackages}/chipsec/library/module_ids.json
-+  '';
-+
-+  createModuleIdsFile =
-+    let
-+      module_ids = "/var/lib/chipsec/module_ids.json";
-+      module_ids_default = "${placeholder "out"}/${python3.pkgs.python.sitePackages}/chipsec/library/module_ids_default.json";
-+    in
-+    ''
-+    if [ ! -e ${module_ids} ]; then
-+    mkdir -p $(dirname ${module_ids})
-+    cp ${module_ids_default} ${module_ids}
-+    fi
-+    '';
-+
-+  makeWrapperArgs = [
-+    ''--run '${createModuleIdsFile}' ''
-+  ];
-+
-   setupPyBuildFlags = [
-     "--build-lib=$CHIPSEC_BUILD_LIB"
-   ] ++ lib.optionals (!withDriver) [
-diff --git a/pkgs/tools/security/chipsec/fix-setup-copytree.diff b/pkgs/tools/security/chipsec/fix-setup-copytree.diff
-new file mode 100644
-index 000000000000..7f23eec6c8a5
---- /dev/null
-+++ b/pkgs/tools/security/chipsec/fix-setup-copytree.diff
-@@ -0,0 +1,22 @@
-+diff --git a/setup.py b/setup.py
-+index de527199..341cdec6 100755
-+--- a/setup.py
-++++ b/setup.py
-+@@ -29,7 +29,7 @@ import os
-+ import platform
-+ import logging
-+ import subprocess
-+-from shutil import rmtree
-++from shutil import rmtree, copytree
-+ from setuptools import setup, find_packages, Extension, __version__ as _sutver
-+ 
-+ if _sutver and int(_sutver.split('.')[0]) < 62:
-+@@ -84,7 +84,7 @@ class build_ext(_build_ext):
-+         build_driver = os.path.join(self.real_build_lib, 'drivers', 'linux')
-+         ko_ext = os.path.join(build_driver, 'chipsec.ko')
-+         # We copy the drivers extension to the build directory.
-+-        self.copy_tree(os.path.join('drivers', 'linux'), build_driver)
-++        copytree(os.path.join('drivers', 'linux'), build_driver)
-+         # Run the makefile there.
-+         subprocess.check_output(['make', '-C', build_driver])
-+         # And copy the resulting .ko to the right place.
-diff --git a/pkgs/tools/security/chipsec/ko-path.diff b/pkgs/tools/security/chipsec/ko-path.diff
-index f7359600a8e6..580017976239 100644
---- a/pkgs/tools/security/chipsec/ko-path.diff
-+++ b/pkgs/tools/security/chipsec/ko-path.diff
-@@ -1,13 +1,13 @@
- diff --git a/chipsec/helper/linux/linuxhelper.py b/chipsec/helper/linux/linuxhelper.py
--index 2fd65140..f3f26bcb 100644
-+index 5c415124..8c65c1a0 100644
- --- a/chipsec/helper/linux/linuxhelper.py
- +++ b/chipsec/helper/linux/linuxhelper.py
--@@ -153,7 +153,7 @@ class LinuxHelper(Helper):
-+@@ -132,7 +132,7 @@ class LinuxHelper(Helper):
-              else:
-                  a2 = f'a2=0x{phys_mem_access_prot}'
-  
---        driver_path = os.path.join(chipsec.file.get_main_dir(), "chipsec", "helper", "linux", "chipsec.ko")
--+        driver_path = os.path.join(chipsec.file.get_main_dir(), "drivers", "linux", "chipsec.ko")
-+-        driver_path = os.path.join(chipsec.library.file.get_main_dir(), "chipsec", "helper", "linux", "chipsec.ko")
-++        driver_path = os.path.join(chipsec.library.file.get_main_dir(), "drivers", "linux", "chipsec.ko")
-          if not os.path.exists(driver_path):
-              driver_path += ".xz"
-              if not os.path.exists(driver_path):
+## Description of changes
+
+- chatty (†0.8.4)
+- fluffychat-linux (†1.20.0)
+- fluffychat-web (†1.20.0)
+- go-neb-unstable (†2021-07-21)
+- gomuks (†0.3.1)
+- heisenbridge (†1.14.6)
+- homeassistant-test-matrix (†2024.8.1)
+- itinerary (†23.08.5)
+- itinerary (†24.05.2)
+- libquotient (†0.8.2)
+- libquotient (†0.8.2)
+- libquotient (†0.8.2)
+- matrix-commander (†7.6.2)
+- maubot (†0.4.2)
+- mautrix-discord (†0.7.0)
+- mautrix-googlechat (†0.5.1)
+- mautrix-meta (†0.3.2)
+- mautrix-signal (†0.6.3)
+- mautrix-whatsapp (†0.10.9)
+- mtxclient (†0.10.0)
+- neochat (†23.08.5)
+- neochat (†24.05.2)
+- nheko (†0.12.0)
+- olm (†3.2.16)
+- pantalaimon (†0.10.5)
+- pantalaimon (†0.10.5)
+- purple-matrix-unstable (†2019-06-06)
+- python3.11-matrix-nio (†0.24.0)
+- python3.11-mautrix (†0.20.6)
+- python3.11-mautrix (†0.20.6)
+- python3.11-python-olm (†3.2.16)
+- python3.11-zulip (†0.9.0)
+- python3.12-matrix-nio (†0.24.0)
+- python3.12-maubot (†0.4.2)
+- python3.12-mautrix (†0.20.6)
+- python3.12-mautrix (†0.20.6)
+- python3.12-mautrix-facebook (†0.5.1)
+- python3.12-mautrix-telegram (†0.15.2)
+- python3.12-opsdroid (†0.30.0)
+- python3.12-python-olm (†3.2.16)
+- python3.12-weechat-matrix (†0.3.0)
+- python3.12-zulip (†0.9.0)
+- quaternion (†0.0.96.1)
+- quaternion (†0.0.96.1)
+- quaternion (†0.0.96.1)
+- visidata (†3.0.2)
+- weechat-matrix-bridge-unstable (†2018-11-19)
+- zulip-term (†0.7.0)
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334627
+base-commit: 203ea78650b2ecc792df1ddb28b68176af4615b6

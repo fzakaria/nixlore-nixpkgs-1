@@ -1,15 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "m1cr0man" <m1cr0man@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.apsw: 3.46.0.1 -> 3.46.1.0
-Date: Wed, 14 Aug 2024 06:03:51 +0000
-Message-ID: <334484.c2287923894@nixpkgs.nixlore.dev>
-In-Reply-To: <334484@nixpkgs.nixlore.dev>
-References: <334484@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pebble: 2.4.0 -> 2.6.0
+Date: Wed, 14 Aug 2024 06:06:44 +0000
+Message-ID: <334519.c2287927411@nixpkgs.nixlore.dev>
+In-Reply-To: <334519@nixpkgs.nixlore.dev>
+References: <334519@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334484#issuecomment-2287923894
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334519#issuecomment-2287927411
+X-GitHub-Login: m1cr0man
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg test pgadmin4
+Do we need to leave it open for its sake?

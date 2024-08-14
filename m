@@ -1,46 +1,31 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] python312Packages.gunicorn: 22.0.0 -> 23.0.0
-Date: Wed, 14 Aug 2024 02:56:17 +0000
-Message-ID: <334522.patch.65e73f4d7aed@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] python312Packages.mlflow: relax gunicorn dependency
+Date: Wed, 14 Aug 2024 02:56:18 +0000
+Message-ID: <334522.patch.0b136159899e@nixpkgs.nixlore.dev>
 In-Reply-To: <334522@nixpkgs.nixlore.dev>
 References: <334522@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334522/commits/65e73f4d7aedaf94189f6eba4f43f5f7be2a1d39
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334522/commits/0b136159899e31b0eb9598f5965447ff45f23b04
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes CVE-2024-1135
-
-Changelog: https://github.com/benoitc/gunicorn/releases/tag/23.0.0
-Diff: https://github.com/benoitc/gunicorn/compare/22.0.0...23.0.0
+Upstream wants <23.0.0
 ---
- pkgs/development/python-modules/gunicorn/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/mlflow/default.nix | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/pkgs/development/python-modules/gunicorn/default.nix b/pkgs/development/python-modules/gunicorn/default.nix
-index 909fff5b5aaa..45a7b6862421 100644
---- a/pkgs/development/python-modules/gunicorn/default.nix
-+++ b/pkgs/development/python-modules/gunicorn/default.nix
-@@ -22,16 +22,16 @@
- 
- buildPythonPackage rec {
-   pname = "gunicorn";
--  version = "22.0.0";
-+  version = "23.0.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.6";
-+  disabled = pythonOlder "3.7";
- 
-   src = fetchFromGitHub {
-     owner = "benoitc";
-     repo = "gunicorn";
-     rev = "refs/tags/${version}";
--    hash = "sha256-xIXQMAdTZEBORu6789tLpT1OpBL+aveL/MfDj4f4bes=";
-+    hash = "sha256-Dq/mrQwo3II6DBvYfD1FHsKHaIlyHlJCZ+ZyrM4Efe0=";
-   };
- 
-   build-system = [ setuptools ];
+diff --git a/pkgs/development/python-modules/mlflow/default.nix b/pkgs/development/python-modules/mlflow/default.nix
+index 35490069b5ec..7032d0e91d51 100644
+--- a/pkgs/development/python-modules/mlflow/default.nix
++++ b/pkgs/development/python-modules/mlflow/default.nix
+@@ -56,6 +56,7 @@ buildPythonPackage rec {
+   # but not mlflow has a 'skinny' install option which does not require `shap`.
+   pythonRemoveDeps = [ "shap" ];
+   pythonRelaxDeps = [
++    "gunicorn"
+     "packaging"
+     "pytz"
+     "pyarrow"

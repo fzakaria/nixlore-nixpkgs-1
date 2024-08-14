@@ -1,34 +1,22 @@
-From: "Lin Jian" <me@linj.tech>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] emacsPackages.notdeft: --replace -> --replace-fail
-Date: Wed, 14 Aug 2024 16:53:34 +0000
-Message-ID: <334663.patch.385a51461391@nixpkgs.nixlore.dev>
-In-Reply-To: <334663@nixpkgs.nixlore.dev>
-References: <334663@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifm-web: init at 4.0.2
+Date: Wed, 14 Aug 2024 16:57:10 +0000
+Message-ID: <334559.rc1717270366@nixpkgs.nixlore.dev>
+In-Reply-To: <334559.patch.ef03964b9274@nixpkgs.nixlore.dev>
+References: <334559@nixpkgs.nixlore.dev> <334559.patch.ef03964b9274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334663/commits/385a51461391556c56c6be5e62e316d3e723c478
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334559#discussion_r1717270366
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
---replace of substituteInPlace is deprecated.
----
- .../emacs/elisp-packages/manual-packages/notdeft/package.nix  | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/nixos/modules/services/web-apps/ifm.nix b/nixos/modules/services/web-apps/ifm.nix
+> @@ -55,24 +53,20 @@ in {
+>        description = "Improved file manager, a single-file web based filemanager";
+>  
+>        after = [ "network-online.target" ];
+> +      wants = [ "network-online.target" ];
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/notdeft/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/notdeft/package.nix
-index f1772ac0a404..fbcd006d666b 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/notdeft/package.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/notdeft/package.nix
-@@ -31,8 +31,8 @@ melpaBuild {
- 
-   postPatch = ''
-     substituteInPlace notdeft-xapian.el \
--      --replace 'defcustom notdeft-xapian-program nil' \
--                "defcustom notdeft-xapian-program \"$out/bin/notdeft-xapian\""
-+      --replace-fail 'defcustom notdeft-xapian-program nil' \
-+                     "defcustom notdeft-xapian-program \"$out/bin/notdeft-xapian\""
-   '';
- 
-   files = ''
+I believe this isn't needed. NixOS should bring up network automatically

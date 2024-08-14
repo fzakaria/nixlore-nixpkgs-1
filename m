@@ -1,90 +1,117 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 10/11] python312Packages.langgraph-checkpoint: init at 1.0.3
-Date: Wed, 14 Aug 2024 22:07:17 +0000
-Message-ID: <334715.patch.ffc8e10d0894@nixpkgs.nixlore.dev>
+Subject: [PATCH 11/11] python312Packages.langgraph: 0.1.9 -> 0.2.4
+Date: Wed, 14 Aug 2024 22:07:18 +0000
+Message-ID: <334715.patch.583552a05830@nixpkgs.nixlore.dev>
 In-Reply-To: <334715@nixpkgs.nixlore.dev>
 References: <334715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715/commits/ffc8e10d0894448e9fb035ad84fb383861b92d62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715/commits/583552a0583081865f64a0df0eccdf6064d13cc2
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../langgraph-checkpoint/default.nix          | 51 +++++++++++++++++++
- pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 53 insertions(+)
- create mode 100644 pkgs/development/python-modules/langgraph-checkpoint/default.nix
+ .../python-modules/langgraph/default.nix      | 44 ++++++++++++++++---
+ 1 file changed, 38 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/development/python-modules/langgraph-checkpoint/default.nix b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-new file mode 100644
-index 000000000000..77b3ba34826e
---- /dev/null
-+++ b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-@@ -0,0 +1,51 @@
-+{
-+  lib,
-+  buildPythonPackage,
-+  dataclasses-json,
-+  fetchFromGitHub,
-+  langchain-core,
-+  poetry-core,
-+  pytest-asyncio,
-+  pytestCheckHook,
-+  pythonOlder,
-+}:
-+
-+buildPythonPackage rec {
-+  pname = "langgraph-checkpoint";
-+  version = "1.0.3";
-+  pyproject = true;
-+
+diff --git a/pkgs/development/python-modules/langgraph/default.nix b/pkgs/development/python-modules/langgraph/default.nix
+index 7a0c6756f419..712e90a602c1 100644
+--- a/pkgs/development/python-modules/langgraph/default.nix
++++ b/pkgs/development/python-modules/langgraph/default.nix
+@@ -8,36 +8,51 @@
+   httpx,
+   langchain-core,
+   langgraph-sdk,
++  langgraph-checkpoint,
++  langgraph-checkpoint-postgres,
++  langgraph-checkpoint-sqlite,
++  psycopg,
+   langsmith,
+   poetry-core,
+   pydantic,
+   pytest-asyncio,
+   pytest-mock,
++  pytest-repeat,
+   pytest-xdist,
+   pytestCheckHook,
+   pythonOlder,
+   syrupy,
++  postgresql,
++  postgresqlTestHook,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "langgraph";
+-  version = "0.1.9";
++  version = "0.2.4";
+   pyproject = true;
+ 
+-  disabled = pythonOlder "3.10";
 +  disabled = pythonOlder "3.9";
+ 
+   src = fetchFromGitHub {
+     owner = "langchain-ai";
+     repo = "langgraph";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-sBjSfKzcILkHgvo8g/NHC+/yUjQSyZB/8xaSCY3rPDs=";
++    hash = "sha256-jUBaWXrHCXAph8EGEJnH7lbKIyjQ8oPt4eDMyIkbURo=";
+   };
+ 
++  postgresqlTestSetupPost = ''
++    substituteInPlace tests/conftest.py \
++      --replace-fail "DEFAULT_POSTGRES_URI = \"postgres://postgres:postgres@localhost:5442/\"" "DEFAULT_POSTGRES_URI = \"postgres:///$PGDATABASE\""
++  '';
 +
-+  src = fetchFromGitHub {
-+    owner = "langchain-ai";
-+    repo = "langgraph";
-+    rev = "refs/tags/checkpoint==${version}";
-+    hash = "sha256-5JP9f2uHNo71btQ96sBPlS7JPqo35C3VEMeHN1cJSro=";
-+  };
-+
-+  sourceRoot = "${src.name}/libs/checkpoint";
-+
-+  build-system = [ poetry-core ];
-+
-+  dependencies = [ langchain-core ];
-+
-+  pythonImportsCheck = [ "langgraph.checkpoint" ];
-+
-+  nativeCheckInputs = [
-+    dataclasses-json
-+    pytest-asyncio
-+    pytestCheckHook
+   sourceRoot = "${src.name}/libs/langgraph";
+ 
+   build-system = [ poetry-core ];
+ 
+-  dependencies = [ langchain-core ];
++  dependencies = [
++    langchain-core
++    langgraph-checkpoint
 +  ];
-+
-+  meta = {
-+    changelog = "https://github.com/langchain-ai/langgraph/releases/tag/checkpoint==${version}";
-+    description = "Library with base interfaces for LangGraph checkpoint savers";
-+    homepage = "https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [
-+      drupol
-+      sarahec
-+    ];
-+  };
-+}
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9a9f3e0e5550..12e3e85f722f 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -6766,6 +6766,8 @@ self: super: with self; {
  
-   langgraph = callPackage ../development/python-modules/langgraph { };
+   pythonImportsCheck = [ "langgraph" ];
  
-+  langgraph-checkpoint = callPackage ../development/python-modules/langgraph-checkpoint { };
-+
-   langgraph-checkpoint-postgres = callPackage ../development/python-modules/langgraph-checkpoint-postgres { };
+@@ -46,19 +61,36 @@ buildPythonPackage rec {
+     dataclasses-json
+     grandalf
+     httpx
++    langgraph-checkpoint-postgres
++    langgraph-checkpoint-sqlite
+     langsmith
++    psycopg
+     pydantic
+     pytest-asyncio
+     pytest-mock
++    pytest-repeat
+     pytest-xdist
+     pytestCheckHook
+     syrupy
++    postgresql
++    postgresqlTestHook
+   ];
  
-   langgraph-checkpoint-sqlite = callPackage ../development/python-modules/langgraph-checkpoint-sqlite { };
+-  pytestFlagsArray = [ "--snapshot-update" ];
+-
+   disabledTests = [
+     "test_doesnt_warn_valid_schema" # test is flaky due to pydantic error on the exception
++    # Disabling tests that requires to create new random databases
++    "test_cancel_graph_astream"
++    "test_cancel_graph_astream_events_v2"
++    "test_channel_values"
++    "test_fork_always_re_runs_nodes"
++    "test_interruption_without_state_updates"
++    "test_interruption_without_state_updates_async"
++    "test_invoke_two_processes_in_out_interrupt"
++    "test_nested_graph_interrupts"
++    "test_no_modifier_async"
++    "test_no_modifier"
++    "test_pending_writes_resume"
++    "test_remove_message_via_state_update"
+   ];
+ 
+   passthru = {

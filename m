@@ -1,17 +1,25 @@
-From: "vifino" <vifino@users.noreply.github.com>
+From: "jadewilk" <jadewilk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: homepage-dashboard: Failed to update prerender cache
-Date: Wed, 14 Aug 2024 12:22:18 +0000
-Message-ID: <328621.c2288599553@nixpkgs.nixlore.dev>
-In-Reply-To: <328621@nixpkgs.nixlore.dev>
-References: <328621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kakounePlugins.kakoune-catppuccin: init at 2024-03-29
+Date: Wed, 14 Aug 2024 13:41:55 +0000
+Message-ID: <328730.rc1716954353@nixpkgs.nixlore.dev>
+In-Reply-To: <328730.rc1715957763@nixpkgs.nixlore.dev>
+References: <328730@nixpkgs.nixlore.dev> <328730.rc1715957763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/328621#issuecomment-2288599553
-X-GitHub-Login: vifino
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328730#discussion_r1716954353
+X-GitHub-Login: jadewilk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hi, I am also affected by this. I only use `settings.title` and `services`, so far from a complex configuration.
+> diff --git a/pkgs/applications/editors/kakoune/plugins/overrides.nix b/pkgs/applications/editors/kakoune/plugins/overrides.nix
+> @@ -158,4 +158,21 @@ declare-option -hidden str ansi_filter %{'"$out"'/bin/kak-ansi-filter}
+>        platforms = platforms.all;
+>      };
+>    };
+> +
+> +  kakoune-catppuccin = buildKakounePluginFrom2Nix {
+> +    pname = "kakoune-catppuccin";
+> +    version = "2024-03-29";
 
-I cannot update my config once the initial deployment happened. Restarting does nothing.
+done

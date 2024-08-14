@@ -1,19 +1,34 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "StridBot" <StridBot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cargo-semver-checks: 0.33.0 -> 0.33.0-unstable-2024-08-04
-Date: Wed, 14 Aug 2024 06:41:46 +0000
-Message-ID: <334394.c2287971052@nixpkgs.nixlore.dev>
-In-Reply-To: <334394@nixpkgs.nixlore.dev>
-References: <334394@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libs3: fix cross compilation, pkgs/by-name migration
+Date: Wed, 14 Aug 2024 06:42:41 +0000
+Message-ID: <334233.c2287972310@nixpkgs.nixlore.dev>
+In-Reply-To: <334233@nixpkgs.nixlore.dev>
+References: <334233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334394#issuecomment-2287971052
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334233#issuecomment-2287972310
+X-GitHub-Login: StridBot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> We package plenty of prereleases
+Result of `nixpkgs-review pr 334233` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-I was always told that we do not do this whenever I tried to package something off of a prerelease!
+  16 packages built:
 
-I'd wait until https://github.com/obi1kenobi/cargo-semver-checks/issues/851 is resolved and then update the package like we normally do.
+- ceph (ceph-dev)
+- ceph-client
+- ceph-csi
+- ceph.dev (ceph-dev.dev)
+- ceph.doc (ceph-dev.doc)
+- libceph (ceph.lib ,libceph.dev ,libceph.doc ,libceph.lib ,libceph.man)
+- ceph.man (ceph-dev.man)
+- libs3
+- qemu_full
+- qemu_full.debug
+- qemu_full.ga
+- quickemu
+- quickgui
+- sambaFull (samba4Full)
+- sambaFull.dev (samba4Full.dev)
+- sambaFull.man (samba4Full.man)

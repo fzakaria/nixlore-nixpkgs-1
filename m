@@ -1,57 +1,73 @@
 From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 06/16] proton-vpn-killswitch: use pytest-cov-stub, add sebtm as maintainer
-Date: Wed, 14 Aug 2024 17:39:45 +0000
-Message-ID: <334674.patch.5f3731113726@nixpkgs.nixlore.dev>
+Subject: [PATCH 07/16] proton-core: 0.1.16 -> 0.2.0, use pytest-cov-stub, add sebtm as maintainer
+Date: Wed, 14 Aug 2024 17:39:46 +0000
+Message-ID: <334674.patch.571da80ef384@nixpkgs.nixlore.dev>
 In-Reply-To: <334674@nixpkgs.nixlore.dev>
 References: <334674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334674/commits/5f37311137264da67f7d27749ff5fa39b10d4c50
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334674/commits/571da80ef3841af6b7e9d5ba7fa26923172420bb
 X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../proton-vpn-killswitch/default.nix           | 17 ++++++++---------
- 1 file changed, 8 insertions(+), 9 deletions(-)
+ .../python-modules/proton-core/default.nix    | 19 ++++++++++---------
+ 1 file changed, 10 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/development/python-modules/proton-vpn-killswitch/default.nix b/pkgs/development/python-modules/proton-vpn-killswitch/default.nix
-index c2ed563df880..65633318496e 100644
---- a/pkgs/development/python-modules/proton-vpn-killswitch/default.nix
-+++ b/pkgs/development/python-modules/proton-vpn-killswitch/default.nix
-@@ -5,6 +5,7 @@
-   setuptools,
-   proton-core,
+diff --git a/pkgs/development/python-modules/proton-core/default.nix b/pkgs/development/python-modules/proton-core/default.nix
+index c19ef3b31d17..d42dc2c8954f 100644
+--- a/pkgs/development/python-modules/proton-core/default.nix
++++ b/pkgs/development/python-modules/proton-core/default.nix
+@@ -9,18 +9,20 @@
+   python-gnupg,
+   requests,
    pytestCheckHook,
++  pyotp,
 +  pytest-cov-stub,
  }:
  
  buildPythonPackage rec {
-@@ -23,19 +24,17 @@ buildPythonPackage rec {
+   pname = "proton-core";
+-  version = "0.1.16";
++  version = "0.2.0";
+   pyproject = true;
  
-   propagatedBuildInputs = [ proton-core ];
+   src = fetchFromGitHub {
+     owner = "ProtonVPN";
+     repo = "python-proton-core";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-072XuHvgWludlFwp/tqLpuAU89vzifFhwQ01FuiCoL8=";
++    hash = "sha256-IiKmtgcCSe2q3qaNuUSaC/D/vSQzVq7w8VN2Xq81+tQ=";
+   };
+ 
+   nativeBuildInputs = [ setuptools ];
+@@ -33,14 +35,13 @@ buildPythonPackage rec {
+     requests
+   ];
  
 -  postPatch = ''
 -    substituteInPlace setup.cfg \
--      --replace "--cov=proton --cov-report=html --cov-report=term" ""
+-      --replace "--cov=proton --cov-report html --cov-report term" ""
 -  '';
 -
-   pythonImportsCheck = [ "proton.vpn.killswitch.interface" ];
+   pythonImportsCheck = [ "proton" ];
  
 -  nativeCheckInputs = [ pytestCheckHook ];
 +  nativeCheckInputs = [
 +    pytestCheckHook
 +    pytest-cov-stub
++    pyotp
 +  ];
  
--  meta = with lib; {
-+  meta = {
-     description = "Defines the ProtonVPN kill switch interface";
-     homepage = "https://github.com/ProtonVPN/python-proton-vpn-killswitch";
--    license = licenses.gpl3Only;
+   disabledTestPaths = [
+     # Single test, requires internet connection
+@@ -68,6 +69,6 @@ buildPythonPackage rec {
+     description = "Core logic used by the other Proton components";
+     homepage = "https://github.com/ProtonVPN/python-proton-core";
+     license = lib.licenses.gpl3Only;
 -    maintainers = [ ];
-+    license = lib.licenses.gpl3Only;
 +    maintainers = with lib.maintainers; [ sebtm ];
    };
  }

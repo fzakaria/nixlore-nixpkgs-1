@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mysql84: 8.4.1 -> 8.4.2
-Date: Wed, 14 Aug 2024 01:40:03 +0000
-Message-ID: <331616.c2287669026@nixpkgs.nixlore.dev>
-In-Reply-To: <331616@nixpkgs.nixlore.dev>
-References: <331616@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] silverbullet: 0.8.4 -> 0.9.0
+Date: Wed, 14 Aug 2024 01:41:49 +0000
+Message-ID: <332048.merged.1723599709@nixpkgs.nixlore.dev>
+In-Reply-To: <332048@nixpkgs.nixlore.dev>
+References: <332048@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331616#issuecomment-2287669026
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332048
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #334507
+Merged into master as a76fb753af9712fa96d7cdeba5cd29b6e20a4b39.

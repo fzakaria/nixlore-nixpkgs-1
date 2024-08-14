@@ -1,17 +1,35 @@
-From: "scvalex" <scvalex@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] labplot: 2.10.1 -> 2.11.1
-Date: Wed, 14 Aug 2024 12:34:06 +0000
-Message-ID: <334597.c2288623608@nixpkgs.nixlore.dev>
-In-Reply-To: <334597@nixpkgs.nixlore.dev>
-References: <334597@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifm-web: init at 4.0.2
+Date: Wed, 14 Aug 2024 12:40:49 +0000
+Message-ID: <334559.rc1716853333@nixpkgs.nixlore.dev>
+In-Reply-To: <334559.patch.ef03964b9274@nixpkgs.nixlore.dev>
+References: <334559@nixpkgs.nixlore.dev> <334559.patch.ef03964b9274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334597#issuecomment-2288623608
-X-GitHub-Login: scvalex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334559#discussion_r1716853333
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I thought this was going to be simple version bump, but running this on top of nixos-24.05 results in a pretty broken labplot.  Just from using it for a few minutes, having things as detached windows inside of the main workspace doesn't work at all and there are repainting errors when interacting with the Project Explorer.
+> diff --git a/pkgs/by-name/if/ifm-web/package.nix b/pkgs/by-name/if/ifm-web/package.nix
+> @@ -0,0 +1,46 @@
+> [...]
+> +  pname = "ifm";
+> +  inherit version src;
+> +
+> +  installPhase = ''
+> +    mkdir -p $out/bin $out/php
+> +    cp $src $out/php/index.php
+> +    cp ${serve_script} $out/bin/ifm
+> +  '';
 
-I'm trying to get this to work with Qt6 (which is supported as of 2.11.0) to see if that helps.
+```suggestion
+  installPhase = ''
+    runHook preInstall
+    mkdir -p $out/bin $out/php
+    cp $src $out/php/index.php
+    cp ${serve_script} $out/bin/ifm
+    runHook postInstall
+  '';
+```

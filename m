@@ -1,56 +1,34 @@
-From: "Shawn8901" <Shawn8901@users.noreply.github.com>
+From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] linux_xanmod, linux_xanmod_latest: 2024-08-14
-Date: Wed, 14 Aug 2024 17:54:31 +0000
-Message-ID: <334679@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] Revert "linux_xanmod: set RCU_BOOST_DELAY to 100ms"
+Date: Wed, 14 Aug 2024 17:54:32 +0000
+Message-ID: <334679.patch.efc6a51e7476@nixpkgs.nixlore.dev>
+In-Reply-To: <334679@nixpkgs.nixlore.dev>
+References: <334679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334679
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334679/commits/efc6a51e74762c3d69368ca61157570d34aa16ad
 X-GitHub-Login: Shawn8901
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+This reverts commit 5e098f6fac47182cb512346b9a11f1a9338b6ce1.
 
-~Still building that, but already creating to so that one see can see that i am on that update.~
-~Will edit once tested locally.~
-
-~LTS variant works for me~
-
-~Edit: dang, new update 2h ago... ill update this and rebuild, but test tomorrow then.~
-
-LTS variant works for me
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Follows https://gitlab.com/xanmod/linux/-/commit/5cf7ba43e60b31229d3bb5c83b64b5a5a981f681
 ---
+ pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334679
-base-commit: fdb981ffc453c91d4e4a74d2274abe60b85d2927
+diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+index 875a5e1f87b9..04be8b131111 100644
+--- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
++++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
+@@ -52,7 +52,7 @@ let
+       RCU_FANOUT = freeform "64";
+       RCU_FANOUT_LEAF = freeform "16";
+       RCU_BOOST = yes;
+-      RCU_BOOST_DELAY = freeform "100";
++      RCU_BOOST_DELAY = freeform "0";
+       RCU_EXP_KTHREAD = yes;
+     };
+ 

@@ -1,52 +1,25 @@
-From: "zowoq" <59103226+zowoq@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] nix-eval-jobs: 2.23.0 -> 2.24.0
-Date: Wed, 14 Aug 2024 01:02:55 +0000
-Message-ID: <334504.patch.92026d8506bb@nixpkgs.nixlore.dev>
-In-Reply-To: <334504@nixpkgs.nixlore.dev>
-References: <334504@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd-boot-builder: Allow characters like before
+Date: Wed, 14 Aug 2024 01:04:18 +0000
+Message-ID: <334473.rc1716166975@nixpkgs.nixlore.dev>
+In-Reply-To: <334473.rc1716053330@nixpkgs.nixlore.dev>
+References: <334473@nixpkgs.nixlore.dev> <334473.rc1716053330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334504/commits/92026d8506bba8d195d5685153c4b7e6b0de4d25
-X-GitHub-Login: zowoq
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334473#discussion_r1716166975
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/nix-community/nix-eval-jobs/compare/v2.23.0...v2.24.0
----
- pkgs/tools/package-management/nix-eval-jobs/default.nix | 4 ++--
- pkgs/top-level/all-packages.nix                         | 2 +-
- 2 files changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py b/nixos/modules/system/boot/loader/systemd-boot/systemd-boot-builder.py
+> @@ -65,7 +65,7 @@ def from_path(cls: Type["Entry"], path: Path) -> "Entry":
+>          # Matching nixos*-generation-$number*.conf
+>          rex_generation = re.compile(r"^nixos.*-generation-([0-9]+).*\.conf$")
+>          # Matching nixos*-generation-$number-specialisation-$specialisation_name*.conf
+> -        rex_specialisation = re.compile(r"^nixos.*-generation-([0-9]+)-specialisation-([a-zA-Z0-9_]+).*\.conf$")
+> +        rex_specialisation = re.compile(r"^nixos.*-generation-([0-9]+)-specialisation-([^+]+).*\.conf$")
 
-diff --git a/pkgs/tools/package-management/nix-eval-jobs/default.nix b/pkgs/tools/package-management/nix-eval-jobs/default.nix
-index ee8117f85503..102af325d6ae 100644
---- a/pkgs/tools/package-management/nix-eval-jobs/default.nix
-+++ b/pkgs/tools/package-management/nix-eval-jobs/default.nix
-@@ -12,12 +12,12 @@
- }:
- stdenv.mkDerivation rec {
-   pname = "nix-eval-jobs";
--  version = "2.23.0";
-+  version = "2.24.0";
-   src = fetchFromGitHub {
-     owner = "nix-community";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-7XG3nH5eHdrPhbtVFWrUjJPyqt8VNkX86HzLm9MvcVo=";
-+    hash = "sha256-zqenoufFiPfobw74idorZMG8AXG3DnFzbHplt/Nkvrg=";
-   };
-   buildInputs = [
-     boost
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index af96e0487b56..a4bb174e108c 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -38690,7 +38690,7 @@ with pkgs;
-   dnadd = callPackage ../tools/nix/dnadd { };
- 
-   nix-eval-jobs = callPackage ../tools/package-management/nix-eval-jobs {
--    nix = nixVersions.nix_2_22;
-+    nix = nixVersions.nix_2_24;
-   };
- 
-   nix-doc = callPackage ../tools/package-management/nix-doc { };
+Well, with this change we already literally are using a more strict regex if boot counting is on, it’s just only strict about one specific thing we regretted :)
+
+But anyway I don’t want to block the channel further, just voicing my concerns about this coming back to bite us again later.

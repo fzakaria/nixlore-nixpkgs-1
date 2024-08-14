@@ -1,19 +1,21 @@
-From: "wrmilling" <wrmilling@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] k3s_1_30: 1.30.2+k3s2 -> 1.30.3+k3s1
-Date: Wed, 14 Aug 2024 14:44:58 +0000
-Message-ID: <334425.c2289013719@nixpkgs.nixlore.dev>
-In-Reply-To: <334425@nixpkgs.nixlore.dev>
-References: <334425@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kanata: fix hash mismatch on case-insensitive filesystems
+Date: Wed, 14 Aug 2024 14:48:48 +0000
+Message-ID: <334347.c2289027491@nixpkgs.nixlore.dev>
+In-Reply-To: <334347@nixpkgs.nixlore.dev>
+References: <334347@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334425#issuecomment-2289013719
-X-GitHub-Login: wrmilling
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334347#issuecomment-2289027491
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I can build the package and all tests pass locally, however, at least the `airgap-images` test seems to run in a timeout with ofborg. Do you think the timeout (60s for importing the images) is too low for ofborg?
-> 
-> I could raise the timeout or remove it entirely in a follow up PR.
+> Does upstream really intend for there to be two differently capitalized READMEs though
 
-I would raise it slightly rather than remove. Don't want to eat ofBorg resources if we accidentally introduce another issue that causes it to hang in the future. My gut says raise it an extra 30-60 seconds and see how it does on future PRs.
+Looks like so.
+
+---
+
+Merge conflicts are resolved.  I have verified that the hash is the same on both linux and darwin.  Let's merge this.

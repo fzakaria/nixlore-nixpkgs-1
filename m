@@ -1,15 +1,19 @@
 From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] scli: 0.7.4 -> 0.7.5
-Date: Wed, 14 Aug 2024 01:33:19 +0000
-Message-ID: <328624.merged.1723599199@nixpkgs.nixlore.dev>
-In-Reply-To: <328624@nixpkgs.nixlore.dev>
-References: <328624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] john: disable unfree code by default
+Date: Wed, 14 Aug 2024 02:49:56 +0000
+Message-ID: <328680.c2287733820@nixpkgs.nixlore.dev>
+In-Reply-To: <328680@nixpkgs.nixlore.dev>
+References: <328680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328624
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328680#issuecomment-2287733820
 X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 5a1fae64da2be3d09a8f289c6257146997827d1d.
+Result of `nixpkgs-review pr 328680` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- john

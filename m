@@ -1,30 +1,17 @@
-From: "Pablo Andres Dealbera" <dealberapablo07@gmail.com>
+From: "Pablo1107" <Pablo1107@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] nixos/bazarr: add 156 as a valid SuccessExitStatus
-Date: Wed, 14 Aug 2024 17:45:31 +0000
-Message-ID: <334675.patch.24be165be331@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/bazarr: set systemd config KillSignal to SIGINT to fix timeout
+Date: Wed, 14 Aug 2024 17:46:34 +0000
+Message-ID: <334675.c2289456651@nixpkgs.nixlore.dev>
 In-Reply-To: <334675@nixpkgs.nixlore.dev>
 References: <334675@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334675/commits/24be165be331e1c53266d60aed3c75bdb23d348b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334675#issuecomment-2289456651
 X-GitHub-Login: Pablo1107
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/services/misc/bazarr.nix | 1 +
- 1 file changed, 1 insertion(+)
+Also, maybe we should update the test to avoid a regression on this. But I'm not familiar with NixOS tests (yet).
 
-diff --git a/nixos/modules/services/misc/bazarr.nix b/nixos/modules/services/misc/bazarr.nix
-index 76a26c2ebbf0..f7b7c8f528e3 100644
---- a/nixos/modules/services/misc/bazarr.nix
-+++ b/nixos/modules/services/misc/bazarr.nix
-@@ -56,6 +56,7 @@ in
-         '';
-         Restart = "on-failure";
-         KillSignal = "SIGINT";
-+        SuccessExitStatus = "0 156";
-       };
-     };
- 
+Is there a way to stop the service from the test and check that it does not hang?

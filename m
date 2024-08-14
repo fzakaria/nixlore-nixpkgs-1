@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fedimint: 0.3.3 -> 0.4.1
-Date: Wed, 14 Aug 2024 11:37:22 +0000
-Message-ID: <334389.merged.1723635442@nixpkgs.nixlore.dev>
-In-Reply-To: <334389@nixpkgs.nixlore.dev>
-References: <334389@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] golangci-lint: 1.59.1 -> 1.60.1
+Date: Wed, 14 Aug 2024 11:37:47 +0000
+Message-ID: <334546.merged.1723635467@nixpkgs.nixlore.dev>
+In-Reply-To: <334546@nixpkgs.nixlore.dev>
+References: <334546@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334389
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334546
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e38e5d3038ef73ea57663e983fc397ae72a5c1f6.
+Merged into master as b2b18c9a1afed54d7475f964a260c0a43b0c9b2e.

@@ -1,40 +1,27 @@
-From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] betterlockscreen: update urls
-Date: Wed, 14 Aug 2024 18:02:41 +0000
-Message-ID: <334682.patch.82f2d3b1e0af@nixpkgs.nixlore.dev>
-In-Reply-To: <334682@nixpkgs.nixlore.dev>
-References: <334682@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nodejs: refactor package
+Date: Wed, 14 Aug 2024 18:06:21 +0000
+Message-ID: <334662.rc1717358684@nixpkgs.nixlore.dev>
+In-Reply-To: <334662.rc1717348222@nixpkgs.nixlore.dev>
+References: <334662@nixpkgs.nixlore.dev> <334662.rc1717348222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334682/commits/82f2d3b1e0af8957a38076527f55bd9f703ad4b5
-X-GitHub-Login: SebTM
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334662#discussion_r1717358684
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/screensavers/betterlockscreen/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/development/web/nodejs/default.nix b/pkgs/development/web/nodejs/default.nix
+> @@ -0,0 +1,555 @@
+> [...]
+> +          # perspective).
+> +          "--emulator=${emulator}"
+> +        ]
+> +        ++ lib.optionals (lib.versionOlder version "19") [ "--without-dtrace" ]
+> +        ++ lib.optionals finalAttrs.slim [
+> +          "--without-npm"
+> +          "--without-corepack"
+> +        ];
 
-diff --git a/pkgs/misc/screensavers/betterlockscreen/default.nix b/pkgs/misc/screensavers/betterlockscreen/default.nix
-index f3483979502c..d9dde026f98c 100644
---- a/pkgs/misc/screensavers/betterlockscreen/default.nix
-+++ b/pkgs/misc/screensavers/betterlockscreen/default.nix
-@@ -29,7 +29,7 @@ stdenv.mkDerivation rec {
-   version = "4.4.0";
- 
-   src = fetchFromGitHub {
--    owner = "pavanjadhaw";
-+    owner = "betterlockscreen";
-     repo = "betterlockscreen";
-     rev = "v${version}";
-     sha256 = "sha256-59Ct7XIfZqU3yaW9FO7UV8SSMLdcZMPRc7WJangxFPo=";
-@@ -50,7 +50,7 @@ stdenv.mkDerivation rec {
- 
-   meta = with lib; {
-     description = "Fast and sweet looking lockscreen for linux systems with effects!";
--    homepage = "https://github.com/pavanjadhaw/betterlockscreen";
-+    homepage = "https://github.com/betterlockscreen/betterlockscreen";
-     mainProgram = "betterlockscreen";
-     license = licenses.mit;
-     platforms = platforms.linux;
+I'm not necessarily against removing corepack but is `slim` really a good argument name? I like the more descriptive `withNpm` and we could add `withCorepack`.

@@ -1,40 +1,31 @@
 From: "Finn Behrens" <me@kloenk.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] moodle: 4.4.1 -> 4.4.3
-Date: Wed, 14 Aug 2024 14:28:39 +0000
-Message-ID: <334639.patch.c4f70c3c275c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] nixos/moodle: update to php83
+Date: Wed, 14 Aug 2024 14:28:40 +0000
+Message-ID: <334639.patch.55e7c6155a91@nixpkgs.nixlore.dev>
 In-Reply-To: <334639@nixpkgs.nixlore.dev>
 References: <334639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334639/commits/c4f70c3c275cc6ede5e190f8b3ad2a7817c5ef9c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334639/commits/55e7c6155a91eb6b3a9f400cbc830c7271da5983
 X-GitHub-Login: kloenk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/servers/web-apps/moodle/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ nixos/modules/services/web-apps/moodle.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/servers/web-apps/moodle/default.nix b/pkgs/servers/web-apps/moodle/default.nix
-index 025bd8b00b02..fb24592e1625 100644
---- a/pkgs/servers/web-apps/moodle/default.nix
-+++ b/pkgs/servers/web-apps/moodle/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchurl, writeText, plugins ? [ ], nixosTests }:
+diff --git a/nixos/modules/services/web-apps/moodle.nix b/nixos/modules/services/web-apps/moodle.nix
+index 7e2d59d3c3e7..9a66591badb5 100644
+--- a/nixos/modules/services/web-apps/moodle.nix
++++ b/nixos/modules/services/web-apps/moodle.nix
+@@ -56,7 +56,7 @@ let
+   mysqlLocal = cfg.database.createLocally && cfg.database.type == "mysql";
+   pgsqlLocal = cfg.database.createLocally && cfg.database.type == "pgsql";
  
- let
--  version = "4.4.1";
-+  version = "4.4.3";
- 
-   versionParts = lib.take 2 (lib.splitVersion version);
-   # 4.2 -> 402, 3.11 -> 311
-@@ -15,7 +15,7 @@ in stdenv.mkDerivation rec {
- 
-   src = fetchurl {
-     url = "https://download.moodle.org/download.php/direct/stable${stableVersion}/${pname}-${version}.tgz";
--    hash = "sha256-+pzDrSMm+V4pEze13mJ/eyhaxcvnmG/eno0csCRTisU=";
-+    hash = "sha256-SFysVBGGJKQFzm3pV25+wHaF7R1trqAOFQ1BLBTIzWk=";
+-  phpExt = pkgs.php81.buildEnv {
++  phpExt = pkgs.php83.buildEnv {
+     extensions = { all, ... }: with all; [ iconv mbstring curl openssl tokenizer soap ctype zip gd simplexml dom intl sqlite3 pgsql pdo_sqlite pdo_pgsql pdo_odbc pdo_mysql pdo mysqli session zlib xmlreader fileinfo filter opcache exif sodium ];
+     extraConfig = "max_input_vars = 5000";
    };
- 
-   phpConfig = writeText "config.php" ''

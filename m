@@ -1,38 +1,29 @@
-From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] raycast: 1.80.0 -> 1.81.0
-Date: Wed, 14 Aug 2024 17:00:28 +0000
-Message-ID: <334664.patch.8bf88886de04@nixpkgs.nixlore.dev>
-In-Reply-To: <334664@nixpkgs.nixlore.dev>
-References: <334664@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ifm-web: init at 4.0.2
+Date: Wed, 14 Aug 2024 17:00:35 +0000
+Message-ID: <334559.rc1717275034@nixpkgs.nixlore.dev>
+In-Reply-To: <334559.patch.ef03964b9274@nixpkgs.nixlore.dev>
+References: <334559@nixpkgs.nixlore.dev> <334559.patch.ef03964b9274@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334664/commits/8bf88886de048fd7f7d23f63f9a32342ffaf5743
-X-GitHub-Login: 4evy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334559#discussion_r1717275034
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://www.raycast.com/changelog/1-81-0
----
- pkgs/os-specific/darwin/raycast/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/if/ifm-web/package.nix b/pkgs/by-name/if/ifm-web/package.nix
+> @@ -0,0 +1,48 @@
+> [...]
+> +  meta = with lib; {
+> +    description = "Improved File Manager, a single-file web-based filemanager";
+> +    longDescription = ''
+> +      The IFM is a web-based filemanager, which comes as a single file solution using HTML5, CSS3, JavaScript and PHP.
+> +    '';
+> +    homepage = "https://github.com/misterunknown/ifm";
+> +    changelog = "https://github.com/misterunknown/ifm/releases/tag/v${version}";
+> +    license = licenses.mit;
 
-diff --git a/pkgs/os-specific/darwin/raycast/default.nix b/pkgs/os-specific/darwin/raycast/default.nix
-index 45f7cb41a791..1e737623407e 100644
---- a/pkgs/os-specific/darwin/raycast/default.nix
-+++ b/pkgs/os-specific/darwin/raycast/default.nix
-@@ -11,12 +11,12 @@
- 
- stdenvNoCC.mkDerivation (finalAttrs: {
-   pname = "raycast";
--  version = "1.80.0";
-+  version = "1.81.0";
- 
-   src = fetchurl {
-     name = "Raycast.dmg";
-     url = "https://releases.raycast.com/releases/${finalAttrs.version}/download?build=universal";
--    hash = "sha256-ZNvgMlKowSMz5nLNRyIZa5xLYe2oH6ANoXL0jUM1HwY=";
-+    hash = "sha256-tyBlis+KfayGINWoxtISkG2A40lpYhAQbsEmLL0LmzI=";
-   };
- 
-   dontPatch = true;
+```suggestion
+    license = lib.licenses.mit;
+```

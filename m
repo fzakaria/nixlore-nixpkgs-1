@@ -1,25 +1,41 @@
-From: "aos" <aos@users.noreply.github.com>
+From: "jokatzke" <jokatzke@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rustlings: init at 6.2.0
-Date: Wed, 14 Aug 2024 15:21:27 +0000
-Message-ID: <334610.c2289100771@nixpkgs.nixlore.dev>
-In-Reply-To: <334610@nixpkgs.nixlore.dev>
-References: <334610@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python3Packages.locust: init at 2.31.2
+Date: Wed, 14 Aug 2024 15:26:58 +0000
+Message-ID: <334644@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334610#issuecomment-2289100771
-X-GitHub-Login: aos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334644
+X-GitHub-Login: jokatzke
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Hmm... looks like `rustlings` needs `cargo` (and `rust` obviously). Should that be included as part of this package?
-```
-[nix-shell:~/.cache/nixpkgs-review/pr-334610-1]$ rustlings init
-Error: Initialization failed
+## Description of changes
 
-Caused by:
-    0: Failed to run the command `cargo locate-project …`
-       Did you already install Rust?
-       Try running `cargo --version` to diagnose the problem.
-    1: No such file or directory (os error 2)
-```
+Add https://locust.io/, making #199746 redundant
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+  - [x] Using `--sandbox` flag of `nix build`
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334644
+base-commit: ab20acce154962198bfc31e7f0a21bfa64ce0e7c

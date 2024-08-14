@@ -1,23 +1,15 @@
-From: "aca" <aca@users.noreply.github.com>
+From: "nakoo" <nakoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Missing Oracle instant Client libraries
-Date: Tue, 13 Aug 2024 13:21:14 +0000
-Message-ID: <310876.c2286240797@nixpkgs.nixlore.dev>
-In-Reply-To: <310876@nixpkgs.nixlore.dev>
-References: <310876@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/input-method: deprecate .enabled option; add .type and .enable options
+Date: Wed, 14 Aug 2024 17:57:21 +0000
+Message-ID: <310708.c2289482740@nixpkgs.nixlore.dev>
+In-Reply-To: <310708@nixpkgs.nixlore.dev>
+References: <310708@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/310876#issuecomment-2286240797
-X-GitHub-Login: aca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/310708#issuecomment-2289482740
+X-GitHub-Login: nakoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-default = pkgs.mkShell {
-  shellHook = ''
-    export LD_LIBRARY_PATH=${pkgs.lib.makeLibraryPath [pkgs.oracle-instantclient]};
-  '';
-};
-```
-
-This works for me.
+Is there any reason behind why keep using `.type` instead of `.package` option? Current implementation makes harder to change proper package version. I had to override it because of the reason.

@@ -1,68 +1,79 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/11] python312Packages.langgraph-checkpoint-sqlite: init at 1.0.0
-Date: Wed, 14 Aug 2024 22:07:15 +0000
-Message-ID: <334715.patch.e411b4d397c2@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/11] python312Packages.langgraph-checkpoint-postgres: init at 1.0.3
+Date: Wed, 14 Aug 2024 22:07:16 +0000
+Message-ID: <334715.patch.3ff378e5d9fa@nixpkgs.nixlore.dev>
 In-Reply-To: <334715@nixpkgs.nixlore.dev>
 References: <334715@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715/commits/e411b4d397c2a16273c1696c89706f9800e3bf53
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715/commits/3ff378e5d9faf547822b4034f73145ea33c6268d
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../langgraph-checkpoint-sqlite/default.nix   | 58 +++++++++++++++++++
+ .../langgraph-checkpoint-postgres/default.nix | 69 +++++++++++++++++++
  pkgs/top-level/python-packages.nix            |  2 +
- 2 files changed, 60 insertions(+)
- create mode 100644 pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix
+ 2 files changed, 71 insertions(+)
+ create mode 100644 pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
 
-diff --git a/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix
+diff --git a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
 new file mode 100644
-index 000000000000..323faf5ffb1b
+index 000000000000..a3e9d63d6213
 --- /dev/null
-+++ b/pkgs/development/python-modules/langgraph-checkpoint-sqlite/default.nix
-@@ -0,0 +1,58 @@
++++ b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
+@@ -0,0 +1,69 @@
 +{
 +  lib,
 +  buildPythonPackage,
 +  fetchFromGitHub,
 +  langgraph-checkpoint,
-+  aiosqlite,
-+  pytest-asyncio,
-+  pytestCheckHook,
++  orjson,
++  psycopg,
 +  langgraph-sdk,
 +  poetry-core,
 +  pythonOlder,
++  postgresql,
++  postgresqlTestHook,
++  pytestCheckHook,
++  pytest-asyncio,
 +}:
 +
 +buildPythonPackage rec {
-+  pname = "langgraph-checkpoint-sqlite";
-+  version = "1.0.0";
++  pname = "langgraph-checkpoint-postgres";
++  version = "1.0.3";
 +  pyproject = true;
 +
-+  disabled = pythonOlder "3.9";
++  disabled = pythonOlder "3.10";
 +
 +  src = fetchFromGitHub {
 +    owner = "langchain-ai";
 +    repo = "langgraph";
-+    rev = "refs/tags/checkpointsqlite==${version}";
-+    hash = "sha256-TUiZOf34jhs+nkeTsprtTdoVqDt7kZd8NxYLKX4l0kQ=";
++    rev = "refs/tags/checkpointpostgres==${version}";
++    hash = "sha256-U7Bymo+Nj82kwjxN33W2MT10jv+lioZUxIKUt8Yxh/s=";
 +  };
 +
-+  sourceRoot = "${src.name}/libs/checkpoint-sqlite";
++  postgresqlTestSetupPost = ''
++    substituteInPlace tests/conftest.py \
++      --replace-fail "DEFAULT_URI = \"postgres://postgres:postgres@localhost:5441/postgres?sslmode=disable\"" "DEFAULT_URI = \"postgres:///$PGDATABASE\""
++  '';
++
++  sourceRoot = "${src.name}/libs/checkpoint-postgres";
 +
 +  build-system = [ poetry-core ];
 +
 +  dependencies = [
-+    aiosqlite
 +    langgraph-checkpoint
++    orjson
++    psycopg
 +  ];
 +
-+  pythonImportsCheck = [ "langgraph.checkpoint.sqlite" ];
++  pythonImportsCheck = [ "langgraph.checkpoint.postgres" ];
 +
 +  nativeCheckInputs = [
++    postgresql
++    postgresqlTestHook
 +    pytest-asyncio
 +    pytestCheckHook
 +  ];
@@ -72,9 +83,9 @@ index 000000000000..323faf5ffb1b
 +  };
 +
 +  meta = {
-+    changelog = "https://github.com/langchain-ai/langgraph/releases/tag/checkpointsqlite==${version}";
-+    description = "Library with a SQLite implementation of LangGraph checkpoint saver";
-+    homepage = "https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint-sqlite";
++    description = "Library with a Postgres implementation of LangGraph checkpoint saver";
++    homepage = "https://github.com/langchain-ai/langgraph/tree/main/libs/checkpoint-postgres";
++    changelog = "https://github.com/langchain-ai/langgraph/releases/tag/checkpointpostgres==${version}";
 +    license = lib.licenses.mit;
 +    maintainers = with lib.maintainers; [
 +      drupol
@@ -83,15 +94,15 @@ index 000000000000..323faf5ffb1b
 +  };
 +}
 diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 9667f6652a82..e237b7703fae 100644
+index e237b7703fae..9a9f3e0e5550 100644
 --- a/pkgs/top-level/python-packages.nix
 +++ b/pkgs/top-level/python-packages.nix
 @@ -6766,6 +6766,8 @@ self: super: with self; {
  
    langgraph = callPackage ../development/python-modules/langgraph { };
  
-+  langgraph-checkpoint-sqlite = callPackage ../development/python-modules/langgraph-checkpoint-sqlite { };
++  langgraph-checkpoint-postgres = callPackage ../development/python-modules/langgraph-checkpoint-postgres { };
 +
-   langgraph-cli = callPackage ../development/python-modules/langgraph-cli { };
+   langgraph-checkpoint-sqlite = callPackage ../development/python-modules/langgraph-checkpoint-sqlite { };
  
-   langgraph-sdk = callPackage ../development/python-modules/langgraph-sdk { };
+   langgraph-cli = callPackage ../development/python-modules/langgraph-cli { };

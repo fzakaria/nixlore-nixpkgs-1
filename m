@@ -1,17 +1,19 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] loopwm: added updateScript
-Date: Wed, 14 Aug 2024 07:27:15 +0000
-Message-ID: <334081.c2288039070@nixpkgs.nixlore.dev>
-In-Reply-To: <334081@nixpkgs.nixlore.dev>
-References: <334081@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/3]_mozillavpn:_2.21.0_=E2=86=92_2.23.1?=
+Date: Wed, 14 Aug 2024 07:48:50 +0000
+Message-ID: <334528.r2237410156@nixpkgs.nixlore.dev>
+In-Reply-To: <334528@nixpkgs.nixlore.dev>
+References: <334528@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334081#issuecomment-2288039070
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334528#pullrequestreview-2237410156
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1902
+Looks like a nice cleanup.
+
+Reviewed-by: alyssais <alyssais@users.noreply.github.com>

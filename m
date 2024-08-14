@@ -1,22 +1,26 @@
-From: "yodaldevoid" <yodaldevoid@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ups: run upsmon as non-root user "nutmon" by default
-Date: Wed, 14 Aug 2024 00:05:35 +0000
-Message-ID: <318630.c2287460297@nixpkgs.nixlore.dev>
-In-Reply-To: <318630@nixpkgs.nixlore.dev>
-References: <318630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] nixosTests.taskchampion-sync-server: init
+Date: Wed, 14 Aug 2024 05:06:16 +0000
+Message-ID: <318892.rc1716315448@nixpkgs.nixlore.dev>
+In-Reply-To: <318892.rc1716113674@nixpkgs.nixlore.dev>
+References: <318892@nixpkgs.nixlore.dev> <318892.rc1716113674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318630#issuecomment-2287460297
-X-GitHub-Login: yodaldevoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318892#discussion_r1716315448
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @yodaldevoid: Do you have a working config with non-root user?
+> diff --git a/pkgs/applications/editors/vim/plugins/deprecated.json b/pkgs/applications/editors/vim/plugins/deprecated.json
+> @@ -7,6 +7,10 @@
+>          "date": "2021-12-21",
+>          "new": "cmp-tmux"
+>      },
+> +    "taskwarrior": {
+> +        "date": "2024-08-13",
+> +        "new": "taskwarrior3 or taskwarrior3"
 
-Yes, on stable you can use `lib.mkForce` to force the setting. e.g.
-```
-power.ups.upsmon.settings.RUN_AS_USER = lib.mkForce config.users.users.nutmonitor.name;
-```
+> Is this supposed to be "taskwarrior2 or taskwarrior3"?
 
-After PR is merged, the `lib.mkForce` is no longer needed.
+Yes it is. Thanks for catching that!

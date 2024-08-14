@@ -1,15 +1,26 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cloudflare-utils: 1.2.1 -> 1.3.0
-Date: Wed, 14 Aug 2024 04:26:14 +0000
-Message-ID: <332621.merged.1723609574@nixpkgs.nixlore.dev>
-In-Reply-To: <332621@nixpkgs.nixlore.dev>
-References: <332621@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Add aiosonic and onecache dependency
+Date: Wed, 14 Aug 2024 05:52:53 +0000
+Message-ID: <332808.c2287909257@nixpkgs.nixlore.dev>
+In-Reply-To: <332808@nixpkgs.nixlore.dev>
+References: <332808@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332621
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332808#issuecomment-2287909257
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2dfa14cc546e4fe8887b7525bacb8286c608b293.
+Result of `nixpkgs-review pr 332808` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python311Packages.aiosonic
+- python311Packages.aiosonic.dist
+- python311Packages.onecache
+- python311Packages.onecache.dist
+- python312Packages.aiosonic
+- python312Packages.aiosonic.dist
+- python312Packages.onecache
+- python312Packages.onecache.dist

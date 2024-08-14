@@ -1,205 +1,57 @@
-From: "Lin Jian" <me@linj.tech>
+From: "andersk" <andersk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] emacs: replace cd with pushd/popd in buildPhase of melpaBuild
-Date: Wed, 14 Aug 2024 18:52:11 +0000
-Message-ID: <334692.patch.997df6b9aa28@nixpkgs.nixlore.dev>
-In-Reply-To: <334692@nixpkgs.nixlore.dev>
-References: <334692@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/3]_[Backport_release-24.05]_mozillavpn:_2.21.0_?= =?utf-8?q?=E2=86=92_2.23.1?=
+Date: Wed, 14 Aug 2024 18:52:31 +0000
+Message-ID: <334693@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334692/commits/997df6b9aa287073ae54bee8cb72a2f5e303982d
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334693
+X-GitHub-Login: andersk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It is better to not change the working directory.
+## Description of changes
 
-One example showing the benefit is the rewriting[1] of lspce, where
-the Rust build hook assumes the working directory is unchanged.
+Backport #334528 to release-24.05:
 
-[1]: https://github.com/NixOS/nixpkgs/pull/334476
+Upgrade the Mozilla VPN client from 2.21.0 to 2.23.1. Also add the upstream patch that fixes building with Rust 1.80.0 in staging-next (#332957).
+
+https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.22.0
+https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.22.1
+https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.23.0
+https://github.com/mozilla-mobile/mozilla-vpn-client/releases/tag/v2.23.1
+https://github.com/mozilla-mobile/mozilla-vpn-client/compare/v2.21.0...v2.23.1
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../editors/emacs/build-support/melpa.nix     |  4 +-
- .../manual-packages/lsp-bridge/default.nix    |  1 -
- .../emacs/elisp-packages/melpa-packages.nix   | 41 +++++++------------
- 3 files changed, 18 insertions(+), 28 deletions(-)
 
-diff --git a/pkgs/applications/editors/emacs/build-support/melpa.nix b/pkgs/applications/editors/emacs/build-support/melpa.nix
-index 20f7e79eb683..b163a43ab99a 100644
---- a/pkgs/applications/editors/emacs/build-support/melpa.nix
-+++ b/pkgs/applications/editors/emacs/build-support/melpa.nix
-@@ -111,7 +111,7 @@ genericBuild ({
-   buildPhase = ''
-     runHook preBuild
- 
--    cd "$NIX_BUILD_TOP"
-+    pushd "$NIX_BUILD_TOP"
- 
-     emacs --batch -Q \
-         -L "$NIX_BUILD_TOP/package-build" \
-@@ -119,6 +119,8 @@ genericBuild ({
-         -f melpa2nix-build-package \
-         $ename $melpaVersion $commit
- 
-+    popd
-+
-     runHook postBuild
-     '';
- 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-index a44a9d79529e..ac4c669e28e0 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lsp-bridge/default.nix
-@@ -77,7 +77,6 @@ melpaBuild {
-   checkPhase = ''
-     runHook preCheck
- 
--    cd "$sourceRoot"
-     mkfifo test.log
-     cat < test.log &
-     HOME=$(mktemp -d) python -m test.test
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index 999f16b4ad0c..2bd17437c1ff 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -186,13 +186,13 @@ let
-           buildInputs = old.buildInputs ++ [ pkgs.sqlite ];
- 
-           postBuild = ''
--            cd source/sqlite
-+            pushd sqlite
-             make
--            cd -
-+            popd
-           '';
- 
-           postInstall = (old.postInstall or "") + "\n" + ''
--            install -m=755 -D source/sqlite/emacsql-sqlite \
-+            install -m=755 -D sqlite/emacsql-sqlite \
-               $out/share/emacs/site-lisp/elpa/emacsql-${old.version}/sqlite/emacsql-sqlite
-           '';
- 
-@@ -203,13 +203,13 @@ let
-           buildInputs = old.buildInputs ++ [ pkgs.sqlite ];
- 
-           postBuild = ''
--            cd source/sqlite
-+            pushd sqlite
-             make
--            cd -
-+            popd
-           '';
- 
-           postInstall = (old.postInstall or "") + "\n" + ''
--            install -m=755 -D source/sqlite/emacsql-sqlite \
-+            install -m=755 -D sqlite/emacsql-sqlite \
-               $out/share/emacs/site-lisp/elpa/emacsql-sqlite-${old.version}/sqlite/emacsql-sqlite
-           '';
- 
-@@ -296,7 +296,7 @@ let
-           '';
- 
-           postInstall = (old.postInstall or "") + "\n" + ''
--            install source/hotfuzz-module.so $out/share/emacs/site-lisp/elpa/hotfuzz-*
-+            install hotfuzz-module.so $out/share/emacs/site-lisp/elpa/hotfuzz-*
-           '';
-         });
- 
-@@ -304,17 +304,17 @@ let
-           cmakeFlags = old.cmakeFlags or [ ] ++ [ "-DCMAKE_INSTALL_BINDIR=bin" ];
-           env.NIX_CFLAGS_COMPILE = "-UCLANG_RESOURCE_DIR";
-           preConfigure = ''
--            cd server
-+            pushd server
-           '';
-           preBuild = ''
-             make
-             install -D bin/irony-server $out/bin/irony-server
--            cd ..
-+            popd
-           '';
-           checkPhase = ''
--            cd source/server
-+            pushd server
-             make check
--            cd ../..
-+            popd
-           '';
-           preFixup = ''
-             rm -rf $out/share/emacs/site-lisp/elpa/*/server
-@@ -343,18 +343,14 @@ let
-           buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.enchant2 ];
- 
-           postBuild = ''
--            pushd working/jinx
-             NIX_CFLAGS_COMPILE="$($PKG_CONFIG --cflags enchant-2) $NIX_CFLAGS_COMPILE"
-             $CC -shared -o jinx-mod${libExt} jinx-mod.c -lenchant-2
--            popd
-           '';
- 
-           postInstall = (old.postInstall or "") + "\n" + ''
--            pushd source
-             outd=$(echo $out/share/emacs/site-lisp/elpa/jinx-*)
-             install -m444 --target-directory=$outd jinx-mod${libExt}
-             rm $outd/jinx-mod.c $outd/emacs-module.h
--            popd
-           '';
- 
-           meta = old.meta // {
-@@ -366,17 +362,13 @@ let
-           buildInputs = (old.buildInputs or [ ]) ++ [ pkgs.sqlite ];
- 
-           postBuild = ''
--            pushd working/sqlite3
-             make
--            popd
-           '';
- 
-           postInstall = (old.postInstall or "") + "\n" + ''
--            pushd source
-             outd=$out/share/emacs/site-lisp/elpa/sqlite3-*
-             install -m444 -t $outd sqlite3-api.so
-             rm $outd/*.c $outd/*.h
--            popd
-           '';
- 
-           meta = old.meta // {
-@@ -539,14 +531,14 @@ let
-           '';
- 
-           postBuild = ''
--            cd source/server
-+            pushd server
-             make
--            cd -
-+            popd
-           '';
- 
-           postInstall = (old.postInstall or "") + "\n" + ''
-             mkdir -p $out/bin
--            install -m755 -Dt $out/bin ./source/server/telega-server
-+            install -m755 -Dt $out/bin server/telega-server
-           '';
-         });
- 
-@@ -676,10 +668,8 @@ let
-           # we need the proper out directory to exist, so we do this in the
-           # postInstall instead of postBuild
-           postInstall = (old.postInstall or "") + "\n" + ''
--            pushd source/build >/dev/null
-             make
-             install -m444 -t $out/share/emacs/site-lisp/elpa/vterm-** ../*.so
--            popd > /dev/null
-             rm -rf $out/share/emacs/site-lisp/elpa/vterm-**/{CMake*,build,*.c,*.h}
-           '';
-         });
-@@ -717,8 +707,7 @@ let
-             buildInputs =
-               old.buildInputs ++
-               (with pkgs.darwin.apple_sdk.frameworks; [CoreServices Foundation]);
--            buildPhase = (old.buildPhase or "") + ''
--              cd source
-+            postBuild = (old.postBuild or "") + ''
-               $CXX -O3 -framework CoreServices -framework Foundation osx-dictionary.m -o osx-dictionary-cli
-             '';
-             postInstall = (old.postInstall or "") + "\n" + ''
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334693
+base-commit: d8fd1dd81c18a31844d08d63207f6c4a9e2c51ba

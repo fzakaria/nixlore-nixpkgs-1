@@ -1,48 +1,105 @@
-From: "elythh" <elythh@users.noreply.github.com>
+From: "elythh" <gwen@omg.lol>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] affine: v0.16.0 -> v0.16.3
-Date: Wed, 14 Aug 2024 17:32:40 +0000
-Message-ID: <334672@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] affine: v0.16.0 -> v0.16.3 https://github.com/toeverything/AFFiNE/releases/tag/v0.16.3
+Date: Wed, 14 Aug 2024 17:32:41 +0000
+Message-ID: <334672.patch.8bcd2f99b38b@nixpkgs.nixlore.dev>
+In-Reply-To: <334672@nixpkgs.nixlore.dev>
+References: <334672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334672
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334672/commits/8bcd2f99b38b49c7c52840be758c9c887a2cb99e
 X-GitHub-Login: elythh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/toeverything/AFFiNE/releases/tag/v0.16.3
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [X] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ maintainers/maintainer-list.nix    | 28 +++++++++++++++++-----------
+ pkgs/by-name/af/affine/package.nix |  4 ++--
+ 2 files changed, 19 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334672
-base-commit: 30aeb410f71ae1e6835d520cc58c60b2d70a7cab
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 835dffcc1e31..7769280eef2e 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -2,18 +2,18 @@
+   List of NixOS maintainers.
+    ```nix
+    handle = {
+-     # Required
+-     name = "Your name";
++   # Required
++   name = "Your name";
+ 
+-     # Optional, but at least one of email, matrix or githubId must be given
+-     email = "address@example.org";
+-     matrix = "@user:example.org";
+-     github = "GithubUsername";
+-     githubId = your-github-id;
++   # Optional, but at least one of email, matrix or githubId must be given
++   email = "address@example.org";
++   matrix = "@user:example.org";
++   github = "GithubUsername";
++   githubId = your-github-id;
+ 
+-     keys = [{
++   keys = [{
+        fingerprint = "AAAA BBBB CCCC DDDD EEEE  FFFF 0000 1111 2222 3333";
+-     }];
++   }];
+    };
+    ```
+ 
+@@ -30,14 +30,14 @@
+    Specifying a GitHub account ensures that you automatically:
+    - get invited to the @NixOS/nixpkgs-maintainers team ;
+    - once you are part of the @NixOS org, OfBorg will request you review
+-     pull requests that modify a package for which you are a maintainer.
++   pull requests that modify a package for which you are a maintainer.
+ 
+    `handle == github` is strongly preferred whenever `github` is an acceptable attribute name and is short and convenient.
+ 
+    If `github` begins with a numeral, `handle` should be prefixed with an underscore.
+    ```nix
+    _1example = {
+-     github = "1example";
++   github = "1example";
+    };
+    ```
+ 
+@@ -5975,6 +5975,12 @@
+     githubId = 101974839;
+     email = "elysasrc@proton.me";
+   };
++  elythh = {
++    name = "gwen";
++    github = "elythh";
++    githubId = 50964650;
++    email = "gwen@ommg.lol";
++  };
+   emantor = {
+     email = "rouven+nixos@czerwinskis.de";
+     github = "Emantor";
+diff --git a/pkgs/by-name/af/affine/package.nix b/pkgs/by-name/af/affine/package.nix
+index af1e981e0ca5..91ab6fa6727d 100644
+--- a/pkgs/by-name/af/affine/package.nix
++++ b/pkgs/by-name/af/affine/package.nix
+@@ -16,10 +16,8 @@ stdenvNoCC.mkDerivation (finalAttrs: let
+   };
+ in {
+   pname = "affine";
+-  version = "0.16.0";
+   src = fetchurl {
+     url = "https://github.com/toeverything/AFFiNE/releases/download/v${finalAttrs.version}/affine-${finalAttrs.version}-stable-linux-x64.zip";
+-    hash = "sha256-6F6BzEnseqdzkEUVgUa9eu7MkyNsvucK9lGL+dsKhwc=";
+   };
+   nativeBuildInputs = [
+     copyDesktopItems
+@@ -55,6 +53,8 @@ in {
+       system for all the building blocks that assemble your knowledge
+       base and much more -- wiki, knowledge management, presentation
+       and digital assets
++    version = "0.16.3";
++      hash = "sha256-D76M++GyVIz/zF8gq/T7gdHUhczAheuSdpd5bfOKWDs=";
+     '';
+     homepage = "https://affine.pro/";
+     downloadPage = "https://affine.pro/download";

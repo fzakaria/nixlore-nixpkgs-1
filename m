@@ -1,15 +1,15 @@
-From: "squalus" <squalus@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] autoPatchelfHook: add keep_libc flag
-Date: Wed, 14 Aug 2024 06:47:47 +0000
-Message-ID: <332617.c2287978829@nixpkgs.nixlore.dev>
+Date: Wed, 14 Aug 2024 06:54:28 +0000
+Message-ID: <332617.merged.1723618468@nixpkgs.nixlore.dev>
 In-Reply-To: <332617@nixpkgs.nixlore.dev>
 References: <332617@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332617#issuecomment-2287978829
-X-GitHub-Login: squalus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332617
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ElvishJerricco Updated to use your suggested language. I think that's more clear. Much appreciated.
+Merged into staging as 0a3ed67ff66fe992ea08636d6518efbe22d2d3ac.

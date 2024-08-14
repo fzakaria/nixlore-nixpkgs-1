@@ -1,67 +1,329 @@
-From: "MattSturgeon" <MattSturgeon@users.noreply.github.com>
+From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/14] lib/types: add `record` (simplified submodule)
-Date: Wed, 14 Aug 2024 17:55:19 +0000
-Message-ID: <334680@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/14] WIP lib.types.record: deconstructing submodule
+Date: Wed, 14 Aug 2024 17:55:20 +0000
+Message-ID: <334680.patch.fef8b1194433@nixpkgs.nixlore.dev>
+In-Reply-To: <334680@nixpkgs.nixlore.dev>
+References: <334680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680/commits/fef8b1194433dfea44af0c547276bbe56e8fc93a
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Work in progress draft, based on #257511 by @roberth, but without `types.fix` and with additional support for optional fields.
-
-Pushing an early draft, I'll polish up the changes and this description shortly.
-
-The main TODO for me is to add additional test-cases to cover more exotic useage. I've added a few inline TODO comments regarding things I'm unsure of or plan to investigate.
-
-More TODO from https://github.com/NixOS/nixpkgs/pull/257511/files#r1621120811:
-- required fields can be returned without looking at their declarations, making it a bit more lazy, which is good for performance and robustness
-- if we don't have optional or wildcard fields, we can return all the fields without even looking at the definitions
-- it avoids having to partition the required and optional fields at runtime, which we'd then have to do; it's more efficient this way
-
 ---
+ lib/tests/modules.sh                          |  26 +++++
+ .../modules/declare-record-bad-default.nix    |  20 ++++
+ lib/tests/modules/declare-record-wildcard.nix |  17 +++
+ lib/tests/modules/declare-record.nix          |  20 ++++
+ .../modules/define-record-alice-prefs.nix     |  10 ++
+ lib/tests/modules/define-record-alice.nix     |   6 +
+ lib/tests/modules/define-record-bob.nix       |   6 +
+ lib/tests/modules/define-record-mallory.nix   |   6 +
+ lib/types.nix                                 |   2 +-
+ lib/types/record.nix                          | 104 ++++++++++++++++++
+ 10 files changed, 216 insertions(+), 1 deletion(-)
+ create mode 100644 lib/tests/modules/declare-record-bad-default.nix
+ create mode 100644 lib/tests/modules/declare-record-wildcard.nix
+ create mode 100644 lib/tests/modules/declare-record.nix
+ create mode 100644 lib/tests/modules/define-record-alice-prefs.nix
+ create mode 100644 lib/tests/modules/define-record-alice.nix
+ create mode 100644 lib/tests/modules/define-record-bob.nix
+ create mode 100644 lib/tests/modules/define-record-mallory.nix
+ create mode 100644 lib/types/record.nix
 
-- Fixes #158598
-- Closes #333799
-- Based on #257511
-- See also #158594
-
-cc @roberth @infinisil @GaetanLepage @traxys
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
----
-
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334680
-base-commit: a3134247e4b6ed095ff6ddd305bf51a87e732dba
+diff --git a/lib/tests/modules.sh b/lib/tests/modules.sh
+index fbbccd8172f6..d768c0f4e1c5 100755
+--- a/lib/tests/modules.sh
++++ b/lib/tests/modules.sh
+@@ -157,6 +157,30 @@ checkConfigError() {
+     fi
+ }
+ 
++# record field
++checkConfigOutput '^"Alice"$' config.people.alice.name ./declare-record.nix ./define-record-alice.nix ./define-record-bob.nix
++checkConfigOutput '^2019$' config.people.bob.nixerSince ./declare-record.nix ./define-record-alice.nix ./define-record-bob.nix
++
++# record field type error
++checkConfigError 'A definition for option .people.mallory.nixerSince. is not of type .signed integer.. Definition values' config.people.mallory.nixerSince ./declare-record.nix ./define-record-mallory.nix
++checkConfigError 'define-record-mallory.nix.: "beginning of time"' config.people.mallory.nixerSince ./declare-record.nix ./define-record-mallory.nix
++
++# record field default
++checkConfigOutput '^true$' config.people.bob.isCool ./declare-record.nix ./define-record-alice.nix ./define-record-bob.nix
++
++# record field bad default definition
++checkConfigError 'In .the default value of option people.mallory.: "yeah"' config.people.mallory.isCool ./declare-record-bad-default.nix ./define-record-mallory.nix
++checkConfigError 'A definition for option .people.mallory.isCool. is not of type .boolean.. Definition values:' config.people.mallory.isCool ./declare-record-bad-default.nix ./define-record-mallory.nix
++
++# record field works in presence of wildcard
++checkConfigOutput '^2016$' config.people.alice.nixerSince ./declare-record-wildcard.nix ./define-record-alice-prefs.nix
++
++# record wildcard field
++checkConfigOutput '^true$' config.people.alice.mechKeyboard ./declare-record-wildcard.nix ./define-record-alice-prefs.nix
++
++
++if false; then
++
+ # Shorthand meta attribute does not duplicate the config
+ checkConfigOutput '^"one two"$' config.result ./shorthand-meta.nix
+ 
+@@ -782,6 +806,8 @@ checkConfigOutput '^true$' config.v2checkedPass ./add-check.nix
+ checkConfigError 'A definition for option .* is not of type .attribute set of signed integer.*' config.v2checkedFail ./add-check.nix
+ 
+ 
++fi
++
+ cat <<EOF
+ ====== module tests ======
+ $pass Pass
+diff --git a/lib/tests/modules/declare-record-bad-default.nix b/lib/tests/modules/declare-record-bad-default.nix
+new file mode 100644
+index 000000000000..e8e9ee747a6a
+--- /dev/null
++++ b/lib/tests/modules/declare-record-bad-default.nix
+@@ -0,0 +1,20 @@
++{ lib, ... }:
++
++let
++  inherit (lib) mkOption types;
++
++  person = types.record {
++    fields = {
++      nixerSince = mkOption { type = types.int; };
++      name = mkOption { type = types.str; };
++      isCool = mkOption {
++        type = types.bool;
++        default = "yeah";
++      };
++    };
++  };
++
++in
++{
++  options.people = mkOption { type = types.attrsOf person; };
++}
+diff --git a/lib/tests/modules/declare-record-wildcard.nix b/lib/tests/modules/declare-record-wildcard.nix
+new file mode 100644
+index 000000000000..e514f3c560fe
+--- /dev/null
++++ b/lib/tests/modules/declare-record-wildcard.nix
+@@ -0,0 +1,17 @@
++{ lib, ... }:
++
++let
++  inherit (lib) mkOption types;
++
++  person = types.record {
++    fields = {
++      nixerSince = mkOption { type = types.int; };
++      name = mkOption { type = types.str; };
++    };
++    wildcard = mkOption { type = types.bool; };
++  };
++
++in
++{
++  options.people = mkOption { type = types.attrsOf person; };
++}
+diff --git a/lib/tests/modules/declare-record.nix b/lib/tests/modules/declare-record.nix
+new file mode 100644
+index 000000000000..70e88c3231f9
+--- /dev/null
++++ b/lib/tests/modules/declare-record.nix
+@@ -0,0 +1,20 @@
++{ lib, ... }:
++
++let
++  inherit (lib) mkOption types;
++
++  person = types.record {
++    fields = {
++      nixerSince = mkOption { type = types.int; };
++      name = mkOption { type = types.str; };
++      isCool = mkOption {
++        type = types.bool;
++        default = true;
++      };
++    };
++  };
++
++in
++{
++  options.people = mkOption { type = types.attrsOf person; };
++}
+diff --git a/lib/tests/modules/define-record-alice-prefs.nix b/lib/tests/modules/define-record-alice-prefs.nix
+new file mode 100644
+index 000000000000..f15db2c56c4f
+--- /dev/null
++++ b/lib/tests/modules/define-record-alice-prefs.nix
+@@ -0,0 +1,10 @@
++{ lib, ... }:
++{
++  people.alice = {
++    nixerSince = 2016;
++    name = "Alice";
++    hiRes = true;
++    mechKeyboard = true;
++    spiders = false;
++  };
++}
+diff --git a/lib/tests/modules/define-record-alice.nix b/lib/tests/modules/define-record-alice.nix
+new file mode 100644
+index 000000000000..4c72e3933d7d
+--- /dev/null
++++ b/lib/tests/modules/define-record-alice.nix
+@@ -0,0 +1,6 @@
++{
++  people.alice = {
++    nixerSince = 2016;
++    name = "Alice";
++  };
++}
+diff --git a/lib/tests/modules/define-record-bob.nix b/lib/tests/modules/define-record-bob.nix
+new file mode 100644
+index 000000000000..c9105b3995f7
+--- /dev/null
++++ b/lib/tests/modules/define-record-bob.nix
+@@ -0,0 +1,6 @@
++{
++  people.bob = {
++    nixerSince = 2019;
++    name = "Bob";
++  };
++}
+diff --git a/lib/tests/modules/define-record-mallory.nix b/lib/tests/modules/define-record-mallory.nix
+new file mode 100644
+index 000000000000..883af8bd6ce1
+--- /dev/null
++++ b/lib/tests/modules/define-record-mallory.nix
+@@ -0,0 +1,6 @@
++{
++  people.mallory = {
++    nixerSince = "beginning of time";
++    name = "Bobby";
++  };
++}
+diff --git a/lib/types.nix b/lib/types.nix
+index 6b51f9254a00..2b09bb8404ae 100644
+--- a/lib/types.nix
++++ b/lib/types.nix
+@@ -1632,7 +1632,7 @@ let
+         merged = a.typeMerge b.functor;
+       in
+       if merged == null then setType "merge-error" { error = "Cannot merge types"; } else merged;
+-  };
++  } // import ./types/record.nix { inherit lib; };
+ 
+ in
+ outer_types // outer_types.types
+diff --git a/lib/types/record.nix b/lib/types/record.nix
+new file mode 100644
+index 000000000000..7b90723351af
+--- /dev/null
++++ b/lib/types/record.nix
+@@ -0,0 +1,104 @@
++{ lib }:
++
++let
++  inherit (lib)
++    mapAttrs
++    zipAttrsWith
++    removeAttrs
++    attrNames
++    showOption
++    mergeDefinitions
++    mkOptionType
++    isAttrs
++    ;
++
++  record =
++    args@{
++      fields,
++      wildcard ? null,
++    }:
++    let
++      fields = mapAttrs (
++        name: value:
++        if value._type or null != "option" then
++          throw "Record field `${lib.escapeNixIdentifier name}` must be declared with `mkOption`."
++        else if value ? apply then
++          throw "In field ${lib.escapeNixIdentifier name} records do not support options with `apply`"
++        else if value ? readOnly then
++          throw "In field ${lib.escapeNixIdentifier name} records do not support options with `readOnly`"
++        else
++          value
++      ) args.fields;
++      wildcard =
++        if args.wildcard or null == null then
++          null
++        else if args.wildcard._type or null != "option" then
++          throw "Record wildcard must be declared with `mkOption`."
++        else if args.wildcard ? apply then
++          throw "Records do not support options with `apply`, but wildcard has `apply`."
++        else
++          args.wildcard;
++    in
++    mkOptionType {
++      name = "record";
++      description = if wildcard == null then "record" else "open record of ${wildcard.description}";
++      descriptionClass = if wildcard == null then "noun" else "composite";
++      check = isAttrs;
++      merge =
++        loc: defs:
++        let
++          data = zipAttrsWith (name: values: values) (
++            map (
++              def:
++              mapAttrs (_fieldName: fieldValue: {
++                inherit (def) file;
++                value = fieldValue;
++              }) def.value
++            ) defs
++          );
++          requiredFieldValues = mapAttrs (
++            fieldName: fieldOption:
++            builtins.addErrorContext ("while evaluating the field `${fieldName}' of option `${showOption loc}'")
++              (
++                (mergeDefinitions (loc ++ [ fieldName ]) fieldOption.type (
++                  data.${fieldName} or [ ]
++                  ++ (
++                    if fieldOption ? default then
++                      [
++                        {
++                          value = fieldOption.default;
++                          file = "the default value of option ${showOption loc}";
++                        }
++                      ]
++                    else
++                      [ ]
++                  )
++                )).mergedValue
++              )
++          ) fields;
++          extraData = removeAttrs data (attrNames fields);
++        in
++        if wildcard == null then
++          if extraData == { } then
++            requiredFieldValues
++          else
++            throw "A definition for option `${showOption loc}' has an unknown field."
++        else
++          requiredFieldValues
++          // mapAttrs (
++            fieldName: fieldDefs:
++            builtins.addErrorContext (
++              "while evaluating the wildcard field `${fieldName}' of option `${showOption loc}'"
++            ) ((mergeDefinitions (loc ++ [ fieldName ]) wildcard.type fieldDefs).mergedValue)
++          ) extraData;
++      nestedTypes = fields // {
++        # potential collision with `_wildcard` field
++        _wildcard = wildcard;
++      };
++    };
++
++in
++# public
++{
++  inherit record;
++}

@@ -1,80 +1,17 @@
-From: "luftmensch-luftmensch" <valentinobocchetti59@gmail.com>
+From: "scvalex" <scvalex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] rustlings: init at 6.2.0
-Date: Wed, 14 Aug 2024 12:34:05 +0000
-Message-ID: <334610.patch.bc9cbcde0ec2@nixpkgs.nixlore.dev>
-In-Reply-To: <334610@nixpkgs.nixlore.dev>
-References: <334610@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] labplot: 2.10.1 -> 2.11.1
+Date: Wed, 14 Aug 2024 12:34:06 +0000
+Message-ID: <334597.c2288623608@nixpkgs.nixlore.dev>
+In-Reply-To: <334597@nixpkgs.nixlore.dev>
+References: <334597@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334610/commits/bc9cbcde0ec2d8086422c46e7904537270c39d50
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334597#issuecomment-2288623608
+X-GitHub-Login: scvalex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ru/rustlings/package.nix | 55 +++++++++++++++++++++++++++
- 1 file changed, 55 insertions(+)
- create mode 100644 pkgs/by-name/ru/rustlings/package.nix
+I thought this was going to be simple version bump, but running this on top of nixos-24.05 results in a pretty broken labplot.  Just from using it for a few minutes, having things as detached windows inside of the main workspace doesn't work at all and there are repainting errors when interacting with the Project Explorer.
 
-diff --git a/pkgs/by-name/ru/rustlings/package.nix b/pkgs/by-name/ru/rustlings/package.nix
-new file mode 100644
-index 000000000000..1d2e83b9739f
---- /dev/null
-+++ b/pkgs/by-name/ru/rustlings/package.nix
-@@ -0,0 +1,55 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+  pkg-config,
-+  cargo,
-+  rustc,
-+  clippy,
-+  makeWrapper,
-+}:
-+let
-+  pname = "rustlings";
-+  version = "6.2.0";
-+in
-+rustPlatform.buildRustPackage {
-+  inherit pname version;
-+  src = fetchFromGitHub {
-+    owner = "rust-lang";
-+    repo = "rustlings";
-+    rev = "v${version}";
-+    hash = "sha256-BVmiMIIx8YEO57FO0ZpsCQcim68mn7NHpAOO86dZqlI=";
-+  };
-+
-+  cargoHash = "sha256-ZupwPw/bfeN+s7IWXbY21K/ODXSaYef+IDDpBVCi3Ek=";
-+
-+  # Disabled test that does not work well in an isolated environment
-+  checkFlags = [
-+    "--skip=run_compilation_success"
-+    "--skip=run_test_success"
-+  ];
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    makeWrapper
-+  ];
-+
-+  postFixup = ''
-+    wrapProgram $out/bin/rustlings --suffix PATH : ${
-+      lib.makeBinPath [
-+        cargo
-+        rustc
-+        clippy
-+      ]
-+    }
-+  '';
-+
-+  meta = {
-+    description = "Explore the Rust programming language and learn more about it while doing exercises";
-+    homepage = "https://rustlings.cool/";
-+    changelog = "https://github.com/rust-lang/rustlings/releases";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ luftmensch-luftmensch ];
-+    mainProgram = "rustlings";
-+  };
-+}
+I'm trying to get this to work with Qt6 (which is supported as of 2.11.0) to see if that helps.

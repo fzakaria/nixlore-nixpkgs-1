@@ -1,19 +1,17 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] installShellFiles: rework and add installBin function
-Date: Wed, 14 Aug 2024 01:39:34 +0000
-Message-ID: <332612.rc1716198007@nixpkgs.nixlore.dev>
-In-Reply-To: <332612.rc1716009070@nixpkgs.nixlore.dev>
-References: <332612@nixpkgs.nixlore.dev> <332612.rc1716009070@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pyenv: 2.4.8 -> 2.4.10
+Date: Wed, 14 Aug 2024 01:44:20 +0000
+Message-ID: <332557.r2236990630@nixpkgs.nixlore.dev>
+In-Reply-To: <332557@nixpkgs.nixlore.dev>
+References: <332557@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332612#discussion_r1716198007
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332557#pullrequestreview-2236990630
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/in/installShellFiles/tests/install-bin-output.nix b/pkgs/by-name/in/installShellFiles/tests/install-bin-output.nix
+Approved.
 
-I kept the previous testing routines as is, just scattering them along many files.
-
-Certainly I can convert them right now.
+Reviewed-by: smancill <smancill@users.noreply.github.com>

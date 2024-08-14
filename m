@@ -1,15 +1,15 @@
-From: "amarshall" <amarshall@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] linux_6_8,linux_6_9: remove
-Date: Wed, 14 Aug 2024 15:41:50 +0000
-Message-ID: <331717.c2289144628@nixpkgs.nixlore.dev>
-In-Reply-To: <331717@nixpkgs.nixlore.dev>
-References: <331717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] treewide: Pass self when overriding Python
+Date: Wed, 14 Aug 2024 17:29:51 +0000
+Message-ID: <331746.c2289407500@nixpkgs.nixlore.dev>
+In-Reply-To: <331746@nixpkgs.nixlore.dev>
+References: <331746@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331717#issuecomment-2289144628
-X-GitHub-Login: amarshall
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331746#issuecomment-2289407500
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-No worries. I already opened [PR](https://github.com/NixOS/nixpkgs/pull/334642) mentioned above. Separately I also am going to make some changes to hopefully remove the need for manual micromanagement of the attr.
+Do we know why this caused any rebuilds at all?

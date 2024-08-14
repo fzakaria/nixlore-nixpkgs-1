@@ -1,15 +1,15 @@
-From: "sternenseemann" <sternenseemann@users.noreply.github.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] foot: 1.17.2 -> 1.18.1
-Date: Wed, 14 Aug 2024 11:18:54 +0000
-Message-ID: <331804.merged.1723634334@nixpkgs.nixlore.dev>
-In-Reply-To: <331804@nixpkgs.nixlore.dev>
-References: <331804@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] linux_6_8,linux_6_9: remove
+Date: Wed, 14 Aug 2024 14:04:31 +0000
+Message-ID: <331717.merged.1723644271@nixpkgs.nixlore.dev>
+In-Reply-To: <331717@nixpkgs.nixlore.dev>
+References: <331717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331804
-X-GitHub-Login: sternenseemann
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331717
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ef0ba81875aee32e13257f72f8eb57f9a188d5f6.
+Merged into master as d2fca016fef96f8a2deb0aec06627304d5bf5c56.

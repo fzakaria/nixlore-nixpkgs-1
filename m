@@ -1,15 +1,21 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/openwebui: add link to description
-Date: Wed, 14 Aug 2024 10:02:02 +0000
-Message-ID: <334371.merged.1723629722@nixpkgs.nixlore.dev>
-In-Reply-To: <334371@nixpkgs.nixlore.dev>
-References: <334371@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] cowsay: 3.7.0 -> 3.8.1
+Date: Wed, 14 Aug 2024 10:02:41 +0000
+Message-ID: <334458.c2288349205@nixpkgs.nixlore.dev>
+In-Reply-To: <334458@nixpkgs.nixlore.dev>
+References: <334458@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334371
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334458#issuecomment-2288349205
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 302b8650e53d2e81e18cceb8b69a5b311241cc1e.
+Result of `nixpkgs-review pr 334458` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  3 packages built:
+
+- cowsay
+- cowsay.man
+- pokemonsay

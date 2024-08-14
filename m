@@ -1,1744 +1,1155 @@
 From: "Ivan Trubach" <mr.trubach@icloud.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/11] nodejs: move patches to subdirectory
-Date: Wed, 14 Aug 2024 16:40:55 +0000
-Message-ID: <334662.patch.74859b519372@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/11] nodejs: merge nodejs.nix and v{18,20,22}.nix
+Date: Wed, 14 Aug 2024 16:40:56 +0000
+Message-ID: <334662.patch.94b0a8f5b1f6@nixpkgs.nixlore.dev>
 In-Reply-To: <334662@nixpkgs.nixlore.dev>
 References: <334662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334662/commits/74859b5193720006dc5d97239f91f82a490e72e9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334662/commits/94b0a8f5b1f6abc6e18213b28ceddaaa4f10d46c
 X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Makes it easier to use tab completion when editing Nix files in Node.js
-package directory.
----
- .../web/nodejs/bin-sh-node-run-v22.patch      |  14 --
- .../nodejs/bypass-darwin-xcrun-node16.patch   |  76 ---------
- .../web/nodejs/configure-armv6-vfpv2.patch    |  15 --
- .../nodejs/configure-emulator-node18.patch    | 138 -----------------
- .../web/nodejs/configure-emulator.patch       | 146 ------------------
- ...win-v8-system-instrumentation-node19.patch |  16 --
- ...ble-darwin-v8-system-instrumentation.patch |  16 --
- .../web/nodejs/fix-npm-patch-paths.sh         |   8 +-
- .../gyp-patches-pre-v22-import-sys.patch      |  24 ---
- .../nodejs/gyp-patches-v22-import-sys.patch   |  14 --
- .../node-npm-build-npm-package-logic.patch    |  95 ------------
- .../nodejs/patches/bin-sh-node-run-v22.patch  |  14 ++
- .../patches/bypass-darwin-xcrun-node16.patch  |  76 +++++++++
- .../patches/configure-armv6-vfpv2.patch       |  15 ++
- .../patches/configure-emulator-node18.patch   | 138 +++++++++++++++++
- .../nodejs/patches/configure-emulator.patch   | 146 ++++++++++++++++++
- ...win-v8-system-instrumentation-node19.patch |  16 ++
- ...ble-darwin-v8-system-instrumentation.patch |  16 ++
- .../gyp-patches-pre-v22-import-sys.patch      |  24 +++
- .../patches/gyp-patches-v22-import-sys.patch  |  14 ++
- .../node-npm-build-npm-package-logic.patch    |  95 ++++++++++++
- .../patches/revert-arm64-pointer-auth.patch   |  13 ++
- .../patches/trap-handler-backport.patch       |  76 +++++++++
- .../patches/use-correct-env-in-tests.patch    |  17 ++
- .../nodejs/patches/v18-openssl-3.0.14.patch   |  24 +++
- .../nodejs/revert-arm64-pointer-auth.patch    |  13 --
- .../web/nodejs/trap-handler-backport.patch    |  76 ---------
- .../web/nodejs/use-correct-env-in-tests.patch |  17 --
- .../web/nodejs/v18-openssl-3.0.14.patch       |  24 ---
- pkgs/development/web/nodejs/v18.nix           |  22 +--
- pkgs/development/web/nodejs/v20.nix           |  14 +-
- pkgs/development/web/nodejs/v22.nix           |  16 +-
- 32 files changed, 714 insertions(+), 714 deletions(-)
- delete mode 100644 pkgs/development/web/nodejs/bin-sh-node-run-v22.patch
- delete mode 100644 pkgs/development/web/nodejs/bypass-darwin-xcrun-node16.patch
- delete mode 100644 pkgs/development/web/nodejs/configure-armv6-vfpv2.patch
- delete mode 100644 pkgs/development/web/nodejs/configure-emulator-node18.patch
- delete mode 100644 pkgs/development/web/nodejs/configure-emulator.patch
- delete mode 100644 pkgs/development/web/nodejs/disable-darwin-v8-system-instrumentation-node19.patch
- delete mode 100644 pkgs/development/web/nodejs/disable-darwin-v8-system-instrumentation.patch
- delete mode 100644 pkgs/development/web/nodejs/gyp-patches-pre-v22-import-sys.patch
- delete mode 100644 pkgs/development/web/nodejs/gyp-patches-v22-import-sys.patch
- delete mode 100644 pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch
- create mode 100644 pkgs/development/web/nodejs/patches/bin-sh-node-run-v22.patch
- create mode 100644 pkgs/development/web/nodejs/patches/bypass-darwin-xcrun-node16.patch
- create mode 100644 pkgs/development/web/nodejs/patches/configure-armv6-vfpv2.patch
- create mode 100644 pkgs/development/web/nodejs/patches/configure-emulator-node18.patch
- create mode 100644 pkgs/development/web/nodejs/patches/configure-emulator.patch
- create mode 100644 pkgs/development/web/nodejs/patches/disable-darwin-v8-system-instrumentation-node19.patch
- create mode 100644 pkgs/development/web/nodejs/patches/disable-darwin-v8-system-instrumentation.patch
- create mode 100644 pkgs/development/web/nodejs/patches/gyp-patches-pre-v22-import-sys.patch
- create mode 100644 pkgs/development/web/nodejs/patches/gyp-patches-v22-import-sys.patch
- create mode 100644 pkgs/development/web/nodejs/patches/node-npm-build-npm-package-logic.patch
- create mode 100644 pkgs/development/web/nodejs/patches/revert-arm64-pointer-auth.patch
- create mode 100644 pkgs/development/web/nodejs/patches/trap-handler-backport.patch
- create mode 100644 pkgs/development/web/nodejs/patches/use-correct-env-in-tests.patch
- create mode 100644 pkgs/development/web/nodejs/patches/v18-openssl-3.0.14.patch
- delete mode 100644 pkgs/development/web/nodejs/revert-arm64-pointer-auth.patch
- delete mode 100644 pkgs/development/web/nodejs/trap-handler-backport.patch
- delete mode 100644 pkgs/development/web/nodejs/use-correct-env-in-tests.patch
- delete mode 100644 pkgs/development/web/nodejs/v18-openssl-3.0.14.patch
+This change makes it easier to override top-level nodejs_{18,20,22}
+attributes by using callPackages on a default.nix that defines each
+version instead of nested callPackage calls.
 
-diff --git a/pkgs/development/web/nodejs/bin-sh-node-run-v22.patch b/pkgs/development/web/nodejs/bin-sh-node-run-v22.patch
-deleted file mode 100644
-index 3fd142a3e440..000000000000
---- a/pkgs/development/web/nodejs/bin-sh-node-run-v22.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--Fixes test/parallel/test-node-run.js subtest.
--
--Note that this techinically depends on an impurity during build, see
--also https://github.com/NixOS/nix/issues/6081. Currently stdenv allows
--/bin/sh as an impure host dependency on Darwin, so we are guaranteed to
--have it to certain degree, although it is very hacky.
--
----- a/test/fixtures/run-script/node_modules/.bin/positional-args
--+++ b/test/fixtures/run-script/node_modules/.bin/positional-args
--@@ -1,3 +1,3 @@
---#!/bin/bash
--+#!/bin/sh
-- echo "Arguments: '$@'"
-- echo "The total number of arguments are: $#"
-diff --git a/pkgs/development/web/nodejs/bypass-darwin-xcrun-node16.patch b/pkgs/development/web/nodejs/bypass-darwin-xcrun-node16.patch
-deleted file mode 100644
-index ba998c0510be..000000000000
---- a/pkgs/development/web/nodejs/bypass-darwin-xcrun-node16.patch
-+++ /dev/null
-@@ -1,76 +0,0 @@
--Avoids needing xcrun or xcodebuild in PATH for native package builds
--
----- a/tools/gyp/pylib/gyp/xcode_emulation.py
--+++ b/tools/gyp/pylib/gyp/xcode_emulation.py
--@@ -522,7 +522,13 @@ class XcodeSettings:
--         # Since the CLT has no SDK paths anyway, returning None is the
--         # most sensible route and should still do the right thing.
--         try:
---            return GetStdoutQuiet(["xcrun", "--sdk", sdk, infoitem])
--+            #return GetStdoutQuiet(["xcrun", "--sdk", sdk, infoitem])
--+            return {
--+                "--show-sdk-platform-path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform",
--+                "--show-sdk-path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.15.sdk",
--+                "--show-sdk-build-version": "19A547",
--+                "--show-sdk-version": "10.15"
--+            }[infoitem]
--         except GypError:
--             pass
-- 
--@@ -1499,7 +1505,8 @@ def XcodeVersion():
--     version = ""
--     build = ""
--     try:
---        version_list = GetStdoutQuiet(["xcodebuild", "-version"]).splitlines()
--+        #version_list = GetStdoutQuiet(["xcodebuild", "-version"]).splitlines()
--+        version_list = []
--         # In some circumstances xcodebuild exits 0 but doesn't return
--         # the right results; for example, a user on 10.7 or 10.8 with
--         # a bogus path set via xcode-select
--@@ -1510,7 +1517,8 @@ def XcodeVersion():
--         version = version_list[0].split()[-1]  # Last word on first line
--         build = version_list[-1].split()[-1]  # Last word on last line
--     except GypError:  # Xcode not installed so look for XCode Command Line Tools
---        version = CLTVersion()  # macOS Catalina returns 11.0.0.0.1.1567737322
--+        #version = CLTVersion()  # macOS Catalina returns 11.0.0.0.1.1567737322
--+        version = "11.0.0.0.1.1567737322"
--         if not version:
--             raise GypError("No Xcode or CLT version detected!")
--     # Be careful to convert "4.2.3" to "0423" and "11.0.0" to "1100":
----- a/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/xcode_emulation.py
--+++ b/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/xcode_emulation.py
--@@ -522,7 +522,13 @@ class XcodeSettings:
--         # Since the CLT has no SDK paths anyway, returning None is the
--         # most sensible route and should still do the right thing.
--         try:
---            return GetStdoutQuiet(["xcrun", "--sdk", sdk, infoitem])
--+            #return GetStdoutQuiet(["xcrun", "--sdk", sdk, infoitem])
--+            return {
--+                "--show-sdk-platform-path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform",
--+                "--show-sdk-path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.15.sdk",
--+                "--show-sdk-build-version": "19A547",
--+                "--show-sdk-version": "10.15"
--+            }[infoitem]
--         except GypError:
--             pass
-- 
--@@ -1499,7 +1505,8 @@ def XcodeVersion():
--     version = ""
--     build = ""
--     try:
---        version_list = GetStdoutQuiet(["xcodebuild", "-version"]).splitlines()
--+        #version_list = GetStdoutQuiet(["xcodebuild", "-version"]).splitlines()
--+        version_list = []
--         # In some circumstances xcodebuild exits 0 but doesn't return
--         # the right results; for example, a user on 10.7 or 10.8 with
--         # a bogus path set via xcode-select
--@@ -1510,7 +1517,8 @@ def XcodeVersion():
--         version = version_list[0].split()[-1]  # Last word on first line
--         build = version_list[-1].split()[-1]  # Last word on last line
--     except GypError:  # Xcode not installed so look for XCode Command Line Tools
---        version = CLTVersion()  # macOS Catalina returns 11.0.0.0.1.1567737322
--+        #version = CLTVersion()  # macOS Catalina returns 11.0.0.0.1.1567737322
--+        version = "11.0.0.0.1.1567737322"
--         if not version:
--             raise GypError("No Xcode or CLT version detected!")
--     # Be careful to convert "4.2.3" to "0423" and "11.0.0" to "1100":
-diff --git a/pkgs/development/web/nodejs/configure-armv6-vfpv2.patch b/pkgs/development/web/nodejs/configure-armv6-vfpv2.patch
-deleted file mode 100644
-index 0bb7c8160249..000000000000
---- a/pkgs/development/web/nodejs/configure-armv6-vfpv2.patch
-+++ /dev/null
-@@ -1,15 +0,0 @@
--Allows ARM FPU to be set to vfpv2, e.g. for Raspberry Pi.
--
--See https://github.com/nodejs/node/issues/44357#issuecomment-1235821878
--
----- a/configure.py
--+++ b/configure.py
--@@ -50,7 +50,7 @@
-- valid_arch = ('arm', 'arm64', 'ia32', 'mips', 'mipsel', 'mips64el', 'ppc',
--               'ppc64', 'x64', 'x86', 'x86_64', 's390x', 'riscv64', 'loong64')
-- valid_arm_float_abi = ('soft', 'softfp', 'hard')
---valid_arm_fpu = ('vfp', 'vfpv3', 'vfpv3-d16', 'neon')
--+valid_arm_fpu = ('vfp', 'vfpv2', 'vfpv3', 'vfpv3-d16', 'neon')
-- valid_mips_arch = ('loongson', 'r1', 'r2', 'r6', 'rx')
-- valid_mips_fpu = ('fp32', 'fp64', 'fpxx')
-- valid_mips_float_abi = ('soft', 'hard')
-diff --git a/pkgs/development/web/nodejs/configure-emulator-node18.patch b/pkgs/development/web/nodejs/configure-emulator-node18.patch
-deleted file mode 100644
-index f7faddb7e005..000000000000
---- a/pkgs/development/web/nodejs/configure-emulator-node18.patch
-+++ /dev/null
-@@ -1,138 +0,0 @@
--From 4b83f714c821d6d4d2306673ee3a87907cfec80e Mon Sep 17 00:00:00 2001
--From: Ivan Trubach <mr.trubach@icloud.com>
--Date: Fri, 19 Jul 2024 10:45:13 +0300
--Subject: [PATCH] build: support setting an emulator from configure script
--MIME-Version: 1.0
--Content-Type: text/plain; charset=UTF-8
--Content-Transfer-Encoding: 8bit
--
--V8’s JIT infrastructure requires binaries such as mksnapshot to be run
--during the build. However, these binaries must have the same bit-width
--as the host platform (e.g. a x86_64 build platform targeting ARMv6 needs
--to produce a 32-bit binary).
--
--To work around this issue, allow building the binaries for the host
--platform and running them on the build platform with an emulator.
--
--Based on Buildroot’s nodejs-src 0001-add-qemu-wrapper-support.patch.
--https://gitlab.com/buildroot.org/buildroot/-/blob/c1d5eada4d4db9eeaa1c44dd1dea95a67c8a70ca/package/nodejs/nodejs-src/0001-add-qemu-wrapper-support.patch
--
--Upstream: https://github.com/nodejs/node/pull/53899
-----
-- common.gypi              |  1 +
-- configure.py             | 14 ++++++++++++++
-- node.gyp                 |  3 +++
-- tools/v8_gypfiles/v8.gyp |  4 ++++
-- 4 files changed, 22 insertions(+)
--
--diff --git a/common.gypi b/common.gypi
--index ec92c9df4c..6474495ab6 100644
----- a/common.gypi
--+++ b/common.gypi
--@@ -13,6 +13,7 @@
--     'enable_pgo_generate%': '0',
--     'enable_pgo_use%': '0',
--     'python%': 'python',
--+    'emulator%': [],
-- 
--     'node_shared%': 'false',
--     'force_dynamic_crt%': 0,
--diff --git a/configure.py b/configure.py
--index 82916748fd..10dc0becbb 100755
----- a/configure.py
--+++ b/configure.py
--@@ -112,6 +112,12 @@ parser.add_argument('--dest-cpu',
--     choices=valid_arch,
--     help=f"CPU architecture to build for ({', '.join(valid_arch)})")
-- 
--+parser.add_argument('--emulator',
--+    action='store',
--+    dest='emulator',
--+    default=None,
--+    help='emulator command that can run executables built for the target system')
--+
-- parser.add_argument('--cross-compiling',
--     action='store_true',
--     dest='cross_compiling',
--@@ -2160,6 +2166,14 @@ write('config.mk', do_not_edit + config_str)
-- gyp_args = ['--no-parallel', '-Dconfiguring_node=1']
-- gyp_args += ['-Dbuild_type=' + config['BUILDTYPE']]
-- 
--+if options.emulator is not None:
--+  if not options.cross_compiling:
--+    # Note that emulator is a list so we have to quote the variable.
--+    gyp_args += ['-Demulator=' + shlex.quote(options.emulator)]
--+  else:
--+    # TODO: perhaps use emulator for tests?
--+    warn('The `--emulator` option has no effect when cross-compiling.')
--+
-- if options.use_ninja:
--   gyp_args += ['-f', 'ninja-' + flavor]
-- elif flavor == 'win' and sys.platform != 'msys':
--diff --git a/node.gyp b/node.gyp
--index 08cb3f38e8..515b305933 100644
----- a/node.gyp
--+++ b/node.gyp
--@@ -332,6 +332,7 @@
--                     '<(SHARED_INTERMEDIATE_DIR)/node_snapshot.cc',
--                   ],
--                   'action': [
--+                    '<@(emulator)',
--                     '<(node_mksnapshot_exec)',
--                     '--build-snapshot',
--                     '<(node_snapshot_main)',
--@@ -351,6 +352,7 @@
--                     '<(SHARED_INTERMEDIATE_DIR)/node_snapshot.cc',
--                   ],
--                   'action': [
--+                    '<@(emulator)',
--                     '<@(_inputs)',
--                     '<@(_outputs)',
--                   ],
--@@ -1520,6 +1522,7 @@
--                '<(PRODUCT_DIR)/<(node_core_target_name).def',
--              ],
--              'action': [
--+               '<@(emulator)',
--                '<(PRODUCT_DIR)/gen_node_def.exe',
--                '<@(_inputs)',
--                '<@(_outputs)',
--diff --git a/tools/v8_gypfiles/v8.gyp b/tools/v8_gypfiles/v8.gyp
--index ba8b161f0f..d5c90dad50 100644
----- a/tools/v8_gypfiles/v8.gyp
--+++ b/tools/v8_gypfiles/v8.gyp
--@@ -99,6 +99,7 @@
--             '<@(torque_outputs_inc)',
--           ],
--           'action': [
--+            '<@(emulator)',
--             '<(PRODUCT_DIR)/<(EXECUTABLE_PREFIX)torque<(EXECUTABLE_SUFFIX)',
--             '-o', '<(SHARED_INTERMEDIATE_DIR)/torque-generated',
--             '-v8-root', '<(V8_ROOT)',
--@@ -219,6 +220,7 @@
--           'action': [
--             '<(python)',
--             '<(V8_ROOT)/tools/run.py',
--+            '<@(emulator)',
--             '<@(_inputs)',
--             '<@(_outputs)',
--           ],
--@@ -442,6 +444,7 @@
--              }],
--           ],
--           'action': [
--+            '<@(emulator)',
--             '>@(_inputs)',
--             '>@(mksnapshot_flags)',
--           ],
--@@ -1577,6 +1580,7 @@
--           'action': [
--             '<(python)',
--             '<(V8_ROOT)/tools/run.py',
--+            '<@(emulator)',
--             '<@(_inputs)',
--             '<@(_outputs)',
--           ],
---- 
--2.44.1
--
-diff --git a/pkgs/development/web/nodejs/configure-emulator.patch b/pkgs/development/web/nodejs/configure-emulator.patch
-deleted file mode 100644
-index d1462f374d7e..000000000000
---- a/pkgs/development/web/nodejs/configure-emulator.patch
-+++ /dev/null
-@@ -1,146 +0,0 @@
--From 999d918bc8fefec1752243743a47c0ce5380bcec Mon Sep 17 00:00:00 2001
--From: Ivan Trubach <mr.trubach@icloud.com>
--Date: Wed, 17 Jul 2024 10:16:02 +0300
--Subject: [PATCH] build: support setting an emulator from configure script
--MIME-Version: 1.0
--Content-Type: text/plain; charset=UTF-8
--Content-Transfer-Encoding: 8bit
--
--V8’s JIT infrastructure requires binaries such as mksnapshot to be run
--during the build. However, these binaries must have the same bit-width
--as the host platform (e.g. a x86_64 build platform targeting ARMv6 needs
--to produce a 32-bit binary).
--
--To work around this issue, allow building the binaries for the host
--platform and running them on the build platform with an emulator.
--
--Based on Buildroot’s nodejs-src 0001-add-qemu-wrapper-support.patch.
--https://gitlab.com/buildroot.org/buildroot/-/blob/c1d5eada4d4db9eeaa1c44dd1dea95a67c8a70ca/package/nodejs/nodejs-src/0001-add-qemu-wrapper-support.patch
--
--Upstream: https://github.com/nodejs/node/pull/53899
-----
-- common.gypi              |  1 +
-- configure.py             | 14 ++++++++++++++
-- node.gyp                 |  4 ++++
-- tools/v8_gypfiles/v8.gyp |  4 ++++
-- 4 files changed, 23 insertions(+)
--
--diff --git a/common.gypi b/common.gypi
--index 154bbf2a0d..54d2afe3b3 100644
----- a/common.gypi
--+++ b/common.gypi
--@@ -13,6 +13,7 @@
--     'enable_pgo_generate%': '0',
--     'enable_pgo_use%': '0',
--     'python%': 'python',
--+    'emulator%': [],
-- 
--     'node_shared%': 'false',
--     'force_dynamic_crt%': 0,
--diff --git a/configure.py b/configure.py
--index f7e3310723..f7c7acdf4f 100755
----- a/configure.py
--+++ b/configure.py
--@@ -112,6 +112,12 @@ parser.add_argument('--dest-cpu',
--     choices=valid_arch,
--     help=f"CPU architecture to build for ({', '.join(valid_arch)})")
-- 
--+parser.add_argument('--emulator',
--+    action='store',
--+    dest='emulator',
--+    default=None,
--+    help='emulator command that can run executables built for the target system')
--+
-- parser.add_argument('--cross-compiling',
--     action='store_true',
--     dest='cross_compiling',
--@@ -2276,6 +2282,14 @@ if flavor == 'win' and python.lower().endswith('.exe'):
-- # will fail to run python scripts.
-- gyp_args += ['-Dpython=' + python]
-- 
--+if options.emulator is not None:
--+  if not options.cross_compiling:
--+    # Note that emulator is a list so we have to quote the variable.
--+    gyp_args += ['-Demulator=' + shlex.quote(options.emulator)]
--+  else:
--+    # TODO: perhaps use emulator for tests?
--+    warn('The `--emulator` option has no effect when cross-compiling.')
--+
-- if options.use_ninja:
--   gyp_args += ['-f', 'ninja-' + flavor]
-- elif flavor == 'win' and sys.platform != 'msys':
--diff --git a/node.gyp b/node.gyp
--index 9617596760..439c76aca6 100644
----- a/node.gyp
--+++ b/node.gyp
--@@ -703,6 +703,7 @@
--                     '<(SHARED_INTERMEDIATE_DIR)/node_snapshot.cc',
--                   ],
--                   'action': [
--+                    '<@(emulator)',
--                     '<(node_mksnapshot_exec)',
--                     '--build-snapshot',
--                     '<(node_snapshot_main)',
--@@ -722,6 +723,7 @@
--                     '<(SHARED_INTERMEDIATE_DIR)/node_snapshot.cc',
--                   ],
--                   'action': [
--+                    '<@(emulator)',
--                     '<@(_inputs)',
--                     '<@(_outputs)',
--                   ],
--@@ -1010,6 +1012,7 @@
--             '<(SHARED_INTERMEDIATE_DIR)/node_javascript.cc',
--           ],
--           'action': [
--+            '<@(emulator)',
--             '<(node_js2c_exec)',
--             '<@(_outputs)',
--             'lib',
--@@ -1477,6 +1480,7 @@
--                '<(PRODUCT_DIR)/<(node_core_target_name).def',
--              ],
--              'action': [
--+               '<@(emulator)',
--                '<(PRODUCT_DIR)/gen_node_def.exe',
--                '<@(_inputs)',
--                '<@(_outputs)',
--diff --git a/tools/v8_gypfiles/v8.gyp b/tools/v8_gypfiles/v8.gyp
--index d65a5c268e..5cd6c36b86 100644
----- a/tools/v8_gypfiles/v8.gyp
--+++ b/tools/v8_gypfiles/v8.gyp
--@@ -112,6 +112,7 @@
--             '<@(torque_outputs_inc)',
--           ],
--           'action': [
--+            '<@(emulator)',
--             '<(PRODUCT_DIR)/<(EXECUTABLE_PREFIX)torque<(EXECUTABLE_SUFFIX)',
--             '-o', '<(SHARED_INTERMEDIATE_DIR)/torque-generated',
--             '-v8-root', '<(V8_ROOT)',
--@@ -232,6 +233,7 @@
--           'action': [
--             '<(python)',
--             '<(V8_ROOT)/tools/run.py',
--+            '<@(emulator)',
--             '<@(_inputs)',
--             '<@(_outputs)',
--           ],
--@@ -453,6 +455,7 @@
--              }],
--           ],
--           'action': [
--+            '<@(emulator)',
--             '>@(_inputs)',
--             '>@(mksnapshot_flags)',
--           ],
--@@ -1842,6 +1845,7 @@
--           'action': [
--             '<(python)',
--             '<(V8_ROOT)/tools/run.py',
--+            '<@(emulator)',
--             '<@(_inputs)',
--             '<@(_outputs)',
--           ],
---- 
--2.44.1
--
-diff --git a/pkgs/development/web/nodejs/disable-darwin-v8-system-instrumentation-node19.patch b/pkgs/development/web/nodejs/disable-darwin-v8-system-instrumentation-node19.patch
-deleted file mode 100644
-index 5d56af784973..000000000000
---- a/pkgs/development/web/nodejs/disable-darwin-v8-system-instrumentation-node19.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--Disable v8 system instrumentation on Darwin
--
--On Darwin, the v8 system instrumentation requires the header "os/signpost.h"
--which is available since apple_sdk 11+. See: https://github.com/nodejs/node/issues/39584
--
----- old/tools/v8_gypfiles/features.gypi
--+++ new/tools/v8_gypfiles/features.gypi
--@@ -62,7 +62,7 @@
--       }, {
--         'is_component_build': 0,
--       }],
---      ['OS == "win" or OS == "mac"', {
--+      ['OS == "win"', {
--         # Sets -DENABLE_SYSTEM_INSTRUMENTATION. Enables OS-dependent event tracing
--         'v8_enable_system_instrumentation': 1,
--       }, {
-diff --git a/pkgs/development/web/nodejs/disable-darwin-v8-system-instrumentation.patch b/pkgs/development/web/nodejs/disable-darwin-v8-system-instrumentation.patch
-deleted file mode 100644
-index 63e9107b33d0..000000000000
---- a/pkgs/development/web/nodejs/disable-darwin-v8-system-instrumentation.patch
-+++ /dev/null
-@@ -1,16 +0,0 @@
--Disable v8 system instrumentation on Darwin
--
--On Darwin, the v8 system instrumentation requires the header "os/signpost.h"
--which is available since apple_sdk 11+. See: https://github.com/nodejs/node/issues/39584
--
----- old/tools/v8_gypfiles/features.gypi
--+++ new/tools/v8_gypfiles/features.gypi
--@@ -62,7 +62,7 @@
--       }, {
--         'is_component_build': 0,
--       }],
---      ['OS == "win" or OS == "mac"', {
--+      ['OS == "win"', {
--         # Sets -DSYSTEM_INSTRUMENTATION. Enables OS-dependent event tracing
--         'v8_enable_system_instrumentation': 1,
--       }, {
-diff --git a/pkgs/development/web/nodejs/fix-npm-patch-paths.sh b/pkgs/development/web/nodejs/fix-npm-patch-paths.sh
-index 5f57032807c7..cd5d5c15cd4a 100755
---- a/pkgs/development/web/nodejs/fix-npm-patch-paths.sh
-+++ b/pkgs/development/web/nodejs/fix-npm-patch-paths.sh
-@@ -1,7 +1,7 @@
- #!/usr/bin/env nix-shell
- #!nix-shell -i bash -p gnused
- 
--sed -i "s| a/node_modules| a/deps/npm/node_modules|" node-npm-build-npm-package-logic.patch
--sed -i "s| b/node_modules| b/deps/npm/node_modules|" node-npm-build-npm-package-logic.patch
--sed -i "s| a/workspaces| a/deps/npm/node_modules/@npmcli|" node-npm-build-npm-package-logic.patch
--sed -i "s| b/workspaces| b/deps/npm/node_modules/@npmcli|" node-npm-build-npm-package-logic.patch
-+sed -i "s| a/node_modules| a/deps/npm/node_modules|" patches/node-npm-build-npm-package-logic.patch
-+sed -i "s| b/node_modules| b/deps/npm/node_modules|" patches/node-npm-build-npm-package-logic.patch
-+sed -i "s| a/workspaces| a/deps/npm/node_modules/@npmcli|" patches/node-npm-build-npm-package-logic.patch
-+sed -i "s| b/workspaces| b/deps/npm/node_modules/@npmcli|" patches/node-npm-build-npm-package-logic.patch
-diff --git a/pkgs/development/web/nodejs/gyp-patches-pre-v22-import-sys.patch b/pkgs/development/web/nodejs/gyp-patches-pre-v22-import-sys.patch
-deleted file mode 100644
-index fa499c6491c7..000000000000
---- a/pkgs/development/web/nodejs/gyp-patches-pre-v22-import-sys.patch
-+++ /dev/null
-@@ -1,24 +0,0 @@
--Add missing import statement for gyp-patches.nix.
--
----- a/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/generator/make.py
--+++ b/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/generator/make.py
--@@ -25,6 +25,7 @@
-- import os
-- import re
-- import subprocess
--+import sys
-- import gyp
-- import gyp.common
-- import gyp.xcode_emulation
--
----- a/tools/gyp/pylib/gyp/generator/make.py
--+++ b/tools/gyp/pylib/gyp/generator/make.py
--@@ -25,6 +25,7 @@
-- import os
-- import re
-- import subprocess
--+import sys
-- import gyp
-- import gyp.common
-- import gyp.xcode_emulation
--
-diff --git a/pkgs/development/web/nodejs/gyp-patches-v22-import-sys.patch b/pkgs/development/web/nodejs/gyp-patches-v22-import-sys.patch
-deleted file mode 100644
-index 4f1abea901c0..000000000000
---- a/pkgs/development/web/nodejs/gyp-patches-v22-import-sys.patch
-+++ /dev/null
-@@ -1,14 +0,0 @@
--For some reason Node.js v22 has two different GYP versions vendored, and
--only one of them contains `import sys`.
--
----- a/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/generator/make.py
--+++ b/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/generator/make.py
--@@ -25,6 +25,7 @@
-- import os
-- import re
-- import subprocess
--+import sys
-- import gyp
-- import gyp.common
-- import gyp.xcode_emulation
--
-diff --git a/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch b/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch
-deleted file mode 100644
-index a24ab07a3d80..000000000000
---- a/pkgs/development/web/nodejs/node-npm-build-npm-package-logic.patch
-+++ /dev/null
-@@ -1,95 +0,0 @@
--This patch is based off of npm tag v9.1.5.
--
--This introduces fixes for 4 issues:
--
--1. When node-gyp is included as a dependency in a project, any scripts that run it will not use the copy included in Node. This is problematic because we patch node-gyp to work without xcbuild on Darwin, leading to these packages failing to build with a sandbox on Darwin.
--2. When a Git dependency contains install scripts, it has to be built just like any other package. Thus, we need to patch shebangs appropriately, just like in npmConfigHook.
--3. We get useless warnings that clog up logs when using a v1 lockfile, so we silence them.
--4. npm looks at a hidden lockfile to determine if files have binaries to link into `node_modules/.bin`. When using a v1 lockfile offline, this lockfile does not contain enough info, leading to binaries for packages such as Webpack not being available to scripts. We used to work around this by making npm ignore the hidden lockfile by creating a file, but now we just disable the code path entirely.
--
--To update:
--1. Run `git diff` from an npm checkout
--2. Run `fix-npm-patch-paths.sh`
--3. Include/update this frontmatter, please!
--
--diff --git a/deps/npm/node_modules/@npmcli/run-script/lib/set-path.js b/deps/npm/node_modules/@npmcli/run-script/lib/set-path.js
--index c59c270d9..98785192f 100644
----- a/deps/npm/node_modules/@npmcli/run-script/lib/set-path.js
--+++ b/deps/npm/node_modules/@npmcli/run-script/lib/set-path.js
--@@ -12,7 +12,10 @@ const setPATH = (projectPath, binPaths, env) => {
--     .reduce((set, p) => set.concat(p.filter(concatted => !set.includes(concatted))), [])
--     .join(delimiter)
-- 
---  const pathArr = []
--+  // Ensure when using buildNpmPackage hooks that Node.js'
--+  // bundled copy of node-gyp is used, instead of any copy
--+  // pulled in as a dependency.
--+  const pathArr = process.env['NIX_NODEJS_BUILDNPMPACKAGE'] ? [nodeGypPath, PATH] : [];
--   if (binPaths) {
--     pathArr.push(...binPaths)
--   }
--@@ -26,7 +29,8 @@ const setPATH = (projectPath, binPaths, env) => {
--     pp = p
--     p = dirname(p)
--   } while (p !== pp)
---  pathArr.push(nodeGypPath, PATH)
--+  if (!process.env['NIX_NODEJS_BUILDNPMPACKAGE']) { pathArr.push(nodeGypPath, PATH) }
--+
-- 
--   const pathVal = pathArr.join(delimiter)
-- 
--diff --git a/deps/npm/node_modules/pacote/lib/git.js b/deps/npm/node_modules/pacote/lib/git.js
--index 1fa8b1f96..a026bb50d 100644
----- a/deps/npm/node_modules/pacote/lib/git.js
--+++ b/deps/npm/node_modules/pacote/lib/git.js
--@@ -188,6 +188,24 @@ class GitFetcher extends Fetcher {
--       }
--       noPrepare.push(this.resolved)
-- 
--+      if (process.env['NIX_NODEJS_BUILDNPMPACKAGE']) {
--+        const spawn = require('@npmcli/promise-spawn')
--+
--+        const npmWithNixFlags = (args, cmd) => spawn('bash', ['-c', 'npm ' + args + ` $npm${cmd}Flags "$\{npm${cmd}FlagsArray[@]}" $npmFlags "$\{npmFlagsArray[@]}" || [ -n "$forceGitDeps" ]`], { cwd: dir, env: { ...process.env, _PACOTE_NO_PREPARE_: noPrepare.join('\n') } }, { message: `\`npm ${args}\` failed` })
--+        const patchShebangs = () => spawn('bash', ['-c', 'source $stdenv/setup; patchShebangs node_modules'], { cwd: dir })
--+
--+        // the DirFetcher will do its own preparation to run the prepare scripts
--+        // All we have to do is put the deps in place so that it can succeed.
--+        //
--+        // We ignore this.npmConfig to maintain an environment that's as close
--+        // to the rest of the build as possible.
--+        return spawn('bash', ['-c', '$prefetchNpmDeps --fixup-lockfile package-lock.json || [ -n "$forceGitDeps" ]'], { cwd: dir })
--+        .then(() => npmWithNixFlags('ci --ignore-scripts', 'Install'))
--+        .then(patchShebangs)
--+        .then(() => npmWithNixFlags('rebuild', 'Rebuild'))
--+        .then(patchShebangs)
--+      }
--+
--       // the DirFetcher will do its own preparation to run the prepare scripts
--       // All we have to do is put the deps in place so that it can succeed.
--       return npm(
--diff --git a/deps/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js b/deps/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js
--index 2ea66ac33..25e671318 100644
----- a/deps/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js
--+++ b/deps/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js
--@@ -740,7 +740,7 @@ This is a one-time fix-up, please be patient...
--           node.package = { ...mani, _id: `${mani.name}@${mani.version}` }
--         } catch (er) {
--           const warning = `Could not fetch metadata for ${name}@${id}`
---          log.warn(heading, warning, er)
--+          if (!process.env['NIX_NODEJS_BUILDNPMPACKAGE']) { log.warn(heading, warning, er) }
--         }
--         this.finishTracker(t)
--       })
--diff --git a/deps/npm/node_modules/@npmcli/arborist/lib/arborist/load-actual.js b/deps/npm/node_modules/@npmcli/arborist/lib/arborist/load-actual.js
--index 6c3f917c6..ec21d2cc4 100644
----- a/deps/npm/node_modules/@npmcli/arborist/lib/arborist/load-actual.js
--+++ b/deps/npm/node_modules/@npmcli/arborist/lib/arborist/load-actual.js
--@@ -147,7 +147,7 @@ module.exports = cls => class ActualLoader extends cls {
--       this[_actualTree].assertRootOverrides()
-- 
--       // if forceActual is set, don't even try the hidden lockfile
---      if (!forceActual) {
--+      if (!forceActual && !process.env['NIX_NODEJS_BUILDNPMPACKAGE']) {
--         // Note: hidden lockfile will be rejected if it's not the latest thing
--         // in the folder, or if any of the entries in the hidden lockfile are
--         // missing.
-diff --git a/pkgs/development/web/nodejs/patches/bin-sh-node-run-v22.patch b/pkgs/development/web/nodejs/patches/bin-sh-node-run-v22.patch
+It also removes legacy code that we no longer need, e.g. http-parser
+dependency and special cases for clang.
+
+Before this change:
+
+```
+nix-repl> pkgs.nodejs_20.override.__functionArgs
+{
+  callPackage = false;
+  enableNpm = true;
+  openssl = false;
+  python3 = false;
+}
+```
+
+After:
+```
+nix-repl> nodejs.override.__functionArgs
+{
+  bash = false;
+  buildPackages = false;
+  callPackage = false;
+  darwin = false;
+  enableNpm = true;
+  fetchpatch2 = false;
+  fetchurl = false;
+  icu = false;
+  installShellFiles = false;
+  lib = false;
+  libuv = false;
+  ninja = false;
+  openssl = false;
+  pkgconf = false;
+  python3 = false;
+  python311 = false;
+  runCommand = false;
+  stdenv = false;
+  testers = false;
+  unixtools = false;
+  writeScript = false;
+  zlib = false;
+}
+```
+---
+ pkgs/development/web/nodejs/default.nix | 505 ++++++++++++++++++++++++
+ pkgs/development/web/nodejs/nodejs.nix  | 396 -------------------
+ pkgs/development/web/nodejs/v18.nix     |  52 ---
+ pkgs/development/web/nodejs/v20.nix     |  33 --
+ pkgs/development/web/nodejs/v22.nix     |  30 --
+ pkgs/top-level/all-packages.nix         |  15 +-
+ 6 files changed, 514 insertions(+), 517 deletions(-)
+ create mode 100644 pkgs/development/web/nodejs/default.nix
+ delete mode 100644 pkgs/development/web/nodejs/nodejs.nix
+ delete mode 100644 pkgs/development/web/nodejs/v18.nix
+ delete mode 100644 pkgs/development/web/nodejs/v20.nix
+ delete mode 100644 pkgs/development/web/nodejs/v22.nix
+
+diff --git a/pkgs/development/web/nodejs/default.nix b/pkgs/development/web/nodejs/default.nix
 new file mode 100644
-index 000000000000..3fd142a3e440
+index 000000000000..54aa7957139f
 --- /dev/null
-+++ b/pkgs/development/web/nodejs/patches/bin-sh-node-run-v22.patch
-@@ -0,0 +1,14 @@
-+Fixes test/parallel/test-node-run.js subtest.
++++ b/pkgs/development/web/nodejs/default.nix
+@@ -0,0 +1,505 @@
++{
++  lib,
++  stdenv,
++  fetchurl,
++  callPackage,
++  writeScript,
++  runCommand,
++  buildPackages,
++  testers,
++  fetchpatch2,
 +
-+Note that this techinically depends on an impurity during build, see
-+also https://github.com/NixOS/nix/issues/6081. Currently stdenv allows
-+/bin/sh as an impure host dependency on Darwin, so we are guaranteed to
-+have it to certain degree, although it is very hacky.
++  python3,
++  python311, # for Node.js v18
 +
-+--- a/test/fixtures/run-script/node_modules/.bin/positional-args
-++++ b/test/fixtures/run-script/node_modules/.bin/positional-args
-+@@ -1,3 +1,3 @@
-+-#!/bin/bash
-++#!/bin/sh
-+ echo "Arguments: '$@'"
-+ echo "The total number of arguments are: $#"
-diff --git a/pkgs/development/web/nodejs/patches/bypass-darwin-xcrun-node16.patch b/pkgs/development/web/nodejs/patches/bypass-darwin-xcrun-node16.patch
-new file mode 100644
-index 000000000000..ba998c0510be
---- /dev/null
-+++ b/pkgs/development/web/nodejs/patches/bypass-darwin-xcrun-node16.patch
-@@ -0,0 +1,76 @@
-+Avoids needing xcrun or xcodebuild in PATH for native package builds
++  unixtools,
++  ninja,
++  pkgconf,
++  installShellFiles,
 +
-+--- a/tools/gyp/pylib/gyp/xcode_emulation.py
-++++ b/tools/gyp/pylib/gyp/xcode_emulation.py
-+@@ -522,7 +522,13 @@ class XcodeSettings:
-+         # Since the CLT has no SDK paths anyway, returning None is the
-+         # most sensible route and should still do the right thing.
-+         try:
-+-            return GetStdoutQuiet(["xcrun", "--sdk", sdk, infoitem])
-++            #return GetStdoutQuiet(["xcrun", "--sdk", sdk, infoitem])
-++            return {
-++                "--show-sdk-platform-path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform",
-++                "--show-sdk-path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.15.sdk",
-++                "--show-sdk-build-version": "19A547",
-++                "--show-sdk-version": "10.15"
-++            }[infoitem]
-+         except GypError:
-+             pass
-+ 
-+@@ -1499,7 +1505,8 @@ def XcodeVersion():
-+     version = ""
-+     build = ""
-+     try:
-+-        version_list = GetStdoutQuiet(["xcodebuild", "-version"]).splitlines()
-++        #version_list = GetStdoutQuiet(["xcodebuild", "-version"]).splitlines()
-++        version_list = []
-+         # In some circumstances xcodebuild exits 0 but doesn't return
-+         # the right results; for example, a user on 10.7 or 10.8 with
-+         # a bogus path set via xcode-select
-+@@ -1510,7 +1517,8 @@ def XcodeVersion():
-+         version = version_list[0].split()[-1]  # Last word on first line
-+         build = version_list[-1].split()[-1]  # Last word on last line
-+     except GypError:  # Xcode not installed so look for XCode Command Line Tools
-+-        version = CLTVersion()  # macOS Catalina returns 11.0.0.0.1.1567737322
-++        #version = CLTVersion()  # macOS Catalina returns 11.0.0.0.1.1567737322
-++        version = "11.0.0.0.1.1567737322"
-+         if not version:
-+             raise GypError("No Xcode or CLT version detected!")
-+     # Be careful to convert "4.2.3" to "0423" and "11.0.0" to "1100":
-+--- a/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/xcode_emulation.py
-++++ b/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/xcode_emulation.py
-+@@ -522,7 +522,13 @@ class XcodeSettings:
-+         # Since the CLT has no SDK paths anyway, returning None is the
-+         # most sensible route and should still do the right thing.
-+         try:
-+-            return GetStdoutQuiet(["xcrun", "--sdk", sdk, infoitem])
-++            #return GetStdoutQuiet(["xcrun", "--sdk", sdk, infoitem])
-++            return {
-++                "--show-sdk-platform-path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform",
-++                "--show-sdk-path": "/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.15.sdk",
-++                "--show-sdk-build-version": "19A547",
-++                "--show-sdk-version": "10.15"
-++            }[infoitem]
-+         except GypError:
-+             pass
-+ 
-+@@ -1499,7 +1505,8 @@ def XcodeVersion():
-+     version = ""
-+     build = ""
-+     try:
-+-        version_list = GetStdoutQuiet(["xcodebuild", "-version"]).splitlines()
-++        #version_list = GetStdoutQuiet(["xcodebuild", "-version"]).splitlines()
-++        version_list = []
-+         # In some circumstances xcodebuild exits 0 but doesn't return
-+         # the right results; for example, a user on 10.7 or 10.8 with
-+         # a bogus path set via xcode-select
-+@@ -1510,7 +1517,8 @@ def XcodeVersion():
-+         version = version_list[0].split()[-1]  # Last word on first line
-+         build = version_list[-1].split()[-1]  # Last word on last line
-+     except GypError:  # Xcode not installed so look for XCode Command Line Tools
-+-        version = CLTVersion()  # macOS Catalina returns 11.0.0.0.1.1567737322
-++        #version = CLTVersion()  # macOS Catalina returns 11.0.0.0.1.1567737322
-++        version = "11.0.0.0.1.1567737322"
-+         if not version:
-+             raise GypError("No Xcode or CLT version detected!")
-+     # Be careful to convert "4.2.3" to "0423" and "11.0.0" to "1100":
-diff --git a/pkgs/development/web/nodejs/patches/configure-armv6-vfpv2.patch b/pkgs/development/web/nodejs/patches/configure-armv6-vfpv2.patch
-new file mode 100644
-index 000000000000..0bb7c8160249
---- /dev/null
-+++ b/pkgs/development/web/nodejs/patches/configure-armv6-vfpv2.patch
-@@ -0,0 +1,15 @@
-+Allows ARM FPU to be set to vfpv2, e.g. for Raspberry Pi.
++  darwin,
++  openssl,
++  zlib,
++  libuv,
++  icu,
++  bash,
 +
-+See https://github.com/nodejs/node/issues/44357#issuecomment-1235821878
++  enableNpm ? true,
++}:
 +
-+--- a/configure.py
-++++ b/configure.py
-+@@ -50,7 +50,7 @@
-+ valid_arch = ('arm', 'arm64', 'ia32', 'mips', 'mipsel', 'mips64el', 'ppc',
-+               'ppc64', 'x64', 'x86', 'x86_64', 's390x', 'riscv64', 'loong64')
-+ valid_arm_float_abi = ('soft', 'softfp', 'hard')
-+-valid_arm_fpu = ('vfp', 'vfpv3', 'vfpv3-d16', 'neon')
-++valid_arm_fpu = ('vfp', 'vfpv2', 'vfpv3', 'vfpv3-d16', 'neon')
-+ valid_mips_arch = ('loongson', 'r1', 'r2', 'r6', 'rx')
-+ valid_mips_fpu = ('fp32', 'fp64', 'fpxx')
-+ valid_mips_float_abi = ('soft', 'hard')
-diff --git a/pkgs/development/web/nodejs/patches/configure-emulator-node18.patch b/pkgs/development/web/nodejs/patches/configure-emulator-node18.patch
-new file mode 100644
-index 000000000000..f7faddb7e005
---- /dev/null
-+++ b/pkgs/development/web/nodejs/patches/configure-emulator-node18.patch
-@@ -0,0 +1,138 @@
-+From 4b83f714c821d6d4d2306673ee3a87907cfec80e Mon Sep 17 00:00:00 2001
-+From: Ivan Trubach <mr.trubach@icloud.com>
-+Date: Fri, 19 Jul 2024 10:45:13 +0300
-+Subject: [PATCH] build: support setting an emulator from configure script
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
++let
++  # FIXME: add dev output and use propagatedBuildInputs instead of copying
++  # headers. Delaying this change since it is a significant refactor. Also
++  # Nixpkgs currently uses Node.js package as a provider for libv8 (because
++  # actual v8 package is outdated). We should instead update the v8 package
++  # and remove libv8 output from Node.js…
++  copyLibHeaders = map (p: "${lib.getDev p}/include/*") [
++    openssl
++    zlib
++    libuv
++  ];
 +
-+V8’s JIT infrastructure requires binaries such as mksnapshot to be run
-+during the build. However, these binaries must have the same bit-width
-+as the host platform (e.g. a x86_64 build platform targeting ARMv6 needs
-+to produce a 32-bit binary).
++  inherit (darwin.apple_sdk.frameworks) CoreServices ApplicationServices;
 +
-+To work around this issue, allow building the binaries for the host
-+platform and running them on the build platform with an emulator.
++  # Currently stdenv sets CC/LD/AR/etc environment variables to program names
++  # instead of absolute paths. If we add cctools to nativeBuildInputs, that
++  # would shadow stdenv’s bintools and potentially break other parts of the
++  # build. The correct behavior is to use absolute paths, and there is a PR for
++  # that, see https://github.com/NixOS/nixpkgs/pull/314920. As a temporary
++  # workaround, we use only a single program we need (and that is not part of
++  # the stdenv).
++  darwin-cctools-only-libtool =
++    # Would be nice to have onlyExe builder similar to onlyBin…
++    runCommand "darwin-cctools-only-libtool" { cctools = lib.getBin buildPackages.cctools; } ''
++      mkdir -p "$out/bin"
++      ln -s "$cctools/bin/libtool" "$out/bin/libtool"
++    '';
 +
-+Based on Buildroot’s nodejs-src 0001-add-qemu-wrapper-support.patch.
-+https://gitlab.com/buildroot.org/buildroot/-/blob/c1d5eada4d4db9eeaa1c44dd1dea95a67c8a70ca/package/nodejs/nodejs-src/0001-add-qemu-wrapper-support.patch
++  canExecute = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
++  emulator = stdenv.hostPlatform.emulator buildPackages;
 +
-+Upstream: https://github.com/nodejs/node/pull/53899
-+---
-+ common.gypi              |  1 +
-+ configure.py             | 14 ++++++++++++++
-+ node.gyp                 |  3 +++
-+ tools/v8_gypfiles/v8.gyp |  4 ++++
-+ 4 files changed, 22 insertions(+)
++  # See valid_os and valid_arch in configure.py.
++  destOS =
++    let
++      platform = stdenv.hostPlatform;
++    in
++    if platform.isiOS then
++      "ios"
++    else if platform.isAndroid then
++      "android"
++    else if platform.isWindows then
++      "win"
++    else if platform.isDarwin then
++      "mac"
++    else if platform.isLinux then
++      "linux"
++    else if platform.isOpenBSD then
++      "openbsd"
++    else if platform.isFreeBSD then
++      "freebsd"
++    else
++      throw "unsupported os ${platform.uname.system}";
++  destCPU =
++    let
++      platform = stdenv.hostPlatform;
++    in
++    if platform.isAarch then
++      "arm" + lib.optionalString platform.is64bit "64"
++    else if platform.isMips32 then
++      "mips" + lib.optionalString platform.isLittleEndian "le"
++    else if platform.isMips64 && platform.isLittleEndian then
++      "mips64el"
++    else if platform.isPower then
++      "ppc" + lib.optionalString platform.is64bit "64"
++    else if platform.isx86_64 then
++      "x64"
++    else if platform.isx86_32 then
++      "ia32"
++    else if platform.isS390x then
++      "s390x"
++    else if platform.isRiscV64 then
++      "riscv64"
++    else if platform.isLoongArch64 then
++      "loong64"
++    else
++      throw "unsupported cpu ${platform.uname.processor}";
++  destARMFPU =
++    let
++      platform = stdenv.hostPlatform;
++    in
++    if platform.isAarch32 && platform ? gcc.fpu then
++      lib.throwIfNot (builtins.elem platform.gcc.fpu [
++        "vfp"
++        "vfpv2"
++        "vfpv3"
++        "vfpv3-d16"
++        "neon"
++      ]) "unsupported ARM FPU ${platform.gcc.fpu}" platform.gcc.fpu
++    else
++      null;
++  destARMFloatABI =
++    let
++      platform = stdenv.hostPlatform;
++    in
++    if platform.isAarch32 && platform ? gcc.float-abi then
++      lib.throwIfNot (builtins.elem platform.gcc.float-abi [
++        "soft"
++        "softfp"
++        "hard"
++      ]) "unsupported ARM float ABI ${platform.gcc.float-abi}" platform.gcc.float-abi
++    else
++      null;
++  # TODO: also handle MIPS flags (mips_arch, mips_fpu, mips_float_abi).
 +
-+diff --git a/common.gypi b/common.gypi
-+index ec92c9df4c..6474495ab6 100644
-+--- a/common.gypi
-++++ b/common.gypi
-+@@ -13,6 +13,7 @@
-+     'enable_pgo_generate%': '0',
-+     'enable_pgo_use%': '0',
-+     'python%': 'python',
-++    'emulator%': [],
-+ 
-+     'node_shared%': 'false',
-+     'force_dynamic_crt%': 0,
-+diff --git a/configure.py b/configure.py
-+index 82916748fd..10dc0becbb 100755
-+--- a/configure.py
-++++ b/configure.py
-+@@ -112,6 +112,12 @@ parser.add_argument('--dest-cpu',
-+     choices=valid_arch,
-+     help=f"CPU architecture to build for ({', '.join(valid_arch)})")
-+ 
-++parser.add_argument('--emulator',
-++    action='store',
-++    dest='emulator',
-++    default=None,
-++    help='emulator command that can run executables built for the target system')
-++
-+ parser.add_argument('--cross-compiling',
-+     action='store_true',
-+     dest='cross_compiling',
-+@@ -2160,6 +2166,14 @@ write('config.mk', do_not_edit + config_str)
-+ gyp_args = ['--no-parallel', '-Dconfiguring_node=1']
-+ gyp_args += ['-Dbuild_type=' + config['BUILDTYPE']]
-+ 
-++if options.emulator is not None:
-++  if not options.cross_compiling:
-++    # Note that emulator is a list so we have to quote the variable.
-++    gyp_args += ['-Demulator=' + shlex.quote(options.emulator)]
-++  else:
-++    # TODO: perhaps use emulator for tests?
-++    warn('The `--emulator` option has no effect when cross-compiling.')
-++
-+ if options.use_ninja:
-+   gyp_args += ['-f', 'ninja-' + flavor]
-+ elif flavor == 'win' and sys.platform != 'msys':
-+diff --git a/node.gyp b/node.gyp
-+index 08cb3f38e8..515b305933 100644
-+--- a/node.gyp
-++++ b/node.gyp
-+@@ -332,6 +332,7 @@
-+                     '<(SHARED_INTERMEDIATE_DIR)/node_snapshot.cc',
-+                   ],
-+                   'action': [
-++                    '<@(emulator)',
-+                     '<(node_mksnapshot_exec)',
-+                     '--build-snapshot',
-+                     '<(node_snapshot_main)',
-+@@ -351,6 +352,7 @@
-+                     '<(SHARED_INTERMEDIATE_DIR)/node_snapshot.cc',
-+                   ],
-+                   'action': [
-++                    '<@(emulator)',
-+                     '<@(_inputs)',
-+                     '<@(_outputs)',
-+                   ],
-+@@ -1520,6 +1522,7 @@
-+                '<(PRODUCT_DIR)/<(node_core_target_name).def',
-+              ],
-+              'action': [
-++               '<@(emulator)',
-+                '<(PRODUCT_DIR)/gen_node_def.exe',
-+                '<@(_inputs)',
-+                '<@(_outputs)',
-+diff --git a/tools/v8_gypfiles/v8.gyp b/tools/v8_gypfiles/v8.gyp
-+index ba8b161f0f..d5c90dad50 100644
-+--- a/tools/v8_gypfiles/v8.gyp
-++++ b/tools/v8_gypfiles/v8.gyp
-+@@ -99,6 +99,7 @@
-+             '<@(torque_outputs_inc)',
-+           ],
-+           'action': [
-++            '<@(emulator)',
-+             '<(PRODUCT_DIR)/<(EXECUTABLE_PREFIX)torque<(EXECUTABLE_SUFFIX)',
-+             '-o', '<(SHARED_INTERMEDIATE_DIR)/torque-generated',
-+             '-v8-root', '<(V8_ROOT)',
-+@@ -219,6 +220,7 @@
-+           'action': [
-+             '<(python)',
-+             '<(V8_ROOT)/tools/run.py',
-++            '<@(emulator)',
-+             '<@(_inputs)',
-+             '<@(_outputs)',
-+           ],
-+@@ -442,6 +444,7 @@
-+              }],
-+           ],
-+           'action': [
-++            '<@(emulator)',
-+             '>@(_inputs)',
-+             '>@(mksnapshot_flags)',
-+           ],
-+@@ -1577,6 +1580,7 @@
-+           'action': [
-+             '<(python)',
-+             '<(V8_ROOT)/tools/run.py',
-++            '<@(emulator)',
-+             '<@(_inputs)',
-+             '<@(_outputs)',
-+           ],
-+-- 
-+2.44.1
++  buildNodejs =
++    {
++      version,
++      hash,
++      patches,
++      # TODO: use python3 from top-level arguments once fixes for Python 3.12
++      # land in Node.js v18.
++      python ? python3,
++    }:
++    stdenv.mkDerivation (finalAttrs: {
++      pname = if enableNpm then "nodejs" else "nodejs-slim";
++      inherit version;
 +
-diff --git a/pkgs/development/web/nodejs/patches/configure-emulator.patch b/pkgs/development/web/nodejs/patches/configure-emulator.patch
-new file mode 100644
-index 000000000000..d1462f374d7e
---- /dev/null
-+++ b/pkgs/development/web/nodejs/patches/configure-emulator.patch
-@@ -0,0 +1,146 @@
-+From 999d918bc8fefec1752243743a47c0ce5380bcec Mon Sep 17 00:00:00 2001
-+From: Ivan Trubach <mr.trubach@icloud.com>
-+Date: Wed, 17 Jul 2024 10:16:02 +0300
-+Subject: [PATCH] build: support setting an emulator from configure script
-+MIME-Version: 1.0
-+Content-Type: text/plain; charset=UTF-8
-+Content-Transfer-Encoding: 8bit
++      src = fetchurl {
++        url = "https://nodejs.org/dist/v${version}/node-v${version}.tar.xz";
++        inherit hash;
++      };
 +
-+V8’s JIT infrastructure requires binaries such as mksnapshot to be run
-+during the build. However, these binaries must have the same bit-width
-+as the host platform (e.g. a x86_64 build platform targeting ARMv6 needs
-+to produce a 32-bit binary).
++      inherit patches;
 +
-+To work around this issue, allow building the binaries for the host
-+platform and running them on the build platform with an emulator.
++      strictDeps = true;
 +
-+Based on Buildroot’s nodejs-src 0001-add-qemu-wrapper-support.patch.
-+https://gitlab.com/buildroot.org/buildroot/-/blob/c1d5eada4d4db9eeaa1c44dd1dea95a67c8a70ca/package/nodejs/nodejs-src/0001-add-qemu-wrapper-support.patch
++      env =
++        {
++          # Tell ninja to avoid ANSI sequences, otherwise we don’t see build
++          # progress in Nix logs.
++          #
++          # Note: do not set TERM=dumb environment variable globally, it is used in
++          # test-ci-js test suite to skip tests that otherwise run fine.
++          NINJA = "TERM=dumb ninja";
++        }
++        // lib.optionalAttrs (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) {
++          # Make sure libc++ uses `posix_memalign` instead of `aligned_alloc` on x86_64-darwin.
++          # Otherwise, nodejs would require the 11.0 SDK and macOS 10.15+.
++          NIX_CFLAGS_COMPILE = "-D__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__=101300 -Wno-macro-redefined";
++        };
 +
-+Upstream: https://github.com/nodejs/node/pull/53899
-+---
-+ common.gypi              |  1 +
-+ configure.py             | 14 ++++++++++++++
-+ node.gyp                 |  4 ++++
-+ tools/v8_gypfiles/v8.gyp |  4 ++++
-+ 4 files changed, 23 insertions(+)
++      buildInputs =
++        [
++          zlib
++          libuv
++          openssl
++          icu
++          # NB: technically, we do not need bash in build inputs since all
++          # scripts are wrappers over the corresponding JS scripts. There are
++          # some packages though that use bash wrappers, e.g. polaris-web.
++          bash
++        ]
++        ++ lib.optionals stdenv.hostPlatform.isDarwin [
++          CoreServices
++          ApplicationServices
++        ];
 +
-+diff --git a/common.gypi b/common.gypi
-+index 154bbf2a0d..54d2afe3b3 100644
-+--- a/common.gypi
-++++ b/common.gypi
-+@@ -13,6 +13,7 @@
-+     'enable_pgo_generate%': '0',
-+     'enable_pgo_use%': '0',
-+     'python%': 'python',
-++    'emulator%': [],
-+ 
-+     'node_shared%': 'false',
-+     'force_dynamic_crt%': 0,
-+diff --git a/configure.py b/configure.py
-+index f7e3310723..f7c7acdf4f 100755
-+--- a/configure.py
-++++ b/configure.py
-+@@ -112,6 +112,12 @@ parser.add_argument('--dest-cpu',
-+     choices=valid_arch,
-+     help=f"CPU architecture to build for ({', '.join(valid_arch)})")
-+ 
-++parser.add_argument('--emulator',
-++    action='store',
-++    dest='emulator',
-++    default=None,
-++    help='emulator command that can run executables built for the target system')
-++
-+ parser.add_argument('--cross-compiling',
-+     action='store_true',
-+     dest='cross_compiling',
-+@@ -2276,6 +2282,14 @@ if flavor == 'win' and python.lower().endswith('.exe'):
-+ # will fail to run python scripts.
-+ gyp_args += ['-Dpython=' + python]
-+ 
-++if options.emulator is not None:
-++  if not options.cross_compiling:
-++    # Note that emulator is a list so we have to quote the variable.
-++    gyp_args += ['-Demulator=' + shlex.quote(options.emulator)]
-++  else:
-++    # TODO: perhaps use emulator for tests?
-++    warn('The `--emulator` option has no effect when cross-compiling.')
-++
-+ if options.use_ninja:
-+   gyp_args += ['-f', 'ninja-' + flavor]
-+ elif flavor == 'win' and sys.platform != 'msys':
-+diff --git a/node.gyp b/node.gyp
-+index 9617596760..439c76aca6 100644
-+--- a/node.gyp
-++++ b/node.gyp
-+@@ -703,6 +703,7 @@
-+                     '<(SHARED_INTERMEDIATE_DIR)/node_snapshot.cc',
-+                   ],
-+                   'action': [
-++                    '<@(emulator)',
-+                     '<(node_mksnapshot_exec)',
-+                     '--build-snapshot',
-+                     '<(node_snapshot_main)',
-+@@ -722,6 +723,7 @@
-+                     '<(SHARED_INTERMEDIATE_DIR)/node_snapshot.cc',
-+                   ],
-+                   'action': [
-++                    '<@(emulator)',
-+                     '<@(_inputs)',
-+                     '<@(_outputs)',
-+                   ],
-+@@ -1010,6 +1012,7 @@
-+             '<(SHARED_INTERMEDIATE_DIR)/node_javascript.cc',
-+           ],
-+           'action': [
-++            '<@(emulator)',
-+             '<(node_js2c_exec)',
-+             '<@(_outputs)',
-+             'lib',
-+@@ -1477,6 +1480,7 @@
-+                '<(PRODUCT_DIR)/<(node_core_target_name).def',
-+              ],
-+              'action': [
-++               '<@(emulator)',
-+                '<(PRODUCT_DIR)/gen_node_def.exe',
-+                '<@(_inputs)',
-+                '<@(_outputs)',
-+diff --git a/tools/v8_gypfiles/v8.gyp b/tools/v8_gypfiles/v8.gyp
-+index d65a5c268e..5cd6c36b86 100644
-+--- a/tools/v8_gypfiles/v8.gyp
-++++ b/tools/v8_gypfiles/v8.gyp
-+@@ -112,6 +112,7 @@
-+             '<@(torque_outputs_inc)',
-+           ],
-+           'action': [
-++            '<@(emulator)',
-+             '<(PRODUCT_DIR)/<(EXECUTABLE_PREFIX)torque<(EXECUTABLE_SUFFIX)',
-+             '-o', '<(SHARED_INTERMEDIATE_DIR)/torque-generated',
-+             '-v8-root', '<(V8_ROOT)',
-+@@ -232,6 +233,7 @@
-+           'action': [
-+             '<(python)',
-+             '<(V8_ROOT)/tools/run.py',
-++            '<@(emulator)',
-+             '<@(_inputs)',
-+             '<@(_outputs)',
-+           ],
-+@@ -453,6 +455,7 @@
-+              }],
-+           ],
-+           'action': [
-++            '<@(emulator)',
-+             '>@(_inputs)',
-+             '>@(mksnapshot_flags)',
-+           ],
-+@@ -1842,6 +1845,7 @@
-+           'action': [
-+             '<(python)',
-+             '<(V8_ROOT)/tools/run.py',
-++            '<@(emulator)',
-+             '<@(_inputs)',
-+             '<@(_outputs)',
-+           ],
-+-- 
-+2.44.1
++      nativeBuildInputs =
++        [
++          installShellFiles
++          ninja
++          pkgconf
++          python
++        ]
++        ++ lib.optionals stdenv.buildPlatform.isDarwin [
++          # gyp checks `sysctl -n hw.memsize` if `sys.platform == "darwin"`.
++          unixtools.sysctl
++        ]
++        ++ lib.optionals stdenv.hostPlatform.isDarwin [
++          # For gyp-mac-tool if `flavor == "mac"`.
++          darwin-cctools-only-libtool
++        ];
 +
-diff --git a/pkgs/development/web/nodejs/patches/disable-darwin-v8-system-instrumentation-node19.patch b/pkgs/development/web/nodejs/patches/disable-darwin-v8-system-instrumentation-node19.patch
-new file mode 100644
-index 000000000000..5d56af784973
---- /dev/null
-+++ b/pkgs/development/web/nodejs/patches/disable-darwin-v8-system-instrumentation-node19.patch
-@@ -0,0 +1,16 @@
-+Disable v8 system instrumentation on Darwin
++      # We currently rely on Makefile and stdenv for build phases, so do not let
++      # ninja’s setup hook to override default stdenv phases.
++      dontUseNinjaBuild = true;
++      dontUseNinjaCheck = true;
++      dontUseNinjaInstall = true;
 +
-+On Darwin, the v8 system instrumentation requires the header "os/signpost.h"
-+which is available since apple_sdk 11+. See: https://github.com/nodejs/node/issues/39584
++      outputs = [
++        "out"
++        "libv8"
++      ];
++      setOutputFlags = false;
++      moveToDev = false;
 +
-+--- old/tools/v8_gypfiles/features.gypi
-++++ new/tools/v8_gypfiles/features.gypi
-+@@ -62,7 +62,7 @@
-+       }, {
-+         'is_component_build': 0,
-+       }],
-+-      ['OS == "win" or OS == "mac"', {
-++      ['OS == "win"', {
-+         # Sets -DENABLE_SYSTEM_INSTRUMENTATION. Enables OS-dependent event tracing
-+         'v8_enable_system_instrumentation': 1,
-+       }, {
-diff --git a/pkgs/development/web/nodejs/patches/disable-darwin-v8-system-instrumentation.patch b/pkgs/development/web/nodejs/patches/disable-darwin-v8-system-instrumentation.patch
-new file mode 100644
-index 000000000000..63e9107b33d0
---- /dev/null
-+++ b/pkgs/development/web/nodejs/patches/disable-darwin-v8-system-instrumentation.patch
-@@ -0,0 +1,16 @@
-+Disable v8 system instrumentation on Darwin
++      configureFlags =
++        [
++          "--ninja"
++          "--shared-openssl"
++          "--shared-zlib"
++          "--shared-libuv"
++          "--with-intl=system-icu"
++          "--openssl-use-def-ca-store"
++          "--no-cross-compiling"
++          "--dest-os=${destOS}"
++          "--dest-cpu=${destCPU}"
++        ]
++        ++ lib.optionals (destARMFPU != null) [ "--with-arm-fpu=${destARMFPU}" ]
++        ++ lib.optionals (destARMFloatABI != null) [ "--with-arm-float-abi=${destARMFloatABI}" ]
++        ++ lib.optionals (!canExecute) [
++          # Node.js requires matching bitness between build and host platforms, e.g.
++          # for V8 startup snapshot builder (see tools/snapshot) and some other
++          # tools. We apply a patch that runs these tools using a host platform
++          # emulator and avoid cross-compiling altogether (from the build system’s
++          # perspective).
++          "--emulator=${emulator}"
++        ]
++        ++ lib.optionals (lib.versionOlder version "19") [ "--without-dtrace" ]
++        ++ lib.optionals (!enableNpm) [ "--without-npm" ];
 +
-+On Darwin, the v8 system instrumentation requires the header "os/signpost.h"
-+which is available since apple_sdk 11+. See: https://github.com/nodejs/node/issues/39584
++      configurePlatforms = [ ];
 +
-+--- old/tools/v8_gypfiles/features.gypi
-++++ new/tools/v8_gypfiles/features.gypi
-+@@ -62,7 +62,7 @@
-+       }, {
-+         'is_component_build': 0,
-+       }],
-+-      ['OS == "win" or OS == "mac"', {
-++      ['OS == "win"', {
-+         # Sets -DSYSTEM_INSTRUMENTATION. Enables OS-dependent event tracing
-+         'v8_enable_system_instrumentation': 1,
-+       }, {
-diff --git a/pkgs/development/web/nodejs/patches/gyp-patches-pre-v22-import-sys.patch b/pkgs/development/web/nodejs/patches/gyp-patches-pre-v22-import-sys.patch
-new file mode 100644
-index 000000000000..fa499c6491c7
---- /dev/null
-+++ b/pkgs/development/web/nodejs/patches/gyp-patches-pre-v22-import-sys.patch
-@@ -0,0 +1,24 @@
-+Add missing import statement for gyp-patches.nix.
++      dontDisableStatic = true;
 +
-+--- a/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/generator/make.py
-++++ b/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/generator/make.py
-+@@ -25,6 +25,7 @@
-+ import os
-+ import re
-+ import subprocess
-++import sys
-+ import gyp
-+ import gyp.common
-+ import gyp.xcode_emulation
++      configureScript = writeScript "nodejs-configure" ''
++        exec ${python.executable} configure.py "$@"
++      '';
 +
-+--- a/tools/gyp/pylib/gyp/generator/make.py
-++++ b/tools/gyp/pylib/gyp/generator/make.py
-+@@ -25,6 +25,7 @@
-+ import os
-+ import re
-+ import subprocess
-++import sys
-+ import gyp
-+ import gyp.common
-+ import gyp.xcode_emulation
++      enableParallelBuilding = true;
 +
-diff --git a/pkgs/development/web/nodejs/patches/gyp-patches-v22-import-sys.patch b/pkgs/development/web/nodejs/patches/gyp-patches-v22-import-sys.patch
-new file mode 100644
-index 000000000000..4f1abea901c0
---- /dev/null
-+++ b/pkgs/development/web/nodejs/patches/gyp-patches-v22-import-sys.patch
-@@ -0,0 +1,14 @@
-+For some reason Node.js v22 has two different GYP versions vendored, and
-+only one of them contains `import sys`.
++      # Don't allow enabling content addressed conversion as `nodejs`
++      # checksums it's image before conversion happens and image loading
++      # breaks:
++      #   $ nix build -f. nodejs --arg config '{ contentAddressedByDefault = true; }'
++      #   $ ./result/bin/node
++      #   Check failed: VerifyChecksum(blob).
++      __contentAddressed = false;
 +
-+--- a/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/generator/make.py
-++++ b/deps/npm/node_modules/node-gyp/gyp/pylib/gyp/generator/make.py
-+@@ -25,6 +25,7 @@
-+ import os
-+ import re
-+ import subprocess
-++import sys
-+ import gyp
-+ import gyp.common
-+ import gyp.xcode_emulation
++      setupHook = ./setup-hook.sh;
 +
-diff --git a/pkgs/development/web/nodejs/patches/node-npm-build-npm-package-logic.patch b/pkgs/development/web/nodejs/patches/node-npm-build-npm-package-logic.patch
-new file mode 100644
-index 000000000000..a24ab07a3d80
---- /dev/null
-+++ b/pkgs/development/web/nodejs/patches/node-npm-build-npm-package-logic.patch
-@@ -0,0 +1,95 @@
-+This patch is based off of npm tag v9.1.5.
++      __darwinAllowLocalNetworking = true; # for tests
 +
-+This introduces fixes for 4 issues:
++      doCheck = canExecute;
 +
-+1. When node-gyp is included as a dependency in a project, any scripts that run it will not use the copy included in Node. This is problematic because we patch node-gyp to work without xcbuild on Darwin, leading to these packages failing to build with a sandbox on Darwin.
-+2. When a Git dependency contains install scripts, it has to be built just like any other package. Thus, we need to patch shebangs appropriately, just like in npmConfigHook.
-+3. We get useless warnings that clog up logs when using a v1 lockfile, so we silence them.
-+4. npm looks at a hidden lockfile to determine if files have binaries to link into `node_modules/.bin`. When using a v1 lockfile offline, this lockfile does not contain enough info, leading to binaries for packages such as Webpack not being available to scripts. We used to work around this by making npm ignore the hidden lockfile by creating a file, but now we just disable the code path entirely.
++      # See https://github.com/nodejs/node/issues/22006
++      enableParallelChecking = false;
 +
-+To update:
-+1. Run `git diff` from an npm checkout
-+2. Run `fix-npm-patch-paths.sh`
-+3. Include/update this frontmatter, please!
++      # Some dependencies required for tools/doc/node_modules (and therefore
++      # test-addons, jstest and others) target are not included in the tarball.
++      # Run test targets that do not require network access.
++      checkTarget = lib.concatStringsSep " " (
++        [
++          "build-js-native-api-tests"
++          "build-node-api-tests"
++          "tooltest"
++          "cctest"
++        ]
++        ++ lib.optionals (!stdenv.buildPlatform.isDarwin || lib.versionAtLeast version "20") [
++          # There are some test failures on macOS before v20 that are not worth the
++          # time to debug for a version that would be eventually removed in less
++          # than a year (Node.js 18 will be EOL at 2025-04-30). Note that these
++          # failures are specific to Nix sandbox on macOS and should not affect
++          # actual functionality.
++          "test-ci-js"
++        ]
++      );
 +
-+diff --git a/deps/npm/node_modules/@npmcli/run-script/lib/set-path.js b/deps/npm/node_modules/@npmcli/run-script/lib/set-path.js
-+index c59c270d9..98785192f 100644
-+--- a/deps/npm/node_modules/@npmcli/run-script/lib/set-path.js
-++++ b/deps/npm/node_modules/@npmcli/run-script/lib/set-path.js
-+@@ -12,7 +12,10 @@ const setPATH = (projectPath, binPaths, env) => {
-+     .reduce((set, p) => set.concat(p.filter(concatted => !set.includes(concatted))), [])
-+     .join(delimiter)
-+ 
-+-  const pathArr = []
-++  // Ensure when using buildNpmPackage hooks that Node.js'
-++  // bundled copy of node-gyp is used, instead of any copy
-++  // pulled in as a dependency.
-++  const pathArr = process.env['NIX_NODEJS_BUILDNPMPACKAGE'] ? [nodeGypPath, PATH] : [];
-+   if (binPaths) {
-+     pathArr.push(...binPaths)
-+   }
-+@@ -26,7 +29,8 @@ const setPATH = (projectPath, binPaths, env) => {
-+     pp = p
-+     p = dirname(p)
-+   } while (p !== pp)
-+-  pathArr.push(nodeGypPath, PATH)
-++  if (!process.env['NIX_NODEJS_BUILDNPMPACKAGE']) { pathArr.push(nodeGypPath, PATH) }
-++
-+ 
-+   const pathVal = pathArr.join(delimiter)
-+ 
-+diff --git a/deps/npm/node_modules/pacote/lib/git.js b/deps/npm/node_modules/pacote/lib/git.js
-+index 1fa8b1f96..a026bb50d 100644
-+--- a/deps/npm/node_modules/pacote/lib/git.js
-++++ b/deps/npm/node_modules/pacote/lib/git.js
-+@@ -188,6 +188,24 @@ class GitFetcher extends Fetcher {
-+       }
-+       noPrepare.push(this.resolved)
-+ 
-++      if (process.env['NIX_NODEJS_BUILDNPMPACKAGE']) {
-++        const spawn = require('@npmcli/promise-spawn')
-++
-++        const npmWithNixFlags = (args, cmd) => spawn('bash', ['-c', 'npm ' + args + ` $npm${cmd}Flags "$\{npm${cmd}FlagsArray[@]}" $npmFlags "$\{npmFlagsArray[@]}" || [ -n "$forceGitDeps" ]`], { cwd: dir, env: { ...process.env, _PACOTE_NO_PREPARE_: noPrepare.join('\n') } }, { message: `\`npm ${args}\` failed` })
-++        const patchShebangs = () => spawn('bash', ['-c', 'source $stdenv/setup; patchShebangs node_modules'], { cwd: dir })
-++
-++        // the DirFetcher will do its own preparation to run the prepare scripts
-++        // All we have to do is put the deps in place so that it can succeed.
-++        //
-++        // We ignore this.npmConfig to maintain an environment that's as close
-++        // to the rest of the build as possible.
-++        return spawn('bash', ['-c', '$prefetchNpmDeps --fixup-lockfile package-lock.json || [ -n "$forceGitDeps" ]'], { cwd: dir })
-++        .then(() => npmWithNixFlags('ci --ignore-scripts', 'Install'))
-++        .then(patchShebangs)
-++        .then(() => npmWithNixFlags('rebuild', 'Rebuild'))
-++        .then(patchShebangs)
-++      }
-++
-+       // the DirFetcher will do its own preparation to run the prepare scripts
-+       // All we have to do is put the deps in place so that it can succeed.
-+       return npm(
-+diff --git a/deps/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js b/deps/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js
-+index 2ea66ac33..25e671318 100644
-+--- a/deps/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js
-++++ b/deps/npm/node_modules/@npmcli/arborist/lib/arborist/build-ideal-tree.js
-+@@ -740,7 +740,7 @@ This is a one-time fix-up, please be patient...
-+           node.package = { ...mani, _id: `${mani.name}@${mani.version}` }
-+         } catch (er) {
-+           const warning = `Could not fetch metadata for ${name}@${id}`
-+-          log.warn(heading, warning, er)
-++          if (!process.env['NIX_NODEJS_BUILDNPMPACKAGE']) { log.warn(heading, warning, er) }
-+         }
-+         this.finishTracker(t)
-+       })
-+diff --git a/deps/npm/node_modules/@npmcli/arborist/lib/arborist/load-actual.js b/deps/npm/node_modules/@npmcli/arborist/lib/arborist/load-actual.js
-+index 6c3f917c6..ec21d2cc4 100644
-+--- a/deps/npm/node_modules/@npmcli/arborist/lib/arborist/load-actual.js
-++++ b/deps/npm/node_modules/@npmcli/arborist/lib/arborist/load-actual.js
-+@@ -147,7 +147,7 @@ module.exports = cls => class ActualLoader extends cls {
-+       this[_actualTree].assertRootOverrides()
-+ 
-+       // if forceActual is set, don't even try the hidden lockfile
-+-      if (!forceActual) {
-++      if (!forceActual && !process.env['NIX_NODEJS_BUILDNPMPACKAGE']) {
-+         // Note: hidden lockfile will be rejected if it's not the latest thing
-+         // in the folder, or if any of the entries in the hidden lockfile are
-+         // missing.
-diff --git a/pkgs/development/web/nodejs/patches/revert-arm64-pointer-auth.patch b/pkgs/development/web/nodejs/patches/revert-arm64-pointer-auth.patch
-new file mode 100644
-index 000000000000..f5827983d7f2
---- /dev/null
-+++ b/pkgs/development/web/nodejs/patches/revert-arm64-pointer-auth.patch
-@@ -0,0 +1,13 @@
-+Fixes cross compilation to aarch64-linux by reverting
-+https://github.com/nodejs/node/pull/43200
++      checkFlags =
++        [
++          # Do not create __pycache__ when running tests.
++          "PYTHONDONTWRITEBYTECODE=1"
++        ]
++        ++ lib.optionals (!stdenv.buildPlatform.isDarwin || lib.versionAtLeast version "20") [
++          "FLAKY_TESTS=skip"
++          # Skip some tests that are not passing in this context
++          "CI_SKIP_TESTS=${
++            lib.concatStringsSep "," (
++              [
++                "test-child-process-exec-env"
++                "test-child-process-uid-gid"
++                "test-fs-write-stream-eagain"
++                "test-https-foafssl"
++                "test-process-euid-egid"
++                "test-process-initgroups"
++                "test-process-setgroups"
++                "test-process-uid-gid"
++                "test-setproctitle"
++                "test-tls-cli-max-version-1.3"
++                "test-tls-client-auth"
++                "test-tls-sni-option"
++              ]
++              ++ lib.optionals stdenv.buildPlatform.isDarwin [
++                # Disable tests that don’t work under macOS sandbox.
++                "test-macos-app-sandbox"
++                "test-os"
++                "test-os-process-priority"
++                # This is a bit weird, but for some reason fs watch tests fail with
++                # sandbox (only on Darwin).
++                "test-fs-promises-watch"
++                "test-fs-watch"
++                "test-fs-watch-encoding"
++                "test-fs-watch-non-recursive"
++                "test-fs-watch-recursive-add-file"
++                "test-fs-watch-recursive-add-file-to-existing-subfolder"
++                "test-fs-watch-recursive-add-file-to-new-folder"
++                "test-fs-watch-recursive-add-file-with-url"
++                "test-fs-watch-recursive-add-folder"
++                "test-fs-watch-recursive-assert-leaks"
++                "test-fs-watch-recursive-promise"
++                "test-fs-watch-recursive-symlink"
++                "test-fs-watch-recursive-sync-write"
++                "test-fs-watch-recursive-update-file"
++                "test-fs-watchfile"
++                "test-runner-run"
++                "test-runner-watch-mode"
++                "test-watch-mode-files_watcher"
++              ]
++              ++ lib.optionals (stdenv.buildPlatform.isDarwin && stdenv.buildPlatform.isx86_64) [
++                # These tests fail on x86_64-darwin (even without sandbox).
++                # TODO: revisit at a later date.
++                "test-fs-readv"
++                "test-fs-readv-sync"
++              ]
++            )
++          }"
++        ];
 +
-+--- old/configure.py
-++++ new/configure.py
-+@@ -1236,7 +1236,6 @@
-+ 
-+   # Enable branch protection for arm64
-+   if target_arch == 'arm64':
-+-    o['cflags']+=['-msign-return-address=all']
-+     o['variables']['arm_fpu'] = options.arm_fpu or 'neon'
-+ 
-+   if options.node_snapshot_main is not None:
-diff --git a/pkgs/development/web/nodejs/patches/trap-handler-backport.patch b/pkgs/development/web/nodejs/patches/trap-handler-backport.patch
-new file mode 100644
-index 000000000000..c562aea3a6e2
---- /dev/null
-+++ b/pkgs/development/web/nodejs/patches/trap-handler-backport.patch
-@@ -0,0 +1,76 @@
-+Backport V8_TRAP_HANDLER_SUPPORTED conditional compilation for trap
-+handler implementation.
++      postInstall =
++        ''
++          HOST_PATH=$out/bin patchShebangs --host $out
++        ''
++        + lib.optionalString canExecute ''
++          $out/bin/node --completion-bash >node.bash
++          installShellCompletion node.bash
++        ''
++        + lib.optionalString enableNpm ''
++          mkdir -p $out/share/bash-completion/completions
++          ln -s $out/lib/node_modules/npm/lib/utils/completion.sh \
++            $out/share/bash-completion/completions/npm
++          for dir in "$out/lib/node_modules/npm/man/"*; do
++            mkdir -p $out/share/man/$(basename "$dir")
++            for page in "$dir"/*; do
++              ln -rs $page $out/share/man/$(basename "$dir")
++            done
++          done
++        ''
++        + ''
++          # install the missing headers for node-gyp
++          # FIXME: add dev output and use propagatedBuildInputs instead of copying headers.
++          cp -r ${lib.concatStringsSep " " copyLibHeaders} $out/include/node
 +
-+See https://github.com/v8/v8/commit/e7bef8d4cc4f38cc3d5a532fbcc445dc62adc08f
++          # assemble a static v8 library and put it in the 'libv8' output
++          mkdir -p $libv8/lib
++          pushd out/Release/obj
++          find . -path "./torque_*/**/*.o" -or -path "./v8*/**/*.o" | sort -u >files
++          $AR -cqs $libv8/lib/libv8.a @files
++          popd
 +
-+E.g. when cross-compiling from aarch64-linux for x86_64-linux target,
-+handler-inside-posix.cc is built on aarch64-linux even though it is not
-+supported; see src/trap-handler/trap-handler.h in v8 for (host, target)
-+combinations where trap handler is supported.
++          # copy v8 headers
++          cp -r deps/v8/include $libv8/
 +
-+Note that handler-inside-posix.cc fails to build in the case above.
++          # create a pkgconfig file for v8
++          major=$(grep V8_MAJOR_VERSION deps/v8/include/v8-version.h | cut -d ' ' -f 3)
++          minor=$(grep V8_MINOR_VERSION deps/v8/include/v8-version.h | cut -d ' ' -f 3)
++          patch=$(grep V8_PATCH_LEVEL deps/v8/include/v8-version.h | cut -d ' ' -f 3)
++          mkdir -p $libv8/lib/pkgconfig
++          cat >$libv8/lib/pkgconfig/v8.pc <<EOF
++          Name: v8
++          Description: V8 JavaScript Engine
++          Version: $major.$minor.$patch
++          Libs: -L$libv8/lib -lv8 -pthread -licui18n -licuuc
++          Cflags: -I$libv8/include
++          EOF
++        '';
 +
-+diff --git a/deps/v8/src/trap-handler/handler-inside-posix.cc b/deps/v8/src/trap-handler/handler-inside-posix.cc
-+index e4454c378f..17af3d75dc 100644
-+--- a/deps/v8/src/trap-handler/handler-inside-posix.cc
-++++ b/deps/v8/src/trap-handler/handler-inside-posix.cc
-+@@ -47,6 +47,8 @@ namespace v8 {
-+ namespace internal {
-+ namespace trap_handler {
-+ 
-++#if V8_TRAP_HANDLER_SUPPORTED
-++
-+ #if V8_OS_LINUX
-+ #define CONTEXT_REG(reg, REG) &uc->uc_mcontext.gregs[REG_##REG]
-+ #elif V8_OS_DARWIN
-+@@ -181,6 +183,8 @@ void HandleSignal(int signum, siginfo_t* info, void* context) {
-+   // TryHandleSignal modifies context to change where we return to.
-+ }
-+ 
-++#endif
-++
-+ }  // namespace trap_handler
-+ }  // namespace internal
-+ }  // namespace v8
-+diff --git a/deps/v8/src/trap-handler/handler-inside-win.cc b/deps/v8/src/trap-handler/handler-inside-win.cc
-+index fcccc78ee5..3d7a2c416a 100644
-+--- a/deps/v8/src/trap-handler/handler-inside-win.cc
-++++ b/deps/v8/src/trap-handler/handler-inside-win.cc
-+@@ -38,6 +38,8 @@ namespace v8 {
-+ namespace internal {
-+ namespace trap_handler {
-+ 
-++#if V8_TRAP_HANDLER_SUPPORTED
-++
-+ // The below struct needed to access the offset in the Thread Environment Block
-+ // to see if the thread local storage for the thread has been allocated yet.
-+ //
-+@@ -129,6 +131,8 @@ LONG HandleWasmTrap(EXCEPTION_POINTERS* exception) {
-+   return EXCEPTION_CONTINUE_SEARCH;
-+ }
-+ 
-++#endif
-++
-+ }  // namespace trap_handler
-+ }  // namespace internal
-+ }  // namespace v8
-+diff --git a/deps/v8/src/trap-handler/handler-outside-simulator.cc b/deps/v8/src/trap-handler/handler-outside-simulator.cc
-+index 179eab0659..5e58719e7f 100644
-+--- a/deps/v8/src/trap-handler/handler-outside-simulator.cc
-++++ b/deps/v8/src/trap-handler/handler-outside-simulator.cc
-+@@ -4,6 +4,9 @@
-+ 
-+ #include "include/v8config.h"
-+ #include "src/trap-handler/trap-handler-simulator.h"
-++#include "src/trap-handler/trap-handler.h"
-++
-++#if V8_TRAP_HANDLER_SUPPORTED
-+ 
-+ #if V8_OS_DARWIN
-+ #define SYMBOL(name) "_" #name
-+@@ -35,3 +38,5 @@ asm(
-+     SYMBOL(v8_probe_memory_continuation) ":         \n"
-+     // If the trap handler continues here, it wrote the landing pad in %rax.
-+     "  ret                                          \n");
-++
-++#endif
-diff --git a/pkgs/development/web/nodejs/patches/use-correct-env-in-tests.patch b/pkgs/development/web/nodejs/patches/use-correct-env-in-tests.patch
-new file mode 100644
-index 000000000000..070d0e1ddfc3
---- /dev/null
-+++ b/pkgs/development/web/nodejs/patches/use-correct-env-in-tests.patch
-@@ -0,0 +1,17 @@
-+`/usr/bin/env` is not available.
++      passthru.tests = {
++        version = testers.testVersion {
++          package = finalAttrs.finalPackage;
++          version = "v${version}";
++        };
++      };
 +
-+--- old/test/parallel/test-child-process-default-options.js
-++++ new/test/parallel/test-child-process-default-options.js
-+@@ -35 +35 @@ if (isWindows) {
-+-  child = spawn('/usr/bin/env', [], {});
-++  child = spawn('env', [], {});
-+--- old/test/parallel/test-child-process-env.js
-++++ new/test/parallel/test-child-process-env.js
-+@@ -51 +51 @@ if (isWindows) {
-+-  child = spawn('/usr/bin/env', [], { env });
-++  child = spawn('env', [], { env });
-+--- old/test/parallel/test-child-process-exec-env.js
-++++ new/test/parallel/test-child-process-exec-env.js
-+@@ -47 +47 @@ if (!isWindows) {
-+-  child = exec('/usr/bin/env', { env: { 'HELLO': 'WORLD' } }, after);
-++  child = exec('env', { env: { 'HELLO': 'WORLD' } }, after);
-diff --git a/pkgs/development/web/nodejs/patches/v18-openssl-3.0.14.patch b/pkgs/development/web/nodejs/patches/v18-openssl-3.0.14.patch
-new file mode 100644
-index 000000000000..b63fb8ad1303
---- /dev/null
-+++ b/pkgs/development/web/nodejs/patches/v18-openssl-3.0.14.patch
-@@ -0,0 +1,24 @@
-+diff --git a/test/parallel/test-tls-alpn-server-client.js b/test/parallel/test-tls-alpn-server-client.js
-+index 522dd34ad2..3f0ee2a0f9 100644
-+--- a/test/parallel/test-tls-alpn-server-client.js
-++++ b/test/parallel/test-tls-alpn-server-client.js
-+@@ -195,7 +195,8 @@ function TestALPNCallback() {
-+ 
-+     // Callback picks 2nd preference => undefined => ALPN rejected:
-+     assert.strictEqual(results[1].server, undefined);
-+-    assert.strictEqual(results[1].client.error.code, 'ECONNRESET');
-++    const allowedErrors = ['ECONNRESET', 'ERR_SSL_TLSV1_ALERT_NO_APPLICATION_PROTOCOL'];
-++    assert.ok(allowedErrors.includes(results[1].client.error.code), `'${results[1].client.error.code}' was not one of ${allowedErrors}.`);
-+ 
-+     TestBadALPNCallback();
-+   });
-+@@ -218,7 +219,8 @@ function TestBadALPNCallback() {
-+   runTest(clientsOptions, serverOptions, function(results) {
-+     // Callback returns 'http/5' => doesn't match client ALPN => error & reset
-+     assert.strictEqual(results[0].server, undefined);
-+-    assert.strictEqual(results[0].client.error.code, 'ECONNRESET');
-++    const allowedErrors = ['ECONNRESET', 'ERR_SSL_TLSV1_ALERT_NO_APPLICATION_PROTOCOL'];
-++    assert.ok(allowedErrors.includes(results[0].client.error.code), `'${results[0].client.error.code}' was not one of ${allowedErrors}.`);
-+ 
-+     TestALPNOptionsCallback();
-+   });
-diff --git a/pkgs/development/web/nodejs/revert-arm64-pointer-auth.patch b/pkgs/development/web/nodejs/revert-arm64-pointer-auth.patch
++      passthru.updateScript = callPackage ./update.nix { majorVersion = lib.versions.major version; };
++
++      passthru = {
++        interpreterName = "nodejs";
++
++        pkgs = callPackage ../../node-packages/default.nix { nodejs = finalAttrs.finalPackage; };
++        inherit python; # to ensure nodeEnv uses the same version
++      };
++
++      meta = {
++        description = "Event-driven I/O framework for the V8 JavaScript engine";
++        homepage = "https://nodejs.org";
++        changelog = "https://github.com/nodejs/node/releases/tag/v${version}";
++        license = lib.licenses.mit;
++        maintainers = builtins.attrValues { inherit (lib.maintainers) aduh95 tie; };
++        platforms = lib.platforms.linux ++ lib.platforms.darwin;
++        mainProgram = "node";
++        knownVulnerabilities = lib.optional (lib.versionOlder version "18") "This NodeJS release has reached its end of life. See https://nodejs.org/en/about/previous-releases";
++      };
++    });
++
++  gypPatches = import ./gyp-patches.nix { inherit fetchpatch2; };
++in
++{
++  nodejs_18 = buildNodejs {
++    python = python311;
++
++    version = "18.20.4";
++    hash = "sha256-p2x+oblq62ljoViAYmDICUtiRNZKaWUp0CBUe5qVyio=";
++
++    patches = [
++      ./patches/configure-emulator-node18.patch
++      ./patches/configure-armv6-vfpv2.patch
++      ./patches/disable-darwin-v8-system-instrumentation.patch
++      ./patches/bypass-darwin-xcrun-node16.patch
++      ./patches/revert-arm64-pointer-auth.patch
++      ./patches/node-npm-build-npm-package-logic.patch
++      ./patches/trap-handler-backport.patch
++      ./patches/use-correct-env-in-tests.patch
++      ./patches/v18-openssl-3.0.14.patch
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
++        hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
++      })
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/87598d4b63ef2c827a2bebdfa0f1540c35718519.patch";
++        hash = "sha256-JJi8z9aaWnu/y3nZGOSUfeNzNSCYzD9dzoHXaGkeaEA=";
++        includes = [ "test/common/assertSnapshot.js" ];
++      })
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
++        hash = "sha256-TfYal/PikRZHL6zpAlC3SmkYXCe+/8Gs83dLX/X/P/k=";
++      })
++    ] ++ gypPatches ++ [ ./patches/gyp-patches-pre-v22-import-sys.patch ];
++  };
++
++  nodejs_20 = buildNodejs {
++    version = "20.16.0";
++    hash = "sha256-zWyPw/8mBqrbxxVdtvfnckfS0AZawY4vfwSQlVhLi0Y=";
++    patches = [
++      ./patches/configure-emulator.patch
++      ./patches/configure-armv6-vfpv2.patch
++      ./patches/disable-darwin-v8-system-instrumentation-node19.patch
++      ./patches/bypass-darwin-xcrun-node16.patch
++      ./patches/node-npm-build-npm-package-logic.patch
++      ./patches/use-correct-env-in-tests.patch
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
++        hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
++      })
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/14863e80584e579fd48c55f6373878c821c7ff7e.patch";
++        hash = "sha256-I7Wjc7DE059a/ZyXAvAqEGvDudPjxQqtkBafckHCFzo=";
++      })
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/87598d4b63ef2c827a2bebdfa0f1540c35718519.patch";
++        hash = "sha256-efRJ2nN9QXaT91SQTB+ESkHvXtBq30Cb9BEDEZU9M/8=";
++      })
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
++        hash = "sha256-TfYal/PikRZHL6zpAlC3SmkYXCe+/8Gs83dLX/X/P/k=";
++      })
++    ] ++ gypPatches ++ [ ./patches/gyp-patches-pre-v22-import-sys.patch ];
++  };
++
++  nodejs_22 = buildNodejs {
++    version = "22.5.1";
++    hash = "sha256-kk84GjLPJra+2+lf7t3jSEUPT9MhKD078/eWWqRc6DE=";
++    patches = [
++      ./patches/configure-emulator.patch
++      ./patches/configure-armv6-vfpv2.patch
++      ./patches/disable-darwin-v8-system-instrumentation-node19.patch
++      ./patches/bypass-darwin-xcrun-node16.patch
++      ./patches/node-npm-build-npm-package-logic.patch
++      ./patches/use-correct-env-in-tests.patch
++      ./patches/bin-sh-node-run-v22.patch
++      (fetchpatch2 {
++        url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
++        hash = "sha256-TfYal/PikRZHL6zpAlC3SmkYXCe+/8Gs83dLX/X/P/k=";
++      })
++    ] ++ gypPatches ++ [ ./patches/gyp-patches-v22-import-sys.patch ];
++  };
++}
+diff --git a/pkgs/development/web/nodejs/nodejs.nix b/pkgs/development/web/nodejs/nodejs.nix
 deleted file mode 100644
-index f5827983d7f2..000000000000
---- a/pkgs/development/web/nodejs/revert-arm64-pointer-auth.patch
+index 96c8d9f64551..000000000000
+--- a/pkgs/development/web/nodejs/nodejs.nix
 +++ /dev/null
-@@ -1,13 +0,0 @@
--Fixes cross compilation to aarch64-linux by reverting
--https://github.com/nodejs/node/pull/43200
+@@ -1,396 +0,0 @@
+-{ lib, stdenv, fetchurl, openssl, python, zlib, libuv, http-parser, icu, bash
+-, ninja, pkgconf, unixtools, runCommand, buildPackages
+-, testers
+-# for `.pkgs` attribute
+-, callPackage
+-# Updater dependencies
+-, writeScript, coreutils, gnugrep, jq, curl, common-updater-scripts, nix, runtimeShell
+-, gnupg
+-, darwin
+-, installShellFiles
+-}:
 -
----- old/configure.py
--+++ new/configure.py
--@@ -1236,7 +1236,6 @@
-- 
--   # Enable branch protection for arm64
--   if target_arch == 'arm64':
---    o['cflags']+=['-msign-return-address=all']
--     o['variables']['arm_fpu'] = options.arm_fpu or 'neon'
-- 
--   if options.node_snapshot_main is not None:
-diff --git a/pkgs/development/web/nodejs/trap-handler-backport.patch b/pkgs/development/web/nodejs/trap-handler-backport.patch
-deleted file mode 100644
-index c562aea3a6e2..000000000000
---- a/pkgs/development/web/nodejs/trap-handler-backport.patch
-+++ /dev/null
-@@ -1,76 +0,0 @@
--Backport V8_TRAP_HANDLER_SUPPORTED conditional compilation for trap
--handler implementation.
+-{ enableNpm ? true, version, sha256, patches ? [] } @args:
 -
--See https://github.com/v8/v8/commit/e7bef8d4cc4f38cc3d5a532fbcc445dc62adc08f
+-let
+-  inherit (darwin.apple_sdk.frameworks) CoreServices ApplicationServices;
 -
--E.g. when cross-compiling from aarch64-linux for x86_64-linux target,
--handler-inside-posix.cc is built on aarch64-linux even though it is not
--supported; see src/trap-handler/trap-handler.h in v8 for (host, target)
--combinations where trap handler is supported.
+-  majorVersion = lib.versions.major version;
+-  minorVersion = lib.versions.minor version;
 -
--Note that handler-inside-posix.cc fails to build in the case above.
+-  pname = if enableNpm then "nodejs" else "nodejs-slim";
 -
--diff --git a/deps/v8/src/trap-handler/handler-inside-posix.cc b/deps/v8/src/trap-handler/handler-inside-posix.cc
--index e4454c378f..17af3d75dc 100644
----- a/deps/v8/src/trap-handler/handler-inside-posix.cc
--+++ b/deps/v8/src/trap-handler/handler-inside-posix.cc
--@@ -47,6 +47,8 @@ namespace v8 {
-- namespace internal {
-- namespace trap_handler {
-- 
--+#if V8_TRAP_HANDLER_SUPPORTED
--+
-- #if V8_OS_LINUX
-- #define CONTEXT_REG(reg, REG) &uc->uc_mcontext.gregs[REG_##REG]
-- #elif V8_OS_DARWIN
--@@ -181,6 +183,8 @@ void HandleSignal(int signum, siginfo_t* info, void* context) {
--   // TryHandleSignal modifies context to change where we return to.
-- }
-- 
--+#endif
--+
-- }  // namespace trap_handler
-- }  // namespace internal
-- }  // namespace v8
--diff --git a/deps/v8/src/trap-handler/handler-inside-win.cc b/deps/v8/src/trap-handler/handler-inside-win.cc
--index fcccc78ee5..3d7a2c416a 100644
----- a/deps/v8/src/trap-handler/handler-inside-win.cc
--+++ b/deps/v8/src/trap-handler/handler-inside-win.cc
--@@ -38,6 +38,8 @@ namespace v8 {
-- namespace internal {
-- namespace trap_handler {
-- 
--+#if V8_TRAP_HANDLER_SUPPORTED
--+
-- // The below struct needed to access the offset in the Thread Environment Block
-- // to see if the thread local storage for the thread has been allocated yet.
-- //
--@@ -129,6 +131,8 @@ LONG HandleWasmTrap(EXCEPTION_POINTERS* exception) {
--   return EXCEPTION_CONTINUE_SEARCH;
-- }
-- 
--+#endif
--+
-- }  // namespace trap_handler
-- }  // namespace internal
-- }  // namespace v8
--diff --git a/deps/v8/src/trap-handler/handler-outside-simulator.cc b/deps/v8/src/trap-handler/handler-outside-simulator.cc
--index 179eab0659..5e58719e7f 100644
----- a/deps/v8/src/trap-handler/handler-outside-simulator.cc
--+++ b/deps/v8/src/trap-handler/handler-outside-simulator.cc
--@@ -4,6 +4,9 @@
-- 
-- #include "include/v8config.h"
-- #include "src/trap-handler/trap-handler-simulator.h"
--+#include "src/trap-handler/trap-handler.h"
--+
--+#if V8_TRAP_HANDLER_SUPPORTED
-- 
-- #if V8_OS_DARWIN
-- #define SYMBOL(name) "_" #name
--@@ -35,3 +38,5 @@ asm(
--     SYMBOL(v8_probe_memory_continuation) ":         \n"
--     // If the trap handler continues here, it wrote the landing pad in %rax.
--     "  ret                                          \n");
--+
--+#endif
-diff --git a/pkgs/development/web/nodejs/use-correct-env-in-tests.patch b/pkgs/development/web/nodejs/use-correct-env-in-tests.patch
-deleted file mode 100644
-index 070d0e1ddfc3..000000000000
---- a/pkgs/development/web/nodejs/use-correct-env-in-tests.patch
-+++ /dev/null
-@@ -1,17 +0,0 @@
--`/usr/bin/env` is not available.
+-  canExecute = stdenv.buildPlatform.canExecute stdenv.hostPlatform;
+-  emulator = stdenv.hostPlatform.emulator buildPackages;
 -
----- old/test/parallel/test-child-process-default-options.js
--+++ new/test/parallel/test-child-process-default-options.js
--@@ -35 +35 @@ if (isWindows) {
---  child = spawn('/usr/bin/env', [], {});
--+  child = spawn('env', [], {});
----- old/test/parallel/test-child-process-env.js
--+++ new/test/parallel/test-child-process-env.js
--@@ -51 +51 @@ if (isWindows) {
---  child = spawn('/usr/bin/env', [], { env });
--+  child = spawn('env', [], { env });
----- old/test/parallel/test-child-process-exec-env.js
--+++ new/test/parallel/test-child-process-exec-env.js
--@@ -47 +47 @@ if (!isWindows) {
---  child = exec('/usr/bin/env', { env: { 'HELLO': 'WORLD' } }, after);
--+  child = exec('env', { env: { 'HELLO': 'WORLD' } }, after);
-diff --git a/pkgs/development/web/nodejs/v18-openssl-3.0.14.patch b/pkgs/development/web/nodejs/v18-openssl-3.0.14.patch
-deleted file mode 100644
-index b63fb8ad1303..000000000000
---- a/pkgs/development/web/nodejs/v18-openssl-3.0.14.patch
-+++ /dev/null
-@@ -1,24 +0,0 @@
--diff --git a/test/parallel/test-tls-alpn-server-client.js b/test/parallel/test-tls-alpn-server-client.js
--index 522dd34ad2..3f0ee2a0f9 100644
----- a/test/parallel/test-tls-alpn-server-client.js
--+++ b/test/parallel/test-tls-alpn-server-client.js
--@@ -195,7 +195,8 @@ function TestALPNCallback() {
-- 
--     // Callback picks 2nd preference => undefined => ALPN rejected:
--     assert.strictEqual(results[1].server, undefined);
---    assert.strictEqual(results[1].client.error.code, 'ECONNRESET');
--+    const allowedErrors = ['ECONNRESET', 'ERR_SSL_TLSV1_ALERT_NO_APPLICATION_PROTOCOL'];
--+    assert.ok(allowedErrors.includes(results[1].client.error.code), `'${results[1].client.error.code}' was not one of ${allowedErrors}.`);
-- 
--     TestBadALPNCallback();
--   });
--@@ -218,7 +219,8 @@ function TestBadALPNCallback() {
--   runTest(clientsOptions, serverOptions, function(results) {
--     // Callback returns 'http/5' => doesn't match client ALPN => error & reset
--     assert.strictEqual(results[0].server, undefined);
---    assert.strictEqual(results[0].client.error.code, 'ECONNRESET');
--+    const allowedErrors = ['ECONNRESET', 'ERR_SSL_TLSV1_ALERT_NO_APPLICATION_PROTOCOL'];
--+    assert.ok(allowedErrors.includes(results[0].client.error.code), `'${results[0].client.error.code}' was not one of ${allowedErrors}.`);
-- 
--     TestALPNOptionsCallback();
--   });
+-  # See valid_os and valid_arch in configure.py.
+-  destOS =
+-    let
+-      platform = stdenv.hostPlatform;
+-    in
+-    if platform.isiOS then
+-      "ios"
+-    else if platform.isAndroid then
+-      "android"
+-    else if platform.isWindows then
+-      "win"
+-    else if platform.isDarwin then
+-      "mac"
+-    else if platform.isLinux then
+-      "linux"
+-    else if platform.isOpenBSD then
+-      "openbsd"
+-    else if platform.isFreeBSD then
+-      "freebsd"
+-    else
+-      throw "unsupported os ${platform.uname.system}";
+-  destCPU =
+-    let
+-      platform = stdenv.hostPlatform;
+-    in
+-    if platform.isAarch then
+-      "arm" + lib.optionalString platform.is64bit "64"
+-    else if platform.isMips32 then
+-      "mips" + lib.optionalString platform.isLittleEndian "le"
+-    else if platform.isMips64 && platform.isLittleEndian then
+-      "mips64el"
+-    else if platform.isPower then
+-      "ppc" + lib.optionalString platform.is64bit "64"
+-    else if platform.isx86_64 then
+-      "x64"
+-    else if platform.isx86_32 then
+-      "ia32"
+-    else if platform.isS390x then
+-      "s390x"
+-    else if platform.isRiscV64 then
+-      "riscv64"
+-    else if platform.isLoongArch64 then
+-      "loong64"
+-    else
+-      throw "unsupported cpu ${platform.uname.processor}";
+-  destARMFPU =
+-    let
+-      platform = stdenv.hostPlatform;
+-    in
+-    if platform.isAarch32 && platform ? gcc.fpu then
+-      lib.throwIfNot (builtins.elem platform.gcc.fpu [
+-        "vfp"
+-        "vfpv2"
+-        "vfpv3"
+-        "vfpv3-d16"
+-        "neon"
+-      ]) "unsupported ARM FPU ${platform.gcc.fpu}" platform.gcc.fpu
+-    else
+-      null;
+-  destARMFloatABI =
+-    let
+-      platform = stdenv.hostPlatform;
+-    in
+-    if platform.isAarch32 && platform ? gcc.float-abi then
+-      lib.throwIfNot (builtins.elem platform.gcc.float-abi [
+-        "soft"
+-        "softfp"
+-        "hard"
+-      ]) "unsupported ARM float ABI ${platform.gcc.float-abi}" platform.gcc.float-abi
+-    else
+-      null;
+-  # TODO: also handle MIPS flags (mips_arch, mips_fpu, mips_float_abi).
+-
+-  useSharedHttpParser = !stdenv.hostPlatform.isDarwin && lib.versionOlder "${majorVersion}.${minorVersion}" "11.4";
+-
+-  sharedLibDeps = { inherit openssl zlib libuv; } // (lib.optionalAttrs useSharedHttpParser { inherit http-parser; });
+-
+-  copyLibHeaders =
+-    map
+-      (name: "${lib.getDev sharedLibDeps.${name}}/include/*")
+-      (builtins.attrNames sharedLibDeps);
+-
+-  # Currently stdenv sets CC/LD/AR/etc environment variables to program names
+-  # instead of absolute paths. If we add cctools to nativeBuildInputs, that
+-  # would shadow stdenv’s bintools and potentially break other parts of the
+-  # build. The correct behavior is to use absolute paths, and there is a PR for
+-  # that, see https://github.com/NixOS/nixpkgs/pull/314920. As a temporary
+-  # workaround, we use only a single program we need (and that is not part of
+-  # the stdenv).
+-  darwin-cctools-only-libtool =
+-    # Would be nice to have onlyExe builder similar to onlyBin…
+-    runCommand "darwin-cctools-only-libtool" { cctools = lib.getBin buildPackages.cctools; } ''
+-      mkdir -p "$out/bin"
+-      ln -s "$cctools/bin/libtool" "$out/bin/libtool"
+-    '';
+-
+-  package = stdenv.mkDerivation (finalAttrs:
+-  let
+-    /** the final package fixed point, after potential overrides */
+-    self = finalAttrs.finalPackage;
+-  in
+-  {
+-    inherit pname version;
+-
+-    src = fetchurl {
+-      url = "https://nodejs.org/dist/v${version}/node-v${version}.tar.xz";
+-      inherit sha256;
+-    };
+-
+-    strictDeps = true;
+-
+-    env = {
+-      # Tell ninja to avoid ANSI sequences, otherwise we don’t see build
+-      # progress in Nix logs.
+-      #
+-      # Note: do not set TERM=dumb environment variable globally, it is used in
+-      # test-ci-js test suite to skip tests that otherwise run fine.
+-      NINJA = "TERM=dumb ninja";
+-    } // lib.optionalAttrs (stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isx86_64) {
+-      # Make sure libc++ uses `posix_memalign` instead of `aligned_alloc` on x86_64-darwin.
+-      # Otherwise, nodejs would require the 11.0 SDK and macOS 10.15+.
+-      NIX_CFLAGS_COMPILE = "-D__ENVIRONMENT_MAC_OS_X_VERSION_MIN_REQUIRED__=101300 -Wno-macro-redefined";
+-    };
+-
+-    # NB: technically, we do not need bash in build inputs since all scripts are
+-    # wrappers over the corresponding JS scripts. There are some packages though
+-    # that use bash wrappers, e.g. polaris-web.
+-    buildInputs = lib.optionals stdenv.hostPlatform.isDarwin [ CoreServices ApplicationServices ]
+-      ++ [ zlib libuv openssl http-parser icu bash ];
+-
+-    nativeBuildInputs =
+-      [
+-        installShellFiles
+-        ninja
+-        pkgconf
+-        python
+-      ]
+-      ++ lib.optionals stdenv.buildPlatform.isDarwin [
+-        # gyp checks `sysctl -n hw.memsize` if `sys.platform == "darwin"`.
+-        unixtools.sysctl
+-      ]
+-      ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-        # For gyp-mac-tool if `flavor == "mac"`.
+-        darwin-cctools-only-libtool
+-      ];
+-
+-    # We currently rely on Makefile and stdenv for build phases, so do not let
+-    # ninja’s setup hook to override default stdenv phases.
+-    dontUseNinjaBuild = true;
+-    dontUseNinjaCheck = true;
+-    dontUseNinjaInstall = true;
+-
+-    outputs = [ "out" "libv8" ];
+-    setOutputFlags = false;
+-    moveToDev = false;
+-
+-    configureFlags =
+-      [
+-        "--ninja"
+-        "--with-intl=system-icu"
+-        "--openssl-use-def-ca-store"
+-        "--no-cross-compiling"
+-        "--dest-os=${destOS}"
+-        "--dest-cpu=${destCPU}"
+-      ]
+-      ++ lib.optionals (destARMFPU != null) [ "--with-arm-fpu=${destARMFPU}" ]
+-      ++ lib.optionals (destARMFloatABI != null) [ "--with-arm-float-abi=${destARMFloatABI}" ]
+-      ++ lib.optionals (!canExecute) [
+-        # Node.js requires matching bitness between build and host platforms, e.g.
+-        # for V8 startup snapshot builder (see tools/snapshot) and some other
+-        # tools. We apply a patch that runs these tools using a host platform
+-        # emulator and avoid cross-compiling altogether (from the build system’s
+-        # perspective).
+-        "--emulator=${emulator}"
+-      ]
+-      ++ lib.optionals (lib.versionOlder version "19") [ "--without-dtrace" ]
+-      ++ lib.optionals (!enableNpm) [ "--without-npm" ]
+-      ++ lib.concatMap (name: [
+-        "--shared-${name}"
+-        "--shared-${name}-libpath=${lib.getLib sharedLibDeps.${name}}/lib"
+-        /**
+-          Closure notes: we explicitly avoid specifying --shared-*-includes,
+-          as that would put the paths into bin/nodejs.
+-          Including pkg-config in build inputs would also have the same effect!
+-
+-          FIXME: the statement above is outdated, we have to include pkg-config
+-          in build inputs for system-icu.
+-        */
+-      ]) (builtins.attrNames sharedLibDeps);
+-
+-    configurePlatforms = [ ];
+-
+-    dontDisableStatic = true;
+-
+-    configureScript = writeScript "nodejs-configure" ''
+-      exec ${python.executable} configure.py "$@"
+-    '';
+-
+-    enableParallelBuilding = true;
+-
+-    # Don't allow enabling content addressed conversion as `nodejs`
+-    # checksums it's image before conversion happens and image loading
+-    # breaks:
+-    #   $ nix build -f. nodejs --arg config '{ contentAddressedByDefault = true; }'
+-    #   $ ./result/bin/node
+-    #   Check failed: VerifyChecksum(blob).
+-    __contentAddressed = false;
+-
+-    passthru.interpreterName = "nodejs";
+-
+-    passthru.pkgs = callPackage ../../node-packages/default.nix {
+-      nodejs = self;
+-    };
+-
+-    setupHook = ./setup-hook.sh;
+-
+-    pos = builtins.unsafeGetAttrPos "version" args;
+-
+-    inherit patches;
+-
+-    __darwinAllowLocalNetworking = true; # for tests
+-
+-    doCheck = canExecute;
+-
+-    # See https://github.com/nodejs/node/issues/22006
+-    enableParallelChecking = false;
+-
+-    # Some dependencies required for tools/doc/node_modules (and therefore
+-    # test-addons, jstest and others) target are not included in the tarball.
+-    # Run test targets that do not require network access.
+-    checkTarget = lib.concatStringsSep " " ([
+-      "build-js-native-api-tests"
+-      "build-node-api-tests"
+-      "tooltest"
+-      "cctest"
+-    ] ++ lib.optionals (!stdenv.buildPlatform.isDarwin || lib.versionAtLeast version "20") [
+-      # There are some test failures on macOS before v20 that are not worth the
+-      # time to debug for a version that would be eventually removed in less
+-      # than a year (Node.js 18 will be EOL at 2025-04-30). Note that these
+-      # failures are specific to Nix sandbox on macOS and should not affect
+-      # actual functionality.
+-      "test-ci-js"
+-    ]);
+-
+-    checkFlags = [
+-      # Do not create __pycache__ when running tests.
+-      "PYTHONDONTWRITEBYTECODE=1"
+-    ] ++ lib.optionals (!stdenv.buildPlatform.isDarwin || lib.versionAtLeast version "20") [
+-      "FLAKY_TESTS=skip"
+-      # Skip some tests that are not passing in this context
+-      "CI_SKIP_TESTS=${lib.concatStringsSep "," ([
+-        "test-child-process-exec-env"
+-        "test-child-process-uid-gid"
+-        "test-fs-write-stream-eagain"
+-        "test-https-foafssl"
+-        "test-process-euid-egid"
+-        "test-process-initgroups"
+-        "test-process-setgroups"
+-        "test-process-uid-gid"
+-        "test-setproctitle"
+-        "test-tls-cli-max-version-1.3"
+-        "test-tls-client-auth"
+-        "test-tls-sni-option"
+-        # This is a bit weird, but for some reason fs watch tests fail with
+-        # sandbox.
+-        "test-fs-promises-watch"
+-        "test-fs-watch"
+-        "test-fs-watch-encoding"
+-        "test-fs-watch-non-recursive"
+-        "test-fs-watch-recursive-add-file"
+-        "test-fs-watch-recursive-add-file-to-existing-subfolder"
+-        "test-fs-watch-recursive-add-file-to-new-folder"
+-        "test-fs-watch-recursive-add-file-with-url"
+-        "test-fs-watch-recursive-add-folder"
+-        "test-fs-watch-recursive-assert-leaks"
+-        "test-fs-watch-recursive-promise"
+-        "test-fs-watch-recursive-symlink"
+-        "test-fs-watch-recursive-sync-write"
+-        "test-fs-watch-recursive-update-file"
+-        "test-fs-watchfile"
+-        "test-runner-run"
+-        "test-runner-watch-mode"
+-        "test-watch-mode-files_watcher"
+-      ] ++ lib.optionals stdenv.buildPlatform.isDarwin [
+-        # Disable tests that don’t work under macOS sandbox.
+-        "test-macos-app-sandbox"
+-        "test-os"
+-        "test-os-process-priority"
+-      ] ++ lib.optionals (stdenv.buildPlatform.isDarwin && stdenv.buildPlatform.isx86_64) [
+-        # These tests fail on x86_64-darwin (even without sandbox).
+-        # TODO: revisit at a later date.
+-        "test-fs-readv"
+-        "test-fs-readv-sync"
+-      ])}"
+-    ];
+-
+-    postInstall = ''
+-      HOST_PATH=$out/bin patchShebangs --host $out
+-
+-      ${lib.optionalString canExecute ''
+-        $out/bin/node --completion-bash > node.bash
+-        installShellCompletion node.bash
+-      ''}
+-
+-      ${lib.optionalString enableNpm ''
+-        mkdir -p $out/share/bash-completion/completions
+-        ln -s $out/lib/node_modules/npm/lib/utils/completion.sh \
+-          $out/share/bash-completion/completions/npm
+-        for dir in "$out/lib/node_modules/npm/man/"*; do
+-          mkdir -p $out/share/man/$(basename "$dir")
+-          for page in "$dir"/*; do
+-            ln -rs $page $out/share/man/$(basename "$dir")
+-          done
+-        done
+-      ''}
+-
+-      # install the missing headers for node-gyp
+-      # TODO: add dev output and use propagatedBuildInputs instead of copying headers.
+-      cp -r ${lib.concatStringsSep " " copyLibHeaders} $out/include/node
+-
+-      # assemble a static v8 library and put it in the 'libv8' output
+-      mkdir -p $libv8/lib
+-      pushd out/Release/obj
+-      find . -path "./torque_*/**/*.o" -or -path "./v8*/**/*.o" | sort -u >files
+-      $AR -cqs $libv8/lib/libv8.a @files
+-      popd
+-
+-      # copy v8 headers
+-      cp -r deps/v8/include $libv8/
+-
+-      # create a pkgconfig file for v8
+-      major=$(grep V8_MAJOR_VERSION deps/v8/include/v8-version.h | cut -d ' ' -f 3)
+-      minor=$(grep V8_MINOR_VERSION deps/v8/include/v8-version.h | cut -d ' ' -f 3)
+-      patch=$(grep V8_PATCH_LEVEL deps/v8/include/v8-version.h | cut -d ' ' -f 3)
+-      mkdir -p $libv8/lib/pkgconfig
+-      cat > $libv8/lib/pkgconfig/v8.pc << EOF
+-      Name: v8
+-      Description: V8 JavaScript Engine
+-      Version: $major.$minor.$patch
+-      Libs: -L$libv8/lib -lv8 -pthread -licui18n -licuuc
+-      Cflags: -I$libv8/include
+-      EOF
+-    '';
+-
+-    passthru.tests = {
+-      version = testers.testVersion {
+-        package = self;
+-        version = "v${version}";
+-      };
+-    };
+-
+-    passthru.updateScript = import ./update.nix {
+-      inherit writeScript coreutils gnugrep jq curl common-updater-scripts gnupg nix runtimeShell;
+-      inherit lib;
+-      inherit majorVersion;
+-    };
+-
+-    meta = with lib; {
+-      description = "Event-driven I/O framework for the V8 JavaScript engine";
+-      homepage = "https://nodejs.org";
+-      changelog = "https://github.com/nodejs/node/releases/tag/v${version}";
+-      license = licenses.mit;
+-      maintainers = with maintainers; [ aduh95 ];
+-      platforms = platforms.linux ++ platforms.darwin;
+-      mainProgram = "node";
+-      knownVulnerabilities = optional (versionOlder version "18") "This NodeJS release has reached its end of life. See https://nodejs.org/en/about/releases/.";
+-    };
+-
+-    passthru.python = python; # to ensure nodeEnv uses the same version
+-  });
+-in package
 diff --git a/pkgs/development/web/nodejs/v18.nix b/pkgs/development/web/nodejs/v18.nix
-index 811c0646959e..6c76a0c3dbcf 100644
+deleted file mode 100644
+index 6c76a0c3dbcf..000000000000
 --- a/pkgs/development/web/nodejs/v18.nix
-+++ b/pkgs/development/web/nodejs/v18.nix
-@@ -18,7 +18,7 @@ let
-   };
- 
-   gypPatches = callPackage ./gyp-patches.nix { } ++ [
--    ./gyp-patches-pre-v22-import-sys.patch
-+    ./patches/gyp-patches-pre-v22-import-sys.patch
-   ];
- in
- buildNodejs {
-@@ -26,15 +26,15 @@ buildNodejs {
-   version = "18.20.4";
-   sha256 = "sha256-p2x+oblq62ljoViAYmDICUtiRNZKaWUp0CBUe5qVyio=";
-   patches = [
--    ./configure-emulator-node18.patch
--    ./configure-armv6-vfpv2.patch
--    ./disable-darwin-v8-system-instrumentation.patch
--    ./bypass-darwin-xcrun-node16.patch
--    ./revert-arm64-pointer-auth.patch
--    ./node-npm-build-npm-package-logic.patch
--    ./trap-handler-backport.patch
--    ./use-correct-env-in-tests.patch
--    ./v18-openssl-3.0.14.patch
-+    ./patches/configure-emulator-node18.patch
-+    ./patches/configure-armv6-vfpv2.patch
-+    ./patches/disable-darwin-v8-system-instrumentation.patch
-+    ./patches/bypass-darwin-xcrun-node16.patch
-+    ./patches/revert-arm64-pointer-auth.patch
-+    ./patches/node-npm-build-npm-package-logic.patch
-+    ./patches/trap-handler-backport.patch
-+    ./patches/use-correct-env-in-tests.patch
-+    ./patches/v18-openssl-3.0.14.patch
-     (fetchpatch2 {
-       url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
-       hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
-@@ -42,7 +42,7 @@ buildNodejs {
-     (fetchpatch2 {
-       url = "https://github.com/nodejs/node/commit/87598d4b63ef2c827a2bebdfa0f1540c35718519.patch";
-       hash = "sha256-JJi8z9aaWnu/y3nZGOSUfeNzNSCYzD9dzoHXaGkeaEA=";
--      includes = ["test/common/assertSnapshot.js"];
-+      includes = [ "test/common/assertSnapshot.js" ];
-     })
-     (fetchpatch2 {
-       url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
++++ /dev/null
+@@ -1,52 +0,0 @@
+-{ callPackage, lib, overrideCC, pkgs, buildPackages, openssl, python311, fetchpatch2, enableNpm ? true }:
+-
+-let
+-  # Clang 16+ cannot build Node v18 due to -Wenum-constexpr-conversion errors.
+-  # Use an older version of clang with the current libc++ for compatibility (e.g., with icu).
+-  ensureCompatibleCC = packages:
+-    if packages.stdenv.cc.isClang && lib.versionAtLeast (lib.getVersion packages.stdenv.cc.cc) "16"
+-      then overrideCC packages.llvmPackages_15.stdenv (packages.llvmPackages_15.stdenv.cc.override {
+-        inherit (packages.llvmPackages) libcxx;
+-      })
+-      else packages.stdenv;
+-
+-  buildNodejs = callPackage ./nodejs.nix {
+-    inherit openssl;
+-    stdenv = ensureCompatibleCC pkgs;
+-    buildPackages = buildPackages // { stdenv = ensureCompatibleCC buildPackages; };
+-    python = python311;
+-  };
+-
+-  gypPatches = callPackage ./gyp-patches.nix { } ++ [
+-    ./patches/gyp-patches-pre-v22-import-sys.patch
+-  ];
+-in
+-buildNodejs {
+-  inherit enableNpm;
+-  version = "18.20.4";
+-  sha256 = "sha256-p2x+oblq62ljoViAYmDICUtiRNZKaWUp0CBUe5qVyio=";
+-  patches = [
+-    ./patches/configure-emulator-node18.patch
+-    ./patches/configure-armv6-vfpv2.patch
+-    ./patches/disable-darwin-v8-system-instrumentation.patch
+-    ./patches/bypass-darwin-xcrun-node16.patch
+-    ./patches/revert-arm64-pointer-auth.patch
+-    ./patches/node-npm-build-npm-package-logic.patch
+-    ./patches/trap-handler-backport.patch
+-    ./patches/use-correct-env-in-tests.patch
+-    ./patches/v18-openssl-3.0.14.patch
+-    (fetchpatch2 {
+-      url = "https://github.com/nodejs/node/commit/534c122de166cb6464b489f3e6a9a544ceb1c913.patch";
+-      hash = "sha256-4q4LFsq4yU1xRwNsM1sJoNVphJCnxaVe2IyL6AeHJ/I=";
+-    })
+-    (fetchpatch2 {
+-      url = "https://github.com/nodejs/node/commit/87598d4b63ef2c827a2bebdfa0f1540c35718519.patch";
+-      hash = "sha256-JJi8z9aaWnu/y3nZGOSUfeNzNSCYzD9dzoHXaGkeaEA=";
+-      includes = [ "test/common/assertSnapshot.js" ];
+-    })
+-    (fetchpatch2 {
+-      url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
+-      hash = "sha256-TfYal/PikRZHL6zpAlC3SmkYXCe+/8Gs83dLX/X/P/k=";
+-    })
+-  ] ++ gypPatches;
+-}
 diff --git a/pkgs/development/web/nodejs/v20.nix b/pkgs/development/web/nodejs/v20.nix
-index 1aa0fbf72e8d..3ba21585d5a8 100644
+deleted file mode 100644
+index 3ba21585d5a8..000000000000
 --- a/pkgs/development/web/nodejs/v20.nix
-+++ b/pkgs/development/web/nodejs/v20.nix
-@@ -7,7 +7,7 @@ let
-   };
- 
-   gypPatches = callPackage ./gyp-patches.nix { } ++ [
--    ./gyp-patches-pre-v22-import-sys.patch
-+    ./patches/gyp-patches-pre-v22-import-sys.patch
-   ];
- in
- buildNodejs {
-@@ -15,12 +15,12 @@ buildNodejs {
-   version = "20.16.0";
-   sha256 = "cd6c8fc3ff2606aadbc7155db6f7e77247d2d0065ac18e2f7f049095584b8b46";
-   patches = [
--    ./configure-emulator.patch
--    ./configure-armv6-vfpv2.patch
--    ./disable-darwin-v8-system-instrumentation-node19.patch
--    ./bypass-darwin-xcrun-node16.patch
--    ./node-npm-build-npm-package-logic.patch
--    ./use-correct-env-in-tests.patch
-+    ./patches/configure-emulator.patch
-+    ./patches/configure-armv6-vfpv2.patch
-+    ./patches/disable-darwin-v8-system-instrumentation-node19.patch
-+    ./patches/bypass-darwin-xcrun-node16.patch
-+    ./patches/node-npm-build-npm-package-logic.patch
-+    ./patches/use-correct-env-in-tests.patch
-     (fetchpatch2 {
-       url = "https://github.com/nodejs/node/commit/87598d4b63ef2c827a2bebdfa0f1540c35718519.patch";
-       hash = "sha256-efRJ2nN9QXaT91SQTB+ESkHvXtBq30Cb9BEDEZU9M/8=";
++++ /dev/null
+@@ -1,33 +0,0 @@
+-{ callPackage, fetchpatch2, openssl, python3, enableNpm ? true }:
+-
+-let
+-  buildNodejs = callPackage ./nodejs.nix {
+-    inherit openssl;
+-    python = python3;
+-  };
+-
+-  gypPatches = callPackage ./gyp-patches.nix { } ++ [
+-    ./patches/gyp-patches-pre-v22-import-sys.patch
+-  ];
+-in
+-buildNodejs {
+-  inherit enableNpm;
+-  version = "20.16.0";
+-  sha256 = "cd6c8fc3ff2606aadbc7155db6f7e77247d2d0065ac18e2f7f049095584b8b46";
+-  patches = [
+-    ./patches/configure-emulator.patch
+-    ./patches/configure-armv6-vfpv2.patch
+-    ./patches/disable-darwin-v8-system-instrumentation-node19.patch
+-    ./patches/bypass-darwin-xcrun-node16.patch
+-    ./patches/node-npm-build-npm-package-logic.patch
+-    ./patches/use-correct-env-in-tests.patch
+-    (fetchpatch2 {
+-      url = "https://github.com/nodejs/node/commit/87598d4b63ef2c827a2bebdfa0f1540c35718519.patch";
+-      hash = "sha256-efRJ2nN9QXaT91SQTB+ESkHvXtBq30Cb9BEDEZU9M/8=";
+-    })
+-    (fetchpatch2 {
+-      url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
+-      hash = "sha256-TfYal/PikRZHL6zpAlC3SmkYXCe+/8Gs83dLX/X/P/k=";
+-    })
+-  ] ++ gypPatches;
+-}
 diff --git a/pkgs/development/web/nodejs/v22.nix b/pkgs/development/web/nodejs/v22.nix
-index 40aadb1f583d..267f3be6851c 100644
+deleted file mode 100644
+index 267f3be6851c..000000000000
 --- a/pkgs/development/web/nodejs/v22.nix
-+++ b/pkgs/development/web/nodejs/v22.nix
-@@ -7,7 +7,7 @@ let
-   };
++++ /dev/null
+@@ -1,30 +0,0 @@
+-{ callPackage, fetchpatch2, openssl, python3, enableNpm ? true }:
+-
+-let
+-  buildNodejs = callPackage ./nodejs.nix {
+-    inherit openssl;
+-    python = python3;
+-  };
+-
+-  gypPatches = callPackage ./gyp-patches.nix { } ++ [
+-    ./patches/gyp-patches-v22-import-sys.patch
+-  ];
+-in
+-buildNodejs {
+-  inherit enableNpm;
+-  version = "22.5.1";
+-  sha256 = "924f381a32cf26b6bedbe95feedde348450f4fd321283d3bf3f7965aa45ce831";
+-  patches = [
+-    ./patches/configure-emulator.patch
+-    ./patches/configure-armv6-vfpv2.patch
+-    ./patches/disable-darwin-v8-system-instrumentation-node19.patch
+-    ./patches/bypass-darwin-xcrun-node16.patch
+-    ./patches/node-npm-build-npm-package-logic.patch
+-    ./patches/use-correct-env-in-tests.patch
+-    ./patches/bin-sh-node-run-v22.patch
+-    (fetchpatch2 {
+-      url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
+-      hash = "sha256-TfYal/PikRZHL6zpAlC3SmkYXCe+/8Gs83dLX/X/P/k=";
+-    })
+-  ] ++ gypPatches;
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 23b14968d529..dce94d295354 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -9791,20 +9791,23 @@ with pkgs;
  
-   gypPatches = callPackage ./gyp-patches.nix { } ++ [
--    ./gyp-patches-v22-import-sys.patch
-+    ./patches/gyp-patches-v22-import-sys.patch
-   ];
- in
- buildNodejs {
-@@ -15,13 +15,13 @@ buildNodejs {
-   version = "22.5.1";
-   sha256 = "924f381a32cf26b6bedbe95feedde348450f4fd321283d3bf3f7965aa45ce831";
-   patches = [
--    ./configure-emulator.patch
--    ./configure-armv6-vfpv2.patch
--    ./disable-darwin-v8-system-instrumentation-node19.patch
--    ./bypass-darwin-xcrun-node16.patch
--    ./node-npm-build-npm-package-logic.patch
--    ./use-correct-env-in-tests.patch
--    ./bin-sh-node-run-v22.patch
-+    ./patches/configure-emulator.patch
-+    ./patches/configure-armv6-vfpv2.patch
-+    ./patches/disable-darwin-v8-system-instrumentation-node19.patch
-+    ./patches/bypass-darwin-xcrun-node16.patch
-+    ./patches/node-npm-build-npm-package-logic.patch
-+    ./patches/use-correct-env-in-tests.patch
-+    ./patches/bin-sh-node-run-v22.patch
-     (fetchpatch2 {
-       url = "https://github.com/nodejs/node/commit/d0a6b605fba6cd69a82e6f12ff0363eef8fe1ee9.patch";
-       hash = "sha256-TfYal/PikRZHL6zpAlC3SmkYXCe+/8Gs83dLX/X/P/k=";
+   nodenv = callPackage ../development/tools/nodenv { };
+ 
++  inherit (callPackages ../development/web/nodejs { })
++    nodejs_18
++    nodejs_20
++    nodejs_22
++    ;
++
+   nodejs = hiPrio nodejs_20;
+   nodejs-slim = nodejs-slim_20;
+   corepack = hiPrio corepack_20;
+ 
+-  nodejs_18 = callPackage ../development/web/nodejs/v18.nix { };
+-  nodejs-slim_18 = callPackage ../development/web/nodejs/v18.nix { enableNpm = false; };
++  nodejs-slim_18 = nodejs_18.override { enableNpm = false; };
+   corepack_18 = hiPrio (callPackage ../development/web/nodejs/corepack.nix { nodejs = nodejs_18; });
+ 
+-  nodejs_20 = callPackage ../development/web/nodejs/v20.nix { };
+-  nodejs-slim_20 = callPackage ../development/web/nodejs/v20.nix { enableNpm = false; };
++  nodejs-slim_20 = nodejs_20.override { enableNpm = false; };
+   corepack_20 = hiPrio (callPackage ../development/web/nodejs/corepack.nix { nodejs = nodejs_20; });
+ 
+-  nodejs_22 = callPackage ../development/web/nodejs/v22.nix { };
+-  nodejs-slim_22 = callPackage ../development/web/nodejs/v22.nix { enableNpm = false; };
++  nodejs-slim_22 = nodejs_22.override { enableNpm = false; };
+   corepack_22 = hiPrio (callPackage ../development/web/nodejs/corepack.nix { nodejs = nodejs_22; });
+ 
+   # Update this when adding the newest nodejs major version!

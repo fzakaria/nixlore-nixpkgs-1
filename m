@@ -1,17 +1,26 @@
-From: "ovitus" <ovitus@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: cannot build cabal-install
-Date: Tue, 13 Aug 2024 23:17:10 +0000
-Message-ID: <333921.c2287370437@nixpkgs.nixlore.dev>
-In-Reply-To: <333921@nixpkgs.nixlore.dev>
-References: <333921@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fetchPypiLegacy: Pass cacert to enable TLS verification when username/password is used
+Date: Wed, 14 Aug 2024 00:02:48 +0000
+Message-ID: <333679.rc1716127357@nixpkgs.nixlore.dev>
+In-Reply-To: <333679.rc1715329483@nixpkgs.nixlore.dev>
+References: <333679@nixpkgs.nixlore.dev> <333679.rc1715329483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333921#issuecomment-2287370437
-X-GitHub-Login: ovitus
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333679#discussion_r1716127357
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It builds for me that way too.
+> diff --git a/pkgs/build-support/fetchpypilegacy/default.nix b/pkgs/build-support/fetchpypilegacy/default.nix
+> @@ -2,8 +2,9 @@
+>  { runCommand
+>  , lib
+>  , python3
+> -}:
+> -{
+> +, cacert
+> +}@pkgs:
 
-`Linux nixos 6.6.30-rt30 #1-NixOS SMP PREEMPT_RT Thu May  2 14:32:50 UTC 2024 x86_64 GNU/Linux`
+My thinking is that this _is_ the package set, just a small subset of it.
+I think `@args` would be more appropriate if it was further down the function stack.

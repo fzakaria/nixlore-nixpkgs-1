@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sploitscan: 0.10.4 -> 0.10.5
-Date: Wed, 14 Aug 2024 10:01:41 +0000
-Message-ID: <334468.merged.1723629701@nixpkgs.nixlore.dev>
-In-Reply-To: <334468@nixpkgs.nixlore.dev>
-References: <334468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/openwebui: add link to description
+Date: Wed, 14 Aug 2024 10:02:02 +0000
+Message-ID: <334371.merged.1723629722@nixpkgs.nixlore.dev>
+In-Reply-To: <334371@nixpkgs.nixlore.dev>
+References: <334371@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334468
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334371
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f757519ef825f4d1503ef29c56d3b95c0d304ed7.
+Merged into master as 302b8650e53d2e81e18cceb8b69a5b311241cc1e.

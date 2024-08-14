@@ -1,20 +1,37 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "decromo" <decromo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] basedpyright: 1.15.2 -> 1.16.0
-Date: Wed, 14 Aug 2024 14:11:40 +0000
-Message-ID: <334621.c2288892064@nixpkgs.nixlore.dev>
-In-Reply-To: <334621@nixpkgs.nixlore.dev>
-References: <334621@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_bat-extras_2024.02.12_=E2=86=92_2024-07-10?=
+Date: Wed, 14 Aug 2024 14:13:53 +0000
+Message-ID: <334634@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334621#issuecomment-2288892064
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334634
+X-GitHub-Login: decromo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334621` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+- Package name: bat-extras
+- Latest released version: 2024-07-10
 
-  2 packages built:
+- Current version on the unstable channel: 2024.02.12
+- Current version on the stable/release channel: 2024.02.12
 
-- basedpyright
-- emacsPackages.lsp-bridge
+- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+
+**Notify maintainers**
+
+@bbigras
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334634

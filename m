@@ -1,15 +1,15 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "jnsgruk" <jnsgruk@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] [24.05] postgresql: 12.19 -> 12.20, 13.15 -> 13.16, 14.12 -> 14.13, 15.7 -> 15.8, 16.3 -> 16.4
-Date: Wed, 14 Aug 2024 07:20:49 +0000
-Message-ID: <334479.merged.1723620049@nixpkgs.nixlore.dev>
-In-Reply-To: <334479@nixpkgs.nixlore.dev>
-References: <334479@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] charmcraft: 3.1.1 -> 3.1.2
+Date: Wed, 14 Aug 2024 07:22:30 +0000
+Message-ID: <334518.merged.1723620150@nixpkgs.nixlore.dev>
+In-Reply-To: <334518@nixpkgs.nixlore.dev>
+References: <334518@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334479
-X-GitHub-Login: vcunat
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334518
+X-GitHub-Login: jnsgruk
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging-24.05 as 20b1cf15fad883cacab477006b49d711065e9e15.
+Merged into master as fbf270175dfba5fbbc56d657250be59f563f0eb6.

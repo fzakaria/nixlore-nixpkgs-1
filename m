@@ -1,47 +1,56 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: =?utf-8?q?Rafael_Fern=C3=A1ndez_L=C3=B3pez?= <ereslibre@ereslibre.es>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wasmtime: 23.0.1 -> 23.0.2
-Date: Wed, 14 Aug 2024 07:56:33 +0000
-Message-ID: <334561@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wasmtime: 23.0.1 -> 23.0.2
+Date: Wed, 14 Aug 2024 07:56:34 +0000
+Message-ID: <334561.patch.cf7ecb728cec@nixpkgs.nixlore.dev>
+In-Reply-To: <334561@nixpkgs.nixlore.dev>
+References: <334561@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334561
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334561/commits/cf7ecb728cecc644304874826a6d1c12e8e89abd
 X-GitHub-Login: ereslibre
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/interpreters/wasmtime/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334561
-base-commit: 4f18893d4f6e6b9558e78c2ee48f14c28f0dc4ce
+diff --git a/pkgs/development/interpreters/wasmtime/default.nix b/pkgs/development/interpreters/wasmtime/default.nix
+index d7b3b751ac90..2bb9c8741532 100644
+--- a/pkgs/development/interpreters/wasmtime/default.nix
++++ b/pkgs/development/interpreters/wasmtime/default.nix
+@@ -1,20 +1,20 @@
+-{ rustPlatform, rustfmt, fetchFromGitHub, Security, lib, stdenv }:
++{ lib, rustPlatform, cmake, rustfmt, fetchFromGitHub, Security, stdenv }:
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "wasmtime";
+-  version = "23.0.1";
++  version = "23.0.2";
+ 
+   src = fetchFromGitHub {
+     owner = "bytecodealliance";
+     repo = pname;
+     rev = "v${version}";
+-    hash = "sha256-3PvxMwsFnX2f9sosp93ZHBZDJUUbwLb8lHgaMVqJf6E=";
++    hash = "sha256-VU276VMZPD4xOciWcwaQvaodWYvvkeWdujQrij4GOyI=";
+     fetchSubmodules = true;
+   };
+ 
+   # Disable cargo-auditable until https://github.com/rust-secure-code/cargo-auditable/issues/124 is solved.
+   auditable = false;
+-  cargoHash = "sha256-ABDjdkHXSu80yUnXBNsUmpbtl9F3CYxy2GvYGN2fEuY=";
++  cargoHash = "sha256-8agNmpYczgp0pwuDMKrdF5CZHvQYBF3bvTmZpj6dGvg=";
+   cargoBuildFlags = [ "--package" "wasmtime-cli" "--package" "wasmtime-c-api" ];
+ 
+   outputs = [ "out" "dev" ];
+@@ -25,7 +25,7 @@ rustPlatform.buildRustPackage rec {
+   #   warning: cranelift-codegen@0.108.0:
+   #   Failed to run `rustfmt` on ISLE-generated code: Os
+   #   { code: 2, kind: NotFound, message: "No such file or directory" }
+-  nativeBuildInputs = [ rustfmt ];
++  nativeBuildInputs = [ cmake rustfmt ];
+ 
+   doCheck = with stdenv.buildPlatform;
+     # SIMD tests are only executed on platforms that support all

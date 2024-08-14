@@ -1,15 +1,15 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] faas-cli: 0.16.32 -> 0.16.34
-Date: Wed, 14 Aug 2024 19:13:37 +0000
-Message-ID: <334660.merged.1723662817@nixpkgs.nixlore.dev>
-In-Reply-To: <334660@nixpkgs.nixlore.dev>
-References: <334660@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.django-markup: 1.8.1 -> 1.9
+Date: Wed, 14 Aug 2024 19:13:56 +0000
+Message-ID: <334658.merged.1723662836@nixpkgs.nixlore.dev>
+In-Reply-To: <334658@nixpkgs.nixlore.dev>
+References: <334658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334660
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334658
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d10cf12abe512d08d88c67379e7488a4e84ab20f.
+Merged into master as 07dfcb7a43413e04ab946fb4dc839c66d7a7e509.

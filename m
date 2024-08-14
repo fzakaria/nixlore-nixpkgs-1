@@ -1,34 +1,46 @@
-From: "Matt Sturgeon" <matt@sturgeon.me.uk>
+From: "Johannes Kirschbauer" <hsjobeki@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 13/14] fixup nixos/doc/manual/development/freeform-modules.section.md
-Date: Wed, 14 Aug 2024 17:55:32 +0000
-Message-ID: <334680.patch.5af8e09581f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 14/14] nixos/docs: fixup freeform modules docs
+Date: Wed, 14 Aug 2024 17:55:33 +0000
+Message-ID: <334680.patch.598fdec54962@nixpkgs.nixlore.dev>
 In-Reply-To: <334680@nixpkgs.nixlore.dev>
 References: <334680@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680/commits/5af8e09581f0ead0da0807613af9c865be1192ec
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334680/commits/598fdec549622fe478c97beeba5e3f0dadcb999c
 X-GitHub-Login: MattSturgeon
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-authored-by: Robert Hensing <roberth@users.noreply.github.com>
 ---
- nixos/doc/manual/development/freeform-modules.section.md | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ nixos/doc/manual/development/freeform-modules.section.md | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
 diff --git a/nixos/doc/manual/development/freeform-modules.section.md b/nixos/doc/manual/development/freeform-modules.section.md
-index f0c7d9a0b655..12c2b393a40f 100644
+index 12c2b393a40f..86a1ad89f195 100644
 --- a/nixos/doc/manual/development/freeform-modules.section.md
 +++ b/nixos/doc/manual/development/freeform-modules.section.md
-@@ -16,9 +16,7 @@ submodules.
+@@ -29,7 +29,8 @@ Most freeform submodules can also be represented as freeform records.
+ The following example is equivalent to the first submodule example:
  
- <!-- TODO: Link to more details on the record and submodule types -->
+ ```nix
+-{ lib, config, ... }: {
++{ lib, config, ... }:
++{
  
--Freeform records can also be used to achieve the same thing, and may be
--preferred in many scenarios due to their improved performance when
--compared to submodules and also the ability to declare "optional" fields.
-+A similar result can be achieved with `types.record` with a `wildcardType`. Whereas `submodule` is designed to host logic inside of it, `record` is just a data container, and that lets it implement optional fields.
+   options.settings = lib.mkOption {
+     type = lib.types.record {
+@@ -44,12 +45,12 @@ The following example is equivalent to the first submodule example:
+           # We could also set `optional = true` instead of setting a default:
+           # optional = true;
+         };
++      };
+     };
+   };
+ }
+ ```
  
- Freeform records are used by simply passing `freeformType = types.anything`
- to a record type definition.
+-::: {#ex-freeform-module .example}
+ ### Freeform submodule
+ 
+ The following shows a submodule assigning a freeform type that allows

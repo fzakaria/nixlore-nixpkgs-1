@@ -1,47 +1,102 @@
-From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
+From: "Sigmanificient" <edhyjox@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] libnxml: 0.18.3 -> 0.18.5; libmrss: 0.19.2 -> 0.19.4
-Date: Wed, 14 Aug 2024 09:43:35 +0000
-Message-ID: <334581@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] libnxml: 0.18.3 -> 0.18.5; build from source
+Date: Wed, 14 Aug 2024 09:43:36 +0000
+Message-ID: <334581.patch.e7f425a383a0@nixpkgs.nixlore.dev>
+In-Reply-To: <334581@nixpkgs.nixlore.dev>
+References: <334581@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334581
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334581/commits/e7f425a383a09aa0fcfefd85ff9efb79afff7954
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+move
 
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+remove all pkgs libnxml
 ---
+ pkgs/by-name/li/libnxml/package.nix           | 30 +++++++++++++++++++
+ .../development/libraries/libnxml/default.nix | 22 --------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 30 insertions(+), 24 deletions(-)
+ create mode 100644 pkgs/by-name/li/libnxml/package.nix
+ delete mode 100644 pkgs/development/libraries/libnxml/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334581
-base-commit: f7962e8d6b6dcbc7768d4e0786d8dd6f7359b8d3
+diff --git a/pkgs/by-name/li/libnxml/package.nix b/pkgs/by-name/li/libnxml/package.nix
+new file mode 100644
+index 000000000000..2e9ddfc91ef0
+--- /dev/null
++++ b/pkgs/by-name/li/libnxml/package.nix
+@@ -0,0 +1,30 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  autoreconfHook,
++  curl,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "libnxml";
++  version = "0.18.5";
++
++  src = fetchFromGitHub {
++    owner = "bakulf";
++    repo = "libnxml";
++    rev = "refs/tags/${finalAttrs.version}";
++    hash = "sha256-6KI1bsfDgGJ4x8Wv7fcwCKm5AILa3jLnV53JY1g9B+M=";
++  };
++
++  nativeBuildInputs = [ autoreconfHook ];
++  buildInputs = [ curl ];
++
++  meta = {
++    homepage = "https://github.com/bakulf/libnxml";
++    description = "C library for parsing, writing and creating XML 1.0 and 1.1 files or streams";
++    license = lib.licenses.lgpl2;
++    platforms = lib.platforms.all;
++    maintainers = with lib.maintainers; [ sigmanificient ];
++  };
++})
+diff --git a/pkgs/development/libraries/libnxml/default.nix b/pkgs/development/libraries/libnxml/default.nix
+deleted file mode 100644
+index 69ff6a6ebdc5..000000000000
+--- a/pkgs/development/libraries/libnxml/default.nix
++++ /dev/null
+@@ -1,22 +0,0 @@
+-{lib, stdenv, fetchurl, curl}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "libnxml";
+-  version = "0.18.3";
+-
+-  src = fetchurl {
+-    url = "https://www.autistici.org/bakunin/libnxml/libnxml-${version}.tar.gz";
+-    sha256 = "0ix5b9bxd7r517vhgcxwdviq4m0g0pq46s5g3h04gcqnpbin150g";
+-  };
+-
+-  buildInputs = [ curl ];
+-
+-  meta = {
+-    homepage = "https://www.autistici.org/bakunin/libnxml/";
+-    description = "C library for parsing, writing and creating XML 1.0 and 1.1 files or streams";
+-    license = lib.licenses.lgpl2;
+-
+-    platforms = lib.platforms.all;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 16102d8ee87b..8d5dcd6bb77b 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -22063,8 +22063,6 @@ with pkgs;
+ 
+   libnova = callPackage ../development/libraries/science/astronomy/libnova { };
+ 
+-  libnxml = callPackage ../development/libraries/libnxml { };
+-
+   libodfgen = callPackage ../development/libraries/libodfgen { };
+ 
+   libofa = callPackage ../development/libraries/libofa { };

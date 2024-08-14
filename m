@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "AveryanAlex" <AveryanAlex@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: geoclue2 failing to find /etc/geoclue/conf.d
-Date: Wed, 14 Aug 2024 04:48:00 +0000
-Message-ID: <327464.c2287848428@nixpkgs.nixlore.dev>
-In-Reply-To: <327464@nixpkgs.nixlore.dev>
-References: <327464@nixpkgs.nixlore.dev>
+Subject: Re: Package request: rhythia
+Date: Wed, 14 Aug 2024 11:24:18 +0000
+Message-ID: <327415.c2288490665@nixpkgs.nixlore.dev>
+In-Reply-To: <327415@nixpkgs.nixlore.dev>
+References: <327415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327464#issuecomment-2287848428
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/327415#issuecomment-2288490665
+X-GitHub-Login: AveryanAlex
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I opened an [upstream issue](https://gitlab.freedesktop.org/geoclue/geoclue/-/issues/198) because I think this is more a bug in Geoclue than NixOS.
+My unfinished work: https://github.com/NixOS/nixpkgs/commit/f00326c5c94b34ece3038ef9ee24b819e518eba4

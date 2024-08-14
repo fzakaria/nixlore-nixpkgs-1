@@ -1,37 +1,33 @@
-From: "decromo" <decromo@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_bat-extras_2024.02.12_=E2=86=92_2024-07-10?=
-Date: Wed, 14 Aug 2024 14:13:53 +0000
-Message-ID: <334634@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.testcontainers: 4.7.2 -> 4.8.0
+Date: Wed, 14 Aug 2024 14:14:41 +0000
+Message-ID: <334632.c2288901295@nixpkgs.nixlore.dev>
+In-Reply-To: <334632@nixpkgs.nixlore.dev>
+References: <334632@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334634
-X-GitHub-Login: decromo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334632#issuecomment-2288901295
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: bat-extras
-- Latest released version: 2024-07-10
+Result of `nixpkgs-review pr 334632` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-- Current version on the unstable channel: 2024.02.12
-- Current version on the stable/release channel: 2024.02.12
+  4 packages marked as broken and skipped:
 
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+- python311Packages.apache-beam
+- python311Packages.apache-beam.dist
+- python312Packages.apache-beam
+- python312Packages.apache-beam.dist
 
-**Notify maintainers**
+  8 packages built:
 
-@bbigras
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/334634
+- python311Packages.aio-pika
+- python311Packages.aio-pika.dist
+- python311Packages.testcontainers
+- python311Packages.testcontainers.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist
+- python312Packages.testcontainers
+- python312Packages.testcontainers.dist

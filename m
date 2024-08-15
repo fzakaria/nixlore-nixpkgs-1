@@ -1,71 +1,49 @@
-From: "David Cox" <david@integrated-reasoning.com>
+From: "goatastronaut0212" <goatastronaut0212@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] dbdev: init at 2024-12-13
-Date: Thu, 15 Aug 2024 02:15:21 +0000
-Message-ID: <334750.patch.cf54be2753cd@nixpkgs.nixlore.dev>
-In-Reply-To: <334750@nixpkgs.nixlore.dev>
-References: <334750@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] maintainers: update goatastronaut0212's email
+Date: Thu, 15 Aug 2024 02:18:51 +0000
+Message-ID: <334751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334750/commits/cf54be2753cd3df7409a611a0311cabc83bf6ec6
-X-GitHub-Login: david-r-cox
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334751
+X-GitHub-Login: goatastronaut0212
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/db/dbdev/package.nix | 46 +++++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
- create mode 100644 pkgs/by-name/db/dbdev/package.nix
+## Description of changes
 
-diff --git a/pkgs/by-name/db/dbdev/package.nix b/pkgs/by-name/db/dbdev/package.nix
-new file mode 100644
-index 000000000000..8c2d3129b02e
---- /dev/null
-+++ b/pkgs/by-name/db/dbdev/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  darwin,
-+  fetchFromGitHub,
-+  nix-update-script,
-+  openssl,
-+  pkg-config,
-+  rustPlatform,
-+  stdenv,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "dbdev";
-+  version = "2024-12-13";
-+  sourceRoot = "${src.name}/cli";
-+
-+  src = fetchFromGitHub {
-+    owner = "supabase";
-+    repo = "dbdev";
-+    rev = "684b07312b2cf64d599ec114d66a6e3af351ba66";
-+    sha256 = "S0Y3Yag+dit3Ef0dbe5YFFB1IACXYzoJFmGBSAEG3OA=";
-+  };
-+
-+  cargoHash = "sha256-2Nzd2ZtsWamIRX+Lg829z4xmJCJGIaJsXs4PYw0h/m4=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+
-+  # Needed to get openssl-sys to use pkg-config.
-+  env.OPENSSL_NO_VENDOR = 1;
-+
-+  buildInputs = [
-+    openssl
-+  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [ darwin.apple_sdk.frameworks.SystemConfiguration ];
-+
-+  strictDeps = true;
-+
-+  passthru.updateScript = nix-update-script { extraArgs = [ "--version=branch" ]; };
-+
-+  meta = {
-+    description = "Database Package Registry for Postgres";
-+    mainProgram = "dbdev";
-+    homepage = "https://github.com/supabase/dbdev";
-+    license = with lib.licenses; [ asl20 ];
-+    maintainers = with lib.maintainers; [ david-r-cox ];
-+  };
-+}
+I am no longer used proton email for Internet services.
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334751
+base-commit: 1ad352fd9ea96cebc7862782fa8d0d295c68ff15

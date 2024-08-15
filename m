@@ -1,47 +1,43 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "UnsolvedCypher" <UnsolvedCypher@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fastly: 10.12.3 -> 10.13.1
-Date: Thu, 15 Aug 2024 01:16:25 +0000
-Message-ID: <334738.patch.bdb19d7a716a@nixpkgs.nixlore.dev>
-In-Reply-To: <334738@nixpkgs.nixlore.dev>
-References: <334738@nixpkgs.nixlore.dev>
+Subject: Build failure: flameshot on Darwin
+Date: Thu, 15 Aug 2024 01:24:02 +0000
+Message-ID: <334739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334738/commits/bdb19d7a716a5e025152c77269f22d9499743513
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334739
+X-GitHub-Login: UnsolvedCypher
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/misc/fastly/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/misc/fastly/default.nix b/pkgs/misc/fastly/default.nix
-index 4c8fdb2a64de..5f40deb2c6a5 100644
---- a/pkgs/misc/fastly/default.nix
-+++ b/pkgs/misc/fastly/default.nix
-@@ -10,13 +10,13 @@
- 
- buildGoModule rec {
-   pname = "fastly";
--  version = "10.12.3";
-+  version = "10.13.1";
- 
-   src = fetchFromGitHub {
-     owner = "fastly";
-     repo = "cli";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-rvutRCfySapyHHzU6hVUdcQ/QdC/mqjrDhx1KTJnWlE=";
-+    hash = "sha256-rzv1JRmk2yWe/mrvwYPYx5M0qEdU5JebWPMWAq0QlDk=";
-     # The git commit is part of the `fastly version` original output;
-     # leave that output the same in nixpkgs. Use the `.git` directory
-     # to retrieve the commit SHA, and remove the directory afterwards,
-@@ -33,7 +33,7 @@ buildGoModule rec {
-     "cmd/fastly"
-   ];
- 
--  vendorHash = "sha256-rQLnCY4tdNKYJcCpRs/J5SII0hSkxHxtVZkl4O4Ytyk=";
-+  vendorHash = "sha256-WZfaIoVwLMoXU/NLVQAiwH6SuEU0BEKy4Vg887K6c6o=";
- 
-   nativeBuildInputs = [
-     installShellFiles
+Steps to reproduce the behavior:
+1. Be on Darwin
+2. Build flameshot
+
+### Build log
+
+https://gist.github.com/UnsolvedCypher/ccb996025c0e680219dea76e50434134
+
+### Notify maintainers
+
+@scode @oxalica 
+
+### Metadata
+
+```console
+ - system: `"aarch64-darwin"`
+ - host os: `Darwin 23.5.0, macOS 14.5`
+ - multi-user?: `yes`
+ - sandbox: `no`
+ - version: `nix-env (Nix) 2.18.1`
+ - channels(mmcmillan): `"darwin, home-manager"`
+ - channels(root): `"nixpkgs"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
+```
+
+Happy to test fixes or provide any other information that I can
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334739

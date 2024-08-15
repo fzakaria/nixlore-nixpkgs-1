@@ -1,40 +1,49 @@
 From: "Weijia Wang" <9713184+wegank@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] taler-exchange: 0.11.2 -> 0.12.0
-Date: Thu, 15 Aug 2024 12:30:40 +0000
-Message-ID: <334847.patch.cc8e3c2dca72@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] taler-merchant: 0.11.3 -> 0.12.0
+Date: Thu, 15 Aug 2024 12:30:41 +0000
+Message-ID: <334847.patch.3ed4ecde655f@nixpkgs.nixlore.dev>
 In-Reply-To: <334847@nixpkgs.nixlore.dev>
 References: <334847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334847/commits/cc8e3c2dca7223414bcc553d48e07f18dadb5d56
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334847/commits/3ed4ecde655f71f7e565e43d03d64cc1d503f041
 X-GitHub-Login: wegank
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ta/taler-exchange/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/ta/taler-merchant/package.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/by-name/ta/taler-exchange/package.nix b/pkgs/by-name/ta/taler-exchange/package.nix
-index e030e2aaaacb..4bea04b1c29e 100644
---- a/pkgs/by-name/ta/taler-exchange/package.nix
-+++ b/pkgs/by-name/ta/taler-exchange/package.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/by-name/ta/taler-merchant/package.nix b/pkgs/by-name/ta/taler-merchant/package.nix
+index 730d318a3e5f..b5762464c3ab 100644
+--- a/pkgs/by-name/ta/taler-merchant/package.nix
++++ b/pkgs/by-name/ta/taler-merchant/package.nix
+@@ -12,13 +12,13 @@
  }:
  
  let
--  version = "0.11.2";
+-  version = "0.11.3";
 +  version = "0.12.0";
+ 
+   taler-wallet-core = fetchgit {
+     url = "https://git.taler.net/wallet-core.git";
+-    # https://taler.net/fr/news/2024-11.html
+-    rev = "v0.11.2";
+-    hash = "sha256-GtR87XqmunYubh9EiY3bJIqXiXrT+re3KqWypYK3NCo=";
++    # https://taler.net/en/news/2024-23.html
++    rev = "v0.12.7";
++    hash = "sha256-5fyPPrRCKvHTgipIpKqHX3iH5f+wTuyfsAKgKmvl1nI=";
+   };
  in
  stdenv.mkDerivation {
-   pname = "taler-exchange";
-@@ -31,7 +31,7 @@ stdenv.mkDerivation {
-     url = "https://git.taler.net/exchange.git";
+@@ -29,7 +29,7 @@ stdenv.mkDerivation {
+     url = "https://git.taler.net/merchant.git";
      rev = "v${version}";
      fetchSubmodules = true;
--    hash = "sha256-DflUfXAe310LRhZmaHgF1ZpCi+hHF30lpzAIpI1HZvM=";
-+    hash = "sha256-yHRRMlqFA2OiFg0rBVzn7130wyVaxKn2dChFTPnVtbs=";
+-    hash = "sha256-Rak6p8cuCHPZxrXqrv3YUU3pFFw4GWf8bcd3Ur+o7Wg=";
++    hash = "sha256-BNIVlL+YPqqRZUhHOR/eH38dSHn/kNyCbMyz0ICxAMk=";
    };
  
-   nativeBuildInputs = [
+   postUnpack = ''

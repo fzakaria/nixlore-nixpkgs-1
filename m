@@ -1,13 +1,13 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "jhol" <jhol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] sphinxcontrib-moderncmakedomain init at 3.29.0
-Date: Sat, 10 Aug 2024 00:09:08 +0000
-Message-ID: <305426.rc1712409057@nixpkgs.nixlore.dev>
-In-Reply-To: <305426.patch.c2a6507f0591@nixpkgs.nixlore.dev>
-References: <305426@nixpkgs.nixlore.dev> <305426.patch.c2a6507f0591@nixpkgs.nixlore.dev>
+Date: Thu, 15 Aug 2024 05:50:08 +0000
+Message-ID: <305426.rc1717986979@nixpkgs.nixlore.dev>
+In-Reply-To: <305426.rc1712409057@nixpkgs.nixlore.dev>
+References: <305426@nixpkgs.nixlore.dev> <305426.rc1712409057@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305426#discussion_r1712409057
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/305426#discussion_r1717986979
+X-GitHub-Login: jhol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,5 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  pythonNamespaces = [ "sphinxcontrib" ];
 > +
 
-Could you enable `pythonImportsCheck`?
-https://github.com/NixOS/nixpkgs/blob/master/doc/languages-frameworks/python.section.md#using-pythonimportscheck-using-pythonimportscheck
+Sounds good. Thanks for the feedback

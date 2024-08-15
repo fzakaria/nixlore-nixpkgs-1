@@ -1,66 +1,49 @@
-From: "Andrew Morgan" <andrew@amorgan.xyz>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] open-webui: test `environmentFile` option
-Date: Thu, 15 Aug 2024 11:15:18 +0000
-Message-ID: <334830.patch.908c5df932dc@nixpkgs.nixlore.dev>
-In-Reply-To: <334830@nixpkgs.nixlore.dev>
-References: <334830@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] chatblade: 0.4.0 -> 0.6.2
+Date: Thu, 15 Aug 2024 11:16:13 +0000
+Message-ID: <334831@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334830/commits/908c5df932dc4ab5aeeb0052e56d53fd81e1a379
-X-GitHub-Login: anoadragon453
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334831
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Modify the tests for open-webui such that the name of the service
-is set via the 'environmentFile' option, then check that the
-service's name differs from the default.
----
- nixos/tests/open-webui.nix | 18 +++++++++++++++++-
- 1 file changed, 17 insertions(+), 1 deletion(-)
+## Description of changes
 
-diff --git a/nixos/tests/open-webui.nix b/nixos/tests/open-webui.nix
-index f10ef1ad98fb..faf4dae671d0 100644
---- a/nixos/tests/open-webui.nix
-+++ b/nixos/tests/open-webui.nix
-@@ -1,6 +1,7 @@
--{ lib, ... }:
-+{ config, lib, ... }:
- let
-   mainPort = "8080";
-+  webuiName = "NixOS Test";
- in
- {
-   name = "open-webui";
-@@ -18,16 +19,31 @@ in
-             # Requires network connection
-             RAG_EMBEDDING_MODEL = "";
-           };
-+
-+          # Test that environment variables can be
-+          # overridden through a file.
-+          environmentFile = config.node.pkgs.writeText "test.env" ''
-+            WEBUI_NAME="${webuiName}"
-+          '';
-         };
-       };
-   };
- 
-   testScript = ''
-+    import json
-+
-     machine.start()
- 
-     machine.wait_for_unit("open-webui.service")
-     machine.wait_for_open_port(${mainPort})
- 
-     machine.succeed("curl http://127.0.0.1:${mainPort}")
-+
-+    # Load the Web UI config JSON and parse it.
-+    webui_config_json = machine.succeed("curl http://127.0.0.1:${mainPort}/api/config")
-+    webui_config = json.loads(webui_config_json)
-+
-+    # Check that the name was overridden via the environmentFile option.
-+    assert webui_config["name"] == "${webuiName} (Open WebUI)"
-   '';
- }
+Changes: https://github.com/npiv/chatblade/compare/v0.4.0...v0.6.2
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334831
+base-commit: 199d21a8330f681f71436014375ea9cd5b0dc6e9

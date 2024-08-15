@@ -1,562 +1,368 @@
 From: "James Ward" <james@jamesward.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 09/11] jetbrains.plugins: update
-Date: Thu, 15 Aug 2024 05:09:05 +0000
-Message-ID: <334777.patch.ddd8d7b3e02e@nixpkgs.nixlore.dev>
+Subject: [PATCH 10/11] jetbrains: 2024.2 -> 2024.2.0.1
+Date: Thu, 15 Aug 2024 05:09:06 +0000
+Message-ID: <334777.patch.bf9408f91adc@nixpkgs.nixlore.dev>
 In-Reply-To: <334777@nixpkgs.nixlore.dev>
 References: <334777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334777/commits/ddd8d7b3e02e69826d6108ee88c0d3979dd84bc0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334777/commits/bf9408f91adc050ddf7a83b4a44608ce18eb7512
 X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+jetbrains.goland: 2024.2 -> 2024.2.0.1
+jetbrains.phpstorm: 2024.2 -> 2024.2.0.1
+jetbrains.pycharm-community: 2024.2 -> 2024.2.0.1
+jetbrains.pycharm-professional: 2024.2 -> 2024.2.0.1
+jetbrains.ruby-mine: 2024.2 -> 2024.2.0.1
+jetbrains.webstorm: 2024.2 -> 2024.2.0.1
 ---
- .../editors/jetbrains/plugins/plugins.json    | 231 +++++++++---------
- 1 file changed, 116 insertions(+), 115 deletions(-)
+ .../editors/jetbrains/bin/versions.json       | 192 +++++++++---------
+ 1 file changed, 96 insertions(+), 96 deletions(-)
 
-diff --git a/pkgs/applications/editors/jetbrains/plugins/plugins.json b/pkgs/applications/editors/jetbrains/plugins/plugins.json
-index f650d9a7a063..7da34f4a710e 100644
---- a/pkgs/applications/editors/jetbrains/plugins/plugins.json
-+++ b/pkgs/applications/editors/jetbrains/plugins/plugins.json
-@@ -17,17 +17,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/164/585806/IdeaVIM-2.15.3.zip",
--        "241.18034.1093": "https://plugins.jetbrains.com/files/164/585806/IdeaVIM-2.15.3.zip",
--        "242.20224.306": "https://plugins.jetbrains.com/files/164/585806/IdeaVIM-2.15.3.zip",
--        "242.20224.338": "https://plugins.jetbrains.com/files/164/585806/IdeaVIM-2.15.3.zip",
--        "242.20224.342": "https://plugins.jetbrains.com/files/164/585806/IdeaVIM-2.15.3.zip",
--        "242.20224.347": "https://plugins.jetbrains.com/files/164/585806/IdeaVIM-2.15.3.zip",
--        "242.20224.361": "https://plugins.jetbrains.com/files/164/585806/IdeaVIM-2.15.3.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/164/585806/IdeaVIM-2.15.3.zip",
--        "242.20224.385": "https://plugins.jetbrains.com/files/164/585806/IdeaVIM-2.15.3.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/164/585806/IdeaVIM-2.15.3.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/164/585806/IdeaVIM-2.15.3.zip"
-+        "241.18034.1093": "https://plugins.jetbrains.com/files/164/590339/IdeaVIM-2.16.0.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/164/590339/IdeaVIM-2.16.0.zip",
-+        "242.20224.306": "https://plugins.jetbrains.com/files/164/590339/IdeaVIM-2.16.0.zip",
-+        "242.20224.338": "https://plugins.jetbrains.com/files/164/590339/IdeaVIM-2.16.0.zip",
-+        "242.20224.342": "https://plugins.jetbrains.com/files/164/590339/IdeaVIM-2.16.0.zip",
-+        "242.20224.347": "https://plugins.jetbrains.com/files/164/590339/IdeaVIM-2.16.0.zip",
-+        "242.20224.361": "https://plugins.jetbrains.com/files/164/590339/IdeaVIM-2.16.0.zip",
-+        "242.20224.385": "https://plugins.jetbrains.com/files/164/590339/IdeaVIM-2.16.0.zip",
-+        "242.20224.413": "https://plugins.jetbrains.com/files/164/590339/IdeaVIM-2.16.0.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/164/590339/IdeaVIM-2.16.0.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/164/590339/IdeaVIM-2.16.0.zip"
-       },
-       "name": "ideavim"
+diff --git a/pkgs/applications/editors/jetbrains/bin/versions.json b/pkgs/applications/editors/jetbrains/bin/versions.json
+index cae5ac6e1753..de428ae5775c 100644
+--- a/pkgs/applications/editors/jetbrains/bin/versions.json
++++ b/pkgs/applications/editors/jetbrains/bin/versions.json
+@@ -43,10 +43,10 @@
+     "goland": {
+       "update-channel": "GoLand RELEASE",
+       "url-template": "https://download.jetbrains.com/go/goland-{version}.tar.gz",
+-      "version": "2024.2",
+-      "sha256": "c8b84db4b9a571501b410f35d03325484f10bde53a6e4ca1c194b8b512658cfa",
+-      "url": "https://download.jetbrains.com/go/goland-2024.2.tar.gz",
+-      "build_number": "242.20224.306"
++      "version": "2024.2.0.1",
++      "sha256": "d55c87c1bd1b886841e807098d4c3c2575ad21f838f6920c86f84c647915f62e",
++      "url": "https://download.jetbrains.com/go/goland-2024.2.0.1.tar.gz",
++      "build_number": "242.20224.424"
      },
-@@ -36,7 +36,7 @@
-         "idea-ultimate"
-       ],
-       "builds": {
--        "242.20224.387": "https://plugins.jetbrains.com/files/631/586872/python-242.20224.387.zip"
-+        "242.20224.419": "https://plugins.jetbrains.com/files/631/590930/python-242.20224.419.zip"
-       },
-       "name": "python"
+     "idea-community": {
+       "update-channel": "IntelliJ IDEA RELEASE",
+@@ -75,27 +75,27 @@
+     "phpstorm": {
+       "update-channel": "PhpStorm RELEASE",
+       "url-template": "https://download.jetbrains.com/webide/PhpStorm-{version}.tar.gz",
+-      "version": "2024.2",
+-      "sha256": "2c59d6d41aa0600705d8caedf5aed45f179e47ac85761f9dcd7dcad61e63d839",
+-      "url": "https://download.jetbrains.com/webide/PhpStorm-2024.2.tar.gz",
+-      "build_number": "242.20224.361",
++      "version": "2024.2.0.1",
++      "sha256": "182392496510eed42c7b1f4616e6c9e5b546348ea8c235cc74da131bcbd56d29",
++      "url": "https://download.jetbrains.com/webide/PhpStorm-2024.2.0.1.tar.gz",
++      "build_number": "242.20224.427",
+       "version-major-minor": "2022.3"
      },
-@@ -46,7 +46,7 @@
-         "idea-ultimate"
-       ],
-       "builds": {
--        "242.20224.387": "https://plugins.jetbrains.com/files/1347/581524/scala-intellij-bin-2024.2.20.zip"
-+        "242.20224.419": "https://plugins.jetbrains.com/files/1347/581524/scala-intellij-bin-2024.2.20.zip"
-       },
-       "name": "scala"
+     "pycharm-community": {
+       "update-channel": "PyCharm RELEASE",
+       "url-template": "https://download.jetbrains.com/python/pycharm-community-{version}.tar.gz",
+-      "version": "2024.2",
+-      "sha256": "aa4c2d856627b182ec3bf695f88c0173bcf2721dcf4df0c3eb2237360f71083c",
+-      "url": "https://download.jetbrains.com/python/pycharm-community-2024.2.tar.gz",
+-      "build_number": "242.20224.347"
++      "version": "2024.2.0.1",
++      "sha256": "d9befc260f48b9809f84cefd05761848ee8be643b49c595e13fd1443c967eb25",
++      "url": "https://download.jetbrains.com/python/pycharm-community-2024.2.0.1.tar.gz",
++      "build_number": "242.20224.428"
      },
-@@ -67,17 +67,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip",
-         "241.18034.1093": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip",
-         "242.20224.306": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip",
-         "242.20224.338": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip",
-         "242.20224.342": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip",
-         "242.20224.347": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip",
-         "242.20224.361": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip",
-         "242.20224.385": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip"
-+        "242.20224.413": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip"
-       },
-       "name": "string-manipulation"
+     "pycharm-professional": {
+       "update-channel": "PyCharm RELEASE",
+       "url-template": "https://download.jetbrains.com/python/pycharm-professional-{version}.tar.gz",
+-      "version": "2024.2",
+-      "sha256": "433614ddf391fa208f65684ff511ade2d79a87de995699b6a3c6837c27b03b27",
+-      "url": "https://download.jetbrains.com/python/pycharm-professional-2024.2.tar.gz",
+-      "build_number": "242.20224.347"
++      "version": "2024.2.0.1",
++      "sha256": "7d2bfb2449e85ca66ffaf40901a2c4b1498d43c16229bdad08c51a5b0571dc02",
++      "url": "https://download.jetbrains.com/python/pycharm-professional-2024.2.0.1.tar.gz",
++      "build_number": "242.20224.428"
      },
-@@ -98,17 +98,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": null,
-         "241.18034.1093": null,
-+        "241.18968.39": null,
-         "242.20224.306": null,
-         "242.20224.338": null,
-         "242.20224.342": null,
-         "242.20224.347": null,
-         "242.20224.361": null,
--        "242.20224.384": null,
-         "242.20224.385": null,
--        "242.20224.387": null,
--        "242.20224.401": null
-+        "242.20224.413": null,
-+        "242.20224.418": null,
-+        "242.20224.419": null
-       },
-       "name": "kotlin"
+     "rider": {
+       "update-channel": "Rider RELEASE",
+@@ -108,10 +108,10 @@
+     "ruby-mine": {
+       "update-channel": "RubyMine RELEASE",
+       "url-template": "https://download.jetbrains.com/ruby/RubyMine-{version}.tar.gz",
+-      "version": "2024.2",
+-      "sha256": "0871a2e0d1249c4e80b1b8cadf35c82d23ea97e8e817be6dffac02d848e33a34",
+-      "url": "https://download.jetbrains.com/ruby/RubyMine-2024.2.tar.gz",
+-      "build_number": "242.20224.338"
++      "version": "2024.2.0.1",
++      "sha256": "9e3ca43d2cd0c22b254033c9fea4c54707310a39a2b4b1ff270a480b53fd3518",
++      "url": "https://download.jetbrains.com/ruby/RubyMine-2024.2.0.1.tar.gz",
++      "build_number": "242.20224.425"
      },
-@@ -129,17 +129,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": null,
-         "241.18034.1093": null,
-+        "241.18968.39": "https://plugins.jetbrains.com/files/6981/582754/ini-241.18968.32.zip",
-         "242.20224.306": "https://plugins.jetbrains.com/files/6981/586746/ini-242.20224.385.zip",
-         "242.20224.338": "https://plugins.jetbrains.com/files/6981/586746/ini-242.20224.385.zip",
-         "242.20224.342": "https://plugins.jetbrains.com/files/6981/586746/ini-242.20224.385.zip",
-         "242.20224.347": "https://plugins.jetbrains.com/files/6981/586746/ini-242.20224.385.zip",
-         "242.20224.361": "https://plugins.jetbrains.com/files/6981/586746/ini-242.20224.385.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/6981/586746/ini-242.20224.385.zip",
-         "242.20224.385": "https://plugins.jetbrains.com/files/6981/586746/ini-242.20224.385.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/6981/586746/ini-242.20224.385.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/6981/586746/ini-242.20224.385.zip"
-+        "242.20224.413": "https://plugins.jetbrains.com/files/6981/586746/ini-242.20224.385.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/6981/586746/ini-242.20224.385.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/6981/586746/ini-242.20224.385.zip"
-       },
-       "name": "ini"
+     "rust-rover": {
+       "update-channel": "RustRover RELEASE",
+@@ -124,10 +124,10 @@
+     "webstorm": {
+       "update-channel": "WebStorm RELEASE",
+       "url-template": "https://download.jetbrains.com/webstorm/WebStorm-{version}.tar.gz",
+-      "version": "2024.2",
+-      "sha256": "7d03fecf51d270129fefc846eed627c7121b51153284edae99c84ce506151a02",
+-      "url": "https://download.jetbrains.com/webstorm/WebStorm-2024.2.tar.gz",
+-      "build_number": "242.20224.342"
++      "version": "2024.2.0.1",
++      "sha256": "52a196f8f144b1445e3345285762acb1d2f87c29cb7f4a9005bcde4289443258",
++      "url": "https://download.jetbrains.com/webstorm/WebStorm-2024.2.0.1.tar.gz",
++      "build_number": "242.20224.426"
      },
-@@ -160,17 +160,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip",
-         "241.18034.1093": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip",
-         "242.20224.306": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip",
-         "242.20224.338": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip",
-         "242.20224.342": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip",
-         "242.20224.347": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip",
-         "242.20224.361": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip",
-         "242.20224.385": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip"
-+        "242.20224.413": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip"
-       },
-       "name": "acejump"
+     "writerside": {
+       "update-channel": "Writerside EAP",
+@@ -182,10 +182,10 @@
+     "goland": {
+       "update-channel": "GoLand RELEASE",
+       "url-template": "https://download.jetbrains.com/go/goland-{version}-aarch64.tar.gz",
+-      "version": "2024.2",
+-      "sha256": "7e60e4394edae0aa2ce52fb45fdea94b83039c52d8a6624401d7ef8d0f312858",
+-      "url": "https://download.jetbrains.com/go/goland-2024.2-aarch64.tar.gz",
+-      "build_number": "242.20224.306"
++      "version": "2024.2.0.1",
++      "sha256": "52756190f5c26d82a2ed17168483aaddc11ae052c12bae5055faeac6b2230e5a",
++      "url": "https://download.jetbrains.com/go/goland-2024.2.0.1-aarch64.tar.gz",
++      "build_number": "242.20224.424"
      },
-@@ -181,7 +181,7 @@
-       ],
-       "builds": {
-         "242.20224.361": "https://plugins.jetbrains.com/files/7219/585969/Symfony_Plugin-2024.1.275.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/7219/585969/Symfony_Plugin-2024.1.275.zip"
-+        "242.20224.419": "https://plugins.jetbrains.com/files/7219/585969/Symfony_Plugin-2024.1.275.zip"
-       },
-       "name": "symfony-support"
+     "idea-community": {
+       "update-channel": "IntelliJ IDEA RELEASE",
+@@ -214,27 +214,27 @@
+     "phpstorm": {
+       "update-channel": "PhpStorm RELEASE",
+       "url-template": "https://download.jetbrains.com/webide/PhpStorm-{version}-aarch64.tar.gz",
+-      "version": "2024.2",
+-      "sha256": "ea9f4bbb8ad57c2645a057ca1626c72d9f745e607cbf0ee5890e676b3b316f3d",
+-      "url": "https://download.jetbrains.com/webide/PhpStorm-2024.2-aarch64.tar.gz",
+-      "build_number": "242.20224.361",
++      "version": "2024.2.0.1",
++      "sha256": "727e654db648da159e9f2ff013fc612cb2b2034dc8090af6b12b22ddc39e53f4",
++      "url": "https://download.jetbrains.com/webide/PhpStorm-2024.2.0.1-aarch64.tar.gz",
++      "build_number": "242.20224.427",
+       "version-major-minor": "2022.3"
      },
-@@ -192,7 +192,7 @@
-       ],
-       "builds": {
-         "242.20224.361": "https://plugins.jetbrains.com/files/7320/586859/PHP_Annotations-11.0.2.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/7320/586859/PHP_Annotations-11.0.2.zip"
-+        "242.20224.419": "https://plugins.jetbrains.com/files/7320/586859/PHP_Annotations-11.0.2.zip"
-       },
-       "name": "php-annotations"
+     "pycharm-community": {
+       "update-channel": "PyCharm RELEASE",
+       "url-template": "https://download.jetbrains.com/python/pycharm-community-{version}-aarch64.tar.gz",
+-      "version": "2024.2",
+-      "sha256": "1d1c8a5b7c9ffdcd018ea8f2e0c8de794b79bf16bba03dbf850a43e227f25967",
+-      "url": "https://download.jetbrains.com/python/pycharm-community-2024.2-aarch64.tar.gz",
+-      "build_number": "242.20224.347"
++      "version": "2024.2.0.1",
++      "sha256": "3c954950fb616dc85dc0da6475feee6d67363a537df451ee8fe25aeb6e473b86",
++      "url": "https://download.jetbrains.com/python/pycharm-community-2024.2.0.1-aarch64.tar.gz",
++      "build_number": "242.20224.428"
      },
-@@ -208,13 +208,13 @@
-         "rust-rover"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/7322/559299/python-ce-241.18034.55.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/7322/559299/python-ce-241.18034.55.zip",
-         "242.20224.306": "https://plugins.jetbrains.com/files/7322/583040/python-ce-242.20224.300.zip",
-         "242.20224.347": "https://plugins.jetbrains.com/files/7322/583040/python-ce-242.20224.300.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/7322/583040/python-ce-242.20224.300.zip",
-         "242.20224.385": "https://plugins.jetbrains.com/files/7322/583040/python-ce-242.20224.300.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/7322/583040/python-ce-242.20224.300.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/7322/583040/python-ce-242.20224.300.zip"
-+        "242.20224.413": "https://plugins.jetbrains.com/files/7322/583040/python-ce-242.20224.300.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/7322/583040/python-ce-242.20224.300.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/7322/583040/python-ce-242.20224.300.zip"
-       },
-       "name": "python-community-edition"
+     "pycharm-professional": {
+       "update-channel": "PyCharm RELEASE",
+       "url-template": "https://download.jetbrains.com/python/pycharm-professional-{version}-aarch64.tar.gz",
+-      "version": "2024.2",
+-      "sha256": "2af60f9229b77e2682bf3daa29d18b88598b98cfb1a42d2e739c86388f31c821",
+-      "url": "https://download.jetbrains.com/python/pycharm-professional-2024.2-aarch64.tar.gz",
+-      "build_number": "242.20224.347"
++      "version": "2024.2.0.1",
++      "sha256": "84cb34fd2ae9d96dc544f7e326015081e6186dbf7fc3f67a271d76107494f933",
++      "url": "https://download.jetbrains.com/python/pycharm-professional-2024.2.0.1-aarch64.tar.gz",
++      "build_number": "242.20224.428"
      },
-@@ -235,17 +235,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip",
-         "241.18034.1093": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip",
-         "242.20224.306": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip",
-         "242.20224.338": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip",
-         "242.20224.342": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip",
-         "242.20224.347": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip",
-         "242.20224.361": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip",
-         "242.20224.385": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip"
-+        "242.20224.413": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/7391/561441/asciidoctor-intellij-plugin-0.42.2.zip"
-       },
-       "name": "asciidoc"
+     "rider": {
+       "update-channel": "Rider RELEASE",
+@@ -247,10 +247,10 @@
+     "ruby-mine": {
+       "update-channel": "RubyMine RELEASE",
+       "url-template": "https://download.jetbrains.com/ruby/RubyMine-{version}-aarch64.tar.gz",
+-      "version": "2024.2",
+-      "sha256": "bc3b165a221e4caf587ee6538752d5ab86250551006dee0dbec65e91bec1d2ee",
+-      "url": "https://download.jetbrains.com/ruby/RubyMine-2024.2-aarch64.tar.gz",
+-      "build_number": "242.20224.338"
++      "version": "2024.2.0.1",
++      "sha256": "41f71e86c944ad6d5111402afdd4567387ce6099a3c8000739919dc58199f259",
++      "url": "https://download.jetbrains.com/ruby/RubyMine-2024.2.0.1-aarch64.tar.gz",
++      "build_number": "242.20224.425"
      },
-@@ -271,10 +271,10 @@
-         "242.20224.342": null,
-         "242.20224.347": null,
-         "242.20224.361": null,
--        "242.20224.384": null,
-         "242.20224.385": null,
--        "242.20224.387": null,
--        "242.20224.401": null
-+        "242.20224.413": null,
-+        "242.20224.418": null,
-+        "242.20224.419": null
-       },
-       "name": "-deprecated-rust"
+     "rust-rover": {
+       "update-channel": "RustRover RELEASE",
+@@ -263,10 +263,10 @@
+     "webstorm": {
+       "update-channel": "WebStorm RELEASE",
+       "url-template": "https://download.jetbrains.com/webstorm/WebStorm-{version}-aarch64.tar.gz",
+-      "version": "2024.2",
+-      "sha256": "7c819a17c8cde30fbe9f3cecfb72fe431470f05e1993f1e9b846cf555038ae59",
+-      "url": "https://download.jetbrains.com/webstorm/WebStorm-2024.2-aarch64.tar.gz",
+-      "build_number": "242.20224.342"
++      "version": "2024.2.0.1",
++      "sha256": "c83491b11662beeda45df0fb333034a9e875d61e6bb6790f102186d218934ca0",
++      "url": "https://download.jetbrains.com/webstorm/WebStorm-2024.2.0.1-aarch64.tar.gz",
++      "build_number": "242.20224.426"
      },
-@@ -300,10 +300,10 @@
-         "242.20224.342": null,
-         "242.20224.347": null,
-         "242.20224.361": null,
--        "242.20224.384": null,
-         "242.20224.385": null,
--        "242.20224.387": null,
--        "242.20224.401": null
-+        "242.20224.413": null,
-+        "242.20224.418": null,
-+        "242.20224.419": null
-       },
-       "name": "-deprecated-rust-beta"
+     "writerside": {
+       "update-channel": "Writerside EAP",
+@@ -321,10 +321,10 @@
+     "goland": {
+       "update-channel": "GoLand RELEASE",
+       "url-template": "https://download.jetbrains.com/go/goland-{version}.dmg",
+-      "version": "2024.2",
+-      "sha256": "0c0c29c8e79f2ccbd9e07cb93f5578067ae4b282c7e65959f3825a39db2ff29d",
+-      "url": "https://download.jetbrains.com/go/goland-2024.2.dmg",
+-      "build_number": "242.20224.306"
++      "version": "2024.2.0.1",
++      "sha256": "5454717fe28e3b8377b4d58844e039717c1fd3a5b9eaa430c30185dce5280c19",
++      "url": "https://download.jetbrains.com/go/goland-2024.2.0.1.dmg",
++      "build_number": "242.20224.424"
      },
-@@ -320,7 +320,7 @@
-         "242.20224.306": "https://plugins.jetbrains.com/files/8554/579645/featuresTrainer-242.20224.175.zip",
-         "242.20224.338": "https://plugins.jetbrains.com/files/8554/579645/featuresTrainer-242.20224.175.zip",
-         "242.20224.347": "https://plugins.jetbrains.com/files/8554/579645/featuresTrainer-242.20224.175.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/8554/579645/featuresTrainer-242.20224.175.zip"
-+        "242.20224.419": "https://plugins.jetbrains.com/files/8554/579645/featuresTrainer-242.20224.175.zip"
-       },
-       "name": "ide-features-trainer"
+     "idea-community": {
+       "update-channel": "IntelliJ IDEA RELEASE",
+@@ -353,27 +353,27 @@
+     "phpstorm": {
+       "update-channel": "PhpStorm RELEASE",
+       "url-template": "https://download.jetbrains.com/webide/PhpStorm-{version}.dmg",
+-      "version": "2024.2",
+-      "sha256": "f582b97b41036cf83a3f444e7a39db49ed45e722e9102575b78b2dfe42616eb0",
+-      "url": "https://download.jetbrains.com/webide/PhpStorm-2024.2.dmg",
+-      "build_number": "242.20224.361",
++      "version": "2024.2.0.1",
++      "sha256": "4913211a8e2b52407b003f5fab5b268b7211d57df96cc17ae64f87293184698e",
++      "url": "https://download.jetbrains.com/webide/PhpStorm-2024.2.0.1.dmg",
++      "build_number": "242.20224.427",
+       "version-major-minor": "2022.3"
      },
-@@ -341,17 +341,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip",
-         "241.18034.1093": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip",
-         "242.20224.306": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip",
-         "242.20224.338": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip",
-         "242.20224.342": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip",
-         "242.20224.347": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip",
-         "242.20224.361": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip",
-         "242.20224.385": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip"
-+        "242.20224.413": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/8607/587258/NixIDEA-0.4.0.15.zip"
-       },
-       "name": "nixidea"
+     "pycharm-community": {
+       "update-channel": "PyCharm RELEASE",
+       "url-template": "https://download.jetbrains.com/python/pycharm-community-{version}.dmg",
+-      "version": "2024.2",
+-      "sha256": "93e022c8d3b6ad95d720d54514d28518fe966c1ea4e5c3ed064d8688627cd16f",
+-      "url": "https://download.jetbrains.com/python/pycharm-community-2024.2.dmg",
+-      "build_number": "242.20224.347"
++      "version": "2024.2.0.1",
++      "sha256": "2735841aa3d5544a53bcc2d9bac86e1a452c8e29b434b0591c0db13f40347868",
++      "url": "https://download.jetbrains.com/python/pycharm-community-2024.2.0.1.dmg",
++      "build_number": "242.20224.428"
      },
-@@ -362,7 +362,7 @@
-       ],
-       "builds": {
-         "242.20224.306": "https://plugins.jetbrains.com/files/9568/583036/go-plugin-242.20224.300.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/9568/583036/go-plugin-242.20224.300.zip"
-+        "242.20224.419": "https://plugins.jetbrains.com/files/9568/583036/go-plugin-242.20224.300.zip"
-       },
-       "name": "go"
+     "pycharm-professional": {
+       "update-channel": "PyCharm RELEASE",
+       "url-template": "https://download.jetbrains.com/python/pycharm-professional-{version}.dmg",
+-      "version": "2024.2",
+-      "sha256": "a9cd69d10ab55dd8865968f4029e688bb59734711c4fb4acd7847d8206dc890a",
+-      "url": "https://download.jetbrains.com/python/pycharm-professional-2024.2.dmg",
+-      "build_number": "242.20224.347"
++      "version": "2024.2.0.1",
++      "sha256": "e98c3d13f67ed3ad3abf512189a1d3e331ee48ac1beefb2843e652f2c4b59878",
++      "url": "https://download.jetbrains.com/python/pycharm-professional-2024.2.0.1.dmg",
++      "build_number": "242.20224.428"
      },
-@@ -383,17 +383,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/10037/585243/CSVEditor-3.4.0-241.zip",
-         "241.18034.1093": "https://plugins.jetbrains.com/files/10037/585243/CSVEditor-3.4.0-241.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/10037/585243/CSVEditor-3.4.0-241.zip",
-         "242.20224.306": "https://plugins.jetbrains.com/files/10037/585266/CSVEditor-3.4.0-242.zip",
-         "242.20224.338": "https://plugins.jetbrains.com/files/10037/585266/CSVEditor-3.4.0-242.zip",
-         "242.20224.342": "https://plugins.jetbrains.com/files/10037/585266/CSVEditor-3.4.0-242.zip",
-         "242.20224.347": "https://plugins.jetbrains.com/files/10037/585266/CSVEditor-3.4.0-242.zip",
-         "242.20224.361": "https://plugins.jetbrains.com/files/10037/585266/CSVEditor-3.4.0-242.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/10037/585266/CSVEditor-3.4.0-242.zip",
-         "242.20224.385": "https://plugins.jetbrains.com/files/10037/585266/CSVEditor-3.4.0-242.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/10037/585266/CSVEditor-3.4.0-242.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/10037/585266/CSVEditor-3.4.0-242.zip"
-+        "242.20224.413": "https://plugins.jetbrains.com/files/10037/585266/CSVEditor-3.4.0-242.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/10037/585266/CSVEditor-3.4.0-242.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/10037/585266/CSVEditor-3.4.0-242.zip"
-       },
-       "name": "csv-editor"
+     "rider": {
+       "update-channel": "Rider RELEASE",
+@@ -386,10 +386,10 @@
+     "ruby-mine": {
+       "update-channel": "RubyMine RELEASE",
+       "url-template": "https://download.jetbrains.com/ruby/RubyMine-{version}.dmg",
+-      "version": "2024.2",
+-      "sha256": "9a696ca11f887f39e1721e1c0553d77fbef83c9b9fdcb37e8bbfd73d7a04e923",
+-      "url": "https://download.jetbrains.com/ruby/RubyMine-2024.2.dmg",
+-      "build_number": "242.20224.338"
++      "version": "2024.2.0.1",
++      "sha256": "bb51be85686deef7cf665a5bf8a461a846e2b69d64817d43c9c47a184ad98a24",
++      "url": "https://download.jetbrains.com/ruby/RubyMine-2024.2.0.1.dmg",
++      "build_number": "242.20224.425"
      },
-@@ -414,17 +414,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/11349/584153/aws-toolkit-jetbrains-standalone-3.22-241.zip",
--        "241.18034.1093": "https://plugins.jetbrains.com/files/11349/584153/aws-toolkit-jetbrains-standalone-3.22-241.zip",
--        "242.20224.306": "https://plugins.jetbrains.com/files/11349/584151/aws-toolkit-jetbrains-standalone-3.22-242.zip",
--        "242.20224.338": "https://plugins.jetbrains.com/files/11349/584151/aws-toolkit-jetbrains-standalone-3.22-242.zip",
--        "242.20224.342": "https://plugins.jetbrains.com/files/11349/584151/aws-toolkit-jetbrains-standalone-3.22-242.zip",
--        "242.20224.347": "https://plugins.jetbrains.com/files/11349/584151/aws-toolkit-jetbrains-standalone-3.22-242.zip",
--        "242.20224.361": "https://plugins.jetbrains.com/files/11349/584151/aws-toolkit-jetbrains-standalone-3.22-242.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/11349/584151/aws-toolkit-jetbrains-standalone-3.22-242.zip",
--        "242.20224.385": "https://plugins.jetbrains.com/files/11349/584151/aws-toolkit-jetbrains-standalone-3.22-242.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/11349/584151/aws-toolkit-jetbrains-standalone-3.22-242.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/11349/584151/aws-toolkit-jetbrains-standalone-3.22-242.zip"
-+        "241.18034.1093": "https://plugins.jetbrains.com/files/11349/589129/aws-toolkit-jetbrains-standalone-3.23-241.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/11349/589129/aws-toolkit-jetbrains-standalone-3.23-241.zip",
-+        "242.20224.306": "https://plugins.jetbrains.com/files/11349/589131/aws-toolkit-jetbrains-standalone-3.23-242.zip",
-+        "242.20224.338": "https://plugins.jetbrains.com/files/11349/589131/aws-toolkit-jetbrains-standalone-3.23-242.zip",
-+        "242.20224.342": "https://plugins.jetbrains.com/files/11349/589131/aws-toolkit-jetbrains-standalone-3.23-242.zip",
-+        "242.20224.347": "https://plugins.jetbrains.com/files/11349/589131/aws-toolkit-jetbrains-standalone-3.23-242.zip",
-+        "242.20224.361": "https://plugins.jetbrains.com/files/11349/589131/aws-toolkit-jetbrains-standalone-3.23-242.zip",
-+        "242.20224.385": "https://plugins.jetbrains.com/files/11349/589131/aws-toolkit-jetbrains-standalone-3.23-242.zip",
-+        "242.20224.413": "https://plugins.jetbrains.com/files/11349/589131/aws-toolkit-jetbrains-standalone-3.23-242.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/11349/589131/aws-toolkit-jetbrains-standalone-3.23-242.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/11349/589131/aws-toolkit-jetbrains-standalone-3.23-242.zip"
-       },
-       "name": "aws-toolkit"
+     "rust-rover": {
+       "update-channel": "RustRover RELEASE",
+@@ -402,10 +402,10 @@
+     "webstorm": {
+       "update-channel": "WebStorm RELEASE",
+       "url-template": "https://download.jetbrains.com/webstorm/WebStorm-{version}.dmg",
+-      "version": "2024.2",
+-      "sha256": "a9044d36cf2162d5fe90762c66e44d35f12279943ffd942eade4bfec6801a6f0",
+-      "url": "https://download.jetbrains.com/webstorm/WebStorm-2024.2.dmg",
+-      "build_number": "242.20224.342"
++      "version": "2024.2.0.1",
++      "sha256": "2533f260a7ac04ffc4e0711a21e6cdb2819ab2e1e99f3d02ce447efd3c4dc5b6",
++      "url": "https://download.jetbrains.com/webstorm/WebStorm-2024.2.0.1.dmg",
++      "build_number": "242.20224.426"
      },
-@@ -445,17 +445,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/12062/508223/keymap-vscode-241.14494.150.zip",
-         "241.18034.1093": "https://plugins.jetbrains.com/files/12062/508223/keymap-vscode-241.14494.150.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/12062/508223/keymap-vscode-241.14494.150.zip",
-         "242.20224.306": "https://plugins.jetbrains.com/files/12062/586741/keymap-vscode-242.20224.385.zip",
-         "242.20224.338": "https://plugins.jetbrains.com/files/12062/586741/keymap-vscode-242.20224.385.zip",
-         "242.20224.342": "https://plugins.jetbrains.com/files/12062/586741/keymap-vscode-242.20224.385.zip",
-         "242.20224.347": "https://plugins.jetbrains.com/files/12062/586741/keymap-vscode-242.20224.385.zip",
-         "242.20224.361": "https://plugins.jetbrains.com/files/12062/586741/keymap-vscode-242.20224.385.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/12062/586741/keymap-vscode-242.20224.385.zip",
-         "242.20224.385": "https://plugins.jetbrains.com/files/12062/586741/keymap-vscode-242.20224.385.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/12062/586741/keymap-vscode-242.20224.385.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/12062/586741/keymap-vscode-242.20224.385.zip"
-+        "242.20224.413": "https://plugins.jetbrains.com/files/12062/586741/keymap-vscode-242.20224.385.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/12062/586741/keymap-vscode-242.20224.385.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/12062/586741/keymap-vscode-242.20224.385.zip"
-       },
-       "name": "vscode-keymap"
+     "writerside": {
+       "update-channel": "Writerside EAP",
+@@ -460,10 +460,10 @@
+     "goland": {
+       "update-channel": "GoLand RELEASE",
+       "url-template": "https://download.jetbrains.com/go/goland-{version}-aarch64.dmg",
+-      "version": "2024.2",
+-      "sha256": "7316731401d9706a8dc8801239994a43bed556ed6eba542ebf02ce2115439672",
+-      "url": "https://download.jetbrains.com/go/goland-2024.2-aarch64.dmg",
+-      "build_number": "242.20224.306"
++      "version": "2024.2.0.1",
++      "sha256": "100cbfc7ac2955869f933ff61c73001d6255b69dc3f8cd36d2018a9ba939b367",
++      "url": "https://download.jetbrains.com/go/goland-2024.2.0.1-aarch64.dmg",
++      "build_number": "242.20224.424"
      },
-@@ -476,17 +476,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/12559/508216/keymap-eclipse-241.14494.150.zip",
-         "241.18034.1093": "https://plugins.jetbrains.com/files/12559/508216/keymap-eclipse-241.14494.150.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/12559/508216/keymap-eclipse-241.14494.150.zip",
-         "242.20224.306": "https://plugins.jetbrains.com/files/12559/579737/keymap-eclipse-242.20224.204.zip",
-         "242.20224.338": "https://plugins.jetbrains.com/files/12559/579737/keymap-eclipse-242.20224.204.zip",
-         "242.20224.342": "https://plugins.jetbrains.com/files/12559/579737/keymap-eclipse-242.20224.204.zip",
-         "242.20224.347": "https://plugins.jetbrains.com/files/12559/579737/keymap-eclipse-242.20224.204.zip",
-         "242.20224.361": "https://plugins.jetbrains.com/files/12559/579737/keymap-eclipse-242.20224.204.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/12559/579737/keymap-eclipse-242.20224.204.zip",
-         "242.20224.385": "https://plugins.jetbrains.com/files/12559/579737/keymap-eclipse-242.20224.204.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/12559/579737/keymap-eclipse-242.20224.204.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/12559/579737/keymap-eclipse-242.20224.204.zip"
-+        "242.20224.413": "https://plugins.jetbrains.com/files/12559/579737/keymap-eclipse-242.20224.204.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/12559/579737/keymap-eclipse-242.20224.204.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/12559/579737/keymap-eclipse-242.20224.204.zip"
-       },
-       "name": "eclipse-keymap"
+     "idea-community": {
+       "update-channel": "IntelliJ IDEA RELEASE",
+@@ -492,27 +492,27 @@
+     "phpstorm": {
+       "update-channel": "PhpStorm RELEASE",
+       "url-template": "https://download.jetbrains.com/webide/PhpStorm-{version}-aarch64.dmg",
+-      "version": "2024.2",
+-      "sha256": "37e31587e7e375b4eec4743c9a05a48fad719a041d9e099cf7247726738fa3ea",
+-      "url": "https://download.jetbrains.com/webide/PhpStorm-2024.2-aarch64.dmg",
+-      "build_number": "242.20224.361",
++      "version": "2024.2.0.1",
++      "sha256": "fa6e248516f3936abca873d9c99783d7fc826e36995bd9c0b57b407bf7144463",
++      "url": "https://download.jetbrains.com/webide/PhpStorm-2024.2.0.1-aarch64.dmg",
++      "build_number": "242.20224.427",
+       "version-major-minor": "2022.3"
      },
-@@ -507,17 +507,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/13017/508253/keymap-visualStudio-241.14494.150.zip",
-         "241.18034.1093": "https://plugins.jetbrains.com/files/13017/508253/keymap-visualStudio-241.14494.150.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/13017/508253/keymap-visualStudio-241.14494.150.zip",
-         "242.20224.306": "https://plugins.jetbrains.com/files/13017/579739/keymap-visualStudio-242.20224.204.zip",
-         "242.20224.338": "https://plugins.jetbrains.com/files/13017/579739/keymap-visualStudio-242.20224.204.zip",
-         "242.20224.342": "https://plugins.jetbrains.com/files/13017/579739/keymap-visualStudio-242.20224.204.zip",
-         "242.20224.347": "https://plugins.jetbrains.com/files/13017/579739/keymap-visualStudio-242.20224.204.zip",
-         "242.20224.361": "https://plugins.jetbrains.com/files/13017/579739/keymap-visualStudio-242.20224.204.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/13017/579739/keymap-visualStudio-242.20224.204.zip",
-         "242.20224.385": "https://plugins.jetbrains.com/files/13017/579739/keymap-visualStudio-242.20224.204.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/13017/579739/keymap-visualStudio-242.20224.204.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/13017/579739/keymap-visualStudio-242.20224.204.zip"
-+        "242.20224.413": "https://plugins.jetbrains.com/files/13017/579739/keymap-visualStudio-242.20224.204.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/13017/579739/keymap-visualStudio-242.20224.204.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/13017/579739/keymap-visualStudio-242.20224.204.zip"
-       },
-       "name": "visual-studio-keymap"
+     "pycharm-community": {
+       "update-channel": "PyCharm RELEASE",
+       "url-template": "https://download.jetbrains.com/python/pycharm-community-{version}-aarch64.dmg",
+-      "version": "2024.2",
+-      "sha256": "f3ba2ad95cb227b7a6d83542d883008bd647fd000d798df68ea1994bc774fa15",
+-      "url": "https://download.jetbrains.com/python/pycharm-community-2024.2-aarch64.dmg",
+-      "build_number": "242.20224.347"
++      "version": "2024.2.0.1",
++      "sha256": "53ed528b86e7f0eeeefbbe590fb5918ad6b4a1b9f750843c2ac0dbebc7a96d5c",
++      "url": "https://download.jetbrains.com/python/pycharm-community-2024.2.0.1-aarch64.dmg",
++      "build_number": "242.20224.428"
      },
-@@ -538,17 +538,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/14004/523287/protoeditor-241.15989.49.zip",
-         "241.18034.1093": "https://plugins.jetbrains.com/files/14004/523287/protoeditor-241.15989.49.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/14004/523287/protoeditor-241.15989.49.zip",
-         "242.20224.306": "https://plugins.jetbrains.com/files/14004/579472/protoeditor-242.20224.155.zip",
-         "242.20224.338": "https://plugins.jetbrains.com/files/14004/579472/protoeditor-242.20224.155.zip",
-         "242.20224.342": "https://plugins.jetbrains.com/files/14004/579472/protoeditor-242.20224.155.zip",
-         "242.20224.347": "https://plugins.jetbrains.com/files/14004/579472/protoeditor-242.20224.155.zip",
-         "242.20224.361": "https://plugins.jetbrains.com/files/14004/579472/protoeditor-242.20224.155.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/14004/579472/protoeditor-242.20224.155.zip",
-         "242.20224.385": "https://plugins.jetbrains.com/files/14004/579472/protoeditor-242.20224.155.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/14004/579472/protoeditor-242.20224.155.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/14004/579472/protoeditor-242.20224.155.zip"
-+        "242.20224.413": "https://plugins.jetbrains.com/files/14004/579472/protoeditor-242.20224.155.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/14004/579472/protoeditor-242.20224.155.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/14004/579472/protoeditor-242.20224.155.zip"
-       },
-       "name": "protocol-buffers"
+     "pycharm-professional": {
+       "update-channel": "PyCharm RELEASE",
+       "url-template": "https://download.jetbrains.com/python/pycharm-professional-{version}-aarch64.dmg",
+-      "version": "2024.2",
+-      "sha256": "146819157fe9b0ccc94d5baf4a6662fc7f8319d55d6e751ea72d82da575d626f",
+-      "url": "https://download.jetbrains.com/python/pycharm-professional-2024.2-aarch64.dmg",
+-      "build_number": "242.20224.347"
++      "version": "2024.2.0.1",
++      "sha256": "f3ecb2fc630d357e5e3879c6ba1361d78fd45714cc9311a19ac754f70fd79e68",
++      "url": "https://download.jetbrains.com/python/pycharm-professional-2024.2.0.1-aarch64.dmg",
++      "build_number": "242.20224.428"
      },
-@@ -569,17 +569,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar",
-         "241.18034.1093": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar",
-         "242.20224.306": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar",
-         "242.20224.338": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar",
-         "242.20224.342": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar",
-         "242.20224.347": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar",
-         "242.20224.361": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar",
--        "242.20224.384": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar",
-         "242.20224.385": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar",
--        "242.20224.387": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar",
--        "242.20224.401": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar"
-+        "242.20224.413": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar"
-       },
-       "name": "darcula-pitch-black"
+     "rider": {
+       "update-channel": "Rider RELEASE",
+@@ -525,10 +525,10 @@
+     "ruby-mine": {
+       "update-channel": "RubyMine RELEASE",
+       "url-template": "https://download.jetbrains.com/ruby/RubyMine-{version}-aarch64.dmg",
+-      "version": "2024.2",
+-      "sha256": "aa30af9a86bab793c319bc434416c533f3b96018822a8173941a0d5222795207",
+-      "url": "https://download.jetbrains.com/ruby/RubyMine-2024.2-aarch64.dmg",
+-      "build_number": "242.20224.338"
++      "version": "2024.2.0.1",
++      "sha256": "982773ca00ef81795b71137db98fce476fd554e13ef226ed86eb4d5abfc47f3c",
++      "url": "https://download.jetbrains.com/ruby/RubyMine-2024.2.0.1-aarch64.dmg",
++      "build_number": "242.20224.425"
      },
-@@ -600,17 +600,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/17718/587856/github-copilot-intellij-1.5.19.6527.zip",
--        "241.18034.1093": "https://plugins.jetbrains.com/files/17718/587856/github-copilot-intellij-1.5.19.6527.zip",
--        "242.20224.306": "https://plugins.jetbrains.com/files/17718/587856/github-copilot-intellij-1.5.19.6527.zip",
--        "242.20224.338": "https://plugins.jetbrains.com/files/17718/587856/github-copilot-intellij-1.5.19.6527.zip",
--        "242.20224.342": "https://plugins.jetbrains.com/files/17718/587856/github-copilot-intellij-1.5.19.6527.zip",
--        "242.20224.347": "https://plugins.jetbrains.com/files/17718/587856/github-copilot-intellij-1.5.19.6527.zip",
--        "242.20224.361": "https://plugins.jetbrains.com/files/17718/587856/github-copilot-intellij-1.5.19.6527.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/17718/587856/github-copilot-intellij-1.5.19.6527.zip",
--        "242.20224.385": "https://plugins.jetbrains.com/files/17718/587856/github-copilot-intellij-1.5.19.6527.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/17718/587856/github-copilot-intellij-1.5.19.6527.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/17718/587856/github-copilot-intellij-1.5.19.6527.zip"
-+        "241.18034.1093": "https://plugins.jetbrains.com/files/17718/590469/github-copilot-intellij-1.5.20.6554.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/17718/590469/github-copilot-intellij-1.5.20.6554.zip",
-+        "242.20224.306": "https://plugins.jetbrains.com/files/17718/590469/github-copilot-intellij-1.5.20.6554.zip",
-+        "242.20224.338": "https://plugins.jetbrains.com/files/17718/590469/github-copilot-intellij-1.5.20.6554.zip",
-+        "242.20224.342": "https://plugins.jetbrains.com/files/17718/590469/github-copilot-intellij-1.5.20.6554.zip",
-+        "242.20224.347": "https://plugins.jetbrains.com/files/17718/590469/github-copilot-intellij-1.5.20.6554.zip",
-+        "242.20224.361": "https://plugins.jetbrains.com/files/17718/590469/github-copilot-intellij-1.5.20.6554.zip",
-+        "242.20224.385": "https://plugins.jetbrains.com/files/17718/590469/github-copilot-intellij-1.5.20.6554.zip",
-+        "242.20224.413": "https://plugins.jetbrains.com/files/17718/590469/github-copilot-intellij-1.5.20.6554.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/17718/590469/github-copilot-intellij-1.5.20.6554.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/17718/590469/github-copilot-intellij-1.5.20.6554.zip"
-       },
-       "name": "github-copilot"
+     "rust-rover": {
+       "update-channel": "RustRover RELEASE",
+@@ -541,10 +541,10 @@
+     "webstorm": {
+       "update-channel": "WebStorm RELEASE",
+       "url-template": "https://download.jetbrains.com/webstorm/WebStorm-{version}-aarch64.dmg",
+-      "version": "2024.2",
+-      "sha256": "f196f0ed9f78f783fb0e5290fa125e3cb763847b6b7f4d09c8e44886444f42a4",
+-      "url": "https://download.jetbrains.com/webstorm/WebStorm-2024.2-aarch64.dmg",
+-      "build_number": "242.20224.342"
++      "version": "2024.2.0.1",
++      "sha256": "6d7a12184f46f3693b9f33ececeed0dde272fdd5ba8e06107869ae1731b694ff",
++      "url": "https://download.jetbrains.com/webstorm/WebStorm-2024.2.0.1-aarch64.dmg",
++      "build_number": "242.20224.426"
      },
-@@ -631,17 +631,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip",
-         "241.18034.1093": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip",
-         "242.20224.306": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip",
-         "242.20224.338": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip",
-         "242.20224.342": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip",
-         "242.20224.347": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip",
-         "242.20224.361": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip",
-         "242.20224.385": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip"
-+        "242.20224.413": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip"
-       },
-       "name": "netbeans-6-5-keymap"
-     },
-@@ -662,17 +662,17 @@
-         "webstorm"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip",
-         "241.18034.1093": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip",
-+        "241.18968.39": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip",
-         "242.20224.306": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip",
-         "242.20224.338": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip",
-         "242.20224.342": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip",
-         "242.20224.347": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip",
-         "242.20224.361": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip",
-         "242.20224.385": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip",
--        "242.20224.401": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip"
-+        "242.20224.413": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip",
-+        "242.20224.418": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip"
-       },
-       "name": "mermaid"
-     },
-@@ -683,9 +683,9 @@
-         "rust-rover"
-       ],
-       "builds": {
--        "241.18034.106": "https://plugins.jetbrains.com/files/22407/583414/intellij-rust-241.38034.106.zip",
--        "242.20224.384": "https://plugins.jetbrains.com/files/22407/583411/intellij-rust-242.20224.309.zip",
--        "242.20224.387": "https://plugins.jetbrains.com/files/22407/583411/intellij-rust-242.20224.309.zip"
-+        "241.18968.39": "https://plugins.jetbrains.com/files/22407/591052/intellij-rust-241.38968.39.zip",
-+        "242.20224.413": "https://plugins.jetbrains.com/files/22407/591053/intellij-rust-242.20224.421.zip",
-+        "242.20224.419": "https://plugins.jetbrains.com/files/22407/591053/intellij-rust-242.20224.421.zip"
-       },
-       "name": "rust"
-     }
-@@ -693,8 +693,8 @@
-   "files": {
-     "https://plugins.jetbrains.com/files/10037/585243/CSVEditor-3.4.0-241.zip": "sha256-QwguD4ENrL7GxmX+CGEyCPowbAPNpYgntVGAbHxOlyQ=",
-     "https://plugins.jetbrains.com/files/10037/585266/CSVEditor-3.4.0-242.zip": "sha256-CpIsmOIblkC5xMnKidbI+G+2QcZtXczu0rOSMtUcJPs=",
--    "https://plugins.jetbrains.com/files/11349/584151/aws-toolkit-jetbrains-standalone-3.22-242.zip": "sha256-OTRRIfg13I33hILnIX1jgySUcPIzH9vy1Sp3p+6/pWc=",
--    "https://plugins.jetbrains.com/files/11349/584153/aws-toolkit-jetbrains-standalone-3.22-241.zip": "sha256-F1vH+ZR0LDrSvIiMGD1/SCHFoEXnmGX00ww93lfbh6M=",
-+    "https://plugins.jetbrains.com/files/11349/589129/aws-toolkit-jetbrains-standalone-3.23-241.zip": "sha256-0aom3D5qpgh4Z1wicsK8881JVt+0r/vTocm/ysxzJZs=",
-+    "https://plugins.jetbrains.com/files/11349/589131/aws-toolkit-jetbrains-standalone-3.23-242.zip": "sha256-g2LhztIyWeG4u7HtOTPLeoY8B0K+LRJgFVNoSWdrAfI=",
-     "https://plugins.jetbrains.com/files/12062/508223/keymap-vscode-241.14494.150.zip": "sha256-LeQ5vi9PCJYmWNmT/sutWjSlwZaAYYuEljVJBYG2VpY=",
-     "https://plugins.jetbrains.com/files/12062/586741/keymap-vscode-242.20224.385.zip": "sha256-LpooujwYaX339yZJVe7HPYIOw+YdJLeEtRgwPxLJ9eI=",
-     "https://plugins.jetbrains.com/files/12559/508216/keymap-eclipse-241.14494.150.zip": "sha256-/hEx0gIFvUXD799tRmMHAt9Z5ziFgaQs1RX0zQwTJIA=",
-@@ -705,14 +705,15 @@
-     "https://plugins.jetbrains.com/files/14004/523287/protoeditor-241.15989.49.zip": "sha256-cltbHY5OOvf29otDNsF9Q2shJHDdW6UMbzDdZ6OATtI=",
-     "https://plugins.jetbrains.com/files/14004/579472/protoeditor-242.20224.155.zip": "sha256-z3y3mcQRScZY4VD/9onMCvgHD/xECldBogX5VxMiR0c=",
-     "https://plugins.jetbrains.com/files/14059/82616/darcula-pitch-black.jar": "sha256-eXInfAqY3yEZRXCAuv3KGldM1pNKEioNwPB0rIGgJFw=",
--    "https://plugins.jetbrains.com/files/164/585806/IdeaVIM-2.15.3.zip": "sha256-FVQUHxGyWW8LAijRv7G0DlSSvVjrXTKegpTiRRwZZII=",
--    "https://plugins.jetbrains.com/files/17718/587856/github-copilot-intellij-1.5.19.6527.zip": "sha256-fzEknD760zOUT0UFCIghoFkYY3TRDfuVMY7imwiSl48=",
-+    "https://plugins.jetbrains.com/files/164/590339/IdeaVIM-2.16.0.zip": "sha256-uMIrYoZE16X/K96HuDJx8QMh6wUbi4+qSw+HJAq7ukI=",
-+    "https://plugins.jetbrains.com/files/17718/590469/github-copilot-intellij-1.5.20.6554.zip": "sha256-QNVo6sLKwj+jJ2PMcJ3P5cAr1LwhFpH2+uglWO9ncQE=",
-     "https://plugins.jetbrains.com/files/18444/165585/NetBeans6.5Keymap.zip": "sha256-KrzZTKZMQqoEMw+vDUv2jjs0EX0leaPBkU8H/ecq/oI=",
-     "https://plugins.jetbrains.com/files/20146/537545/Mermaid-0.0.22_IJ.232.zip": "sha256-DUiIQYIzYoXmgtBakSLtMB+xxJMaR70Jgg9erySa3wQ=",
-     "https://plugins.jetbrains.com/files/2162/542984/StringManipulation-9.14.1.zip": "sha256-OqeQCqFe8iW/8NPg+9i+UKh+twIPQ9uLZrItMukCi7k=",
--    "https://plugins.jetbrains.com/files/22407/583411/intellij-rust-242.20224.309.zip": "sha256-tYqu98XZ+cYCWRcRCeycL6lwZic3qJFQJdmQ8ZBuc0c=",
--    "https://plugins.jetbrains.com/files/22407/583414/intellij-rust-241.38034.106.zip": "sha256-eBxAZmaP6p/e6ADvDxQwPz5UI5OfqD1bxLJBuFuZr0w=",
--    "https://plugins.jetbrains.com/files/631/586872/python-242.20224.387.zip": "sha256-U4abd9zZO5i8ovajF9p9fNbkjVG/YVSRSx+qb3l0y/0=",
-+    "https://plugins.jetbrains.com/files/22407/591052/intellij-rust-241.38968.39.zip": "sha256-Pgtj1czuScTmog7oh/2aME9jv4KlhT/ep6hwjSB73Ak=",
-+    "https://plugins.jetbrains.com/files/22407/591053/intellij-rust-242.20224.421.zip": "sha256-Ux89pA9Gi9iVC3AWfVunW3vrzRbFc1Oyk9plFgo9ync=",
-+    "https://plugins.jetbrains.com/files/631/590930/python-242.20224.419.zip": "sha256-zZIHP2qhUy6uG506H05/zBGHEdQhS+dVRRvtmoPjgnQ=",
-+    "https://plugins.jetbrains.com/files/6981/582754/ini-241.18968.32.zip": "sha256-GrWML6iPJ9Vp20T5ftNaPqAzhrqsDiV7zkWQDevSXFY=",
-     "https://plugins.jetbrains.com/files/6981/586746/ini-242.20224.385.zip": "sha256-ATu0Shzu5yRIIpNKFP/R+ty7b3LIyZ9dxOOAyjZzmVQ=",
-     "https://plugins.jetbrains.com/files/7086/518678/AceJump.zip": "sha256-kVUEgfEKUupV/qlB4Dpzi5pFHjhVvX74XIPetKtjysM=",
-     "https://plugins.jetbrains.com/files/7219/585969/Symfony_Plugin-2024.1.275.zip": "sha256-2E3Hk8JdhZH+JFHF725Z9vGncx6HSKgd+LYlCpmh1KY=",
+     "writerside": {
+       "update-channel": "Writerside EAP",

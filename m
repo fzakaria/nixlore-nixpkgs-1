@@ -1,15 +1,22 @@
-From: "7c6f434c" <7c6f434c@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] graphviz: 10.0.1 -> 12.1.0
-Date: Thu, 15 Aug 2024 18:25:11 +0000
-Message-ID: <334712.merged.1723746311@nixpkgs.nixlore.dev>
-In-Reply-To: <334712@nixpkgs.nixlore.dev>
-References: <334712@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivial-builders: init addTmateBreakpoint
+Date: Thu, 15 Aug 2024 18:27:33 +0000
+Message-ID: <334924.rc1718824747@nixpkgs.nixlore.dev>
+In-Reply-To: <334924.patch.ce2e243ad9af@nixpkgs.nixlore.dev>
+References: <334924@nixpkgs.nixlore.dev> <334924.patch.ce2e243ad9af@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334712
-X-GitHub-Login: 7c6f434c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334924#discussion_r1718824747
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as cc62c0f415a93e50147006bbe043ec509ae050a5.
+> diff --git a/pkgs/build-support/trivial-builders/test/default.nix b/pkgs/build-support/trivial-builders/test/default.nix
+> @@ -33,4 +33,5 @@ recurseIntoAttrs {
+>      inherit (references) samples;
+>    };
+>    writeTextFile = callPackage ./write-text-file.nix {};
+> +  addTmateBreakpoint = callPackage ./addTmateBreakpoint.nix {};
+
+I'm scared of running this test on Hydra / ofBorg / nix.ci / my own machine. Is there a way to prove that this is working that _doesn't_ mean there could be an open connection out?

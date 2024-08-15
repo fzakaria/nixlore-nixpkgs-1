@@ -1,22 +1,31 @@
-From: "fricklerhandwerk" <fricklerhandwerk@users.noreply.github.com>
+From: "oxalica" <oxalica@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] doc/using/overrides: manage package option expectations
-Date: Thu, 15 Aug 2024 16:50:19 +0000
-Message-ID: <331951.rc1718695147@nixpkgs.nixlore.dev>
-In-Reply-To: <331951.rc1702816508@nixpkgs.nixlore.dev>
-References: <331951@nixpkgs.nixlore.dev> <331951.rc1702816508@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] earlyoom: use upstream systemd service and add proper test
+Date: Thu, 15 Aug 2024 20:19:19 +0000
+Message-ID: <331580.rc1718945579@nixpkgs.nixlore.dev>
+In-Reply-To: <331580.rc1701019369@nixpkgs.nixlore.dev>
+References: <331580@nixpkgs.nixlore.dev> <331580.rc1701019369@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331951#discussion_r1718695147
-X-GitHub-Login: fricklerhandwerk
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331580#discussion_r1718945579
+X-GitHub-Login: oxalica
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/doc/using/overrides.chapter.md b/doc/using/overrides.chapter.md
-> @@ -40,6 +40,8 @@ import pkgs.path { overlays = [ (self: super: {
+> diff --git a/pkgs/by-name/ea/earlyoom/package.nix b/pkgs/by-name/ea/earlyoom/package.nix
+> @@ -24,22 +23,22 @@ stdenv.mkDerivation (finalAttrs: {
+> [...]
+> -    installShellFiles
+> -    pandoc
+> -  ];
+> +  nativeBuildInputs = lib.optionals withManpage [ pandoc ];
 >  
->  In the first example, `pkgs.foo` is the result of a function call with some default arguments, usually a derivation. Using `pkgs.foo.override` will call the same function with the given new arguments.
->  
-> +Many packages, like the `foo` example above, provide package options with default values in their arguments, to facilitate overriding. Because it's not usually feasible to test that packages build with all combinations of options, you might find that a package doesn't build if you override options to non-default values. Package maintainers are not expected to fix arbitrary combinations of options, so if you want to use non-default package options and find that it doesn't work, don't be surprised if you're asked to fix it yourself.
+>    makeFlags = [
+>      "VERSION=${finalAttrs.version}"
+> +    "DESTDIR=${placeholder "out"}"
 
-Yeah, I'd be happy with the  suggestion as given. No problem with being honest about imperfect maintenance!
+> I forgot that PREFIX should not be propagated. Here is another patch sent upstream:
+> 
+> [rfjakob/earlyoom#324](https://github.com/rfjakob/earlyoom/pull/324)
+
+Writing makefile manually is hard. :cry:

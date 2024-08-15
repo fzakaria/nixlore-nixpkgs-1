@@ -1,49 +1,95 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] av1an: fix building against rust 1.80.0
-Date: Thu, 15 Aug 2024 03:31:35 +0000
-Message-ID: <334764@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] av1an: fix building against rust 1.80.0
+Date: Thu, 15 Aug 2024 03:31:36 +0000
+Message-ID: <334764.patch.91f24554bbf2@nixpkgs.nixlore.dev>
+In-Reply-To: <334764@nixpkgs.nixlore.dev>
+References: <334764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334764
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334764/commits/91f24554bbf2d77f972ef0579adc825f7fa118b9
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-A part of #332957. Only bumps the `time` crate
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+https://github.com/NixOS/nixpkgs/issues/332957
 ---
+ pkgs/by-name/av/av1an-unwrapped/package.nix   |  9 +++-
+ .../av/av1an-unwrapped/rust-1.80.0.patch      | 48 +++++++++++++++++++
+ 2 files changed, 56 insertions(+), 1 deletion(-)
+ create mode 100644 pkgs/by-name/av/av1an-unwrapped/rust-1.80.0.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334764
-base-commit: 1ad352fd9ea96cebc7862782fa8d0d295c68ff15
+diff --git a/pkgs/by-name/av/av1an-unwrapped/package.nix b/pkgs/by-name/av/av1an-unwrapped/package.nix
+index df9364d17e1d..a3b0cb4acc51 100644
+--- a/pkgs/by-name/av/av1an-unwrapped/package.nix
++++ b/pkgs/by-name/av/av1an-unwrapped/package.nix
+@@ -21,7 +21,14 @@ rustPlatform.buildRustPackage rec {
+     hash = "sha256-A4/1UdM8N5CHP44PBNB+ZH2Gcl84rcpUBwQRSnubBGc=";
+   };
+ 
+-  cargoHash = "sha256-ahoiCAUREtXgXLNrWVQ2Gc65bWMo4pIJXP9xjnQAlaI=";
++  cargoPatches = [
++    # TODO: Remove next release
++    # Updates the `time` crate to work around
++    # https://github.com/NixOS/nixpkgs/issues/332957
++    ./rust-1.80.0.patch
++  ];
++
++  cargoHash = "sha256-Obq4oRXZ7IHDT+B9gKrVflq/FDzoN7ttZi8Aj2uOGxM=";
+ 
+   nativeBuildInputs = [
+     rustPlatform.bindgenHook
+diff --git a/pkgs/by-name/av/av1an-unwrapped/rust-1.80.0.patch b/pkgs/by-name/av/av1an-unwrapped/rust-1.80.0.patch
+new file mode 100644
+index 000000000000..7acb0c9f7e65
+--- /dev/null
++++ b/pkgs/by-name/av/av1an-unwrapped/rust-1.80.0.patch
+@@ -0,0 +1,48 @@
++diff --git a/Cargo.lock b/Cargo.lock
++index e5a1c65..b8cb96f 100644
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -1008,6 +1008,12 @@ dependencies = [
++  "num-traits",
++ ]
++ 
+++[[package]]
+++name = "num-conv"
+++version = "0.1.0"
+++source = "registry+https://github.com/rust-lang/crates.io-index"
+++checksum = "51d515d32fb182ee37cda2ccdcb92950d6a3c2893aa280e540671c2cd0f3b1d9"
+++
++ [[package]]
++ name = "num-derive"
++ version = "0.3.3"
++@@ -1684,13 +1690,14 @@ dependencies = [
++ 
++ [[package]]
++ name = "time"
++-version = "0.3.31"
+++version = "0.3.36"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "f657ba42c3f86e7680e53c8cd3af8abbe56b5491790b46e22e19c0d57463583e"
+++checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
++ dependencies = [
++  "deranged",
++  "itoa",
++  "libc",
+++ "num-conv",
++  "num_threads",
++  "powerfmt",
++  "serde",
++@@ -1706,10 +1713,11 @@ checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
++ 
++ [[package]]
++ name = "time-macros"
++-version = "0.2.16"
+++version = "0.2.18"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "26197e33420244aeb70c3e8c78376ca46571bc4e701e4791c2cd9f57dcb3a43f"
+++checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
++ dependencies = [
+++ "num-conv",
++  "time-core",
++ ]
++ 

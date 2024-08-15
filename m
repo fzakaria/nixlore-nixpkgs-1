@@ -1,26 +1,37 @@
-From: "vcunat" <vcunat@users.noreply.github.com>
+From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 00/54] staging-next-24.05 iteration 4 - 2024-08-15
-Date: Thu, 15 Aug 2024 06:49:22 +0000
-Message-ID: <334794@nixpkgs.nixlore.dev>
+Subject: [PATCH 01/54] openldap: 2.6.7 -> 2.6.8
+Date: Thu, 15 Aug 2024 06:49:23 +0000
+Message-ID: <334794.patch.90f1cd0a2a49@nixpkgs.nixlore.dev>
+In-Reply-To: <334794@nixpkgs.nixlore.dev>
+References: <334794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334794
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334794/commits/90f1cd0a2a49264035cc02a28569248a71fdf8d0
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- workflow docs: https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#staging
-- important job: https://hydra.nixos.org/job/nixpkgs/staging-next-24.05/unstable#tabs-constituents
-- jobsets:
-  https://hydra.nixos.org/jobset/nixpkgs/staging-next-24.05
-  https://hydra.nixos.org/jobset/nixos/staging-next-24.05-small
-- nix-review reports: https://malob.github.io/nix-review-tools-reports/
-- previous staging-next-24.05 PR: https://github.com/NixOS/nixpkgs/pull/331031
-- - - 
-##### Significant breakages
-(will be edited based on progress)
-
+(cherry picked from commit 6b2acc10bd75bab0fde5ce3dc570e836262081b6)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/334794
-base-commit: e088f57f278e170fa7ff2a8c9a8689fe4987e612
+ pkgs/development/libraries/openldap/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
+index aa04ff683bfd..aa91622264fe 100644
+--- a/pkgs/development/libraries/openldap/default.nix
++++ b/pkgs/development/libraries/openldap/default.nix
+@@ -17,11 +17,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "openldap";
+-  version = "2.6.7";
++  version = "2.6.8";
+ 
+   src = fetchurl {
+     url = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/${pname}-${version}.tgz";
+-    hash = "sha256-zXdfYlyUTteKPaGKA7A7CO6nPIqryXtBuzNumhCVSTA=";
++    hash = "sha256-SJaTI+lOO+OwPGoTKULcun741UXyrTVAFwkBn2lsPE4=";
+   };
+ 
+   # TODO: separate "out" and "bin"

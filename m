@@ -1,36 +1,15 @@
-From: "deivpaukst" <deivpaukst@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_lapce_0.4.0_=E2=86=92_0.4.1?=
-Date: Thu, 15 Aug 2024 12:18:18 +0000
-Message-ID: <334842@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/chromium: revert having `programs.chromium.enable` insert `pkgs.chromium` into the system closure
+Date: Thu, 15 Aug 2024 12:22:14 +0000
+Message-ID: <334726.merged.1723724534@nixpkgs.nixlore.dev>
+In-Reply-To: <334726@nixpkgs.nixlore.dev>
+References: <334726@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334842
-X-GitHub-Login: deivpaukst
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334726
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: lapce
-- Latest released version: 0.4.1
-
-- Current version on the unstable channel: 0.4.0
-- Current version on the stable/release channel: 0.4.0
-
-- [x] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
-
-**Notify maintainers**
-@Eliot00
-
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/334842
+Merged into master as f651cf8481b5d93c59102ab3e9007fac3a5166f6.

@@ -1,15 +1,15 @@
-From: "bcdarwin" <bcdarwin@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python_module/fastapi does not expose the CLI program
-Date: Sun, 11 Aug 2024 17:30:12 +0000
-Message-ID: <311161.closed.1723397412@nixpkgs.nixlore.dev>
-In-Reply-To: <311161@nixpkgs.nixlore.dev>
-References: <311161@nixpkgs.nixlore.dev>
+Subject: Re: SDDM Greeter crashes in some combination used with kwin
+Date: Thu, 15 Aug 2024 20:28:24 +0000
+Message-ID: <311450.c2292180114@nixpkgs.nixlore.dev>
+In-Reply-To: <311450@nixpkgs.nixlore.dev>
+References: <311450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311161
-X-GitHub-Login: bcdarwin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/311450#issuecomment-2292180114
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+Please see #323396

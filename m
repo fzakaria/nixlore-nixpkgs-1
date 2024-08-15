@@ -1,63 +1,41 @@
-From: "Breland Miley" <breland@bdawg.org>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.pid: remove nose dependency
-Date: Thu, 15 Aug 2024 03:21:17 +0000
-Message-ID: <334761.patch.b7009ebd4811@nixpkgs.nixlore.dev>
-In-Reply-To: <334761@nixpkgs.nixlore.dev>
-References: <334761@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_webkitgtk:_2.44.2_=E2=86=92_2.44.3?=
+Date: Thu, 15 Aug 2024 03:23:49 +0000
+Message-ID: <334762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334761/commits/b7009ebd4811331baefe526b46ff0165b8a03246
-X-GitHub-Login: mindstorms6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334762
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/pid/default.nix            | 21 ++++++++++++++-----
- 1 file changed, 16 insertions(+), 5 deletions(-)
+https://webkitgtk.org/2024/08/13/webkitgtk2.44.3-released.html
+https://github.com/WebKit/WebKit/compare/webkitgtk-2.44.2...webkitgtk-2.44.3
 
-diff --git a/pkgs/development/python-modules/pid/default.nix b/pkgs/development/python-modules/pid/default.nix
-index 7c50878f92d6..b0bb834a302f 100644
---- a/pkgs/development/python-modules/pid/default.nix
-+++ b/pkgs/development/python-modules/pid/default.nix
-@@ -1,24 +1,35 @@
- {
-   lib,
-   buildPythonPackage,
-+  fetchpatch2,
-   fetchPypi,
--  nose,
-+  pytestCheckHook,
-+  setuptools,
- }:
- 
- buildPythonPackage rec {
-   pname = "pid";
-   version = "3.0.4";
--  format = "setuptools";
-+  pyproject = true;
- 
-   src = fetchPypi {
-     inherit pname version;
-     sha256 = "0e33670e83f6a33ebb0822e43a609c3247178d4a375ff50a4689e266d853eb66";
-   };
- 
--  buildInputs = [ nose ];
-+  patches = [
-+    # apply c9d1550ba2ee73231f8e984d75d808c8cc103748 to remove nose dependency. change is in repo, but hasn't been released on pypi.
-+    (fetchpatch2 {
-+      url = "https://github.com/trbs/pid/commit/c9d1550ba2ee73231f8e984d75d808c8cc103748.patch";
-+      hash = "sha256-2F31LlrJku1xzmI7P+QLyUZ8CzVHx25APp88qwWkZxw=";
-+    })
-+  ];
- 
--  # No tests included
--  doCheck = false;
-+  build-system = [ setuptools ];
-+
-+  nativeCheckInputs = [ pytestCheckHook ];
-+
-+  doCheck = true;
- 
-   meta = with lib; {
-     description = "Pidfile featuring stale detection and file-locking";
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334762
+base-commit: a200fa2dbc1736800ef417ade504ef1cdf11691a

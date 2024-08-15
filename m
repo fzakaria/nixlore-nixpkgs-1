@@ -1,34 +1,45 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ruff: 0.5.7 -> 0.6.0
-Date: Thu, 15 Aug 2024 14:10:48 +0000
-Message-ID: <334856.c2291340294@nixpkgs.nixlore.dev>
+Date: Thu, 15 Aug 2024 14:14:57 +0000
+Message-ID: <334856.c2291347707@nixpkgs.nixlore.dev>
 In-Reply-To: <334856@nixpkgs.nixlore.dev>
 References: <334856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334856#issuecomment-2291340294
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334856#issuecomment-2291347707
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334856` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 334856` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  4 packages marked as broken and skipped:
 
 - khoj
 - khoj.dist
+- nbqa
+- nbqa.dist
 
-  83 packages built:
+  12 packages failed to build:
 
 - dmarc-metrics-exporter
 - dmarc-metrics-exporter.dist
-- marimo (python312Packages.marimo)
-- marimo.dist (python312Packages.marimo.dist)
-- nbqa
-- nbqa.dist
 - open-webui
 - open-webui.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- ruff-lsp
+- ruff-lsp.dist
+
+  69 packages built:
+
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
 - pentestgpt
 - pentestgpt.dist
 - python311Packages.instructor
@@ -36,8 +47,6 @@ Result of `nixpkgs-review pr 334856` run on x86_64-linux [1](https://github.com/
 - python311Packages.langchain
 - python311Packages.langchain-azure-dynamic-sessions
 - python311Packages.langchain-azure-dynamic-sessions.dist
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
 - python311Packages.langchain-community
 - python311Packages.langchain-community.dist
 - python311Packages.langchain-core
@@ -57,14 +66,10 @@ Result of `nixpkgs-review pr 334856` run on x86_64-linux [1](https://github.com/
 - python311Packages.langsmith.dist
 - python311Packages.marimo
 - python311Packages.marimo.dist
-- python311Packages.pyhanko
-- python311Packages.pyhanko.dist
 - python311Packages.pytest-examples
 - python311Packages.pytest-examples.dist
 - python311Packages.python-lsp-ruff
 - python311Packages.python-lsp-ruff.dist
-- python311Packages.xhtml2pdf
-- python311Packages.xhtml2pdf.dist
 - python311Packages.xsdata
 - python311Packages.xsdata.dist
 - python312Packages.instructor
@@ -98,8 +103,6 @@ Result of `nixpkgs-review pr 334856` run on x86_64-linux [1](https://github.com/
 - python312Packages.xsdata
 - python312Packages.xsdata.dist
 - ruff
-- ruff-lsp
-- ruff-lsp.dist
 - shell-gpt
 - shell-gpt.dist
 - vunnel

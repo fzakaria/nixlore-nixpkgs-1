@@ -1,13 +1,13 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] stdenv: concatTo: fallback for non-__structuredAttrs derivations
-Date: Thu, 15 Aug 2024 23:45:22 +0000
-Message-ID: <334973.rc1719122085@nixpkgs.nixlore.dev>
-In-Reply-To: <334973.patch.ebf6790c393f@nixpkgs.nixlore.dev>
-References: <334973@nixpkgs.nixlore.dev> <334973.patch.ebf6790c393f@nixpkgs.nixlore.dev>
+Date: Thu, 15 Aug 2024 23:49:21 +0000
+Message-ID: <334973.rc1719124296@nixpkgs.nixlore.dev>
+In-Reply-To: <334973.rc1719122085@nixpkgs.nixlore.dev>
+References: <334973@nixpkgs.nixlore.dev> <334973.rc1719122085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334973#discussion_r1719122085
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334973#discussion_r1719124296
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +                    fi
 > +                    ;;
 
-@emilazy @tie ok to me this is super innocuous I mean what can go wrong testing string for a suffix, but tell me did I step on any of the bash landmines
+The Bash looks fine to me. Is there any chance we could make the warning happen at evaluation time so it’s more visible?

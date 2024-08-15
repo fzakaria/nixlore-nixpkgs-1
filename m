@@ -1,17 +1,15 @@
-From: "ViZiD" <ViZiD@users.noreply.github.com>
+From: "erictapen" <erictapen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.quantile-forest: 1.3.7 -> 1.3.8
-Date: Thu, 15 Aug 2024 18:07:21 +0000
-Message-ID: <334911.r2241026355@nixpkgs.nixlore.dev>
-In-Reply-To: <334911@nixpkgs.nixlore.dev>
-References: <334911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] weblate: 5.6.2 -> 5.7
+Date: Thu, 15 Aug 2024 18:07:46 +0000
+Message-ID: <334849.c2291877307@nixpkgs.nixlore.dev>
+In-Reply-To: <334849@nixpkgs.nixlore.dev>
+References: <334849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334911#pullrequestreview-2241026355
-X-GitHub-Login: ViZiD
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334849#issuecomment-2291877307
+X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: ViZiD <ViZiD@users.noreply.github.com>
+@GrahamcOfBorg test weblate

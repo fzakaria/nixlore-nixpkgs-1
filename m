@@ -1,17 +1,27 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "4ever2" <4ever2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: python3Packages: get rid of uses of nose
-Date: Thu, 15 Aug 2024 13:57:12 +0000
-Message-ID: <326513.c2291315958@nixpkgs.nixlore.dev>
-In-Reply-To: <326513@nixpkgs.nixlore.dev>
-References: <326513@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] coqPackages.elm-extraction: init at 0.1.0
+Date: Thu, 15 Aug 2024 15:40:24 +0000
+Message-ID: <326305.rc1718585553@nixpkgs.nixlore.dev>
+In-Reply-To: <326305.rc1682781171@nixpkgs.nixlore.dev>
+References: <326305@nixpkgs.nixlore.dev> <326305.rc1682781171@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326513#issuecomment-2291315958
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326305#discussion_r1718585553
+X-GitHub-Login: 4ever2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-24.05 uses Python 3.11 by default, so the packages here should mostly not be an issue. If you’re using Python 3.12, I would recommend using the unstable release until 24.11 is released.
+> diff --git a/pkgs/development/coq-modules/elm-extraction/default.nix b/pkgs/development/coq-modules/elm-extraction/default.nix
+> @@ -0,0 +1,31 @@
+> [...]
+> +  domain = "github.com";
+> +
+> +  inherit version;
+> +  defaultVersion = with versions; switch [coq.coq-version metacoq.version] [
+> +    { cases = ["8.17" "1.3.1-8.17"]; out = "0.1.0"; }
+> +    { cases = ["8.18" "1.3.1-8.18"]; out = "0.1.0"; }
+> +    { cases = ["8.19" "1.3.1-8.19"]; out = "0.1.0"; }
+> +  ] null;
 
-(Also, most of these packages do already work with 3.12 on 24.11 as we have patched nose ourselves; we’re just trying to get them cleaned up.)
+Thanks for the feedback. I have added MetaCoq 1.3.2 and simplified the case analysis.

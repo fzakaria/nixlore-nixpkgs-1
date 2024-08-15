@@ -1,35 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "geraldog" <geraldog@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.gradio: 4.40.0 -> 4.41.0
-Date: Thu, 15 Aug 2024 06:22:47 +0000
-Message-ID: <334719.c2290747083@nixpkgs.nixlore.dev>
-In-Reply-To: <334719@nixpkgs.nixlore.dev>
-References: <334719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiosonic: 0.20.1 -> 0.21.0
+Date: Thu, 15 Aug 2024 06:23:38 +0000
+Message-ID: <334757.c2290747845@nixpkgs.nixlore.dev>
+In-Reply-To: <334757@nixpkgs.nixlore.dev>
+References: <334757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334719#issuecomment-2290747083
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334757#issuecomment-2290747845
+X-GitHub-Login: geraldog
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334719` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-
-  12 packages built:
-
-- python311Packages.gradio
-- python311Packages.gradio-client
-- python311Packages.gradio-client.dist
-- python311Packages.gradio-pdf
-- python311Packages.gradio-pdf.dist
-- python311Packages.gradio.dist
-- python312Packages.gradio
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
-- python312Packages.gradio.dist
+Thank you @fabaff

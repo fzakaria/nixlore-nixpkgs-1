@@ -1,46 +1,35 @@
-From: "damhiya" <damhiya@gmail.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coqPackages.compcert: use external MenhirLib
-Date: Thu, 15 Aug 2024 18:12:06 +0000
-Message-ID: <334922.patch.b988de3b6da0@nixpkgs.nixlore.dev>
-In-Reply-To: <334922@nixpkgs.nixlore.dev>
-References: <334922@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] python312Packages.boto3-stubs: 1.34.160 -> 1.34.161, python312Packages.botocore-stubs: 1.34.160 -> 1.34.161
+Date: Thu, 15 Aug 2024 18:14:24 +0000
+Message-ID: <334781.c2291887290@nixpkgs.nixlore.dev>
+In-Reply-To: <334781@nixpkgs.nixlore.dev>
+References: <334781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334922/commits/b988de3b6da025917c8423b2ace35a7f95af5aba
-X-GitHub-Login: damhiya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334781#issuecomment-2291887290
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/coq-modules/compcert/default.nix | 5 +++--
- 1 file changed, 3 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 334781` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/coq-modules/compcert/default.nix b/pkgs/development/coq-modules/compcert/default.nix
-index 7d78a2d37686..28a08f0039f7 100644
---- a/pkgs/development/coq-modules/compcert/default.nix
-+++ b/pkgs/development/coq-modules/compcert/default.nix
-@@ -1,5 +1,5 @@
- { lib, mkCoqDerivation
--, coq, flocq
-+, coq, flocq, MenhirLib
- , ocamlPackages, fetchpatch, makeWrapper, coq2html
- , stdenv, tools ? stdenv.cc
- , version ? null
-@@ -50,7 +50,7 @@ compcert = mkCoqDerivation {
- 
-   nativeBuildInputs = with ocamlPackages; [ makeWrapper ocaml findlib menhir coq coq2html ];
-   buildInputs = with ocamlPackages; [ menhirLib ];
--  propagatedBuildInputs = [ flocq ];
-+  propagatedBuildInputs = [ flocq MenhirLib ];
- 
-   enableParallelBuilding = true;
- 
-@@ -66,6 +66,7 @@ compcert = mkCoqDerivation {
-     -coqdevdir $lib/lib/coq/${coq.coq-version}/user-contrib/compcert/ \
-     -toolprefix ${tools}/bin/ \
-     -use-external-Flocq \
-+    -use-external-MenhirLib \
-     ${target} \
-   '';  # don't remove the \ above, the command gets appended in override below
- 
+  2 packages failed to build:
+
+- aws-sam-cli
+- aws-sam-cli.dist
+
+  12 packages built:
+
+- python311Packages.boto3-stubs
+- python311Packages.boto3-stubs.dist
+- python311Packages.botocore-stubs
+- python311Packages.botocore-stubs.dist
+- python311Packages.types-aiobotocore
+- python311Packages.types-aiobotocore.dist
+- python312Packages.boto3-stubs
+- python312Packages.boto3-stubs.dist
+- python312Packages.botocore-stubs
+- python312Packages.botocore-stubs.dist
+- python312Packages.types-aiobotocore
+- python312Packages.types-aiobotocore.dist

@@ -1,87 +1,51 @@
-From: "damhiya" <damhiya@gmail.com>
+From: "lukasschlueter" <lukasschlueter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] coqPackages.Ordinal: init at 0.5.3
-Date: Thu, 15 Aug 2024 16:56:41 +0000
-Message-ID: <334904.patch.096986f8d878@nixpkgs.nixlore.dev>
-In-Reply-To: <334904@nixpkgs.nixlore.dev>
-References: <334904@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] wasm-bindgen-cli: 0.2.92 -> 0.2.93
+Date: Thu, 15 Aug 2024 16:59:23 +0000
+Message-ID: <334905@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334904/commits/096986f8d8785d24de390e101b854cd8ebb682b6
-X-GitHub-Login: damhiya
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334905
+X-GitHub-Login: lukasschlueter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../manual/release-notes/rl-2411.section.md   |  2 ++
- .../coq-modules/Ordinal/default.nix           | 35 +++++++++++++++++++
- pkgs/top-level/coq-packages.nix               |  1 +
- 3 files changed, 38 insertions(+)
- create mode 100644 pkgs/development/coq-modules/Ordinal/default.nix
+## Description of changes
 
-diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
-index 48d96d4e4184..3711d5838513 100644
---- a/nixos/doc/manual/release-notes/rl-2411.section.md
-+++ b/nixos/doc/manual/release-notes/rl-2411.section.md
-@@ -123,6 +123,8 @@
- 
- - [Radicle](https://radicle.xyz), an open source, peer-to-peer code collaboration stack built on Git. Available as [services.radicle](#opt-services.radicle.enable).
- 
-+- [Ordinal](https://github.com/snu-sf/Ordinal), A library for ordinal numbers in the Coq proof assistant.
-+
- - [ddns-updater](https://github.com/qdm12/ddns-updater), a service with a WebUI to update DNS records periodically for many providers. Available as [services.ddns-updater](#opt-services.ddns-updater.enable).
- 
- - [Immersed](https://immersed.com/), a closed-source coworking platform. Available as [programs.immersed](#opt-programs.immersed.enable).
-diff --git a/pkgs/development/coq-modules/Ordinal/default.nix b/pkgs/development/coq-modules/Ordinal/default.nix
-new file mode 100644
-index 000000000000..1a3571589d61
---- /dev/null
-+++ b/pkgs/development/coq-modules/Ordinal/default.nix
-@@ -0,0 +1,35 @@
-+{
-+  lib,
-+  mkCoqDerivation,
-+  coq,
-+  version ? null,
-+}:
-+mkCoqDerivation {
-+  pname = "Ordinal";
-+  owner = "snu-sf";
-+  inherit version;
-+  defaultVersion =
-+    with lib.versions;
-+    lib.switch coq.version [
-+      {
-+        case = range "8.12" "8.18";
-+        out = "0.5.3";
-+      }
-+    ] null;
-+  release = {
-+    "0.5.3".sha256 = "sha256-Myxwy749ZCBpqia6bf91cMTyJn0nRzXskD7Ue8kc37c=";
-+    "0.5.2".sha256 = "sha256-jf16EyLAnKm+42K+gTTHVFJqeOVQfIY2ozbxIs5x5DE=";
-+    "0.5.1".sha256 = "sha256-ThJ+jXmtkAd3jElpQZqfzqqc3EfoKY0eMpTHnbrracY=";
-+    "0.5.0".sha256 = "sha256-Jq0LnR7TgRVcPqh8Ha6tIIK3KfRUgmzA9EhxeySgPnM=";
-+  };
-+  releaseRev = v: "v${v}";
-+  installPhase = ''
-+    make -f Makefile.coq COQMF_COQLIB=$out/lib/coq/${coq.coq-version}/ install
-+  '';
-+  meta = {
-+    homepage = "https://github.com/snu-sf/Ordinal";
-+    description = "Ordinal Numbers in Coq";
-+    license = lib.licenses.mit;
-+    maintainers = with lib.maintainers; [ damhiya ];
-+  };
-+}
-diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
-index dbee4637a848..53c21ab7e452 100644
---- a/pkgs/top-level/coq-packages.nix
-+++ b/pkgs/top-level/coq-packages.nix
-@@ -131,6 +131,7 @@ let
-       mtac2 = callPackage ../development/coq-modules/mtac2 {};
-       multinomials = callPackage ../development/coq-modules/multinomials {};
-       odd-order = callPackage ../development/coq-modules/odd-order { };
-+      Ordinal = callPackage ../development/coq-modules/Ordinal {};
-       paco = callPackage ../development/coq-modules/paco {};
-       paramcoq = callPackage ../development/coq-modules/paramcoq {};
-       parsec = callPackage ../development/coq-modules/parsec {};
+Update wasm-bindgen-cli from 0.2.92 to 0.2.93
+
+Changelog: https://github.com/rustwasm/wasm-bindgen/blob/main/CHANGELOG.md#0293
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334905
+base-commit: 83132a9a1bcddcb19d98c2fdb6f5912f77f73b00

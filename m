@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "deejayem" <deejayem@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] obs-studio-plugins.advanced-scene-switcher: 1.26.4 -> 1.27.0
-Date: Thu, 15 Aug 2024 14:49:23 +0000
-Message-ID: <334879.patch.7e27e7e17b62@nixpkgs.nixlore.dev>
-In-Reply-To: <334879@nixpkgs.nixlore.dev>
-References: <334879@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] awscli2: fix tests
+Date: Thu, 15 Aug 2024 14:50:51 +0000
+Message-ID: <334858.c2291438996@nixpkgs.nixlore.dev>
+In-Reply-To: <334858@nixpkgs.nixlore.dev>
+References: <334858@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334879/commits/7e27e7e17b62d8561b59744e5ee0da170325044f
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334858#issuecomment-2291438996
+X-GitHub-Login: deejayem
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../obs-studio/plugins/advanced-scene-switcher/default.nix    | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Maybe it's better to store patch file in nixpkgs in case upstream gets rebased/diaappears after merging but other than that, LGTM
 
-diff --git a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-index 4415cd416e56..e40dbc8c4f14 100644
---- a/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-+++ b/pkgs/applications/video/obs-studio/plugins/advanced-scene-switcher/default.nix
-@@ -23,13 +23,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "advanced-scene-switcher";
--  version = "1.26.4";
-+  version = "1.27.0";
- 
-   src = fetchFromGitHub {
-     owner = "WarmUpTill";
-     repo = "SceneSwitcher";
-     rev = version;
--    hash = "sha256-qUKywOfUiGKBmyREns2LnWECGeFhdA4ecpgGJQAIKpU=";
-+    hash = "sha256-RdXqiFMlpKTmedF+VBzROx0qTKDOdkQ3hO4Xj0vIq2A=";
-   };
- 
-   nativeBuildInputs = [
+I think this is fine, as fetchpatch is used nearly 3000 times in nixpkgs, including elsewhere in this file. But I'm happy to change it if others think it needs changing.

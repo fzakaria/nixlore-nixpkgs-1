@@ -1,15 +1,15 @@
-From: "techknowlogick" <techknowlogick@users.noreply.github.com>
+From: "uncenter" <uncenter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tea: Install shell completions for bash, zsh and fish
-Date: Thu, 15 Aug 2024 15:47:07 +0000
-Message-ID: <334848.c2291578045@nixpkgs.nixlore.dev>
-In-Reply-To: <334848@nixpkgs.nixlore.dev>
-References: <334848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] yazi, yazi-unwrapped: 0.3.0 -> 0.3.1
+Date: Thu, 15 Aug 2024 15:48:58 +0000
+Message-ID: <334892.c2291581449@nixpkgs.nixlore.dev>
+In-Reply-To: <334892@nixpkgs.nixlore.dev>
+References: <334892@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334848#issuecomment-2291578045
-X-GitHub-Login: techknowlogick
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334892#issuecomment-2291581449
+X-GitHub-Login: uncenter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Instead of using the completions that are in contrib, you could use the generation in the binary for each of the shells. Similar to how golangci-lint does it: https://sourcegraph.com/github.com/NixOS/nixpkgs/-/blob/pkgs/development/tools/golangci-lint/default.nix?L28-32
+Not sure if we want to still merge #332269 if the Git dep is no longer present - though it may be useful in the future if a new Git dep is introduced?

@@ -1,69 +1,58 @@
-From: "s1n7ax" <s1n7ax@users.noreply.github.com>
+From: "aos" <aos@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: dkjson
-Date: Thu, 15 Aug 2024 05:04:20 +0000
-Message-ID: <334775@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] fix: Update writePython3Bin docs
+Date: Thu, 15 Aug 2024 05:04:37 +0000
+Message-ID: <334776@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334775
-X-GitHub-Login: s1n7ax
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334776
+X-GitHub-Login: aos
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
-
-Steps to reproduce the behavior:
-1. build *luajitPackages.luacheck*
-
-### Build log
-
+Was trying out the recommended example for `writePython3Bin` and it failed with:
 ```
-❯ home-manager --impure switch --refresh --flake ./#desktop
-warning: Git tree '/home/s1n7ax/Workspace/home-manager' is dirty
-error: hash mismatch in fixed-output derivation '/nix/store/jl63hzr355zarhjlr50v887giyq8062n-dkjson-2.8.tar.gz.drv':
-         specified: sha256-CfpgoEECteMiqwa51Zt6oPKcChnHVCFfikHzoWT5SUs=
-            got:    sha256-JOjNO+uRwchh63uz+8m9QYu/+a1KpdBHGBYlgjajFTI=
-error: 1 dependencies of derivation '/nix/store/vcbp9hj73w2jfc3kv785k0p9mvlqz17f-luajit2.1-dkjson-2.8-1.drv' failed t
-o build
-error: 1 dependencies of derivation '/nix/store/in0zqlfw4zdxr1mwz1fr8hp064ghd2mc-luajit2.1-busted-2.2.0-1.drv' failed
- to build
-error: 1 dependencies of derivation '/nix/store/cbad31ygxcg5pkbr4kzshpcir335a7pj-luajit2.1-argparse-0.7.1-1.drv' fail
-ed to build
-error: 1 dependencies of derivation '/nix/store/79crlbgkkxj06paz6154qi2jj9slgf33-luajit2.1-luacheck-1.2.0-1.drv' fail
-ed to build
-error: 1 dependencies of derivation '/nix/store/4r89a5lqr1jc10zk6mfsbb821r3218bk-home-manager-path.drv' failed to bui
-ld
-error: 1 dependencies of derivation '/nix/store/j09m9vyacfx1r744bzpg6fjnipcpyfdy-home-manager-generation.drv' failed 
-to build
+Traceback (most recent call last):
+  File "/nix/store/gcmhfm7mslpndjasfhvs66f1ca24vxim-test_py3/bin/test_py3", line 4, in <module>
+    y = yaml.load("""
+TypeError: load() missing 1 required positional argument: 'Loader'
 ```
+Looks like `yaml.load(input)` was deprecated in 5.1: https://msg.pyyaml.org/load
 
-### Notify maintainers
+`nixos-24.05` uses `6.0.1` so we're in the clear.
 
-@teto
+## Description of changes
 
-### Metadata
+## Things done
 
-I'm using flake to manage home-manager so the following channel versions are not correct?
-
-https://github.com/s1n7ax/home-manager/blob/6adaeece0c4984305e02918ce9a722b6a1808634/flake.nix?plain=1#L5-L13
-
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.44, NixOS, 24.05 (Uakari), 24.05.20240810.a781ff3`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(s1n7ax): `"home-manager, nixos-23.11"`
- - channels(root): `"nixos-23.11"`
- - nixpkgs: `/nix/store/61502m9h1jl40j7sxbcyjdm6qi1k7x97-source`
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/334775
+GitHub: https://github.com/NixOS/nixpkgs/pull/334776
+base-commit: b1770f745479a2022fafd222d9470bd065470190

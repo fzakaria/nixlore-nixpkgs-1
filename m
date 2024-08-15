@@ -1,30 +1,17 @@
-From: "Artturin" <Artturin@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: `pkgsCross.avr.stdenv.cc` doesn't work with `-mmcu=attiny2313a`
-Date: Thu, 15 Aug 2024 17:12:41 +0000
-Message-ID: <334906@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ollama: move `loadModels` script into a separate service
+Date: Thu, 15 Aug 2024 17:15:45 +0000
+Message-ID: <334903.c2291755174@nixpkgs.nixlore.dev>
+In-Reply-To: <334903@nixpkgs.nixlore.dev>
+References: <334903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334906
-X-GitHub-Login: Artturin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334903#issuecomment-2291755174
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-```
-#include <avr/sleep.h>
+Wondering if we could instead call the API in `ExecStartPost`, which would prevent delaying the startup of ollama.
 
-int main()
-{
-    sleep_mode();
-}
-```
-Fails
-`nix shell ".#pkgsCross.avr.stdenv.cc" --command avr-gcc -mmcu=attiny2313a main.c`
-
-Doesn't fail
-`nix shell ".#pkgsCross.avr.stdenv.cc" --command avr-gcc -mmcu=atmega8 main.c`
-
-https://github.com/NixOS/nixpkgs/pull/220442 fixed this it but was [reverted](https://github.com/NixOS/nixpkgs/pull/295954)
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/334906
+https://github.com/ollama/ollama/blob/main/docs/api.md#pull-a-model

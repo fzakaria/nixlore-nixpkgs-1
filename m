@@ -1,15 +1,15 @@
-From: "ners" <ners@users.noreply.github.com>
+From: "onny" <onny@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] Bump/jetbrains 2024.1.5
-Date: Thu, 15 Aug 2024 07:00:15 +0000
-Message-ID: <332911.c2290782100@nixpkgs.nixlore.dev>
-In-Reply-To: <332911@nixpkgs.nixlore.dev>
-References: <332911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] dokuwiki: 2023-04-04a -> 2023-04-04b
+Date: Thu, 15 Aug 2024 08:19:01 +0000
+Message-ID: <332804.c2290871995@nixpkgs.nixlore.dev>
+In-Reply-To: <332804@nixpkgs.nixlore.dev>
+References: <332804@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332911#issuecomment-2290782100
-X-GitHub-Login: ners
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332804#issuecomment-2290871995
+X-GitHub-Login: onny
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Should we close this in favour of https://github.com/NixOS/nixpkgs/pull/334777?
+@e1mo could you please rebase this PR?

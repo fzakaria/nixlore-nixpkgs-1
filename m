@@ -1,34 +1,54 @@
-From: "jopejoe1" <johannes@joens.email>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] ffmpeg_7: 7.0.1 -> 7.0.2
-Date: Thu, 15 Aug 2024 16:34:55 +0000
-Message-ID: <334902.patch.e0fbd153a7ce@nixpkgs.nixlore.dev>
-In-Reply-To: <334902@nixpkgs.nixlore.dev>
-References: <334902@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/ollama: move `loadModels` script into a separate service
+Date: Thu, 15 Aug 2024 16:39:10 +0000
+Message-ID: <334903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334902/commits/e0fbd153a7ce9e85f1e21446bc61ee5acdb16b8f
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334903
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 41c2a080d04d2af50200be3658fa65548c212889)
----
- pkgs/development/libraries/ffmpeg/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/libraries/ffmpeg/default.nix b/pkgs/development/libraries/ffmpeg/default.nix
-index 01ee5f82fdcd..f7607862c3e5 100644
---- a/pkgs/development/libraries/ffmpeg/default.nix
-+++ b/pkgs/development/libraries/ffmpeg/default.nix
-@@ -32,8 +32,8 @@ let
-   };
- 
-   v7 = {
--    version = "7.0.1";
--    hash = "sha256-HiCT6bvLx4zmJ6ffutoimdz5ENQ55CRF64WBT3HeXMA=";
-+    version = "7.0.2";
-+    hash = "sha256-6bcTxMt0rH/Nso3X7zhrFNkkmWYtxsbUqVQKh25R1Fs=";
-   };
- in
- 
+Due to the large size of models, the script can run for a long time, which can cause timeouts, since the startup phase has a time limit.
+
+`loadModels` was originally introduced in #313606. These changes are in response to [this comment](https://github.com/NixOS/nixpkgs/commit/f6727a9e3ee8365e1af3f94931f113fb0c6d37d6#commitcomment-144864206).
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [x] manually tested service functionality
+  - [x] `nix build -f pkgs/top-level/release.nix release-checks`
+  - [x] `nix build -f default.nix ollama.tests`
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix run nixpkgs#nixpkgs-review -- rev HEAD`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334903
+base-commit: bc927415b419a6eba2c12da6dfbf5aa5ab738923

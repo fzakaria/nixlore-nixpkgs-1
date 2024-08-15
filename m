@@ -1,15 +1,15 @@
-From: "veprbl" <veprbl@users.noreply.github.com>
+From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] root: 6.32.02 -> 6.32.04
-Date: Thu, 15 Aug 2024 01:08:10 +0000
-Message-ID: <334647.merged.1723684090@nixpkgs.nixlore.dev>
-In-Reply-To: <334647@nixpkgs.nixlore.dev>
-References: <334647@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: awscli2
+Date: Thu, 15 Aug 2024 01:09:05 +0000
+Message-ID: <334730.c2290202506@nixpkgs.nixlore.dev>
+In-Reply-To: <334730@nixpkgs.nixlore.dev>
+References: <334730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334647
-X-GitHub-Login: veprbl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334730#issuecomment-2290202506
+X-GitHub-Login: Fuuzetsu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 2939b891c4bde11b49bf6ecd2c4d63c6e8a00667.
+Reverting the commit and trying to build again with the current master does _not_ fix the problem. Presumably some dependency update broke it. I'll try to bisect it down.

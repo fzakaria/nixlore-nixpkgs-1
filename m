@@ -1,35 +1,87 @@
 From: "damhiya" <damhiya@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] maintainers: add damhiya
-Date: Thu, 15 Aug 2024 16:56:40 +0000
-Message-ID: <334904.patch.07ff698a8153@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] coqPackages.Ordinal: init at 0.5.3
+Date: Thu, 15 Aug 2024 16:56:41 +0000
+Message-ID: <334904.patch.096986f8d878@nixpkgs.nixlore.dev>
 In-Reply-To: <334904@nixpkgs.nixlore.dev>
 References: <334904@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334904/commits/07ff698a8153032b1247d5f45276242322a48971
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334904/commits/096986f8d8785d24de390e101b854cd8ebb682b6
 X-GitHub-Login: damhiya
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../manual/release-notes/rl-2411.section.md   |  2 ++
+ .../coq-modules/Ordinal/default.nix           | 35 +++++++++++++++++++
+ pkgs/top-level/coq-packages.nix               |  1 +
+ 3 files changed, 38 insertions(+)
+ create mode 100644 pkgs/development/coq-modules/Ordinal/default.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index 30b6e40d3c19..0f0313d79c04 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -4775,6 +4775,12 @@
-     name = "Dov Alperin";
-     keys = [ { fingerprint = "4EED 5096 B925 86FA 1101  6673 7F2C 07B9 1B52 BB61"; } ];
-   };
-+  damhiya = {
-+    name = "SoonWon Moon";
-+    email = "damhiya@gmail.com";
-+    github = "damhiya";
-+    githubId = 13533446;
+diff --git a/nixos/doc/manual/release-notes/rl-2411.section.md b/nixos/doc/manual/release-notes/rl-2411.section.md
+index 48d96d4e4184..3711d5838513 100644
+--- a/nixos/doc/manual/release-notes/rl-2411.section.md
++++ b/nixos/doc/manual/release-notes/rl-2411.section.md
+@@ -123,6 +123,8 @@
+ 
+ - [Radicle](https://radicle.xyz), an open source, peer-to-peer code collaboration stack built on Git. Available as [services.radicle](#opt-services.radicle.enable).
+ 
++- [Ordinal](https://github.com/snu-sf/Ordinal), A library for ordinal numbers in the Coq proof assistant.
++
+ - [ddns-updater](https://github.com/qdm12/ddns-updater), a service with a WebUI to update DNS records periodically for many providers. Available as [services.ddns-updater](#opt-services.ddns-updater.enable).
+ 
+ - [Immersed](https://immersed.com/), a closed-source coworking platform. Available as [programs.immersed](#opt-programs.immersed.enable).
+diff --git a/pkgs/development/coq-modules/Ordinal/default.nix b/pkgs/development/coq-modules/Ordinal/default.nix
+new file mode 100644
+index 000000000000..1a3571589d61
+--- /dev/null
++++ b/pkgs/development/coq-modules/Ordinal/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  mkCoqDerivation,
++  coq,
++  version ? null,
++}:
++mkCoqDerivation {
++  pname = "Ordinal";
++  owner = "snu-sf";
++  inherit version;
++  defaultVersion =
++    with lib.versions;
++    lib.switch coq.version [
++      {
++        case = range "8.12" "8.18";
++        out = "0.5.3";
++      }
++    ] null;
++  release = {
++    "0.5.3".sha256 = "sha256-Myxwy749ZCBpqia6bf91cMTyJn0nRzXskD7Ue8kc37c=";
++    "0.5.2".sha256 = "sha256-jf16EyLAnKm+42K+gTTHVFJqeOVQfIY2ozbxIs5x5DE=";
++    "0.5.1".sha256 = "sha256-ThJ+jXmtkAd3jElpQZqfzqqc3EfoKY0eMpTHnbrracY=";
++    "0.5.0".sha256 = "sha256-Jq0LnR7TgRVcPqh8Ha6tIIK3KfRUgmzA9EhxeySgPnM=";
 +  };
-   DamienCassou = {
-     email = "damien@cassou.me";
-     github = "DamienCassou";
++  releaseRev = v: "v${v}";
++  installPhase = ''
++    make -f Makefile.coq COQMF_COQLIB=$out/lib/coq/${coq.coq-version}/ install
++  '';
++  meta = {
++    homepage = "https://github.com/snu-sf/Ordinal";
++    description = "Ordinal Numbers in Coq";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ damhiya ];
++  };
++}
+diff --git a/pkgs/top-level/coq-packages.nix b/pkgs/top-level/coq-packages.nix
+index dbee4637a848..53c21ab7e452 100644
+--- a/pkgs/top-level/coq-packages.nix
++++ b/pkgs/top-level/coq-packages.nix
+@@ -131,6 +131,7 @@ let
+       mtac2 = callPackage ../development/coq-modules/mtac2 {};
+       multinomials = callPackage ../development/coq-modules/multinomials {};
+       odd-order = callPackage ../development/coq-modules/odd-order { };
++      Ordinal = callPackage ../development/coq-modules/Ordinal {};
+       paco = callPackage ../development/coq-modules/paco {};
+       paramcoq = callPackage ../development/coq-modules/paramcoq {};
+       parsec = callPackage ../development/coq-modules/parsec {};

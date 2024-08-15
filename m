@@ -1,35 +1,64 @@
 From: "Lenivaya" <danylo.osipchuk@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/3] maintainers: add lenivaya
-Date: Thu, 15 Aug 2024 21:11:13 +0000
-Message-ID: <334959.patch.b271b5102e4d@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/3] qrrs: init at 0.1.10
+Date: Thu, 15 Aug 2024 21:11:14 +0000
+Message-ID: <334959.patch.d3745a6e5f1f@nixpkgs.nixlore.dev>
 In-Reply-To: <334959@nixpkgs.nixlore.dev>
 References: <334959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334959/commits/b271b5102e4d4e8ccadd764ab9f96cf4fbe07c3a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334959/commits/d3745a6e5f1f50081eee41516a35eedeb8659227
 X-GitHub-Login: cureforpain
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- maintainers/maintainer-list.nix | 6 ++++++
- 1 file changed, 6 insertions(+)
+ pkgs/by-name/qr/qrrs/package.nix | 39 ++++++++++++++++++++++++++++++++
+ 1 file changed, 39 insertions(+)
+ create mode 100644 pkgs/by-name/qr/qrrs/package.nix
 
-diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-index a02b6f0be78f..34957e37570b 100644
---- a/maintainers/maintainer-list.nix
-+++ b/maintainers/maintainer-list.nix
-@@ -11495,6 +11495,12 @@
-     githubId = 31388299;
-     name = "Leonardo Eugênio";
-   };
-+  lenivaya = {
-+    name = "Danylo Osipchuk";
-+    email = "danylo.osipchuk@proton.me";
-+    github = "lenivaya";
-+    githubId = 49302467;
+diff --git a/pkgs/by-name/qr/qrrs/package.nix b/pkgs/by-name/qr/qrrs/package.nix
+new file mode 100644
+index 000000000000..cc67cb167352
+--- /dev/null
++++ b/pkgs/by-name/qr/qrrs/package.nix
+@@ -0,0 +1,39 @@
++{
++  lib,
++  fetchFromGitHub,
++  rustPlatform,
++  installShellFiles,
++}:
++rustPlatform.buildRustPackage rec {
++  pname = "qrrs";
++  version = "0.1.10";
++
++  src = fetchFromGitHub {
++    owner = "lenivaya";
++    repo = "qrrs";
++    rev = "v${version}";
++    sha256 = "sha256-L8sqvLbh85b8Ds9EvXNkyGVXm8BF3ejFd8ZH7QoxJdU=";
 +  };
-   leo248 = {
-     github = "leo248";
-     githubId = 95365184;
++
++  cargoHash = "sha256-RLxQ7tG5e3q4vqYJU0eNvvcEnnyNc9R9at0/ACLYJiY=";
++
++  nativeBuildInputs = [ installShellFiles ];
++
++  postInstall = ''
++    installManPage ./man/*.?
++
++
++    installShellCompletion --cmd qrrs \
++      --bash <(cat ./completions/qrrs.bash) \
++      --fish <(cat ./completions/qrrs.fish) \
++      --zsh <(cat ./completions/_qrrs)
++  '';
++
++  meta = with lib; {
++    maintainers = with maintainers; [ philiptaron ];
++    description = "CLI QR code generator and reader written in rust";
++    license = licenses.mit;
++    homepage = "https://github.com/Lenivaya/qrrs";
++    mainProgram = "qrrs";
++  };
++}

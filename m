@@ -1,12 +1,12 @@
 From: "r-ryantm" <r-ryantm@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] ecc: 1.0.12 -> 1.0.27
-Date: Thu, 08 Aug 2024 10:50:45 +0000
-Message-ID: <274222.c2275522490@nixpkgs.nixlore.dev>
+Date: Thu, 15 Aug 2024 06:59:53 +0000
+Message-ID: <274222.c2290781659@nixpkgs.nixlore.dev>
 In-Reply-To: <274222@nixpkgs.nixlore.dev>
 References: <274222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274222#issuecomment-2275522490
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/274222#issuecomment-2290781659
 X-GitHub-Login: r-ryantm
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -23,9 +23,9 @@ meta.homepage for ecc is: https://eunomia.dev
 
 ###### To inspect upstream changes
 
-- [Release on GitHub](https://github.com/eunomia-bpf/eunomia-bpf/releases/tag/v1.0.22)
+- [Release on GitHub](https://github.com/eunomia-bpf/eunomia-bpf/releases/tag/v1.0.26)
 
-- [Compare changes on GitHub](https://github.com/eunomia-bpf/eunomia-bpf/compare/v1.0.12...v1.0.22)
+- [Compare changes on GitHub](https://github.com/eunomia-bpf/eunomia-bpf/compare/v1.0.12...v1.0.26)
 
 ###### Impact
 
@@ -35,8 +35,8 @@ meta.homepage for ecc is: https://eunomia.dev
 
 - built on NixOS
 - The tests defined in `passthru.tests`, if any, passed
-- found 1.0.22 with grep in /nix/store/8xhkdyg8b1wr61byk8vgrbkaspf9hypv-ecc-1.0.22
-- found 1.0.22 in filename of file in /nix/store/8xhkdyg8b1wr61byk8vgrbkaspf9hypv-ecc-1.0.22
+- found 1.0.26 with grep in /nix/store/3h1s6dfbmk9ssf3d14m26q8vxvv0ivh0-ecc-1.0.26
+- found 1.0.26 in filename of file in /nix/store/3h1s6dfbmk9ssf3d14m26q8vxvv0ivh0-ecc-1.0.26
 
 ---
 
@@ -55,7 +55,7 @@ ecc
 
 Either **download from Cachix**:
 ```
-nix-store -r /nix/store/8xhkdyg8b1wr61byk8vgrbkaspf9hypv-ecc-1.0.22 \
+nix-store -r /nix/store/3h1s6dfbmk9ssf3d14m26q8vxvv0ivh0-ecc-1.0.26 \
   --option binary-caches 'https://cache.nixos.org/ https://nix-community.cachix.org/' \
   --option trusted-public-keys '
   nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs=
@@ -67,16 +67,16 @@ For the Cachix download to work, your user must be in the `trusted-users` list o
 
 Or, **build yourself**:
 ```
-nix-build -A ecc https://github.com/r-ryantm/nixpkgs/archive/b80d591892566b461a98f7ea96d890cccfa3bb10.tar.gz
+nix-build -A ecc https://github.com/r-ryantm/nixpkgs/archive/ec672b6c10f053812110baa1303c09a1976c0ad4.tar.gz
 ```
 Or:
 ```
-nix build github:r-ryantm/nixpkgs/b80d591892566b461a98f7ea96d890cccfa3bb10#ecc
+nix build github:r-ryantm/nixpkgs/ec672b6c10f053812110baa1303c09a1976c0ad4#ecc
 ```
 After you've downloaded or built it, look at the files and if there are any, run the binaries:
 ```
-ls -la /nix/store/8xhkdyg8b1wr61byk8vgrbkaspf9hypv-ecc-1.0.22
-ls -la /nix/store/8xhkdyg8b1wr61byk8vgrbkaspf9hypv-ecc-1.0.22/bin
+ls -la /nix/store/3h1s6dfbmk9ssf3d14m26q8vxvv0ivh0-ecc-1.0.26
+ls -la /nix/store/3h1s6dfbmk9ssf3d14m26q8vxvv0ivh0-ecc-1.0.26/bin
 ```
 ---
 

@@ -1,52 +1,49 @@
-From: "Aos Dabbagh" <25783780+aos@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] fix: Update writePython3Bin docs
-Date: Thu, 15 Aug 2024 05:04:38 +0000
-Message-ID: <334776.patch.55e4114fb3e5@nixpkgs.nixlore.dev>
-In-Reply-To: <334776@nixpkgs.nixlore.dev>
-References: <334776@nixpkgs.nixlore.dev>
+Subject: [PATCH 00/11] Bump jetbrains 2024.2
+Date: Thu, 15 Aug 2024 05:08:56 +0000
+Message-ID: <334777@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334776/commits/55e4114fb3e5bf2cec25d488159cebd4ca44e5c7
-X-GitHub-Login: aos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334777
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Was trying out the recommended example for `writePython3Bin` and it
-failed with:
-```
-Traceback (most recent call last):
-  File "/nix/store/gcmhfm7mslpndjasfhvs66f1ca24vxim-test_py3/bin/test_py3", line 4, in <module>
-    y = yaml.load("""
-TypeError: load() missing 1 required positional argument: 'Loader'
-```
+## Description of changes
 
-Looks like `yaml.load(input)` was deprecated in 5.1: https://msg.pyyaml.org/load
+Bump JetBrains to 2024.2
 
-`nixos-24.05` uses `6.0.1` so we're in the clear.
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/build-support/writers/scripts.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/build-support/writers/scripts.nix b/pkgs/build-support/writers/scripts.nix
-index bceac1b0c959..edc61403dfa7 100644
---- a/pkgs/build-support/writers/scripts.nix
-+++ b/pkgs/build-support/writers/scripts.nix
-@@ -597,7 +597,7 @@ rec {
-   # writePython3 "test_python3" { libraries = [ pkgs.python3Packages.pyyaml ]; } ''
-   #   import yaml
-   #
--  #   y = yaml.load("""
-+  #   y = yaml.safe_load("""
-   #     - test: success
-   #   """)
-   #   print(y[0]['test'])
-@@ -615,7 +615,7 @@ rec {
-   # writePyPy3 "test_pypy3" { libraries = [ pkgs.pypy3Packages.pyyaml ]; } ''
-   #   import yaml
-   #
--  #   y = yaml.load("""
-+  #   y = yaml.safe_load("""
-   #     - test: success
-   #   """)
-   #   print(y[0]['test'])
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334777
+base-commit: 06af25f034f062b52b5c6bb3f28fea537a33ee47

@@ -1,15 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] cargo-tauri: 1.7.1 -> 2.0.0-rc.2
-Date: Thu, 15 Aug 2024 05:47:53 +0000
-Message-ID: <334771.merged.1723700873@nixpkgs.nixlore.dev>
-In-Reply-To: <334771@nixpkgs.nixlore.dev>
-References: <334771@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.dvc-data: 3.16.0 -> 3.16.3
+Date: Thu, 15 Aug 2024 05:48:11 +0000
+Message-ID: <334567.r2239748757@nixpkgs.nixlore.dev>
+In-Reply-To: <334567@nixpkgs.nixlore.dev>
+References: <334567@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334771
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334567#pullrequestreview-2239748757
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 89231df34698d10cc3cca75021e20eca4f30e868.
+Approved.
+
+Change looks good to me.
+
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

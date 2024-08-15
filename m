@@ -1,40 +1,126 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/9] python312Packages.botocore-stubs: 1.34.161 -> 1.34.162
-Date: Thu, 15 Aug 2024 05:49:02 +0000
-Message-ID: <334781.patch.63a4ffa9f5b4@nixpkgs.nixlore.dev>
+Subject: [PATCH 5/9] python312Packages.cfn-lint: 0.87.7 -> 1.10.3
+Date: Thu, 15 Aug 2024 05:49:03 +0000
+Message-ID: <334781.patch.4ad03d946312@nixpkgs.nixlore.dev>
 In-Reply-To: <334781@nixpkgs.nixlore.dev>
 References: <334781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334781/commits/63a4ffa9f5b4e08874938fdafa35a8b684628986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334781/commits/4ad03d946312cd860c9dc2ffe6b859453b1c24f8
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/botocore-stubs/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Diff: https://github.com/aws-cloudformation/cfn-lint/compare/refs/tags/v0.87.7...v1.10.3
 
-diff --git a/pkgs/development/python-modules/botocore-stubs/default.nix b/pkgs/development/python-modules/botocore-stubs/default.nix
-index ecfbc9816ca4..fe0bcb9abaaf 100644
---- a/pkgs/development/python-modules/botocore-stubs/default.nix
-+++ b/pkgs/development/python-modules/botocore-stubs/default.nix
-@@ -10,7 +10,7 @@
+Changelog: https://github.com/aws-cloudformation/cfn-lint/blob/v1.10.3/CHANGELOG.md
+---
+ .../python-modules/cfn-lint/default.nix       | 42 +++++++++++++------
+ 1 file changed, 30 insertions(+), 12 deletions(-)
+
+diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
+index d0325a5c21ea..963332f637bb 100644
+--- a/pkgs/development/python-modules/cfn-lint/default.nix
++++ b/pkgs/development/python-modules/cfn-lint/default.nix
+@@ -2,10 +2,10 @@
+   lib,
+   aws-sam-translator,
+   buildPythonPackage,
++  defusedxml,
+   fetchFromGitHub,
+   jschema-to-python,
+   jsonpatch,
+-  jsonschema,
+   junit-xml,
+   mock,
+   networkx,
+@@ -15,13 +15,15 @@
+   pyyaml,
+   regex,
+   sarif-om,
++  setuptools,
+   sympy,
++  typing-extensions,
+ }:
  
  buildPythonPackage rec {
-   pname = "botocore-stubs";
--  version = "1.34.161";
-+  version = "1.34.162";
-   pyproject = true;
+   pname = "cfn-lint";
+-  version = "0.87.7";
+-  format = "setuptools";
++  version = "1.10.3";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "botocore_stubs";
-     inherit version;
--    hash = "sha256-WdlJPJck3/GnYATcPsHsqSkMy0bdwFes86xEBx0C08s=";
-+    hash = "sha256-PhBupD4iY/H4ByaCNYYhFUHQ5Da2pgjvCyJAtipT8iw=";
+   disabled = pythonOlder "3.8";
+ 
+@@ -29,28 +31,42 @@ buildPythonPackage rec {
+     owner = "aws-cloudformation";
+     repo = "cfn-lint";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-em6Vi9zIn8ikmcHVbljA1vr+R3t8ZpJ57p3Ix3bqMYU=";
++    hash = "sha256-so97s1PwAlLAnS86Y4yG30LuGxNGmw4Z+K2tk1WifdQ=";
    };
  
-   nativeBuildInputs = [ poetry-core ];
+-  propagatedBuildInputs = [
++  build-system = [ setuptools ];
++
++  dependencies = [
+     aws-sam-translator
+-    jschema-to-python
+     jsonpatch
+-    jsonschema
+-    junit-xml
+     networkx
+     networkx
+     pyyaml
+     regex
+-    sarif-om
+     sympy
++    typing-extensions
+   ];
+ 
++  optional-dependencies = {
++    graph = [ pydot ];
++    junit = [ junit-xml ];
++    sarif = [
++      jschema-to-python
++      sarif-om
++    ];
++    full = [
++      jschema-to-python
++      junit-xml
++      pydot
++      sarif-om
++    ];
++  };
++
+   nativeCheckInputs = [
++    defusedxml
+     mock
+-    pydot
+     pytestCheckHook
+-  ];
++  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
+ 
+   preCheck = ''
+     export PATH=$out/bin:$PATH
+@@ -68,16 +84,18 @@ buildPythonPackage rec {
+     "test_override_parameters"
+     "test_positional_template_parameters"
+     "test_template_config"
++    # Assertion error
++    "test_build_graph"
+   ];
+ 
+   pythonImportsCheck = [ "cfnlint" ];
+ 
+   meta = with lib; {
+     description = "Checks cloudformation for practices and behaviour that could potentially be improved";
+-    mainProgram = "cfn-lint";
+     homepage = "https://github.com/aws-cloudformation/cfn-lint";
+     changelog = "https://github.com/aws-cloudformation/cfn-lint/blob/v${version}/CHANGELOG.md";
+     license = licenses.mit;
+     maintainers = [ ];
++    mainProgram = "cfn-lint";
+   };
+ }

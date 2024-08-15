@@ -1,28 +1,19 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] doomretro: 5.4 -> 5.5.1
-Date: Thu, 15 Aug 2024 05:49:20 +0000
-Message-ID: <334752.c2290701468@nixpkgs.nixlore.dev>
-In-Reply-To: <334752@nixpkgs.nixlore.dev>
-References: <334752@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiosonic: 0.20.1 -> 0.21.0
+Date: Thu, 15 Aug 2024 05:51:22 +0000
+Message-ID: <334757.r2239752873@nixpkgs.nixlore.dev>
+In-Reply-To: <334757@nixpkgs.nixlore.dev>
+References: <334757@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334752#issuecomment-2290701468
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334757#pullrequestreview-2239752873
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334752` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package failed to build:
+Change looks good to me.
 
-- doomretro
-
-Logs:
-```
- 37%] Building C object CMakeFiles/doomretro.dir/src/m_font.c.o
-/tmp/nix-build-doomretro-5.5.1.drv-0/source/src/m_config.c:608:25: error: use of undeclared identi>
-    { "adaptive",       vid_vsync_adaptive,    VSYNCVALUEALIAS     },
-                        ^
-[ 38%] Building C object CMakeFiles/doomretro.dir/src/m_menu.c.o
-```
+Reviewed-by: fabaff <fabaff@users.noreply.github.com>

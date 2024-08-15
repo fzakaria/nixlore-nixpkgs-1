@@ -1,41 +1,90 @@
-From: "Maximilian Bosch" <maximilian@mbosch.me>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] neovim-unwrapped: use outputChecks
-Date: Thu, 15 Aug 2024 17:41:18 +0000
-Message-ID: <334915.patch.8b5518ea2293@nixpkgs.nixlore.dev>
-In-Reply-To: <334915@nixpkgs.nixlore.dev>
-References: <334915@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsCross.gnu64.procmail
+Date: Thu, 15 Aug 2024 17:43:23 +0000
+Message-ID: <334916@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334915/commits/8b5518ea22939fb1c3517ae68d4dde7871f89fa4
-X-GitHub-Login: Ma27
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334916
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`disallowedRequisites` and friends will be ignored if `__structuredAttrs`
-is used. In Nix versions <2.24 and Lix <2.91 this happens silently, in
-newer versions a warning is printed.
+### Steps To Reproduce
 
-The solution is to use outputChecks.
+Steps to reproduce the behavior:
+1. build `pkgsCross.gnu64.procmail` on aarch64
+
+### Build log
+```
+Proceeding with kernel-locking-support tests in the background
+Testing for const
+Testing for volatile
+Testing for prototypes
+Testing for enum
+Checking for POSIX and ANSI/ISO system include files
+Checking for network/comsat/biff support
+Testing for void*, size_t, off_t, pid_t, time_t, mode_t, uid_t & gid_t
+Checking realloc implementation
+Sorry, repeatedly reallocing is inefficient
+Testing for WIFEXITED(), WIFSTOPPED(), WEXITSTATUS() & WSIGTERM()
+Testing for various struct passwd members
+Testing for memmove, strchr, strpbrk, strcspn, strtol, strstr,
+	rename, setrgid, setegid, pow, opendir, mkdir, waitpid, fsync,
+	ftruncate, strtod, strncasecmp, strerror, strlcat,
+	memset, bzero, and _exit
+Determining the maximum number of 16 byte arguments execv() takes
+Whoeaaa!  This actually can't happen.
+You have a look and see if you detect anything uncanny:
+*******************************************************
+_autotst.c: In function 'main':
+_autotst.c:110:9: warning: ignoring return value of 'setgid' declared with attribute 'warn_unused_result' [-Wunused-result]
+  110 |       { setgid(2);
+      |         ^~~~~~~~~
+_autotst.c:114:12: warning: ignoring return value of 'setuid' declared with attribute 'warn_unused_result' [-Wunused-result]
+  114 |          { setuid(2);
+      |            ^~~~~~~~~
+_autotst.c:127:12: warning: ignoring return value of 'setegid' declared with attribute 'warn_unused_result' [-Wunused-result]
+  127 |          { setegid(groups[i]);
+      |            ^~~~~~~~~~~~~~~~~~
+_autotst.c:145:6: warning: ignoring return value of 'chown' declared with attribute 'warn_unused_result' [-Wunused-result]
+  145 |      chown(argv[1],2,getegid());setuid(2);     /* adjust the directory first */
+      |      ^~~~~~~~~~~~~~~~~~~~~~~~~~
+_autotst.c:145:33: warning: ignoring return value of 'setuid' declared with attribute 'warn_unused_result' [-Wunused-result]
+  145 |      chown(argv[1],2,getegid());setuid(2);     /* adjust the directory first */
+      |                                 ^~~~~~~~~
+*******************************************************
+I suggest you take a look at the definition of LDFLAGS*
+in the Makefile before you try make again.
+make[1]: *** [Makefile:124: ../autoconf.h] Error 1
+make[1]: Leaving directory '/build/procmail-3.24/src'
+make: *** [Makefile:155: autoconf.h] Error 2
+```
+### Additional context
+
+Looks to be similar to #306096
+
+### Notify maintainers
+
+@gebner
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"aarch64-linux"`
+ - host os: `Linux 6.8.12, NixOS, 24.05 (Uakari), 24.05.20240719.0c53b6b`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - nixpkgs: `/nix/store/qszplw617r895nbcprgyj139c9a3r0xs-source`
+```
 ---
- pkgs/by-name/ne/neovim-unwrapped/package.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/by-name/ne/neovim-unwrapped/package.nix b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-index b40ffac4a3a6..1b57a31ae15f 100644
---- a/pkgs/by-name/ne/neovim-unwrapped/package.nix
-+++ b/pkgs/by-name/ne/neovim-unwrapped/package.nix
-@@ -147,7 +147,12 @@ in {
-       find "$out" -type f -exec remove-references-to -t ${stdenv.cc} '{}' +
-     '';
-     # check that the above patching actually works
--    disallowedRequisites = [ stdenv.cc ] ++ lib.optional (lua != codegenLua) codegenLua;
-+    outputChecks = let
-+      disallowedRequisites = [ stdenv.cc ] ++ lib.optional (lua != codegenLua) codegenLua;
-+    in {
-+      out = { inherit disallowedRequisites; };
-+      debug = { inherit disallowedRequisites; };
-+    };
- 
-     cmakeFlagsArray = [
-       # Don't use downloaded dependencies. At the end of the configurePhase one
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334916

@@ -1,59 +1,49 @@
-From: "Sebastian Sellmeier" <mail@sebastian-sellmeier.de>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] sysdig: 0.38.0 -> 0.38.1
-Date: Thu, 15 Aug 2024 03:30:07 +0000
-Message-ID: <334763.patch.5e08a406ac1a@nixpkgs.nixlore.dev>
-In-Reply-To: <334763@nixpkgs.nixlore.dev>
-References: <334763@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] av1an: fix building against rust 1.80.0
+Date: Thu, 15 Aug 2024 03:31:35 +0000
+Message-ID: <334764@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334763/commits/5e08a406ac1a367f349c759248ccf6fd6100705c
-X-GitHub-Login: rhendric
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334764
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 5947fd237644a0413a555b3067f074e99e9260eb)
----
- pkgs/os-specific/linux/sysdig/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/sysdig/default.nix b/pkgs/os-specific/linux/sysdig/default.nix
-index 606a56e7cab2..0b22cb5c5e2a 100644
---- a/pkgs/os-specific/linux/sysdig/default.nix
-+++ b/pkgs/os-specific/linux/sysdig/default.nix
-@@ -4,7 +4,7 @@
- , fetchurl }:
- 
- let
--  # Compare with https://github.com/draios/sysdig/blob/0.38.0/cmake/modules/falcosecurity-libs.cmake
-+  # Compare with https://github.com/draios/sysdig/blob/0.38.1/cmake/modules/falcosecurity-libs.cmake
-   libsRev = "0.17.2";
-   libsHash = "sha256-BTLXtdU7GjOJReaycHvXkSd2vtybnCn0rTR7OEsvaMQ=";
- 
-@@ -16,7 +16,7 @@ let
-     hash = "sha256-wvFdjsDtKH7CpbEpQjzWtLC4RVOU9+D2rSK0Xo1cJqo=";
-   };
- 
--  # https://github.com/draios/sysdig/blob/0.38.0/cmake/modules/driver.cmake
-+  # https://github.com/draios/sysdig/blob/0.38.1/cmake/modules/driver.cmake
-   driver = fetchFromGitHub {
-     owner = "falcosecurity";
-     repo = "libs";
-@@ -31,7 +31,7 @@ let
-     hash = "sha256-VI/tOSXs5OcEDehSqICF3apmSnwe4QCmbkHz+DGH4uM=";
-   };
- 
--  version = "0.38.0";
-+  version = "0.38.1";
- in stdenv.mkDerivation {
-   pname = "sysdig";
-   inherit version;
-@@ -40,7 +40,7 @@ in stdenv.mkDerivation {
-     owner = "draios";
-     repo = "sysdig";
-     rev = version;
--    hash = "sha256-y6WArSz57w8vb3A3nHT37G6D8++6en2jQfeIS4YCD9U=";
-+    hash = "sha256-oufRTr5TFdpF50pmem2L3bBFIfwxCR8f1xi0A328iHo=";
-   };
- 
-   nativeBuildInputs = [ cmake perl installShellFiles pkg-config ];
+A part of #332957. Only bumps the `time` crate
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334764
+base-commit: 1ad352fd9ea96cebc7862782fa8d0d295c68ff15

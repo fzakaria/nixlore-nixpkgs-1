@@ -1,52 +1,91 @@
-From: "VuiMuich" <VuiMuich@users.noreply.github.com>
+From: "VuiMuich" <vuimuich@quantentunnel.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] termusic: 0.9.0 -> 0.9.1, fix build
-Date: Thu, 15 Aug 2024 13:26:38 +0000
-Message-ID: <334860@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] termusic: fix build
+Date: Thu, 15 Aug 2024 13:26:39 +0000
+Message-ID: <334860.patch.dee904be966f@nixpkgs.nixlore.dev>
+In-Reply-To: <334860@nixpkgs.nixlore.dev>
+References: <334860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334860
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334860/commits/dee904be966f65478ab1d05e7ef985161911b4ab
 X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix build issues with rust `1.80.0` and contribute to:
-#332957
-
-*Marked as draft until it is clear if upstream is quick to release an version bump to get their fix released, see this https://github.com/tramhao/termusic/issues/358
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/termusic/default.nix | 27 +++++++++++++++++---
+ 1 file changed, 23 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334860
-base-commit: 6a5b725f7cc3217b038b558624a08fc235dda3bc
+diff --git a/pkgs/applications/audio/termusic/default.nix b/pkgs/applications/audio/termusic/default.nix
+index c36240558b72..c6048ed1e7fe 100644
+--- a/pkgs/applications/audio/termusic/default.nix
++++ b/pkgs/applications/audio/termusic/default.nix
+@@ -6,11 +6,13 @@
+ , dbus
+ , Foundation
+ , fetchFromGitHub
++, fetchpatch
+ , glib
+ , gst_all_1
+ , IOKit
+ , lib
+ , MediaPlayer
++, mpv-unwrapped
+ , openssl
+ , pkg-config
+ , protobuf
+@@ -22,26 +24,42 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "termusic";
+-  version = "0.9.0";
++  version = "0.9.1";
+ 
+   src = fetchFromGitHub {
+     owner = "tramhao";
+     repo = "termusic";
+     rev = "v${version}";
+-    hash = "sha256-FOFZg32hrWpKVsjkMDkiqah7jmUZw0HRWGqOvsN0t8Q=";
++    hash = "sha256-aEkg1j6R86QGn21HBimtZwmjmW1K9Wo+67G4DlpY960=";
+   };
+ 
++  cargoPatches = [
++    # both following patches can be removed with the follow up release to 0.9.1 as they are cherry-picked from `termusic/master` branch
++    # fix build issue with 0.9.1 release and vendoring producing wrong hash for soundtouch-ffi
++    (fetchpatch {
++      url = "https://github.com/tramhao/termusic/commit/211fc3fe008932d052d31d3b836e8a80eade3cfe.patch";
++      hash = "sha256-11kSI28YonoTe5W31+R76lGhNiN1ZLAg94FrfYiZUAY=";
++    })
++    # fix a bug through previous patch
++    (fetchpatch {
++      url = "https://github.com/tramhao/termusic/commit/2a40b2f366dfa5c1f008c79a3ff5c1bbf53fe10f.patch";
++      hash = "sha256-b7CJ5SqxrU1Jr4GDaJe9sFutDHMqIQxGhXbBFGB6y84=";
++    })
++  ];
++
+   postPatch = ''
+     pushd $cargoDepsCopy/stream-download
+     oldHash=$(sha256sum src/lib.rs | cut -d " " -f 1)
+     substituteInPlace $cargoDepsCopy/stream-download/src/lib.rs \
+       --replace-warn '#![doc = include_str!("../README.md")]' ""
+     substituteInPlace .cargo-checksum.json \
+-      --replace $oldHash $(sha256sum src/lib.rs | cut -d " " -f 1)
++      --replace-warn $oldHash $(sha256sum src/lib.rs | cut -d " " -f 1)
+     popd
+   '';
+ 
+-  cargoHash = "sha256-r5FOl3Bp3GYhOhvWj/y6FXsuG2wvuFcMcYKBzVBVqiM=";
++  cargoHash = "sha256-4PprZdTIcYa8y7FwQVrG0ZBg7N/Xe6HDt/z6ZmaHd5Y=";
++
++  useNextest = true;
+ 
+   nativeBuildInputs = [
+     pkg-config
+@@ -53,6 +71,7 @@ rustPlatform.buildRustPackage rec {
+     dbus
+     glib
+     gst_all_1.gstreamer
++    mpv-unwrapped
+     openssl
+     sqlite
+   ] ++ lib.optionals stdenv.isDarwin [

@@ -1,15 +1,24 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bubblewrap: 0.9.0 -> 0.10.0
-Date: Thu, 15 Aug 2024 00:47:16 +0000
-Message-ID: <334728.c2290169094@nixpkgs.nixlore.dev>
-In-Reply-To: <334728@nixpkgs.nixlore.dev>
-References: <334728@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bitwarden-directory-connector: fix missing distutils
+Date: Thu, 15 Aug 2024 00:48:53 +0000
+Message-ID: <334601.rc1717683150@nixpkgs.nixlore.dev>
+In-Reply-To: <334601.rc1716957999@nixpkgs.nixlore.dev>
+References: <334601@nixpkgs.nixlore.dev> <334601.rc1716957999@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334728#issuecomment-2290169094
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334601#discussion_r1717683150
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-included in https://github.com/NixOS/nixpkgs/pull/334701
+> diff --git a/pkgs/tools/security/bitwarden-directory-connector/default.nix b/pkgs/tools/security/bitwarden-directory-connector/default.nix
+> @@ -44,7 +44,8 @@ let
+>      ];
+>  
+>      nativeBuildInputs = [
+> -      python3
+> +      # gyp from node_modules wants to import distutils
+> +      python311
+
+Because then it'll probably work with Python 3.12.

@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.playwrightcapture: 1.25.11 -> 1.25.12
-Date: Thu, 15 Aug 2024 13:43:04 +0000
-Message-ID: <334788.merged.1723729384@nixpkgs.nixlore.dev>
-In-Reply-To: <334788@nixpkgs.nixlore.dev>
-References: <334788@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyclopts: 2.9.5 -> 2.9.6
+Date: Thu, 15 Aug 2024 13:43:24 +0000
+Message-ID: <334786.r2240424768@nixpkgs.nixlore.dev>
+In-Reply-To: <334786@nixpkgs.nixlore.dev>
+References: <334786@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334788
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334786#pullrequestreview-2240424768
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 992fa540d9cd89e9507d2231ee760a72fbd7f719.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

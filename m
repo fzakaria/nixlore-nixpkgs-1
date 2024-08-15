@@ -1,15 +1,15 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.schwifty: 2024.6.1 -> 2024.8.1
-Date: Thu, 15 Aug 2024 06:41:20 +0000
-Message-ID: <334437.merged.1723704080@nixpkgs.nixlore.dev>
-In-Reply-To: <334437@nixpkgs.nixlore.dev>
-References: <334437@nixpkgs.nixlore.dev>
+Subject: Re: github-desktop: cannot find vscode installation
+Date: Thu, 15 Aug 2024 06:43:13 +0000
+Message-ID: <334253.c2290765454@nixpkgs.nixlore.dev>
+In-Reply-To: <334253@nixpkgs.nixlore.dev>
+References: <334253@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334437
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334253#issuecomment-2290765454
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 110af0b640a5124229ddd5c4870cefb3d6fc4554.
+i cannot reproduce it, strange..

@@ -1,29 +1,20 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] rustPlatform: improve composability when the other builder defines a phase
-Date: Wed, 14 Aug 2024 22:58:51 +0000
-Message-ID: <334476.rc1717641276@nixpkgs.nixlore.dev>
-In-Reply-To: <334476.rc1716165543@nixpkgs.nixlore.dev>
-References: <334476@nixpkgs.nixlore.dev> <334476.rc1716165543@nixpkgs.nixlore.dev>
+Subject: Re: Monero
+Date: Thu, 15 Aug 2024 00:28:05 +0000
+Message-ID: <334345.c2290149281@nixpkgs.nixlore.dev>
+In-Reply-To: <334345@nixpkgs.nixlore.dev>
+References: <334345@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334476#discussion_r1717641276
-X-GitHub-Login: AndersonTorres
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334345#issuecomment-2290149281
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/package.nix
-> @@ -1,34 +1,116 @@
-> [...]
-> +    runHook preInstall
-> +
-> +    archive="$NIX_BUILD_TOP/packages/$ename-$melpaVersion.el"
-> +    if [ ! -f "$archive" ]; then
-> +        archive="$NIX_BUILD_TOP/packages/$ename-$melpaVersion.tar"
-> +    fi
-> +
-> +    echo "add the dynamic module to the package tarball because it is needed for compilation"
-
-They were merged into Staging a week ago: https://github.com/NixOS/nixpkgs/pull/331560
-
-And were injected on Master yesterday: https://github.com/NixOS/nixpkgs/pull/332764
+did you try this?
+```
+extraConfig = ''
+  confirm-external-bind=1
+'';
+```

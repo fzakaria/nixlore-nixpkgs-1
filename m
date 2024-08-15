@@ -1,38 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.gradio: 4.40.0 -> 4.41.0
-Date: Thu, 15 Aug 2024 06:13:21 +0000
-Message-ID: <334719.c2290739077@nixpkgs.nixlore.dev>
-In-Reply-To: <334719@nixpkgs.nixlore.dev>
-References: <334719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.tencentcloud-sdk-python: 3.0.1211 -> 3.0.1212
+Date: Thu, 15 Aug 2024 06:13:56 +0000
+Message-ID: <334779.c2290739492@nixpkgs.nixlore.dev>
+In-Reply-To: <334779@nixpkgs.nixlore.dev>
+References: <334779@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334719#issuecomment-2290739077
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334779#issuecomment-2290739492
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334719` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 334779` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-  2 packages marked as broken and skipped:
+  4 packages built:
 
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
-
-  4 packages failed to build:
-
-- python311Packages.gradio
-- python311Packages.gradio.dist
-- python312Packages.gradio
-- python312Packages.gradio.dist
-
-  8 packages built:
-
-- python311Packages.gradio-client
-- python311Packages.gradio-client.dist
-- python311Packages.gradio-pdf
-- python311Packages.gradio-pdf.dist
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
+- python311Packages.tencentcloud-sdk-python
+- python311Packages.tencentcloud-sdk-python.dist
+- python312Packages.tencentcloud-sdk-python
+- python312Packages.tencentcloud-sdk-python.dist

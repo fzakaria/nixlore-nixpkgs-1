@@ -1,21 +1,15 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fishnet: 2.7.1 -> 2.9.3
-Date: Thu, 15 Aug 2024 21:11:02 +0000
-Message-ID: <334214.r2241342595@nixpkgs.nixlore.dev>
-In-Reply-To: <334214@nixpkgs.nixlore.dev>
-References: <334214@nixpkgs.nixlore.dev>
+Subject: Re: `everest-mons`: Missing dependency
+Date: Thu, 15 Aug 2024 21:12:21 +0000
+Message-ID: <334434.c2292268551@nixpkgs.nixlore.dev>
+In-Reply-To: <334434@nixpkgs.nixlore.dev>
+References: <334434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334214#pullrequestreview-2241342595
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334434#issuecomment-2292268551
+X-GitHub-Login: UlyssesZh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-Hi, as per the contributing guidelines - commit conventions please drop the "update" word from the package name on the commit message/pr.
-
-"fishnet update: 2.7.1 -> 2.9.3" should be "fishnet: 2.7.1 -> 2.9.3"
-
-https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#commit-conventions
+If the user already has nix-ld installed, simply adding libicu to `NIX_LD_LIBRARY_PATH` should work. However, this requires nix-ld anyway, so it cannot be considered a good solution.

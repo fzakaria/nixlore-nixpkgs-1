@@ -1,17 +1,27 @@
-From: "Scrumplex" <Scrumplex@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] skrive: init at 0.10.0
-Date: Fri, 02 Aug 2024 08:32:17 +0000
-Message-ID: <285894.r2215010406@nixpkgs.nixlore.dev>
-In-Reply-To: <285894@nixpkgs.nixlore.dev>
-References: <285894@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] godot4-mono: init at 4.2.1
+Date: Thu, 15 Aug 2024 12:53:21 +0000
+Message-ID: <285941.rc1718361735@nixpkgs.nixlore.dev>
+In-Reply-To: <285941.patch.c5a292736465@nixpkgs.nixlore.dev>
+References: <285941@nixpkgs.nixlore.dev> <285941.patch.c5a292736465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285894#pullrequestreview-2215010406
-X-GitHub-Login: Scrumplex
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/285941#discussion_r1718361735
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/tools/godot/4/mono/default.nix b/pkgs/development/tools/godot/4/mono/default.nix
+> @@ -0,0 +1,208 @@
+> [...]
+> +    echo "Building Assemblies"
+> +    scons p=${withPlatform} target=${withTarget} precision=${withPrecision} module_mono_enabled=yes mono_glue=yes
+> +
+> +    echo "Building C#/.NET Assemblies"
+> +    python modules/mono/build_scripts/build_assemblies.py --godot-output-dir bin --precision=${withPrecision}
+> +    '';
+> +
+> +  installPhase = ''
 
-Reviewed-by: Scrumplex <Scrumplex@users.noreply.github.com>
+runHooks are missing

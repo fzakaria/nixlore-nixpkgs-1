@@ -1,27 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.13.0 -> 0.18.2
-Date: Thu, 15 Aug 2024 16:01:28 +0000
-Message-ID: <334854.rc1718617671@nixpkgs.nixlore.dev>
-In-Reply-To: <334854.rc1718617003@nixpkgs.nixlore.dev>
-References: <334854@nixpkgs.nixlore.dev> <334854.rc1718617003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] k3s_1_28: 1.28.11+k3s2 -> 1.28.12+k3s1
+Date: Thu, 15 Aug 2024 16:01:43 +0000
+Message-ID: <334630.c2291603305@nixpkgs.nixlore.dev>
+In-Reply-To: <334630@nixpkgs.nixlore.dev>
+References: <334630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334854#discussion_r1718617671
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334630#issuecomment-2291603305
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
-> @@ -18,113 +19,130 @@
-> [...]
-> +    dir = "${src}";
-> +    sha256 = "sha256-e4mlaJehWBymYxJGgnbuCObVlqMlQSilZ8FljG9zPHY=";
-> +  };
-> +in
-> +(makeRustPlatform {
-> +  cargo = rust;
-> +  rustc = rust;
-> +}).buildRustPackage
+Thanks for the fix.
+The fix commit should precede the package bump to avoid false positives when bisecting.
+Then, a rebase to master as usual would be good.
+Still, LGTM. (I want to merge this, I just need to reverse the commits.)
 
-Actually, you _can't_ use fenix in Nixpkgs like this.  It's IFD, which is not allowed by Hydra.
+I did try doing it myself:
+![image](https://github.com/user-attachments/assets/488e7575-fa6c-43f0-b172-9b4768701aed)

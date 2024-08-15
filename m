@@ -1,43 +1,19 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pikepdf: 9.1.0 -> 9.1.1
-Date: Thu, 15 Aug 2024 15:20:52 +0000
-Message-ID: <334886.patch.9fa6d793dd06@nixpkgs.nixlore.dev>
-In-Reply-To: <334886@nixpkgs.nixlore.dev>
-References: <334886@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] grafana: 10.4.6 -> 10.4.7, fix CVE-2024-6837
+Date: Thu, 15 Aug 2024 15:21:27 +0000
+Message-ID: <334851.r2240637954@nixpkgs.nixlore.dev>
+In-Reply-To: <334851@nixpkgs.nixlore.dev>
+References: <334851@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334886/commits/9fa6d793dd061878784be4c3fa2ad7cb12c5cdab
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334851#pullrequestreview-2240637954
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pikepdf/pikepdf/compare/v9.1.0...v9.1.1
+Approved.
 
-Changelog: https://github.com/pikepdf/pikepdf/blob/v9.1.1/docs/releasenotes/version9.rst
----
- pkgs/development/python-modules/pikepdf/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Build and start on Linux aarch64 and x86_64
 
-diff --git a/pkgs/development/python-modules/pikepdf/default.nix b/pkgs/development/python-modules/pikepdf/default.nix
-index fc105cbe0aa7..2f3ace4dd7e5 100644
---- a/pkgs/development/python-modules/pikepdf/default.nix
-+++ b/pkgs/development/python-modules/pikepdf/default.nix
-@@ -25,7 +25,7 @@
- 
- buildPythonPackage rec {
-   pname = "pikepdf";
--  version = "9.1.0";
-+  version = "9.1.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -40,7 +40,7 @@ buildPythonPackage rec {
-     postFetch = ''
-       rm "$out/.git_archival.txt"
-     '';
--    hash = "sha256-rcL4kwF8aBHy/sxZiQsQGvN3i1geiPFyrv8nRSXUZSA=";
-+    hash = "sha256-++je4tKnXr504Yl9VBH9dc9fycDrMstRN5hu4s/oe9w=";
-   };
- 
-   patches = [
+Reviewed-by: LeSuisse <LeSuisse@users.noreply.github.com>

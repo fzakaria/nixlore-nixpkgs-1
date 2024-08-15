@@ -1,46 +1,49 @@
-From: "Bobby Rong" <rjl931189261@126.com>
+From: "rhendric" <rhendric@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?[PATCH_1/1]_webkitgtk:_2.44.2_=E2=86=92_2.44.3?=
-Date: Thu, 15 Aug 2024 03:23:50 +0000
-Message-ID: <334762.patch.eedf38647a58@nixpkgs.nixlore.dev>
-In-Reply-To: <334762@nixpkgs.nixlore.dev>
-References: <334762@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] sysdig: 0.37.1 -> 0.38.1 [24.05]
+Date: Thu, 15 Aug 2024 03:30:03 +0000
+Message-ID: <334763@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334762/commits/eedf38647a582405e81e5cf1ee7f0da286cc4c39
-X-GitHub-Login: bobby285271
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334763
+X-GitHub-Login: rhendric
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/security/WSA-2024-0004.html
-https://webkitgtk.org/2024/08/13/webkitgtk2.44.3-released.html
-https://github.com/WebKit/WebKit/compare/webkitgtk-2.44.2...webkitgtk-2.44.3
+## Description of changes
 
-CVE-2024-40776, CVE-2024-40779, CVE-2024-40780, CVE-2024-40782,
-CVE-2024-40785, CVE-2024-40789, CVE-2024-40794, CVE-2024-4558
+#329233 is still an issue on the release branch, which now has some 6.10 kernels. This cherry-picks #329418 (and precursors #326600 and #321770) in order to fix it.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/libraries/webkitgtk/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/libraries/webkitgtk/default.nix b/pkgs/development/libraries/webkitgtk/default.nix
-index b1fb3231a2b6..2a045b245e86 100644
---- a/pkgs/development/libraries/webkitgtk/default.nix
-+++ b/pkgs/development/libraries/webkitgtk/default.nix
-@@ -72,7 +72,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "webkitgtk";
--  version = "2.44.2";
-+  version = "2.44.3";
-   name = "${finalAttrs.pname}-${finalAttrs.version}+abi=${if lib.versionAtLeast gtk3.version "4.0" then "6.0" else "4.${if lib.versions.major libsoup.version == "2" then "0" else "1"}"}";
- 
-   outputs = [ "out" "dev" "devdoc" ];
-@@ -83,7 +83,7 @@ stdenv.mkDerivation (finalAttrs: {
- 
-   src = fetchurl {
-     url = "https://webkitgtk.org/releases/webkitgtk-${finalAttrs.version}.tar.xz";
--    hash = "sha256-Uj9CyP8kgyrdF2Mfbqr+j5MDr+MW7xp+GES5Uqf3Uhs=";
-+    hash = "sha256-3ILQQuysqYGkhSNXwG5SNXQzGc8QqUzTatQbl4g6C1Q=";
-   };
- 
-   patches = lib.optionals stdenv.isLinux [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334763
+base-commit: c3d4ac725177c030b1e289015989da2ad9d56af0

@@ -1,49 +1,68 @@
-From: "caarlos0" <caarlos0@users.noreply.github.com>
+From: "Carlos Alexandro Becker" <caarlos0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] mkdocs-include-markdown-plugin: init at 6.2.2
-Date: Thu, 15 Aug 2024 13:27:00 +0000
-Message-ID: <334861@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] mkdocs-include-markdown-plugin: init at 6.2.2
+Date: Thu, 15 Aug 2024 13:27:01 +0000
+Message-ID: <334861.patch.a9636fb5fa9b@nixpkgs.nixlore.dev>
+In-Reply-To: <334861@nixpkgs.nixlore.dev>
+References: <334861@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334861
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334861/commits/a9636fb5fa9b6f2c1d6c257b67171c9d0c9c4fcc
 X-GitHub-Login: caarlos0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Added [mkdocs-include-markdown-plugin](https://github.com/mondeja/mkdocs-include-markdown-plugin)
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Signed-off-by: Carlos Alexandro Becker <caarlos0@users.noreply.github.com>
 ---
+ .../default.nix                               | 28 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 30 insertions(+)
+ create mode 100644 pkgs/development/python-modules/mkdocs-include-markdown-plugin/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334861
-base-commit: 0f1874526206d8a2d6f0a3925618cc45ac83049f
+diff --git a/pkgs/development/python-modules/mkdocs-include-markdown-plugin/default.nix b/pkgs/development/python-modules/mkdocs-include-markdown-plugin/default.nix
+new file mode 100644
+index 000000000000..61a0687010d1
+--- /dev/null
++++ b/pkgs/development/python-modules/mkdocs-include-markdown-plugin/default.nix
+@@ -0,0 +1,28 @@
++{ lib
++, python3
++, fetchPypi
++}:
++
++python3.pkgs.buildPythonPackage rec {
++  pname = "mkdocs-include-markdown-plugin";
++  version = "6.2.2";
++  format = "wheel";
++
++  src = fetchPypi rec {
++    inherit version format;
++    pname = "mkdocs_include_markdown_plugin";
++    hash = "sha256-0pOVD2SZ0pRCkcp7m8SmDmUrv9PjpCtWT2zO7iaGlOc=";
++    dist = python;
++    python = "py3";
++  };
++
++  propagatedBuildInputs = [ python3.pkgs.wcmatch ];
++
++  meta = with lib; {
++    description = "Mkdocs Markdown includer plugin";
++    homepage = "https://github.com/mondeja/mkdocs-include-markdown-plugin";
++    license = licenses.asl20;
++    maintainers = with maintainers; [ caarlos0 ];
++    changelog = "https://github.com/mondeja/mkdocs-include-markdown-plugin/releases/tag/v${version}";
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index d0625948c0b7..36e0c1b24a2a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -7848,6 +7848,8 @@ self: super: with self; {
+ 
+   mkdocs-gitlab = callPackage ../development/python-modules/mkdocs-gitlab-plugin { };
+ 
++  mkdocs-include-markdown-plugin = callPackage ../development/python-modules/mkdocs-include-markdown-plugin { };
++
+   mkdocs-jupyter = callPackage ../development/python-modules/mkdocs-jupyter { };
+ 
+   mkdocs-linkcheck = callPackage ../development/python-modules/mkdocs-linkcheck { };

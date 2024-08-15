@@ -1,35 +1,31 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Documentation: SSH section of manual refers to DSA keys
-Date: Thu, 15 Aug 2024 15:31:28 +0000
-Message-ID: <334887@nixpkgs.nixlore.dev>
+Subject: Support embedding recipe of MELPA packages when generating the index (`recipes-archive-melpa.json`)
+Date: Thu, 15 Aug 2024 15:31:40 +0000
+Message-ID: <334888@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334887
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334888
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Problem
+### Describe the bug
 
-> You can declaratively specify authorised RSA/DSA public keys for a user as follows:
+This is a potential improvement of Nixpkgs Emacs infra.
 
-## Proposal
+Currently, when generating index for MELPA packages, their recipes are downloaded and then hashed.  The url (actually, the git commit to construct the url is stored) and hash of a recipe are stored in the index (`recipes-archive-melpa.json`).  When building one of these packages, its recipe is downloaded **again** using the stored url and hash.
 
-Mention key types that people actually use and don’t mention ones that have been removed.
+If we embed the recipe itself into the generated index, then there is no need to download it again at build-time.
 
-## Checklist
+Note that this may even **decrease** the index file size because the git commit **and** content hash of a recipe are replaced with its content and usually the content is smaller.  To further decrease the index size, we can store the smaller one.  But I am afraid it only brings marginal improvement.
 
-- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
-- [x] checked [open documentation issues] for possible duplicates
-- [x] checked [open documentation pull requests] for possible solutions
+### Additional context
 
-[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
-[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
-[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
-[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
-[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
-[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+- This potential improvement is proposed in https://github.com/NixOS/nixpkgs/pull/330589#discussion_r1717900614.
+- Also mentioned in the "Record less info" section of https://github.com/NixOS/nixpkgs/issues/327064#issue-2407355768
+- Related PRs
+  - the first part and easy part: https://github.com/NixOS/nixpkgs/pull/334955
 
 ---
 
@@ -39,4 +35,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/334887
+GitHub: https://github.com/NixOS/nixpkgs/issues/334888

@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] home-assistant-cli: fix shell completions
-Date: Thu, 15 Aug 2024 13:09:49 +0000
-Message-ID: <330976.merged.1723727389@nixpkgs.nixlore.dev>
-In-Reply-To: <330976@nixpkgs.nixlore.dev>
-References: <330976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/9] emacs: teach elisp builders the finalAttrs pattern
+Date: Thu, 15 Aug 2024 13:40:02 +0000
+Message-ID: <330589.merged.1723729202@nixpkgs.nixlore.dev>
+In-Reply-To: <330589@nixpkgs.nixlore.dev>
+References: <330589@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330976
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330589
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e5726e132309b4ce0c28faee8fd79d8c2f35fe8.
+Merged into staging as 4d80793850740a08e6ce2be8d3e68c90fe7ebff8.

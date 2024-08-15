@@ -1,15 +1,17 @@
-From: "mbalatsko" <mbalatsko@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clickhouse: 24.3.5.46 -> 24.3.7.30
-Date: Thu, 15 Aug 2024 12:03:34 +0000
-Message-ID: <334837.c2291147110@nixpkgs.nixlore.dev>
-In-Reply-To: <334837@nixpkgs.nixlore.dev>
-References: <334837@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-webui: Add `environmentFile` option
+Date: Thu, 15 Aug 2024 12:05:28 +0000
+Message-ID: <334830.r2240239237@nixpkgs.nixlore.dev>
+In-Reply-To: <334830@nixpkgs.nixlore.dev>
+References: <334830@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334837#issuecomment-2291147110
-X-GitHub-Login: mbalatsko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334830#pullrequestreview-2240239237
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GrahamcOfBorg build clickhouse clickhouse.passthru.tests
+Approved.
+
+Reviewed-by: drupol <drupol@users.noreply.github.com>

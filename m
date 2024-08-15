@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nix-init: 0.3.0 -> 0.3.1
-Date: Thu, 15 Aug 2024 15:58:56 +0000
-Message-ID: <334545.c2291598463@nixpkgs.nixlore.dev>
+Date: Thu, 15 Aug 2024 16:02:43 +0000
+Message-ID: <334545.c2291605028@nixpkgs.nixlore.dev>
 In-Reply-To: <334545@nixpkgs.nixlore.dev>
 References: <334545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334545#issuecomment-2291598463
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334545#issuecomment-2291605028
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, it was broken by the libgit2 upgrade on staging.
+In what way; is libgit2 broken or was it upgraded to an incompatible version? (Shouldn't the ABI stay compatible?)

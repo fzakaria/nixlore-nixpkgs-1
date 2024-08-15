@@ -1,17 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "Moraxyc" <Moraxyc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] open-webui: Add `environmentFile` option
-Date: Thu, 15 Aug 2024 12:05:28 +0000
-Message-ID: <334830.r2240239237@nixpkgs.nixlore.dev>
-In-Reply-To: <334830@nixpkgs.nixlore.dev>
-References: <334830@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mosdns: 5.3.1 -> 5.3.3
+Date: Thu, 15 Aug 2024 12:05:46 +0000
+Message-ID: <334742.c2291149885@nixpkgs.nixlore.dev>
+In-Reply-To: <334742@nixpkgs.nixlore.dev>
+References: <334742@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334830#pullrequestreview-2240239237
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334742#issuecomment-2291149885
+X-GitHub-Login: Moraxyc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: drupol <drupol@users.noreply.github.com>
+@NixOS/nixpkgs-merge-bot merge

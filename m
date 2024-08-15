@@ -1,52 +1,52 @@
-From: "Zhaofeng Li" <hello@zhaofeng.li>
+From: "VuiMuich" <VuiMuich@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] nixos/tests/systemd-binfmt: Add chroot test
-Date: Thu, 15 Aug 2024 13:26:34 +0000
-Message-ID: <334859.patch.fc0cc3fe27f9@nixpkgs.nixlore.dev>
-In-Reply-To: <334859@nixpkgs.nixlore.dev>
-References: <334859@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] termusic: 0.9.0 -> 0.9.1, fix build
+Date: Thu, 15 Aug 2024 13:26:38 +0000
+Message-ID: <334860@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334859/commits/fc0cc3fe27f92a67b709233afbaffc0d0a7883d7
-X-GitHub-Login: jcaesar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334860
+X-GitHub-Login: VuiMuich
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/tests/systemd-binfmt.nix | 25 +++++++++++++++++++++++++
- 1 file changed, 25 insertions(+)
+## Description of changes
 
-diff --git a/nixos/tests/systemd-binfmt.nix b/nixos/tests/systemd-binfmt.nix
-index b16fda0ddb1a..a5e46a455d32 100644
---- a/nixos/tests/systemd-binfmt.nix
-+++ b/nixos/tests/systemd-binfmt.nix
-@@ -87,4 +87,29 @@ in {
-       ).lower()
-     '';
-   };
-+
-+  chroot = makeTest {
-+    name = "systemd-binfmt-chroot";
-+    nodes.machine = { pkgs, lib, ... }: {
-+      boot.binfmt.emulatedSystems = [
-+        "aarch64-linux" "wasm32-wasi"
-+      ];
-+      boot.binfmt.preferStaticEmulators = true;
-+
-+      environment.systemPackages = [
-+        (pkgs.writeShellScriptBin "test-chroot" ''
-+          set -euo pipefail
-+          mkdir -p /tmp/chroot
-+          cp ${lib.getExe' pkgs.pkgsCross.aarch64-multiplatform.pkgsStatic.busybox "busybox"} /tmp/chroot/busybox
-+          cp ${lib.getExe pkgs.pkgsCross.wasi32.yaml2json} /tmp/chroot/yaml2json # wasi binaries that build are hard to come by
-+          chroot /tmp/chroot /busybox uname -m | grep aarch64
-+          echo 42 | chroot /tmp/chroot /yaml2json | grep 42
-+        '')
-+      ];
-+    };
-+    testScript = ''
-+      machine.start()
-+      machine.succeed("test-chroot")
-+    '';
-+  };
- }
+Fix build issues with rust `1.80.0` and contribute to:
+#332957
+
+*Marked as draft until it is clear if upstream is quick to release an version bump to get their fix released, see this https://github.com/tramhao/termusic/issues/358
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/334860
+base-commit: 6a5b725f7cc3217b038b558624a08fc235dda3bc

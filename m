@@ -1,58 +1,74 @@
-From: "erictapen" <erictapen@users.noreply.github.com>
+From: "Kerstin Humm" <kerstin@erictapen.name>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/4] weblate: 5.6.2 -> 5.7
-Date: Thu, 15 Aug 2024 12:38:16 +0000
-Message-ID: <334849@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/4] python3Packages.cyrtranslit: init at 1.1.1
+Date: Thu, 15 Aug 2024 12:38:17 +0000
+Message-ID: <334849.patch.6689275de85c@nixpkgs.nixlore.dev>
+In-Reply-To: <334849@nixpkgs.nixlore.dev>
+References: <334849@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334849
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334849/commits/6689275de85c6f04026ad3b69f07b23da6d366c0
 X-GitHub-Login: erictapen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-First update to the new Weblate package and module. Builds and deploys on my [test instance](https://weblate.erictapen.name).
-
-Changelogs:
-
-- [weblate: 5.6.2 -> 5.7](https://github.com/WeblateOrg/weblate/releases/tag/weblate-5.7)
-- [python3Packages.django-otp: 1.5.0 -> 1.5.1](https://github.com/django-otp/django-otp/blob/master/CHANGES.rst#v151---july-23-2024---admin-search-fields)
-
-New packages:
-- python3Packages.cyrtranslit
-- python3Packages.django-otp-webauthn
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [X] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/cyrtranslit/default.nix    | 35 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 ++
+ 2 files changed, 37 insertions(+)
+ create mode 100644 pkgs/development/python-modules/cyrtranslit/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334849
-base-commit: 1fc12028b7c100440e1126fbb37f48f127baadf3
+diff --git a/pkgs/development/python-modules/cyrtranslit/default.nix b/pkgs/development/python-modules/cyrtranslit/default.nix
+new file mode 100644
+index 000000000000..03e32e91d4c5
+--- /dev/null
++++ b/pkgs/development/python-modules/cyrtranslit/default.nix
+@@ -0,0 +1,35 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  setuptools,
++  unittestCheckHook,
++}:
++
++buildPythonPackage rec {
++  pname = "cyrtranslit";
++  version = "1.1.1";
++  pyproject = true;
++
++  # Pypi tarball doesn't contain tests/
++  src = fetchFromGitHub {
++    owner = "opendatakosovo";
++    repo = "cyrillic-transliteration";
++    rev = "v${version}";
++    sha256 = "sha256-t8UTOmjGqjmxU7+Po0/HmOPWAvcgZibaUC9dMlttA/0=";
++  };
++
++  build-system = [ setuptools ];
++
++  nativeCheckInputs = [ unittestCheckHook ];
++
++  pythonImportsCheck = [ "cyrtranslit" ];
++
++  meta = with lib; {
++    description = "Transliterate Cyrillic script to Latin script and vice versa";
++    homepage = "https://github.com/opendatakosovo/cyrillic-transliteration";
++    license = licenses.mit;
++    maintainers = with maintainers; [ erictapen ];
++  };
++
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index 350a7d4225ba..c3c4dbba001a 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -2761,6 +2761,8 @@ self: super: with self; {
+ 
+   cypherpunkpay = callPackage ../development/python-modules/cypherpunkpay { };
+ 
++  cyrtranslit = callPackage ../development/python-modules/cyrtranslit { };
++
+   cysignals = callPackage ../development/python-modules/cysignals { };
+ 
+   cython = callPackage ../development/python-modules/cython { };

@@ -1,47 +1,109 @@
-From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
+From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] fastjar: adopt and modernize
-Date: Thu, 15 Aug 2024 01:53:40 +0000
-Message-ID: <334748@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] fastjar: migrate to by-name
+Date: Thu, 15 Aug 2024 01:53:41 +0000
+Message-ID: <334748.patch.64dc362f8281@nixpkgs.nixlore.dev>
+In-Reply-To: <334748@nixpkgs.nixlore.dev>
+References: <334748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334748
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334748/commits/64dc362f8281bfaa75a00104588bb4c8f7fffaa6
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/fa/fastjar/package.nix           | 31 +++++++++++++++++++
+ .../tools/java/fastjar/default.nix            | 31 -------------------
+ pkgs/top-level/all-packages.nix               |  2 --
+ 3 files changed, 31 insertions(+), 33 deletions(-)
+ create mode 100644 pkgs/by-name/fa/fastjar/package.nix
+ delete mode 100644 pkgs/development/tools/java/fastjar/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334748
-base-commit: 88c78823368ff947a8758933ca93b147a822d223
+diff --git a/pkgs/by-name/fa/fastjar/package.nix b/pkgs/by-name/fa/fastjar/package.nix
+new file mode 100644
+index 000000000000..c81df42edb11
+--- /dev/null
++++ b/pkgs/by-name/fa/fastjar/package.nix
+@@ -0,0 +1,31 @@
++{ fetchurl, lib, stdenv, zlib }:
++
++stdenv.mkDerivation rec {
++  pname = "fastjar";
++  version = "0.98";
++
++  src = fetchurl {
++    url = "https://download.savannah.gnu.org/releases/fastjar/fastjar-${version}.tar.gz";
++    sha256 = "0iginbz2m15hcsa3x4y7v3mhk54gr1r7m3ghx0pg4n46vv2snmpi";
++  };
++
++  buildInputs = [ zlib ];
++
++  doCheck = true;
++
++  meta = {
++    description = "Fast Java archiver written in C";
++
++    longDescription = ''
++      Fastjar is a version of Sun's `jar' utility, written entirely in C, and
++      therefore quite a bit faster.  Fastjar can be up to 100x faster than
++      the stock `jar' program running without a JIT.
++    '';
++
++    homepage = "https://savannah.nongnu.org/projects/fastjar/";
++
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = [ ];
++  };
++}
+diff --git a/pkgs/development/tools/java/fastjar/default.nix b/pkgs/development/tools/java/fastjar/default.nix
+deleted file mode 100644
+index c81df42edb11..000000000000
+--- a/pkgs/development/tools/java/fastjar/default.nix
++++ /dev/null
+@@ -1,31 +0,0 @@
+-{ fetchurl, lib, stdenv, zlib }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "fastjar";
+-  version = "0.98";
+-
+-  src = fetchurl {
+-    url = "https://download.savannah.gnu.org/releases/fastjar/fastjar-${version}.tar.gz";
+-    sha256 = "0iginbz2m15hcsa3x4y7v3mhk54gr1r7m3ghx0pg4n46vv2snmpi";
+-  };
+-
+-  buildInputs = [ zlib ];
+-
+-  doCheck = true;
+-
+-  meta = {
+-    description = "Fast Java archiver written in C";
+-
+-    longDescription = ''
+-      Fastjar is a version of Sun's `jar' utility, written entirely in C, and
+-      therefore quite a bit faster.  Fastjar can be up to 100x faster than
+-      the stock `jar' program running without a JIT.
+-    '';
+-
+-    homepage = "https://savannah.nongnu.org/projects/fastjar/";
+-
+-    license = lib.licenses.gpl2Plus;
+-    platforms = lib.platforms.linux;
+-    maintainers = [ ];
+-  };
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c2031b4382b9..6fc478bc4846 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -24529,8 +24529,6 @@ with pkgs;
+ 
+   commonsMath = callPackage ../development/libraries/java/commons/math { };
+ 
+-  fastjar = callPackage ../development/tools/java/fastjar { };
+-
+   httpunit = callPackage ../development/libraries/java/httpunit { };
+ 
+   javaCup = callPackage ../development/libraries/java/cup {

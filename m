@@ -1,41 +1,17 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libapparmor: 4.0.1 -> 4.0.3
-Date: Thu, 15 Aug 2024 20:46:13 +0000
-Message-ID: <334954.patch.713b2d9ed993@nixpkgs.nixlore.dev>
-In-Reply-To: <334954@nixpkgs.nixlore.dev>
-References: <334954@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] protonvpn-gui: 4.3.0 -> 4.4.4
+Date: Thu, 15 Aug 2024 20:47:26 +0000
+Message-ID: <334674.c2292209473@nixpkgs.nixlore.dev>
+In-Reply-To: <334674@nixpkgs.nixlore.dev>
+References: <334674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334954/commits/713b2d9ed9937e71f8020ebdc230e13de08560e7
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334674#issuecomment-2292209473
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://gitlab.com/apparmor/apparmor/-/compare/v4.0.1...v4.0.3?from_project_id=4484878&straight=false
----
- pkgs/os-specific/linux/apparmor/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+There is supposed to be a by-name treewide migration soon^tm but it has been postponed due to all the other stuff going on. If you want to be able to invoke the nixpkgs merge bot on r-ryantm bump PRs, then you can migrate your packages to by-name, otherwise there is no need. 
 
-diff --git a/pkgs/os-specific/linux/apparmor/default.nix b/pkgs/os-specific/linux/apparmor/default.nix
-index f70ba4c7aad1..7399502a62ed 100644
---- a/pkgs/os-specific/linux/apparmor/default.nix
-+++ b/pkgs/os-specific/linux/apparmor/default.nix
-@@ -23,7 +23,7 @@
- }:
- 
- let
--  apparmor-version = "4.0.1";
-+  apparmor-version = "4.0.3";
- 
-   apparmor-meta = component: with lib; {
-     homepage = "https://apparmor.net/";
-@@ -37,7 +37,7 @@ let
-     owner = "apparmor";
-     repo = "apparmor";
-     rev = "v${apparmor-version}";
--    hash = "sha256-0S/P62wi3/aPATvJL6afu+SebjoSHsTMu/WV9m7E1OE=";
-+    hash = "sha256-6RMttvlXepxUyqdZeDujjVGOwuXl/nXnjii4sA/ppc4=";
-   };
- 
-   aa-teardown = writeShellScript "aa-teardown" ''
+New packages must go in by-name, but that does not apply to new python modules

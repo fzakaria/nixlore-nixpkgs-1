@@ -1,15 +1,30 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Artturin" <Artturin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.13.0 -> 0.18.2
-Date: Thu, 15 Aug 2024 17:12:07 +0000
-Message-ID: <334854.r2240899191@nixpkgs.nixlore.dev>
-In-Reply-To: <334854@nixpkgs.nixlore.dev>
-References: <334854@nixpkgs.nixlore.dev>
+Subject: `pkgsCross.avr.stdenv.cc` doesn't work with `-mmcu=attiny2313a`
+Date: Thu, 15 Aug 2024 17:12:41 +0000
+Message-ID: <334906@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334854#pullrequestreview-2240899191
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334906
+X-GitHub-Login: Artturin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+```
+#include <avr/sleep.h>
+
+int main()
+{
+    sleep_mode();
+}
+```
+Fails
+`nix shell ".#pkgsCross.avr.stdenv.cc" --command avr-gcc -mmcu=attiny2313a main.c`
+
+Doesn't fail
+`nix shell ".#pkgsCross.avr.stdenv.cc" --command avr-gcc -mmcu=atmega8 main.c`
+
+https://github.com/NixOS/nixpkgs/pull/220442 fixed this it but was [reverted](https://github.com/NixOS/nixpkgs/pull/295954)
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334906

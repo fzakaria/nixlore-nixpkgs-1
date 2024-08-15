@@ -1,15 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "ironicbadger" <ironicbadger@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stage0-posix: move to top-level
-Date: Thu, 15 Aug 2024 17:06:55 +0000
-Message-ID: <322422.c2291733325@nixpkgs.nixlore.dev>
-In-Reply-To: <322422@nixpkgs.nixlore.dev>
-References: <322422@nixpkgs.nixlore.dev>
+Subject: Re: `nvidia-container-runtime` fails to run containers with the `-it` flag
+Date: Thu, 15 Aug 2024 20:13:55 +0000
+Message-ID: <322400.c2292143851@nixpkgs.nixlore.dev>
+In-Reply-To: <322400@nixpkgs.nixlore.dev>
+References: <322400@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/322422#issuecomment-2291733325
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/322400#issuecomment-2292143851
+X-GitHub-Login: ironicbadger
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Yes, I'm very interested in continuing the minimal bootstrap feature. I've got a day job, so it'll be slower going than I'd like, but my commitment is to make incremental progress. I'd love co-contributors, since I also have lots to learn about this endeavor.
+Bit unfortunate this changed mid `24.05`. Isn't this supposed to be a stable release?

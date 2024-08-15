@@ -1,27 +1,15 @@
-From: "4ever2" <4ever2@users.noreply.github.com>
+From: "mmorley0395" <mmorley0395@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] coqPackages.elm-extraction: init at 0.1.0
-Date: Thu, 15 Aug 2024 15:40:24 +0000
-Message-ID: <326305.rc1718585553@nixpkgs.nixlore.dev>
-In-Reply-To: <326305.rc1682781171@nixpkgs.nixlore.dev>
-References: <326305@nixpkgs.nixlore.dev> <326305.rc1682781171@nixpkgs.nixlore.dev>
+Subject: Re: python3Packages: get rid of uses of nose
+Date: Thu, 15 Aug 2024 16:38:06 +0000
+Message-ID: <326513.c2291687625@nixpkgs.nixlore.dev>
+In-Reply-To: <326513@nixpkgs.nixlore.dev>
+References: <326513@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326305#discussion_r1718585553
-X-GitHub-Login: 4ever2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326513#issuecomment-2291687625
+X-GitHub-Login: mmorley0395
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/coq-modules/elm-extraction/default.nix b/pkgs/development/coq-modules/elm-extraction/default.nix
-> @@ -0,0 +1,31 @@
-> [...]
-> +  domain = "github.com";
-> +
-> +  inherit version;
-> +  defaultVersion = with versions; switch [coq.coq-version metacoq.version] [
-> +    { cases = ["8.17" "1.3.1-8.17"]; out = "0.1.0"; }
-> +    { cases = ["8.18" "1.3.1-8.18"]; out = "0.1.0"; }
-> +    { cases = ["8.19" "1.3.1-8.19"]; out = "0.1.0"; }
-> +  ] null;
-
-Thanks for the feedback. I have added MetaCoq 1.3.2 and simplified the case analysis.
+Interesting-- I was using nix-shell and for some reason my nix-channel was set to unstable so it was pulling from there and therefore using 3.12 i guess. I don't need 3.12 specifically, so updated the channel and all is well now. Thanks for taking the time to explain!

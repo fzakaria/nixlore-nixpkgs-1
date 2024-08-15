@@ -1,17 +1,15 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart-mail: 0.9.0 -> 0.9.1
-Date: Thu, 15 Aug 2024 19:09:08 +0000
-Message-ID: <333507.c2292017035@nixpkgs.nixlore.dev>
-In-Reply-To: <333507@nixpkgs.nixlore.dev>
-References: <333507@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_Update_request:_flutter_3.22.x_=E2=86=92_3.24.0?=
+Date: Thu, 15 Aug 2024 19:10:23 +0000
+Message-ID: <333197.c2292019094@nixpkgs.nixlore.dev>
+In-Reply-To: <333197@nixpkgs.nixlore.dev>
+References: <333197@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333507#issuecomment-2292017035
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333197#issuecomment-2292019094
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-With the new versions, these two new tests were failing.
-
-@ofborg build stalwart-mail
+Yeah, I hope to have it done soon. It's close. Unfortunately, I just don't always have enough time.

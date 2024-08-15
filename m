@@ -1,15 +1,26 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] path-of-building.data: 2.47.3 -> 2.48.1
-Date: Thu, 15 Aug 2024 05:57:09 +0000
-Message-ID: <334782.merged.1723701429@nixpkgs.nixlore.dev>
-In-Reply-To: <334782@nixpkgs.nixlore.dev>
-References: <334782@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pygmars: 0.8.0 -> 0.8.1
+Date: Thu, 15 Aug 2024 06:00:33 +0000
+Message-ID: <334653.c2290720979@nixpkgs.nixlore.dev>
+In-Reply-To: <334653@nixpkgs.nixlore.dev>
+References: <334653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334782
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334653#issuecomment-2290720979
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a1b4ea8024a54b4849ee8f2e4cca88bca852c3dd.
+Result of `nixpkgs-review pr 334653` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  8 packages built:
+
+- python311Packages.pygmars
+- python311Packages.pygmars.dist
+- python311Packages.scancode-toolkit
+- python311Packages.scancode-toolkit.dist
+- python312Packages.pygmars
+- python312Packages.pygmars.dist
+- python312Packages.scancode-toolkit
+- python312Packages.scancode-toolkit.dist

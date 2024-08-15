@@ -1,67 +1,39 @@
 From: "Robert James Hernandez" <rob@sarcasticadmin.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] vfkit: init at 0.5.1
-Date: Thu, 15 Aug 2024 17:21:14 +0000
-Message-ID: <334907.patch.5beec28db8d7@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] podman: add vfkit to PATH for darwin
+Date: Thu, 15 Aug 2024 17:21:15 +0000
+Message-ID: <334907.patch.eeed74efe333@nixpkgs.nixlore.dev>
 In-Reply-To: <334907@nixpkgs.nixlore.dev>
 References: <334907@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334907/commits/5beec28db8d7f54798de14ee61d6e3df85d28986
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334907/commits/eeed74efe3330459c77313f220b10e4bfc55f45d
 X-GitHub-Login: sarcasticadmin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/vf/vfkit/package.nix | 42 +++++++++++++++++++++++++++++++
- 1 file changed, 42 insertions(+)
- create mode 100644 pkgs/by-name/vf/vfkit/package.nix
+ pkgs/applications/virtualization/podman/default.nix | 3 +++
+ 1 file changed, 3 insertions(+)
 
-diff --git a/pkgs/by-name/vf/vfkit/package.nix b/pkgs/by-name/vf/vfkit/package.nix
-new file mode 100644
-index 000000000000..f51995d02c59
---- /dev/null
-+++ b/pkgs/by-name/vf/vfkit/package.nix
-@@ -0,0 +1,42 @@
-+{
-+  lib,
-+  fetchurl,
-+  stdenvNoCC,
-+  testers,
-+}:
-+
-+stdenvNoCC.mkDerivation (finalAttrs: {
-+  pname = "vfkit";
-+  version = "0.5.1";
-+
-+  src = fetchurl {
-+    url = "https://github.com/crc-org/vfkit/releases/download/v${finalAttrs.version}/vfkit";
-+    hash = "sha256-at+KsvsKO359d4VUvcSuio2ej5hM6//U4Mj/jqXwhEc=";
-+  };
-+
-+  dontUnpack = true;
-+
-+  installPhase = ''
-+    runHook preInstall
-+
-+    install -Dm755 $src $out/bin/vfkit
-+
-+    runHook postInstall
-+  '';
-+
-+  passthru.tests = {
-+    version = testers.testVersion { package = finalAttrs.finalPackage; };
-+  };
-+
-+  meta = {
-+    description = "Simple command line tool to start VMs through the macOS Virtualization framework";
-+    homepage = "https://github.com/crc-org/vfkit";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ sarcasticadmin ];
-+    platforms = lib.platforms.darwin;
-+    # Source build will be possible after darwin SDK 12.0 bump
-+    # https://github.com/NixOS/nixpkgs/pull/229210
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+    mainProgram = "vfkit";
-+  };
-+})
+diff --git a/pkgs/applications/virtualization/podman/default.nix b/pkgs/applications/virtualization/podman/default.nix
+index 707053dc82b9..cb7f45fb8ba0 100644
+--- a/pkgs/applications/virtualization/podman/default.nix
++++ b/pkgs/applications/virtualization/podman/default.nix
+@@ -33,6 +33,7 @@
+ , aardvark-dns
+ , netavark
+ , passt
++, vfkit
+ , testers
+ , podman
+ }:
+@@ -44,6 +45,8 @@ let
+     util-linux
+     iptables
+     iproute2
++  ] ++ lib.optionals stdenv.isDarwin [
++    vfkit
+   ] ++ extraPackages);
+ 
+   helpersBin = symlinkJoin {

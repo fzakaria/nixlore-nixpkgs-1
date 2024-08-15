@@ -1,39 +1,24 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.unearth: 0.16.1 -> 0.17.0
-Date: Thu, 15 Aug 2024 18:42:17 +0000
-Message-ID: <334926.patch.06939401aeea@nixpkgs.nixlore.dev>
-In-Reply-To: <334926@nixpkgs.nixlore.dev>
-References: <334926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivial-builders: init addTmateBreakpoint
+Date: Thu, 15 Aug 2024 18:42:20 +0000
+Message-ID: <334924.rc1718845653@nixpkgs.nixlore.dev>
+In-Reply-To: <334924.rc1718824747@nixpkgs.nixlore.dev>
+References: <334924@nixpkgs.nixlore.dev> <334924.rc1718824747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334926/commits/06939401aeea25ada3b9b5aa7feba9b66b5fa79e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334924#discussion_r1718845653
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/unearth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/build-support/trivial-builders/test/default.nix b/pkgs/build-support/trivial-builders/test/default.nix
+> @@ -33,4 +33,5 @@ recurseIntoAttrs {
+>      inherit (references) samples;
+>    };
+>    writeTextFile = callPackage ./write-text-file.nix {};
+> +  addTmateBreakpoint = callPackage ./addTmateBreakpoint.nix {};
 
-diff --git a/pkgs/development/python-modules/unearth/default.nix b/pkgs/development/python-modules/unearth/default.nix
-index 957db7180d59..82c832b6b98f 100644
---- a/pkgs/development/python-modules/unearth/default.nix
-+++ b/pkgs/development/python-modules/unearth/default.nix
-@@ -16,14 +16,14 @@
- 
- buildPythonPackage rec {
-   pname = "unearth";
--  version = "0.16.1";
-+  version = "0.17.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-mIpDQY+gt4rrYooV9qOwIVLBeH9j/m0lTH9OLM+NsKc=";
-+    hash = "sha256-dxyicP7IvqJid0oLHOJ1JzkFbmUjRDQCjs6vRmy7oLY=";
-   };
- 
-   build-system = [ pdm-backend ];
+I wonder if you could use the nixosTests infrastructure instead, and do the Nix build on a VM which was guaranteed not to have network connectivity out... then scrape the build output for the whole nixosTest derivation using something like [`testBuildFailure`](https://nixos.org/manual/nixpkgs/unstable/#tester-testBuildFailure) to see the appropriate incantations are added.
+
+Even better would look like a second VM which connected to the first through the SSH connection to prove the end-to-end workflow was successful. We have a couple of those in the nixosTest world, especially in the networking tests.

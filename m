@@ -1,35 +1,54 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/9] python312Packages.boto3-stubs: 1.34.160 -> 1.34.161, python312Packages.botocore-stubs: 1.34.160 -> 1.34.161
-Date: Thu, 15 Aug 2024 18:14:24 +0000
-Message-ID: <334781.c2291887290@nixpkgs.nixlore.dev>
-In-Reply-To: <334781@nixpkgs.nixlore.dev>
-References: <334781@nixpkgs.nixlore.dev>
+Subject: leo-editor does not run
+Date: Thu, 15 Aug 2024 18:14:41 +0000
+Message-ID: <334923@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334781#issuecomment-2291887290
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334923
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334781` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Describe the bug
+A config file is read-only, which causes the program to fail entirely.
 
-  2 packages failed to build:
+### Steps To Reproduce
+```console
+~ > nix-shell -p leo-editor --run leo
+fetching path input 'path:/nix/store/qxf6anli54ij0q1sdlnlgx9hyl658a4v-source'
+setting leoID from os.getenv('USER'): 'axolotl'
+read only: /nix/store/h6nlr03gfwicim9h8ychq67212lh44n1-leo-editor-6.7.8/share/leo-editor/leo/config/leoSettings.leo
+/tmp/nix-shell-25713-0/rc: line 3: 28562 Segmentation fault      (core dumped) leo
+```
 
-- aws-sam-cli
-- aws-sam-cli.dist
+### Expected behavior
+The leo text editor should run when invoked.
 
-  12 packages built:
+### Notify maintainers
 
-- python311Packages.boto3-stubs
-- python311Packages.boto3-stubs.dist
-- python311Packages.botocore-stubs
-- python311Packages.botocore-stubs.dist
-- python311Packages.types-aiobotocore
-- python311Packages.types-aiobotocore.dist
-- python312Packages.boto3-stubs
-- python312Packages.boto3-stubs.dist
-- python312Packages.botocore-stubs
-- python312Packages.botocore-stubs.dist
-- python312Packages.types-aiobotocore
-- python312Packages.types-aiobotocore.dist
+@leonardoce @kashw2
+
+### Metadata
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+fetching path input 'path:/nix/store/qxf6anli54ij0q1sdlnlgx9hyl658a4v-source'
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.1, NixOS, 24.11 (Vicuna), 24.11.20240727.b73c222`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.90.0`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/store/qxf6anli54ij0q1sdlnlgx9hyl658a4v-source`
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334923

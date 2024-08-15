@@ -1,15 +1,17 @@
-From: "vbrandl" <vbrandl@users.noreply.github.com>
+From: "abysssol" <abysssol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tea: Install shell completions for bash, zsh and fish
-Date: Thu, 15 Aug 2024 17:53:32 +0000
-Message-ID: <334848.c2291856053@nixpkgs.nixlore.dev>
-In-Reply-To: <334848@nixpkgs.nixlore.dev>
-References: <334848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ollama: move `loadModels` script into a separate service
+Date: Thu, 15 Aug 2024 17:55:31 +0000
+Message-ID: <334903.c2291859037@nixpkgs.nixlore.dev>
+In-Reply-To: <334903@nixpkgs.nixlore.dev>
+References: <334903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334848#issuecomment-2291856053
-X-GitHub-Login: vbrandl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334903#issuecomment-2291859037
+X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I removed the fish completion again. But there still is the problem with sourcing the completion scripts without the `PROG` environment variable. I could just wrap or patch the scripts to set `PROG=tea`. That might work but I would have to test it first. Or will you change that upstream, too. If so, I will wait for the 0.10.0 release and reopen the nixpkgs PR, once that's done.
+> Wondering if we could instead call the API in `ExecStartPost`, which would prevent delaying the startup of ollama.
+
+I think I prefer a separate service even if it's not strictly necessary since it can be restarted by `nixos-rebuild` independently of `ollama.service`. Thus it can immediately begin downloading any new models whenever `loadModels` is changed without having to restart `ollama.service` as well.

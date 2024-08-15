@@ -1,51 +1,83 @@
-From: "huantianad" <huantianad@users.noreply.github.com>
+From: "huantian" <davidtianli@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] tauon: 7.8.0 -> 7.8.1
-Date: Thu, 15 Aug 2024 20:14:07 +0000
-Message-ID: <334950@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] tauon: 7.8.0 -> 7.8.2
+Date: Thu, 15 Aug 2024 20:14:08 +0000
+Message-ID: <334950.patch.21a5b0f53c73@nixpkgs.nixlore.dev>
+In-Reply-To: <334950@nixpkgs.nixlore.dev>
+References: <334950@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334950
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334950/commits/21a5b0f53c73bae7bb7cfe5afbb584d9b25db550
 X-GitHub-Login: huantianad
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Main change is adding pipewire support.
-
-### To discuss:
- Perhaps we should make discord RPC support not optional, or at least on by default, so users don't have to recompile the C libraries if they want to enable it, and so we match upstream's defaults.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/audio/tauon/default.nix | 15 +++++++++------
+ 1 file changed, 9 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334950
-base-commit: 5402c1eef90778655da26212d78fe8d4611319df
+diff --git a/pkgs/applications/audio/tauon/default.nix b/pkgs/applications/audio/tauon/default.nix
+index b134aa4b43d1..bc7bf1d195d8 100644
+--- a/pkgs/applications/audio/tauon/default.nix
++++ b/pkgs/applications/audio/tauon/default.nix
+@@ -19,6 +19,7 @@
+   mpg123,
+   opusfile,
+   pango,
++  pipewire,
+   wavpack,
+   ffmpeg,
+   pulseaudio,
+@@ -27,13 +28,13 @@
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "tauon";
+-  version = "7.8.0";
++  version = "7.8.2";
+ 
+   src = fetchFromGitHub {
+     owner = "Taiko2k";
+-    repo = "TauonMusicBox";
++    repo = "Tauon";
+     rev = "v${finalAttrs.version}";
+-    hash = "sha256-8UnUcEvG206tPwyD+WqxcJgDvQlYvTJ6v+sm0u30Z3k=";
++    hash = "sha256-fVp3RWRNIBSeALbYNRIYjyWNH9An+YnS7neQt0x33yI=";
+   };
+ 
+   postUnpack = ''
+@@ -54,15 +55,16 @@ stdenv.mkDerivation (finalAttrs: {
+       --replace-fail 'libopenmpt.so' '${lib.getLib libopenmpt}/lib/libopenmpt.so'
+ 
+     substituteInPlace t_modules/t_phazor.py \
+-      --replace-fail 'lib/libphazor.so' '../../lib/libphazor.so'
++      --replace-fail 'lib/libphazor' '../../lib/libphazor'
+ 
+-    substituteInPlace compile-phazor.sh --replace-fail 'gcc' '${stdenv.cc.targetPrefix}cc'
++    substituteInPlace compile-phazor*.sh --replace-fail 'gcc' '${stdenv.cc.targetPrefix}cc'
+ 
+     substituteInPlace extra/tauonmb.desktop --replace-fail 'Exec=/opt/tauon-music-box/tauonmb.sh' 'Exec=${placeholder "out"}/bin/tauon'
+   '';
+ 
+   postBuild = ''
+     bash ./compile-phazor.sh
++    bash ./compile-phazor-pipewire.sh
+   '';
+ 
+   nativeBuildInputs = [
+@@ -84,6 +86,7 @@ stdenv.mkDerivation (finalAttrs: {
+     mpg123
+     opusfile
+     pango
++    pipewire
+     wavpack
+   ];
+ 
+@@ -92,7 +95,7 @@ stdenv.mkDerivation (finalAttrs: {
+     [
+       beautifulsoup4
+       dbus-python
+-      isounidecode
++      unidecode
+       jxlpy
+       musicbrainzngs
+       mutagen

@@ -1,27 +1,22 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity-tools: make runscript modifiable
-Date: Thu, 15 Aug 2024 18:35:07 +0000
-Message-ID: <334826.rc1718834026@nixpkgs.nixlore.dev>
-In-Reply-To: <334826.rc1718763592@nixpkgs.nixlore.dev>
-References: <334826@nixpkgs.nixlore.dev> <334826.rc1718763592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivial-builders: init addTmateBreakpoint
+Date: Thu, 15 Aug 2024 18:35:41 +0000
+Message-ID: <334924.rc1718834566@nixpkgs.nixlore.dev>
+In-Reply-To: <334924.rc1718824747@nixpkgs.nixlore.dev>
+References: <334924@nixpkgs.nixlore.dev> <334924.rc1718824747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334826#discussion_r1718834026
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334924#discussion_r1718834566
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
-> @@ -82,7 +83,17 @@ rec {
-> [...]
-> +              [
-> +                bashInteractive
-> +                # runScript references
-> +                # TODO(@ShamrockLee):
-> +                # Implement fine-grain reference parsing with writeStringReferencesToFile
-> +                # once we make writers.makeScriptWriter expose the .text attribute.
-> +                (writeDirectReferencesToFile runScriptFile)
-> +              ]
+> diff --git a/pkgs/build-support/trivial-builders/test/default.nix b/pkgs/build-support/trivial-builders/test/default.nix
+> @@ -33,4 +33,5 @@ recurseIntoAttrs {
+>      inherit (references) samples;
+>    };
+>    writeTextFile = callPackage ./write-text-file.nix {};
+> +  addTmateBreakpoint = callPackage ./addTmateBreakpoint.nix {};
 
-We could achieve this by switching back to `writeShellScript` to construct `runScriptFile`, but I prefer to fix the `writer.makeScriptWriter` to keep using the unified interface of `writers.writeBash`.
+We could re-override the attrs to make it no longer a FOD, and maybe look for some log lines, and grep them to ensure that `tmate` was spawned. I'm not sure how to do this with the trivial-builders testing infrastructure though, as I don't think there's a way of doing "golden testing", i.e checking output matches an expected string. I'm not sure how to best implement this, suggestions definitely welcome.

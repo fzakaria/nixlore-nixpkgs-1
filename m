@@ -1,16 +1,16 @@
-From: "bjornfor" <bjornfor@users.noreply.github.com>
+From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nut: 2.8.0 -> 2.8.2
-Date: Thu, 15 Aug 2024 08:32:33 +0000
-Message-ID: <334807@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nut: 2.8.0 -> 2.8.2
+Date: Thu, 15 Aug 2024 08:32:34 +0000
+Message-ID: <334807.patch.d43eae54d3e1@nixpkgs.nixlore.dev>
+In-Reply-To: <334807@nixpkgs.nixlore.dev>
+References: <334807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334807
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334807/commits/d43eae54d3e1b64e67dcd4806962cd4a7e6c33c6
 X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-
-## Description of changes
 
 * nut wants to build the new GPIO driver by default. Our libgpiod
   version isn't compatible and configure fails with
@@ -30,39 +30,66 @@ Content-Transfer-Encoding: 8bit
 
 * solaris-init doesn't exist in the output anymore, so we can remove the
   removal.
-
-I tested this upgrade with my UPS on NixOS 24.05.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/applications/misc/nut/default.nix          | 8 +++-----
+ pkgs/applications/misc/nut/hardcode-paths.patch | 6 +++---
+ 2 files changed, 6 insertions(+), 8 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334807
-base-commit: 28241a6d6fd474626497282de7edf10b56961441
+diff --git a/pkgs/applications/misc/nut/default.nix b/pkgs/applications/misc/nut/default.nix
+index a574520a5af6..b2ed55eb16ca 100644
+--- a/pkgs/applications/misc/nut/default.nix
++++ b/pkgs/applications/misc/nut/default.nix
+@@ -23,11 +23,11 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "nut";
+-  version = "2.8.0";
++  version = "2.8.2";
+ 
+   src = fetchurl {
+     url = "https://networkupstools.org/source/${lib.versions.majorMinor version}/${pname}-${version}.tar.gz";
+-    sha256 = "sha256-w+WnCNp5e3xwtlPTexIGoAD8tQO4VRn+TN9jU/eSv+U=";
++    sha256 = "sha256-5LSwy+fdObqQl75/fXh7sv/74132Tf9Ttf45PWWcWX0=";
+   };
+ 
+   patches = [
+@@ -56,6 +56,7 @@ stdenv.mkDerivation rec {
+   configureFlags =
+     [ "--with-all"
+       "--with-ssl"
++      "--without-gpio"
+       "--without-powerman" # Until we have it ...
+       "--with-systemdsystemunitdir=$(out)/lib/systemd/system"
+       "--with-systemdshutdowndir=$(out)/lib/systemd/system-shutdown"
+@@ -83,9 +84,6 @@ stdenv.mkDerivation rec {
+     substituteInPlace $out/lib/systemd/system/nut-driver-enumerator.path \
+       --replace "$out/etc/ups.conf" "/etc/nut/ups.conf"
+ 
+-    # we don't need init.d scripts
+-    rm -r $out/share/solaris-init
+-
+     # Suspicious/overly broad rule, remove it until we know better
+     rm $out/etc/udev/rules.d/52-nut-ipmipsu.rules
+   '';
+diff --git a/pkgs/applications/misc/nut/hardcode-paths.patch b/pkgs/applications/misc/nut/hardcode-paths.patch
+index a58d402a2058..b2d0a55fb56a 100644
+--- a/pkgs/applications/misc/nut/hardcode-paths.patch
++++ b/pkgs/applications/misc/nut/hardcode-paths.patch
+@@ -1,9 +1,9 @@
+ --- a/common/common.c
+ +++ b/common/common.c
+-@@ -991,6 +991,12 @@ ssize_t select_write(const int fd, const void *buf, const size_t buflen, const t
++@@ -1990,6 +1990,12 @@ ssize_t select_write(serial_handler_t *fd, const void *buf, const size_t buflen,
+   * communications media and/or vendor protocol.
+   */
+- static const char * search_paths[] = {
++ static const char * search_paths_builtin[] = {
+ +	"@avahi@",
+ +	"@freeipmi@",
+ +	"@libusb@",
+@@ -12,4 +12,4 @@
+ +	"@netsnmp@",
+  	/* Use the library path (and bitness) provided during ./configure first */
+  	LIBDIR,
+- 	"/usr"LIBDIR,
++ 	"/usr"LIBDIR,		/* Note: this can lead to bogus strings like */

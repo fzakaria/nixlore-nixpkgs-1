@@ -1,28 +1,19 @@
-From: "multivac61" <multivac61@users.noreply.github.com>
+From: "iopq" <iopq@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: Update kicad-unstable version
-Date: Thu, 15 Aug 2024 14:45:40 +0000
-Message-ID: <334877@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] v2raya: add cliPackage option
+Date: Thu, 15 Aug 2024 14:46:59 +0000
+Message-ID: <334876.c2291428301@nixpkgs.nixlore.dev>
+In-Reply-To: <334876@nixpkgs.nixlore.dev>
+References: <334876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334877
-X-GitHub-Login: multivac61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334876#issuecomment-2291428301
+X-GitHub-Login: iopq
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+The previous pull request and its discussion:
 
-There have been significant changes on the kicad master branch, e.g., adding `protobuf` as a dependency. Please update the `kicad-unstable` version (last updated in February).
+https://github.com/NixOS/nixpkgs/pull/319526
 
-@evils
-
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/334877
+@SigmaSquadron

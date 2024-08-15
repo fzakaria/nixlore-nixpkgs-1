@@ -1,15 +1,38 @@
-From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tageditor: 3.9.1 -> 3.9.2
-Date: Thu, 15 Aug 2024 06:11:35 +0000
-Message-ID: <334734.merged.1723702295@nixpkgs.nixlore.dev>
-In-Reply-To: <334734@nixpkgs.nixlore.dev>
-References: <334734@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.gradio: 4.40.0 -> 4.41.0
+Date: Thu, 15 Aug 2024 06:13:21 +0000
+Message-ID: <334719.c2290739077@nixpkgs.nixlore.dev>
+In-Reply-To: <334719@nixpkgs.nixlore.dev>
+References: <334719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334734
-X-GitHub-Login: matthiasbeyer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334719#issuecomment-2290739077
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cd02850f5e8f08c8e5abe352a38b6d980f0ccc88.
+Result of `nixpkgs-review pr 334719` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+
+  4 packages failed to build:
+
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+
+  8 packages built:
+
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist

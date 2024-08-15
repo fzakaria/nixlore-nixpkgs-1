@@ -1,27 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/ollama: move `loadModels` script into a separate service
-Date: Thu, 15 Aug 2024 17:10:01 +0000
-Message-ID: <334903.rc1718727629@nixpkgs.nixlore.dev>
-In-Reply-To: <334903.patch.5f17f87a7f52@nixpkgs.nixlore.dev>
-References: <334903@nixpkgs.nixlore.dev> <334903.patch.5f17f87a7f52@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rerun: 0.13.0 -> 0.18.2
+Date: Thu, 15 Aug 2024 17:11:12 +0000
+Message-ID: <334854.rc1718729208@nixpkgs.nixlore.dev>
+In-Reply-To: <334854.patch.ffa38763a06d@nixpkgs.nixlore.dev>
+References: <334854@nixpkgs.nixlore.dev> <334854.patch.ffa38763a06d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334903#discussion_r1718727629
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334854#discussion_r1718729208
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
-> @@ -255,14 +260,44 @@ in
+> diff --git a/pkgs/by-name/re/rerun/package.nix b/pkgs/by-name/re/rerun/package.nix
+> @@ -22,28 +22,32 @@
 > [...]
-> +      script =
-> +        let
-> +          loadModels = builtins.map (
-> +            model: "'${lib.getExe ollamaPackage}' pull ${lib.escapeShellArg model} &"
-> +          ) cfg.loadModels;
-> +        in
-> +        ''
-> +          ${lib.concatStringsSep "\n" loadModels}
+>    };
+> -  patches = [
+> -    # Disables a doctest that depends on a nightly feature
+> -    ./0001-re_space_view_time_series-utils-patch-out-doctests-w.patch
+>  
+> +  # patch https://github.com/NixOS/nixpkgs/issues/332957
+> +  postPatch = ''
+> +    ln -s ${./Cargo.lock} Cargo.lock
 
-Nit/personal preference: a script that can process a list of inputs (from argv or from an environment variable) over template rendering
+Upstream provides a Cargo.lock, so we don't need to put it in Nixpkgs — we can use `cargoHash` and just put a small patch updating time in `cargoPatches`.

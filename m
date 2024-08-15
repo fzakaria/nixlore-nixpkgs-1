@@ -1,23 +1,15 @@
-From: "vbrandl" <vbrandl@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] tea: Install shell completions for bash, zsh and fish
-Date: Thu, 15 Aug 2024 15:50:14 +0000
-Message-ID: <334848.c2291583749@nixpkgs.nixlore.dev>
-In-Reply-To: <334848@nixpkgs.nixlore.dev>
-References: <334848@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandwhich: fix build by manually updating `time`
+Date: Thu, 15 Aug 2024 16:00:11 +0000
+Message-ID: <334824.merged.1723737611@nixpkgs.nixlore.dev>
+In-Reply-To: <334824@nixpkgs.nixlore.dev>
+References: <334824@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334848#issuecomment-2291583749
-X-GitHub-Login: vbrandl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334824
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-There is no generation in the binary. Calling `tea shellcompletion bash` simply downloads the file from `contrib`:
-
-```
-$ tea shellcompletion bash
-Fetching https://gitea.com/gitea/tea/raw/branch/master/contrib/autocomplete.sh
-
-# Run the following commands to install autocompletion (or use --install)
-echo 'PROG=tea source "/home/me/.config/tea/autocomplete.sh"' >> ~/.bashrc && source ~/.bashrc
-```
+Merged into master as fd61e577354dcc704bfcdc82d26608196fad6043.

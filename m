@@ -1,17 +1,16 @@
-From: "Fuuzetsu" <Fuuzetsu@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: awscli2
-Date: Thu, 15 Aug 2024 10:59:39 +0000
-Message-ID: <334730.c2291074336@nixpkgs.nixlore.dev>
-In-Reply-To: <334730@nixpkgs.nixlore.dev>
-References: <334730@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity-tools: make runscript modifiable
+Date: Thu, 15 Aug 2024 10:59:48 +0000
+Message-ID: <334826.c2291074521@nixpkgs.nixlore.dev>
+In-Reply-To: <334826@nixpkgs.nixlore.dev>
+References: <334826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334730#issuecomment-2291074336
-X-GitHub-Login: Fuuzetsu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334826#issuecomment-2291074521
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe fixed by [aws/aws-cli#8838](https://github.com/aws/aws-cli/pull/8838) ?
-
-That looks correct. Looks like it has been open for 2 weeks: should we cherry pick the patch or disable the test(s)?
+@ofborg build apptainer.tests.image-hello-cowsay
+@ofborg build singularity.tests.image-hello-cowsay

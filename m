@@ -1,48 +1,105 @@
-From: "pyrox0" <pyrox0@users.noreply.github.com>
+From: "Pyrox" <pyrox@pyrox.dev>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] xwiimote: 2 -> 2-unstable-2024-02-29
-Date: Thu, 15 Aug 2024 04:05:31 +0000
-Message-ID: <334769@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] xwiimote: migrate to pkgs/by-name
+Date: Thu, 15 Aug 2024 04:05:32 +0000
+Message-ID: <334769.patch.e7a34072231a@nixpkgs.nixlore.dev>
+In-Reply-To: <334769@nixpkgs.nixlore.dev>
+References: <334769@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334769
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334769/commits/e7a34072231a9cd9fd9a03f8671f0e0b89f00d7a
 X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This updates the xwiimote package with many fixes that are not included in a current release tag. There are no breaking changes, but it should work better. I've also added myself as a maintainer since I want to use this software myself.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/xw/xwiimote/package.nix   | 29 ++++++++++++++++++++++++++
+ pkgs/misc/drivers/xwiimote/default.nix | 29 --------------------------
+ pkgs/top-level/all-packages.nix        |  2 --
+ 3 files changed, 29 insertions(+), 31 deletions(-)
+ create mode 100644 pkgs/by-name/xw/xwiimote/package.nix
+ delete mode 100644 pkgs/misc/drivers/xwiimote/default.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334769
-base-commit: 456f0f2acd37eb9d7176768c2f18fda78b2afb17
+diff --git a/pkgs/by-name/xw/xwiimote/package.nix b/pkgs/by-name/xw/xwiimote/package.nix
+new file mode 100644
+index 000000000000..14f22c9463ed
+--- /dev/null
++++ b/pkgs/by-name/xw/xwiimote/package.nix
+@@ -0,0 +1,29 @@
++{ lib, stdenv, udev, ncurses, pkg-config, fetchurl, bluez }:
++
++stdenv.mkDerivation rec {
++  pname = "xwiimote";
++  version = "2";
++
++  src = fetchurl {
++    url = "https://github.com/dvdhrm/xwiimote/releases/download/xwiimote-${version}/xwiimote-${version}.tar.xz";
++    sha256 = "1g9cbhblll47l300zr999xr51x2g98y49l222f77fhswd12kjzhd";
++  };
++
++  nativeBuildInputs = [ pkg-config ];
++  buildInputs = [ udev ncurses bluez ];
++
++  configureFlags = [ "--with-doxygen=no" ];
++
++  meta = {
++    homepage = "https://dvdhrm.github.io/xwiimote";
++    description = "Userspace utilities to control connected Nintendo Wii Remotes";
++    mainProgram = "xwiishow";
++    platforms = lib.platforms.linux;
++    license = lib.licenses.mit;
++  };
++
++  postInstallPhase = ''
++    mkdir -p "$out/etc/X11/xorg.conf.d/"
++    cp "res/50-xorg-fix-xwiimote.conf" "$out/etc/X11/xorg.conf.d/50-fix-xwiimote.conf"
++  '';
++}
+diff --git a/pkgs/misc/drivers/xwiimote/default.nix b/pkgs/misc/drivers/xwiimote/default.nix
+deleted file mode 100644
+index 14f22c9463ed..000000000000
+--- a/pkgs/misc/drivers/xwiimote/default.nix
++++ /dev/null
+@@ -1,29 +0,0 @@
+-{ lib, stdenv, udev, ncurses, pkg-config, fetchurl, bluez }:
+-
+-stdenv.mkDerivation rec {
+-  pname = "xwiimote";
+-  version = "2";
+-
+-  src = fetchurl {
+-    url = "https://github.com/dvdhrm/xwiimote/releases/download/xwiimote-${version}/xwiimote-${version}.tar.xz";
+-    sha256 = "1g9cbhblll47l300zr999xr51x2g98y49l222f77fhswd12kjzhd";
+-  };
+-
+-  nativeBuildInputs = [ pkg-config ];
+-  buildInputs = [ udev ncurses bluez ];
+-
+-  configureFlags = [ "--with-doxygen=no" ];
+-
+-  meta = {
+-    homepage = "https://dvdhrm.github.io/xwiimote";
+-    description = "Userspace utilities to control connected Nintendo Wii Remotes";
+-    mainProgram = "xwiishow";
+-    platforms = lib.platforms.linux;
+-    license = lib.licenses.mit;
+-  };
+-
+-  postInstallPhase = ''
+-    mkdir -p "$out/etc/X11/xorg.conf.d/"
+-    cp "res/50-xorg-fix-xwiimote.conf" "$out/etc/X11/xorg.conf.d/50-fix-xwiimote.conf"
+-  '';
+-}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 2b83636dbee8..cc21a88cfddc 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -39494,8 +39494,6 @@ with pkgs;
+ 
+   xva-img = callPackage ../tools/virtualization/xva-img { };
+ 
+-  xwiimote = callPackage ../misc/drivers/xwiimote { };
+-
+   xzoom = callPackage ../tools/X11/xzoom { };
+ 
+   yacreader = libsForQt5.callPackage ../applications/graphics/yacreader { };

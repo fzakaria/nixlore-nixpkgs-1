@@ -1,27 +1,22 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "MatthewCroughan" <MatthewCroughan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity-tools: make runscript modifiable
-Date: Thu, 15 Aug 2024 18:44:06 +0000
-Message-ID: <334826.c2291976644@nixpkgs.nixlore.dev>
-In-Reply-To: <334826@nixpkgs.nixlore.dev>
-References: <334826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] trivial-builders: init addTmateBreakpoint
+Date: Thu, 15 Aug 2024 18:44:48 +0000
+Message-ID: <334924.rc1718848102@nixpkgs.nixlore.dev>
+In-Reply-To: <334924.rc1718824747@nixpkgs.nixlore.dev>
+References: <334924@nixpkgs.nixlore.dev> <334924.rc1718824747@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334826#issuecomment-2291976644
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334924#discussion_r1718848102
+X-GitHub-Login: MatthewCroughan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> What does it mean that singularity is trying to "insert base environment", and why?
+> diff --git a/pkgs/build-support/trivial-builders/test/default.nix b/pkgs/build-support/trivial-builders/test/default.nix
+> @@ -33,4 +33,5 @@ recurseIntoAttrs {
+>      inherit (references) samples;
+>    };
+>    writeTextFile = callPackage ./write-text-file.nix {};
+> +  addTmateBreakpoint = callPackage ./addTmateBreakpoint.nix {};
 
-I still need to check that out.
-
-Still,
-
-```
-chmod /tmp/disk/build-temp-577913542/rootfs/.singularity.d/runscript: operation not permitted
-```
-
-Suggests that the error happens when SingularityCE tries to `chmod` the `.singularity.d/runscript` and experiences permission denial. This is because it is a symbolic link to the container Nix store in the current implementation.
-
-This PR makes it a regular file instead of a symbolic link. If that is not enough, we could add a `chmod u+w` line.
+I'm not sure I have the kind of time needed to implement that kind of test, and the value is unknown since tmate is not self-hosted anyway. A self-hosted tmate would be possible with the test you suggested which would be end-to-end. But yeah, I don't have the time to implement that.

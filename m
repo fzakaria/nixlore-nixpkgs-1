@@ -1,25 +1,17 @@
-From: "ahydronous" <ahydronous@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Option request: LACT systemd service
-Date: Wed, 14 Aug 2024 17:23:08 +0000
-Message-ID: <317544.c2289395725@nixpkgs.nixlore.dev>
-In-Reply-To: <317544@nixpkgs.nixlore.dev>
-References: <317544@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cute-sway-recorder: init at 0-unstable-2024-05-05
+Date: Thu, 15 Aug 2024 12:33:13 +0000
+Message-ID: <317398.c2291185226@nixpkgs.nixlore.dev>
+In-Reply-To: <317398@nixpkgs.nixlore.dev>
+References: <317398@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/317544#issuecomment-2289395725
-X-GitHub-Login: ahydronous
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317398#issuecomment-2291185226
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-That works!
-Although, since `enable` is true by default, you can get away with the oneliner of `systemd.services.lactd.wantedBy = ["multi-user.target"];`
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-This brings the total to make LACT work a three-liner:
-```
-  environment.systemPackages = with pkgs; [ lact ];
-  systemd.packages = with pkgs; [ lact ];
-  systemd.services.lactd.wantedBy = ["multi-user.target"];
-```
-
-Also in case anyone stumbles on this in the future (and perhaps it should even be included in `programs.lact.enable`?), `boot.kernelParams = [ "amdgpu.ppfeaturemask=0xfffd7fff" ];` is needed to unlock voltage and clock control. Alternatively `0xffffffff` can be used, although that featuremask is occasionally reported to cause flickering.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4407

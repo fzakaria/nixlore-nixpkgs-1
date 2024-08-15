@@ -1,31 +1,33 @@
-From: "oxalica" <oxalica@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] earlyoom: use upstream systemd service and add proper test
-Date: Thu, 15 Aug 2024 20:19:19 +0000
-Message-ID: <331580.rc1718945579@nixpkgs.nixlore.dev>
-In-Reply-To: <331580.rc1701019369@nixpkgs.nixlore.dev>
-References: <331580@nixpkgs.nixlore.dev> <331580.rc1701019369@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] toml11: 3.7.1 -> 4.2.0
+Date: Thu, 15 Aug 2024 21:13:25 +0000
+Message-ID: <331649.rc1719003218@nixpkgs.nixlore.dev>
+In-Reply-To: <331649.patch.9ef696dc5327@nixpkgs.nixlore.dev>
+References: <331649@nixpkgs.nixlore.dev> <331649.patch.9ef696dc5327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331580#discussion_r1718945579
-X-GitHub-Login: oxalica
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331649#discussion_r1719003218
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ea/earlyoom/package.nix b/pkgs/by-name/ea/earlyoom/package.nix
-> @@ -24,22 +23,22 @@ stdenv.mkDerivation (finalAttrs: {
+> diff --git a/pkgs/by-name/to/toml11/package.nix b/pkgs/by-name/to/toml11/package.nix
+> @@ -1,25 +1,37 @@
 > [...]
-> -    installShellFiles
-> -    pandoc
-> -  ];
-> +  nativeBuildInputs = lib.optionals withManpage [ pandoc ];
+> +  ninja,
+> +  stdenv,
+>  }:
 >  
->    makeFlags = [
->      "VERSION=${finalAttrs.version}"
-> +    "DESTDIR=${placeholder "out"}"
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "toml11";
+> -  version = "3.7.1";
+> +  version = "4.1.0";
 
-> I forgot that PREFIX should not be propagated. Here is another patch sent upstream:
-> 
-> [rfjakob/earlyoom#324](https://github.com/rfjakob/earlyoom/pull/324)
+```suggestion
+  version = "4.2.0";
+```
 
-Writing makefile manually is hard. :cry:
+Please add this link to the body of commit message:
+
+> https://github.com/ToruNiina/toml11/releases/tag/v4.2.0

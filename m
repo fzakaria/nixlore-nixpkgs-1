@@ -1,35 +1,190 @@
 From: "Ryan Omasta" <git@ryand.ca>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] cinny-desktop: override cinny dependency with hashRouter
-Date: Thu, 15 Aug 2024 08:04:21 +0000
-Message-ID: <334805.patch.ce84b361b57c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] cinny-desktop: format using nixfmt-rfc-style
+Date: Thu, 15 Aug 2024 08:04:22 +0000
+Message-ID: <334805.patch.9f136138197b@nixpkgs.nixlore.dev>
 In-Reply-To: <334805@nixpkgs.nixlore.dev>
 References: <334805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334805/commits/ce84b361b57c90788904cc954a4df27481083b96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334805/commits/9f136138197b9f0e85f9bd9594b234774ff4fbf8
 X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/ci/cinny-desktop/package.nix | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ pkgs/by-name/ci/cinny-desktop/package.nix | 131 ++++++++++++----------
+ 1 file changed, 74 insertions(+), 57 deletions(-)
 
 diff --git a/pkgs/by-name/ci/cinny-desktop/package.nix b/pkgs/by-name/ci/cinny-desktop/package.nix
-index 80d21e621e3b..82a34af864be 100644
+index 82a34af864be..2d34b78f5eb3 100644
 --- a/pkgs/by-name/ci/cinny-desktop/package.nix
 +++ b/pkgs/by-name/ci/cinny-desktop/package.nix
-@@ -37,7 +37,11 @@ rustPlatform.buildRustPackage rec {
-   postPatch = let
-     cinny' =
-       assert lib.assertMsg (cinny.version == version) "cinny.version (${cinny.version}) != cinny-desktop.version (${version})";
--      cinny;
-+      cinny.override {
-+        conf = {
-+          hashRouter.enabled = true;
-+        };
-+      };
-   in ''
-     substituteInPlace tauri.conf.json \
-       --replace '"distDir": "../cinny/dist",' '"distDir": "${cinny'}",'
+@@ -1,21 +1,22 @@
+-{ lib
+-, stdenv
+-, darwin
+-, fetchFromGitHub
+-, rust
+-, rustPlatform
+-, cargo-tauri
+-, cinny
+-, copyDesktopItems
+-, wrapGAppsHook3
+-, pkg-config
+-, openssl
+-, dbus
+-, glib
+-, glib-networking
+-, libayatana-appindicator
+-, webkitgtk
+-, makeDesktopItem
++{
++  lib,
++  stdenv,
++  darwin,
++  fetchFromGitHub,
++  rust,
++  rustPlatform,
++  cargo-tauri,
++  cinny,
++  copyDesktopItems,
++  wrapGAppsHook3,
++  pkg-config,
++  openssl,
++  dbus,
++  glib,
++  glib-networking,
++  libayatana-appindicator,
++  webkitgtk,
++  makeDesktopItem,
+ }:
+ 
+ rustPlatform.buildRustPackage rec {
+@@ -34,37 +35,44 @@ rustPlatform.buildRustPackage rec {
+ 
+   cargoHash = "sha256-bM+V37PJAob/DA2jy2g69zUY99ZyZBzgO6djadbdiJw=";
+ 
+-  postPatch = let
+-    cinny' =
+-      assert lib.assertMsg (cinny.version == version) "cinny.version (${cinny.version}) != cinny-desktop.version (${version})";
+-      cinny.override {
+-        conf = {
+-          hashRouter.enabled = true;
++  postPatch =
++    let
++      cinny' =
++        assert lib.assertMsg (
++          cinny.version == version
++        ) "cinny.version (${cinny.version}) != cinny-desktop.version (${version})";
++        cinny.override {
++          conf = {
++            hashRouter.enabled = true;
++          };
+         };
+-      };
+-  in ''
+-    substituteInPlace tauri.conf.json \
+-      --replace '"distDir": "../cinny/dist",' '"distDir": "${cinny'}",'
+-    substituteInPlace tauri.conf.json \
+-      --replace '"cd cinny && npm run build"' '""'
+-  '' + lib.optionalString stdenv.hostPlatform.isLinux ''
+-    substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
+-      --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
+-  '';
++    in
++    ''
++      substituteInPlace tauri.conf.json \
++        --replace '"distDir": "../cinny/dist",' '"distDir": "${cinny'}",'
++      substituteInPlace tauri.conf.json \
++        --replace '"cd cinny && npm run build"' '""'
++    ''
++    + lib.optionalString stdenv.hostPlatform.isLinux ''
++      substituteInPlace $cargoDepsCopy/libappindicator-sys-*/src/lib.rs \
++        --replace "libayatana-appindicator3.so.1" "${libayatana-appindicator}/lib/libayatana-appindicator3.so.1"
++    '';
+ 
+   postBuild = lib.optionalString stdenv.hostPlatform.isDarwin ''
+     cargo tauri build --bundles app --target "${rust.envVars.rustHostPlatform}"
+   '';
+ 
+-  postInstall = lib.optionalString stdenv.hostPlatform.isLinux ''
+-    install -DT icons/128x128@2x.png $out/share/icons/hicolor/256x256@2/apps/cinny.png
+-    install -DT icons/128x128.png $out/share/icons/hicolor/128x128/apps/cinny.png
+-    install -DT icons/32x32.png $out/share/icons/hicolor/32x32/apps/cinny.png
+-  '' + lib.optionalString stdenv.hostPlatform.isDarwin ''
+-    mkdir -p "$out/Applications/"
+-    cp -r "target/${rust.envVars.rustHostPlatform}/release/bundle/macos/Cinny.app" "$out/Applications/"
+-    ln -sf "$out/Applications/Cinny.app/Contents/MacOS/Cinny" "$out/bin/cinny"
+-  '';
++  postInstall =
++    lib.optionalString stdenv.hostPlatform.isLinux ''
++      install -DT icons/128x128@2x.png $out/share/icons/hicolor/256x256@2/apps/cinny.png
++      install -DT icons/128x128.png $out/share/icons/hicolor/128x128/apps/cinny.png
++      install -DT icons/32x32.png $out/share/icons/hicolor/32x32/apps/cinny.png
++    ''
++    + lib.optionalString stdenv.hostPlatform.isDarwin ''
++      mkdir -p "$out/Applications/"
++      cp -r "target/${rust.envVars.rustHostPlatform}/release/bundle/macos/Cinny.app" "$out/Applications/"
++      ln -sf "$out/Applications/Cinny.app/Contents/MacOS/Cinny" "$out/bin/cinny"
++    '';
+ 
+   nativeBuildInputs = [
+     copyDesktopItems
+@@ -73,18 +81,21 @@ rustPlatform.buildRustPackage rec {
+     cargo-tauri
+   ];
+ 
+-  buildInputs = [
+-    openssl
+-    dbus
+-    glib
+-  ] ++ lib.optionals stdenv.hostPlatform.isLinux [
+-    glib-networking
+-    libayatana-appindicator
+-    webkitgtk
+-  ] ++ lib.optionals stdenv.hostPlatform.isDarwin [
+-    darwin.DarwinTools
+-    darwin.apple_sdk.frameworks.WebKit
+-  ];
++  buildInputs =
++    [
++      openssl
++      dbus
++      glib
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isLinux [
++      glib-networking
++      libayatana-appindicator
++      webkitgtk
++    ]
++    ++ lib.optionals stdenv.hostPlatform.isDarwin [
++      darwin.DarwinTools
++      darwin.apple_sdk.frameworks.WebKit
++    ];
+ 
+   desktopItems = lib.optionals stdenv.hostPlatform.isLinux [
+     (makeDesktopItem {
+@@ -93,14 +104,20 @@ rustPlatform.buildRustPackage rec {
+       icon = "cinny";
+       desktopName = "Cinny";
+       comment = meta.description;
+-      categories = [ "Network" "InstantMessaging" ];
++      categories = [
++        "Network"
++        "InstantMessaging"
++      ];
+     })
+   ];
+ 
+   meta = {
+     description = "Yet another matrix client for desktop";
+     homepage = "https://github.com/cinnyapp/cinny-desktop";
+-    maintainers = with lib.maintainers; [ qyriad ryand56 ];
++    maintainers = with lib.maintainers; [
++      qyriad
++      ryand56
++    ];
+     license = lib.licenses.agpl3Only;
+     platforms = lib.platforms.linux ++ lib.platforms.darwin;
+     mainProgram = "cinny";

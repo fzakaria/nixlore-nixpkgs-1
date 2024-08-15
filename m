@@ -1,19 +1,27 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] weechat-unwrapped: 4.3.5 -> 4.3.6
-Date: Thu, 15 Aug 2024 18:43:19 +0000
-Message-ID: <334885.r2241096572@nixpkgs.nixlore.dev>
-In-Reply-To: <334885@nixpkgs.nixlore.dev>
-References: <334885@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity-tools: make runscript modifiable
+Date: Thu, 15 Aug 2024 18:44:06 +0000
+Message-ID: <334826.c2291976644@nixpkgs.nixlore.dev>
+In-Reply-To: <334826@nixpkgs.nixlore.dev>
+References: <334826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334885#pullrequestreview-2241096572
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334826#issuecomment-2291976644
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> What does it mean that singularity is trying to "insert base environment", and why?
 
-Thanks for this, @wahjava, much appreciated! LGTM 👍
+I still need to check that out.
 
-Reviewed-by: afh <afh@users.noreply.github.com>
+Still,
+
+```
+chmod /tmp/disk/build-temp-577913542/rootfs/.singularity.d/runscript: operation not permitted
+```
+
+Suggests that the error happens when SingularityCE tries to `chmod` the `.singularity.d/runscript` and experiences permission denial. This is because it is a symbolic link to the container Nix store in the current implementation.
+
+This PR makes it a regular file instead of a symbolic link. If that is not enough, we could add a `chmod u+w` line.

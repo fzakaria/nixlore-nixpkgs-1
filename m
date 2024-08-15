@@ -1,30 +1,27 @@
-From: "uncenter" <47499684+uncenter@users.noreply.github.com>
+From: "jamesward" <jamesward@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] yazi-unwrapped: add uncenter as maintainer
-Date: Thu, 15 Aug 2024 15:46:07 +0000
-Message-ID: <334892.patch.15a36412ca3a@nixpkgs.nixlore.dev>
-In-Reply-To: <334892@nixpkgs.nixlore.dev>
-References: <334892@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Bump jetbrains 2024.2
+Date: Thu, 15 Aug 2024 15:46:31 +0000
+Message-ID: <334777.rc1718594185@nixpkgs.nixlore.dev>
+In-Reply-To: <334777.rc1717976155@nixpkgs.nixlore.dev>
+References: <334777@nixpkgs.nixlore.dev> <334777.rc1717976155@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334892/commits/15a36412ca3a8392336b853535218d8d117ae9e5
-X-GitHub-Login: uncenter
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334777#discussion_r1718594185
+X-GitHub-Login: jamesward
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ya/yazi-unwrapped/package.nix | 1 +
- 1 file changed, 1 insertion(+)
+> diff --git a/pkgs/applications/editors/jetbrains/bin/versions.json b/pkgs/applications/editors/jetbrains/bin/versions.json
+> @@ -3,34 +3,34 @@
+> [...]
+> -      "version": "2024.1 Public Preview",
+> -      "sha256": "027cac4bfab747ef97f055b63eff8a69cefc32751fcca9510c3eccaf7c36b2be",
+> -      "url": "https://download.jetbrains.com/aqua/aqua-241.15989.28.tar.gz",
+> -      "build_number": "241.15989.28"
+> +      "version": "2023.3 Public Preview",
+> +      "sha256": "7fbc5565208acd0f4428c10823778c0d2bfd192e4cfce74ee2788477dacad5e0",
+> +      "url": "https://download.jetbrains.com/aqua/aqua-233.14475.33.tar.gz",
+> +      "build_number": "233.14475.33"
 
-diff --git a/pkgs/by-name/ya/yazi-unwrapped/package.nix b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-index f5514053d2f0..090d027e57b1 100644
---- a/pkgs/by-name/ya/yazi-unwrapped/package.nix
-+++ b/pkgs/by-name/ya/yazi-unwrapped/package.nix
-@@ -50,6 +50,7 @@ rustPlatform.buildRustPackage rec {
-       matthiasbeyer
-       linsui
-       eljamm
-+      uncenter
-     ];
-     mainProgram = "yazi";
-   };
+Thanks for catching that. I believe I've changed it to the `RELEASE` channel and re-run update script.

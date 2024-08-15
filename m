@@ -1,58 +1,15 @@
-From: "Emily" <vcs@emily.moe>
+From: "vcunat" <vcunat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/54] bash: add upstream fix for `pop_var_context` error
-Date: Thu, 15 Aug 2024 06:49:30 +0000
-Message-ID: <334794.patch.a99d69e599ae@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/54] Merge pull request #331555 from NixOS/backport-331540-to-staging-24.05
+Date: Thu, 15 Aug 2024 06:49:31 +0000
+Message-ID: <334794.patch.5a6ad19101ff@nixpkgs.nixlore.dev>
 In-Reply-To: <334794@nixpkgs.nixlore.dev>
 References: <334794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334794/commits/a99d69e599ae8a3aa209a1f7c34f26fc646d6576
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334794/commits/5a6ad19101ff31260ebe0b25329ea43fa9d6273b
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closes: #214822
-(cherry picked from commit b62cfa99c3583b5c77490b0875390d0d813706a5)
----
- pkgs/shells/bash/5.nix                          |  2 ++
- .../shells/bash/fix-pop-var-context-error.patch | 17 +++++++++++++++++
- 2 files changed, 19 insertions(+)
- create mode 100644 pkgs/shells/bash/fix-pop-var-context-error.patch
-
-diff --git a/pkgs/shells/bash/5.nix b/pkgs/shells/bash/5.nix
-index 6dfac7e061a2..da7dcbb518f4 100644
---- a/pkgs/shells/bash/5.nix
-+++ b/pkgs/shells/bash/5.nix
-@@ -60,6 +60,8 @@ stdenv.mkDerivation rec {
-     #   https://savannah.gnu.org/patch/index.php?10373
-     # Had to fetch manually to workaround -p0 default.
-     ./parallel.patch
-+    # Fix `pop_var_context: head of shell_variables not a function context`.
-+    ./fix-pop-var-context-error.patch
-   ];
- 
-   configureFlags = [
-diff --git a/pkgs/shells/bash/fix-pop-var-context-error.patch b/pkgs/shells/bash/fix-pop-var-context-error.patch
-new file mode 100644
-index 000000000000..1b8d5ae20b31
---- /dev/null
-+++ b/pkgs/shells/bash/fix-pop-var-context-error.patch
-@@ -0,0 +1,17 @@
-+Excerpted from <https://git.savannah.gnu.org/cgit/bash.git/commit/?h=devel&id=055a4552c901e43e6a6007f5bc664a33698dbf85>.
-+
-+Original author: Chet Ramey <chet.ramey@case.edu>
-+
-+--- variables.c
-++++ variables.c
-+@@ -5413,7 +5413,9 @@ pop_var_context ()
-+   vcxt = shell_variables;
-+   if (vc_isfuncenv (vcxt) == 0)
-+     {
-+-      internal_error (_("pop_var_context: head of shell_variables not a function context"));
-++      /* If we haven't flushed all of the local contexts already, flag an error */
-++      if (shell_variables != global_variables || variable_context > 0)
-++	internal_error (_("pop_var_context: head of shell_variables not a function context"));
-+       return;
-+     }
-+ 
+[nixlore: commit 5a6ad19101ff31260ebe0b25329ea43fa9d6273b is a merge and has no patch of its own.]

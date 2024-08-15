@@ -1,126 +1,42 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/9] python312Packages.cfn-lint: 0.87.7 -> 1.10.3
-Date: Thu, 15 Aug 2024 05:49:03 +0000
-Message-ID: <334781.patch.4ad03d946312@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/9] aws-sam-cli: 1.120.0 -> 1.122.0
+Date: Thu, 15 Aug 2024 05:49:04 +0000
+Message-ID: <334781.patch.c645256cb688@nixpkgs.nixlore.dev>
 In-Reply-To: <334781@nixpkgs.nixlore.dev>
 References: <334781@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334781/commits/4ad03d946312cd860c9dc2ffe6b859453b1c24f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334781/commits/c645256cb6883251214691597dad4346c3caed55
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/aws-cloudformation/cfn-lint/compare/refs/tags/v0.87.7...v1.10.3
+Diff: https://github.com/aws/aws-sam-cli/compare/refs/tags/v1.120.0...v1.122.0
 
-Changelog: https://github.com/aws-cloudformation/cfn-lint/blob/v1.10.3/CHANGELOG.md
+Changelog: https://github.com/aws/aws-sam-cli/releases/tag/v1.122.0
 ---
- .../python-modules/cfn-lint/default.nix       | 42 +++++++++++++------
- 1 file changed, 30 insertions(+), 12 deletions(-)
+ pkgs/development/tools/aws-sam-cli/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/cfn-lint/default.nix b/pkgs/development/python-modules/cfn-lint/default.nix
-index d0325a5c21ea..963332f637bb 100644
---- a/pkgs/development/python-modules/cfn-lint/default.nix
-+++ b/pkgs/development/python-modules/cfn-lint/default.nix
-@@ -2,10 +2,10 @@
-   lib,
-   aws-sam-translator,
-   buildPythonPackage,
-+  defusedxml,
-   fetchFromGitHub,
-   jschema-to-python,
-   jsonpatch,
--  jsonschema,
-   junit-xml,
-   mock,
-   networkx,
-@@ -15,13 +15,15 @@
-   pyyaml,
-   regex,
-   sarif-om,
-+  setuptools,
-   sympy,
-+  typing-extensions,
- }:
+diff --git a/pkgs/development/tools/aws-sam-cli/default.nix b/pkgs/development/tools/aws-sam-cli/default.nix
+index bc28ff15db2e..4aca0c52932e 100644
+--- a/pkgs/development/tools/aws-sam-cli/default.nix
++++ b/pkgs/development/tools/aws-sam-cli/default.nix
+@@ -11,14 +11,14 @@
  
- buildPythonPackage rec {
-   pname = "cfn-lint";
--  version = "0.87.7";
--  format = "setuptools";
-+  version = "1.10.3";
-+  pyproject = true;
+ python3.pkgs.buildPythonApplication rec {
+   pname = "aws-sam-cli";
+-  version = "1.120.0";
++  version = "1.122.0";
+   pyproject = true;
  
-   disabled = pythonOlder "3.8";
- 
-@@ -29,28 +31,42 @@ buildPythonPackage rec {
-     owner = "aws-cloudformation";
-     repo = "cfn-lint";
+   src = fetchFromGitHub {
+     owner = "aws";
+     repo = "aws-sam-cli";
      rev = "refs/tags/v${version}";
--    hash = "sha256-em6Vi9zIn8ikmcHVbljA1vr+R3t8ZpJ57p3Ix3bqMYU=";
-+    hash = "sha256-so97s1PwAlLAnS86Y4yG30LuGxNGmw4Z+K2tk1WifdQ=";
+-    hash = "sha256-XFVh7e9ooIBhWRkVovPdrSuyosBMQ84PDRjV2o0x9ns=";
++    hash = "sha256-kGU0f8rW6ZS4/Cszb/DshfJKeRaqeFwNHQz4WqDg5JI=";
    };
  
--  propagatedBuildInputs = [
-+  build-system = [ setuptools ];
-+
-+  dependencies = [
-     aws-sam-translator
--    jschema-to-python
-     jsonpatch
--    jsonschema
--    junit-xml
-     networkx
-     networkx
-     pyyaml
-     regex
--    sarif-om
-     sympy
-+    typing-extensions
-   ];
- 
-+  optional-dependencies = {
-+    graph = [ pydot ];
-+    junit = [ junit-xml ];
-+    sarif = [
-+      jschema-to-python
-+      sarif-om
-+    ];
-+    full = [
-+      jschema-to-python
-+      junit-xml
-+      pydot
-+      sarif-om
-+    ];
-+  };
-+
-   nativeCheckInputs = [
-+    defusedxml
-     mock
--    pydot
-     pytestCheckHook
--  ];
-+  ] ++ lib.flatten (builtins.attrValues optional-dependencies);
- 
-   preCheck = ''
-     export PATH=$out/bin:$PATH
-@@ -68,16 +84,18 @@ buildPythonPackage rec {
-     "test_override_parameters"
-     "test_positional_template_parameters"
-     "test_template_config"
-+    # Assertion error
-+    "test_build_graph"
-   ];
- 
-   pythonImportsCheck = [ "cfnlint" ];
- 
-   meta = with lib; {
-     description = "Checks cloudformation for practices and behaviour that could potentially be improved";
--    mainProgram = "cfn-lint";
-     homepage = "https://github.com/aws-cloudformation/cfn-lint";
-     changelog = "https://github.com/aws-cloudformation/cfn-lint/blob/v${version}/CHANGELOG.md";
-     license = licenses.mit;
-     maintainers = [ ];
-+    mainProgram = "cfn-lint";
-   };
- }
+   build-system = with python3.pkgs; [ setuptools ];

@@ -1,50 +1,67 @@
-From: "matko" <matko@users.noreply.github.com>
+From: "Maren van Otterdijk" <maren.van.otterdijk@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] gperftools: split output
-Date: Thu, 15 Aug 2024 10:45:01 +0000
-Message-ID: <334825@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] gperftools: split output
+Date: Thu, 15 Aug 2024 10:45:02 +0000
+Message-ID: <334825.patch.9e1032c3fede@nixpkgs.nixlore.dev>
+In-Reply-To: <334825@nixpkgs.nixlore.dev>
+References: <334825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334825
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334825/commits/9e1032c3fedebc1c798e6cdc0d66f6e1ef4780da
 X-GitHub-Login: matko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-This PR splits the output of gperftools, to allow applications that link to tcmalloc (provided by gperftools) to not also depend on the profiling tools, which would pull in perl. Additionally, the minimal dynamic tcmalloc library (libtcmalloc_minimal.so on linux) is moved into its own dedicated output, which further allows dropping libunwind for applications that only need a replacement allocator.
-
-Additionally, static libraries get moved to a special output 'static' which goes last on the propagated build output list, ensuring that dynamic linking dependents can drop the static libraries too, and naive linking using the cc wrappers and NIX_LDFLAGS will prioritize dynamic over static linking.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../libraries/gperftools/default.nix          | 31 +++++++++++++++++++
+ 1 file changed, 31 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334825
-base-commit: ced27bf29e010f93d77379dbafe2b7c3f2557891
+diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
+index 62e7ecbb0e95..e2daf5be95d1 100644
+--- a/pkgs/development/libraries/gperftools/default.nix
++++ b/pkgs/development/libraries/gperftools/default.nix
+@@ -11,6 +11,18 @@ stdenv.mkDerivation rec {
+   pname = "gperftools";
+   version = "2.15";
+ 
++  # split output to minimize dependencies on dynamic linking.
++  # tcmalloc_minimal goes into a dedicated output to further minimize
++  # the runtime dependencies of applications that just use tcmalloc
++  # as an allocator, without the profiling.
++  outputs = [
++    "out"
++    "dev"
++    "tcmalloc_minimal"
++    "lib"
++    "static"
++  ];
++
+   src = fetchFromGitHub {
+     owner = pname;
+     repo = pname;
+@@ -51,6 +63,25 @@ stdenv.mkDerivation rec {
+ 
+   enableParallelBuilding = true;
+ 
++  postInstall = ''
++    mkdir -p $tcmalloc_minimal/lib
++    mkdir -p $static/lib
++    mv $lib/lib/*.a $static/lib/
++    mv $lib/lib/libtcmalloc_minimal.* $tcmalloc_minimal/lib/
++
++    # Ensure that metadata files know about new locations
++    substituteInPlace $dev/lib/pkgconfig/libtcmalloc_minimal.pc --replace-fail $lib $tcmalloc_minimal
++    substituteInPlace $tcmalloc_minimal/lib/libtcmalloc_minimal.la --replace-fail $lib $tcmalloc_minimal
++  '';
++
++  # static goes last to ensure dynamic libraries get priority in
++  # NIX_LDFLAGS.
++  propagatedBuildOutputs = [
++    "tcmalloc_minimal"
++    "lib"
++    "static"
++  ];
++
+   meta = with lib; {
+     homepage = "https://github.com/gperftools/gperftools";
+     description = "Fast, multi-threaded malloc() and nifty performance analysis tools";

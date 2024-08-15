@@ -1,37 +1,46 @@
-From: "Simon Hauser" <simon.hauser@helsinki-systems.de>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 01/54] openldap: 2.6.7 -> 2.6.8
-Date: Thu, 15 Aug 2024 06:49:23 +0000
-Message-ID: <334794.patch.90f1cd0a2a49@nixpkgs.nixlore.dev>
+Subject: [PATCH 02/54] gtk2: apply patch fixing CVE-2024-6655
+Date: Thu, 15 Aug 2024 06:49:24 +0000
+Message-ID: <334794.patch.e974b59a33dd@nixpkgs.nixlore.dev>
 In-Reply-To: <334794@nixpkgs.nixlore.dev>
 References: <334794@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334794/commits/90f1cd0a2a49264035cc02a28569248a71fdf8d0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334794/commits/e974b59a33dd60a582fb638fb960990938251c2a
 X-GitHub-Login: vcunat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 6b2acc10bd75bab0fde5ce3dc570e836262081b6)
----
- pkgs/development/libraries/openldap/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Upstream issue: https://gitlab.gnome.org/GNOME/gtk/-/issues/6786
 
-diff --git a/pkgs/development/libraries/openldap/default.nix b/pkgs/development/libraries/openldap/default.nix
-index aa04ff683bfd..aa91622264fe 100644
---- a/pkgs/development/libraries/openldap/default.nix
-+++ b/pkgs/development/libraries/openldap/default.nix
-@@ -17,11 +17,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "openldap";
--  version = "2.6.7";
-+  version = "2.6.8";
- 
-   src = fetchurl {
-     url = "https://www.openldap.org/software/download/OpenLDAP/openldap-release/${pname}-${version}.tgz";
--    hash = "sha256-zXdfYlyUTteKPaGKA7A7CO6nPIqryXtBuzNumhCVSTA=";
-+    hash = "sha256-SJaTI+lOO+OwPGoTKULcun741UXyrTVAFwkBn2lsPE4=";
-   };
- 
-   # TODO: separate "out" and "bin"
+(cherry picked from commit 8e510a059875cdfe17fa97fa47d7773f939e344f)
+---
+ pkgs/development/libraries/gtk/2.x.nix | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/pkgs/development/libraries/gtk/2.x.nix b/pkgs/development/libraries/gtk/2.x.nix
+index b2afb21b6214..a4a3fa68a5e0 100644
+--- a/pkgs/development/libraries/gtk/2.x.nix
++++ b/pkgs/development/libraries/gtk/2.x.nix
+@@ -2,6 +2,7 @@
+ , lib
+ , stdenv
+ , fetchurl
++, fetchpatch
+ , atk
+ , buildPackages
+ , cairo
+@@ -63,6 +64,12 @@ stdenv.mkDerivation (finalAttrs: {
+   patches = [
+     ./patches/2.0-immodules.cache.patch
+     ./patches/gtk2-theme-paths.patch
++    (fetchpatch {
++      # https://gitlab.gnome.org/GNOME/gtk/-/issues/6786
++      name = "CVE-2024-6655.patch";
++      url = "https://gitlab.gnome.org/GNOME/gtk/-/commit/3bbf0b6176d42836d23c36a6ac410e807ec0a7a7.patch";
++      hash = "sha256-mstOPk9NNpUwScrdEbvGhmAv8jlds3SBdj53T0q33vM=";
++    })
+   ] ++ lib.optionals stdenv.isDarwin [
+     ./patches/2.0-gnome_bugzilla_557780_306776_freeciv_darwin.patch
+     ./patches/2.0-darwin-x11.patch

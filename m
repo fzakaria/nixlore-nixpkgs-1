@@ -1,42 +1,33 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] httm: 0.40.4 -> 0.42.0
-Date: Thu, 15 Aug 2024 23:10:56 +0000
-Message-ID: <334970.patch.7e0b386abdf1@nixpkgs.nixlore.dev>
-In-Reply-To: <334970@nixpkgs.nixlore.dev>
-References: <334970@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ollama: move `loadModels` script into a separate service
+Date: Thu, 15 Aug 2024 23:11:59 +0000
+Message-ID: <334903.rc1719101180@nixpkgs.nixlore.dev>
+In-Reply-To: <334903.rc1718724877@nixpkgs.nixlore.dev>
+References: <334903@nixpkgs.nixlore.dev> <334903.rc1718724877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334970/commits/7e0b386abdf1d51c7fad5943dcff8071f18f2439
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334903#discussion_r1719101180
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ht/httm/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -255,14 +260,44 @@ in
+> [...]
+> +          for job in $(jobs -p); do
+> +            wait $job
+> +            exit_code="$?"
+> +
+> +            if [ "$exit_code" != 0 ]; then
+> +              exit "$exit_code"
+> +            fi
+> +          done
 
-diff --git a/pkgs/by-name/ht/httm/package.nix b/pkgs/by-name/ht/httm/package.nix
-index d8c023c533cb..7c94776ed431 100644
---- a/pkgs/by-name/ht/httm/package.nix
-+++ b/pkgs/by-name/ht/httm/package.nix
-@@ -7,16 +7,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "httm";
--  version = "0.40.4";
-+  version = "0.42.0";
- 
-   src = fetchFromGitHub {
-     owner = "kimono-koans";
-     repo = pname;
-     rev = version;
--    hash = "sha256-dWL27Fe8bU8/ikNSh0T3/67XBvFkxd71uvArbJRbqKA=";
-+    hash = "sha256-2NvTo+EDw7GcDbND7epHWnHehcVBo11QyuZ0PoJf7Nc=";
-   };
- 
--  cargoHash = "sha256-BAOFPsHjd5EaWhtzzUxzKvsBtO/kOB5mUo3nUlf7mlY=";
-+  cargoHash = "sha256-YSpYg10IeuqUAmjIQzrA59IT7r86/q8DtEKnazjo9rQ=";
- 
-   nativeBuildInputs = [ installShellFiles ];
- 
+> ollama service itself would manage these connections in a way that's compatible with the model servers, since both are controlled by the same developers?
+
+Oh, are you saying that is handled by a daemon, rather than by the processes spawned by `ollama pull`?
+
+> I don't know what static model or FOD refers to; could you explain?
+
+I meant weights downloaded into the store using a fixed-ouput derivation (fod). I think we brought this up before maybe at https://gist.github.com/309d4e26fdf0af328968cfcfac33347e#file-llama-2-7b-nix-L43-L53

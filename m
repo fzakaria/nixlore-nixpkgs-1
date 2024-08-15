@@ -1,44 +1,47 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "theoparis" <theoparis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.uvloop: 0.19.0 -> 0.20.0
-Date: Thu, 15 Aug 2024 21:24:40 +0000
-Message-ID: <334961.patch.fca63549ac4d@nixpkgs.nixlore.dev>
-In-Reply-To: <334961@nixpkgs.nixlore.dev>
-References: <334961@nixpkgs.nixlore.dev>
+Subject: Build failure: pkgsLLVM.aalib
+Date: Thu, 15 Aug 2024 21:26:57 +0000
+Message-ID: <334962@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334961/commits/fca63549ac4dcd414225889b3fc025e93baedac3
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334962
+X-GitHub-Login: theoparis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/MagicStack/uvloop/releases/tag/v0.20.0
----
- pkgs/development/python-modules/uvloop/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/uvloop/default.nix b/pkgs/development/python-modules/uvloop/default.nix
-index 9d3240bdf3dd..06447432f218 100644
---- a/pkgs/development/python-modules/uvloop/default.nix
-+++ b/pkgs/development/python-modules/uvloop/default.nix
-@@ -22,17 +22,17 @@
- 
- buildPythonPackage rec {
-   pname = "uvloop";
--  version = "0.19.0";
-+  version = "0.20.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-Akb0/Rvyv3AuBrDUXukWd+5cMSQvOaq06m/gxRrt0P0=";
-+    hash = "sha256-RgPKcUp1T8jZsZfjJdslsuoEU4Xoo60F00Y95yX99Gk=";
-   };
- 
--  nativeBuildInputs = [
-+  build-system = [
-     cython_0
-     setuptools
-   ];
+Steps to reproduce the behavior:
+1. build *pkgsLLVM.aalib*
+
+### Build log
+
+![image](https://github.com/user-attachments/assets/9fce4cff-915c-46d3-95d4-9323c4bd2569)
+
+### Additional context
+
+It seems like https://github.com/NixOS/nixpkgs/blob/cbccff9966414c2078f8f2af2d2e837fa2562036/pkgs/development/libraries/aalib/clang.patch needs an additional patch to aalib.c...
+
+### Notify maintainers
+
+@reckenrode 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+output here
+```
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334962

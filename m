@@ -1,18 +1,19 @@
-From: "mrcjkb" <mrcjkb@users.noreply.github.com>
+From: "Adda0" <Adda0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] luaPackages.dkjson: fix hashes
-Date: Thu, 15 Aug 2024 15:46:15 +0000
-Message-ID: <333779.c2291576377@nixpkgs.nixlore.dev>
-In-Reply-To: <333779@nixpkgs.nixlore.dev>
-References: <333779@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] anytype: 0.42.3 -> 0.42.4
+Date: Thu, 15 Aug 2024 16:02:59 +0000
+Message-ID: <333883.r2240732017@nixpkgs.nixlore.dev>
+In-Reply-To: <333883@nixpkgs.nixlore.dev>
+References: <333883@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333779#issuecomment-2291576377
-X-GitHub-Login: mrcjkb
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333883#pullrequestreview-2240732017
+X-GitHub-Login: Adda0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> The rockspec did not change the two hashes in the diff are just the two different hash formats for the same content
+Approved.
 
-My bad :sweat_smile: 
-Sorry for that.
+Looks good to me. It works as expected.
+
+Reviewed-by: Adda0 <Adda0@users.noreply.github.com>

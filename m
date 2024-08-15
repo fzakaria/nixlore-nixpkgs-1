@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "jeremyschlatter" <jeremyschlatter@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dotool: 1.3 -> 1.5
-Date: Wed, 14 Aug 2024 01:16:55 +0000
-Message-ID: <326320.merged.1723598215@nixpkgs.nixlore.dev>
-In-Reply-To: <326320@nixpkgs.nixlore.dev>
-References: <326320@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-ethereum: 1.14.6 -> 1.14.7
+Date: Thu, 15 Aug 2024 03:58:07 +0000
+Message-ID: <326432.c2290522737@nixpkgs.nixlore.dev>
+In-Reply-To: <326432@nixpkgs.nixlore.dev>
+References: <326432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326320
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326432#issuecomment-2290522737
+X-GitHub-Login: jeremyschlatter
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 555e8f20d6295184fdaa29666940fb26a980d695.
+Superseded by #334768.

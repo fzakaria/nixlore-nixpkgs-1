@@ -1,40 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "kashw2" <kashw2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.pbs-installer: 2024.4.24 -> 2024.08.14
-Date: Thu, 15 Aug 2024 03:16:42 +0000
-Message-ID: <334760.patch.394af6c3078f@nixpkgs.nixlore.dev>
-In-Reply-To: <334760@nixpkgs.nixlore.dev>
-References: <334760@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pscale: 0.207.0 -> 0.208.0
+Date: Thu, 15 Aug 2024 03:20:07 +0000
+Message-ID: <334755.r2239564869@nixpkgs.nixlore.dev>
+In-Reply-To: <334755@nixpkgs.nixlore.dev>
+References: <334755@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334760/commits/394af6c3078f98d0e30834e0e28e156e802a008e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334755#pullrequestreview-2239564869
+X-GitHub-Login: kashw2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/pbs-installer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/pbs-installer/default.nix b/pkgs/development/python-modules/pbs-installer/default.nix
-index fb0068dd31a6..8ab7896ea0d1 100644
---- a/pkgs/development/python-modules/pbs-installer/default.nix
-+++ b/pkgs/development/python-modules/pbs-installer/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "pbs-installer";
--  version = "2024.4.24";
-+  version = "2024.08.14";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -19,7 +19,7 @@ buildPythonPackage rec {
-     owner = "frostming";
-     repo = "pbs-installer";
-     rev = "refs/tags/${version}";
--    hash = "sha256-a35xQEdo7OOFlXk2vsTdVpEhqPRKFZRQzNnZw3c7ybA=";
-+    hash = "sha256-Hitd7Ze8pujkRBoTapP5SekpdiDwJz/0UNe0wW7eaRA=";
-   };
- 
-   build-system = [ pdm-backend ];
+Reviewed-by: kashw2 <kashw2@users.noreply.github.com>

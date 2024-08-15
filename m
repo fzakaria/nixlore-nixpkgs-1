@@ -1,28 +1,30 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "anoadragon453" <anoadragon453@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: apptainer: can't run in the sandbox
-Date: Thu, 15 Aug 2024 12:49:27 +0000
-Message-ID: <334853@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] open-webui: Add `environmentFile` option
+Date: Thu, 15 Aug 2024 12:51:11 +0000
+Message-ID: <334830.rc1718358859@nixpkgs.nixlore.dev>
+In-Reply-To: <334830.rc1718315214@nixpkgs.nixlore.dev>
+References: <334830@nixpkgs.nixlore.dev> <334830.rc1718315214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334853
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334830#discussion_r1718358859
+X-GitHub-Login: anoadragon453
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+> diff --git a/nixos/modules/services/misc/open-webui.nix b/nixos/modules/services/misc/open-webui.nix
+> @@ -83,6 +94,7 @@ in
+>  
+>        serviceConfig = {
+>          ExecStart = "${lib.getExe cfg.package} serve --host ${cfg.host} --port ${toString cfg.port}";
+> +        EnvironmentFile = lib.optional (cfg.environmentFile != null) cfg.environmentFile;
 
-```
-❯ nom build github:NixOS/nixpkgs/master#apptainer.gpuChecks.saxpy --impure # github:NixOS/nixpkgs/bc4272b10c3715186c05c5fc2f33f575d123ec8a
-...
-run-apptainer-cuda-saxpy> WARNING: Could not find any nv files on this host!
-run-apptainer-cuda-saxpy> INFO:    gocryptfs not found, will not be able to use gocryptfs
-run-apptainer-cuda-saxpy> INFO:    Cleanup error: while unmounting /nix/store/9yqzgp1k7a2wlkxdmif6zlihdfhy4dp7-apptainer-1.3.3/var/lib/apptainer/mnt/session/fy
-run-apptainer-cuda-saxpy> FATAL:   container creation failed: open /etc/resolv.conf: no such file or directory
-error: builder for '/nix/store/ghznd30lyifr19k1fm8hk7pcvl9j9b1c-run-apptainer-cuda-saxpy.drv' failed with exit code 255;
-```
+I cargo culted this line from:
 
-Part of https://github.com/NixOS/nixpkgs/issues/177908
+https://github.com/NixOS/nixpkgs/blob/bc4272b10c3715186c05c5fc2f33f575d123ec8a/nixos/modules/services/web-apps/ocis.nix#L167
 
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/334853
+And the tests for Open WebUI do show that this code seems to work.
+
+Out of interest, I tried to dig into why it works. However, the systemd code is rather *obtuse*. My theory is that this bit handles wrapping values in lists if they aren't already:
+
+https://github.com/NixOS/nixpkgs/blob/bc4272b10c3715186c05c5fc2f33f575d123ec8a/nixos/lib/systemd-lib.nix#L241-L247

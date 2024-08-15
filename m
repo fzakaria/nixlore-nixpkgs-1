@@ -1,22 +1,22 @@
 From: "Kommynct" <Kommynct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: lifxlan
-Date: Thu, 15 Aug 2024 21:06:46 +0000
-Message-ID: <334956@nixpkgs.nixlore.dev>
+Subject: Package request: protonhax
+Date: Thu, 15 Aug 2024 21:08:33 +0000
+Message-ID: <334957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334956
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334957
 X-GitHub-Login: Kommynct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**an API to control smartlights from python**
+**Run programs within proton (allows for trainers, etc)**
 
 **Metadata**
 
-* homepage URL: https://github.com/mclarkk/lifxlan/tree/master
-* source URL: https://github.com/mclarkk/lifxlan/tree/master
-* license: MIT License
+* homepage URL: https://github.com/jcnils/protonhax
+* source URL: https://github.com/jcnils/protonhax
+* license: BSD 3-Clause "New" or "Revised" License
 * platforms: linux
 
 ---
@@ -27,4 +27,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/334956
+GitHub: https://github.com/NixOS/nixpkgs/issues/334957

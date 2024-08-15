@@ -1,15 +1,15 @@
-From: "tengkuizdihar" <tengkuizdihar@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Switch from `mkYarnPackage` to `yarn{Config,Build}Hook`.
-Date: Wed, 14 Aug 2024 10:08:40 +0000
-Message-ID: <324246.c2288360519@nixpkgs.nixlore.dev>
-In-Reply-To: <324246@nixpkgs.nixlore.dev>
-References: <324246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] `buildPythonPackage` , `buildPythonApplication`: take `installCheck`-related attributes directly
+Date: Thu, 15 Aug 2024 15:43:48 +0000
+Message-ID: <324124.closed.1723736628@nixpkgs.nixlore.dev>
+In-Reply-To: <324124@nixpkgs.nixlore.dev>
+References: <324124@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/324246#issuecomment-2288360519
-X-GitHub-Login: tengkuizdihar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324124
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thank you for migrating my package, sorry I didn't help in the migration
+Closed without merging.

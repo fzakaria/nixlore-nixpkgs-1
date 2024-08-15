@@ -1,31 +1,36 @@
-From: "Freax13" <Freax13@users.noreply.github.com>
+From: "katexochen" <katexochen@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] snpguest: init at 0.6.0
-Date: Thu, 15 Aug 2024 08:24:39 +0000
-Message-ID: <334594.rc1718114668@nixpkgs.nixlore.dev>
-In-Reply-To: <334594.patch.c586f01e11b5@nixpkgs.nixlore.dev>
-References: <334594@nixpkgs.nixlore.dev> <334594.patch.c586f01e11b5@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] libdnf: 0.73.2 -> 0.73.3
+Date: Thu, 15 Aug 2024 08:26:45 +0000
+Message-ID: <334740.c2290881783@nixpkgs.nixlore.dev>
+In-Reply-To: <334740@nixpkgs.nixlore.dev>
+References: <334740@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334594#discussion_r1718114668
-X-GitHub-Login: Freax13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334740#issuecomment-2290881783
+X-GitHub-Login: katexochen
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sn/snpguest/package.nix b/pkgs/by-name/sn/snpguest/package.nix
-> @@ -0,0 +1,44 @@
-> [...]
-> +  meta = {
-> +    description = "CLI tool for interacting with SEV-SNP guest environment";
-> +    homepage = "https://github.com/virtee/snpguest";
-> +    changelog = "https://github.com/virtee/snpguest/releases/tag/v${version}";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ katexochen ];
-> +    mainProgram = "snpguest";
-> +    platform = "x86_64-linux";
+Result of `nixpkgs-review pr 334740` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```suggestion
-    platforms = [ "x86_64-linux" ];
-```
+  18 packages built:
 
-platform [isn't](https://gist.github.com/GrahamcOfBorg/fda86ff4f3398d2e8d437755ae2fcdc8) a thing.
+- dnf-plugins-core (python312Packages.dnf-plugins-core)
+- dnf-plugins-core.man (python312Packages.dnf-plugins-core.man)
+- dnf4
+- dnf4.man
+- dnf4.py
+- libdnf
+- libdnf.dev
+- libdnf.py (python312Packages.libdnf ,python312Packages.libdnf.dev ,python312Packages.libdnf.py)
+- microdnf
+- python311Packages.dnf-plugins-core
+- python311Packages.dnf-plugins-core.man
+- python311Packages.dnf4
+- python311Packages.dnf4.man
+- python311Packages.dnf4.py
+- python311Packages.libdnf (python311Packages.libdnf.dev ,python311Packages.libdnf.py)
+- python312Packages.dnf4
+- python312Packages.dnf4.man
+- python312Packages.dnf4.py

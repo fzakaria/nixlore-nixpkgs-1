@@ -1,19 +1,17 @@
-From: "onny" <onny@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart-mail: 0.9.0 -> 0.9.1
-Date: Thu, 15 Aug 2024 11:41:52 +0000
-Message-ID: <333507.c2291122292@nixpkgs.nixlore.dev>
-In-Reply-To: <333507@nixpkgs.nixlore.dev>
-References: <333507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/iperf3: add package option
+Date: Thu, 15 Aug 2024 12:02:57 +0000
+Message-ID: <333462.c2291146334@nixpkgs.nixlore.dev>
+In-Reply-To: <333462@nixpkgs.nixlore.dev>
+References: <333462@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333507#issuecomment-2291122292
-X-GitHub-Login: onny
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333462#issuecomment-2291146334
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333507` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  1 test built:
-
-- nixosTests.stalwart-mail
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4406

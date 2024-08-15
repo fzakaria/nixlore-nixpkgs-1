@@ -1,29 +1,17 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] singularity-tools: miscellaneous fixes (2nd round)
-Date: Thu, 15 Aug 2024 12:17:19 +0000
-Message-ID: <333843.rc1718324140@nixpkgs.nixlore.dev>
-In-Reply-To: <333843.rc1712978553@nixpkgs.nixlore.dev>
-References: <333843@nixpkgs.nixlore.dev> <333843.rc1712978553@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/kanata: test enabling kanata using nixos-rebuild switch
+Date: Thu, 15 Aug 2024 12:18:45 +0000
+Message-ID: <333955.rc1718325431@nixpkgs.nixlore.dev>
+In-Reply-To: <333955.patch.1d1ce5b7da7b@nixpkgs.nixlore.dev>
+References: <333955@nixpkgs.nixlore.dev> <333955.patch.1d1ce5b7da7b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333843#discussion_r1718324140
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333955#discussion_r1718325431
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
-> @@ -108,14 +116,14 @@ rec {
-> [...]
->              # Build /bin and copy across closure
->              mkdir -p bin ./${builtins.storeDir}
-> -            for f in $(cat $layerClosure) ; do
-> -              cp -ar $f ./$f
-> -            done
-> +            while IFS= read -r f; do
-> +              cp -r "$f" "./$f"
-> +            done < "$layerClosure"
+> diff --git a/nixos/tests/kanata.nix b/nixos/tests/kanata.nix
 
-> I guess we should mention this briefly either here or in the nix file
-
-Should I add it inside the `writeClosure` documentation inside the Nixpkgs Manual?
+Is there a way to "include" this test into the `sysinit-reactivation` test?  Is that desirable?  Or should this test be move into the `sysinit-reactivation` test?

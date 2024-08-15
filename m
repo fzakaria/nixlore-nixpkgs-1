@@ -1,18 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "pyrox0" <pyrox0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.{torch,torch-bin}: 2.3.1 -> 2.4.0
-Date: Wed, 14 Aug 2024 17:57:10 +0000
-Message-ID: <329836.rc1717348811@nixpkgs.nixlore.dev>
-In-Reply-To: <329836.rc1714981550@nixpkgs.nixlore.dev>
-References: <329836@nixpkgs.nixlore.dev> <329836.rc1714981550@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.certifi: 2024.02.02 -> 2024.07.04
+Date: Thu, 15 Aug 2024 05:56:02 +0000
+Message-ID: <329697.c2290713636@nixpkgs.nixlore.dev>
+In-Reply-To: <329697@nixpkgs.nixlore.dev>
+References: <329697@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329836#discussion_r1717348811
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329697#issuecomment-2290713636
+X-GitHub-Login: pyrox0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/torch/fix-cmake-cuda-toolkit.patch b/pkgs/development/python-modules/torch/fix-cmake-cuda-toolkit.patch
-
-Long-term: I'd try to upstream a patch that puts this bs behind a guard (`PYTORCH_INSTALL_VENDORED_CMAKE_MODULES` or something)
-Short-term: yes, I suppose it's OK that you just patch out the installs if you don't want to bother with the guards... although the guard patch would be probably even smaller. Your call
+Can you please update the commit and PR titles? This updates from version `2024.02.02`, not `2023.05.07`. Looks fine to me otherwise.

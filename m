@@ -1,15 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ners" <ners@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-lambda: 1.2.1 -> 1.3.0
-Date: Thu, 15 Aug 2024 06:00:05 +0000
-Message-ID: <332662.merged.1723701605@nixpkgs.nixlore.dev>
-In-Reply-To: <332662@nixpkgs.nixlore.dev>
-References: <332662@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Bump/jetbrains 2024.1.5
+Date: Thu, 15 Aug 2024 07:00:15 +0000
+Message-ID: <332911.c2290782100@nixpkgs.nixlore.dev>
+In-Reply-To: <332911@nixpkgs.nixlore.dev>
+References: <332911@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332662
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332911#issuecomment-2290782100
+X-GitHub-Login: ners
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 959b505da370ffbb221e1af074e3c5c54ee2a750.
+Should we close this in favour of https://github.com/NixOS/nixpkgs/pull/334777?

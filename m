@@ -1,17 +1,21 @@
-From: "deejayem" <deejayem@users.noreply.github.com>
+From: "vbrandl" <vbrandl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] awscli2: fix tests
-Date: Thu, 15 Aug 2024 14:50:51 +0000
-Message-ID: <334858.c2291438996@nixpkgs.nixlore.dev>
-In-Reply-To: <334858@nixpkgs.nixlore.dev>
-References: <334858@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] tea: Install shell completions for bash, zsh and fish
+Date: Thu, 15 Aug 2024 14:53:10 +0000
+Message-ID: <334848.c2291446849@nixpkgs.nixlore.dev>
+In-Reply-To: <334848@nixpkgs.nixlore.dev>
+References: <334848@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334858#issuecomment-2291438996
-X-GitHub-Login: deejayem
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334848#issuecomment-2291446849
+X-GitHub-Login: vbrandl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Maybe it's better to store patch file in nixpkgs in case upstream gets rebased/diaappears after merging but other than that, LGTM
+Yeah I want to look into fish completion once bash and ZSH completion works. I ran `nixpkgs-review pr 334848` but the completion doesn't work in the created shell. I have to look into that first. Or do you have any idea why it doesn't work?
 
-I think this is fine, as fetchpatch is used nearly 3000 times in nixpkgs, including elsewhere in this file. But I'm happy to change it if others think it needs changing.
+I didn't include fish completion yet, since there is no `autocomplete.fish` in https://gitea.com/gitea/tea/src/branch/main/contrib. I looked into the code and the fish completion gets generated dynamically: https://gitea.com/gitea/tea/src/branch/main/cmd/autocomplete.go#L112
+
+Currently there is no way to just print the completion script, so I think I have to run `tea autocomplete fish` and then install the script from `$XDG_CONFIG_HOME/fish/conf.d/tea_completion.fish`. (Edit: I just pushed this change, too, but I didn't test it yet)
+
+I think I'm closing in on the problem: `tea` says to source the completion scripts like `PROG=tea source "/home/me/.config/tea/autocomplete.zsh"`. Sourcing the script without setting `PROG` does not work. Is it possible to tell `installShellCompletion` to set `PROG`, or do I need to patch or wrap the completion scripts (and which would you prefer? patching or wrapping?)

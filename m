@@ -1,63 +1,106 @@
-From: "Bruno Bigras" <bigras.bruno@gmail.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] zed-editor: 0.148.0 -> 0.148.1
-Date: Thu, 15 Aug 2024 14:09:15 +0000
-Message-ID: <334871.patch.7fbe785f8a00@nixpkgs.nixlore.dev>
-In-Reply-To: <334871@nixpkgs.nixlore.dev>
-References: <334871@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ruff: 0.5.7 -> 0.6.0
+Date: Thu, 15 Aug 2024 14:10:48 +0000
+Message-ID: <334856.c2291340294@nixpkgs.nixlore.dev>
+In-Reply-To: <334856@nixpkgs.nixlore.dev>
+References: <334856@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334871/commits/7fbe785f8a0038215fc5b00b637d5039c0307868
-X-GitHub-Login: bbigras
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334856#issuecomment-2291340294
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ze/zed-editor/Cargo.lock  | 2 +-
- pkgs/by-name/ze/zed-editor/package.nix | 8 ++++++--
- 2 files changed, 7 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 334856` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ze/zed-editor/Cargo.lock b/pkgs/by-name/ze/zed-editor/Cargo.lock
-index 3bcbf3acfa8c..16cc955f13ab 100644
---- a/pkgs/by-name/ze/zed-editor/Cargo.lock
-+++ b/pkgs/by-name/ze/zed-editor/Cargo.lock
-@@ -13775,7 +13775,7 @@ dependencies = [
- 
- [[package]]
- name = "zed"
--version = "0.148.0"
-+version = "0.148.1"
- dependencies = [
-  "activity_indicator",
-  "anyhow",
-diff --git a/pkgs/by-name/ze/zed-editor/package.nix b/pkgs/by-name/ze/zed-editor/package.nix
-index 2c19ffd6bbeb..91f14aafafcf 100644
---- a/pkgs/by-name/ze/zed-editor/package.nix
-+++ b/pkgs/by-name/ze/zed-editor/package.nix
-@@ -35,13 +35,13 @@ assert withGLES -> stdenv.isLinux;
- 
- rustPlatform.buildRustPackage rec {
-   pname = "zed";
--  version = "0.148.0";
-+  version = "0.148.1";
- 
-   src = fetchFromGitHub {
-     owner = "zed-industries";
-     repo = "zed";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-fwxKzd2YKGAMbDDJPj4A0MHBRLg8oBc6JZzrbr7BaHM=";
-+    hash = "sha256-ed6/QQObmclSA36g+civhii1aFKTBSjqB+LOyp2LUPg=";
-     fetchSubmodules = true;
-   };
- 
-@@ -135,6 +135,10 @@ rustPlatform.buildRustPackage rec {
-     patchelf --add-rpath ${wayland}/lib $out/libexec/*
-   '';
- 
-+  preCheck = ''
-+    export HOME=$(mktemp -d);
-+  '';
-+
-   checkFlags = lib.optionals stdenv.hostPlatform.isLinux [
-     # Fails on certain hosts (including Hydra) for unclear reason
-     "--skip=test_open_paths_action"
+  2 packages marked as broken and skipped:
+
+- khoj
+- khoj.dist
+
+  83 packages built:
+
+- dmarc-metrics-exporter
+- dmarc-metrics-exporter.dist
+- marimo (python312Packages.marimo)
+- marimo.dist (python312Packages.marimo.dist)
+- nbqa
+- nbqa.dist
+- open-webui
+- open-webui.dist
+- pentestgpt
+- pentestgpt.dist
+- python311Packages.instructor
+- python311Packages.instructor.dist
+- python311Packages.langchain
+- python311Packages.langchain-azure-dynamic-sessions
+- python311Packages.langchain-azure-dynamic-sessions.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.langchain-community
+- python311Packages.langchain-community.dist
+- python311Packages.langchain-core
+- python311Packages.langchain-core.dist
+- python311Packages.langchain-huggingface
+- python311Packages.langchain-huggingface.dist
+- python311Packages.langchain-mongodb
+- python311Packages.langchain-mongodb.dist
+- python311Packages.langchain-openai
+- python311Packages.langchain-openai.dist
+- python311Packages.langchain-text-splitters
+- python311Packages.langchain-text-splitters.dist
+- python311Packages.langchain.dist
+- python311Packages.langgraph
+- python311Packages.langgraph.dist
+- python311Packages.langsmith
+- python311Packages.langsmith.dist
+- python311Packages.marimo
+- python311Packages.marimo.dist
+- python311Packages.pyhanko
+- python311Packages.pyhanko.dist
+- python311Packages.pytest-examples
+- python311Packages.pytest-examples.dist
+- python311Packages.python-lsp-ruff
+- python311Packages.python-lsp-ruff.dist
+- python311Packages.xhtml2pdf
+- python311Packages.xhtml2pdf.dist
+- python311Packages.xsdata
+- python311Packages.xsdata.dist
+- python312Packages.instructor
+- python312Packages.instructor.dist
+- python312Packages.langchain
+- python312Packages.langchain-azure-dynamic-sessions
+- python312Packages.langchain-azure-dynamic-sessions.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist
+- python312Packages.langchain-community
+- python312Packages.langchain-community.dist
+- python312Packages.langchain-core
+- python312Packages.langchain-core.dist
+- python312Packages.langchain-huggingface
+- python312Packages.langchain-huggingface.dist
+- python312Packages.langchain-mongodb
+- python312Packages.langchain-mongodb.dist
+- python312Packages.langchain-openai
+- python312Packages.langchain-openai.dist
+- python312Packages.langchain-text-splitters
+- python312Packages.langchain-text-splitters.dist
+- python312Packages.langchain.dist
+- python312Packages.langgraph
+- python312Packages.langgraph.dist
+- python312Packages.langsmith
+- python312Packages.langsmith.dist
+- python312Packages.pytest-examples
+- python312Packages.pytest-examples.dist
+- python312Packages.python-lsp-ruff
+- python312Packages.python-lsp-ruff.dist
+- python312Packages.xsdata
+- python312Packages.xsdata.dist
+- ruff
+- ruff-lsp
+- ruff-lsp.dist
+- shell-gpt
+- shell-gpt.dist
+- vunnel
+- vunnel.dist

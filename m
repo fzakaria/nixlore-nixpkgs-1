@@ -1,51 +1,36 @@
-From: "urob" <urob@users.noreply.github.com>
+From: "urob" <978080+urob@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] qemu_full: remove unavailable buildInputs
-Date: Thu, 15 Aug 2024 02:09:14 +0000
-Message-ID: <334749@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] qemu_full: remove unavailable buildInputs
+Date: Thu, 15 Aug 2024 02:09:15 +0000
+Message-ID: <334749.patch.9dbe8e16c96c@nixpkgs.nixlore.dev>
+In-Reply-To: <334749@nixpkgs.nixlore.dev>
+References: <334749@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334749
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334749/commits/9dbe8e16c96c3f75f0ff7aa9bce14714d85e16fd
 X-GitHub-Login: urob
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Previously, attempting to build `qemu_full` would fail on non-linux platforms as `ceph` and `glusterfs` are only available for linux. This removes support for `ceph` and `glusterfs` for all other platforms.
-
-cc: @adisbladis as [requested](https://github.com/adisbladis/zephyr-nix/pull/13#issuecomment-2287845697)
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+ceph and glusterfs are only available for Linux platforms.
 ---
+ pkgs/top-level/all-packages.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334749
-base-commit: 1ad352fd9ea96cebc7862782fa8d0d295c68ff15
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index c2031b4382b9..ff6d6bc17286 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -27112,7 +27112,11 @@ with pkgs;
+   prototool = callPackage ../development/tools/prototool { };
+ 
+   qemu_kvm = lowPrio (qemu.override { hostCpuOnly = true; });
+-  qemu_full = lowPrio (qemu.override { smbdSupport = true; cephSupport = true; glusterfsSupport = true; });
++  qemu_full = lowPrio (qemu.override {
++    smbdSupport = lib.meta.availableOn stdenv.hostPlatform samba;
++    cephSupport = lib.meta.availableOn stdenv.hostPlatform ceph;
++    glusterfsSupport = lib.meta.availableOn stdenv.hostPlatform glusterfs && lib.meta.availableOn stdenv.hostPlatform libuuid;
++  });
+ 
+   # See `xenPackages` source for explanations.
+   # Building with `xen` instead of `xen-slim` is possible, but makes no sense.

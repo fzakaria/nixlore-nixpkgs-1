@@ -1,38 +1,17 @@
-From: "Ashish SHUKLA" <ashish.is@lostca.se>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] unbound: 1.20.0 -> 1.21.0
-Date: Thu, 15 Aug 2024 17:36:04 +0000
-Message-ID: <334914.patch.3257fa488494@nixpkgs.nixlore.dev>
-In-Reply-To: <334914@nixpkgs.nixlore.dev>
-References: <334914@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] protonvpn-gui: 4.3.0 -> 4.4.4
+Date: Thu, 15 Aug 2024 17:40:24 +0000
+Message-ID: <334674.c2291835547@nixpkgs.nixlore.dev>
+In-Reply-To: <334674@nixpkgs.nixlore.dev>
+References: <334674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334914/commits/3257fa4884945f9f64dd2be49ab4e696188eb14f
-X-GitHub-Login: wahjava
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334674#issuecomment-2291835547
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes: https://github.com/NLnetLabs/unbound/releases/tag/release-1.21.0
-Fixes: CVE-2024-43167
----
- pkgs/by-name/un/unbound/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> Also, shouldn't all the new packages be in by-name?
 
-diff --git a/pkgs/by-name/un/unbound/package.nix b/pkgs/by-name/un/unbound/package.nix
-index 1a9025a4a907..0d827159358f 100644
---- a/pkgs/by-name/un/unbound/package.nix
-+++ b/pkgs/by-name/un/unbound/package.nix
-@@ -50,11 +50,11 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "unbound";
--  version = "1.20.0";
-+  version = "1.21.0";
- 
-   src = fetchurl {
-     url = "https://nlnetlabs.nl/downloads/unbound/unbound-${finalAttrs.version}.tar.gz";
--    hash = "sha256-VrTO7TNjlSIAD9lndVdt34eCuzYXYQcV1/Hnd8XsHb8=";
-+    hash = "sha256-59yn1rD4G9+m+mTr8QU7WpmaWukniofvGCQlBn6hRSE=";
-   };
- 
-   outputs = [ "out" "lib" "man" ]; # "dev" would only split ~20 kB
+Only the new one or should I move the existing one as well?

@@ -1,27 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] sysdig-cli-scanner: init at 1.13.2
-Date: Thu, 15 Aug 2024 09:41:39 +0000
-Message-ID: <332501.rc1718195976@nixpkgs.nixlore.dev>
-In-Reply-To: <332501.rc1709506527@nixpkgs.nixlore.dev>
-References: <332501@nixpkgs.nixlore.dev> <332501.rc1709506527@nixpkgs.nixlore.dev>
+Date: Thu, 15 Aug 2024 10:26:07 +0000
+Message-ID: <332501.c2291034943@nixpkgs.nixlore.dev>
+In-Reply-To: <332501@nixpkgs.nixlore.dev>
+References: <332501@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332501#discussion_r1718195976
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332501#issuecomment-2291034943
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/sy/sysdig-cli-scanner/package.nix b/pkgs/by-name/sy/sysdig-cli-scanner/package.nix
-> @@ -0,0 +1,55 @@
-> [...]
-> +
-> +  installPhase = ''
-> +    runHook preInstall
-> +
-> +    install -D $src $out/bin/sysdig-cli-scanner
-> +
-> +    wrapProgram $out/bin/sysdig-cli-scanner \
-> +      --add-flags --dbpath="/tmp/sysdig-cli-scanner/"
-
-Using ~/.cache for this feels a lot nicer
+One more thing, @tembleking, could you squash the commits into a single one please.

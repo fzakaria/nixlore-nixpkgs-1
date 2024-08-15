@@ -1,31 +1,21 @@
-From: "Lin Jian" <me@linj.tech>
+From: "pdietl" <pdietl@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] emacsPackages.pdf-tools: respect old nativeBuildInputs
-Date: Thu, 15 Aug 2024 23:02:14 +0000
-Message-ID: <334968.patch.966a8fcd0362@nixpkgs.nixlore.dev>
-In-Reply-To: <334968@nixpkgs.nixlore.dev>
-References: <334968@nixpkgs.nixlore.dev>
+Subject: "patchelf: wrong ELF type" messages from audit-tmpdir.sh setup hook when building
+Date: Thu, 15 Aug 2024 23:07:17 +0000
+Message-ID: <334969@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334968/commits/966a8fcd03624f6501af5f3d3b82121be8db73cd
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334969
+X-GitHub-Login: pdietl
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/emacs/elisp-packages/melpa-packages.nix             | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Here https://github.com/NixOS/nixpkgs/blob/db16f389ab62c59e0a3a4dc41e90205e77fece19/pkgs/build-support/setup-hooks/audit-tmpdir.sh#L22-L27 it checks for a file being an ELF file, but it does not check if it is the correct type of ELF file. `patchelf` only works on executables and dynamic libraries. https://github.com/NixOS/patchelf/blob/a0f54334df36770b335c051e540ba40afcbf8378/src/patchelf.cc#L281
+If one's package contains object files or static libraries, then the build is filled with lots of `patchelf: wrong ELF type`.
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index d580b0dfdb71..25dd378f03f6 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -252,7 +252,7 @@ let
-           #   - https://github.com/vedang/pdf-tools/issues/109
-           CXXFLAGS = "-std=c++17";
- 
--          nativeBuildInputs = [
-+          nativeBuildInputs = old.nativeBuildInputs ++ [
-             pkgs.autoconf
-             pkgs.automake
-             pkgs.pkg-config
+I think this can be solved by making a new function that works just like `isELF`, but also reads the `type` header entry and skips those that are not `DYN` or `EXEC`.
+
+I'm happy to make a PR to create such a function if that sounds reasonable.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/334969

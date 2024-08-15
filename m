@@ -1,29 +1,23 @@
-From: "benhiemer" <benhiemer@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/journald-gateway: remove assertion making system and user args truly optional
-Date: Wed, 14 Aug 2024 20:03:19 +0000
-Message-ID: <328645.c2289769561@nixpkgs.nixlore.dev>
-In-Reply-To: <328645@nixpkgs.nixlore.dev>
-References: <328645@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] kakounePlugins.kakoune-catppuccin: init at 2024-03-29
+Date: Thu, 15 Aug 2024 12:55:46 +0000
+Message-ID: <328730.r2240326227@nixpkgs.nixlore.dev>
+In-Reply-To: <328730@nixpkgs.nixlore.dev>
+References: <328730@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328645#issuecomment-2289769561
-X-GitHub-Login: benhiemer
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328730#pullrequestreview-2240326227
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I don't understand. Can't you just have both `user` and `system` enabled at the same time? And isn't that the default?
+Approved.
 
-I can enable both at the same time and that is the default, yes. The problem is:
+Result of `nixpkgs-review pr 328730` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-```
-${pkgs.systemd}/lib/systemd/systemd-journal-gatewayd --merge --system --user
-```
+  1 package built:
 
-is not the same as
+- kakounePlugins.kakoune-catppuccin
 
-```
-${pkgs.systemd}/lib/systemd/systemd-journal-gatewayd --merge
-````
-
-Having them both enabled is not the same as having them both disabled (at least if the merge parameter is used in addition). And the nix module does not support disabling them both, which I would like to change with this PR.
+Reviewed-by: philiptaron <philiptaron@users.noreply.github.com>

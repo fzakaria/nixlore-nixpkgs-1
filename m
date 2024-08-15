@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rendering crashing in kdenlive (again)
-Date: Thu, 15 Aug 2024 06:00:55 +0000
-Message-ID: <329747.c2290722049@nixpkgs.nixlore.dev>
-In-Reply-To: <329747@nixpkgs.nixlore.dev>
-References: <329747@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: gitbutler
+Date: Thu, 15 Aug 2024 07:23:55 +0000
+Message-ID: <329918.closed.1723706635@nixpkgs.nixlore.dev>
+In-Reply-To: <329918@nixpkgs.nixlore.dev>
+References: <329918@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329747#issuecomment-2290722049
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/329918
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-staging-next reshuffles protobuf versions again.
+Closed.

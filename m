@@ -1,21 +1,19 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sysdig-cli-scanner: init at 1.13.2
-Date: Thu, 15 Aug 2024 08:19:29 +0000
-Message-ID: <332501.r2239931495@nixpkgs.nixlore.dev>
-In-Reply-To: <332501@nixpkgs.nixlore.dev>
-References: <332501@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] browsr: 1.19.0 -> 1.21.0, mupdf: 1.23.6 -> 1.24.8, python312Packages.pymupdf: 1.23.6 -> 1.24.8, python312Packages.textual-universal-directory: 1.1.0 -> 1.5.0
+Date: Thu, 15 Aug 2024 09:11:20 +0000
+Message-ID: <332385.c2290942490@nixpkgs.nixlore.dev>
+In-Reply-To: <332385@nixpkgs.nixlore.dev>
+References: <332385@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332501#pullrequestreview-2239931495
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332385#issuecomment-2290942490
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> and `mupdf` is broken for a long time in `nixpkgs` so it is better to fix it and improve the package later.
 
-Apologies for not being more responsive on this, @tembleking, my attention was needed elsewhere.
+If it is broken for a longer time and there is no urgency, we can also take the extra day or two to take the improvements. 
 
-Please find below a minor, optional suggestion for improvement and otherwise LGTM
-
-Reviewed-by: afh <afh@users.noreply.github.com>
+Also apparently this PR was so rushed, that we immediately got a regression in #334596

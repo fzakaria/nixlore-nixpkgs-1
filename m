@@ -1,90 +1,71 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] fastjar: adopt and rewrite
-Date: Thu, 15 Aug 2024 01:53:42 +0000
-Message-ID: <334748.patch.8116e12b9add@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] fastjar: add passthru tests
+Date: Thu, 15 Aug 2024 01:53:43 +0000
+Message-ID: <334748.patch.80e6f38dbc1e@nixpkgs.nixlore.dev>
 In-Reply-To: <334748@nixpkgs.nixlore.dev>
 References: <334748@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334748/commits/8116e12b9add9329e74896030efd416267a5385f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334748/commits/80e6f38dbc1ea0fa453ceda82452dd6ce3bb26c7
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- nixfmt-rfc-style
-- finalAttrs
-- split outputs
-- strictDeps
-- meta.mainProgram
 ---
- pkgs/by-name/fa/fastjar/package.nix | 47 +++++++++++++++++++----------
- 1 file changed, 31 insertions(+), 16 deletions(-)
+ pkgs/by-name/fa/fastjar/package.nix               | 8 ++++++++
+ pkgs/by-name/fa/fastjar/tests/version-fastjar.nix | 6 ++++++
+ pkgs/by-name/fa/fastjar/tests/version-grepjar.nix | 6 ++++++
+ 3 files changed, 20 insertions(+)
+ create mode 100644 pkgs/by-name/fa/fastjar/tests/version-fastjar.nix
+ create mode 100644 pkgs/by-name/fa/fastjar/tests/version-grepjar.nix
 
 diff --git a/pkgs/by-name/fa/fastjar/package.nix b/pkgs/by-name/fa/fastjar/package.nix
-index c81df42edb11..51b41d5e8197 100644
+index 51b41d5e8197..c7c0f9425195 100644
 --- a/pkgs/by-name/fa/fastjar/package.nix
 +++ b/pkgs/by-name/fa/fastjar/package.nix
-@@ -1,31 +1,46 @@
--{ fetchurl, lib, stdenv, zlib }:
--
--stdenv.mkDerivation rec {
-+{
-+  lib,
-+  fetchzip,
-+  stdenv,
-+  zlib,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-   pname = "fastjar";
-   version = "0.98";
+@@ -1,5 +1,6 @@
+ {
+   lib,
++  callPackage,
+   fetchzip,
+   stdenv,
+   zlib,
+@@ -28,6 +29,13 @@ stdenv.mkDerivation (finalAttrs: {
  
--  src = fetchurl {
--    url = "https://download.savannah.gnu.org/releases/fastjar/fastjar-${version}.tar.gz";
--    sha256 = "0iginbz2m15hcsa3x4y7v3mhk54gr1r7m3ghx0pg4n46vv2snmpi";
-+  src = fetchzip {
-+    pname = "fastjar-source";
-+    inherit (finalAttrs) version;
-+    url = "https://download.savannah.gnu.org/releases/fastjar/fastjar-${finalAttrs.version}.tar.gz";
-+    hash = "sha256-8VyKNQaPLrXAy/UEm2QkBx56SSSoLdU/7w4IwrxbsQc=";
-   };
- 
-+  outputs = [
-+    "out"
-+    "info"
-+    "man"
-+  ];
-+
-   buildInputs = [ zlib ];
- 
-+  strictDeps = true;
-+
    doCheck = true;
  
++  passthru = {
++    tests = lib.packagesFromDirectoryRecursive {
++      inherit callPackage;
++      directory = ./tests;
++    };
++  };
++
    meta = {
-+    homepage = "https://savannah.nongnu.org/projects/fastjar/";
+     homepage = "https://savannah.nongnu.org/projects/fastjar/";
      description = "Fast Java archiver written in C";
--
-     longDescription = ''
--      Fastjar is a version of Sun's `jar' utility, written entirely in C, and
--      therefore quite a bit faster.  Fastjar can be up to 100x faster than
--      the stock `jar' program running without a JIT.
-+      FastJar is an attempt at creating a feature-for-feature copy of Sun's
-+      JDK's 'jar' command.  Sun's jar (or Blackdown's for that matter) is
-+      written entirely in Java which makes it dog slow.  Since FastJar is
-+      written in C, it can create the same .jar file as Sun's tool in a fraction
-+      of the time.
-     '';
--
--    homepage = "https://savannah.nongnu.org/projects/fastjar/";
--
-     license = lib.licenses.gpl2Plus;
--    platforms = lib.platforms.linux;
--    maintainers = [ ];
-+    mainProgram = "fastjar";
-+    maintainers = with lib.maintainers; [ AndersonTorres ];
-+    platforms = lib.platforms.all;
-   };
--}
-+})
+diff --git a/pkgs/by-name/fa/fastjar/tests/version-fastjar.nix b/pkgs/by-name/fa/fastjar/tests/version-fastjar.nix
+new file mode 100644
+index 000000000000..33a654f7baf0
+--- /dev/null
++++ b/pkgs/by-name/fa/fastjar/tests/version-fastjar.nix
+@@ -0,0 +1,6 @@
++{ fastjar, testers }:
++
++testers.testVersion {
++  package = fastjar;
++  command = "fastjar --version";
++}
+diff --git a/pkgs/by-name/fa/fastjar/tests/version-grepjar.nix b/pkgs/by-name/fa/fastjar/tests/version-grepjar.nix
+new file mode 100644
+index 000000000000..5ebb9467c5b2
+--- /dev/null
++++ b/pkgs/by-name/fa/fastjar/tests/version-grepjar.nix
+@@ -0,0 +1,6 @@
++{ fastjar, testers }:
++
++testers.testVersion {
++  package = fastjar;
++  command = "grepjar --version";
++}

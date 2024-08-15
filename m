@@ -1,17 +1,22 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] [Backport release-24.05] calamares: 3.3.8, calamares-nixos-extensions: 0.3.18
-Date: Thu, 15 Aug 2024 21:26:01 +0000
-Message-ID: <334252.c2292287557@nixpkgs.nixlore.dev>
-In-Reply-To: <334252@nixpkgs.nixlore.dev>
-References: <334252@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lixVersions.lix_2_91: init
+Date: Thu, 15 Aug 2024 21:47:59 +0000
+Message-ID: <334269.rc1719044969@nixpkgs.nixlore.dev>
+In-Reply-To: <334269.rc1714838164@nixpkgs.nixlore.dev>
+References: <334269@nixpkgs.nixlore.dev> <334269.rc1714838164@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334252#issuecomment-2292287557
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334269#discussion_r1719044969
+X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+> diff --git a/pkgs/tools/package-management/lix/common.nix b/pkgs/tools/package-management/lix/common.nix
+> @@ -149,6 +155,7 @@ stdenv.mkDerivation {
+>        toml11
+>        lix-doc
+>      ]
+> +    ++ lib.optionals (!isLegacyParser) [ pegtl ]
 
-https://discourse.nixos.org/t/security-advisory-graphical-installer-disk-encryption-bug-regression-on-legacy-bios-systems-using-manual-partitioning-ghsa-vfxf-gpmj-2p25/50665/1
+Context is easy to miss in the diff but one is buildInputs and the other nativeBuildInputs.

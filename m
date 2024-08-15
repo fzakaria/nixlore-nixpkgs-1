@@ -1,27 +1,38 @@
-From: "jokatzke" <jokatzke@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.locust: init at 2.31.2
-Date: Thu, 15 Aug 2024 06:20:04 +0000
-Message-ID: <334644.rc1718014789@nixpkgs.nixlore.dev>
-In-Reply-To: <334644.rc1718001594@nixpkgs.nixlore.dev>
-References: <334644@nixpkgs.nixlore.dev> <334644.rc1718001594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.gradio: 4.40.0 -> 4.41.0
+Date: Thu, 15 Aug 2024 06:20:18 +0000
+Message-ID: <334719.c2290744888@nixpkgs.nixlore.dev>
+In-Reply-To: <334719@nixpkgs.nixlore.dev>
+References: <334719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334644#discussion_r1718014789
-X-GitHub-Login: jokatzke
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334719#issuecomment-2290744888
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/locust/default.nix b/pkgs/development/python-modules/locust/default.nix
-> @@ -0,0 +1,194 @@
-> [...]
-> +  '';
-> +
-> +  build-system = [ poetry-core ];
-> +
-> +  nativeBuildInputs = [
-> +    poetry-dynamic-versioning
-> +    pythonRelaxDepsHook
-> +  ];
+Result of `nixpkgs-review pr 334719` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-Ah, good to know. Thanks :)
+  2 packages marked as broken and skipped:
+
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
+
+  4 packages failed to build:
+
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
+
+  8 packages built:
+
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist

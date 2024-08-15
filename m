@@ -1,54 +1,150 @@
-From: "abysssol" <abysssol@users.noreply.github.com>
+From: "abysssol" <abysssol@pm.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nixos/ollama: move `loadModels` script into a separate service
-Date: Thu, 15 Aug 2024 16:39:10 +0000
-Message-ID: <334903@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nixos/ollama: move `loadModels` script into a separate service
+Date: Thu, 15 Aug 2024 16:39:11 +0000
+Message-ID: <334903.patch.5f17f87a7f52@nixpkgs.nixlore.dev>
+In-Reply-To: <334903@nixpkgs.nixlore.dev>
+References: <334903@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334903
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334903/commits/5f17f87a7f52dfa9f5c116f68549eef38efdff75
 X-GitHub-Login: abysssol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Due to the large size of models, the script can run for a long time, which can cause timeouts, since the startup phase has a time limit.
-
-`loadModels` was originally introduced in #313606. These changes are in response to [this comment](https://github.com/NixOS/nixpkgs/commit/f6727a9e3ee8365e1af3f94931f113fb0c6d37d6#commitcomment-144864206).
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [x] manually tested service functionality
-  - [x] `nix build -f pkgs/top-level/release.nix release-checks`
-  - [x] `nix build -f default.nix ollama.tests`
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix run nixpkgs#nixpkgs-review -- rev HEAD`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Due to the large size of models, the script can run for a long time,
+which can cause timeouts, since the startup phase has a time limit.
 ---
+ nixos/modules/services/misc/ollama.nix | 62 +++++++++++++++++++++-----
+ 1 file changed, 52 insertions(+), 10 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334903
-base-commit: bc927415b419a6eba2c12da6dfbf5aa5ab738923
+diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+index f8dbfe9c5692..a1141c784b4d 100644
+--- a/nixos/modules/services/misc/ollama.nix
++++ b/nixos/modules/services/misc/ollama.nix
+@@ -5,7 +5,7 @@
+   ...
+ }:
+ let
+-  inherit (lib) literalExpression types mkBefore;
++  inherit (lib) literalExpression types;
+ 
+   cfg = config.services.ollama;
+   ollamaPackage = cfg.package.override { inherit (cfg) acceleration; };
+@@ -50,7 +50,6 @@ in
+           The user will automatically be created, if this option is set to a non-null value.
+         '';
+       };
+-
+       group = lib.mkOption {
+         type = with types; nullOr str;
+         default = cfg.user;
+@@ -71,7 +70,6 @@ in
+           The home directory that the ollama service is started in.
+         '';
+       };
+-
+       models = lib.mkOption {
+         type = types.str;
+         default = "${cfg.home}/models";
+@@ -98,6 +96,7 @@ in
+           Which port the ollama server listens to.
+         '';
+       };
++
+       acceleration = lib.mkOption {
+         type = types.nullOr (
+           types.enum [
+@@ -136,6 +135,7 @@ in
+           ) for details.
+         '';
+       };
++
+       environmentVariables = lib.mkOption {
+         type = types.attrsOf types.str;
+         default = { };
+@@ -155,7 +155,10 @@ in
+         type = types.listOf types.str;
+         default = [ ];
+         description = ''
+-          The models to download as soon as the service starts.
++          Download these models using `ollama pull` as soon as `ollama.service` has started.
++
++          This creates a systemd unit `ollama-model-loader.service`.
++
+           Search for models of your choice from: https://ollama.com/library
+         '';
+       };
+@@ -164,6 +167,7 @@ in
+         default = false;
+         description = ''
+           Whether to open the firewall for ollama.
++
+           This adds `services.ollama.port` to `networking.firewall.allowedTCPPorts`.
+         '';
+       };
+@@ -200,6 +204,7 @@ in
+           Group = cfg.group;
+         }
+         // {
++          Type = "exec";
+           DynamicUser = true;
+           ExecStart = "${lib.getExe ollamaPackage} serve";
+           WorkingDirectory = cfg.home;
+@@ -255,13 +260,50 @@ in
+           ];
+           UMask = "0077";
+         };
+-      postStart = mkBefore ''
+-        set -x
+-        export OLLAMA_HOST=${lib.escapeShellArg cfg.host}:${builtins.toString cfg.port}
+-        for model in ${lib.escapeShellArgs cfg.loadModels}
+-        do
+-          ${lib.escapeShellArg (lib.getExe ollamaPackage)} pull "$model"
++    };
++
++    systemd.services.ollama-model-loader = lib.mkIf (cfg.loadModels != [ ]) {
++      description = "Download ollama models in the background";
++      wantedBy = [
++        "multi-user.target"
++        "ollama.service"
++      ];
++      after = [ "ollama.service" ];
++      bindsTo = [ "ollama.service" ];
++      environment = config.systemd.services.ollama.environment;
++      serviceConfig = {
++        Type = "exec";
++        DynamicUser = true;
++        Restart = "on-failure";
++        # bounded exponential backoff
++        RestartSec = "1s";
++        RestartMaxDelaySec = "2h";
++        RestartSteps = "10";
++      };
++
++      script = ''
++        total=${toString (builtins.length cfg.loadModels)}
++        failed=0
++
++        for model in ${lib.escapeShellArgs cfg.loadModels}; do
++          '${lib.getExe ollamaPackage}' pull "$model" &
+         done
++
++        for job in $(jobs -p); do
++          set +e
++          wait $job
++          exit_code=$?
++          set -e
++
++          if [ $exit_code != 0 ]; then
++            failed=$((failed + 1))
++          fi
++        done
++
++        if [ $failed != 0 ]; then
++          echo "error: $failed out of $total attempted model downloads failed" >&2
++          exit 1
++        fi
+       '';
+     };
+ 

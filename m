@@ -1,49 +1,44 @@
-From: "goatastronaut0212" <goatastronaut0212@users.noreply.github.com>
+From: "goatastronaut0212" <goatastronaut0212@outlook.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] maintainers: update goatastronaut0212's email
-Date: Thu, 15 Aug 2024 02:18:51 +0000
-Message-ID: <334751@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] maintainers: update goatastronaut0212's email
+Date: Thu, 15 Aug 2024 02:18:52 +0000
+Message-ID: <334751.patch.5b5e7b07febd@nixpkgs.nixlore.dev>
+In-Reply-To: <334751@nixpkgs.nixlore.dev>
+References: <334751@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334751
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334751/commits/5b5e7b07febd4dda47e945ced8a5c6551c1323f6
 X-GitHub-Login: goatastronaut0212
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-I am no longer used proton email for Internet services.
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .mailmap                        | 1 +
+ maintainers/maintainer-list.nix | 2 +-
+ 2 files changed, 2 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/334751
-base-commit: 1ad352fd9ea96cebc7862782fa8d0d295c68ff15
+diff --git a/.mailmap b/.mailmap
+index 26abb4c7cfc0..d7e9caacea7e 100644
+--- a/.mailmap
++++ b/.mailmap
+@@ -3,6 +3,7 @@ Anderson Torres <torres.anderson.85@protonmail.com>
+ Atemu <git@atemu.net> <atemu.main@gmail.com>
+ Daniel Løvbrøtte Olsen <me@dandellion.xyz> <daniel.olsen99@gmail.com>
+ Fabian Affolter <mail@fabian-affolter.ch> <fabian@affolter-engineering.ch>
++goatastronaut0212 <goatastronaut0212@proton.me> <goatastronaut0212@outlook.com>
+ Janne Heß <janne@hess.ooo> <dasJ@users.noreply.github.com>
+ Jörg Thalheim <joerg@thalheim.io> <Mic92@users.noreply.github.com>
+ Martin Weinelt <hexa@darmstadt.ccc.de> <mweinelt@users.noreply.github.com>
+diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
+index 04f5f6785c42..90719d3f5822 100644
+--- a/maintainers/maintainer-list.nix
++++ b/maintainers/maintainer-list.nix
+@@ -1887,7 +1887,7 @@
+     keys = [ { fingerprint = "BF47 81E1 F304 1ADF 18CE  C401 DE16 C7D1 536D A72F"; } ];
+   };
+   astronaut0212 = {
+-    email = "goatastronaut0212@proton.me";
++    email = "goatastronaut0212@outlook.com";
+     github = "goatastronaut0212";
+     githubId = 119769817;
+     name = "goatastronaut0212";

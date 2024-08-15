@@ -1,21 +1,19 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "nyabinary" <nyabinary@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity-tools: make runscript modifiable
-Date: Thu, 15 Aug 2024 19:21:25 +0000
-Message-ID: <334826.c2292035000@nixpkgs.nixlore.dev>
-In-Reply-To: <334826@nixpkgs.nixlore.dev>
-References: <334826@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/16] protonvpn-gui: 4.3.0 -> 4.4.4
+Date: Thu, 15 Aug 2024 19:21:54 +0000
+Message-ID: <334674.c2292035662@nixpkgs.nixlore.dev>
+In-Reply-To: <334674@nixpkgs.nixlore.dev>
+References: <334674@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334826#issuecomment-2292035000
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334674#issuecomment-2292035662
+X-GitHub-Login: nyabinary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> @GaetanLepage Does the updated singularity build the test image after applying this PR?
+> > Also, shouldn't all the new packages be in by-name?
+> 
+> Only the new one or should I move the existing one as well?
 
-Indeed it does !
-
-```
-/nix/store/y68xf4gccqjr0giqv0nlm6j1d02asbab-singularity-image-hello-cowsay.sif
-```
+Isn't required to move existing ones but might as well imo.

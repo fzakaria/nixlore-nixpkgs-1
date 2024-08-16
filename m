@@ -1,37 +1,45 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] mousecape: remove with statements
-Date: Fri, 16 Aug 2024 21:29:29 +0000
-Message-ID: <335232.patch.faa935f4728f@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] smartgithg: remove with statements
+Date: Fri, 16 Aug 2024 21:29:30 +0000
+Message-ID: <335232.patch.e659af6d2e4a@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/faa935f4728f0070e58e827a02dbddf4b298b3d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/e659af6d2e4ab529438701f2516654e8066516cc
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/mo/mousecape/package.nix | 8 ++++----
+ pkgs/by-name/sm/smartgithg/package.nix | 8 ++++----
  1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/by-name/mo/mousecape/package.nix b/pkgs/by-name/mo/mousecape/package.nix
-index 3f29a0135827..7d45953a4e40 100644
---- a/pkgs/by-name/mo/mousecape/package.nix
-+++ b/pkgs/by-name/mo/mousecape/package.nix
-@@ -24,10 +24,10 @@ stdenvNoCC.mkDerivation (finalAttrs: {
-   meta = {
-     description = "Cursor manager for macOS built using private, nonintrusive CoreGraphics APIs";
-     homepage = "https://github.com/alexzielenski/Mousecape";
--    license = with lib; licenses.free;
--    maintainers = with lib; with maintainers; [ donteatoreo ];
--    platforms = with lib; platforms.darwin;
--    sourceProvenance = with lib; with sourceTypes; [ binaryNativeCode ];
-+    license = lib.licenses.free;
-+    maintainers = with lib.maintainers; [ donteatoreo ];
-+    platforms = lib.platforms.darwin;
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-   };
- })
+diff --git a/pkgs/by-name/sm/smartgithg/package.nix b/pkgs/by-name/sm/smartgithg/package.nix
+index d3bb1ed1b67d..d636c9d9b1ed 100644
+--- a/pkgs/by-name/sm/smartgithg/package.nix
++++ b/pkgs/by-name/sm/smartgithg/package.nix
+@@ -26,10 +26,10 @@ stdenv.mkDerivation rec {
  
+   buildInputs = [ jre adwaita-icon-theme gtk3 ];
+ 
+-  preFixup = with lib; ''
++  preFixup = ''
+     gappsWrapperArgs+=( \
+-      --prefix PATH : ${makeBinPath [ jre which ]} \
+-      --prefix LD_LIBRARY_PATH : ${makeLibraryPath [
++      --prefix PATH : ${lib.makeBinPath [ jre which ]} \
++      --prefix LD_LIBRARY_PATH : ${lib.makeLibraryPath [
+         gtk3
+         glib
+         libXtst
+@@ -65,7 +65,7 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  desktopItem = with lib; makeDesktopItem rec {
++  desktopItem = makeDesktopItem rec {
+     name = "smartgit";
+     exec = "smartgit";
+     comment = meta.description;

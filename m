@@ -1,73 +1,50 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] stdenv: remove with statements
-Date: Fri, 16 Aug 2024 21:30:26 +0000
-Message-ID: <335232.patch.2cf5e918df76@nixpkgs.nixlore.dev>
+Subject: [PATCH 099/100] tests.texlive: remove with statements
+Date: Fri, 16 Aug 2024 21:30:27 +0000
+Message-ID: <335232.patch.abcb8ef242d2@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/2cf5e918df76ec7adfd371bb7334605068648f0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/abcb8ef242d2812d14fd8d0b07e157ff34d87e39
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/stdenv/linux/default.nix | 21 +++++++++++++--------
- 1 file changed, 13 insertions(+), 8 deletions(-)
+ pkgs/test/texlive/default.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/stdenv/linux/default.nix b/pkgs/stdenv/linux/default.nix
-index a81ccfeb1188..c5e0498de66a 100644
---- a/pkgs/stdenv/linux/default.nix
-+++ b/pkgs/stdenv/linux/default.nix
-@@ -500,7 +500,7 @@ in
-     assert            isFromBootstrapFiles prevStage.coreutils;
-     assert            isFromBootstrapFiles prevStage.gnugrep;
-     assert        isBuiltByNixpkgsCompiler prevStage.patchelf;
--    assert lib.all isBuiltByNixpkgsCompiler (with prevStage; [ gmp isl_0_20 libmpc mpfr ]);
-+    assert lib.all isBuiltByNixpkgsCompiler [ prevStage.gmp prevStage.isl_0_20 prevStage.libmpc prevStage.mpfr ];
-     stageFun prevStage {
-     name = "bootstrap-stage3";
+diff --git a/pkgs/test/texlive/default.nix b/pkgs/test/texlive/default.nix
+index e363b5776e89..c142623233ac 100644
+--- a/pkgs/test/texlive/default.nix
++++ b/pkgs/test/texlive/default.nix
+@@ -190,7 +190,7 @@ rec {
  
-@@ -634,19 +634,24 @@ in
-       disallowedRequisites = [ bootstrapTools.out ];
- 
-       # Mainly avoid reference to bootstrap tools
--      allowedRequisites = with prevStage; with lib;
-+      allowedRequisites = let
-+        inherit (prevStage) gzip bzip2 xz zlib bash binutils coreutils diffutils findutils
-+          gawk gmp gnumake gnused gnutar gnugrep gnupatch patchelf ed file glibc
-+          attr acl libidn2 libunistring linuxHeaders gcc fortify-headers gcc-unwrapped
-+          ;
-+      in
-         # Simple executable tools
--        concatMap (p: [ (getBin p) (getLib p) ]) [
-+        lib.concatMap (p: [ (lib.getBin p) (lib.getLib p) ]) [
-             gzip bzip2 xz bash binutils.bintools coreutils diffutils findutils
-             gawk gmp gnumake gnused gnutar gnugrep gnupatch patchelf ed file
-           ]
-         # Library dependencies
--        ++ map getLib (
-+        ++ map lib.getLib (
-             [ attr acl zlib gnugrep.pcre2 libidn2 libunistring ]
-             ++ lib.optional (gawk.libsigsegv != null) gawk.libsigsegv
-           )
-         # More complicated cases
--        ++ (map (x: getOutput x (getLibc prevStage)) [ "out" "dev" "bin" ] )
-+        ++ (map (x: lib.getOutput x (getLibc prevStage)) [ "out" "dev" "bin" ] )
-         ++  [ linuxHeaders # propagated from .dev
-               binutils gcc gcc.cc gcc.cc.lib
-               gcc.expand-response-params # != (prevStage.)expand-response-params
-@@ -654,9 +659,9 @@ in
-           ]
-         ++ lib.optionals (localSystem.libc == "musl") [ fortify-headers ]
-         ++ [ prevStage.updateAutotoolsGnuConfigScriptsHook prevStage.gnu-config ]
--        ++ (with gcc-unwrapped.passthru; [
--          gmp libmpc mpfr isl
--        ])
-+        ++ [
-+          gcc-unwrapped.gmp gcc-unwrapped.libmpc gcc-unwrapped.mpfr gcc-unwrapped.isl
-+        ]
-       ;
- 
-       overrides = self: super: {
+   texdoc = runCommand "texlive-test-texdoc" {
+     nativeBuildInputs = [
+-      (texlive.withPackages (ps: with ps; [ luatex ps.texdoc ps.texdoc.texdoc ]))
++      (texlive.withPackages (ps: [ ps.luatex ps.texdoc ps.texdoc.texdoc ]))
+     ];
+   } ''
+     texdoc --version
+@@ -668,14 +668,14 @@ rec {
+   # verify that all fixed hashes are present
+   # this is effectively an eval-time assertion, converted into a derivation for
+   # ease of testing
+-  fixedHashes = with lib; let
++  fixedHashes = let
+     fods = lib.concatMap
+-      (p: lib.optional (p ? tex && isDerivation p.tex) p.tex
++      (p: lib.optional (p ? tex && lib.isDerivation p.tex) p.tex
+         ++ lib.optional (p ? texdoc) p.texdoc
+         ++ lib.optional (p ? texsource) p.texsource
+         ++ lib.optional (p ? tlpkg) p.tlpkg)
+-      (attrValues texlive.pkgs);
+-    errorText = concatMapStrings (p: optionalString (! p ? outputHash) "${p.pname}-${p.tlOutputName} does not have a fixed output hash\n") fods;
++      (lib.attrValues texlive.pkgs);
++    errorText = lib.concatMapStrings (p: lib.optionalString (! p ? outputHash) "${p.pname}-${p.tlOutputName} does not have a fixed output hash\n") fods;
+   in runCommand "texlive-test-fixed-hashes" {
+     inherit errorText;
+     passAsFile = [ "errorText" ];

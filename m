@@ -1,17 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.13.0 -> 0.18.2
-Date: Fri, 16 Aug 2024 19:06:16 +0000
-Message-ID: <334854.c2294016674@nixpkgs.nixlore.dev>
-In-Reply-To: <334854@nixpkgs.nixlore.dev>
-References: <334854@nixpkgs.nixlore.dev>
+Subject: Re: Package request: YARG
+Date: Fri, 16 Aug 2024 19:14:30 +0000
+Message-ID: <334960.c2294028243@nixpkgs.nixlore.dev>
+In-Reply-To: <334960@nixpkgs.nixlore.dev>
+References: <334960@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334854#issuecomment-2294016674
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334960#issuecomment-2294028243
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I'll change the title of the PR
+Ooo I was curious to look into this because I maintain clonehero, but aww it's built with unity so building from source is probably out of the question. I might still try anyway to see how far I can get though :sweat_smile: 
 
-ok by me but Ofborg looks at the commit message not at the PR title
+Worst case we can still do the same thing we're doing with clonehero and just patch the release binary.

@@ -1,48 +1,41 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 03/21] python312Packages.aiohomekit: 3.2.1 -> 3.2.2 (#333291)
-Date: Fri, 16 Aug 2024 21:57:44 +0000
-Message-ID: <335249.patch.f8149f1a55ec@nixpkgs.nixlore.dev>
+Subject: [PATCH 04/21] python312Packages.aioshelly: 11.1.0 -> 11.2.0 (#333971)
+Date: Fri, 16 Aug 2024 21:57:45 +0000
+Message-ID: <335249.patch.a46394f78016@nixpkgs.nixlore.dev>
 In-Reply-To: <335249@nixpkgs.nixlore.dev>
 References: <335249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335249/commits/f8149f1a55ec64b5c6cfa76d1f7ed716fd98f241
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335249/commits/a46394f78016a98fb69bfe11d51b5751f05e85f0
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/Jc2k/aiohomekit/releases/tag/3.2.2
+https://github.com/home-assistant-libs/aioshelly/releases/tag/11.2.0
 ---
- pkgs/development/python-modules/aiohomekit/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
-index 03b73922d4f5..e0b658d810dc 100644
---- a/pkgs/development/python-modules/aiohomekit/default.nix
-+++ b/pkgs/development/python-modules/aiohomekit/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
+index ffb496df6973..55356c9f47e5 100644
+--- a/pkgs/development/python-modules/aioshelly/default.nix
++++ b/pkgs/development/python-modules/aioshelly/default.nix
+@@ -13,7 +13,7 @@
  
  buildPythonPackage rec {
-   pname = "aiohomekit";
--  version = "3.2.1";
-+  version = "3.2.2";
+   pname = "aioshelly";
+-  version = "11.1.0";
++  version = "11.2.0";
    pyproject = true;
  
    disabled = pythonOlder "3.10";
-@@ -30,12 +30,12 @@ buildPythonPackage rec {
-     owner = "Jc2k";
-     repo = "aiohomekit";
+@@ -22,7 +22,7 @@ buildPythonPackage rec {
+     owner = "home-assistant-libs";
+     repo = "aioshelly";
      rev = "refs/tags/${version}";
--    hash = "sha256-bv+xt6rp3cs8FhAw8b8Que5ABeD5+7z+LOb5C1PbzXI=";
-+    hash = "sha256-SeK0CZesGatPQdwjr4u28m+ZIojlM02GCftX/q8Dg4g=";
+-    hash = "sha256-uCvwqGsQuiFRhpEj9mIBNE8JsG/3uvMptzOXOwUhY3o=";
++    hash = "sha256-+h7xRKTI5S+NQ0IdC2DJywQRIWUUd1mHti6K7VPhBAc=";
    };
  
--  nativeBuildInputs = [ poetry-core ];
-+  build-system = [ poetry-core ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     aiocoap
-     aiohappyeyeballs
-     async-interrupt
+   build-system = [ setuptools ];

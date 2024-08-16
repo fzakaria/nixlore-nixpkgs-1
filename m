@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "greg-hellings" <greg-hellings@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.textual: 0.72.0 -> 0.79.0
-Date: Fri, 16 Aug 2024 01:01:10 +0000
-Message-ID: <333360.rc1719165635@nixpkgs.nixlore.dev>
-In-Reply-To: <333360.patch.16f21778c9fe@nixpkgs.nixlore.dev>
-References: <333360@nixpkgs.nixlore.dev> <333360.patch.16f21778c9fe@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 02:25:08 +0000
+Message-ID: <333360.rc1719212572@nixpkgs.nixlore.dev>
+In-Reply-To: <333360.rc1719165635@nixpkgs.nixlore.dev>
+References: <333360@nixpkgs.nixlore.dev> <333360.rc1719165635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333360#discussion_r1719165635
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333360#discussion_r1719212572
+X-GitHub-Login: greg-hellings
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -23,4 +23,4 @@ Content-Transfer-Encoding: 8bit
 > -    ];
 > +    syntax = [ tree-sitter ] ++ lib.optionals (pythonOlder "3.12") [ tree-sitter-languages ];
 
-why limit the tree-sitter-languages package?
+Because of [this line](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/python-modules/tree-sitter-languages/default.nix#L62), which prevents this package from building with versions of python newer than 3.11 if tree-sitter-languages is included as a dep in 3.12 and later.

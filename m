@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] typescript: 5.5.3 -> 5.5.4
-Date: Fri, 16 Aug 2024 00:22:57 +0000
-Message-ID: <329337.merged.1723767777@nixpkgs.nixlore.dev>
-In-Reply-To: <329337@nixpkgs.nixlore.dev>
-References: <329337@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kubebuilder: 4.1.0 -> 4.1.1
+Date: Fri, 16 Aug 2024 00:23:24 +0000
+Message-ID: <329404.merged.1723767804@nixpkgs.nixlore.dev>
+In-Reply-To: <329404@nixpkgs.nixlore.dev>
+References: <329404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329337
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329404
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a66ea3965f061688438967ff5552c17c3d987711.
+Merged into master as c3d290ee6e96413e1e61eeaa15806ea7366540cd.

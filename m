@@ -1,29 +1,20 @@
-From: "yzx9" <yzx9@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.warp-lang: 1.20.0 -> 1.20.1
-Date: Sat, 12 Dec 2026 04:53:19 +0000
-Message-ID: <601161.c7644805876@nixpkgs.nixlore.dev>
-In-Reply-To: <601161@nixpkgs.nixlore.dev>
-References: <601161@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] fuzzdb: init at 0-unstable-2020-02-26
+Date: Fri, 16 Aug 2024 08:10:49 +0000
+Message-ID: <335056@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/601161#issuecomment-7644805876
-X-GitHub-Login: yzx9
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335056
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## `nixpkgs-review` result
+Bot-based backport to `release-24.05`, triggered by a label in #329860.
 
-Generated using [`nixpkgs-review`](https://github.com/Mic92/nixpkgs-review).
-
-Command: `nixpkgs-review pr 601161 --extra-nixpkgs-config '{ allowUnfree = true; cudaSupport = true; }' --package python3Packages.warp-lang.passthru.tests --package python3Packages.warp-lang.tests.cuda.cudaOnly --package python3Packages.warp-lang.tests.cuda.cudaWithLibmathDx`
-Commit: `de111367b3064a90be345ef74360103fabc3eebd`
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
 ---
-### `x86_64-linux`
-
-  ✅ 3 tests built:
-
-- python3Packages.warp-lang.tests.cuda.cudaWithLibmathDx
-- python3Packages.warp-lang.passthru.tests.cpu
-- python3Packages.warp-lang.tests.cuda.cudaOnly
+GitHub: https://github.com/NixOS/nixpkgs/pull/335056
+base-commit: 9bbda8b76be48dd59d352199d06c24d61b94206a

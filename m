@@ -1,34 +1,34 @@
 From: "Shawn8901" <shawn8901@googlemail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/3] linux_xanmod: 6.6.45 -> 6.6.46
-Date: Fri, 16 Aug 2024 19:27:30 +0000
-Message-ID: <335195.patch.b92bf00450be@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/3] linux_xanmod_latest: 6.10.4 -> 6.10.5
+Date: Fri, 16 Aug 2024 19:27:31 +0000
+Message-ID: <335195.patch.eae78402171c@nixpkgs.nixlore.dev>
 In-Reply-To: <335195@nixpkgs.nixlore.dev>
 References: <335195@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335195/commits/b92bf00450be6dc19137be291b875bf49364e1f2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335195/commits/eae78402171caafccf8aee709af2115491efaad3
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit bb2010319f05b95617d4a6f11e00dc36e0d9ba27)
+(cherry picked from commit b901880c37e3e650dba2c2da179817de2b88a7a7)
 ---
  pkgs/os-specific/linux/kernel/xanmod-kernels.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-index b6a8ab309f88..b362483c6dcc 100644
+index b362483c6dcc..144793ea0320 100644
 --- a/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
 +++ b/pkgs/os-specific/linux/kernel/xanmod-kernels.nix
-@@ -6,8 +6,8 @@ let
-   # NOTE: When updating these, please also take a look at the changes done to
-   # kernel config in the xanmod version commit
-   ltsVariant = {
--    version = "6.6.45";
--    hash = "sha256-sYAa/uIi076XJMHOSjOSQO/rK/wUWIpAfWb/EYDXvD0=";
-+    version = "6.6.46";
-+    hash = "sha256-ZtXFIHRM5YCb+5Ry3zcQt44OBqfhCI/Ig32jETUBrJo=";
-     variant = "lts";
+@@ -12,8 +12,8 @@ let
+   };
+ 
+   mainVariant = {
+-    version = "6.10.4";
+-    hash = "sha256-8iK821QbJcgXEeCWh1g1DlJ3gOD5eDErw0O7O+cEGwQ=";
++    version = "6.10.5";
++    hash = "sha256-tETGtCNNgYj1IUNuI/Am5kimFndUC4O+cZwZzlPitFA=";
+     variant = "main";
    };
  

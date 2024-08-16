@@ -1,53 +1,51 @@
-From: "mipmip" <mipmip@users.noreply.github.com>
+From: "Luflosi" <Luflosi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: sc-im: aligning a selection of cell's cause crash
-Date: Fri, 16 Aug 2024 14:34:36 +0000
-Message-ID: <335130@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] nixos/generic-extlinux-compatible: add mirroredBoots option
+Date: Fri, 16 Aug 2024 14:38:14 +0000
+Message-ID: <335131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335130
-X-GitHub-Login: mipmip
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335131
+X-GitHub-Login: Luflosi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
+## Description of changes
+Analogous to `boot.loader.grub.mirroredBoots`.
+This allows installing the configuration files to multiple locations.
 
-Sc-im crashes with buffer overflow when trying ot align a visual selection.
-```
-*** buffer overflow detected ***: terminated
-[1]    1081326 IOT instruction (core dumped)  sc-im
-```
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. enter text in A1 (`< blabla`)
-2. enter text in A2 (`<blabla`)
-3. visual select both cell's
-4. use `f + }` to align right.
+I have a Raspberry Pi 4 with U-Boot installed on a microSD card and the root filesystem (ZFS) mirrored on two USB disks. /boot was so far only stored on one of the disks. This frequently caused the system to not boot because the two disks would show up to U-Boot in a random order. This sometimes caused U-Boot to try to boot off of the wrong disk, which does not have the /boot partition. I'm not aware of any way to tell U-Boot which of the two USB disks is the correct one. Storing a boot partition on every disk fixes this problem.
 
-### Expected behavior
-both cells should align right.
+## Things done
 
-### Screenshots
-
-https://github.com/user-attachments/assets/269a93cd-83f8-4dcf-9923-02b170f6ce06
-
-### Additional context
-The upstream issue is here: https://github.com/andmarti1424/sc-im/issues/884
-
-### Notify maintainers
-@dotlambda
-
-### Metadata
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-- system: `"x86_64-linux"`
- - host os: `Linux 6.6.32, NixOS, 24.05 (Uakari), 24.05.20240531.805a384`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.2`
- - nixpkgs: `/nix/store/i1aw9jjgxcvyd642s12kw3iasmarwd42-source`output here
-```
----
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/335130
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335131
+base-commit: 473bffa247153527d91e1d95d7c573ae9cf262f2

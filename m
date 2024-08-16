@@ -1,17 +1,16 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] pylyzer: 0.0.58 -> 0.0.59
-Date: Fri, 16 Aug 2024 09:23:03 +0000
-Message-ID: <335055.r2242308033@nixpkgs.nixlore.dev>
-In-Reply-To: <335055@nixpkgs.nixlore.dev>
-References: <335055@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Veloren
+Date: Fri, 16 Aug 2024 09:23:09 +0000
+Message-ID: <334931.c2293156442@nixpkgs.nixlore.dev>
+In-Reply-To: <334931@nixpkgs.nixlore.dev>
+References: <334931@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335055#pullrequestreview-2242308033
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334931#issuecomment-2293156442
+X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: kirillrdy <kirillrdy@users.noreply.github.com>
+It seems the only problem is the `time` package thing, besides a bunch of new warnings.
+I'm still building, though...

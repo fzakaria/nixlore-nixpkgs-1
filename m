@@ -1,15 +1,26 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] udocker: 1.3.1 -> 1.3.16
-Date: Fri, 16 Aug 2024 11:11:31 +0000
-Message-ID: <334806.merged.1723806691@nixpkgs.nixlore.dev>
-In-Reply-To: <334806@nixpkgs.nixlore.dev>
-References: <334806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] pagefind: update time crate, unbreak
+Date: Fri, 16 Aug 2024 11:14:04 +0000
+Message-ID: <334635.rc1719706802@nixpkgs.nixlore.dev>
+In-Reply-To: <334635.rc1717041336@nixpkgs.nixlore.dev>
+References: <334635@nixpkgs.nixlore.dev> <334635.rc1717041336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334806
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334635#discussion_r1719706802
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9b9a8e31dc796f806486dd8b87c8945e3c3699e9.
+> diff --git a/pkgs/applications/misc/pagefind/default.nix b/pkgs/applications/misc/pagefind/default.nix
+> @@ -32,7 +33,15 @@ rustPlatform.buildRustPackage rec {
+>      hash = "sha256-pcgcu9zylSTjj5rxNff+afFBWVpN5sGtlpadG1wb93M=";
+>    };
+>  
+> -  cargoHash = "sha256-E4gjG5GrVWkMKgjQiAvEiSy2/tx/yHKe+5isveMZ9tU=";
+> +  cargoPatches = [
+> +    (fetchpatch { # https://github.com/CloudCannon/pagefind/pull/680
+> +      name = "cargo-update-time.patch";
+> +      url = "https://github.com/CloudCannon/pagefind/commit/e6778572d225316803180db822f5cc12a936acd2.patch";
+
+If I'm successful with the documentation update I currently have in flight, maybe next I'll see if I can get the documentation updated to explain this once and for all. :)

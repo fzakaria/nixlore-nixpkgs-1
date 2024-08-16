@@ -1,22 +1,20 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.model-checker: 0.4.12 -> 0.5.6
-Date: Fri, 16 Aug 2024 23:08:07 +0000
-Message-ID: <335264.c2294427717@nixpkgs.nixlore.dev>
-In-Reply-To: <335264@nixpkgs.nixlore.dev>
-References: <335264@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] gitleaks: 8.18.2 -> 8.18.3
+Date: Fri, 16 Aug 2024 23:11:24 +0000
+Message-ID: <335265@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335264#issuecomment-2294427717
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335265
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335264` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Bot-based backport to `release-24.05`, triggered by a label in #316562.
 
-  4 packages built:
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-- python311Packages.model-checker
-- python311Packages.model-checker.dist
-- python312Packages.model-checker
-- python312Packages.model-checker.dist
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335265
+base-commit: fb105f5d431bff07bc384df0411e6f22075f7936

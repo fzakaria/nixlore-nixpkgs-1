@@ -1,15 +1,15 @@
-From: "damccull" <damccull@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] SpiderOAK: update download url
-Date: Fri, 16 Aug 2024 12:33:02 +0000
-Message-ID: <335098.c2293428880@nixpkgs.nixlore.dev>
-In-Reply-To: <335098@nixpkgs.nixlore.dev>
-References: <335098@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lexical: 0.7.0 -> 0.7.1
+Date: Fri, 16 Aug 2024 12:34:25 +0000
+Message-ID: <335088.merged.1723811665@nixpkgs.nixlore.dev>
+In-Reply-To: <335088@nixpkgs.nixlore.dev>
+References: <335088@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335098#issuecomment-2293428880
-X-GitHub-Login: damccull
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335088
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-resolves #258742
+Merged into master as 98dea747b6b5cf450b3640858e118365bed4f317.

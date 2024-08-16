@@ -1,43 +1,52 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.wled: 0.20.1 -> 0.20.2
-Date: Fri, 16 Aug 2024 21:28:47 +0000
-Message-ID: <335231.patch.3afeeda1bf0e@nixpkgs.nixlore.dev>
-In-Reply-To: <335231@nixpkgs.nixlore.dev>
-References: <335231@nixpkgs.nixlore.dev>
+Subject: [PATCH 000/100] treewide/pkgs: remove `with lib;`, part 2
+Date: Fri, 16 Aug 2024 21:28:48 +0000
+Message-ID: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335231/commits/3afeeda1bf0e6d9eca4e0011591bae245951fce0
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/frenck/python-wled/compare/refs/tags/v0.20.1...v0.20.2
+## Motivation for change
 
-Changelog: https://github.com/frenck/python-wled/releases/tag/v0.20.2
+- #208242 
+
+## Description of changes
+
+Follow-on to this PR:
+
+- #334470
+
+`meta = with lib;` was only mutated if it contained non-regular statements, like if statements or `//` or the like.
+
+I validated this change by comparing the `outPath` of all derivations that evaluated on master vs. the ones on this branch.
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/wled/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/wled/default.nix b/pkgs/development/python-modules/wled/default.nix
-index da752e20e369..00e3c9e24412 100644
---- a/pkgs/development/python-modules/wled/default.nix
-+++ b/pkgs/development/python-modules/wled/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "wled";
--  version = "0.20.1";
-+  version = "0.20.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.11";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "frenck";
-     repo = "python-wled";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-n/Ot08x7G4ApHv0BUW106iubXmXeOqDQp7J8Bstgpc4=";
-+    hash = "sha256-7P/V83dGkfJJjZxZtiEwQXIY7CeBZ/fmvTdEjDirKj0=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/335232
+base-commit: 10dce5ccb427d119cc635a3733e33c04d4016cbc

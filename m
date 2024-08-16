@@ -1,19 +1,15 @@
-From: "Kommynct" <Kommynct@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: YARG
-Date: Fri, 16 Aug 2024 21:18:44 +0000
-Message-ID: <334960.c2294327957@nixpkgs.nixlore.dev>
-In-Reply-To: <334960@nixpkgs.nixlore.dev>
-References: <334960@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.44.2_=E2=86=92_2.44.3?=
+Date: Fri, 16 Aug 2024 21:21:31 +0000
+Message-ID: <334762.c2294330495@nixpkgs.nixlore.dev>
+In-Reply-To: <334762@nixpkgs.nixlore.dev>
+References: <334762@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334960#issuecomment-2294327957
-X-GitHub-Login: Kommynct
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334762#issuecomment-2294330495
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-unrelated, I do recommend trying out this guys controllers, I love mine: https://www.etsy.com/listing/1061091736/mini-guitar-for-clone-hero-guitar-hero
-
-they're usually only 30$ and you don't have to rely on aging tech, mechanical switches and all.
-
-Sold out right now though unfortunately.
+https://webkitgtk.org/security/WSA-2024-0004.html

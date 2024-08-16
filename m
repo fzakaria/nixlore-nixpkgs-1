@@ -1,22 +1,17 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.coinmetrics-api-client: 2024.7.11.18 -> 2024.8.16.10
-Date: Fri, 16 Aug 2024 21:04:41 +0000
-Message-ID: <335222.c2294279515@nixpkgs.nixlore.dev>
-In-Reply-To: <335222@nixpkgs.nixlore.dev>
-References: <335222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.genson: init at 1.3.0
+Date: Fri, 16 Aug 2024 21:08:19 +0000
+Message-ID: <335221.c2294317262@nixpkgs.nixlore.dev>
+In-Reply-To: <335221@nixpkgs.nixlore.dev>
+References: <335221@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335222#issuecomment-2294279515
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335221#issuecomment-2294317262
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335222` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-  4 packages built:
-
-- python311Packages.coinmetrics-api-client
-- python311Packages.coinmetrics-api-client.dist
-- python312Packages.coinmetrics-api-client
-- python312Packages.coinmetrics-api-client.dist
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4416

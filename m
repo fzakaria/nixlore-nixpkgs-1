@@ -1,33 +1,58 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 003/100] eclipse: remove with statements
-Date: Fri, 16 Aug 2024 21:28:51 +0000
-Message-ID: <335232.patch.44f5fc126431@nixpkgs.nixlore.dev>
+Subject: [PATCH 004/100] jupyter-kernels: remove with statements
+Date: Fri, 16 Aug 2024 21:28:52 +0000
+Message-ID: <335232.patch.f88f22d6b2e2@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/44f5fc12643103991b4348cd25eea4f231ecfa07
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/f88f22d6b2e2dc703615ca7cb93ae5971361aeae
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/eclipse/default.nix | 4 +---
- 1 file changed, 1 insertion(+), 3 deletions(-)
+ pkgs/applications/editors/jupyter/kernel.nix | 10 +++++-----
+ 1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/editors/eclipse/default.nix b/pkgs/applications/editors/eclipse/default.nix
-index c7b8b3dc0f5c..9c1963554c3f 100644
---- a/pkgs/applications/editors/eclipse/default.nix
-+++ b/pkgs/applications/editors/eclipse/default.nix
-@@ -210,9 +210,7 @@ in rec {
-       # Gather up the desired plugins.
-       pluginEnv = buildEnv {
-         name = "eclipse-plugins";
--        paths =
--          with lib;
--            filter (x: x ? isEclipsePlugin) (closePropagation plugins);
-+        paths = lib.filter (x: x ? isEclipsePlugin) (lib.closePropagation plugins);
-       };
+diff --git a/pkgs/applications/editors/jupyter/kernel.nix b/pkgs/applications/editors/jupyter/kernel.nix
+index 3640de28e8ac..b036c7274d51 100644
+--- a/pkgs/applications/editors/jupyter/kernel.nix
++++ b/pkgs/applications/editors/jupyter/kernel.nix
+@@ -26,7 +26,7 @@ in
  
-       # Prepare the JVM arguments to add to the ini file. We here also
+   # Definitions is an attribute set.
+ 
+-  create = { definitions ?  default }: with lib; stdenv.mkDerivation {
++  create = { definitions ?  default }: stdenv.mkDerivation {
+ 
+     name = "jupyter-kernels";
+ 
+@@ -37,14 +37,14 @@ in
+     installPhase =  ''
+       mkdir kernels
+ 
+-      ${concatStringsSep "\n" (mapAttrsToList (kernelName: unfilteredKernel:
++      ${lib.concatStringsSep "\n" (lib.mapAttrsToList (kernelName: unfilteredKernel:
+         let
+           allowedKernelKeys = ["argv" "displayName" "language" "interruptMode" "env" "metadata" "logo32" "logo64" "extraPaths"];
+-          kernel = filterAttrs (n: v: (any (x: x == n) allowedKernelKeys)) unfilteredKernel;
++          kernel = lib.filterAttrs (n: v: (lib.any (x: x == n) allowedKernelKeys)) unfilteredKernel;
+           config = builtins.toJSON (
+             kernel
+             // {display_name = if (kernel.displayName != "") then kernel.displayName else kernelName;}
+-            // (optionalAttrs (kernel ? interruptMode) { interrupt_mode = kernel.interruptMode; })
++            // (lib.optionalAttrs (kernel ? interruptMode) { interrupt_mode = kernel.interruptMode; })
+           );
+           extraPaths = kernel.extraPaths or {}
+             // lib.optionalAttrs (kernel.logo32 != null) { "logo-32x32.png" = kernel.logo32; }
+@@ -64,7 +64,7 @@ in
+     meta = {
+       description = "Wrapper to create jupyter notebook kernel definitions";
+       homepage = "https://jupyter.org/";
+-      maintainers = with maintainers; [ aborsu ];
++      maintainers = with lib.maintainers; [ aborsu ];
+     };
+   };
+ }

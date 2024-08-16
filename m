@@ -1,19 +1,29 @@
-From: "esclear" <esclear@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] stalwart-mail: 0.9.0 -> 0.9.1
-Date: Fri, 16 Aug 2024 21:20:08 +0000
-Message-ID: <333507.c2294329248@nixpkgs.nixlore.dev>
-In-Reply-To: <333507@nixpkgs.nixlore.dev>
-References: <333507@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/0] python312Packages.aiohomekit: 3.2.1 -> 3.2.2
+Date: Fri, 16 Aug 2024 21:42:48 +0000
+Message-ID: <333291.rc1720380742@nixpkgs.nixlore.dev>
+In-Reply-To: <333291@nixpkgs.nixlore.dev>
+References: <333291@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333507#issuecomment-2294329248
-X-GitHub-Login: esclear
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333291#discussion_r1720380742
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Stalwart is, unfortunately, still failing a number of tests on hydra, even with the new changes: https://hydra.nixos.org/build/269871892/nixlog/1
+> diff --git a/pkgs/development/python-modules/aiohomekit/default.nix b/pkgs/development/python-modules/aiohomekit/default.nix
+> @@ -30,10 +30,10 @@ buildPythonPackage rec {
+> [...]
+> -    hash = "sha256-bv+xt6rp3cs8FhAw8b8Que5ABeD5+7z+LOb5C1PbzXI=";
+> +    hash = "sha256-SeK0CZesGatPQdwjr4u28m+ZIojlM02GCftX/q8Dg4g=";
+>    };
+>  
+> -  nativeBuildInputs = [ poetry-core ];
+> +  build-system = [ poetry-core ];
+>  
+>    propagatedBuildInputs = [
 
-re build times: They seem very long to me as well, on my servers it takes ~2h to build (and at least 14 GiB of RAM) to build stalwart-mail.
-
-As mentioned before, the problem is especially apparent, since stallwart-(cli|main) seems to be built twice (once for testing), even though I fail to see why.
+```suggestion
+  dependencies = [
+```

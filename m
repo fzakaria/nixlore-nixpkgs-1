@@ -1,48 +1,86 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] python312Packages.twisted: 24.3.0 -> 24.7.0
-Date: Fri, 16 Aug 2024 13:04:17 +0000
-Message-ID: <335112@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] python312Packages.incremental: 22.10.0 -> 24.7.2
+Date: Fri, 16 Aug 2024 13:04:18 +0000
+Message-ID: <335112.patch.44d500c6cccd@nixpkgs.nixlore.dev>
+In-Reply-To: <335112@nixpkgs.nixlore.dev>
+References: <335112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335112
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335112/commits/44d500c6cccd92214a5aed4f2c223ff2702dd47e
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Changelog: https://github.com/twisted/twisted/blob/twisted-24.7.0/NEWS.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/twisted/incremental/blob/incremental-24.7.2/NEWS.rst
 ---
+ .../python-modules/incremental/default.nix    | 40 +++++++++++++------
+ 1 file changed, 27 insertions(+), 13 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335112
-base-commit: ca6d463da9bc44fc4b35c2dc9e0f82305f55ec1e
+diff --git a/pkgs/development/python-modules/incremental/default.nix b/pkgs/development/python-modules/incremental/default.nix
+index db600c27aa1a..e64c5275d5d6 100644
+--- a/pkgs/development/python-modules/incremental/default.nix
++++ b/pkgs/development/python-modules/incremental/default.nix
+@@ -1,23 +1,36 @@
+ {
+-  lib,
+   buildPythonPackage,
+-  fetchPypi,
+   click,
++  fetchFromGitHub,
++  lib,
++  pythonOlder,
++  setuptools,
++  tomli,
+   twisted,
+ }:
+ 
+ let
+   incremental = buildPythonPackage rec {
+     pname = "incremental";
+-    version = "22.10.0";
+-    format = "setuptools";
+-
+-    src = fetchPypi {
+-      inherit pname version;
+-      hash = "sha256-kS/uteD34BiOb0IkHS9FAALhG7wJN8ZYZQRYVMJMC9A=";
++    version = "24.7.2";
++    pyproject = true;
++
++    src = fetchFromGitHub {
++      owner = "twisted";
++      repo = "incremental";
++      rev = "refs/tags/incremental-${version}";
++      hash = "sha256-5MlIKUaBUwLTet23Rjd2Opf5e54LcHuZDowcGon0lOE=";
+     };
+ 
+-    propagatedBuildInputs = [ click ];
++    # From upstream's pyproject.toml:
++    # "Keep this aligned with the project dependencies."
++    build-system = dependencies;
++
++    dependencies = [ setuptools ] ++ lib.optionals (pythonOlder "3.11") [ tomli ];
++
++    optional-dependencies = {
++      scripts = [ click ];
++    };
+ 
+     # escape infinite recursion with twisted
+     doCheck = false;
+@@ -36,11 +49,12 @@ let
+ 
+     pythonImportsCheck = [ "incremental" ];
+ 
+-    meta = with lib; {
++    meta = {
++      changelog = "https://github.com/twisted/incremental/blob/${src.rev}/NEWS.rst";
+       homepage = "https://github.com/twisted/incremental";
+-      description = "Incremental is a small library that versions your Python projects";
+-      license = licenses.mit;
+-      maintainers = [ ];
++      description = "Small library that versions your Python projects";
++      license = lib.licenses.mit;
++      maintainers = with lib.maintainers; [ dotlambda ];
+     };
+   };
+ in

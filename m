@@ -1,34 +1,33 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/8] windows.mingw_w64: fix building on arm
-Date: Fri, 16 Aug 2024 09:09:06 +0000
-Message-ID: <335067.patch.b57c78d02648@nixpkgs.nixlore.dev>
+Subject: [PATCH 7/8] llvmPackages_18.compiler-rt: fix building on windows
+Date: Fri, 16 Aug 2024 09:09:07 +0000
+Message-ID: <335067.patch.ad338630ff2b@nixpkgs.nixlore.dev>
 In-Reply-To: <335067@nixpkgs.nixlore.dev>
 References: <335067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335067/commits/b57c78d02648f82bb3ff3ba69ae277a9c4ab5036
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335067/commits/ad338630ff2b316aa296c1722451e5d8b9b8b151
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/windows/mingw-w64/default.nix | 5 +++++
- 1 file changed, 5 insertions(+)
+ .../development/compilers/llvm/common/compiler-rt/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/os-specific/windows/mingw-w64/default.nix b/pkgs/os-specific/windows/mingw-w64/default.nix
-index 2d335af051cf..d8103d7b8d37 100644
---- a/pkgs/os-specific/windows/mingw-w64/default.nix
-+++ b/pkgs/os-specific/windows/mingw-w64/default.nix
-@@ -25,6 +25,11 @@ stdenv.mkDerivation {
-     (lib.enableFeature true "idl")
-     (lib.enableFeature true "secure-api")
-     (lib.withFeatureAs true "default-msvcrt" crt)
-+
-+    # Including other architectures causes errors with invalid asm
-+    (lib.enableFeature stdenv.hostPlatform.isi686 "lib32")
-+    (lib.enableFeature stdenv.hostPlatform.isx86_64 "lib64")
-+    (lib.enableFeature stdenv.hostPlatform.isAarch64 "libarm64")
-   ];
+diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+index 9c634650dff2..241fad158c3c 100644
+--- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
++++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
+@@ -41,8 +41,8 @@ let
+   # use clean up the `cmakeFlags` rats nest below.
+   haveLibcxx = stdenv.cc.libcxx != null;
+   isDarwinStatic = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic && lib.versionAtLeast release_version "16";
+-  inherit (stdenv.hostPlatform) isMusl isAarch64;
+-  noSanitizers = !haveLibc || bareMetal || isMusl || isDarwinStatic;
++  inherit (stdenv.hostPlatform) isMusl isAarch64 isWindows;
++  noSanitizers = !haveLibc || bareMetal || isMusl || isDarwinStatic || isWindows;
  
-   enableParallelBuilding = true;
+   baseName = "compiler-rt";
+   pname = baseName + lib.optionalString (haveLibc) "-libc";

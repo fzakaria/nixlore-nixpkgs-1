@@ -1,24 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "matdibu" <matdibu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/k3s: add containerdConfigTemplate option
-Date: Fri, 16 Aug 2024 10:59:42 +0000
-Message-ID: <332183.c2293295771@nixpkgs.nixlore.dev>
-In-Reply-To: <332183@nixpkgs.nixlore.dev>
-References: <332183@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] xen-guest-agent: 0.3.0 -> 0.4.0-unstable-2024-05-31
+Date: Fri, 16 Aug 2024 11:40:51 +0000
+Message-ID: <332306.c2293351721@nixpkgs.nixlore.dev>
+In-Reply-To: <332306@nixpkgs.nixlore.dev>
+References: <332306@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332183#issuecomment-2293295771
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332306#issuecomment-2293351721
+X-GitHub-Login: matdibu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
-
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-332183-to-release-24.05 origin/release-24.05
-cd .worktree/backport-332183-to-release-24.05
-git switch --create backport-332183-to-release-24.05
-git cherry-pick -x 81c0783c0e71d429c86f40476f7c1b91bd990bcd
-```
+I think it's safe to pull an unstable version with the fix already included, the risk is low enough.

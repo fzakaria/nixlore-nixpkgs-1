@@ -1,13 +1,13 @@
-From: "Sicheng-Pan" <Sicheng-Pan@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/12] kdePackages.wallpaper-engine-plugin: init at 0.5.5-unstable-2024-06-16
-Date: Fri, 16 Aug 2024 16:57:30 +0000
-Message-ID: <334984.rc1720092085@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 16:58:42 +0000
+Message-ID: <334984.rc1720093249@nixpkgs.nixlore.dev>
 In-Reply-To: <334984.rc1719856497@nixpkgs.nixlore.dev>
 References: <334984@nixpkgs.nixlore.dev> <334984.rc1719856497@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334984#discussion_r1720092085
-X-GitHub-Login: Sicheng-Pan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334984#discussion_r1720093249
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +    extra-cmake-modules
 > +    full
 
-I assume it's a collections of `kdePackages.qt*` packages that `cmake` can use during build. I'm not an expert in Qt, and I tried to isolate the individual packages used in build, but I have not been successful so far.
+That's a bad idea, you need to specify the exact components.

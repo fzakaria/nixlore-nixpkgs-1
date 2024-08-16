@@ -1,15 +1,15 @@
-From: "katexochen" <katexochen@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] dnf-plugins-core: 4.8.0 -> 4.9.0
-Date: Fri, 16 Aug 2024 06:10:57 +0000
-Message-ID: <334963.merged.1723788657@nixpkgs.nixlore.dev>
-In-Reply-To: <334963@nixpkgs.nixlore.dev>
-References: <334963@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] cc-wrapper: disable incompatible hardening options in cpu bit size cross
+Date: Fri, 16 Aug 2024 06:11:30 +0000
+Message-ID: <335023.c2292882746@nixpkgs.nixlore.dev>
+In-Reply-To: <335023@nixpkgs.nixlore.dev>
+References: <335023@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334963
-X-GitHub-Login: katexochen
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335023#issuecomment-2292882746
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0faec3a16492160ef1f186a8a0aaafb2b9971cd7.
+@ofborg eval

@@ -1,21 +1,31 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "tie" <tie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.gradio: 4.40.0 -> 4.41.0
-Date: Fri, 16 Aug 2024 12:33:56 +0000
-Message-ID: <334719.c2293430091@nixpkgs.nixlore.dev>
-In-Reply-To: <334719@nixpkgs.nixlore.dev>
-References: <334719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nodejs: refactor package
+Date: Fri, 16 Aug 2024 12:35:03 +0000
+Message-ID: <334662.rc1719785351@nixpkgs.nixlore.dev>
+In-Reply-To: <334662.rc1717348222@nixpkgs.nixlore.dev>
+References: <334662@nixpkgs.nixlore.dev> <334662.rc1717348222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334719#issuecomment-2293430091
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334662#discussion_r1719785351
+X-GitHub-Login: tie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`test_multimodal_api` is failing too on `darwin`:
-```
-=========================== short test summary info ============================
-FAILED test/test_chat_interface.py::TestAPI::test_multimodal_api[tuples] - OSError: Cannot find empty port in range: 7860-7959. You can specify a diff...
-!!!!!!!!!!!!!!!!!!!!!!!!!! stopping after 1 failures !!!!!!!!!!!!!!!!!!!!!!!!!!!
-========= 1 failed, 197 passed, 151 deselected, 211 warnings in 12.16s =========
-```
+> diff --git a/pkgs/development/web/nodejs/default.nix b/pkgs/development/web/nodejs/default.nix
+> @@ -0,0 +1,555 @@
+> [...]
+> +          # perspective).
+> +          "--emulator=${emulator}"
+> +        ]
+> +        ++ lib.optionals (lib.versionOlder version "19") [ "--without-dtrace" ]
+> +        ++ lib.optionals finalAttrs.slim [
+> +          "--without-npm"
+> +          "--without-corepack"
+> +        ];
+
+I don’t think slim versions were supposed to contain any bundled node_modules, be that npm or corepack. Corepack was added in v16.9.0, v14.19.0 (https://nodejs.org/api/corepack.html) and IIRC nodejs-slim was introduced before that.
+
+>I've been using the -slim versions and been using Corepack to let me download package managers. If we remove Corepack, that would be quite a breaking change for me.
+
+Is there any reason for using nodejs-slim over normal nodejs package? There shouldn’t be any difference between them aside from missing npm. We also have separate corepack package in Nixpkgs that IIRC you’ve reviewed some time ago.

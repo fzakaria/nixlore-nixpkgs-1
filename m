@@ -1,44 +1,29 @@
-From: "l0b0" <l0b0@users.noreply.github.com>
+From: "boustanihani" <boustanihani@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Package request: The Dark Aid
-Date: Fri, 16 Aug 2024 08:39:28 +0000
-Message-ID: <335064@nixpkgs.nixlore.dev>
+Subject: CPU-X has no GUI on NixOS 24.05
+Date: Fri, 16 Aug 2024 08:47:01 +0000
+Message-ID: <335065@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335064
-X-GitHub-Login: l0b0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335065
+X-GitHub-Login: boustanihani
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-**Project description**
+When trying to start the App from the launcher, nothing happens.
 
-Character generator for the pen and paper role-playing system The Dark Eye version 5.
+In the terminal `cpu-x` starts the text based version, but typing `cpu-x --gtk` throws the following error =>
 
-> Supports the following rule books:
-> 
->    - Aventuria Almanac
->    - Aventuria Armory
->    - Aventuria Bestiary
->    - Aventuria Compendium
->    - Magic of Aventuria
->    - Gods of Aventuria
->    - Inns & Taverns
->    - The Warring Kingdoms
->    - Since 11.5 it is possible to add custom (dis)advantages, special abilities, combat techniques, spells and liturgical chants to a character.
+`/nix/store/civvgvhph13794gcq735bjm93pw9n43p-cpu-x-5.0.4/bin/.cpu-x-wrapped: unrecognized option '--gtk'`
 
-**Metadata**
+Source:
+https://github.com/NixOS/nixpkgs/blob/nixos-24.05/pkgs/by-name/cp/cpu-x/package.nix
 
-* homepage URL: https://www.ulisses-ebooks.de/product/309175/The-Dark-Aid
-* source URL: N/A
-* license: closed source
-* platforms: linux, darwin
+Also check:
+https://github.com/TheTumultuousUnicornOfDarkness/CPU-X?tab=readme-ov-file#usage
+
+And this is my system:
+![Bildschirmfoto vom 2024-08-16 10-45-15](https://github.com/user-attachments/assets/ceef7796-27d6-4715-93b2-88175d0205d1)
 
 ---
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/335064
+GitHub: https://github.com/NixOS/nixpkgs/issues/335065

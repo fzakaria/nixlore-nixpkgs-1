@@ -1,19 +1,23 @@
-From: "alexfmpe" <alexfmpe@users.noreply.github.com>
+From: "SebTM" <SebTM@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] haskellPackages: remove several old overrides
-Date: Fri, 16 Aug 2024 13:11:53 +0000
-Message-ID: <334976.c2293485439@nixpkgs.nixlore.dev>
-In-Reply-To: <334976@nixpkgs.nixlore.dev>
-References: <334976@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vulkan-validation-layers: fix build
+Date: Fri, 16 Aug 2024 13:14:10 +0000
+Message-ID: <334929.c2293488879@nixpkgs.nixlore.dev>
+In-Reply-To: <334929@nixpkgs.nixlore.dev>
+References: <334929@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334976#issuecomment-2293485439
-X-GitHub-Login: alexfmpe
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334929#issuecomment-2293488879
+X-GitHub-Login: SebTM
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This is awesome. Do you have some kind of automation to do this?^^
+Result of `nixpkgs-review pr 334929` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Not yet, still experimenting a bit. I basically just grabbed the overrides self-dated 2023 or earlier since those had good odds and did trivial easy to test removals. 
+  5 packages built:
 
-I do have a WIP build-list-of-packages-against-list-of-package-sets I sometimes use if checking more than just `haskellPackages`
+- cosmic-store
+- google-amber
+- hyperspeedcube
+- vulkan-validation-layers
+- vulkan-validation-layers.debug

@@ -1,52 +1,57 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] craftos-pc: 2.8.2 -> 2.8.3
-Date: Fri, 16 Aug 2024 18:07:29 +0000
-Message-ID: <335172@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] craftos-pc: 2.8.2 -> 2.8.3
+Date: Fri, 16 Aug 2024 18:07:30 +0000
+Message-ID: <335172.patch.475952a296ec@nixpkgs.nixlore.dev>
+In-Reply-To: <335172@nixpkgs.nixlore.dev>
+References: <335172@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335172
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335172/commits/475952a296ec6bd332d0d078fff5e8453b25067a
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
 This is a security and bugfix release.
 
 Changelog: https://github.com/MCJack123/craftos2/releases/tag/v2.8.3
-Resolves: GHSA-hr3w-wc83-6923
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Resolves: CVE-2024-39840/GHSA-vcvg-6m26-26vr and CVE-2024-43395/GHSA-hr3w-wc83-6923
 ---
+ pkgs/applications/emulators/craftos-pc/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335172
-base-commit: a24385cb4c1e4d0a51912046102fd2b9c25357dc
+diff --git a/pkgs/applications/emulators/craftos-pc/default.nix b/pkgs/applications/emulators/craftos-pc/default.nix
+index 1952bd6e6bd3..535b50b0f138 100644
+--- a/pkgs/applications/emulators/craftos-pc/default.nix
++++ b/pkgs/applications/emulators/craftos-pc/default.nix
+@@ -15,18 +15,18 @@
+ }:
+ 
+ let
+-  version = "2.8.2";
++  version = "2.8.3";
+   craftos2-lua = fetchFromGitHub {
+     owner = "MCJack123";
+     repo = "craftos2-lua";
+     rev = "v${version}";
+-    hash = "sha256-Kv0supnYKWLaVqOeZAzQNd3tQRP2KJugZqytyoj8QtY=";
++    hash = "sha256-OCHN/ef83X4r5hZcPfFFvNJHjINCTiK+COf369/WPsA=";
+   };
+   craftos2-rom = fetchFromGitHub {
+     owner = "McJack123";
+     repo = "craftos2-rom";
+     rev = "v${version}";
+-    hash = "sha256-5ZsLsqrkO02NLJCzsgf0k/ifsqNybTi4DcB9GLmWDHw=";
++    hash = "sha256-YidLt/JLwBMW0LMo5Q5PV6wGhF0J72FGX+iWYn6v0Z4=";
+   };
+ in
+ 
+@@ -38,7 +38,7 @@ stdenv.mkDerivation rec {
+     owner = "MCJack123";
+     repo = "craftos2";
+     rev = "v${version}";
+-    hash = "sha256-ozebHgUgwdqYtWAyL+EdwpjEvZC+PkWcLYCPWz2FjSw=";
++    hash = "sha256-DbxAsXxpsa42dF6DaLmgIa+Hs/PPqJ4dE97PoKxG2Ig=";
+   };
+ 
+   nativeBuildInputs = [ patchelf unzip ];

@@ -1,17 +1,24 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cute-sway-recorder: init at 0-unstable-2024-05-05
-Date: Thu, 15 Aug 2024 12:33:13 +0000
-Message-ID: <317398.c2291185226@nixpkgs.nixlore.dev>
-In-Reply-To: <317398@nixpkgs.nixlore.dev>
-References: <317398@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/kafka: Added cluster/MirrorMaker testcase
+Date: Fri, 16 Aug 2024 19:46:02 +0000
+Message-ID: <317496.c2294116427@nixpkgs.nixlore.dev>
+In-Reply-To: <317496@nixpkgs.nixlore.dev>
+References: <317496@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317398#issuecomment-2291185226
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/317496#issuecomment-2294116427
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+```
+       error: undefined variable 'system'
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4407
+       at /dev/shm/nixpkgs-review/pr-317496/nixpkgs/nixos/tests/kafka/base.nix:100:7:
+
+           99|     '';
+          100|   }) { inherit system; });
+             |       ^
+          101|
+```

@@ -1,41 +1,41 @@
 From: "R. RyanTM" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 04/21] python312Packages.aioshelly: 11.1.0 -> 11.2.0 (#333971)
-Date: Fri, 16 Aug 2024 21:57:45 +0000
-Message-ID: <335249.patch.a46394f78016@nixpkgs.nixlore.dev>
+Subject: [PATCH 05/21] python312Packages.aiounifi: 79 -> 80 (#335006)
+Date: Fri, 16 Aug 2024 21:57:46 +0000
+Message-ID: <335249.patch.ae0f52665461@nixpkgs.nixlore.dev>
 In-Reply-To: <335249@nixpkgs.nixlore.dev>
 References: <335249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335249/commits/a46394f78016a98fb69bfe11d51b5751f05e85f0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335249/commits/ae0f52665461a12d5b5fc11f74f885895f3bd561
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/home-assistant-libs/aioshelly/releases/tag/11.2.0
+https://github.com/Kane610/aiounifi/releases/tag/v80
 ---
- pkgs/development/python-modules/aioshelly/default.nix | 4 ++--
+ pkgs/development/python-modules/aiounifi/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/aioshelly/default.nix b/pkgs/development/python-modules/aioshelly/default.nix
-index ffb496df6973..55356c9f47e5 100644
---- a/pkgs/development/python-modules/aioshelly/default.nix
-+++ b/pkgs/development/python-modules/aioshelly/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/aiounifi/default.nix b/pkgs/development/python-modules/aiounifi/default.nix
+index b9c3534c36d6..1d325c1eb803 100644
+--- a/pkgs/development/python-modules/aiounifi/default.nix
++++ b/pkgs/development/python-modules/aiounifi/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "aioshelly";
--  version = "11.1.0";
-+  version = "11.2.0";
+   pname = "aiounifi";
+-  version = "79";
++  version = "80";
    pyproject = true;
  
-   disabled = pythonOlder "3.10";
-@@ -22,7 +22,7 @@ buildPythonPackage rec {
-     owner = "home-assistant-libs";
-     repo = "aioshelly";
-     rev = "refs/tags/${version}";
--    hash = "sha256-uCvwqGsQuiFRhpEj9mIBNE8JsG/3uvMptzOXOwUhY3o=";
-+    hash = "sha256-+h7xRKTI5S+NQ0IdC2DJywQRIWUUd1mHti6K7VPhBAc=";
+   disabled = pythonOlder "3.11";
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
+     owner = "Kane610";
+     repo = "aiounifi";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-okyUjHWzm2LKyDSmE93qbc8XK4fMQMr9R0L/W7GSeUw=";
++    hash = "sha256-320ptaKT+6mKUj9y+MvGovp4/XVbYIlDTb9lLXY7c1w=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''

@@ -1,17 +1,15 @@
-From: "danc86" <danc86@users.noreply.github.com>
+From: "ilaumjd" <ilaumjd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.fontbakery: 0.12.9 -> 0.12.10
-Date: Fri, 16 Aug 2024 21:30:01 +0000
-Message-ID: <334937.r2243579084@nixpkgs.nixlore.dev>
-In-Reply-To: <334937@nixpkgs.nixlore.dev>
-References: <334937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pbxproj: init at 4.2.1
+Date: Fri, 16 Aug 2024 21:42:43 +0000
+Message-ID: <335001.c2294351864@nixpkgs.nixlore.dev>
+In-Reply-To: <335001@nixpkgs.nixlore.dev>
+References: <335001@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334937#pullrequestreview-2243579084
-X-GitHub-Login: danc86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335001#issuecomment-2294351864
+X-GitHub-Login: ilaumjd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
-
-We'll need to fix up passthru.tests since the `check-ufo` subcommand is gone now. Can probably replace it with `check-universal`.
+@kirillrdy Oh i thought it was gonna squash merged to the master that will creates 2 squash commits. I will keep this on draft until the other one is merged then.

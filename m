@@ -1,44 +1,49 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 007/100] vimPlugins: remove with statements in aliases
-Date: Fri, 16 Aug 2024 21:28:55 +0000
-Message-ID: <335232.patch.549dbd2a6b1e@nixpkgs.nixlore.dev>
+Subject: [PATCH 008/100] brscan4: remove with statements
+Date: Fri, 16 Aug 2024 21:28:56 +0000
+Message-ID: <335232.patch.c61702920fa9@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/549dbd2a6b1e04dd59c70e4765fc6eecd516ab7f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/c61702920fa9ebf257b0320b3f0d42b4ddf6d5f0
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/vim/plugins/aliases.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../graphics/sane/backends/brscan4/default.nix            | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
-index ff504416489e..e447c41a4666 100644
---- a/pkgs/applications/editors/vim/plugins/aliases.nix
-+++ b/pkgs/applications/editors/vim/plugins/aliases.nix
-@@ -6,16 +6,16 @@ final: prev:
+diff --git a/pkgs/applications/graphics/sane/backends/brscan4/default.nix b/pkgs/applications/graphics/sane/backends/brscan4/default.nix
+index c15b3033a265..ece80ef18a5b 100644
+--- a/pkgs/applications/graphics/sane/backends/brscan4/default.nix
++++ b/pkgs/applications/graphics/sane/backends/brscan4/default.nix
+@@ -1,8 +1,8 @@
+ { stdenv, lib, fetchurl, callPackage, patchelf, makeWrapper, libusb-compat-0_1 }:
  let
-   # Removing recurseForDerivation prevents derivations of aliased attribute
-   # set to appear while listing all the packages available.
--  removeRecurseForDerivations = alias: with lib;
-+  removeRecurseForDerivations = alias:
-     if alias.recurseForDerivations or false then
--      removeAttrs alias ["recurseForDerivations"]
-+      lib.removeAttrs alias ["recurseForDerivations"]
-     else alias;
+-  myPatchElf = file: with lib; ''
++  myPatchElf = file: ''
+     patchelf --set-interpreter \
+-      ${stdenv.cc.libc}/lib/ld-linux${optionalString stdenv.is64bit "-x86-64"}.so.2 \
++      ${stdenv.cc.libc}/lib/ld-linux${lib.optionalString stdenv.is64bit "-x86-64"}.so.2 \
+       ${file}
+   '';
  
-   # Disabling distribution prevents top-level aliases for non-recursed package
-   # sets from building on Hydra.
--  removeDistribute = alias: with lib;
--    if isDerivation alias then
--      dontDistribute alias
-+  removeDistribute = alias:
-+    if lib.isDerivation alias then
-+      lib.dontDistribute alias
-     else alias;
+@@ -43,13 +43,13 @@ stdenv.mkDerivation rec {
+     done
+   '';
  
-   # Make sure that we are not shadowing something from
+-  installPhase = with lib; ''
++  installPhase = ''
+     runHook preInstall
+     PATH_TO_BRSCAN4="opt/brother/scanner/brscan4"
+     mkdir -p $out/$PATH_TO_BRSCAN4
+     cp -rp $PATH_TO_BRSCAN4/* $out/$PATH_TO_BRSCAN4
+     mkdir -p $out/lib/sane
+-    cp -rp usr/lib${optionalString stdenv.is64bit "64"}/sane/* $out/lib/sane
++    cp -rp usr/lib${lib.optionalString stdenv.is64bit "64"}/sane/* $out/lib/sane
+ 
+     # Symbolic links were absolute. Fix them so that they point to $out.
+     pushd "$out/lib/sane" > /dev/null

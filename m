@@ -1,57 +1,51 @@
-From: "theoparis" <theoparis@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: pkgsLLVM.gsm
-Date: Fri, 16 Aug 2024 03:47:49 +0000
-Message-ID: <335015@nixpkgs.nixlore.dev>
+Subject: Darwin shows `install: skipping file '/dev/fd/63', as it was replaced while being copied` when building derivations
+Date: Fri, 16 Aug 2024 03:54:53 +0000
+Message-ID: <335016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335015
-X-GitHub-Login: theoparis
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335016
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+### Describe the bug
+
+I started seeing this message when building derivations on Darwin:
+
+```
+install: skipping file '/dev/fd/63', as it was replaced while being copied
+```
+
+Multiple times, in multiple phases.
+
+It also happens in ofborg. See for example: https://github.com/NixOS/nixpkgs/pull/334542/checks?check_run_id=28783170448
+
 ### Steps To Reproduce
-
 Steps to reproduce the behavior:
-1. build *pkgsLLVM.gsm*
 
-### Build log
-```
-~/Documents/nix-zed> nix build 'github:nixos/nixpkgs/master#pkgsLLVM.gsm'                                                     1 08/15/2024 08:32:47 PM
-error: builder for '/nix/store/xb85qml9fs9xpc8i54syixflgis8j5ir-gsm-x86_64-unknown-linux-gnu-1.0.22.drv' failed with exit code 2;
-       last 17 log lines:
-       > Running phase: unpackPhase
-       > unpacking source archive /nix/store/91sxkvgfpygky8b3hqp3cjha4mf3dqyp-gsm-1.0.22.tar.gz
-       > source root is gsm-1.0-pl22
-       > setting SOURCE_DATE_EPOCH to timestamp 1659638913 of file gsm-1.0-pl22/ChangeLog
-       > Running phase: patchPhase
-       > substituteStream() in derivation gsm-x86_64-unknown-linux-gnu-1.0.22: WARNING: '--replace' is deprecated, use --replace-{fail,warn,quiet}. (file 'Makefile')
-       > Running phase: updateAutotoolsGnuConfigScriptsPhase
-       > Running phase: configurePhase
-       > no configure script, doing nothing
-       > Running phase: buildPhase
-       > build flags: SHELL=/nix/store/4bj2kxdm1462fzcc2i2s4dn33g2angcc-bash-5.2p32/bin/bash SHELL=/nix/store/4bj2kxdm1462fzcc2i2s4dn33g2angcc-bash-5.2p32/bin/bash INSTALL_ROOT=\$\(out\) CC=clang
-       > clang -c -O2 -DNeedFunctionPrototypes=1 -Wall -Wno-comment -DSASR     -DWAV49  -I./inc src/add.c
-       > src/add.c:13:10: fatal error: 'stdio.h' file not found
-       >    13 | #include        <stdio.h>
-       >       |                 ^~~~~~~~~
-       > 1 error generated.
-       > make: *** [Makefile:277: src/add.o] Error 1
-       For full logs, run 'nix log /nix/store/xb85qml9fs9xpc8i54syixflgis8j5ir-gsm-x86_64-unknown-linux-gnu-1.0.22.drv'.
-```
-### Additional context
+- Build a derivation on Darwin. It happens with any derivation as I have been doing multiple `nixpkg-review`s
 
-I've temporarily worked around this issue by using ffmpeg_7-full and withGsm set to false.
+### Expected behavior
 
-### Notify maintainers
+There should not be any error message related to `install`. It may be innocuous so far but I'd rather not see errors.
+
 
 ### Metadata
-
 Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
 ```console
 [user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
+ - system: `"x86_64-darwin"`
+ - host os: `Darwin 20.6.0, macOS 10.16`
+ - multi-user?: `no`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(smancill): `"darwin, nixpkgs-23.11-darwin, unstable"`
+ - nixpkgs: `/Users/smancill/.nix-defexpr/channels/nixpkgs`
 ```
+
 ---
 
 Add a :+1: [reaction] to [issues you find important].
@@ -60,4 +54,4 @@ Add a :+1: [reaction] to [issues you find important].
 [issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/335015
+GitHub: https://github.com/NixOS/nixpkgs/issues/335016

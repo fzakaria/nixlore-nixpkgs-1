@@ -1,49 +1,38 @@
 From: =?utf-8?q?Gutyina_Gerg=C5=91?= <gutyina.gergo.2@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] osu-lazer-bin: 2024.816.0 -> 2024.817.0
-Date: Fri, 16 Aug 2024 22:55:41 +0000
-Message-ID: <335262.patch.04f9680c557b@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] osu-lazer: 2024.816.0 -> 2024.817.0
+Date: Fri, 16 Aug 2024 22:55:42 +0000
+Message-ID: <335262.patch.ebf6473c692d@nixpkgs.nixlore.dev>
 In-Reply-To: <335262@nixpkgs.nixlore.dev>
 References: <335262@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335262/commits/04f9680c557bdb175c1eb25202ce68bdc0f3ab3e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335262/commits/ebf6473c692d9193c9549f300f77666bdaf7427b
 X-GitHub-Login: gepbird
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/osu-lazer/bin.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ pkgs/games/osu-lazer/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/games/osu-lazer/bin.nix b/pkgs/games/osu-lazer/bin.nix
-index 26256fa329a8..5ab1d50830ba 100644
---- a/pkgs/games/osu-lazer/bin.nix
-+++ b/pkgs/games/osu-lazer/bin.nix
-@@ -7,22 +7,22 @@
+diff --git a/pkgs/games/osu-lazer/default.nix b/pkgs/games/osu-lazer/default.nix
+index 47a669dddc7f..c0f27745280e 100644
+--- a/pkgs/games/osu-lazer/default.nix
++++ b/pkgs/games/osu-lazer/default.nix
+@@ -17,13 +17,13 @@
  
- let
-   pname = "osu-lazer-bin";
+ buildDotnetModule rec {
+   pname = "osu-lazer";
 -  version = "2024.816.0";
 +  version = "2024.817.0";
  
-   src = {
-     aarch64-darwin = fetchzip {
-       url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Apple.Silicon.zip";
--      hash = "sha256-i56sgECdFVDcWDqEjKjXEjrlLEdfiBAvriRg7s19W2E=";
-+      hash = "sha256-ssyKy9CDN5LcyaQE7o56VoXoYYVU1zksMT3GxdMu2lA=";
-       stripRoot = false;
-     };
-     x86_64-darwin = fetchzip {
-       url = "https://github.com/ppy/osu/releases/download/${version}/osu.app.Intel.zip";
--      hash = "sha256-4pzal/ddWGxueOirroyHk+b09YVeaNtE7hmmR8uY9GY=";
-+      hash = "sha256-6yGMZ+rMnzuu0NNBD0BBSV5YvuGibIkhBL3HQWqudzo=";
-       stripRoot = false;
-     };
-     x86_64-linux = fetchurl {
-       url = "https://github.com/ppy/osu/releases/download/${version}/osu.AppImage";
--      hash = "sha256-5DlVwDVhiKCm1uwI0roV3Zj0BuXxVWxQsxgr0n95vXs=";
-+      hash = "sha256-AruD0XoJJm3+LQ+WH2CqKb+7S/VjG6YmdWhsH5l3/uM=";
-     };
-   }.${stdenv.system} or (throw "${pname}-${version}: ${stdenv.system} is unsupported.");
+   src = fetchFromGitHub {
+     owner = "ppy";
+     repo = "osu";
+     rev = version;
+-    hash = "sha256-OzXxvQDCYoHiPj6WzLbNsJXxngg0w02wbU9LNPCkK8Y=";
++    hash = "sha256-X6YaNHwNtHSqjV4oKQmYUd1aadbHSmr3EZDoq6epAkE=";
+   };
  
+   projectFile = "osu.Desktop/osu.Desktop.csproj";

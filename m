@@ -1,23 +1,15 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixf: 2.3.1 -> 2.3.2
-Date: Fri, 16 Aug 2024 21:48:46 +0000
-Message-ID: <335018.c2294357386@nixpkgs.nixlore.dev>
-In-Reply-To: <335018@nixpkgs.nixlore.dev>
-References: <335018@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] deepfilternet: 0.5.6 -> 0.5.6-unstable-2024-08-15, fix build
+Date: Fri, 16 Aug 2024 21:49:17 +0000
+Message-ID: <334835.c2294357792@nixpkgs.nixlore.dev>
+In-Reply-To: <334835@nixpkgs.nixlore.dev>
+References: <334835@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335018#issuecomment-2294357386
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334835#issuecomment-2294357792
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335018` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- nixd
-- nixf
-- nixf.dev
-- nixt
-- nixt.dev
+Closing in favor of #334838

@@ -1,37 +1,32 @@
-From: =?utf-8?q?Bj=C3=B8rn_Forsman?= <bjorn.forsman@gmail.com>
+From: "VanDoge" <VanDoge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] deconz: 2.27.6 -> 2.28.0
-Date: Fri, 16 Aug 2024 09:19:36 +0000
-Message-ID: <335068.patch.739a0a783fae@nixpkgs.nixlore.dev>
-In-Reply-To: <335068@nixpkgs.nixlore.dev>
-References: <335068@nixpkgs.nixlore.dev>
+Subject: Package request: Pyfa
+Date: Fri, 16 Aug 2024 09:20:51 +0000
+Message-ID: <335069@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335068/commits/739a0a783fae25ad17d02538e9f8ad88a7336eca
-X-GitHub-Login: bjornfor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335069
+X-GitHub-Login: VanDoge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Fixes the login redirect issue: https://forum.phoscon.de/t/web-access-not-working/5023/4
----
- pkgs/servers/deconz/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+EvE Online fitting tool
 
-diff --git a/pkgs/servers/deconz/default.nix b/pkgs/servers/deconz/default.nix
-index eb2189bcd3db..0d18de0781b7 100644
---- a/pkgs/servers/deconz/default.nix
-+++ b/pkgs/servers/deconz/default.nix
-@@ -16,11 +16,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "deconz";
--  version = "2.27.6";
-+  version = "2.28.0";
- 
-   src = fetchurl {
-     url = "https://deconz.dresden-elektronik.de/ubuntu/beta/deconz-${version}-qt5.deb";
--    sha256 = "sha256-cEEkXVNyTP922Xgr5ekR9DX0n1uHy1dw77mlnVDRR1U=";
-+    sha256 = "sha256-/lsPhpG8z4nNRuk55n7Xo1Q97muWk33Uo3vmX5GxPxU=";
-   };
- 
-   nativeBuildInputs = [ dpkg autoPatchelfHook makeWrapper wrapQtAppsHook ];
+Pyfa, short for python fitting assistant, allows you to create, experiment with, and save ship fittings without being in game. Open source and written in Python, it is available on any platform where Python 3 and wxWidgets are available, including Windows, macOS, and Linux.
+
+**Metadata**
+
+* homepage URL: https://github.com/pyfa-org/Pyfa
+* source URL: https://github.com/pyfa-org/Pyfa
+* license: GPL-3.0 license 
+* platforms: linux, mac, win
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335069

@@ -1,46 +1,50 @@
-From: "Pierre Allix" <pierre.allix.work@gmail.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] cassandra: try using python311 packages to fix failing tests
-Date: Fri, 16 Aug 2024 11:08:32 +0000
-Message-ID: <335084.patch.ed4a1c2451de@nixpkgs.nixlore.dev>
-In-Reply-To: <335084@nixpkgs.nixlore.dev>
-References: <335084@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.doorbirdpy: 3.0.2 -> 3.0.3
+Date: Fri, 16 Aug 2024 11:12:35 +0000
+Message-ID: <335085@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335084/commits/ed4a1c2451deb8199317803d6668d575d0513681
-X-GitHub-Login: pallix
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335085
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/nosql/cassandra/generic.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+## Description of changes
+Diff: https://gitlab.com/klikini/doorbirdpy/-/compare/refs/tags/3.0.2...3.0.3
 
-diff --git a/pkgs/servers/nosql/cassandra/generic.nix b/pkgs/servers/nosql/cassandra/generic.nix
-index 4b44bdf2a697..a954345dbb0f 100644
---- a/pkgs/servers/nosql/cassandra/generic.nix
-+++ b/pkgs/servers/nosql/cassandra/generic.nix
-@@ -1,7 +1,7 @@
- { lib
- , stdenv
- , fetchurl
--, python3Packages
-+, python311Packages
- , makeWrapper
- , gawk
- , bash
-@@ -40,11 +40,11 @@ stdenv.mkDerivation rec {
-     url = "mirror://apache/cassandra/${version}/apache-cassandra-${version}-bin.tar.gz";
-   };
- 
--  pythonPath = with python3Packages; [ cassandra-driver ];
-+  pythonPath = with python311Packages; [ cassandra-driver ];
- 
--  nativeBuildInputs = [ python3Packages.wrapPython ];
-+  nativeBuildInputs = [ python311Packages.wrapPython ];
- 
--  buildInputs = [ python3Packages.python ] ++ pythonPath;
-+  buildInputs = [ python311Packages.python ] ++ pythonPath;
- 
-   installPhase = ''
-     runHook preInstall
+Changelog: https://gitlab.com/klikini/doorbirdpy/-/tags/3.0.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335085
+base-commit: 9b9a8e31dc796f806486dd8b87c8945e3c3699e9

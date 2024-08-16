@@ -1,17 +1,16 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eiciel: 0.10.0 -> 0.10.1
-Date: Fri, 16 Aug 2024 19:21:06 +0000
-Message-ID: <335030.c2294042237@nixpkgs.nixlore.dev>
-In-Reply-To: <335030@nixpkgs.nixlore.dev>
-References: <335030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_xanmod, linux_xanmod_latest: 2024-08-14
+Date: Fri, 16 Aug 2024 19:27:29 +0000
+Message-ID: <334679.c2294055230@nixpkgs.nixlore.dev>
+In-Reply-To: <334679@nixpkgs.nixlore.dev>
+References: <334679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335030#issuecomment-2294042237
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334679#issuecomment-2294055230
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> ugh. I can migrate it manually, if I have to, but I don't know the current state of any mass-migration effort...
-
-You can if you want.
+Successfully created backport PR for `release-24.05`:
+- #335195

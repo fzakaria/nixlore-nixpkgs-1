@@ -1,64 +1,50 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] azure-static-sites-client: remove with statements
-Date: Fri, 16 Aug 2024 21:30:05 +0000
-Message-ID: <335232.patch.623a797295bc@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] gdb: remove with statements
+Date: Fri, 16 Aug 2024 21:30:06 +0000
+Message-ID: <335232.patch.d3d5b2d2f56d@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/623a797295bc58026eed59c06e61affeb27516d1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/d3d5b2d2f56d1f02807904d4dcfd3cf6e1fa7d8b
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../tools/azure-static-sites-client/default.nix      | 12 ++++++------
- 1 file changed, 6 insertions(+), 6 deletions(-)
+ pkgs/development/tools/misc/gdb/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/development/tools/azure-static-sites-client/default.nix b/pkgs/development/tools/azure-static-sites-client/default.nix
-index 452976b7282a..126eaf1ec68e 100644
---- a/pkgs/development/tools/azure-static-sites-client/default.nix
-+++ b/pkgs/development/tools/azure-static-sites-client/default.nix
-@@ -14,7 +14,7 @@
- }:
- let
-   versions = lib.importJSON ./versions.json;
--  flavor = with lib; head (filter (x: x.version == versionFlavor) versions);
-+  flavor = lib.head (lib.filter (x: x.version == versionFlavor) versions);
-   fetchBinary = runtimeId: fetchurl {
-     url = flavor.files.${runtimeId}.url;
-     sha256 = flavor.files.${runtimeId}.sha;
-@@ -53,7 +53,7 @@ stdenv.mkDerivation {
-     install -m755 "$src" -D "$out/bin/StaticSitesClient"
+diff --git a/pkgs/development/tools/misc/gdb/default.nix b/pkgs/development/tools/misc/gdb/default.nix
+index 7f97eebce157..da8167b3b16e 100644
+--- a/pkgs/development/tools/misc/gdb/default.nix
++++ b/pkgs/development/tools/misc/gdb/default.nix
+@@ -88,7 +88,7 @@ stdenv.mkDerivation rec {
+   '';
+   configureScript = "../configure";
  
-     for icu_lib in 'icui18n' 'icuuc' 'icudata'; do
--      patchelf --add-needed "lib''${icu_lib}.so.${with lib; head (splitVersion (getVersion icu70.name))}" "$out/bin/StaticSitesClient"
-+      patchelf --add-needed "lib''${icu_lib}.so.${lib.head (lib.splitVersion (lib.getVersion icu70.name))}" "$out/bin/StaticSitesClient"
-     done
- 
-     patchelf --add-needed 'libgssapi_krb5.so' \
-@@ -79,19 +79,19 @@ stdenv.mkDerivation {
- 
-   passthru = {
-     # Create tests for all flavors
--    tests = with lib; genAttrs (map (x: x.version) versions) (versionFlavor:
-+    tests = lib.genAttrs (map (x: x.version) versions) (versionFlavor:
-       azure-static-sites-client.override { inherit versionFlavor; }
-     );
-     updateScript = ./update.sh;
+-  configureFlags = with lib; [
++  configureFlags = [
+     # Set the program prefix to the current targetPrefix.
+     # This ensures that the prefix always conforms to
+     # nixpkgs' expectations instead of relying on the build
+@@ -139,7 +139,7 @@ stdenv.mkDerivation rec {
+     '';
    };
  
 -  meta = with lib; {
 +  meta = {
-     description = "Azure static sites client";
-     homepage = "https://github.com/Azure/static-web-apps-cli";
-     sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
--    license = licenses.unfree;
-+    license = lib.licenses.unfree;
-     mainProgram = "StaticSitesClient";
--    maintainers = with maintainers; [ veehaitch ];
-+    maintainers = with lib.maintainers; [ veehaitch ];
-     platforms = [ "x86_64-linux" ];
+     mainProgram = "gdb";
+ 
+     description = "GNU Project debugger";
+@@ -155,7 +155,7 @@ stdenv.mkDerivation rec {
+     license = lib.licenses.gpl3Plus;
+ 
+     # GDB upstream does not support ARM darwin
+-    platforms = with platforms; linux ++ cygwin ++ freebsd ++ ["x86_64-darwin"];
+-    maintainers = with maintainers; [ pierron globin lsix ];
++    platforms = with lib.platforms; linux ++ cygwin ++ freebsd ++ ["x86_64-darwin"];
++    maintainers = with lib.maintainers; [ pierron globin lsix ];
    };
  }

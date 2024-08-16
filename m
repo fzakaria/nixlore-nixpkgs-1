@@ -1,15 +1,15 @@
 From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] bandwhich: 0.22.2 -> 0.22.2-unstable-2024-08-13 (fix build)
-Date: Fri, 16 Aug 2024 11:27:01 +0000
-Message-ID: <335036.c2293331632@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 11:29:39 +0000
+Message-ID: <335036.c2293335166@nixpkgs.nixlore.dev>
 In-Reply-To: <335036@nixpkgs.nixlore.dev>
 References: <335036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335036#issuecomment-2293331632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335036#issuecomment-2293335166
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I didnt saw that pull request.
+https://github.com/NixOS/nixpkgs/pull/335092

@@ -1,23 +1,15 @@
-From: "redyf" <redyf@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixf: 2.3.1 -> 2.3.2
-Date: Fri, 16 Aug 2024 22:55:26 +0000
-Message-ID: <335018.c2294418904@nixpkgs.nixlore.dev>
-In-Reply-To: <335018@nixpkgs.nixlore.dev>
-References: <335018@nixpkgs.nixlore.dev>
+Subject: Re: Darwin shows `install: skipping file '/dev/fd/63', as it was replaced while being copied` when building derivations
+Date: Fri, 16 Aug 2024 23:01:27 +0000
+Message-ID: <335016.c2294423293@nixpkgs.nixlore.dev>
+In-Reply-To: <335016@nixpkgs.nixlore.dev>
+References: <335016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335018#issuecomment-2294418904
-X-GitHub-Login: redyf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335016#issuecomment-2294423293
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335018` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  5 packages built:
-
-- nixd
-- nixf
-- nixf.dev
-- nixt
-- nixt.dev
+Thanks for raising this, @smancill, what is the "smallest" or most simple package that you've come across, that exhibits the described misbehaviour?

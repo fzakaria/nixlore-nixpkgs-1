@@ -1,44 +1,61 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "rnhmjoj" <rnhmjoj@inventati.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] veloren: fix build on rust 1.80
-Date: Fri, 16 Aug 2024 09:55:59 +0000
-Message-ID: <335073@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] veloren: fix build on rust 1.80
+Date: Fri, 16 Aug 2024 09:56:00 +0000
+Message-ID: <335073.patch.ef892669e34d@nixpkgs.nixlore.dev>
+In-Reply-To: <335073@nixpkgs.nixlore.dev>
+References: <335073@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335073
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335073/commits/ef892669e34d49300b09709fd4f5bf9963acfc8b
 X-GitHub-Login: rnhmjoj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fix build on rust 1.80, closes #334931.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change
-- [x] Tested basic functionality of all binary files
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
-cc: @tomodachi94
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/335073
-base-commit: 752842bfa4a82305684ea30ddd8aa0b3f41f9107
+ pkgs/by-name/ve/veloren/Cargo.lock  | 8 ++++----
+ pkgs/by-name/ve/veloren/package.nix | 3 +++
+ 2 files changed, 7 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/by-name/ve/veloren/Cargo.lock b/pkgs/by-name/ve/veloren/Cargo.lock
+index 6f90da6983ad..f9c58f456565 100644
+--- a/pkgs/by-name/ve/veloren/Cargo.lock
++++ b/pkgs/by-name/ve/veloren/Cargo.lock
+@@ -6336,9 +6336,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "time"
+-version = "0.3.34"
++version = "0.3.35"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c8248b6521bb14bc45b4067159b9b6ad792e2d6d754d6c41fb50e29fefe38749"
++checksum = "ef89ece63debf11bc32d1ed8d078ac870cbeb44da02afb02a9ff135ae7ca0582"
+ dependencies = [
+  "deranged",
+  "itoa",
+@@ -6357,9 +6357,9 @@ checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
+ 
+ [[package]]
+ name = "time-macros"
+-version = "0.2.17"
++version = "0.2.18"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7ba3a3ef41e6672a2f0f001392bb5dcd3ff0a9992d618ca761a11c3121547774"
++checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
+ dependencies = [
+  "num-conv",
+  "time-core",
+diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
+index fd2ffc686c51..fff47f2583fa 100644
+--- a/pkgs/by-name/ve/veloren/package.nix
++++ b/pkgs/by-name/ve/veloren/package.nix
+@@ -50,6 +50,9 @@ rustPlatform.buildRustPackage {
+   ];
+ 
+   postPatch = ''
++    # Use our Cargo.lock
++    cp ${./Cargo.lock} Cargo.lock
++
+     # Force vek to build in unstable mode
+     cat <<'EOF' | tee "$cargoDepsCopy"/vek-*/build.rs
+     fn main() {

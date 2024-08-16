@@ -1,26 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pagefind: update time crate, unbreak
-Date: Fri, 16 Aug 2024 11:14:04 +0000
-Message-ID: <334635.rc1719706802@nixpkgs.nixlore.dev>
-In-Reply-To: <334635.rc1717041336@nixpkgs.nixlore.dev>
-References: <334635@nixpkgs.nixlore.dev> <334635.rc1717041336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandwhich: 0.22.2 -> 0.22.2-unstable-2024-08-13 (fix build)
+Date: Fri, 16 Aug 2024 11:20:41 +0000
+Message-ID: <335036.merged.1723807241@nixpkgs.nixlore.dev>
+In-Reply-To: <335036@nixpkgs.nixlore.dev>
+References: <335036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334635#discussion_r1719706802
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335036
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/misc/pagefind/default.nix b/pkgs/applications/misc/pagefind/default.nix
-> @@ -32,7 +33,15 @@ rustPlatform.buildRustPackage rec {
->      hash = "sha256-pcgcu9zylSTjj5rxNff+afFBWVpN5sGtlpadG1wb93M=";
->    };
->  
-> -  cargoHash = "sha256-E4gjG5GrVWkMKgjQiAvEiSy2/tx/yHKe+5isveMZ9tU=";
-> +  cargoPatches = [
-> +    (fetchpatch { # https://github.com/CloudCannon/pagefind/pull/680
-> +      name = "cargo-update-time.patch";
-> +      url = "https://github.com/CloudCannon/pagefind/commit/e6778572d225316803180db822f5cc12a936acd2.patch";
-
-If I'm successful with the documentation update I currently have in flight, maybe next I'll see if I can get the documentation updated to explain this once and for all. :)
+Merged into master as a39e2cff7d1d778c63436621dec617f44ea459c4.

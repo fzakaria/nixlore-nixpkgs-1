@@ -1,15 +1,17 @@
-From: "fpletz" <fpletz@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/iperf3: add package option
-Date: Fri, 16 Aug 2024 12:46:54 +0000
-Message-ID: <333462.merged.1723812414@nixpkgs.nixlore.dev>
-In-Reply-To: <333462@nixpkgs.nixlore.dev>
-References: <333462@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ardugotools: 0.6.0 -> 0.6.1
+Date: Fri, 16 Aug 2024 14:28:12 +0000
+Message-ID: <333193.c2293614653@nixpkgs.nixlore.dev>
+In-Reply-To: <333193@nixpkgs.nixlore.dev>
+References: <333193@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333462
-X-GitHub-Login: fpletz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333193#issuecomment-2293614653
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 4bd91be1addae0141f93434bea47f32d748f7ea8.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4411

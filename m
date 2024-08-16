@@ -1,40 +1,49 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "iynaix" <iynaix@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.dnf4: 4.21.0 -> 4.21.1
-Date: Fri, 16 Aug 2024 02:43:03 +0000
-Message-ID: <335005.patch.dac3226b9d71@nixpkgs.nixlore.dev>
-In-Reply-To: <335005@nixpkgs.nixlore.dev>
-References: <335005@nixpkgs.nixlore.dev>
+Subject: Build failure: nix-init
+Date: Fri, 16 Aug 2024 02:50:36 +0000
+Message-ID: <335007@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335005/commits/dac3226b9d71917536a513d362a429dd734964a2
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335007
+X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/dnf4/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+### Steps To Reproduce
 
-diff --git a/pkgs/development/python-modules/dnf4/default.nix b/pkgs/development/python-modules/dnf4/default.nix
-index 3696087cd5af..b462e395669e 100644
---- a/pkgs/development/python-modules/dnf4/default.nix
-+++ b/pkgs/development/python-modules/dnf4/default.nix
-@@ -18,7 +18,7 @@ in
- 
- buildPythonPackage rec {
-   pname = "dnf4";
--  version = "4.21.0";
-+  version = "4.21.1";
-   format = "other";
- 
-   outputs = [
-@@ -31,7 +31,7 @@ buildPythonPackage rec {
-     owner = "rpm-software-management";
-     repo = "dnf";
-     rev = version;
--    hash = "sha256-iDSjhAwas2ZljWN42/jG//Mu0HJYijCRqVTdnunjxkI=";
-+    hash = "sha256-VYQhOlLtEzWesrMZ/d6KW0OlUjz5MvoEmPy71qEUEL4=";
-   };
- 
-   patches = [ ./fix-python-install-dir.patch ];
+Steps to reproduce the behavior:
+1. build *nix-init*
+
+### Build log
+
+[nix-init.log](https://gist.github.com/iynaix/69b9dd0317eadc20277ca6b2781b0556)
+
+### Additional context
+
+Unsetting `LIBGIT2_NO_VENDOR` appears to fix the build, I'm not sure if this is the right fix.
+
+### Notify maintainers
+
+@figsoda
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.10.3-xanmod1, NixOS, 24.11 (Vicuna), 24.11.20240811.a58bc8a`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Lix, like Nix) 2.90.0`
+ - nixpkgs: `/nix/store/h60m1fwahjd2mv6gsg77ji3vb4gpj4dk-source`
+```
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335007

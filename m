@@ -1,19 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.twisted: 24.3.0 -> 24.7.0
-Date: Fri, 16 Aug 2024 21:35:19 +0000
-Message-ID: <335112.c2294344362@nixpkgs.nixlore.dev>
-In-Reply-To: <335112@nixpkgs.nixlore.dev>
-References: <335112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gdm-settings: init at 4.4
+Date: Fri, 16 Aug 2024 21:35:42 +0000
+Message-ID: <335233.c2294344916@nixpkgs.nixlore.dev>
+In-Reply-To: <335233@nixpkgs.nixlore.dev>
+References: <335233@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335112#issuecomment-2294344362
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335233#issuecomment-2294344916
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> these 10642 derivations will be built:
-
-nixpkgs-review disagrees with the rebuild count hard.
-
-@ofborg eval
+cc @doronbehar @philippcou from https://github.com/gdm-settings/gdm-settings/issues/234

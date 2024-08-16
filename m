@@ -1,15 +1,15 @@
 From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] flutterPackages-source: disable old version sources, fix update hashes
-Date: Thu, 15 Aug 2024 22:09:22 +0000
-Message-ID: <324717.c2292358184@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 00:52:36 +0000
+Message-ID: <324717.c2292525468@nixpkgs.nixlore.dev>
 In-Reply-To: <324717@nixpkgs.nixlore.dev>
 References: <324717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324717#issuecomment-2292358184
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324717#issuecomment-2292525468
 X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build flutterPackages-source.v3_13.engine flutterPackages-source.v3_16.engine flutterPackages-source.v3_19.engine flutterPackages-source.v3_22.engine flutterPackages-source.v3_23.engine
+@ofborg build flutterPackages-source.v3_13.engine flutterPackages-source.v3_16.engine

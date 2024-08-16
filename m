@@ -1,15 +1,27 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "matko" <matko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] srm-cuarzo: 0.7.0-1 -> 0.7.1-1
-Date: Fri, 16 Aug 2024 12:36:13 +0000
-Message-ID: <334943.merged.1723811773@nixpkgs.nixlore.dev>
-In-Reply-To: <334943@nixpkgs.nixlore.dev>
-References: <334943@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gperftools: split output
+Date: Fri, 16 Aug 2024 12:36:17 +0000
+Message-ID: <334825.rc1719786492@nixpkgs.nixlore.dev>
+In-Reply-To: <334825.rc1719567723@nixpkgs.nixlore.dev>
+References: <334825@nixpkgs.nixlore.dev> <334825.rc1719567723@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334943
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334825#discussion_r1719786492
+X-GitHub-Login: matko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 339f6d138bbafe35e0ebf26a37853c1f72c4593c.
+> diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
+> @@ -51,6 +51,26 @@ stdenv.mkDerivation rec {
+> [...]
+> +mkdir -p $static/lib
+> +mv $lib/lib/*.a $static/lib/
+> +mv $lib/lib/libtcmalloc_minimal.* $tcmalloc_minimal/lib/
+> +
+> +# Ensure that metadata files know about new locations
+> +substituteInPlace $dev/lib/pkgconfig/libtcmalloc_minimal.pc --replace-fail $lib $tcmalloc_minimal
+> +substituteInPlace $tcmalloc_minimal/lib/libtcmalloc_minimal.la --replace-fail $lib $tcmalloc_minimal
+> +'';
+
+I'm rather new to this and I am unsure what the proper formatting is supposed to be. Searching got me some discourse topics and archived git repos but nothing concrete or authoritative. I'm probably just missing it. Could you point me to the formatting rules?

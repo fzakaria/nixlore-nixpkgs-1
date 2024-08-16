@@ -1,72 +1,27 @@
-From: "uzytkownik" <uzytkownik@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: kicad-unstable
-Date: Fri, 16 Aug 2024 02:38:44 +0000
-Message-ID: <335003.c2292626160@nixpkgs.nixlore.dev>
-In-Reply-To: <335003@nixpkgs.nixlore.dev>
-References: <335003@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] olm: mark as vulnerable
+Date: Fri, 16 Aug 2024 02:40:40 +0000
+Message-ID: <334638.rc1719220769@nixpkgs.nixlore.dev>
+In-Reply-To: <334638.rc1719140829@nixpkgs.nixlore.dev>
+References: <334638@nixpkgs.nixlore.dev> <334638.rc1719140829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335003#issuecomment-2292626160
-X-GitHub-Login: uzytkownik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334638#discussion_r1719220769
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Actually the update might work but my WAR to build kicad-unstable might prevent it:
+> diff --git a/pkgs/development/libraries/olm/default.nix b/pkgs/development/libraries/olm/default.nix
+> @@ -27,5 +27,43 @@ stdenv.mkDerivation rec {
+> [...]
+> +      * The libolm deprecation notice:
+> +        <https://gitlab.matrix.org/matrix-org/olm/-/blob/6d4b5b07887821a95b144091c8497d09d377f985/README.md#important-libolm-is-now-deprecated>
+> +
+> +      * The warning from the cryptography code used by libolm:
+> +        <https://gitlab.matrix.org/matrix-org/olm/-/blob/6d4b5b07887821a95b144091c8497d09d377f985/lib/crypto-algorithms/README.md>
+> +
+> +      * The blog post disclosing the details of the known vulnerabilities:
+> +        <https://soatok.blog/2024/08/14/security-issues-in-matrixs-olm-library/>
 
-```
-    (final: prev: {
-      kicad-unstable = (prev.kicad-unstable.override {
-        srcs = {
-          kicadVersion = "2024-08-15";
-          libVersion = "2024-08-15";
-          symbols = pkgs.fetchFromGitLab {
-            group = "kicad";
-            owner = "libraries";
-            repo = "kicad-symbols";
-            rev = "6c4c693f7dce65185f4059795d60b784ac4c76a8";
-            sha256 = "sha256-Auz4gZWKBYgTZ6YNMHM+K4Oi9h1rpjayFCR9xUgn1x4=";
-          };
-          templates = pkgs.fetchFromGitLab {
-            group = "kicad";
-            owner = "libraries";
-            repo = "kicad-templates";
-            rev = "b65257c57a6222d67db23a6d2b205600e3bf4c9a";
-            sha256 = "sha256-6jNq2ZCeEDPwRGY1Av9crTu72rqYIom+EjDJPWbmLQ4=";
-          };
-          footprints = pkgs.fetchFromGitLab {
-            group = "kicad";
-            owner = "libraries";
-            repo = "kicad-footprints";
-            rev = "cbbd20409d6b3220b50edd5daefcae73290a88e1";
-            sha256 = "sha256-ikbmXUGhGujxwq9JdoUZ30Isfw7oMSu5leGaaRZS/Q4=";
-          };
-          packages3d = pkgs.fetchFromGitLab {
-            group = "kicad";
-            owner = "libraries";
-            repo = "kicad-packages3d";
-            rev = "eef24e75adc1d7a09e987b00fee9967b29aedd2e";
-            sha256 = "sha256-UVVggKKvHIkkiZdKTdvYW3tCC5nzSgtW5qB/MzZm0Q8=";
-          };
-        };
-      }).overrideAttrs(finalAttrs: prevAttrs: {
-        src = prevAttrs.base.overrideAttrs (finalAttr: prevAttrs: {
-          version = builtins.substring 0 10 "6641183d0929e255f3c3f449ab2f5df078c83cb5";
-          src = pkgs.fetchFromGitLab {
-            group = "kicad";
-            owner = "code";
-            repo = "kicad";
-            rev = "6641183d0929e255f3c3f449ab2f5df078c83cb5";
-            sha256 = "sha256-YLSTOAIybyhbbjLyj2AZNOWiVV7sfctELiBx/SxrYz8=";
-          };
-          cmakeFlags = prevAttrs.cmakeFlags ++ [
-            "-D Protobuf_DIR=${pkgs.protobuf}"
-          ];
-          buildInputs = prevAttrs.buildInputs ++ [pkgs.protobuf];
-          nativeBuildInputs = prevAttrs.nativeBuildInputs ++ [pkgs.protobuf];
-          doCheck = false;
-          doInstallCheck = false;
-        });
-      });
-    })
-```
+Shouldn't we try and prefer CVE #s anyway? That way there's a standardized reference to the vuln.

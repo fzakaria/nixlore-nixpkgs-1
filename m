@@ -1,27 +1,15 @@
 From: "widlarizer" <widlarizer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] python312Packages.xdot: 1.3 -> 1.4
-Date: Fri, 16 Aug 2024 07:46:51 +0000
-Message-ID: <329455.rc1719486160@nixpkgs.nixlore.dev>
-In-Reply-To: <329455.rc1711365457@nixpkgs.nixlore.dev>
-References: <329455@nixpkgs.nixlore.dev> <329455.rc1711365457@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 08:24:04 +0000
+Message-ID: <329455.c2293062335@nixpkgs.nixlore.dev>
+In-Reply-To: <329455@nixpkgs.nixlore.dev>
+References: <329455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329455#discussion_r1719486160
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329455#issuecomment-2293062335
 X-GitHub-Login: widlarizer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/xdot/default.nix b/pkgs/development/python-modules/xdot/default.nix
-> @@ -10,29 +10,34 @@
-> [...]
->    nativeBuildInputs = [
->      gobject-introspection
->      wrapGAppsHook3
-> -  ];
-> -  propagatedBuildInputs = [
-> -    pygobject3
->      graphviz
->      gtk3
-
-How can I observe this to be incorrect? Would this only prove problematic on cross compilation? Should I test packages by cross compiling them?
+Somehow, `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` fails with `ModuleNotFoundError: No module named 'setuptools'`

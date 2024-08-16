@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdal: 3.9.1 -> 3.9.2
-Date: Fri, 16 Aug 2024 16:59:10 +0000
-Message-ID: <335158.patch.fc16df80de53@nixpkgs.nixlore.dev>
-In-Reply-To: <335158@nixpkgs.nixlore.dev>
-References: <335158@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pycompliace: init at 0.0.1
+Date: Fri, 16 Aug 2024 16:59:21 +0000
+Message-ID: <335134.c2293848473@nixpkgs.nixlore.dev>
+In-Reply-To: <335134@nixpkgs.nixlore.dev>
+References: <335134@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335158/commits/fc16df80de5332d8cc3d6a9ebd1cfffb772358f7
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335134#issuecomment-2293848473
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/gdal/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-diff --git a/pkgs/development/libraries/gdal/default.nix b/pkgs/development/libraries/gdal/default.nix
-index 812eb8663732..cf2ff67acf41 100644
---- a/pkgs/development/libraries/gdal/default.nix
-+++ b/pkgs/development/libraries/gdal/default.nix
-@@ -79,13 +79,13 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "gdal" + lib.optionalString useMinimalFeatures "-minimal";
--  version = "3.9.1";
-+  version = "3.9.2";
- 
-   src = fetchFromGitHub {
-     owner = "OSGeo";
-     repo = "gdal";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-WCTQHUU2WYYiliwCJ4PsbvJIOar9LmvXn/i5jJzTCtM=";
-+    hash = "sha256-BXnpNfi9tUd6nnwYdstuOfGsFVif8kkmkW97X1UAgt8=";
-   };
- 
-   nativeBuildInputs = [
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4412

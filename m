@@ -1,15 +1,17 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cewler: release retagged by upstream
-Date: Fri, 16 Aug 2024 04:18:42 +0000
-Message-ID: <333584.merged.1723781922@nixpkgs.nixlore.dev>
-In-Reply-To: <333584@nixpkgs.nixlore.dev>
-References: <333584@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] neovim-fhs: init
+Date: Fri, 16 Aug 2024 04:53:27 +0000
+Message-ID: <334032.c2292804856@nixpkgs.nixlore.dev>
+In-Reply-To: <334032@nixpkgs.nixlore.dev>
+References: <334032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333584
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334032#issuecomment-2292804856
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as f814fc67d0b4f6e080c1025d92e014cbec85fd96.
+> Actually, should it be based on neovim-unwrapped so you are able to package a config with fhs functionality.
+
+i mean, if we taking `fhs` idea from `vscode-fhs` and etc, you can use their packaging.

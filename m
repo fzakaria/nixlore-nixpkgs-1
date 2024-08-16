@@ -1,46 +1,37 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] brig: remove with statements
-Date: Fri, 16 Aug 2024 21:29:07 +0000
-Message-ID: <335232.patch.b70b0ceb8ce8@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] chromium: remove with statements
+Date: Fri, 16 Aug 2024 21:29:08 +0000
+Message-ID: <335232.patch.642bfd678c06@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/b70b0ceb8ce816ece361a72f3c794a2b685420c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/642bfd678c06947fae185607c544f4bdb6bc6da5
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/brig/default.nix | 14 +++++++-------
- 1 file changed, 7 insertions(+), 7 deletions(-)
+ pkgs/applications/networking/browsers/chromium/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/brig/default.nix b/pkgs/applications/networking/brig/default.nix
-index e7204a68d14c..b20543c0c58a 100644
---- a/pkgs/applications/networking/brig/default.nix
-+++ b/pkgs/applications/networking/brig/default.nix
-@@ -21,16 +21,16 @@ buildGoModule rec {
+diff --git a/pkgs/applications/networking/browsers/chromium/default.nix b/pkgs/applications/networking/browsers/chromium/default.nix
+index 09b575811b83..bebb279f1a66 100644
+--- a/pkgs/applications/networking/browsers/chromium/default.nix
++++ b/pkgs/applications/networking/browsers/chromium/default.nix
+@@ -117,12 +117,12 @@ in stdenv.mkDerivation {
+     browserBinary = "${chromiumWV}/libexec/chromium/chromium";
+     libPath = lib.makeLibraryPath [ libva pipewire wayland gtk3 gtk4 libkrb5 ];
  
-   subPackages = [ "." ];
+-  in with lib; ''
++  in ''
+     mkdir -p "$out/bin"
  
--  ldflags = [ "-s" "-w" ] ++ (with lib;
--    mapAttrsToList (n: v: "-X github.com/sahib/brig/version.${n}=${v}")
--      (with versions; {
--        Major = major version;
--        Minor = minor version;
--        Patch = patch version;
-+  ldflags = [ "-s" "-w" ] ++
-+    lib.mapAttrsToList (n: v: "-X github.com/sahib/brig/version.${n}=${v}")
-+      {
-+        Major = lib.versions.major version;
-+        Minor = lib.versions.minor version;
-+        Patch = lib.versions.patch version;
-         ReleaseType = "";
-         BuildTime = "1970-01-01T00:00:00+0000";
-         GitRev = src.rev;
--      }));
-+      };
+     makeWrapper "${browserBinary}" "$out/bin/chromium" \
+       --add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --enable-features=WaylandWindowDecorations}}" \
+-      --add-flags ${escapeShellArg commandLineArgs}
++      --add-flags ${lib.escapeShellArg commandLineArgs}
  
-   postInstall = ''
-     installShellCompletion --cmd brig \
+     ed -v -s "$out/bin/chromium" << EOF
+     2i

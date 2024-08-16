@@ -1,24 +1,28 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "matko" <matko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_xanmod, linux_xanmod_latest: 2024-08-14
-Date: Fri, 16 Aug 2024 12:58:55 +0000
-Message-ID: <334679.c2293465957@nixpkgs.nixlore.dev>
-In-Reply-To: <334679@nixpkgs.nixlore.dev>
-References: <334679@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gperftools: split output
+Date: Fri, 16 Aug 2024 12:59:14 +0000
+Message-ID: <334825.rc1719809741@nixpkgs.nixlore.dev>
+In-Reply-To: <334825.rc1719755475@nixpkgs.nixlore.dev>
+References: <334825@nixpkgs.nixlore.dev> <334825.rc1719755475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334679#issuecomment-2293465957
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334825#discussion_r1719809741
+X-GitHub-Login: matko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+> diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
+> @@ -51,6 +51,26 @@ stdenv.mkDerivation rec {
+> [...]
+> +mkdir -p $tcmalloc_minimal/lib
+> +mkdir -p $static/lib
+> +mv $lib/lib/*.a $static/lib/
+> +mv $lib/lib/libtcmalloc_minimal.* $tcmalloc_minimal/lib/
+> +
+> +# Ensure that metadata files know about new locations
+> +substituteInPlace $dev/lib/pkgconfig/libtcmalloc_minimal.pc --replace-fail $lib $tcmalloc_minimal
+> +substituteInPlace $tcmalloc_minimal/lib/libtcmalloc_minimal.la --replace-fail $lib $tcmalloc_minimal
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-334679-to-release-24.05 origin/release-24.05
-cd .worktree/backport-334679-to-release-24.05
-git switch --create backport-334679-to-release-24.05
-git cherry-pick -x efc6a51e74762c3d69368ca61157570d34aa16ad bb2010319f05b95617d4a6f11e00dc36e0d9ba27 b901880c37e3e650dba2c2da179817de2b88a7a7
-```
+incidentally, .la files are not precursors to pkg-config files. They are completely separate systems.
+In particular, gperftools just constructs the .pc files with a bit of shell scripting. There's no tooling involved there, libtool or otherwise.

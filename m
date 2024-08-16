@@ -1,52 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.es-client: 8.14.4 -> 8.15.0
-Date: Fri, 16 Aug 2024 22:28:34 +0000
-Message-ID: <335257.patch.68d6d53a9b7d@nixpkgs.nixlore.dev>
-In-Reply-To: <335257@nixpkgs.nixlore.dev>
-References: <335257@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.ecs-logging: 2.1.0 -> 2.2.0
+Date: Fri, 16 Aug 2024 22:28:48 +0000
+Message-ID: <335258@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335257/commits/68d6d53a9b7d2d98431e1b84b8c87dc53b6ace0a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335258
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: untergeek/es_client@refs/tags/v8.14.4...v8.15.0
+Diff: https://github.com/elastic/ecs-logging-python/compare/refs/tags/2.1.0...2.2.0
 
-Changelog: https://github.com/untergeek/es_client/releases/tag/v8.15.0
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/development/python-modules/es-client/default.nix | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/es-client/default.nix b/pkgs/development/python-modules/es-client/default.nix
-index f997ff471ef9..e6dcd6990db3 100644
---- a/pkgs/development/python-modules/es-client/default.nix
-+++ b/pkgs/development/python-modules/es-client/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "es-client";
--  version = "8.14.4";
-+  version = "8.15.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = "untergeek";
-     repo = "es_client";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-CJhiSDmIlhTWV7LLWd2ZCzuj5cWXwgh0lkKJvhmaDFw=";
-+    hash = "sha256-NgOwIbH7m120lxilxxXeB6Uz1XRmEH+rnjyAHkU9oLk=";
-   };
- 
-   pythonRelaxDeps = true;
-@@ -69,6 +69,8 @@ buildPythonPackage rec {
-     "test_multiple_hosts_raises"
-     "test_non_dict_passed"
-     "test_skip_version_check"
-+    # Test wants to handle credentials
-+    "test_logging_options_from_config_file"
-     # es_client.exceptions.ConfigurationError: Must populate both username and password, or leave both empty
-     "test_exit_if_not_master "
-   ];
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335258
+base-commit: 764056c6d40f0aafd5f8157537341fb7ff3c2eaa

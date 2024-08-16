@@ -1,15 +1,15 @@
 From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gdm-settings: init at 4.4
-Date: Fri, 16 Aug 2024 21:35:42 +0000
-Message-ID: <335233.c2294344916@nixpkgs.nixlore.dev>
-In-Reply-To: <335233@nixpkgs.nixlore.dev>
-References: <335233@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] lib.systems.doubles: add aarch64-windows double
+Date: Fri, 16 Aug 2024 21:39:19 +0000
+Message-ID: <335067.c2294348677@nixpkgs.nixlore.dev>
+In-Reply-To: <335067@nixpkgs.nixlore.dev>
+References: <335067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335233#issuecomment-2294344916
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335067#issuecomment-2294348677
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-cc @doronbehar @philippcou from https://github.com/gdm-settings/gdm-settings/issues/234
+Resolved a merge conflict from #334470

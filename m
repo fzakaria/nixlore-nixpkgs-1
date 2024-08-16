@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] python311Packages.{torch,torch-bin}: 2.3.1 -> 2.4.0
-Date: Fri, 16 Aug 2024 22:38:15 +0000
-Message-ID: <329836.c2294407770@nixpkgs.nixlore.dev>
-In-Reply-To: <329836@nixpkgs.nixlore.dev>
-References: <329836@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] phosh: 0.39.0 -> 0.41.0, feedbackd: 0.2.0 -> 0.4.1, squeekboard: 1.38.0 -> 1.41.0, gmobile: init at 0.2.1
+Date: Fri, 16 Aug 2024 23:18:52 +0000
+Message-ID: <329938.c2294436741@nixpkgs.nixlore.dev>
+In-Reply-To: <329938@nixpkgs.nixlore.dev>
+References: <329938@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329836#issuecomment-2294407770
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329938#issuecomment-2294436741
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Our next goal: https://github.com/NixOS/nixpkgs/pull/328247
+Running with the latest nixos-unstable https://github.com/NixOS/nixpkgs/commit/c3aa7b8938b17aebd2deecf7be0636000d62a2b9 and haven't had any issues. Will see if I can update this to [0.41.0](https://phosh.mobi/releases/rel-0.41.0/) later.

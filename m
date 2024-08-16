@@ -1,15 +1,22 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nuclei: 3.3.0 -> 3.3.1
-Date: Fri, 16 Aug 2024 22:01:15 +0000
-Message-ID: <335199.merged.1723845675@nixpkgs.nixlore.dev>
-In-Reply-To: <335199@nixpkgs.nixlore.dev>
-References: <335199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aio-pika: 9.4.2 -> 9.4.3
+Date: Fri, 16 Aug 2024 22:01:47 +0000
+Message-ID: <335214.c2294368211@nixpkgs.nixlore.dev>
+In-Reply-To: <335214@nixpkgs.nixlore.dev>
+References: <335214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335199
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335214#issuecomment-2294368211
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 9688af77d73444662c8467fbc48820b44c762aaa.
+Result of `nixpkgs-review pr 335214` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.aio-pika
+- python311Packages.aio-pika.dist
+- python312Packages.aio-pika
+- python312Packages.aio-pika.dist

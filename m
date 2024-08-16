@@ -1,15 +1,17 @@
-From: "martiege" <martiege@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: clamav
-Date: Fri, 16 Aug 2024 06:23:19 +0000
-Message-ID: <334852.c2292895482@nixpkgs.nixlore.dev>
-In-Reply-To: <334852@nixpkgs.nixlore.dev>
-References: <334852@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] dovecot: 2.3.21 -> 2.3.21.1
+Date: Fri, 16 Aug 2024 06:24:59 +0000
+Message-ID: <334919.r2241991518@nixpkgs.nixlore.dev>
+In-Reply-To: <334919@nixpkgs.nixlore.dev>
+References: <334919@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334852#issuecomment-2292895482
-X-GitHub-Login: martiege
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334919#pullrequestreview-2241991518
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I'm guessing it is related to this: https://github.com/Cisco-Talos/clamav/issues/1300
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

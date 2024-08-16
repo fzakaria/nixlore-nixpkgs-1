@@ -1,43 +1,47 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] python312Packages.elastic-transport: 8.13.1 -> 8.15.0
-Date: Fri, 16 Aug 2024 22:28:32 +0000
-Message-ID: <335257.patch.9478d985b435@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] elasticsearch-curator: 8.0.15 -> 8.0.16
+Date: Fri, 16 Aug 2024 22:28:33 +0000
+Message-ID: <335257.patch.ef9fe3b3c049@nixpkgs.nixlore.dev>
 In-Reply-To: <335257@nixpkgs.nixlore.dev>
 References: <335257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335257/commits/9478d985b4350cdd082578f849dabe869bf5732f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335257/commits/ef9fe3b3c04914a192b91121a8a1e33f7c2ea938
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/elastic/elastic-transport-python/compare/refs/tags/v8.13.1...v8.15.0
+Diff: https://github.com/elastic/curator/compare/refs/tags/v8.0.15...v8.0.16
 
-Changelog: https://github.com/elastic/elastic-transport-python/releases/tag/v8.15.0
+Changelog: https://github.com/elastic/curator/releases/tag/v8.0.16
 ---
- pkgs/development/python-modules/elastic-transport/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/by-name/el/elasticsearch-curator/package.nix | 8 +++++---
+ 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/elastic-transport/default.nix b/pkgs/development/python-modules/elastic-transport/default.nix
-index 4f569fc29a53..212d9a1a22de 100644
---- a/pkgs/development/python-modules/elastic-transport/default.nix
-+++ b/pkgs/development/python-modules/elastic-transport/default.nix
-@@ -21,7 +21,7 @@
+diff --git a/pkgs/by-name/el/elasticsearch-curator/package.nix b/pkgs/by-name/el/elasticsearch-curator/package.nix
+index 6a142aeb1ac5..cb91f3edfb6f 100644
+--- a/pkgs/by-name/el/elasticsearch-curator/package.nix
++++ b/pkgs/by-name/el/elasticsearch-curator/package.nix
+@@ -9,16 +9,18 @@
  
- buildPythonPackage rec {
-   pname = "elastic-transport";
--  version = "8.13.1";
-+  version = "8.15.0";
-   pyproject = true;
+ python3.pkgs.buildPythonApplication rec {
+   pname = "elasticsearch-curator";
+-  version = "8.0.15";
+-  format = "pyproject";
++  version = "8.0.16";
++  pyproject = true;
  
-   disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
      owner = "elastic";
-     repo = "elastic-transport-python";
+     repo = "curator";
      rev = "refs/tags/v${version}";
--    hash = "sha256-zxx5BvqQf5ipaOANKpThWUTsfhDkNMJqUejAWH68wpo=";
-+    hash = "sha256-5bNsJd0td3aQR+PvDBHg0/f+qPyt/ckWmeDrQJzxhYY=";
+-    hash = "sha256-pW928jT9oL76RJuJgH7nhCvgWPzXixzqBKVYsaJy9xw=";
++    hash = "sha256-nSBsLzem+eZBM0ebhW1Omh+pYYPYdly/VraM89iJe3E=";
    };
  
-   postPatch = ''
++  pythonRelaxDeps = [ "es-client" ];
++
+   build-system = with python3.pkgs; [ hatchling ];
+ 
+   dependencies = with python3.pkgs; [

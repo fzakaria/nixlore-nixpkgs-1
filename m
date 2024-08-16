@@ -1,17 +1,15 @@
 From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/13] gaphor: 2.8.2 -> 2.26.0
-Date: Fri, 16 Aug 2024 09:13:16 +0000
-Message-ID: <316688.rc1719581360@nixpkgs.nixlore.dev>
-In-Reply-To: <316688.patch.62f735b8e168@nixpkgs.nixlore.dev>
-References: <316688@nixpkgs.nixlore.dev> <316688.patch.62f735b8e168@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 09:13:30 +0000
+Message-ID: <316688.r2242285516@nixpkgs.nixlore.dev>
+In-Reply-To: <316688@nixpkgs.nixlore.dev>
+References: <316688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316688#discussion_r1719581360
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316688#pullrequestreview-2242285516
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/better-exceptions/default.nix b/pkgs/development/python-modules/better-exceptions/default.nix
-
-`meta.changelog` and `meta.maintainers` missing
+Please turn this into one commit per package.

@@ -1,41 +1,26 @@
-From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 21/21] fixup! python312Packages.systembridgeconnector: 4.1.2 -> 4.1.5
-Date: Fri, 16 Aug 2024 21:58:02 +0000
-Message-ID: <335249.patch.2321cc2ee8c0@nixpkgs.nixlore.dev>
-In-Reply-To: <335249@nixpkgs.nixlore.dev>
-References: <335249@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.yalexs: 6.4.4 -> 8.0.2
+Date: Fri, 16 Aug 2024 21:58:28 +0000
+Message-ID: <335241.c2294365444@nixpkgs.nixlore.dev>
+In-Reply-To: <335241@nixpkgs.nixlore.dev>
+References: <335241@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335249/commits/2321cc2ee8c08966825d2b152a5617f71bd22018
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335241#issuecomment-2294365444
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/systembridgeconnector/default.nix         | 5 +++++
- 1 file changed, 5 insertions(+)
+Result of `nixpkgs-review pr 335241` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/systembridgeconnector/default.nix b/pkgs/development/python-modules/systembridgeconnector/default.nix
-index e2c9c94f6a47..221cca321e04 100644
---- a/pkgs/development/python-modules/systembridgeconnector/default.nix
-+++ b/pkgs/development/python-modules/systembridgeconnector/default.nix
-@@ -29,6 +29,9 @@ buildPythonPackage rec {
-   };
- 
-   postPatch = ''
-+    substituteInPlace requirements_setup.txt \
-+      --replace-fail ">=" " #"
-+
-     substituteInPlace systembridgeconnector/_version.py \
-       --replace-fail ", dev=0" ""
-   '';
-@@ -38,6 +41,8 @@ buildPythonPackage rec {
-     setuptools
-   ];
- 
-+  pythonRelaxDeps = [ "incremental" ];
-+
-   dependencies = [
-     aiohttp
-     incremental
+  1 package failed to build:
+
+- home-assistant-component-tests.august
+
+  4 packages built:
+
+- python311Packages.yalexs
+- python311Packages.yalexs.dist
+- python312Packages.yalexs
+- python312Packages.yalexs.dist

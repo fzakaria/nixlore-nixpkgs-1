@@ -1,93 +1,45 @@
-From: "seth" <getchoo@tuta.io>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gdm-settings: init at 4.4
-Date: Fri, 16 Aug 2024 21:29:22 +0000
-Message-ID: <335233.patch.ef368289cebc@nixpkgs.nixlore.dev>
-In-Reply-To: <335233@nixpkgs.nixlore.dev>
-References: <335233@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] fetchsvn: remove with statements
+Date: Fri, 16 Aug 2024 21:29:23 +0000
+Message-ID: <335232.patch.c406a6ed332e@nixpkgs.nixlore.dev>
+In-Reply-To: <335232@nixpkgs.nixlore.dev>
+References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335233/commits/ef368289cebce3a9100d965f7a1542b9cc02b172
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/c406a6ed332e43bccb8fcf3ad6aae8a2653d8dfe
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/gd/gdm-settings/package.nix | 68 ++++++++++++++++++++++++
- 1 file changed, 68 insertions(+)
- create mode 100644 pkgs/by-name/gd/gdm-settings/package.nix
+ pkgs/build-support/fetchsvn/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/by-name/gd/gdm-settings/package.nix b/pkgs/by-name/gd/gdm-settings/package.nix
-new file mode 100644
-index 000000000000..ab34a2eefb13
---- /dev/null
-+++ b/pkgs/by-name/gd/gdm-settings/package.nix
-@@ -0,0 +1,68 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  python3Packages,
-+  appstream,
-+  blueprint-compiler,
-+  desktop-file-utils,
-+  glib,
-+  gnome,
-+  libadwaita,
-+  meson,
-+  ninja,
-+  pkg-config,
-+  wrapGAppsHook4,
-+  # gdm-settings needs to know where to look for themes
-+  # This should work for most systems, but can be overridden if not
-+  dataDirs ? lib.concatStringsSep ":" [
-+    "/run/current-system/sw/share"
-+    "/usr/local/share"
-+    "/usr/share"
-+  ],
-+}:
-+
-+python3Packages.buildPythonApplication rec {
-+  pname = "gdm-settings";
-+  version = "4.4";
-+  pyproject = false;
-+
-+  src = fetchFromGitHub {
-+    owner = "gdm-settings";
-+    repo = "gdm-settings";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-3Te8bhv2TkpJFz4llm1itRhzg9v64M7Drtrm4s9EyiQ=";
-+  };
-+
-+  nativeBuildInputs = [
-+    appstream # for appstream file validation
-+    blueprint-compiler
-+    desktop-file-utils # for desktop file validation
-+    glib # for `glib-compile-schemas`
-+    meson
-+    ninja
-+    pkg-config
-+    wrapGAppsHook4
-+  ];
-+
-+  buildInputs = [ libadwaita ];
-+
-+  dependencies = [ python3Packages.pygobject3 ];
-+
-+  dontWrapGApps = true;
-+  makeWrapperArgs = [
-+    "\${gappsWrapperArgs[@]}"
-+    "--set-default HOST_DATA_DIRS ${dataDirs}"
-+  ];
-+
-+  pythonImportsCheck = [ "gdms" ];
-+
-+  meta = {
-+    description = "Settings app for GNOME's Login Manager";
-+    homepage = "https://gdm-settings.github.io/";
-+    changelog = "https://github.com/gdm-settings/gdm-settings/releases/tag/v${version}";
-+    license = lib.licenses.agpl3Only;
-+    maintainers = with lib.maintainers; [ getchoo ];
-+    mainProgram = "gdm-settings";
-+    inherit (gnome.gdm.meta) platforms;
-+  };
-+}
+diff --git a/pkgs/build-support/fetchsvn/default.nix b/pkgs/build-support/fetchsvn/default.nix
+index 41752eb55a7a..203a145b6434 100644
+--- a/pkgs/build-support/fetchsvn/default.nix
++++ b/pkgs/build-support/fetchsvn/default.nix
+@@ -10,15 +10,15 @@
+ assert sshSupport -> openssh != null;
+ 
+ let
+-  repoName = with lib;
++  repoName =
+     let
+-      fst = head;
+-      snd = l: head (tail l);
+-      trd = l: head (tail (tail l));
++      fst = lib.head;
++      snd = l: lib.head (lib.tail l);
++      trd = l: lib.head (lib.tail (lib.tail l));
+       path_ =
+-        (p: if head p == "" then tail p else p) # ~ drop final slash if any
+-        (reverseList (splitString "/" url));
+-      path = [ (removeSuffix "/" (head path_)) ] ++ (tail path_);
++        (p: if lib.head p == "" then lib.tail p else p) # ~ drop final slash if any
++        (lib.reverseList (lib.splitString "/" url));
++      path = [ (lib.removeSuffix "/" (lib.head path_)) ] ++ (lib.tail path_);
+     in
+       # ../repo/trunk -> repo
+       if fst path == "trunk" then snd path

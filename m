@@ -1,27 +1,26 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] nixos/binfmt: Add option to use static emulators when available
-Date: Fri, 16 Aug 2024 11:03:12 +0000
-Message-ID: <334859.rc1719696688@nixpkgs.nixlore.dev>
-In-Reply-To: <334859.patch.b8c1ef98e466@nixpkgs.nixlore.dev>
-References: <334859@nixpkgs.nixlore.dev> <334859.patch.b8c1ef98e466@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacs: make melpaBuild accept recipe content as a string
+Date: Fri, 16 Aug 2024 11:03:44 +0000
+Message-ID: <334955.rc1719697153@nixpkgs.nixlore.dev>
+In-Reply-To: <334955.rc1719186434@nixpkgs.nixlore.dev>
+References: <334955@nixpkgs.nixlore.dev> <334955.rc1719186434@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334859#discussion_r1719696688
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334955#discussion_r1719697153
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/systems/default.nix b/lib/systems/default.nix
-> @@ -261,23 +261,7 @@ let
-> [...]
-> -              jackSupport = false;
-> -              smbdSupport = false;
-> -              seccompSupport = false;
-> -              tpmSupport = false;
-> -              capstoneSupport = false;
-> -              enableDocs = false;
-> +            qemu-user = pkgs.qemu-user.override {
->                hostCpuTargets = [ "${final.qemuArch}-linux-user" ];
+> diff --git a/pkgs/applications/editors/emacs/build-support/melpa.nix b/pkgs/applications/editors/emacs/build-support/melpa.nix
+> @@ -98,9 +97,21 @@ libBuildHelper.extendMkDerivation' genericBuild (finalAttrs:
+>  
+>    preUnpack = ''
+>      mkdir -p "$NIX_BUILD_TOP/recipes"
+> -    if [ -n "$recipe" ]; then
+> -      cp "$recipe" "$NIX_BUILD_TOP/recipes/$ename"
+> +    recipeFile="$NIX_BUILD_TOP/recipes/$ename"
 
-Do we want to keep this?  If we just used normal pkgs.qemu-user, we'd just need one Hydra-built binary for emulating any Linux platform.
+Hmm, the point is to support not using a derivation for recipe, as @adisbladis said in https://github.com/NixOS/nixpkgs/pull/330589#discussion_r1717900614.
+
+So writing some bash is inevitable, I guess.

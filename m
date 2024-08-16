@@ -1,17 +1,19 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_thanos:_0.35.1_=E2=86=92_0.36.0?=
-Date: Fri, 16 Aug 2024 04:55:29 +0000
-Message-ID: <331382.r2241811833@nixpkgs.nixlore.dev>
-In-Reply-To: <331382@nixpkgs.nixlore.dev>
-References: <331382@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fh: 0.1.10 -> 0.1.16, fix build
+Date: Fri, 16 Aug 2024 06:57:24 +0000
+Message-ID: <331327.c2292935036@nixpkgs.nixlore.dev>
+In-Reply-To: <331327@nixpkgs.nixlore.dev>
+References: <331327@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331382#pullrequestreview-2241811833
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331327#issuecomment-2292935036
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+It did build before, from logs seems to be hit by rust 1.80.0 update:
+https://github.com/NixOS/nixpkgs/issues/332957
 
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+Will try to find out if some newer version of `fh` builds now without patches.
+Or there is a need to also patch `time` in Cargo.lock manually.

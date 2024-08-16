@@ -1,27 +1,19 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ElvishJerricco" <ElvishJerricco@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] busybox: apply patches for CVE-2022-48174, CVE-2023-42366, CVE-2023-42363, CVE-2023-42364 and CVE-2023-42365
-Date: Fri, 16 Aug 2024 19:37:06 +0000
-Message-ID: <334899.rc1720274526@nixpkgs.nixlore.dev>
-In-Reply-To: <334899.rc1720229549@nixpkgs.nixlore.dev>
-References: <334899@nixpkgs.nixlore.dev> <334899.rc1720229549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/systemd/initrd: don't allow `emergencyAccess` to be null
+Date: Fri, 16 Aug 2024 19:40:38 +0000
+Message-ID: <335047.c2294103661@nixpkgs.nixlore.dev>
+In-Reply-To: <335047@nixpkgs.nixlore.dev>
+References: <335047@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334899#discussion_r1720274526
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335047#issuecomment-2294103661
+X-GitHub-Login: ElvishJerricco
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
-> @@ -75,6 +75,26 @@ stdenv.mkDerivation rec {
-> [...]
-> +    (fetchpatch {
-> +      name = "CVE-2022-48174.patch"; # https://bugs.busybox.net/show_bug.cgi?id=15216
-> +      url = "https://git.busybox.net/busybox/patch/?id=d417193cf37ca1005830d7e16f5fa7e1d8a44209";
-> +      hash = "sha256-mpDEwYncpU6X6tmtj9xM2KCrB/v2ys5bYxmPPrhm6es=";
-> +    })
-> +    (fetchpatch {
-> +      name = "CVE-2023-42366.patch"; # https://bugs.busybox.net/show_bug.cgi?id=15874
-> +      url = "https://bugs.busybox.net/attachment.cgi?id=9697";
+> Wdyt about splitting the option into two instead: .emergencyAccess (type bool) and .emergencyAccessPasswd (type passwdEntry)? (Naming up to you.)
 
-Great! Mind putting that in a comment (that Alpine does it)?
+I don't think we should do this. On top of being a breaking change, it just needlessly clutters the options namespace.
+
+Other than that, I don't particularly care whether we remove `null` or have it disable access.

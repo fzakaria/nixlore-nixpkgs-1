@@ -1,22 +1,17 @@
-From: "midischwarz12" <midischwarz12@users.noreply.github.com>
+From: "Ericson2314" <Ericson2314@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] xcursor-pro: init at 2.0.2
-Date: Fri, 16 Aug 2024 19:22:13 +0000
-Message-ID: <335188.rc1720250607@nixpkgs.nixlore.dev>
-In-Reply-To: <335188.rc1720247624@nixpkgs.nixlore.dev>
-References: <335188@nixpkgs.nixlore.dev> <335188.rc1720247624@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.k5test: fix krb5-config paths
+Date: Fri, 16 Aug 2024 19:22:31 +0000
+Message-ID: <335186.r2243407451@nixpkgs.nixlore.dev>
+In-Reply-To: <335186@nixpkgs.nixlore.dev>
+References: <335186@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335188#discussion_r1720250607
-X-GitHub-Login: midischwarz12
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335186#pullrequestreview-2243407451
+X-GitHub-Login: Ericson2314
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/maintainers/maintainer-list.nix b/maintainers/maintainer-list.nix
-> @@ -11283,6 +11283,12 @@
->      github = "lachrymaLF";
->      githubId = 13716477;
->    };
-> +  lactose = {
+Approved.
 
-I'll let someone else chime in here though. I'm not 100% on this.
+Reviewed-by: Ericson2314 <Ericson2314@users.noreply.github.com>

@@ -1,15 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] olm: mark as vulnerable
-Date: Fri, 16 Aug 2024 20:44:26 +0000
-Message-ID: <334638.c2294218788@nixpkgs.nixlore.dev>
-In-Reply-To: <334638@nixpkgs.nixlore.dev>
-References: <334638@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cinny-desktop: 4.0.3 -> 4.1.0, use hashRouter
+Date: Fri, 16 Aug 2024 20:44:57 +0000
+Message-ID: <334805.c2294219582@nixpkgs.nixlore.dev>
+In-Reply-To: <334805@nixpkgs.nixlore.dev>
+References: <334805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334638#issuecomment-2294218788
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334805#issuecomment-2294219582
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for the pointer; I appreciate the acknowledgement from upstream that more proactive action would have hopefully helped to avoid the recent kerfuffle. vodozemac seems like a much better base for future development; I’m really happy that it was audited and I’m actively tracking the process of client adoption. Hopefully the ecosystem can put this behind it soon.
+> Please don’t hold off on continuing to maintain and update these packages; that’s completely fine. The point of the libolm PR is just to offer users a warning about the current state of the cryptography library, and I fully expect that many will make their own threat assessment and choose to override it to continue using their preferred clients, which is totally okay. We don’t have any plans to deprecate or remove these clients given that the ecosystem is still in flux and working on migrating to other options. I’m sorry for the inconvenience to users of these packages, though; sadly `knownVulnerabilities` is the only real way we have to inform users about security risks they should be aware of.
+
+Ah, thanks for clarifying that :)

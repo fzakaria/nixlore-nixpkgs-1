@@ -1,21 +1,51 @@
-From: "bryango" <bryango@users.noreply.github.com>
+From: "ilaumjd" <ilaumjd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nix-melt: bump deps harder to fix rust 1.80 build
-Date: Fri, 16 Aug 2024 12:11:46 +0000
-Message-ID: <335060.c2293395156@nixpkgs.nixlore.dev>
-In-Reply-To: <335060@nixpkgs.nixlore.dev>
-References: <335060@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.openstep-parser: init at 2.0.1
+Date: Fri, 16 Aug 2024 12:14:34 +0000
+Message-ID: <335100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335060#issuecomment-2293395156
-X-GitHub-Login: bryango
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335100
+X-GitHub-Login: ilaumjd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I went down a rabbit hole and did some cargo archeology and I think I understand why: `cargo update` is executed "conservatively" since https://github.com/rust-lang/cargo/issues/613, https://github.com/rust-lang/cargo/pull/614 (10 years ago, whew). Basically, `cargo update time` will try its best to not bump the dependencies of `time`. This restricts the amount that `time` itself can be updated. In order to get the really latest version, one has to add a `--recursive` flag (which used to be called `--aggressive`):
-```
-cargo update time --recursive
-```
-Only by doing this can we ensure that `time` is updated to the latest semver compatible version. In our case, I can reproduce that:
-- without `--recursive`, `time` only gets updated to `0.3.26`
-- with `--recursive`, `time` gets updated to the latest `0.3.36` with a couple of other dependencies updated
+## Description of changes
+
+Added `openstep-parser`: A Python parser for OpenStep and Xcode project files. https://github.com/kronenthaler/openstep-parser
+
+This package is required by this https://github.com/NixOS/nixpkgs/pull/335001
+
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335100
+base-commit: db49bfb6795fce7b911c38d6b61e36c356b37389

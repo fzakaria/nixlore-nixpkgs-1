@@ -1,15 +1,15 @@
 From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kubebuilder: 4.1.0 -> 4.1.1
-Date: Fri, 16 Aug 2024 00:23:24 +0000
-Message-ID: <329404.merged.1723767804@nixpkgs.nixlore.dev>
-In-Reply-To: <329404@nixpkgs.nixlore.dev>
-References: <329404@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kuma-dp: 2.8.1 -> 2.8.2
+Date: Fri, 16 Aug 2024 00:26:18 +0000
+Message-ID: <329411.merged.1723767978@nixpkgs.nixlore.dev>
+In-Reply-To: <329411@nixpkgs.nixlore.dev>
+References: <329411@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329404
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329411
 X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as c3d290ee6e96413e1e61eeaa15806ea7366540cd.
+Merged into master as 99a3c7fc1909e037bcf7f6e0abb2901e3777a1d6.

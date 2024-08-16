@@ -1,21 +1,21 @@
-From: "yodaldevoid" <yodaldevoid@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] nixos/ups: run upsmon as non-root user "nutmon" by default
-Date: Thu, 15 Aug 2024 02:38:31 +0000
-Message-ID: <318630.c2290415392@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 05:59:42 +0000
+Message-ID: <318630.c2292869018@nixpkgs.nixlore.dev>
 In-Reply-To: <318630@nixpkgs.nixlore.dev>
 References: <318630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318630#issuecomment-2290415392
-X-GitHub-Login: yodaldevoid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/318630#issuecomment-2292869018
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> So there's no permission errors resulting from that?
+> If a user was generated and used, I know I would want a way to configure that (at least to turn it off to replace with my custom configured user). At that point, with how easy it is to generate users, why no just have the user do it themself.
 
-Nope, no issues. It even has access to a root-only password file at startup. I think configuration reloads without restarting upsmon don't work, but I don't really do those.
+That doesn't really explain a use case except for "because we can". What exactly do you want to customize? User name? Additional groups? (That can be done by extending/overriding a base user provided by NixOS.)
 
-> I assumed it was running as root for a reason (permissions). If it's that easy to run as non-root, why don't we create that "nutmonitor" user in NixOS by default and have everyone use that? What's the use case for users to be able to run NUT as arbitrary user?
+After reading https://networkupstools.org/docs/man/upsmon.conf.html (the RUN_AS_USER part), I think this patch is going in the wrong direction.
 
-I can only make conjectures at this point, but I figure it was the easier thing at the time. If a user was generated and used, I know I would want a way to configure that (at least to turn it off to replace with my custom configured user). At that point, with how easy it is to generate users, why no just have the user do it themself.
+The way I think it should work is that NixOS generates a user (e.g. "nutmon" as suggested by upstream) and ensures the config file is readable for that user, so that reloading works. (This is actually how it works today, except that the generated user is "root".) Having to use lib.mkForce to change the user from under NixOS is a good thing; it implies a bit of "I know what I'm doing and accept the risks". Because this patch makes it easier to break the ownership of the config file.

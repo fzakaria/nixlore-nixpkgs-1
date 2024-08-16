@@ -1,66 +1,54 @@
-From: "Jademalo" <Jademalo@users.noreply.github.com>
+From: "thillux" <thillux@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: ReGreet module - Double settings definition and malformed toml
-Date: Fri, 16 Aug 2024 11:03:52 +0000
-Message-ID: <335082@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] esdm: 1.1.1 -> 1.2.0
+Date: Fri, 16 Aug 2024 11:04:37 +0000
+Message-ID: <335083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335082
-X-GitHub-Login: Jademalo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335083
+X-GitHub-Login: thillux
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-As of https://github.com/NixOS/nixpkgs/pull/328130, the `regreet.toml` configuration file is both malformed and has multiple issues with `settings` being double defined.
+This release contains bug fixes related to wait operations on time changes (CLOCK_REALTIME->CLOCK_MONOTONIC) and better cliend handling.
 
-The following section is always added to the top of the .toml file, instead of modifying the entries under the correct headers;
-```nix
-    programs.regreet.settings = {
-      cursor_theme_name = cfg.cursorTheme.name;
-      font_name = "${cfg.font.name} ${toString cfg.font.size}";
-      icon_theme_name = cfg.iconTheme.name;
-      theme_name = cfg.theme.name;
-    };
-```
-Since they aren't under the correct headers, none of those options actually work. The only way to actually configure those parameters is by modifying the `settings` option directly.
+Changes:
+https://github.com/smuellerDD/esdm/releases/tag/v1.2.0
 
-The other issue is that if you instead use a file path for `settings`, the system will fail to build due to it saying settings is double defined. The only way around this at present is to `mkForce` the file path.
+As a small additional fix, esdm now sets propagatedBuildInputs correctly.
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Enable `programs.regreet`
-2. Define parameters with `programs.regreet.theme.name`, `programs.regreet.iconTheme.name`, `programs.regreet.font.name` or `programs.regreet.font.size`.
-3. Rebuild, and none of those options will have taken effect with regreet.
+## Description of changes
 
-Alternatively
-1. Enable `programs.regreet`
-2. Define `programs.regreet.settings` with a path to a `regreet.toml` file
-3. Rebuild, and see an error about a double definition.
+## Things done
 
-### Expected behavior
-I would expect those options to be put under their correct headers in the `regreet.toml`, and for them not to take effect when using a filepath to define a specific `regreet.toml` file.
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-### Notify maintainers
-
-@Enzime
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-```console
- - system: `"x86_64-linux"`
- - host os: `Linux 6.6.44, NixOS, 24.11 (Vicuna), 24.11.20240811.a58bc8a`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(root): `"nixos"`
- - nixpkgs: `/nix/store/h60m1fwahjd2mv6gsg77ji3vb4gpj4dk-source`
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/335082
+GitHub: https://github.com/NixOS/nixpkgs/pull/335083
+base-commit: a39e2cff7d1d778c63436621dec617f44ea459c4

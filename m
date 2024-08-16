@@ -1,23 +1,19 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "mweinelt" <mweinelt@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.wled: 0.20.1 -> 0.20.2
-Date: Fri, 16 Aug 2024 21:35:05 +0000
-Message-ID: <335231.c2294343990@nixpkgs.nixlore.dev>
-In-Reply-To: <335231@nixpkgs.nixlore.dev>
-References: <335231@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.twisted: 24.3.0 -> 24.7.0
+Date: Fri, 16 Aug 2024 21:35:19 +0000
+Message-ID: <335112.c2294344362@nixpkgs.nixlore.dev>
+In-Reply-To: <335112@nixpkgs.nixlore.dev>
+References: <335112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335231#issuecomment-2294343990
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335112#issuecomment-2294344362
+X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335231` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> these 10642 derivations will be built:
 
-  5 packages built:
+nixpkgs-review disagrees with the rebuild count hard.
 
-- home-assistant-component-tests.wled
-- python311Packages.wled
-- python311Packages.wled.dist
-- python312Packages.wled
-- python312Packages.wled.dist
+@ofborg eval

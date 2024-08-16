@@ -1,24 +1,17 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixosTests: pass thru pkgs when available
-Date: Fri, 16 Aug 2024 16:12:13 +0000
-Message-ID: <331873.rc1720045891@nixpkgs.nixlore.dev>
-In-Reply-To: <331873.rc1709932019@nixpkgs.nixlore.dev>
-References: <331873@nixpkgs.nixlore.dev> <331873.rc1709932019@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] boundary: 0.15.4 -> 0.17.1
+Date: Fri, 16 Aug 2024 20:58:33 +0000
+Message-ID: <331913.c2294248657@nixpkgs.nixlore.dev>
+In-Reply-To: <331913@nixpkgs.nixlore.dev>
+References: <331913@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331873#discussion_r1720045891
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331913#issuecomment-2294248657
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/tests/boot.nix b/nixos/tests/boot.nix
-> @@ -42,7 +42,7 @@ let
->  
->    iso =
->      (import ../lib/eval-config.nix {
-> -      inherit system;
-> +      inherit system pkgs;
->        modules = [
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Yeah, that fixed it.
+https://discourse.nixos.org/t/prs-ready-for-review/3032/4415

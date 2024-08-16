@@ -1,72 +1,101 @@
 From: "hacker1024" <hacker1024@users.sourceforge.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] python310Packages.tensorflow-bin: Add Jetson source
-Date: Fri, 16 Aug 2024 01:40:01 +0000
-Message-ID: <334996.patch.059696a89022@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] python310Packages.tensorflow-bin: Allow building for Jetsons
+Date: Fri, 16 Aug 2024 01:40:02 +0000
+Message-ID: <334996.patch.3aa424743f68@nixpkgs.nixlore.dev>
 In-Reply-To: <334996@nixpkgs.nixlore.dev>
 References: <334996@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334996/commits/059696a890221d2a5b1c71c744d9bbf711d12252
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334996/commits/3aa424743f6824bcdfe4b6d469e3342d6c03563d
 X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/tensorflow/binary-hashes.nix | 5 +++++
- pkgs/development/python-modules/tensorflow/prefetcher.sh     | 4 ++++
- 2 files changed, 9 insertions(+)
+ .../python-modules/tensorflow/bin.nix         | 23 ++++++++++++-------
+ 1 file changed, 15 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/development/python-modules/tensorflow/binary-hashes.nix b/pkgs/development/python-modules/tensorflow/binary-hashes.nix
-index 53cff3494dea..2a6a31b540b2 100644
---- a/pkgs/development/python-modules/tensorflow/binary-hashes.nix
-+++ b/pkgs/development/python-modules/tensorflow/binary-hashes.nix
-@@ -1,5 +1,6 @@
- {
-   version = "2.17.0";
-+  version_jetson = "2.16.1+nv24.07";
-   x86_64-linux_39 = {
-     url = "https://storage.googleapis.com/tensorflow/versions/2.17.0/tensorflow_cpu-2.17.0-cp39-cp39-manylinux_2_17_x86_64.manylinux2014_x86_64.whl";
-     sha256 = "1aacn68b88bnnmpl1q0irih0avzm2lfyhwr3wldg144n5zljlrbx";
-@@ -48,6 +49,10 @@
-     url = "https://storage.googleapis.com/tensorflow/versions/2.17.0/tensorflow-2.17.0-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl";
-     sha256 = "1zrscms9qkfpiscnl8c7ibfipwpw8jrdfvwh4wb69p9rxvqgxbbj";
-   };
-+  aarch64-linux_310_jetson = {
-+    url = "https://developer.download.nvidia.com/compute/redist/jp/v60/tensorflow/tensorflow-2.16.1+nv24.07-cp310-cp310-linux_aarch64.whl";
-+    sha256 = "1ymdknl5v41z6z0wg068diici30am8vysg6b6sqxr8w6yk4aib42";
-+  };
-   aarch64-darwin_39 = {
-     url = "https://storage.googleapis.com/tensorflow/versions/2.17.0/tensorflow-2.17.0-cp39-cp39-macosx_12_0_arm64.whl";
-     sha256 = "01a3hjnrgjp2i0ciwyy0gki41cy32prvjhr20zhlcjwbssarxy4p";
-diff --git a/pkgs/development/python-modules/tensorflow/prefetcher.sh b/pkgs/development/python-modules/tensorflow/prefetcher.sh
-index b0ad86eccab8..912977ecc42a 100755
---- a/pkgs/development/python-modules/tensorflow/prefetcher.sh
-+++ b/pkgs/development/python-modules/tensorflow/prefetcher.sh
-@@ -1,8 +1,10 @@
- #!/usr/bin/env bash
+diff --git a/pkgs/development/python-modules/tensorflow/bin.nix b/pkgs/development/python-modules/tensorflow/bin.nix
+index 140a77942dab..5b816bee894c 100644
+--- a/pkgs/development/python-modules/tensorflow/bin.nix
++++ b/pkgs/development/python-modules/tensorflow/bin.nix
+@@ -20,6 +20,7 @@
+   distutils,
+   wheel,
+   jax,
++  ml-dtypes,
+   opt-einsum,
+   tensorflow-estimator-bin,
+   tensorboard,
+@@ -38,9 +39,10 @@
+   typing-extensions,
+ }:
  
- version="2.17.0"
-+version_jetson="2.16.1+nv24.07"
+-# We keep this binary build for two reasons:
++# We keep this binary build for three reasons:
+ # - the source build doesn't work on Darwin.
+ # - the source build is currently brittle and not easy to maintain
++# - the source build doesn't work on NVIDIA Jetson platforms
  
- bucket="https://storage.googleapis.com/tensorflow/versions/${version}"
-+bucket_jetson="https://developer.download.nvidia.com/compute/redist/jp/v60/tensorflow"
+ # unsupported combination
+ assert !(stdenv.isDarwin && cudaSupport);
+@@ -49,19 +51,19 @@ let
+   packages = import ./binary-hashes.nix;
+   inherit (cudaPackages) cudatoolkit cudnn;
+ in
+-buildPythonPackage {
++buildPythonPackage rec {
+   pname = "tensorflow" + lib.optionalString cudaSupport "-gpu";
+-  inherit (packages) version;
++  version = packages."${"version" + lib.optionalString (cudaSupport && cudaPackages.cudaFlags.isJetsonBuild) "_jetson"}";
+   format = "wheel";
  
- # List of binary wheels for Tensorflow.  The most recent versions can be found
- # on the following page:
-@@ -20,6 +22,7 @@ url_and_key_list=(
- "aarch64-linux_310 $bucket/tensorflow-${version}-cp310-cp310-manylinux_2_17_aarch64.manylinux2014_aarch64.whl"
- "aarch64-linux_311 $bucket/tensorflow-${version}-cp311-cp311-manylinux_2_17_aarch64.manylinux2014_aarch64.whl"
- "aarch64-linux_312 $bucket/tensorflow-${version}-cp312-cp312-manylinux_2_17_aarch64.manylinux2014_aarch64.whl"
-+"aarch64-linux_310_jetson $bucket_jetson/tensorflow-${version_jetson}-cp310-cp310-linux_aarch64.whl"
- "aarch64-darwin_39 $bucket/tensorflow-${version}-cp39-cp39-macosx_12_0_arm64.whl"
- "aarch64-darwin_310 $bucket/tensorflow-${version}-cp310-cp310-macosx_12_0_arm64.whl"
- "aarch64-darwin_311 $bucket/tensorflow-${version}-cp311-cp311-macosx_12_0_arm64.whl"
-@@ -30,6 +33,7 @@ hashfile=binary-hashes.nix
- rm -f $hashfile
- echo "{" >> $hashfile
- echo "version = \"$version\";" >> $hashfile
-+echo "version_jetson = \"$version_jetson\";" >> $hashfile
+   src =
+     let
+       pyVerNoDot = lib.strings.stringAsChars (x: lib.optionalString (x != ".") x) python.pythonVersion;
+       platform = stdenv.system;
+-      cuda = lib.optionalString cudaSupport "_gpu";
++      cuda = lib.optionalString cudaSupport (if cudaPackages.cudaFlags.isJetsonBuild then "_jetson" else "_gpu");
+       key = "${platform}_${pyVerNoDot}${cuda}";
+     in
+-    fetchurl (packages.${key} or (throw "tensoflow-bin: unsupported system: ${stdenv.system}"));
++    fetchurl (packages.${key} or (throw "tensoflow-bin: unsupported configuration: ${key}"));
  
- for url_and_key in "${url_and_key_list[@]}"; do
-   key=$(echo "$url_and_key" | cut -d' ' -f1)
+   buildInputs = [ llvmPackages.openmp ];
+ 
+@@ -73,7 +75,7 @@ buildPythonPackage {
+     protobuf
+     numpy
+     scipy
+-    jax
++    (if !cudaPackages.cudaFlags.isJetsonBuild then jax else ml-dtypes)
+     termcolor
+     grpcio
+     six
+@@ -103,6 +105,10 @@ buildPythonPackage {
+ 
+     pushd dist
+ 
++    for f in tensorflow-*+nv*.whl; do
++      mv "$f" "$(sed -E 's/(nv[0-9]+)\.0*([0-9]+)/\1.\2/' <<< "$f")"
++    done
++
+     wheel unpack --dest unpacked ./*.whl
+     rm ./*.whl
+     (
+@@ -134,11 +140,12 @@ buildPythonPackage {
+   postFixup =
+     let
+       # rpaths we only need to add if CUDA is enabled.
+-      cudapaths = lib.optionals cudaSupport [
++      cudapaths = lib.optionals cudaSupport ([
+         cudatoolkit.out
+         cudatoolkit.lib
++      ] ++ lib.optionals (!cudaPackages.cudaFlags.isJetsonBuild) [
+         cudnn
+-      ];
++      ]);
+ 
+       libpaths = [
+         stdenv.cc.cc.lib

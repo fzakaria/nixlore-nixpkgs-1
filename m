@@ -1,17 +1,17 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wp-cli: fix wrapper environment
-Date: Fri, 16 Aug 2024 03:19:49 +0000
-Message-ID: <331050.r2241706367@nixpkgs.nixlore.dev>
-In-Reply-To: <331050@nixpkgs.nixlore.dev>
-References: <331050@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] radio-cli: init at 2.3.1
+Date: Fri, 16 Aug 2024 14:28:31 +0000
+Message-ID: <330817.c2293615296@nixpkgs.nixlore.dev>
+In-Reply-To: <330817@nixpkgs.nixlore.dev>
+References: <330817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331050#pullrequestreview-2241706367
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330817#issuecomment-2293615296
+X-GitHub-Login: nixos-discourse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
 
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+https://discourse.nixos.org/t/prs-already-reviewed/2617/1904

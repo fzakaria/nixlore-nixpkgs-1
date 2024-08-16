@@ -1,139 +1,35 @@
-From: "Mathias Zhang" <me@zzzsy.top>
+From: "havaker" <havaker@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] flaca: migrate to pkgs/by-name
-Date: Fri, 16 Aug 2024 12:24:43 +0000
-Message-ID: <335104.patch.b83043cf579c@nixpkgs.nixlore.dev>
-In-Reply-To: <335104@nixpkgs.nixlore.dev>
-References: <335104@nixpkgs.nixlore.dev>
+Subject: `boot.initrd.clevis.devices.<name>.secretFile` leaks the secret into nix store
+Date: Fri, 16 Aug 2024 12:26:49 +0000
+Message-ID: <335105@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335104/commits/b83043cf579cd6d13c211d9b022e66b44994b416
-X-GitHub-Login: zzzsyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335105
+X-GitHub-Login: havaker
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/graphics/flaca/default.nix | 46 --------------------
- pkgs/by-name/fl/flaca/package.nix            | 46 ++++++++++++++++++++
- pkgs/top-level/all-packages.nix              |  2 -
- 3 files changed, 46 insertions(+), 48 deletions(-)
- delete mode 100644 pkgs/applications/graphics/flaca/default.nix
- create mode 100644 pkgs/by-name/fl/flaca/package.nix
+## Issue description
 
-diff --git a/pkgs/applications/graphics/flaca/default.nix b/pkgs/applications/graphics/flaca/default.nix
-deleted file mode 100644
-index bec47b7b302c..000000000000
---- a/pkgs/applications/graphics/flaca/default.nix
-+++ /dev/null
-@@ -1,46 +0,0 @@
--{
--  lib,
--  fetchFromGitHub,
--  rustPlatform,
--  fetchurl,
--  runCommand,
--  lndir,
--}:
--
--rustPlatform.buildRustPackage rec {
--  pname = "flaca";
--  version = "3.1.6";
--
--  src =
--    let
--      source = fetchFromGitHub {
--        owner = "Blobfolio";
--        repo = pname;
--        rev = "v${version}";
--        hash = "sha256-mNCb9d7/nRWSkiir2bYkslw/F2GmjvE0cPi7HhzEN68=";
--      };
--      lockFile = fetchurl {
--        url = "https://github.com/Blobfolio/flaca/releases/download/v${version}/Cargo.lock";
--        hash = "sha256-tyxTgYEGROCtoiKPX57pF32UcfpDCuMdFSttZu++ju8=";
--      };
--    in
--    runCommand "source-with-lock" { nativeBuildInputs = [ lndir ]; } ''
--      mkdir -p $out
--      ln -s ${lockFile} $out/Cargo.lock
--      lndir -silent ${source} $out
--    '';
--
--  nativeBuildInputs = [ rustPlatform.bindgenHook ];
--
--  cargoHash = "sha256-YYNWCJT5ZT36v4u4P3gtW/osor6eIvR8leqlQHHZYMk=";
--
--  meta = with lib; {
--    description = "CLI tool to losslessly compress JPEG and PNG images";
--    longDescription = "A CLI tool for x86-64 Linux machines that simplifies the task of maximally, losslessly compressing JPEG and PNG images for use in production web environments";
--    homepage = "https://github.com/Blobfolio/flaca";
--    maintainers = with maintainers; [ zzzsy ];
--    platforms = platforms.linux;
--    license = licenses.wtfpl;
--    mainProgram = "flaca";
--  };
--}
-diff --git a/pkgs/by-name/fl/flaca/package.nix b/pkgs/by-name/fl/flaca/package.nix
-new file mode 100644
-index 000000000000..bec47b7b302c
---- /dev/null
-+++ b/pkgs/by-name/fl/flaca/package.nix
-@@ -0,0 +1,46 @@
-+{
-+  lib,
-+  fetchFromGitHub,
-+  rustPlatform,
-+  fetchurl,
-+  runCommand,
-+  lndir,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "flaca";
-+  version = "3.1.6";
-+
-+  src =
-+    let
-+      source = fetchFromGitHub {
-+        owner = "Blobfolio";
-+        repo = pname;
-+        rev = "v${version}";
-+        hash = "sha256-mNCb9d7/nRWSkiir2bYkslw/F2GmjvE0cPi7HhzEN68=";
-+      };
-+      lockFile = fetchurl {
-+        url = "https://github.com/Blobfolio/flaca/releases/download/v${version}/Cargo.lock";
-+        hash = "sha256-tyxTgYEGROCtoiKPX57pF32UcfpDCuMdFSttZu++ju8=";
-+      };
-+    in
-+    runCommand "source-with-lock" { nativeBuildInputs = [ lndir ]; } ''
-+      mkdir -p $out
-+      ln -s ${lockFile} $out/Cargo.lock
-+      lndir -silent ${source} $out
-+    '';
-+
-+  nativeBuildInputs = [ rustPlatform.bindgenHook ];
-+
-+  cargoHash = "sha256-YYNWCJT5ZT36v4u4P3gtW/osor6eIvR8leqlQHHZYMk=";
-+
-+  meta = with lib; {
-+    description = "CLI tool to losslessly compress JPEG and PNG images";
-+    longDescription = "A CLI tool for x86-64 Linux machines that simplifies the task of maximally, losslessly compressing JPEG and PNG images for use in production web environments";
-+    homepage = "https://github.com/Blobfolio/flaca";
-+    maintainers = with maintainers; [ zzzsy ];
-+    platforms = platforms.linux;
-+    license = licenses.wtfpl;
-+    mainProgram = "flaca";
-+  };
-+}
-diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
-index 9144d7f17268..408bceb23950 100644
---- a/pkgs/top-level/all-packages.nix
-+++ b/pkgs/top-level/all-packages.nix
-@@ -643,8 +643,6 @@ with pkgs;
- 
-   firefly-desktop = callPackage ../applications/misc/firefly-desktop { };
- 
--  flaca = callPackage ../applications/graphics/flaca { };
--
-   frece = callPackage ../development/tools/frece { };
- 
-   frida-tools = callPackage ../tools/security/frida-tools { };
+`boot.initrd.clevis.devices.<name>.secretFile` has a type of  `path` in NixOS 24.05. This means that every `*.jwe` file used with this option ends up in world-readable nix store.
+
+### Why this seems disturbing?
+
+To the best of my knowledge, when using a Tang pin, the `*.jwe` file contains everything needed for an interaction with the Tang server that results in key decryption.
+
+To validate this thesis, I've set up an experiment with 2 machines: S that acted as a Tang server and C that used Clevis to decrypt a LUKS partition on boot. After C performed successful unattended boot, I've logged in as an unprivileged user and run:
+```sh
+find /nix/store -name '*.jwe' -execdir clevis decrypt {} ';'
+```
+It printed the LUKS passphrase. I also tried copying the `*.jwe` file to another machine (that was able to contact the Tang server), run `clevis decrypt < *.jwe` there, and also recovered LUKS passphrase.
+
+### Recommendations
+
+In the [_Security Considerations_ subsection of Tang's readme](https://github.com/latchset/tang/tree/02105756ee2a3afbd7065a47664d202788c9b584?tab=readme-ov-file#security-considerations) it is said that:
+> it is of utmost importance that the client protect `cJWK` from prying eyes. This may include device permissions, filesystem permissions, security frameworks (such as SELinux) or even the use of hardware encryption such as a TPM.
+
+Looking at the above experiment, it seems to me that the `cJWK` can be read from the `*.jwe` file; therefore, this file should be treated as a proper secret and not included in the nix store.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335105

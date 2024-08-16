@@ -1,48 +1,31 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] freebsd.mkDerivation: remove with statements
-Date: Fri, 16 Aug 2024 21:30:13 +0000
-Message-ID: <335232.patch.7b3a3f3f8bdd@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] cryptsetup: remove with statements
+Date: Fri, 16 Aug 2024 21:30:14 +0000
+Message-ID: <335232.patch.17a74527b5d3@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/7b3a3f3f8bdde57169a2ceb26fea1dc2432b2167
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/17a74527b5d3a2dfe75c43d58edb3d425dcee91c
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../bsd/freebsd/pkgs/mkDerivation.nix         | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ pkgs/os-specific/linux/cryptsetup/default.nix | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix b/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix
-index aae852c48798..4c2fe571999f 100644
---- a/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix
-+++ b/pkgs/os-specific/bsd/freebsd/pkgs/mkDerivation.nix
-@@ -73,17 +73,14 @@ lib.makeOverridable (
+diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
+index 39f03c475fda..044daf848467 100644
+--- a/pkgs/os-specific/linux/cryptsetup/default.nix
++++ b/pkgs/os-specific/linux/cryptsetup/default.nix
+@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
+     # support, because the path still gets included in the binary even
+     # though it isn't used.
+     "--with-luks2-external-tokens-path=/"
+-  ] ++ (with lib; mapAttrsToList (flip enableFeature)) programs;
++  ] ++ (lib.mapAttrsToList (lib.flip lib.enableFeature)) programs;
  
-       strictDeps = true;
- 
--      meta =
--        with lib;
--        {
--          maintainers = with maintainers; [
--            rhelmot
--            artemist
--          ];
--          platforms = platforms.unix;
--          license = licenses.bsd2;
--        }
--        // attrs.meta or { };
-+      meta = {
-+        maintainers = with lib.maintainers; [
-+          rhelmot
-+          artemist
-+        ];
-+        platforms = lib.platforms.unix;
-+        license = lib.licenses.bsd2;
-+      } // attrs.meta or { };
-     }
-     // lib.optionalAttrs stdenv'.hasCC {
-       # TODO should CC wrapper set this?
+   nativeBuildInputs = [ pkg-config ] ++ lib.optionals rebuildMan [ asciidoctor ];
+   buildInputs = [ lvm2 json_c openssl libuuid popt ] ++ lib.optional (!withInternalArgon2) libargon2;

@@ -1,15 +1,23 @@
-From: "fabianhjr" <fabianhjr@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] shotcut: move to by-name, reformat, add wl support
-Date: Thu, 15 Aug 2024 23:25:22 +0000
-Message-ID: <333721.merged.1723764322@nixpkgs.nixlore.dev>
-In-Reply-To: <333721@nixpkgs.nixlore.dev>
-References: <333721@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] catboost: use llvm 14 for cuda
+Date: Fri, 16 Aug 2024 01:12:12 +0000
+Message-ID: <333562.rc1719171721@nixpkgs.nixlore.dev>
+In-Reply-To: <333562.patch.ab66c4d9f95a@nixpkgs.nixlore.dev>
+References: <333562@nixpkgs.nixlore.dev> <333562.patch.ab66c4d9f95a@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333721
-X-GitHub-Login: fabianhjr
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333562#discussion_r1719171721
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 03bd12dcf88b6aabc047fbf909bda4c7e344416c.
+> diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+> @@ -1582,7 +1582,7 @@ with pkgs;
+>    aflplusplus = callPackage ../tools/security/aflplusplus {
+>      clang = clang_15;
+>      llvm = llvm_15;
+> -    llvmPackages = llvmPackages_15;
+> +    llvmPackages = llvmPackages_14;
+
+Why touch `aflplusplus`?

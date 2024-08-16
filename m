@@ -1,16 +1,15 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "nyarly" <nyarly@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] dokuwiki: 2023-04-04a -> 2023-04-04b
-Date: Fri, 16 Aug 2024 15:00:31 +0000
-Message-ID: <332804.c2293672442@nixpkgs.nixlore.dev>
-In-Reply-To: <332804@nixpkgs.nixlore.dev>
-References: <332804@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Fri, 16 Aug 2024 16:52:25 +0000
+Message-ID: <332957.c2293839649@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332804#issuecomment-2293672442
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2293839649
+X-GitHub-Login: nyarly
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #335136
+#335154 fixes lorri; normally, we would backport our releases. Rust 1.80 isn't available in 24.05 though, correct? The change to `time` likely isn't an issue there, but now that we're targeting 1.80, it would be nice to make some other updates (there are PRs already e.g. for LazyLock)

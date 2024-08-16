@@ -1,43 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 15/21] python312Packages.bellows: 0.40.3 -> 0.40.4
+Subject: [PATCH 0/1] [Backport release-24.05] python312Packages.django_5: 5.0.7 -> 5.0.8
 Date: Fri, 16 Aug 2024 21:57:56 +0000
-Message-ID: <335249.patch.ddc3b46276da@nixpkgs.nixlore.dev>
-In-Reply-To: <335249@nixpkgs.nixlore.dev>
-References: <335249@nixpkgs.nixlore.dev>
+Message-ID: <335250@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335249/commits/ddc3b46276daa5496419df4b2afc25c84ca75f9f
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335250
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/zigpy/bellows/compare/refs/tags/0.40.3...0.40.4
+Bot-based backport to `release-24.05`, triggered by a label in #332755.
 
-Changelog: https://github.com/zigpy/bellows/releases/tag/0.40.4
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
 ---
- pkgs/development/python-modules/bellows/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/bellows/default.nix b/pkgs/development/python-modules/bellows/default.nix
-index d70fc9204241..bdda94a0f499 100644
---- a/pkgs/development/python-modules/bellows/default.nix
-+++ b/pkgs/development/python-modules/bellows/default.nix
-@@ -18,7 +18,7 @@
- 
- buildPythonPackage rec {
-   pname = "bellows";
--  version = "0.40.3";
-+  version = "0.40.4";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -27,7 +27,7 @@ buildPythonPackage rec {
-     owner = "zigpy";
-     repo = "bellows";
-     rev = "refs/tags/${version}";
--    hash = "sha256-JGc5jDvEZtYyYAExRnN1K5hDY3ioS3+mm7jMrR0RyXk=";
-+    hash = "sha256-9YReXaD4qmd2gzbGwzhslzT4K3ajCQrCN7TVl/6fOMU=";
-   };
- 
-   postPatch = ''
+GitHub: https://github.com/NixOS/nixpkgs/pull/335250
+base-commit: fb105f5d431bff07bc384df0411e6f22075f7936

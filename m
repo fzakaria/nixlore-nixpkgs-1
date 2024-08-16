@@ -1,41 +1,44 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] rstudio: remove with statements
-Date: Fri, 16 Aug 2024 21:28:54 +0000
-Message-ID: <335232.patch.167cc0bef41a@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] vimPlugins: remove with statements in aliases
+Date: Fri, 16 Aug 2024 21:28:55 +0000
+Message-ID: <335232.patch.549dbd2a6b1e@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/167cc0bef41a4536a444c6de4078bdea6bed27bf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/549dbd2a6b1e04dd59c70e4765fc6eecd516ab7f
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/editors/rstudio/default.nix | 10 +++++-----
+ pkgs/applications/editors/vim/plugins/aliases.nix | 10 +++++-----
  1 file changed, 5 insertions(+), 5 deletions(-)
 
-diff --git a/pkgs/applications/editors/rstudio/default.nix b/pkgs/applications/editors/rstudio/default.nix
-index 0521d3dce56a..4d606904e2f6 100644
---- a/pkgs/applications/editors/rstudio/default.nix
-+++ b/pkgs/applications/editors/rstudio/default.nix
-@@ -158,13 +158,13 @@ in
-         --replace-fail '@quarto@' ${quarto}
-     '';
+diff --git a/pkgs/applications/editors/vim/plugins/aliases.nix b/pkgs/applications/editors/vim/plugins/aliases.nix
+index ff504416489e..e447c41a4666 100644
+--- a/pkgs/applications/editors/vim/plugins/aliases.nix
++++ b/pkgs/applications/editors/vim/plugins/aliases.nix
+@@ -6,16 +6,16 @@ final: prev:
+ let
+   # Removing recurseForDerivation prevents derivations of aliased attribute
+   # set to appear while listing all the packages available.
+-  removeRecurseForDerivations = alias: with lib;
++  removeRecurseForDerivations = alias:
+     if alias.recurseForDerivations or false then
+-      removeAttrs alias ["recurseForDerivations"]
++      lib.removeAttrs alias ["recurseForDerivations"]
+     else alias;
  
--    hunspellDictionaries = with lib; filter isDerivation (unique (attrValues hunspellDicts));
-+    hunspellDictionaries = lib.filter lib.isDerivation (lib.unique (lib.attrValues hunspellDicts));
-     # These dicts contain identically-named dict files, so we only keep the
-     # -large versions in case of clashes
--    largeDicts = with lib; filter (d: hasInfix "-large-wordlist" d.name) hunspellDictionaries;
--    otherDicts = with lib; filter
--      (d: !(hasAttr "dictFileName" d &&
--        elem d.dictFileName (map (d: d.dictFileName) largeDicts)))
-+    largeDicts = lib.filter (d: lib.hasInfix "-large-wordlist" d.name) hunspellDictionaries;
-+    otherDicts = lib.filter
-+      (d: !(lib.hasAttr "dictFileName" d &&
-+        lib.elem d.dictFileName (map (d: d.dictFileName) largeDicts)))
-       hunspellDictionaries;
-     dictionaries = largeDicts ++ otherDicts;
+   # Disabling distribution prevents top-level aliases for non-recursed package
+   # sets from building on Hydra.
+-  removeDistribute = alias: with lib;
+-    if isDerivation alias then
+-      dontDistribute alias
++  removeDistribute = alias:
++    if lib.isDerivation alias then
++      lib.dontDistribute alias
+     else alias;
  
+   # Make sure that we are not shadowing something from

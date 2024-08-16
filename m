@@ -1,53 +1,45 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/8] lib.systems.doubles: add aarch64-windows double
-Date: Fri, 16 Aug 2024 09:09:00 +0000
-Message-ID: <335067@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/8] lib.systems.doubles: add aarch64-windows double
+Date: Fri, 16 Aug 2024 09:09:01 +0000
+Message-ID: <335067.patch.205faabfebf1@nixpkgs.nixlore.dev>
+In-Reply-To: <335067@nixpkgs.nixlore.dev>
+References: <335067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335067
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335067/commits/205faabfebf134a403e25916d9c73dc82bf703a3
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-This introduces initial support for cross compiling to Windows on Arm in nixpkgs
-
-It adds a new example system (and `pkgsCross` target) in `ucrtAarch64`. It is modeled after MSYS2's CLANGARM64 [environment](https://www.msys2.org/docs/environments/#overview), which is based on LLVM. Windows-specific fixes for a few LLVM packages have been applied due to this
-
-Currently `stdenv.cc` builds but doesn't seem to work all too well -- `hello` errors out early, reporting `C compiler cannot create executables`. Help would be appreciated here!
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ lib/systems/doubles.nix | 2 +-
+ lib/tests/systems.nix   | 2 +-
+ 2 files changed, 2 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335067
-base-commit: 2c9461ecb17d46e9a3b7947a8d923f17351bfe92
+diff --git a/lib/systems/doubles.nix b/lib/systems/doubles.nix
+index 6939e9a40c2d..f60c6a8addef 100644
+--- a/lib/systems/doubles.nix
++++ b/lib/systems/doubles.nix
+@@ -55,7 +55,7 @@ let
+     "wasm64-wasi" "wasm32-wasi"
+ 
+     # Windows
+-    "x86_64-windows" "i686-windows"
++    "aarch64-windows" "x86_64-windows" "i686-windows"
+   ];
+ 
+   allParsed = map parse.mkSystemFromString all;
+diff --git a/lib/tests/systems.nix b/lib/tests/systems.nix
+index f5e7bdd5b705..3a8054ef4bc8 100644
+--- a/lib/tests/systems.nix
++++ b/lib/tests/systems.nix
+@@ -60,7 +60,7 @@ lib.runTests (
+   testlinux = mseteq linux [ "aarch64-linux" "armv5tel-linux" "armv6l-linux" "armv7a-linux" "armv7l-linux" "i686-linux" "loongarch64-linux" "m68k-linux" "microblaze-linux" "microblazeel-linux" "mips-linux" "mips64-linux" "mips64el-linux" "mipsel-linux" "powerpc64-linux" "powerpc64le-linux" "riscv32-linux" "riscv64-linux" "s390-linux" "s390x-linux" "x86_64-linux" ];
+   testnetbsd = mseteq netbsd [ "aarch64-netbsd" "armv6l-netbsd" "armv7a-netbsd" "armv7l-netbsd" "i686-netbsd" "m68k-netbsd" "mipsel-netbsd" "powerpc-netbsd" "riscv32-netbsd" "riscv64-netbsd" "x86_64-netbsd" ];
+   testopenbsd = mseteq openbsd [ "i686-openbsd" "x86_64-openbsd" ];
+-  testwindows = mseteq windows [ "i686-cygwin" "x86_64-cygwin" "i686-windows" "x86_64-windows" ];
++  testwindows = mseteq windows [ "i686-cygwin" "x86_64-cygwin" "aarch64-windows" "i686-windows" "x86_64-windows" ];
+   testunix = mseteq unix (linux ++ darwin ++ freebsd ++ openbsd ++ netbsd ++ illumos ++ cygwin ++ redox);
+ })
+ 

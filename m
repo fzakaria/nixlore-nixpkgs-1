@@ -1,34 +1,68 @@
-From: "Philip Taron" <philip.taron@gmail.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] trickster: remove with statements
+Subject: [PATCH 2/4] python312Packages.zha-quirks: 0.0.118 -> 0.0.119
 Date: Fri, 16 Aug 2024 21:30:23 +0000
-Message-ID: <335232.patch.463a5e7c03ce@nixpkgs.nixlore.dev>
-In-Reply-To: <335232@nixpkgs.nixlore.dev>
-References: <335232@nixpkgs.nixlore.dev>
+Message-ID: <335234.patch.4bec8c1ac52d@nixpkgs.nixlore.dev>
+In-Reply-To: <335234@nixpkgs.nixlore.dev>
+References: <335234@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/463a5e7c03ce739eca5217d3fa9f3a4309bbbb47
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335234/commits/4bec8c1ac52dd2749d729c1717cc6d1747203913
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Changelog: https://github.com/zigpy/zha-device-handlers/releases/tag/0.0.119
 ---
- pkgs/servers/trickster/trickster.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ .../python-modules/zha-quirks/default.nix            |  9 ++-------
+ .../zha-quirks/zigpy-0.65.3-compat.patch             | 12 ------------
+ 2 files changed, 2 insertions(+), 19 deletions(-)
+ delete mode 100644 pkgs/development/python-modules/zha-quirks/zigpy-0.65.3-compat.patch
 
-diff --git a/pkgs/servers/trickster/trickster.nix b/pkgs/servers/trickster/trickster.nix
-index d11144a8359a..2f0a3b60f217 100644
---- a/pkgs/servers/trickster/trickster.nix
-+++ b/pkgs/servers/trickster/trickster.nix
-@@ -21,9 +21,9 @@ buildGoModule rec {
+diff --git a/pkgs/development/python-modules/zha-quirks/default.nix b/pkgs/development/python-modules/zha-quirks/default.nix
+index 17d50b428b7a..d3be6151e7fb 100644
+--- a/pkgs/development/python-modules/zha-quirks/default.nix
++++ b/pkgs/development/python-modules/zha-quirks/default.nix
+@@ -12,7 +12,7 @@
  
-   subPackages = [ "cmd/trickster" ];
+ buildPythonPackage rec {
+   pname = "zha-quirks";
+-  version = "0.0.118";
++  version = "0.0.119";
+   pyproject = true;
  
--  ldflags = with lib;
-+  ldflags =
-     [ "-extldflags '-static'" "-s" "-w" ] ++
--    (mapAttrsToList (n: v: "-X main.application${n}=${v}") {
-+    (lib.mapAttrsToList (n: v: "-X main.application${n}=${v}") {
-       BuildTime = "1970-01-01T00:00:00+0000";
-       GitCommitID = rev;
-       GoVersion = "go${go.version}}";
+   disabled = pythonOlder "3.12";
+@@ -21,14 +21,9 @@ buildPythonPackage rec {
+     owner = "zigpy";
+     repo = "zha-device-handlers";
+     rev = "refs/tags/${version}";
+-    hash = "sha256-LudwIENP1KCX7+HwyklCUdAu5mRLDcnMEZBzbRH2FM0=";
++    hash = "sha256-QvytImEpDk+3IeWVh9bYaX60u+mx4SVXuRxAd/YjPTE=";
+   };
+ 
+-  patches = [
+-    # https://github.com/zigpy/zha-device-handlers/pull/3296
+-    ./zigpy-0.65.3-compat.patch
+-  ];
+-
+   postPatch = ''
+     substituteInPlace pyproject.toml \
+       --replace-fail ', "setuptools-git-versioning<2"' "" \
+diff --git a/pkgs/development/python-modules/zha-quirks/zigpy-0.65.3-compat.patch b/pkgs/development/python-modules/zha-quirks/zigpy-0.65.3-compat.patch
+deleted file mode 100644
+index 0c1f573ae433..000000000000
+--- a/pkgs/development/python-modules/zha-quirks/zigpy-0.65.3-compat.patch
++++ /dev/null
+@@ -1,12 +0,0 @@
+-diff --git a/tests/conftest.py b/tests/conftest.py
+-index e64beb2..c1f0785 100644
+---- a/tests/conftest.py
+-+++ b/tests/conftest.py
+-@@ -88,7 +88,6 @@ class MockApp(zigpy.application.ControllerApplication):
+- def app_controller_mock():
+-     """App controller mock."""
+-     config = {"device": {"path": "/dev/ttyUSB0"}, "database": None}
+--    config = MockApp.SCHEMA(config)
+-     app = MockApp(config)
+-     return app
+- 

@@ -1,25 +1,38 @@
-From: "isabelroses" <isabelroses@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manga-tui: init at 0.2.0
-Date: Fri, 16 Aug 2024 12:03:53 +0000
-Message-ID: <334706.c2293384068@nixpkgs.nixlore.dev>
-In-Reply-To: <334706@nixpkgs.nixlore.dev>
-References: <334706@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.gradio: 4.40.0 -> 4.41.0
+Date: Fri, 16 Aug 2024 12:06:39 +0000
+Message-ID: <334719.c2293388059@nixpkgs.nixlore.dev>
+In-Reply-To: <334719@nixpkgs.nixlore.dev>
+References: <334719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334706#issuecomment-2293384068
-X-GitHub-Login: isabelroses
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334719#issuecomment-2293388059
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 334719` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-  1 package built:
+  2 packages marked as broken and skipped:
 
-- manga-tui
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
 
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+  4 packages failed to build:
 
-  1 package built:
+- python311Packages.gradio
+- python311Packages.gradio.dist
+- python312Packages.gradio
+- python312Packages.gradio.dist
 
-- manga-tui
+  8 packages built:
+
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist

@@ -1,15 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lexical: 0.7.0 -> 0.7.1
-Date: Fri, 16 Aug 2024 11:30:14 +0000
-Message-ID: <335090.closed.1723807814@nixpkgs.nixlore.dev>
-In-Reply-To: <335090@nixpkgs.nixlore.dev>
-References: <335090@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Revert "bandwhich: 0.22.2 -> 0.22.2-unstable-2024-08-13"
+Date: Fri, 16 Aug 2024 11:31:00 +0000
+Message-ID: <335092.merged.1723807860@nixpkgs.nixlore.dev>
+In-Reply-To: <335092@nixpkgs.nixlore.dev>
+References: <335092@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335090
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335092
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Merged into master as 7e0b24f16abd5871855d7d6e9645f5809a1e8201.

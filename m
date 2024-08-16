@@ -1,29 +1,33 @@
-From: "n8henrie" <n8henrie@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin shows `install: skipping file '/dev/fd/63', as it was replaced while being copied` when building derivations
-Date: Fri, 16 Aug 2024 22:32:10 +0000
-Message-ID: <335016.c2294401707@nixpkgs.nixlore.dev>
-In-Reply-To: <335016@nixpkgs.nixlore.dev>
-References: <335016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity-tools: make runscript modifiable
+Date: Fri, 16 Aug 2024 22:34:27 +0000
+Message-ID: <334826.rc1720422406@nixpkgs.nixlore.dev>
+In-Reply-To: <334826.rc1718763592@nixpkgs.nixlore.dev>
+References: <334826@nixpkgs.nixlore.dev> <334826.rc1718763592@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335016#issuecomment-2294401707
-X-GitHub-Login: n8henrie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334826#discussion_r1720422406
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also started seeing this today.
+> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
+> @@ -82,7 +83,17 @@ rec {
+> [...]
+> +              [
+> +                bashInteractive
+> +                # runScript references
+> +                # TODO(@ShamrockLee):
+> +                # Implement fine-grain reference parsing with writeStringReferencesToFile
+> +                # once we make writers.makeScriptWriter expose the .text attribute.
+> +                (writeDirectReferencesToFile runScriptFile)
+> +              ]
 
-```console
-$ nix-info -m
- - system: `"aarch64-darwin"`
- - host os: `Darwin 23.6.0, macOS 14.6.1`
- - multi-user?: `yes`
- - sandbox: `yes`
- - version: `nix-env (Nix) 2.18.5`
- - channels(n8henrie): `""`
- - channels(root): `""`
- - nixpkgs: `/nix/store/pxzmw3l4kzswvfgyjlxxdx35vchxx3ns-source`
-```
+> If builtins.getContext is available, writeStringReferencesToFile will use it to get the reference paths,
 
-cc @NixOS/darwin-maintainers
+If I understood you correctly, this means "all store paths from `inputDrvs` (=direct dependencies, not transitive) referenced by the environment or the builder script (even those paths that are not referenced in the output)"? If so, why that? I'm missing the high level picture
+
+> string context
+
+Oy vey, I'd rather not rely on string contexts. E.g. TVix will not implement them

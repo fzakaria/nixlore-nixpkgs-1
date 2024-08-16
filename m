@@ -1,32 +1,17 @@
-From: "Marie Ramlow" <me@nycode.dev>
+From: "matthiasbeyer" <matthiasbeyer@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] gaugePlugins.makeGaugePlugin: fix darwin build
-Date: Fri, 16 Aug 2024 10:40:34 +0000
-Message-ID: <335080.patch.ad16a8d0524f@nixpkgs.nixlore.dev>
-In-Reply-To: <335080@nixpkgs.nixlore.dev>
-References: <335080@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-flamegraph: 0.6.5 -> 0.5.1
+Date: Fri, 16 Aug 2024 10:43:46 +0000
+Message-ID: <335063.r2242446995@nixpkgs.nixlore.dev>
+In-Reply-To: <335063@nixpkgs.nixlore.dev>
+References: <335063@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335080/commits/ad16a8d0524fee884fa38a5b7e145d2fa9827f9c
-X-GitHub-Login: NyCodeGHG
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335063#pullrequestreview-2242446995
+X-GitHub-Login: matthiasbeyer
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Only use autoPatchelfHook on Linux
----
- pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Approved.
 
-diff --git a/pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix b/pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix
-index f88a236d7068..acf902e1b79d 100644
---- a/pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix
-+++ b/pkgs/development/tools/gauge/plugins/make-gauge-plugin.nix
-@@ -35,7 +35,7 @@ stdenvNoCC.mkDerivation (finalAttrs: (lib.recursiveUpdate {
-     stripRoot = false;
-   };
- 
--  nativeBuildInputs = [ autoPatchelfHook ];
-+  nativeBuildInputs = lib.optional stdenvNoCC.hostPlatform.isLinux autoPatchelfHook;
- 
-   installPhase = ''
-     mkdir -p "$out/share/gauge-plugins/${pname}/${finalAttrs.version}"
+Reviewed-by: matthiasbeyer <matthiasbeyer@users.noreply.github.com>

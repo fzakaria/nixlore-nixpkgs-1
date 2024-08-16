@@ -1,27 +1,27 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] kdePackages.wallpaper-engine-plugin: init at 0.5.5-unstable-2024-06-16
-Date: Fri, 16 Aug 2024 13:38:10 +0000
-Message-ID: <334984.rc1719857182@nixpkgs.nixlore.dev>
-In-Reply-To: <334984.patch.526197eff987@nixpkgs.nixlore.dev>
-References: <334984@nixpkgs.nixlore.dev> <334984.patch.526197eff987@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] nodejs: refactor package
+Date: Fri, 16 Aug 2024 13:45:32 +0000
+Message-ID: <334662.rc1719867944@nixpkgs.nixlore.dev>
+In-Reply-To: <334662.rc1717348222@nixpkgs.nixlore.dev>
+References: <334662@nixpkgs.nixlore.dev> <334662.rc1717348222@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334984#discussion_r1719857182
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334662#discussion_r1719867944
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/third-party/wallpaper-engine-plugin/default.nix b/pkgs/kde/third-party/wallpaper-engine-plugin/default.nix
-> @@ -0,0 +1,60 @@
+> diff --git a/pkgs/development/web/nodejs/default.nix b/pkgs/development/web/nodejs/default.nix
+> @@ -0,0 +1,555 @@
 > [...]
-> +  version = "qt6";
-> +
-> +  src = fetchFromGitHub {
-> +    owner = "catsout";
-> +    repo = "wallpaper-engine-kde-plugin";
-> +    rev = "1e604105c586c7938c5b2c19e3dc8677b2eb4bb4";
-> +    hash = "sha256-bKGQxyS8gUi+37lODLVHphMoQwLKZt/hpSjR5MN+5GA=";
-> +    fetchSubmodules = true;
+> +          # perspective).
+> +          "--emulator=${emulator}"
+> +        ]
+> +        ++ lib.optionals (lib.versionOlder version "19") [ "--without-dtrace" ]
+> +        ++ lib.optionals finalAttrs.slim [
+> +          "--without-npm"
+> +          "--without-corepack"
+> +        ];
 
-Why not use system dependencies? https://github.com/catsout/wallpaper-engine-kde-plugin/blob/main/.gitmodules
+Well, more to the point users have `nodejs` installed in their environments and expect to have `npm`.

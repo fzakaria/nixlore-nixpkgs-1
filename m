@@ -1,58 +1,34 @@
-From: "anthonycicc" <anthonycicc@users.noreply.github.com>
+From: "matko" <matko@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gql: 0.9.0 -> 0.25.0
-Date: Fri, 16 Aug 2024 12:14:59 +0000
-Message-ID: <334696.c2293400377@nixpkgs.nixlore.dev>
-In-Reply-To: <334696@nixpkgs.nixlore.dev>
-References: <334696@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gperftools: split output
+Date: Fri, 16 Aug 2024 12:24:05 +0000
+Message-ID: <334825.rc1719774705@nixpkgs.nixlore.dev>
+In-Reply-To: <334825.rc1719753318@nixpkgs.nixlore.dev>
+References: <334825@nixpkgs.nixlore.dev> <334825.rc1719753318@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334696#issuecomment-2293400377
-X-GitHub-Login: anthonycicc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334825#discussion_r1719774705
+X-GitHub-Login: matko
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A transitive dependency of `gix` (which `gitql` depends on as of v0.10.0) is `flate2`, which requires `libz-ng-sys`, which doesn't build without a `cmake`
+> diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
+> @@ -51,6 +51,26 @@ stdenv.mkDerivation rec {
+>  
+>    enableParallelBuilding = true;
+>  
+> +  # split output to minimize dependencies on dynamic linking.
+> +  # tcmalloc_minimal goes into a dedicated output to further minimize
+> +  # the runtime dependencies of applications that just use tcmalloc
+> +  # as an allocator, without the profiling.
+> +  outputs = [ "out" "dev" "tcmalloc_minimal" "lib" "static" ];
 
-`cargo tree` output
-```text
-$ cargo tree -i libz-ng-sys
-libz-ng-sys v1.1.15
-└── flate2 v1.0.30
-    └── gix-features v0.38.2
-        ├── gix v0.63.0
-        │   └── gitql v0.25.0 (/home/acicchetti/src/GQL)
+It does. When NIX_LDFLAGS gets constructed in the stdenv hooks, there's a particular fixed order, where `dev` goes first in the list, before any of the propagated build outputs. This means that if the static archives are in `dev`, doing something like
 ```
-Build Failure sans `cmake`
-```text
-error: failed to run custom build command for `libz-ng-sys v1.1.15`
+gcc -o foo foo.c -ltcmalloc
+```
+will attempt to link against the static library, even though the shared libraries are also in the `NIX_LDFLAGS`. The shared libraries are simply not considered because the linker checks the directories one by one for a match.
 
-Caused by:
-  process didn't exit successfully: `/build/source/target/release/build/libz-ng-sys-23d86908dacfa2ee/build-script-build_zng` (exit status: 101)
-  --- stdout
-  CMAKE_TOOLCHAIN_FILE_x86_64-unknown-linux-gnu = None
-  CMAKE_TOOLCHAIN_FILE_x86_64_unknown_linux_gnu = None
-  HOST_CMAKE_TOOLCHAIN_FILE = None
-  CMAKE_TOOLCHAIN_FILE = None
-  CMAKE_GENERATOR_x86_64-unknown-linux-gnu = None
-  CMAKE_GENERATOR_x86_64_unknown_linux_gnu = None
-  HOST_CMAKE_GENERATOR = None
-  CMAKE_GENERATOR = None
-  CMAKE_PREFIX_PATH_x86_64-unknown-linux-gnu = None
-  CMAKE_PREFIX_PATH_x86_64_unknown_linux_gnu = None
-  HOST_CMAKE_PREFIX_PATH = None
-  CMAKE_PREFIX_PATH = None
-  CMAKE_x86_64-unknown-linux-gnu = None
-  CMAKE_x86_64_unknown_linux_gnu = None
-  HOST_CMAKE = None
-  CMAKE = None
-  running: cd "/build/source/target/x86_64-unknown-linux-gnu/release/build/libz-ng-sys-906b07e316cc7c37/out/build" && CMAKE_PREFIX_PATH="" "cmake" "/build/gql-0.25.0-vendor.tar.gz/libz-ng-sys/src/zlib-ng" "-DBUILD_SHARED_LIBS=OFF" "-DZLIB_COMPAT=OFF>
+By putting the static archives into their own output, and making sure this output goes last in the propagated build outputs, we can be sure that the cc wrappers will pick up on the shared libraries first.
 
-  --- stderr
-  thread 'main' panicked at /build/gql-0.25.0-vendor.tar.gz/cmake/src/lib.rs:1098:5:
-
-  failed to execute command: No such file or directory (os error 2)
-  is `cmake` not installed?
-
-  build script failed, must exit now
- ```
+I don't think this is as much an issue when a proper build system like cmake (or anything pkgconfig based) is used, but since we also want easy development shells I think it makes sense to split it up like this.

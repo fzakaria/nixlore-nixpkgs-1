@@ -1,12 +1,12 @@
 From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] olm: mark as vulnerable
-Date: Fri, 16 Aug 2024 05:12:36 +0000
-Message-ID: <334638.rc1719319765@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 05:14:28 +0000
+Message-ID: <334638.rc1719321503@nixpkgs.nixlore.dev>
 In-Reply-To: <334638.rc1719140829@nixpkgs.nixlore.dev>
 References: <334638@nixpkgs.nixlore.dev> <334638.rc1719140829@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334638#discussion_r1719319765
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334638#discussion_r1719321503
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
@@ -24,8 +24,10 @@ Content-Transfer-Encoding: 8bit
 > +      * The blog post disclosing the details of the known vulnerabilities:
 > +        <https://soatok.blog/2024/08/14/security-issues-in-matrixs-olm-library/>
 
-There’s never been any rule that says we need CVE numbers assigned to act on known vulnerabilities, especially when upstream acknowledges the vulnerabilities and openly says that the library should not be used. Many vulnerabilities don’t get CVE numbers assigned. We routinely set `knownVulnerabilities` for security‐critical packages that are end‐of‐life, as this one is, even when they don’t have specific known vulnerabilities, as this one does.
+For what it’s worth, here is the single time the Nixpkgs manual references `knownVulnerabilities`:
 
-I think the upstream statements and the documentation of the cryptography code it relies on would be sufficient for this, but the blog post provides additional detail about specific concrete timing attacks the code is vulnerable to.
-
-Note that the wording hopefully makes it very clear that the purpose is to warn and inform users. The error message will contain specific instructions on how to bypass the warning and continue to use the packages that depend on libolm until the ecosystem finishes migrating.
+> Nix comes with certain defaults about which packages can and cannot be installed, based on a package’s metadata. By default, Nix will prevent installation if any of the following criteria are true:
+>
+> …
+>
+> * The package has known security vulnerabilities but has not or can not be updated for some reason, and a list of issues has been entered in to the package’s `meta.knownVulnerabilities`.

@@ -1,48 +1,47 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] deviceTree: remove with statements
-Date: Fri, 16 Aug 2024 21:30:15 +0000
-Message-ID: <335232.patch.9a6897925d99@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] nv-fabricmanager: remove with statements
+Date: Fri, 16 Aug 2024 21:30:16 +0000
+Message-ID: <335232.patch.460c91c5aecb@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/9a6897925d997bf27389a3b9611fea2514361cce
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/460c91c5aecba5580f17c89e49677370b5dbfa55
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/device-tree/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/device-tree/default.nix b/pkgs/os-specific/linux/device-tree/default.nix
-index a15a9e32137c..87c9b84e1240 100644
---- a/pkgs/os-specific/linux/device-tree/default.nix
-+++ b/pkgs/os-specific/linux/device-tree/default.nix
-@@ -1,6 +1,6 @@
- { lib, stdenv, stdenvNoCC, dtc }:
+diff --git a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
+index e70857ea356e..818d847f2196 100644
+--- a/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
++++ b/pkgs/os-specific/linux/nvidia-x11/fabricmanager.nix
+@@ -3,7 +3,7 @@ nvidia_x11: sha256:
+ { stdenv, lib, fetchurl, patchelf }:
  
--with lib; {
-+{
-   # Compile single Device Tree overlay source
-   # file (.dts) into its compiled variant (.dtb)
-   compileDTS = ({
-@@ -28,7 +28,7 @@ with lib; {
-     name = "device-tree-overlays";
-     nativeBuildInputs = [ dtc ];
-     buildCommand = let
--      overlays = toList overlays';
-+      overlays = lib.toList overlays';
-     in ''
-       mkdir -p $out
-       cd "${base}"
-@@ -40,7 +40,7 @@ with lib; {
-         # skip files without `compatible` string
-         test -z "$dtbCompat" && continue
+ let
+-  sys = with lib; concatStringsSep "-" (reverseList (splitString "-" stdenv.system));
++  sys = lib.concatStringsSep "-" (lib.reverseList (lib.splitString "-" stdenv.system));
+   bsys = builtins.replaceStrings ["_"] ["-"] sys;
+   fmver = nvidia_x11.version;
+ in
+@@ -35,12 +35,12 @@ stdenv.mkDerivation rec {
+     done
+   '';
  
--        ${flip (concatMapStringsSep "\n") overlays (o: ''
-+        ${lib.flip (lib.concatMapStringsSep "\n") overlays (o: ''
-         overlayCompat="$(fdtget -t s "${o.dtboFile}" / compatible)"
- 
-         # skip incompatible and non-matching overlays
+-  meta = with lib; {
++  meta = {
+     homepage = "https://www.nvidia.com/object/unix.html";
+     description = "Fabricmanager daemon for NVLink intialization and control";
+-    license = licenses.unfreeRedistributable;
++    license = lib.licenses.unfreeRedistributable;
+     platforms = nvidia_x11.meta.platforms;
+     mainProgram = "nv-fabricmanager";
+-    maintainers = with maintainers; [ edwtjo ];
++    maintainers = with lib.maintainers; [ edwtjo ];
+   };
+ }

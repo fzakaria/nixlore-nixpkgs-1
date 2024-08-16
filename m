@@ -1,15 +1,17 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "danc86" <danc86@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_[PATCH_0/1]_webkitgtk:_2.44.2_=E2=86=92_2.44.3?=
-Date: Fri, 16 Aug 2024 21:21:31 +0000
-Message-ID: <334762.c2294330495@nixpkgs.nixlore.dev>
-In-Reply-To: <334762@nixpkgs.nixlore.dev>
-References: <334762@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.fontbakery: 0.12.9 -> 0.12.10
+Date: Fri, 16 Aug 2024 21:30:01 +0000
+Message-ID: <334937.r2243579084@nixpkgs.nixlore.dev>
+In-Reply-To: <334937@nixpkgs.nixlore.dev>
+References: <334937@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334762#issuecomment-2294330495
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334937#pullrequestreview-2243579084
+X-GitHub-Login: danc86
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://webkitgtk.org/security/WSA-2024-0004.html
+Changes requested.
+
+We'll need to fix up passthru.tests since the `check-ufo` subcommand is gone now. Can probably replace it with `check-universal`.

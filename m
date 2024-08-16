@@ -1,15 +1,19 @@
-From: "Stunkymonkey" <Stunkymonkey@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tetrio-desktop: migrate to fixup-yarn-lock
-Date: Thu, 15 Aug 2024 16:25:19 +0000
-Message-ID: <323884.c2291663855@nixpkgs.nixlore.dev>
-In-Reply-To: <323884@nixpkgs.nixlore.dev>
-References: <323884@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maccy: 0.28.0 -> 0.31.0
+Date: Fri, 16 Aug 2024 02:03:32 +0000
+Message-ID: <323636.c2292598863@nixpkgs.nixlore.dev>
+In-Reply-To: <323636@nixpkgs.nixlore.dev>
+References: <323636@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323884#issuecomment-2291663855
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323636#issuecomment-2292598863
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@huantianad sorry no better idea.
+Result of `nixpkgs-review pr 323636` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- maccy

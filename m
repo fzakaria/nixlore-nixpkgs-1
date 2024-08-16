@@ -1,54 +1,58 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] gwyddion: remove with statements
-Date: Fri, 16 Aug 2024 21:29:14 +0000
-Message-ID: <335232.patch.0b74a12120d8@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] picoscope: remove with statements
+Date: Fri, 16 Aug 2024 21:29:15 +0000
+Message-ID: <335232.patch.6b764605dc73@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/0b74a12120d8ae332af1b8a5996553744eb8dd87
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/6b764605dc738238db0be382c6cbb8527e361ce5
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../science/chemistry/gwyddion/default.nix    | 25 +++++++++----------
- 1 file changed, 12 insertions(+), 13 deletions(-)
+ .../science/electronics/picoscope/default.nix | 22 +++++++++----------
+ 1 file changed, 10 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/science/chemistry/gwyddion/default.nix b/pkgs/applications/science/chemistry/gwyddion/default.nix
-index b7f06898504f..9e64ee7afe4d 100644
---- a/pkgs/applications/science/chemistry/gwyddion/default.nix
-+++ b/pkgs/applications/science/chemistry/gwyddion/default.nix
-@@ -24,19 +24,18 @@ stdenv.mkDerivation rec {
+diff --git a/pkgs/applications/science/electronics/picoscope/default.nix b/pkgs/applications/science/electronics/picoscope/default.nix
+index 3aa5cb22aa52..27e527a01d87 100644
+--- a/pkgs/applications/science/electronics/picoscope/default.nix
++++ b/pkgs/applications/science/electronics/picoscope/default.nix
+@@ -15,13 +15,12 @@
+ ] }:
  
-   nativeBuildInputs = [ pkg-config file ];
+ let
+-  shared_meta = lib:
+-    with lib; {
+-      homepage = "https://www.picotech.com/downloads/linux";
+-      maintainers = with maintainers; [ expipiplus1 wirew0rm ] ++ teams.lumiguide.members;
+-      platforms = [ "x86_64-linux" ];
+-      license = licenses.unfree;
+-    };
++  shared_meta = lib: {
++    homepage = "https://www.picotech.com/downloads/linux";
++    maintainers = with lib.maintainers; [ expipiplus1 wirew0rm ] ++ lib.teams.lumiguide.members;
++    platforms = [ "x86_64-linux" ];
++    license = lib.licenses.unfree;
++  };
  
--  buildInputs = with lib;
--    [ gtk2 fftw ] ++
--    optionals openglSupport [ gnome2.gtkglext libGL ] ++
--    optional openexrSupport openexr ++
--    optional libXmuSupport xorg.libXmu ++
--    optional fitsSupport cfitsio ++
--    optional libpngSupport libpng ++
--    optional libxsltSupport libxslt ++
--    optional libxml2Support libxml2 ++
--    optional libwebpSupport libwebp ++
--    optional zlibSupport zlib ++
--    optional libuniqueSupport libunique ++
--    optional libzipSupport libzip;
-+  buildInputs = [ gtk2 fftw ] ++
-+    lib.optionals openglSupport [ gnome2.gtkglext libGL ] ++
-+    lib.optional openexrSupport openexr ++
-+    lib.optional libXmuSupport xorg.libXmu ++
-+    lib.optional fitsSupport cfitsio ++
-+    lib.optional libpngSupport libpng ++
-+    lib.optional libxsltSupport libxslt ++
-+    lib.optional libxml2Support libxml2 ++
-+    lib.optional libwebpSupport libwebp ++
-+    lib.optional zlibSupport zlib ++
-+    lib.optional libuniqueSupport libunique ++
-+    lib.optional libzipSupport libzip;
+   libpicoipp = callPackage ({ stdenv, lib, fetchurl, autoPatchelfHook, dpkg }:
+     stdenv.mkDerivation rec {
+@@ -39,11 +38,10 @@ let
+         install -Dt $out/usr/share/doc/libpicoipp usr/share/doc/libpicoipp/copyright
+         runHook postInstall
+       '';
+-      meta = with lib;
+-        shared_meta lib // {
+-          sourceProvenance = with sourceTypes; [ binaryNativeCode ];
+-          description = "library for picotech oscilloscope software";
+-        };
++      meta = shared_meta lib // {
++        sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
++        description = "library for picotech oscilloscope software";
++      };
+     }) { };
  
-   # This patch corrects problems with python support, but should apply cleanly
-   # regardless of whether python support is enabled, and have no effects if
+   # If we don't have a platform available, put a dummy version here, so at

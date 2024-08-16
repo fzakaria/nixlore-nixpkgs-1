@@ -1,27 +1,20 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.clingo: init
-Date: Thu, 15 Aug 2024 21:33:27 +0000
-Message-ID: <327955.rc1719026558@nixpkgs.nixlore.dev>
-In-Reply-To: <327955.rc1685769937@nixpkgs.nixlore.dev>
-References: <327955@nixpkgs.nixlore.dev> <327955.rc1685769937@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] instaloader: 4.11 -> 4.13
+Date: Fri, 16 Aug 2024 02:46:57 +0000
+Message-ID: <327876.c2292632512@nixpkgs.nixlore.dev>
+In-Reply-To: <327876@nixpkgs.nixlore.dev>
+References: <327876@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327955#discussion_r1719026558
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327876#issuecomment-2292632512
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/clingo/default.nix b/pkgs/development/python-modules/clingo/default.nix
-> @@ -0,0 +1,42 @@
-> [...]
-> +
-> +  dependencies = [ cffi ];
-> +  nativeBuildInputs = [ python ];
-> +  buildInputs = [ clingo ];
-> +
-> +  postInstall = ''
-> +    mkdir -p "$out/${python.sitePackages}/clingo/lib/"
-> +    cp -Tr "${clingo}/lib" "$out/${python.sitePackages}/clingo/lib/"
+Result of `nixpkgs-review pr 327876` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-If anything pins it as a dependency it won't be recognized, due to the name mismatch.
+  2 packages built:
+
+- instaloader
+- instaloader.dist

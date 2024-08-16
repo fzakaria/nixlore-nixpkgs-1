@@ -1,48 +1,40 @@
-From: "liam-murphy14" <liam-murphy14@users.noreply.github.com>
+From: "liam-murphy14" <liam.murphy137@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python3Packages.nodriver 0.34 -> 0.36
-Date: Fri, 16 Aug 2024 05:02:16 +0000
-Message-ID: <335024@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python3Packages.nodriver 0.34 -> 0.36
+Date: Fri, 16 Aug 2024 05:02:17 +0000
+Message-ID: <335024.patch.56b7e58fccad@nixpkgs.nixlore.dev>
+In-Reply-To: <335024@nixpkgs.nixlore.dev>
+References: <335024@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335024/commits/56b7e58fccad1e5f2da45ff7b97ce9af326c4c9f
 X-GitHub-Login: liam-murphy14
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-bump version
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/python-modules/nodriver/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335024
-base-commit: 3c639c6c5d57677779da134c6e4e207f3e00bab2
+diff --git a/pkgs/development/python-modules/nodriver/default.nix b/pkgs/development/python-modules/nodriver/default.nix
+index 77a28354203a..3d17b64b4772 100644
+--- a/pkgs/development/python-modules/nodriver/default.nix
++++ b/pkgs/development/python-modules/nodriver/default.nix
+@@ -11,14 +11,14 @@
+ 
+ buildPythonPackage {
+   pname = "nodriver";
+-  version = "0.34";
++  version = "0.36";
+   pyproject = true;
+ 
+   src = fetchFromGitHub {
+     owner = "ultrafunkamsterdam";
+     repo = "nodriver";
+-    rev = "082815916900450485bd14cf1c7a83593e51825d";
+-    hash = "sha256-MaOCC7yVLDqkpk8YiTov9WZKlYhME2CXHIrllmU0yLg=";
++    rev = "e630abfc5dce2023966a61cec739348b18bd465d";
++    hash = "sha256-pUWvHcsEPbRob5DDXBFOzqonSWigNPnPUHIu9omzYII=";
+   };
+ 
+   disabled = pythonOlder "3.9";

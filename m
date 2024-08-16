@@ -1,31 +1,32 @@
 From: "Alexandre Esteves" <alexfmpe@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/12] haskellPackages.hakyll-filestore: remove override
-Date: Fri, 16 Aug 2024 00:20:13 +0000
-Message-ID: <334976.patch.a3671063679a@nixpkgs.nixlore.dev>
+Subject: [PATCH 03/12] haskellPackages.streamly-bytestring: remove override
+Date: Fri, 16 Aug 2024 00:20:14 +0000
+Message-ID: <334976.patch.f7de034e531b@nixpkgs.nixlore.dev>
 In-Reply-To: <334976@nixpkgs.nixlore.dev>
 References: <334976@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334976/commits/a3671063679af637ca0ad34848128e42e3bf145f
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334976/commits/f7de034e531b5d9d3c913b77002bc808036874b1
 X-GitHub-Login: alexfmpe
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/haskell-modules/configuration-common.nix | 2 --
- 1 file changed, 2 deletions(-)
+ pkgs/development/haskell-modules/configuration-common.nix | 3 ---
+ 1 file changed, 3 deletions(-)
 
 diff --git a/pkgs/development/haskell-modules/configuration-common.nix b/pkgs/development/haskell-modules/configuration-common.nix
-index cdb2a0c5fbf5..6b5043c610b5 100644
+index 6b5043c610b5..9e5e60bbd64e 100644
 --- a/pkgs/development/haskell-modules/configuration-common.nix
 +++ b/pkgs/development/haskell-modules/configuration-common.nix
-@@ -1516,8 +1516,6 @@ self: super: {
-   # https://bitbucket.org/rvlm/hakyll-contrib-hyphenation/src/master/
-   # Therefore we jailbreak it.
-   hakyll-contrib-hyphenation = doJailbreak super.hakyll-contrib-hyphenation;
--  # 2021-10-04: too strict upper bound on Hakyll
--  hakyll-filestore = doJailbreak super.hakyll-filestore;
+@@ -578,9 +578,6 @@ self: super: {
+   HerbiePlugin = dontCheck super.HerbiePlugin;
+   wai-cors = dontCheck super.wai-cors;
  
-   # The test suite depends on an impure cabal-install installation in
-   # $HOME, which we don't have in our build sandbox.
+-  # 2022-02-14: Strict upper bound: https://github.com/psibi/streamly-bytestring/issues/30
+-  streamly-bytestring = doJailbreak super.streamly-bytestring;
+-
+   # 2024-05-18: Upstream tests against a different pandoc version
+   pandoc-crossref = dontCheck super.pandoc-crossref;
+ 

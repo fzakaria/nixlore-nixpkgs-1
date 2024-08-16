@@ -1,65 +1,23 @@
-From: "HaskellHegemonie" <znerol@mail.de>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] bato: init at 0.1.7
-Date: Fri, 16 Aug 2024 21:54:20 +0000
-Message-ID: <335246.patch.c39e28cef834@nixpkgs.nixlore.dev>
-In-Reply-To: <335246@nixpkgs.nixlore.dev>
-References: <335246@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aioairzone-cloud: 0.6.1 -> 0.6.2
+Date: Fri, 16 Aug 2024 21:54:52 +0000
+Message-ID: <335245.c2294362545@nixpkgs.nixlore.dev>
+In-Reply-To: <335245@nixpkgs.nixlore.dev>
+References: <335245@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335246/commits/c39e28cef834012009f54ca200061c382fdb3ad2
-X-GitHub-Login: HaskellHegemonie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335245#issuecomment-2294362545
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: HaskellHegemonie <znerol@mail.de>
----
- pkgs/by-name/ba/bato/package.nix | 39 ++++++++++++++++++++++++++++++++
- 1 file changed, 39 insertions(+)
- create mode 100644 pkgs/by-name/ba/bato/package.nix
+Result of `nixpkgs-review pr 335245` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ba/bato/package.nix b/pkgs/by-name/ba/bato/package.nix
-new file mode 100644
-index 000000000000..fd3a2ad5851d
---- /dev/null
-+++ b/pkgs/by-name/ba/bato/package.nix
-@@ -0,0 +1,39 @@
-+{
-+  lib,
-+  pkg-config,
-+  cmake,
-+  libnotify,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "bato";
-+  version = "0.1.7";
-+
-+  src = fetchFromGitHub {
-+    owner = "doums";
-+    repo = "bato";
-+    rev = "v${version}";
-+    hash = "sha256-i2gw8vXiKutq26ACzkVXH3kED7jAngSv2mNo9P3qXnA=";
-+  };
-+
-+  cargoHash = "sha256-cqrSyZjfBSfF015nwOcRy2rkE4XzFPxJCQZGrqZXLEA=";
-+
-+  nativeBuildInputs = [
-+    pkg-config
-+    cmake
-+  ];
-+
-+  buildInputs = [ libnotify ];
-+
-+  meta = {
-+    description = "Small program to send battery notifications";
-+    homepage = "https://github.com/doums/bato";
-+    changelog = "https://github.com/doums/bato/releases/tag/v${version}";
-+    license = lib.licenses.mpl20;
-+    maintainers = with lib.maintainers; [ HaskellHegemonie ];
-+    platforms = lib.platforms.linux;
-+    mainProgram = "bato";
-+  };
-+}
+  5 packages built:
+
+- home-assistant-component-tests.airzone_cloud
+- python311Packages.aioairzone-cloud
+- python311Packages.aioairzone-cloud.dist
+- python312Packages.aioairzone-cloud
+- python312Packages.aioairzone-cloud.dist

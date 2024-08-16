@@ -1,40 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "mjoerg" <mjoerg@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.tplink-omada-client: 1.4.1 -> 1.4.2
-Date: Fri, 16 Aug 2024 07:23:23 +0000
-Message-ID: <335045.patch.d92a8591353b@nixpkgs.nixlore.dev>
-In-Reply-To: <335045@nixpkgs.nixlore.dev>
-References: <335045@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-init: 0.3.1 -> 0.3.2
+Date: Fri, 16 Aug 2024 07:24:44 +0000
+Message-ID: <335035.r2242099366@nixpkgs.nixlore.dev>
+In-Reply-To: <335035@nixpkgs.nixlore.dev>
+References: <335035@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335045/commits/d92a8591353b7c929611a809a3a4576f181d0007
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335035#pullrequestreview-2242099366
+X-GitHub-Login: mjoerg
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../python-modules/tplink-omada-client/default.nix            | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/development/python-modules/tplink-omada-client/default.nix b/pkgs/development/python-modules/tplink-omada-client/default.nix
-index 22a136daddcd..60cf57c14f29 100644
---- a/pkgs/development/python-modules/tplink-omada-client/default.nix
-+++ b/pkgs/development/python-modules/tplink-omada-client/default.nix
-@@ -10,7 +10,7 @@
- 
- buildPythonPackage rec {
-   pname = "tplink-omada-client";
--  version = "1.4.1";
-+  version = "1.4.2";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.9";
-@@ -18,7 +18,7 @@ buildPythonPackage rec {
-   src = fetchPypi {
-     pname = "tplink_omada_client";
-     inherit version;
--    hash = "sha256-2YGUm37i3gAKXLygtjLYVB+kGk0+84pY70CUyU3BzbY=";
-+    hash = "sha256-Dt1F7mCuRrzEk3NDVfxScSLrK0omHQFMWhYrrwc+Pq0=";
-   };
- 
-   build-system = [ hatchling ];
+Result of `nixpkgs-review pr 335035` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- nix-init
+
+Reviewed-by: mjoerg <mjoerg@users.noreply.github.com>

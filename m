@@ -1,48 +1,20 @@
-From: "Audrey Dutcher" <audrey@rhelmot.io>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] lsof: Fix build on FreeBSD
-Date: Fri, 16 Aug 2024 21:54:55 +0000
-Message-ID: <335247.patch.dcb8a6f5e7bf@nixpkgs.nixlore.dev>
-In-Reply-To: <335247@nixpkgs.nixlore.dev>
-References: <335247@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.twisted: 24.3.0 -> 24.7.0
+Date: Fri, 16 Aug 2024 21:55:48 +0000
+Message-ID: <335112.c2294363299@nixpkgs.nixlore.dev>
+In-Reply-To: <335112@nixpkgs.nixlore.dev>
+References: <335112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335247/commits/dcb8a6f5e7bf0c31ffe0422638bee799dd36063f
-X-GitHub-Login: rhelmot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335112#issuecomment-2294363299
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The FreeBSD kernel sources are required to build lsof, and ed is
-required to parse them.
----
- pkgs/development/tools/misc/lsof/default.nix | 9 ++++++---
- 1 file changed, 6 insertions(+), 3 deletions(-)
+I'm aware of the following breakages:
 
-diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
-index b43030594d3d..60b656f08a6a 100644
---- a/pkgs/development/tools/misc/lsof/default.nix
-+++ b/pkgs/development/tools/misc/lsof/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchFromGitHub, buildPackages, perl, which, ncurses, nukeReferences }:
-+{ lib, stdenv, fetchFromGitHub, buildPackages, perl, which, ncurses, nukeReferences, freebsd, ed }:
- 
- let
-   dialect = with lib; last (splitString "-" stdenv.hostPlatform.system);
-@@ -26,12 +26,15 @@ stdenv.mkDerivation rec {
-   '';
- 
-   depsBuildBuild = [ buildPackages.stdenv.cc ];
--  nativeBuildInputs = [ nukeReferences perl which ];
-+  nativeBuildInputs = [ nukeReferences perl which ed ];
-   buildInputs = [ ncurses ];
- 
-   # Stop build scripts from searching global include paths
-   LSOF_INCLUDE = "${lib.getDev stdenv.cc.libc}/include";
--  configurePhase = "LINUX_CONF_CC=$CC_FOR_BUILD LSOF_CC=$CC LSOF_AR=\"$AR cr\" LSOF_RANLIB=$RANLIB ./Configure -n ${dialect}";
-+  configurePhase = let genericFlags = "LSOF_CC=$CC LSOF_AR=\"$AR cr\" LSOF_RANLIB=$RANLIB";
-+    linuxFlags = lib.optionalString stdenv.isLinux "LINUX_CONF_CC=$CC_FOR_BUILD";
-+    freebsdFlags = lib.optionalString stdenv.isFreeBSD "FREEBSD_SYS=${freebsd.sys.src}/sys";
-+    in "${genericFlags} ${linuxFlags} ${freebsdFlags} ./Configure -n ${dialect}";
- 
-   preBuild = ''
-     for filepath in $(find dialects/${dialect} -type f); do
+* [x] `python3.pkgs.txtorcon` @jluttine @exarkun https://github.com/meejah/txtorcon/pull/400
+* [ ] `home-assistant.python.pkgs.aiolyric` @fabaff https://github.com/home-assistant/core/pull/123424
+* [ ] `python3.pkgs.pytest-twisted` https://github.com/pytest-dev/pytest-twisted/issues/183
+* [x] `python3.pkgs.daphne` https://github.com/django/daphne/issues/525

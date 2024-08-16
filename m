@@ -1,17 +1,15 @@
-From: "andrevmatos" <andrevmatos@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] neovim-unwrapped: Fix 'disallowedRequisites' error
-Date: Fri, 16 Aug 2024 12:04:38 +0000
-Message-ID: <330026.r2242572994@nixpkgs.nixlore.dev>
-In-Reply-To: <330026@nixpkgs.nixlore.dev>
-References: <330026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python311Packages.{torch,torch-bin}: 2.3.1 -> 2.4.0
+Date: Fri, 16 Aug 2024 13:24:16 +0000
+Message-ID: <329836.r2242706445@nixpkgs.nixlore.dev>
+In-Reply-To: <329836@nixpkgs.nixlore.dev>
+References: <329836@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330026#pullrequestreview-2242572994
-X-GitHub-Login: andrevmatos
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329836#pullrequestreview-2242706445
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: andrevmatos <andrevmatos@users.noreply.github.com>
+I skimmed again very briefly and this looks good to go?

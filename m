@@ -1,15 +1,20 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nco: 5.2.6 -> 5.2.7
-Date: Fri, 16 Aug 2024 00:29:52 +0000
-Message-ID: <329500.merged.1723768192@nixpkgs.nixlore.dev>
-In-Reply-To: <329500@nixpkgs.nixlore.dev>
-References: <329500@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mapproxy: 2.0.2 -> 2.2.0
+Date: Fri, 16 Aug 2024 03:27:22 +0000
+Message-ID: <329360.c2292662857@nixpkgs.nixlore.dev>
+In-Reply-To: <329360@nixpkgs.nixlore.dev>
+References: <329360@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329500
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329360#issuecomment-2292662857
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 47671cf80c11a9c3e14ce2d05d4381d2c91918b0.
+Result of `nixpkgs-review pr 329360` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages built:
+
+- mapproxy
+- mapproxy.dist

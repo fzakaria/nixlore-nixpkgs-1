@@ -1,27 +1,17 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "TheAwesome98-Real" <TheAwesome98-Real@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/12] kdePackages.wallpaper-engine-plugin: init at 0.5.5-unstable-2024-06-16
-Date: Fri, 16 Aug 2024 16:58:42 +0000
-Message-ID: <334984.rc1720093249@nixpkgs.nixlore.dev>
-In-Reply-To: <334984.rc1719856497@nixpkgs.nixlore.dev>
-References: <334984@nixpkgs.nixlore.dev> <334984.rc1719856497@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gtk3-classic
+Date: Fri, 16 Aug 2024 17:01:09 +0000
+Message-ID: <334803.c2293850864@nixpkgs.nixlore.dev>
+In-Reply-To: <334803@nixpkgs.nixlore.dev>
+References: <334803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334984#discussion_r1720093249
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334803#issuecomment-2293850864
+X-GitHub-Login: TheAwesome98-Real
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/kde/third-party/wallpaper-engine-plugin/default.nix b/pkgs/kde/third-party/wallpaper-engine-plugin/default.nix
-> @@ -0,0 +1,60 @@
-> [...]
-> +    fetchSubmodules = true;
-> +  };
-> +
-> +  patches = [ ./nix-plugin.patch ];
-> +
-> +  extraBuildInputs = [
-> +    extra-cmake-modules
-> +    full
-
-That's a bad idea, you need to specify the exact components.
+i'm not too proficient with nix yet, so i'd like to ask:
+- would this be better as an override thingy? (like as options you can pick on the "actual" gtk3 package)
+- if not, how would this override the actual gtk3? (for example, i have dconf-editor and it looks a bit messed up with my theme (because of the csd and alert dialogues), but it wouldn't if it were a gtk2 app or if i were using gtk3-classic)

@@ -1,56 +1,49 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 17/21] python312Packages.systembridgemodels: 4.1.0 -> 4.2.4
-Date: Fri, 16 Aug 2024 21:57:58 +0000
-Message-ID: <335249.patch.0e51ad6839c0@nixpkgs.nixlore.dev>
+Subject: [PATCH 18/21] python312Packages.systembridgeconnector: 4.1.2 -> 4.1.5
+Date: Fri, 16 Aug 2024 21:57:59 +0000
+Message-ID: <335249.patch.6697b12ef3d5@nixpkgs.nixlore.dev>
 In-Reply-To: <335249@nixpkgs.nixlore.dev>
 References: <335249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335249/commits/0e51ad6839c01c90f616fec83927deff47924f65
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335249/commits/6697b12ef3d56ab9f4766b070d6f177518e50a7e
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/timmo001/system-bridge-models/compare/refs/tags/4.1.0...4.2.4
+Diff: https://github.com/timmo001/system-bridge-connector/compare/refs/tags/4.1.2...4.1.5
 
-Changelog: https://github.com/timmo001/system-bridge-models/releases/tag/4.2.0
-           https://github.com/timmo001/system-bridge-models/releases/tag/4.2.1
-           https://github.com/timmo001/system-bridge-models/releases/tag/4.2.2
-           https://github.com/timmo001/system-bridge-models/releases/tag/4.2.3
-           https://github.com/timmo001/system-bridge-models/releases/tag/4.2.4
+Changelog: https://github.com/timmo001/system-bridge-connector/releases/tag/4.1.3
+           https://github.com/timmo001/system-bridge-connector/releases/tag/4.1.4
+           https://github.com/timmo001/system-bridge-connector/releases/tag/4.1.5
 ---
- .../systembridgemodels/default.nix            | 22 +++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ .../systembridgeconnector/default.nix            | 16 +++++++++++++---
+ 1 file changed, 13 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/development/python-modules/systembridgemodels/default.nix b/pkgs/development/python-modules/systembridgemodels/default.nix
-index 4c6b74a4a62b..bb0459d7fa54 100644
---- a/pkgs/development/python-modules/systembridgemodels/default.nix
-+++ b/pkgs/development/python-modules/systembridgemodels/default.nix
-@@ -6,11 +6,12 @@
-   setuptools,
-   incremental,
-   pytestCheckHook,
-+  syrupy,
- }:
+diff --git a/pkgs/development/python-modules/systembridgeconnector/default.nix b/pkgs/development/python-modules/systembridgeconnector/default.nix
+index 1841c4ee733b..e2c9c94f6a47 100644
+--- a/pkgs/development/python-modules/systembridgeconnector/default.nix
++++ b/pkgs/development/python-modules/systembridgeconnector/default.nix
+@@ -16,7 +16,7 @@
  
  buildPythonPackage rec {
-   pname = "systembridgemodels";
--  version = "4.1.0";
-+  version = "4.2.4";
+   pname = "systembridgeconnector";
+-  version = "4.1.2";
++  version = "4.1.5";
    pyproject = true;
  
    disabled = pythonOlder "3.11";
-@@ -19,7 +20,7 @@ buildPythonPackage rec {
+@@ -25,7 +25,7 @@ buildPythonPackage rec {
      owner = "timmo001";
-     repo = "system-bridge-models";
+     repo = "system-bridge-connector";
      rev = "refs/tags/${version}";
--    hash = "sha256-wyTlkbrf9H1mdVyZP234nVDuls/QrFXcv3pXhztp9+A=";
-+    hash = "sha256-FjHDd7nI30ChaClL0b1ME9Zv+DV0BiMsfgGOKQF/qBk=";
+-    hash = "sha256-uqE/KJnuNii2b3geB9jp8IxaeceuZVXdol7s3hP6z/Q=";
++    hash = "sha256-AzAN7reBAI4atEFutgFrdQHFy/Qc90PQxwSaHaftn5Q=";
    };
  
    postPatch = ''
-@@ -27,13 +28,26 @@ buildPythonPackage rec {
+@@ -33,7 +33,10 @@ buildPythonPackage rec {
        --replace-fail ", dev=0" ""
    '';
  
@@ -60,22 +53,19 @@ index 4c6b74a4a62b..bb0459d7fa54 100644
 +    setuptools
 +  ];
  
-   dependencies = [ incremental ];
+   dependencies = [
+     aiohttp
+@@ -51,6 +54,13 @@ buildPythonPackage rec {
+     syrupy
+   ];
  
-   pythonImportsCheck = [ "systembridgemodels" ];
- 
--  nativeCheckInputs = [ pytestCheckHook ];
-+  nativeCheckInputs = [
-+    pytestCheckHook
-+    syrupy
-+  ];
-+
 +  disabledTests = [
-+    "test_system"
-+    "test_update"
++    "test_get_data"
++    "test_wait_for_response_timeout"
 +  ];
 +
 +  pytestFlagsArray = [ "--snapshot-warn-unused" ];
- 
++
    meta = {
-     changelog = "https://github.com/timmo001/system-bridge-models/releases/tag/${version}";
+     changelog = "https://github.com/timmo001/system-bridge-connector/releases/tag/${version}";
+     description = "This is the connector package for the System Bridge project";

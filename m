@@ -1,31 +1,22 @@
-From: "tie" <tie@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] nodejs: refactor package
-Date: Fri, 16 Aug 2024 12:35:03 +0000
-Message-ID: <334662.rc1719785351@nixpkgs.nixlore.dev>
-In-Reply-To: <334662.rc1717348222@nixpkgs.nixlore.dev>
-References: <334662@nixpkgs.nixlore.dev> <334662.rc1717348222@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: apply patches for CVE-2022-48174, CVE-2023-42366, CVE-2023-42363, CVE-2023-42364 and CVE-2023-42365
+Date: Fri, 16 Aug 2024 12:35:13 +0000
+Message-ID: <334899.rc1719785527@nixpkgs.nixlore.dev>
+In-Reply-To: <334899.rc1719699325@nixpkgs.nixlore.dev>
+References: <334899@nixpkgs.nixlore.dev> <334899.rc1719699325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334662#discussion_r1719785351
-X-GitHub-Login: tie
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334899#discussion_r1719785527
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/web/nodejs/default.nix b/pkgs/development/web/nodejs/default.nix
-> @@ -0,0 +1,555 @@
-> [...]
-> +          # perspective).
-> +          "--emulator=${emulator}"
-> +        ]
-> +        ++ lib.optionals (lib.versionOlder version "19") [ "--without-dtrace" ]
-> +        ++ lib.optionals finalAttrs.slim [
-> +          "--without-npm"
-> +          "--without-corepack"
-> +        ];
+> diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+> @@ -75,6 +75,26 @@ stdenv.mkDerivation rec {
+>        url = "https://git.alpinelinux.org/aports/plain/main/busybox/0002-nslookup-sanitize-all-printed-strings-with-printable.patch?id=ed92963eb55bbc8d938097b9ccb3e221a94653f4";
+>        sha256 = "sha256-vl1wPbsHtXY9naajjnTicQ7Uj3N+EQ8pRNnrdsiow+w=";
+>      })
+> +    (fetchurl {
 
-I don’t think slim versions were supposed to contain any bundled node_modules, be that npm or corepack. Corepack was added in v16.9.0, v14.19.0 (https://nodejs.org/api/corepack.html) and IIRC nodejs-slim was introduced before that.
-
->I've been using the -slim versions and been using Corepack to let me download package managers. If we remove Corepack, that would be quite a breaking change for me.
-
-Is there any reason for using nodejs-slim over normal nodejs package? There shouldn’t be any difference between them aside from missing npm. We also have separate corepack package in Nixpkgs that IIRC you’ve reviewed some time ago.
+Oups, yes indeed. Good catch thanks.

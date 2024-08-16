@@ -1,30 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] rerun: 0.13.0 -> 0.18.2
-Date: Fri, 16 Aug 2024 19:05:58 +0000
-Message-ID: <334854.rc1720229477@nixpkgs.nixlore.dev>
-In-Reply-To: <334854.rc1720046595@nixpkgs.nixlore.dev>
-References: <334854@nixpkgs.nixlore.dev> <334854.rc1720046595@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] busybox: apply patches for CVE-2022-48174, CVE-2023-42366, CVE-2023-42363, CVE-2023-42364 and CVE-2023-42365
+Date: Fri, 16 Aug 2024 19:06:01 +0000
+Message-ID: <334899.rc1720229549@nixpkgs.nixlore.dev>
+In-Reply-To: <334899.patch.7a11eea77494@nixpkgs.nixlore.dev>
+References: <334899@nixpkgs.nixlore.dev> <334899.patch.7a11eea77494@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334854#discussion_r1720229477
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334899#discussion_r1720229549
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/re/rerun/cargo-lock.patch b/pkgs/by-name/re/rerun/cargo-lock.patch
+> diff --git a/pkgs/os-specific/linux/busybox/default.nix b/pkgs/os-specific/linux/busybox/default.nix
+> @@ -75,6 +75,26 @@ stdenv.mkDerivation rec {
+> [...]
+> +    (fetchpatch {
+> +      name = "CVE-2022-48174.patch"; # https://bugs.busybox.net/show_bug.cgi?id=15216
+> +      url = "https://git.busybox.net/busybox/patch/?id=d417193cf37ca1005830d7e16f5fa7e1d8a44209";
+> +      hash = "sha256-mpDEwYncpU6X6tmtj9xM2KCrB/v2ys5bYxmPPrhm6es=";
+> +    })
+> +    (fetchpatch {
+> +      name = "CVE-2023-42366.patch"; # https://bugs.busybox.net/show_bug.cgi?id=15874
+> +      url = "https://bugs.busybox.net/attachment.cgi?id=9697";
 
-Apparently not? Ofborg says:
-
-```
-       >
-       > Cargo.lock is not the same in /build/rerun-0.17.0-vendor.tar.gz
-       >
-       > To fix the issue:
-       > 1. Set cargoHash/cargoSha256 to an empty string: `cargoHash = "";`
-       > 2. Build the derivation and wait for it to fail with a hash mismatch
-       > 3. Copy the "got: sha256-..." value back into the cargoHash field
-       >    You should have: cargoHash = "sha256-XXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX
-```
-
-https://github.com/NixOS/nixpkgs/pull/334854/checks?check_run_id=28868560235
+Do any other distros apply this patch?  Have you reviewed it?

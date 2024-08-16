@@ -1,16 +1,15 @@
-From: "rnhmjoj" <rnhmjoj@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: Veloren
-Date: Fri, 16 Aug 2024 09:23:09 +0000
-Message-ID: <334931.c2293156442@nixpkgs.nixlore.dev>
-In-Reply-To: <334931@nixpkgs.nixlore.dev>
-References: <334931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] pylyzer: 0.0.58 -> 0.0.59
+Date: Fri, 16 Aug 2024 09:23:50 +0000
+Message-ID: <335055.merged.1723800230@nixpkgs.nixlore.dev>
+In-Reply-To: <335055@nixpkgs.nixlore.dev>
+References: <335055@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334931#issuecomment-2293156442
-X-GitHub-Login: rnhmjoj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335055
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It seems the only problem is the `time` package thing, besides a bunch of new warnings.
-I'm still building, though...
+Merged into master as a300c5046112a2dec33a0699625c4f8394f0a327.

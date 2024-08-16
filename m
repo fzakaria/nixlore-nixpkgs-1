@@ -1,15 +1,15 @@
-From: "nixpkgs-merge-bot" <nixpkgs-merge-bot@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] plasmusic-toolbar: 1.4.0 -> 1.5.0
-Date: Fri, 16 Aug 2024 15:56:49 +0000
-Message-ID: <335096.c2293760348@nixpkgs.nixlore.dev>
-In-Reply-To: <335096@nixpkgs.nixlore.dev>
-References: <335096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] picard: 2.12 -> 2.12.1
+Date: Fri, 16 Aug 2024 15:57:45 +0000
+Message-ID: <335147.c2293761658@nixpkgs.nixlore.dev>
+In-Reply-To: <335147@nixpkgs.nixlore.dev>
+References: <335147@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335096#issuecomment-2293760348
-X-GitHub-Login: nixpkgs-merge-bot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335147#issuecomment-2293761658
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merge completed
+Permission to come aboard!

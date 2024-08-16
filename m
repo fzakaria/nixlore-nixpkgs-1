@@ -1,15 +1,27 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "Sicheng-Pan" <Sicheng-Pan@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] cc-wrapper: disable incompatible hardening options in cpu bit size cross
-Date: Fri, 16 Aug 2024 16:13:11 +0000
-Message-ID: <335023.c2293784317@nixpkgs.nixlore.dev>
-In-Reply-To: <335023@nixpkgs.nixlore.dev>
-References: <335023@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/12] kdePackages.wallpaper-engine-plugin: init at 0.5.5-unstable-2024-06-16
+Date: Fri, 16 Aug 2024 16:17:32 +0000
+Message-ID: <334984.rc1720050968@nixpkgs.nixlore.dev>
+In-Reply-To: <334984.rc1719854897@nixpkgs.nixlore.dev>
+References: <334984@nixpkgs.nixlore.dev> <334984.rc1719854897@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335023#issuecomment-2293784317
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334984#discussion_r1720050968
+X-GitHub-Login: Sicheng-Pan
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+> diff --git a/pkgs/kde/third-party/wallpaper-engine-plugin/default.nix b/pkgs/kde/third-party/wallpaper-engine-plugin/default.nix
+> @@ -0,0 +1,60 @@
+> [...]
+> +
+> +  postInstall =
+> +    let
+> +      py3-ws = python3.withPackages (ps: with ps; [ websockets ]);
+> +    in
+> +    ''
+> +      cd ../plugin
+> +      PATH=${py3-ws}/bin:$PATH patchShebangs --build ./contents/pyext.py
+
+I think there is already a `python3` in the environment somehow. If we only add this to the `nativeBuildInputs`, `patchShebangs` will pick the wrong `python3` to use.

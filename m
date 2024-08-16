@@ -1,27 +1,17 @@
-From: "thomasjm" <thomasjm@users.noreply.github.com>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-runtime: init at 3.7.0
-Date: Fri, 16 Aug 2024 11:41:51 +0000
-Message-ID: <334274.rc1719732704@nixpkgs.nixlore.dev>
-In-Reply-To: <334274.rc1719684768@nixpkgs.nixlore.dev>
-References: <334274@nixpkgs.nixlore.dev> <334274.rc1719684768@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] k3s_1_30: 1.30.2+k3s2 -> 1.30.3+k3s1
+Date: Fri, 16 Aug 2024 11:44:58 +0000
+Message-ID: <334425.r2242540385@nixpkgs.nixlore.dev>
+In-Reply-To: <334425@nixpkgs.nixlore.dev>
+References: <334425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334274#discussion_r1719732704
-X-GitHub-Login: thomasjm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334425#pullrequestreview-2242540385
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
-> @@ -0,0 +1,111 @@
-> [...]
-> +  version = "3.7.0";
-> +
-> +  imageSuffix =
-> +    {
-> +      "x86_64-linux" = "amd64";
-> +      "aarch64-linux" = "arm64";
-> +    }
-> +    ."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
+Approved.
 
-Thanks, found by randomly grepping in Nixpkgs :)
+Reviewed-by: superherointj <superherointj@users.noreply.github.com>

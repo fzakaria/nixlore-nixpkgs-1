@@ -1,132 +1,47 @@
-From: "Gaetan Lepage" <gaetan@glepage.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] python312Packages.torchrl: 0.4.0 -> 0.5.0
-Date: Fri, 16 Aug 2024 22:32:22 +0000
-Message-ID: <335259.patch.3c9a6abb81fb@nixpkgs.nixlore.dev>
-In-Reply-To: <335259@nixpkgs.nixlore.dev>
-References: <335259@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python311Packages.minidump: 0.0.23 -> 0.0.24
+Date: Fri, 16 Aug 2024 22:33:43 +0000
+Message-ID: <335260@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335259/commits/3c9a6abb81fb558a51e21afe706564e6c7017eaa
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335260
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/pytorch/rl/compare/refs/tags/v0.4.0...v0.5.0
+## Description of changes
 
-Changelog: https://github.com/pytorch/rl/releases/tag/v0.5.0
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- .../python-modules/torchrl/default.nix        | 31 ++++++++++++-------
- 1 file changed, 19 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/development/python-modules/torchrl/default.nix b/pkgs/development/python-modules/torchrl/default.nix
-index 638f1844eaba..3023380920c7 100644
---- a/pkgs/development/python-modules/torchrl/default.nix
-+++ b/pkgs/development/python-modules/torchrl/default.nix
-@@ -3,13 +3,20 @@
-   buildPythonPackage,
-   pythonOlder,
-   fetchFromGitHub,
-+
-+  # build-system
-   ninja,
-   setuptools,
--  wheel,
-   which,
-+
-+  # dependencies
-   cloudpickle,
-   numpy,
-+  packaging,
-+  tensordict,
-   torch,
-+
-+  # optional-dependencies
-   ale-py,
-   gym,
-   pygame,
-@@ -30,19 +37,20 @@
-   hydra-core,
-   tensorboard,
-   wandb,
--  packaging,
--  tensordict,
-+
-+  # checks
-   imageio,
-   pytest-rerunfailures,
-   pytestCheckHook,
-   pyyaml,
-   scipy,
-+
-   stdenv,
- }:
- 
- buildPythonPackage rec {
-   pname = "torchrl";
--  version = "0.4.0";
-+  version = "0.5.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.8";
-@@ -51,13 +59,12 @@ buildPythonPackage rec {
-     owner = "pytorch";
-     repo = "rl";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-8wSyyErqveP9zZS/UGvWVBYyylu9BuA447GEjXIzBIk=";
-+    hash = "sha256-uDpOdOuHTqKFKspHOpl84kD9adEKZjvO2GnYuL27H5c=";
-   };
- 
-   build-system = [
-     ninja
-     setuptools
--    wheel
-     which
-   ];
- 
-@@ -69,7 +76,7 @@ buildPythonPackage rec {
-     torch
-   ];
- 
--  passthru.optional-dependencies = {
-+  optional-dependencies = {
-     atari = [
-       ale-py
-       gym
-@@ -117,6 +124,7 @@ buildPythonPackage rec {
- 
-   nativeCheckInputs =
-     [
-+      h5py
-       gymnasium
-       imageio
-       pytest-rerunfailures
-@@ -125,9 +133,9 @@ buildPythonPackage rec {
-       scipy
-       torchvision
-     ]
--    ++ passthru.optional-dependencies.atari
--    ++ passthru.optional-dependencies.gym-continuous
--    ++ passthru.optional-dependencies.rendering;
-+    ++ optional-dependencies.atari
-+    ++ optional-dependencies.gym-continuous
-+    ++ optional-dependencies.rendering;
- 
-   disabledTests = [
-     # mujoco.FatalError: an OpenGL platform library has not been loaded into this process, this most likely means that a valid OpenGL context has not been created before mjr_makeContext was called
-@@ -155,7 +163,7 @@ buildPythonPackage rec {
-     "test_distributed_collector_updatepolicy"
-     "test_timeit"
- 
--    # On a 24
-+    # On a 24 threads system
-     # assert torch.get_num_threads() == max(1, init_threads - 3)
-     # AssertionError: assert 23 == 21
-     "test_auto_num_threads"
-@@ -168,6 +176,5 @@ buildPythonPackage rec {
-     license = lib.licenses.mit;
-     maintainers = with lib.maintainers; [ GaetanLepage ];
-     # ~3k tests fail with: RuntimeError: internal error
--    broken = stdenv.isLinux && stdenv.isAarch64;
-   };
- }
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335260
+base-commit: 764056c6d40f0aafd5f8157537341fb7ff3c2eaa

@@ -1,42 +1,44 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "l0b0" <l0b0@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cargo-flamegraph: 0.6.5 -> 0.5.1
-Date: Fri, 16 Aug 2024 08:38:36 +0000
-Message-ID: <335063.patch.4f5b60cf8a82@nixpkgs.nixlore.dev>
-In-Reply-To: <335063@nixpkgs.nixlore.dev>
-References: <335063@nixpkgs.nixlore.dev>
+Subject: Package request: The Dark Aid
+Date: Fri, 16 Aug 2024 08:39:28 +0000
+Message-ID: <335064@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335063/commits/4f5b60cf8a82fcbb9f9ed86f9d5b7d25b26989c3
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335064
+X-GitHub-Login: l0b0
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/tools/rust/cargo-flamegraph/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+**Project description**
 
-diff --git a/pkgs/development/tools/rust/cargo-flamegraph/default.nix b/pkgs/development/tools/rust/cargo-flamegraph/default.nix
-index 4a6d9c3ff39d..04bc626a4f5f 100644
---- a/pkgs/development/tools/rust/cargo-flamegraph/default.nix
-+++ b/pkgs/development/tools/rust/cargo-flamegraph/default.nix
-@@ -4,16 +4,16 @@
- 
- rustPlatform.buildRustPackage rec {
-   pname = "cargo-flamegraph";
--  version = "0.6.5";
-+  version = "0.5.1";
- 
-   src = fetchFromGitHub {
-     owner = "flamegraph-rs";
-     repo = "flamegraph";
-     rev = "v${version}";
--    sha256 = "sha256-VrC3c3a1G8mn9U6txeynsaWOL4HQQk2IOiQqS52iPGo=";
-+    sha256 = "sha256-Q930PIGncUX2Wz3hA1OQu0TEPMfOu2jMpBPbaAVlUMU=";
-   };
- 
--  cargoHash = "sha256-KwpveTiViY+C4A+fE5yeGuT9PXbDyi+YsOc75mX2KdU=";
-+  cargoHash = "sha256-ENL1FeIn9HESyp1VhePr4q7BLCc0SS8NAuHKv1crJE8=";
- 
-   nativeBuildInputs = lib.optionals stdenv.isLinux [ makeWrapper ];
-   buildInputs = lib.optionals stdenv.isDarwin [
+Character generator for the pen and paper role-playing system The Dark Eye version 5.
+
+> Supports the following rule books:
+> 
+>    - Aventuria Almanac
+>    - Aventuria Armory
+>    - Aventuria Bestiary
+>    - Aventuria Compendium
+>    - Magic of Aventuria
+>    - Gods of Aventuria
+>    - Inns & Taverns
+>    - The Warring Kingdoms
+>    - Since 11.5 it is possible to add custom (dis)advantages, special abilities, combat techniques, spells and liturgical chants to a character.
+
+**Metadata**
+
+* homepage URL: https://www.ulisses-ebooks.de/product/309175/The-Dark-Aid
+* source URL: N/A
+* license: closed source
+* platforms: linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335064

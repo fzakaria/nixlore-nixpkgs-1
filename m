@@ -1,15 +1,27 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "AndersonTorres" <AndersonTorres@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] openfga: 1.5.6 -> 1.5.8
-Date: Thu, 15 Aug 2024 23:59:11 +0000
-Message-ID: <331924.merged.1723766351@nixpkgs.nixlore.dev>
-In-Reply-To: <331924@nixpkgs.nixlore.dev>
-References: <331924@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] toml11: 3.7.1 -> 4.2.0
+Date: Fri, 16 Aug 2024 01:50:24 +0000
+Message-ID: <331649.rc1719193279@nixpkgs.nixlore.dev>
+In-Reply-To: <331649.rc1719003218@nixpkgs.nixlore.dev>
+References: <331649@nixpkgs.nixlore.dev> <331649.rc1719003218@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331924
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331649#discussion_r1719193279
+X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b9108673a9c518e9ba774e8a4f894e3777520c31.
+> diff --git a/pkgs/by-name/to/toml11/package.nix b/pkgs/by-name/to/toml11/package.nix
+> @@ -1,25 +1,37 @@
+> [...]
+> +  ninja,
+> +  stdenv,
+>  }:
+>  
+>  stdenv.mkDerivation (finalAttrs: {
+>    pname = "toml11";
+> -  version = "3.7.1";
+> +  version = "4.1.0";
+
+Since some recent decision, parametric changelogs are being avoided, since they are fragile and can break if. e.g. the version is the form `X-unstable-...`.

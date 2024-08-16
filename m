@@ -1,24 +1,40 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "ghost" <ghost@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] deconz: 2.27.6 -> 2.28.0
-Date: Fri, 16 Aug 2024 17:09:41 +0000
-Message-ID: <335068.c2293862310@nixpkgs.nixlore.dev>
-In-Reply-To: <335068@nixpkgs.nixlore.dev>
-References: <335068@nixpkgs.nixlore.dev>
+Subject: Notable icon is broken even after reboot
+Date: Fri, 16 Aug 2024 17:14:47 +0000
+Message-ID: <335160@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335068#issuecomment-2293862310
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335160
+X-GitHub-Login: ghost
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
+### Describe the bug
+Notable icon is broken even after reboot
 
-Please cherry-pick the changes locally and resolve any conflicts.
-```bash
-git fetch origin release-24.05
-git worktree add -d .worktree/backport-335068-to-release-24.05 origin/release-24.05
-cd .worktree/backport-335068-to-release-24.05
-git switch --create backport-335068-to-release-24.05
-git cherry-pick -x 6f8ad7e4d0bcb4e93aced92ebe7a9b45a8150a26
+![Screenshot from 2024-08-16 19-13-15](https://github.com/user-attachments/assets/072d2b09-a418-45e1-be5f-80841cd68204)
+
+
+
+### Notify maintainers
 ```
+Maintainers
+
+This package has no maintainers. If you find it useful, please consider becoming a maintainer!
+```
+
+```
+sudo  nix-shell -p nix-info --run "nix-info -m"
+Place your finger on the fingerprint reader
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.45, NixOS, 24.11 (Vicuna), 24.11pre666839.c3aa7b8938b1`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos"`
+ - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixos`
+```
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335160

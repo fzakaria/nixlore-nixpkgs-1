@@ -1,15 +1,17 @@
-From: "shyim" <shyim@users.noreply.github.com>
+From: "hrenard" <hrenard@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] sqld: 0.17.2 -> 0.22.22
-Date: Wed, 07 Aug 2024 22:03:19 +0000
-Message-ID: <290473.closed.1723068199@nixpkgs.nixlore.dev>
-In-Reply-To: <290473@nixpkgs.nixlore.dev>
-References: <290473@nixpkgs.nixlore.dev>
+Subject: Re: podman: userspace networking DNS broken when network has dns_enabled=true
+Date: Fri, 16 Aug 2024 13:44:05 +0000
+Message-ID: <290281.c2293539730@nixpkgs.nixlore.dev>
+In-Reply-To: <290281@nixpkgs.nixlore.dev>
+References: <290281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/290473
-X-GitHub-Login: shyim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/290281#issuecomment-2293539730
+X-GitHub-Login: hrenard
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+I've hit this issue after enabling `networking.useNetworkd`. I guess aardvark have trouble connecting to systemd's dns server. 
+
+What is your network/dns setup @acuteaura ?

@@ -1,15 +1,23 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "isabelroses" <isabelroses@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] k3s_1_28: 1.28.11+k3s2 -> 1.28.12+k3s1
-Date: Fri, 16 Aug 2024 11:06:15 +0000
-Message-ID: <334630.merged.1723806375@nixpkgs.nixlore.dev>
-In-Reply-To: <334630@nixpkgs.nixlore.dev>
-References: <334630@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandwhich: 0.22.2 -> 0.22.2-unstable-2024-08-13 (fix build)
+Date: Fri, 16 Aug 2024 11:08:14 +0000
+Message-ID: <335036.r2242482449@nixpkgs.nixlore.dev>
+In-Reply-To: <335036@nixpkgs.nixlore.dev>
+References: <335036@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334630
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335036#pullrequestreview-2242482449
+X-GitHub-Login: isabelroses
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as d634a501b1336eea5061a2dd00eb4ffb72801a5e.
+Approved.
+
+Result of `nixpkgs-review pr 335036` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- bandwhich
+
+Reviewed-by: isabelroses <isabelroses@users.noreply.github.com>

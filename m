@@ -1,21 +1,27 @@
-From: "Defelo" <Defelo@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] uiua: 0.11.1 -> 0.12.2
-Date: Fri, 16 Aug 2024 22:48:12 +0000
-Message-ID: <335198.c2294414158@nixpkgs.nixlore.dev>
-In-Reply-To: <335198@nixpkgs.nixlore.dev>
-References: <335198@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/21] home-assistant: 2024.8.1 -> 2024.8.2
+Date: Fri, 16 Aug 2024 22:50:22 +0000
+Message-ID: <335249.rc1720428560@nixpkgs.nixlore.dev>
+In-Reply-To: <335249.patch.2321cc2ee8c0@nixpkgs.nixlore.dev>
+References: <335249@nixpkgs.nixlore.dev> <335249.patch.2321cc2ee8c0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335198#issuecomment-2294414158
-X-GitHub-Login: Defelo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335249#discussion_r1720428560
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335198` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/systembridgeconnector/default.nix b/pkgs/development/python-modules/systembridgeconnector/default.nix
+> @@ -25,15 +25,18 @@ buildPythonPackage rec {
+> [...]
+>    postPatch = ''
+>      substituteInPlace systembridgeconnector/_version.py \
+>        --replace-fail ", dev=0" ""
+>    '';
+>  
+> -  build-system = [ setuptools ];
+> +  build-system = [
+> +    incremental
 
-  3 packages built:
-
-- uiua
-- uiua386
-- vscode-extensions.uiua-lang.uiua-vscode
+I think you'll have to patch out the pinning of incremental in `requirements_setup.txt`.

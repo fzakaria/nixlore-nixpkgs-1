@@ -1,49 +1,76 @@
-From: "iynaix" <iynaix@users.noreply.github.com>
+From: "Lin Xianyi" <iynaix@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] czkawka: fix build with rust 1.80
-Date: Fri, 16 Aug 2024 02:21:30 +0000
-Message-ID: <335000@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] czkawka: fix build with rust 1.80
+Date: Fri, 16 Aug 2024 02:21:31 +0000
+Message-ID: <335000.patch.0cac1639b40e@nixpkgs.nixlore.dev>
+In-Reply-To: <335000@nixpkgs.nixlore.dev>
+References: <335000@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335000/commits/0cac1639b40e824635ddcde123955b4142c7c01f
 X-GitHub-Login: iynaix
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Patches the time crate so it builds on rust 1.80, see #332957
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cz/czkawka/package.nix |  5 +++--
+ pkgs/by-name/cz/czkawka/time.patch  | 28 ++++++++++++++++++++++++++++
+ 2 files changed, 31 insertions(+), 2 deletions(-)
+ create mode 100644 pkgs/by-name/cz/czkawka/time.patch
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335000
-base-commit: df41326957c68f9c9d0fb71333a49130b29f4c55
+diff --git a/pkgs/by-name/cz/czkawka/package.nix b/pkgs/by-name/cz/czkawka/package.nix
+index ca21fc82c875..cc3396125f40 100644
+--- a/pkgs/by-name/cz/czkawka/package.nix
++++ b/pkgs/by-name/cz/czkawka/package.nix
+@@ -28,14 +28,15 @@ let
+     rev = version;
+     hash = "sha256-SOWtLmehh1F8SoDQ+9d7Fyosgzya5ZztCv8IcJZ4J94=";
+   };
+-  cargoHash = "sha256-GOX7V6NLEMP06nMeRZINwcWCaHwK6T3nkRKl4e25DPg=";
++  cargoPatches = [ ./time.patch ];
++  cargoHash = "sha256-cQv8C0P3xizsvnJODkTMJQA98P4nYSCHFT75isJE6es=";
+ 
+   buildRustPackage' = rustPlatform.buildRustPackage.override {
+     stdenv = if stdenv.isDarwin then overrideSDK stdenv "11.0" else stdenv;
+   };
+ in
+ buildRustPackage' {
+-  inherit pname version src cargoHash;
++  inherit pname version src cargoPatches cargoHash;
+ 
+   nativeBuildInputs = [
+     gobject-introspection
+diff --git a/pkgs/by-name/cz/czkawka/time.patch b/pkgs/by-name/cz/czkawka/time.patch
+new file mode 100644
+index 000000000000..0fac8030127e
+--- /dev/null
++++ b/pkgs/by-name/cz/czkawka/time.patch
+@@ -0,0 +1,28 @@
++diff --git a/Cargo.lock b/Cargo.lock
++index 5ae2bd6..e4c6f18 100644
++--- a/Cargo.lock
+++++ b/Cargo.lock
++@@ -5676,9 +5676,9 @@ dependencies = [
++ 
++ [[package]]
++ name = "time"
++-version = "0.3.34"
+++version = "0.3.36"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "c8248b6521bb14bc45b4067159b9b6ad792e2d6d754d6c41fb50e29fefe38749"
+++checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
++ dependencies = [
++  "deranged",
++  "itoa",
++@@ -5699,9 +5699,9 @@ checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
++ 
++ [[package]]
++ name = "time-macros"
++-version = "0.2.17"
+++version = "0.2.18"
++ source = "registry+https://github.com/rust-lang/crates.io-index"
++-checksum = "7ba3a3ef41e6672a2f0f001392bb5dcd3ff0a9992d618ca761a11c3121547774"
+++checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
++ dependencies = [
++  "num-conv",
++  "time-core",

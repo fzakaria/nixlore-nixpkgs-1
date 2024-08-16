@@ -1,78 +1,29 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "HaskellHegemonie" <HaskellHegemonie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.aioquic: 1.1.0 -> 1.2.0
-Date: Fri, 16 Aug 2024 22:22:36 +0000
-Message-ID: <335216.c2294388729@nixpkgs.nixlore.dev>
-In-Reply-To: <335216@nixpkgs.nixlore.dev>
-References: <335216@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] bato: init at 0.1.7
+Date: Fri, 16 Aug 2024 22:27:50 +0000
+Message-ID: <335246.rc1720416253@nixpkgs.nixlore.dev>
+In-Reply-To: <335246.rc1720400355@nixpkgs.nixlore.dev>
+References: <335246@nixpkgs.nixlore.dev> <335246.rc1720400355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335216#issuecomment-2294388729
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335246#discussion_r1720416253
+X-GitHub-Login: HaskellHegemonie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335216` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/by-name/ba/bato/package.nix b/pkgs/by-name/ba/bato/package.nix
+> @@ -0,0 +1,38 @@
+> [...]
+> +  buildInputs = with pkgs; [ libnotify ];
+> +
+> +  meta = with lib; {
+> +    description = "Small program to send battery notifications";
+> +    homepage = "https://github.com/doums/bato";
+> +    changelog = "https://github.com/doums/bato/releases/tag/v0.1.7";
+> +    license = with licenses; [ mpl20 ];
+> +    maintainers = [ ];
 
-  60 packages built:
-
-- dyndnsc
-- dyndnsc.dist
-- mitmproxy (python312Packages.mitmproxy)
-- mitmproxy.dist (python312Packages.mitmproxy.dist)
-- mitmproxy2swagger
-- mitmproxy2swagger.dist
-- python311Packages.aioquic
-- python311Packages.aioquic.dist
-- python311Packages.cloudevents
-- python311Packages.cloudevents.dist
-- python311Packages.elastic-apm
-- python311Packages.elastic-apm.dist
-- python311Packages.entrance
-- python311Packages.entrance-with-router-features
-- python311Packages.entrance-with-router-features.dist
-- python311Packages.entrance.dist
-- python311Packages.json-logging
-- python311Packages.json-logging.dist
-- python311Packages.kserve
-- python311Packages.kserve.dist
-- python311Packages.mitmproxy
-- python311Packages.mitmproxy.dist
-- python311Packages.sanic
-- python311Packages.sanic-auth
-- python311Packages.sanic-auth.dist
-- python311Packages.sanic-testing
-- python311Packages.sanic-testing.dist
-- python311Packages.sanic-testing.testsout
-- python311Packages.sanic.dist
-- python311Packages.slack-bolt
-- python311Packages.slack-bolt.dist
-- python311Packages.strawberry-graphql
-- python311Packages.strawberry-graphql.dist
-- python312Packages.aioquic
-- python312Packages.aioquic.dist
-- python312Packages.cloudevents
-- python312Packages.cloudevents.dist
-- python312Packages.elastic-apm
-- python312Packages.elastic-apm.dist
-- python312Packages.entrance
-- python312Packages.entrance-with-router-features
-- python312Packages.entrance-with-router-features.dist
-- python312Packages.entrance.dist
-- python312Packages.json-logging
-- python312Packages.json-logging.dist
-- python312Packages.kserve
-- python312Packages.kserve.dist
-- python312Packages.sanic
-- python312Packages.sanic-auth
-- python312Packages.sanic-auth.dist
-- python312Packages.sanic-testing
-- python312Packages.sanic-testing.dist
-- python312Packages.sanic-testing.testsout
-- python312Packages.sanic.dist
-- python312Packages.slack-bolt
-- python312Packages.slack-bolt.dist
-- python312Packages.strawberry-graphql
-- python312Packages.strawberry-graphql.dist
-- wapiti
-- wapiti.dist
+I don't plan on maintaining it
+But I can take care of it for 1-2 release cycles, I guess
+shouldn't recieve much updates

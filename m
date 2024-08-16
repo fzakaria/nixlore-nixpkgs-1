@@ -1,27 +1,17 @@
-From: "matko" <matko@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gperftools: split output
-Date: Fri, 16 Aug 2024 12:36:17 +0000
-Message-ID: <334825.rc1719786492@nixpkgs.nixlore.dev>
-In-Reply-To: <334825.rc1719567723@nixpkgs.nixlore.dev>
-References: <334825@nixpkgs.nixlore.dev> <334825.rc1719567723@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.resend: 2.3.0 -> 2.4.0
+Date: Fri, 16 Aug 2024 12:37:10 +0000
+Message-ID: <334936.r2242624039@nixpkgs.nixlore.dev>
+In-Reply-To: <334936@nixpkgs.nixlore.dev>
+References: <334936@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334825#discussion_r1719786492
-X-GitHub-Login: matko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334936#pullrequestreview-2242624039
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
-> @@ -51,6 +51,26 @@ stdenv.mkDerivation rec {
-> [...]
-> +mkdir -p $static/lib
-> +mv $lib/lib/*.a $static/lib/
-> +mv $lib/lib/libtcmalloc_minimal.* $tcmalloc_minimal/lib/
-> +
-> +# Ensure that metadata files know about new locations
-> +substituteInPlace $dev/lib/pkgconfig/libtcmalloc_minimal.pc --replace-fail $lib $tcmalloc_minimal
-> +substituteInPlace $tcmalloc_minimal/lib/libtcmalloc_minimal.la --replace-fail $lib $tcmalloc_minimal
-> +'';
+Approved.
 
-I'm rather new to this and I am unsure what the proper formatting is supposed to be. Searching got me some discourse topics and archived git repos but nothing concrete or authoritative. I'm probably just missing it. Could you point me to the formatting rules?
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

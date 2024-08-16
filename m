@@ -1,86 +1,56 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] mindustry: remove with statements
-Date: Fri, 16 Aug 2024 21:30:09 +0000
-Message-ID: <335232.patch.96d895f6a9ea@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] simutrans: remove with statements
+Date: Fri, 16 Aug 2024 21:30:10 +0000
+Message-ID: <335232.patch.8910fea8d216@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/96d895f6a9eafa843c343090e953d4945ff20d61
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/8910fea8d216e9aaab508da6996362263981a96b
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/games/mindustry/default.nix | 22 +++++++++++-----------
- 1 file changed, 11 insertions(+), 11 deletions(-)
+ pkgs/games/simutrans/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-diff --git a/pkgs/games/mindustry/default.nix b/pkgs/games/mindustry/default.nix
-index 7e739b2a8c0f..789b2bca65a5 100644
---- a/pkgs/games/mindustry/default.nix
-+++ b/pkgs/games/mindustry/default.nix
-@@ -162,9 +162,9 @@ stdenv.mkDerivation {
+diff --git a/pkgs/games/simutrans/default.nix b/pkgs/games/simutrans/default.nix
+index 0a4ec4f326eb..6a48c5a2caeb 100644
+--- a/pkgs/games/simutrans/default.nix
++++ b/pkgs/games/simutrans/default.nix
+@@ -6,9 +6,9 @@ let
+   # Choose your "paksets" of objects, images, text, music, etc.
+   paksets = config.simutrans.paksets or "pak64 pak64.japan pak128 pak128.britain pak128.german";
  
-   gradleFlags = [ "-Pbuildversion=${buildVersion}" "-Dorg.gradle.java.home=${jdk}" ];
+-  result = with lib; withPaks (
+-    if paksets == "*" then attrValues pakSpec # taking all
+-      else map (name: pakSpec.${name}) (splitString " " paksets)
++  result = withPaks (
++    if paksets == "*" then lib.attrValues pakSpec # taking all
++      else map (name: pakSpec.${name}) (lib.splitString " " paksets)
+   );
  
--  buildPhase = with lib; optionalString enableServer ''
-+  buildPhase = lib.optionalString enableServer ''
-     gradle server:dist
--  '' + optionalString enableClient ''
-+  '' + lib.optionalString enableClient ''
-     pushd ../Arc
-     gradle jnigenBuild
-     gradle jnigenJarNativesDesktop
-@@ -181,7 +181,7 @@ stdenv.mkDerivation {
-     gradle desktop:dist
-   '';
- 
--  installPhase = with lib; let
-+  installPhase = let
-     installClient = ''
-       install -Dm644 desktop/build/libs/Mindustry.jar $out/share/mindustry.jar
-       mkdir -p $out/bin
-@@ -189,7 +189,7 @@ stdenv.mkDerivation {
-         --add-flags "-jar $out/share/mindustry.jar" \
-         ${lib.optionalString stdenv.isLinux "--suffix PATH : ${lib.makeBinPath [zenity]}"} \
-         --suffix LD_LIBRARY_PATH : ${lib.makeLibraryPath [libpulseaudio alsa-lib libjack2]} \
--        --set ALSA_PLUGIN_DIR ${alsa-plugins}/lib/alsa-lib/'' + optionalString enableWayland '' \
-+        --set ALSA_PLUGIN_DIR ${alsa-plugins}/lib/alsa-lib/'' + lib.optionalString enableWayland '' \
-         --set SDL_VIDEODRIVER wayland \
-         --set SDL_VIDEO_WAYLAND_WMCLASS Mindustry
-       '' + ''
-@@ -214,8 +214,8 @@ stdenv.mkDerivation {
+   ver1 = "121";
+@@ -152,7 +152,7 @@ let
+       mv build/default/sim $out/bin/simutrans
      '';
-   in ''
-     runHook preInstall
--  '' + optionalString enableClient installClient
--     + optionalString enableServer installServer
-+  '' + lib.optionalString enableClient installClient
-+     + lib.optionalString enableServer installServer
-      + ''
-     runHook postInstall
-   '';
-@@ -228,17 +228,17 @@ stdenv.mkDerivation {
  
-   passthru.tests.nixosTest = nixosTests.mindustry;
+-    meta = with lib; {
++    meta = {
+       description = "Simulation game in which the player strives to run a successful transport system";
+       mainProgram = "simutrans";
+       longDescription = ''
+@@ -163,9 +163,9 @@ let
+       '';
  
--  meta = with lib; {
-+  meta = {
-     homepage = "https://mindustrygame.github.io/";
-     downloadPage = "https://github.com/Anuken/Mindustry/releases";
-     description = "Sandbox tower defense game";
--    sourceProvenance = with sourceTypes; [
-+    sourceProvenance = with lib.sourceTypes; [
-       fromSource
-       binaryBytecode  # deps
-     ];
--    license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ chkno fgaz thekostins ];
--    platforms = platforms.all;
-+    license = lib.licenses.gpl3Plus;
-+    maintainers = with lib.maintainers; [ chkno fgaz thekostins ];
-+    platforms = lib.platforms.all;
-     # TODO alsa-lib is linux-only, figure out what dependencies are required on Darwin
-     broken = enableClient && stdenv.isDarwin;
+       homepage = "http://www.simutrans.com/";
+-      license = with licenses; [ artistic1 gpl1Plus ];
++      license = with lib.licenses; [ artistic1 gpl1Plus ];
+       maintainers = [ ];
+-      platforms = with platforms; linux; # TODO: ++ darwin;
++      platforms = lib.platforms.linux; # TODO: ++ darwin;
+     };
    };
+ 

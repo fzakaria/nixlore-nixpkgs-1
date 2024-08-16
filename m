@@ -1,17 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] calibre: fix darwin build
-Date: Fri, 16 Aug 2024 07:03:34 +0000
-Message-ID: <324666.c2292942550@nixpkgs.nixlore.dev>
-In-Reply-To: <324666@nixpkgs.nixlore.dev>
-References: <324666@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] flutterPackages-source: disable old version sources, fix update hashes
+Date: Fri, 16 Aug 2024 16:04:15 +0000
+Message-ID: <324717.merged.1723824255@nixpkgs.nixlore.dev>
+In-Reply-To: <324717@nixpkgs.nixlore.dev>
+References: <324717@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324666#issuecomment-2292942550
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324717
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Fixed nixfmt complaints in apsw.
-
-I don't think its fixed. Did you use the right formatter?
+Merged into master as bc927415b419a6eba2c12da6dfbf5aa5ab738923.

@@ -1,17 +1,17 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "Kommynct" <Kommynct@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pbxproj: init at 4.2.1
-Date: Fri, 16 Aug 2024 20:49:40 +0000
-Message-ID: <335001.c2294227754@nixpkgs.nixlore.dev>
-In-Reply-To: <335001@nixpkgs.nixlore.dev>
-References: <335001@nixpkgs.nixlore.dev>
+Subject: Re: Package request: gtk3-classic
+Date: Fri, 16 Aug 2024 21:17:11 +0000
+Message-ID: <334803.c2294326273@nixpkgs.nixlore.dev>
+In-Reply-To: <334803@nixpkgs.nixlore.dev>
+References: <334803@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335001#issuecomment-2294227754
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334803#issuecomment-2294326273
+X-GitHub-Login: Kommynct
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ilaumjd you could have kept it in same PR. Separate PR's is also fine. but now, in this PR  you will need to remove unnecessary commits.
+It should be an option you pick as an alternative to gtk3, in arch it does conflict, how arch does it might be enlightening
 
-there are many ways of achieving this, maybe simplest is to do `git reset` to commit before your changes and them re do commit
+https://aur.archlinux.org/packages/gtk3-classic

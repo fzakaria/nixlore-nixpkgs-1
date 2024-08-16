@@ -1,33 +1,42 @@
 From: "seth" <getchoo@tuta.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/8] llvmPackages_18.compiler-rt: fix building on windows
-Date: Fri, 16 Aug 2024 09:09:07 +0000
-Message-ID: <335067.patch.ad338630ff2b@nixpkgs.nixlore.dev>
+Subject: [PATCH 8/8] llvmPackages_18.libcxx: fix building on windows
+Date: Fri, 16 Aug 2024 09:09:08 +0000
+Message-ID: <335067.patch.fb917de147f9@nixpkgs.nixlore.dev>
 In-Reply-To: <335067@nixpkgs.nixlore.dev>
 References: <335067@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335067/commits/ad338630ff2b316aa296c1722451e5d8b9b8b151
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335067/commits/fb917de147f9db59ca0ec55d69e5ba83f1c1401f
 X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/compilers/llvm/common/compiler-rt/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ pkgs/development/compilers/llvm/common/libcxx/default.nix | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
 
-diff --git a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-index 9c634650dff2..241fad158c3c 100644
---- a/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-+++ b/pkgs/development/compilers/llvm/common/compiler-rt/default.nix
-@@ -41,8 +41,8 @@ let
-   # use clean up the `cmakeFlags` rats nest below.
-   haveLibcxx = stdenv.cc.libcxx != null;
-   isDarwinStatic = stdenv.hostPlatform.isDarwin && stdenv.hostPlatform.isStatic && lib.versionAtLeast release_version "16";
--  inherit (stdenv.hostPlatform) isMusl isAarch64;
--  noSanitizers = !haveLibc || bareMetal || isMusl || isDarwinStatic;
-+  inherit (stdenv.hostPlatform) isMusl isAarch64 isWindows;
-+  noSanitizers = !haveLibc || bareMetal || isMusl || isDarwinStatic || isWindows;
+diff --git a/pkgs/development/compilers/llvm/common/libcxx/default.nix b/pkgs/development/compilers/llvm/common/libcxx/default.nix
+index 17c687f88394..d4b727bd50d2 100644
+--- a/pkgs/development/compilers/llvm/common/libcxx/default.nix
++++ b/pkgs/development/compilers/llvm/common/libcxx/default.nix
+@@ -61,7 +61,8 @@ let
+   ]) ++ lib.optionals stdenv.hostPlatform.isWasm [
+     "-DLIBCXXABI_ENABLE_THREADS=OFF"
+     "-DLIBCXXABI_ENABLE_EXCEPTIONS=OFF"
+-  ] ++ lib.optionals (!enableShared) [
++  ] ++ lib.optionals (!enableShared || stdenv.hostPlatform.isWindows) [
++    # Required on Windows due to https://github.com/llvm/llvm-project/issues/55245
+     "-DLIBCXXABI_ENABLE_SHARED=OFF"
+   ];
  
-   baseName = "compiler-rt";
-   pname = baseName + lib.optionalString (haveLibc) "-libc";
+@@ -91,6 +92,9 @@ let
+     "-DLIBCXX_ENABLE_THREADS=OFF"
+     "-DLIBCXX_ENABLE_FILESYSTEM=OFF"
+     "-DLIBCXX_ENABLE_EXCEPTIONS=OFF"
++  ] ++ lib.optionals stdenv.hostPlatform.isWindows [
++    # https://github.com/llvm/llvm-project/issues/55245
++    "-DLIBCXX_ENABLE_STATIC_ABI_LIBRARY=ON"
+   ] ++ lib.optionals (!enableShared) [
+     "-DLIBCXX_ENABLE_SHARED=OFF"
+   ] ++ lib.optionals (cxxabi != null && cxxabi.libName == "cxxrt") [

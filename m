@@ -1,21 +1,23 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "gador" <gador@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] calibre: fix darwin build
-Date: Fri, 16 Aug 2024 17:08:16 +0000
-Message-ID: <324666.c2293860497@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 17:41:25 +0000
+Message-ID: <324666.rc1720132387@nixpkgs.nixlore.dev>
 In-Reply-To: <324666@nixpkgs.nixlore.dev>
 References: <324666@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324666#issuecomment-2293860497
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324666#discussion_r1720132387
+X-GitHub-Login: gador
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> > Fixed nixfmt complaints in apsw.
-> 
-> I don't think its fixed. Did you use the right formatter?
+> diff --git a/pkgs/development/python-modules/apsw/default.nix b/pkgs/development/python-modules/apsw/default.nix
+> @@ -38,7 +39,7 @@ buildPythonPackage rec {
+>      "testVFSWithWAL"
+>      # no lines in errout.txt
+>      "testWriteUnraisable"
+> -  ];
+> +  ] ++ lib.optionals stdenv.isDarwin [ "testzzForkChecker" ];
 
-I was using `nixfmt` package version 0.6.0 that I installed manually.
-
-Now I ran it from inside `nix-shell`. It should be ok.
+It is weird that this test starts to fail now. Two days ago in #334484 `apsw` didn't have any issues for `aarch64-darwin`..

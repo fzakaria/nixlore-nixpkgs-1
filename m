@@ -1,47 +1,50 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] elasticsearch-curator: 8.0.15 -> 8.0.16
-Date: Fri, 16 Aug 2024 22:28:50 +0000
-Message-ID: <335258.patch.30d5ef6576c0@nixpkgs.nixlore.dev>
-In-Reply-To: <335258@nixpkgs.nixlore.dev>
-References: <335258@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] python312Packages.torchrl: 0.4.0 -> 0.5.0
+Date: Fri, 16 Aug 2024 22:32:20 +0000
+Message-ID: <335259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335258/commits/30d5ef6576c0f285ec027ff9b2a7cb9b93ad67c1
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335259
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/elastic/curator/compare/refs/tags/v8.0.15...v8.0.16
+## Description of changes
 
-Changelog: https://github.com/elastic/curator/releases/tag/v8.0.16
+- **python312Packages.tensordict: 0.4.0 -> 0.5.0** (https://github.com/pytorch/tensordict/releases/tag/v0.5.0)
+- **python312Packages.torchrl: 0.4.0 -> 0.5.0** (https://github.com/pytorch/rl/releases/tag/v0.5.0)
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
- pkgs/by-name/el/elasticsearch-curator/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/by-name/el/elasticsearch-curator/package.nix b/pkgs/by-name/el/elasticsearch-curator/package.nix
-index 6a142aeb1ac5..cb91f3edfb6f 100644
---- a/pkgs/by-name/el/elasticsearch-curator/package.nix
-+++ b/pkgs/by-name/el/elasticsearch-curator/package.nix
-@@ -9,16 +9,18 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "elasticsearch-curator";
--  version = "8.0.15";
--  format = "pyproject";
-+  version = "8.0.16";
-+  pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "elastic";
-     repo = "curator";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-pW928jT9oL76RJuJgH7nhCvgWPzXixzqBKVYsaJy9xw=";
-+    hash = "sha256-nSBsLzem+eZBM0ebhW1Omh+pYYPYdly/VraM89iJe3E=";
-   };
- 
-+  pythonRelaxDeps = [ "es-client" ];
-+
-   build-system = with python3.pkgs; [ hatchling ];
- 
-   dependencies = with python3.pkgs; [
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335259
+base-commit: 6c8ea93c96ce76d7160c2eafbd88611bf34e2db1

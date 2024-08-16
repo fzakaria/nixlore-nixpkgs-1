@@ -1,22 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot_4: add wayland support
-Date: Fri, 16 Aug 2024 14:18:03 +0000
-Message-ID: <335099.rc1719908304@nixpkgs.nixlore.dev>
-In-Reply-To: <335099.patch.e33ab01f8dc8@nixpkgs.nixlore.dev>
-References: <335099@nixpkgs.nixlore.dev> <335099.patch.e33ab01f8dc8@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] angie: 1.6.1 -> 1.6.2
+Date: Fri, 16 Aug 2024 14:19:09 +0000
+Message-ID: <335128.r2242828339@nixpkgs.nixlore.dev>
+In-Reply-To: <335128@nixpkgs.nixlore.dev>
+References: <335128@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335099#discussion_r1719908304
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335128#pullrequestreview-2242828339
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/go/godot_4/package.nix b/pkgs/by-name/go/godot_4/package.nix
-> @@ -34,13 +36,13 @@
->    withTarget ? "editor",
->    withTouch ? true,
->    withUdev ? true,
-> +  withWayland ? true,
+Approved.
 
-It should be false. Current package is for X11. Wayland is the new addition.
+Reviewed-by: drupol <drupol@users.noreply.github.com>

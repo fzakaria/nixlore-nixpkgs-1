@@ -1,47 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "tomberek" <tomberek@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] mattermost: 9.5.6 -> 9.5.8
-Date: Fri, 16 Aug 2024 06:17:07 +0000
-Message-ID: <335034.patch.749f1c216470@nixpkgs.nixlore.dev>
-In-Reply-To: <335034@nixpkgs.nixlore.dev>
-References: <335034@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cyrus_sasl: fix building with llvm
+Date: Fri, 16 Aug 2024 06:17:13 +0000
+Message-ID: <334780.merged.1723789033@nixpkgs.nixlore.dev>
+In-Reply-To: <334780@nixpkgs.nixlore.dev>
+References: <334780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335034/commits/749f1c21647072ec9985cf528607a06e89bc95de
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334780
+X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/servers/mattermost/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/pkgs/servers/mattermost/default.nix b/pkgs/servers/mattermost/default.nix
-index 786b0e294739..666e812a691b 100644
---- a/pkgs/servers/mattermost/default.nix
-+++ b/pkgs/servers/mattermost/default.nix
-@@ -12,13 +12,13 @@ buildGoModule rec {
-   # See https://docs.mattermost.com/upgrade/extended-support-release.html
-   # When a new ESR version is available (e.g. 8.1.x -> 9.5.x), update
-   # the version regex in passthru.updateScript as well.
--  version = "9.5.6";
-+  version = "9.5.8";
- 
-   src = fetchFromGitHub {
-     owner = "mattermost";
-     repo = "mattermost";
-     rev = "v${version}";
--    hash = "sha256-bLnvbduP6h9o82BQUNh9MyFpW/Cbl6c5o9hrPV0Z8+0=";
-+    hash = "sha256-WK3O1t2mMqftH8EB12g1/xzQnnmJxSsBjaGrRk0Hypw=";
-   };
- 
-   # Needed because buildGoModule does not support go workspaces yet.
-@@ -34,7 +34,7 @@ buildGoModule rec {
- 
-   webapp = fetchurl {
-     url = "https://releases.mattermost.com/${version}/mattermost-${version}-linux-amd64.tar.gz";
--    hash = "sha256-ZlvO/7kdMopIHBDdFp6wSQCR+NobGdDC6PcVd1iG16E=";
-+    hash = "sha256-gUp/Y0hI3oZkyTnEvyNXtHtPx77MC5zz+Z4b0FdrsqM=";
-   };
- 
-   # Makes nix-update-script pick up the fetchurl for the webapp.
+Merged into master as 76404a9978fbd9ed8e3268c707adadf3cb22bd64.

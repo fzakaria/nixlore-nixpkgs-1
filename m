@@ -1,15 +1,24 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Pandapip1" <Pandapip1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/13] gaphor: 2.8.2 -> 2.26.0
-Date: Fri, 16 Aug 2024 18:59:57 +0000
-Message-ID: <316688.r2243375145@nixpkgs.nixlore.dev>
-In-Reply-To: <316688@nixpkgs.nixlore.dev>
-References: <316688@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] wivrn: init at 0.19
+Date: Fri, 16 Aug 2024 21:51:25 +0000
+Message-ID: <316975.c2294359653@nixpkgs.nixlore.dev>
+In-Reply-To: <316975@nixpkgs.nixlore.dev>
+References: <316975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316688#pullrequestreview-2243375145
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/316975#issuecomment-2294359653
+X-GitHub-Login: Pandapip1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reminder: one commit per package
+Result of `nixpkgs-review pr 316975` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages blacklisted:
+
+- nixos-install-tools
+- tests.nixos-functions.nixos-test
+
+  1 package failed to build:
+
+- wivrn

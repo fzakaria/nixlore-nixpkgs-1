@@ -1,54 +1,93 @@
-From: "uninsane" <uninsane@users.noreply.github.com>
+From: "Colin" <colin@uninsane.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] baresip: enable gtk, gst, pipewire modules + cleanup
-Date: Fri, 16 Aug 2024 10:01:25 +0000
-Message-ID: <335075@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] baresip: assert that all expected modules were compiled
+Date: Fri, 16 Aug 2024 10:01:26 +0000
+Message-ID: <335075.patch.03ce8558c7ed@nixpkgs.nixlore.dev>
+In-Reply-To: <335075@nixpkgs.nixlore.dev>
+References: <335075@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335075
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335075/commits/03ce8558c7ed6408a16544d342cfcddfacde4673
 X-GitHub-Login: uninsane
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-this may be easiest reviewed commit-by-commit to filter out the formatting changes.
-
-## Description of changes
-- baresip build process has changed over time such that we silently stopped shipping the gtk and gstreamer modules.
-  re-enable these, and add a `postInstallCheck` to guard against this type of scenario in the future.
-- remove dead make/cmake flags, also a result of the upstream build system changes.
-
-for reference, [here's](https://github.com/baresip/baresip/pull/2354/) the mega-commit which removed the `USE_*` and `LIBRE*` make flags.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ba/baresip/package.nix | 64 +++++++++++++++++++++++++++++
+ 1 file changed, 64 insertions(+)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335075
-base-commit: 752842bfa4a82305684ea30ddd8aa0b3f41f9107
+diff --git a/pkgs/by-name/ba/baresip/package.nix b/pkgs/by-name/ba/baresip/package.nix
+index 866958347f19..3161deb039e4 100644
+--- a/pkgs/by-name/ba/baresip/package.nix
++++ b/pkgs/by-name/ba/baresip/package.nix
+@@ -123,6 +123,70 @@ stdenv.mkDerivation rec {
+     -DHAVE_INTTYPES_H -D__GLIBC__
+     -D__need_timeval -D__need_timespec -D__need_time_t '';
+ 
++  doInstallCheck = true;
++  # CMake feature detection is prone to breakage between upgrades:
++  # spot-check that the optional modules we care about were compiled
++  postInstallCheck = lib.concatMapStringsSep "\n" (m: "test -x $out/lib/baresip/modules/${m}.so") [
++    "account"
++    "alsa"
++    "aubridge"
++    "auconv"
++    "aufile"
++    "auresamp"
++    "ausine"
++    "avcodec"
++    "avfilter"
++    "avformat"
++    "cons"
++    "contact"
++    "ctrl_dbus"
++    "ctrl_tcp"
++    "debug_cmd"
++    "dtls_srtp"
++    "ebuacip"
++    "echo"
++    "evdev"
++    "fakevideo"
++    "g711"
++    "g722"
++    "g726"
++    "httpd"
++    "httpreq"
++    "ice"
++    "l16"
++    "menu"
++    "mixausrc"
++    "mixminus"
++    "multicast"
++    "mwi"
++    "natpmp"
++    "netroam"
++    "pcp"
++    "plc"
++    "portaudio"
++    "presence"
++    "rtcpsummary"
++    "sdl"
++    "selfview"
++    "serreg"
++    "snapshot"
++    "sndfile"
++    "srtp"
++    "stdio"
++    "stun"
++    "swscale"
++    "syslog"
++    "turn"
++    "uuid"
++    "v4l2"
++    "vidbridge"
++    "vidinfo"
++    "vp8"
++    "vp9"
++    "vumeter"
++    "x11"
++  ];
++
+   meta = {
+     description = "Modular SIP User-Agent with audio and video support";
+     homepage = "https://github.com/baresip/baresip";

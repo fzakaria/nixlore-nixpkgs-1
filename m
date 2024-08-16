@@ -1,21 +1,15 @@
-From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Package request: YARG
-Date: Fri, 16 Aug 2024 19:42:00 +0000
-Message-ID: <334960.c2294105194@nixpkgs.nixlore.dev>
-In-Reply-To: <334960@nixpkgs.nixlore.dev>
-References: <334960@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.meshtastic: 2.3.11 -> 2.3.15
+Date: Fri, 16 Aug 2024 19:45:50 +0000
+Message-ID: <334795.merged.1723837550@nixpkgs.nixlore.dev>
+In-Reply-To: <334795@nixpkgs.nixlore.dev>
+References: <334795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334960#issuecomment-2294105194
-X-GitHub-Login: kira-bruneau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334795
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I got the patched binary working here: https://gitlab.com/kira-bruneau/nur-packages/-/blob/bec4c163c7aa1d9f3f8ad11eaed8f27454d26b21/pkgs/by-name/ya/yarg/package.nix
-
-```
-nix run gitlab:kira-bruneau/nur-packages/yarg#yarg
-```
-
-I just wanted to try it out a bit before submitting a PR here - I just need to find that guitar and make sure it still works :sweat_smile:
+Merged into master as d431fccfffe9c26aee5e36ab03d7ff2d686161d8.

@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] maccy: 0.28.0 -> 0.31.0
-Date: Fri, 16 Aug 2024 02:04:19 +0000
-Message-ID: <323636.merged.1723773859@nixpkgs.nixlore.dev>
-In-Reply-To: <323636@nixpkgs.nixlore.dev>
-References: <323636@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/zerotierone: clean up local.conf symlinks unconditionally
+Date: Fri, 16 Aug 2024 07:35:36 +0000
+Message-ID: <323785.merged.1723793736@nixpkgs.nixlore.dev>
+In-Reply-To: <323785@nixpkgs.nixlore.dev>
+References: <323785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323636
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/323785
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 96973a69f3545bb51eb97cbd4cb7850770b036ac.
+Merged into master as d9e8fc4b72c3c0d4d43c46dbe9834211d25f7ad9.

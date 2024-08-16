@@ -1,17 +1,15 @@
-From: "zzzsyyy" <zzzsyyy@users.noreply.github.com>
+From: "uzytkownik" <uzytkownik@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] linux_xanmod, linux_xanmod_latest: 2024-08-14
-Date: Fri, 16 Aug 2024 01:48:37 +0000
-Message-ID: <334679.r2241630148@nixpkgs.nixlore.dev>
-In-Reply-To: <334679@nixpkgs.nixlore.dev>
-References: <334679@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Update kicad-unstable version
+Date: Fri, 16 Aug 2024 01:52:38 +0000
+Message-ID: <334877.c2292588405@nixpkgs.nixlore.dev>
+In-Reply-To: <334877@nixpkgs.nixlore.dev>
+References: <334877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334679#pullrequestreview-2241630148
-X-GitHub-Login: zzzsyyy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334877#issuecomment-2292588405
+X-GitHub-Login: uzytkownik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: zzzsyyy <zzzsyyy@users.noreply.github.com>
+I requested it in issue #327181 BTW. You may want to close this one as duplicate.

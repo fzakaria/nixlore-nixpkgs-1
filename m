@@ -1,24 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "PhenixDragyn" <PhenixDragyn@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacs: make melpaBuild accept recipe content as a string
-Date: Fri, 16 Aug 2024 23:14:26 +0000
-Message-ID: <334955.rc1720449821@nixpkgs.nixlore.dev>
-In-Reply-To: <334955.rc1719186434@nixpkgs.nixlore.dev>
-References: <334955@nixpkgs.nixlore.dev> <334955.rc1719186434@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph 18.2.4 (via python3.11-cryptography 40.0.1)
+Date: Fri, 16 Aug 2024 23:24:45 +0000
+Message-ID: <334843.c2294441249@nixpkgs.nixlore.dev>
+In-Reply-To: <334843@nixpkgs.nixlore.dev>
+References: <334843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334955#discussion_r1720449821
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334843#issuecomment-2294441249
+X-GitHub-Login: PhenixDragyn
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/build-support/melpa.nix b/pkgs/applications/editors/emacs/build-support/melpa.nix
-> @@ -98,9 +97,21 @@ libBuildHelper.extendMkDerivation' genericBuild (finalAttrs:
->  
->    preUnpack = ''
->      mkdir -p "$NIX_BUILD_TOP/recipes"
-> -    if [ -n "$recipe" ]; then
-> -      cp "$recipe" "$NIX_BUILD_TOP/recipes/$ename"
-> +    recipeFile="$NIX_BUILD_TOP/recipes/$ename"
-
-I guess not using a derivation increases performances a bit.  To benchmark that, someone needs to make generated melpa packages use recipe content string first.
+Trying to build samba4Full and it errors on the same package.   Just for any info for anyone.

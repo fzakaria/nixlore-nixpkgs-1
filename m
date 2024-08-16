@@ -1,49 +1,27 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.fastcore: 1.6.8 -> 1.7.0
-Date: Fri, 16 Aug 2024 19:53:32 +0000
-Message-ID: <334787.c2294138157@nixpkgs.nixlore.dev>
-In-Reply-To: <334787@nixpkgs.nixlore.dev>
-References: <334787@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] python3Packages.speechrecognition: add optional dependencies and devendor dependencies
+Date: Fri, 16 Aug 2024 19:55:50 +0000
+Message-ID: <334707.rc1720292038@nixpkgs.nixlore.dev>
+In-Reply-To: <334707.patch.07544dd438da@nixpkgs.nixlore.dev>
+References: <334707@nixpkgs.nixlore.dev> <334707.patch.07544dd438da@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334787#issuecomment-2294138157
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334707#discussion_r1720292038
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334787` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/development/python-modules/speechrecognition/default.nix b/pkgs/development/python-modules/speechrecognition/default.nix
+> @@ -2,14 +2,20 @@
+> [...]
+> +  openai-whisper,
+> +  openai,
+> +  flac,
+> +  pyaudio,
+> +  google-cloud-speech,
+> +  boto3,
+> +  tensorflow,
+> +  pocketsphinx,
 
-  4 packages marked as broken and skipped:
-
-- python311Packages.openllm
-- python311Packages.openllm.dist
-- python312Packages.openllm
-- python312Packages.openllm.dist
-
-  24 packages built:
-
-- ghdorker
-- ghdorker.dist
-- python311Packages.execnb
-- python311Packages.execnb.dist
-- python311Packages.fastai
-- python311Packages.fastai.dist
-- python311Packages.fastcore
-- python311Packages.fastcore.dist
-- python311Packages.fastdownload
-- python311Packages.fastdownload.dist
-- python311Packages.ghapi
-- python311Packages.ghapi.dist
-- python311Packages.nbdev
-- python311Packages.nbdev.dist
-- python312Packages.execnb
-- python312Packages.execnb.dist
-- python312Packages.fastcore
-- python312Packages.fastcore.dist
-- python312Packages.fastdownload
-- python312Packages.fastdownload.dist
-- python312Packages.ghapi
-- python312Packages.ghapi.dist
-- python312Packages.nbdev
-- python312Packages.nbdev.dist
+Please keep the inputs alphabetically sorted with `lib` on the top.

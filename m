@@ -1,34 +1,32 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 017/100] sweethome3d: remove with statements
-Date: Fri, 16 Aug 2024 21:29:05 +0000
-Message-ID: <335232.patch.141978912008@nixpkgs.nixlore.dev>
+Subject: [PATCH 018/100] workrave: remove with statements
+Date: Fri, 16 Aug 2024 21:29:06 +0000
+Message-ID: <335232.patch.929615b55cec@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/141978912008dabb4d7a53a67361d12766210890
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/929615b55cecd4475ee12851f53faf6b896aaca9
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/misc/sweethome3d/editors.nix | 5 +----
- 1 file changed, 1 insertion(+), 4 deletions(-)
+ pkgs/applications/misc/workrave/default.nix | 3 +--
+ 1 file changed, 1 insertion(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/misc/sweethome3d/editors.nix b/pkgs/applications/misc/sweethome3d/editors.nix
-index a426494b61f6..9d37423f568d 100644
---- a/pkgs/applications/misc/sweethome3d/editors.nix
-+++ b/pkgs/applications/misc/sweethome3d/editors.nix
-@@ -14,10 +14,7 @@
+diff --git a/pkgs/applications/misc/workrave/default.nix b/pkgs/applications/misc/workrave/default.nix
+index 1235b22b8aba..a0521d443937 100644
+--- a/pkgs/applications/misc/workrave/default.nix
++++ b/pkgs/applications/misc/workrave/default.nix
+@@ -40,8 +40,7 @@ stdenv.mkDerivation rec {
+   src = fetchFromGitHub {
+     repo = "workrave";
+     owner = "rcaelers";
+-    rev = with lib;
+-      "v" + concatStringsSep "_" (splitVersion version);
++    rev = "v" + lib.concatStringsSep "_" (lib.splitVersion version);
+     sha256 = "sha256-U39zr8XGIDbyY480bla2yTaRQLP3wMrL8RLWjlTa5uY=";
+   };
  
- let
- 
--  sweetExec = with lib;
--    m: "sweethome3d-"
--    + removeSuffix "libraryeditor" (toLower m)
--    + "-editor";
-+  sweetExec = m: "sweethome3d-" + lib.removeSuffix "libraryeditor" (lib.toLower m) + "-editor";
- 
-   mkEditorProject =
-   { pname, module, version, src, license, description, desktopName }:

@@ -1,31 +1,31 @@
 From: "R. Ryantm" <ryantm-bot@ryantm.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/4] vim: 9.1.0377 -> 9.1.0412
-Date: Fri, 16 Aug 2024 23:58:54 +0000
-Message-ID: <335269.patch.b7fec1855f49@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/4] vim: 9.1.0412 -> 9.1.0509
+Date: Fri, 16 Aug 2024 23:58:55 +0000
+Message-ID: <335269.patch.a8a718a756a6@nixpkgs.nixlore.dev>
 In-Reply-To: <335269@nixpkgs.nixlore.dev>
 References: <335269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335269/commits/b7fec1855f49841bb67428efadf9a7c69be13c62
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335269/commits/a8a718a756a65add1bbddbbefce2109e42cb9214
 X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit aadbb9eb6fd266a59bcfe893e4d167c2b7ea792e)
+(cherry picked from commit 7861a5d64245ba146306e83edbbb8bcce07ddb7c)
 ---
  pkgs/applications/editors/vim/common.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/applications/editors/vim/common.nix b/pkgs/applications/editors/vim/common.nix
-index 8b38e1c6e6e4..eb5b49a44345 100644
+index eb5b49a44345..48bea7e4d8c1 100644
 --- a/pkgs/applications/editors/vim/common.nix
 +++ b/pkgs/applications/editors/vim/common.nix
 @@ -1,6 +1,6 @@
  { lib, fetchFromGitHub }:
  rec {
--  version = "9.1.0377";
-+  version = "9.1.0412";
+-  version = "9.1.0412";
++  version = "9.1.0509";
  
    outputs = [ "out" "xxd" ];
  
@@ -33,8 +33,8 @@ index 8b38e1c6e6e4..eb5b49a44345 100644
      owner = "vim";
      repo = "vim";
      rev = "v${version}";
--    hash = "sha256-cfN/QbnpWIQmLtpXWPc1JnaaX+J10ietObN/B9lE1F0=";
-+    hash = "sha256-uLdXFZ8eW+iMXrvkaEkArZmRfAiyORaEZxFFPt0TrdI=";
+-    hash = "sha256-uLdXFZ8eW+iMXrvkaEkArZmRfAiyORaEZxFFPt0TrdI=";
++    hash = "sha256-CATjUalRjvVjEfWT5evFAk//Oj4iB1fDBsRU5MhDyn4=";
    };
  
    enableParallelBuilding = true;

@@ -1,52 +1,58 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] python312Packages.python-linkplay: 0.0.6 -> 0.0.8
-Date: Fri, 16 Aug 2024 12:44:35 +0000
-Message-ID: <335111@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.python-linkplay: run tests
+Date: Fri, 16 Aug 2024 12:44:36 +0000
+Message-ID: <335111.patch.0a4d6516d439@nixpkgs.nixlore.dev>
+In-Reply-To: <335111@nixpkgs.nixlore.dev>
+References: <335111@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335111
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335111/commits/0a4d6516d43960b17566d79ca0b5ecc1ba92367f
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Diff: https://github.com/Velleman/python-linkplay/compare/refs/tags/v0.0.6...v0.0.8
-
-Changelog:
-https://github.com/Velleman/python-linkplay/releases/tag/v0.0.7
-           https://github.com/Velleman/python-linkplay/releases/tag/v0.0.8
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/python-linkplay/default.nix    | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335111
-base-commit: c826cd39aafb7c62d7345d866b089b4430a4ac23
+diff --git a/pkgs/development/python-modules/python-linkplay/default.nix b/pkgs/development/python-modules/python-linkplay/default.nix
+index 362c7c4275bd..bc8dabe18f73 100644
+--- a/pkgs/development/python-modules/python-linkplay/default.nix
++++ b/pkgs/development/python-modules/python-linkplay/default.nix
+@@ -3,7 +3,7 @@
+   async-timeout,
+   async-upnp-client,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   lib,
+   pytest-asyncio,
+   pytestCheckHook,
+@@ -15,10 +15,11 @@ buildPythonPackage rec {
+   version = "0.0.6";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    pname = "python_linkplay";
+-    inherit version;
+-    hash = "sha256-mChlhJt2p77KWXWNZztrEA8Z2BmYkPLYPdv9Gw7p5/I=";
++  src = fetchFromGitHub {
++    owner = "Velleman";
++    repo = "python-linkplay";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-GUpotQLs+xzsMV3i52YtWYm9IoQLyyw8EY9VhG+uT8o=";
+   };
+ 
+   build-system = [ setuptools ];
+@@ -36,10 +37,6 @@ buildPythonPackage rec {
+     pytestCheckHook
+   ];
+ 
+-  # no tests on PyPI, no tags on GitHub
+-  # https://github.com/Velleman/python-linkplay/issues/23
+-  doCheck = false;
+-
+   meta = {
+     description = "Python Library for Seamless LinkPlay Device Control";
+     homepage = "https://github.com/Velleman/python-linkplay";

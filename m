@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] python312Packages.twisted: 24.3.0 -> 24.7.0
-Date: Fri, 16 Aug 2024 22:00:15 +0000
-Message-ID: <335112.c2294366909@nixpkgs.nixlore.dev>
-In-Reply-To: <335112@nixpkgs.nixlore.dev>
-References: <335112@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nuclei: 3.3.0 -> 3.3.1
+Date: Fri, 16 Aug 2024 22:01:15 +0000
+Message-ID: <335199.merged.1723845675@nixpkgs.nixlore.dev>
+In-Reply-To: <335199@nixpkgs.nixlore.dev>
+References: <335199@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335112#issuecomment-2294366909
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335199
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Picked the systembridge package updates into #335249.
+Merged into master as 9688af77d73444662c8467fbc48820b44c762aaa.

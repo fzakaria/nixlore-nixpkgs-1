@@ -1,47 +1,52 @@
 From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] elasticsearch-curator: 8.0.15 -> 8.0.16
-Date: Fri, 16 Aug 2024 22:28:33 +0000
-Message-ID: <335257.patch.ef9fe3b3c049@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] python312Packages.es-client: 8.14.4 -> 8.15.0
+Date: Fri, 16 Aug 2024 22:28:34 +0000
+Message-ID: <335257.patch.68d6d53a9b7d@nixpkgs.nixlore.dev>
 In-Reply-To: <335257@nixpkgs.nixlore.dev>
 References: <335257@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335257/commits/ef9fe3b3c04914a192b91121a8a1e33f7c2ea938
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335257/commits/68d6d53a9b7d2d98431e1b84b8c87dc53b6ace0a
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/elastic/curator/compare/refs/tags/v8.0.15...v8.0.16
+Diff: untergeek/es_client@refs/tags/v8.14.4...v8.15.0
 
-Changelog: https://github.com/elastic/curator/releases/tag/v8.0.16
+Changelog: https://github.com/untergeek/es_client/releases/tag/v8.15.0
 ---
- pkgs/by-name/el/elasticsearch-curator/package.nix | 8 +++++---
- 1 file changed, 5 insertions(+), 3 deletions(-)
+ pkgs/development/python-modules/es-client/default.nix | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/el/elasticsearch-curator/package.nix b/pkgs/by-name/el/elasticsearch-curator/package.nix
-index 6a142aeb1ac5..cb91f3edfb6f 100644
---- a/pkgs/by-name/el/elasticsearch-curator/package.nix
-+++ b/pkgs/by-name/el/elasticsearch-curator/package.nix
-@@ -9,16 +9,18 @@
+diff --git a/pkgs/development/python-modules/es-client/default.nix b/pkgs/development/python-modules/es-client/default.nix
+index f997ff471ef9..e6dcd6990db3 100644
+--- a/pkgs/development/python-modules/es-client/default.nix
++++ b/pkgs/development/python-modules/es-client/default.nix
+@@ -21,7 +21,7 @@
  
- python3.pkgs.buildPythonApplication rec {
-   pname = "elasticsearch-curator";
--  version = "8.0.15";
--  format = "pyproject";
-+  version = "8.0.16";
-+  pyproject = true;
+ buildPythonPackage rec {
+   pname = "es-client";
+-  version = "8.14.4";
++  version = "8.15.0";
+   pyproject = true;
  
-   src = fetchFromGitHub {
-     owner = "elastic";
-     repo = "curator";
+   disabled = pythonOlder "3.8";
+@@ -30,7 +30,7 @@ buildPythonPackage rec {
+     owner = "untergeek";
+     repo = "es_client";
      rev = "refs/tags/v${version}";
--    hash = "sha256-pW928jT9oL76RJuJgH7nhCvgWPzXixzqBKVYsaJy9xw=";
-+    hash = "sha256-nSBsLzem+eZBM0ebhW1Omh+pYYPYdly/VraM89iJe3E=";
+-    hash = "sha256-CJhiSDmIlhTWV7LLWd2ZCzuj5cWXwgh0lkKJvhmaDFw=";
++    hash = "sha256-NgOwIbH7m120lxilxxXeB6Uz1XRmEH+rnjyAHkU9oLk=";
    };
  
-+  pythonRelaxDeps = [ "es-client" ];
-+
-   build-system = with python3.pkgs; [ hatchling ];
- 
-   dependencies = with python3.pkgs; [
+   pythonRelaxDeps = true;
+@@ -69,6 +69,8 @@ buildPythonPackage rec {
+     "test_multiple_hosts_raises"
+     "test_non_dict_passed"
+     "test_skip_version_check"
++    # Test wants to handle credentials
++    "test_logging_options_from_config_file"
+     # es_client.exceptions.ConfigurationError: Must populate both username and password, or leave both empty
+     "test_exit_if_not_master "
+   ];

@@ -1,27 +1,27 @@
 From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] xen-guest-agent: 0.3.0 -> 0.4.0-unstable-2024-05-31
-Date: Fri, 16 Aug 2024 08:25:22 +0000
-Message-ID: <332306.rc1719528207@nixpkgs.nixlore.dev>
-In-Reply-To: <332306.patch.1a5d853fee4b@nixpkgs.nixlore.dev>
-References: <332306@nixpkgs.nixlore.dev> <332306.patch.1a5d853fee4b@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] conmon-rs: 0.6.3 -> 0.6.5
+Date: Fri, 16 Aug 2024 08:27:01 +0000
+Message-ID: <332488.rc1719530247@nixpkgs.nixlore.dev>
+In-Reply-To: <332488.patch.a6a81f22fbc8@nixpkgs.nixlore.dev>
+References: <332488@nixpkgs.nixlore.dev> <332488.patch.a6a81f22fbc8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332306#discussion_r1719528207
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332488#discussion_r1719530247
 X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/xe/xen-guest-agent/package.nix b/pkgs/by-name/xe/xen-guest-agent/package.nix
-> @@ -3,29 +3,32 @@
+> diff --git a/pkgs/applications/virtualization/conmon-rs/default.nix b/pkgs/applications/virtualization/conmon-rs/default.nix
+> @@ -7,19 +7,19 @@
 > [...]
+> +    hash = "sha256-qb7n6AcRkv/nF0BQbPgdFqaklfJeC+PRzMh6EIykobY=";
 >    };
 >  
-> -  cargoHash = "sha256-XWDDzSu88zCIwMuvkFjCb98DzXHvW2IP9u3EbpAMIgw=";
-> +  cargoHash = "sha256-JsL9/kDsVFx/AC0FXbBLvk9r7Q+daL8lvqli1fE0OE8=";
+>    nativeBuildInputs = [ capnproto protobuf ];
+>    doCheck = false;
 >  
->    env = {
->      LIBCLANG_PATH = "${llvmPackages.libclang.lib}/lib";
-> +    PKG_CONFIG_PATH = "${xen-slim.dev}/lib/pkgconfig";
+> -  cargoHash = "sha256-4VOse+y0EO9IORyeAO/j1t6ssQARJp7lK21TUJVuH78=";
+> +  cargoVendorDir = ".cargo-vendor";
 
-Putting it xen-slim in buildInputs isn't enough?
+TIL! :)

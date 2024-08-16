@@ -1,17 +1,20 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] xen: code quality updates and generic patch deduplication
-Date: Fri, 16 Aug 2024 03:29:29 +0000
-Message-ID: <333948.rc1719249167@nixpkgs.nixlore.dev>
-In-Reply-To: <333948.rc1713073339@nixpkgs.nixlore.dev>
-References: <333948@nixpkgs.nixlore.dev> <333948.rc1713073339@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cewler: release retagged by upstream
+Date: Fri, 16 Aug 2024 04:02:53 +0000
+Message-ID: <333584.c2292712972@nixpkgs.nixlore.dev>
+In-Reply-To: <333584@nixpkgs.nixlore.dev>
+References: <333584@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333948#discussion_r1719249167
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333584#issuecomment-2292712972
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/virtualization/xen/4.18/0000-xen-remove-figs-4.18.patch b/pkgs/applications/virtualization/xen/4.18/0000-xen-remove-figs-4.18.patch
+Result of `nixpkgs-review pr 333584` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-So, turns out we didn't need fig2dev at all. I've just dropped the dependency, and though it says "some documentation won't be built", that is mostly a lie.
+  2 packages built:
+
+- cewler
+- cewler.dist

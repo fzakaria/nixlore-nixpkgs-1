@@ -1,15 +1,15 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/0] python312Packages.aiohomekit: 3.2.1 -> 3.2.2
-Date: Fri, 16 Aug 2024 21:44:07 +0000
-Message-ID: <333291.merged.1723844647@nixpkgs.nixlore.dev>
-In-Reply-To: <333291@nixpkgs.nixlore.dev>
-References: <333291@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.pytorch-lightning: 2.3.3 -> 2.4.0
+Date: Fri, 16 Aug 2024 22:17:35 +0000
+Message-ID: <333415.merged.1723846655@nixpkgs.nixlore.dev>
+In-Reply-To: <333415@nixpkgs.nixlore.dev>
+References: <333415@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333291
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333415
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into home-assistant as .
+Merged into master as 764056c6d40f0aafd5f8157537341fb7ff3c2eaa.

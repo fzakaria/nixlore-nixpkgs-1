@@ -1,79 +1,49 @@
-From: "incansvl" <incansvl@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: The KDE 6(.1) package lacks an option to set the default keyboard layout
-Date: Fri, 16 Aug 2024 23:54:18 +0000
-Message-ID: <335268@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] [24.05] vim: 9.1.0377 -> 9.1.0679
+Date: Fri, 16 Aug 2024 23:58:53 +0000
+Message-ID: <335269@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335268
-X-GitHub-Login: incansvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335269
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-I just switched from a default X11/Gnome installation of NixOS to KDE 6.1 and Wayland from the unstable channel.
+## Description of changes
 
-The NixOS installer sets the default keyboard map for the tty console and then the Gnome DE (and GDDM?) in configuration.nix with these lines-
+Fixes CVE-2024-43374 (https://github.com/vim/vim/security/advisories/GHSA-2w8m-443v-cgvw), CVE-2024-41957 (https://github.com/vim/vim/security/advisories/GHSA-f9cr-gv85-hcr4) and CVE-2024-41965 (https://github.com/vim/vim/security/advisories/GHSA-46pw-v7qw-xc2f).
 
-```
- # Configure console keymap
-  console.keyMap = "uk";
+## Things done
 
-# Configure keymap in X11
-  services.xserver = {
-    layout = "gb";
-    xkbVariant = "";
-  };
-```
-
-After switching to KDE 6.1 and Wayland the keyboard layout defaults back to "en-us" (US layout) for both the SDDM display manager and the KDE environment. The `services.xserver.layout `option has no effect as (I assume) it is X11-specific.
-
-There do not appear to be directives available for KDE/Wayland/SDDM to set the keyboard map declaratively?
-
-Note much of the online discussions on the subject of keyboard locale setting are older and refer to X11-specific tools and configuration files that I assume are not relevant to a Wayland-based environment.
-
-### Steps To Reproduce
-
-1. Set up a basic Nixos system with Gnome
-2. Switch (as of Aug 2024) to the "unstable" channel
-3. Switch to KDE 6.1/SDDM by removing all the Gnome and X11 lines from `configuration.nix` and replacing them with:
-
-```
-  # == KDE Plasma 6 / Wayland ==
-  services.displayManager.sddm.enable = true;
-  services.displayManager.sddm.wayland.enable = true;
-  services.desktopManager.plasma6.enable = true;
-```
-
-4. The display manager and KDE desktop will default to the "en_us" keyboard layout, even though (in my case) the system `defaultLocale` is set to  "en_GB.UTF-8";
-
-### Expected behavior
-There should be options something like: `services.desktopManager.plasma6.keymap` and `services.displayManager.sddm.keymap` available. (Note the SDDM keymap would ideally follow the plasma6 setting, unless explicitly set to a different value)
-
-### Screenshots
-If applicable, add screenshots to help explain your problem.
-
-### Additional context
-The keyboard layout can be set in KDE interactively by creating a keyboard map in `System Settings/Keyboard/Layouts`, however to get that far you (obviously) need to have successfully logged in. A keyboard layout mismatch after a DE change and reboot can leave the user unable to enter their password correctly to log in, and not understanding why.
-
-### Notify maintainers
-
-@NixOS/qt-kde 
-
-### Metadata
-Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
-
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-output here
-```
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/335268
+GitHub: https://github.com/NixOS/nixpkgs/pull/335269
+base-commit: 012b7426c78e6665c876c8ae3140507d2a6c1cae

@@ -1,19 +1,17 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "numinit" <numinit@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] csharp-ls: 0.14.0 -> 0.15.0 + cleaning
-Date: Fri, 16 Aug 2024 06:34:55 +0000
-Message-ID: <335038.c2292909012@nixpkgs.nixlore.dev>
-In-Reply-To: <335038@nixpkgs.nixlore.dev>
-References: <335038@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mattermost: 9.5.6 -> 9.5.8
+Date: Fri, 16 Aug 2024 06:35:29 +0000
+Message-ID: <335034.r2242012143@nixpkgs.nixlore.dev>
+In-Reply-To: <335034@nixpkgs.nixlore.dev>
+References: <335034@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335038#issuecomment-2292909012
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335034#pullrequestreview-2242012143
+X-GitHub-Login: numinit
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335038` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Approved.
 
-  1 package built:
-
-- csharp-ls
+Reviewed-by: numinit <numinit@users.noreply.github.com>

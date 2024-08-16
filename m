@@ -1,15 +1,17 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/15] xen: code quality updates and generic patch deduplication
-Date: Fri, 16 Aug 2024 04:58:24 +0000
-Message-ID: <333948.c2292808816@nixpkgs.nixlore.dev>
-In-Reply-To: <333948@nixpkgs.nixlore.dev>
-References: <333948@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] lib.cli.escapeShellArg{,s}: Only escape when necessary
+Date: Fri, 16 Aug 2024 05:02:27 +0000
+Message-ID: <333744.r2241824495@nixpkgs.nixlore.dev>
+In-Reply-To: <333744@nixpkgs.nixlore.dev>
+References: <333744@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333948#issuecomment-2292808816
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333744#pullrequestreview-2241824495
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Once more, do let me know which commits should be squashed.
+Approved.
+
+Reviewed-by: emilazy <emilazy@users.noreply.github.com>

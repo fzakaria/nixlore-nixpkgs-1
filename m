@@ -1,44 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "bachp" <bachp@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] brave: 1.68.137 -> 1.68.141
-Date: Fri, 16 Aug 2024 05:35:54 +0000
-Message-ID: <335031.patch.4c9cfed24e48@nixpkgs.nixlore.dev>
-In-Reply-To: <335031@nixpkgs.nixlore.dev>
-References: <335031@nixpkgs.nixlore.dev>
+Subject: Re: minio configuration is only possible via a hack
+Date: Fri, 16 Aug 2024 05:36:35 +0000
+Message-ID: <335025.c2292843640@nixpkgs.nixlore.dev>
+In-Reply-To: <335025@nixpkgs.nixlore.dev>
+References: <335025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335031/commits/4c9cfed24e4810865bdc639713e2c36491e6eddf
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335025#issuecomment-2292843640
+X-GitHub-Login: bachp
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/browsers/brave/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
-
-diff --git a/pkgs/applications/networking/browsers/brave/default.nix b/pkgs/applications/networking/browsers/brave/default.nix
-index 1f2e54796c11..3632352383b2 100644
---- a/pkgs/applications/networking/browsers/brave/default.nix
-+++ b/pkgs/applications/networking/browsers/brave/default.nix
-@@ -6,17 +6,17 @@ callPackage ./make-brave.nix (removeAttrs args [ "callPackage" ])
-     if stdenv.isAarch64 then
-       rec {
-         pname = "brave";
--        version = "1.68.137";
-+        version = "1.68.141";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_arm64.deb";
--        hash = "sha256-9HMgLZ/iK5xJByZuvD8n5cv+aK5oZRm2Xbm4NhgWpCk=";
-+        hash = "sha256-3Zd1H67rFDar/68ilcxPuAQOllh8SMm//9+h+m1MKes=";
-         platform = "aarch64-linux";
-       }
-     else if stdenv.isx86_64 then
-       rec {
-         pname = "brave";
--        version = "1.68.137";
-+        version = "1.68.141";
-         url = "https://github.com/brave/brave-browser/releases/download/v${version}/brave-browser_${version}_amd64.deb";
--        hash = "sha256-lEW4bv/BWjV8ncB8TMbLMSoQCW960kWP9DaZkEws428=";
-+        hash = "sha256-soSwRj8acXA2KDgCpcFZh2AFEVX43ZI7IpmvXKv5mFo=";
-         platform = "x86_64-linux";
-       }
-     else
+I think the right way would be to add a `settings` option that allows to set these variables. I would keep credentials and settints separated. This makes it easier to use with tools like agenix.

@@ -1,38 +1,60 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 021/100] links2: remove with statements
-Date: Fri, 16 Aug 2024 21:29:09 +0000
-Message-ID: <335232.patch.bc794b796b56@nixpkgs.nixlore.dev>
+Subject: [PATCH 022/100] weechat: remove with statements
+Date: Fri, 16 Aug 2024 21:29:10 +0000
+Message-ID: <335232.patch.19b0d701817b@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/bc794b796b56ff2441e1fc873d905f3a0833ac94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/19b0d701817bf344e18774cf299b3acd41e2710a
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/applications/networking/browsers/links2/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
+ .../networking/irc/weechat/default.nix           | 16 +++++++---------
+ 1 file changed, 7 insertions(+), 9 deletions(-)
 
-diff --git a/pkgs/applications/networking/browsers/links2/default.nix b/pkgs/applications/networking/browsers/links2/default.nix
-index cbf4f538c428..9fe4fe7e37f2 100644
---- a/pkgs/applications/networking/browsers/links2/default.nix
-+++ b/pkgs/applications/networking/browsers/links2/default.nix
-@@ -16,11 +16,11 @@ stdenv.mkDerivation (finalAttrs: {
-     hash = "sha256-IqqWwLOOGm+PftnXpBZ6R/w3JGCXdZ72BZ7Pj56teZg=";
-   };
+diff --git a/pkgs/applications/networking/irc/weechat/default.nix b/pkgs/applications/networking/irc/weechat/default.nix
+index f398b4a6b035..2d963bce3289 100644
+--- a/pkgs/applications/networking/irc/weechat/default.nix
++++ b/pkgs/applications/networking/irc/weechat/default.nix
+@@ -51,30 +51,28 @@ let
  
--  buildInputs = with lib;
-+  buildInputs =
-     [ libev librsvg libpng libjpeg libtiff libavif openssl xz bzip2 zlib ]
--    ++ optionals stdenv.isLinux [ gpm ]
--    ++ optionals enableX11 [ libX11 libXau libXt ]
--    ++ optionals enableDirectFB [ directfb ];
-+    ++ lib.optionals stdenv.isLinux [ gpm ]
-+    ++ lib.optionals enableX11 [ libX11 libXau libXt ]
-+    ++ lib.optionals enableDirectFB [ directfb ];
+       outputs = [ "out" "man" ] ++ map (p: p.name) enabledPlugins;
  
-   nativeBuildInputs = [ pkg-config bzip2 ];
+-      cmakeFlags = with lib; [
++      cmakeFlags = [
+         "-DENABLE_MAN=ON"
+         "-DENABLE_DOC=ON"
+         "-DENABLE_DOC_INCOMPLETE=ON"
+         "-DENABLE_TESTS=${if enableTests then "ON" else "OFF"}"
+       ]
+-        ++ optionals stdenv.isDarwin ["-DICONV_LIBRARY=${libiconv}/lib/libiconv.dylib"]
++        ++ lib.optionals stdenv.isDarwin ["-DICONV_LIBRARY=${libiconv}/lib/libiconv.dylib"]
+         ++ map (p: "-D${p.cmakeFlag}=" + (if p.enabled then "ON" else "OFF")) plugins
+         ;
  
+       nativeBuildInputs = [ cmake pkg-config asciidoctor ] ++ lib.optional enableTests cpputest;
+-      buildInputs = with lib; [
+-          ncurses openssl aspell cjson gnutls gettext zlib curl
+-          libgcrypt ]
+-        ++ optionals stdenv.isDarwin [ libobjc libresolv ]
+-        ++ concatMap (p: p.buildInputs) enabledPlugins
++      buildInputs = [ ncurses openssl aspell cjson gnutls gettext zlib curl libgcrypt ]
++        ++ lib.optionals stdenv.isDarwin [ libobjc libresolv ]
++        ++ lib.concatMap (p: p.buildInputs) enabledPlugins
+         ++ extraBuildInputs;
+ 
+       env.NIX_CFLAGS_COMPILE = "-I${python}/include/${python.libPrefix}"
+         # Fix '_res_9_init: undefined symbol' error
+         + (lib.optionalString stdenv.isDarwin "-DBIND_8_COMPAT=1 -lresolv");
+ 
+-      postInstall = with lib; ''
+-        for p in ${concatMapStringsSep " " (p: p.name) enabledPlugins}; do
++      postInstall = ''
++        for p in ${lib.concatMapStringsSep " " (p: p.name) enabledPlugins}; do
+           from=$out/lib/weechat/plugins/$p.so
+           to=''${!p}/lib/weechat/plugins/$p.so
+           mkdir -p $(dirname $to)

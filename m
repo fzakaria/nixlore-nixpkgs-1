@@ -1,15 +1,15 @@
-From: "K900" <K900@users.noreply.github.com>
+From: "askaramirov" <askaramirov@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mesa: 24.1.6 -> 24.2.1, now with 100% less Libgbm Thing(tm)
-Date: Fri, 16 Aug 2024 11:52:55 +0000
-Message-ID: <332413.c2293368426@nixpkgs.nixlore.dev>
-In-Reply-To: <332413@nixpkgs.nixlore.dev>
-References: <332413@nixpkgs.nixlore.dev>
+Subject: Re: package vscode-fhs - fhs ignores directory `/s` (and possibly other fhs related packages)
+Date: Fri, 16 Aug 2024 11:59:37 +0000
+Message-ID: <332481.c2293377653@nixpkgs.nixlore.dev>
+In-Reply-To: <332481@nixpkgs.nixlore.dev>
+References: <332481@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332413#issuecomment-2293368426
-X-GitHub-Login: K900
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332481#issuecomment-2293377653
+X-GitHub-Login: askaramirov
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg eval
+also, same thing with `steam-run` `appimage-run`

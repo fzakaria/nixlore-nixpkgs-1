@@ -1,93 +1,48 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] mpv: remove with statements
-Date: Fri, 16 Aug 2024 21:29:20 +0000
-Message-ID: <335232.patch.2d7ef18297f2@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] obs-studio: remove with statements
+Date: Fri, 16 Aug 2024 21:29:21 +0000
+Message-ID: <335232.patch.e3c6d330177b@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/2d7ef18297f24678fe736fc3e59cefad5daf4ee2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/e3c6d330177b0f49db6bdf691a778afcfaa64024
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../video/mpv/scripts/default.nix             | 62 +++++++++----------
- 1 file changed, 30 insertions(+), 32 deletions(-)
+ pkgs/applications/video/obs-studio/wrapper.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/applications/video/mpv/scripts/default.nix b/pkgs/applications/video/mpv/scripts/default.nix
-index 873010ca3f5a..de0ee95044ca 100644
---- a/pkgs/applications/video/mpv/scripts/default.nix
-+++ b/pkgs/applications/video/mpv/scripts/default.nix
-@@ -41,40 +41,38 @@ let
-             }
+diff --git a/pkgs/applications/video/obs-studio/wrapper.nix b/pkgs/applications/video/obs-studio/wrapper.nix
+index 62bc80d26df3..0c972fc58d37 100644
+--- a/pkgs/applications/video/obs-studio/wrapper.nix
++++ b/pkgs/applications/video/obs-studio/wrapper.nix
+@@ -8,11 +8,11 @@ symlinkJoin {
+   nativeBuildInputs = [ makeWrapper ];
+   paths = [ obs-studio ] ++ plugins;
  
-             # can't check whether `fullScriptPath` is a directory, in pure-evaluation mode
--            (
--              with lib;
--              optionalAttrs
--                (
--                  !any (s: hasSuffix s drv.passthru.scriptName) [
--                    ".js"
--                    ".lua"
--                    ".so"
--                  ]
--                )
--                {
--                  single-main-in-script-dir =
--                    runCommand "mpvScripts.${name}.passthru.tests.single-main-in-script-dir"
--                      {
--                        meta.maintainers = with lib.maintainers; [ nicoo ];
--                        preferLocalBuild = true;
-+            (lib.optionalAttrs
-+              (
-+                !lib.any (s: lib.hasSuffix s drv.passthru.scriptName) [
-+                  ".js"
-+                  ".lua"
-+                  ".so"
-+                ]
-+              )
-+              {
-+                single-main-in-script-dir =
-+                  runCommand "mpvScripts.${name}.passthru.tests.single-main-in-script-dir"
-+                    {
-+                      meta.maintainers = with lib.maintainers; [ nicoo ];
-+                      preferLocalBuild = true;
-+                    }
-+                    ''
-+                      die() {
-+                        echo "$@" >&2
-+                        exit 1
-                       }
--                      ''
--                        die() {
--                          echo "$@" >&2
--                          exit 1
--                        }
+-  postBuild = with lib;
++  postBuild =
+     let
+       # Some plugins needs extra environment, see obs-gstreamer for an example.
+       pluginArguments =
+-        lists.concatMap (plugin: plugin.obsWrapperArguments or []) plugins;
++        lib.lists.concatMap (plugin: plugin.obsWrapperArguments or []) plugins;
  
--                        cd "${drv}/${scriptPath}"  # so the glob expands to filenames only
--                        mains=( main.* )
--                        if [ "''${#mains[*]}" -eq 1 ]; then
--                          touch $out
--                        elif [ "''${#mains[*]}" -eq 0 ]; then
--                          die "'${scriptPath}' contains no 'main.*' file"
--                        else
--                          die "'${scriptPath}' contains multiple 'main.*' files:" "''${mains[*]}"
--                        fi
--                      '';
--                }
-+                      cd "${drv}/${scriptPath}"  # so the glob expands to filenames only
-+                      mains=( main.* )
-+                      if [ "''${#mains[*]}" -eq 1 ]; then
-+                        touch $out
-+                      elif [ "''${#mains[*]}" -eq 0 ]; then
-+                        die "'${scriptPath}' contains no 'main.*' file"
-+                      else
-+                        die "'${scriptPath}' contains multiple 'main.*' files:" "''${mains[*]}"
-+                      fi
-+                    '';
-+              }
-             )
-           ];
-         };
+       pluginsJoined = symlinkJoin {
+         name = "obs-studio-plugins";
+@@ -24,9 +24,9 @@ symlinkJoin {
+           "$out/bin/obs"
+           ''--set OBS_PLUGINS_PATH "${pluginsJoined}/lib/obs-plugins"''
+           ''--set OBS_PLUGINS_DATA_PATH "${pluginsJoined}/share/obs/obs-plugins"''
+-        ] ++ lists.unique pluginArguments;
++        ] ++ lib.lists.unique pluginArguments;
+     in ''
+-    ${concatStringsSep " " wrapCommandLine}
++    ${lib.concatStringsSep " " wrapCommandLine}
+ 
+     # Remove unused obs-plugins dir to not cause confusion
+     rm -r $out/share/obs/obs-plugins

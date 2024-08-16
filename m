@@ -1,27 +1,15 @@
-From: "YooLc" <YooLc@users.noreply.github.com>
+From: "buckley310" <buckley310@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] termius: 8.12.9 -> 9.3.2, add update script, and fix icon problem
-Date: Fri, 16 Aug 2024 05:43:41 +0000
-Message-ID: <334424.c2292851629@nixpkgs.nixlore.dev>
-In-Reply-To: <334424@nixpkgs.nixlore.dev>
-References: <334424@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] brave: 1.68.134 -> 1.68.137
+Date: Fri, 16 Aug 2024 05:58:55 +0000
+Message-ID: <334489.c2292868287@nixpkgs.nixlore.dev>
+In-Reply-To: <334489@nixpkgs.nixlore.dev>
+References: <334489@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334424#issuecomment-2292851629
-X-GitHub-Login: YooLc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334489#issuecomment-2292868287
+X-GitHub-Login: buckley310
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Termius 9.3.2 was released, a bug in UI of SFTP page got fixed
-`nix-shell maintainers/scripts/update.nix --argstr package termius` and rebuild works fine again.
-
-`nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"` result:
-
-1 package updated:
-termius (8.12.9 → 9.3.2)
-
-Result of `nixpkgs-review` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- termius
+LGTM. Did some quick web browsing tests.

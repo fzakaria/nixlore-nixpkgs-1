@@ -1,31 +1,48 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] cryptsetup: remove with statements
-Date: Fri, 16 Aug 2024 21:30:14 +0000
-Message-ID: <335232.patch.17a74527b5d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] deviceTree: remove with statements
+Date: Fri, 16 Aug 2024 21:30:15 +0000
+Message-ID: <335232.patch.9a6897925d99@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/17a74527b5d3a2dfe75c43d58edb3d425dcee91c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/9a6897925d997bf27389a3b9611fea2514361cce
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/os-specific/linux/cryptsetup/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/os-specific/linux/device-tree/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/os-specific/linux/cryptsetup/default.nix b/pkgs/os-specific/linux/cryptsetup/default.nix
-index 39f03c475fda..044daf848467 100644
---- a/pkgs/os-specific/linux/cryptsetup/default.nix
-+++ b/pkgs/os-specific/linux/cryptsetup/default.nix
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
-     # support, because the path still gets included in the binary even
-     # though it isn't used.
-     "--with-luks2-external-tokens-path=/"
--  ] ++ (with lib; mapAttrsToList (flip enableFeature)) programs;
-+  ] ++ (lib.mapAttrsToList (lib.flip lib.enableFeature)) programs;
+diff --git a/pkgs/os-specific/linux/device-tree/default.nix b/pkgs/os-specific/linux/device-tree/default.nix
+index a15a9e32137c..87c9b84e1240 100644
+--- a/pkgs/os-specific/linux/device-tree/default.nix
++++ b/pkgs/os-specific/linux/device-tree/default.nix
+@@ -1,6 +1,6 @@
+ { lib, stdenv, stdenvNoCC, dtc }:
  
-   nativeBuildInputs = [ pkg-config ] ++ lib.optionals rebuildMan [ asciidoctor ];
-   buildInputs = [ lvm2 json_c openssl libuuid popt ] ++ lib.optional (!withInternalArgon2) libargon2;
+-with lib; {
++{
+   # Compile single Device Tree overlay source
+   # file (.dts) into its compiled variant (.dtb)
+   compileDTS = ({
+@@ -28,7 +28,7 @@ with lib; {
+     name = "device-tree-overlays";
+     nativeBuildInputs = [ dtc ];
+     buildCommand = let
+-      overlays = toList overlays';
++      overlays = lib.toList overlays';
+     in ''
+       mkdir -p $out
+       cd "${base}"
+@@ -40,7 +40,7 @@ with lib; {
+         # skip files without `compatible` string
+         test -z "$dtbCompat" && continue
+ 
+-        ${flip (concatMapStringsSep "\n") overlays (o: ''
++        ${lib.flip (lib.concatMapStringsSep "\n") overlays (o: ''
+         overlayCompat="$(fdtget -t s "${o.dtboFile}" / compatible)"
+ 
+         # skip incompatible and non-matching overlays

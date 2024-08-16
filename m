@@ -1,17 +1,15 @@
-From: "ghpzin" <ghpzin@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fh: 0.1.10 -> 0.1.16, fix build
-Date: Fri, 16 Aug 2024 19:04:02 +0000
-Message-ID: <331327.c2294013935@nixpkgs.nixlore.dev>
-In-Reply-To: <331327@nixpkgs.nixlore.dev>
-References: <331327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] Fix nvidia container toolkit docker contamination
+Date: Fri, 16 Aug 2024 19:12:48 +0000
+Message-ID: <331071.c2294024491@nixpkgs.nixlore.dev>
+In-Reply-To: <331071@nixpkgs.nixlore.dev>
+References: <331071@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331327#issuecomment-2294013935
-X-GitHub-Login: ghpzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331071#issuecomment-2294024491
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Don't forget to remove the "`fixes #<RUST PR ID>`" from the description, otherwise the whole issue will be closed prematurely.
-
-Thank you, hopefully fixed by linking closed upstream rust issue instead.
+@ofborg build nvidia-docker

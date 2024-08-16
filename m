@@ -1,22 +1,34 @@
 From: "kreutzi" <kreutzi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: dbus broker errors "ignoring duplicate name"
-Date: Fri, 16 Aug 2024 15:14:43 +0000
-Message-ID: <303078.c2293695571@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 15:20:24 +0000
+Message-ID: <303078.c2293704594@nixpkgs.nixlore.dev>
 In-Reply-To: <303078@nixpkgs.nixlore.dev>
 References: <303078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303078#issuecomment-2293695571
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/303078#issuecomment-2293704594
 X-GitHub-Login: kreutzi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Yeah, those are just warnings. The old dbus just silently ignored it. Has anyone ask idea how we can work around this?
+This is an explanation for said errors 
 
-I came to the same conclusion dbus-broker seems more verbose than the old dbus-daemon.  
-
-As @peterhoeg mentioned: 
-> This issue predates the inclusion of plasma6
-
-This is beyond my expertise, even after extensive debugging.  Perhaps we could involve some KDE developers?
+Subject: Invalid service file
+░░ Defined-By: dbus-broker
+░░ Support: https://groups.google.com/forum/#!forum/bus1-devel
+░░ 
+░░ A service file is a ini-type configuration file.
+░░ 
+░░ It has one required section
+░░ named [D-BUS Service]. The section contains the required key 'Name', which
+░░ must be a valid D-Bus name that is unique across all service files. It also
+░░ contains at least one of the two optional keys 'SystemdService' and 'Exec',
+░░ as well as optionally the key 'User'. Exec must be a valid shell command and
+░░ User must be a valid user on the system.
+░░ 
+░░ A service file should be named after the D-Bus name it configures. That is
+░░ a file containing Name=org.foo.bar1 should be named org.foo.bar1.service.
+░░ For backwards compatibility, we only warn when files do not follow this
+░░ convention when run as a user bus. The system bus considers this an error
+░░ and ignores the service file.

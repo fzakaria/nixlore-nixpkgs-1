@@ -1,82 +1,64 @@
-From: "Bruno Rodrigues" <bruno@brodrigues.co>
+From: "Bruno Rodrigues" <brodrigues@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/2] Positron: init at 2024.08.0-31
-Date: Fri, 16 Aug 2024 10:18:26 +0000
-Message-ID: <335078.patch.8549e759812c@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/2] trying autopatchelfhook
+Date: Fri, 16 Aug 2024 10:18:27 +0000
+Message-ID: <335078.patch.389369d178f8@nixpkgs.nixlore.dev>
 In-Reply-To: <335078@nixpkgs.nixlore.dev>
 References: <335078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335078/commits/8549e759812cb4e8b35779e6f99d40ad7978cead
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335078/commits/389369d178f8c23ad7b131b45cf762a4f8ebc26d
 X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/by-name/po/positron/package.nix | 57 ++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
- create mode 100644 pkgs/by-name/po/positron/package.nix
+ pkgs/by-name/po/positron/package.nix | 27 +++++++++++++++++++++++++--
+ 1 file changed, 25 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/po/positron/package.nix b/pkgs/by-name/po/positron/package.nix
-new file mode 100644
-index 000000000000..3d891f5f4811
---- /dev/null
+index 3d891f5f4811..3dec2b80b85d 100644
+--- a/pkgs/by-name/po/positron/package.nix
 +++ b/pkgs/by-name/po/positron/package.nix
-@@ -0,0 +1,57 @@
-+{
-+  stdenv,
-+  lib,
-+  dpkg,
-+  fetchurl,
-+}:
+@@ -1,8 +1,10 @@
+ {
+   stdenv,
+   lib,
++  autoPatchelfHook,
+   dpkg,
+-  fetchurl,
++  pkgs,
++  fetchurl
+ }:
+ 
+ stdenv.mkDerivation rec {
+@@ -21,7 +23,28 @@ stdenv.mkDerivation rec {
+     hash = "sha256-8LckYQ++uv8fOHOBLaPAJfcJM0/Fc6YMKhAsXHFI/nY=";
+   };
+ 
+-  nativeBuildInputs = [ dpkg ];
++  buildInputs = with pkgs; [
++    stdenv.cc.cc
++    libkrb5 xorg.libX11
++    xorg.libxkbfile
++    xorg.libXcomposite
++    xorg.libXdamage
++    libxkbcommon
++    libdrm
++    gtk3
++    nss
++    mesa
++    alsa-lib
++    musl
++    expat
++    pango
++    cairo
++    openssl
++    xorg.libXfixes
++    xorg.libXrandr
++  ];
 +
-+stdenv.mkDerivation rec {
-+
-+  pname = "positron";
-+  version = "2024.08.0-31";
-+  POSITRON_VERSION_MAJOR = lib.versions.major version;
-+  POSITRON_VERSION_MINOR = lib.versions.minor version;
-+  POSITRON_VERSION_PATCH = lib.versions.patch version;
-+  POSITRON_VERSION_SUFFIX = "+" + toString (lib.tail (lib.splitString "+" version));
-+
-+  outputs = [ "out" ];
-+
-+  src = fetchurl {
-+    url = "https://github.com/posit-dev/positron/releases/download/${version}/Positron-${version}.deb";
-+    hash = "sha256-8LckYQ++uv8fOHOBLaPAJfcJM0/Fc6YMKhAsXHFI/nY=";
-+  };
-+
-+  nativeBuildInputs = [ dpkg ];
-+
-+  unpackPhase = "
-+    runHook preUnpack
-+
-+    # The deb file contains a setuid binary, so 'dpkg -x' doesn't work here
-+    dpkg-deb --fsys-tarfile $src | tar -x --no-same-permissions --no-same-owner
-+    runHook postUnpack
-+    ";
-+
-+  installPhase = "
-+    runHook preInstall
-+
-+    mkdir -p $out $out/bin $out/share
-+
-+    mv usr/share/* $out/share/
-+
-+    ln -s $out/share/positron/bin/positron $out/bin/positron
-+
-+    runHook postInstall
-+    ";
-+
-+  meta = {
-+    description = "Positron, a next-generation data science IDE";
-+    longDescription = ''
-+      Positron is an extensible, polyglot IDE built by Posit PBC.
-+    '';
-+    homepage = "https://github.com/posit-dev/positron";
-+    license = lib.licenses.elastic20;
-+    maintainers = with lib.maintainers; [ b-rodrigues ];
-+    platforms = [ "x86_64-linux" ];
-+    sourceProvenance = [ lib.sourceTypes.binaryNativeCode ];
-+  };
-+}
++  nativeBuildInputs = [ dpkg autoPatchelfHook ];
+ 
+   unpackPhase = "
+     runHook preUnpack

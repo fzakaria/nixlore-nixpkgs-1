@@ -1,15 +1,17 @@
-From: "keysmashes" <keysmashes@users.noreply.github.com>
+From: "toast003" <toast003@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] eiciel: 0.10.0 -> 0.10.1
-Date: Fri, 16 Aug 2024 17:58:05 +0000
-Message-ID: <335030.c2293926462@nixpkgs.nixlore.dev>
-In-Reply-To: <335030@nixpkgs.nixlore.dev>
-References: <335030@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] handheld-daemon: 3.3.7 -> 3.3.8
+Date: Fri, 16 Aug 2024 18:02:07 +0000
+Message-ID: <335032.r2243262704@nixpkgs.nixlore.dev>
+In-Reply-To: <335032@nixpkgs.nixlore.dev>
+References: <335032@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335030#issuecomment-2293926462
-X-GitHub-Login: keysmashes
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335032#pullrequestreview-2243262704
+X-GitHub-Login: toast003
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-ugh. I can migrate it manually, if I have to, but I don't know the current state of any mass-migration effort...
+Approved.
+
+Reviewed-by: toast003 <toast003@users.noreply.github.com>

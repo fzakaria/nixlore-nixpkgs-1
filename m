@@ -1,15 +1,15 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "tobim" <tobim@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.openusd: fix build
-Date: Fri, 16 Aug 2024 07:16:05 +0000
-Message-ID: <334708.merged.1723792565@nixpkgs.nixlore.dev>
-In-Reply-To: <334708@nixpkgs.nixlore.dev>
-References: <334708@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gperftools: split output
+Date: Fri, 16 Aug 2024 07:22:39 +0000
+Message-ID: <334825.c2292971794@nixpkgs.nixlore.dev>
+In-Reply-To: <334825@nixpkgs.nixlore.dev>
+References: <334825@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334708
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334825#issuecomment-2292971794
+X-GitHub-Login: tobim
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 761b10eafa10aad9ba0f04205154b555269300d4.
+Nothing against this, but wouldn't packaging https://github.com/google/tcmalloc/blob/master/docs/gperftools.md also be a good alternative?

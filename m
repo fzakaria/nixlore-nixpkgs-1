@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] aws-iam-authenticator: 0.6.22 -> 0.6.23
-Date: Fri, 16 Aug 2024 12:47:06 +0000
-Message-ID: <334978.merged.1723812426@nixpkgs.nixlore.dev>
-In-Reply-To: <334978@nixpkgs.nixlore.dev>
-References: <334978@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] linux_xanmod, linux_xanmod_latest: 2024-08-14
+Date: Fri, 16 Aug 2024 12:47:17 +0000
+Message-ID: <334679.r2242640469@nixpkgs.nixlore.dev>
+In-Reply-To: <334679@nixpkgs.nixlore.dev>
+References: <334679@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334978
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334679#pullrequestreview-2242640469
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 312a96c49dd342a9f1ccdc4ea9745e78d75f72a4.
+Approved.
+
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

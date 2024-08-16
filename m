@@ -1,17 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "7c6f434c" <7c6f434c@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] csv-tui: init at 1.1
-Date: Fri, 16 Aug 2024 23:51:13 +0000
-Message-ID: <334839.r2243755102@nixpkgs.nixlore.dev>
-In-Reply-To: <334839@nixpkgs.nixlore.dev>
-References: <334839@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] btrfs-progs: 6.10 -> 6.10.1
+Date: Fri, 16 Aug 2024 23:51:43 +0000
+Message-ID: <334951.merged.1723852303@nixpkgs.nixlore.dev>
+In-Reply-To: <334951@nixpkgs.nixlore.dev>
+References: <334951@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334839#pullrequestreview-2243755102
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334951
+X-GitHub-Login: 7c6f434c
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: smancill <smancill@users.noreply.github.com>
+Merged into master as f1ab5c244ae7c210313439ce51fd44f9d8510fe5.

@@ -1,27 +1,17 @@
 From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] singularity-tools: make runscript modifiable
-Date: Fri, 16 Aug 2024 00:06:42 +0000
-Message-ID: <334826.rc1719136621@nixpkgs.nixlore.dev>
-In-Reply-To: <334826.rc1718763592@nixpkgs.nixlore.dev>
-References: <334826@nixpkgs.nixlore.dev> <334826.rc1718763592@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 00:08:26 +0000
+Message-ID: <334826.c2292486599@nixpkgs.nixlore.dev>
+In-Reply-To: <334826@nixpkgs.nixlore.dev>
+References: <334826@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334826#discussion_r1719136621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334826#issuecomment-2292486599
 X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
-> @@ -82,7 +83,17 @@ rec {
-> [...]
-> +              [
-> +                bashInteractive
-> +                # runScript references
-> +                # TODO(@ShamrockLee):
-> +                # Implement fine-grain reference parsing with writeStringReferencesToFile
-> +                # once we make writers.makeScriptWriter expose the .text attribute.
-> +                (writeDirectReferencesToFile runScriptFile)
-> +              ]
+> Indeed it does !
 
-Hmm what's `(writeStringReferencesToFile ...).text`
+And what's the diff between the original runscript and the mutated runscript?

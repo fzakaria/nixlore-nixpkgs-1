@@ -1,46 +1,137 @@
 From: "Anderson Torres" <torres.anderson.85@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/7] treewide: remove pacman99 from meta.maintainers
-Date: Fri, 16 Aug 2024 16:11:20 +0000
-Message-ID: <335149.patch.d90b44df177c@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/7] callaudiod: migrate to by-name
+Date: Fri, 16 Aug 2024 16:11:21 +0000
+Message-ID: <335149.patch.100e90692a14@nixpkgs.nixlore.dev>
 In-Reply-To: <335149@nixpkgs.nixlore.dev>
 References: <335149@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335149/commits/d90b44df177cad6089396edf388a67d6d143e13d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335149/commits/100e90692a142d5ed505512ab818be69d3b4e9b3
 X-GitHub-Login: AndersonTorres
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Since theey is inactive.
 ---
- pkgs/applications/audio/callaudiod/default.nix | 2 +-
- pkgs/applications/misc/feedbackd/default.nix   | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ .../applications/audio/callaudiod/default.nix | 45 -------------------
+ pkgs/by-name/ca/callaudiod/package.nix        | 45 +++++++++++++++++++
+ pkgs/top-level/all-packages.nix               |  2 -
+ 3 files changed, 45 insertions(+), 47 deletions(-)
+ delete mode 100644 pkgs/applications/audio/callaudiod/default.nix
+ create mode 100644 pkgs/by-name/ca/callaudiod/package.nix
 
 diff --git a/pkgs/applications/audio/callaudiod/default.nix b/pkgs/applications/audio/callaudiod/default.nix
-index 51dc15f4ec54..f014756ba934 100644
+deleted file mode 100644
+index f014756ba934..000000000000
 --- a/pkgs/applications/audio/callaudiod/default.nix
-+++ b/pkgs/applications/audio/callaudiod/default.nix
-@@ -39,7 +39,7 @@ stdenv.mkDerivation rec {
-     description = "Daemon for dealing with audio routing during phone calls";
-     homepage = "https://gitlab.com/mobian1/callaudiod";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ pacman99 ];
++++ /dev/null
+@@ -1,45 +0,0 @@
+-{ lib
+-, stdenv
+-, fetchFromGitLab
+-, meson
+-, ninja
+-, pkg-config
+-, glib
+-, alsa-lib
+-, libpulseaudio
+-}:
+-
+-stdenv.mkDerivation rec {
+-  pname = "callaudiod";
+-  version = "0.1.10";
+-
+-  src = fetchFromGitLab {
+-    domain = "gitlab.com";
+-    owner = "mobian1";
+-    repo = pname;
+-    rev = version;
+-    hash = "sha256-gc66XrrFyhF1TvrDECBfGQc+MiDtqZPxdCn0S/43XQU=";
+-  };
+-
+-  strictDeps = true;
+-  nativeBuildInputs = [
+-    meson
+-    ninja
+-    pkg-config
+-    glib
+-  ];
+-
+-  buildInputs = [
+-    alsa-lib
+-    libpulseaudio
+-    glib
+-  ];
+-
+-  meta = with lib; {
+-    description = "Daemon for dealing with audio routing during phone calls";
+-    homepage = "https://gitlab.com/mobian1/callaudiod";
+-    license = licenses.gpl3Plus;
+-    maintainers = with maintainers; [ ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/by-name/ca/callaudiod/package.nix b/pkgs/by-name/ca/callaudiod/package.nix
+new file mode 100644
+index 000000000000..f014756ba934
+--- /dev/null
++++ b/pkgs/by-name/ca/callaudiod/package.nix
+@@ -0,0 +1,45 @@
++{ lib
++, stdenv
++, fetchFromGitLab
++, meson
++, ninja
++, pkg-config
++, glib
++, alsa-lib
++, libpulseaudio
++}:
++
++stdenv.mkDerivation rec {
++  pname = "callaudiod";
++  version = "0.1.10";
++
++  src = fetchFromGitLab {
++    domain = "gitlab.com";
++    owner = "mobian1";
++    repo = pname;
++    rev = version;
++    hash = "sha256-gc66XrrFyhF1TvrDECBfGQc+MiDtqZPxdCn0S/43XQU=";
++  };
++
++  strictDeps = true;
++  nativeBuildInputs = [
++    meson
++    ninja
++    pkg-config
++    glib
++  ];
++
++  buildInputs = [
++    alsa-lib
++    libpulseaudio
++    glib
++  ];
++
++  meta = with lib; {
++    description = "Daemon for dealing with audio routing during phone calls";
++    homepage = "https://gitlab.com/mobian1/callaudiod";
++    license = licenses.gpl3Plus;
 +    maintainers = with maintainers; [ ];
-     platforms = platforms.linux;
-   };
- }
-diff --git a/pkgs/applications/misc/feedbackd/default.nix b/pkgs/applications/misc/feedbackd/default.nix
-index 813869496cb9..f3c3b0d70347 100644
---- a/pkgs/applications/misc/feedbackd/default.nix
-+++ b/pkgs/applications/misc/feedbackd/default.nix
-@@ -100,7 +100,7 @@ stdenv.mkDerivation rec {
-     description = "Daemon to provide haptic (and later more) feedback on events";
-     homepage = "https://source.puri.sm/Librem5/feedbackd";
-     license = licenses.gpl3Plus;
--    maintainers = with maintainers; [ pacman99 ];
-+    maintainers = with maintainers; [ ];
-     platforms = platforms.linux;
-   };
- }
++    platforms = platforms.linux;
++  };
++}
+diff --git a/pkgs/top-level/all-packages.nix b/pkgs/top-level/all-packages.nix
+index 4c26167e3528..000d48f02d3e 100644
+--- a/pkgs/top-level/all-packages.nix
++++ b/pkgs/top-level/all-packages.nix
+@@ -3462,8 +3462,6 @@ with pkgs;
+ 
+   calcure = callPackage ../applications/misc/calcure { };
+ 
+-  callaudiod = callPackage ../applications/audio/callaudiod { };
+-
+   castopod = callPackage ../applications/audio/castopod { };
+ 
+   calls = callPackage ../applications/networking/calls { };

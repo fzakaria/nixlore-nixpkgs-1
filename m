@@ -1,102 +1,79 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 064/100] opencv: remove with statements
-Date: Fri, 16 Aug 2024 21:29:52 +0000
-Message-ID: <335232.patch.e949a91d0255@nixpkgs.nixlore.dev>
+Subject: [PATCH 065/100] openssl: remove with statements
+Date: Fri, 16 Aug 2024 21:29:53 +0000
+Message-ID: <335232.patch.2429bed6928b@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/e949a91d02555ced9029cc6ae16df91e0145b723
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/2429bed6928bdc19e08c75aed5e70e977a3c72e9
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/libraries/opencv/4.x.nix | 40 +++++++++++------------
- 1 file changed, 20 insertions(+), 20 deletions(-)
+ .../development/libraries/openssl/default.nix | 20 +++++++++----------
+ 1 file changed, 10 insertions(+), 10 deletions(-)
 
-diff --git a/pkgs/development/libraries/opencv/4.x.nix b/pkgs/development/libraries/opencv/4.x.nix
-index e2509ca5199a..eb10bd6c4673 100644
---- a/pkgs/development/libraries/opencv/4.x.nix
-+++ b/pkgs/development/libraries/opencv/4.x.nix
-@@ -228,9 +228,9 @@ let
+diff --git a/pkgs/development/libraries/openssl/default.nix b/pkgs/development/libraries/openssl/default.nix
+index 94934c489e52..5ddb26798af5 100644
+--- a/pkgs/development/libraries/openssl/default.nix
++++ b/pkgs/development/libraries/openssl/default.nix
+@@ -227,19 +227,19 @@ let
+ 
+     passthru.tests.pkg-config = testers.testMetaPkgConfig finalAttrs.finalPackage;
+ 
+-    meta = with lib; {
++    meta = {
+       homepage = "https://www.openssl.org/";
+       changelog = "https://github.com/openssl/openssl/blob/openssl-${version}/CHANGES.md";
+       description = "Cryptographic library that implements the SSL and TLS protocols";
+-      license = licenses.openssl;
++      license = lib.licenses.openssl;
+       mainProgram = "openssl";
+-      maintainers = with maintainers; [ thillux ] ++ lib.teams.stridtech.members;
++      maintainers = with lib.maintainers; [ thillux ] ++ lib.teams.stridtech.members;
+       pkgConfigModules = [
+         "libcrypto"
+         "libssl"
+         "openssl"
+       ];
+-      platforms = platforms.all;
++      platforms = lib.platforms.all;
+     } // extraMeta;
+   });
+ 
+@@ -295,8 +295,8 @@ in {
+ 
+     withDocs = true;
+ 
+-    extraMeta = with lib; {
+-      license = licenses.asl20;
++    extraMeta = {
++      license = lib.licenses.asl20;
+     };
    };
  
-   # See opencv/cmake/OpenCVDownload.cmake
--  installExtraFiles = extra: with lib; ''
-+  installExtraFiles = extra: ''
-     mkdir -p "${extra.dst}"
--  '' + concatStrings (flip mapAttrsToList extra.files (name: md5: ''
-+  '' + lib.concatStrings (lib.flip lib.mapAttrsToList extra.files (name: md5: ''
-     ln -s "${extra.src}/${name}" "${extra.dst}/${md5}-${name}"
-   ''));
-   installExtraFile = extra: ''
-@@ -332,15 +332,15 @@ effectiveStdenv.mkDerivation {
-   ] ++ lib.optionals (enableFfmpeg && effectiveStdenv.isDarwin) [
-     bzip2
-     VideoDecodeAcceleration
--  ] ++ lib.optionals (enableGStreamer && effectiveStdenv.isLinux) (with gst_all_1; [
-+  ] ++ lib.optionals (enableGStreamer && effectiveStdenv.isLinux) [
-     elfutils
--    gst-plugins-base
--    gst-plugins-good
--    gstreamer
-+    gst_all_1.gst-plugins-base
-+    gst_all_1.gst-plugins-good
-+    gst_all_1.gstreamer
-     libunwind
-     orc
-     zstd
--  ]) ++ lib.optionals enableOvis [
-+  ] ++ lib.optionals enableOvis [
-     ogre
-   ] ++ lib.optionals enableGPhoto2 [
-     libgphoto2
-@@ -371,21 +371,21 @@ effectiveStdenv.mkDerivation {
-   ] ++ lib.optionals enableDocs [
-     doxygen
-     graphviz-nox
--  ] ++ lib.optionals enableCuda (with cudaPackages; [
--    cuda_cudart
--    cuda_cccl # <thrust/*>
--    libnpp # npp.h
--    nvidia-optical-flow-sdk
-+  ] ++ lib.optionals enableCuda [
-+    cudaPackages.cuda_cudart
-+    cudaPackages.cuda_cccl # <thrust/*>
-+    cudaPackages.libnpp # npp.h
-+    cudaPackages.nvidia-optical-flow-sdk
-   ] ++ lib.optionals enableCublas [
-     # May start using the default $out instead once
-     # https://github.com/NixOS/nixpkgs/issues/271792
-     # has been addressed
--    libcublas # cublas_v2.h
-+    cudaPackages.libcublas # cublas_v2.h
-   ] ++ lib.optionals enableCudnn [
--    cudnn # cudnn.h
-+    cudaPackages.cudnn # cudnn.h
-   ] ++ lib.optionals enableCufft [
--    libcufft # cufft.h
--  ]);
-+    cudaPackages.libcufft # cufft.h
-+  ];
+@@ -320,8 +320,8 @@ in {
  
-   propagatedBuildInputs = lib.optionals enablePython [ pythonPackages.numpy ];
+     withDocs = true;
  
-@@ -549,11 +549,11 @@ effectiveStdenv.mkDerivation {
+-    extraMeta = with lib; {
+-      license = licenses.asl20;
++    extraMeta = {
++      license = lib.licenses.asl20;
      };
-   } // lib.optionalAttrs enablePython { pythonPath = [ ]; };
+   };
  
--  meta = with lib; {
-+  meta = {
-     description = "Open Computer Vision Library with more than 500 algorithms";
-     homepage = "https://opencv.org/";
--    license = with licenses; if enableUnfree then unfree else bsd3;
--    maintainers = with maintainers; [ basvandijk ];
--    platforms = with platforms; linux ++ darwin;
-+    license = if enableUnfree then lib.licenses.unfree else lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ basvandijk ];
-+    platforms = with lib.platforms; linux ++ darwin;
+@@ -345,8 +345,8 @@ in {
+ 
+     withDocs = true;
+ 
+-    extraMeta = with lib; {
+-      license = licenses.asl20;
++    extraMeta = {
++      license = lib.licenses.asl20;
+     };
    };
  }

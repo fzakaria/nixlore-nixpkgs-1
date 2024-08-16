@@ -1,38 +1,20 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] prometheus-restic-exporter: 1.5.0 -> 1.6.0
-Date: Fri, 16 Aug 2024 14:56:58 +0000
-Message-ID: <335135.patch.79ac882a83e8@nixpkgs.nixlore.dev>
-In-Reply-To: <335135@nixpkgs.nixlore.dev>
-References: <335135@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/2] [Backport release-24.05] dokuwiki: 2023-04-04a -> 2023-04-04b
+Date: Fri, 16 Aug 2024 15:00:30 +0000
+Message-ID: <335136@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335135/commits/79ac882a83e828ee7a494f52b127a329f3e8256e
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335136
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/pr/prometheus-restic-exporter/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #332804.
 
-diff --git a/pkgs/by-name/pr/prometheus-restic-exporter/package.nix b/pkgs/by-name/pr/prometheus-restic-exporter/package.nix
-index 603650a66ab6..d2dc4875282f 100644
---- a/pkgs/by-name/pr/prometheus-restic-exporter/package.nix
-+++ b/pkgs/by-name/pr/prometheus-restic-exporter/package.nix
-@@ -8,13 +8,13 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "prometheus-restic-exporter";
--  version = "1.5.0";
-+  version = "1.6.0";
- 
-   src = fetchFromGitHub {
-     owner = "ngosang";
-     repo = "restic-exporter";
-     rev = version;
--    hash = "sha256-SC2ZCIQ33RaFI9+l/WI6edNzGEtsxJ2bBdeGNMHuyqY=";
-+    hash = "sha256-gXiEts0EY9H01+rs+2o+cbVENotM33uhcQiGDtroSU4=";
-   };
- 
-   buildInputs = [
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335136
+base-commit: 1df549512c8b910ac74adac2ad0b3dd2489b9c2e

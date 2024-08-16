@@ -1,34 +1,23 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] python312Packages.msal-extensions: refactor
-Date: Fri, 16 Aug 2024 21:02:05 +0000
-Message-ID: <335225.patch.b3fd68140a4d@nixpkgs.nixlore.dev>
-In-Reply-To: <335225@nixpkgs.nixlore.dev>
-References: <335225@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiorussound: 2.3.1 -> 2.3.2
+Date: Fri, 16 Aug 2024 21:03:44 +0000
+Message-ID: <335215.c2294272702@nixpkgs.nixlore.dev>
+In-Reply-To: <335215@nixpkgs.nixlore.dev>
+References: <335215@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335225/commits/b3fd68140a4d5d5f83c996690c141768e4112827
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335215#issuecomment-2294272702
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/msal-extensions/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 335215` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/msal-extensions/default.nix b/pkgs/development/python-modules/msal-extensions/default.nix
-index f4d21bfb8d8f..3efc69addf32 100644
---- a/pkgs/development/python-modules/msal-extensions/default.nix
-+++ b/pkgs/development/python-modules/msal-extensions/default.nix
-@@ -22,9 +22,9 @@ buildPythonPackage rec {
-     hash = "sha256-javYE1XDW1yrMZ/BLqIu/pUXChlBZlACctbD2RfWuis=";
-   };
- 
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
- 
--  propagatedBuildInputs = [
-+  dependencies = [
-     msal
-     portalocker
-   ];
+  5 packages built:
+
+- home-assistant-component-tests.russound_rio
+- python311Packages.aiorussound
+- python311Packages.aiorussound.dist
+- python312Packages.aiorussound
+- python312Packages.aiorussound.dist

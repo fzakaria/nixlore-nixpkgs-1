@@ -1,27 +1,17 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/6] lib.cli.escapeShellArg{,s}: Only escape when necessary
-Date: Fri, 16 Aug 2024 02:35:01 +0000
-Message-ID: <333744.rc1719217855@nixpkgs.nixlore.dev>
-In-Reply-To: <333744.rc1719216358@nixpkgs.nixlore.dev>
-References: <333744@nixpkgs.nixlore.dev> <333744.rc1719216358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/15] xen: code quality updates and generic patch deduplication
+Date: Fri, 16 Aug 2024 03:29:29 +0000
+Message-ID: <333948.rc1719249167@nixpkgs.nixlore.dev>
+In-Reply-To: <333948.rc1713073339@nixpkgs.nixlore.dev>
+References: <333948@nixpkgs.nixlore.dev> <333948.rc1713073339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333744#discussion_r1719217855
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333948#discussion_r1719249167
+X-GitHub-Login: SigmaSquadron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/lib/strings.nix b/lib/strings.nix
-> @@ -1051,10 +1052,17 @@ rec {
-> [...]
->      :::
->    */
-> -  escapeShellArg = arg: "'${replaceStrings ["'"] ["'\\''"] (toString arg)}'";
-> +  escapeShellArg = arg:
-> +    let
-> +      string = toString arg;
-> +    in
-> +      if match "[[:alnum:],._+:@%/-]*" string == null
+> diff --git a/pkgs/applications/virtualization/xen/4.18/0000-xen-remove-figs-4.18.patch b/pkgs/applications/virtualization/xen/4.18/0000-xen-remove-figs-4.18.patch
 
-Good catch. We need `+` here (and a test case that exercises the empty string). That probably would have broken something…
+So, turns out we didn't need fig2dev at all. I've just dropped the dependency, and though it says "some documentation won't be built", that is mostly a lie.

@@ -1,15 +1,17 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] Revert "bandwhich: 0.22.2 -> 0.22.2-unstable-2024-08-13"
-Date: Fri, 16 Aug 2024 11:31:00 +0000
-Message-ID: <335092.merged.1723807860@nixpkgs.nixlore.dev>
-In-Reply-To: <335092@nixpkgs.nixlore.dev>
-References: <335092@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-melt: bump deps harder to fix rust 1.80 build
+Date: Fri, 16 Aug 2024 11:32:06 +0000
+Message-ID: <335060.c2293338937@nixpkgs.nixlore.dev>
+In-Reply-To: <335060@nixpkgs.nixlore.dev>
+References: <335060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335092
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335060#issuecomment-2293338937
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 7e0b24f16abd5871855d7d6e9645f5809a1e8201.
+> Surely that means the leftmost number is "20", and they'd have said "digit" if they truly meant for it to work that way?
+
+Indeed, then I don't know what's happening... Now I am confused again haha...

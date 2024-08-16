@@ -1,40 +1,27 @@
-From: "liam-murphy14" <liam.murphy137@gmail.com>
+From: "ser" <ser@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.nodriver 0.34 -> 0.36
-Date: Fri, 16 Aug 2024 05:02:17 +0000
-Message-ID: <335024.patch.56b7e58fccad@nixpkgs.nixlore.dev>
-In-Reply-To: <335024@nixpkgs.nixlore.dev>
-References: <335024@nixpkgs.nixlore.dev>
+Subject: minio configuration is only possible via a hack
+Date: Fri, 16 Aug 2024 05:06:22 +0000
+Message-ID: <335025@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335024/commits/56b7e58fccad1e5f2da45ff7b97ce9af326c4c9f
-X-GitHub-Login: liam-murphy14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335025
+X-GitHub-Login: ser
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/nodriver/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+### Describe the bug
+There is no documented way to pass configuration settings to minio, for example MINIO_DOMAIN. There's a hack which allows passing it via `rootCredentialsFile` though. In my opinion this parameter should change its name into `settingsFile` and there should be a few words added that MINIO_ROOT_USER and MINIO_ROOT_PASSWORD can be set there among other values.
 
-diff --git a/pkgs/development/python-modules/nodriver/default.nix b/pkgs/development/python-modules/nodriver/default.nix
-index 77a28354203a..3d17b64b4772 100644
---- a/pkgs/development/python-modules/nodriver/default.nix
-+++ b/pkgs/development/python-modules/nodriver/default.nix
-@@ -11,14 +11,14 @@
- 
- buildPythonPackage {
-   pname = "nodriver";
--  version = "0.34";
-+  version = "0.36";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "ultrafunkamsterdam";
-     repo = "nodriver";
--    rev = "082815916900450485bd14cf1c7a83593e51825d";
--    hash = "sha256-MaOCC7yVLDqkpk8YiTov9WZKlYhME2CXHIrllmU0yLg=";
-+    rev = "e630abfc5dce2023966a61cec739348b18bd465d";
-+    hash = "sha256-pUWvHcsEPbRob5DDXBFOzqonSWigNPnPUHIu9omzYII=";
-   };
- 
-   disabled = pythonOlder "3.9";
+### Notify maintainers
+@bachp
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335025

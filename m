@@ -1,79 +1,52 @@
 From: "Emily" <vcs@emily.moe>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] {cinny,fluffychat,jitsi-meet}: inherit vulnerabilities from olm
-Date: Fri, 16 Aug 2024 19:16:00 +0000
-Message-ID: <335189.patch.56e4b26ab18e@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] olm: add more information to `knownVulnerabilities`
+Date: Fri, 16 Aug 2024 19:16:01 +0000
+Message-ID: <335189.patch.c59e18b238b8@nixpkgs.nixlore.dev>
 In-Reply-To: <335189@nixpkgs.nixlore.dev>
 References: <335189@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335189/commits/56e4b26ab18e0ebd3f08b07accdc52b41b751534
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335189/commits/c59e18b238b8890e48d11c5c426e277cb568c284
 X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-These vendor the libolm code.
+CVE numbers were assigned, and This Week in Matrix included an
+announcement from the Matrix.org project lead. An official post from
+the Matrix.org Foundation is apparently still pending.
 
-(cherry picked from commit bbfd5d10851a4953301e0373d8749b8fe41bc31f)
+(cherry picked from commit 069f7de1e790f0e4826609e3d2e0224360af4dfa)
 ---
- .../networking/instant-messengers/cinny/default.nix            | 2 ++
- .../networking/instant-messengers/fluffychat/default.nix       | 2 ++
- pkgs/servers/web-apps/jitsi-meet/default.nix                   | 3 ++-
- 3 files changed, 6 insertions(+), 1 deletion(-)
+ pkgs/development/libraries/olm/default.nix | 11 +++++++++--
+ 1 file changed, 9 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/applications/networking/instant-messengers/cinny/default.nix b/pkgs/applications/networking/instant-messengers/cinny/default.nix
-index f3ae1665fe3d..c84b65d98e26 100644
---- a/pkgs/applications/networking/instant-messengers/cinny/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/cinny/default.nix
-@@ -10,6 +10,7 @@
- , pango
- , stdenv
- , darwin
-+, olm
- , conf ? { }
- }:
+diff --git a/pkgs/development/libraries/olm/default.nix b/pkgs/development/libraries/olm/default.nix
+index f95574198710..3fda0206ace5 100644
+--- a/pkgs/development/libraries/olm/default.nix
++++ b/pkgs/development/libraries/olm/default.nix
+@@ -51,6 +51,12 @@ stdenv.mkDerivation rec {
  
-@@ -63,5 +64,6 @@ buildNpmPackage rec {
-     maintainers = with maintainers; [ abbe ashkitten ];
-     license = licenses.agpl3Only;
-     platforms = platforms.all;
-+    inherit (olm.meta) knownVulnerabilities;
-   };
- }
-diff --git a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-index 66d7abc0822d..b5b0343b639f 100644
---- a/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/fluffychat/default.nix
-@@ -8,6 +8,7 @@
- , pulseaudio
- , makeDesktopItem
- , gnome
-+, olm
+       For further information, see:
  
- , targetFlutterPlatform ? "linux"
- }:
-@@ -44,6 +45,7 @@ flutter319.buildFlutterApplication (rec {
-     maintainers = with maintainers; [ mkg20001 gilice ];
-     platforms = [ "x86_64-linux" "aarch64-linux" ];
-     sourceProvenance = [ sourceTypes.fromSource ];
-+    inherit (olm.meta) knownVulnerabilities;
-   };
- } // lib.optionalAttrs (targetFlutterPlatform == "linux") {
-   nativeBuildInputs = [ imagemagick ];
-diff --git a/pkgs/servers/web-apps/jitsi-meet/default.nix b/pkgs/servers/web-apps/jitsi-meet/default.nix
-index e7956b6c694a..f52c57bdf3e4 100644
---- a/pkgs/servers/web-apps/jitsi-meet/default.nix
-+++ b/pkgs/servers/web-apps/jitsi-meet/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, nixosTests }:
-+{ lib, stdenv, fetchurl, nixosTests, olm }:
++      * The CVE records for the known vulnerabilities:
++
++        * CVE-2024-45191
++        * CVE-2024-45192
++        * CVE-2024-45193
++
+       * The libolm deprecation notice:
+         <https://gitlab.matrix.org/matrix-org/olm/-/blob/6d4b5b07887821a95b144091c8497d09d377f985/README.md#important-libolm-is-now-deprecated>
  
- stdenv.mkDerivation rec {
-   pname = "jitsi-meet";
-@@ -34,5 +34,6 @@ stdenv.mkDerivation rec {
-     license = licenses.asl20;
-     maintainers = teams.jitsi.members;
-     platforms = platforms.all;
-+    inherit (olm.meta) knownVulnerabilities;
-   };
- }
+@@ -60,8 +66,9 @@ stdenv.mkDerivation rec {
+       * The blog post disclosing the details of the known vulnerabilities:
+         <https://soatok.blog/2024/08/14/security-issues-in-matrixs-olm-library/>
+ 
+-      * The Matrix.org project lead’s response to the disclosure:
+-        <https://news.ycombinator.com/item?id=41249371>
++      * The announcement in This Week in Matrix from the Matrix.org
++        project lead:
++        <https://matrix.org/blog/2024/08/16/this-week-in-matrix-2024-08-16/#dept-of-encryption-closed-lock-with-key>
+ 
+       * A (likely incomplete) aggregation of client tracking issue links:
+         <https://github.com/NixOS/nixpkgs/pull/334638#issuecomment-2289025802>

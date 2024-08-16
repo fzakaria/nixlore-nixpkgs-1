@@ -1,59 +1,43 @@
 From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] ruff-lsp: format
-Date: Fri, 16 Aug 2024 23:36:23 +0000
-Message-ID: <335267.patch.bf1125c912aa@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] ruff-lsp: 0.0.54 -> 0.0.55
+Date: Fri, 16 Aug 2024 23:36:24 +0000
+Message-ID: <335267.patch.7a90bd275996@nixpkgs.nixlore.dev>
 In-Reply-To: <335267@nixpkgs.nixlore.dev>
 References: <335267@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335267/commits/bf1125c912aaba3a4e4f1a4de18f41c2436b9b74
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335267/commits/7a90bd27599681fd85fade8b5319ee49060d5408
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Diff: https://github.com/astral-sh/ruff-lsp/compare/refs/tags/v0.0.54...v0.0.55
+
+Changelog: https://github.com/astral-sh/ruff-lsp/releases/tag/v0.0.55
 ---
- pkgs/by-name/ru/ruff-lsp/package.nix | 20 +++++++++++---------
- 1 file changed, 11 insertions(+), 9 deletions(-)
+ pkgs/by-name/ru/ruff-lsp/package.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
 diff --git a/pkgs/by-name/ru/ruff-lsp/package.nix b/pkgs/by-name/ru/ruff-lsp/package.nix
-index 1fd432a7bb04..384f5e1395f9 100644
+index 384f5e1395f9..641ca522804b 100644
 --- a/pkgs/by-name/ru/ruff-lsp/package.nix
 +++ b/pkgs/by-name/ru/ruff-lsp/package.nix
-@@ -1,8 +1,9 @@
--{ lib
--, stdenv
--, python3
--, fetchFromGitHub
--, ruff
-+{
-+  lib,
-+  stdenv,
-+  python3,
-+  fetchFromGitHub,
-+  ruff,
- }:
+@@ -8,7 +8,7 @@
  
  python3.pkgs.buildPythonApplication rec {
-@@ -23,9 +24,7 @@ python3.pkgs.buildPythonApplication rec {
-     sed -i '/"ruff>=/d' pyproject.toml
-   '';
+   pname = "ruff-lsp";
+-  version = "0.0.54";
++  version = "0.0.55";
+   pyproject = true;
+   disabled = python3.pythonOlder "3.7";
  
--  build-system = with python3.pkgs; [
--    hatchling
--  ];
-+  build-system = with python3.pkgs; [ hatchling ];
- 
-   dependencies = with python3.pkgs; [
-     packaging
-@@ -60,6 +59,9 @@ python3.pkgs.buildPythonApplication rec {
-     homepage = "https://github.com/astral-sh/ruff-lsp";
-     license = lib.licenses.mit;
-     mainProgram = "ruff-lsp";
--    maintainers = with lib.maintainers; [ figsoda kalekseev ];
-+    maintainers = with lib.maintainers; [
-+      figsoda
-+      kalekseev
-+    ];
+@@ -16,7 +16,7 @@ python3.pkgs.buildPythonApplication rec {
+     owner = "astral-sh";
+     repo = "ruff-lsp";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-VSuEjrRiHWA78DWQgbj0D+GFjhXrREUOHUcQpFqflcw=";
++    hash = "sha256-FFIZ8fDAPK03tnkjd2AUrz7iL8S9FziJQJKOxAisu48=";
    };
- }
+ 
+   postPatch = ''

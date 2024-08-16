@@ -1,16 +1,15 @@
-From: "Denperidge" <Denperidge@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: nixos/syncthing: Can't declare devices in nixos config unless overrideDevice is false
-Date: Fri, 16 Aug 2024 16:55:26 +0000
-Message-ID: <326704.c2293843565@nixpkgs.nixlore.dev>
-In-Reply-To: <326704@nixpkgs.nixlore.dev>
-References: <326704@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] openssh_hpn: 9.7p1 -> 9.8p1
+Date: Fri, 16 Aug 2024 18:02:55 +0000
+Message-ID: <326807.c2293932955@nixpkgs.nixlore.dev>
+In-Reply-To: <326807@nixpkgs.nixlore.dev>
+References: <326807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/326704#issuecomment-2293843565
-X-GitHub-Login: Denperidge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/326807#issuecomment-2293932955
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@Redhawk18 To double check: have you set overrideFolders to false? It is set to true by default, and would as such remove GUI-set shares by default.
-If you already did/the problem is elsewhere, can you post any relevant logs/output/screenshots/errors?
+No, I do not think it was. If remember correctly the gssapi patch was not yet updated for 9.8 when I created this PR.

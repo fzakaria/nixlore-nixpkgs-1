@@ -1,17 +1,15 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/55] treewide/pkgs: remove 'with lib;'
-Date: Fri, 16 Aug 2024 14:41:53 +0000
-Message-ID: <334470.c2293639496@nixpkgs.nixlore.dev>
-In-Reply-To: <334470@nixpkgs.nixlore.dev>
-References: <334470@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] node-gyp: init at 10.2.0
+Date: Fri, 16 Aug 2024 15:34:47 +0000
+Message-ID: <334377.merged.1723822487@nixpkgs.nixlore.dev>
+In-Reply-To: <334377@nixpkgs.nixlore.dev>
+References: <334377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334470#issuecomment-2293639496
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334377
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-# 🔆 🙌🏻 
-
-Way to go @Stunkymonkey!
+Merged into master as 24a76db073add00ce7ed4ac3ee42a73c40c51d12.

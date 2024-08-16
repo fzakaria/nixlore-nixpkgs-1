@@ -1,107 +1,50 @@
-From: "datafoo" <datafoo@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: nixos/timesyncd: does not use the NTP servers advertised by DHCP
-Date: Fri, 16 Aug 2024 07:41:41 +0000
-Message-ID: <335050@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] zerotierone: 1.14.0 -> 1.14.0-unstable-2024-07-31 (fix build against rust 1.80)
+Date: Fri, 16 Aug 2024 07:46:32 +0000
+Message-ID: <335051@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335050
-X-GitHub-Login: datafoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335051
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Describe the bug
-`timesyncd` does not use the NTP servers advertised by DHCP.
+## Description of changes
 
-### Steps To Reproduce
-Steps to reproduce the behavior:
-1. Boot a NixOS machine in a network advertising NTP servers by DHCP
-2. Observe that `timesyncd` uses the NTP servers configured with `services.timesyncd.servers`:
+related to #332957
+depends on #300532
 
-    ```shell
-    [root@mymachine:~]# cat /etc/systemd/timesyncd.conf
-    [Time]
-    NTP=0.nixos.pool.ntp.org 1.nixos.pool.ntp.org 2.nixos.pool.ntp.org 3.nixos.pool.ntp.org
-    
-    
-    [root@mymachine:~]# timedatectl show-timesync
-    LinkNTPServers=10.199.1.2 10.199.1.3 10.200.1.10
-    SystemNTPServers=0.nixos.pool.ntp.org 1.nixos.pool.ntp.org 2.nixos.pool.ntp.org 3.nixos.pool.ntp.org
-    FallbackNTPServers=0.nixos.pool.ntp.org 1.nixos.pool.ntp.org 2.nixos.pool.ntp.org 3.nixos.pool.ntp.org
-    ServerName=0.nixos.pool.ntp.org
-    ServerAddress=185.175.56.95
-    RootDistanceMaxUSec=5s
-    PollIntervalMinUSec=32s
-    PollIntervalMaxUSec=34min 8s
-    PollIntervalUSec=1min 4s
-    NTPMessage={ Leap=0, Version=4, Mode=4, Stratum=2, Precision=-26, RootDelay=991us, RootDispersion=869us, Reference=4D28E279, OriginateTimestamp=Fri 2024-08-16 07:18:40 UTC, ReceiveTimestamp=Fri   2024-08-16   07:18:40 UTC, TransmitTimestamp=Fri 2024-08-16 07:18:40 UTC, DestinationTimestamp=Fri 2024-08-16 07:18:40 UTC, Ignored=no, PacketCount=1, Jitter=0 }
-    Frequency=-2844436
-    
-    [root@mymachine:~]# timedatectl timesync-status
-           Server: 185.175.56.95 (0.nixos.pool.ntp.org)
-    Poll interval: 1min 4s (min: 32s; max 34min 8s)
-             Leap: normal
-          Version: 4
-          Stratum: 2
-        Reference: 4D28E279
-        Precision: 1us (-26)
-    Root distance: 1.364ms (max: 5s)
-           Offset: -9.797ms
-            Delay: 12.210ms
-           Jitter: 0
-     Packet count: 1
-        Frequency: -43.403ppm
-    ```
-### Expected behavior
-`timesyncd` should use the NTP servers advertised by DHCP.
+## Things done
 
-### Additional context
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-This is because the servers explicitly set in `NTP=` (see `man timesyncd.conf(5)`) take precedence over NTP servers advertised by DHCP.
-
-A simple workaround is to set `services.timesyncd.servers = [];`.
-
-Since the `0.nixos.pool.ntp.org`, `1.nixos.pool.ntp.org`, `2.nixos.pool.ntp.org` and `3.nixos.pool.ntp.org` are already set as compile-time fallback servers, why is not `[]` the default value for `services.timesyncd.servers`?
-
-Another solution would be to modify the module to achieve the equivalent of:
-```nix
-services.timesyncd = {
-  servers = [];
-  extraConfig = ''
-    FallbackNTP=${lib.concatStringsSep " " config.networking.timeServers}
-  '';
-};
-```
-### Notify maintainers
-
-@flokli @blitz @andir @cdepillabout
-
-### Metadata
-Running NixOS 24.05 with systemd 255 (255.6).
-```console
-[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
-error:
-       … <borked>
-
-         at «none»:0: (source not available)
-
-       … while calling the 'import' builtin
-
-         at «string»:1:18:
-
-            1| {...}@args: with import <nixpkgs> args; (pkgs.runCommandCC or pkgs.runCommand) "shell" { buildInputs = [ (nix-info) ]; } ""
-             |                  ^
-
-       (stack trace truncated; use '--show-trace' to show the full trace)
-
-       error: experimental Nix feature 'flakes' is disabled; use '--extra-experimental-features flakes' to override
-```
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/335050
+GitHub: https://github.com/NixOS/nixpkgs/pull/335051
+base-commit: 61c828ce8fbc19daada8a50394758bd7c1b31297

@@ -1,20 +1,17 @@
-From: "gador" <gador@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Update octoprint plugins
-Date: Thu, 15 Aug 2024 11:52:43 +0000
-Message-ID: <319931.c2291134376@nixpkgs.nixlore.dev>
-In-Reply-To: <319931@nixpkgs.nixlore.dev>
-References: <319931@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/7] nvidia-container-toolkit: only mount existing paths in the host
+Date: Fri, 16 Aug 2024 19:14:09 +0000
+Message-ID: <319772.rc1720239711@nixpkgs.nixlore.dev>
+In-Reply-To: <319772.patch.2b883410d4a3@nixpkgs.nixlore.dev>
+References: <319772@nixpkgs.nixlore.dev> <319772.patch.2b883410d4a3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319931#issuecomment-2291134376
-X-GitHub-Login: gador
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319772#discussion_r1720239711
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I just tested all your plugins locally in a vm with octoprint:
+> diff --git a/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix b/nixos/modules/services/hardware/nvidia-container-toolkit/cdi-generate.nix
 
-- `mqttchambertemperature` fails to load due to `No module named jsonpath_ng`
-
-The rest build and run as expected :+1: 
-Maybe you have another look at `mqttchambertemperature` ?
+Oh right, we haven't followed up on this one. Do we want this merged or is it intional this is kept as a draft? IIRC we postponed merging because we wanted to add the exportReferencesGraph integration?

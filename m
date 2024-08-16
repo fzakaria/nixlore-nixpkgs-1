@@ -1,52 +1,52 @@
 From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] lsof: remove with statements
-Date: Fri, 16 Aug 2024 21:30:07 +0000
-Message-ID: <335232.patch.479dd4d050ba@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] ezquake: remove with statements
+Date: Fri, 16 Aug 2024 21:30:08 +0000
+Message-ID: <335232.patch.979820ea65bf@nixpkgs.nixlore.dev>
 In-Reply-To: <335232@nixpkgs.nixlore.dev>
 References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/479dd4d050ba787a2074189c5f354415be7c9f5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232/commits/979820ea65bfd00a8b43745633b292c703201507
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/tools/misc/lsof/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ pkgs/games/ezquake/default.nix | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/pkgs/development/tools/misc/lsof/default.nix b/pkgs/development/tools/misc/lsof/default.nix
-index b43030594d3d..de1decee524f 100644
---- a/pkgs/development/tools/misc/lsof/default.nix
-+++ b/pkgs/development/tools/misc/lsof/default.nix
-@@ -1,7 +1,7 @@
- { lib, stdenv, fetchFromGitHub, buildPackages, perl, which, ncurses, nukeReferences }:
+diff --git a/pkgs/games/ezquake/default.nix b/pkgs/games/ezquake/default.nix
+index 4cc6bd2258b5..579783af2ef8 100644
+--- a/pkgs/games/ezquake/default.nix
++++ b/pkgs/games/ezquake/default.nix
+@@ -20,9 +20,9 @@ stdenv.mkDerivation rec {
+     expat curl jansson libpng libjpeg libGLU libGL libsndfile libXxf86vm pcre SDL2 vim speex
+   ];
  
- let
--  dialect = with lib; last (splitString "-" stdenv.hostPlatform.system);
-+  dialect = lib.last (lib.splitString "-" stdenv.hostPlatform.system);
- in
+-  installPhase = with lib; let
+-    sys = last (splitString "-" stdenv.hostPlatform.system);
+-    arch = head (splitString "-" stdenv.hostPlatform.system);
++  installPhase = let
++    sys = lib.last (lib.splitString "-" stdenv.hostPlatform.system);
++    arch = lib.head (lib.splitString "-" stdenv.hostPlatform.system);
+   in ''
+     mkdir -p $out/bin
+     find .
+@@ -31,12 +31,12 @@ stdenv.mkDerivation rec {
  
- stdenv.mkDerivation rec {
-@@ -53,7 +53,7 @@ stdenv.mkDerivation rec {
-     cp lsof $out/bin
-   '';
+   enableParallelBuilding = true;
  
 -  meta = with lib; {
 +  meta = {
-     homepage = "https://github.com/lsof-org/lsof";
-     description = "Tool to list open files";
-     mainProgram = "lsof";
-@@ -62,8 +62,8 @@ stdenv.mkDerivation rec {
-       socket (IPv6/IPv4/UNIX local), or partition (by opening a file
-       from it).
-     '';
--    license = licenses.purdueBsd;
--    maintainers = with maintainers; [ dezgeg ];
--    platforms = platforms.unix;
-+    license = lib.licenses.purdueBsd;
-+    maintainers = with lib.maintainers; [ dezgeg ];
-+    platforms = lib.platforms.unix;
+     homepage = "https://ezquake.com/";
+     description = "Modern QuakeWorld client focused on competitive online play";
+     mainProgram = "ezquake";
+-    license = licenses.gpl2Plus;
+-    platforms = platforms.linux;
+-    maintainers = with maintainers; [ edwtjo ];
++    license = lib.licenses.gpl2Plus;
++    platforms = lib.platforms.linux;
++    maintainers = with lib.maintainers; [ edwtjo ];
    };
  }

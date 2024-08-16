@@ -1,15 +1,15 @@
-From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] flutterPackages-source: disable old version sources, fix update hashes
-Date: Fri, 16 Aug 2024 01:16:25 +0000
-Message-ID: <324717.c2292544727@nixpkgs.nixlore.dev>
-In-Reply-To: <324717@nixpkgs.nixlore.dev>
-References: <324717@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] realvnc: 7.5.1 -> 7.12.0
+Date: Fri, 16 Aug 2024 02:09:35 +0000
+Message-ID: <325029.c2292603777@nixpkgs.nixlore.dev>
+In-Reply-To: <325029@nixpkgs.nixlore.dev>
+References: <325029@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324717#issuecomment-2292544727
-X-GitHub-Login: RossComputerGuy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325029#issuecomment-2292603777
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build flutterPackages-source.v3_13.engine flutterPackages-source.v3_16.engine
+Closed by #323949

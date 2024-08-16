@@ -1,29 +1,15 @@
-From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] singularity-tools: make runscript modifiable
-Date: Fri, 16 Aug 2024 20:38:29 +0000
-Message-ID: <334826.rc1720325208@nixpkgs.nixlore.dev>
-In-Reply-To: <334826.rc1718763592@nixpkgs.nixlore.dev>
-References: <334826@nixpkgs.nixlore.dev> <334826.rc1718763592@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] cinny-desktop: 4.0.3 -> 4.1.0, use hashRouter
+Date: Fri, 16 Aug 2024 20:42:37 +0000
+Message-ID: <334805.c2294216248@nixpkgs.nixlore.dev>
+In-Reply-To: <334805@nixpkgs.nixlore.dev>
+References: <334805@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334826#discussion_r1720325208
-X-GitHub-Login: ShamrockLee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334805#issuecomment-2294216248
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
-> @@ -82,7 +83,17 @@ rec {
-> [...]
-> +              [
-> +                bashInteractive
-> +                # runScript references
-> +                # TODO(@ShamrockLee):
-> +                # Implement fine-grain reference parsing with writeStringReferencesToFile
-> +                # once we make writers.makeScriptWriter expose the .text attribute.
-> +                (writeDirectReferencesToFile runScriptFile)
-> +              ]
-
-> Hmm what's `(writeStringReferencesToFile ...).text`
-
-If `builtins.getContext` is available, writeStringReferencesToFile will use it to get the reference paths, compose to a string, append the string context, and write the string with `writeText`. `writeText` exposes the input string through the `text` attribute.
+Please don’t hold off on continuing to maintain and update these packages; that’s completely fine. The point of the libolm PR is just to offer users a warning about the current state of the cryptography library, and I fully expect that many will make their own threat assessment and choose to override it to continue using their preferred clients, which is totally okay. We don’t have any plans to deprecate or remove these clients given that the ecosystem is still in flux and working on migrating to other options. I’m sorry for the inconvenience to users of these packages, though; sadly `knownVulnerabilities` is the only real way we have to inform users about security risks they should be aware of.

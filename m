@@ -1,46 +1,44 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "Philip Taron" <philip.taron@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] kakounePlugins.kakoune-lsp: 17.1.1 -> 17.1.2 (fix build)
-Date: Fri, 16 Aug 2024 23:33:33 +0000
-Message-ID: <335266@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] kakoune-lsp: 17.1.1 -> 17.1.2
+Date: Fri, 16 Aug 2024 23:33:34 +0000
+Message-ID: <335266.patch.096157a01dfd@nixpkgs.nixlore.dev>
+In-Reply-To: <335266@nixpkgs.nixlore.dev>
+References: <335266@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335266
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335266/commits/096157a01dfd3704ef093c4d7fcac12cf3e47274
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes the build for Rust 1.80.0 (#332957).
-
-- https://github.com/kakoune-lsp/kakoune-lsp/pull/764
-
-Closes #335251.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/335266
-base-commit: 4af6be8fa6a93636bc382c88a7c5a9c26b9f4e37
+ pkgs/by-name/ka/kakoune-lsp/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/pkgs/by-name/ka/kakoune-lsp/package.nix b/pkgs/by-name/ka/kakoune-lsp/package.nix
+index 2a2d7a83a175..29e9fb4eef09 100644
+--- a/pkgs/by-name/ka/kakoune-lsp/package.nix
++++ b/pkgs/by-name/ka/kakoune-lsp/package.nix
+@@ -12,18 +12,18 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "kakoune-lsp";
+-  version = "17.1.1";
++  version = "17.1.2";
+ 
+   src = fetchFromGitHub {
+     owner = "kakoune-lsp";
+     repo = "kakoune-lsp";
+     rev = "v${version}";
+-    sha256 = "sha256-XBH2pMDiHJNXrx90Lt0IcsbMFUM+X7GAHgiHpdlIdR4=";
++    sha256 = "sha256-NZDp98Ne6z7DlJ2vZiqGzw5ukusOkEjb+eyvmxB+IKI=";
+   };
+ 
+   patches = [ (replaceVars ./Hardcode-perl.patch { inherit perl; }) ];
+ 
+-  cargoHash = "sha256-Yi+T+9E3Wvce4kDLsRgZ07RAGLrq7dkinKpvvGeLeS0=";
++  cargoHash = "sha256-QonOqdcdp1vbxzLnF46X0DLVay2Up1LvHZ/ZZ04LqlE=";
+ 
+   buildInputs = lib.optionals stdenv.isDarwin [
+     CoreServices

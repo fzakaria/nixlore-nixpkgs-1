@@ -1,12 +1,12 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python312Packages.aioruckus: 0.34 -> 0.38
-Date: Fri, 16 Aug 2024 22:25:23 +0000
-Message-ID: <320455.c2294392379@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 22:40:00 +0000
+Message-ID: <320455.c2294408876@nixpkgs.nixlore.dev>
 In-Reply-To: <320455@nixpkgs.nixlore.dev>
 References: <320455@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320455#issuecomment-2294392379
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/320455#issuecomment-2294408876
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

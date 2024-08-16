@@ -1,41 +1,40 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Fabian Affolter" <fabian@affolter-engineering.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 08/21] python312Packages.py-synologydsm-api: 2.4.4 -> 2.4.5
-Date: Fri, 16 Aug 2024 21:57:49 +0000
-Message-ID: <335249.patch.d22759de8a61@nixpkgs.nixlore.dev>
+Subject: [PATCH 09/21] python312Packages.pyhomeworks: 1.1.0 -> 1.1.1 (#335244)
+Date: Fri, 16 Aug 2024 21:57:50 +0000
+Message-ID: <335249.patch.f69e1ad0b911@nixpkgs.nixlore.dev>
 In-Reply-To: <335249@nixpkgs.nixlore.dev>
 References: <335249@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335249/commits/d22759de8a618e1ae1abd88db0a672c2395a4e86
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335249/commits/f69e1ad0b911b297c8fe8e7b700268f1ecb2a385
 X-GitHub-Login: mweinelt
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/mib1185/py-synologydsm-api/releases/tag/v2.4.5
+https://github.com/dubnom/pyhomeworks/releases/tag/1.1.1
 ---
- .../development/python-modules/py-synologydsm-api/default.nix | 4 ++--
+ pkgs/development/python-modules/pyhomeworks/default.nix | 4 ++--
  1 file changed, 2 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/development/python-modules/py-synologydsm-api/default.nix b/pkgs/development/python-modules/py-synologydsm-api/default.nix
-index 143a3159b8fe..93a5f245ff1b 100644
---- a/pkgs/development/python-modules/py-synologydsm-api/default.nix
-+++ b/pkgs/development/python-modules/py-synologydsm-api/default.nix
-@@ -11,7 +11,7 @@
+diff --git a/pkgs/development/python-modules/pyhomeworks/default.nix b/pkgs/development/python-modules/pyhomeworks/default.nix
+index 5cb1d95c26d1..f21de3ee95dc 100644
+--- a/pkgs/development/python-modules/pyhomeworks/default.nix
++++ b/pkgs/development/python-modules/pyhomeworks/default.nix
+@@ -8,14 +8,14 @@
  
  buildPythonPackage rec {
-   pname = "py-synologydsm-api";
--  version = "2.4.4";
-+  version = "2.4.5";
-   format = "pyproject";
+   pname = "pyhomeworks";
+-  version = "1.1.0";
++  version = "1.1.1";
+   pyproject = true;
  
-   disabled = pythonOlder "3.8";
-@@ -20,7 +20,7 @@ buildPythonPackage rec {
-     owner = "mib1185";
-     repo = "py-synologydsm-api";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-46KoOKBiulTYH2x8ftFPVDF0oeBG1Pe9PkonxIV7528=";
-+    hash = "sha256-aVU+E5TwGIH+y7qtS5pBkW14EbZI6kb1Hy2zEqk1nrk=";
+   disabled = pythonOlder "3.6";
+ 
+   src = fetchPypi {
+     inherit pname version;
+-    hash = "sha256-9S0SYn4e/qaCRgdwlU4gPaj0eKAQJrYigvAP6eaPzRM=";
++    hash = "sha256-RwaVjOhMztQsKD+F++PLcwa0gqfC+8aQmloMVnQJjv8=";
    };
  
-   build-system = [ setuptools ];
+   postPatch = ''

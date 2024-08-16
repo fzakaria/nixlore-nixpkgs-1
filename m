@@ -1,38 +1,58 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "anthonycicc" <anthonycicc@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python311Packages.gradio: 4.40.0 -> 4.41.0
-Date: Fri, 16 Aug 2024 12:08:28 +0000
-Message-ID: <334719.c2293390496@nixpkgs.nixlore.dev>
-In-Reply-To: <334719@nixpkgs.nixlore.dev>
-References: <334719@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gql: 0.9.0 -> 0.25.0
+Date: Fri, 16 Aug 2024 12:14:59 +0000
+Message-ID: <334696.c2293400377@nixpkgs.nixlore.dev>
+In-Reply-To: <334696@nixpkgs.nixlore.dev>
+References: <334696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334719#issuecomment-2293390496
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334696#issuecomment-2293400377
+X-GitHub-Login: anthonycicc
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334719` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+A transitive dependency of `gix` (which `gitql` depends on as of v0.10.0) is `flate2`, which requires `libz-ng-sys`, which doesn't build without a `cmake`
 
-  2 packages marked as broken and skipped:
+`cargo tree` output
+```text
+$ cargo tree -i libz-ng-sys
+libz-ng-sys v1.1.15
+└── flate2 v1.0.30
+    └── gix-features v0.38.2
+        ├── gix v0.63.0
+        │   └── gitql v0.25.0 (/home/acicchetti/src/GQL)
+```
+Build Failure sans `cmake`
+```text
+error: failed to run custom build command for `libz-ng-sys v1.1.15`
 
-- python311Packages.private-gpt
-- python311Packages.private-gpt.dist
+Caused by:
+  process didn't exit successfully: `/build/source/target/release/build/libz-ng-sys-23d86908dacfa2ee/build-script-build_zng` (exit status: 101)
+  --- stdout
+  CMAKE_TOOLCHAIN_FILE_x86_64-unknown-linux-gnu = None
+  CMAKE_TOOLCHAIN_FILE_x86_64_unknown_linux_gnu = None
+  HOST_CMAKE_TOOLCHAIN_FILE = None
+  CMAKE_TOOLCHAIN_FILE = None
+  CMAKE_GENERATOR_x86_64-unknown-linux-gnu = None
+  CMAKE_GENERATOR_x86_64_unknown_linux_gnu = None
+  HOST_CMAKE_GENERATOR = None
+  CMAKE_GENERATOR = None
+  CMAKE_PREFIX_PATH_x86_64-unknown-linux-gnu = None
+  CMAKE_PREFIX_PATH_x86_64_unknown_linux_gnu = None
+  HOST_CMAKE_PREFIX_PATH = None
+  CMAKE_PREFIX_PATH = None
+  CMAKE_x86_64-unknown-linux-gnu = None
+  CMAKE_x86_64_unknown_linux_gnu = None
+  HOST_CMAKE = None
+  CMAKE = None
+  running: cd "/build/source/target/x86_64-unknown-linux-gnu/release/build/libz-ng-sys-906b07e316cc7c37/out/build" && CMAKE_PREFIX_PATH="" "cmake" "/build/gql-0.25.0-vendor.tar.gz/libz-ng-sys/src/zlib-ng" "-DBUILD_SHARED_LIBS=OFF" "-DZLIB_COMPAT=OFF>
 
-  4 packages failed to build:
+  --- stderr
+  thread 'main' panicked at /build/gql-0.25.0-vendor.tar.gz/cmake/src/lib.rs:1098:5:
 
-- python311Packages.gradio
-- python311Packages.gradio.dist
-- python312Packages.gradio
-- python312Packages.gradio.dist
+  failed to execute command: No such file or directory (os error 2)
+  is `cmake` not installed?
 
-  8 packages built:
-
-- python311Packages.gradio-client
-- python311Packages.gradio-client.dist
-- python311Packages.gradio-pdf
-- python311Packages.gradio-pdf.dist
-- python312Packages.gradio-client
-- python312Packages.gradio-client.dist
-- python312Packages.gradio-pdf
-- python312Packages.gradio-pdf.dist
+  build script failed, must exit now
+ ```

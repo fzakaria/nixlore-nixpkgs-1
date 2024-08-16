@@ -1,13 +1,13 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "jalil-salame" <jalil-salame@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] zerotierone: fix darwin build
-Date: Fri, 16 Aug 2024 07:17:10 +0000
-Message-ID: <321509.rc1719452831@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 08:15:39 +0000
+Message-ID: <321509.rc1719516546@nixpkgs.nixlore.dev>
 In-Reply-To: <321509.rc1648958174@nixpkgs.nixlore.dev>
 References: <321509@nixpkgs.nixlore.dev> <321509.rc1648958174@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321509#discussion_r1719452831
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/321509#discussion_r1719516546
+X-GitHub-Login: jalil-salame
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +-	CFLAGS+=$(ARCH_FLAGS) -Wall -flto -fPIE -mmacosx-version-min=$(MACOS_VERSION_MIN) -DNDEBUG -Wno-unused-private-field $(INCLUDES) $(DEFS)
 > ++	CFLAGS+=$(ARCH_FLAGS) -Wall -fPIE -mmacosx-version-min=$(MACOS_VERSION_MIN) -DNDEBUG -Wno-unused-private-field $(INCLUDES) $(DEFS)
 
-Can I do this from cli?
+AFAIK no through cargo, but maybe `RUSTFLAGS='-C lto=thin` is enough (the lto setting in Cargo.toml does more that just set `RUSTFLAGS`) https://doc.rust-lang.org/cargo/reference/profiles.html#lto

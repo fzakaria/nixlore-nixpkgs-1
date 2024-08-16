@@ -1,15 +1,22 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] [Backport release-24.05] linux_xanmod, linux_xanmod_latest: 2024-08-14
-Date: Fri, 16 Aug 2024 21:21:14 +0000
-Message-ID: <335195.merged.1723843274@nixpkgs.nixlore.dev>
-In-Reply-To: <335195@nixpkgs.nixlore.dev>
-References: <335195@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cyclopts: 2.9.6 -> 2.9.7
+Date: Fri, 16 Aug 2024 21:21:42 +0000
+Message-ID: <335227.c2294330662@nixpkgs.nixlore.dev>
+In-Reply-To: <335227@nixpkgs.nixlore.dev>
+References: <335227@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335195
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335227#issuecomment-2294330662
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as fb105f5d431bff07bc384df0411e6f22075f7936.
+Result of `nixpkgs-review pr 335227` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  4 packages built:
+
+- python311Packages.cyclopts
+- python311Packages.cyclopts.dist
+- python312Packages.cyclopts
+- python312Packages.cyclopts.dist

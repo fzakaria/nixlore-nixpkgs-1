@@ -1,13 +1,13 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] catboost: use llvm 14 for cuda
-Date: Fri, 16 Aug 2024 01:12:12 +0000
-Message-ID: <333562.rc1719171721@nixpkgs.nixlore.dev>
-In-Reply-To: <333562.patch.ab66c4d9f95a@nixpkgs.nixlore.dev>
-References: <333562@nixpkgs.nixlore.dev> <333562.patch.ab66c4d9f95a@nixpkgs.nixlore.dev>
+Date: Fri, 16 Aug 2024 01:15:56 +0000
+Message-ID: <333562.rc1719173276@nixpkgs.nixlore.dev>
+In-Reply-To: <333562.rc1719171721@nixpkgs.nixlore.dev>
+References: <333562@nixpkgs.nixlore.dev> <333562.rc1719171721@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333562#discussion_r1719171721
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333562#discussion_r1719173276
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -20,4 +20,4 @@ Content-Transfer-Encoding: 8bit
 > -    llvmPackages = llvmPackages_15;
 > +    llvmPackages = llvmPackages_14;
 
-Why touch `aflplusplus`?
+Mistake, must've accidentally changed that one when jumping through the uses of `llvmPackages` in `all-packages.nix`.

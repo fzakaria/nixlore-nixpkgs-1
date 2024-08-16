@@ -1,43 +1,53 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "rinx" <rinx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] diffsitter: 0.8.3 -> 0.8.4
-Date: Fri, 16 Aug 2024 01:09:21 +0000
-Message-ID: <334990.patch.3170f7e72e8e@nixpkgs.nixlore.dev>
-In-Reply-To: <334990@nixpkgs.nixlore.dev>
-References: <334990@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] regal: 0.24.0 -> 0.25.0
+Date: Fri, 16 Aug 2024 01:29:09 +0000
+Message-ID: <334927.r2241612367@nixpkgs.nixlore.dev>
+In-Reply-To: <334927@nixpkgs.nixlore.dev>
+References: <334927@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334990/commits/3170f7e72e8ea27bbfdedb5fdff85cc46fdb5cae
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334927#pullrequestreview-2241612367
+X-GitHub-Login: rinx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/text/diffsitter/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Approved.
 
-diff --git a/pkgs/tools/text/diffsitter/default.nix b/pkgs/tools/text/diffsitter/default.nix
-index e13ad3bff23b..94d7172d71be 100644
---- a/pkgs/tools/text/diffsitter/default.nix
-+++ b/pkgs/tools/text/diffsitter/default.nix
-@@ -32,17 +32,17 @@ let
- in
- rustPlatform.buildRustPackage rec {
-   pname = "diffsitter";
--  version = "0.8.3";
-+  version = "0.8.4";
- 
-   src = fetchFromGitHub {
-     owner = "afnanenayet";
-     repo = pname;
-     rev = "v${version}";
--    hash = "sha256-XYuX8NMVnVyOo3I2CmMS/TE47wQaigc8sen3ap2geSU=";
-+    hash = "sha256-ta7JcSPEgpJwieYvtZnNMFvsYvz4FuxthhmKMYe2XUE=";
-     fetchSubmodules = false;
-   };
- 
--  cargoHash = "sha256-re0FRoyENpo+BF88U9ARuB05W03Slgm4nw1yxcpOA4o=";
-+  cargoHash = "sha256-VbdV4dftCxxKLJr9TEuCe9tvSGbc62AUwlDZdaNRNhw=";
- 
-   buildNoDefaultFeatures = true;
-   buildFeatures = [
+Tested on darwin/arm64. LGTM.
+
+log
+```bash
+❯ nix build 'github:r-ryantm/nixpkgs/75245a6920bb86fbe7c12d4f2112934f52520e2b#regal' 
+
+❯ ./result/bin/regal version  
+Version:    unknown
+Go Version: go1.22.5
+Platform:   darwin/arm64
+Commit:     unknown
+Timestamp:  unknown
+Hostname:   unknown
+
+❯ ./result/bin/regal --help   
+Regal is a linter for Rego, with the goal of making your Rego magnificent!
+
+Usage:
+  regal [command]
+
+Available Commands:
+  completion      Generate the autocompletion script for the specified shell
+  fix             Fix Rego source files
+  help            Help about any command
+  language-server Run the Regal Language Server
+  lint            Lint Rego source files
+  parse           Parse Rego source files with Regal enhancements included in output
+  version         Print the version of Regal
+
+Flags:
+  -h, --help   help for regal
+
+Use "regal [command] --help" for more information about a command.
+
+```
+
+Reviewed-by: rinx <rinx@users.noreply.github.com>

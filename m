@@ -1,46 +1,34 @@
 From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/8] python312Packages.aiolyric: run all tests
-Date: Fri, 16 Aug 2024 13:04:20 +0000
-Message-ID: <335112.patch.74a3e13be1d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/8] python312Packages.aioazuredevops: unpin incremental
+Date: Fri, 16 Aug 2024 13:04:21 +0000
+Message-ID: <335112.patch.2a310c2ef1c2@nixpkgs.nixlore.dev>
 In-Reply-To: <335112@nixpkgs.nixlore.dev>
 References: <335112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335112/commits/74a3e13be1d0fdb3ccd83d4db2afe8285a3e832b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335112/commits/2a310c2ef1c2ad2a21f275eb6ce7209fc8fa0e4b
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- pkgs/development/python-modules/aiolyric/default.nix | 7 ++-----
- 1 file changed, 2 insertions(+), 5 deletions(-)
+ pkgs/development/python-modules/aioazuredevops/default.nix | 5 +++++
+ 1 file changed, 5 insertions(+)
 
-diff --git a/pkgs/development/python-modules/aiolyric/default.nix b/pkgs/development/python-modules/aiolyric/default.nix
-index ed4d629a46e5..9119e2e3b536 100644
---- a/pkgs/development/python-modules/aiolyric/default.nix
-+++ b/pkgs/development/python-modules/aiolyric/default.nix
-@@ -6,6 +6,7 @@
-   fetchFromGitHub,
-   incremental,
-   pythonOlder,
-+  pytest-asyncio,
-   pytestCheckHook,
-   setuptools,
- }:
-@@ -41,14 +42,10 @@ buildPythonPackage rec {
+diff --git a/pkgs/development/python-modules/aioazuredevops/default.nix b/pkgs/development/python-modules/aioazuredevops/default.nix
+index 1c2c67e1acb7..9ecfe8e17ec2 100644
+--- a/pkgs/development/python-modules/aioazuredevops/default.nix
++++ b/pkgs/development/python-modules/aioazuredevops/default.nix
+@@ -34,6 +34,11 @@ buildPythonPackage rec {
+     hash = "sha256-1v58I9WOyyrp9n+qdvVeMZ3EObqP/06XCOZYS0nEvPU=";
+   };
  
-   nativeCheckInputs = [
-     aioresponses
-+    pytest-asyncio
-     pytestCheckHook
-   ];
- 
--  disabledTests = [
--    # AssertionError, https://github.com/timmo001/aiolyric/issues/61
--    "test_priority"
--  ];
--
-   pythonImportsCheck = [ "aiolyric" ];
- 
-   meta = with lib; {
++  postPatch = ''
++    substituteInPlace requirements_setup.txt \
++      --replace-fail "==" ">="
++  '';
++
+   build-system = [
+     incremental
+     setuptools

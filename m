@@ -1,31 +1,25 @@
 From: "Atemu" <Atemu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] qdiskinfo: init at 0.2
-Date: Sat, 17 Aug 2024 23:46:52 +0000
-Message-ID: <334388.rc1720854378@nixpkgs.nixlore.dev>
-In-Reply-To: <334388.patch.745c7c016504@nixpkgs.nixlore.dev>
-References: <334388@nixpkgs.nixlore.dev> <334388.patch.745c7c016504@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2024 23:47:02 +0000
+Message-ID: <334388.r2244171484@nixpkgs.nixlore.dev>
+In-Reply-To: <334388@nixpkgs.nixlore.dev>
+References: <334388@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334388#discussion_r1720854378
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334388#pullrequestreview-2244171484
 X-GitHub-Login: Atemu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/qd/qdiskinfo/package.nix b/pkgs/by-name/qd/qdiskinfo/package.nix
-> @@ -0,0 +1,50 @@
-> [...]
-> +  cmakeFlags = [
-> +    "-DCMAKE_BUILD_TYPE:STRING=MinSizeRel"
-> +    "-DQT_VERSION_MAJOR=6"
-> +  ];
-> +
-> +  postInstall = ''
-> +    wrapProgram $out/bin/QDiskInfo \
-> +      --prefix PATH : ${smartmontools}/bin
+Approved.
 
-Does it expect to see the same version of smartmontools that it saw at build time? If not, this should be suffixed in order to not violate the principle of least surprise.
+Diff LGTM and runs fine for me.
 
-```suggestion
-      --suffix PATH : ${smartmontools}/bin
-```
+Result of `nixpkgs-review pr 334388` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- qdiskinfo
+
+Reviewed-by: Atemu <Atemu@users.noreply.github.com>

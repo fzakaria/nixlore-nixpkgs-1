@@ -1,13 +1,13 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "returntoreality" <returntoreality@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] indi-full: Indi 3rdparty refactor
-Date: Sat, 17 Aug 2024 19:53:25 +0000
-Message-ID: <306650.rc1720825217@nixpkgs.nixlore.dev>
-In-Reply-To: <306650.patch.d2367c3f7e85@nixpkgs.nixlore.dev>
-References: <306650@nixpkgs.nixlore.dev> <306650.patch.d2367c3f7e85@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2024 23:06:30 +0000
+Message-ID: <306650.rc1720847744@nixpkgs.nixlore.dev>
+In-Reply-To: <306650.rc1720825217@nixpkgs.nixlore.dev>
+References: <306650@nixpkgs.nixlore.dev> <306650.rc1720825217@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306650#discussion_r1720825217
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/306650#discussion_r1720847744
+X-GitHub-Login: returntoreality
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -24,4 +24,4 @@ Content-Transfer-Encoding: 8bit
 > +  postBuild =
 > +    if extraDrivers == [ ] then
 
-It makes sense to invert the condition and use `lib.optionalString` here.
+Indeed, that is nicer, thanks for the suggestion!

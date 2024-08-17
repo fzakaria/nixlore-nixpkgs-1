@@ -1,27 +1,29 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "hatch01" <hatch01@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] ceph: Fix build by fully vendoring old cryptography version nix files.
-Date: Sat, 17 Aug 2024 09:23:17 +0000
-Message-ID: <334286.rc1720746674@nixpkgs.nixlore.dev>
-In-Reply-To: <334286.rc1716246096@nixpkgs.nixlore.dev>
-References: <334286@nixpkgs.nixlore.dev> <334286.rc1716246096@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] melos: init at 6.2.0
+Date: Sat, 17 Aug 2024 09:54:49 +0000
+Message-ID: <334461.rc1720750497@nixpkgs.nixlore.dev>
+In-Reply-To: <334461.rc1720739219@nixpkgs.nixlore.dev>
+References: <334461@nixpkgs.nixlore.dev> <334461.rc1720739219@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334286#discussion_r1720746674
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334461#discussion_r1720750497
+X-GitHub-Login: hatch01
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-> @@ -201,35 +203,7 @@ let
+> diff --git a/pkgs/by-name/me/melos/package.nix b/pkgs/by-name/me/melos/package.nix
+> @@ -0,0 +1,40 @@
 > [...]
-> -          ./python-cryptography-Cherry-pick-fix-for-CVE-2023-49083-on-cryptography-40.patch
-> -        ];
-> -
-> -        # Tests would require overriding `cryptography-vectors`, which is not currently
-> -        # possible/desired, see: https://github.com/NixOS/nixpkgs/pull/281858#pullrequestreview-1841421866
-> -        doCheck = false;
-> -      });
-> +      cryptography = self.cryptography_40;
+> +  };
+> +in
+> +buildDartApplication {
+> +  inherit pname version src;
+> +
+> +  sourceRoot = "${src.name}/packages/melos";
+> +
+> +  patches = [ ./add-generic-main.patch ];
 
-At least `meta.knownVulnerabilities` *has* to be set if this is in `python3Packages`.
+This patch is not related to a general melos issue.
+I added comments over, but it is created by nix with break melos method to find paths to the root of repos.
+I can add it to a github gist but I don't think it would be better because nixpkgs will depend on my github gist.

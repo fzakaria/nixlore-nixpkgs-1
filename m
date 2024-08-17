@@ -1,15 +1,15 @@
-From: "aanderse" <aanderse@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_kodi_21.0_=E2=86=92_21.1?=
-Date: Sat, 17 Aug 2024 13:34:28 +0000
-Message-ID: <335370.c2294861467@nixpkgs.nixlore.dev>
-In-Reply-To: <335370@nixpkgs.nixlore.dev>
-References: <335370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] Reapply "gss: re-enable tests"
+Date: Sat, 17 Aug 2024 13:34:44 +0000
+Message-ID: <335368.c2294861543@nixpkgs.nixlore.dev>
+In-Reply-To: <335368@nixpkgs.nixlore.dev>
+References: <335368@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335370#issuecomment-2294861467
-X-GitHub-Login: aanderse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335368#issuecomment-2294861543
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-thanks for the ping! i am on it in the next day or two
+The commit message doesn't explain at all why this is being re-applied.  Can you put something in there like you did in the PR body?

@@ -1,17 +1,15 @@
-From: "getchoo" <getchoo@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.gunicorn: 22.0.0 -> 23.0.0
-Date: Sat, 17 Aug 2024 21:06:12 +0000
-Message-ID: <334522.c2294985759@nixpkgs.nixlore.dev>
-In-Reply-To: <334522@nixpkgs.nixlore.dev>
-References: <334522@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide: passthru nixos test
+Date: Sat, 17 Aug 2024 22:29:44 +0000
+Message-ID: <334491.merged.1723933784@nixpkgs.nixlore.dev>
+In-Reply-To: <334491@nixpkgs.nixlore.dev>
+References: <334491@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334522#issuecomment-2294985759
-X-GitHub-Login: getchoo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This breaks mlflow: - gunicorn<23 not satisfied by version 23.0.0
-
-Thanks for catching this! Seems to be fixed now
+Merged into master as e471916645b13adae1401d66d1afb35638576953.

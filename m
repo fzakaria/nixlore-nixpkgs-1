@@ -1,91 +1,53 @@
-From: "eveeifyeve" <eveeifyeve@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [24.05] Build failure: ffmpeg_7-full
-Date: Sat, 17 Aug 2024 11:34:31 +0000
-Message-ID: <335351@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.chromadb: 0.5.4 -> 0.5.5
+Date: Sat, 17 Aug 2024 11:36:30 +0000
+Message-ID: <335352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335351
-X-GitHub-Login: eveeifyeve
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335352
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-### Steps To Reproduce
+Diff: https://github.com/chroma-core/chroma/compare/refs/tags/0.5.4...0.5.5
 
-Steps to reproduce the behavior:
-1. build ffmpeg_7-full on `aarch64-darwin`.
+Changelog: https://github.com/chroma-core/chroma/releases/tag/0.5.5
 
-### Build log
+## Description of changes
 
-```
-CC      tests/checkasm/v210dec.o
-1 warning generated.
-CC      tests/checkasm/v210enc.o
-CC      tests/checkasm/vc1dsp.o
-CC      tests/checkasm/vf_blend.o
-CC      tests/checkasm/vf_bwdif.o
-CC      tests/checkasm/vf_colorspace.o
-CC      tests/checkasm/vf_convolution.o
-CC      tests/checkasm/vf_eq.o
-18 warnings generated.
-CC      tests/checkasm/vf_gblur.o
-CC      tests/checkasm/vf_hflip.o
-CC      tests/checkasm/vf_nlmeans.o
-CC      tests/checkasm/vf_threshold.o
-CC      tests/checkasm/videodsp.o
-CC      tests/checkasm/vorbisdsp.o
-CC      tests/checkasm/vp8dsp.o
-CC      tests/checkasm/vp9dsp.o
-CC      tests/checkasm/vvc_mc.o
-AR      libavdevice/libavdevice.a
-AR      libpostproc/libpostproc.a
-CC      tests/api/api-threadmessage-test.o
-CC      tests/api/api-flac-test.o
-CC      tests/api/api-seek-test.o
-HOSTCC  tests/audiogen.o
-HOSTCC  tests/videogen.o
-COPY    tests/data/filtergraphs/anequalizer
-COPY    tests/data/filtergraphs/firequalizer
-COPY    tests/data/filtergraphs/compand
-COPY    tests/data/filtergraphs/channelmap_one_int
-GEN     tests/data/hls-list.m3u8
-GEN     tests/data/hls-list-append.m3u8
-COPY    tests/data/filtergraphs/channelmap_one_str
-COPY    tests/data/filtergraphs/overlay
-COPY    tests/data/filtergraphs/overlay_rgb
-make: *** [tests/fate/filter-audio.mak:209: tests/data/hls-list.m3u8] Error 134
-make: *** Waiting for unfinished jobs....
-make: *** [tests/fate/filter-audio.mak:219: tests/data/hls-list-append.m3u8] Error 134
-```
+Fixes #335295
 
-### Additional context
+## Things done
 
-This is an issue something to with ffmpeg internals with nix on `aarch64-darwin`.
-
-### Notify maintainers
-
-@Atemu, @arthsmn @jopejoe1 
-
-### Metadata
-
-```console
-warning: ignoring untrusted substituter 'https://nix-community.cachix.org', you are not a trusted user.
-Run `man nix.conf` for more information on the `substituters` configuration option.
- - system: `"aarch64-darwin"`
- - host os: `Darwin 24.0.0, macOS 15.0`
- - multi-user?: `yes`
- - sandbox: `no`
- - version: `nix-env (Nix) 2.23.3`
- - channels(root): `"nixpkgs"`
- - nixpkgs: `/nix/var/nix/profiles/per-user/root/channels/nixpkgs`
-```
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
 ---
 
-Add a :+1: [reaction] to [issues you find important].
+Add a :+1: [reaction] to [pull requests you find important].
 
 [reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/335351
+GitHub: https://github.com/NixOS/nixpkgs/pull/335352
+base-commit: 9b503a951d1536dd5467fe8f1956f9312327cc89

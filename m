@@ -1,21 +1,20 @@
-From: "fufexan" <fufexan@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] regreet: fix theming options not under GTK header
-Date: Sat, 17 Aug 2024 10:11:09 +0000
-Message-ID: <335283.r2244079503@nixpkgs.nixlore.dev>
-In-Reply-To: <335283@nixpkgs.nixlore.dev>
-References: <335283@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?[PATCH_0/1]_[Backport_release-24.05]_webkitgtk:_2.44.2_?= =?utf-8?q?=E2=86=92_2.44.3?=
+Date: Sat, 17 Aug 2024 10:11:19 +0000
+Message-ID: <335335@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335283#pullrequestreview-2244079503
-X-GitHub-Login: fufexan
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335335
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Bot-based backport to `release-24.05`, triggered by a label in #334762.
 
-Might be my fault for not testing with a path (I don't remember, I haven't used regreet in a long time).
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
 
-LGTM
-
-Reviewed-by: fufexan <fufexan@users.noreply.github.com>
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335335
+base-commit: cd288f3b946bfa9d9416c9d8a1b99c0398ea3515

@@ -1,64 +1,47 @@
-From: "gaykitty" <126119280+gaykitty@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] framework-laptop-kmod: 0-unstable-2024-01-02 -> 0-unstable-2024-09-15
-Date: Sat, 17 Aug 2024 23:15:51 +0000
-Message-ID: <335482.patch.f388ebdb19c6@nixpkgs.nixlore.dev>
-In-Reply-To: <335482@nixpkgs.nixlore.dev>
-References: <335482@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.alabaster: 0.7.16 -> 1.0.0
+Date: Sat, 17 Aug 2024 23:19:57 +0000
+Message-ID: <335483@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335482/commits/f388ebdb19c6e0dda3e2860d76addda00a791bf4
-X-GitHub-Login: gaykitty
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335483
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-add updateScript
----
- .../linux/framework-laptop-kmod/default.nix        | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/os-specific/linux/framework-laptop-kmod/default.nix b/pkgs/os-specific/linux/framework-laptop-kmod/default.nix
-index c31ce1b84b6b..d0ca1a3bb1d9 100644
---- a/pkgs/os-specific/linux/framework-laptop-kmod/default.nix
-+++ b/pkgs/os-specific/linux/framework-laptop-kmod/default.nix
-@@ -1,19 +1,19 @@
- { lib
- , stdenv
--, linuxPackages
- , kernel
- , fetchFromGitHub
-+, unstableGitUpdater
- }:
- 
--stdenv.mkDerivation rec {
-+stdenv.mkDerivation {
-   pname = "framework-laptop-kmod";
--  version = "0-unstable-2024-01-02";
-+  version = "0-unstable-2024-09-15";
- 
-   src = fetchFromGitHub {
-     owner = "DHowett";
-     repo = "framework-laptop-kmod";
--    rev = "a9e8db9ba2959b75c1fb820ffac8fa189f0f63c3";
--    hash = "sha256-Ai/OxvkaKPltri8R0oyfmxQLUVfaj6Q8vebrhmWYhUU=";
-+    rev = "6164bc3dec24b6bb2806eedd269df6a170bcc930";
-+    hash = "sha256-OwtXQR0H4GNlYjVZ5UU5MEM6ZOjlV3B0x2auYawbS2U=";
-   };
- 
-   nativeBuildInputs = kernel.moduleBuildDependencies;
-@@ -28,11 +28,15 @@ stdenv.mkDerivation rec {
-     runHook postInstall
-   '';
- 
-+
-+  passthru.updateScript = unstableGitUpdater { };
-+
-   meta = with lib; {
-     description = "Kernel module that exposes the Framework Laptop (13, 16)'s battery charge limit and LEDs to userspace";
-     homepage = "https://github.com/DHowett/framework-laptop-kmod";
-     license = licenses.gpl2Only;
-     maintainers = with maintainers; [ gaykitty ];
-     platforms = platforms.linux;
-+    broken = lib.versionOlder kernel.version "6.1";
-   };
- }
+## Things done
+
+- Built on platform(s)
+  - [X] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [X] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335483
+base-commit: aa8381384f40b70b8d366ff98e5b153f0c3e2057

@@ -1,19 +1,24 @@
-From: "kashw2" <kashw2@users.noreply.github.com>
+From: "ShamrockLee" <ShamrockLee@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] leo-editor: use pyqt6
-Date: Sat, 17 Aug 2024 04:54:11 +0000
-Message-ID: <335052.r2243936390@nixpkgs.nixlore.dev>
-In-Reply-To: <335052@nixpkgs.nixlore.dev>
-References: <335052@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] singularity-tools: make runscript modifiable
+Date: Sat, 17 Aug 2024 06:18:53 +0000
+Message-ID: <334826.rc1720652949@nixpkgs.nixlore.dev>
+In-Reply-To: <334826.rc1720466971@nixpkgs.nixlore.dev>
+References: <334826@nixpkgs.nixlore.dev> <334826.rc1720466971@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335052#pullrequestreview-2243936390
-X-GitHub-Login: kashw2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334826#discussion_r1720652949
+X-GitHub-Login: ShamrockLee
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/build-support/singularity-tools/default.nix b/pkgs/build-support/singularity-tools/default.nix
+> @@ -85,8 +92,8 @@ lib.makeExtensible (final: {
+>              layerClosure = writeClosure (
+>                [
+>                  bashInteractive
+> -                runScriptFile
+>                ]
+> +              ++ runScriptReferences
 
-WFM, Thanks for the fix!
-
-Reviewed-by: kashw2 <kashw2@users.noreply.github.com>
+Yes.

@@ -1,49 +1,93 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] nix-ld-rs: alias to nix-ld
-Date: Sat, 17 Aug 2024 05:24:17 +0000
-Message-ID: <335290@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] nix-ld-rs: alias to nix-ld
+Date: Sat, 17 Aug 2024 05:24:18 +0000
+Message-ID: <335290.patch.75e094e1aae3@nixpkgs.nixlore.dev>
+In-Reply-To: <335290@nixpkgs.nixlore.dev>
+References: <335290@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335290
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335290/commits/75e094e1aae3d25d06fdea743e2f8eb999c02fee
 X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 nix-ld-rs's code was merged into nix-ld
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ni/nix-ld-rs/package.nix | 54 ---------------------------
+ pkgs/top-level/aliases.nix            |  1 +
+ 2 files changed, 1 insertion(+), 54 deletions(-)
+ delete mode 100644 pkgs/by-name/ni/nix-ld-rs/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335290
-base-commit: a36f0a0bb99f13b5c809cb158b16e8a758d734ef
+diff --git a/pkgs/by-name/ni/nix-ld-rs/package.nix b/pkgs/by-name/ni/nix-ld-rs/package.nix
+deleted file mode 100644
+index d6514033741a..000000000000
+--- a/pkgs/by-name/ni/nix-ld-rs/package.nix
++++ /dev/null
+@@ -1,54 +0,0 @@
+-{
+-  stdenv,
+-  fetchFromGitHub,
+-  nixosTests,
+-  rustPlatform,
+-  lib,
+-}:
+-
+-rustPlatform.buildRustPackage {
+-  name = "nix-ld-rs";
+-
+-  src = fetchFromGitHub {
+-    owner = "nix-community";
+-    repo = "nix-ld-rs";
+-    rev = "f7154a6aedba4917c8cc72b805b79444b5bfafca";
+-    sha256 = "sha256-tx6gO6NR4BnYVhoskyvQY9l6/8sK0HwoDHvsYcvIlgo=";
+-  };
+-
+-  cargoHash = "sha256-4IDu5qAgF4Zq4GOsimuy8NiRCN9PXM+8oVzD2GO3QmM=";
+-
+-  hardeningDisable = [ "stackprotector" ];
+-
+-  NIX_SYSTEM = stdenv.system;
+-  RUSTC_BOOTSTRAP = "1";
+-
+-  preCheck = ''
+-    export NIX_LD=${stdenv.cc.bintools.dynamicLinker}
+-  '';
+-
+-  postInstall = ''
+-    mkdir -p $out/libexec
+-    ln -s $out/bin/nix-ld-rs $out/libexec/nix-ld-rs
+-    ln -s $out/bin/nix-ld-rs $out/libexec/nix-ld
+-
+-    mkdir -p $out/nix-support
+-
+-    ldpath=/${stdenv.hostPlatform.libDir}/$(basename ${stdenv.cc.bintools.dynamicLinker})
+-    echo "$ldpath" > $out/nix-support/ldpath
+-    mkdir -p $out/lib/tmpfiles.d/
+-    cat > $out/lib/tmpfiles.d/nix-ld.conf <<EOF
+-      L+ $ldpath - - - - $out/libexec/nix-ld-rs
+-    EOF
+-  '';
+-
+-  passthru.tests = nixosTests.nix-ld;
+-
+-  meta = with lib; {
+-    description = "Run unpatched dynamic binaries on NixOS (rust version)";
+-    homepage = "https://github.com/nix-community/nix-ld-rs";
+-    license = licenses.mit;
+-    maintainers = with maintainers; [ mic92 ];
+-    platforms = platforms.linux;
+-  };
+-}
+diff --git a/pkgs/top-level/aliases.nix b/pkgs/top-level/aliases.nix
+index 8b15f42c3fa9..6a6dc3086608 100644
+--- a/pkgs/top-level/aliases.nix
++++ b/pkgs/top-level/aliases.nix
+@@ -1012,6 +1012,7 @@ mapAliases ({
+   neoload = throw "'neoload' has been removed as it is broken and unmaintained"; # Added 2024-03-02
+   nitrokey-udev-rules = libnitrokey; # Added 2023-03-25
+   nix-direnv-flakes = nix-direnv;
++  nix-ld-rs = nix-ld; # Added 2024-08-17
+   nix-repl = throw (
+     # Added 2018-08-26
+     "nix-repl has been removed because it's not maintained anymore, " +

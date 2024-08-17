@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuna: patch executable path
+Subject: Re: [PATCH 0/1] python312Packages.pytest-celery: 0.1.0 -> 1.1.1
 Date: Sat, 17 Aug 2024 11:21:48 +0000
-Message-ID: <335320.c2294831183@nixpkgs.nixlore.dev>
-In-Reply-To: <335320@nixpkgs.nixlore.dev>
-References: <335320@nixpkgs.nixlore.dev>
+Message-ID: <335330.c2294831185@nixpkgs.nixlore.dev>
+In-Reply-To: <335330@nixpkgs.nixlore.dev>
+References: <335330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335320#issuecomment-2294831183
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335330#issuecomment-2294831185
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I see. I don't have the time to dig into upstream's source code any further.
+I will start splitting that PR...

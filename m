@@ -1,31 +1,19 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pdm: 2.18.0 -> 2.18.1; python312Packages.unearth: 0.16.1 -> 0.17.0
-Date: Sat, 17 Aug 2024 13:11:26 +0000
-Message-ID: <335365.c2294855959@nixpkgs.nixlore.dev>
-In-Reply-To: <335365@nixpkgs.nixlore.dev>
-References: <335365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
+Date: Sat, 17 Aug 2024 13:15:22 +0000
+Message-ID: <335342.c2294856811@nixpkgs.nixlore.dev>
+In-Reply-To: <335342@nixpkgs.nixlore.dev>
+References: <335342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335365#issuecomment-2294855959
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2294856811
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335365` at cf93c92e run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> I’m pretty strongly opposed to merging this when [NixOS/nix#11098](https://github.com/NixOS/nix/issues/11098) hasn’t been addressed at all. The UX regression for macOS flakes users on 2.19+ is severe.
+> 
+> (I daily drive the newer versions, but I wouldn’t wish it on anyone else.)
 
-  3 packages built successfully:
-
-- pdm
-- python311Packages.unearth
-- python312Packages.unearth
-
---------
-
-Result of `nixpkgs-review pr 335365` at cf93c92e run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  3 packages built successfully:
-
-- pdm
-- python311Packages.unearth
-- python312Packages.unearth
+Does this also happen on arm64 because I cannot confirm those performance numbers?

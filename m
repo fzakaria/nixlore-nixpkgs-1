@@ -1,15 +1,15 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.distributed: 2024.8.0 -> 2024.8.1
-Date: Sat, 17 Aug 2024 11:10:15 +0000
-Message-ID: <335324.r2244085435@nixpkgs.nixlore.dev>
-In-Reply-To: <335324@nixpkgs.nixlore.dev>
-References: <335324@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
+Date: Sat, 17 Aug 2024 11:14:38 +0000
+Message-ID: <335342.c2294829666@nixpkgs.nixlore.dev>
+In-Reply-To: <335342@nixpkgs.nixlore.dev>
+References: <335342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335324#pullrequestreview-2244085435
-X-GitHub-Login: dotlambda
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2294829666
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-`meta.changelog` should be updated
+Please also add this to the release notes for 24.11

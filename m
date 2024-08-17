@@ -1,29 +1,21 @@
-From: "xaverdh" <xaverdh@users.noreply.github.com>
+From: "gabyx" <gabyx@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/4] tuxedo-drivers: init at 4.6.1
-Date: Sat, 10 Aug 2024 09:42:28 +0000
-Message-ID: <293017.c2280659792@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2024 11:20:34 +0000
+Message-ID: <293017.c2294830970@nixpkgs.nixlore.dev>
 In-Reply-To: <293017@nixpkgs.nixlore.dev>
 References: <293017@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017#issuecomment-2280659792
-X-GitHub-Login: xaverdh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/293017#issuecomment-2294830970
+X-GitHub-Login: gabyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-You can fix that with the following:
-```diff
--  makeFlags = kernel.makeFlags ++ [
--    "KERNELRELEASE=${kernel.modDirVersion}"
--    "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
--    "INSTALL_MOD_PATH=$(out)"
--  ];
-+  makeFlags = lib.filter
-+    (flag: lib.head (lib.strings.splitString "=" flag) != "O")
-+    (kernel.makeFlags ++ [
-+      "KERNELRELEASE=${kernel.modDirVersion}"
-+      "KDIR=${kernel.dev}/lib/modules/${kernel.modDirVersion}/build"
-+      "INSTALL_MOD_PATH=${placeholder "out"}"
-+    ]);
+@CutestNekoAqua : How is this PR best tested with a flake.nix? Can I load this PR as input with:
+
+```nix
+    # Test tuxedo-drivers on this PR: https://github.com/NixOS/nixpkgs/pull/293017
+    tuxedo.url = "github:CutestNekoAqua/nixpkgs?ref=76427d3992c7a2a3293485d8322b98730afd20db";
 ```
+and then I am abit stuck...

@@ -1,55 +1,52 @@
-From: "SamLukeYes" <SamLukeYes@users.noreply.github.com>
+From: "SamLukeYes" <samlukeyes123@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] pacman: fix scripts
-Date: Sat, 17 Aug 2024 18:19:38 +0000
-Message-ID: <335433@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] pacman: fix scripts
+Date: Sat, 17 Aug 2024 18:19:39 +0000
+Message-ID: <335433.patch.8479c602282d@nixpkgs.nixlore.dev>
+In-Reply-To: <335433@nixpkgs.nixlore.dev>
+References: <335433@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335433
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335433/commits/8479c602282de6f6b3130fc2ab1763d3cdd740ae
 X-GitHub-Login: SamLukeYes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+- makepkg: fix upstream issue https://gitlab.archlinux.org/pacman/pacman/-/issues/171
 
-- `makepkg`: fix a typo that breaks `git clone`
-  - Upstream issue: https://gitlab.archlinux.org/pacman/pacman/-/issues/171
-
-- `pacman-key`: drop the hack on `KEYRING_IMPORT_DIR`
-  - It is now officially supported to override `KEYRING_IMPORT_DIR` through the flag `--populate-from`
-
-- Use `--replace-fail`/`--replace-warn` instead of `--replace` when invoking `substituteInPlace`
-
-## Things done
-
-- Built on platform(s)
-  - [X] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [X] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+- pacman-key: drop KEYRING_IMPORT_DIR hack
 ---
+ .../package-management/pacman/default.nix      | 18 +++++++++---------
+ 1 file changed, 9 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335433
-base-commit: ae544aa5114b39ee7a33ca0b17968238598c55a0
+diff --git a/pkgs/tools/package-management/pacman/default.nix b/pkgs/tools/package-management/pacman/default.nix
+index d1ef5a778063..5e8b7748172a 100644
+--- a/pkgs/tools/package-management/pacman/default.nix
++++ b/pkgs/tools/package-management/pacman/default.nix
+@@ -89,17 +89,17 @@ stdenv.mkDerivation (final: {
+   ]; in ''
+     echo 'export PATH=${lib.makeBinPath compressionTools}:$PATH' >> scripts/libmakepkg/util/compress.sh.in
+     substituteInPlace meson.build \
+-      --replace "install_dir : SYSCONFDIR" "install_dir : '$out/etc'" \
+-      --replace "join_paths(DATAROOTDIR, 'libalpm/hooks/')" "'${sysHookDir}'" \
+-      --replace "join_paths(PREFIX, DATAROOTDIR, get_option('keyringdir'))" "'\$KEYRING_IMPORT_DIR'" \
+-      --replace "join_paths(SYSCONFDIR, 'makepkg.conf.d/')" "'$out/etc/makepkg.conf.d/'"
++      --replace-fail "install_dir : SYSCONFDIR" "install_dir : '$out/etc'" \
++      --replace-fail "join_paths(DATAROOTDIR, 'libalpm/hooks/')" "'${sysHookDir}'" \
++      --replace-fail "join_paths(SYSCONFDIR, 'makepkg.conf.d/')" "'$out/etc/makepkg.conf.d/'"
+     substituteInPlace doc/meson.build \
+-      --replace "/bin/true" "${coreutils}/bin/true"
++      --replace-fail "/bin/true" "${coreutils}/bin/true"
+     substituteInPlace scripts/repo-add.sh.in \
+-      --replace bsdtar "${libarchive}/bin/bsdtar"
+-    substituteInPlace scripts/pacman-key.sh.in \
+-      --replace "local KEYRING_IMPORT_DIR='@keyringdir@'" "" \
+-      --subst-var-by keyringdir '\$KEYRING_IMPORT_DIR'
++      --replace-fail bsdtar "${libarchive}/bin/bsdtar"
++
++    # Fix https://gitlab.archlinux.org/pacman/pacman/-/issues/171
++    substituteInPlace scripts/libmakepkg/source/git.sh.in \
++      --replace-warn "---mirror" "--mirror"
+   '';
+ 
+   mesonFlags = [

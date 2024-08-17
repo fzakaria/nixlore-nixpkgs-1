@@ -1,15 +1,33 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "jtara1" <jtara1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] tlrc: fix build on darwin
-Date: Sat, 17 Aug 2024 00:02:12 +0000
-Message-ID: <335106.merged.1723852932@nixpkgs.nixlore.dev>
-In-Reply-To: <335106@nixpkgs.nixlore.dev>
-References: <335106@nixpkgs.nixlore.dev>
+Subject: Package request: bruno-cli
+Date: Sat, 17 Aug 2024 00:05:00 +0000
+Message-ID: <335270@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335106
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335270
+X-GitHub-Login: jtara1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into release-24.05 as 1df9afb80627c376ff6a0d62463f430725514a80.
+**Project description**
+cli for bruno
+
+cli alternative to bruno, the IDE for testing APIs
+
+**Metadata**
+
+* homepage URL: https://docs.usebruno.com/
+* source URL: https://github.com/usebruno/bruno/tree/main/packages/bruno-cli
+* license: mit
+* platforms: unix, linux, darwin
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335270

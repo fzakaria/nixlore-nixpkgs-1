@@ -1,36 +1,37 @@
-From: "Gabriella Gonzalez" <GenuineGabriella@gmail.com>
+From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 7/7] Don't depend on `network-online.target` if `imageStream` is set
-Date: Sat, 17 Aug 2024 17:48:52 +0000
-Message-ID: <335430.patch.b0de35cdd5e4@nixpkgs.nixlore.dev>
-In-Reply-To: <335430@nixpkgs.nixlore.dev>
-References: <335430@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] _86Box: darwin support, add maintainer, derivation cleanup (`with lib;` and RFC format)
+Date: Sat, 17 Aug 2024 17:56:06 +0000
+Message-ID: <335384.c2294927503@nixpkgs.nixlore.dev>
+In-Reply-To: <335384@nixpkgs.nixlore.dev>
+References: <335384@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335430/commits/b0de35cdd5e405097a50d69f3d016bd9086a5a47
-X-GitHub-Login: Gabriella439
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335384#issuecomment-2294927503
+X-GitHub-Login: matteo-pacini
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/virtualisation/oci-containers.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Ready for review again @jchv @DontEatOreo @reckenrode  🙏🏻 
 
-diff --git a/nixos/modules/virtualisation/oci-containers.nix b/nixos/modules/virtualisation/oci-containers.nix
-index 85f674b5e2cb..161b4f6027b2 100644
---- a/nixos/modules/virtualisation/oci-containers.nix
-+++ b/nixos/modules/virtualisation/oci-containers.nix
-@@ -304,10 +304,10 @@ let
-     };
-   in {
-     wantedBy = [] ++ optional (container.autoStart) "multi-user.target";
--    wants = lib.optional (container.imageFile == null)  "network-online.target";
-+    wants = lib.optional (container.imageFile == null && container.imageStream == null)  "network-online.target";
-     after = lib.optionals (cfg.backend == "docker") [ "docker.service" "docker.socket" ]
--            # if imageFile is not set, the service needs the network to download the image from the registry
--            ++ lib.optionals (container.imageFile == null) [ "network-online.target" ]
-+            # if imageFile or imageStream is not set, the service needs the network to download the image from the registry
-+            ++ lib.optionals (container.imageFile == null && container.imageStream == null) [ "network-online.target" ]
-             ++ dependsOn;
-     requires = dependsOn;
-     environment = proxy_env;
+Re this:
+
+> @jchv @DontEatOreo reverting this back to draft - just realised it has a weird behaviour on Darwin, the configuration file is not set correctly.
+> 
+> It should default to `$PWD/86Box.cfg`, but it only works like that on Linux. On Darwin, it defaults to `$out/bin/86Box.cfg` for some reason (wrapper, perhaps?)
+> 
+> Also, overriding the configuration with `-C` doesn't seem to have effect at all on Darwin 🤔
+
+This only affects Darwin (tested on `aarch64`)  when using relative paths - the output `bin` folder is prepended to the config name
+
+- `86Box` -> cfg file is `/nix/store/hwqbm4yv0mg8mdzzhysdggap9qhb3dmf-86Box-4.1.1/bin/86box.cfg`
+- `86Box ./some.cfg` -> cfg file is `/nix/store/hwqbm4yv0mg8mdzzhysdggap9qhb3dmf-86Box-4.1.1/bin/./some.cfg`
+- `86Box "$PWD/some.cfg"` -> cfg file is correct 
+
+The behaviour on Linux is this:
+
+- `86Box` -> cfg file is `./86box.cfg`
+- `86Box ./some.cfg` -> cfg file is `./some.cfg`
+- `86Box "$PWD/some.cfg"` -> same as Darwin
+
+Hard to tell if it's a bug from upstream or us at this stage - going to have a look after this PR.

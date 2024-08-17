@@ -1,17 +1,23 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] fh: 0.1.10 -> 0.1.16, fix build
-Date: Sat, 17 Aug 2024 20:33:35 +0000
-Message-ID: <331327.c2294978265@nixpkgs.nixlore.dev>
-In-Reply-To: <331327@nixpkgs.nixlore.dev>
-References: <331327@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] lug-helper: init at 2.18
+Date: Sat, 17 Aug 2024 21:53:53 +0000
+Message-ID: <331526.rc1720838850@nixpkgs.nixlore.dev>
+In-Reply-To: <331526.patch.1a3888a088a0@nixpkgs.nixlore.dev>
+References: <331526@nixpkgs.nixlore.dev> <331526.patch.1a3888a088a0@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331327#issuecomment-2294978265
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331526#discussion_r1720838850
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Sorry, I double checked, I had `sandbox = true` enabled, that's the reason the tests were failing. I built again 53c2409de55d91b0f2ba1407cd1053ce98ffc154 (before the force-push and adding `SystemConfiguration` to build inputs), with sandbox disabled, and it works.
+> diff --git a/pkgs/by-name/lu/lug-helper/package.nix b/pkgs/by-name/lu/lug-helper/package.nix
+> @@ -0,0 +1,79 @@
+> +{
+> +  stdenv,
 
-I think there is no need to disable the tests, because the Hydra builders do not use the sandbox? They pass here: https://cache.nixos.org/log/1x47wkyimz0kpbpd0kwrrw00cr3ddanx-fh-0.1.10.drv.
+```suggestion
+  stdenvNoCC,
+```
+No need for a C compiler

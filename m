@@ -1,135 +1,49 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
-Date: Sat, 17 Aug 2024 14:22:12 +0000
-Message-ID: <335342.c2294873561@nixpkgs.nixlore.dev>
-In-Reply-To: <335342@nixpkgs.nixlore.dev>
-References: <335342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] kodi: 21.0 -> 21.1
+Date: Sat, 17 Aug 2024 14:28:02 +0000
+Message-ID: <335380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2294873561
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335380
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335342` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  1 package marked as broken and skipped:
+resolves #335370
 
-- fusionInventory
+## Things done
 
-  30 packages failed to build:
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- attic-client
-- darwin.linux-builder
-- darwin.linux-builder-x86_64
-- haskellPackages.cabal2nix-unstable
-- haskellPackages.cli-nix
-- haskellPackages.cli-nix.doc
-- haskellPackages.niv
-- haskellPackages.niv.bin
-- haskellPackages.niv.data
-- haskellPackages.niv.doc
-- haskellPackages.nix-serve-ng
-- haskellPackages.nix-serve-ng.doc
-- haskellPackages.nix-thunk
-- haskellPackages.nix-thunk.doc
-- haskellPackages.nvfetcher
-- haskellPackages.nvfetcher.doc
-- haskellPackages.update-nix-fetchgit
-- haskellPackages.update-nix-fetchgit.doc
-- libnixxml
-- nix-doc
-- nix-plugins
-- nix-serve
-- nix-serve-ng
-- nix-simple-deploy
-- tests.devShellTools.nixos
-- tests.testers.lycheeLinkCheck.network
-- tests.testers.nixosTest-example
-- tests.testers.runNixOSTest-example
-- tests.trivial-builders.references
-- zon2nix
+---
 
-  78 packages built:
+Add a :+1: [reaction] to [pull requests you find important].
 
-- appvm
-- attic-server
-- bundix
-- cabal2nix
-- cached-nix-shell
-- crate2nix
-- crystal2nix
-- devenv
-- dydisnix
-- haskellPackages.nix-paths
-- haskellPackages.nix-paths.doc
-- lua51Packages.luarocks-nix
-- luarocks-nix (luaPackages.luarocks-nix)
-- lua53Packages.luarocks-nix
-- lua54Packages.luarocks-nix
-- luajitPackages.luarocks-nix
-- luarocks-packages-updater
-- nim_lk
-- niv (niv.bin ,niv.data)
-- nix (nixVersions.stable)
-- nix-bundle
-- nix-direnv
-- nix-du
-- nix-index
-- nix-init
-- nix-pin
-- nix-prefetch
-- nix-prefetch-bzr
-- nix-prefetch-cvs
-- nix-prefetch-docker
-- nix-prefetch-git
-- nix-prefetch-hg
-- nix-prefetch-scripts
-- nix-prefetch-svn
-- nix-required-mounts
-- nix-required-mounts.dist
-- nix-template
-- nix-update
-- nix-update-source
-- nix-update-source.dist
-- nix-update.dist
-- nix-visualize
-- nix-visualize.dist
-- nix.dev (nixVersions.stable.dev)
-- nix.doc (nixVersions.stable.doc)
-- nix.man (nixVersions.stable.man)
-- nixci
-- nixos-anywhere
-- nixos-generators
-- nixos-shell
-- nixpkgs-review
-- nixpkgs-review.dist
-- nixtract
-- node2nix
-- npins
-- nurl
-- nvfetcher
-- python311Packages.nix-kernel
-- python311Packages.nix-kernel.dist
-- python312Packages.nix-kernel
-- python312Packages.nix-kernel.dist
-- sbomnix
-- sbomnix.dist
-- sonarr
-- swiftpm2nix (swiftPackages.swiftpm2nix)
-- terranix
-- tests.pkg-config.defaultPkgConfigPackages.nix-cmd
-- tests.pkg-config.defaultPkgConfigPackages.nix-expr
-- tests.pkg-config.defaultPkgConfigPackages.nix-main
-- tests.pkg-config.defaultPkgConfigPackages.nix-store
-- update-nix-fetchgit
-- vimPluginsUpdater
-- vulnix
-- vulnix.dist
-- vulnix.doc
-- vulnix.man
-- wp4nix
-- yarn2nix
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
-I think we need to pin a few packages against older nix version. Some of them are using nix bindings.
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335380
+base-commit: db74534d147ae76d3ca85bccd7c932db2cffdfb8

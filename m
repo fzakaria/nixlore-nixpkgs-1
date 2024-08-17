@@ -1,15 +1,15 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pytorch-lightning: 2.3.3 -> 2.4.0
-Date: Fri, 16 Aug 2024 22:17:35 +0000
-Message-ID: <333415.merged.1723846655@nixpkgs.nixlore.dev>
-In-Reply-To: <333415@nixpkgs.nixlore.dev>
-References: <333415@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/5] testers.runCommand: init
+Date: Sat, 17 Aug 2024 01:07:42 +0000
+Message-ID: <333236.merged.1723856862@nixpkgs.nixlore.dev>
+In-Reply-To: <333236@nixpkgs.nixlore.dev>
+References: <333236@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333415
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333236
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 764056c6d40f0aafd5f8157537341fb7ff3c2eaa.
+Merged into master as cd7b95ee3725af7113bacbce91dd6549cee58ca5.

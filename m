@@ -1,17 +1,27 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin shows `install: skipping file '/dev/fd/63', as it was replaced while being copied` when building derivations
-Date: Sat, 17 Aug 2024 02:27:30 +0000
-Message-ID: <335016.c2294557234@nixpkgs.nixlore.dev>
-In-Reply-To: <335016@nixpkgs.nixlore.dev>
-References: <335016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python3Packages.pid: remove nose dependency
+Date: Sat, 17 Aug 2024 02:35:33 +0000
+Message-ID: <334761.rc1720567447@nixpkgs.nixlore.dev>
+In-Reply-To: <334761.patch.b7009ebd4811@nixpkgs.nixlore.dev>
+References: <334761@nixpkgs.nixlore.dev> <334761.patch.b7009ebd4811@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335016#issuecomment-2294557234
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334761#discussion_r1720567447
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The file descriptor `/dev/fd/63` is for process substitution, like: `<(list)`.
+> diff --git a/pkgs/development/python-modules/pid/default.nix b/pkgs/development/python-modules/pid/default.nix
+> @@ -1,24 +1,34 @@
+> [...]
+>  }:
+>  
+>  buildPythonPackage rec {
+>    pname = "pid";
+>    version = "3.0.4";
+> -  format = "setuptools";
+> +  pyproject = true;
+> +  build-system = [ setuptools ];
 
-<https://tldp.org/LDP/abs/html/process-sub.html>
+please move `build-system` between patches and nativeCheckInputs

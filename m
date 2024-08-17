@@ -1,26 +1,51 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gperftools: split output
-Date: Sat, 17 Aug 2024 09:03:01 +0000
-Message-ID: <334825.rc1720744271@nixpkgs.nixlore.dev>
-In-Reply-To: <334825.rc1719753318@nixpkgs.nixlore.dev>
-References: <334825@nixpkgs.nixlore.dev> <334825.rc1719753318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] python311Packages.gradio: 4.40.0 -> 4.41.0
+Date: Sat, 17 Aug 2024 09:03:28 +0000
+Message-ID: <334719.c2294801005@nixpkgs.nixlore.dev>
+In-Reply-To: <334719@nixpkgs.nixlore.dev>
+References: <334719@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334825#discussion_r1720744271
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334719#issuecomment-2294801005
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
-> @@ -51,6 +51,26 @@ stdenv.mkDerivation rec {
->  
->    enableParallelBuilding = true;
->  
-> +  # split output to minimize dependencies on dynamic linking.
-> +  # tcmalloc_minimal goes into a dedicated output to further minimize
-> +  # the runtime dependencies of applications that just use tcmalloc
-> +  # as an allocator, without the profiling.
-> +  outputs = [ "out" "dev" "tcmalloc_minimal" "lib" "static" ];
+Result of `nixpkgs-review pr 334719` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)    2 packages marked as broken and skipped:
 
-I don't quite understand where this order is coming from, but I confirmed this behavior experimentally. I suppose it is one of the unintentional behaviors of `stdenv`.
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist        12 packages built:
+
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist
+
+---
+
+Result of `nixpkgs-review pr 334719` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)    2 packages marked as broken and skipped:
+
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist        12 packages built:
+
+- python311Packages.gradio
+- python311Packages.gradio-client
+- python311Packages.gradio-client.dist
+- python311Packages.gradio-pdf
+- python311Packages.gradio-pdf.dist
+- python311Packages.gradio.dist
+- python312Packages.gradio
+- python312Packages.gradio-client
+- python312Packages.gradio-client.dist
+- python312Packages.gradio-pdf
+- python312Packages.gradio-pdf.dist
+- python312Packages.gradio.dist

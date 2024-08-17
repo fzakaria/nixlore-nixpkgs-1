@@ -1,17 +1,17 @@
-From: "matteo-pacini" <matteo-pacini@users.noreply.github.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] _86Box: darwin support, add maintainer, derivation cleanup (`with lib;` and RFC format)
-Date: Sat, 17 Aug 2024 14:35:08 +0000
-Message-ID: <335384.c2294876868@nixpkgs.nixlore.dev>
-In-Reply-To: <335384@nixpkgs.nixlore.dev>
-References: <335384@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
+Date: Sat, 17 Aug 2024 14:36:14 +0000
+Message-ID: <335342.c2294877292@nixpkgs.nixlore.dev>
+In-Reply-To: <335342@nixpkgs.nixlore.dev>
+References: <335342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335384#issuecomment-2294876868
-X-GitHub-Login: matteo-pacini
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2294877292
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@NixOS/darwin-maintainers could anyone test this on `x86-64_darwin` please? 🙏🏻 
+> I’ll try to find the time to do some proper measurements. If other people can’t reproduce this then I don’t want to block on those grounds though; it just seemed like a lot of people found the upstream report for it to be a particularly specific thing.
 
-(Instructions in the main PR body)
+I can probably also get hold on a native x86_64-darwin machine, but that would take me a few days.

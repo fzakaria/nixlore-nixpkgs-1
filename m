@@ -1,122 +1,74 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "biscotty666" <biscotty666@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.langsmith: 0.1.85 -> 0.1.99
-Date: Sat, 17 Aug 2024 15:15:29 +0000
-Message-ID: <335391.c2294887830@nixpkgs.nixlore.dev>
-In-Reply-To: <335391@nixpkgs.nixlore.dev>
-References: <335391@nixpkgs.nixlore.dev>
+Subject: Build failure: quickemu
+Date: Sat, 17 Aug 2024 15:15:30 +0000
+Message-ID: <335394@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335391#issuecomment-2294887830
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335394
+X-GitHub-Login: biscotty666
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335391` at f4c87544 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+### Steps To Reproduce
 
-  1 package marked as broken and skipped:
+Steps to reproduce the behavior:
+1. build quickemu, eg: nix shell nixpkgs#quickemu
 
-- khoj
+### Build log
+```
+💥 maturin failed
+  Caused by: Can't find /build/cryptography-40.0.1/Cargo.toml (in /build/cryptography-40.0.1)
+error: builder for '/nix/store/vyizb4f7y4885fmg2nzg3l78axmswyni-python3.11-cryptography-40.0.1.drv' failed with exit code 1;
+       last 10 log lines:
+       > Validating consistency between /build/cryptography-40.0.1/src/rust/Cargo.lock and /build/cryptography-40.0.1-vendor.tar.gz/Cargo.lock
+       > Finished cargoSetupPostPatchHook
+       > Running phase: updateAutotoolsGnuConfigScriptsPhase
+       > Running phase: configurePhase
+       > no configure script, doing nothing
+       > Running phase: buildPhase
+       > Executing maturinBuildHook
+       > ++ env CC_X86_64_UNKNOWN_LINUX_GNU=/nix/store/lbk30k56awz9vz9qpid93fkjns0xwlhd-gcc-wrapper-13.3.0/bin/cc CXX_X86_64_UNKNOWN_LINUX_GNU=/nix/store/lbk30k56awz9vz9qpid93fkjns0xwlhd-gcc-wrapper-13.3.0/bin/c++ CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=/nix/store/lbk30k56awz9vz9qpid93fkjns0xwlhd-gcc-wrapper-13.3.0/bin/cc CC_X86_64_UNKNOWN_LINUX_GNU=/nix/store/lbk30k56awz9vz9qpid93fkjns0xwlhd-gcc-wrapper-13.3.0/bin/cc CXX_X86_64_UNKNOWN_LINUX_GNU=/nix/store/lbk30k56awz9vz9qpid93fkjns0xwlhd-gcc-wrapper-13.3.0/bin/c++ CARGO_TARGET_X86_64_UNKNOWN_LINUX_GNU_LINKER=/nix/store/lbk30k56awz9vz9qpid93fkjns0xwlhd-gcc-wrapper-13.3.0/bin/cc CARGO_BUILD_TARGET=x86_64-unknown-linux-gnu HOST_CC=/nix/store/lbk30k56awz9vz9qpid93fkjns0xwlhd-gcc-wrapper-13.3.0/bin/cc HOST_CXX=/nix/store/lbk30k56awz9vz9qpid93fkjns0xwlhd-gcc-wrapper-13.3.0/bin/c++ maturin build --jobs=8 --offline --target x86_64-unknown-linux-gnu --manylinux off --strip --release --out /build/cryptography-40.0.1/dist
+       > 💥 maturin failed
+       >   Caused by: Can't find /build/cryptography-40.0.1/Cargo.toml (in /build/cryptography-40.0.1)
+       For full logs, run 'nix log /nix/store/vyizb4f7y4885fmg2nzg3l78axmswyni-python3.11-cryptography-40.0.1.drv'.
+error: 1 dependencies of derivation '/nix/store/jrzxx493m6qwdlgrz0rcn5s39rlcv1ch-python3-3.11.9-env.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/d0jh36i0nn8lmqw7yi2kl6d053gc0vz1-ceph-18.2.4.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/yx5pcbv0z0bqqin4ij8iwbiiak1504zf-qemu-9.0.2.drv' failed to build
+error: 1 dependencies of derivation '/nix/store/94ha7f9dnz7cw541a9gm4b0gs2kkdhnm-quickemu-4.9.6.drv' failed to build
+```
+### Additional context
 
-  24 packages built successfully:
+Worked prior to update referenced below.
 
-- open-webui
-- pentestgpt
-- python311Packages.langchain
-- python311Packages.langchain-azure-dynamic-sessions
-- python311Packages.langchain-chroma
-- python311Packages.langchain-community
-- python311Packages.langchain-core
-- python311Packages.langchain-huggingface
-- python311Packages.langchain-mongodb
-- python311Packages.langchain-openai
-- python311Packages.langchain-text-splitters
-- python311Packages.langgraph
-- python311Packages.langsmith
-- python312Packages.langchain
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-chroma
-- python312Packages.langchain-community
-- python312Packages.langchain-core
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-openai
-- python312Packages.langchain-text-splitters
-- python312Packages.langgraph
-- python312Packages.langsmith
+### Notify maintainers
 
---------
+### Metadata
 
-Result of `nixpkgs-review pr 335391` at f4c87544 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+```console
+[user@system:~]$ nix-shell -p nix-info --run "nix-info -m"
+nix-shell -p nix-info --run "nix-info -m"
+ - system: `"x86_64-linux"`
+ - host os: `Linux 6.6.45, NixOS, 24.11 (Vicuna), 24.11.20240814.c3aa7b8`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.5`
+ - channels(root): `"nixos-23.11"`
+ - nixpkgs: `/nix/store/sfycwi72zfjsspidinx56ajaiffpyh17-source`
+```
+I use flakes.
+```
+ • Updated input 'nixpkgs':
+        'github:nixos/nixpkgs/a58bc8ad779655e790115244571758e8de055e3d' (2024-08-11)
+      → 'github:nixos/nixpkgs/c3aa7b8938b17aebd2deecf7be0636000d62a2b9' (2024-08-14)
+```
+---
 
-  1 package marked as broken and skipped:
+Add a :+1: [reaction] to [issues you find important].
 
-- khoj
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
 
-  12 packages failed to build:
-
-- open-webui
-- python311Packages.langchain
-- python311Packages.langchain-azure-dynamic-sessions
-- python311Packages.langchain-chroma
-- python311Packages.langchain-community
-- python311Packages.langchain-core
-- python311Packages.langchain-huggingface
-- python311Packages.langchain-mongodb
-- python311Packages.langchain-openai
-- python311Packages.langchain-text-splitters
-- python311Packages.langgraph
-- python311Packages.langsmith
-
-  12 packages built successfully:
-
-- pentestgpt
-- python312Packages.langchain
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-chroma
-- python312Packages.langchain-community
-- python312Packages.langchain-core
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-openai
-- python312Packages.langchain-text-splitters
-- python312Packages.langgraph
-- python312Packages.langsmith
-
---------
-
-Result of `nixpkgs-review pr 335391` at f4c87544 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package marked as broken and skipped:
-
-- khoj
-
-  1 package failed to build:
-
-- open-webui
-
-  23 packages built successfully:
-
-- pentestgpt
-- python311Packages.langchain
-- python311Packages.langchain-azure-dynamic-sessions
-- python311Packages.langchain-chroma
-- python311Packages.langchain-community
-- python311Packages.langchain-core
-- python311Packages.langchain-huggingface
-- python311Packages.langchain-mongodb
-- python311Packages.langchain-openai
-- python311Packages.langchain-text-splitters
-- python311Packages.langgraph
-- python311Packages.langsmith
-- python312Packages.langchain
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-chroma
-- python312Packages.langchain-community
-- python312Packages.langchain-core
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-openai
-- python312Packages.langchain-text-splitters
-- python312Packages.langgraph
-- python312Packages.langsmith
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335394

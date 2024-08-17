@@ -1,15 +1,15 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] avr-libc: 2.2.0 -> 2.2.1
-Date: Sat, 17 Aug 2024 23:06:41 +0000
-Message-ID: <335480.c2295021446@nixpkgs.nixlore.dev>
-In-Reply-To: <335480@nixpkgs.nixlore.dev>
-References: <335480@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] tailspin: 3.0.1 -> 3.0.2
+Date: Sat, 17 Aug 2024 23:07:21 +0000
+Message-ID: <335428.merged.1723936041@nixpkgs.nixlore.dev>
+In-Reply-To: <335428@nixpkgs.nixlore.dev>
+References: <335428@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335480#issuecomment-2295021446
-X-GitHub-Login: hzeller
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335428
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@ofborg build pkgsCross.avr.buildPackages.gcc8 pkgsCross.avr.buildPackages.gcc9 pkgsCross.avr.buildPackages.gcc10 pkgsCross.avr.buildPackages.gcc11 pkgsCross.avr.buildPackages.gcc12 pkgsCross.avr.buildPackages.gcc13 pkgsCross.avr.buildPackages.gcc14
+Merged into master as df25f3ef907bcbd899a959081f492bd00962d9e0.

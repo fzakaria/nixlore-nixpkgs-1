@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] lib/customisation.nix: fix markup
-Date: Sat, 17 Aug 2024 10:20:31 +0000
-Message-ID: <335311.merged.1723890031@nixpkgs.nixlore.dev>
-In-Reply-To: <335311@nixpkgs.nixlore.dev>
-References: <335311@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [Backport release-24.05] doc/using/overrides: manage package option expectations
+Date: Sat, 17 Aug 2024 10:23:16 +0000
+Message-ID: <335127.merged.1723890196@nixpkgs.nixlore.dev>
+In-Reply-To: <335127@nixpkgs.nixlore.dev>
+References: <335127@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335311
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335127
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 0f11a0a752b6d84a2bd466e6fb800ec756696425.
+Merged into release-24.05 as 8c301d85e7de58b6c1225a177689a21e7a27924a.

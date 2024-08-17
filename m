@@ -1,27 +1,27 @@
-From: "berquist" <berquist@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.array-api-compat: init at 1.8
-Date: Sat, 17 Aug 2024 19:40:49 +0000
-Message-ID: <334997.rc1720823802@nixpkgs.nixlore.dev>
-In-Reply-To: <334997.rc1719586296@nixpkgs.nixlore.dev>
-References: <334997@nixpkgs.nixlore.dev> <334997.rc1719586296@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python312Packages.langchain: 0.2.9 -> 0.2.14
+Date: Sat, 17 Aug 2024 19:42:18 +0000
+Message-ID: <334715.rc1720823992@nixpkgs.nixlore.dev>
+In-Reply-To: <334715.rc1720742145@nixpkgs.nixlore.dev>
+References: <334715@nixpkgs.nixlore.dev> <334715.rc1720742145@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334997#discussion_r1720823802
-X-GitHub-Login: berquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715#discussion_r1720823992
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/array-api-compat/default.nix b/pkgs/development/python-modules/array-api-compat/default.nix
-> @@ -0,0 +1,63 @@
+> diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
+> @@ -0,0 +1,62 @@
 > [...]
-> +    runHook preCheck
-> +    python -m pytest -k 'not cupy'
-> +    runHook postCheck
-> +  '';
+> +  pytestFlagsArray = [ "tests/unit_tests" ];
 > +
-> +  passthru.updateScript = nix-update-script { };
+> +  pythonImportsCheck = [ "langchain_aws" ];
 > +
-> +  meta = with lib; {
+> +  meta = {
+> +    changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-chroma==${version}";
+> +    description = "Integration package connecting Chroma and LangChain";
+> +    homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/chroma";
 
-It would be great if reviewers consistently applied this and there was a pointer in the contributing docs instead of just dropping an issue link on PRs.
+Fixed.

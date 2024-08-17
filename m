@@ -1,34 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "kira-bruneau" <kira-bruneau@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: There are errors in native compliation of emacsPackages.consult-gh
-Date: Sat, 17 Aug 2024 16:18:34 +0000
-Message-ID: <335411@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] emacsPackages.lsp-bridge: 0-unstable-2024-08-06 -> 0-unstable-2024-08-12
+Date: Sat, 17 Aug 2024 16:23:09 +0000
+Message-ID: <335256.merged.1723911789@nixpkgs.nixlore.dev>
+In-Reply-To: <335256@nixpkgs.nixlore.dev>
+References: <335256@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335411
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335256
+X-GitHub-Login: kira-bruneau
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-part of https://github.com/NixOS/nixpkgs/issues/335442
-
-### Steps To Reproduce
-```bash
-nix build --include nixpkgs='flake:github:nixos/nixpkgs?rev=c3aa7b8938b17aebd2deecf7be0636000d62a2b9' --impure --expr '(import <nixpkgs> { }).emacsPackages.consult-gh.overrideAttrs { ignoreCompilationError = false; }'
-```
-### Expected behavior
-No errors in native compliation of emacsPackages.consult-gh
-
-### Notify maintainers
-
-@AndersonTorres
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/335411
+Merged into master as 3637306b00b7e57656f56f88ed445e282ce560d3.

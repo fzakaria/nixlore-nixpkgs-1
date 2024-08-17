@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytest-docker-tools: init at 3.1.3
-Date: Sat, 17 Aug 2024 12:18:05 +0000
-Message-ID: <335348.merged.1723897085@nixpkgs.nixlore.dev>
-In-Reply-To: <335348@nixpkgs.nixlore.dev>
-References: <335348@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] liburing: 2.6 -> 2.7
+Date: Sat, 17 Aug 2024 12:18:52 +0000
+Message-ID: <335297.c2294843937@nixpkgs.nixlore.dev>
+In-Reply-To: <335297@nixpkgs.nixlore.dev>
+References: <335297@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335348
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335297#issuecomment-2294843937
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b15c343cc34ea741d9b6d68b28e4753589108081.
+@ofborg build qemu_full

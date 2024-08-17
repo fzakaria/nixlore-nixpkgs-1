@@ -1,17 +1,22 @@
-From: "water-sucks" <water-sucks@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [Backport release-24.05] armcord: 3.2.7 -> 3.2.8
-Date: Sat, 17 Aug 2024 20:08:00 +0000
-Message-ID: <335190.r2244144926@nixpkgs.nixlore.dev>
-In-Reply-To: <335190@nixpkgs.nixlore.dev>
-References: <335190@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] veloren: fix build on rust 1.80
+Date: Sat, 17 Aug 2024 20:09:38 +0000
+Message-ID: <335073.rc1720827476@nixpkgs.nixlore.dev>
+In-Reply-To: <335073.rc1719654214@nixpkgs.nixlore.dev>
+References: <335073@nixpkgs.nixlore.dev> <335073.rc1719654214@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335190#pullrequestreview-2244144926
-X-GitHub-Login: water-sucks
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335073#discussion_r1720827476
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
+> @@ -50,6 +50,9 @@ rustPlatform.buildRustPackage {
+>    ];
+>  
+>    postPatch = ''
+> +    # Use our Cargo.lock
 
-Reviewed-by: water-sucks <water-sucks@users.noreply.github.com>
+Interesting — what did you have to change that time?

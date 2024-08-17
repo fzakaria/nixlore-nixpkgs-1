@@ -1,26 +1,19 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: cockroachdb relicense 23.1 series
-Date: Sat, 17 Aug 2024 00:57:51 +0000
-Message-ID: <335274@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] treewide/pkgs: remove `with lib;`, part 2
+Date: Sat, 17 Aug 2024 00:58:54 +0000
+Message-ID: <335232.c2294507457@nixpkgs.nixlore.dev>
+In-Reply-To: <335232@nixpkgs.nixlore.dev>
+References: <335232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335274
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232#issuecomment-2294507457
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Issue description
+https://gist.github.com/GrahamcOfBorg/1eab084267c1f1130592f05cc6e94380
 
-Cockroachdb releases 23.1 and newer will stop using BSL and instead use the proprietary CockroachDB licenses. Please update `meta.licenses` to reflect that.
+huh
 
-> With the introduction of version 24.3 in November, we are retiring our Core offering and introducing a new Enterprise licensing structure for self-hosted users, also applied to new patch releases of versions 23.1 and later. This new structure will provide all users with the robust database capabilities found previously only in the self-hosted Enterprise license. CockroachDB will remain entirely source code available. Note that there will be no change for customers of our cloud platform.
-
-https://www.cockroachlabs.com/blog/enterprise-license-announcement/
-
-## Maintainers
-
-@rushmorem @thoughtpolice @neosimsim
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/335274
+I'll take a look tomorrow at these and figure out why the rebuild.

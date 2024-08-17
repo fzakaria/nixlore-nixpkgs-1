@@ -1,22 +1,45 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "techie2000" <techie2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.pytest-docker-tools: init at 3.1.3
-Date: Sat, 17 Aug 2024 11:27:43 +0000
-Message-ID: <335348.c2294832392@nixpkgs.nixlore.dev>
-In-Reply-To: <335348@nixpkgs.nixlore.dev>
-References: <335348@nixpkgs.nixlore.dev>
+Subject: Documentation: facetimehd-firmware
+Date: Sat, 17 Aug 2024 11:32:23 +0000
+Message-ID: <335349@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335348#issuecomment-2294832392
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335349
+X-GitHub-Login: techie2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335348` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Problem
 
-  4 packages built:
+(https://github.com/NixOS/nixpkgs/blob/nixos-unstable/pkgs/os-specific/linux/firmware/facetimehd-firmware/default.nix#L59)
 
-- python311Packages.pytest-docker-tools
-- python311Packages.pytest-docker-tools.dist
-- python312Packages.pytest-docker-tools
-- python312Packages.pytest-docker-tools.dist
+The link defined in `homepage = "https://support.apple.com/kb/DL1877";` is not valid.
+
+## Proposal
+
+I have googled for DL1877 but cannot locate a new valid link.
+cc @womfoo @grahamc
+
+## Checklist
+
+- [x] checked [latest Nixpkgs manual] \([source][nixpkgs-source]) and [latest NixOS manual] \([source][nixos-source])
+- [x] checked [open documentation issues] for possible duplicates
+- [x] checked [open documentation pull requests] for possible solutions
+
+[latest Nixpkgs manual]: https://nixos.org/manual/nixpkgs/unstable/
+[latest NixOS manual]: https://nixos.org/manual/nixos/unstable/
+[nixpkgs-source]: https://github.com/NixOS/nixpkgs/tree/master/doc
+[nixos-source]: https://github.com/NixOS/nixpkgs/tree/master/nixos/doc/manual
+[open documentation issues]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+label%3A%229.needs%3A+documentation%22
+[open documentation pull requests]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+is%3Apr+label%3A%228.has%3A+documentation%22%2C%226.topic%3A+documentation%22
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335349

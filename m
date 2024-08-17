@@ -1,27 +1,19 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] csv-tui: init at 1.1
-Date: Sat, 17 Aug 2024 20:13:20 +0000
-Message-ID: <334839.rc1720828080@nixpkgs.nixlore.dev>
-In-Reply-To: <334839.rc1720791435@nixpkgs.nixlore.dev>
-References: <334839@nixpkgs.nixlore.dev> <334839.rc1720791435@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.qtile: 0.28.0 -> 0.28.1 and python3Packages.qtile-extras: 0.28.0 -> 0.28.1
+Date: Sat, 17 Aug 2024 20:16:24 +0000
+Message-ID: <334602.r2244146863@nixpkgs.nixlore.dev>
+In-Reply-To: <334602@nixpkgs.nixlore.dev>
+References: <334602@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334839#discussion_r1720828080
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334602#pullrequestreview-2244146863
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/cs/csv-tui/package.nix b/pkgs/by-name/cs/csv-tui/package.nix
-> @@ -0,0 +1,27 @@
-> [...]
-> +  };
-> +
-> +  cargoHash = "sha256-wgeVcX0zSXffAuvKw2eKXC846WlC8F9UGMoxP3IXoLE=";
-> +
-> +  meta = with lib; {
-> +    description = "A terminal based csv editor which is designed to be not a ram hog like standard csv editors, but more useful than other text editors";
-> +    homepage = "https://github.com/nathangavin/csv-tui";
-> +    license = licenses.unfree;
+Approved.
 
-Agh, sorry I missed too many small details when checking the derivation.
+Lgtm, can we also get https://github.com/NixOS/nixpkgs/pull/316208 merged?
+
+Reviewed-by: Sigmanificient <Sigmanificient@users.noreply.github.com>

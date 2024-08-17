@@ -1,27 +1,29 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python312Packages.langchain: 0.2.9 -> 0.2.14
-Date: Sat, 17 Aug 2024 08:49:43 +0000
-Message-ID: <334715.rc1720742664@nixpkgs.nixlore.dev>
-In-Reply-To: <334715.patch.e687a395ab78@nixpkgs.nixlore.dev>
-References: <334715@nixpkgs.nixlore.dev> <334715.patch.e687a395ab78@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/ollama: move `loadModels` script into a separate service
+Date: Sat, 17 Aug 2024 08:50:07 +0000
+Message-ID: <334903.rc1720742720@nixpkgs.nixlore.dev>
+In-Reply-To: <334903.rc1718724877@nixpkgs.nixlore.dev>
+References: <334903@nixpkgs.nixlore.dev> <334903.rc1718724877@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715#discussion_r1720742664
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334903#discussion_r1720742720
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langchain-aws/default.nix b/pkgs/development/python-modules/langchain-aws/default.nix
-> @@ -0,0 +1,62 @@
+> diff --git a/nixos/modules/services/misc/ollama.nix b/nixos/modules/services/misc/ollama.nix
+> @@ -255,14 +260,44 @@ in
 > [...]
-> +  pythonImportsCheck = [ "langchain_aws" ];
+> +          for job in $(jobs -p); do
+> +            wait $job
+> +            exit_code="$?"
 > +
-> +  meta = {
-> +    changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-chroma==${version}";
-> +    description = "Integration package connecting Chroma and LangChain";
-> +    homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/chroma";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ natsukium ];
+> +            if [ "$exit_code" != 0 ]; then
+> +              exit "$exit_code"
+> +            fi
+> +          done
 
-I don't mind being the maintainer, but you should be too, because you added the package.
+Fair enough, you have my point of view.
+
+If you think this is the best option, then fine for me.

@@ -1,29 +1,22 @@
-From: "doronbehar" <doronbehar@users.noreply.github.com>
+From: "ghpzin" <ghpzin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] versionCheckHook: ignore echoed store paths
-Date: Sat, 17 Aug 2024 17:12:22 +0000
-Message-ID: <335142.rc1720805880@nixpkgs.nixlore.dev>
-In-Reply-To: <335142.rc1720164182@nixpkgs.nixlore.dev>
-References: <335142@nixpkgs.nixlore.dev> <335142.rc1720164182@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Pureref
+Date: Sat, 17 Aug 2024 17:13:02 +0000
+Message-ID: <335376.c2294916580@nixpkgs.nixlore.dev>
+In-Reply-To: <335376@nixpkgs.nixlore.dev>
+References: <335376@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335142#discussion_r1720805880
-X-GitHub-Login: doronbehar
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335376#issuecomment-2294916580
+X-GitHub-Login: ghpzin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/versionCheckHook/hook.sh b/pkgs/by-name/ve/versionCheckHook/hook.sh
-> @@ -1,6 +1,12 @@
-> [...]
->      local versionOutput
-> -    versionOutput="$(env --chdir=/ --argv0="$(basename "$1")" --ignore-environment "$@" 2>&1 || true)"
-> +    versionOutput="$(env \
-> +        --chdir=/ \
-> +        --argv0="$(basename "$1")" \
-> +        --ignore-environment \
-> +        "$@" 2>&1 \
-> +        | sed -e 's|@storeDir@/[^/]*/|{{storeDir}}/|g' \
+Your downloaded file:
+`PureRef-2.0.0_x64.appimage`
+File mentioned in warning:
+`PureRef-1.11.1_x64.Appimage`
+Seems like you can change downloaded version at the top left on pureref website.
 
-> I added the same tweak to mine
-
-Done.
+Also you are using EOL version of nixos (`nixos-23.11.7777.7144d6241f02`), you may want to update to one of the current versions (`nixos-24.05` or `nixos-unstable`).
+`pureref` was converted to autodownload a while ago, thought current version is still `1.11.1`

@@ -1,50 +1,49 @@
-From: "Eric Berquist" <eric.berquist@gmail.com>
+From: "HeitorAugustoLN" <HeitorAugustoLN@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python3Packages.array-api-strict: refactor
-Date: Sat, 17 Aug 2024 19:47:10 +0000
-Message-ID: <335446.patch.8525a6907680@nixpkgs.nixlore.dev>
-In-Reply-To: <335446@nixpkgs.nixlore.dev>
-References: <335446@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] plasma-panel-spacer-extended: init at 1.9.0
+Date: Sat, 17 Aug 2024 19:48:29 +0000
+Message-ID: <335447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335446/commits/8525a69076805a540b2a7652f77f4ab78d320f29
-X-GitHub-Login: berquist
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335447
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- remove meta with lib (https://github.com/NixOS/nixpkgs/issues/208242)
-- use with lib.maintainers (https://github.com/NixOS/nixpkgs/issues/331085)
-- remove unnecessary trivial nix-update-script for Python packages
----
- .../python-modules/array-api-strict/default.nix          | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/development/python-modules/array-api-strict/default.nix b/pkgs/development/python-modules/array-api-strict/default.nix
-index d562aac4c523..7450717251b2 100644
---- a/pkgs/development/python-modules/array-api-strict/default.nix
-+++ b/pkgs/development/python-modules/array-api-strict/default.nix
-@@ -6,7 +6,6 @@
-   numpy,
-   pytestCheckHook,
-   hypothesis,
--  nix-update-script,
- }:
- 
- buildPythonPackage rec {
-@@ -37,13 +36,11 @@ buildPythonPackage rec {
-     "test_environment_variables"
-   ];
- 
--  passthru.updateScript = nix-update-script { };
--
--  meta = with lib; {
-+  meta = {
-     homepage = "https://data-apis.org/array-api-strict";
-     changelog = "https://github.com/data-apis/array-api-strict/releases/tag/${version}";
-     description = "A strict, minimal implementation of the Python array API";
--    license = licenses.bsd3;
--    maintainers = [ maintainers.berquist ];
-+    license = lib.licenses.bsd3;
-+    maintainers = with lib.maintainers; [ berquist ];
-   };
- }
+- Add plasma-panel-spacer-extended: Spacer with Mouse gestures for the KDE Plasma Panel featuring Latte Dock/Gnome/Unity drag window gesture. Run any shortcut, command, application or URL/file with up to ten configurable mouse actions
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335447
+base-commit: df10ec72acee598ce41b23842d6e69c83c8477b3

@@ -1,21 +1,49 @@
-From: "emilazy" <emilazy@users.noreply.github.com>
+From: "aaronjheng" <aaronjheng@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tinyxxd: init at 1.3.5, use as default xxd
-Date: Sat, 17 Aug 2024 01:40:08 +0000
-Message-ID: <335277.r2243845345@nixpkgs.nixlore.dev>
-In-Reply-To: <335277@nixpkgs.nixlore.dev>
-References: <335277@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] shfmt: 3.8.0 -> 3.9.0
+Date: Sat, 17 Aug 2024 02:02:08 +0000
+Message-ID: <335278@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335277#pullrequestreview-2243845345
-X-GitHub-Login: emilazy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335278
+X-GitHub-Login: aaronjheng
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changes requested.
+## Description of changes
 
-I’ve confirmed that this builds and works on `x86_64-darwin` (after rebasing locally on `master` – I recommend basing `staging`‐targeting PRs on `master` when possible, because it makes them easier to test). Since this package is critical to a lot of builds, before merging we should confirm it works on all the other main platforms but also with musl, LLVM, and the static package set.
+https://github.com/mvdan/sh/releases/tag/v3.9.0
 
-tinyxxd doesn’t ship the `xxd.1` manual page that the Vim distribution does. I’ll ask upstream about that. (Hopefully that wouldn’t stop it being tiny.)
+## Things done
 
-Also – I want to take a look at the diff between this code and Vim’s `xxd.c`. You talked about VIm being a vulnerability‐prone thing, but, uh, apparently that [also applies](https://github.com/vim/vim/commit/00221487731ea1868c57259c7aa0eb713cd7ade7) to [this tool](https://github.com/vim/vim/commit/67797191e039196128c69ba1538ccaf2a4711323). So I’d like to check if that stuff has been mitigated and if upstream keeps on top of Vim’s changes. (Worst case, we can always just have a separate package that talks Vim’s build system into making us an `xxd` and nothing else. But it’d be nice to share the work here and use this fork, if we can.)
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335278
+base-commit: cd7b95ee3725af7113bacbce91dd6549cee58ca5

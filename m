@@ -1,39 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "applePrincess" <applePrincess@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.molecule: 24.7.0 -> 24.8.0
-Date: Sat, 17 Aug 2024 07:10:31 +0000
-Message-ID: <335301.patch.670407eee311@nixpkgs.nixlore.dev>
-In-Reply-To: <335301@nixpkgs.nixlore.dev>
-References: <335301@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-outdated: fix build against Rust 1.80 due to outdated time dependency
+Date: Sat, 17 Aug 2024 07:12:39 +0000
+Message-ID: <335152.c2294726704@nixpkgs.nixlore.dev>
+In-Reply-To: <335152@nixpkgs.nixlore.dev>
+References: <335152@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335301/commits/670407eee311da61cef22a412df4b0ddba13a4c8
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335152#issuecomment-2294726704
+X-GitHub-Login: applePrincess
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/molecule/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/molecule/default.nix b/pkgs/development/python-modules/molecule/default.nix
-index 67100465874e..834b336f48bc 100644
---- a/pkgs/development/python-modules/molecule/default.nix
-+++ b/pkgs/development/python-modules/molecule/default.nix
-@@ -23,14 +23,14 @@
- 
- buildPythonPackage rec {
-   pname = "molecule";
--  version = "24.7.0";
-+  version = "24.8.0";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.10";
- 
-   src = fetchPypi {
-     inherit pname version;
--    hash = "sha256-2yx/pZkj6b8j1hqSpbGdaIHsnuX+lu2enp1wCwJyPwM=";
-+    hash = "sha256-FAc4kE6fF4FXgFaKxAjJ9zu54qxyHjRoWjWebTUH5nc=";
-   };
- 
-   nativeBuildInputs = [
+Not sure, but I suggest to use `fetchPatch` instead of referencing to a local file since this PR is not the origin of the patch.
+But all other use of `cargoPatches` are referencing to a local file.

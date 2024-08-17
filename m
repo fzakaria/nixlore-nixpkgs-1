@@ -1,37 +1,31 @@
-From: "Thomas Gerbet" <thomas@gerbet.me>
+From: "superherointj" <superherointj@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gerrit: 3.9.4 -> 3.9.6
-Date: Sat, 17 Aug 2024 08:55:23 +0000
-Message-ID: <335326.patch.90e46d065861@nixpkgs.nixlore.dev>
-In-Reply-To: <335326@nixpkgs.nixlore.dev>
-References: <335326@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] godot_4: add wayland support
+Date: Sat, 17 Aug 2024 08:56:30 +0000
+Message-ID: <335099.rc1720743476@nixpkgs.nixlore.dev>
+In-Reply-To: <335099.patch.e33ab01f8dc8@nixpkgs.nixlore.dev>
+References: <335099@nixpkgs.nixlore.dev> <335099.patch.e33ab01f8dc8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335326/commits/90e46d0658617f61406659cd44a765e11aa8dff5
-X-GitHub-Login: LeSuisse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335099#discussion_r1720743476
+X-GitHub-Login: superherointj
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://www.gerritcodereview.com/3.9.html#396
----
- pkgs/applications/version-management/gerrit/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+> diff --git a/pkgs/by-name/go/godot_4/package.nix b/pkgs/by-name/go/godot_4/package.nix
+> @@ -34,13 +37,13 @@
+>    withTarget ? "editor",
+>    withTouch ? true,
+>    withUdev ? true,
+> +  withWayland ? true,
+> +  withX11 ? true, # compilation without X11 fails until this fix is merged: https://github.com/godotengine/godot/pull/73504
 
-diff --git a/pkgs/applications/version-management/gerrit/default.nix b/pkgs/applications/version-management/gerrit/default.nix
-index 41179dfd0bcd..696120126821 100644
---- a/pkgs/applications/version-management/gerrit/default.nix
-+++ b/pkgs/applications/version-management/gerrit/default.nix
-@@ -2,11 +2,11 @@
- 
- stdenv.mkDerivation rec {
-   pname = "gerrit";
--  version = "3.9.4";
-+  version = "3.9.6";
- 
-   src = fetchurl {
-     url = "https://gerrit-releases.storage.googleapis.com/gerrit-${version}.war";
--    hash = "sha256-pjrWXfae1momJRTfdIPalsLynAGwqp1VtX9M9uqzJwM=";
-+    hash = "sha256-O3QYzBsRsdIv8lDUq/yQ0ZVLlJcIUZKfr2MrvRmeF5s=";
-   };
- 
-   buildCommand = ''
+The comment should precede the 'withWayland' since this is a problem affecting Wayland. (X11 is fine.)
+
+It should be two lines because of limit of characters. Like:
+
+```
+> # Wayland in Godot requires X11 until upstream fix is merged
+> # https://...
+> withWayland ? true
+```

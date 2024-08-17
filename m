@@ -1,22 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "ryand56" <ryand56@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] veloren: fix build on rust 1.80
-Date: Sat, 17 Aug 2024 20:09:38 +0000
-Message-ID: <335073.rc1720827476@nixpkgs.nixlore.dev>
-In-Reply-To: <335073.rc1719654214@nixpkgs.nixlore.dev>
-References: <335073@nixpkgs.nixlore.dev> <335073.rc1719654214@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-tauri: 2.0.0-rc.2 -> 1.7.1-unstable-2024-08-16
+Date: Sat, 17 Aug 2024 20:12:45 +0000
+Message-ID: <335334.c2294972354@nixpkgs.nixlore.dev>
+In-Reply-To: <335334@nixpkgs.nixlore.dev>
+References: <335334@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335073#discussion_r1720827476
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335334#issuecomment-2294972354
+X-GitHub-Login: ryand56
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ve/veloren/package.nix b/pkgs/by-name/ve/veloren/package.nix
-> @@ -50,6 +50,9 @@ rustPlatform.buildRustPackage {
->    ];
->  
->    postPatch = ''
-> +    # Use our Cargo.lock
-
-Interesting — what did you have to change that time?
+Sounds good, the app that I tested needed to update their config file with the new tauri version, and this is better because it includes the 1.80 fixes. Thanks 👍

@@ -1,19 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "dalz" <dalz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meteor-git: init at 0.22.0 (and add self to maintainer-list.nix)
-Date: Sat, 17 Aug 2024 08:08:46 +0000
-Message-ID: <335282.c2294784413@nixpkgs.nixlore.dev>
-In-Reply-To: <335282@nixpkgs.nixlore.dev>
-References: <335282@nixpkgs.nixlore.dev>
+Subject: Re: urlwatch missing beautifulsoup dependency
+Date: Sat, 17 Aug 2024 08:09:34 +0000
+Message-ID: <335187.c2294785584@nixpkgs.nixlore.dev>
+In-Reply-To: <335187@nixpkgs.nixlore.dev>
+References: <335187@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335282#issuecomment-2294784413
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335187#issuecomment-2294785584
+X-GitHub-Login: dalz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335282` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- meteor-git
+It is easy only if you already know about it! Could there be an option, like `programs.urlwatch.optionalDependencies`? Or at least tell the user (in the package description maybe) that optional dependencies have to be installed through overlays?

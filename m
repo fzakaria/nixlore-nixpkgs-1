@@ -1,47 +1,101 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pytest-celery: 0.1.0 -> 1.1.1
-Date: Sat, 17 Aug 2024 09:28:39 +0000
-Message-ID: <335330@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pytest-celery: 0.1.0 -> 1.1.1
+Date: Sat, 17 Aug 2024 09:28:40 +0000
+Message-ID: <335330.patch.f9efbc90b4c8@nixpkgs.nixlore.dev>
+In-Reply-To: <335330@nixpkgs.nixlore.dev>
+References: <335330@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335330
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335330/commits/f9efbc90b4c85e49949da97fea81ede49885d14f
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: celery/pytest-celery@refs/tags/v0.1.0...v1.1.1
 
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+Changelog: https://github.com/celery/pytest-celery/blob/v1.1.1/Changelog.rst
 ---
+ .../python-modules/pytest-celery/default.nix  | 47 +++++++++++++++----
+ 1 file changed, 38 insertions(+), 9 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335330
-base-commit: 13f2a8fe38b13d95a9e5db83c59d6089d7249a45
+diff --git a/pkgs/development/python-modules/pytest-celery/default.nix b/pkgs/development/python-modules/pytest-celery/default.nix
+index 12b7c581ab38..14241ea1465b 100644
+--- a/pkgs/development/python-modules/pytest-celery/default.nix
++++ b/pkgs/development/python-modules/pytest-celery/default.nix
+@@ -1,37 +1,66 @@
+ {
+   lib,
+   buildPythonPackage,
++  celery,
++  debugpy,
++  docker,
+   fetchFromGitHub,
+-  flit-core,
++  poetry-core,
++  psutil,
++  pytest-cov-stub,
++  pytest-docker-tools,
++  pytest,
++  pytestCheckHook,
++  pythonOlder,
++  setuptools,
++  tenacity,
+ }:
+ 
+ buildPythonPackage rec {
+   pname = "pytest-celery";
+-  version = "0.1.0";
++  version = "1.1.1";
++  pyproject = true;
+ 
+-  format = "pyproject";
++  disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "celery";
+     repo = "pytest-celery";
+-    rev = "v${version}";
+-    hash = "sha256-vzWwkOS3BLOInaFDk+PegvEmC88ZZ1sG1CmHwhn7r9w=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-LLbT2GjKvG8RisAgsCxI3iybJLLjbESZ9tCBKub8bj8=";
+   };
+ 
+   postPatch = ''
+-    # avoid infinite recursion with celery
++    # Avoid infinite recursion with celery
+     substituteInPlace pyproject.toml \
+-      --replace '"celery >= 4.4.0"' ""
++      --replace 'celery = { version = "*" }' ""
+   '';
+ 
+-  nativeBuildInputs = [ flit-core ];
++  pythonRelaxDeps = [
++    "debugpy"
++    "setuptools"
++  ];
+ 
+-  # This package has nothing to test or import.
++  build-system = [ poetry-core ];
++
++  buildInput = [ pytest ];
++
++  dependencies = [
++    debugpy
++    docker
++    psutil
++    pytest-docker-tools
++    setuptools
++    tenacity
++  ];
++
++  # Infinite recursion with celery
+   doCheck = false;
+ 
+   meta = with lib; {
+     description = "Pytest plugin to enable celery.contrib.pytest";
+     homepage = "https://github.com/celery/pytest-celery";
++    changelog = "https://github.com/celery/pytest-celery/blob/v${version}/Changelog.rst";
+     license = licenses.mit;
+     maintainers = [ ];
+   };

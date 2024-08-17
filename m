@@ -1,17 +1,15 @@
-From: "konradmalik" <konradmalik@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vacuum-go: 0.12.0 -> 0.12.1
-Date: Sat, 17 Aug 2024 12:36:21 +0000
-Message-ID: <335168.r2244095229@nixpkgs.nixlore.dev>
-In-Reply-To: <335168@nixpkgs.nixlore.dev>
-References: <335168@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tinyxxd: init at 1.3.5, use as default xxd
+Date: Sat, 17 Aug 2024 12:37:04 +0000
+Message-ID: <335277.c2294848118@nixpkgs.nixlore.dev>
+In-Reply-To: <335277@nixpkgs.nixlore.dev>
+References: <335277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335168#pullrequestreview-2244095229
-X-GitHub-Login: konradmalik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335277#issuecomment-2294848118
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Reviewed-by: konradmalik <konradmalik@users.noreply.github.com>
+Thanks @xyproto for this package 💜 I’ll definitely bring my remaining concerns upstream and it’s always great when we can collaborate across distros.

@@ -1,54 +1,111 @@
-From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
+From: =?utf-8?q?=C3=A9clairevoyant?= <848000+eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/5] cpu-x: fix gtk support
-Date: Sat, 17 Aug 2024 13:19:29 +0000
-Message-ID: <335367@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/5] cpu-x: nixfmt
+Date: Sat, 17 Aug 2024 13:19:30 +0000
+Message-ID: <335367.patch.82e87efc9867@nixpkgs.nixlore.dev>
+In-Reply-To: <335367@nixpkgs.nixlore.dev>
+References: <335367@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335367
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335367/commits/82e87efc98676844a975a906bb66c06b8a9b9a57
 X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-- nixfmt
-- avoid double-wrapping
-- fix gtk support
-  - fixes #335065
-- modernise, which allows...
-- adding a version test
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/cp/cpu-x/package.nix | 77 ++++++++++++++++++++++++-------
+ 1 file changed, 60 insertions(+), 17 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335367
-base-commit: b2fbbdb46604c7adfa5f9d0ba82c2b15a17d374d
+diff --git a/pkgs/by-name/cp/cpu-x/package.nix b/pkgs/by-name/cp/cpu-x/package.nix
+index bb1b7cf10f03..08fd73a5e0f4 100644
+--- a/pkgs/by-name/cp/cpu-x/package.nix
++++ b/pkgs/by-name/cp/cpu-x/package.nix
+@@ -1,12 +1,34 @@
+-{ lib, stdenv, fetchFromGitHub, cmake, pkg-config, gtk3, ncurses
+-, libcpuid, pciutils, procps, wrapGAppsHook3, nasm, makeWrapper
+-, opencl-headers, ocl-icd
+-, vulkan-headers, vulkan-loader, glfw
+-, libXdmcp, pcre, util-linux
+-, libselinux, libsepol
+-, libthai, libdatrie, libxkbcommon, libepoxy
+-, dbus, at-spi2-core
+-, libXtst
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  pkg-config,
++  gtk3,
++  ncurses,
++  libcpuid,
++  pciutils,
++  procps,
++  wrapGAppsHook3,
++  nasm,
++  makeWrapper,
++  opencl-headers,
++  ocl-icd,
++  vulkan-headers,
++  vulkan-loader,
++  glfw,
++  libXdmcp,
++  pcre,
++  util-linux,
++  libselinux,
++  libsepol,
++  libthai,
++  libdatrie,
++  libxkbcommon,
++  libepoxy,
++  dbus,
++  at-spi2-core,
++  libXtst,
+ }:
+ 
+ # Known issues:
+@@ -25,15 +47,36 @@ stdenv.mkDerivation rec {
+     sha256 = "sha256-8jJP0gxH3B6qLrhKNa4P9ZfSjxaXTeBB1+UuadflLQo=";
+   };
+ 
+-  nativeBuildInputs = [ cmake pkg-config wrapGAppsHook3 nasm makeWrapper ];
++  nativeBuildInputs = [
++    cmake
++    pkg-config
++    wrapGAppsHook3
++    nasm
++    makeWrapper
++  ];
++
+   buildInputs = [
+-    gtk3 ncurses libcpuid pciutils procps
+-    vulkan-headers vulkan-loader glfw
+-    opencl-headers ocl-icd
+-    libXdmcp pcre util-linux
+-    libselinux libsepol
+-    libthai libdatrie libxkbcommon libepoxy
+-    dbus at-spi2-core
++    gtk3
++    ncurses
++    libcpuid
++    pciutils
++    procps
++    vulkan-headers
++    vulkan-loader
++    glfw
++    opencl-headers
++    ocl-icd
++    libXdmcp
++    pcre
++    util-linux
++    libselinux
++    libsepol
++    libthai
++    libdatrie
++    libxkbcommon
++    libepoxy
++    dbus
++    at-spi2-core
+     libXtst
+   ];
+ 

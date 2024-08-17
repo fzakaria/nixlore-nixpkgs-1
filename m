@@ -1,15 +1,20 @@
-From: "emilytrau" <emilytrau@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gowall: 0.1.6 -> 0.1.7
-Date: Sat, 17 Aug 2024 12:08:13 +0000
-Message-ID: <335346.merged.1723896493@nixpkgs.nixlore.dev>
-In-Reply-To: <335346@nixpkgs.nixlore.dev>
-References: <335346@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] gowall: 0.1.6 -> 0.1.7
+Date: Sat, 17 Aug 2024 12:08:41 +0000
+Message-ID: <335355@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335346
-X-GitHub-Login: emilytrau
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335355
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as cddd7b164cca28802cf4ff548d0cf9d5ba6b4ff3.
+Bot-based backport to `release-24.05`, triggered by a label in #335346.
+
+* [ ] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335355
+base-commit: de45f50d35a46096fd57d684b819a720d9396393

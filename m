@@ -1,27 +1,22 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python3Packages.pid: remove nose dependency
-Date: Sat, 17 Aug 2024 02:35:33 +0000
-Message-ID: <334761.rc1720567447@nixpkgs.nixlore.dev>
-In-Reply-To: <334761.patch.b7009ebd4811@nixpkgs.nixlore.dev>
-References: <334761@nixpkgs.nixlore.dev> <334761.patch.b7009ebd4811@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: flameshot on Darwin
+Date: Sat, 17 Aug 2024 02:39:36 +0000
+Message-ID: <334739.c2294585574@nixpkgs.nixlore.dev>
+In-Reply-To: <334739@nixpkgs.nixlore.dev>
+References: <334739@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334761#discussion_r1720567447
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334739#issuecomment-2294585574
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pid/default.nix b/pkgs/development/python-modules/pid/default.nix
-> @@ -1,24 +1,34 @@
-> [...]
->  }:
->  
->  buildPythonPackage rec {
->    pname = "pid";
->    version = "3.0.4";
-> -  format = "setuptools";
-> +  pyproject = true;
-> +  build-system = [ setuptools ];
+relevant excerpt:
 
-please move `build-system` between patches and nativeCheckInputs
+```
+Builder called die: Cannot wrap '/nix/store/fmngwkg2agaczxhdmvxy4crcarm0ac2b-flameshot-12.1.0-unstable-2024-08-02/bin/flameshot' because it is not an executable file
+Backtrace:
+10 assertExecutable /nix/store/x85m3xq81i5qcsmzsnhhj93xc56gcm9r-make-binary-wrapper-hook/nix-support/setup-hook
+64 wrapProgramBinary /nix/store/x85m3xq81i5qcsmzsnhhj93xc56gcm9r-make-binary-wrapper-hook/nix-support/setup-hook
+```

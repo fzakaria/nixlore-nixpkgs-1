@@ -1,42 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] beeper-bridge-manager: 0.12.0 -> 0.12.1
-Date: Sat, 17 Aug 2024 12:31:37 +0000
-Message-ID: <335358.patch.e0af60030b07@nixpkgs.nixlore.dev>
-In-Reply-To: <335358@nixpkgs.nixlore.dev>
-References: <335358@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] tinyxxd: init at 1.3.5, use as default xxd
+Date: Sat, 17 Aug 2024 12:32:19 +0000
+Message-ID: <335277.c2294847068@nixpkgs.nixlore.dev>
+In-Reply-To: <335277@nixpkgs.nixlore.dev>
+References: <335277@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335358/commits/e0af60030b0775d97ad90bdc4dece34ef669c569
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335277#issuecomment-2294847068
+X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/be/beeper-bridge-manager/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> Hi, upstream for tinyxxd here. 👋
 
-diff --git a/pkgs/by-name/be/beeper-bridge-manager/package.nix b/pkgs/by-name/be/beeper-bridge-manager/package.nix
-index 17030eb6ccd9..96057b2a49ab 100644
---- a/pkgs/by-name/be/beeper-bridge-manager/package.nix
-+++ b/pkgs/by-name/be/beeper-bridge-manager/package.nix
-@@ -5,16 +5,16 @@
- 
- buildGoModule rec {
-   pname = "bbctl";
--  version = "0.12.0";
-+  version = "0.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "beeper";
-     repo = "bridge-manager";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-xaBLI5Y7PxHbmlwD72AKNrgnz3D+3WVhb2GJr5cmyfs=";
-+    hash = "sha256-MAve7ZNS20XBJ7Qp3mehznli04+MS7RiVWW1txdf19U=";
-   };
- 
--  vendorHash = "sha256-VnqihTEGfrLxRfuscrWWBbhZ/tr8BhVnCd+FKblW5gI=";
-+  vendorHash = "sha256-uz4pao8Y/Sb3fffi9d0lbWQEUMohbthA6t6k6PfQz2M=";
- 
-   meta = {
-     description = "Tool for running self-hosted bridges with the Beeper Matrix server. ";
+Thank you for your work @xyproto! I've opened three issues in the `tinyxxd` repo related to the feedback here.
+
+- https://github.com/xyproto/tinyxxd/issues/6
+- https://github.com/xyproto/tinyxxd/issues/7
+- https://github.com/xyproto/tinyxxd/issues/8
+
+Happy to see you here. We're _completely_ aligned on making the build-time dependencies leaner.

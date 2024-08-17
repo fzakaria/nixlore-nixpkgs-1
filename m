@@ -1,15 +1,24 @@
-From: "donovanglover" <donovanglover@users.noreply.github.com>
+From: "RossComputerGuy" <RossComputerGuy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] phosh: 0.39.0 -> 0.41.0, feedbackd: 0.2.0 -> 0.4.1, squeekboard: 1.38.0 -> 1.41.0, gmobile: init at 0.2.1
-Date: Fri, 16 Aug 2024 23:18:52 +0000
-Message-ID: <329938.c2294436741@nixpkgs.nixlore.dev>
-In-Reply-To: <329938@nixpkgs.nixlore.dev>
-References: <329938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux: fix build error with llvm
+Date: Sat, 17 Aug 2024 05:29:33 +0000
+Message-ID: <330048.rc1720612228@nixpkgs.nixlore.dev>
+In-Reply-To: <330048.rc1703098477@nixpkgs.nixlore.dev>
+References: <330048@nixpkgs.nixlore.dev> <330048.rc1703098477@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329938#issuecomment-2294436741
-X-GitHub-Login: donovanglover
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330048#discussion_r1720612228
+X-GitHub-Login: RossComputerGuy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Running with the latest nixos-unstable https://github.com/NixOS/nixpkgs/commit/c3aa7b8938b17aebd2deecf7be0636000d62a2b9 and haven't had any issues. Will see if I can update this to [0.41.0](https://phosh.mobi/releases/rel-0.41.0/) later.
+> diff --git a/pkgs/os-specific/linux/kernel/manual-config.nix b/pkgs/os-specific/linux/kernel/manual-config.nix
+> @@ -417,7 +425,9 @@ stdenv.mkDerivation ((drvAttrs config stdenv.hostPlatform.linux-kernel kernelPat
+>  
+>    enableParallelBuilding = true;
+>  
+> -  hardeningDisable = [ "bindnow" "format" "fortify" "stackprotector" "pic" "pie" ];
+> +  hardeningDisable = [ "bindnow" "format" "fortify" "stackprotector" "pic" "pie" ]
+> +    # Clang does not support zerocallusedregs on arm
+
+#335023

@@ -1,17 +1,34 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stargazer: 1.2.1 -> 1.3.0
-Date: Sat, 17 Aug 2024 15:02:01 +0000
-Message-ID: <335272.rc1720789108@nixpkgs.nixlore.dev>
-In-Reply-To: <335272@nixpkgs.nixlore.dev>
-References: <335272@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.langfuse: 2.36.2 -> 2.43.3
+Date: Sat, 17 Aug 2024 15:03:36 +0000
+Message-ID: <335389.c2294884722@nixpkgs.nixlore.dev>
+In-Reply-To: <335389@nixpkgs.nixlore.dev>
+References: <335389@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335272#discussion_r1720789108
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335389#issuecomment-2294884722
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/gemini/stargazer/update.sh b/pkgs/servers/gemini/stargazer/update.sh
+Result of `nixpkgs-review pr 335389` at cae447e0 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Why not use nix-update? That should just work
+  3 packages built successfully:
+
+- open-webui
+- python311Packages.langfuse
+- python312Packages.langfuse
+
+--------
+
+Result of `nixpkgs-review pr 335389` at cae447e0 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- open-webui
+
+  2 packages built successfully:
+
+- python311Packages.langfuse
+- python312Packages.langfuse

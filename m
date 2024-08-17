@@ -1,31 +1,48 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 5/8] nix-doc: disable nix-doc
-Date: Sat, 17 Aug 2024 10:37:04 +0000
-Message-ID: <335342.patch.12829a17fdad@nixpkgs.nixlore.dev>
+Subject: [PATCH 6/8] nix-plugins: 14.0.0 -> 15.0.0
+Date: Sat, 17 Aug 2024 10:37:05 +0000
+Message-ID: <335342.patch.029116732305@nixpkgs.nixlore.dev>
 In-Reply-To: <335342@nixpkgs.nixlore.dev>
 References: <335342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342/commits/12829a17fdadb32ec8351103c633bacdb0ed6fd0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342/commits/029116732305987878ffc9714829cc770e786a6c
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+Fixes build with newer Nix
 ---
- pkgs/tools/package-management/nix-doc/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ pkgs/development/libraries/nix-plugins/default.nix | 9 ++++++---
+ 1 file changed, 6 insertions(+), 3 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix-doc/default.nix b/pkgs/tools/package-management/nix-doc/default.nix
-index 53b05bccf349..f7b3777f7f23 100644
---- a/pkgs/tools/package-management/nix-doc/default.nix
-+++ b/pkgs/tools/package-management/nix-doc/default.nix
-@@ -6,7 +6,7 @@
- , nix
- , pkg-config
- # Whether to build the nix-doc plugin for Nix
--, withPlugin ? true
-+, withPlugin ? false # no longer needed for nix 2.24
- }:
+diff --git a/pkgs/development/libraries/nix-plugins/default.nix b/pkgs/development/libraries/nix-plugins/default.nix
+index 8714c6b4037a..0da1d1d917f2 100644
+--- a/pkgs/development/libraries/nix-plugins/default.nix
++++ b/pkgs/development/libraries/nix-plugins/default.nix
+@@ -2,18 +2,21 @@
  
- let
+ stdenv.mkDerivation rec {
+   pname = "nix-plugins";
+-  version = "14.0.0";
++  version = "15.0.0";
+ 
+   src = fetchFromGitHub {
+     owner = "shlevy";
+     repo = "nix-plugins";
+     rev = version;
+-    hash = "sha256-RDKAuLwcZ3Pbn5JUDmGBcfD0xbM6Jud2ouXh/YKpfS8=";
++    hash = "sha256-C4VqKHi6nVAHuXVhqvTRRyn0Bb619ez4LzgUWPH1cbM=";
+   };
+ 
+   nativeBuildInputs = [ cmake pkg-config ];
+ 
+-  buildInputs = [ nix boost ];
++  buildInputs = [
++    nix
++    boost
++  ];
+ 
+   meta = {
+     description = "Collection of miscellaneous plugins for the nix expression language";

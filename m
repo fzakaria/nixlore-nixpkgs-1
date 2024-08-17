@@ -1,36 +1,32 @@
-From: "Dimitar Nestorov" <8790386+dimitarnestorov@users.noreply.github.com>
+From: "pinage404" <pinage404@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] iterm2: 3.5.2 -> 3.5.4
-Date: Sat, 17 Aug 2024 21:39:37 +0000
-Message-ID: <335468.patch.31d78137d577@nixpkgs.nixlore.dev>
-In-Reply-To: <335468@nixpkgs.nixlore.dev>
-References: <335468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cargo-audit: 0.20.0 -> 0.20.1
+Date: Sat, 17 Aug 2024 21:43:14 +0000
+Message-ID: <335192.r2244154637@nixpkgs.nixlore.dev>
+In-Reply-To: <335192@nixpkgs.nixlore.dev>
+References: <335192@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335468/commits/31d78137d577f5205690083510512ff61895cf5c
-X-GitHub-Login: DimitarNestorov
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335192#pullrequestreview-2244154637
+X-GitHub-Login: pinage404
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/terminal-emulators/iterm2/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/terminal-emulators/iterm2/default.nix b/pkgs/applications/terminal-emulators/iterm2/default.nix
-index 96e387e49123..1ce3fbf94c3b 100644
---- a/pkgs/applications/terminal-emulators/iterm2/default.nix
-+++ b/pkgs/applications/terminal-emulators/iterm2/default.nix
-@@ -11,11 +11,11 @@
- 
- stdenvNoCC.mkDerivation rec {
-   pname = "iterm2";
--  version = "3.5.2";
-+  version = "3.5.4";
- 
-   src = fetchzip {
-     url = "https://iterm2.com/downloads/stable/iTerm2-${lib.replaceStrings ["."] ["_"] version}.zip";
--    hash = "sha256-WiRRxklI3A/3MtJY63jAkUVe8qa5jfRACzUESfwAmmw=";
-+    hash = "sha256-Sxj8OnaXh+UdAAf2hoHBQ8TuczYykhV37XvalNpwq7U=";
-   };
- 
-   dontFixup = true;
+Thanks for this !
+
+I found this PR important because without this `cargo-audit` can't compile
+
+1 package built:
+cargo-audit
+
+Result of `nixpkgs-review pr 335192` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+1 package built:
+
+- cargo-audit
+
+I tested the built binary, it works for me
+
+Reviewed-by: pinage404 <pinage404@users.noreply.github.com>

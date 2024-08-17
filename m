@@ -1,23 +1,30 @@
-From: "zaninime" <zaninime@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrplay: 3.07.1 -> 3.15.2
-Date: Sat, 17 Aug 2024 20:56:29 +0000
-Message-ID: <334459.rc1720833192@nixpkgs.nixlore.dev>
-In-Reply-To: <334459.rc1720342675@nixpkgs.nixlore.dev>
-References: <334459@nixpkgs.nixlore.dev> <334459.rc1720342675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.captcha: 0.5.0 -> 0.6.0
+Date: Sat, 17 Aug 2024 21:00:27 +0000
+Message-ID: <334125.c2294984616@nixpkgs.nixlore.dev>
+In-Reply-To: <334125@nixpkgs.nixlore.dev>
+References: <334125@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334459#discussion_r1720833192
-X-GitHub-Login: zaninime
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334125#issuecomment-2294984616
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/sdrplay/default.nix b/pkgs/applications/radio/sdrplay/default.nix
-> @@ -50,7 +60,7 @@ stdenv.mkDerivation rec {
->      ln -s "$out/lib/$libName.so.$majorVersion" "$out/lib/$libName.so"
->      cp "${arch}/sdrplay_apiService" $out/bin/
->      cp -r inc/* $out/include/
-> -    cp 66-mirics.rules $out/lib/udev/rules.d/
-> +    cp -r $udev_rules $out/lib/udev/rules.d/
+Result of `nixpkgs-review pr 334125` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Just set `udevRules = ''[content]''` on the derivation (or `inherit` it, if you move it in the `let ... in`). Also set `passAsFile = ["udevRules"];` on the derivation, and anywhere in the scripts you have access to `$udevRulesPath`, which you can now `cp` without creating any extra derivations.
+  1 package failed to build:
+
+- powerdns-admin
+
+  8 packages built:
+
+- python311Packages.captcha
+- python311Packages.captcha.dist
+- python311Packages.flask-session-captcha
+- python311Packages.flask-session-captcha.dist
+- python312Packages.captcha
+- python312Packages.captcha.dist
+- python312Packages.flask-session-captcha
+- python312Packages.flask-session-captcha.dist

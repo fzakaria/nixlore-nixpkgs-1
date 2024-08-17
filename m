@@ -1,15 +1,17 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide: passthru nixos test
-Date: Sat, 17 Aug 2024 22:29:44 +0000
-Message-ID: <334491.merged.1723933784@nixpkgs.nixlore.dev>
-In-Reply-To: <334491@nixpkgs.nixlore.dev>
-References: <334491@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] urbit: 3.0 -> 3.1
+Date: Sat, 17 Aug 2024 22:33:11 +0000
+Message-ID: <334273.r2244161654@nixpkgs.nixlore.dev>
+In-Reply-To: <334273@nixpkgs.nixlore.dev>
+References: <334273@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334491
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334273#pullrequestreview-2244161654
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as e471916645b13adae1401d66d1afb35638576953.
+Approved.
+
+Reviewed-by: smancill <smancill@users.noreply.github.com>

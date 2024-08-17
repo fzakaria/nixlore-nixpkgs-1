@@ -1,40 +1,19 @@
-From: "Robert Scott" <code@humanleg.org.uk>
+From: "getchoo" <getchoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wget: add patch for CVE-2024-38428
-Date: Sat, 17 Aug 2024 21:12:54 +0000
-Message-ID: <335465.patch.658406b7eb57@nixpkgs.nixlore.dev>
-In-Reply-To: <335465@nixpkgs.nixlore.dev>
-References: <335465@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: modrinth-app
+Date: Sat, 17 Aug 2024 21:14:03 +0000
+Message-ID: <335450.c2294987433@nixpkgs.nixlore.dev>
+In-Reply-To: <335450@nixpkgs.nixlore.dev>
+References: <335450@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335465/commits/658406b7eb57c0b226cb5bc2eb6491fd2b68e9a6
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335450#issuecomment-2294987433
+X-GitHub-Login: getchoo
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/tools/networking/wget/default.nix | 7 ++++++-
- 1 file changed, 6 insertions(+), 1 deletion(-)
+Looking at the log on desktop now, this isn't actually a `modrinth-app` build failure, but rather one in our dependencies
 
-diff --git a/pkgs/tools/networking/wget/default.nix b/pkgs/tools/networking/wget/default.nix
-index 0bdb6fab692a..0fbdd80332be 100644
---- a/pkgs/tools/networking/wget/default.nix
-+++ b/pkgs/tools/networking/wget/default.nix
-@@ -1,4 +1,4 @@
--{ lib, stdenv, fetchurl, gettext, pkg-config, perlPackages
-+{ lib, stdenv, fetchurl, fetchpatch, gettext, pkg-config, perlPackages
- , libidn2, zlib, pcre, libuuid, libiconv, libintl
- , python3, lzip, darwin
- , withLibpsl ? false, libpsl
-@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
- 
-   patches = [
-     ./remove-runtime-dep-on-openssl-headers.patch
-+    (fetchpatch {
-+      name = "CVE-2024-38428.patch";
-+      url = "https://git.savannah.gnu.org/cgit/wget.git/patch/?id=ed0c7c7e0e8f7298352646b2fd6e06a11e242ace";
-+      hash = "sha256-4ZVPufgG/h0UkxF9hQBAtF6QAG4GEz9hHeqEsD47q4U=";
-+    })
-   ];
- 
-   preConfigure = ''
+> error: builder for '/nix/store/f1x7w9gf00cvbz2v64wd20hm7yx27c4c-tauri-1.7.1.drv' failed with exit code 101;
+
+This was fixed in #334771, however that PR seems to have *actually* broken the `modrinth-app` package due to it bumping the dependency to an unsupported version. #335334 should fix all of this mess (fingers crossed)

@@ -1,15 +1,23 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
-Date: Sat, 17 Aug 2024 11:14:38 +0000
-Message-ID: <335342.c2294829666@nixpkgs.nixlore.dev>
-In-Reply-To: <335342@nixpkgs.nixlore.dev>
-References: <335342@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.pytrydan: 0.7.0 -> 0.8.1
+Date: Sat, 17 Aug 2024 11:15:10 +0000
+Message-ID: <335339.c2294829794@nixpkgs.nixlore.dev>
+In-Reply-To: <335339@nixpkgs.nixlore.dev>
+References: <335339@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2294829666
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335339#issuecomment-2294829794
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Please also add this to the release notes for 24.11
+Result of `nixpkgs-review pr 335339` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  5 packages built:
+
+- home-assistant-component-tests.v2c
+- python311Packages.pytrydan
+- python311Packages.pytrydan.dist
+- python312Packages.pytrydan
+- python312Packages.pytrydan.dist

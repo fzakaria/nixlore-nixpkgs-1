@@ -1,15 +1,44 @@
-From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] mackup: 0.8.40 -> 0.8.41
-Date: Sat, 17 Aug 2024 10:39:07 +0000
-Message-ID: <333199.c2294822254@nixpkgs.nixlore.dev>
-In-Reply-To: <333199@nixpkgs.nixlore.dev>
-References: <333199@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] jetbrains.jdk: 21.0.3b465.3 -> 21.0.3b509.11
+Date: Sat, 17 Aug 2024 11:36:52 +0000
+Message-ID: <333421.c2294834223@nixpkgs.nixlore.dev>
+In-Reply-To: <333421@nixpkgs.nixlore.dev>
+References: <333421@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333199#issuecomment-2294822254
-X-GitHub-Login: luftmensch-luftmensch
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333421#issuecomment-2294834223
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@smancill I've added the failing test (`test_is_process_running`) to `disabledTests`
+Result of `nixpkgs-review pr 333421` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package failed to build:
+
+- jetbrains.mps
+
+  22 packages built:
+
+- jetbrains.aqua
+- jetbrains.clion
+- jetbrains.datagrip
+- jetbrains.dataspell
+- jetbrains.gateway
+- jetbrains.goland
+- jetbrains.idea-community (jetbrains.idea-community-src)
+- jetbrains.idea-community-bin
+- jetbrains.idea-ultimate
+- jetbrains.jdk
+- jetbrains.jdk-no-jcef
+- jetbrains.jdk-no-jcef.debug
+- jetbrains.jdk.debug
+- jetbrains.phpstorm
+- jetbrains.pycharm-community (jetbrains.pycharm-community-src)
+- jetbrains.pycharm-community-bin
+- jetbrains.pycharm-professional
+- jetbrains.rider
+- jetbrains.ruby-mine
+- jetbrains.rust-rover
+- jetbrains.webstorm
+- jetbrains.writerside

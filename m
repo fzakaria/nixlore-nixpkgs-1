@@ -1,38 +1,17 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] argocd: 2.12.0 -> 2.12.1
-Date: Sat, 17 Aug 2024 08:19:33 +0000
-Message-ID: <335318.patch.877d334b707c@nixpkgs.nixlore.dev>
-In-Reply-To: <335318@nixpkgs.nixlore.dev>
-References: <335318@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-melt: bump deps harder to fix rust 1.80 build
+Date: Sat, 17 Aug 2024 08:23:21 +0000
+Message-ID: <335060.c2294791922@nixpkgs.nixlore.dev>
+In-Reply-To: <335060@nixpkgs.nixlore.dev>
+References: <335060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335318/commits/877d334b707ca55ac44044709ece2f0e6a7f00c0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335060#issuecomment-2294791922
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/networking/cluster/argocd/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Thanks for figuring it out!
 
-diff --git a/pkgs/applications/networking/cluster/argocd/default.nix b/pkgs/applications/networking/cluster/argocd/default.nix
-index 59803dabdf27..e74961dea391 100644
---- a/pkgs/applications/networking/cluster/argocd/default.nix
-+++ b/pkgs/applications/networking/cluster/argocd/default.nix
-@@ -2,13 +2,13 @@
- 
- buildGoModule rec {
-   pname = "argocd";
--  version = "2.12.0";
-+  version = "2.12.1";
- 
-   src = fetchFromGitHub {
-     owner = "argoproj";
-     repo = "argo-cd";
-     rev = "v${version}";
--    hash = "sha256-l2J7inrV82ej8baoY3FTcGeusN5e6WNEZMtzOdE8/WY=";
-+    hash = "sha256-mqFQdgzHjht3ipTdjE4IfG9wrV7GZtuvH8T2iosiHMs=";
-   };
- 
-   proxyVendor = true; # darwin/linux hash mismatch
+I would prefer the `cargo update time --recursive`, because the version in the Cargo.toml is (at least theoretically) the minimum version required to build the crate.  0.3.35 is not the minimum version required to build the crate, as long as you have a compatible compiler.  This is also in the context of a patch file, where it's right next to an updated time dependency anyway, so it's still plenty explicit.

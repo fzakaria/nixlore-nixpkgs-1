@@ -1,31 +1,28 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tinyxxd: init at 1.3.5, use as default xxd
-Date: Sat, 17 Aug 2024 12:12:45 +0000
-Message-ID: <335277.rc1720767906@nixpkgs.nixlore.dev>
-In-Reply-To: <335277.rc1720508841@nixpkgs.nixlore.dev>
-References: <335277@nixpkgs.nixlore.dev> <335277.rc1720508841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.openstep-parser: init at 2.0.1
+Date: Sat, 17 Aug 2024 12:17:16 +0000
+Message-ID: <335100.rc1720768379@nixpkgs.nixlore.dev>
+In-Reply-To: <335100.rc1720759232@nixpkgs.nixlore.dev>
+References: <335100@nixpkgs.nixlore.dev> <335100.rc1720759232@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335277#discussion_r1720767906
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335100#discussion_r1720768379
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ti/tinyxxd/package.nix b/pkgs/by-name/ti/tinyxxd/package.nix
+> diff --git a/pkgs/development/python-modules/openstep-parser/default.nix b/pkgs/development/python-modules/openstep-parser/default.nix
 > @@ -0,0 +1,37 @@
 > [...]
-> +  ];
 > +
-> +  installFlags = [ "PREFIX=$(out)" ];
+> +  disabled = pythonOlder "3.7";
 > +
-> +  postInstall = ''
-> +    mkdir -p $xxd/bin
-> +    ln -s $out/bin/tinyxxd $xxd/bin/xxd
-> +  '';
+> +  src = fetchFromGitHub {
+> +    owner = "kronenthaler";
+> +    repo = "openstep-parser";
+> +    rev = "refs/tags/${version}";
+> +    hash = "sha256-xBxbSKiF6zVTwZGGjPADx1LkhQjX2VHZsct/xf3rkTs=";
 
-I like that, as currently modeled, if you ask for `tinyxxd`, you get `tinyxxd`, and if you ask for `xxd`, you get something that fulfills the role of `xxd`. The symmetry with `vim.xxd` is also (IMO) great.
-
-I agree that basically nobody is going to install `tinyxxd`, and that everybody will use the redirector in `unixtools`. _That's_ where the logic that you're talking about -- "I want an xxd, dang it" -- really holds.
-
-I'll stew on it. Still in the boat of keeping it as is though.
+Maybe the previous cache is still there? This error is also detected by CI.
+https://github.com/NixOS/nixpkgs/pull/335100/checks?check_run_id=28892021855

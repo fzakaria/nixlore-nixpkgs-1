@@ -1,23 +1,15 @@
-From: "dblsaiko" <dblsaiko@users.noreply.github.com>
+From: "bryango" <bryango@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kakounePlugins.kakoune-lsp: 17.1.1 -> 17.1.2 (fix build)
-Date: Sat, 17 Aug 2024 02:23:42 +0000
-Message-ID: <335266.r2243874319@nixpkgs.nixlore.dev>
-In-Reply-To: <335266@nixpkgs.nixlore.dev>
-References: <335266@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nix-melt: bump deps harder to fix rust 1.80 build
+Date: Sat, 17 Aug 2024 02:25:57 +0000
+Message-ID: <335060.c2294554228@nixpkgs.nixlore.dev>
+In-Reply-To: <335060@nixpkgs.nixlore.dev>
+References: <335060@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335266#pullrequestreview-2243874319
-X-GitHub-Login: dblsaiko
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335060#issuecomment-2294554228
+X-GitHub-Login: bryango
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
-
-Result of `nixpkgs-review pr 335266` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- kakoune-lsp
-
-Reviewed-by: dblsaiko <dblsaiko@users.noreply.github.com>
+@alyssais Shall this be merged as-is? `cargo update time --recursive` has roughly the same effects (see the [diff here](https://github.com/bryango/nix-melt/compare/bryango:nix-melt:cargo-update-recursive..cargo-update-explicit)). I actually prefer the explicit version bump in `Cargo.toml` since explicit is better than implicit :smile:

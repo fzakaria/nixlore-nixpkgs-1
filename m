@@ -1,40 +1,35 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.softlayer: 6.2.4 -> 6.2.5
-Date: Sat, 17 Aug 2024 11:16:29 +0000
-Message-ID: <335347.patch.7e7f68cd2921@nixpkgs.nixlore.dev>
-In-Reply-To: <335347@nixpkgs.nixlore.dev>
-References: <335347@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] gvm-libs: 22.8.0 -> 22.10.0
+Date: Sat, 17 Aug 2024 11:17:44 +0000
+Message-ID: <335328.c2294830427@nixpkgs.nixlore.dev>
+In-Reply-To: <335328@nixpkgs.nixlore.dev>
+References: <335328@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335347/commits/7e7f68cd292158386b8c2a722438a52ffb02aaac
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335328#issuecomment-2294830427
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/python-modules/softlayer/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Result of `nixpkgs-review pr 335328` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/development/python-modules/softlayer/default.nix b/pkgs/development/python-modules/softlayer/default.nix
-index ecb04654073a..b2238da2916f 100644
---- a/pkgs/development/python-modules/softlayer/default.nix
-+++ b/pkgs/development/python-modules/softlayer/default.nix
-@@ -21,7 +21,7 @@
- 
- buildPythonPackage rec {
-   pname = "softlayer";
--  version = "6.2.4";
-+  version = "6.2.5";
-   format = "setuptools";
- 
-   disabled = pythonOlder "3.7";
-@@ -30,7 +30,7 @@ buildPythonPackage rec {
-     owner = pname;
-     repo = "softlayer-python";
-     rev = "refs/tags/v${version}";
--    hash = "sha256-Hl3nW31EoqjziYMeeHip/Ieq8eYLa7//qrENThPa7ns=";
-+    hash = "sha256-wDLMVonPUexoaZ60kRBILmr5l46yajzACozCp6uETGY=";
-   };
- 
-   postPatch = ''
+  1 package failed to build:
+
+- pg-gvm
+
+  2 packages built:
+
+- gvm-libs
+- openvas-scanner
+```text
+error: builder for '/nix/store/kz3bw4yjz89anxjmj5zlx5ws8nym52d0-pg-gvm-22.6.5.drv' failed with exit code 1;
+       last 10 log lines:
+       > -- Checking for module 'glib-2.0>=2.42'
+       > --   Found glib-2.0, version 2.80.4
+       > -- Checking for module 'libgvm_base>=22.6'
+       > --   Found libgvm_base, version 22.10.0
+       > -- Could NOT find Git (missing: GIT_EXECUTABLE)
+       > CMake Error at CMakeLists.txt:101 (message):
+       >   Could not find pg_config
+```

@@ -1,19 +1,15 @@
-From: "paparodeo" <paparodeo@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: _2ship2harkinian
-Date: Sat, 17 Aug 2024 13:43:12 +0000
-Message-ID: <335171.c2294863667@nixpkgs.nixlore.dev>
-In-Reply-To: <335171@nixpkgs.nixlore.dev>
-References: <335171@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.dvc-task: disable tests with require Docker setup
+Date: Sat, 17 Aug 2024 13:44:28 +0000
+Message-ID: <335340.merged.1723902268@nixpkgs.nixlore.dev>
+In-Reply-To: <335340@nixpkgs.nixlore.dev>
+References: <335340@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335171#issuecomment-2294863667
-X-GitHub-Login: paparodeo
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335340
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks for the report. Yes, `pkg-config` should be in `nativeBuildInputs`, whoops. Something in the recent staging-next merge must be checking for this now.
-
-- yes, cmake strictDeps were fixed: https://github.com/NixOS/nixpkgs/pull/318226
-
-i did fix a bunch of packages but missed this one...
+Merged into master as 135ea0383bcc181636792c29a009eb488de6d317.

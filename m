@@ -1,30 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "bobby285271" <bobby285271@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.genson: init at 1.3.0
-Date: Sat, 17 Aug 2024 09:58:15 +0000
-Message-ID: <335221.rc1720750937@nixpkgs.nixlore.dev>
-In-Reply-To: <335221.patch.7f6ba9f71c47@nixpkgs.nixlore.dev>
-References: <335221@nixpkgs.nixlore.dev> <335221.patch.7f6ba9f71c47@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscodium: 1.91.1.24193 -> 1.92.2.24228
+Date: Sat, 17 Aug 2024 10:01:53 +0000
+Message-ID: <335289.merged.1723888913@nixpkgs.nixlore.dev>
+In-Reply-To: <335289@nixpkgs.nixlore.dev>
+References: <335289@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335221#discussion_r1720750937
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335289
+X-GitHub-Login: bobby285271
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/genson/default.nix b/pkgs/development/python-modules/genson/default.nix
-> @@ -0,0 +1,49 @@
-> [...]
-> +    setuptools-scm
-> +    wheel
-> +  ];
-> +
-> +  dependencies = [
-> +    coverage
-> +    jsonschema
-> +  ];
-
-```suggestion
-```
-This package has no dependencies.
-https://github.com/wolverdude/GenSON/blob/v1.3.0/setup.cfg
+Merged into master as b71fed44d1adbeb55873c3e0327be9526df7663a.

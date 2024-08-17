@@ -1,48 +1,39 @@
-From: "a-kenji" <a-kenji@users.noreply.github.com>
+From: "a-kenji" <aks.kenji@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] cosmic-protocols: 0-unstable-2024-01-11 -> 0-unstable-2024-07-31
-Date: Sat, 17 Aug 2024 15:04:08 +0000
-Message-ID: <335390@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] cosmic-protocols: 0-unstable-2024-01-11 -> 0-unstable-2024-07-31
+Date: Sat, 17 Aug 2024 15:04:09 +0000
+Message-ID: <335390.patch.ebb172b7319b@nixpkgs.nixlore.dev>
+In-Reply-To: <335390@nixpkgs.nixlore.dev>
+References: <335390@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335390
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335390/commits/ebb172b7319bd1983a9033f70883dfd1f4989d91
 X-GitHub-Login: a-kenji
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-Part of: https://github.com/NixOS/nixpkgs/issues/259641
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/co/cosmic-protocols/package.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335390
-base-commit: d0c039204bb63caaf69a7d824669e87fd16ee2f5
+diff --git a/pkgs/by-name/co/cosmic-protocols/package.nix b/pkgs/by-name/co/cosmic-protocols/package.nix
+index 81c517b36998..d6dfefc4127f 100644
+--- a/pkgs/by-name/co/cosmic-protocols/package.nix
++++ b/pkgs/by-name/co/cosmic-protocols/package.nix
+@@ -6,13 +6,13 @@
+ 
+ stdenv.mkDerivation rec {
+   pname = "cosmic-protocols";
+-  version = "0-unstable-2024-01-11";
++  version = "0-unstable-2024-07-31";
+ 
+   src = fetchFromGitHub {
+     owner = "pop-os";
+     repo = pname;
+-    rev = "e65fa5e2bb47e51656221657049bd3f88ae9dae5";
+-    hash = "sha256-vj7Wm1uJ5ULvGNEwKznNhujCZQiuntsWMyKQbIVaO/Q=";
++    rev = "de2fead49d6af3a221db153642e4d7c2235aafc4";
++    hash = "sha256-qgo8FMKo/uCbhUjfykRRN8KSavbyhZpu82M8npLcIPI=";
+   };
+ 
+   makeFlags = [ "PREFIX=${placeholder "out"}" ];

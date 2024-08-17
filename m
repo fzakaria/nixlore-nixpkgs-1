@@ -1,15 +1,17 @@
-From: "superherointj" <superherointj@users.noreply.github.com>
+From: "exarkun" <exarkun@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] godot_4: add wayland support
-Date: Sat, 17 Aug 2024 11:48:09 +0000
-Message-ID: <335099.merged.1723895289@nixpkgs.nixlore.dev>
-In-Reply-To: <335099@nixpkgs.nixlore.dev>
-References: <335099@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.klein: unstable-2023-09-05 -> 24.8.0
+Date: Sat, 17 Aug 2024 11:55:57 +0000
+Message-ID: <335336.r2244090675@nixpkgs.nixlore.dev>
+In-Reply-To: <335336@nixpkgs.nixlore.dev>
+References: <335336@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335099
-X-GitHub-Login: superherointj
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335336#pullrequestreview-2244090675
+X-GitHub-Login: exarkun
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b959f399d27ce028a0a87317b45306b4c3c8a1b1.
+Approved.
+
+Reviewed-by: exarkun <exarkun@users.noreply.github.com>

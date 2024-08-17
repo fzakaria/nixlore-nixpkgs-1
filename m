@@ -1,38 +1,15 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] aws-c-auth: 0.7.23 -> 0.7.25
-Date: Sat, 17 Aug 2024 15:24:40 +0000
-Message-ID: <335399.patch.db928e65220d@nixpkgs.nixlore.dev>
-In-Reply-To: <335399@nixpkgs.nixlore.dev>
-References: <335399@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nixos/graphical-desktop: add enable option, nixos/wayland-session: use graphical-desktop option and remove implicit defaults
+Date: Sat, 17 Aug 2024 15:25:47 +0000
+Message-ID: <335115.c2294890370@nixpkgs.nixlore.dev>
+In-Reply-To: <335115@nixpkgs.nixlore.dev>
+References: <335115@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335399/commits/db928e65220d1f428a7678bd0f31ac6d2faf145c
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335115#issuecomment-2294890370
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/aws-c-auth/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/libraries/aws-c-auth/default.nix b/pkgs/development/libraries/aws-c-auth/default.nix
-index cbd997127d7a..84724375fea2 100644
---- a/pkgs/development/libraries/aws-c-auth/default.nix
-+++ b/pkgs/development/libraries/aws-c-auth/default.nix
-@@ -14,13 +14,13 @@
- 
- stdenv.mkDerivation rec {
-   pname = "aws-c-auth";
--  version = "0.7.23";
-+  version = "0.7.25";
- 
-   src = fetchFromGitHub {
-     owner = "awslabs";
-     repo = "aws-c-auth";
-     rev = "v${version}";
--    hash = "sha256-WQ5mJrPGsjsBGUHGott0wiDbgMbPMgOEt0TkHOvAR9w=";
-+    hash = "sha256-pj2LnvF1/h8AQNc810U7oYWKun13+qPBNCbGPj3wKlo=";
-   };
- 
-   nativeBuildInputs = [
+Looks like the pkgs change broke eval.

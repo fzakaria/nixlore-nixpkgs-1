@@ -1,17 +1,15 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: Rust 1.80.0 breaks some packages
-Date: Sat, 17 Aug 2024 20:49:15 +0000
-Message-ID: <332957.c2294981911@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2024 20:54:41 +0000
+Message-ID: <332957.c2294983382@nixpkgs.nixlore.dev>
 In-Reply-To: <332957@nixpkgs.nixlore.dev>
 References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2294981911
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2294983382
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> I have no issues building gex 0.6.4 with 1.80
-
-[Hydra does](https://hydra.nixos.org/build/269385615/nixlog/1)
+Looks like a `libgit2` 1.8 issue, rather than 1.80 per se. (They came in on the same staging cycle.)

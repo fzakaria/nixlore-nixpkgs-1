@@ -1,35 +1,50 @@
 From: "Robert Hensing" <robert@roberthensing.nl>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/8] nix.stable.tests.nix-fallback-paths: Allow cross-compiled store path name
-Date: Sat, 17 Aug 2024 10:37:00 +0000
-Message-ID: <335342.patch.4584a58c0dfd@nixpkgs.nixlore.dev>
+Subject: [PATCH 2/8] nix: nix_2_18 -> nix_2_24
+Date: Sat, 17 Aug 2024 10:37:01 +0000
+Message-ID: <335342.patch.2e702d07bbf4@nixpkgs.nixlore.dev>
 In-Reply-To: <335342@nixpkgs.nixlore.dev>
 References: <335342@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342/commits/4584a58c0dfd965946be5b2f079f464ae0ee3632
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342/commits/2e702d07bbf4fc97d97a25a180431e826b38ac30
 X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Nix 2.24 has a riscv5-linux path that's cross-compiled
-e.g. nix-riscv64-unknown-linux-gnu-2.24.2
 ---
- pkgs/tools/package-management/nix/default.nix | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ nixos/modules/installer/tools/nix-fallback-paths.nix | 11 ++++++-----
+ pkgs/tools/package-management/nix/default.nix        |  2 +-
+ 2 files changed, 7 insertions(+), 6 deletions(-)
 
+diff --git a/nixos/modules/installer/tools/nix-fallback-paths.nix b/nixos/modules/installer/tools/nix-fallback-paths.nix
+index f9ea7eb39597..75ade3865833 100644
+--- a/nixos/modules/installer/tools/nix-fallback-paths.nix
++++ b/nixos/modules/installer/tools/nix-fallback-paths.nix
+@@ -1,7 +1,8 @@
+ {
+-  x86_64-linux = "/nix/store/f409bhlpp0xkzvdz95qr2yvfjfi8r9jc-nix-2.18.5";
+-  i686-linux = "/nix/store/ra39jzrxq3bcpf55aahwv5037akvylf5-nix-2.18.5";
+-  aarch64-linux = "/nix/store/xiw8a4jbnw18svgdb04hyqzg5bsjspqf-nix-2.18.5";
+-  x86_64-darwin = "/nix/store/k2gzx7i90x3h2c8g6xdi1jkwbl6ic895-nix-2.18.5";
+-  aarch64-darwin = "/nix/store/rqwymbndaqxma6p8s5brcl9k32n5xx54-nix-2.18.5";
++  x86_64-linux = "/nix/store/b9kk9p6ankg080wh70smhg44dyan78kn-nix-2.24.2";
++  i686-linux = "/nix/store/nin0kajw977j8hhbyamgv5mkclssr03x-nix-2.24.2";
++  aarch64-linux = "/nix/store/pghw4m535hnrwkdlm7bamxca6lbx6n7z-nix-2.24.2";
++  riscv64-linux = "/nix/store/jcva3mcba7qn4waxkmv77w2r44q7wmq0-nix-riscv64-unknown-linux-gnu-2.24.2";
++  x86_64-darwin = "/nix/store/fkvinbdryqr854hk9i9hpdcqqaqln39m-nix-2.24.2";
++  aarch64-darwin = "/nix/store/z9j3va2vs4ycl9nxxph335c3jf47l27h-nix-2.24.2";
+ }
 diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 35edaf2bef46..712055bfba29 100644
+index 712055bfba29..a5c4c03b3a09 100644
 --- a/pkgs/tools/package-management/nix/default.nix
 +++ b/pkgs/tools/package-management/nix/default.nix
-@@ -115,7 +115,9 @@ let
-         runCommand "test-nix-fallback-paths-version-equals-nix-stable" {
-           paths = lib.concatStringsSep "\n" (builtins.attrValues (import ../../../../nixos/modules/installer/tools/nix-fallback-paths.nix));
-         } ''
--          if [[ "" != $(grep -v 'nix-${pkg.version}$' <<< "$paths") ]]; then
-+          # NOTE: name may contain cross compilation details between the pname
-+          #       and version this is permitted thanks to ([^-]*-)*
-+          if [[ "" != $(grep -vE 'nix-([^-]*-)*${lib.strings.replaceStrings ["."] ["\\."] pkg.version}$' <<< "$paths") ]]; then
-             echo "nix-fallback-paths not up to date with nixVersions.stable (nix-${pkg.version})"
-             echo "The following paths are not up to date:"
-             grep -v 'nix-${pkg.version}$' <<< "$paths"
+@@ -241,7 +241,7 @@ in lib.makeExtensible (self: ({
+     else
+       nix;
+ 
+-  stable = addFallbackPathsCheck self.nix_2_18;
++  stable = addFallbackPathsCheck self.nix_2_24;
+ } // lib.optionalAttrs config.allowAliases (
+   lib.listToAttrs (map (
+     minor:

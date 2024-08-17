@@ -1,53 +1,47 @@
-From: "hzeller" <hzeller@users.noreply.github.com>
+From: "Henner Zeller" <h.zeller@acm.org>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] avr-libc: 2.2.0 -> 2.2.1
-Date: Sat, 17 Aug 2024 23:05:05 +0000
-Message-ID: <335480@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] avr-libc: 2.2.0 -> 2.2.1
+Date: Sat, 17 Aug 2024 23:05:06 +0000
+Message-ID: <335480.patch.b7b0f06c6592@nixpkgs.nixlore.dev>
+In-Reply-To: <335480@nixpkgs.nixlore.dev>
+References: <335480@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335480
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335480/commits/b7b0f06c6592b08a948724a394c1251431cbec17
 X-GitHub-Login: hzeller
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Updated to latest (which mostly seems to be a minor build-change)
-https://github.com/avrdudes/avr-libc/releases/tag/avr-libc-2_2_1-release
-Detailed Changes: https://github.com/avrdudes/avr-libc/compare/avr-libc-2_2_0-release..avr-libc-2_2_1-release
-
-While at it, apply the `finalAttrs` pattern.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/misc/avr/libc/default.nix | 12 ++++++------
+ 1 file changed, 6 insertions(+), 6 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335480
-base-commit: d62d74d7b94ce4407aa7709c7333104ff7d1bf5c
+diff --git a/pkgs/development/misc/avr/libc/default.nix b/pkgs/development/misc/avr/libc/default.nix
+index c2b35ed72204..0d856a44878b 100644
+--- a/pkgs/development/misc/avr/libc/default.nix
++++ b/pkgs/development/misc/avr/libc/default.nix
+@@ -1,13 +1,13 @@
+ { lib, stdenv, fetchurl, automake, autoconf }:
+ 
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "avr-libc";
+-  version = "2.2.0";
++  version = "2.2.1";
+ 
+-  tag_version = builtins.replaceStrings ["."] ["_"] version;
++  tag_version = builtins.replaceStrings ["."] ["_"] finalAttrs.version;
+   src = fetchurl {
+-    url = "https://github.com/avrdudes/avr-libc/releases/download/avr-libc-${tag_version}-release/avr-libc-${version}.tar.bz2";
+-    hash = "sha256-Bxjv1PVCeId9ploLIDtAIHOzDgTf6piObyqINa0HHTU=";
++    url = "https://github.com/avrdudes/avr-libc/releases/download/avr-libc-${finalAttrs.tag_version}-release/avr-libc-${finalAttrs.version}.tar.bz2";
++    hash = "sha256-AGpjBsu8k4w721g6xU+T/n18jPl/nN6R+RxvsCc6tGU=";
+   };
+ 
+   nativeBuildInputs = [ automake autoconf ];
+@@ -29,4 +29,4 @@ stdenv.mkDerivation rec {
+     platforms = [ "avr-none" ];
+     maintainers = with maintainers; [ mguentner emilytrau ];
+   };
+-}
++})

@@ -1,15 +1,43 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sanjuuni: add update script
-Date: Sat, 17 Aug 2024 22:07:49 +0000
-Message-ID: <335475.c2294998888@nixpkgs.nixlore.dev>
-In-Reply-To: <335475@nixpkgs.nixlore.dev>
-References: <335475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python311Packages.funsor: fix on both linux and darwin
+Date: Sat, 17 Aug 2024 22:11:16 +0000
+Message-ID: <335471.c2294999775@nixpkgs.nixlore.dev>
+In-Reply-To: <335471@nixpkgs.nixlore.dev>
+References: <335471@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335475#issuecomment-2294998888
-X-GitHub-Login: tomodachi94
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335471#issuecomment-2294999775
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Requesting review from @tomberek, since he requested it earlier this summer: https://github.com/NixOS/nixpkgs/pull/323251#pullrequestreview-2176565501
+Result of `nixpkgs-review pr 335471` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+
+  20 packages built:
+
+- python311Packages.arviz
+- python311Packages.arviz.dist
+- python311Packages.corner
+- python311Packages.corner.dist
+- python311Packages.flowmc
+- python311Packages.flowmc.dist
+- python311Packages.funsor
+- python311Packages.funsor.dist
+- python311Packages.numpyro
+- python311Packages.numpyro.dist
+- python311Packages.pymc
+- python311Packages.pymc.dist
+- python312Packages.arviz
+- python312Packages.arviz.dist
+- python312Packages.corner
+- python312Packages.corner.dist
+- python312Packages.funsor
+- python312Packages.funsor.dist
+- python312Packages.numpyro
+- python312Packages.numpyro.dist

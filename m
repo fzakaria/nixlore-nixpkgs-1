@@ -1,15 +1,39 @@
 From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/5] pdm: 2.18.0 -> 2.18.1; python312Packages.unearth: 0.16.1 -> 0.17.0
-Date: Sat, 17 Aug 2024 23:54:51 +0000
-Message-ID: <335365.merged.1723938891@nixpkgs.nixlore.dev>
-In-Reply-To: <335365@nixpkgs.nixlore.dev>
-References: <335365@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] [24.05] python311Packages.jupyterhub: 4.1.5 -> 4.1.6
+Date: Sat, 17 Aug 2024 23:55:30 +0000
+Message-ID: <335374.c2295032530@nixpkgs.nixlore.dev>
+In-Reply-To: <335374@nixpkgs.nixlore.dev>
+References: <335374@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335365
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335374#issuecomment-2295032530
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 82d04a315db4d61e90c3054c9b0823756f1b715d.
+Result of `nixpkgs-review pr 335374` at 4cef4209 run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages marked as broken and skipped:
+
+- python311Packages.batchspawner
+- python311Packages.dockerspawner
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.oauthenticator
+
+--------
+
+Result of `nixpkgs-review pr 335374` at 4cef4209 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  7 packages built successfully:
+
+- python311Packages.batchspawner
+- python311Packages.dockerspawner
+- python311Packages.jupyterhub
+- python311Packages.jupyterhub-ldapauthenticator
+- python311Packages.jupyterhub-systemdspawner
+- python311Packages.jupyterhub-tmpauthenticator
+- python311Packages.oauthenticator

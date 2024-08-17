@@ -1,15 +1,19 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.captcha: 0.5.0 -> 0.6.0
-Date: Sat, 17 Aug 2024 21:01:29 +0000
-Message-ID: <334125.merged.1723928489@nixpkgs.nixlore.dev>
-In-Reply-To: <334125@nixpkgs.nixlore.dev>
-References: <334125@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] roam-research: 0.0.19 -> 0.0.22
+Date: Sat, 17 Aug 2024 21:01:49 +0000
+Message-ID: <334083.c2294984962@nixpkgs.nixlore.dev>
+In-Reply-To: <334083@nixpkgs.nixlore.dev>
+References: <334083@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334125
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334083#issuecomment-2294984962
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as be8f04338df8ab7d302534f10e4f6e06146d2fb1.
+Result of `nixpkgs-review pr 334083` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- roam-research

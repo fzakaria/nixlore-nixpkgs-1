@@ -1,15 +1,15 @@
-From: "pbsds" <pbsds@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] monocraft: 3.0 -> 4.0
-Date: Sat, 17 Aug 2024 20:56:01 +0000
-Message-ID: <333785.merged.1723928161@nixpkgs.nixlore.dev>
-In-Reply-To: <333785@nixpkgs.nixlore.dev>
-References: <333785@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] mongodb-ce: init at 7.0.12
+Date: Sat, 17 Aug 2024 20:58:12 +0000
+Message-ID: <333623.merged.1723928292@nixpkgs.nixlore.dev>
+In-Reply-To: <333623@nixpkgs.nixlore.dev>
+References: <333623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333785
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333623
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as ca24b6904bacf289da5219c12b0e231c80ec74ff.
+Merged into master as 8a47aefbef8b925f5392531229855c8ee0082da2.

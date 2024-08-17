@@ -1,49 +1,46 @@
-From: "tomodachi94" <tomodachi94@users.noreply.github.com>
+From: "Tomodachi94" <tomodachi94@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] sanjuuni: add update script
-Date: Sat, 17 Aug 2024 22:07:16 +0000
-Message-ID: <335475@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] sanjuuni: add update script
+Date: Sat, 17 Aug 2024 22:07:17 +0000
+Message-ID: <335475.patch.3f8ab8fb2dbb@nixpkgs.nixlore.dev>
+In-Reply-To: <335475@nixpkgs.nixlore.dev>
+References: <335475@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335475
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335475/commits/3f8ab8fb2dbb90e22ab49bd834fdfd094aadfb22
 X-GitHub-Login: tomodachi94
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Related discussion:
 https://github.com/NixOS/nixpkgs/pull/323251#pullrequestreview-2176565501
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/sa/sanjuuni/package.nix | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335475
-base-commit: 366e562113ceae0383daa2a8b95a761959e28286
+diff --git a/pkgs/by-name/sa/sanjuuni/package.nix b/pkgs/by-name/sa/sanjuuni/package.nix
+index 413c8b2f4695..231714941462 100644
+--- a/pkgs/by-name/sa/sanjuuni/package.nix
++++ b/pkgs/by-name/sa/sanjuuni/package.nix
+@@ -7,6 +7,7 @@
+   poco,
+   ocl-icd,
+   opencl-clhpp,
++  gitUpdater,
+   callPackage,
+ }:
+ 
+@@ -38,8 +39,11 @@ stdenv.mkDerivation rec {
+     runHook postInstall
+   '';
+ 
+-  passthru.tests = {
+-    run-on-nixos-artwork = callPackage ./tests/run-on-nixos-artwork.nix { };
++  passthru = {
++    tests = {
++      run-on-nixos-artwork = callPackage ./tests/run-on-nixos-artwork.nix { };
++    };
++    updateScript = gitUpdater { };
+   };
+ 
+   meta = with lib; {

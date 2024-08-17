@@ -1,29 +1,29 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] ceph: Fix build by fully vendoring old cryptography version nix files.
-Date: Sat, 17 Aug 2024 19:17:11 +0000
-Message-ID: <334286.rc1720821040@nixpkgs.nixlore.dev>
-In-Reply-To: <334286.rc1720799668@nixpkgs.nixlore.dev>
-References: <334286@nixpkgs.nixlore.dev> <334286.rc1720799668@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2024 19:17:47 +0000
+Message-ID: <334286.rc1720821144@nixpkgs.nixlore.dev>
+In-Reply-To: <334286.rc1716246096@nixpkgs.nixlore.dev>
+References: <334286@nixpkgs.nixlore.dev> <334286.rc1716246096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334286#discussion_r1720821040
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334286#discussion_r1720821144
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 > diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
-> @@ -249,6 +223,13 @@ let
+> @@ -201,35 +203,7 @@ let
 > [...]
->        });
-> 
-> +
-> +      fastapi = super.fastapi.overridePythonAttrs (old: rec {
-> +        # Flaky test:
-> +        #     ResourceWarning: Unclosed <MemoryObjectSendStream>
-> +        doCheck = false;
-> +      });
+> -          ./python-cryptography-Cherry-pick-fix-for-CVE-2023-49083-on-cryptography-40.patch
+> -        ];
+> -
+> -        # Tests would require overriding `cryptography-vectors`, which is not currently
+> -        # possible/desired, see: https://github.com/NixOS/nixpkgs/pull/281858#pullrequestreview-1841421866
+> -        doCheck = false;
+> -      });
+> +      cryptography = self.cryptography_40;
 
-I do not know whether it's flaky in general or only in this overridden package set. I've added a comment for that now.
+> The left‐over `cryptography_40` definition would presumably break eval, however.
 
-I only observed it in this package set, not sure whether that justifies disabling tests also for normal `fastapi`.
+Fixed!

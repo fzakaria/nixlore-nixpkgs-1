@@ -1,27 +1,17 @@
-From: "jopejoe1" <jopejoe1@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/4] python3Packages.speechrecognition: add optional dependencies and devendor dependencies
-Date: Sat, 17 Aug 2024 15:50:33 +0000
-Message-ID: <334707.rc1720795238@nixpkgs.nixlore.dev>
-In-Reply-To: <334707.rc1720775153@nixpkgs.nixlore.dev>
-References: <334707@nixpkgs.nixlore.dev> <334707.rc1720775153@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ceph 18.2.4 (via python3.11-cryptography 40.0.1)
+Date: Sat, 17 Aug 2024 15:56:09 +0000
+Message-ID: <334843.c2294898002@nixpkgs.nixlore.dev>
+In-Reply-To: <334843@nixpkgs.nixlore.dev>
+References: <334843@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334707#discussion_r1720795238
-X-GitHub-Login: jopejoe1
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334843#issuecomment-2294898002
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pocketsphinx/default.nix b/pkgs/development/python-modules/pocketsphinx/default.nix
-> @@ -0,0 +1,58 @@
-> [...]
-> +  buildInputs = [ pocketsphinx ];
-> +
-> +  build-system = [
-> +    cmake
-> +    cython
-> +    ninja
-> +    pathspec
-> +    scikit-build
+I have addressed further review comments in https://github.com/NixOS/nixpkgs/pull/334286#discussion_r1720795921
 
-Yep, not needed
+Please somebody review.

@@ -1,46 +1,53 @@
-From: "ghost" <ghost@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Build failure: Pureref
-Date: Sat, 17 Aug 2024 14:05:01 +0000
-Message-ID: <335376@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.jupyterhub: 5.0.0 -> 5.1.0
+Date: Sat, 17 Aug 2024 14:06:39 +0000
+Message-ID: <335377@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335376
-X-GitHub-Login: ghost
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335377
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-hello, when I want to install the pureref, I get an error like this. When I execute the command specified in the error, I continue to get the same error.
+Diff: https://github.com/jupyterhub/jupyterhub/compare/refs/tags/5.0.0...5.1.0
 
-### Build log:
+Changelog: https://github.com/jupyterhub/jupyterhub/blob/5.1.0/docs/source/reference/changelog.md
 
-```
-[ramzo@nixos:/etc/nixos]$ nix-store --add-fixed sha256 /home/ramzo/PureRef-2.0.0_x64.appimage 
-/nix/store/apnnd6bp9iac9wn2sxf049vcpvg62bmp-PureRef-2.0.0_x64.appimage
-```
+security fix https://nvd.nist.gov/vuln/detail/CVE-2024-41942
 
-```
-[ramzo@nixos:/etc/nixos]$ sudo nixos-rebuild switch
-these 19 derivations will be built:
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
 ---
-***
-Unfortunately, we cannot download file PureRef-1.11.1_x64.Appimage automatically.
-Please go to https://www.pureref.com/download.php to download it yourself, and add it to the Nix store
-using either
-  nix-store --add-fixed sha256 PureRef-1.11.1_x64.Appimage
-or
-  nix-prefetch-url --type sha256 file:///path/to/PureRef-1.11.1_x64.Appimage
 
-***
+Add a :+1: [reaction] to [pull requests you find important].
 
-error: builder for '/nix/store/ga1h6s2d74xr313cibgly2fig8kbsqfa-PureRef-1.11.1_x64.Appimage.drv' failed with exit code 1
-error: 1 dependencies of derivation '/nix/store/zcb97l11icjw2mdb8g15m84azxh7szcz-pureref-1.11.1-extracted.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/9ricq9ms4x7823rc5ncin025gqs1gfn7-pureref-1.11.1-init.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/dwpx4yrhxjlbqxdxpadmfbn81014i3sm-pureref-1.11.1-bwrap.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/jcsrgci6a7czc0k78lg3myz3apz1y978-pureref-1.11.1.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/rsppfl8x4a2qn2gn8k5vhx6l9qmxy84x-system-path.drv' failed to build
-error: 1 dependencies of derivation '/nix/store/mfw81fkb4gvqdhxy5jmlpq3j7d7dgpcq-nixos-system-nixos-23.11.7777.7144d6241f02.drv' failed to build
-```
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
 
 ---
-GitHub: https://github.com/NixOS/nixpkgs/issues/335376
+GitHub: https://github.com/NixOS/nixpkgs/pull/335377
+base-commit: a069d58f26448eb8b9f486bc1deda3d5f45e99b3

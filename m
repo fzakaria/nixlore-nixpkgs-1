@@ -1,16 +1,19 @@
-From: "nebunebu" <nebunebu@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.tiny-inline-diagnostic-nvim: init at 2024-08-10
-Date: Sat, 17 Aug 2024 23:09:05 +0000
-Message-ID: <333817.c2295021861@nixpkgs.nixlore.dev>
-In-Reply-To: <333817@nixpkgs.nixlore.dev>
-References: <333817@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] moonlight-qt: add libdrm to buildInputs
+Date: Sat, 17 Aug 2024 23:59:18 +0000
+Message-ID: <333959.c2295033081@nixpkgs.nixlore.dev>
+In-Reply-To: <333959@nixpkgs.nixlore.dev>
+References: <333959@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333817#issuecomment-2295021861
-X-GitHub-Login: nebunebu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333959#issuecomment-2295033081
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@GaetanLepage Thanks
-@alyssais my apologies
+Result of `nixpkgs-review pr 333959` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- moonlight-qt

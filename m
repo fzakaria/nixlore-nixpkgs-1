@@ -1,15 +1,23 @@
-From: "xokdvium" <xokdvium@users.noreply.github.com>
+From: "bendlas" <bendlas@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] opencl-clhpp: 2.0.15 -> 2024.05.08
-Date: Sat, 17 Aug 2024 21:02:09 +0000
-Message-ID: <335392.c2294985013@nixpkgs.nixlore.dev>
-In-Reply-To: <335392@nixpkgs.nixlore.dev>
-References: <335392@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] forgejo,forgejo-lts: remove PAM support
+Date: Sat, 17 Aug 2024 21:05:39 +0000
+Message-ID: <335441.r2244151297@nixpkgs.nixlore.dev>
+In-Reply-To: <335441@nixpkgs.nixlore.dev>
+References: <335441@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335392#issuecomment-2294985013
-X-GitHub-Login: xokdvium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335441#pullrequestreview-2244151297
+X-GitHub-Login: bendlas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I guess arrayfire isn't built due to freeimage being marked insecure, so ofborg won't build it.
+Approved.
+
+> it literally segfaults due to our sandboxing.
+
+Fair enough :sweat_smile: 
+
+How did this show up and any idea how our sandboxing caused this?
+
+Reviewed-by: bendlas <bendlas@users.noreply.github.com>

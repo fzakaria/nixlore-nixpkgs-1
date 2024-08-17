@@ -1,29 +1,39 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "0x4A6F" <0x4A6F@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] pinit: init at 2.1.1
-Date: Sat, 17 Aug 2024 10:11:35 +0000
-Message-ID: <329113.rc1720752499@nixpkgs.nixlore.dev>
-In-Reply-To: <329113.rc1689340727@nixpkgs.nixlore.dev>
-References: <329113@nixpkgs.nixlore.dev> <329113.rc1689340727@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] parmetis: use github/KarypisLab/ParMETIS as source
+Date: Sat, 17 Aug 2024 14:48:11 +0000
+Message-ID: <329102.rc1720787358@nixpkgs.nixlore.dev>
+In-Reply-To: <329102.rc1705384131@nixpkgs.nixlore.dev>
+References: <329102@nixpkgs.nixlore.dev> <329102.rc1705384131@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329113#discussion_r1720752499
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329102#discussion_r1720787358
+X-GitHub-Login: 0x4A6F
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/pi/pinit/package.nix b/pkgs/by-name/pi/pinit/package.nix
-> @@ -0,0 +1,48 @@
+> diff --git a/pkgs/by-name/pa/parmetis/package.nix b/pkgs/by-name/pa/parmetis/package.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +    libgee
-> +  ];
+> +  configurePhase = ''
+> +    tar xvf ${metis.src}
+> +    mv metis-* metis
+> +    make config metis_path=metis gklib_path=metis/GKlib prefix=$out
+> +  '';
 > +
-> +  meta = {
-> +    description = "Pin portable apps to the launcher";
-> +    homepage = "https://github.com/ryonakano/pinit";
-> +    license = with lib.licenses; [ gpl3Plus cc0 ];
-> +    mainProgram = "com.github.ryonakano.pinit";
+> +  meta = with lib; {
+> +    description = "MPI-based parallel library that implements a variety of algorithms for partitioning unstructured graphs, meshes, and for computing fill-reducing orderings of sparse matrices";
 
-> So, do we have a consensus here ?
+We also have [`longDescription`](https://nixos.org/manual/nixpkgs/stable/#var-meta-longDescription).
 
-I don't think this is necessary - we already provide mainProgram for the case where the executable is different from the package name. We should respect upstream's decision.
+```nix
+description = "Parallel Graph Partitioning and Fill-reducing Matrix Ordering";
+longDescription = ''
+  MPI-based parallel library that implements a variety of algorithms for
+  partitioning unstructured graphs, meshes, and for computing fill-reducing
+  orderings of sparse matrices.
+  The algorithms implemented in ParMETIS are based on the multilevel
+  recursive-bisection, multilevel k-way, and multi-constraint partitioning
+  schemes
+'';
+```

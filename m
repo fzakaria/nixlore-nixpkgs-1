@@ -1,18 +1,18 @@
 From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/2] python312Packages.torchrl: 0.4.0 -> 0.5.0
-Date: Sat, 17 Aug 2024 09:38:18 +0000
-Message-ID: <335259.c2294808919@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2024 09:39:26 +0000
+Message-ID: <335259.c2294809175@nixpkgs.nixlore.dev>
 In-Reply-To: <335259@nixpkgs.nixlore.dev>
 References: <335259@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335259#issuecomment-2294808919
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335259#issuecomment-2294809175
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335259` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 335259` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
   4 packages marked as broken and skipped:
 

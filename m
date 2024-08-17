@@ -1,27 +1,29 @@
 From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/3] python3Packages.pym3u8downloader: init at 0.1.5
-Date: Sat, 17 Aug 2024 21:53:04 +0000
-Message-ID: <335463.rc1720838783@nixpkgs.nixlore.dev>
-In-Reply-To: <335463.patch.a9b277d73426@nixpkgs.nixlore.dev>
-References: <335463@nixpkgs.nixlore.dev> <335463.patch.a9b277d73426@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2024 21:53:31 +0000
+Message-ID: <335463.rc1720838817@nixpkgs.nixlore.dev>
+In-Reply-To: <335463.patch.b4d58aeade80@nixpkgs.nixlore.dev>
+References: <335463@nixpkgs.nixlore.dev> <335463.patch.b4d58aeade80@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335463#discussion_r1720838783
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335463#discussion_r1720838817
 X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/pycolorecho/default.nix b/pkgs/development/python-modules/pycolorecho/default.nix
-> @@ -0,0 +1,35 @@
+> diff --git a/pkgs/development/python-modules/pyloggermanager/default.nix b/pkgs/development/python-modules/pyloggermanager/default.nix
+> @@ -0,0 +1,38 @@
 > [...]
-> +  pythonImportsCheck = [ "pycolorecho" ];
+> +  dependencies = [ pycolorecho ];
+> +
+> +  nativeCheckInputs = [ pytestCheckHook ];
+> +
+> +  pythonImportsCheck = [ "pyloggermanager" ];
 > +
 > +  meta = {
-> +    description = "Simple Python package for colorized terminal output";
-> +    homepage = "https://github.com/coldsofttech/pycolorecho";
-> +    changelog = "https://github.com/coldsofttech/pycolorecho/blob/${src.rev}/CHANGELOG.md";
-> +    license = lib.licenses.mit;
-> +    maintainers = with lib.maintainers; [ ];
+> +    description = "A vital logging framework for Python applications";
 
-I see you left maintainers list empty, you dont want to maintain them?
+```suggestion
+    description = "vital logging framework for Python applications";
+```

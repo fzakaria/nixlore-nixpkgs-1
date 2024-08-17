@@ -1,75 +1,61 @@
-From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
+From: "DDoSolitary" <DDoSolitary@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] plasma-panel-spacer-extended: init at 1.9.0
+Subject: [PATCH 1/1] _64gram: 1.1.31 -> 1.1.34 and disable self update
 Date: Sat, 17 Aug 2024 19:48:30 +0000
-Message-ID: <335447.patch.7578f3833bf6@nixpkgs.nixlore.dev>
-In-Reply-To: <335447@nixpkgs.nixlore.dev>
-References: <335447@nixpkgs.nixlore.dev>
+Message-ID: <335448.patch.f6f5249ab30d@nixpkgs.nixlore.dev>
+In-Reply-To: <335448@nixpkgs.nixlore.dev>
+References: <335448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335447/commits/7578f3833bf6f4bfac41449444885ccd952345c0
-X-GitHub-Login: HeitorAugustoLN
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335448/commits/f6f5249ab30d3a8cd68ed6335913842a5b9b7bb4
+X-GitHub-Login: DDoSolitary
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../plasma-panel-spacer-extended/package.nix  | 50 +++++++++++++++++++
- 1 file changed, 50 insertions(+)
- create mode 100644 pkgs/by-name/pl/plasma-panel-spacer-extended/package.nix
+ pkgs/by-name/_6/_64gram/package.nix | 17 +++++++++++++++--
+ 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/pkgs/by-name/pl/plasma-panel-spacer-extended/package.nix b/pkgs/by-name/pl/plasma-panel-spacer-extended/package.nix
-new file mode 100644
-index 000000000000..b6877859a793
---- /dev/null
-+++ b/pkgs/by-name/pl/plasma-panel-spacer-extended/package.nix
-@@ -0,0 +1,50 @@
-+{
-+  lib,
-+  stdenv,
-+  fetchFromGitHub,
-+  cmake,
-+  kdePackages,
-+  glib,
-+  nix-update-script,
-+}:
-+
-+stdenv.mkDerivation (finalAttrs: {
-+  pname = "plasma-panel-spacer-extended";
-+  version = "1.9.0";
-+
-+  src = fetchFromGitHub {
-+    owner = "luisbocanegra";
-+    repo = "plasma-panel-spacer-extended";
-+    rev = "refs/tags/v${finalAttrs.version}";
-+    hash = "sha256-3ediynClboG6/dBQTih6jJPGjsTBZhZKOPQAjGLRNmk=";
-+  };
-+
-+  nativeBuildInputs = [
-+    cmake
-+    kdePackages.extra-cmake-modules
+diff --git a/pkgs/by-name/_6/_64gram/package.nix b/pkgs/by-name/_6/_64gram/package.nix
+index c28477659b49..e10414204a2d 100644
+--- a/pkgs/by-name/_6/_64gram/package.nix
++++ b/pkgs/by-name/_6/_64gram/package.nix
+@@ -1,13 +1,14 @@
+ { lib
+ , stdenv
+ , fetchFromGitHub
++, fetchpatch
+ , telegram-desktop
+ , nix-update-script
+ }:
+ 
+ telegram-desktop.overrideAttrs (old: rec {
+   pname = "64gram";
+-  version = "1.1.31";
++  version = "1.1.34";
+ 
+   src = fetchFromGitHub {
+     owner = "TDesktop-x64";
+@@ -15,9 +16,21 @@ telegram-desktop.overrideAttrs (old: rec {
+     rev = "v${version}";
+ 
+     fetchSubmodules = true;
+-    hash = "sha256-xYCousLXV9TeQjDNiXkEMbTiiuusLc7Ib2xHkMYBD1M=";
++    hash = "sha256-DbHbhkInZi8B/0fvbCWutN4noEv7MZ+C5Eg7g+89Moo=";
+   };
+ 
++  patches = (old.patches or []) ++ [
++    (fetchpatch {
++      url = "https://github.com/TDesktop-x64/tdesktop/commit/c996ccc1561aed089c8b596f6ab3844335bbf1df.patch";
++      revert = true;
++      hash = "sha256-Hz7BXl5z4owe31l9Je3QOXT8FAyKcbsXsKjGfCmXhzE=";
++    })
 +  ];
 +
-+  buildInputs = [
-+    kdePackages.kdeplasma-addons
-+    kdePackages.plasma-desktop
++  cmakeFlags = (old.cmakeFlags or []) ++ [
++    (lib.cmakeBool "disable_autoupdate" true)
 +  ];
 +
-+  strictDeps = true;
-+
-+  cmakeFlags = [ (lib.cmakeFeature "Qt6_DIR" "${kdePackages.qtbase}/lib/cmake/Qt6") ];
-+
-+  propagatedUserEnvPkgs = [ glib ];
-+
-+  dontWrapQtApps = true;
-+
-+  passthru.updateScript = nix-update-script { };
-+
-+  meta = {
-+    description = "Spacer with mouse gestures for the KDE Plasma Panel";
-+    homepage = "https://github.com/luisbocanegra/plasma-panel-spacer-extended";
-+    changelog = "https://github.com/luisbocanegra/plasma-panel-spacer-extended/blob/main/CHANGELOG.md";
-+    license = lib.licenses.gpl2Plus;
-+    maintainers = with lib.maintainers; [ HeitorAugustoLN ];
-+    inherit (kdePackages.kwindowsystem.meta) platforms;
-+  };
-+})
+   passthru.updateScript = nix-update-script {};
+ 
+   meta = with lib; {

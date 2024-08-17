@@ -1,32 +1,17 @@
-From: "Lin Jian" <me@linj.tech>
+From: "Craftzman7" <Craftzman7@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 6/6] emacsPackages.irony: remove unneeded emacs
-Date: Sat, 17 Aug 2024 21:28:58 +0000
-Message-ID: <335467.patch.1717bb5e36ee@nixpkgs.nixlore.dev>
-In-Reply-To: <335467@nixpkgs.nixlore.dev>
-References: <335467@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] railway: 3.11.4 -> 3.12.2
+Date: Sat, 17 Aug 2024 21:32:48 +0000
+Message-ID: <335431.r2244153555@nixpkgs.nixlore.dev>
+In-Reply-To: <335431@nixpkgs.nixlore.dev>
+References: <335431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335467/commits/1717bb5e36eedb28c4e36749b1cb24926c935a2b
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335431#pullrequestreview-2244153555
+X-GitHub-Login: Craftzman7
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../editors/emacs/elisp-packages/melpa-packages.nix            | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+Approved.
 
-diff --git a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-index 3c697763a5ff..42234dd93c0a 100644
---- a/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-+++ b/pkgs/applications/editors/emacs/elisp-packages/melpa-packages.nix
-@@ -321,8 +321,7 @@ let
-           '';
-           dontUseCmakeBuildDir = true;
-           doCheck = pkgs.stdenv.isLinux;
--          packageRequires = [ self.emacs ];
--          buildInputs = old.buildInputs ++ [ pkgs.llvmPackages.libclang self.emacs ];
-+          buildInputs = old.buildInputs ++ [ pkgs.llvmPackages.libclang ];
-           nativeBuildInputs = old.nativeBuildInputs ++ [ pkgs.cmake pkgs.llvmPackages.llvm ];
-         });
- 
+Reviewed-by: Craftzman7 <Craftzman7@users.noreply.github.com>

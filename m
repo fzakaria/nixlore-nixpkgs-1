@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "eclairevoyant" <eclairevoyant@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] [24.05] xivlauncher: 1.0.9 -> 1.1.0
-Date: Fri, 16 Aug 2024 19:32:56 +0000
-Message-ID: <324376.c2294093161@nixpkgs.nixlore.dev>
-In-Reply-To: <324376@nixpkgs.nixlore.dev>
-References: <324376@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] arma3-unix-launcher: init at 413
+Date: Sat, 17 Aug 2024 15:05:49 +0000
+Message-ID: <324452.merged.1723907149@nixpkgs.nixlore.dev>
+In-Reply-To: <324452@nixpkgs.nixlore.dev>
+References: <324452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324376#issuecomment-2294093161
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324452
+X-GitHub-Login: eclairevoyant
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/prs-already-reviewed/2617/1906
+Merged into master as 020e42a3c6d829f43db983b3131a9b98fc325d5d.

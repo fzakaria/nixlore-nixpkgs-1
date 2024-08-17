@@ -1,43 +1,39 @@
-From: "luzpaz" <luzpaz@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Update_request:_kodi_21.0_=E2=86=92_21.1?=
-Date: Sat, 17 Aug 2024 13:30:32 +0000
-Message-ID: <335370@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.chromadb: 0.5.4 -> 0.5.5
+Date: Sat, 17 Aug 2024 13:30:50 +0000
+Message-ID: <335352.c2294860415@nixpkgs.nixlore.dev>
+In-Reply-To: <335352@nixpkgs.nixlore.dev>
+References: <335352@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335370
-X-GitHub-Login: luzpaz
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335352#issuecomment-2294860415
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-- Package name: kodi
-- Latest released version: 21.1
-- Current version on the unstable channel: 21.0
-- Current version on the stable/release channel: 21.0
-- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
+Result of `nixpkgs-review pr 335352` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-**Notify maintainers**
+  6 packages failed to build:
 
-@aanderse  
-@cpages  
-@dschrempf  
-@edwtjo  
-@minijackson  
-@peterhoeg  
-@sephalon
+- open-webui
+- open-webui.dist
+- python311Packages.llama-index
+- python311Packages.llama-index.dist
+- python311Packages.private-gpt
+- python311Packages.private-gpt.dist
 
-Release: https://github.com/xbmc/xbmc/releases/tag/21.1-Omega
+  12 packages built:
 
------
-
-Note for maintainers: Please tag this issue in your PR.
-
----
-
-Add a :+1: [reaction] to [issues you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/issues/335370
+- python311Packages.chromadb
+- python311Packages.chromadb.dist
+- python311Packages.langchain-chroma
+- python311Packages.langchain-chroma.dist
+- python311Packages.llama-index-cli
+- python311Packages.llama-index-cli.dist
+- python311Packages.llama-index-vector-stores-chroma
+- python311Packages.llama-index-vector-stores-chroma.dist
+- python312Packages.chromadb
+- python312Packages.chromadb.dist
+- python312Packages.langchain-chroma
+- python312Packages.langchain-chroma.dist

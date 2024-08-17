@@ -1,19 +1,15 @@
-From: "0n-s" <0n-s@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] tuna: patch executable path
-Date: Sat, 17 Aug 2024 10:12:32 +0000
-Message-ID: <335320.c2294816721@nixpkgs.nixlore.dev>
-In-Reply-To: <335320@nixpkgs.nixlore.dev>
-References: <335320@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: ChromaDB Python Package
+Date: Sat, 17 Aug 2024 10:15:14 +0000
+Message-ID: <335295.c2294817322@nixpkgs.nixlore.dev>
+In-Reply-To: <335295@nixpkgs.nixlore.dev>
+References: <335295@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335320#issuecomment-2294816721
-X-GitHub-Login: 0n-s
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335295#issuecomment-2294817322
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Now fails with:
-```
-$ tuna gui
-Cannot run program gui: No such file or directory
-```
+The `test_fastapi_server_token_authn_*`are flaky. I will ship an update later.

@@ -1,17 +1,15 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.80.0 breaks some packages
-Date: Sat, 17 Aug 2024 20:09:33 +0000
-Message-ID: <332957.c2294968637@nixpkgs.nixlore.dev>
-In-Reply-To: <332957@nixpkgs.nixlore.dev>
-References: <332957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] cano: 0.1.0-alpha -> 0.2.0-alpha, modernize
+Date: Sat, 17 Aug 2024 20:25:40 +0000
+Message-ID: <332828.merged.1723926340@nixpkgs.nixlore.dev>
+In-Reply-To: <332828@nixpkgs.nixlore.dev>
+References: <332828@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2294968637
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332828
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This issue has been mentioned on **NixOS Discourse**. There might be relevant details there:
-
-https://discourse.nixos.org/t/rustc-explain-e0282-error-could-not-compile-time-lib/50765/2
+Merged into master as 6fde146edfe4abb62ca0aea9b1148f97fdbdef55.

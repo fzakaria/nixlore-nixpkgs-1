@@ -1,21 +1,43 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "luzpaz" <luzpaz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] treewide/pkgs: remove `with lib;`, part 2
-Date: Sat, 17 Aug 2024 13:29:02 +0000
-Message-ID: <335232.rc1720777230@nixpkgs.nixlore.dev>
-In-Reply-To: <335232.patch.1f6ce17b6d6e@nixpkgs.nixlore.dev>
-References: <335232@nixpkgs.nixlore.dev> <335232.patch.1f6ce17b6d6e@nixpkgs.nixlore.dev>
+Subject: =?utf-8?q?Update_request:_kodi_21.0_=E2=86=92_21.1?=
+Date: Sat, 17 Aug 2024 13:30:32 +0000
+Message-ID: <335370@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335232#discussion_r1720777230
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335370
+X-GitHub-Login: luzpaz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/pkgs-lib/formats.nix b/pkgs/pkgs-lib/formats.nix
+- Package name: kodi
+- Latest released version: 21.1
+- Current version on the unstable channel: 21.0
+- Current version on the stable/release channel: 21.0
+- [X] Checked the [nixpkgs pull requests](https://github.com/NixOS/nixpkgs/pulls)
 
-https://github.com/NixOS/nixpkgs/blob/6fe849b249486cb6da455ed5e0675b5e433efd08/nixos/modules/misc/documentation.nix#L102-L103
+**Notify maintainers**
 
-This change causes a rebuild because `lazy-options.json` uses `pkgs.path` and thereby takes a reference on `pkgs/pkgs-lib` and `nixos` -- so any changes in those directories will cause a rebuild.
+@aanderse  
+@cpages  
+@dschrempf  
+@edwtjo  
+@minijackson  
+@peterhoeg  
+@sephalon
 
-The actual output is identical.
+Release: https://github.com/xbmc/xbmc/releases/tag/21.1-Omega
+
+-----
+
+Note for maintainers: Please tag this issue in your PR.
+
+---
+
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335370

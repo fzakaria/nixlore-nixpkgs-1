@@ -1,30 +1,27 @@
-From: "tobim" <tobim@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] gperftools: split output
-Date: Sat, 17 Aug 2024 09:08:33 +0000
-Message-ID: <334825.rc1720744828@nixpkgs.nixlore.dev>
-In-Reply-To: <334825.rc1719755475@nixpkgs.nixlore.dev>
-References: <334825@nixpkgs.nixlore.dev> <334825.rc1719755475@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python312Packages.langchain: 0.2.9 -> 0.2.14
+Date: Sat, 17 Aug 2024 09:10:55 +0000
+Message-ID: <334715.rc1720745175@nixpkgs.nixlore.dev>
+In-Reply-To: <334715.patch.9813b1c29df8@nixpkgs.nixlore.dev>
+References: <334715@nixpkgs.nixlore.dev> <334715.patch.9813b1c29df8@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334825#discussion_r1720744828
-X-GitHub-Login: tobim
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715#discussion_r1720745175
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/libraries/gperftools/default.nix b/pkgs/development/libraries/gperftools/default.nix
-> @@ -51,6 +51,26 @@ stdenv.mkDerivation rec {
-> [...]
-> +mkdir -p $tcmalloc_minimal/lib
-> +mkdir -p $static/lib
-> +mv $lib/lib/*.a $static/lib/
-> +mv $lib/lib/libtcmalloc_minimal.* $tcmalloc_minimal/lib/
-> +
-> +# Ensure that metadata files know about new locations
-> +substituteInPlace $dev/lib/pkgconfig/libtcmalloc_minimal.pc --replace-fail $lib $tcmalloc_minimal
-> +substituteInPlace $tcmalloc_minimal/lib/libtcmalloc_minimal.la --replace-fail $lib $tcmalloc_minimal
+> diff --git a/pkgs/development/python-modules/langchain-core/default.nix b/pkgs/development/python-modules/langchain-core/default.nix
+> @@ -83,6 +83,10 @@ buildPythonPackage rec {
+>        nix-update --commit --version-regex 'langchain-text-splitters==(.*)' python3Packages.langchain-text-splitters
+>        nix-update --commit --version-regex 'langchain==(.*)' python3Packages.langchain
+>        nix-update --commit --version-regex 'langchain-community==(.*)' python3Packages.langchain-community
+> +      nix-update --commit --version-regex 'langchain-azure-dynamic-sessions==(.*)' python3Packages.langchain-azure-dynamic-sessions
+> +      nix-update --commit --version-regex 'langchain-huggingface==(.*)' python3Packages.langchain-huggingface
+> +      nix-update --commit --version-regex 'langchain-mongodb==(.*)' python3Packages.langchain-mongodb
+> +      nix-update --commit --version-regex 'langchain-openai==(.*)' python3Packages.langchain-openai
 
-> incidentally, .la files are not precursors to pkg-config files. They are completely separate systems.
-
-By "precursor" I meant they partially address the same problems. `la` files where originally designed to be used by other tools, too. But no other tool ever started doing so.
-I doubt any direct downstreams of `gperftools` uses libtool in their build setup anyways, so the file is probably irrelevant, and we should not invest too much time into it.
+I don't want to add these `partners` libraries to updateScript.
+Adding more libraries will make updating more difficult.
+https://github.com/langchain-ai/langchain/tree/langchain-core%3D%3D0.2.33/libs

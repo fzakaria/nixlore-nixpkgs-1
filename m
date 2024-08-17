@@ -1,17 +1,15 @@
-From: "9ary" <9ary@users.noreply.github.com>
+From: "gaykitty" <gaykitty@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/pam/u2f: implement RFC0042
-Date: Tue, 13 Aug 2024 06:16:06 +0000
-Message-ID: <276106.c2285419112@nixpkgs.nixlore.dev>
-In-Reply-To: <276106@nixpkgs.nixlore.dev>
-References: <276106@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] sync_music: init at 0.5.0
+Date: Sat, 17 Aug 2024 22:36:38 +0000
+Message-ID: <276515.c2295014770@nixpkgs.nixlore.dev>
+In-Reply-To: <276515@nixpkgs.nixlore.dev>
+References: <276515@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276106#issuecomment-2285419112
-X-GitHub-Login: 9ary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/276515#issuecomment-2295014770
+X-GitHub-Login: gaykitty
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Accepting freeform configuration with little to no validation (in nix code) is kind of the point of RFC 42.
-
-Let's see if it's possible to do a runtime check during the build, otherwise a simple assertion for this particular case should be enough.
+I'm going to close this PR for now. While I do still use this program personally, it appears unmaintained so it may not be suitable for nixpkgs.

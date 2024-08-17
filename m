@@ -1,19 +1,15 @@
-From: "pbsbot" <pbsbot@users.noreply.github.com>
+From: "pbsds" <pbsds@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] monocraft: 3.0 -> 4.0
-Date: Sat, 17 Aug 2024 20:55:51 +0000
-Message-ID: <333785.c2294983588@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2024 20:56:01 +0000
+Message-ID: <333785.merged.1723928161@nixpkgs.nixlore.dev>
 In-Reply-To: <333785@nixpkgs.nixlore.dev>
 References: <333785@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333785#issuecomment-2294983588
-X-GitHub-Login: pbsbot
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333785
+X-GitHub-Login: pbsds
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333785` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  1 package built:
-
-- monocraft
+Merged into master as ca24b6904bacf289da5219c12b0e231c80ec74ff.

@@ -1,33 +1,17 @@
 From: "Vonfry" <Vonfry@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/1] tdlib: 1.8.34 -> 1.8.35
-Date: Sat, 17 Aug 2024 04:18:46 +0000
-Message-ID: <335281.c2294618494@nixpkgs.nixlore.dev>
+Date: Sat, 17 Aug 2024 04:21:40 +0000
+Message-ID: <335281.c2294619249@nixpkgs.nixlore.dev>
 In-Reply-To: <335281@nixpkgs.nixlore.dev>
 References: <335281@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335281#issuecomment-2294618494
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335281#issuecomment-2294619249
 X-GitHub-Login: Vonfry
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335281` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> /nix/store/hix7sl0wxajb5aq14afjdvzc3w0i8b14-stdenv-linux/setup: line 1707: emacs: command not found
 
-  1 package marked as broken and skipped:
-
-- pidginPackages.tdlib-purple
-
-  1 package failed to build:
-
-- emacsPackages.telega
-
-  7 packages built:
-
-- python311Packages.python-telegram
-- python311Packages.python-telegram.dist
-- python312Packages.python-telegram
-- python312Packages.python-telegram.dist
-- tdlib
-- tg
-- tg.dist
+The telega building failure is not caused by this pr.

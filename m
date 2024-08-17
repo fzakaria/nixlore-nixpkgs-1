@@ -1,41 +1,53 @@
-From: =?utf-8?q?Anton=C3=ADn_=C5=98=C3=ADha?= <antonin.riha@protonmail.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] ferdium: 6.7.4 -> 6.7.6
-Date: Sat, 17 Aug 2024 13:05:40 +0000
-Message-ID: <335364.patch.d9bfa1a33fd7@nixpkgs.nixlore.dev>
-In-Reply-To: <335364@nixpkgs.nixlore.dev>
-References: <335364@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/5] pdm: 2.18.0 -> 2.18.1; python312Packages.unearth: 0.16.1 -> 0.17.0
+Date: Sat, 17 Aug 2024 13:06:26 +0000
+Message-ID: <335365@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335364/commits/d9bfa1a33fd7a6319a3475b26877db0a1e9c7df7
-X-GitHub-Login: anriha
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335365
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Signed-off-by: Antonín Říha <antonin.riha@protonmail.com>
----
- .../networking/instant-messengers/ferdium/default.nix       | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/applications/networking/instant-messengers/ferdium/default.nix b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
-index d78109b9b69f..8e8d18e63005 100644
---- a/pkgs/applications/networking/instant-messengers/ferdium/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/ferdium/default.nix
-@@ -6,14 +6,14 @@ let
-     aarch64-linux = "arm64";
-   }."${stdenv.hostPlatform.system}" or (throw "Unsupported system: ${stdenv.hostPlatform.system}");
-   hash = {
--    amd64-linux_hash = "sha256-4yMaW1ByEQaQHdn99TGpUez2jVi5Ad4ODpugzW6kTm8=";
--    arm64-linux_hash = "sha256-oIkHF1l7Un4W6/zufa+DOLi9oujQ2Zaq8AaKoHDAMRc=";
-+    amd64-linux_hash = "sha256-gx8tDGb2yjwexChZGJ9RdVbgseDByFeW2ZR1RebjlO4=";
-+    arm64-linux_hash = "sha256-/qv931J4ufKpAtj7KEqrN6klZ59ueHpbWJXsndBuD90=";
-   }."${arch}-linux_hash";
- in
- mkFranzDerivation rec {
-   pname = "ferdium";
-   name = "Ferdium";
--  version = "6.7.4";
-+  version = "6.7.6";
-   src = fetchurl {
-     url = "https://github.com/ferdium/ferdium-app/releases/download/v${version}/Ferdium-linux-${version}-${arch}.deb";
-     inherit hash;
+Changelog: https://github.com/frostming/unearth/releases/tag/0.17.0
+
+Changelog: https://github.com/pdm-project/pdm/releases/tag/2.18.1
+
+closes https://github.com/NixOS/nixpkgs/pull/334926
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] arch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [x] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335365
+base-commit: acc91c25af70f24ac0c26ff7419f3f3e080acd38

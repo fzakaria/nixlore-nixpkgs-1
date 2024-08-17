@@ -1,23 +1,37 @@
-From: "Panakotta00" <Panakotta00@users.noreply.github.com>
+From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] sdrplay: 3.07.1 -> 3.15.2
-Date: Sat, 17 Aug 2024 14:49:40 +0000
-Message-ID: <334459.rc1720787593@nixpkgs.nixlore.dev>
-In-Reply-To: <334459.rc1720342675@nixpkgs.nixlore.dev>
-References: <334459@nixpkgs.nixlore.dev> <334459.rc1720342675@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] ceph: Fix build by fully vendoring old cryptography version nix files.
+Date: Sat, 17 Aug 2024 15:54:56 +0000
+Message-ID: <334286.rc1720795921@nixpkgs.nixlore.dev>
+In-Reply-To: <334286.rc1716246096@nixpkgs.nixlore.dev>
+References: <334286@nixpkgs.nixlore.dev> <334286.rc1716246096@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334459#discussion_r1720787593
-X-GitHub-Login: Panakotta00
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334286#discussion_r1720795921
+X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/radio/sdrplay/default.nix b/pkgs/applications/radio/sdrplay/default.nix
-> @@ -50,7 +60,7 @@ stdenv.mkDerivation rec {
->      ln -s "$out/lib/$libName.so.$majorVersion" "$out/lib/$libName.so"
->      cp "${arch}/sdrplay_apiService" $out/bin/
->      cp -r inc/* $out/include/
-> -    cp 66-mirics.rules $out/lib/udev/rules.d/
-> +    cp -r $udev_rules $out/lib/udev/rules.d/
+> diff --git a/pkgs/tools/filesystems/ceph/default.nix b/pkgs/tools/filesystems/ceph/default.nix
+> @@ -201,35 +203,7 @@ let
+> [...]
+> -          ./python-cryptography-Cherry-pick-fix-for-CVE-2023-49083-on-cryptography-40.patch
+> -        ];
+> -
+> -        # Tests would require overriding `cryptography-vectors`, which is not currently
+> -        # possible/desired, see: https://github.com/NixOS/nixpkgs/pull/281858#pullrequestreview-1841421866
+> -        doCheck = false;
+> -      });
+> +      cryptography = self.cryptography_40;
 
-tbh, I rather do not want it to be its own derivation at all. I'm new to NixOS so not sure how it is done properly otherwise. I've seen that this is supposed to be ideomatic, so here we are.
+> At least `meta.knownVulnerabilities` _has_ to be set if this is in `python3Packages`.
+
+@dotlambda Why? As per comments above, the two mentioned vulnerabilities are patched by this PR. Are there more?
+
+> Why not just call the package from here?
+
+@mweinelt I believe I already answered that above (https://github.com/NixOS/nixpkgs/pull/334286#issuecomment-2287668225).
+
+That said, I found another solution, adding it to `passthru` and then using `nix-build -A ceph.python.pkgs.cryptography`.
+
+Please take another look.

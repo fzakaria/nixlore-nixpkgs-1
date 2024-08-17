@@ -1,41 +1,15 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "offby0point5" <offby0point5@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python311Packages.funsor: fix on both linux and darwin
-Date: Sat, 17 Aug 2024 22:16:33 +0000
-Message-ID: <335471.c2295000822@nixpkgs.nixlore.dev>
-In-Reply-To: <335471@nixpkgs.nixlore.dev>
-References: <335471@nixpkgs.nixlore.dev>
+Subject: Re: Package request: Hauk
+Date: Sat, 17 Aug 2024 22:23:08 +0000
+Message-ID: <335425.c2295003366@nixpkgs.nixlore.dev>
+In-Reply-To: <335425@nixpkgs.nixlore.dev>
+References: <335425@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335471#issuecomment-2295000822
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335425#issuecomment-2295003366
+X-GitHub-Login: offby0point5
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335471` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  2 packages marked as broken and skipped:
-
-- python311Packages.bambi
-- python311Packages.bambi.dist
-
-  18 packages built:
-
-- python311Packages.arviz
-- python311Packages.arviz.dist
-- python311Packages.corner
-- python311Packages.corner.dist
-- python311Packages.funsor
-- python311Packages.funsor.dist
-- python311Packages.numpyro
-- python311Packages.numpyro.dist
-- python311Packages.pymc
-- python311Packages.pymc.dist
-- python312Packages.arviz
-- python312Packages.arviz.dist
-- python312Packages.corner
-- python312Packages.corner.dist
-- python312Packages.funsor
-- python312Packages.funsor.dist
-- python312Packages.numpyro
-- python312Packages.numpyro.dist
+@Sigmanificient The java code in the repo belongs to the Android companion app, which I didn't mean to request packaging for. The server part is 100% PHP.

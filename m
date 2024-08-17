@@ -1,15 +1,17 @@
-From: "NickCao" <NickCao@users.noreply.github.com>
+From: "jecaro" <jecaro@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] clifm: 1.19 -> 1.20
-Date: Sat, 17 Aug 2024 18:43:38 +0000
-Message-ID: <335026.merged.1723920218@nixpkgs.nixlore.dev>
-In-Reply-To: <335026@nixpkgs.nixlore.dev>
-References: <335026@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] slimserver: Fix bug in scanner
+Date: Sat, 17 Aug 2024 19:27:13 +0000
+Message-ID: <334609.c2294952064@nixpkgs.nixlore.dev>
+In-Reply-To: <334609@nixpkgs.nixlore.dev>
+References: <334609@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335026
-X-GitHub-Login: NickCao
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334609#issuecomment-2294952064
+X-GitHub-Login: jecaro
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as a2380f3531858e0549921e29bd24b6ff4a3c263a.
+Great :blush: 
+
+I'm happy I solved this bug. I have been sticking with an old version of LMS for ages because of this issue. Thanks to nix, It is super easy to do but still, it's good to be able to upgrade at last!

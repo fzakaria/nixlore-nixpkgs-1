@@ -1,29 +1,17 @@
-From: "hatch01" <hatch01@users.noreply.github.com>
+From: "jian-lin" <jian-lin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] melos: init at 6.2.0
-Date: Sat, 17 Aug 2024 09:54:49 +0000
-Message-ID: <334461.rc1720750497@nixpkgs.nixlore.dev>
-In-Reply-To: <334461.rc1720739219@nixpkgs.nixlore.dev>
-References: <334461@nixpkgs.nixlore.dev> <334461.rc1720739219@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] rustPlatform: improve composability when the other builder defines a phase
+Date: Sat, 17 Aug 2024 12:07:58 +0000
+Message-ID: <334476.rc1720767169@nixpkgs.nixlore.dev>
+In-Reply-To: <334476.rc1717810548@nixpkgs.nixlore.dev>
+References: <334476@nixpkgs.nixlore.dev> <334476.rc1717810548@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334461#discussion_r1720750497
-X-GitHub-Login: hatch01
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334476#discussion_r1720767169
+X-GitHub-Login: jian-lin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/me/melos/package.nix b/pkgs/by-name/me/melos/package.nix
-> @@ -0,0 +1,40 @@
-> [...]
-> +  };
-> +in
-> +buildDartApplication {
-> +  inherit pname version src;
-> +
-> +  sourceRoot = "${src.name}/packages/melos";
-> +
-> +  patches = [ ./add-generic-main.patch ];
+> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/lspce/package.nix
 
-This patch is not related to a general melos issue.
-I added comments over, but it is created by nix with break melos method to find paths to the root of repos.
-I can add it to a github gist but I don't think it would be better because nixpkgs will depend on my github gist.
+One problem I see is that the current design of builders does not allow us to move phases.  An example is that elisp packages with a Rust module want to do the elisp buildPhase after the Rust buildPhase and installPhase.

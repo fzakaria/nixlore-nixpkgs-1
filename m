@@ -1,15 +1,15 @@
-From: "dasJ" <dasJ@users.noreply.github.com>
+From: "mkg20001" <mkg20001@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nodejs: 22.5.1 -> 22.6.0
-Date: Sat, 17 Aug 2024 15:24:29 +0000
-Message-ID: <333210.merged.1723908269@nixpkgs.nixlore.dev>
-In-Reply-To: <333210@nixpkgs.nixlore.dev>
-References: <333210@nixpkgs.nixlore.dev>
+Subject: Re: Incus cannot create new instances
+Date: Sat, 17 Aug 2024 15:51:42 +0000
+Message-ID: <333293.c2294897008@nixpkgs.nixlore.dev>
+In-Reply-To: <333293@nixpkgs.nixlore.dev>
+References: <333293@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333210
-X-GitHub-Login: dasJ
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333293#issuecomment-2294897008
+X-GitHub-Login: mkg20001
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into staging as 4c38d8a84621ed8c0a4f133ba167cb37f2ab0c9d.
+I had a similar issue. My issue was resolved by removing `virtualisation.lxd.enable = true`, since lxd adds it's own subuid space.

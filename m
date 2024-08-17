@@ -1,25 +1,24 @@
-From: "hacker1024" <hacker1024@users.noreply.github.com>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] Bump jetbrains 2024.2
-Date: Sat, 17 Aug 2024 12:31:55 +0000
-Message-ID: <334777.rc1720770175@nixpkgs.nixlore.dev>
-In-Reply-To: <334777.patch.5ed7d4c9a3fe@nixpkgs.nixlore.dev>
-References: <334777@nixpkgs.nixlore.dev> <334777.patch.5ed7d4c9a3fe@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vscode: 1.92.1 -> 1.92.2
+Date: Sat, 17 Aug 2024 13:00:48 +0000
+Message-ID: <334921.c2294853356@nixpkgs.nixlore.dev>
+In-Reply-To: <334921@nixpkgs.nixlore.dev>
+References: <334921@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334777#discussion_r1720770175
-X-GitHub-Login: hacker1024
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334921#issuecomment-2294853356
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/jetbrains/bin/linux.nix b/pkgs/applications/editors/jetbrains/bin/linux.nix
-> @@ -116,7 +116,7 @@ with stdenv; lib.makeOverridable mkDerivation (rec {
->        --set-default LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive" \
->        --set-default ${hiName}_VM_OPTIONS ${vmoptsFile}
->  
-> -    ln -s "$out/$pname/bin/${loName}.sh" $out/bin/$pname
-> +    ln -s "$out/$pname/bin/${loName}" $out/bin/$pname
+Backport failed for `release-24.05`, because it was unable to cherry-pick the commit(s).
 
-This breaks for IDEs that have not yet hit 2024.2, such as RustRover. It also does not wrap the launcher correctly, as the old `.sh` file is wrapped instead just above.
-
-My PR into your branch fixes this as well.
+Please cherry-pick the changes locally and resolve any conflicts.
+```bash
+git fetch origin release-24.05
+git worktree add -d .worktree/backport-334921-to-release-24.05 origin/release-24.05
+cd .worktree/backport-334921-to-release-24.05
+git switch --create backport-334921-to-release-24.05
+git cherry-pick -x 8e75f95b3f74ed8815ccbaaecebb1685b5f6ab6b
+```

@@ -1,29 +1,22 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "dotlambda" <dotlambda@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.torchrl: 0.4.0 -> 0.5.0
-Date: Sat, 17 Aug 2024 09:39:26 +0000
-Message-ID: <335259.c2294809175@nixpkgs.nixlore.dev>
-In-Reply-To: <335259@nixpkgs.nixlore.dev>
-References: <335259@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/8] python312Packages.twisted: 24.3.0 -> 24.7.0
+Date: Sat, 17 Aug 2024 09:48:30 +0000
+Message-ID: <335112.c2294810915@nixpkgs.nixlore.dev>
+In-Reply-To: <335112@nixpkgs.nixlore.dev>
+References: <335112@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335259#issuecomment-2294809175
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335112#issuecomment-2294810915
+X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335259` run on x86_64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+> > these 10642 derivations will be built:
+> 
+> nixpkgs-review disagrees with the rebuild count hard.
 
-  4 packages marked as broken and skipped:
 
-- python311Packages.torchrl
-- python311Packages.torchrl.dist
-- python312Packages.torchrl
-- python312Packages.torchrl.dist
+My nixpkgs-review says
 
-  4 packages built:
-
-- python311Packages.tensordict
-- python311Packages.tensordict.dist
-- python312Packages.tensordict
-- python312Packages.tensordict.dist
+> 933 packages updated:

@@ -1,50 +1,20 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "github-actions" <github-actions@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.myjwt: 1.6.1 -> 2.1.0
-Date: Sat, 17 Aug 2024 08:43:55 +0000
-Message-ID: <335322.patch.00951b325f91@nixpkgs.nixlore.dev>
-In-Reply-To: <335322@nixpkgs.nixlore.dev>
-References: <335322@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] [Backport release-24.05] brave: 1.68.137 -> 1.68.141
+Date: Sat, 17 Aug 2024 08:44:46 +0000
+Message-ID: <335323@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335322/commits/00951b325f918c0d8ce4efa40852ff736fdf3e2d
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335323
+X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/tyki6/MyJWT/releases/tag/2.1.0
----
- pkgs/development/python-modules/myjwt/default.nix | 11 +++--------
- 1 file changed, 3 insertions(+), 8 deletions(-)
+Bot-based backport to `release-24.05`, triggered by a label in #335031.
 
-diff --git a/pkgs/development/python-modules/myjwt/default.nix b/pkgs/development/python-modules/myjwt/default.nix
-index e7c80a480167..78e368360a41 100644
---- a/pkgs/development/python-modules/myjwt/default.nix
-+++ b/pkgs/development/python-modules/myjwt/default.nix
-@@ -20,23 +20,18 @@
- 
- buildPythonPackage rec {
-   pname = "myjwt";
--  version = "1.6.1";
-+  version = "2.1.0";
-   pyproject = true;
- 
--  disabled = pythonOlder "3.8";
-+  disabled = pythonOlder "3.10";
- 
-   src = fetchFromGitHub {
-     owner = "mBouamama";
-     repo = "MyJWT";
-     rev = "refs/tags/${version}";
--    hash = "sha256-qdDA8DpJ9kAPTvCkQcPBHNlUqxwsS0vAESglvUygXhg=";
-+    hash = "sha256-jqBnxo7Omn5gLMCQ7SNbjo54nyFK7pn94796z2Qc9lg=";
-   };
- 
--  postPatch = ''
--    substituteInPlace pyproject.toml \
--      --replace-fail "1.6.0" "${version}"
--  '';
--
-   pythonRelaxDeps = [
-     "cryptography"
-     "pyopenssl"
+* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
+  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335323
+base-commit: e151f99e2f22ad469c3b48ab7b061f1f01dfbd73

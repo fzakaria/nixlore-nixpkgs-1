@@ -1,53 +1,75 @@
-From: "DDoSolitary" <DDoSolitary@users.noreply.github.com>
+From: "Heitor Augusto" <IAm.HeitorALN@proton.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] _64gram: 1.1.31 -> 1.1.34 and disable self update
-Date: Sat, 17 Aug 2024 19:48:29 +0000
-Message-ID: <335448@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] plasma-panel-spacer-extended: init at 1.9.0
+Date: Sat, 17 Aug 2024 19:48:30 +0000
+Message-ID: <335447.patch.7578f3833bf6@nixpkgs.nixlore.dev>
+In-Reply-To: <335447@nixpkgs.nixlore.dev>
+References: <335447@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335448
-X-GitHub-Login: DDoSolitary
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335447/commits/7578f3833bf6f4bfac41449444885ccd952345c0
+X-GitHub-Login: HeitorAugustoLN
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-The old version is incompatible with the current version of tg_owt in nixpkgs, causing build errors.
-
-Fixes #334958.
-
-Also reverted an upstream commit that removed the compile time option to disable self updating.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../plasma-panel-spacer-extended/package.nix  | 50 +++++++++++++++++++
+ 1 file changed, 50 insertions(+)
+ create mode 100644 pkgs/by-name/pl/plasma-panel-spacer-extended/package.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335448
-base-commit: 5611feb0b6b37b87aee634484ee2f55bd85f7b80
+diff --git a/pkgs/by-name/pl/plasma-panel-spacer-extended/package.nix b/pkgs/by-name/pl/plasma-panel-spacer-extended/package.nix
+new file mode 100644
+index 000000000000..b6877859a793
+--- /dev/null
++++ b/pkgs/by-name/pl/plasma-panel-spacer-extended/package.nix
+@@ -0,0 +1,50 @@
++{
++  lib,
++  stdenv,
++  fetchFromGitHub,
++  cmake,
++  kdePackages,
++  glib,
++  nix-update-script,
++}:
++
++stdenv.mkDerivation (finalAttrs: {
++  pname = "plasma-panel-spacer-extended";
++  version = "1.9.0";
++
++  src = fetchFromGitHub {
++    owner = "luisbocanegra";
++    repo = "plasma-panel-spacer-extended";
++    rev = "refs/tags/v${finalAttrs.version}";
++    hash = "sha256-3ediynClboG6/dBQTih6jJPGjsTBZhZKOPQAjGLRNmk=";
++  };
++
++  nativeBuildInputs = [
++    cmake
++    kdePackages.extra-cmake-modules
++  ];
++
++  buildInputs = [
++    kdePackages.kdeplasma-addons
++    kdePackages.plasma-desktop
++  ];
++
++  strictDeps = true;
++
++  cmakeFlags = [ (lib.cmakeFeature "Qt6_DIR" "${kdePackages.qtbase}/lib/cmake/Qt6") ];
++
++  propagatedUserEnvPkgs = [ glib ];
++
++  dontWrapQtApps = true;
++
++  passthru.updateScript = nix-update-script { };
++
++  meta = {
++    description = "Spacer with mouse gestures for the KDE Plasma Panel";
++    homepage = "https://github.com/luisbocanegra/plasma-panel-spacer-extended";
++    changelog = "https://github.com/luisbocanegra/plasma-panel-spacer-extended/blob/main/CHANGELOG.md";
++    license = lib.licenses.gpl2Plus;
++    maintainers = with lib.maintainers; [ HeitorAugustoLN ];
++    inherit (kdePackages.kwindowsystem.meta) platforms;
++  };
++})

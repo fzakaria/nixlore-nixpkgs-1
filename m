@@ -1,51 +1,40 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "Robert Scott" <code@humanleg.org.uk>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] wget: add patch for CVE-2024-38428
-Date: Sat, 17 Aug 2024 21:12:53 +0000
-Message-ID: <335465@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] wget: add patch for CVE-2024-38428
+Date: Sat, 17 Aug 2024 21:12:54 +0000
+Message-ID: <335465.patch.658406b7eb57@nixpkgs.nixlore.dev>
+In-Reply-To: <335465@nixpkgs.nixlore.dev>
+References: <335465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335465
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335465/commits/658406b7eb57c0b226cb5bc2eb6491fd2b68e9a6
 X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-https://nvd.nist.gov/vuln/detail/CVE-2024-38428
-
-Upstream seem in no hurry to do a release with this fix.
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/tools/networking/wget/default.nix | 7 ++++++-
+ 1 file changed, 6 insertions(+), 1 deletion(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335465
-base-commit: 9b0dea91bbf86b885024acf1a026c76072a1e0a2
+diff --git a/pkgs/tools/networking/wget/default.nix b/pkgs/tools/networking/wget/default.nix
+index 0bdb6fab692a..0fbdd80332be 100644
+--- a/pkgs/tools/networking/wget/default.nix
++++ b/pkgs/tools/networking/wget/default.nix
+@@ -1,4 +1,4 @@
+-{ lib, stdenv, fetchurl, gettext, pkg-config, perlPackages
++{ lib, stdenv, fetchurl, fetchpatch, gettext, pkg-config, perlPackages
+ , libidn2, zlib, pcre, libuuid, libiconv, libintl
+ , python3, lzip, darwin
+ , withLibpsl ? false, libpsl
+@@ -16,6 +16,11 @@ stdenv.mkDerivation rec {
+ 
+   patches = [
+     ./remove-runtime-dep-on-openssl-headers.patch
++    (fetchpatch {
++      name = "CVE-2024-38428.patch";
++      url = "https://git.savannah.gnu.org/cgit/wget.git/patch/?id=ed0c7c7e0e8f7298352646b2fd6e06a11e242ace";
++      hash = "sha256-4ZVPufgG/h0UkxF9hQBAtF6QAG4GEz9hHeqEsD47q4U=";
++    })
+   ];
+ 
+   preConfigure = ''

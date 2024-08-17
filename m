@@ -1,15 +1,17 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] tinyxxd: init at 1.3.5, use as default xxd
-Date: Sat, 17 Aug 2024 15:01:05 +0000
-Message-ID: <335277.c2294883841@nixpkgs.nixlore.dev>
-In-Reply-To: <335277@nixpkgs.nixlore.dev>
-References: <335277@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stargazer: 1.2.1 -> 1.3.0
+Date: Sat, 17 Aug 2024 15:02:01 +0000
+Message-ID: <335272.rc1720789108@nixpkgs.nixlore.dev>
+In-Reply-To: <335272@nixpkgs.nixlore.dev>
+References: <335272@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335277#issuecomment-2294883841
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335272#discussion_r1720789108
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I _think_ that's [`lib.meta.lowPrio`](https://noogle.dev/f/lib/meta/lowPrio) but there are likely other ways to accomplish the same end.
+> diff --git a/pkgs/servers/gemini/stargazer/update.sh b/pkgs/servers/gemini/stargazer/update.sh
+
+Why not use nix-update? That should just work

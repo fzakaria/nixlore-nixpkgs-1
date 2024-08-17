@@ -1,41 +1,49 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/8] nix: 2.18 -> 2.24
-Date: Sat, 17 Aug 2024 20:17:30 +0000
-Message-ID: <335342.c2294974130@nixpkgs.nixlore.dev>
-In-Reply-To: <335342@nixpkgs.nixlore.dev>
-References: <335342@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.losant-rest: 1.19.8 -> 1.19.9
+Date: Sat, 17 Aug 2024 20:19:25 +0000
+Message-ID: <335452@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335342#issuecomment-2294974130
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335452
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@roberth
+Diff: https://github.com/Losant/losant-rest-python/compare/refs/tags/v1.19.8...v1.19.9
 
-So the perl bindings are missing some header file that meson generates at build time.
-I assume, we should also install this into the final package?
+## Description of changes
 
-```
-Found ninja-1.12.1 at /nix/store/g9cv75rk4kam921nybd4s5844ls355rr-ninja-1.12.1/bin/ninja
-mesonConfigurePhase: enabled\ parallel\ building
-Running phase: buildPhase
-@nix {"action":"setPhase","phase":"buildPhase"}
-build flags: -j128
-[1/9] Copying file lib/Nix/CopyClosure.pm
-[2/9] Copying file lib/Nix/Manifest.pm
-[3/9] Copying file lib/Nix/Store.pm
-[4/9] Copying file lib/Nix/SSH.pm
-[5/9] Copying file lib/Nix/Utils.pm
-[6/9] Copying file t/init.t
-[7/9] Generating lib/Nix/Store.cc with a custom command
-[8/9] Compiling C++ object lib/Nix/Store.so.p/meson-generated_.._Store.cc.o
-FAILED: lib/Nix/Store.so.p/meson-generated_.._Store.cc.o
-g++ -Ilib/Nix/Store.so.p -Ilib/Nix -I../lib/Nix -I/nix/store/bm7ivkyh3cp485d2jp1zx51cq16ym4w2-perl-5.38.2/lib/perl5/5.38.2/x86_64-linux-thread-multi/CORE -I/nix/store/3kq4gkvj3kd07k3dsz5kcxfnfbgz3k9a-bzip2-1.0.8-dev/include -I/nix/store/wsv4nk804b2gwglgzvgwp8h4xqjk23xh-curl-8.9.0-dev/include -I/nix/store/65ds2ahg5jji4znrsy6r2q4k5rbymlqh-libsodium-1.0.20-dev/include -I/nix/store/s06jnalhw1ifp5a5qn7chgj542vlfyjp-nix-2.24.2-dev/include/nix -fdiagnostics-color=always -D_GLIBCXX_ASSERTIONS=1 -D_FILE_OFFSET_BITS=64 -Wall -Winvalid-pch -Wdeprecated-copy -Wdeprecated-declarations -Werror=suggest-override -Werror=unused-result -Wignored-qualifiers -Wno-literal-suffix -Wno-missing-field-initializers -Wno-non-virtual-dtor -Wno-pedantic -Wno-unused-parameter -Wno-unused-variable -Wno-variadic-macros -fPIC -std=c++2a -MD -MQ lib/Nix/Store.so.p/meson-generated_.._Store.cc.o -MF lib/Nix/Store.so.p/meson-generated_.._Store.cc.o.d -o lib/Nix/Store.so.p/meson-generated_.._Store.cc.o -c lib/Nix/Store.cc
-../lib/Nix/Store.xs:1:10: fatal error: config-util.hh: No such file or directory
-    1 | #include "config-util.hh"
-      |          ^~~~~~~~~~~~~~~~
-compilation terminated.
-ninja: build stopped: subcommand failed.
-```
+## Things done
+
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335452
+base-commit: f0b499e4618d7e84cf79db9ea3aa3fcab4a46ec5

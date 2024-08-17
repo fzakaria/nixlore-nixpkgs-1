@@ -1,17 +1,20 @@
-From: "nixos-discourse" <nixos-discourse@users.noreply.github.com>
+From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] caprine: init at 2.60.1
-Date: Sat, 17 Aug 2024 06:31:33 +0000
-Message-ID: <332468.c2294690263@nixpkgs.nixlore.dev>
-In-Reply-To: <332468@nixpkgs.nixlore.dev>
-References: <332468@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] hyperv-daemons: fix fcopy build and nixfmt-rfc-style
+Date: Sat, 17 Aug 2024 08:25:29 +0000
+Message-ID: <332346.r2244068339@nixpkgs.nixlore.dev>
+In-Reply-To: <332346@nixpkgs.nixlore.dev>
+References: <332346@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332468#issuecomment-2294690263
-X-GitHub-Login: nixos-discourse
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332346#pullrequestreview-2244068339
+X-GitHub-Login: JohnRTitor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-This pull request has been mentioned on **NixOS Discourse**. There might be relevant details there:
+Approved.
 
-https://discourse.nixos.org/t/prs-ready-for-review/3032/4417
+LGTM thanks!
+This fixes build of nixos-iso
+
+Reviewed-by: JohnRTitor <JohnRTitor@users.noreply.github.com>

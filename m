@@ -1,24 +1,25 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "hacker1024" <hacker1024@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.unearth: 0.16.1 -> 0.17.0
-Date: Sat, 17 Aug 2024 12:23:01 +0000
-Message-ID: <334926.c2294844848@nixpkgs.nixlore.dev>
-In-Reply-To: <334926@nixpkgs.nixlore.dev>
-References: <334926@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] Bump jetbrains 2024.2
+Date: Sat, 17 Aug 2024 12:31:55 +0000
+Message-ID: <334777.rc1720770175@nixpkgs.nixlore.dev>
+In-Reply-To: <334777.patch.5ed7d4c9a3fe@nixpkgs.nixlore.dev>
+References: <334777@nixpkgs.nixlore.dev> <334777.patch.5ed7d4c9a3fe@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334926#issuecomment-2294844848
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334777#discussion_r1720770175
+X-GitHub-Login: hacker1024
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 334926` at 06939401 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/applications/editors/jetbrains/bin/linux.nix b/pkgs/applications/editors/jetbrains/bin/linux.nix
+> @@ -116,7 +116,7 @@ with stdenv; lib.makeOverridable mkDerivation (rec {
+>        --set-default LOCALE_ARCHIVE "${glibcLocales}/lib/locale/locale-archive" \
+>        --set-default ${hiName}_VM_OPTIONS ${vmoptsFile}
+>  
+> -    ln -s "$out/$pname/bin/${loName}.sh" $out/bin/$pname
+> +    ln -s "$out/$pname/bin/${loName}" $out/bin/$pname
 
-  1 package failed to build:
+This breaks for IDEs that have not yet hit 2024.2, such as RustRover. It also does not wrap the launcher correctly, as the old `.sh` file is wrapped instead just above.
 
-- pdm <https://gist.github.com/natsukium/db950da57b3ffd5c3dc2908717accd98>
-
-  2 packages built successfully:
-
-- python311Packages.unearth
-- python312Packages.unearth
+My PR into your branch fixes this as well.

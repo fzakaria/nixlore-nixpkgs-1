@@ -1,15 +1,16 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "nebunebu" <nebunebu@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: lutris: mouse capture issue in World of Warcraft
-Date: Sat, 17 Aug 2024 22:36:11 +0000
-Message-ID: <333806.closed.1723934171@nixpkgs.nixlore.dev>
-In-Reply-To: <333806@nixpkgs.nixlore.dev>
-References: <333806@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] vimPlugins.tiny-inline-diagnostic-nvim: init at 2024-08-10
+Date: Sat, 17 Aug 2024 23:09:05 +0000
+Message-ID: <333817.c2295021861@nixpkgs.nixlore.dev>
+In-Reply-To: <333817@nixpkgs.nixlore.dev>
+References: <333817@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/333806
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333817#issuecomment-2295021861
+X-GitHub-Login: nebunebu
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed as not planned.
+@GaetanLepage Thanks
+@alyssais my apologies

@@ -1,17 +1,19 @@
-From: "exarkun" <exarkun@users.noreply.github.com>
+From: "h7x4" <h7x4@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.klein: unstable-2023-09-05 -> 24.8.0
-Date: Sat, 17 Aug 2024 11:55:57 +0000
-Message-ID: <335336.r2244090675@nixpkgs.nixlore.dev>
-In-Reply-To: <335336@nixpkgs.nixlore.dev>
-References: <335336@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/4] wstunnel: 9.7.4 -> 10.0.1
+Date: Sat, 17 Aug 2024 11:59:13 +0000
+Message-ID: <335185.r2244091009@nixpkgs.nixlore.dev>
+In-Reply-To: <335185@nixpkgs.nixlore.dev>
+References: <335185@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335336#pullrequestreview-2244090675
-X-GitHub-Login: exarkun
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335185#pullrequestreview-2244091009
+X-GitHub-Login: h7x4
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 Approved.
 
-Reviewed-by: exarkun <exarkun@users.noreply.github.com>
+Built the nixos tests, seem to be running fine. I also had a look at the upstream diff, and didn't find anything requiring changes to the module, so that seems fine too.
+
+Reviewed-by: h7x4 <h7x4@users.noreply.github.com>

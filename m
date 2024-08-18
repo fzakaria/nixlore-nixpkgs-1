@@ -1,18 +1,18 @@
 From: "philiptaron" <philiptaron@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/17] treewide: support structuredAttrs in setup hooks (part 2)
-Date: Sun, 18 Aug 2024 23:53:17 +0000
-Message-ID: <335666.rc1721091293@nixpkgs.nixlore.dev>
+Date: Sun, 18 Aug 2024 23:53:59 +0000
+Message-ID: <335666.rc1721091435@nixpkgs.nixlore.dev>
 In-Reply-To: <335666.patch.e3191276d9e3@nixpkgs.nixlore.dev>
 References: <335666@nixpkgs.nixlore.dev> <335666.patch.e3191276d9e3@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335666#discussion_r1721091293
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335666#discussion_r1721091435
 X-GitHub-Login: philiptaron
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/setup-hook.sh b/pkgs/development/compilers/zig/setup-hook.sh
+> diff --git a/pkgs/development/compilers/zig/0.9/setup-hook.sh b/pkgs/development/compilers/zig/0.9/setup-hook.sh
 > @@ -1,5 +1,6 @@
 >  # shellcheck shell=bash disable=SC2154,SC2086
 >  

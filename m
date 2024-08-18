@@ -1,15 +1,16 @@
-From: "mweinelt" <mweinelt@users.noreply.github.com>
+From: "viraptor" <viraptor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] evcc: 0.129.0 -> 0.130.0
-Date: Sun, 18 Aug 2024 12:33:34 +0000
-Message-ID: <335580.merged.1723984414@nixpkgs.nixlore.dev>
-In-Reply-To: <335580@nixpkgs.nixlore.dev>
-References: <335580@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: create `env-vars` file before writing data to it
+Date: Sun, 18 Aug 2024 12:34:12 +0000
+Message-ID: <335593.c2295246277@nixpkgs.nixlore.dev>
+In-Reply-To: <335593@nixpkgs.nixlore.dev>
+References: <335593@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335580
-X-GitHub-Login: mweinelt
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335593#issuecomment-2295246277
+X-GitHub-Login: viraptor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91731f0e56014516456d4cd5af78556dae3847c2.
+@emilazy `install: /dev/stdin: Inappropriate file type or format`
+It just doesn't like special files.

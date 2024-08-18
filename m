@@ -1,38 +1,60 @@
 From: =?utf-8?q?J=C3=B6rg_Thalheim?= <joerg@thalheim.io>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/4] nix: reference upgrade test
-Date: Sun, 18 Aug 2024 20:02:38 +0000
-Message-ID: <335672.patch.19f85e265083@nixpkgs.nixlore.dev>
+Subject: [PATCH 3/4] nixosTest.nix-upgrade: actually use nix-daemon for build
+Date: Sun, 18 Aug 2024 20:02:39 +0000
+Message-ID: <335672.patch.d01abc5602a4@nixpkgs.nixlore.dev>
 In-Reply-To: <335672@nixpkgs.nixlore.dev>
 References: <335672@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335672/commits/19f85e265083bd70960d0dda0f64218177455491
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335672/commits/d01abc5602a42a3dc0045518b7d6ab46cb7cf8ff
 X-GitHub-Login: tomberek
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+root by-passes nix-daemon
 ---
- pkgs/tools/package-management/nix/common.nix | 2 ++
- 1 file changed, 2 insertions(+)
+ nixos/tests/nix/upgrade.nix | 17 +++++++++--------
+ 1 file changed, 9 insertions(+), 8 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/common.nix b/pkgs/tools/package-management/nix/common.nix
-index e98371a1e757..7cdb73337531 100644
---- a/pkgs/tools/package-management/nix/common.nix
-+++ b/pkgs/tools/package-management/nix/common.nix
-@@ -65,6 +65,7 @@ in
- , mdbook-linkcheck
- , nlohmann_json
- , nixosTests
-+, nixVersions
- , openssl
- , perl
- , pkg-config
-@@ -260,6 +261,7 @@ self = stdenv.mkDerivation {
-       # Basic smoke test that needs to pass when upgrading nix.
-       # Note that this test does only test the nixVersions.stable attribute.
-       misc = nixosTests.nix-misc.default;
-+      upgrade = nixosTests.nix-upgrade;
+diff --git a/nixos/tests/nix/upgrade.nix b/nixos/tests/nix/upgrade.nix
+index b0d46d03b1fb..45d218202c37 100644
+--- a/nixos/tests/nix/upgrade.nix
++++ b/nixos/tests/nix/upgrade.nix
+@@ -8,12 +8,13 @@ let
+     }'';
  
-       srcVersion = runCommand "nix-src-version" {
-         inherit version;
+   inputDrv = import ../.. {
+-    configuration =
+-      {
+-        imports = [ nixos-module ];
+-        nix.package = nixVersions.latest;
+-        boot.isContainer = true;
+-      };
++    configuration = {
++      imports = [ nixos-module ];
++      nix.package = nixVersions.latest;
++      boot.isContainer = true;
++
++      users.users.alice.isNormalUser = true;
++    };
+     system = pkgs.system;
+   };
+ 
+@@ -76,7 +77,7 @@ pkgs.testers.nixosTest {
+         if not match: raise Exception("Couldn't find new version in output: " + result)
+ 
+     with subtest("nix-build-with-mismatch-daemon"):
+-        machine.succeed("nix build --expr 'derivation {name =\"test\"; system = \"${pkgs.system}\";builder = \"/bin/sh\"; args = [\"-c\" \"echo test > $out\"];}' --print-out-paths")
++        machine.succeed("runuser -u alice -- nix build --expr 'derivation {name =\"test\"; system = \"${pkgs.system}\";builder = \"/bin/sh\"; args = [\"-c\" \"echo test > $out\"];}' --print-out-paths")
+ 
+ 
+     with subtest("remove-new-nix"):
+@@ -99,6 +100,6 @@ pkgs.testers.nixosTest {
+         if not match: raise Exception("Couldn't find new version in output: " + result)
+ 
+     with subtest("nix-build-with-new-daemon"):
+-        machine.succeed("nix build --expr 'derivation {name =\"test-new\"; system = \"${pkgs.system}\";builder = \"/bin/sh\"; args = [\"-c\" \"echo test > $out\"];}' --print-out-paths")
++        machine.succeed("runuser -u alice -- nix build --expr 'derivation {name =\"test-new\"; system = \"${pkgs.system}\";builder = \"/bin/sh\"; args = [\"-c\" \"echo test > $out\"];}' --print-out-paths")
+   '';
+ }

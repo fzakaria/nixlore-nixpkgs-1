@@ -1,15 +1,19 @@
 From: "nh2" <nh2@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ceph 18.2.4 (via python3.11-cryptography 40.0.1)
-Date: Sun, 18 Aug 2024 21:36:27 +0000
-Message-ID: <334843.closed.1724016987@nixpkgs.nixlore.dev>
-In-Reply-To: <334843@nixpkgs.nixlore.dev>
-References: <334843@nixpkgs.nixlore.dev>
+Subject: Re: ceph 18.2.4 still broken with cryptsetup/dmcrypt
+Date: Sun, 18 Aug 2024 21:40:16 +0000
+Message-ID: <334975.c2295403784@nixpkgs.nixlore.dev>
+In-Reply-To: <334975@nixpkgs.nixlore.dev>
+References: <334975@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334843
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334975#issuecomment-2295403784
 X-GitHub-Login: nh2
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+@benaryorg 
+
+Is there any chance you could add a NixOS VM test that exercises cryptsetup/dmcrypt?
+
+Then your setup would be guarded by that for any future NixOS changes.

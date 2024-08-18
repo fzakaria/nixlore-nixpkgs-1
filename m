@@ -1,96 +1,39 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "eljamm" <fedi.jamoussi@protonmail.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 14/44] nixos/services.kubernetes.addonManager: remove `with lib;`
-Date: Sun, 18 Aug 2024 17:18:09 +0000
-Message-ID: <335647.patch.42a84adc1c43@nixpkgs.nixlore.dev>
-In-Reply-To: <335647@nixpkgs.nixlore.dev>
-References: <335647@nixpkgs.nixlore.dev>
+Subject: [PATCH 095/100] albert: use substituteInPlace instead of sed
+Date: Sun, 18 Aug 2024 17:18:10 +0000
+Message-ID: <335646.patch.979dc29429bf@nixpkgs.nixlore.dev>
+In-Reply-To: <335646@nixpkgs.nixlore.dev>
+References: <335646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647/commits/42a84adc1c43fc3d1c31718ea35d826c2b8e0edb
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646/commits/979dc29429bfbd4bfa14cb25dc9d6d477e0aad9c
+X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../cluster/kubernetes/addon-manager.nix      | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+This is more robust and automatic to check if the file still exists in
+the same location and if we can still replace the string.
 
-diff --git a/nixos/modules/services/cluster/kubernetes/addon-manager.nix b/nixos/modules/services/cluster/kubernetes/addon-manager.nix
-index 522cb0dd16da..af4346d3c3ce 100644
---- a/nixos/modules/services/cluster/kubernetes/addon-manager.nix
-+++ b/nixos/modules/services/cluster/kubernetes/addon-manager.nix
-@@ -1,17 +1,14 @@
- { config, lib, pkgs, ... }:
--
--with lib;
--
- let
-   top = config.services.kubernetes;
-   cfg = top.addonManager;
+(cherry picked from commit 532ba73a97a88f0fcad8d86dc7fef9f50f9b4e33)
+---
+ pkgs/applications/misc/albert/default.nix | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
+index 90e8a7d2bebd..aa2c709e48eb 100644
+--- a/pkgs/applications/misc/albert/default.nix
++++ b/pkgs/applications/misc/albert/default.nix
+@@ -58,10 +58,8 @@ stdenv.mkDerivation (finalAttrs: {
+   postPatch = ''
+     find -type f -name CMakeLists.txt -exec sed -i {} -e '/INSTALL_RPATH/d' \;
  
--  isRBACEnabled = elem "RBAC" top.apiserver.authorizationMode;
-+  isRBACEnabled = lib.elem "RBAC" top.apiserver.authorizationMode;
- 
-   addons = pkgs.runCommand "kubernetes-addons" { } ''
-     mkdir -p $out
-     # since we are mounting the addons to the addon manager, they need to be copied
--    ${concatMapStringsSep ";" (a: "cp -v ${a}/* $out/") (mapAttrsToList (name: addon:
-+    ${lib.concatMapStringsSep ";" (a: "cp -v ${a}/* $out/") (lib.mapAttrsToList (name: addon:
-       pkgs.writeTextDir "${name}.json" (builtins.toJSON addon)
-     ) (cfg.addons))}
+-    # WARN: This is necessary for albert to detect the package libraries.
+-    # Please check if the file below has changed upstream before updating.
+-    sed -i src/app/qtpluginprovider.cpp \
+-      -e "/QStringList install_paths;/a    install_paths << QFileInfo(\"$out/lib\").canonicalFilePath();"
++    substituteInPlace src/app/qtpluginprovider.cpp \
++      --replace-fail "QStringList install_paths;" "QStringList install_paths;${"\n"}install_paths << QFileInfo(\"$out/lib\").canonicalFilePath();"
    '';
-@@ -20,14 +17,14 @@ in
-   ###### interface
-   options.services.kubernetes.addonManager = with lib.types; {
  
--    bootstrapAddons = mkOption {
-+    bootstrapAddons = lib.mkOption {
-       description = ''
-         Bootstrap addons are like regular addons, but they are applied with cluster-admin rights.
-         They are applied at addon-manager startup only.
-       '';
-       default = { };
-       type = attrsOf attrs;
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         {
-           "my-service" = {
-             "apiVersion" = "v1";
-@@ -42,11 +39,11 @@ in
-       '';
-     };
- 
--    addons = mkOption {
-+    addons = lib.mkOption {
-       description = "Kubernetes addons (any kind of Kubernetes resource can be an addon).";
-       default = { };
-       type = attrsOf (either attrs (listOf attrs));
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         {
-           "my-service" = {
-             "apiVersion" = "v1";
-@@ -62,11 +59,11 @@ in
-       '';
-     };
- 
--    enable = mkEnableOption "Kubernetes addon manager";
-+    enable = lib.mkEnableOption "Kubernetes addon manager";
-   };
- 
-   ###### implementation
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     environment.etc."kubernetes/addons".source = "${addons}/";
- 
-     systemd.services.kube-addon-manager = {
-@@ -89,7 +86,7 @@ in
-       };
-     };
- 
--    services.kubernetes.addonManager.bootstrapAddons = mkIf isRBACEnabled
-+    services.kubernetes.addonManager.bootstrapAddons = lib.mkIf isRBACEnabled
-     (let
-       name = "system:kube-addon-manager";
-       namespace = "kube-system";
+   postFixup = ''

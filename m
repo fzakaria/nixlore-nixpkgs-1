@@ -1,15 +1,17 @@
-From: "Atemu" <Atemu@users.noreply.github.com>
+From: "s0me1newithhand7s" <s0me1newithhand7s@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [24.05] Build failure: ffmpeg_7-full
-Date: Sun, 18 Aug 2024 21:02:45 +0000
-Message-ID: <335351.reopened.1724014965@nixpkgs.nixlore.dev>
-In-Reply-To: <335351@nixpkgs.nixlore.dev>
-References: <335351@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _64gram: 1.1.31 -> 1.1.34 and disable self update
+Date: Sun, 18 Aug 2024 21:02:49 +0000
+Message-ID: <335448.c2295389194@nixpkgs.nixlore.dev>
+In-Reply-To: <335448@nixpkgs.nixlore.dev>
+References: <335448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335351
-X-GitHub-Login: Atemu
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335448#issuecomment-2295389194
+X-GitHub-Login: s0me1newithhand7s
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reopened.
+> @s0me1newithhand7s The package builds fine on master. It seems that your local nixpkgs is not new enough. Note that the ada dependency was introduced only a few days ago #331396
+
+yep, digged into this and now i run "nixpkgs-review".

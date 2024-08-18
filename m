@@ -1,27 +1,17 @@
 From: "beardhatcode" <beardhatcode@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 00/14] nextcloud: add recognize app
-Date: Sun, 18 Aug 2024 14:53:59 +0000
-Message-ID: <333545.rc1720994410@nixpkgs.nixlore.dev>
-In-Reply-To: <333545.rc1720977656@nixpkgs.nixlore.dev>
-References: <333545@nixpkgs.nixlore.dev> <333545.rc1720977656@nixpkgs.nixlore.dev>
+Date: Sun, 18 Aug 2024 14:55:41 +0000
+Message-ID: <333545.c2295290429@nixpkgs.nixlore.dev>
+In-Reply-To: <333545@nixpkgs.nixlore.dev>
+References: <333545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545#discussion_r1720994410
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545#issuecomment-2295290429
 X-GitHub-Login: beardhatcode
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/servers/nextcloud/packages/default.nix b/pkgs/servers/nextcloud/packages/default.nix
-> @@ -23,6 +23,9 @@ let packages = self:
-> [...]
->        }) {};
->  
-> +
-> +    recognize = (pkgs.callPackage ./adapted/nextcloud-app-recognize.nix { });
-> +
->    } // lib.mapAttrs (type: pkgs:
->      lib.makeExtensible (_: lib.mapAttrs (pname: data: self.mkNextcloudDerivation { inherit pname; inherit data; }) pkgs))
->      generatedJson;
+> This means we don't need something like https://github.com/NuschtOS/nixos-modules/blob/da5286bc062adee0e0aaf2bd3b784b477c623422/modules/nextcloud.nix#L172-L183 but still https://github.com/NuschtOS/nixos-modules/blob/da5286bc062adee0e0aaf2bd3b784b477c623422/modules/nextcloud.nix#L210-L217 ?
 
-The problem is that the package in the apps.json of nextcloud expects that it is in a writable filesystem. And then at first run it downloads some more stuff, the 2 sources need to be aligned, therefore I would keep it out of the apps.json (also making it clear that it is a special case app).
+I was planning to wrap the `nodejs` to add those packages so they do not need to be in the module. This way it "just works" if you enable this. But I'm still figuring out how to do this nicely.

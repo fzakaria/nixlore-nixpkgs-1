@@ -1,78 +1,51 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] nixos/services.accounts-daemon: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:34:50 +0000
-Message-ID: <335631.patch.13c9b59247bf@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] nixos/services.bamf: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:34:51 +0000
+Message-ID: <335631.patch.9faf71229844@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/13c9b59247bf5eafb634f8243c991268a9f7ee13
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/9faf71229844adea6b24613b27489d5ee1e1b68a
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/desktops/accountsservice.nix     | 20 ++++++-------------
- 1 file changed, 6 insertions(+), 14 deletions(-)
+ nixos/modules/services/desktops/bamf.nix | 10 +++-------
+ 1 file changed, 3 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/services/desktops/accountsservice.nix b/nixos/modules/services/desktops/accountsservice.nix
-index ae2ecb5ffeb7..4c407ca3828a 100644
---- a/nixos/modules/services/desktops/accountsservice.nix
-+++ b/nixos/modules/services/desktops/accountsservice.nix
-@@ -1,23 +1,17 @@
- # AccountsService daemon.
+diff --git a/nixos/modules/services/desktops/bamf.nix b/nixos/modules/services/desktops/bamf.nix
+index 13de3a44328f..d9c46e94d9e0 100644
+--- a/nixos/modules/services/desktops/bamf.nix
++++ b/nixos/modules/services/desktops/bamf.nix
+@@ -1,25 +1,21 @@
+ # Bamf
 -
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  {
--
-   meta = {
--    maintainers = teams.freedesktop.members;
-+    maintainers = lib.teams.freedesktop.members;
+   meta = with lib; {
+-    maintainers = with maintainers; [ ] ++ teams.pantheon.members;
++    maintainers = with lib.maintainers; [ ] ++ lib.teams.pantheon.members;
    };
  
    ###### interface
--
+ 
    options = {
- 
-     services.accounts-daemon = {
- 
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Whether to enable AccountsService, a DBus service for accessing
-@@ -29,10 +23,8 @@ with lib;
- 
+     services.bamf = {
+-      enable = mkEnableOption "bamf";
++      enable = lib.mkEnableOption "bamf";
+     };
    };
  
--
    ###### implementation
--
--  config = mkIf config.services.accounts-daemon.enable {
-+  config = lib.mkIf config.services.accounts-daemon.enable {
  
-     environment.systemPackages = [ pkgs.accountsservice ];
+-  config = mkIf config.services.bamf.enable {
++  config = lib.mkIf config.services.bamf.enable {
+     services.dbus.packages = [ pkgs.bamf ];
  
-@@ -43,14 +35,14 @@ with lib;
- 
-     systemd.packages = [ pkgs.accountsservice ];
- 
--    systemd.services.accounts-daemon = recursiveUpdate {
-+    systemd.services.accounts-daemon = lib.recursiveUpdate {
- 
-       wantedBy = [ "graphical.target" ];
- 
-       # Accounts daemon looks for dbus interfaces in $XDG_DATA_DIRS/accountsservice
-       environment.XDG_DATA_DIRS = "${config.system.path}/share";
- 
--    } (optionalAttrs (!config.users.mutableUsers) {
-+    } (lib.optionalAttrs (!config.users.mutableUsers) {
-       environment.NIXOS_USERS_PURE = "true";
-     });
-   };
+     systemd.packages = [ pkgs.bamf ];

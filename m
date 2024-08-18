@@ -1,139 +1,270 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 35/44] nixos/services.gemstash: remove `with lib;`
-Date: Sun, 18 Aug 2024 17:18:30 +0000
-Message-ID: <335647.patch.e8df83b3d2f0@nixpkgs.nixlore.dev>
+Subject: [PATCH 36/44] nixos/services.mchprs: remove `with lib;`
+Date: Sun, 18 Aug 2024 17:18:31 +0000
+Message-ID: <335647.patch.ae5e538219c3@nixpkgs.nixlore.dev>
 In-Reply-To: <335647@nixpkgs.nixlore.dev>
 References: <335647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647/commits/e8df83b3d2f007747f10cc1860c8541ef720a1c6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647/commits/ae5e538219c31711113a1659e53b3210573a3365
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/development/gemstash.nix | 44 +++++++++----------
- 1 file changed, 21 insertions(+), 23 deletions(-)
+ nixos/modules/services/games/mchprs.nix | 91 ++++++++++++-------------
+ 1 file changed, 44 insertions(+), 47 deletions(-)
 
-diff --git a/nixos/modules/services/development/gemstash.nix b/nixos/modules/services/development/gemstash.nix
-index 367930dadfb8..6184180552ae 100644
---- a/nixos/modules/services/development/gemstash.nix
-+++ b/nixos/modules/services/development/gemstash.nix
-@@ -1,66 +1,64 @@
- { lib, pkgs, config, ... }:
+diff --git a/nixos/modules/services/games/mchprs.nix b/nixos/modules/services/games/mchprs.nix
+index 50db7cf66bb5..169e4ba84f60 100644
+--- a/nixos/modules/services/games/mchprs.nix
++++ b/nixos/modules/services/games/mchprs.nix
+@@ -1,14 +1,11 @@
+ { config, lib, pkgs, ... }:
+-
 -with lib;
 -
  let
-   settingsFormat = pkgs.formats.yaml { };
+   cfg = config.services.mchprs;
+   settingsFormat = pkgs.formats.toml { };
  
-   # gemstash uses a yaml config where the keys are ruby symbols,
-   # which means they start with ':'. This would be annoying to use
-   # on the nix side, so we rewrite plain names instead.
--  prefixColon = s: listToAttrs (map
-+  prefixColon = s: lib.listToAttrs (map
-     (attrName: {
-       name = ":${attrName}";
-       value =
--        if isAttrs s.${attrName}
-+        if lib.isAttrs s.${attrName}
-         then prefixColon s."${attrName}"
-         else s."${attrName}";
-     })
--    (attrNames s));
-+    (lib.attrNames s));
+   whitelistFile = pkgs.writeText "whitelist.json"
+     (builtins.toJSON
+-      (mapAttrsToList (n: v: { name = n; uuid = v; }) cfg.whitelist.list));
++      (lib.mapAttrsToList (n: v: { name = n; uuid = v; }) cfg.whitelist.list));
  
-   # parse the port number out of the tcp://ip:port bind setting string
--  parseBindPort = bind: strings.toInt (last (strings.splitString ":" bind));
-+  parseBindPort = bind: lib.strings.toInt (lib.last (lib.strings.splitString ":" bind));
- 
-   cfg = config.services.gemstash;
- in
+   configToml =
+     (removeAttrs cfg.settings [ "address" "port" ]) //
+@@ -22,18 +19,18 @@ in
  {
-   options.services.gemstash = {
--    enable = mkEnableOption "gemstash, a cache for rubygems.org and a private gem server";
-+    enable = lib.mkEnableOption "gemstash, a cache for rubygems.org and a private gem server";
+   options = {
+     services.mchprs = {
+-      enable = mkEnableOption "MCHPRS, a Minecraft server";
++      enable = lib.mkEnableOption "MCHPRS, a Minecraft server";
  
--    openFirewall = mkOption {
--      type = types.bool;
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to open the firewall for the port in {option}`services.gemstash.bind`.
-       '';
-     };
- 
--    settings = mkOption {
-+    settings = lib.mkOption {
-       default = {};
-       description = ''
-         Configuration for Gemstash. The details can be found at in
-         [gemstash documentation](https://github.com/rubygems/gemstash/blob/master/man/gemstash-configuration.5.md).
-         Each key set here is automatically prefixed with ":" to match the gemstash expectations.
-       '';
--      type = types.submodule {
-+      type = lib.types.submodule {
-         freeformType = settingsFormat.type;
-         options = {
--          base_path = mkOption {
--            type = types.path;
-+          base_path = lib.mkOption {
-+            type = lib.types.path;
-             default = "/var/lib/gemstash";
-             description = "Path to store the gem files and the sqlite database. If left unchanged, the directory will be created.";
-           };
--          bind = mkOption {
--            type = types.str;
-+          bind = lib.mkOption {
-+            type = lib.types.str;
-             default = "tcp://0.0.0.0:9292";
-             description = "Host and port combination for the server to listen on.";
-           };
--          db_adapter = mkOption {
--            type = types.nullOr (types.enum [ "sqlite3" "postgres" "mysql" "mysql2" ]);
-+          db_adapter = lib.mkOption {
-+            type = lib.types.nullOr (lib.types.enum [ "sqlite3" "postgres" "mysql" "mysql2" ]);
-             default = null;
-             description = "Which database type to use. For choices other than sqlite3, the dbUrl has to be specified as well.";
-           };
--          db_url = mkOption {
--            type = types.nullOr types.str;
-+          db_url = lib.mkOption {
-+            type = lib.types.nullOr lib.types.str;
-             default = null;
-             description = "The database to connect to when using postgres, mysql, or mysql2.";
-           };
-@@ -70,7 +68,7 @@ in
-   };
- 
-   config =
--    mkIf cfg.enable {
-+    lib.mkIf cfg.enable {
-       users = {
-         users.gemstash = {
-           group = "gemstash";
-@@ -79,12 +77,12 @@ in
-         groups.gemstash = { };
+-      declarativeSettings = mkOption {
+-        type = types.bool;
++      declarativeSettings = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           Whether to use a declarative configuration for MCHPRS.
+         '';
        };
  
--      networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ (parseBindPort cfg.settings.bind) ];
-+      networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ (parseBindPort cfg.settings.bind) ];
+-      declarativeWhitelist = mkOption {
+-        type = types.bool;
++      declarativeWhitelist = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           Whether to use a declarative whitelist.
+@@ -42,16 +39,16 @@ in
+         '';
+       };
  
-       systemd.services.gemstash = {
-         wantedBy = [ "multi-user.target" ];
-         after = [ "network.target" ];
--        serviceConfig = mkMerge [
-+        serviceConfig = lib.mkMerge [
-           {
-             ExecStart = "${pkgs.gemstash}/bin/gemstash start --no-daemonize --config-file ${settingsFormat.generate "gemstash.yaml" (prefixColon cfg.settings)}";
-             NoNewPrivileges = true;
-@@ -94,7 +92,7 @@ in
-             RestrictSUIDSGID = true;
-             LockPersonality = true;
-           }
--          (mkIf (cfg.settings.base_path == "/var/lib/gemstash") {
-+          (lib.mkIf (cfg.settings.base_path == "/var/lib/gemstash") {
-             StateDirectory = "gemstash";
-           })
-         ];
+-      dataDir = mkOption {
+-        type = types.path;
++      dataDir = lib.mkOption {
++        type = lib.types.path;
+         default = "/var/lib/mchprs";
+         description = ''
+           Directory to store MCHPRS database and other state/data files.
+         '';
+       };
+ 
+-      openFirewall = mkOption {
+-        type = types.bool;
++      openFirewall = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           Whether to open ports in the firewall for the server.
+@@ -60,8 +57,8 @@ in
+         '';
+       };
+ 
+-      maxRuntime = mkOption {
+-        type = types.str;
++      maxRuntime = lib.mkOption {
++        type = lib.types.str;
+         default = "infinity";
+         example = "7d";
+         description = ''
+@@ -73,15 +70,15 @@ in
+         '';
+       };
+ 
+-      package = mkPackageOption pkgs "mchprs" { };
++      package = lib.mkPackageOption pkgs "mchprs" { };
+ 
+-      settings = mkOption {
+-        type = types.submodule {
++      settings = lib.mkOption {
++        type = lib.types.submodule {
+           freeformType = settingsFormat.type;
+ 
+           options = {
+-            port = mkOption {
+-              type = types.port;
++            port = lib.mkOption {
++              type = lib.types.port;
+               default = 25565;
+               description = ''
+                 Port for the server.
+@@ -90,8 +87,8 @@ in
+               '';
+             };
+ 
+-            address = mkOption {
+-              type = types.str;
++            address = lib.mkOption {
++              type = lib.types.str;
+               default = "0.0.0.0";
+               description = ''
+                 Address for the server.
+@@ -101,8 +98,8 @@ in
+               '';
+             };
+ 
+-            motd = mkOption {
+-              type = types.str;
++            motd = lib.mkOption {
++              type = lib.types.str;
+               default = "Minecraft High Performance Redstone Server";
+               description = ''
+                 Message of the day.
+@@ -111,8 +108,8 @@ in
+               '';
+             };
+ 
+-            chat_format = mkOption {
+-              type = types.str;
++            chat_format = lib.mkOption {
++              type = lib.types.str;
+               default = "<{username}> {message}";
+               description = ''
+                 How to format chat message interpolating `username`
+@@ -122,8 +119,8 @@ in
+               '';
+             };
+ 
+-            max_players = mkOption {
+-              type = types.ints.positive;
++            max_players = lib.mkOption {
++              type = lib.types.ints.positive;
+               default = 99999;
+               description = ''
+                 Maximum number of simultaneous players.
+@@ -132,8 +129,8 @@ in
+               '';
+             };
+ 
+-            view_distance = mkOption {
+-              type = types.ints.positive;
++            view_distance = lib.mkOption {
++              type = lib.types.ints.positive;
+               default = 8;
+               description = ''
+                 Maximal distance (in chunks) between players and loaded chunks.
+@@ -142,8 +139,8 @@ in
+               '';
+             };
+ 
+-            bungeecord = mkOption {
+-              type = types.bool;
++            bungeecord = lib.mkOption {
++              type = lib.types.bool;
+               default = false;
+               description = ''
+                 Enable compatibility with
+@@ -153,8 +150,8 @@ in
+               '';
+             };
+ 
+-            schemati = mkOption {
+-              type = types.bool;
++            schemati = lib.mkOption {
++              type = lib.types.bool;
+               default = false;
+               description = ''
+                 Mimic the verification and directory layout used by the
+@@ -165,8 +162,8 @@ in
+               '';
+             };
+ 
+-            block_in_hitbox = mkOption {
+-              type = types.bool;
++            block_in_hitbox = lib.mkOption {
++              type = lib.types.bool;
+               default = true;
+               description = ''
+                 Allow placing blocks inside of players
+@@ -176,8 +173,8 @@ in
+               '';
+             };
+ 
+-            auto_redpiler = mkOption {
+-              type = types.bool;
++            auto_redpiler = lib.mkOption {
++              type = lib.types.bool;
+               default = true;
+               description = ''
+                 Use redpiler automatically.
+@@ -196,8 +193,8 @@ in
+       };
+ 
+       whitelist = {
+-        enable = mkOption {
+-          type = types.bool;
++        enable = lib.mkOption {
++          type = lib.types.bool;
+           default = false;
+           description = ''
+             Whether or not the whitelist (in `whitelist.json`) shoud be enabled.
+@@ -205,17 +202,17 @@ in
+           '';
+         };
+ 
+-        list = mkOption {
++        list = lib.mkOption {
+           type =
+             let
+-              minecraftUUID = types.strMatching
++              minecraftUUID = lib.types.strMatching
+                 "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}" // {
+                 description = "Minecraft UUID";
+               };
+             in
+-            types.attrsOf minecraftUUID;
++            lib.types.attrsOf minecraftUUID;
+           default = { };
+-          example = literalExpression ''
++          example = lib.literalExpression ''
+             {
+               username1 = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx";
+               username2 = "yyyyyyyy-yyyy-yyyy-yyyy-yyyyyyyyyyyy";
+@@ -235,7 +232,7 @@ in
+     };
+   };
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     users.users.mchprs = {
+       description = "MCHPRS service user";
+       home = cfg.dataDir;
+@@ -326,11 +323,11 @@ in
+         '');
+     };
+ 
+-    networking.firewall = mkIf (cfg.declarativeSettings && cfg.openFirewall) {
++    networking.firewall = lib.mkIf (cfg.declarativeSettings && cfg.openFirewall) {
+       allowedUDPPorts = [ cfg.settings.port ];
+       allowedTCPPorts = [ cfg.settings.port ];
+     };
+   };
+ 
+-  meta.maintainers = with maintainers; [ gdd ];
++  meta.maintainers = with lib.maintainers; [ gdd ];
+ }

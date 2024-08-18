@@ -1,48 +1,55 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "MDM23" <MDM23@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] nixos/hardware.steam-hardware: remove `with lib;`
+Subject: [PATCH 0/1] surrealist: 2.0.6 -> 2.1.6
 Date: Sun, 18 Aug 2024 14:18:38 +0000
-Message-ID: <335618.patch.12a3b2f7af0c@nixpkgs.nixlore.dev>
-In-Reply-To: <335618@nixpkgs.nixlore.dev>
-References: <335618@nixpkgs.nixlore.dev>
+Message-ID: <335619@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/12a3b2f7af0c70202cc4b4ae3759428f16e5fba7
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335619
+X-GitHub-Login: MDM23
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- nixos/modules/hardware/steam-hardware.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+## Description of changes
 
-diff --git a/nixos/modules/hardware/steam-hardware.nix b/nixos/modules/hardware/steam-hardware.nix
-index 6218c9ffbb9b..aed008b588e8 100644
---- a/nixos/modules/hardware/steam-hardware.nix
-+++ b/nixos/modules/hardware/steam-hardware.nix
-@@ -1,7 +1,4 @@
- { config, lib, pkgs, ... }:
--
--with lib;
--
- let
- 
-   cfg = config.hardware.steam-hardware;
-@@ -10,14 +7,14 @@ in
- 
- {
-   options.hardware.steam-hardware = {
--    enable = mkOption {
--      type = types.bool;
-+    enable = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = "Enable udev rules for Steam hardware such as the Steam Controller, other supported controllers and the HTC Vive";
-     };
-   };
- 
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     services.udev.packages = [
-       pkgs.steamPackages.steam
-     ];
+- Closes: https://github.com/NixOS/nixpkgs/issues/339056
+- [Changelog](https://github.com/surrealdb/surrealist/releases/tag/surrealist-v2.1.6)
+- [Diff](https://github.com/surrealdb/surrealist/compare/surrealist-v2.0.6...surrealist-v2.1.6)
+
+I had to apply a patch to `Cargo.toml` and `Cargo.lock` to ensure that `hyper-tls` and the transitive dependencies are in the vendor archive. This was necessary because [surrealist does not have it](https://github.com/surrealdb/surrealist/blob/surrealist-v2.1.6/src-tauri/Cargo.lock), but [tauri does](https://github.com/tauri-apps/tauri/blob/tauri-v2.0.0-beta.23/Cargo.lock#L1457).
+
+fixes #339056
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [ ] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335619
+base-commit: fc952b81bf5b91ac29cd4e5aa56691b745b6ac65

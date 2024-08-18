@@ -1,51 +1,68 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] nixos/services.illum: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:16:50 +0000
-Message-ID: <335603.patch.d3a4a69eda1d@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] nixos/services.interception-tools: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:16:51 +0000
+Message-ID: <335603.patch.650db2b016b2@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/d3a4a69eda1d98f22c46eea4fd8f733edd09dc80
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/650db2b016b2ba50f9204c573d9774c25b9c30ae
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/hardware/illum.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ .../services/hardware/interception-tools.nix  | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/nixos/modules/services/hardware/illum.nix b/nixos/modules/services/hardware/illum.nix
-index 7f7a85000234..61ab24a5de7c 100644
---- a/nixos/modules/services/hardware/illum.nix
-+++ b/nixos/modules/services/hardware/illum.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/services/hardware/interception-tools.nix b/nixos/modules/services/hardware/interception-tools.nix
+index e69c05841ee0..d60e7ca59547 100644
+--- a/nixos/modules/services/hardware/interception-tools.nix
++++ b/nixos/modules/services/hardware/interception-tools.nix
+@@ -1,29 +1,26 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.illum;
+   cfg = config.services.interception-tools;
  in {
-@@ -10,9 +7,9 @@ in {
+   options.services.interception-tools = {
+-    enable = mkOption {
+-      type = types.bool;
++    enable = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = "Whether to enable the interception tools service.";
+     };
  
-     services.illum = {
+-    plugins = mkOption {
+-      type = types.listOf types.package;
++    plugins = lib.mkOption {
++      type = lib.types.listOf lib.types.package;
+       default = [ pkgs.interception-tools-plugins.caps2esc ];
+-      defaultText = literalExpression "[ pkgs.interception-tools-plugins.caps2esc ]";
++      defaultText = lib.literalExpression "[ pkgs.interception-tools-plugins.caps2esc ]";
+       description = ''
+         A list of interception tools plugins that will be made available to use
+         inside the udevmon configuration.
+       '';
+     };
  
--      enable = mkOption {
-+      enable = lib.mkOption {
-         default = false;
--        type = types.bool;
-+        type = lib.types.bool;
-         description = ''
-           Enable illum, a daemon for controlling screen brightness with brightness buttons.
-         '';
-@@ -22,7 +19,7 @@ in {
- 
+-    udevmonConfig = mkOption {
+-      type = types.either types.str types.path;
++    udevmonConfig = lib.mkOption {
++      type = lib.types.either lib.types.str lib.types.path;
+       default = ''
+         - JOB: "intercept -g $DEVNODE | caps2esc | uinput -d $DEVNODE"
+           DEVICE:
+@@ -43,7 +40,7 @@ in {
+     };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
- 
-     systemd.services.illum = {
-       description = "Backlight Adjustment Service";
+     systemd.services.interception-tools = {
+       description = "Interception tools";
+       path = [ pkgs.bash pkgs.interception-tools ] ++ cfg.plugins;

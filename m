@@ -1,86 +1,60 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 22/44] nixos/services.aerospike: remove `with lib;`
-Date: Sun, 18 Aug 2024 17:18:17 +0000
-Message-ID: <335647.patch.f6ebc4cfe0d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 23/44] nixos/services.clickhouse: remove `with lib;`
+Date: Sun, 18 Aug 2024 17:18:18 +0000
+Message-ID: <335647.patch.fa6f1e3ce5d4@nixpkgs.nixlore.dev>
 In-Reply-To: <335647@nixpkgs.nixlore.dev>
 References: <335647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647/commits/f6ebc4cfe0d5725a7629030ac7cef9b97a169231
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647/commits/fa6f1e3ce5d4808284ddf33ecddb3ccd8e1248db
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/databases/aerospike.nix  | 25 ++++++++-----------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ nixos/modules/services/databases/clickhouse.nix | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/services/databases/aerospike.nix b/nixos/modules/services/databases/aerospike.nix
-index 676341084acb..6608d105a339 100644
---- a/nixos/modules/services/databases/aerospike.nix
-+++ b/nixos/modules/services/databases/aerospike.nix
-@@ -1,7 +1,4 @@
- { config, lib, pkgs, ... }:
--
--with lib;
--
+diff --git a/nixos/modules/services/databases/clickhouse.nix b/nixos/modules/services/databases/clickhouse.nix
+index 37a1fe5d5b6c..9025b9a86958 100644
+--- a/nixos/modules/services/databases/clickhouse.nix
++++ b/nixos/modules/services/databases/clickhouse.nix
+@@ -2,7 +2,6 @@
  let
+   cfg = config.services.clickhouse;
+ in
+-with lib;
+ {
  
-   cfg = config.services.aerospike;
-@@ -39,18 +36,18 @@ in
-   options = {
+   ###### interface
+@@ -11,9 +10,9 @@ with lib;
  
-     services.aerospike = {
--      enable = mkEnableOption "Aerospike server";
-+      enable = lib.mkEnableOption "Aerospike server";
+     services.clickhouse = {
  
--      package = mkPackageOption pkgs "aerospike" { };
-+      package = lib.mkPackageOption pkgs "aerospike" { };
+-      enable = mkEnableOption "ClickHouse database server";
++      enable = lib.mkEnableOption "ClickHouse database server";
  
--      workDir = mkOption {
--        type = types.str;
-+      workDir = lib.mkOption {
-+        type = lib.types.str;
-         default = "/var/lib/aerospike";
-         description = "Location where Aerospike stores its files";
-       };
+-      package = mkPackageOption pkgs "clickhouse" { };
++      package = lib.mkPackageOption pkgs "clickhouse" { };
  
--      networkConfig = mkOption {
--        type = types.lines;
-+      networkConfig = lib.mkOption {
-+        type = lib.types.lines;
-         default = ''
-           service {
-             address any
-@@ -78,8 +75,8 @@ in
-         description = "network section of configuration file";
-       };
+     };
  
--      extraConfig = mkOption {
--        type = types.lines;
-+      extraConfig = lib.mkOption {
-+        type = lib.types.lines;
-         default = "";
-         example = ''
-           namespace test {
-@@ -98,7 +95,7 @@ in
+@@ -22,7 +21,7 @@ with lib;
  
    ###### implementation
  
--  config = mkIf config.services.aerospike.enable {
-+  config = lib.mkIf config.services.aerospike.enable {
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
  
-     users.users.aerospike = {
-       name = "aerospike";
-@@ -109,8 +106,8 @@ in
-     users.groups.aerospike.gid = config.ids.gids.aerospike;
+     users.users.clickhouse = {
+       name = "clickhouse";
+@@ -71,7 +70,7 @@ with lib;
+     environment.systemPackages = [ cfg.package ];
  
-     boot.kernel.sysctl = {
--      "net.core.rmem_max" = mkDefault 15728640;
--      "net.core.wmem_max" = mkDefault 5242880;
-+      "net.core.rmem_max" = lib.mkDefault 15728640;
-+      "net.core.wmem_max" = lib.mkDefault 5242880;
-     };
+     # startup requires a `/etc/localtime` which only if exists if `time.timeZone != null`
+-    time.timeZone = mkDefault "UTC";
++    time.timeZone = lib.mkDefault "UTC";
  
-     systemd.services.aerospike = rec {
+   };
+ 

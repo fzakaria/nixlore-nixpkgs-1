@@ -1,49 +1,42 @@
-From: "bobrik" <bobrik@users.noreply.github.com>
+From: "Ivan Babrou" <github@ivan.computer>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] cargo-whatfeatures: 0.9.12 -> 0.9.13
-Date: Sun, 18 Aug 2024 21:02:57 +0000
-Message-ID: <335678@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] cargo-whatfeatures: 0.9.12 -> 0.9.13
+Date: Sun, 18 Aug 2024 21:02:58 +0000
+Message-ID: <335678.patch.c81ad34e5974@nixpkgs.nixlore.dev>
+In-Reply-To: <335678@nixpkgs.nixlore.dev>
+References: <335678@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335678
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335678/commits/c81ad34e5974a0b81c8f8b7866af6de1bacea941
 X-GitHub-Login: bobrik
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Fixes compilation with Rust v1.80 (#332957).
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [x] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/development/tools/rust/cargo-whatfeatures/default.nix | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335678
-base-commit: 60213024fa32b187865a5f06594a9ed4a5cd96d3
+diff --git a/pkgs/development/tools/rust/cargo-whatfeatures/default.nix b/pkgs/development/tools/rust/cargo-whatfeatures/default.nix
+index 62bb3dafd496..4e757c6402a3 100644
+--- a/pkgs/development/tools/rust/cargo-whatfeatures/default.nix
++++ b/pkgs/development/tools/rust/cargo-whatfeatures/default.nix
+@@ -2,16 +2,16 @@
+ 
+ rustPlatform.buildRustPackage rec {
+   pname = "cargo-whatfeatures";
+-  version = "0.9.12";
++  version = "0.9.13";
+ 
+   src = fetchFromGitHub {
+     owner = "museun";
+     repo = pname;
+     rev = "v${version}";
+-    sha256 = "sha256-62eEHxX+Gsz+Bif1ev0nTRituRkfqlGYZfa9cFkO26M=";
++    sha256 = "sha256-YJ08oBTn9OwovnTOuuc1OuVsQp+/TPO3vcY4ybJ26Ms=";
+   };
+ 
+-  cargoHash = "sha256-bk/mbQu4lzhA9ct7cws70MYuj8oNEBgC+0EjHlaN1lc=";
++  cargoHash = "sha256-Zi9FCNBxQ9S4S9k6hoMUOixTs6PJyxmgTB+ArrX8oBE=";
+ 
+   nativeBuildInputs = [ pkg-config ];
+ 

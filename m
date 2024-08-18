@@ -1,43 +1,101 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] python312Packages.duckduckgo-search: 6.1.9 -> 6.1.12
-Date: Sun, 18 Aug 2024 17:07:53 +0000
-Message-ID: <335642.patch.bc0e92202810@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] python3Packages.pyreqwest-impersonate: init at 0.4.7
+Date: Sun, 18 Aug 2024 17:07:54 +0000
+Message-ID: <335642.patch.716f27468116@nixpkgs.nixlore.dev>
 In-Reply-To: <335642@nixpkgs.nixlore.dev>
 References: <335642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/bc0e922028100c57fc89fc9767b3b0181e4d9eee
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/716f2746811687be4c9e478b94ca70381a36b2d9
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 084550058fbcfc3619c79762100fe0e0153be00f)
+(cherry picked from commit 7af35f2cc49283748684d89c7e95fb03270dbede)
 ---
- .../python-modules/duckduckgo-search/default.nix            | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../pyreqwest-impersonate/default.nix         | 61 +++++++++++++++++++
+ pkgs/top-level/python-packages.nix            |  2 +
+ 2 files changed, 63 insertions(+)
+ create mode 100644 pkgs/development/python-modules/pyreqwest-impersonate/default.nix
 
-diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
-index 42ba286a55d0..b98288969557 100644
---- a/pkgs/development/python-modules/duckduckgo-search/default.nix
-+++ b/pkgs/development/python-modules/duckduckgo-search/default.nix
-@@ -13,7 +13,7 @@
+diff --git a/pkgs/development/python-modules/pyreqwest-impersonate/default.nix b/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
+new file mode 100644
+index 000000000000..39e57b633170
+--- /dev/null
++++ b/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
+@@ -0,0 +1,61 @@
++{
++  lib,
++  buildPythonPackage,
++  fetchFromGitHub,
++  rustPlatform,
++  pytest,
++  runCommand,
++  boringssl,
++}:
++
++let
++  # boring-sys expects the static libraries in build/ instead of lib/
++  boringssl-wrapper = runCommand "boringssl-wrapper" { } ''
++    mkdir $out
++    cd $out
++    ln -s ${boringssl.out}/lib build
++    ln -s ${boringssl.dev}/include include
++  '';
++in
++buildPythonPackage rec {
++  pname = "pyreqwest-impersonate";
++  version = "0.4.7";
++  pyproject = true;
++
++  src = fetchFromGitHub {
++    owner = "deedy5";
++    repo = "pyreqwest_impersonate";
++    rev = "v${version}";
++    hash = "sha256-ck5RqSUgnLAjZ+1A1wQRyRMahJRq3nzYvE+WBpu6wk0=";
++  };
++
++  cargoDeps = rustPlatform.fetchCargoTarball {
++    inherit src;
++    name = "${pname}-${version}";
++    hash = "sha256-eGmx4ftS1D7qb2pPZxp4XE44teXcRwKs3tcKm8otsaM=";
++  };
++
++  nativeBuildInputs = [
++    rustPlatform.bindgenHook
++    rustPlatform.cargoSetupHook
++    rustPlatform.maturinBuildHook
++  ];
++
++  env.BORING_BSSL_PATH = boringssl-wrapper;
++
++  optional-dependencies = {
++    dev = [ pytest ];
++  };
++
++  # Test use network
++  doCheck = false;
++
++  pythonImportsCheck = [ "pyreqwest_impersonate" ];
++
++  meta = {
++    description = "HTTP client that can impersonate web browsers (Chrome/Edge/OkHttp/Safari), mimicking their headers and TLS/JA3/JA4/HTTP2 fingerprints";
++    homepage = "https://github.com/deedy5/pyreqwest_impersonate";
++    license = lib.licenses.mit;
++    maintainers = with lib.maintainers; [ drupol ];
++  };
++}
+diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
+index a28ad4fb7419..089e38e67c73 100644
+--- a/pkgs/top-level/python-packages.nix
++++ b/pkgs/top-level/python-packages.nix
+@@ -10040,6 +10040,8 @@ self: super: with self; {
  
- buildPythonPackage rec {
-   pname = "duckduckgo-search";
--  version = "6.1.9";
-+  version = "6.1.12";
-   pyproject = true;
+   pyrender = callPackage ../development/python-modules/pyrender { };
  
-   disabled = pythonOlder "3.8";
-@@ -21,8 +21,8 @@ buildPythonPackage rec {
-   src = fetchFromGitHub {
-     owner = "deedy5";
-     repo = "duckduckgo_search";
--    rev = "v${version}";
--    hash = "sha256-hw6fe0SDywBQ8k6gpkTVxdJW5AQUk+GY2qoou0JzTlo=";
-+    rev = "refs/tags/v${version}";
-+    hash = "sha256-HidBPd69Fihx6+fGifil0PSZ7lGfW+qStzma8Npfmes=";
-   };
++  pyreqwest-impersonate = callPackage ../development/python-modules/pyreqwest-impersonate { };
++
+   pyrevolve = callPackage ../development/python-modules/pyrevolve { };
  
-   build-system = [ setuptools ];
+   pyrfxtrx = callPackage ../development/python-modules/pyrfxtrx { };

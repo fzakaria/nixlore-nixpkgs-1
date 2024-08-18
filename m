@@ -1,109 +1,104 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 040/100] nixos/services.davmail: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:18:54 +0000
-Message-ID: <335618.patch.aa62d49bd700@nixpkgs.nixlore.dev>
+Subject: [PATCH 041/100] nixos/services.dkimproxy-out: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:18:55 +0000
+Message-ID: <335618.patch.15d06237b7bd@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/aa62d49bd70058f862b0d8b614597400badc7e91
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/15d06237b7bd28614f50fd6326c4f88ae8f08c72
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/davmail.nix | 37 ++++++++++++-------------
- 1 file changed, 17 insertions(+), 20 deletions(-)
+ nixos/modules/services/mail/dkimproxy-out.nix | 30 +++++++++----------
+ 1 file changed, 14 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/modules/services/mail/davmail.nix b/nixos/modules/services/mail/davmail.nix
-index 46ddaedd4bf6..00e1ecb3852b 100644
---- a/nixos/modules/services/mail/davmail.nix
-+++ b/nixos/modules/services/mail/davmail.nix
-@@ -1,39 +1,36 @@
+diff --git a/nixos/modules/services/mail/dkimproxy-out.nix b/nixos/modules/services/mail/dkimproxy-out.nix
+index 48ccf2dda601..1d6a143dc836 100644
+--- a/nixos/modules/services/mail/dkimproxy-out.nix
++++ b/nixos/modules/services/mail/dkimproxy-out.nix
+@@ -1,6 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
--
  let
- 
-   cfg = config.services.davmail;
- 
--  configType = with types;
-+  configType = with lib.types;
-     oneOf [ (attrsOf configType) str int bool ] // {
-       description = "davmail config type (str, int, bool or attribute set thereof)";
-     };
- 
--  toStr = val: if isBool val then boolToString val else toString val;
-+  toStr = val: if lib.isBool val then lib.boolToString val else toString val;
- 
--  linesForAttrs = attrs: concatMap (name: let value = attrs.${name}; in
--    if isAttrs value
-+  linesForAttrs = attrs: lib.concatMap (name: let value = attrs.${name}; in
-+    if lib.isAttrs value
-       then map (line: name + "." + line) (linesForAttrs value)
-       else [ "${name}=${toStr value}" ]
--  ) (attrNames attrs);
-+  ) (lib.attrNames attrs);
- 
--  configFile = pkgs.writeText "davmail.properties" (concatStringsSep "\n" (linesForAttrs cfg.config));
-+  configFile = pkgs.writeText "davmail.properties" (lib.concatStringsSep "\n" (linesForAttrs cfg.config));
- 
- in
- 
-   {
-     options.services.davmail = {
--      enable = mkEnableOption "davmail, an MS Exchange gateway";
-+      enable = lib.mkEnableOption "davmail, an MS Exchange gateway";
- 
--      url = mkOption {
--        type = types.str;
-+      url = lib.mkOption {
-+        type = lib.types.str;
-         description = "Outlook Web Access URL to access the exchange server, i.e. the base webmail URL.";
-         example = "https://outlook.office365.com/EWS/Exchange.asmx";
-       };
- 
--      config = mkOption {
-+      config = lib.mkOption {
-         type = configType;
-         default = {};
+   cfg = config.services.dkimproxy-out;
+   keydir = "/var/lib/dkimproxy-out";
+@@ -11,8 +9,8 @@ in
+   ##### interface
+   options = {
+     services.dkimproxy-out = {
+-      enable = mkOption {
+-        type = types.bool;
++      enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
          description = ''
-@@ -42,7 +39,7 @@ in
-           and <http://davmail.sourceforge.net/advanced.html>
-           for details on supported values.
-         '';
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             davmail.allowRemote = true;
-             davmail.imapPort = 55555;
-@@ -56,10 +53,10 @@ in
-       };
-     };
- 
--    config = mkIf cfg.enable {
-+    config = lib.mkIf cfg.enable {
- 
-       services.davmail.config = {
--        davmail = mapAttrs (name: mkDefault) {
-+        davmail = lib.mapAttrs (name: lib.mkDefault) {
-           server = true;
-           disableUpdateCheck = true;
-           logFilePath = "/var/log/davmail/davmail.log";
-@@ -73,10 +70,10 @@ in
-           smtpPort = 1025;
-         };
-         log4j = {
--          logger.davmail = mkDefault "WARN";
--          logger.httpclient.wire = mkDefault "WARN";
--          logger.org.apache.commons.httpclient = mkDefault "WARN";
--          rootLogger = mkDefault "WARN";
-+          logger.davmail = lib.mkDefault "WARN";
-+          logger.httpclient.wire = lib.mkDefault "WARN";
-+          logger.org.apache.commons.httpclient = lib.mkDefault "WARN";
-+          rootLogger = lib.mkDefault "WARN";
-         };
+             Whether to enable dkimproxy_out.
+@@ -22,26 +20,26 @@ in
+           '';
        };
  
+-      listen = mkOption {
+-        type = types.str;
++      listen = lib.mkOption {
++        type = lib.types.str;
+         example = "127.0.0.1:10027";
+         description = "Address:port DKIMproxy should listen on.";
+       };
+ 
+-      relay = mkOption {
+-        type = types.str;
++      relay = lib.mkOption {
++        type = lib.types.str;
+         example = "127.0.0.1:10028";
+         description = "Address:port DKIMproxy should forward mail to.";
+       };
+ 
+-      domains = mkOption {
+-        type = with types; listOf str;
++      domains = lib.mkOption {
++        type = with lib.types; listOf str;
+         example = [ "example.org" "example.com" ];
+         description = "List of domains DKIMproxy can sign for.";
+       };
+ 
+-      selector = mkOption {
+-        type = types.str;
++      selector = lib.mkOption {
++        type = lib.types.str;
+         example = "selector1";
+         description = ''
+             The selector to use for DKIM key identification.
+@@ -53,8 +51,8 @@ in
+           '';
+       };
+ 
+-      keySize = mkOption {
+-        type = types.int;
++      keySize = lib.mkOption {
++        type = lib.types.int;
+         default = 2048;
+         description = ''
+             Size of the RSA key to use to sign outgoing emails. Note that the
+@@ -75,7 +73,7 @@ in
+         listen ${cfg.listen}
+         relay ${cfg.relay}
+ 
+-        domain ${concatStringsSep "," cfg.domains}
++        domain ${lib.concatStringsSep "," cfg.domains}
+         selector ${cfg.selector}
+ 
+         signature dkim(c=relaxed/relaxed)
+@@ -83,7 +81,7 @@ in
+         keyfile ${privkey}
+       '';
+   in
+-    mkIf cfg.enable {
++    lib.mkIf cfg.enable {
+       users.groups.dkimproxy-out = {};
+       users.users.dkimproxy-out = {
+         description = "DKIMproxy_out daemon";

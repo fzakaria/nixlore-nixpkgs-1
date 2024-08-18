@@ -1,17 +1,17 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "fpletz" <fpletz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] check-meta: warn about misinterpreted *Array variables
-Date: Sun, 18 Aug 2024 21:55:54 +0000
-Message-ID: <335110.c2295409390@nixpkgs.nixlore.dev>
-In-Reply-To: <335110@nixpkgs.nixlore.dev>
-References: <335110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wget: add patch for CVE-2024-38428
+Date: Sun, 18 Aug 2024 22:10:47 +0000
+Message-ID: <335465.r2244420976@nixpkgs.nixlore.dev>
+In-Reply-To: <335465@nixpkgs.nixlore.dev>
+References: <335465@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335110#issuecomment-2295409390
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335465#pullrequestreview-2244420976
+X-GitHub-Login: fpletz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> If we default to __structuredAttrs the broken stuff will start working again, to some extent, at least
+Approved.
 
-Except the stuff that manually `\`-escaped whitespaces, which we'll break 😅
+Reviewed-by: fpletz <fpletz@users.noreply.github.com>

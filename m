@@ -1,15 +1,15 @@
-From: "pca006132" <pca006132@users.noreply.github.com>
+From: "b-rodrigues" <b-rodrigues@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] manifold: init at 2.5.1-unstable-2024-08-18
-Date: Sun, 18 Aug 2024 15:50:58 +0000
-Message-ID: <335412.c2295307744@nixpkgs.nixlore.dev>
-In-Reply-To: <335412@nixpkgs.nixlore.dev>
-References: <335412@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] Positron: init at 2024.08.0-31
+Date: Sun, 18 Aug 2024 15:53:15 +0000
+Message-ID: <335078.c2295308535@nixpkgs.nixlore.dev>
+In-Reply-To: <335078@nixpkgs.nixlore.dev>
+References: <335078@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335412#issuecomment-2295307744
-X-GitHub-Login: pca006132
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335078#issuecomment-2295308535
+X-GitHub-Login: b-rodrigues
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the `pkg-config` is needed due to `tbb` being a bit old. If we use [tbb_2021_11](https://search.nixos.org/packages?channel=24.05&show=tbb_2021_11&from=0&size=50&sort=relevance&type=packages&query=tbb) we can probably skip `pkg-config`.
+Hi @kupac thanks for the feedback, I tried in a vm with autoptachelfHook to patch the binary, and get `auto-patchelf: 0 dependencies could not be satisfied` however when trying to run positron (inside the nixos vm or on my host linux non-nixos machine), nothing happens...

@@ -1,21 +1,19 @@
-From: "Cryolitia" <Cryolitia@users.noreply.github.com>
+From: "qubitnano" <qubitnano@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat-uos: fix crashing issue caused by zerocallusedregs hardening
-Date: Sun, 18 Aug 2024 18:58:47 +0000
-Message-ID: <335658.r2244379889@nixpkgs.nixlore.dev>
-In-Reply-To: <335658@nixpkgs.nixlore.dev>
-References: <335658@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] mongodb-5_0: 5.0.27 -> 5.0.28
+Date: Sun, 18 Aug 2024 18:59:32 +0000
+Message-ID: <335662.c2295357281@nixpkgs.nixlore.dev>
+In-Reply-To: <335662@nixpkgs.nixlore.dev>
+References: <335662@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335658#pullrequestreview-2244379889
-X-GitHub-Login: Cryolitia
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335662#issuecomment-2295357281
+X-GitHub-Login: qubitnano
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Result of `nixpkgs-review pr 335662` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-Good work!
+  1 package built:
 
-test on x86_64-linux
-
-Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>
+- mongodb-5_0

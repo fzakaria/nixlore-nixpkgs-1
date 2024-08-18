@@ -1,49 +1,49 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] nixos/xdg.sounds: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:15:41 +0000
-Message-ID: <335603.patch.413bd7cb8128@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] nixos/hardware.acpilight: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:15:42 +0000
+Message-ID: <335603.patch.be8d4ec87e4d@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/413bd7cb81286476e6ec63d8363d997dc59452cf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/be8d4ec87e4dff57d3fc26eae69e31ed5d8f9f58
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/xdg/sounds.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ nixos/modules/hardware/acpilight.nix | 8 +++-----
+ 1 file changed, 3 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/config/xdg/sounds.nix b/nixos/modules/config/xdg/sounds.nix
-index 0aae77fe0107..e19e23d72a47 100644
---- a/nixos/modules/config/xdg/sounds.nix
-+++ b/nixos/modules/config/xdg/sounds.nix
-@@ -1,14 +1,12 @@
+diff --git a/nixos/modules/hardware/acpilight.nix b/nixos/modules/hardware/acpilight.nix
+index 2de448a265c7..211d18ceb11a 100644
+--- a/nixos/modules/hardware/acpilight.nix
++++ b/nixos/modules/hardware/acpilight.nix
+@@ -1,15 +1,13 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
+ let
+   cfg = config.hardware.acpilight;
+ in
  {
-   meta = {
--    maintainers = teams.freedesktop.members;
-+    maintainers = lib.teams.freedesktop.members;
-   };
- 
    options = {
--    xdg.sounds.enable = mkOption {
--      type = types.bool;
-+    xdg.sounds.enable = lib.mkOption {
-+      type = lib.types.bool;
-       default = true;
-       description = ''
-         Whether to install files to support the
-@@ -17,7 +15,7 @@ with lib;
+     hardware.acpilight = {
+-      enable = mkOption {
++      enable = lib.mkOption {
+         default = false;
+-        type = types.bool;
++        type = lib.types.bool;
+         description = ''
+           Enable acpilight.
+           This will allow brightness control via xbacklight from users in the video group
+@@ -18,7 +16,7 @@ in
      };
    };
  
--  config = mkIf config.xdg.sounds.enable {
-+  config = lib.mkIf config.xdg.sounds.enable {
-     environment.systemPackages = [
-       pkgs.sound-theme-freedesktop
-     ];
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     environment.systemPackages = with pkgs; [ acpilight ];
+     services.udev.packages = with pkgs; [ acpilight ];
+   };

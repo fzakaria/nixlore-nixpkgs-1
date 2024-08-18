@@ -1,44 +1,69 @@
-From: "Sergei Trofimovich" <slyich@gmail.com>
+From: "beeb" <beeb@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/3] nixVersions.git: 2.24.0pre20240723 -> 2.25.0pre20240807
-Date: Sun, 18 Aug 2024 07:35:01 +0000
-Message-ID: <335532.patch.63e45a391e49@nixpkgs.nixlore.dev>
-In-Reply-To: <335532@nixpkgs.nixlore.dev>
-References: <335532@nixpkgs.nixlore.dev>
+Subject: Build failure: vscode-langservers-extracted
+Date: Sun, 18 Aug 2024 07:35:51 +0000
+Message-ID: <335533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335532/commits/63e45a391e49a737e2774a1880506b27d784a57e
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335533
+X-GitHub-Login: beeb
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The main goal of the update is to get past the possible upstream fix for
-https://github.com/NixOS/nix/issues/11265
+### Steps To Reproduce
 
-(cherry picked from commit 300a4615c00a1a4e7c3dd49197022cc3ad2f85b2)
+Steps to reproduce the behavior:
+1. build [vscode-langservers-extracted](https://github.com/NixOS/nixpkgs/blob/master/pkgs/development/tools/language-servers/vscode-langservers-extracted/default.nix)
+
+### Build log
+
+```
+error: builder for '/nix/store/s5rqa2zbdas3k4y6s79wnl4213799iyr-vscode-langservers-extracted-4.10.0.drv' failed with exit code 2;
+       last 10 log lines:
+       >   npx browserslist@latest --update-db
+       >   Why you should do it regularly: https://github.com/browserslist/browserslist#browsers-data-updating
+       > [BABEL] Note: The code generator has deoptimised the styling of /build/resources/app/extensions/html-language-features/server/dist/node/htmlServerMain.js as it exceeds the max of 500KB.
+       > Successfully compiled 1 file with Babel (27050ms).
+       > Browserslist: caniuse-lite is outdated. Please run:
+       >   npx browserslist@latest --update-db
+       >   Why you should do it regularly: https://github.com/browserslist/browserslist#browsers-data-updating
+       > Successfully compiled 1 file with Babel (11851ms).
+       > babel:
+       >   ../resources/app/extensions/markdown-language-features/server/dist/node does not exist
+       For full logs, run 'nix log /nix/store/s5rqa2zbdas3k4y6s79wnl4213799iyr-vscode-langservers-extracted-4.10.0.drv'.
+```
+
+### Additional context
+
+Add any other context about the problem here.
+
+### Notify maintainers
+
+@Lord-Valen 
+
+### Metadata
+
+Please run `nix-shell -p nix-info --run "nix-info -m"` and paste the result.
+
+```console
+❯ nix-shell -p nix-info --run "nix-info -m"
+this path will be fetched (0.00 MiB download, 0.00 MiB unpacked):
+  /nix/store/2i8ml3prk338gmf6zfzy6z1pazifdy57-nix-info
+copying path '/nix/store/2i8ml3prk338gmf6zfzy6z1pazifdy57-nix-info' from 'https://cache.nixos.org'...
+ - system: `"x86_64-linux"`
+ - host os: `Linux 5.15.153.1-microsoft-standard-WSL2, Ubuntu, 22.04.4 LTS (Jammy Jellyfish), nobuild`
+ - multi-user?: `yes`
+ - sandbox: `yes`
+ - version: `nix-env (Nix) 2.18.1`
+ - nixpkgs: `/nix/store/54rrlalsr04pf1kndablzqhvkfmgy7id-source`
+```
+
 ---
- pkgs/tools/package-management/nix/default.nix | 8 ++++----
- 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/pkgs/tools/package-management/nix/default.nix b/pkgs/tools/package-management/nix/default.nix
-index 6fd41b8e5770..bdeed68fb64f 100644
---- a/pkgs/tools/package-management/nix/default.nix
-+++ b/pkgs/tools/package-management/nix/default.nix
-@@ -200,13 +200,13 @@ in lib.makeExtensible (self: ({
-   });
- 
-   git = (common rec {
--    version = "2.24.0";
--    suffix = "pre20240709_${lib.substring 0 8 src.rev}";
-+    version = "2.25.0";
-+    suffix = "pre20240807_${lib.substring 0 8 src.rev}";
-     src = fetchFromGitHub {
-       owner = "NixOS";
-       repo = "nix";
--      rev = "142e566adbce587a5ed97d1648a26352f0608ec5";
--      hash = "sha256-fYZGuB/4LOBoMSUNj/yRU1mWm9lhdTzXF0P+zmac0hw=";
-+      rev = "cfe66dbec325d5dcb601b642bd9c149ae1353147";
-+      hash = "sha256-1hqjl4br3MRK1pkzDrhBSxKUhdfQ/P4b5KbLfGua64g=";
-     };
-     self_attribute_name = "git";
-   }).override (lib.optionalAttrs (stdenv.isDarwin && stdenv.isx86_64) {
+Add a :+1: [reaction] to [issues you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[issues you find important]: https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335533

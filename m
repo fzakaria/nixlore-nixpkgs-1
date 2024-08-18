@@ -1,47 +1,38 @@
-From: "shivaraj-bh" <sbh69840@gmail.com>
+From: "Sergei Trofimovich" <slyich@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 088/100] python3Packages.pyreqwest-impersonate: 0.4.7 -> 0.4.9
-Date: Sun, 18 Aug 2024 17:07:56 +0000
-Message-ID: <335642.patch.3483d8f47de4@nixpkgs.nixlore.dev>
+Subject: [PATCH 089/100] pypy27Packages.pyreqwest-impersonate: fix the eval
+Date: Sun, 18 Aug 2024 17:07:57 +0000
+Message-ID: <335642.patch.8ae01dd6d14e@nixpkgs.nixlore.dev>
 In-Reply-To: <335642@nixpkgs.nixlore.dev>
 References: <335642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/3483d8f47de41067da4bfbc1c8562fcc9aa7aee4
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/8ae01dd6d14e52f41f5b2b7b6b9a6ee088321b97
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit d3d16f9f17b27dfc1e27a3b44fd4f0db0b89773c)
+Without the change the eval fails as:
+
+    $ nix build --no-link -f. pypy27Packages.pyreqwest-impersonate
+    error:
+       error: cannot coerce a set to a string: { dev = «thunk»; }
+
+(cherry picked from commit d8b2244fdbde06cae253e6d086e947a91b73312f)
 ---
- .../python-modules/pyreqwest-impersonate/default.nix        | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/pyreqwest-impersonate/default.nix            | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
 diff --git a/pkgs/development/python-modules/pyreqwest-impersonate/default.nix b/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
-index bdb4bb06c167..465615b99ed8 100644
+index 465615b99ed8..1dc215bf0ee8 100644
 --- a/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
 +++ b/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
-@@ -22,20 +22,20 @@ let
- in
- buildPythonPackage rec {
-   pname = "pyreqwest-impersonate";
--  version = "0.4.7";
-+  version = "0.4.9";
-   pyproject = true;
+@@ -51,7 +51,7 @@ buildPythonPackage rec {
  
-   src = fetchFromGitHub {
-     owner = "deedy5";
-     repo = "pyreqwest_impersonate";
-     rev = "v${version}";
--    hash = "sha256-ck5RqSUgnLAjZ+1A1wQRyRMahJRq3nzYvE+WBpu6wk0=";
-+    hash = "sha256-U22NNYN8p3IQIAVb6dOrErFvuJ5m5yXi2ELbyuaNlFc=";
+   env.BORING_BSSL_PATH = boringssl-wrapper;
+ 
+-  optional-dependencies = {
++  passthru.optional-dependencies = {
+     dev = [ pytest ];
    };
  
-   cargoDeps = rustPlatform.fetchCargoTarball {
-     inherit src;
-     name = "${pname}-${version}";
--    hash = "sha256-eGmx4ftS1D7qb2pPZxp4XE44teXcRwKs3tcKm8otsaM=";
-+    hash = "sha256-rj9tfOzhzfWBoxBGlTXHAmiH5qxyoLnHhlEijy/q+Ws=";
-   };
- 
-   nativeBuildInputs = [

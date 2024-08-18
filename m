@@ -1,178 +1,139 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 095/100] nixos/services.longview: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:43:23 +0000
-Message-ID: <335623.patch.56bd2c2da6d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 096/100] nixos/services.mackerel-agent: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:43:24 +0000
+Message-ID: <335623.patch.5419e3778fb4@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/56bd2c2da6d0d451bb1980980f26d7dac3bd1cb5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/5419e3778fb4a8f363ea134d68ce5538fb52e9a5
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/monitoring/longview.nix  | 55 +++++++++----------
- 1 file changed, 26 insertions(+), 29 deletions(-)
+ .../services/monitoring/mackerel-agent.nix    | 45 +++++++++----------
+ 1 file changed, 21 insertions(+), 24 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/longview.nix b/nixos/modules/services/monitoring/longview.nix
-index aafe54b994ab..ecb4836169db 100644
---- a/nixos/modules/services/monitoring/longview.nix
-+++ b/nixos/modules/services/monitoring/longview.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/services/monitoring/mackerel-agent.nix b/nixos/modules/services/monitoring/mackerel-agent.nix
+index 0908ea9ca68e..4d2d2e6c5972 100644
+--- a/nixos/modules/services/monitoring/mackerel-agent.nix
++++ b/nixos/modules/services/monitoring/mackerel-agent.nix
+@@ -1,24 +1,21 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.longview;
+   cfg = config.services.mackerel-agent;
+   settingsFmt = pkgs.formats.toml {};
+ in {
+   options.services.mackerel-agent = {
+-    enable = mkEnableOption "mackerel.io agent";
++    enable = lib.mkEnableOption "mackerel.io agent";
  
-@@ -13,16 +10,16 @@ in {
+     # the upstream package runs as root, but doesn't seem to be strictly
+     # necessary for basic functionality
+-    runAsRoot = mkEnableOption "running as root";
++    runAsRoot = lib.mkEnableOption "running as root";
  
-     services.longview = {
+-    autoRetirement = mkEnableOption ''
++    autoRetirement = lib.mkEnableOption ''
+       retiring the host upon OS shutdown
+     '';
  
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           If enabled, system metrics will be sent to Linode LongView.
-         '';
+-    apiKeyFile = mkOption {
+-      type = types.path;
++    apiKeyFile = lib.mkOption {
++      type = lib.types.path;
+       example = "/run/keys/mackerel-api-key";
+       description = ''
+         Path to file containing the Mackerel API key. The file should contain a
+@@ -28,7 +25,7 @@ in {
+       '';
+     };
+ 
+-    settings = mkOption {
++    settings = lib.mkOption {
+       description = ''
+         Options for mackerel-agent.conf.
+ 
+@@ -42,29 +39,29 @@ in {
+         silent = false;
        };
  
--      apiKey = mkOption {
--        type = types.str;
-+      apiKey = lib.mkOption {
-+        type = lib.types.str;
-         default = "";
-         example = "01234567-89AB-CDEF-0123456789ABCDEF";
-         description = ''
-@@ -34,8 +31,8 @@ in {
-         '';
+-      type = types.submodule {
++      type = lib.types.submodule {
+         freeformType = settingsFmt.type;
+ 
+         options.host_status = {
+-          on_start = mkOption {
+-            type = types.enum [ "working" "standby" "maintenance" "poweroff" ];
++          on_start = lib.mkOption {
++            type = lib.types.enum [ "working" "standby" "maintenance" "poweroff" ];
+             description = "Host status after agent startup.";
+             default = "working";
+           };
+-          on_stop = mkOption {
+-            type = types.enum [ "working" "standby" "maintenance" "poweroff" ];
++          on_stop = lib.mkOption {
++            type = lib.types.enum [ "working" "standby" "maintenance" "poweroff" ];
+             description = "Host status after agent shutdown.";
+             default = "poweroff";
+           };
+         };
+ 
+         options.diagnostic =
+-          mkEnableOption "collecting memory usage for the agent itself";
++          lib.mkEnableOption "collecting memory usage for the agent itself";
        };
- 
--      apiKeyFile = mkOption {
--        type = types.nullOr types.path;
-+      apiKeyFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-         default = null;
-         example = "/run/keys/longview-api-key";
-         description = ''
-@@ -47,8 +44,8 @@ in {
-         '';
-       };
- 
--      apacheStatusUrl = mkOption {
--        type = types.str;
-+      apacheStatusUrl = lib.mkOption {
-+        type = lib.types.str;
-         default = "";
-         example = "http://127.0.0.1/server-status";
-         description = ''
-@@ -58,8 +55,8 @@ in {
-         '';
-       };
- 
--      nginxStatusUrl = mkOption {
--        type = types.str;
-+      nginxStatusUrl = lib.mkOption {
-+        type = lib.types.str;
-         default = "";
-         example = "http://127.0.0.1/nginx_status";
-         description = ''
-@@ -69,8 +66,8 @@ in {
-         '';
-       };
- 
--      mysqlUser = mkOption {
--        type = types.str;
-+      mysqlUser = lib.mkOption {
-+        type = lib.types.str;
-         default = "";
-         description = ''
-           The user for connecting to the MySQL database. If provided,
-@@ -80,8 +77,8 @@ in {
-         '';
-       };
- 
--      mysqlPassword = mkOption {
--        type = types.str;
-+      mysqlPassword = lib.mkOption {
-+        type = lib.types.str;
-         default = "";
-         description = ''
-           The password corresponding to {option}`mysqlUser`.
-@@ -90,8 +87,8 @@ in {
-         '';
-       };
- 
--      mysqlPasswordFile = mkOption {
--        type = types.nullOr types.path;
-+      mysqlPasswordFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-         default = null;
-         example = "/run/keys/dbpassword";
-         description = ''
-@@ -103,7 +100,7 @@ in {
- 
+     };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     systemd.services.longview =
-       { description = "Longview Metrics Collection";
-         after = [ "network.target" ];
-@@ -116,27 +113,27 @@ in {
-         preStart = ''
-           umask 077
-           mkdir -p ${configsDir}
--        '' + (optionalString (cfg.apiKeyFile != null) ''
-+        '' + (lib.optionalString (cfg.apiKeyFile != null) ''
-           cp --no-preserve=all "${cfg.apiKeyFile}" ${runDir}/longview.key
--        '') + (optionalString (cfg.apacheStatusUrl != "") ''
-+        '') + (lib.optionalString (cfg.apacheStatusUrl != "") ''
-           cat > ${configsDir}/Apache.conf <<EOF
-           location ${cfg.apacheStatusUrl}?auto
-           EOF
--        '') + (optionalString (cfg.mysqlUser != "" && cfg.mysqlPasswordFile != null) ''
-+        '') + (lib.optionalString (cfg.mysqlUser != "" && cfg.mysqlPasswordFile != null) ''
-           cat > ${configsDir}/MySQL.conf <<EOF
-           username ${cfg.mysqlUser}
-           password `head -n1 "${cfg.mysqlPasswordFile}"`
-           EOF
--        '') + (optionalString (cfg.nginxStatusUrl != "") ''
-+        '') + (lib.optionalString (cfg.nginxStatusUrl != "") ''
-           cat > ${configsDir}/Nginx.conf <<EOF
-           location ${cfg.nginxStatusUrl}
-           EOF
-         '');
+     environment.systemPackages = with pkgs; [ mackerel-agent ];
+ 
+     environment.etc = {
+@@ -74,11 +71,11 @@ in {
+     };
+ 
+     services.mackerel-agent.settings = {
+-      root = mkDefault "/var/lib/mackerel-agent";
+-      pidfile = mkDefault "/run/mackerel-agent/mackerel-agent.pid";
++      root = lib.mkDefault "/var/lib/mackerel-agent";
++      pidfile = lib.mkDefault "/run/mackerel-agent/mackerel-agent.pid";
+ 
+       # conf.d stores the symlink to cfg.apiKeyFile
+-      include = mkDefault "/etc/mackerel-agent/conf.d/*.conf";
++      include = lib.mkDefault "/etc/mackerel-agent/conf.d/*.conf";
+     };
+ 
+     # upstream service file in https://github.com/mackerelio/mackerel-agent/blob/master/packaging/rpm/src/mackerel-agent.service
+@@ -88,20 +85,20 @@ in {
+       after = [ "network-online.target" "nss-lookup.target" ];
+       wantedBy = [ "multi-user.target" ];
+       environment = {
+-        MACKEREL_PLUGIN_WORKDIR = mkDefault "%C/mackerel-agent";
++        MACKEREL_PLUGIN_WORKDIR = lib.mkDefault "%C/mackerel-agent";
        };
- 
--    warnings = let warn = k: optional (cfg.${k} != "")
-+    warnings = let warn = k: lib.optional (cfg.${k} != "")
-                  "config.services.longview.${k} is insecure. Use ${k}File instead.";
--               in concatMap warn [ "apiKey" "mysqlPassword" ];
-+               in lib.concatMap warn [ "apiKey" "mysqlPassword" ];
- 
-     assertions = [
-       { assertion = cfg.apiKeyFile != null;
-@@ -145,14 +142,14 @@ in {
-     ];
- 
-     # Create API key file if not configured.
--    services.longview.apiKeyFile = mkIf (cfg.apiKey != "")
--      (mkDefault (toString (pkgs.writeTextFile {
-+    services.longview.apiKeyFile = lib.mkIf (cfg.apiKey != "")
-+      (lib.mkDefault (toString (pkgs.writeTextFile {
-         name = "longview.key";
-         text = cfg.apiKey;
-       })));
- 
-     # Create MySQL password file if not configured.
--    services.longview.mysqlPasswordFile = mkDefault (toString (pkgs.writeTextFile {
-+    services.longview.mysqlPasswordFile = lib.mkDefault (toString (pkgs.writeTextFile {
-       name = "mysql-password-file";
-       text = cfg.mysqlPassword;
-     }));
+       serviceConfig = {
+         DynamicUser = !cfg.runAsRoot;
+-        PrivateTmp = mkDefault true;
++        PrivateTmp = lib.mkDefault true;
+         CacheDirectory = "mackerel-agent";
+         ConfigurationDirectory = "mackerel-agent";
+         RuntimeDirectory = "mackerel-agent";
+         StateDirectory = "mackerel-agent";
+         ExecStart = "${pkgs.mackerel-agent}/bin/mackerel-agent supervise";
+-        ExecStopPost = mkIf cfg.autoRetirement "${pkgs.mackerel-agent}/bin/mackerel-agent retire -force";
++        ExecStopPost = lib.mkIf cfg.autoRetirement "${pkgs.mackerel-agent}/bin/mackerel-agent retire -force";
+         ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
+-        LimitNOFILE = mkDefault 65536;
+-        LimitNPROC = mkDefault 65536;
++        LimitNOFILE = lib.mkDefault 65536;
++        LimitNPROC = lib.mkDefault 65536;
+       };
+       restartTriggers = [
+         config.environment.etc."mackerel-agent/mackerel-agent.conf".source

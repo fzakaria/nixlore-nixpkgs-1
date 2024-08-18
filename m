@@ -1,21 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "provokateurin" <provokateurin@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/mailman: wrap mailman cli to start as mailman user
-Date: Sun, 18 Aug 2024 15:40:31 +0000
-Message-ID: <332847.c2295304924@nixpkgs.nixlore.dev>
-In-Reply-To: <332847@nixpkgs.nixlore.dev>
-References: <332847@nixpkgs.nixlore.dev>
+Subject: Re: Limited number of Nextcloud apps available
+Date: Sun, 18 Aug 2024 15:55:50 +0000
+Message-ID: <332780.c2295309179@nixpkgs.nixlore.dev>
+In-Reply-To: <332780@nixpkgs.nixlore.dev>
+References: <332780@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332847#issuecomment-2295304924
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332780#issuecomment-2295309179
+X-GitHub-Login: provokateurin
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Feels like a more correct fix would be to fix mailman to not do that, and instead explain that it's running as the wrong user…
-
-I don't know. Probably but I didn't plan to interact with upstream about this 😅 
-
-> Maybe we could disable the wrapper if sudo is not enabled? If we do this widely, we should have a more generic mechanism for this that takes into account doas, etc…
-
-Done
+Regarding automated license mapping there is also https://github.com/nextcloud/appstore/issues/1274 and it seems like everyone is fine with transitioning to SPDX identifiers. It will just take the app authors some time to do that (and unmaintained apps are not going to get updated :/ )

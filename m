@@ -1,136 +1,254 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 001/100] nixos/i18n: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:18:15 +0000
-Message-ID: <335618.patch.0657aa5509d0@nixpkgs.nixlore.dev>
+Subject: [PATCH 002/100] nixos/shells-environment: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:18:16 +0000
+Message-ID: <335618.patch.3ff6eebd21df@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/0657aa5509d0fc5ca79c9e2bf0621f7cc1623694
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/3ff6eebd21dfd22ba06dc783f5bd809d23662750
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/i18n.nix | 45 ++++++++++++++++-------------------
- 1 file changed, 21 insertions(+), 24 deletions(-)
+ nixos/modules/config/shells-environment.nix | 84 ++++++++++-----------
+ 1 file changed, 40 insertions(+), 44 deletions(-)
 
-diff --git a/nixos/modules/config/i18n.nix b/nixos/modules/config/i18n.nix
-index 9d2d3c23beb3..e94186f19d76 100644
---- a/nixos/modules/config/i18n.nix
-+++ b/nixos/modules/config/i18n.nix
-@@ -1,26 +1,23 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
+index 50796f8bc6f1..9289eced109f 100644
+--- a/nixos/modules/config/shells-environment.nix
++++ b/nixos/modules/config/shells-environment.nix
+@@ -1,10 +1,6 @@
+ # This module defines a global environment configuration and
+ # a common configuration for all shells.
+-
+ { config, lib, utils, pkgs, ... }:
 -
 -with lib;
 -
+ let
+ 
+   cfg = config.environment;
+@@ -12,27 +8,27 @@ let
+   exportedEnvVars =
+     let
+       absoluteVariables =
+-        mapAttrs (n: toList) cfg.variables;
++        lib.mapAttrs (n: lib.toList) cfg.variables;
+ 
+       suffixedVariables =
+-        flip mapAttrs cfg.profileRelativeEnvVars (envVar: listSuffixes:
+-          concatMap (profile: map (suffix: "${profile}${suffix}") listSuffixes) cfg.profiles
++        lib.flip lib.mapAttrs cfg.profileRelativeEnvVars (envVar: listSuffixes:
++          lib.concatMap (profile: map (suffix: "${profile}${suffix}") listSuffixes) cfg.profiles
+         );
+ 
+       allVariables =
+-        zipAttrsWith (n: concatLists) [ absoluteVariables suffixedVariables ];
++        lib.zipAttrsWith (n: lib.concatLists) [ absoluteVariables suffixedVariables ];
+ 
+       exportVariables =
+-        mapAttrsToList (n: v: ''export ${n}="${concatStringsSep ":" v}"'') allVariables;
++        lib.mapAttrsToList (n: v: ''export ${n}="${lib.concatStringsSep ":" v}"'') allVariables;
+     in
+-      concatStringsSep "\n" exportVariables;
++      lib.concatStringsSep "\n" exportVariables;
+ in
+ 
  {
-   ###### interface
  
    options = {
  
-     i18n = {
--      glibcLocales = mkOption {
--        type = types.path;
-+      glibcLocales = lib.mkOption {
-+        type = lib.types.path;
-         default = pkgs.glibcLocales.override {
--          allLocales = any (x: x == "all") config.i18n.supportedLocales;
-+          allLocales = lib.any (x: x == "all") config.i18n.supportedLocales;
-           locales = config.i18n.supportedLocales;
-         };
--        defaultText = literalExpression ''
-+        defaultText = lib.literalExpression ''
-           pkgs.glibcLocales.override {
-             allLocales = any (x: x == "all") config.i18n.supportedLocales;
-             locales = config.i18n.supportedLocales;
-           }
-         '';
--        example = literalExpression "pkgs.glibcLocales";
-+        example = lib.literalExpression "pkgs.glibcLocales";
-         description = ''
-           Customized pkg.glibcLocales package.
- 
-@@ -29,8 +26,8 @@ with lib;
-         '';
-       };
- 
--      defaultLocale = mkOption {
--        type = types.str;
-+      defaultLocale = lib.mkOption {
-+        type = lib.types.str;
-         default = "en_US.UTF-8";
-         example = "nl_NL.UTF-8";
-         description = ''
-@@ -40,8 +37,8 @@ with lib;
-         '';
-       };
- 
--      extraLocaleSettings = mkOption {
--        type = types.attrsOf types.str;
-+      extraLocaleSettings = lib.mkOption {
-+        type = lib.types.attrsOf lib.types.str;
-         default = {};
-         example = { LC_MESSAGES = "en_US.UTF-8"; LC_TIME = "de_DE.UTF-8"; };
-         description = ''
-@@ -51,24 +48,24 @@ with lib;
-         '';
-       };
- 
--      supportedLocales = mkOption {
--        type = types.listOf types.str;
--        default = unique
--          (builtins.map (l: (replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] l) + "/UTF-8") (
-+      supportedLocales = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-+        default = lib.unique
-+          (builtins.map (l: (lib.replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] l) + "/UTF-8") (
-             [
-               "C.UTF-8"
-               "en_US.UTF-8"
-               config.i18n.defaultLocale
--            ] ++ (attrValues (filterAttrs (n: v: n != "LANGUAGE") config.i18n.extraLocaleSettings))
-+            ] ++ (lib.attrValues (lib.filterAttrs (n: v: n != "LANGUAGE") config.i18n.extraLocaleSettings))
-           ));
--        defaultText = literalExpression ''
--          unique
--            (builtins.map (l: (replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] l) + "/UTF-8") (
-+        defaultText = lib.literalExpression ''
-+          lib.unique
-+            (builtins.map (l: (lib.replaceStrings [ "utf8" "utf-8" "UTF8" ] [ "UTF-8" "UTF-8" "UTF-8" ] l) + "/UTF-8") (
-               [
-                 "C.UTF-8"
-                 "en_US.UTF-8"
-                 config.i18n.defaultLocale
--              ] ++ (attrValues (filterAttrs (n: v: n != "LANGUAGE") config.i18n.extraLocaleSettings))
-+              ] ++ (lib.attrValues (lib.filterAttrs (n: v: n != "LANGUAGE") config.i18n.extraLocaleSettings))
-             ))
-         '';
-         example = ["en_US.UTF-8/UTF-8" "nl_NL.UTF-8/UTF-8" "nl_NL/ISO-8859-1"];
-@@ -91,14 +88,14 @@ with lib;
- 
-     environment.systemPackages =
-       # We increase the priority a little, so that plain glibc in systemPackages can't win.
--      optional (config.i18n.supportedLocales != []) (lib.setPrio (-1) config.i18n.glibcLocales);
-+      lib.optional (config.i18n.supportedLocales != []) (lib.setPrio (-1) config.i18n.glibcLocales);
- 
-     environment.sessionVariables =
-       { LANG = config.i18n.defaultLocale;
-         LOCALE_ARCHIVE = "/run/current-system/sw/lib/locale/locale-archive";
-       } // config.i18n.extraLocaleSettings;
- 
--    systemd.globalEnvironment = mkIf (config.i18n.supportedLocales != []) {
-+    systemd.globalEnvironment = lib.mkIf (config.i18n.supportedLocales != []) {
-       LOCALE_ARCHIVE = "${config.i18n.glibcLocales}/lib/locale/locale-archive";
+-    environment.variables = mkOption {
++    environment.variables = lib.mkOption {
+       default = {};
+       example = { EDITOR = "nvim"; VISUAL = "nvim"; };
+       description = ''
+@@ -42,22 +38,22 @@ in
+         strings.  The latter is concatenated, interspersed with colon
+         characters.
+       '';
+-      type = with types; attrsOf (oneOf [ (listOf (oneOf [ int str path ])) int str path ]);
++      type = with lib.types; attrsOf (oneOf [ (listOf (oneOf [ int str path ])) int str path ]);
+       apply = let
+-        toStr = v: if isPath v then "${v}" else toString v;
+-      in mapAttrs (n: v: if isList v then concatMapStringsSep ":" toStr v else toStr v);
++        toStr = v: if lib.isPath v then "${v}" else toString v;
++      in lib.mapAttrs (n: v: if lib.isList v then lib.concatMapStringsSep ":" toStr v else toStr v);
      };
  
-@@ -106,7 +103,7 @@ with lib;
-     environment.etc."locale.conf".source = pkgs.writeText "locale.conf"
-       ''
-         LANG=${config.i18n.defaultLocale}
--        ${concatStringsSep "\n" (mapAttrsToList (n: v: "${n}=${v}") config.i18n.extraLocaleSettings)}
-+        ${lib.concatStringsSep "\n" (lib.mapAttrsToList (n: v: "${n}=${v}") config.i18n.extraLocaleSettings)}
+-    environment.profiles = mkOption {
++    environment.profiles = lib.mkOption {
+       default = [];
+       description = ''
+         A list of profiles used to setup the global environment.
        '';
+-      type = types.listOf types.str;
++      type = lib.types.listOf lib.types.str;
+     };
+ 
+-    environment.profileRelativeEnvVars = mkOption {
+-      type = types.attrsOf (types.listOf types.str);
++    environment.profileRelativeEnvVars = lib.mkOption {
++      type = lib.types.attrsOf (lib.types.listOf lib.types.str);
+       example = { PATH = [ "/bin" ]; MANPATH = [ "/man" "/share/man" ]; };
+       description = ''
+         Attribute set of environment variable.  Each attribute maps to a list
+@@ -68,7 +64,7 @@ in
+     };
+ 
+     # !!! isn't there a better way?
+-    environment.extraInit = mkOption {
++    environment.extraInit = lib.mkOption {
+       default = "";
+       description = ''
+         Shell script code called during global environment initialisation
+@@ -76,40 +72,40 @@ in
+         This code is assumed to be shell-independent, which means you should
+         stick to pure sh without sh word split.
+       '';
+-      type = types.lines;
++      type = lib.types.lines;
+     };
+ 
+-    environment.shellInit = mkOption {
++    environment.shellInit = lib.mkOption {
+       default = "";
+       description = ''
+         Shell script code called during shell initialisation.
+         This code is assumed to be shell-independent, which means you should
+         stick to pure sh without sh word split.
+       '';
+-      type = types.lines;
++      type = lib.types.lines;
+     };
+ 
+-    environment.loginShellInit = mkOption {
++    environment.loginShellInit = lib.mkOption {
+       default = "";
+       description = ''
+         Shell script code called during login shell initialisation.
+         This code is assumed to be shell-independent, which means you should
+         stick to pure sh without sh word split.
+       '';
+-      type = types.lines;
++      type = lib.types.lines;
+     };
+ 
+-    environment.interactiveShellInit = mkOption {
++    environment.interactiveShellInit = lib.mkOption {
+       default = "";
+       description = ''
+         Shell script code called during interactive shell initialisation.
+         This code is assumed to be shell-independent, which means you should
+         stick to pure sh without sh word split.
+       '';
+-      type = types.lines;
++      type = lib.types.lines;
+     };
+ 
+-    environment.shellAliases = mkOption {
++    environment.shellAliases = lib.mkOption {
+       example = { l = null; ll = "ls -l"; };
+       description = ''
+         An attribute set that maps aliases (the top level attribute names in
+@@ -117,30 +113,30 @@ in
+         aliases are added to all users' shells.
+         Aliases mapped to `null` are ignored.
+       '';
+-      type = with types; attrsOf (nullOr (either str path));
++      type = with lib.types; attrsOf (nullOr (either str path));
+     };
+ 
+-    environment.homeBinInPath = mkOption {
++    environment.homeBinInPath = lib.mkOption {
+       description = ''
+         Include ~/bin/ in $PATH.
+       '';
+       default = false;
+-      type = types.bool;
++      type = lib.types.bool;
+     };
+ 
+-    environment.localBinInPath = mkOption {
++    environment.localBinInPath = lib.mkOption {
+       description = ''
+         Add ~/.local/bin/ to $PATH
+       '';
+       default = false;
+-      type = types.bool;
++      type = lib.types.bool;
+     };
+ 
+-    environment.binsh = mkOption {
++    environment.binsh = lib.mkOption {
+       default = "${config.system.build.binsh}/bin/sh";
+-      defaultText = literalExpression ''"''${config.system.build.binsh}/bin/sh"'';
+-      example = literalExpression ''"''${pkgs.dash}/bin/dash"'';
+-      type = types.path;
++      defaultText = lib.literalExpression ''"''${config.system.build.binsh}/bin/sh"'';
++      example = lib.literalExpression ''"''${pkgs.dash}/bin/dash"'';
++      type = lib.types.path;
+       visible = false;
+       description = ''
+         The shell executable that is linked system-wide to
+@@ -150,15 +146,15 @@ in
+       '';
+     };
+ 
+-    environment.shells = mkOption {
++    environment.shells = lib.mkOption {
+       default = [];
+-      example = literalExpression "[ pkgs.bashInteractive pkgs.zsh ]";
++      example = lib.literalExpression "[ pkgs.bashInteractive pkgs.zsh ]";
+       description = ''
+         A list of permissible login shells for user accounts.
+         No need to mention `/bin/sh`
+         here, it is placed into this list implicitly.
+       '';
+-      type = types.listOf (types.either types.shellPackage types.path);
++      type = lib.types.listOf (lib.types.either lib.types.shellPackage lib.types.path);
+     };
  
    };
+@@ -175,7 +171,7 @@ in
+ 
+     environment.profileRelativeEnvVars = config.environment.profileRelativeSessionVariables;
+ 
+-    environment.shellAliases = mapAttrs (name: mkDefault) {
++    environment.shellAliases = lib.mapAttrs (name: lib.mkDefault) {
+       ls = "ls --color=tty";
+       ll = "ls -l";
+       l  = "ls -alh";
+@@ -183,7 +179,7 @@ in
+ 
+     environment.etc.shells.text =
+       ''
+-        ${concatStringsSep "\n" (map utils.toShellPath cfg.shells)}
++        ${lib.concatStringsSep "\n" (map utils.toShellPath cfg.shells)}
+         /bin/sh
+       '';
+ 
+@@ -202,17 +198,17 @@ in
+ 
+         ${cfg.extraInit}
+ 
+-        ${optionalString cfg.homeBinInPath ''
++        ${lib.optionalString cfg.homeBinInPath ''
+           # ~/bin if it exists overrides other bin directories.
+           export PATH="$HOME/bin:$PATH"
+         ''}
+ 
+-        ${optionalString cfg.localBinInPath ''
++        ${lib.optionalString cfg.localBinInPath ''
+           export PATH="$HOME/.local/bin:$PATH"
+         ''}
+       '';
+ 
+-    system.activationScripts.binsh = stringAfter [ "stdio" ]
++    system.activationScripts.binsh = lib.stringAfter [ "stdio" ]
+       ''
+         # Create the required /bin/sh symlink; otherwise lots of things
+         # (notably the system() function) won't work.

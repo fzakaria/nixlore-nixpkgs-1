@@ -1,47 +1,78 @@
-From: "AlisterH" <AlisterH@users.noreply.github.com>
+From: "Alister Hood" <alister.hood@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] update to freeoffice/softmaker-office 2024
-Date: Sun, 18 Aug 2024 17:01:00 +0000
-Message-ID: <335639@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] softmaker-office: 2021.1032 -> 2024.1218
+Date: Sun, 18 Aug 2024 17:01:01 +0000
+Message-ID: <335639.patch.8c6ef3a55d40@nixpkgs.nixlore.dev>
+In-Reply-To: <335639@nixpkgs.nixlore.dev>
+References: <335639@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335639
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335639/commits/8c6ef3a55d4010740e31d348fad268050ce77f91
 X-GitHub-Login: AlisterH
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
+freeoffice: 2021.1054 -> 2024.1218
 ---
+ pkgs/applications/office/softmaker/freeoffice.nix       | 6 +++---
+ pkgs/applications/office/softmaker/generic.nix          | 5 ++++-
+ pkgs/applications/office/softmaker/softmaker_office.nix | 6 +++---
+ 3 files changed, 10 insertions(+), 7 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335639
-base-commit: cd3adea1884501fc546a9783cff136a5087876a7
+diff --git a/pkgs/applications/office/softmaker/freeoffice.nix b/pkgs/applications/office/softmaker/freeoffice.nix
+index 4e731de72d18..86afea5393a7 100644
+--- a/pkgs/applications/office/softmaker/freeoffice.nix
++++ b/pkgs/applications/office/softmaker/freeoffice.nix
+@@ -5,9 +5,9 @@
+   # overridable. This is useful when the upstream archive was replaced
+   # and nixpkgs is not in sync yet.
+ , officeVersion ? {
+-  version = "1054";
+-  edition = "2021";
+-  hash = "sha256-dqmJUm0Qi1/GzGrI4OCHo1LwQ5KxMwZZw5EsYTMF6XU=";
++  version = "1218";
++  edition = "2024";
++  hash = "sha256-uHF90gFAlLSVSX+H9d6l9ZMecI+/ynFRl2Z1n3MHeNQ=";
+ }
+ 
+ , ... } @ args:
+diff --git a/pkgs/applications/office/softmaker/generic.nix b/pkgs/applications/office/softmaker/generic.nix
+index 0cdbe16e1133..182b913a50a8 100644
+--- a/pkgs/applications/office/softmaker/generic.nix
++++ b/pkgs/applications/office/softmaker/generic.nix
+@@ -1,7 +1,7 @@
+ { lib, stdenv, autoPatchelfHook, makeDesktopItem, makeWrapper, copyDesktopItems
+ 
+   # Dynamic Libraries
+-, curl, libGL, libX11, libXext, libXmu, libXrandr, libXrender
++, curl, glib, gst_all_1, libGL, libX11, libXext, libXmu, libXrandr, libXrender
+ 
+   # For fixing up execution of /bin/ls, which is necessary for
+   # product unlocking.
+@@ -33,6 +33,9 @@ in stdenv.mkDerivation {
+ 
+   buildInputs = [
+     curl
++    glib
++    gst_all_1.gstreamer
++    gst_all_1.gst-plugins-base
+     libGL
+     libX11
+     libXext
+diff --git a/pkgs/applications/office/softmaker/softmaker_office.nix b/pkgs/applications/office/softmaker/softmaker_office.nix
+index 68f92c74a87c..5bdb339e9051 100644
+--- a/pkgs/applications/office/softmaker/softmaker_office.nix
++++ b/pkgs/applications/office/softmaker/softmaker_office.nix
+@@ -6,9 +6,9 @@
+   # Softmaker Office or when the upstream archive was replaced and
+   # nixpkgs is not in sync yet.
+ , officeVersion ? {
+-  version = "1032";
+-  edition = "2021";
+-  hash = "sha256-LchSqLVBdkmWJQ8hCEvtwRPgIUSDE0URKPzCkEexGbc=";
++  version = "1218";
++  edition = "2024";
++  hash = "sha256-Nqu2WpWuffMvpnvpeEtG31uBRbjatDmSzzJbxMwyP84=";
+ }
+ 
+ , ... } @ args:

@@ -1,104 +1,138 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 041/100] nixos/services.dkimproxy-out: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:18:55 +0000
-Message-ID: <335618.patch.15d06237b7bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 042/100] nixos/services.dspam: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:18:56 +0000
+Message-ID: <335618.patch.c5f149982e8e@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/15d06237b7bd28614f50fd6326c4f88ae8f08c72
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/c5f149982e8e17681a856a84864dd191c5bf4f22
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/dkimproxy-out.nix | 30 +++++++++----------
- 1 file changed, 14 insertions(+), 16 deletions(-)
+ nixos/modules/services/mail/dspam.nix | 45 +++++++++++++--------------
+ 1 file changed, 21 insertions(+), 24 deletions(-)
 
-diff --git a/nixos/modules/services/mail/dkimproxy-out.nix b/nixos/modules/services/mail/dkimproxy-out.nix
-index 48ccf2dda601..1d6a143dc836 100644
---- a/nixos/modules/services/mail/dkimproxy-out.nix
-+++ b/nixos/modules/services/mail/dkimproxy-out.nix
-@@ -1,6 +1,4 @@
+diff --git a/nixos/modules/services/mail/dspam.nix b/nixos/modules/services/mail/dspam.nix
+index b81fe2652402..76bcc0af7e8b 100644
+--- a/nixos/modules/services/mail/dspam.nix
++++ b/nixos/modules/services/mail/dspam.nix
+@@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
+-
  let
-   cfg = config.services.dkimproxy-out;
-   keydir = "/var/lib/dkimproxy-out";
-@@ -11,8 +9,8 @@ in
-   ##### interface
-   options = {
-     services.dkimproxy-out = {
+ 
+   cfg = config.services.dspam;
+@@ -19,7 +16,7 @@ let
+     SystemLog on
+     UserLog on
+ 
+-    ${optionalString (cfg.domainSocket != null) ''
++    ${lib.optionalString (cfg.domainSocket != null) ''
+       ServerDomainSocketPath "${cfg.domainSocket}"
+       ClientHost "${cfg.domainSocket}"
+     ''}
+@@ -35,44 +32,44 @@ in {
+ 
+     services.dspam = {
+ 
 -      enable = mkOption {
 -        type = types.bool;
 +      enable = lib.mkOption {
 +        type = lib.types.bool;
          default = false;
-         description = ''
-             Whether to enable dkimproxy_out.
-@@ -22,26 +20,26 @@ in
-           '';
+         description = "Whether to enable the dspam spam filter.";
        };
  
--      listen = mkOption {
+-      user = mkOption {
 -        type = types.str;
-+      listen = lib.mkOption {
++      user = lib.mkOption {
 +        type = lib.types.str;
-         example = "127.0.0.1:10027";
-         description = "Address:port DKIMproxy should listen on.";
+         default = "dspam";
+         description = "User for the dspam daemon.";
        };
  
--      relay = mkOption {
+-      group = mkOption {
 -        type = types.str;
-+      relay = lib.mkOption {
++      group = lib.mkOption {
 +        type = lib.types.str;
-         example = "127.0.0.1:10028";
-         description = "Address:port DKIMproxy should forward mail to.";
+         default = "dspam";
+         description = "Group for the dspam daemon.";
        };
  
--      domains = mkOption {
--        type = with types; listOf str;
-+      domains = lib.mkOption {
-+        type = with lib.types; listOf str;
-         example = [ "example.org" "example.com" ];
-         description = "List of domains DKIMproxy can sign for.";
-       };
- 
--      selector = mkOption {
+-      storageDriver = mkOption {
 -        type = types.str;
-+      selector = lib.mkOption {
++      storageDriver = lib.mkOption {
 +        type = lib.types.str;
-         example = "selector1";
-         description = ''
-             The selector to use for DKIM key identification.
-@@ -53,8 +51,8 @@ in
-           '';
+         default = "hash";
+         description = "Storage driver backend to use for dspam.";
        };
  
--      keySize = mkOption {
--        type = types.int;
-+      keySize = lib.mkOption {
-+        type = lib.types.int;
-         default = 2048;
-         description = ''
-             Size of the RSA key to use to sign outgoing emails. Note that the
-@@ -75,7 +73,7 @@ in
-         listen ${cfg.listen}
-         relay ${cfg.relay}
+-      domainSocket = mkOption {
+-        type = types.nullOr types.path;
++      domainSocket = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
+         default = defaultSock;
+         description = "Path to local domain socket which is used for communication with the daemon. Set to null to disable UNIX socket.";
+       };
  
--        domain ${concatStringsSep "," cfg.domains}
-+        domain ${lib.concatStringsSep "," cfg.domains}
-         selector ${cfg.selector}
+-      extraConfig = mkOption {
+-        type = types.lines;
++      extraConfig = lib.mkOption {
++        type = lib.types.lines;
+         default = "";
+         description = "Additional dspam configuration.";
+       };
  
-         signature dkim(c=relaxed/relaxed)
-@@ -83,7 +81,7 @@ in
-         keyfile ${privkey}
-       '';
-   in
--    mkIf cfg.enable {
-+    lib.mkIf cfg.enable {
-       users.groups.dkimproxy-out = {};
-       users.users.dkimproxy-out = {
-         description = "DKIMproxy_out daemon";
+-      maintenanceInterval = mkOption {
+-        type = types.nullOr types.str;
++      maintenanceInterval = lib.mkOption {
++        type = lib.types.nullOr lib.types.str;
+         default = null;
+         description = "If set, maintenance script will be run at specified (in systemd.timer format) interval";
+       };
+@@ -84,16 +81,16 @@ in {
+ 
+   ###### implementation
+ 
+-  config = mkIf cfg.enable (mkMerge [
++  config = lib.mkIf cfg.enable (lib.mkMerge [
+     {
+-      users.users = optionalAttrs (cfg.user == "dspam") {
++      users.users = lib.optionalAttrs (cfg.user == "dspam") {
+         dspam = {
+           group = cfg.group;
+           uid = config.ids.uids.dspam;
+         };
+       };
+ 
+-      users.groups = optionalAttrs (cfg.group == "dspam") {
++      users.groups = lib.optionalAttrs (cfg.group == "dspam") {
+         dspam.gid = config.ids.gids.dspam;
+       };
+ 
+@@ -111,8 +108,8 @@ in {
+           ExecStart = "${dspam}/bin/dspam --daemon --nofork";
+           User = cfg.user;
+           Group = cfg.group;
+-          RuntimeDirectory = optional (cfg.domainSocket == defaultSock) "dspam";
+-          RuntimeDirectoryMode = optional (cfg.domainSocket == defaultSock) "0750";
++          RuntimeDirectory = lib.optional (cfg.domainSocket == defaultSock) "dspam";
++          RuntimeDirectoryMode = lib.optional (cfg.domainSocket == defaultSock) "0750";
+           StateDirectory = "dspam";
+           StateDirectoryMode = "0750";
+           LogsDirectory = "dspam";
+@@ -124,7 +121,7 @@ in {
+       };
+     }
+ 
+-    (mkIf (cfg.maintenanceInterval != null) {
++    (lib.mkIf (cfg.maintenanceInterval != null) {
+       systemd.timers.dspam-maintenance = {
+         description = "Timer for dspam maintenance script";
+         wantedBy = [ "timers.target" ];

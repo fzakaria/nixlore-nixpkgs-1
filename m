@@ -1,145 +1,72 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 053/100] nixos/services.samba-wsdd: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:35:05 +0000
-Message-ID: <335631.patch.4174027fe9e7@nixpkgs.nixlore.dev>
+Subject: [PATCH 054/100] nixos/services.samba: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:35:06 +0000
+Message-ID: <335631.patch.f0f841be8084@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/4174027fe9e7521b4d6c38d4a45deb418d3fa85a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/f0f841be8084c6bce5fadc824551ca23471dd365
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../network-filesystems/samba-wsdd.nix        | 57 +++++++++----------
- 1 file changed, 27 insertions(+), 30 deletions(-)
+ .../services/network-filesystems/samba.nix      | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/services/network-filesystems/samba-wsdd.nix b/nixos/modules/services/network-filesystems/samba-wsdd.nix
-index f46bf802511a..60ede5a1bda2 100644
---- a/nixos/modules/services/network-filesystems/samba-wsdd.nix
-+++ b/nixos/modules/services/network-filesystems/samba-wsdd.nix
-@@ -1,65 +1,62 @@
+diff --git a/nixos/modules/services/network-filesystems/samba.nix b/nixos/modules/services/network-filesystems/samba.nix
+index cb68a27b20dd..457a68d32973 100644
+--- a/nixos/modules/services/network-filesystems/samba.nix
++++ b/nixos/modules/services/network-filesystems/samba.nix
+@@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.samba-wsdd;
+   cfg = config.services.samba;
  
- in {
-   options = {
-     services.samba-wsdd = {
--      enable = mkEnableOption ''
-+      enable = lib.mkEnableOption ''
-         Web Services Dynamic Discovery host daemon. This enables (Samba) hosts, like your local NAS device,
-         to be found by Web Service Discovery Clients like Windows
-       '';
--      interface = mkOption {
--        type = types.nullOr types.str;
-+      interface = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         example = "eth0";
-         description = "Interface or address to use.";
-       };
--      hoplimit = mkOption {
--        type = types.nullOr types.int;
-+      hoplimit = lib.mkOption {
-+        type = lib.types.nullOr lib.types.int;
-         default = null;
-         example = 2;
-         description = "Hop limit for multicast packets (default = 1).";
-       };
--      openFirewall = mkOption {
-+      openFirewall = lib.mkOption {
-         description = ''
-           Whether to open the required firewall ports in the firewall.
-         '';
-         default = false;
-         type = lib.types.bool;
-       };
--      workgroup = mkOption {
--        type = types.nullOr types.str;
-+      workgroup = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         example = "HOME";
-         description = "Set workgroup name (default WORKGROUP).";
-       };
--      hostname = mkOption {
--        type = types.nullOr types.str;
-+      hostname = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         example = "FILESERVER";
-         description = "Override (NetBIOS) hostname to be used (default hostname).";
-       };
--      domain = mkOption {
--        type = types.nullOr types.str;
-+      domain = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         description = "Set domain name (disables workgroup).";
-       };
--      discovery = mkOption {
--        type = types.bool;
-+      discovery = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Enable discovery operation mode.";
-       };
--      listen = mkOption {
--        type = types.str;
-+      listen = lib.mkOption {
-+        type = lib.types.str;
-         default = "/run/wsdd/wsdd.sock";
-         description = "Listen on path or localhost port in discovery mode.";
-       };
--      extraOptions = mkOption {
--        type = types.listOf types.str;
-+      extraOptions = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-         default = [ "--shortlog" ];
-         example = [ "--verbose" "--no-http" "--ipv4only" "--no-host" ];
-         description = "Additional wsdd options.";
-@@ -67,7 +64,7 @@ in {
-     };
+@@ -23,8 +20,8 @@ in
    };
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
+   imports = [
+-    (mkRemovedOptionModule [ "services" "samba" "defaultShare" ] "")
+-    (mkRemovedOptionModule [ "services" "samba" "syncPasswordsByPam" ] "This option has been removed by upstream, see https://bugzilla.samba.org/show_bug.cgi?id=10669#c10")
++    (lib.mkRemovedOptionModule [ "services" "samba" "defaultShare" ] "")
++    (lib.mkRemovedOptionModule [ "services" "samba" "syncPasswordsByPam" ] "This option has been removed by upstream, see https://bugzilla.samba.org/show_bug.cgi?id=10669#c10")
  
-     environment.systemPackages = [ pkgs.wsdd ];
+     (lib.mkRemovedOptionModule [ "services" "samba" "configText" ] ''
+       Use services.samba.settings instead.
+@@ -166,7 +163,7 @@ in
  
-@@ -79,13 +76,13 @@ in {
-         DynamicUser = true;
-         Type = "simple";
-         ExecStart = ''
--          ${pkgs.wsdd}/bin/wsdd ${optionalString (cfg.interface != null) "--interface '${cfg.interface}'"} \
--                                ${optionalString (cfg.hoplimit != null) "--hoplimit '${toString cfg.hoplimit}'"} \
--                                ${optionalString (cfg.workgroup != null) "--workgroup '${cfg.workgroup}'"} \
--                                ${optionalString (cfg.hostname != null) "--hostname '${cfg.hostname}'"} \
--                                ${optionalString (cfg.domain != null) "--domain '${cfg.domain}'"} \
--                                ${optionalString cfg.discovery "--discovery --listen '${cfg.listen}'"} \
--                                ${escapeShellArgs cfg.extraOptions}
-+          ${pkgs.wsdd}/bin/wsdd ${lib.optionalString (cfg.interface != null) "--interface '${cfg.interface}'"} \
-+                                ${lib.optionalString (cfg.hoplimit != null) "--hoplimit '${toString cfg.hoplimit}'"} \
-+                                ${lib.optionalString (cfg.workgroup != null) "--workgroup '${cfg.workgroup}'"} \
-+                                ${lib.optionalString (cfg.hostname != null) "--hostname '${cfg.hostname}'"} \
-+                                ${lib.optionalString (cfg.domain != null) "--domain '${cfg.domain}'"} \
-+                                ${lib.optionalString cfg.discovery "--discovery --listen '${cfg.listen}'"} \
-+                                ${lib.escapeShellArgs cfg.extraOptions}
-         '';
-         # Runtime directory and mode
-         RuntimeDirectory = "wsdd";
-@@ -121,7 +118,7 @@ in {
-       };
-     };
+   ###### implementation
  
--    networking.firewall = mkIf cfg.openFirewall {
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-       allowedTCPPorts = [ 5357 ];
-       allowedUDPPorts = [ 3702 ];
-     };
+-  config = mkMerge
++  config = lib.mkMerge
+     [ { assertions =
+           [ { assertion = cfg.nsswins -> cfg.winbindd.enable;
+               message   = "If services.samba.nsswins is enabled, then services.samba.winbindd.enable must also be enabled";
+@@ -177,8 +174,8 @@ in
+       (lib.mkIf cfg.enable {
+         environment.etc."samba/smb.conf".source = configFile;
+ 
+-        system.nssModules = optional cfg.nsswins cfg.package;
+-        system.nssDatabases.hosts = optional cfg.nsswins "wins";
++        system.nssModules = lib.optional cfg.nsswins cfg.package;
++        system.nssDatabases.hosts = lib.optional cfg.nsswins "wins";
+ 
+         systemd = {
+           slices.system-samba = {
+@@ -210,8 +207,8 @@ in
+           setuid = true;
+         };
+ 
+-        networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ 139 445 ];
+-        networking.firewall.allowedUDPPorts = mkIf cfg.openFirewall [ 137 138 ];
++        networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ 139 445 ];
++        networking.firewall.allowedUDPPorts = lib.mkIf cfg.openFirewall [ 137 138 ];
+       })
+ 
+       (lib.mkIf (cfg.enable && cfg.nmbd.enable) {

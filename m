@@ -1,15 +1,34 @@
-From: "aymanbagabas" <aymanbagabas@users.noreply.github.com>
+From: "datafoo" <34766150+datafoo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] Merge pull request #332021 from NixOS/backport-330653-to-release-24.05
-Date: Sun, 18 Aug 2024 17:07:02 +0000
-Message-ID: <335642.patch.ac42635a1bb6@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] vscode-extensions.elixir-lsp.vscode-elixir-ls: 0.22.1 -> 0.23.0
+Date: Sun, 18 Aug 2024 17:07:03 +0000
+Message-ID: <335642.patch.ae9e87730885@nixpkgs.nixlore.dev>
 In-Reply-To: <335642@nixpkgs.nixlore.dev>
 References: <335642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/ac42635a1bb6970b550ac06916116a88246271c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/ae9e87730885baefda81444d532c1c2ca1145a70
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-[nixlore: commit ac42635a1bb6970b550ac06916116a88246271c0 is a merge and has no patch of its own.]
+(cherry picked from commit 1acfa322337a845d8166005cc7d9b506f9baf841)
+---
+ pkgs/applications/editors/vscode/extensions/default.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/applications/editors/vscode/extensions/default.nix b/pkgs/applications/editors/vscode/extensions/default.nix
+index 3f417d35379a..f4a2089cac65 100644
+--- a/pkgs/applications/editors/vscode/extensions/default.nix
++++ b/pkgs/applications/editors/vscode/extensions/default.nix
+@@ -1527,8 +1527,8 @@ let
+         mktplcRef = {
+           name = "elixir-ls";
+           publisher = "JakeBecker";
+-          version = "0.22.1";
+-          hash = "sha256-zi+Rcy63AUqDnVZCbPuljs+aBHsyOTHgbiJ+h9dB9us=";
++          version = "0.23.0";
++          hash = "sha256-eqS/xYK7yh7MvPAl61o1ZJ9wH9amqngJupU+puDq9xs=";
+         };
+         meta = {
+           changelog = "https://marketplace.visualstudio.com/items/JakeBecker.elixir-ls/changelog";

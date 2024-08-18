@@ -1,16 +1,19 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "afh" <afh@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.lib4sbom: 0.7.2 -> 0.7.3
-Date: Sun, 18 Aug 2024 18:09:24 +0000
-Message-ID: <335496.c2295345160@nixpkgs.nixlore.dev>
-In-Reply-To: <335496@nixpkgs.nixlore.dev>
-References: <335496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] meteor-git: init at 0.22.0 (and add self to maintainer-list.nix)
+Date: Sun, 18 Aug 2024 18:22:32 +0000
+Message-ID: <335282.c2295348590@nixpkgs.nixlore.dev>
+In-Reply-To: <335282@nixpkgs.nixlore.dev>
+References: <335282@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335496#issuecomment-2295345160
-X-GitHub-Login: github-actions
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335282#issuecomment-2295348590
+X-GitHub-Login: afh
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Successfully created backport PR for `release-24.05`:
-- #335654
+Result of `nixpkgs-review pr 335282` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  1 package built:
+
+- meteor-git

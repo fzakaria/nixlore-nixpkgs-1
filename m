@@ -1,70 +1,74 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] nixos/services.gonic: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:42:06 +0000
-Message-ID: <335623.patch.496d11787dd7@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] nixos/services.goxlr-utility: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:42:07 +0000
+Message-ID: <335623.patch.dfd031a486d3@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/496d11787dd7c89a5c35ea010d262908b249a340
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/dfd031a486d37a801105c62dbb5e0eecd0b0f9b6
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/audio/gonic.nix | 15 ++++++---------
- 1 file changed, 6 insertions(+), 9 deletions(-)
+ .../modules/services/audio/goxlr-utility.nix  | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/services/audio/gonic.nix b/nixos/modules/services/audio/gonic.nix
-index 15a35571acba..5f55f776bf8b 100644
---- a/nixos/modules/services/audio/gonic.nix
-+++ b/nixos/modules/services/audio/gonic.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/services/audio/goxlr-utility.nix b/nixos/modules/services/audio/goxlr-utility.nix
+index 00aaa77a24d5..bd8f285d6739 100644
+--- a/nixos/modules/services/audio/goxlr-utility.nix
++++ b/nixos/modules/services/audio/goxlr-utility.nix
+@@ -1,25 +1,22 @@
  { config, lib, pkgs, ... }:
 -
--with lib;
--
  let
-   cfg = config.services.gonic;
-   settingsFormat = pkgs.formats.keyValue {
-@@ -13,11 +10,11 @@ in
+   cfg = config.services.goxlr-utility;
+ in
+-
+-with lib;
+ {
+ 
    options = {
-     services.gonic = {
+     services.goxlr-utility = {
+-      enable = mkOption {
++      enable = lib.mkOption {
+         default = false;
+-        type = types.bool;
++        type = lib.types.bool;
+         description = ''
+           Whether to enable goxlr-utility for controlling your TC-Helicon GoXLR or GoXLR Mini
+         '';
+       };
+-      package = mkPackageOption pkgs "goxlr-utility" { };
+-      autoStart.xdg = mkOption {
++      package = lib.mkPackageOption pkgs "goxlr-utility" { };
++      autoStart.xdg = lib.mkOption {
+         default = true;
+-        type = with types; bool;
++        type = with lib.types; bool;
+         description = ''
+           Start the daemon automatically using XDG autostart.
+           Sets `xdg.autostart.enable = true` if not already enabled.
+@@ -44,16 +41,16 @@ with lib;
+         '';
+       };
+     in
+-    mkIf config.services.goxlr-utility.enable {
++    lib.mkIf config.services.goxlr-utility.enable {
+       services.udev.packages = [ cfg.package ];
  
--      enable = mkEnableOption "Gonic music server";
-+      enable = lib.mkEnableOption "Gonic music server";
- 
--      settings = mkOption rec {
-+      settings = lib.mkOption rec {
-         type = settingsFormat.type;
--        apply = recursiveUpdate default;
-+        apply = lib.recursiveUpdate default;
-         default = {
-           listen-addr = "127.0.0.1:4747";
-           cache-path = "/var/cache/gonic";
-@@ -36,7 +33,7 @@ in
+-      xdg.autostart.enable = mkIf cfg.autoStart.xdg true;
+-      environment.systemPackages = mkIf cfg.autoStart.xdg
++      xdg.autostart.enable = lib.mkIf cfg.autoStart.xdg true;
++      environment.systemPackages = lib.mkIf cfg.autoStart.xdg
+         [
+           cfg.package
+           goxlr-autostart
+         ];
      };
-   };
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     systemd.services.gonic = {
-       description = "Gonic Media Server";
-       after = [ "network.target" ];
-@@ -45,7 +42,7 @@ in
-         ExecStart =
-           let
-             # these values are null by default but should not appear in the final config
--            filteredSettings = filterAttrs (n: v: !((n == "tls-cert" || n == "tls-key") && v == null)) cfg.settings;
-+            filteredSettings = lib.filterAttrs (n: v: !((n == "tls-cert" || n == "tls-key") && v == null)) cfg.settings;
-           in
-           "${pkgs.gonic}/bin/gonic -config-path ${settingsFormat.generate "gonic" filteredSettings}";
-         DynamicUser = true;
-@@ -89,5 +86,5 @@ in
-     };
-   };
- 
--  meta.maintainers = [ maintainers.autrimpo ];
-+  meta.maintainers = [ lib.maintainers.autrimpo ];
+-  meta.maintainers = with maintainers; [ errnoh ];
++  meta.maintainers = with lib.maintainers; [ errnoh ];
  }

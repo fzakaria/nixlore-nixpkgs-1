@@ -1,237 +1,244 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 034/100] nixos/services.duplicity: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:42:22 +0000
-Message-ID: <335623.patch.01218209dc20@nixpkgs.nixlore.dev>
+Subject: [PATCH 035/100] nixos/services.paperless: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:42:23 +0000
+Message-ID: <335623.patch.9540ed87477e@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/01218209dc20cfc9e56333f4a57c462b8639d346
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/9540ed87477e6603ef62b4748ecab203b6dabcc7
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/backup/duplicity.nix | 80 ++++++++++-----------
- 1 file changed, 39 insertions(+), 41 deletions(-)
+ nixos/modules/services/misc/paperless.nix | 82 +++++++++++------------
+ 1 file changed, 40 insertions(+), 42 deletions(-)
 
-diff --git a/nixos/modules/services/backup/duplicity.nix b/nixos/modules/services/backup/duplicity.nix
-index 46625ec5460e..d6927d63ca7a 100644
---- a/nixos/modules/services/backup/duplicity.nix
-+++ b/nixos/modules/services/backup/duplicity.nix
-@@ -1,30 +1,28 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/misc/paperless.nix b/nixos/modules/services/misc/paperless.nix
+index 3dfe3b87cae1..cbbd8b534504 100644
+--- a/nixos/modules/services/misc/paperless.nix
++++ b/nixos/modules/services/misc/paperless.nix
+@@ -1,6 +1,4 @@
+ { config, pkgs, lib, ... }:
 -
 -with lib;
  let
-   cfg = config.services.duplicity;
+   cfg = config.services.paperless;
  
-   stateDirectory = "/var/lib/duplicity";
- 
-   localTarget =
--    if hasPrefix "file://" cfg.targetUrl
--    then removePrefix "file://" cfg.targetUrl else null;
-+    if lib.hasPrefix "file://" cfg.targetUrl
-+    then lib.removePrefix "file://" cfg.targetUrl else null;
- 
+@@ -17,16 +15,16 @@ let
+     PAPERLESS_CONSUMPTION_DIR = cfg.consumptionDir;
+     PAPERLESS_THUMBNAIL_FONT_NAME = defaultFont;
+     GUNICORN_CMD_ARGS = "--bind=${cfg.address}:${toString cfg.port}";
+-  } // optionalAttrs (config.time.timeZone != null) {
++  } // lib.optionalAttrs (config.time.timeZone != null) {
+     PAPERLESS_TIME_ZONE = config.time.timeZone;
+-  } // optionalAttrs enableRedis {
++  } // lib.optionalAttrs enableRedis {
+     PAPERLESS_REDIS = "unix://${redisServer.unixSocket}";
+-  } // optionalAttrs (cfg.settings.PAPERLESS_ENABLE_NLTK or true) {
++  } // lib.optionalAttrs (cfg.settings.PAPERLESS_ENABLE_NLTK or true) {
+     PAPERLESS_NLTK_DIR = pkgs.symlinkJoin {
+       name = "paperless_ngx_nltk_data";
+       paths = cfg.package.nltkData;
+     };
+-  } // optionalAttrs (cfg.openMPThreadingWorkaround) {
++  } // lib.optionalAttrs (cfg.openMPThreadingWorkaround) {
+     OMP_NUM_THREADS = "1";
+   } // (lib.mapAttrs (_: s:
+     if (lib.isAttrs s || lib.isList s) then builtins.toJSON s
+@@ -53,7 +51,7 @@ let
+     CapabilityBoundingSet = "";
+     # ProtectClock adds DeviceAllow=char-rtc r
+     DeviceAllow = "";
+-    EnvironmentFile = mkIf (cfg.environmentFile != null) cfg.environmentFile;
++    EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
+     LockPersonality = true;
+     MemoryDenyWriteExecute = true;
+     NoNewPrivileges = true;
+@@ -80,22 +78,22 @@ let
+     RestrictNamespaces = true;
+     RestrictRealtime = true;
+     RestrictSUIDSGID = true;
+-    SupplementaryGroups = optional enableRedis redisServer.user;
++    SupplementaryGroups = lib.optional enableRedis redisServer.user;
+     SystemCallArchitectures = "native";
+     SystemCallFilter = [ "@system-service" "~@privileged @setuid @keyring" ];
+     UMask = "0066";
+   };
  in
  {
-   options.services.duplicity = {
--    enable = mkEnableOption "backups with duplicity";
-+    enable = lib.mkEnableOption "backups with duplicity";
+-  meta.maintainers = with maintainers; [ leona SuperSandro2000 erikarvstedt ];
++  meta.maintainers = with lib.maintainers; [ leona SuperSandro2000 erikarvstedt ];
  
--    root = mkOption {
--      type = types.path;
-+    root = lib.mkOption {
-+      type = lib.types.path;
-       default = "/";
+   imports = [
+-    (mkRenamedOptionModule [ "services" "paperless-ng" ] [ "services" "paperless" ])
+-    (mkRenamedOptionModule [ "services" "paperless" "extraConfig" ] [ "services" "paperless" "settings" ])
++    (lib.mkRenamedOptionModule [ "services" "paperless-ng" ] [ "services" "paperless" ])
++    (lib.mkRenamedOptionModule [ "services" "paperless" "extraConfig" ] [ "services" "paperless" "settings" ])
+   ];
+ 
+   options.services.paperless = {
+-    enable = mkOption {
++    enable = lib.mkOption {
+       type = lib.types.bool;
+       default = false;
        description = ''
-         Root directory to backup.
+@@ -110,34 +108,34 @@ in
        '';
      };
  
--    include = mkOption {
--      type = types.listOf types.str;
-+    include = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [ ];
-       example = [ "/home" ];
-       description = ''
-@@ -33,8 +31,8 @@ in
-       '';
-     };
- 
--    exclude = mkOption {
--      type = types.listOf types.str;
-+    exclude = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [ ];
-       description = ''
-         List of paths to exclude from backups. See the FILE SELECTION section in
-@@ -42,8 +40,8 @@ in
-       '';
-     };
- 
--    includeFileList = mkOption {
--      type = types.nullOr types.path;
-+    includeFileList = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
-       example = /path/to/fileList.txt;
-       description = ''
-@@ -53,8 +51,8 @@ in
-       '';
-     };
- 
--    excludeFileList = mkOption {
--      type = types.nullOr types.path;
-+    excludeFileList = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
-       example = /path/to/fileList.txt;
-       description = ''
-@@ -64,8 +62,8 @@ in
-       '';
-     };
- 
--    targetUrl = mkOption {
+-    dataDir = mkOption {
 -      type = types.str;
-+    targetUrl = lib.mkOption {
++    dataDir = lib.mkOption {
 +      type = lib.types.str;
-       example = "s3://host:port/prefix";
-       description = ''
-         Target url to backup to. See the URL FORMAT section in
-@@ -73,8 +71,8 @@ in
-       '';
+       default = "/var/lib/paperless";
+       description = "Directory to store the Paperless data.";
      };
  
--    secretFile = mkOption {
+-    mediaDir = mkOption {
+-      type = types.str;
++    mediaDir = lib.mkOption {
++      type = lib.types.str;
+       default = "${cfg.dataDir}/media";
+-      defaultText = literalExpression ''"''${dataDir}/media"'';
++      defaultText = lib.literalExpression ''"''${dataDir}/media"'';
+       description = "Directory to store the Paperless documents.";
+     };
+ 
+-    consumptionDir = mkOption {
+-      type = types.str;
++    consumptionDir = lib.mkOption {
++      type = lib.types.str;
+       default = "${cfg.dataDir}/consume";
+-      defaultText = literalExpression ''"''${dataDir}/consume"'';
++      defaultText = lib.literalExpression ''"''${dataDir}/consume"'';
+       description = "Directory from which new documents are imported.";
+     };
+ 
+-    consumptionDirIsPublic = mkOption {
+-      type = types.bool;
++    consumptionDirIsPublic = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = "Whether all users can write to the consumption dir.";
+     };
+ 
+-    passwordFile = mkOption {
 -      type = types.nullOr types.path;
-+    secretFile = lib.mkOption {
++    passwordFile = lib.mkOption {
 +      type = lib.types.nullOr lib.types.path;
        default = null;
+       example = "/run/keys/paperless-password";
        description = ''
-         Path of a file containing secrets (gpg passphrase, access key...) in
-@@ -88,8 +86,8 @@ in
+@@ -158,19 +156,19 @@ in
        '';
      };
  
--    frequency = mkOption {
--      type = types.nullOr types.str;
-+    frequency = lib.mkOption {
-+      type = lib.types.nullOr lib.types.str;
-       default = "daily";
-       description = ''
-         Run duplicity with the given frequency (see
-@@ -98,8 +96,8 @@ in
-       '';
-     };
- 
--    extraFlags = mkOption {
--      type = types.listOf types.str;
-+    extraFlags = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [ ];
-       example = [ "--backend-retry-delay" "100" ];
-       description = ''
-@@ -108,8 +106,8 @@ in
-       '';
-     };
- 
--    fullIfOlderThan = mkOption {
+-    address = mkOption {
 -      type = types.str;
-+    fullIfOlderThan = lib.mkOption {
++    address = lib.mkOption {
 +      type = lib.types.str;
-       default = "never";
-       example = "1M";
-       description = ''
-@@ -123,8 +121,8 @@ in
+       default = "localhost";
+       description = "Web interface address.";
      };
  
-     cleanup = {
--      maxAge = mkOption {
--        type = types.nullOr types.str;
-+      maxAge = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         example = "6M";
-         description = ''
-@@ -132,8 +130,8 @@ in
-           will not be deleted if backup sets newer than time depend on them.
-         '';
+-    port = mkOption {
+-      type = types.port;
++    port = lib.mkOption {
++      type = lib.types.port;
+       default = 28981;
+       description = "Web interface port.";
+     };
+ 
+-    settings = mkOption {
++    settings = lib.mkOption {
+       type = lib.types.submodule {
+         freeformType = with lib.types; attrsOf (let
+           typeList = [ bool float int str path package ];
+@@ -196,19 +194,19 @@ in
        };
--      maxFull = mkOption {
--        type = types.nullOr types.int;
-+      maxFull = lib.mkOption {
-+        type = lib.types.nullOr lib.types.int;
-         default = null;
-         example = 2;
-         description = ''
-@@ -142,8 +140,8 @@ in
-           associated incremental sets).
-         '';
+     };
+ 
+-    user = mkOption {
+-      type = types.str;
++    user = lib.mkOption {
++      type = lib.types.str;
+       default = defaultUser;
+       description = "User under which Paperless runs.";
+     };
+ 
+-    package = mkPackageOption pkgs "paperless-ngx" { } // {
++    package = lib.mkPackageOption pkgs "paperless-ngx" { } // {
+       apply = pkg: pkg.override {
+         tesseract5 = pkg.tesseract5.override {
+           # always enable detection modules
+           # tesseract fails to build when eng is not present
+           enableLanguages = if cfg.settings ? PAPERLESS_OCR_LANGUAGE then
+-            lists.unique (
++            lib.lists.unique (
+               [ "equ" "osd" "eng" ]
+               ++ lib.splitString "+" cfg.settings.PAPERLESS_OCR_LANGUAGE
+             )
+@@ -217,7 +215,7 @@ in
        };
--      maxIncr = mkOption {
--        type = types.nullOr types.int;
-+      maxIncr = lib.mkOption {
-+        type = lib.types.nullOr lib.types.int;
-         default = null;
-         example = 1;
-         description = ''
-@@ -155,7 +153,7 @@ in
+     };
+ 
+-    openMPThreadingWorkaround = mkEnableOption ''
++    openMPThreadingWorkaround = lib.mkEnableOption ''
+       a workaround for document classifier timeouts.
+ 
+       Paperless uses OpenBLAS via scikit-learn for document classification.
+@@ -229,10 +227,10 @@ in
+ 
+       This sets `OMP_NUM_THREADS` to `1` in order to mitigate the issue. See
+       https://github.com/NixOS/nixpkgs/issues/240591 for more information
+-    '' // mkOption { default = true; };
++    '' // lib.mkOption { default = true; };
+ 
+-    environmentFile = mkOption {
+-      type = types.nullOr lib.types.path;
++    environmentFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
+       default = null;
+       example = "/run/secrets/paperless";
+       description = ''
+@@ -250,8 +248,8 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
+-    services.redis.servers.paperless.enable = mkIf enableRedis true;
 +  config = lib.mkIf cfg.enable {
-     systemd = {
-       services.duplicity = {
-         description = "backup files with duplicity";
-@@ -164,8 +162,8 @@ in
++    services.redis.servers.paperless.enable = lib.mkIf enableRedis true;
  
-         script =
-           let
--            target = escapeShellArg cfg.targetUrl;
--            extra = escapeShellArgs ([ "--archive-dir" stateDirectory ] ++ cfg.extraFlags);
-+            target = lib.escapeShellArg cfg.targetUrl;
-+            extra = lib.escapeShellArgs ([ "--archive-dir" stateDirectory ] ++ cfg.extraFlags);
-             dup = "${pkgs.duplicity}/bin/duplicity";
-           in
-           ''
-@@ -178,8 +176,8 @@ in
-               [ cfg.root cfg.targetUrl ]
-               ++ lib.optionals (cfg.includeFileList != null) [ "--include-filelist" cfg.includeFileList ]
-               ++ lib.optionals (cfg.excludeFileList != null) [ "--exclude-filelist" cfg.excludeFileList ]
--              ++ concatMap (p: [ "--include" p ]) cfg.include
--              ++ concatMap (p: [ "--exclude" p ]) cfg.exclude
-+              ++ lib.concatMap (p: [ "--include" p ]) cfg.include
-+              ++ lib.concatMap (p: [ "--exclude" p ]) cfg.exclude
-               ++ (lib.optionals (cfg.fullIfOlderThan != "never" && cfg.fullIfOlderThan != "always") [ "--full-if-older-than" cfg.fullIfOlderThan ])
-               )} ${extra}
-           '';
-@@ -188,19 +186,19 @@ in
-           ProtectSystem = "strict";
-           ProtectHome = "read-only";
-           StateDirectory = baseNameOf stateDirectory;
--        } // optionalAttrs (localTarget != null) {
-+        } // lib.optionalAttrs (localTarget != null) {
-           ReadWritePaths = localTarget;
--        } // optionalAttrs (cfg.secretFile != null) {
-+        } // lib.optionalAttrs (cfg.secretFile != null) {
-           EnvironmentFile = cfg.secretFile;
-         };
--      } // optionalAttrs (cfg.frequency != null) {
-+      } // lib.optionalAttrs (cfg.frequency != null) {
-         startAt = cfg.frequency;
-       };
- 
--      tmpfiles.rules = optional (localTarget != null) "d ${localTarget} 0700 root root -";
-+      tmpfiles.rules = lib.optional (localTarget != null) "d ${localTarget} 0700 root root -";
+     systemd.slices.system-paperless = {
+       description = "Paperless Document Management System Slice";
+@@ -308,7 +306,7 @@ in
+           echo ${cfg.package.version} > "$versionFile"
+         fi
+       ''
+-      + optionalString (cfg.passwordFile != null) ''
++      + lib.optionalString (cfg.passwordFile != null) ''
+         export PAPERLESS_ADMIN_USER="''${PAPERLESS_ADMIN_USER:-admin}"
+         PAPERLESS_ADMIN_PASSWORD=$(cat "$CREDENTIALS_DIRECTORY/PAPERLESS_ADMIN_PASSWORD")
+         export PAPERLESS_ADMIN_PASSWORD
+@@ -320,7 +318,7 @@ in
+           echo "$superuserState" > "$superuserStateFile"
+         fi
+       '';
+-    } // optionalAttrs enableRedis {
++    } // lib.optionalAttrs enableRedis {
+       after = [ "redis-paperless.service" ];
      };
  
--    assertions = singleton {
-+    assertions = lib.singleton {
-       # Duplicity will fail if the last file selection option is an include. It
-       # is not always possible to detect but this simple case can be caught.
-       assertion = cfg.include != [ ] -> cfg.exclude != [ ] || cfg.extraFlags != [ ];
+@@ -401,7 +399,7 @@ in
+       unitConfig.JoinsNamespaceOf = "paperless-task-queue.service";
+     };
+ 
+-    users = optionalAttrs (cfg.user == defaultUser) {
++    users = lib.optionalAttrs (cfg.user == defaultUser) {
+       users.${defaultUser} = {
+         group = defaultUser;
+         uid = config.ids.uids.paperless;

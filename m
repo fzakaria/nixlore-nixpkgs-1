@@ -1,43 +1,17 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "sifmelcara" <sifmelcara@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] python312Packages.fastapi: 0.112.0 -> 0.112.1
-Date: Sun, 18 Aug 2024 08:46:43 +0000
-Message-ID: <335549.patch.9d9af0d7bb38@nixpkgs.nixlore.dev>
-In-Reply-To: <335549@nixpkgs.nixlore.dev>
-References: <335549@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] nixos/streamcontroller: init, streamcontroller: init at 1.5.0-beta.6-unstable-2024-08-13, pythonPackages.usb-monitor: init at 1.21
+Date: Sun, 18 Aug 2024 08:46:50 +0000
+Message-ID: <335545.c2295181217@nixpkgs.nixlore.dev>
+In-Reply-To: <335545@nixpkgs.nixlore.dev>
+References: <335545@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335549/commits/9d9af0d7bb38e30f99de0f009978226e294b2b81
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335545#issuecomment-2295181217
+X-GitHub-Login: sifmelcara
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Diff: https://github.com/tiangolo/fastapi/compare/refs/tags/0.112.0...0.112.1
+@ebdavison @coreyoconnor @ciferkey @ulrikstrid would you mind to help test this PR?
 
-Changelog: https://github.com/tiangolo/fastapi/releases/tag/0.112.1
----
- pkgs/development/python-modules/fastapi/default.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/development/python-modules/fastapi/default.nix b/pkgs/development/python-modules/fastapi/default.nix
-index f4e5b5cb513f..11a08634de56 100644
---- a/pkgs/development/python-modules/fastapi/default.nix
-+++ b/pkgs/development/python-modules/fastapi/default.nix
-@@ -39,7 +39,7 @@
- 
- buildPythonPackage rec {
-   pname = "fastapi";
--  version = "0.112.0";
-+  version = "0.112.1";
-   pyproject = true;
- 
-   disabled = pythonOlder "3.7";
-@@ -48,7 +48,7 @@ buildPythonPackage rec {
-     owner = "tiangolo";
-     repo = "fastapi";
-     rev = "refs/tags/${version}";
--    hash = "sha256-M09yte0BGC5w3AZSwDUr9qKUrotqVklO8mwyms9B95Y=";
-+    hash = "sha256-79WFBu3um1/OFI4Yf4Eav1mvyFXmJbqEg0P5WhjqVBM=";
-   };
- 
-   build-system = [ pdm-backend ];
+To test this PR, please set `streamdeck-ui.enable = false;` (or remove it), and add `streamcontroller.enable = true;` instead. The program's name is `streamcontroller`, a `.desktop` entry is also available for launching from GUI.

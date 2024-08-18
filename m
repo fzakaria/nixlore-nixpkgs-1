@@ -1,26 +1,39 @@
-From: "kirillrdy" <kirillrdy@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc11: update darwin support patch to 11.5.0
-Date: Sun, 18 Aug 2024 09:20:11 +0000
-Message-ID: <335554.c2295190926@nixpkgs.nixlore.dev>
-In-Reply-To: <335554@nixpkgs.nixlore.dev>
-References: <335554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cvxpy: 1.5.2 -> 1.5.3
+Date: Sun, 18 Aug 2024 09:31:39 +0000
+Message-ID: <335544.c2295194438@nixpkgs.nixlore.dev>
+In-Reply-To: <335544@nixpkgs.nixlore.dev>
+References: <335544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335554#issuecomment-2295190926
-X-GitHub-Login: kirillrdy
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335544#issuecomment-2295194438
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-re breakage
+Result of `nixpkgs-review pr 335544` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-on master x86_64-darwin builds for me 
-```
-uname -a
-Darwin admins-iMac-Pro.local 22.6.0 Darwin Kernel Version 22.6.0: Mon Apr 22 20:54:28 PDT 2024; root:xnu-8796.141.3.705.2~1/RELEASE_X86_64 x86_64
-admins-iMac-Pro:nixpkgs admin$ nix-build -A gcc11
-/nix/store/mwayysnr1af7lg8snb9q48z0vb2a0inx-gcc-wrapper-11.5.0
+  2 packages marked as broken and skipped:
 
-```
+- python311Packages.bambi
+- python311Packages.bambi.dist
 
-@gen740 can you provide more info re failure ? and if this PR fixes issue
+  16 packages built:
+
+- python311Packages.blackjax
+- python311Packages.blackjax.dist
+- python311Packages.cvxpy
+- python311Packages.cvxpy.dist
+- python311Packages.jaxopt
+- python311Packages.jaxopt.dist
+- python311Packages.qutip
+- python311Packages.qutip.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.cvxpy
+- python312Packages.cvxpy.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.qutip
+- python312Packages.qutip.dist

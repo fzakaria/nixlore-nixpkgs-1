@@ -1,193 +1,171 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 046/100] nixos/services.rippleDataApi: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:42:34 +0000
-Message-ID: <335623.patch.0280cad9996e@nixpkgs.nixlore.dev>
+Subject: [PATCH 047/100] nixos/services.rkvm: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:42:35 +0000
+Message-ID: <335623.patch.724f15d7d878@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/0280cad9996e9075641bedb74b215443628fad6c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/724f15d7d8789f32db3cca985c554bf0fe655569
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/misc/ripple-data-api.nix | 79 +++++++++----------
- 1 file changed, 38 insertions(+), 41 deletions(-)
+ nixos/modules/services/misc/rkvm.nix | 60 ++++++++++++++--------------
+ 1 file changed, 29 insertions(+), 31 deletions(-)
 
-diff --git a/nixos/modules/services/misc/ripple-data-api.nix b/nixos/modules/services/misc/ripple-data-api.nix
-index a699ce95cf0e..e01e891c95a8 100644
---- a/nixos/modules/services/misc/ripple-data-api.nix
-+++ b/nixos/modules/services/misc/ripple-data-api.nix
-@@ -1,7 +1,4 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/misc/rkvm.nix b/nixos/modules/services/misc/rkvm.nix
+index ac747253635e..805b2923bb0f 100644
+--- a/nixos/modules/services/misc/rkvm.nix
++++ b/nixos/modules/services/misc/rkvm.nix
+@@ -1,6 +1,4 @@
+ { options, config, pkgs, lib, ... }:
 -
 -with lib;
--
  let
-   cfg = config.services.rippleDataApi;
+   opt = options.services.rkvm;
+   cfg = config.services.rkvm;
+@@ -10,35 +8,35 @@ in
+   meta.maintainers = [ ];
  
-@@ -23,8 +20,8 @@ let
- 
-   db_config = builtins.toJSON {
-     production = {
--      username = optional (cfg.couchdb.pass != "") cfg.couchdb.user;
--      password = optional (cfg.couchdb.pass != "") cfg.couchdb.pass;
-+      username = lib.optional (cfg.couchdb.pass != "") cfg.couchdb.user;
-+      password = lib.optional (cfg.couchdb.pass != "") cfg.couchdb.pass;
-       host = cfg.couchdb.host;
-       port = cfg.couchdb.port;
-       database = cfg.couchdb.db;
-@@ -35,105 +32,105 @@ let
- in {
-   options = {
-     services.rippleDataApi = {
--      enable = mkEnableOption "ripple data api";
-+      enable = lib.mkEnableOption "ripple data api";
- 
--      port = mkOption {
-+      port = lib.mkOption {
-         description = "Ripple data api port";
-         default = 5993;
--        type = types.port;
-+        type = lib.types.port;
-       };
- 
--      importMode = mkOption {
-+      importMode = lib.mkOption {
-         description = "Ripple data api import mode.";
-         default = "liveOnly";
--        type = types.enum ["live" "liveOnly"];
-+        type = lib.types.enum ["live" "liveOnly"];
-       };
- 
--      minLedger = mkOption {
-+      minLedger = lib.mkOption {
-         description = "Ripple data api minimal ledger to fetch.";
-         default = null;
--        type = types.nullOr types.int;
-+        type = lib.types.nullOr lib.types.int;
-       };
- 
--      maxLedger = mkOption {
-+      maxLedger = lib.mkOption {
-         description = "Ripple data api maximal ledger to fetch.";
-         default = null;
--        type = types.nullOr types.int;
-+        type = lib.types.nullOr lib.types.int;
-       };
- 
-       redis = {
--        enable = mkOption {
-+        enable = lib.mkOption {
-           description = "Whether to enable caching of ripple data to redis.";
-           default = true;
--          type = types.bool;
-+          type = lib.types.bool;
-         };
- 
--        host = mkOption {
-+        host = lib.mkOption {
-           description = "Ripple data api redis host.";
-           default = "localhost";
--          type = types.str;
-+          type = lib.types.str;
-         };
- 
--        port = mkOption {
-+        port = lib.mkOption {
-           description = "Ripple data api redis port.";
-           default = 5984;
--          type = types.port;
-+          type = lib.types.port;
-         };
-       };
- 
-       couchdb = {
--        host = mkOption {
-+        host = lib.mkOption {
-           description = "Ripple data api couchdb host.";
-           default = "localhost";
--          type = types.str;
-+          type = lib.types.str;
-         };
- 
--        port = mkOption {
-+        port = lib.mkOption {
-           description = "Ripple data api couchdb port.";
-           default = 5984;
--          type = types.port;
-+          type = lib.types.port;
-         };
- 
--        db = mkOption {
-+        db = lib.mkOption {
-           description = "Ripple data api couchdb database.";
-           default = "rippled";
--          type = types.str;
-+          type = lib.types.str;
-         };
- 
--        user = mkOption {
-+        user = lib.mkOption {
-           description = "Ripple data api couchdb username.";
-           default = "rippled";
--          type = types.str;
-+          type = lib.types.str;
-         };
- 
--        pass = mkOption {
-+        pass = lib.mkOption {
-           description = "Ripple data api couchdb password.";
-           default = "";
--          type = types.str;
-+          type = lib.types.str;
-         };
- 
--        create = mkOption {
-+        create = lib.mkOption {
-           description = "Whether to create couchdb database needed by ripple data api.";
--          type = types.bool;
-+          type = lib.types.bool;
-           default = true;
-         };
-       };
- 
--      rippleds = mkOption {
-+      rippleds = lib.mkOption {
-         description = "List of rippleds to be used by ripple data api.";
-         default = [
-           "http://s_east.ripple.com:51234"
-           "http://s_west.ripple.com:51234"
-         ];
--        type = types.listOf types.str;
-+        type = lib.types.listOf lib.types.str;
-       };
+   options.services.rkvm = {
+-    enable = mkOption {
++    enable = lib.mkOption {
+       default = cfg.server.enable || cfg.client.enable;
+-      defaultText = literalExpression "config.${opt.server.enable} || config.${opt.client.enable}";
+-      type = types.bool;
++      defaultText = lib.literalExpression "config.${opt.server.enable} || config.${opt.client.enable}";
++      type = lib.types.bool;
+       description = ''
+         Whether to enable rkvm, a Virtual KVM switch for Linux machines.
+       '';
      };
+ 
+-    package = mkPackageOption pkgs "rkvm" { };
++    package = lib.mkPackageOption pkgs "rkvm" { };
+ 
+     server = {
+-      enable = mkEnableOption "the rkvm server daemon (input transmitter)";
++      enable = lib.mkEnableOption "the rkvm server daemon (input transmitter)";
+ 
+-      settings = mkOption {
+-        type = types.submodule
++      settings = lib.mkOption {
++        type = lib.types.submodule
+           {
+             freeformType = toml.type;
+             options = {
+-              listen = mkOption {
+-                type = types.str;
++              listen = lib.mkOption {
++                type = lib.types.str;
+                 default = "0.0.0.0:5258";
+                 description = ''
+                   An internet socket address to listen on, either IPv4 or IPv6.
+                 '';
+               };
+ 
+-              switch-keys = mkOption {
+-                type = types.listOf types.str;
++              switch-keys = lib.mkOption {
++                type = lib.types.listOf lib.types.str;
+                 default = [ "left-alt" "left-ctrl" ];
+                 description = ''
+                   A key list specifying a host switch combination.
+@@ -47,8 +45,8 @@ in
+                 '';
+               };
+ 
+-              certificate = mkOption {
+-                type = types.path;
++              certificate = lib.mkOption {
++                type = lib.types.path;
+                 default = "/etc/rkvm/certificate.pem";
+                 description = ''
+                   TLS certificate path.
+@@ -59,8 +57,8 @@ in
+                 '';
+               };
+ 
+-              key = mkOption {
+-                type = types.path;
++              key = lib.mkOption {
++                type = lib.types.path;
+                 default = "/etc/rkvm/key.pem";
+                 description = ''
+                   TLS key path.
+@@ -71,8 +69,8 @@ in
+                 '';
+               };
+ 
+-              password = mkOption {
+-                type = types.str;
++              password = lib.mkOption {
++                type = lib.types.str;
+                 description = ''
+                   Shared secret token to authenticate the client.
+                   Make sure this matches your client's config.
+@@ -87,23 +85,23 @@ in
+     };
+ 
+     client = {
+-      enable = mkEnableOption "the rkvm client daemon (input receiver)";
++      enable = lib.mkEnableOption "the rkvm client daemon (input receiver)";
+ 
+-      settings = mkOption {
+-        type = types.submodule
++      settings = lib.mkOption {
++        type = lib.types.submodule
+           {
+             freeformType = toml.type;
+             options = {
+-              server = mkOption {
+-                type = types.str;
++              server = lib.mkOption {
++                type = lib.types.str;
+                 example = "192.168.0.123:5258";
+                 description = ''
+                   An RKVM server's internet socket address, either IPv4 or IPv6.
+                 '';
+               };
+ 
+-              certificate = mkOption {
+-                type = types.path;
++              certificate = lib.mkOption {
++                type = lib.types.path;
+                 default = "/etc/rkvm/certificate.pem";
+                 description = ''
+                   TLS ceritficate path.
+@@ -114,8 +112,8 @@ in
+                 '';
+               };
+ 
+-              password = mkOption {
+-                type = types.str;
++              password = lib.mkOption {
++                type = lib.types.str;
+                 description = ''
+                   Shared secret token to authenticate the client.
+                   Make sure this matches your server's config.
+@@ -131,7 +129,7 @@ in
+ 
    };
  
--  config = mkIf (cfg.enable) {
--    services.couchdb.enable = mkDefault true;
--    services.couchdb.bindAddress = mkDefault "0.0.0.0";
--    services.redis.enable = mkDefault true;
-+  config = lib.mkIf (cfg.enable) {
-+    services.couchdb.enable = lib.mkDefault true;
-+    services.couchdb.bindAddress = lib.mkDefault "0.0.0.0";
-+    services.redis.enable = lib.mkDefault true;
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     environment.systemPackages = [ cfg.package ];
  
-     systemd.services.ripple-data-api = {
-       after = [ "couchdb.service" "redis.service" "ripple-data-api-importer.service" ];
-@@ -176,9 +173,9 @@ in {
-         User = "ripple-data-api";
+     systemd.services =
+@@ -156,8 +154,8 @@ in
+         };
+       in
+       {
+-        rkvm-server = mkIf cfg.server.enable (mkBase "server");
+-        rkvm-client = mkIf cfg.client.enable (mkBase "client");
++        rkvm-server = lib.mkIf cfg.server.enable (mkBase "server");
++        rkvm-client = lib.mkIf cfg.client.enable (mkBase "client");
        };
+   };
  
--      preStart = mkMerge [
--        (mkIf (cfg.couchdb.create) ''
--          HOST="http://${optionalString (cfg.couchdb.pass != "") "${cfg.couchdb.user}:${cfg.couchdb.pass}@"}${cfg.couchdb.host}:${toString cfg.couchdb.port}"
-+      preStart = lib.mkMerge [
-+        (lib.mkIf (cfg.couchdb.create) ''
-+          HOST="http://${lib.optionalString (cfg.couchdb.pass != "") "${cfg.couchdb.user}:${cfg.couchdb.pass}@"}${cfg.couchdb.host}:${toString cfg.couchdb.port}"
-           curl -X PUT $HOST/${cfg.couchdb.db} || true
-         '')
-         "${pkgs.ripple-data-api}/bin/update-views"

@@ -1,33 +1,44 @@
-From: "mangoiv" <contact@mangoiv.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] wire-desktop: add ozone platform hint for wayland
-Date: Sun, 18 Aug 2024 13:48:11 +0000
-Message-ID: <335608.patch.2a1b95d6e33a@nixpkgs.nixlore.dev>
-In-Reply-To: <335608@nixpkgs.nixlore.dev>
-References: <335608@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] beidconnect: init at 2.10
+Date: Sun, 18 Aug 2024 13:48:17 +0000
+Message-ID: <335607.rc1720982016@nixpkgs.nixlore.dev>
+In-Reply-To: <335607.patch.3b4f6ef9686d@nixpkgs.nixlore.dev>
+References: <335607@nixpkgs.nixlore.dev> <335607.patch.3b4f6ef9686d@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335608/commits/2a1b95d6e33a869d52889154b6a814bc5b2e5cd9
-X-GitHub-Login: MangoIV
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335607#discussion_r1720982016
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- .../networking/instant-messengers/wire-desktop/default.nix    | 4 ++++
- 1 file changed, 4 insertions(+)
+> diff --git a/pkgs/by-name/be/beidconnect/package.nix b/pkgs/by-name/be/beidconnect/package.nix
+> @@ -0,0 +1,77 @@
+> [...]
+> +  ];
+> +
+> +  outputs = [ "out" ];
+> +  strictDeps = true;
+> +
+> +  buildPhase = ''
+> +    make -j $(nproc) -C linux CFLAGS='-g -O2' CXXFLAGS='-g -O2'
+> +  '';
 
-diff --git a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-index 9b595f9ba191..9d41b0455a72 100644
---- a/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-+++ b/pkgs/applications/networking/instant-messengers/wire-desktop/default.nix
-@@ -136,6 +136,10 @@ let
-       libdbusmenu
-     ];
- 
-+    preFixup = ''
-+      gappsWrapperArgs+=(--add-flags "\''${NIXOS_OZONE_WL:+\''${WAYLAND_DISPLAY:+--ozone-platform-hint=auto --ozone-platform=wayland --enable-features=WaylandWindowDecorations}}")
-+    '';
-+
-     postFixup = ''
-       makeWrapper $out/opt/Wire/wire-desktop $out/bin/wire-desktop \
-         "''${gappsWrapperArgs[@]}"
+This can just be
+
+```suggestion
+  makeFlags = [
+    "-C"
+    "linux"
+  ];
+```
+
+or
+
+```suggestion
+  sourceRoot = "${finalAttrs.src.name}/linux";
+```
+
+which would make the default `installPhase` work too.
+
+The build environment already handles `-j` and opt‐in debug flags, and the upstream `Makefile` passes `-O2`.

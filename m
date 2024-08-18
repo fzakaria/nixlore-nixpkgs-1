@@ -1,15 +1,17 @@
 From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] cargo-dist: 0.19.1 -> 0.21.0
-Date: Sun, 18 Aug 2024 13:50:17 +0000
-Message-ID: <335012.merged.1723989017@nixpkgs.nixlore.dev>
-In-Reply-To: <335012@nixpkgs.nixlore.dev>
-References: <335012@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] credhub-cli: 2.9.35 -> 2.9.36
+Date: Sun, 18 Aug 2024 13:51:28 +0000
+Message-ID: <334989.r2244319304@nixpkgs.nixlore.dev>
+In-Reply-To: <334989@nixpkgs.nixlore.dev>
+References: <334989@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335012
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334989#pullrequestreview-2244319304
 X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 91f18ea72432f45a3e7acacbd8a5291de444fd29.
+Approved.
+
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

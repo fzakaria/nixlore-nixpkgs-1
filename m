@@ -1,180 +1,268 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] nixos/services.gitolite: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:34:54 +0000
-Message-ID: <335631.patch.691cc4462a67@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] nixos/services.gogs: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:34:55 +0000
+Message-ID: <335631.patch.d70aff48047e@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/691cc4462a6783c553956eb15730f7fb97967246
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/d70aff48047ecf5743cbb5bbc2eab06cfafe7834
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/gitolite.nix | 57 +++++++++++-------------
- 1 file changed, 27 insertions(+), 30 deletions(-)
+ nixos/modules/services/misc/gogs.nix | 103 +++++++++++++--------------
+ 1 file changed, 50 insertions(+), 53 deletions(-)
 
-diff --git a/nixos/modules/services/misc/gitolite.nix b/nixos/modules/services/misc/gitolite.nix
-index 89f72c046755..779a9ac9929d 100644
---- a/nixos/modules/services/misc/gitolite.nix
-+++ b/nixos/modules/services/misc/gitolite.nix
+diff --git a/nixos/modules/services/misc/gogs.nix b/nixos/modules/services/misc/gogs.nix
+index e4e23d597237..a2c1ad0779e1 100644
+--- a/nixos/modules/services/misc/gogs.nix
++++ b/nixos/modules/services/misc/gogs.nix
 @@ -1,7 +1,4 @@
- { config, lib, pkgs, ... }:
+ { config, lib, options, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.gitolite;
-   # Use writeTextDir to not leak Nix store hash into file name
-@@ -11,8 +8,8 @@ in
+   cfg = config.services.gogs;
+   opt = options.services.gogs;
+@@ -29,7 +26,7 @@ let
+ 
+     [session]
+     COOKIE_NAME = session
+-    COOKIE_SECURE = ${boolToString cfg.cookieSecure}
++    COOKIE_SECURE = ${lib.boolToString cfg.cookieSecure}
+ 
+     [security]
+     SECRET_KEY = #secretkey#
+@@ -45,70 +42,70 @@ in
  {
    options = {
-     services.gitolite = {
+     services.gogs = {
 -      enable = mkOption {
--        type = types.bool;
 +      enable = lib.mkOption {
-+        type = lib.types.bool;
          default = false;
-         description = ''
-           Enable gitolite management under the
-@@ -22,8 +19,8 @@ in
-         '';
-       };
- 
--      dataDir = mkOption {
--        type = types.str;
-+      dataDir = lib.mkOption {
-+        type = lib.types.str;
-         default = "/var/lib/gitolite";
-         description = ''
-           The gitolite home directory used to store all repositories. If left as the default value
-@@ -33,8 +30,8 @@ in
-         '';
-       };
- 
--      adminPubkey = mkOption {
--        type = types.str;
-+      adminPubkey = lib.mkOption {
-+        type = lib.types.str;
-         description = ''
-           Initial administrative public key for Gitolite. This should
-           be an SSH Public Key. Note that this key will only be used
-@@ -43,8 +40,8 @@ in
-         '';
-       };
- 
--      enableGitAnnex = mkOption {
 -        type = types.bool;
-+      enableGitAnnex = lib.mkOption {
 +        type = lib.types.bool;
+         description = "Enable Go Git Service.";
+       };
+ 
+-      useWizard = mkOption {
++      useWizard = lib.mkOption {
          default = false;
-         description = ''
-           Enable git-annex support. Uses the `extraGitoliteRc` option
-@@ -52,18 +49,18 @@ in
-         '';
+-        type = types.bool;
++        type = lib.types.bool;
+         description = "Do not generate a configuration and use Gogs' installation wizard instead. The first registered user will be administrator.";
        };
  
--      commonHooks = mkOption {
--        type = types.listOf types.path;
-+      commonHooks = lib.mkOption {
-+        type = lib.types.listOf lib.types.path;
-         default = [];
-         description = ''
-           A list of custom git hooks that get copied to `~/.gitolite/hooks/common`.
-         '';
-       };
- 
--      extraGitoliteRc = mkOption {
--        type = types.lines;
-+      extraGitoliteRc = lib.mkOption {
-+        type = lib.types.lines;
-         default = "";
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           '''
-             $RC{UMASK} = 0027;
-             $RC{SITE_INFO} = 'This is our private repository host';
-@@ -93,24 +90,24 @@ in
-         '';
+-      stateDir = mkOption {
++      stateDir = lib.mkOption {
+         default = "/var/lib/gogs";
+-        type = types.str;
++        type = lib.types.str;
+         description = "Gogs data directory.";
        };
  
 -      user = mkOption {
 -        type = types.str;
 +      user = lib.mkOption {
 +        type = lib.types.str;
-         default = "gitolite";
-         description = ''
-           Gitolite user account. This is the username of the gitolite endpoint.
-         '';
-       };
- 
--      description = mkOption {
--        type = types.str;
-+      description = lib.mkOption {
-+        type = lib.types.str;
-         default = "Gitolite user";
-         description = ''
-           Gitolite user account's description.
-         '';
+         default = "gogs";
+         description = "User account under which Gogs runs.";
        };
  
 -      group = mkOption {
 -        type = types.str;
 +      group = lib.mkOption {
 +        type = lib.types.str;
-         default = "gitolite";
+         default = "gogs";
+         description = "Group account under which Gogs runs.";
+       };
+ 
+       database = {
+-        type = mkOption {
+-          type = types.enum [ "sqlite3" "mysql" "postgres" ];
++        type = lib.mkOption {
++          type = lib.types.enum [ "sqlite3" "mysql" "postgres" ];
+           example = "mysql";
+           default = "sqlite3";
+           description = "Database engine to use.";
+         };
+ 
+-        host = mkOption {
+-          type = types.str;
++        host = lib.mkOption {
++          type = lib.types.str;
+           default = "127.0.0.1";
+           description = "Database host address.";
+         };
+ 
+-        port = mkOption {
+-          type = types.port;
++        port = lib.mkOption {
++          type = lib.types.port;
+           default = 3306;
+           description = "Database host port.";
+         };
+ 
+-        name = mkOption {
+-          type = types.str;
++        name = lib.mkOption {
++          type = lib.types.str;
+           default = "gogs";
+           description = "Database name.";
+         };
+ 
+-        user = mkOption {
+-          type = types.str;
++        user = lib.mkOption {
++          type = lib.types.str;
+           default = "gogs";
+           description = "Database user.";
+         };
+ 
+-        password = mkOption {
+-          type = types.str;
++        password = lib.mkOption {
++          type = lib.types.str;
+           default = "";
+           description = ''
+             The password corresponding to {option}`database.user`.
+@@ -117,8 +114,8 @@ in
+           '';
+         };
+ 
+-        passwordFile = mkOption {
+-          type = types.nullOr types.path;
++        passwordFile = lib.mkOption {
++          type = lib.types.nullOr lib.types.path;
+           default = null;
+           example = "/run/keys/gogs-dbpassword";
+           description = ''
+@@ -127,53 +124,53 @@ in
+           '';
+         };
+ 
+-        path = mkOption {
+-          type = types.str;
++        path = lib.mkOption {
++          type = lib.types.str;
+           default = "${cfg.stateDir}/data/gogs.db";
+-          defaultText = literalExpression ''"''${config.${opt.stateDir}}/data/gogs.db"'';
++          defaultText = lib.literalExpression ''"''${config.${opt.stateDir}}/data/gogs.db"'';
+           description = "Path to the sqlite3 database file.";
+         };
+       };
+ 
+-      appName = mkOption {
+-        type = types.str;
++      appName = lib.mkOption {
++        type = lib.types.str;
+         default = "Gogs: Go Git Service";
+         description = "Application name.";
+       };
+ 
+-      repositoryRoot = mkOption {
+-        type = types.str;
++      repositoryRoot = lib.mkOption {
++        type = lib.types.str;
+         default = "${cfg.stateDir}/repositories";
+-        defaultText = literalExpression ''"''${config.${opt.stateDir}}/repositories"'';
++        defaultText = lib.literalExpression ''"''${config.${opt.stateDir}}/repositories"'';
+         description = "Path to the git repositories.";
+       };
+ 
+-      domain = mkOption {
+-        type = types.str;
++      domain = lib.mkOption {
++        type = lib.types.str;
+         default = "localhost";
+         description = "Domain name of your server.";
+       };
+ 
+-      rootUrl = mkOption {
+-        type = types.str;
++      rootUrl = lib.mkOption {
++        type = lib.types.str;
+         default = "http://localhost:3000/";
+         description = "Full public URL of Gogs server.";
+       };
+ 
+-      httpAddress = mkOption {
+-        type = types.str;
++      httpAddress = lib.mkOption {
++        type = lib.types.str;
+         default = "0.0.0.0";
+         description = "HTTP listen address.";
+       };
+ 
+-      httpPort = mkOption {
+-        type = types.port;
++      httpPort = lib.mkOption {
++        type = lib.types.port;
+         default = 3000;
+         description = "HTTP listen port.";
+       };
+ 
+-      cookieSecure = mkOption {
+-        type = types.bool;
++      cookieSecure = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
          description = ''
-           Primary group of the Gitolite user account.
-@@ -119,7 +116,7 @@ in
+           Marks session cookies as "secure" as a hint for browsers to only send
+@@ -181,15 +178,15 @@ in
+         '';
+       };
+ 
+-      extraConfig = mkOption {
+-        type = types.str;
++      extraConfig = lib.mkOption {
++        type = lib.types.str;
+         default = "";
+         description = "Configuration lines appended to the generated Gogs configuration file.";
+       };
      };
    };
  
--  config = mkIf cfg.enable (
-+  config = lib.mkIf cfg.enable (
-   let
-     manageGitoliteRc = cfg.extraGitoliteRc != "";
-     rcDir = pkgs.runCommand "gitolite-rc" { preferLocalBuild = true; } rcDirScript;
-@@ -136,18 +133,18 @@ in
-         END
-         cat "$out/gitolite.rc.default" >>"$out/gitolite.rc"
-       '' +
--      optionalString (cfg.extraGitoliteRc != "") ''
--        echo -n ${escapeShellArg ''
-+      lib.optionalString (cfg.extraGitoliteRc != "") ''
-+        echo -n ${lib.escapeShellArg ''
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
  
-           # Added by NixOS:
--          ${removeSuffix "\n" cfg.extraGitoliteRc}
-+          ${lib.removeSuffix "\n" cfg.extraGitoliteRc}
+     systemd.services.gogs = {
+       description = "Gogs (Go Git Service)";
+@@ -204,7 +201,7 @@ in
+         mkdir -p ${cfg.stateDir}
  
-           # per perl rules, this should be the last line in such a file:
-           1;
-         ''} >>"$out/gitolite.rc"
-       '';
-   in {
--    services.gitolite.extraGitoliteRc = optionalString cfg.enableGitAnnex ''
-+    services.gitolite.extraGitoliteRc = lib.optionalString cfg.enableGitAnnex ''
-       # Enable git-annex support:
-       push( @{$RC{ENABLE}}, 'git-annex-shell ua');
-     '';
-@@ -171,8 +168,8 @@ in
-         GITOLITE_RC_DEFAULT = "${rcDir}/gitolite.rc.default";
+         # copy custom configuration and generate a random secret key if needed
+-        ${optionalString (cfg.useWizard == false) ''
++        ${lib.optionalString (cfg.useWizard == false) ''
+           mkdir -p ${cfg.stateDir}/custom/conf
+           cp -f ${configFile} ${runConfig}
+ 
+@@ -248,7 +245,7 @@ in
        };
- 
--      serviceConfig = mkMerge [
--        (mkIf (cfg.dataDir == "/var/lib/gitolite") {
-+      serviceConfig = lib.mkMerge [
-+        (lib.mkIf (cfg.dataDir == "/var/lib/gitolite") {
-           StateDirectory = "gitolite gitolite/.gitolite gitolite/.gitolite/logs";
-           StateDirectoryMode = "0750";
-         })
-@@ -236,6 +233,6 @@ in
      };
  
-     environment.systemPackages = [ pkgs.gitolite pkgs.git ]
--        ++ optional cfg.enableGitAnnex pkgs.git-annex;
-+        ++ lib.optional cfg.enableGitAnnex pkgs.git-annex;
-   });
- }
+-    users = mkIf (cfg.user == "gogs") {
++    users = lib.mkIf (cfg.user == "gogs") {
+       users.gogs = {
+         description = "Go Git Service";
+         uid = config.ids.uids.gogs;
+@@ -260,13 +257,13 @@ in
+       groups.gogs.gid = config.ids.gids.gogs;
+     };
+ 
+-    warnings = optional (cfg.database.password != "")
++    warnings = lib.optional (cfg.database.password != "")
+       ''config.services.gogs.database.password will be stored as plaintext
+         in the Nix store. Use database.passwordFile instead.'';
+ 
+     # Create database passwordFile default when password is configured.
+     services.gogs.database.passwordFile =
+-      (mkDefault (toString (pkgs.writeTextFile {
++      (lib.mkDefault (toString (pkgs.writeTextFile {
+         name = "gogs-database-password";
+         text = cfg.database.password;
+       })));

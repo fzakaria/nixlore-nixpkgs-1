@@ -1,49 +1,73 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "Gaetan Lepage" <gaetan@glepage.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.equinox: 0.11.4 -> 0.11.5
-Date: Sun, 18 Aug 2024 19:15:18 +0000
-Message-ID: <335667@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.equinox: 0.11.4 -> 0.11.5
+Date: Sun, 18 Aug 2024 19:15:19 +0000
+Message-ID: <335667.patch.bdfc9f7a981d@nixpkgs.nixlore.dev>
+In-Reply-To: <335667@nixpkgs.nixlore.dev>
+References: <335667@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335667
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335667/commits/bdfc9f7a981d5566d2ae76bf8d58dd995920a2a8
 X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
+Diff: https://github.com/patrick-kidger/equinox/compare/refs/tags/v0.11.4...v0.11.5
 
 Changelog: https://github.com/patrick-kidger/equinox/releases/tag/v0.11.5
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [x] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/equinox/default.nix        | 20 ++++++++-----------
+ 1 file changed, 8 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335667
-base-commit: cbbc37c92cdc80116f0fe7b5bf846eb52a8c2870
+diff --git a/pkgs/development/python-modules/equinox/default.nix b/pkgs/development/python-modules/equinox/default.nix
+index 47a1be300568..592d10d8f8cd 100644
+--- a/pkgs/development/python-modules/equinox/default.nix
++++ b/pkgs/development/python-modules/equinox/default.nix
+@@ -3,12 +3,17 @@
+   buildPythonPackage,
+   pythonOlder,
+   fetchFromGitHub,
+-  fetchpatch,
++
++  # build-system
+   hatchling,
++
++  # dependencies
+   jax,
+   jaxlib,
+   jaxtyping,
+   typing-extensions,
++
++  # checks
+   beartype,
+   optax,
+   pytest-xdist,
+@@ -17,7 +22,7 @@
+ 
+ buildPythonPackage rec {
+   pname = "equinox";
+-  version = "0.11.4";
++  version = "0.11.5";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.9";
+@@ -26,18 +31,9 @@ buildPythonPackage rec {
+     owner = "patrick-kidger";
+     repo = "equinox";
+     rev = "refs/tags/v${version}";
+-    hash = "sha256-3OwHND1YEdg/SppqiB7pCdp6v+lYwTbtX07tmyEMWDo=";
++    hash = "sha256-r4HKn+WJmC7BrTeDDAQ1++TpQhhtLcK6HL2CoM/MGx8=";
+   };
+ 
+-  patches = [
+-    # TODO: remove when next release (0.11.5) is out
+-    (fetchpatch {
+-      name = "make-tests-pass-with-jaxtyping-0-2-30";
+-      url = "https://github.com/patrick-kidger/equinox/commit/cf942646cddffd32519d876c653d09e064bd66b8.patch";
+-      hash = "sha256-q/vbvLhqT4q+BK+q5sPVY5arzXCmH5LWxt4evAwywtM=";
+-    })
+-  ];
+-
+   build-system = [ hatchling ];
+ 
+   dependencies = [

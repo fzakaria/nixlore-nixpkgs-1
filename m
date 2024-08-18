@@ -1,27 +1,18 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "emilylange" <emilylange@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] check-meta: warn about misinterpreted *Array variables
-Date: Sun, 18 Aug 2024 00:22:08 +0000
-Message-ID: <335110.rc1720863614@nixpkgs.nixlore.dev>
-In-Reply-To: <335110.patch.e4d9ff2d1163@nixpkgs.nixlore.dev>
-References: <335110@nixpkgs.nixlore.dev> <335110.patch.e4d9ff2d1163@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] ungoogled-chromium: 127.0.6533.119-1 -> 127.0.6533.119-2
+Date: Sun, 18 Aug 2024 00:26:35 +0000
+Message-ID: <335466.c2295041268@nixpkgs.nixlore.dev>
+In-Reply-To: <335466@nixpkgs.nixlore.dev>
+References: <335466@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335110#discussion_r1720863614
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335466#issuecomment-2295041268
+X-GitHub-Login: emilylange
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/stdenv/generic/check-meta.nix b/pkgs/stdenv/generic/check-meta.nix
-> @@ -439,6 +450,18 @@ let
-> [...]
->        { valid = "warn"; reason = "maintainerless"; errormsg = "has no maintainers"; }
-> +    else if unstructuredArrays attrs != [] then
-> +      let
-> +        quote = s: ''"${s}"'';
-> +        variables = unstructuredArrays attrs;
-> +        variablesStr = builtins.concatStringsSep ", " (map quote variables);
-> +        usePlural = variables != [(builtins.head variables)];
-> +        plural = optionalString usePlural "s";
+Result of `nixpkgs-review pr 335466` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)  2 packages built:
 
-This is pretty cute.
+- ungoogled-chromium
+- ungoogled-chromium.sandbox

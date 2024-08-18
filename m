@@ -1,180 +1,124 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 085/100] nixos/services.minecraft-server: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:16:40 +0000
-Message-ID: <335603.patch.d93ebcfd04bd@nixpkgs.nixlore.dev>
+Subject: [PATCH 086/100] nixos/services.minetest-server: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:16:41 +0000
+Message-ID: <335603.patch.3e001960ebd3@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/d93ebcfd04bddefebadd8c2248c0cc54fcac38bc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/3e001960ebd39c873b0950fb7f58670928af6995
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/games/minecraft-server.nix       | 57 +++++++++----------
- 1 file changed, 27 insertions(+), 30 deletions(-)
+ .../services/games/minetest-server.nix        | 37 +++++++++----------
+ 1 file changed, 17 insertions(+), 20 deletions(-)
 
-diff --git a/nixos/modules/services/games/minecraft-server.nix b/nixos/modules/services/games/minecraft-server.nix
-index 00af8dce6603..bc56feffb748 100644
---- a/nixos/modules/services/games/minecraft-server.nix
-+++ b/nixos/modules/services/games/minecraft-server.nix
+diff --git a/nixos/modules/services/games/minetest-server.nix b/nixos/modules/services/games/minetest-server.nix
+index 7fa687d2c7ed..98613e4391ef 100644
+--- a/nixos/modules/services/games/minetest-server.nix
++++ b/nixos/modules/services/games/minetest-server.nix
 @@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.minecraft-server;
- 
-@@ -13,13 +10,13 @@ let
- 
-   whitelistFile = pkgs.writeText "whitelist.json"
-     (builtins.toJSON
--      (mapAttrsToList (n: v: { name = n; uuid = v; }) cfg.whitelist));
-+      (lib.mapAttrsToList (n: v: { name = n; uuid = v; }) cfg.whitelist));
- 
--  cfgToString = v: if builtins.isBool v then boolToString v else toString v;
-+  cfgToString = v: if builtins.isBool v then lib.boolToString v else toString v;
- 
-   serverPropertiesFile = pkgs.writeText "server.properties" (''
-     # server.properties managed by NixOS configuration
--  '' + concatStringsSep "\n" (mapAttrsToList
-+  '' + lib.concatStringsSep "\n" (lib.mapAttrsToList
-     (n: v: "${n}=${cfgToString v}") cfg.serverProperties));
- 
-   stopScript = pkgs.writeShellScript "minecraft-server-stop" ''
-@@ -51,8 +48,8 @@ in {
+   CONTAINS_NEWLINE_RE = ".*\n.*";
+   # The following values are reserved as complete option values:
+@@ -53,14 +50,14 @@ in
+ {
    options = {
-     services.minecraft-server = {
- 
+     services.minetest-server = {
 -      enable = mkOption {
--        type = types.bool;
+-        type        = types.bool;
 +      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
++        type        = lib.types.bool;
+         default     = false;
+         description = "If enabled, starts a Minetest Server.";
+       };
+ 
+-      gameId = mkOption {
+-        type        = types.nullOr types.str;
++      gameId = lib.mkOption {
++        type        = lib.types.nullOr lib.types.str;
+         default     = null;
          description = ''
-           If enabled, start a Minecraft Server. The server
-@@ -61,8 +58,8 @@ in {
+           Id of the game to use. To list available games run
+@@ -70,8 +67,8 @@ in
          '';
        };
  
--      declarative = mkOption {
--        type = types.bool;
-+      declarative = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
+-      world = mkOption {
+-        type        = types.nullOr types.path;
++      world = lib.mkOption {
++        type        = lib.types.nullOr lib.types.path;
+         default     = null;
          description = ''
-           Whether to use a declarative Minecraft server configuration.
-@@ -73,8 +70,8 @@ in {
+           Name of the world to use. To list available worlds run
+@@ -81,8 +78,8 @@ in
          '';
        };
  
--      eula = mkOption {
--        type = types.bool;
-+      eula = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
+-      configPath = mkOption {
+-        type        = types.nullOr types.path;
++      configPath = lib.mkOption {
++        type        = lib.types.nullOr lib.types.path;
+         default     = null;
          description = ''
-           Whether you agree to
-@@ -84,29 +81,29 @@ in {
+           Path to the config to use.
+@@ -92,8 +89,8 @@ in
          '';
        };
  
--      dataDir = mkOption {
--        type = types.path;
-+      dataDir = lib.mkOption {
-+        type = lib.types.path;
-         default = "/var/lib/minecraft";
-         description = ''
-           Directory to store Minecraft database and other state/data files.
-         '';
-       };
- 
--      openFirewall = mkOption {
--        type = types.bool;
-+      openFirewall = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Whether to open ports in the firewall for the server.
-         '';
-       };
- 
--      whitelist = mkOption {
-+      whitelist = lib.mkOption {
-         type = let
--          minecraftUUID = types.strMatching
-+          minecraftUUID = lib.types.strMatching
-             "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}" // {
-               description = "Minecraft UUID";
-             };
--          in types.attrsOf minecraftUUID;
-+          in lib.types.attrsOf minecraftUUID;
+-      config = mkOption {
+-        type = types.attrsOf types.anything;
++      config = lib.mkOption {
++        type = lib.types.attrsOf lib.types.anything;
          default = {};
          description = ''
-           Whitelisted players, only has an effect when
-@@ -118,7 +115,7 @@ in {
-           You can use <https://mcuuid.net/> to get a
-           Minecraft UUID for a username.
-         '';
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             username1 = "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx";
-             username2 = "yyyyyyyy-yyyy-yyyy-yyyy-yyyyyyyyyyyy";
-@@ -126,10 +123,10 @@ in {
+           Settings to add to the minetest config file.
+@@ -102,8 +99,8 @@ in
          '';
        };
  
--      serverProperties = mkOption {
--        type = with types; attrsOf (oneOf [ bool int str ]);
-+      serverProperties = lib.mkOption {
-+        type = with lib.types; attrsOf (oneOf [ bool int str ]);
-         default = {};
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             server-port = 43000;
-             difficulty = 3;
-@@ -150,12 +147,12 @@ in {
+-      logPath = mkOption {
+-        type        = types.nullOr types.path;
++      logPath = lib.mkOption {
++        type        = lib.types.nullOr lib.types.path;
+         default     = null;
+         description = ''
+           Path to logfile for logging.
+@@ -113,8 +110,8 @@ in
          '';
        };
  
--      package = mkPackageOption pkgs "minecraft-server" {
-+      package = lib.mkPackageOption pkgs "minecraft-server" {
-         example = "minecraft-server_1_12_2";
+-      port = mkOption {
+-        type        = types.nullOr types.int;
++      port = lib.mkOption {
++        type        = lib.types.nullOr lib.types.int;
+         default     = null;
+         description = ''
+           Port number to bind to.
+@@ -123,8 +120,8 @@ in
+         '';
        };
  
--      jvmOpts = mkOption {
--        type = types.separatedString " ";
-+      jvmOpts = lib.mkOption {
-+        type = lib.types.separatedString " ";
-         default = "-Xmx2048M -Xms2048M";
-         # Example options from https://minecraft.gamepedia.com/Tutorials/Server_startup_script
-         example = "-Xms4092M -Xmx4092M -XX:+UseG1GC -XX:+CMSIncrementalPacing "
-@@ -166,7 +163,7 @@ in {
+-      extraArgs = mkOption {
+-        type = types.listOf types.str;
++      extraArgs = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [];
+         description = ''
+           Additional command line flags to pass to the minetest executable.
+@@ -133,7 +130,7 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
- 
-     users.users.minecraft = {
-       description     = "Minecraft server service user";
-@@ -259,11 +256,11 @@ in {
-       '');
-     };
- 
--    networking.firewall = mkIf cfg.openFirewall (if cfg.declarative then {
-+    networking.firewall = lib.mkIf cfg.openFirewall (if cfg.declarative then {
-       allowedUDPPorts = [ serverPort ];
-       allowedTCPPorts = [ serverPort ]
--        ++ optional (queryPort != null) queryPort
--        ++ optional (rconPort != null) rconPort;
-+        ++ lib.optional (queryPort != null) queryPort
-+        ++ lib.optional (rconPort != null) rconPort;
-     } else {
-       allowedUDPPorts = [ defaultServerPort ];
-       allowedTCPPorts = [ defaultServerPort ];
+     users.users.minetest = {
+       description     = "Minetest Server Service user";
+       home            = "/var/lib/minetest";

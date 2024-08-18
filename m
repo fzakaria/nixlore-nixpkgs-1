@@ -1,15 +1,15 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.pyfunctional: init at 1.4.3
-Date: Sun, 18 Aug 2024 13:37:01 +0000
-Message-ID: <329947.merged.1723988221@nixpkgs.nixlore.dev>
-In-Reply-To: <329947@nixpkgs.nixlore.dev>
-References: <329947@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: fix darwin
+Date: Sun, 18 Aug 2024 15:00:47 +0000
+Message-ID: <329653.c2295291718@nixpkgs.nixlore.dev>
+In-Reply-To: <329653@nixpkgs.nixlore.dev>
+References: <329653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329947
-X-GitHub-Login: SuperSandro2000
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329653#issuecomment-2295291718
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as b4e3bdd7f91e83e81f5fd85361635a4998475248.
+@GaetanLepage @jansol This PR should also enable collaboration features on Linux, though I haven't yet tested if it builds there. The upstream PR still isn't entirely finished so this stays a draft for now, but I think it might already be a good time to gather some feedback if you have any.

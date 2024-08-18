@@ -1,70 +1,64 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 032/100] nixos/hardware.uvcvideo: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:18:46 +0000
-Message-ID: <335618.patch.4fa8726a447f@nixpkgs.nixlore.dev>
+Subject: [PATCH 033/100] nixos/hardware.facetimehd: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:18:47 +0000
+Message-ID: <335618.patch.bbe907f0a963@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/4fa8726a447f1925d9eb27ee553ce84560fce605
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/bbe907f0a9632e0a814ef41e30890286d3f68fab
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../hardware/video/uvcvideo/default.nix        | 18 +++++++-----------
- 1 file changed, 7 insertions(+), 11 deletions(-)
+ nixos/modules/hardware/video/webcam/facetimehd.nix | 13 +++++--------
+ 1 file changed, 5 insertions(+), 8 deletions(-)
 
-diff --git a/nixos/modules/hardware/video/uvcvideo/default.nix b/nixos/modules/hardware/video/uvcvideo/default.nix
-index 901ff938d90e..8b9f1244e5b5 100644
---- a/nixos/modules/hardware/video/uvcvideo/default.nix
-+++ b/nixos/modules/hardware/video/uvcvideo/default.nix
-@@ -1,8 +1,4 @@
--
+diff --git a/nixos/modules/hardware/video/webcam/facetimehd.nix b/nixos/modules/hardware/video/webcam/facetimehd.nix
+index 1e6e6442c372..06391ea5425e 100644
+--- a/nixos/modules/hardware/video/webcam/facetimehd.nix
++++ b/nixos/modules/hardware/video/webcam/facetimehd.nix
+@@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
  
-   cfg = config.services.uvcvideo;
-@@ -19,8 +15,8 @@ in
-   options = {
-     services.uvcvideo.dynctrl = {
+   cfg = config.hardware.facetimehd;
+@@ -12,12 +9,12 @@ in
  
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Whether to enable {command}`uvcvideo` dynamic controls.
-@@ -31,9 +27,9 @@ in
-         '';
-       };
+ {
  
--      packages = mkOption {
--        type = types.listOf types.path;
--        example = literalExpression "[ pkgs.tiscamera ]";
-+      packages = lib.mkOption {
-+        type = lib.types.listOf lib.types.path;
-+        example = lib.literalExpression "[ pkgs.tiscamera ]";
-         description = ''
-           List of packages containing {command}`uvcvideo` dynamic controls
-           rules. All files found in
-@@ -45,12 +41,12 @@ in
-           the dynamic controls from specified packages to the {command}`uvcvideo`
-           driver.
-         '';
--        apply = map getBin;
-+        apply = map lib.getBin;
-       };
-     };
+-  options.hardware.facetimehd.enable = mkEnableOption "the facetimehd kernel module";
++  options.hardware.facetimehd.enable = lib.mkEnableOption "the facetimehd kernel module";
+ 
+-  options.hardware.facetimehd.withCalibration = mkOption {
++  options.hardware.facetimehd.withCalibration = lib.mkOption {
+     default = false;
+     example = true;
+-    type = types.bool;
++    type = lib.types.bool;
+     description = ''
+       Whether to include sensor calibration files for facetimehd.
+       This makes colors look much better but is experimental, see
+@@ -26,7 +23,7 @@ in
+     '';
    };
  
--  config = mkIf cfg.dynctrl.enable {
-+  config = lib.mkIf cfg.dynctrl.enable {
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
  
-     services.udev.packages = [
-       (uvcdynctrl-udev-rules cfg.dynctrl.packages)
+     boot.kernelModules = [ "facetimehd" ];
+ 
+@@ -35,7 +32,7 @@ in
+     boot.extraModulePackages = [ kernelPackages.facetimehd ];
+ 
+     hardware.firmware = [ pkgs.facetimehd-firmware ]
+-      ++ optional cfg.withCalibration pkgs.facetimehd-calibration;
++      ++ lib.optional cfg.withCalibration pkgs.facetimehd-calibration;
+ 
+     # unload module during suspend/hibernate as it crashes the whole system
+     powerManagement.powerDownCommands = ''

@@ -1,149 +1,161 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 083/100] nixos/services.deliantra-server: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:16:38 +0000
-Message-ID: <335603.patch.07d3ecf363d5@nixpkgs.nixlore.dev>
+Subject: [PATCH 084/100] nixos/services.freeciv: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:16:39 +0000
+Message-ID: <335603.patch.d74605503f4f@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/07d3ecf363d5f2dd35d3771dc5718f6497567a6d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/d74605503f4fbf4f44661f26d2a02d98624cdb87
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/games/deliantra-server.nix       | 41 +++++++++----------
- 1 file changed, 19 insertions(+), 22 deletions(-)
+ nixos/modules/services/games/freeciv.nix | 61 ++++++++++++------------
+ 1 file changed, 30 insertions(+), 31 deletions(-)
 
-diff --git a/nixos/modules/services/games/deliantra-server.nix b/nixos/modules/services/games/deliantra-server.nix
-index 401a453ba932..0bb9cea92c7e 100644
---- a/nixos/modules/services/games/deliantra-server.nix
-+++ b/nixos/modules/services/games/deliantra-server.nix
-@@ -1,21 +1,18 @@
+diff --git a/nixos/modules/services/games/freeciv.nix b/nixos/modules/services/games/freeciv.nix
+index e4c05af3caba..fc73824e6920 100644
+--- a/nixos/modules/services/games/freeciv.nix
++++ b/nixos/modules/services/games/freeciv.nix
+@@ -1,5 +1,4 @@
  { config, lib, pkgs, ... }:
--
 -with lib;
--
  let
-   cfg = config.services.deliantra-server;
-   serverPort = 13327;
- in {
-   options.services.deliantra-server = {
--    enable = mkOption {
--      type = types.bool;
-+    enable = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         If enabled, the Deliantra game server will be started at boot.
-       '';
-     };
- 
--    package = mkPackageOption pkgs "deliantra-server" {
-+    package = lib.mkPackageOption pkgs "deliantra-server" {
-       extraDescription = ''
-         ::: {.note}
-         This will also be used for map/arch data, if you don't change {option}`dataDir`
-@@ -23,10 +20,10 @@ in {
-       '';
-     };
- 
--    dataDir = mkOption {
--      type = types.str;
-+    dataDir = lib.mkOption {
-+      type = lib.types.str;
-       default = "${pkgs.deliantra-data}";
--      defaultText = literalExpression ''"''${pkgs.deliantra-data}"'';
-+      defaultText = lib.literalExpression ''"''${pkgs.deliantra-data}"'';
-       description = ''
-         Where to store readonly data (maps, archetypes, sprites, etc).
-         Note that if you plan to use the live map editor (rather than editing
-@@ -36,8 +33,8 @@ in {
-       '';
-     };
- 
--    stateDir = mkOption {
--      type = types.str;
-+    stateDir = lib.mkOption {
-+      type = lib.types.str;
-       default = "/var/lib/deliantra";
-       description = ''
-         Where to store runtime data (save files, persistent items, etc).
-@@ -49,16 +46,16 @@ in {
-       '';
-     };
- 
--    openFirewall = mkOption {
--      type = types.bool;
-+    openFirewall = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to open ports in the firewall for the server.
-       '';
-     };
- 
--    configFiles = mkOption {
--      type = types.attrsOf types.str;
-+    configFiles = lib.mkOption {
-+      type = lib.types.attrsOf lib.types.str;
-       description = ''
-         Contents of the server configuration files. These will be appended to
-         the example configurations the server comes with and overwrite any
-@@ -67,7 +64,7 @@ in {
-         The example here is not comprehensive. See the files in
-         /etc/deliantra-server after enabling this module for full documentation.
-       '';
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         {
-           dm_file = '''
-             admin:secret_password:localhost
-@@ -92,7 +89,7 @@ in {
+   cfg = config.services.freeciv;
+   inherit (config.users) groups;
+@@ -16,31 +15,31 @@ let
+     generate = name: value:
+       let mkParam = k: v:
+             if v == null then []
+-            else if isBool v then optional v ("--"+k)
++            else if lib.isBool v then lib.optional v ("--"+k)
+             else [("--"+k) v];
+-          mkParams = k: v: map (mkParam k) (if isList v then v else [v]);
+-      in escapeShellArgs (concatLists (concatLists (mapAttrsToList mkParams value)));
++          mkParams = k: v: map (mkParam k) (if lib.isList v then v else [v]);
++      in lib.escapeShellArgs (lib.concatLists (lib.concatLists (lib.mapAttrsToList mkParams value)));
+   };
+ in
+ {
+   options = {
+     services.freeciv = {
+-      enable = mkEnableOption ''freeciv'';
+-      settings = mkOption {
++      enable = lib.mkEnableOption ''freeciv'';
++      settings = lib.mkOption {
+         description = ''
+           Parameters of freeciv-server.
+         '';
+         default = {};
+-        type = types.submodule {
++        type = lib.types.submodule {
+           freeformType = argsFormat.type;
+-          options.Announce = mkOption {
+-            type = types.enum ["IPv4" "IPv6" "none"];
++          options.Announce = lib.mkOption {
++            type = lib.types.enum ["IPv4" "IPv6" "none"];
+             default = "none";
+             description = "Announce game in LAN using given protocol.";
+           };
+-          options.auth = mkEnableOption "server authentication";
+-          options.Database = mkOption {
+-            type = types.nullOr types.str;
++          options.auth = lib.mkEnableOption "server authentication";
++          options.Database = lib.mkOption {
++            type = lib.types.nullOr lib.types.str;
+             apply = pkgs.writeText "auth.conf";
+             default = ''
+               [fcdb]
+@@ -49,34 +48,34 @@ in
+             '';
+             description = "Enable database connection with given configuration.";
+           };
+-          options.debug = mkOption {
+-            type = types.ints.between 0 3;
++          options.debug = lib.mkOption {
++            type = lib.types.ints.between 0 3;
+             default = 0;
+             description = "Set debug log level.";
+           };
+-          options.exit-on-end = mkEnableOption "exit instead of restarting when a game ends";
+-          options.Guests = mkEnableOption "guests to login if auth is enabled";
+-          options.Newusers = mkEnableOption "new users to login if auth is enabled";
+-          options.port = mkOption {
+-            type = types.port;
++          options.exit-on-end = lib.mkEnableOption "exit instead of restarting when a game ends";
++          options.Guests = lib.mkEnableOption "guests to login if auth is enabled";
++          options.Newusers = lib.mkEnableOption "new users to login if auth is enabled";
++          options.port = lib.mkOption {
++            type = lib.types.port;
+             default = 5556;
+             description = "Listen for clients on given port";
+           };
+-          options.quitidle = mkOption {
+-            type = types.nullOr types.int;
++          options.quitidle = lib.mkOption {
++            type = lib.types.nullOr lib.types.int;
+             default = null;
+             description = "Quit if no players for given time in seconds.";
+           };
+-          options.read = mkOption {
+-            type = types.lines;
++          options.read = lib.mkOption {
++            type = lib.types.lines;
+             apply = v: pkgs.writeTextDir "read.serv" v + "/read";
+             default = ''
+               /fcdb lua sqlite_createdb()
+             '';
+             description = "Startup script.";
+           };
+-          options.saves = mkOption {
+-            type = types.nullOr types.str;
++          options.saves = lib.mkOption {
++            type = lib.types.nullOr lib.types.str;
+             default = "/var/lib/freeciv/saves/";
+             description = ''
+               Save games to given directory,
+@@ -86,10 +85,10 @@ in
+           };
+         };
+       };
+-      openFirewall = mkEnableOption "opening the firewall for the port listening for clients";
++      openFirewall = lib.mkEnableOption "opening the firewall for the port listening for clients";
      };
    };
- 
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     users.users.deliantra = {
-       description     = "Deliantra server daemon user";
-       home            = cfg.stateDir;
-@@ -113,8 +110,8 @@ in {
-         text =
-           # Deliantra doesn't come with a motd file, but respects it if present
-           # in /etc.
--          (optionalString (name != "motd")
--            (fileContents "${cfg.package}/etc/deliantra-server/${name}"))
-+          (lib.optionalString (name != "motd")
-+            (lib.fileContents "${cfg.package}/etc/deliantra-server/${name}"))
-           + "\n${value}";
-       }) ({
-         motd = "";
-@@ -134,7 +131,7 @@ in {
-         DELIANTRA_CONFDIR="/etc/deliantra-server";
+     users.groups.freeciv = {};
+     # Use with:
+     #   journalctl -u freeciv.service -f -o cat &
+@@ -119,8 +118,8 @@ in
+           set -eux
+           savedir=$(date +%Y-%m-%d_%H-%M-%S)
+           '' + "${pkgs.freeciv}/bin/freeciv-server"
+-          + " " + optionalString (cfg.settings.saves != null)
+-            (concatStringsSep " " [ "--saves" "${escapeShellArg cfg.settings.saves}/$savedir" ])
++          + " " + lib.optionalString (cfg.settings.saves != null)
++            (lib.concatStringsSep " " [ "--saves" "${lib.escapeShellArg cfg.settings.saves}/$savedir" ])
+           + " " + argsFormat.generate "freeciv-server" (cfg.settings // { saves = null; }));
+         DynamicUser = true;
+         # Create rootDir in the host's mount namespace.
+@@ -152,7 +151,7 @@ in
+         NoNewPrivileges = true;
+         PrivateDevices = true;
+         PrivateMounts = true;
+-        PrivateNetwork = mkDefault false;
++        PrivateNetwork = lib.mkDefault false;
+         PrivateTmp = true;
+         PrivateUsers = true;
+         ProtectClock = true;
+@@ -180,7 +179,7 @@ in
+         SystemCallErrorNumber = "EPERM";
        };
- 
--      serviceConfig = mkMerge [
-+      serviceConfig = lib.mkMerge [
-         {
-           ExecStart = "${cfg.package}/bin/deliantra-server";
-           Restart = "always";
-@@ -142,7 +139,7 @@ in {
-           Group = "deliantra";
-           WorkingDirectory = cfg.stateDir;
-         }
--        (mkIf (cfg.stateDir == "/var/lib/deliantra") {
-+        (lib.mkIf (cfg.stateDir == "/var/lib/deliantra") {
-           StateDirectory = "deliantra";
-         })
-       ];
-@@ -163,7 +160,7 @@ in {
-       '';
      };
- 
--    networking.firewall = mkIf cfg.openFirewall {
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-       allowedTCPPorts = [ serverPort ];
-     };
+-    networking.firewall = mkIf cfg.openFirewall
++    networking.firewall = lib.mkIf cfg.openFirewall
+       { allowedTCPPorts = [ cfg.settings.port ]; };
    };
+   meta.maintainers = with lib.maintainers; [ julm ];

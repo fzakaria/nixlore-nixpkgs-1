@@ -1,15 +1,15 @@
-From: "drupol" <drupol@users.noreply.github.com>
+From: "luftmensch-luftmensch" <luftmensch-luftmensch@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python312Packages.langchain: 0.2.9 -> 0.2.14
-Date: Sun, 18 Aug 2024 10:37:03 +0000
-Message-ID: <334715.c2295213411@nixpkgs.nixlore.dev>
-In-Reply-To: <334715@nixpkgs.nixlore.dev>
-References: <334715@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] rustlings: init at 6.2.0
+Date: Sun, 18 Aug 2024 10:44:46 +0000
+Message-ID: <334610.c2295215481@nixpkgs.nixlore.dev>
+In-Reply-To: <334610@nixpkgs.nixlore.dev>
+References: <334610@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715#issuecomment-2295213411
-X-GitHub-Login: drupol
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334610#issuecomment-2295215481
+X-GitHub-Login: luftmensch-luftmensch
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The CI has not triggered any builds, why?
+@Atemu Moved all `buildInputs` into `postFixup` phase using `--suffix` flag

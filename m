@@ -1,42 +1,25 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "Ma27" <Ma27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] gtfocli: 0.0.4 -> 0.0.5
-Date: Sun, 18 Aug 2024 14:13:00 +0000
-Message-ID: <335617.patch.45887b09cd56@nixpkgs.nixlore.dev>
-In-Reply-To: <335617@nixpkgs.nixlore.dev>
-References: <335617@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] nextcloudApps: allow specific multiple licenses
+Date: Sun, 18 Aug 2024 14:17:16 +0000
+Message-ID: <335595.rc1720987415@nixpkgs.nixlore.dev>
+In-Reply-To: <335595.patch.36a6ab3c7afc@nixpkgs.nixlore.dev>
+References: <335595@nixpkgs.nixlore.dev> <335595.patch.36a6ab3c7afc@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335617/commits/45887b09cd56c2e90adf756b2d0c9a360a315982
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335595#discussion_r1720987415
+X-GitHub-Login: Ma27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/gt/gtfocli/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/pkgs/build-support/fetchnextcloudapp/default.nix b/pkgs/build-support/fetchnextcloudapp/default.nix
+> @@ -4,7 +4,7 @@
+>  , sha256 ? ""
+>  , appName ? null
+>  , appVersion ? null
+> -, license
+> +, licenses
 
-diff --git a/pkgs/by-name/gt/gtfocli/package.nix b/pkgs/by-name/gt/gtfocli/package.nix
-index 3ce328daa024..e797e3975bf4 100644
---- a/pkgs/by-name/gt/gtfocli/package.nix
-+++ b/pkgs/by-name/gt/gtfocli/package.nix
-@@ -6,16 +6,16 @@
- 
- buildGoModule rec {
-   pname = "gtfocli";
--  version = "0.0.4";
-+  version = "0.0.5";
- 
-   src = fetchFromGitHub {
-     owner = "cmd-tools";
-     repo = "gtfocli";
-     rev = "refs/tags/${version}";
--    hash = "sha256-fSk/OyeUffYZOkHXM1m/a9traDxdllYBieMEfsv910Q=";
-+    hash = "sha256-yvL9H9yOiYTaWtm5cj9A8y+kKXLQgLqUMu9JMnm1llI=";
-   };
- 
--  vendorHash = "sha256-yhN2Ve4mBw1HoC3zXYz+M8+2CimLGduG9lGTXi+rPNw=";
-+  vendorHash = "sha256-M1/XTY4ihkPNDiCv87I+kPgsTPU+sCqdnRoP09iVFu4=";
- 
-   ldflags = [
-     "-s"
+This is a breaking change to the API.
+
+Documenting that and keeping `license` for a bit and throwing a better error if it's not null should be OK here.

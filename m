@@ -1,31 +1,17 @@
-From: "UnsolvedCypher" <UnsolvedCypher@users.noreply.github.com>
+From: "sedlund" <sedlund@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: flameshot on Darwin
-Date: Sun, 18 Aug 2024 14:32:20 +0000
-Message-ID: <334739.c2295283936@nixpkgs.nixlore.dev>
-In-Reply-To: <334739@nixpkgs.nixlore.dev>
-References: <334739@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] delta: 0.17.0 -> 0.17.0-unstable-2024-08-12
+Date: Sun, 18 Aug 2024 15:00:31 +0000
+Message-ID: <334814.c2295291635@nixpkgs.nixlore.dev>
+In-Reply-To: <334814@nixpkgs.nixlore.dev>
+References: <334814@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334739#issuecomment-2295283936
-X-GitHub-Login: UnsolvedCypher
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334814#issuecomment-2295291635
+X-GitHub-Login: sedlund
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Within the `/nix/store/fmngwkg2agaczxhdmvxy4crcarm0ac2b-flameshot-12.1.0-unstable-2024-08-02/bin` directory I just see `flameshot.app` rather than the binary itself. Perhaps we need something like this in the installPhase?
-```
-  installPhase = ''
-    if [[ "$hostPlatform.system" == "x86_64-darwin" ]]; then
-      # macOS-specific logic
-      mkdir -p $out/Applications
-      mv Flameshot.app $out/Applications/
+something in this bump breaks bat-extras.batdiff
 
-      mkdir -p $out/bin
-      cat > $out/bin/flameshot <<EOF
-      #!/bin/sh
-      open $out/Applications/Flameshot.app
-      EOF
-      chmod +x $out/bin/flameshot
-    fi
-  '';
-  ```
+i've raised the issue here: https://github.com/dandavison/delta/issues/1811

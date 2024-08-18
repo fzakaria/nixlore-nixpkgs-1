@@ -1,47 +1,56 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "natsukium" <tomoya.otabi@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] textlint: fix build on aarch64-linux
-Date: Sun, 18 Aug 2024 14:28:25 +0000
-Message-ID: <335621@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] textlint: fix build on aarch64-linux
+Date: Sun, 18 Aug 2024 14:28:26 +0000
+Message-ID: <335621.patch.8e98705b8109@nixpkgs.nixlore.dev>
+In-Reply-To: <335621@nixpkgs.nixlore.dev>
+References: <335621@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335621
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335621/commits/8e98705b81096aa22321780b13a5b1112b429167
 X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [x] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [x] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/te/textlint/package.nix | 16 ++++++++++++----
+ 1 file changed, 12 insertions(+), 4 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335621
-base-commit: 4695415328cf4a8dabc81cf933ceda34471a4e38
+diff --git a/pkgs/by-name/te/textlint/package.nix b/pkgs/by-name/te/textlint/package.nix
+index aca6801769ba..3be970698e05 100644
+--- a/pkgs/by-name/te/textlint/package.nix
++++ b/pkgs/by-name/te/textlint/package.nix
+@@ -1,10 +1,12 @@
+ {
+   lib,
++  stdenv,
+   buildNpmPackage,
+   fetchFromGitHub,
+   autoconf,
+   automake,
+   makeWrapper,
++  python311,
+   runCommand,
+   textlint,
+   textlint-plugin-latex2e,
+@@ -44,10 +46,16 @@ buildNpmPackage rec {
+ 
+   npmDepsHash = "sha256-FnDKPLhf9OxwRrrBJgejp4X13FGEI317yTgI3tA5cX8=";
+ 
+-  nativeBuildInputs = [
+-    autoconf
+-    automake
+-  ];
++  nativeBuildInputs =
++    [
++      autoconf
++      automake
++    ]
++    ++ lib.optionals (stdenv.hostPlatform.system == "aarch64-linux") [
++      # File "/build/source/node_modules/node-gyp/gyp/gyp_main.py", line 42, in <module>
++      # npm error ModuleNotFoundError: No module named 'distutils'
++      python311
++    ];
+ 
+   installPhase = ''
+     runHook preInstall

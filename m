@@ -1,17 +1,15 @@
-From: "TornaxO7" <TornaxO7@users.noreply.github.com>
+From: "K900" <K900@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: =?utf-8?q?Re:_Update_request:_rio_0.1.1_=E2=86=92_0.1.6?=
-Date: Sun, 18 Aug 2024 08:28:56 +0000
-Message-ID: <330764.c2295176485@nixpkgs.nixlore.dev>
-In-Reply-To: <330764@nixpkgs.nixlore.dev>
-References: <330764@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] linux-packages: fix argsOverride
+Date: Sun, 18 Aug 2024 08:29:18 +0000
+Message-ID: <330834.merged.1723969758@nixpkgs.nixlore.dev>
+In-Reply-To: <330834@nixpkgs.nixlore.dev>
+References: <330834@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/330764#issuecomment-2295176485
-X-GitHub-Login: TornaxO7
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330834
+X-GitHub-Login: K900
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Thanks! Did one of the checks get stuck?
-
-No, we just need to wait for a person with write access to this repo to accept the PR. This could take up some days.
+Merged into master as 55de6395573e3aa71ea1511da86e5d1cc3632f81.

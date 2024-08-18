@@ -1,25 +1,25 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 071/100] nixos/services.hoogle: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:16:26 +0000
-Message-ID: <335603.patch.25ddce8617d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 072/100] nixos/services.jupyter: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:16:27 +0000
+Message-ID: <335603.patch.5134f4b55cb2@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/25ddce8617d3a7ea8fa10171f2aa90135dfc1eba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/5134f4b55cb2305dde6b35b06d4c59a9efa54554
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/development/hoogle.nix | 39 +++++++++----------
- 1 file changed, 18 insertions(+), 21 deletions(-)
+ .../services/development/jupyter/default.nix  | 55 +++++++++----------
+ 1 file changed, 26 insertions(+), 29 deletions(-)
 
-diff --git a/nixos/modules/services/development/hoogle.nix b/nixos/modules/services/development/hoogle.nix
-index 1747ef391290..0a09a339e2be 100644
---- a/nixos/modules/services/development/hoogle.nix
-+++ b/nixos/modules/services/development/hoogle.nix
+diff --git a/nixos/modules/services/development/jupyter/default.nix b/nixos/modules/services/development/jupyter/default.nix
+index 561ea86ea18b..b3991fa4c268 100644
+--- a/nixos/modules/services/development/jupyter/default.nix
++++ b/nixos/modules/services/development/jupyter/default.nix
 @@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
@@ -27,88 +27,140 @@ index 1747ef391290..0a09a339e2be 100644
 -
  let
  
-   cfg = config.services.hoogle;
-@@ -14,21 +11,21 @@ let
- in {
+   cfg = config.services.jupyter;
+@@ -21,13 +18,13 @@ let
+   '';
  
-   options.services.hoogle = {
--    enable = mkEnableOption "Haskell documentation server";
-+    enable = lib.mkEnableOption "Haskell documentation server";
+ in {
+-  meta.maintainers = with maintainers; [ aborsu ];
++  meta.maintainers = with lib.maintainers; [ aborsu ];
+ 
+   options.services.jupyter = {
+-    enable = mkEnableOption "Jupyter development server";
++    enable = lib.mkEnableOption "Jupyter development server";
+ 
+-    ip = mkOption {
+-      type = types.str;
++    ip = lib.mkOption {
++      type = lib.types.str;
+       default = "localhost";
+       description = ''
+         IP address Jupyter will be listening on.
+@@ -37,10 +34,10 @@ in {
+     # NOTE: We don't use top-level jupyter because we don't
+     # want to pass in JUPYTER_PATH but use .environment instead,
+     # saving a rebuild.
+-    package = mkPackageOption pkgs [ "python3" "pkgs" "notebook" ] { };
++    package = lib.mkPackageOption pkgs [ "python3" "pkgs" "notebook" ] { };
+ 
+-    command = mkOption {
+-      type = types.str;
++    command = lib.mkOption {
++      type = lib.types.str;
+       default = "jupyter-notebook";
+       example = "jupyter-lab";
+       description = ''
+@@ -49,24 +46,24 @@ in {
+        '';
+     };
  
 -    port = mkOption {
 -      type = types.port;
 +    port = lib.mkOption {
 +      type = lib.types.port;
-       default = 8080;
+       default = 8888;
        description = ''
-         Port number Hoogle will be listening to.
+         Port number Jupyter will be listening on.
        '';
      };
  
--    packages = mkOption {
--      type = types.functionTo (types.listOf types.package);
-+    packages = lib.mkOption {
-+      type = lib.types.functionTo (lib.types.listOf lib.types.package);
-       default = hp: [];
--      defaultText = literalExpression "hp: []";
--      example = literalExpression "hp: with hp; [ text lens ]";
-+      defaultText = lib.literalExpression "hp: []";
-+      example = lib.literalExpression "hp: with hp; [ text lens ]";
+-    notebookDir = mkOption {
+-      type = types.str;
++    notebookDir = lib.mkOption {
++      type = lib.types.str;
+       default = "~/";
        description = ''
-         The Haskell packages to generate documentation for.
- 
-@@ -38,27 +35,27 @@ in {
+         Root directory for notebooks.
        '';
      };
  
--    haskellPackages = mkOption {
-+    haskellPackages = lib.mkOption {
-       description = "Which haskell package set to use.";
--      type = types.attrs;
-+      type = lib.types.attrs;
-       default = pkgs.haskellPackages;
--      defaultText = literalExpression "pkgs.haskellPackages";
-+      defaultText = lib.literalExpression "pkgs.haskellPackages";
-     };
- 
--    home = mkOption {
+-    user = mkOption {
 -      type = types.str;
-+    home = lib.mkOption {
++    user = lib.mkOption {
 +      type = lib.types.str;
-       description = "Url for hoogle logo";
-       default = "https://hoogle.haskell.org";
-     };
- 
--    host = mkOption {
--      type = types.str;
-+    host = lib.mkOption {
-+      type = lib.types.str;
-       description = "Set the host to bind on.";
-       default = "127.0.0.1";
-     };
- 
--    extraOptions = mkOption {
--      type = types.listOf types.str;
-+    extraOptions = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [];
-       example = [ "--no-security-headers" ];
+       default = "jupyter";
        description = ''
-@@ -68,7 +65,7 @@ in {
+         Name of the user used to run the jupyter service.
+@@ -76,8 +73,8 @@ in {
+       example = "aborsu";
+     };
+ 
+-    group = mkOption {
+-      type = types.str;
++    group = lib.mkOption {
++      type = lib.types.str;
+       default = "jupyter";
+       description = ''
+         Name of the group used to run the jupyter service.
+@@ -86,8 +83,8 @@ in {
+       example = "users";
+     };
+ 
+-    password = mkOption {
+-      type = types.str;
++    password = lib.mkOption {
++      type = lib.types.str;
+       description = ''
+         Password to use with notebook.
+         Can be generated using:
+@@ -102,21 +99,21 @@ in {
+       example = "'sha1:1b961dc713fb:88483270a63e57d18d43cf337e629539de1436ba'";
+     };
+ 
+-    notebookConfig = mkOption {
+-      type = types.lines;
++    notebookConfig = lib.mkOption {
++      type = lib.types.lines;
+       default = "";
+       description = ''
+         Raw jupyter config.
+       '';
+     };
+ 
+-    kernels = mkOption {
+-      type = types.nullOr (types.attrsOf(types.submodule (import ./kernel-options.nix {
++    kernels = lib.mkOption {
++      type = lib.types.nullOr (lib.types.attrsOf(lib.types.submodule (import ./kernel-options.nix {
+         inherit lib pkgs;
+       })));
+ 
+       default = null;
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         {
+           python3 = let
+             env = (pkgs.python3.withPackages (pythonPackages: with pythonPackages; [
+@@ -153,8 +150,8 @@ in {
      };
    };
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     systemd.services.hoogle = {
-       description = "Haskell documentation server";
+-  config = mkMerge [
+-    (mkIf cfg.enable  {
++  config = lib.mkMerge [
++    (lib.mkIf cfg.enable  {
+       systemd.services.jupyter = {
+         description = "Jupyter development server";
  
-@@ -78,7 +75,7 @@ in {
-         Restart = "always";
-         ExecStart = ''
-           ${hoogleEnv}/bin/hoogle server --local --port ${toString cfg.port} --home ${cfg.home} --host ${cfg.host} \
--            ${concatStringsSep " " cfg.extraOptions}
-+            ${lib.concatStringsSep " " cfg.extraOptions}
-         '';
- 
-         DynamicUser = true;
+@@ -183,10 +180,10 @@ in {
+         };
+       };
+     })
+-    (mkIf (cfg.enable && (cfg.group == "jupyter")) {
++    (lib.mkIf (cfg.enable && (cfg.group == "jupyter")) {
+       users.groups.jupyter = {};
+     })
+-    (mkIf (cfg.enable && (cfg.user == "jupyter")) {
++    (lib.mkIf (cfg.enable && (cfg.user == "jupyter")) {
+       users.extraUsers.jupyter = {
+         extraGroups = [ cfg.group ];
+         home = "/var/lib/jupyter";

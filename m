@@ -1,171 +1,119 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] nixos/services.rkvm: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:42:35 +0000
-Message-ID: <335623.patch.724f15d7d878@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] nixos/services.rmfakecloud: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:42:36 +0000
+Message-ID: <335623.patch.e3f2e1c9fb1f@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/724f15d7d8789f32db3cca985c554bf0fe655569
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/e3f2e1c9fb1f93357e25d1b23456bda51e1e4484
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/rkvm.nix | 60 ++++++++++++++--------------
- 1 file changed, 29 insertions(+), 31 deletions(-)
+ nixos/modules/services/misc/rmfakecloud.nix | 35 ++++++++++-----------
+ 1 file changed, 16 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/modules/services/misc/rkvm.nix b/nixos/modules/services/misc/rkvm.nix
-index ac747253635e..805b2923bb0f 100644
---- a/nixos/modules/services/misc/rkvm.nix
-+++ b/nixos/modules/services/misc/rkvm.nix
-@@ -1,6 +1,4 @@
- { options, config, pkgs, lib, ... }:
+diff --git a/nixos/modules/services/misc/rmfakecloud.nix b/nixos/modules/services/misc/rmfakecloud.nix
+index d19a9969a3ff..b1f81c10b9a4 100644
+--- a/nixos/modules/services/misc/rmfakecloud.nix
++++ b/nixos/modules/services/misc/rmfakecloud.nix
+@@ -4,9 +4,6 @@
+   pkgs,
+   ...
+ }:
 -
 -with lib;
+-
  let
-   opt = options.services.rkvm;
-   cfg = config.services.rkvm;
-@@ -10,35 +8,35 @@ in
-   meta.maintainers = [ ];
+   cfg = config.services.rmfakecloud;
+   serviceDataDir = "/var/lib/rmfakecloud";
+@@ -15,28 +12,28 @@ in
+ {
+   options = {
+     services.rmfakecloud = {
+-      enable = mkEnableOption "rmfakecloud remarkable self-hosted cloud";
++      enable = lib.mkEnableOption "rmfakecloud remarkable self-hosted cloud";
  
-   options.services.rkvm = {
--    enable = mkOption {
-+    enable = lib.mkOption {
-       default = cfg.server.enable || cfg.client.enable;
--      defaultText = literalExpression "config.${opt.server.enable} || config.${opt.client.enable}";
--      type = types.bool;
-+      defaultText = lib.literalExpression "config.${opt.server.enable} || config.${opt.client.enable}";
-+      type = lib.types.bool;
-       description = ''
-         Whether to enable rkvm, a Virtual KVM switch for Linux machines.
-       '';
+-      package = mkPackageOption pkgs "rmfakecloud" { };
++      package = lib.mkPackageOption pkgs "rmfakecloud" { };
+ 
+-      storageUrl = mkOption {
+-        type = types.str;
++      storageUrl = lib.mkOption {
++        type = lib.types.str;
+         example = "https://local.appspot.com";
+         description = ''
+           URL used by the tablet to access the rmfakecloud service.
+         '';
+       };
+ 
+-      port = mkOption {
+-        type = types.port;
++      port = lib.mkOption {
++        type = lib.types.port;
+         default = 3000;
+         description = ''
+           Listening port number.
+         '';
+       };
+ 
+-      logLevel = mkOption {
+-        type = types.enum [
++      logLevel = lib.mkOption {
++        type = lib.types.enum [
+           "info"
+           "debug"
+           "warn"
+@@ -48,8 +45,8 @@ in
+         '';
+       };
+ 
+-      extraSettings = mkOption {
+-        type = with types; attrsOf str;
++      extraSettings = lib.mkOption {
++        type = with lib.types; attrsOf str;
+         default = { };
+         example = {
+           DATADIR = "/custom/path/for/rmfakecloud/data";
+@@ -63,8 +60,8 @@ in
+         '';
+       };
+ 
+-      environmentFile = mkOption {
+-        type = with types; nullOr path;
++      environmentFile = lib.mkOption {
++        type = with lib.types; nullOr path;
+         default = null;
+         example = "/etc/secrets/rmfakecloud.env";
+         description = ''
+@@ -78,7 +75,7 @@ in
      };
- 
--    package = mkPackageOption pkgs "rkvm" { };
-+    package = lib.mkPackageOption pkgs "rkvm" { };
- 
-     server = {
--      enable = mkEnableOption "the rkvm server daemon (input transmitter)";
-+      enable = lib.mkEnableOption "the rkvm server daemon (input transmitter)";
- 
--      settings = mkOption {
--        type = types.submodule
-+      settings = lib.mkOption {
-+        type = lib.types.submodule
-           {
-             freeformType = toml.type;
-             options = {
--              listen = mkOption {
--                type = types.str;
-+              listen = lib.mkOption {
-+                type = lib.types.str;
-                 default = "0.0.0.0:5258";
-                 description = ''
-                   An internet socket address to listen on, either IPv4 or IPv6.
-                 '';
-               };
- 
--              switch-keys = mkOption {
--                type = types.listOf types.str;
-+              switch-keys = lib.mkOption {
-+                type = lib.types.listOf lib.types.str;
-                 default = [ "left-alt" "left-ctrl" ];
-                 description = ''
-                   A key list specifying a host switch combination.
-@@ -47,8 +45,8 @@ in
-                 '';
-               };
- 
--              certificate = mkOption {
--                type = types.path;
-+              certificate = lib.mkOption {
-+                type = lib.types.path;
-                 default = "/etc/rkvm/certificate.pem";
-                 description = ''
-                   TLS certificate path.
-@@ -59,8 +57,8 @@ in
-                 '';
-               };
- 
--              key = mkOption {
--                type = types.path;
-+              key = lib.mkOption {
-+                type = lib.types.path;
-                 default = "/etc/rkvm/key.pem";
-                 description = ''
-                   TLS key path.
-@@ -71,8 +69,8 @@ in
-                 '';
-               };
- 
--              password = mkOption {
--                type = types.str;
-+              password = lib.mkOption {
-+                type = lib.types.str;
-                 description = ''
-                   Shared secret token to authenticate the client.
-                   Make sure this matches your client's config.
-@@ -87,23 +85,23 @@ in
-     };
- 
-     client = {
--      enable = mkEnableOption "the rkvm client daemon (input receiver)";
-+      enable = lib.mkEnableOption "the rkvm client daemon (input receiver)";
- 
--      settings = mkOption {
--        type = types.submodule
-+      settings = lib.mkOption {
-+        type = lib.types.submodule
-           {
-             freeformType = toml.type;
-             options = {
--              server = mkOption {
--                type = types.str;
-+              server = lib.mkOption {
-+                type = lib.types.str;
-                 example = "192.168.0.123:5258";
-                 description = ''
-                   An RKVM server's internet socket address, either IPv4 or IPv6.
-                 '';
-               };
- 
--              certificate = mkOption {
--                type = types.path;
-+              certificate = lib.mkOption {
-+                type = lib.types.path;
-                 default = "/etc/rkvm/certificate.pem";
-                 description = ''
-                   TLS ceritficate path.
-@@ -114,8 +112,8 @@ in
-                 '';
-               };
- 
--              password = mkOption {
--                type = types.str;
-+              password = lib.mkOption {
-+                type = lib.types.str;
-                 description = ''
-                   Shared secret token to authenticate the client.
-                   Make sure this matches your server's config.
-@@ -131,7 +129,7 @@ in
- 
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ cfg.package ];
+     systemd.services.rmfakecloud = {
+       description = "rmfakecloud remarkable self-hosted cloud";
  
-     systemd.services =
-@@ -156,8 +154,8 @@ in
-         };
-       in
-       {
--        rkvm-server = mkIf cfg.server.enable (mkBase "server");
--        rkvm-client = mkIf cfg.client.enable (mkBase "client");
-+        rkvm-server = lib.mkIf cfg.server.enable (mkBase "server");
-+        rkvm-client = lib.mkIf cfg.client.enable (mkBase "client");
-       };
+@@ -113,9 +110,9 @@ in
+         Type = "simple";
+         Restart = "always";
+ 
+-        EnvironmentFile = mkIf (cfg.environmentFile != null) cfg.environmentFile;
++        EnvironmentFile = lib.mkIf (cfg.environmentFile != null) cfg.environmentFile;
+ 
+-        AmbientCapabilities = mkIf (cfg.port < 1024) [ "CAP_NET_BIND_SERVICE" ];
++        AmbientCapabilities = lib.mkIf (cfg.port < 1024) [ "CAP_NET_BIND_SERVICE" ];
+ 
+         DynamicUser = true;
+         PrivateDevices = true;
+@@ -148,5 +145,5 @@ in
+     };
    };
  
+-  meta.maintainers = with maintainers; [ pacien ];
++  meta.maintainers = with lib.maintainers; [ pacien ];
+ }

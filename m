@@ -1,41 +1,21 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] adif-multitool: 0.1.12-rc1 -> 0.1.15
-Date: Sun, 18 Aug 2024 12:28:32 +0000
-Message-ID: <335594.patch.c42b3ab73632@nixpkgs.nixlore.dev>
-In-Reply-To: <335594@nixpkgs.nixlore.dev>
-References: <335594@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.streamlit: 1.37.0 -> 1.37.1
+Date: Sun, 18 Aug 2024 12:29:32 +0000
+Message-ID: <335571.c2295244856@nixpkgs.nixlore.dev>
+In-Reply-To: <335571@nixpkgs.nixlore.dev>
+References: <335571@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335594/commits/c42b3ab736328706909b96eb1ae04020168c3b15
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335571#issuecomment-2295244856
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ad/adif-multitool/package.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+Result of `nixpkgs-review pr 335571` at 0031e07c run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
 
-diff --git a/pkgs/by-name/ad/adif-multitool/package.nix b/pkgs/by-name/ad/adif-multitool/package.nix
-index 4bce50660d57..8dc0f816513b 100644
---- a/pkgs/by-name/ad/adif-multitool/package.nix
-+++ b/pkgs/by-name/ad/adif-multitool/package.nix
-@@ -4,15 +4,15 @@
- }:
- buildGoModule rec {
-   pname = "adif-multitool";
--  version = "0.1.12-rc1";
-+  version = "0.1.15";
- 
--  vendorHash = "sha256-h7Gr8qRz6K0xCvR8tGWTeEkwgMQOTZnbEEsda4aJpbc=";
-+  vendorHash = "sha256-oyFL021J/cU+N+mQ6kW3vju39P/uGM6U58uqE9sxIOE=";
- 
-   src = fetchFromGitHub {
-     owner = "flwyd";
-     repo = "adif-multitool";
-     rev = "v${version}";
--    hash = "sha256-R0Hu/yWiLUpH9qkVQuJw4bRvDeISjg67rZJLeUBPBbM=";
-+    hash = "sha256-zfJTEmjTomd2T/TkdNYZgIJBwx0PaByEkN/E2kgKHes=";
-   };
- 
-   meta = with lib; {
+  3 packages built successfully:
+
+- aider-chat
+- python311Packages.streamlit
+- streamlit (python312Packages.streamlit)

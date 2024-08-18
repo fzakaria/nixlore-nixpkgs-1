@@ -1,187 +1,152 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 054/100] nixos/services.postfixadmin: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:19:08 +0000
-Message-ID: <335618.patch.dae6c6c58abb@nixpkgs.nixlore.dev>
+Subject: [PATCH 055/100] nixos/services.postsrsd: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:19:09 +0000
+Message-ID: <335618.patch.47626f0fc84d@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/dae6c6c58abba3ef8451e04d5eda785d122b8ff0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/47626f0fc84dc0e45d1b19fee5424a4dd703b673
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/postfixadmin.nix | 57 ++++++++++----------
+ nixos/modules/services/mail/postsrsd.nix | 57 +++++++++++-------------
  1 file changed, 27 insertions(+), 30 deletions(-)
 
-diff --git a/nixos/modules/services/mail/postfixadmin.nix b/nixos/modules/services/mail/postfixadmin.nix
-index 87a9f963b195..7523fa4930ab 100644
---- a/nixos/modules/services/mail/postfixadmin.nix
-+++ b/nixos/modules/services/mail/postfixadmin.nix
+diff --git a/nixos/modules/services/mail/postsrsd.nix b/nixos/modules/services/mail/postsrsd.nix
+index 92f01dd4101e..f94d3942b5e3 100644
+--- a/nixos/modules/services/mail/postsrsd.nix
++++ b/nixos/modules/services/mail/postsrsd.nix
 @@ -1,7 +1,4 @@
- { lib, config, pkgs, ... }:
+ { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.postfixadmin;
-   fpm = config.services.phpfpm.pools.postfixadmin;
-@@ -10,8 +7,8 @@ let
- in
- {
-   options.services.postfixadmin = {
--    enable = mkOption {
--      type = types.bool;
-+    enable = lib.mkOption {
-+      type = lib.types.bool;
-       default = false;
-       description = ''
-         Whether to enable postfixadmin.
-@@ -22,14 +19,14 @@ in
-       '';
-     };
  
--    hostName = mkOption {
--      type = types.str;
-+    hostName = lib.mkOption {
-+      type = lib.types.str;
-       example = "postfixadmin.example.com";
-       description = "Hostname to use for the nginx vhost";
-     };
+   cfg = config.services.postsrsd;
+@@ -14,67 +11,67 @@ in {
  
--    adminEmail = mkOption {
--      type = types.str;
-+    adminEmail = lib.mkOption {
-+      type = lib.types.str;
-       example = "postmaster@example.com";
-       description = ''
-         Defines the Site Admin's email address.
-@@ -38,8 +35,8 @@ in
-       '';
-     };
+     services.postsrsd = {
  
--    setupPasswordFile = mkOption {
--      type = types.path;
-+    setupPasswordFile = lib.mkOption {
-+      type = lib.types.path;
-       description = ''
-         Password file for the admin.
-         Generate with `php -r "echo password_hash('some password here', PASSWORD_DEFAULT);"`
-@@ -47,16 +44,16 @@ in
-     };
- 
-     database = {
--      username = mkOption {
--        type = types.str;
-+      username = lib.mkOption {
-+        type = lib.types.str;
-         default = "postfixadmin";
-         description = ''
-           Username for the postgresql connection.
-           If `database.host` is set to `localhost`, a unix user and group of the same name will be created as well.
-         '';
+-      enable = mkOption {
+-        type = types.bool;
++      enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = "Whether to enable the postsrsd SRS server for Postfix.";
        };
--      host = mkOption {
--        type = types.str;
-+      host = lib.mkOption {
-+        type = lib.types.str;
-         default = "localhost";
-         description = ''
-           Host of the postgresql server. If this is not set to
-@@ -65,25 +62,25 @@ in
-           permissions.
-         '';
-       };
--      passwordFile = mkOption {
+ 
+-      secretsFile = mkOption {
 -        type = types.path;
-+      passwordFile = lib.mkOption {
++      secretsFile = lib.mkOption {
 +        type = lib.types.path;
-         description = "Password file for the postgresql connection. Must be readable by user `nginx`.";
+         default = "/var/lib/postsrsd/postsrsd.secret";
+         description = "Secret keys used for signing and verification";
        };
--      dbname = mkOption {
--        type = types.str;
-+      dbname = lib.mkOption {
-+        type = lib.types.str;
-         default = "postfixadmin";
-         description = "Name of the postgresql database";
-       };
-     };
  
--    extraConfig = mkOption {
--      type = types.lines;
-+    extraConfig = lib.mkOption {
-+      type = lib.types.lines;
-       default = "";
-       description = "Extra configuration for the postfixadmin instance, see postfixadmin's config.inc.php for available options.";
-     };
-   };
+-      domain = mkOption {
+-        type = types.str;
++      domain = lib.mkOption {
++        type = lib.types.str;
+         description = "Domain name for rewrite";
+       };
+ 
+-      separator = mkOption {
+-        type = types.enum ["-" "=" "+"];
++      separator = lib.mkOption {
++        type = lib.types.enum ["-" "=" "+"];
+         default = "=";
+         description = "First separator character in generated addresses";
+       };
+ 
+-      # bindAddress = mkOption { # uncomment once 1.5 is released
+-      #   type = types.str;
++      # bindAddress = lib.mkOption { # uncomment once 1.5 is released
++      #   type = lib.types.str;
+       #   default = "127.0.0.1";
+       #   description = "Socket listen address";
+       # };
+ 
+-      forwardPort = mkOption {
+-        type = types.int;
++      forwardPort = lib.mkOption {
++        type = lib.types.int;
+         default = 10001;
+         description = "Port for the forward SRS lookup";
+       };
+ 
+-      reversePort = mkOption {
+-        type = types.int;
++      reversePort = lib.mkOption {
++        type = lib.types.int;
+         default = 10002;
+         description = "Port for the reverse SRS lookup";
+       };
+ 
+-      timeout = mkOption {
+-        type = types.int;
++      timeout = lib.mkOption {
++        type = lib.types.int;
+         default = 1800;
+         description = "Timeout for idle client connections in seconds";
+       };
+ 
+-      excludeDomains = mkOption {
+-        type = types.listOf types.str;
++      excludeDomains = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [];
+         description = "Origin domains to exclude from rewriting in addition to primary domain";
+       };
+ 
+-      user = mkOption {
+-        type = types.str;
++      user = lib.mkOption {
++        type = lib.types.str;
+         default = "postsrsd";
+         description = "User for the daemon";
+       };
+ 
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = "postsrsd";
+         description = "Group for the daemon";
+       };
+@@ -86,18 +83,18 @@ in {
+ 
+   ###### implementation
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     environment.etc."postfixadmin/config.local.php".text = ''
-       <?php
  
-@@ -91,7 +88,7 @@ in
+-    services.postsrsd.domain = mkDefault config.networking.hostName;
++    services.postsrsd.domain = lib.mkDefault config.networking.hostName;
  
-       $CONF['database_type'] = 'pgsql';
-       $CONF['database_host'] = ${if localDB then "null" else "'${cfg.database.host}'"};
--      ${optionalString localDB "$CONF['database_user'] = '${cfg.database.username}';"}
-+      ${lib.optionalString localDB "$CONF['database_user'] = '${cfg.database.username}';"}
-       $CONF['database_password'] = ${if localDB then "'dummy'" else "file_get_contents('${cfg.database.passwordFile}')"};
-       $CONF['database_name'] = '${cfg.database.dbname}';
-       $CONF['configured'] = true;
-@@ -109,8 +106,8 @@ in
-       enable = true;
-       virtualHosts = {
-         ${cfg.hostName} = {
--          forceSSL = mkDefault true;
--          enableACME = mkDefault true;
-+          forceSSL = lib.mkDefault true;
-+          enableACME = lib.mkDefault true;
-           locations."/" = {
-             root = "${pkgs.postfixadmin}/public";
-             index = "index.php";
-@@ -127,7 +124,7 @@ in
+-    users.users = optionalAttrs (cfg.user == "postsrsd") {
++    users.users = lib.optionalAttrs (cfg.user == "postsrsd") {
+       postsrsd = {
+         group = cfg.group;
+         uid = config.ids.uids.postsrsd;
        };
      };
  
--    services.postgresql = mkIf localDB {
-+    services.postgresql = lib.mkIf localDB {
-       enable = true;
-       ensureUsers = [ {
-         name = cfg.database.username;
-@@ -136,7 +133,7 @@ in
-     # The postgresql module doesn't currently support concepts like
-     # objects owners and extensions; for now we tack on what's needed
-     # here.
--    systemd.services.postfixadmin-postgres = let pgsql = config.services.postgresql; in mkIf localDB {
-+    systemd.services.postfixadmin-postgres = let pgsql = config.services.postgresql; in lib.mkIf localDB {
-       after = [ "postgresql.service" ];
-       bindsTo = [ "postgresql.service" ];
-       wantedBy = [ "multi-user.target" ];
-@@ -172,12 +169,12 @@ in
-       };
+-    users.groups = optionalAttrs (cfg.group == "postsrsd") {
++    users.groups = lib.optionalAttrs (cfg.group == "postsrsd") {
+       postsrsd.gid = config.ids.gids.postsrsd;
      };
  
--    users.users.${user} = mkIf localDB {
-+    users.users.${user} = lib.mkIf localDB {
-       group = user;
-       isSystemUser = true;
-       createHome = false;
-     };
--    users.groups.${user} = mkIf localDB {};
-+    users.groups.${user} = lib.mkIf localDB {};
+@@ -110,7 +107,7 @@ in {
+       path = [ pkgs.coreutils ];
  
-     services.phpfpm.pools.postfixadmin = {
-       user = user;
-@@ -186,7 +183,7 @@ in
-         error_log = 'stderr'
-         log_errors = on
-       '';
--      settings = mapAttrs (name: mkDefault) {
-+      settings = lib.mapAttrs (name: lib.mkDefault) {
-         "listen.owner" = "nginx";
-         "listen.group" = "nginx";
-         "listen.mode" = "0660";
+       serviceConfig = {
+-        ExecStart = ''${pkgs.postsrsd}/sbin/postsrsd "-s${cfg.secretsFile}" "-d${cfg.domain}" -a${cfg.separator} -f${toString cfg.forwardPort} -r${toString cfg.reversePort} -t${toString cfg.timeout} "-X${concatStringsSep "," cfg.excludeDomains}"'';
++        ExecStart = ''${pkgs.postsrsd}/sbin/postsrsd "-s${cfg.secretsFile}" "-d${cfg.domain}" -a${cfg.separator} -f${toString cfg.forwardPort} -r${toString cfg.reversePort} -t${toString cfg.timeout} "-X${lib.concatStringsSep "," cfg.excludeDomains}"'';
+         User = cfg.user;
+         Group = cfg.group;
+         PermissionsStartOnly = true;

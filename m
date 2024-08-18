@@ -1,23 +1,28 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "natsukium" <natsukium@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Darwin shows `install: skipping file '/dev/fd/63', as it was replaced while being copied` when building derivations
-Date: Sun, 18 Aug 2024 12:01:01 +0000
-Message-ID: <335016.c2295235988@nixpkgs.nixlore.dev>
-In-Reply-To: <335016@nixpkgs.nixlore.dev>
-References: <335016@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/11] python312Packages.langchain: 0.2.9 -> 0.2.14
+Date: Sun, 18 Aug 2024 12:06:59 +0000
+Message-ID: <334715.rc1720961893@nixpkgs.nixlore.dev>
+In-Reply-To: <334715.patch.3ff378e5d9fa@nixpkgs.nixlore.dev>
+References: <334715@nixpkgs.nixlore.dev> <334715.patch.3ff378e5d9fa@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335016#issuecomment-2295235988
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715#discussion_r1720961893
+X-GitHub-Login: natsukium
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-It's commit c47a1e701df7f00352b8cf401fa79c0d2f5fcc59
-Pinging @LeSuisse in case he has an idea.
+> diff --git a/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix b/pkgs/development/python-modules/langgraph-checkpoint-postgres/default.nix
+> @@ -0,0 +1,54 @@
+> [...]
+> +    langgraph-checkpoint
+> +    psycopg
+> +  ];
+> +
+> +  pythonImportsCheck = [ "langgraph.checkpoint.postgres" ];
+> +
+> +  # Tests require database connection
+> +  doCheck = false;
 
-It looks like `install` on linux is fine with this idea, but macos is not:
-```
-install -m 0600 <(export) /tmp/foo.install
-install: /dev/fd/11: Inappropriate file type or format
-```
-(the file is never created, so if anything uses the env vars, it's very likely broken now)
+Can we use `postgresqlTestHook` here?
+https://github.com/NixOS/nixpkgs/blob/master/doc/hooks/postgresql-test-hook.section.md

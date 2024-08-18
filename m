@@ -1,53 +1,44 @@
-From: "Felix Buehler" <account@buehler.rocks>
+From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 02/44] nixos/security.chromiumSuidSandbox: remove `with lib;`
-Date: Sun, 18 Aug 2024 17:17:57 +0000
-Message-ID: <335647.patch.011b094cddf3@nixpkgs.nixlore.dev>
-In-Reply-To: <335647@nixpkgs.nixlore.dev>
-References: <335647@nixpkgs.nixlore.dev>
+Subject: [PATCH 083/100] python3Packages.duckduckgo-search: v5.3.1 -> 6.1.7
+Date: Sun, 18 Aug 2024 17:17:58 +0000
+Message-ID: <335646.patch.adc7787c1da6@nixpkgs.nixlore.dev>
+In-Reply-To: <335646@nixpkgs.nixlore.dev>
+References: <335646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647/commits/011b094cddf33ac35867d88b9ddb4775f19e0ffd
-X-GitHub-Login: Stunkymonkey
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646/commits/adc7787c1da6c9b56e5502ffcdb97798b472369f
+X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
+https://github.com/deedy5/duckduckgo_search/releases/tag/6.1.7
+(cherry picked from commit 6aa82395e0e46903aed83219f131ae5b7d1dc583)
 ---
- nixos/modules/security/chromium-suid-sandbox.nix | 11 ++++-------
- 1 file changed, 4 insertions(+), 7 deletions(-)
+ .../python-modules/duckduckgo-search/default.nix            | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
-diff --git a/nixos/modules/security/chromium-suid-sandbox.nix b/nixos/modules/security/chromium-suid-sandbox.nix
-index bb99c053f718..146696b05de9 100644
---- a/nixos/modules/security/chromium-suid-sandbox.nix
-+++ b/nixos/modules/security/chromium-suid-sandbox.nix
-@@ -1,18 +1,15 @@
- { config, lib, pkgs, ... }:
--
--with lib;
--
- let
-   cfg     = config.security.chromiumSuidSandbox;
-   sandbox = pkgs.chromium.sandbox;
- in
- {
-   imports = [
--    (mkRenamedOptionModule [ "programs" "unity3d" "enable" ] [ "security" "chromiumSuidSandbox" "enable" ])
-+    (lib.mkRenamedOptionModule [ "programs" "unity3d" "enable" ] [ "security" "chromiumSuidSandbox" "enable" ])
-   ];
+diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
+index f39a99ed5f30..db9e071dadfc 100644
+--- a/pkgs/development/python-modules/duckduckgo-search/default.nix
++++ b/pkgs/development/python-modules/duckduckgo-search/default.nix
+@@ -15,7 +15,7 @@
  
--  options.security.chromiumSuidSandbox.enable = mkOption {
--    type = types.bool;
-+  options.security.chromiumSuidSandbox.enable = lib.mkOption {
-+    type = lib.types.bool;
-     default = false;
-     description = ''
-       Whether to install the Chromium SUID sandbox which is an executable that
-@@ -26,7 +23,7 @@ in
-     '';
+ buildPythonPackage rec {
+   pname = "duckduckgo-search";
+-  version = "v5.3.1";
++  version = "6.1.7";
+   pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+@@ -23,8 +23,8 @@ buildPythonPackage rec {
+   src = fetchFromGitHub {
+     owner = "deedy5";
+     repo = "duckduckgo_search";
+-    rev = version;
+-    hash = "sha256-T7rlB3dU7y+HbHr1Ss9KkejlXFORhnv9Va7cFTRtfQU=";
++    rev = "refs/tags/v${version}";
++    hash = "sha256-CKZgrUm1kRuD/wqDjE8psDjOJ1nA1nnt3ZutU8LMaoI=";
    };
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ sandbox ];
-     security.wrappers.${sandbox.passthru.sandboxExecutableName} =
-       { setuid = true;
+   build-system = [ setuptools ];

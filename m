@@ -1,84 +1,266 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 042/100] nixos/services.kubernetes.flannel: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:15:57 +0000
-Message-ID: <335603.patch.bff67892a738@nixpkgs.nixlore.dev>
+Subject: [PATCH 043/100] nixos/services.jenkins: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:15:58 +0000
+Message-ID: <335603.patch.4b3987ab25f5@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/bff67892a738630a3fd6aecb02f66b11fa2927a8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/4b3987ab25f5a1ac8fe3e2230e750184e50c2f36
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/cluster/kubernetes/flannel.nix   | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ .../jenkins/default.nix                       | 85 +++++++++----------
+ 1 file changed, 42 insertions(+), 43 deletions(-)
 
-diff --git a/nixos/modules/services/cluster/kubernetes/flannel.nix b/nixos/modules/services/cluster/kubernetes/flannel.nix
-index 93a460971055..f0269cd0bc21 100644
---- a/nixos/modules/services/cluster/kubernetes/flannel.nix
-+++ b/nixos/modules/services/cluster/kubernetes/flannel.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/services/continuous-integration/jenkins/default.nix b/nixos/modules/services/continuous-integration/jenkins/default.nix
+index a23120739b7f..95372ec2bbf8 100644
+--- a/nixos/modules/services/continuous-integration/jenkins/default.nix
++++ b/nixos/modules/services/continuous-integration/jenkins/default.nix
+@@ -1,38 +1,37 @@
  { config, lib, pkgs, ... }:
--
 -with lib;
--
  let
-   top = config.services.kubernetes;
-   cfg = top.flannel;
-@@ -12,28 +9,28 @@ in
- {
-   ###### interface
-   options.services.kubernetes.flannel = {
--    enable = mkEnableOption "flannel networking";
-+    enable = lib.mkEnableOption "flannel networking";
+   cfg = config.services.jenkins;
+   jenkinsUrl = "http://${cfg.listenAddress}:${toString cfg.port}${cfg.prefix}";
+ in {
+   options = {
+     services.jenkins = {
+-      enable = mkOption {
+-        type = types.bool;
++      enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           Whether to enable the jenkins continuous integration server.
+         '';
+       };
  
--    openFirewallPorts = mkOption {
-+    openFirewallPorts = lib.mkOption {
-       description = ''
-         Whether to open the Flannel UDP ports in the firewall on all interfaces.'';
--      type = types.bool;
-+      type = lib.types.bool;
-       default = true;
+-      user = mkOption {
++      user = lib.mkOption {
+         default = "jenkins";
+-        type = types.str;
++        type = lib.types.str;
+         description = ''
+           User the jenkins server should execute under.
+         '';
+       };
+ 
+-      group = mkOption {
++      group = lib.mkOption {
+         default = "jenkins";
+-        type = types.str;
++        type = lib.types.str;
+         description = ''
+           If the default user "jenkins" is configured then this is the primary
+           group of that user.
+         '';
+       };
+ 
+-      extraGroups = mkOption {
+-        type = types.listOf types.str;
++      extraGroups = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [ ];
+         example = [ "wheel" "dialout" ];
+         description = ''
+@@ -40,38 +39,38 @@ in {
+         '';
+       };
+ 
+-      home = mkOption {
++      home = lib.mkOption {
+         default = "/var/lib/jenkins";
+-        type = types.path;
++        type = lib.types.path;
+         description = ''
+           The path to use as JENKINS_HOME. If the default user "jenkins" is configured then
+           this is the home of the "jenkins" user.
+         '';
+       };
+ 
+-      listenAddress = mkOption {
++      listenAddress = lib.mkOption {
+         default = "0.0.0.0";
+         example = "localhost";
+-        type = types.str;
++        type = lib.types.str;
+         description = ''
+           Specifies the bind address on which the jenkins HTTP interface listens.
+           The default is the wildcard address.
+         '';
+       };
+ 
+-      port = mkOption {
++      port = lib.mkOption {
+         default = 8080;
+-        type = types.port;
++        type = lib.types.port;
+         description = ''
+           Specifies port number on which the jenkins HTTP interface listens.
+           The default is 8080.
+         '';
+       };
+ 
+-      prefix = mkOption {
++      prefix = lib.mkOption {
+         default = "";
+         example = "/jenkins";
+-        type = types.str;
++        type = lib.types.str;
+         description = ''
+           Specifies a urlPrefix to use with jenkins.
+           If the example /jenkins is given, the jenkins server will be
+@@ -79,20 +78,20 @@ in {
+         '';
+       };
+ 
+-      package = mkPackageOption pkgs "jenkins" { };
++      package = lib.mkPackageOption pkgs "jenkins" { };
+ 
+-      packages = mkOption {
++      packages = lib.mkOption {
+         default = [ pkgs.stdenv pkgs.git pkgs.jdk17 config.programs.ssh.package pkgs.nix ];
+-        defaultText = literalExpression "[ pkgs.stdenv pkgs.git pkgs.jdk17 config.programs.ssh.package pkgs.nix ]";
+-        type = types.listOf types.package;
++        defaultText = lib.literalExpression "[ pkgs.stdenv pkgs.git pkgs.jdk17 config.programs.ssh.package pkgs.nix ]";
++        type = lib.types.listOf lib.types.package;
+         description = ''
+           Packages to add to PATH for the jenkins process.
+         '';
+       };
+ 
+-      environment = mkOption {
++      environment = lib.mkOption {
+         default = { };
+-        type = with types; attrsOf str;
++        type = with lib.types; attrsOf str;
+         description = ''
+           Additional environment variables to be passed to the jenkins process.
+           As a base environment, jenkins receives NIX_PATH from
+@@ -104,9 +103,9 @@ in {
+         '';
+       };
+ 
+-      plugins = mkOption {
++      plugins = lib.mkOption {
+         default = null;
+-        type = types.nullOr (types.attrsOf types.package);
++        type = lib.types.nullOr (lib.types.attrsOf lib.types.package);
+         description = ''
+           A set of plugins to activate. Note that this will completely
+           remove and replace any previously installed plugins. If you
+@@ -115,13 +114,13 @@ in {
+           `null`. You can generate this set with a
+           tool such as `jenkinsPlugins2nix`.
+         '';
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           import path/to/jenkinsPlugins2nix-generated-plugins.nix { inherit (pkgs) fetchurl stdenv; }
+         '';
+       };
+ 
+-      extraOptions = mkOption {
+-        type = types.listOf types.str;
++      extraOptions = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [ ];
+         example = [ "--debug=9" ];
+         description = ''
+@@ -129,8 +128,8 @@ in {
+         '';
+       };
+ 
+-      extraJavaOptions = mkOption {
+-        type = types.listOf types.str;
++      extraJavaOptions = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [ ];
+         example = [ "-Xmx80m" ];
+         description = ''
+@@ -138,8 +137,8 @@ in {
+         '';
+       };
+ 
+-      withCLI = mkOption {
+-        type = types.bool;
++      withCLI = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           Whether to make the CLI available.
+@@ -152,25 +151,25 @@ in {
      };
    };
  
-   ###### implementation
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     services.flannel = {
+     environment = {
+       # server references the dejavu fonts
+       systemPackages = [
+         pkgs.dejavu_fonts
+-      ] ++ optional cfg.withCLI cfg.package;
++      ] ++ lib.optional cfg.withCLI cfg.package;
  
--      enable = mkDefault true;
--      network = mkDefault top.clusterCidr;
-+      enable = lib.mkDefault true;
-+      network = lib.mkDefault top.clusterCidr;
-       inherit storageBackend;
-       nodeName = config.services.kubernetes.kubelet.hostname;
+       variables = {}
+-        // optionalAttrs cfg.withCLI {
++        // lib.optionalAttrs cfg.withCLI {
+           # Make it more convenient to use the `jenkins-cli`.
+           JENKINS_URL = jenkinsUrl;
+         };
      };
  
-     services.kubernetes.kubelet = {
--      cni.config = mkDefault [{
-+      cni.config = lib.mkDefault [{
-         name = "mynet";
-         type = "flannel";
-         cniVersion = "0.3.1";
-@@ -45,7 +42,7 @@ in
+-    users.groups = optionalAttrs (cfg.group == "jenkins") {
++    users.groups = lib.optionalAttrs (cfg.group == "jenkins") {
+       jenkins.gid = config.ids.gids.jenkins;
      };
  
-     networking = {
--      firewall.allowedUDPPorts = mkIf cfg.openFirewallPorts [
-+      firewall.allowedUDPPorts = lib.mkIf cfg.openFirewallPorts [
-         8285  # flannel udp
-         8472  # flannel vxlan
-       ];
-@@ -61,7 +58,7 @@ in
-     };
+-    users.users = optionalAttrs (cfg.user == "jenkins") {
++    users.users = lib.optionalAttrs (cfg.user == "jenkins") {
+       jenkins = {
+         description = "jenkins user";
+         createHome = true;
+@@ -205,14 +204,14 @@ in {
  
-     # give flannel some kubernetes rbac permissions if applicable
--    services.kubernetes.addonManager.bootstrapAddons = mkIf ((storageBackend == "kubernetes") && (elem "RBAC" top.apiserver.authorizationMode)) {
-+    services.kubernetes.addonManager.bootstrapAddons = lib.mkIf ((storageBackend == "kubernetes") && (lib.elem "RBAC" top.apiserver.authorizationMode)) {
+       preStart =
+         let replacePlugins =
+-              optionalString (cfg.plugins != null) (
+-                let pluginCmds = lib.attrsets.mapAttrsToList
++              lib.optionalString (cfg.plugins != null) (
++                let pluginCmds = lib.attrsets.lib.mapAttrsToList
+                       (n: v: "cp ${v} ${cfg.home}/plugins/${n}.jpi")
+                       cfg.plugins;
+                 in ''
+                   rm -r ${cfg.home}/plugins || true
+                   mkdir -p ${cfg.home}/plugins
+-                  ${lib.strings.concatStringsSep "\n" pluginCmds}
++                  ${lib.strings.lib.concatStringsSep "\n" pluginCmds}
+                 '');
+         in ''
+           rm -rf ${cfg.home}/war
+@@ -221,11 +220,11 @@ in {
  
-       flannel-cr = {
-         apiVersion = "rbac.authorization.k8s.io/v1";
+       # For reference: https://wiki.jenkins.io/display/JENKINS/JenkinsLinuxStartupScript
+       script = ''
+-        ${pkgs.jdk17}/bin/java ${concatStringsSep " " cfg.extraJavaOptions} -jar ${cfg.package}/webapps/jenkins.war --httpListenAddress=${cfg.listenAddress} \
++        ${pkgs.jdk17}/bin/java ${lib.concatStringsSep " " cfg.extraJavaOptions} -jar ${cfg.package}/webapps/jenkins.war --httpListenAddress=${cfg.listenAddress} \
+                                                   --httpPort=${toString cfg.port} \
+                                                   --prefix=${cfg.prefix} \
+                                                   -Djava.awt.headless=true \
+-                                                  ${concatStringsSep " " cfg.extraOptions}
++                                                  ${lib.concatStringsSep " " cfg.extraOptions}
+       '';
+ 
+       postStart = ''
+@@ -236,7 +235,7 @@ in {
+ 
+       serviceConfig = {
+         User = cfg.user;
+-        StateDirectory = mkIf (hasPrefix "/var/lib/jenkins" cfg.home) "jenkins";
++        StateDirectory = lib.mkIf (lib.hasPrefix "/var/lib/jenkins" cfg.home) "jenkins";
+         # For (possible) socket use
+         RuntimeDirectory = "jenkins";
+       };

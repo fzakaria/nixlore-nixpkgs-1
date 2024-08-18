@@ -1,50 +1,78 @@
-From: "dotlambda" <dotlambda@users.noreply.github.com>
+From: =?utf-8?q?Robert_Sch=C3=BCtz?= <mail@dotlambda.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] python312Packages.pyopenssl: 24.1.0 -> 24.2.1
-Date: Sun, 18 Aug 2024 21:45:09 +0000
-Message-ID: <335688@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] python312Packages.pyopenssl: 24.1.0 -> 24.2.1
+Date: Sun, 18 Aug 2024 21:45:10 +0000
+Message-ID: <335688.patch.cac05caee918@nixpkgs.nixlore.dev>
+In-Reply-To: <335688@nixpkgs.nixlore.dev>
+References: <335688@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335688
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335688/commits/cac05caee918edcd60929d1b6b7ad1389dc7e757
 X-GitHub-Login: dotlambda
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
 Diff: https://github.com/pyca/pyopenssl/compare/refs/tags/24.1.0...24.2.1
 
 Changelog: https://github.com/pyca/pyopenssl/blob/24.2.1/CHANGELOG.rst
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/pyopenssl/default.nix      | 23 +++++++++----------
+ 1 file changed, 11 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335688
-base-commit: 6f4426f80fc454cc7454d6b395562f787b9bda83
+diff --git a/pkgs/development/python-modules/pyopenssl/default.nix b/pkgs/development/python-modules/pyopenssl/default.nix
+index b9691b2a2827..253b6c8699d6 100644
+--- a/pkgs/development/python-modules/pyopenssl/default.nix
++++ b/pkgs/development/python-modules/pyopenssl/default.nix
+@@ -2,7 +2,7 @@
+   lib,
+   stdenv,
+   buildPythonPackage,
+-  fetchPypi,
++  fetchFromGitHub,
+   openssl,
+   setuptools,
+   cryptography,
+@@ -15,13 +15,14 @@
+ 
+ buildPythonPackage rec {
+   pname = "pyopenssl";
+-  version = "24.1.0";
++  version = "24.2.1";
+   pyproject = true;
+ 
+-  src = fetchPypi {
+-    pname = "pyOpenSSL";
+-    inherit version;
+-    hash = "sha256-yr7Uv6pd+fGhbA72Sgy2Uxi1zQd6ftp9aXATHKL0Gm8=";
++  src = fetchFromGitHub {
++    owner = "pyca";
++    repo = "pyopenssl";
++    rev = "refs/tags/${version}";
++    hash = "sha256-/TQnDWdycN4hQ7ZGvBhMJEZVafmL+0wy9eJ8hC6rfio=";
+   };
+ 
+   outputs = [
+@@ -30,19 +31,17 @@ buildPythonPackage rec {
+     "doc"
+   ];
+ 
++  build-system = [ setuptools ];
++
+   nativeBuildInputs = [
+     openssl
+-    setuptools
+     sphinxHook
+     sphinx-rtd-theme
+   ];
+ 
+-  postPatch = ''
+-    # remove cryptography pin
+-    sed -i "/cryptography/ s/,<[0-9]*//g" setup.py
+-  '';
++  pythonRelaxDeps = [ "cryptography" ];
+ 
+-  propagatedBuildInputs = [ cryptography ];
++  dependencies = [ cryptography ];
+ 
+   nativeCheckInputs = [
+     pretend

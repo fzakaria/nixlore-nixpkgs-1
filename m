@@ -1,23 +1,15 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/frr: refactor
-Date: Sun, 18 Aug 2024 12:26:32 +0000
-Message-ID: <327099.rc1720965547@nixpkgs.nixlore.dev>
-In-Reply-To: <327099.rc1720964124@nixpkgs.nixlore.dev>
-References: <327099@nixpkgs.nixlore.dev> <327099.rc1720964124@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] maui-shell: remove
+Date: Sun, 18 Aug 2024 20:38:11 +0000
+Message-ID: <327296.merged.1724013491@nixpkgs.nixlore.dev>
+In-Reply-To: <327296@nixpkgs.nixlore.dev>
+References: <327296@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327099#discussion_r1720965547
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/327296
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/nixos/doc/manual/release-notes/rl-2205.section.md b/nixos/doc/manual/release-notes/rl-2205.section.md
-> @@ -85,7 +85,7 @@ In addition to numerous new and upgraded packages, this release has the followin
->  
->  - [filebeat](https://www.elastic.co/guide/en/beats/filebeat/current/filebeat-overview.html), a lightweight shipper for forwarding and centralizing log data. Available as [services.filebeat](#opt-services.filebeat.enable).
->  
-> -- [FRRouting](https://frrouting.org/), a popular suite of Internet routing protocol daemons (BGP, BFD, OSPF, IS-IS, VRRP and others). Available as [services.frr](#opt-services.frr.babel.enable).
-> +- [FRRouting](https://frrouting.org/), a popular suite of Internet routing protocol daemons (BGP, BFD, OSPF, IS-IS, VRRP and others). Available as [services.frr](#opt-services.frr.babeld.enable).
-
-Ok looks like manual fails to be built without this
+Merged into master as f567598371a8dc32ae018dd97127d0a62c4e5aed.

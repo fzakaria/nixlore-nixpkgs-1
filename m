@@ -1,32 +1,156 @@
 From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 056/100] nixos/open-webui: add more default variables
-Date: Sun, 18 Aug 2024 17:17:31 +0000
-Message-ID: <335646.patch.92cc08eb1882@nixpkgs.nixlore.dev>
+Subject: [PATCH 057/100] open-webui: 0.2.5 -> 0.3.2
+Date: Sun, 18 Aug 2024 17:17:32 +0000
+Message-ID: <335646.patch.2aaf44fb1215@nixpkgs.nixlore.dev>
 In-Reply-To: <335646@nixpkgs.nixlore.dev>
 References: <335646@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646/commits/92cc08eb188290bf174c6e27829a4c7d8ea90b14
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646/commits/2aaf44fb1215bf2e10bb55de12f4838ff66c09bf
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 028584b5481c800a45b9cd8f39ac6abd876e3d73)
----
- nixos/modules/services/misc/open-webui.nix | 2 ++
- 1 file changed, 2 insertions(+)
+diff: https://github.com/open-webui/open-webui/compare/v0.2.5..v0.3.2
+changelog: https://github.com/open-webui/open-webui/releases/tag/v0.3.2
 
-diff --git a/nixos/modules/services/misc/open-webui.nix b/nixos/modules/services/misc/open-webui.nix
-index a43e819aac80..b4016d03f675 100644
---- a/nixos/modules/services/misc/open-webui.nix
-+++ b/nixos/modules/services/misc/open-webui.nix
-@@ -77,6 +77,8 @@ in
-       environment = {
-         STATIC_DIR = ".";
-         DATA_DIR = ".";
-+        HF_HOME = ".";
-+        SENTENCE_TRANSFORMERS_HOME = ".";
-       } // cfg.environment;
+I also added a new dependency `extract-msg` because of https://github.com/open-webui/open-webui/commit/f69bc57fed98b4c573836e2a31c354173fc08108
+
+I also removed stuff from `pythonRemoveDeps` since they are now available:
+- https://github.com/NixOS/nixpkgs/pull/317142
+- https://github.com/NixOS/nixpkgs/pull/317151
+
+(cherry picked from commit cbf8486ad3e7f023bebf8b52c9a11af63eb0614d)
+---
+ pkgs/by-name/op/open-webui/package.nix | 79 +++++++++++++-------------
+ 1 file changed, 39 insertions(+), 40 deletions(-)
+
+diff --git a/pkgs/by-name/op/open-webui/package.nix b/pkgs/by-name/op/open-webui/package.nix
+index a1d4e4cafc66..7f00dfbcb47c 100644
+--- a/pkgs/by-name/op/open-webui/package.nix
++++ b/pkgs/by-name/op/open-webui/package.nix
+@@ -7,19 +7,19 @@
+ }:
+ let
+   pname = "open-webui";
+-  version = "0.2.5";
++  version = "0.3.2";
  
-       serviceConfig = {
+   src = fetchFromGitHub {
+     owner = "open-webui";
+     repo = "open-webui";
+     rev = "v${version}";
+-    hash = "sha256-BqclBrkFmTUJZuUySyNsQFlfdyENaIhqjn50797zJHY=";
++    hash = "sha256-hUm4UUQUFoDRrAg+RqIo735iQs8304OUJlT91vILmXo=";
+   };
+ 
+   frontend = buildNpmPackage {
+     inherit pname version src;
+ 
+-    npmDepsHash = "sha256-drMUcCUeyPEnaa1fSsfHJfInenyfH7NNJgBFeRsfOuE=";
++    npmDepsHash = "sha256-VdGneemYLMuMczjQB6I35Ry2kyIuAe2IaeDus/NvzK8=";
+ 
+     # Disabling `pyodide:fetch` as it downloads packages during `buildPhase`
+     # Until this is solved, running python packages from the browser will not work.
+@@ -55,64 +55,63 @@ python3.pkgs.buildPythonApplication rec {
+   pythonRelaxDeps = true;
+ 
+   pythonRemoveDeps = [
+-    # using `psycopg2` instead
+-    "psycopg2-binary"
+     # using `opencv4`
+     "opencv-python-headless"
++    # using `psycopg2` instead
++    "psycopg2-binary"
+     # package request: https://github.com/NixOS/nixpkgs/issues/317065
+     "rapidocr-onnxruntime"
+-    # package request: https://github.com/NixOS/nixpkgs/issues/317066
+-    "langfuse"
+-    # package request: https://github.com/NixOS/nixpkgs/issues/317068
+-    "langchain-chroma"
+   ];
+ 
+   dependencies = with python3.pkgs; [
++    aiohttp
++    apscheduler
++    argon2-cffi
++    bcrypt
+     beautifulsoup4
++    black
++    boto3
++    chromadb
++    docx2txt
++    extract-msg
++    fake-useragent
+     fastapi
+-    uvicorn
+-    python-multipart
++    faster-whisper
+     flask
+     flask-cors
+-    python-socketio
+-    python-jose
++    fpdf2
++    google-generativeai
++    langchain
++    langchain-chroma
++    langchain-community
++    langfuse
++    litellm
++    markdown
++    opencv4
++    openpyxl
++    pandas
+     passlib
+-    requests
+-    aiohttp
+     peewee
+     peewee-migrate
+     psycopg2
++    pyjwt
+     pymysql
+-    bcrypt
+-    litellm
+-    boto3
+-    argon2-cffi
+-    apscheduler
+-    google-generativeai
+-    langchain
+-    langchain-community
+-    fake-useragent
+-    chromadb
+-    sentence-transformers
++    pypandoc
+     pypdf
+-    docx2txt
++    python-jose
++    python-multipart
+     python-pptx
+-    unstructured
+-    markdown
+-    pypandoc
+-    pandas
+-    openpyxl
++    python-socketio
++    pytube
+     pyxlsb
+-    xlrd
+-    validators
+-    opencv4
+-    fpdf2
+     rank-bm25
+-    faster-whisper
+-    pyjwt
+-    black
++    requests
++    sentence-transformers
++    unstructured
++    uvicorn
++    validators
++    xlrd
+     youtube-transcript-api
+-    pytube
+   ];
+ 
+   build-system = with python3.pkgs; [

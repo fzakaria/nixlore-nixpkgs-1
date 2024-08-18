@@ -1,30 +1,21 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "sliedes" <sliedes@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] kata-runtime: init at 3.7.0
-Date: Sun, 18 Aug 2024 21:47:12 +0000
-Message-ID: <334274.rc1721068849@nixpkgs.nixlore.dev>
-In-Reply-To: <334274.patch.4a8caa04a807@nixpkgs.nixlore.dev>
-References: <334274@nixpkgs.nixlore.dev> <334274.patch.4a8caa04a807@nixpkgs.nixlore.dev>
+Subject: Re: services.displayManager.defaultSession does not work with gdm when using hyprland or sway
+Date: Sun, 18 Aug 2024 22:53:53 +0000
+Message-ID: <334404.c2295423801@nixpkgs.nixlore.dev>
+In-Reply-To: <334404@nixpkgs.nixlore.dev>
+References: <334404@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334274#discussion_r1721068849
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/334404#issuecomment-2295423801
+X-GitHub-Login: sliedes
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
-> @@ -0,0 +1,118 @@
-> [...]
-> +    homepage = "https://github.com/kata-containers/kata-containers";
-> +    changelog = "https://github.com/kata-containers/kata-containers/releases/tag/${version}";
-> +    license = lib.licenses.asl20;
-> +    maintainers = with lib.maintainers; [ thomasjm ];
-> +    platforms = [
-> +      "x86_64-linux"
-> +      "aarch64-linux"
-> +    ];
+For me it starts Hyprland (as I want), but then after a few seconds it somehow gets replaced by gnome (which I don't want).
 
-```suggestion
-    ];
-    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+```
+  services.xserver.displayManager.gdm.enable = true;
+  services.xserver.desktopManager.gnome.enable = true;
+  services.displayManager.defaultSession = "hyprland";
 ```

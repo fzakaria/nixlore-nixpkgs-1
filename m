@@ -1,18 +1,27 @@
-From: "adtyars" <adtyars@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: GDM provides a fingerprint login even if it's disabled via security.pam.services.login.fprintAuth
-Date: Sun, 18 Aug 2024 21:39:39 +0000
-Message-ID: <335681.c2295403584@nixpkgs.nixlore.dev>
-In-Reply-To: <335681@nixpkgs.nixlore.dev>
-References: <335681@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] stdenv: create `env-vars` file before writing data to it
+Date: Sun, 18 Aug 2024 21:42:14 +0000
+Message-ID: <335593.rc1721067417@nixpkgs.nixlore.dev>
+In-Reply-To: <335593.rc1721051432@nixpkgs.nixlore.dev>
+References: <335593@nixpkgs.nixlore.dev> <335593.rc1721051432@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335681#issuecomment-2295403584
-X-GitHub-Login: adtyars
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335593#discussion_r1721067417
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I think the issue is because of this PR https://github.com/NixOS/nixpkgs/pull/321591/ from @JohnRTitor .
-In particular due to https://github.com/NixOS/nixpkgs/blob/a0d6390cb3e82062a35d0288979c45756e481f60/nixos/modules/services/x11/display-managers/gdm.nix#L330-L332.               
-I'm guessing this enables gdm-fingerprint `mkIf config.services.fprintd.enable`, i.e, it unconditionally enabled gdm-fingerprint if fprintd is enabled without considering additional cases where `login.fprintAuth` is false.                 
-That also probably explains why this is present with other display managers maybe?
+> diff --git a/pkgs/stdenv/generic/setup.sh b/pkgs/stdenv/generic/setup.sh
+> @@ -1121,7 +1121,11 @@ substituteAllInPlace() {
+> [...]
+>      if [ "${noDumpEnvVars:-0}" != 1 ]; then
+> -        install -m 0600 <(export 2>/dev/null) "$NIX_BUILD_TOP/env-vars" || true
+> +        # On darwin, install(1) cannot be called with /dev/stdin or fd from process substitution
+> +        # so first we create the file and then write to it
+> +        # See https://github.com/NixOS/nixpkgs/issues/335016
+> +        install -m 0600 /dev/null "$NIX_BUILD_TOP/env-vars" || true
+> +        export 2>/dev/null >| "$NIX_BUILD_TOP/env-vars" || true
+>      fi
+
+Thanks, yeah that was indeed why I attempted to do it in one pass initially.

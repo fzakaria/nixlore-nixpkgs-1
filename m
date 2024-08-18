@@ -1,93 +1,49 @@
-From: "Fabian Affolter" <mail@fabian-affolter.ch>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 2/2] wapiti: 3.1.8 -> 3.2.0
-Date: Sun, 18 Aug 2024 08:30:34 +0000
-Message-ID: <335543.patch.890f637ca685@nixpkgs.nixlore.dev>
-In-Reply-To: <335543@nixpkgs.nixlore.dev>
-References: <335543@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/1] python312Packages.cvxpy: 1.5.2 -> 1.5.3
+Date: Sun, 18 Aug 2024 08:30:35 +0000
+Message-ID: <335544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335543/commits/890f637ca685be08b49537457f59bcb9f2008c45
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335544
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/wapiti-scanner/wapiti/blob/3.2.0/doc/ChangeLog_Wapiti
----
- pkgs/tools/security/wapiti/default.nix | 14 +++++++++-----
- 1 file changed, 9 insertions(+), 5 deletions(-)
+## Description of changes
 
-diff --git a/pkgs/tools/security/wapiti/default.nix b/pkgs/tools/security/wapiti/default.nix
-index 77be8d9d5358..c2e2e742ab04 100644
---- a/pkgs/tools/security/wapiti/default.nix
-+++ b/pkgs/tools/security/wapiti/default.nix
-@@ -6,27 +6,26 @@
- 
- python3.pkgs.buildPythonApplication rec {
-   pname = "wapiti";
--  version = "3.1.8";
-+  version = "3.2.0";
-   pyproject = true;
- 
-   src = fetchFromGitHub {
-     owner = "wapiti-scanner";
-     repo = "wapiti";
-     rev = "refs/tags/${version}";
--    hash = "sha256-2ssbczUa4pTA5Fai+sK1hES8skJMIHxa/R2hNIiEVLs=";
-+    hash = "sha256-Ekh31MXqxY6iSyQRX0YZ0Tl7DFhYqGtOepYS/VObZc0=";
-   };
- 
-   postPatch = ''
-     # Remove code coverage checking
-     substituteInPlace pyproject.toml \
--      --replace "--cov --cov-report=xml" ""
-+      --replace-fail "--cov --cov-report=xml" ""
-   '';
- 
-   pythonRelaxDeps = true;
- 
-   build-system = with python3.pkgs; [ setuptools ];
- 
--
-   dependencies =
-     with python3.pkgs;
-     [
-@@ -41,10 +40,12 @@ python3.pkgs.buildPythonApplication rec {
-       httpcore
-       httpx
-       httpx-ntlm
-+      humanize
-       loguru
-       mako
-       markupsafe
-       mitmproxy
-+      prance
-       pyasn1
-       six
-       sqlalchemy
-@@ -52,7 +53,8 @@ python3.pkgs.buildPythonApplication rec {
-       yaswfp
-     ]
-     ++ httpx.optional-dependencies.brotli
--    ++ httpx.optional-dependencies.socks;
-+    ++ httpx.optional-dependencies.socks
-+    ++ prance.optional-dependencies.osv;
- 
-   __darwinAllowLocalNetworking = true;
- 
-@@ -103,6 +105,7 @@ python3.pkgs.buildPythonApplication rec {
-     "test_save_and_restore_state"
-     "test_script"
-     "test_ssrf"
-+    "test_swagger_parser"
-     "test_tag_name_escape"
-     "test_timeout"
-     "test_title_false_positive"
-@@ -124,6 +127,7 @@ python3.pkgs.buildPythonApplication rec {
-     "test_cookies"
-     "test_fallback_to_html_injection"
-     "test_loknop_lfi_to_rce"
-+    "test_open_redirect"
-     "test_redirect"
-     "test_timesql"
-     "test_xss_inside_href_link"
+Changelog: https://github.com/cvxpy/cvxpy/releases/tag/v1.5.3
+
+## Things done
+
+- Built on platform(s)
+  - [x] x86_64-linux
+  - [x] aarch64-linux
+  - [x] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [x] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [ ] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335544
+base-commit: 55de6395573e3aa71ea1511da86e5d1cc3632f81

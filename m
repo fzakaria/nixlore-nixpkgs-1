@@ -1,20 +1,30 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.django-anymail: 11.0.1 -> 11.1
-Date: Sun, 18 Aug 2024 00:59:49 +0000
-Message-ID: <333136.c2295048883@nixpkgs.nixlore.dev>
-In-Reply-To: <333136@nixpkgs.nixlore.dev>
-References: <333136@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 00/14] nextcloud: add recognize app
+Date: Sun, 18 Aug 2024 12:14:26 +0000
+Message-ID: <333545.rc1720963274@nixpkgs.nixlore.dev>
+In-Reply-To: <333545.patch.0479e6ee9624@nixpkgs.nixlore.dev>
+References: <333545@nixpkgs.nixlore.dev> <333545.patch.0479e6ee9624@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333136#issuecomment-2295048883
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545#discussion_r1720963274
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 333136` at fa29eae2 run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+> diff --git a/pkgs/servers/nextcloud/packages/default.nix b/pkgs/servers/nextcloud/packages/default.nix
+> @@ -2,10 +2,10 @@
+> [...]
+>  # Slightly modified
+>  
+> -{ lib, pkgs, newScope, apps }:
+> -
+> +{ lib, pkgs, newScope, ncVersion }:
+>  let packages = self:
+>    let
+> +    apps = lib.importJSON (../servers/nextcloud/packages/. + (builtins.toPath "${ncVersion}.json"));
 
-  2 packages built successfully:
-
-- python311Packages.django-anymail
-- python312Packages.django-anymail
+```suggestion
+    apps = lib.importJSON (../servers/nextcloud/packages/ + "${ncVersion}.json");
+```
+IIRC

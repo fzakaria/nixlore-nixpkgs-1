@@ -1,94 +1,97 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] nixos/services.boinc: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:34:43 +0000
-Message-ID: <335631.patch.c37db9c3ee26@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] nixos/services.foldingathome: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:34:44 +0000
+Message-ID: <335631.patch.af42ae43527a@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/c37db9c3ee26f675df86c4bdd2e58754ee40b6a6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/af42ae43527a8ea4b1983a38ce4c86cf51b7e2f7
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/computing/boinc/client.nix       | 27 +++++++++----------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ .../computing/foldingathome/client.nix        | 29 +++++++++----------
+ 1 file changed, 14 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/services/computing/boinc/client.nix b/nixos/modules/services/computing/boinc/client.nix
-index f22e6360e0fd..01608d33d8d1 100644
---- a/nixos/modules/services/computing/boinc/client.nix
-+++ b/nixos/modules/services/computing/boinc/client.nix
-@@ -1,10 +1,7 @@
- {config, lib, pkgs, ...}:
--
+diff --git a/nixos/modules/services/computing/foldingathome/client.nix b/nixos/modules/services/computing/foldingathome/client.nix
+index 8d330fd8717b..71fc58669d33 100644
+--- a/nixos/modules/services/computing/foldingathome/client.nix
++++ b/nixos/modules/services/computing/foldingathome/client.nix
+@@ -1,5 +1,4 @@
+ { config, lib, pkgs, ... }:
 -with lib;
--
  let
-   cfg = config.services.boinc;
--  allowRemoteGuiRpcFlag = optionalString cfg.allowRemoteGuiRpc "--allow_remote_gui_rpc";
-+  allowRemoteGuiRpcFlag = lib.optionalString cfg.allowRemoteGuiRpc "--allow_remote_gui_rpc";
+   cfg = config.services.foldingathome;
  
-   fhsEnv = pkgs.buildFHSEnv {
-     name = "boinc-fhs-env";
-@@ -16,8 +13,8 @@ let
+@@ -11,19 +10,19 @@ let
  in
-   {
-     options.services.boinc = {
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Whether to enable the BOINC distributed computing client. If this
-@@ -27,20 +24,20 @@ in
-         '';
-       };
+ {
+   imports = [
+-    (mkRenamedOptionModule [ "services" "foldingAtHome" ] [ "services" "foldingathome" ])
+-    (mkRenamedOptionModule [ "services" "foldingathome" "nickname" ] [ "services" "foldingathome" "user" ])
+-    (mkRemovedOptionModule [ "services" "foldingathome" "config" ] ''
++    (lib.mkRenamedOptionModule [ "services" "foldingAtHome" ] [ "services" "foldingathome" ])
++    (lib.mkRenamedOptionModule [ "services" "foldingathome" "nickname" ] [ "services" "foldingathome" "user" ])
++    (lib.mkRemovedOptionModule [ "services" "foldingathome" "config" ] ''
+       Use <literal>services.foldingathome.extraArgs instead<literal>
+     '')
+   ];
+   options.services.foldingathome = {
+-    enable = mkEnableOption "Folding@home client";
++    enable = lib.mkEnableOption "Folding@home client";
  
--      package = mkPackageOption pkgs "boinc" {
-+      package = lib.mkPackageOption pkgs "boinc" {
-         example = "boinc-headless";
-       };
+-    package = mkPackageOption pkgs "fahclient" { };
++    package = lib.mkPackageOption pkgs "fahclient" { };
  
--      dataDir = mkOption {
--        type = types.path;
-+      dataDir = lib.mkOption {
-+        type = lib.types.path;
-         default = "/var/lib/boinc";
-         description = ''
-           The directory in which to store BOINC's configuration and data files.
-         '';
-       };
- 
--      allowRemoteGuiRpc = mkOption {
--        type = types.bool;
-+      allowRemoteGuiRpc = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           If set to true, any remote host can connect to and control this BOINC
-@@ -52,10 +49,10 @@ in
-         '';
-       };
- 
--      extraEnvPackages = mkOption {
--        type = types.listOf types.package;
-+      extraEnvPackages = lib.mkOption {
-+        type = lib.types.listOf lib.types.package;
-         default = [];
--        example = literalExpression "[ pkgs.virtualbox ]";
-+        example = lib.literalExpression "[ pkgs.virtualbox ]";
-         description = ''
-           Additional packages to make available in the environment in which
-           BOINC will run. Common choices are:
-@@ -77,7 +74,7 @@ in
-       };
+-    user = mkOption {
+-      type = types.nullOr types.str;
++    user = lib.mkOption {
++      type = lib.types.nullOr lib.types.str;
+       default = null;
+       description = ''
+         The user associated with the reported computation results. This will
+@@ -31,8 +30,8 @@ in
+       '';
      };
  
--    config = mkIf cfg.enable {
-+    config = lib.mkIf cfg.enable {
-       environment.systemPackages = [cfg.package];
+-    team = mkOption {
+-      type = types.int;
++    team = lib.mkOption {
++      type = lib.types.int;
+       default = 236565;
+       description = ''
+         The team ID associated with the reported computation results. This
+@@ -42,8 +41,8 @@ in
+       '';
+     };
  
-       users.users.boinc = {
+-    daemonNiceLevel = mkOption {
+-      type = types.ints.between (-20) 19;
++    daemonNiceLevel = lib.mkOption {
++      type = lib.types.ints.between (-20) 19;
+       default = 0;
+       description = ''
+         Daemon process priority for FAHClient.
+@@ -51,8 +50,8 @@ in
+       '';
+     };
+ 
+-    extraArgs = mkOption {
+-      type = types.listOf types.str;
++    extraArgs = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [];
+       description = ''
+         Extra startup options for the FAHClient. Run
+@@ -61,7 +60,7 @@ in
+     };
+   };
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     systemd.services.foldingathome = {
+       description = "Folding@home client";
+       after = [ "network.target" ];

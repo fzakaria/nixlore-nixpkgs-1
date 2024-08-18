@@ -1,19 +1,19 @@
-From: "risicle" <risicle@users.noreply.github.com>
+From: "jopejoe1" <jopejoe1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] python312Packages.aiohttp-socks: 0.8.4 -> 0.9.0
-Date: Sun, 18 Aug 2024 18:05:32 +0000
-Message-ID: <335432.r2244372990@nixpkgs.nixlore.dev>
-In-Reply-To: <335432@nixpkgs.nixlore.dev>
-References: <335432@nixpkgs.nixlore.dev>
+Subject: Re: [24.05] Build failure: ffmpeg_7-full
+Date: Sun, 18 Aug 2024 18:07:11 +0000
+Message-ID: <335351.c2295344465@nixpkgs.nixlore.dev>
+In-Reply-To: <335351@nixpkgs.nixlore.dev>
+References: <335351@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335432#pullrequestreview-2244372990
-X-GitHub-Login: risicle
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335351#issuecomment-2295344465
+X-GitHub-Login: jopejoe1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> I also just checked nixos-24.05 just to be sure and ffmpeg_7-full builds just fine.
 
-`nixpkgs-review` happy, macos 12 x86_64 & nixos x86_64
+Strange i was checking hydra and the build for ffmpeg_7-full on darwin-24.05 was failing.
 
-Reviewed-by: risicle <risicle@users.noreply.github.com>
+https://hydra.nixos.org/job/nixpkgs/nixpkgs-24.05-darwin/ffmpeg_7-full.aarch64-darwin

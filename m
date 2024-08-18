@@ -1,19 +1,23 @@
-From: "UlyssesZh" <UlyssesZh@users.noreply.github.com>
+From: "HaskellHegemonie" <HaskellHegemonie@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wechat-uos: fix crashing issue caused by zerocallusedregs hardening
-Date: Sun, 18 Aug 2024 20:14:27 +0000
-Message-ID: <335658.r2244388872@nixpkgs.nixlore.dev>
-In-Reply-To: <335658@nixpkgs.nixlore.dev>
-References: <335658@nixpkgs.nixlore.dev>
+Subject: Re: Package request: cl-raylib
+Date: Sun, 18 Aug 2024 20:15:43 +0000
+Message-ID: <335673.c2295377749@nixpkgs.nixlore.dev>
+In-Reply-To: <335673@nixpkgs.nixlore.dev>
+References: <335673@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335658#pullrequestreview-2244388872
-X-GitHub-Login: UlyssesZh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335673#issuecomment-2295377749
+X-GitHub-Login: HaskellHegemonie
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+This is what I have so far:
+https://github.com/HaskellHegemonie/nixpkgs/commit/11a8c60d19ae08ccdfe6829cf91a5585f3620119
+but it fails with
+>
+       >   BUILD FAILED: Unable to load foreign library (LIBRAYLIB).   
+       >   Error opening shared object "libraylib.so":
+       >   libraylib.so: cannot open shared object file: No such file or directory.
 
-Thank you for this PR, and also thank @Cryolitia for finding out the cause of the problem.
-
-Reviewed-by: UlyssesZh <UlyssesZh@users.noreply.github.com>
+Also a Lisp label would be nice

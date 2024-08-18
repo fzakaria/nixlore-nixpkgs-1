@@ -1,30 +1,17 @@
-From: "teatwig" <teatwig@users.noreply.github.com>
+From: "doronbehar" <doronbehar@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] python312Packages.lib4sbom: 0.7.2 -> 0.7.3
-Date: Sun, 18 Aug 2024 05:28:22 +0000
-Message-ID: <335496.r2244215608@nixpkgs.nixlore.dev>
-In-Reply-To: <335496@nixpkgs.nixlore.dev>
-References: <335496@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] npmFixupHook: extract from npmInstallHook
+Date: Sun, 18 Aug 2024 05:30:58 +0000
+Message-ID: <335504.r2244215558@nixpkgs.nixlore.dev>
+In-Reply-To: <335504@nixpkgs.nixlore.dev>
+References: <335504@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335496#pullrequestreview-2244215608
-X-GitHub-Login: teatwig
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335504#pullrequestreview-2244215558
+X-GitHub-Login: doronbehar
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+I'm not sure about this, due to what I wrote below, and also because overriding the fixup phase seems wrong. Additionally, I was thinking of this option when I wrote my last comment in https://github.com/NixOS/nixpkgs/pull/328544 and I decided not to suggest it, because the official [stdenv fixup docs state](https://nixos.org/manual/nixpkgs/unstable/#ssec-fixup-phase):
 
-Generating SBOM reports with cve-bin-tool works with the new version.
-
-Result of `nixpkgs-review pr 335496` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-  6 packages built:
-
-- cve-bin-tool
-- cve-bin-tool.dist
-- python311Packages.lib4sbom
-- python311Packages.lib4sbom.dist
-- python312Packages.lib4sbom
-- python312Packages.lib4sbom.dist
-
-Reviewed-by: teatwig <teatwig@users.noreply.github.com>
+> The fixup phase performs (Nix-specific) post-processing actions on the files installed under $out by the install phase.

@@ -1,51 +1,39 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 014/100] nixos/networking.enableB43Firmware: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:18:28 +0000
-Message-ID: <335618.patch.f31bf6ed293d@nixpkgs.nixlore.dev>
+Subject: [PATCH 015/100] nixos/hardware.new-lg4ff: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:18:29 +0000
+Message-ID: <335618.patch.cf7feaca4795@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/f31bf6ed293db39c2c8684f647cef917d0956208
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/cf7feaca4795891a5a309f503b40e7a7da8af206
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/network/b43.nix | 9 +++------
- 1 file changed, 3 insertions(+), 6 deletions(-)
+ nixos/modules/hardware/new-lg4ff.nix | 7 ++-----
+ 1 file changed, 2 insertions(+), 5 deletions(-)
 
-diff --git a/nixos/modules/hardware/network/b43.nix b/nixos/modules/hardware/network/b43.nix
-index eb03bf223ccf..fc4020c09a5d 100644
---- a/nixos/modules/hardware/network/b43.nix
-+++ b/nixos/modules/hardware/network/b43.nix
-@@ -1,7 +1,4 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/hardware/new-lg4ff.nix b/nixos/modules/hardware/new-lg4ff.nix
+index 3c7f66f8d89b..ac5d3e77df0b 100644
+--- a/nixos/modules/hardware/new-lg4ff.nix
++++ b/nixos/modules/hardware/new-lg4ff.nix
+@@ -1,14 +1,11 @@
+ { pkgs, lib, config, ... }:
 -
 -with lib;
 -
- let kernelVersion = config.boot.kernelPackages.kernel.version; in
- 
- {
-@@ -10,9 +7,9 @@ let kernelVersion = config.boot.kernelPackages.kernel.version; in
- 
-   options = {
- 
--    networking.enableB43Firmware = mkOption {
-+    networking.enableB43Firmware = lib.mkOption {
-       default = false;
+ let
+   cfg = config.hardware.new-lg4ff;
+   kernelPackages = config.boot.kernelPackages;
+ in {
+   options.hardware.new-lg4ff = {
+-    enable = mkOption {
 -      type = types.bool;
++    enable = lib.mkOption {
 +      type = lib.types.bool;
+       default = false;
        description = ''
-         Turn on this option if you want firmware for the NICs supported by the b43 module.
-       '';
-@@ -23,7 +20,7 @@ let kernelVersion = config.boot.kernelPackages.kernel.version; in
- 
-   ###### implementation
- 
--  config = mkIf config.networking.enableB43Firmware {
-+  config = lib.mkIf config.networking.enableB43Firmware {
-     hardware.firmware = [ pkgs.b43Firmware_5_1_138 ];
-   };
- 
+         Enables improved Linux module drivers for Logitech driving wheels.

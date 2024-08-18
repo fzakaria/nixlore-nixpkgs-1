@@ -1,27 +1,15 @@
-From: "jian-lin" <jian-lin@users.noreply.github.com>
+From: "ilaumjd" <ilaumjd@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] emacsPackages.tsc: refactor
-Date: Sun, 18 Aug 2024 22:45:01 +0000
-Message-ID: <335438.rc1721079096@nixpkgs.nixlore.dev>
-In-Reply-To: <335438.rc1721034303@nixpkgs.nixlore.dev>
-References: <335438@nixpkgs.nixlore.dev> <335438.rc1721034303@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.openstep-parser: init at 2.0.1
+Date: Sun, 18 Aug 2024 22:56:43 +0000
+Message-ID: <335100.c2295424500@nixpkgs.nixlore.dev>
+In-Reply-To: <335100@nixpkgs.nixlore.dev>
+References: <335100@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335438#discussion_r1721079096
-X-GitHub-Login: jian-lin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335100#issuecomment-2295424500
+X-GitHub-Login: ilaumjd
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/package.nix b/pkgs/applications/editors/emacs/elisp-packages/manual-packages/tsc/package.nix
-> @@ -1,70 +1,50 @@
-> [...]
->  
-> -in symlinkJoin {
-> -  name = "tsc-${version}";
-> -  paths = [ tsc tsc-dyn ];
-> +  ignoreCompilationError = false;
->  
->    passthru = {
-> -    updateScript = let
-
-It turns out `nix-update-script` works.  I have updated the PR to use that as the update script.
+maked this as draft since the source package itself is broken, thanks for pointing out @emilazy

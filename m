@@ -1,135 +1,188 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 038/100] nixos/i18n.inputMethod.fcitx5: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:18:52 +0000
-Message-ID: <335618.patch.2c2cb598fe4e@nixpkgs.nixlore.dev>
+Subject: [PATCH 039/100] nixos/services.clamsmtp: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:18:53 +0000
+Message-ID: <335618.patch.68dee151ef64@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/2c2cb598fe4e59edc310962517437cafe74d0896
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/68dee151ef64cd072f3167e60ad7119b8f3d038a
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/i18n/input-method/fcitx5.nix | 45 ++++++++++------------
- 1 file changed, 21 insertions(+), 24 deletions(-)
+ nixos/modules/services/mail/clamsmtp.nix | 66 ++++++++++++------------
+ 1 file changed, 32 insertions(+), 34 deletions(-)
 
-diff --git a/nixos/modules/i18n/input-method/fcitx5.nix b/nixos/modules/i18n/input-method/fcitx5.nix
-index 2678c4a39e4e..a29e26423e06 100644
---- a/nixos/modules/i18n/input-method/fcitx5.nix
-+++ b/nixos/modules/i18n/input-method/fcitx5.nix
-@@ -1,7 +1,4 @@
- { config, pkgs, lib, ... }:
+diff --git a/nixos/modules/services/mail/clamsmtp.nix b/nixos/modules/services/mail/clamsmtp.nix
+index 5bcf8ecdde1a..d40ed7bf6e2d 100644
+--- a/nixos/modules/services/mail/clamsmtp.nix
++++ b/nixos/modules/services/mail/clamsmtp.nix
+@@ -1,6 +1,4 @@
+ { config, lib, pkgs, ... }:
 -
 -with lib;
--
  let
-   imcfg = config.i18n.inputMethod;
-   cfg = imcfg.fcitx5;
-@@ -14,35 +11,35 @@ in
- {
+   cfg = config.services.clamsmtp;
+   clamdSocket = "/run/clamav/clamd.ctl"; # See services/security/clamav.nix
+@@ -9,17 +7,17 @@ in
+   ##### interface
    options = {
-     i18n.inputMethod.fcitx5 = {
--      addons = mkOption {
--        type = with types; listOf package;
-+      addons = lib.mkOption {
-+        type = with lib.types; listOf package;
-         default = [ ];
--        example = literalExpression "with pkgs; [ fcitx5-rime ]";
-+        example = lib.literalExpression "with pkgs; [ fcitx5-rime ]";
-         description = ''
-           Enabled Fcitx5 addons.
-         '';
-       };
--      waylandFrontend = mkOption {
+     services.clamsmtp = {
+-      enable = mkOption {
 -        type = types.bool;
-+      waylandFrontend = lib.mkOption {
++      enable = lib.mkOption {
 +        type = lib.types.bool;
          default = false;
-         description = ''
-           Use the Wayland input method frontend.
-           See [Using Fcitx 5 on Wayland](https://fcitx-im.org/wiki/Using_Fcitx_5_on_Wayland).
-         '';
+         description = "Whether to enable clamsmtp.";
        };
--      plasma6Support = mkOption {
--        type = types.bool;
-+      plasma6Support = lib.mkOption {
-+        type = lib.types.bool;
-         default = config.services.desktopManager.plasma6.enable;
--        defaultText = literalExpression "config.services.desktopManager.plasma6.enable";
-+        defaultText = lib.literalExpression "config.services.desktopManager.plasma6.enable";
-         description = ''
-           Use qt6 versions of fcitx5 packages.
-           Required for configuring fcitx5 in KDE System Settings.
-         '';
-       };
--      quickPhrase = mkOption {
--        type = with types; attrsOf str;
-+      quickPhrase = lib.mkOption {
-+        type = with lib.types; attrsOf str;
-         default = { };
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             smile = "（・∀・）";
-             angry = "(￣ー￣)";
-@@ -50,10 +47,10 @@ in
-         '';
-         description = "Quick phrases.";
-       };
--      quickPhraseFiles = mkOption {
--        type = with types; attrsOf path;
-+      quickPhraseFiles = lib.mkOption {
-+        type = with lib.types; attrsOf path;
-         default = { };
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             words = ./words.mb;
-             numbers = ./numbers.mb;
-@@ -87,7 +84,7 @@ in
-             The addon configures in `conf` folder in ini format with global sections.
-             Each item is written to the corresponding file.
-           '';
--          example = literalExpression "{ pinyin.globalSection.EmojiEnabled = \"True\"; }";
-+          example = lib.literalExpression "{ pinyin.globalSection.EmojiEnabled = \"True\"; }";
-         };
-       };
-       ignoreUserConfig = lib.mkOption {
-@@ -103,12 +100,12 @@ in
-   };
  
-   imports = [
--    (mkRemovedOptionModule [ "i18n" "inputMethod" "fcitx5" "enableRimeData" ] ''
-+    (lib.mkRemovedOptionModule [ "i18n" "inputMethod" "fcitx5" "enableRimeData" ] ''
-       RIME data is now included in `fcitx5-rime` by default, and can be customized using `fcitx5-rime.override { rimeDataPkgs = ...; }`
-     '')
-   ];
+-      instances = mkOption {
++      instances = lib.mkOption {
+         description = "Instances of clamsmtp to run.";
+-        type = types.listOf (types.submodule { options = {
+-          action = mkOption {
+-            type = types.enum [ "bounce" "drop" "pass" ];
++        type = lib.types.listOf (lib.types.submodule { options = {
++          action = lib.mkOption {
++            type = lib.types.enum [ "bounce" "drop" "pass" ];
+             default = "drop";
+             description = ''
+                 Action to take when a virus is detected.
+@@ -29,8 +27,8 @@ in
+               '';
+           };
  
--  config = mkIf (imcfg.enable && imcfg.type == "fcitx5") {
-+  config = lib.mkIf (imcfg.enable && imcfg.type == "fcitx5") {
-     i18n.inputMethod.package = fcitx5Package;
+-          header = mkOption {
+-            type = types.str;
++          header = lib.mkOption {
++            type = lib.types.str;
+             default = "";
+             example = "X-Virus-Scanned: ClamAV using ClamSMTP";
+             description = ''
+@@ -39,8 +37,8 @@ in
+               '';
+           };
  
-     i18n.inputMethod.fcitx5.addons = lib.optionals (cfg.quickPhrase != { }) [
-@@ -122,15 +119,15 @@ in
-     ];
-     environment.etc =
-       let
--        optionalFile = p: f: v: lib.optionalAttrs (v != { }) {
-+        lib.optionalFile = p: f: v: lib.optionalAttrs (v != { }) {
-           "xdg/fcitx5/${p}".text = f v;
-         };
-       in
-       lib.attrsets.mergeAttrsList [
--        (optionalFile "config" (lib.generators.toINI { }) cfg.settings.globalOptions)
--        (optionalFile "profile" (lib.generators.toINI { }) cfg.settings.inputMethod)
-+        (lib.optionalFile "config" (lib.generators.toINI { }) cfg.settings.globalOptions)
-+        (lib.optionalFile "profile" (lib.generators.toINI { }) cfg.settings.inputMethod)
-         (lib.concatMapAttrs
--          (name: value: optionalFile
-+          (name: value: lib.optionalFile
-             "conf/${name}.conf"
-             (lib.generators.toINIWithGlobalSection { })
-             value)
+-          keepAlives = mkOption {
+-            type = types.int;
++          keepAlives = lib.mkOption {
++            type = lib.types.int;
+             default = 0;
+             description = ''
+                 Number of seconds to wait between each NOOP sent to the sending
+@@ -51,8 +49,8 @@ in
+               '';
+           };
+ 
+-          listen = mkOption {
+-            type = types.str;
++          listen = lib.mkOption {
++            type = lib.types.str;
+             example = "127.0.0.1:10025";
+             description = ''
+                 Address to wait for incoming SMTP connections on. See
+@@ -60,8 +58,8 @@ in
+               '';
+           };
+ 
+-          quarantine = mkOption {
+-            type = types.bool;
++          quarantine = lib.mkOption {
++            type = lib.types.bool;
+             default = false;
+             description = ''
+                 Whether to quarantine files that contain viruses by leaving them
+@@ -69,22 +67,22 @@ in
+               '';
+           };
+ 
+-          maxConnections = mkOption {
+-            type = types.int;
++          maxConnections = lib.mkOption {
++            type = lib.types.int;
+             default = 64;
+             description = "Maximum number of connections to accept at once.";
+           };
+ 
+-          outAddress = mkOption {
+-            type = types.str;
++          outAddress = lib.mkOption {
++            type = lib.types.str;
+             description = ''
+                 Address of the SMTP server to send email to once it has been
+                 scanned.
+               '';
+           };
+ 
+-          tempDirectory = mkOption {
+-            type = types.str;
++          tempDirectory = lib.mkOption {
++            type = lib.types.str;
+             default = "/tmp";
+             description = ''
+                 Temporary directory that needs to be accessible to both clamd
+@@ -92,20 +90,20 @@ in
+               '';
+           };
+ 
+-          timeout = mkOption {
+-            type = types.int;
++          timeout = lib.mkOption {
++            type = lib.types.int;
+             default = 180;
+             description = "Time-out for network connections.";
+           };
+ 
+-          transparentProxy = mkOption {
+-            type = types.bool;
++          transparentProxy = lib.mkOption {
++            type = lib.types.bool;
+             default = false;
+             description = "Enable clamsmtp's transparent proxy support.";
+           };
+ 
+-          virusAction = mkOption {
+-            type = with types; nullOr path;
++          virusAction = lib.mkOption {
++            type = with lib.types; nullOr path;
+             default = null;
+             description = ''
+                 Command to run when a virus is found. Please see VIRUS ACTION in
+@@ -113,8 +111,8 @@ in
+               '';
+           };
+ 
+-          xClient = mkOption {
+-            type = types.bool;
++          xClient = lib.mkOption {
++            type = lib.types.bool;
+             default = false;
+             description = ''
+                 Send the XCLIENT command to the receiving server, for forwarding
+@@ -143,19 +141,19 @@ in
+         TimeOut: ${toString conf.timeout}
+         TransparentProxy: ${if conf.transparentProxy then "on" else "off"}
+         User: clamav
+-        ${optionalString (conf.virusAction != null) "VirusAction: ${conf.virusAction}"}
++        ${lib.optionalString (conf.virusAction != null) "VirusAction: ${conf.virusAction}"}
+         XClient: ${if conf.xClient then "on" else "off"}
+       '';
+   in
+-    mkIf cfg.enable {
++    lib.mkIf cfg.enable {
+       assertions = [
+         { assertion = config.services.clamav.daemon.enable;
+           message = "clamsmtp requires clamav to be enabled";
+         }
+       ];
+ 
+-      systemd.services = listToAttrs (imap1 (i: conf:
+-        nameValuePair "clamsmtp-${toString i}" {
++      systemd.services = lib.listToAttrs (lib.imap1 (i: conf:
++        lib.nameValuePair "clamsmtp-${toString i}" {
+           description = "ClamSMTP instance ${toString i}";
+           wantedBy = [ "multi-user.target" ];
+           script = "exec ${pkgs.clamsmtp}/bin/clamsmtpd -f ${configfile conf}";

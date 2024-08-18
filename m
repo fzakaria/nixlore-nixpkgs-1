@@ -1,180 +1,126 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] nixos/services.terraria: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:16:42 +0000
-Message-ID: <335603.patch.e79224ab5456@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] nixos/services.acpid: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:16:43 +0000
+Message-ID: <335603.patch.f8305b629b8a@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/e79224ab545627c87eeb4cdb2f0eab29a960246e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/f8305b629b8a9e602dd7a63a31d669a8f47a6ec0
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/games/terraria.nix | 61 +++++++++++------------
- 1 file changed, 29 insertions(+), 32 deletions(-)
+ nixos/modules/services/hardware/acpid.nix | 43 +++++++++++------------
+ 1 file changed, 20 insertions(+), 23 deletions(-)
 
-diff --git a/nixos/modules/services/games/terraria.nix b/nixos/modules/services/games/terraria.nix
-index 4c32cc92a1b9..144186dc7701 100644
---- a/nixos/modules/services/games/terraria.nix
-+++ b/nixos/modules/services/games/terraria.nix
-@@ -1,13 +1,10 @@
- { config, lib, options, pkgs, ... }:
+diff --git a/nixos/modules/services/hardware/acpid.nix b/nixos/modules/services/hardware/acpid.nix
+index 581b6cb40136..357f692801b4 100644
+--- a/nixos/modules/services/hardware/acpid.nix
++++ b/nixos/modules/services/hardware/acpid.nix
+@@ -1,7 +1,4 @@
+ { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg   = config.services.terraria;
-   opt   = options.services.terraria;
-   worldSizeMap = { small = 1; medium = 2; large = 3; };
--  valFlag = name: val: optionalString (val != null) "-${name} \"${escape ["\\" "\""] (toString val)}\"";
--  boolFlag = name: val: optionalString val "-${name}";
-+  valFlag = name: val: lib.optionalString (val != null) "-${name} \"${lib.escape ["\\" "\""] (toString val)}\"";
-+  boolFlag = name: val: lib.optionalString val "-${name}";
-   flags = [
-     (valFlag "port" cfg.port)
-     (valFlag "maxPlayers" cfg.maxPlayers)
-@@ -46,8 +43,8 @@ in
- {
-   options = {
-     services.terraria = {
--      enable = mkOption {
--        type        = types.bool;
-+      enable = lib.mkOption {
-+        type        = lib.types.bool;
-         default     = false;
-         description = ''
-           If enabled, starts a Terraria server. The server can be connected to via `tmux -S ''${config.${opt.dataDir}}/terraria.sock attach`
-@@ -55,40 +52,40 @@ in
-         '';
-       };
+   cfg = config.services.acpid;
  
--      port = mkOption {
--        type        = types.port;
-+      port = lib.mkOption {
-+        type        = lib.types.port;
-         default     = 7777;
-         description = ''
-           Specifies the port to listen on.
-         '';
-       };
+@@ -34,7 +31,7 @@ let
+             echo "event=${handler.event}" > $fn
+             echo "action=${pkgs.writeShellScriptBin "${name}.sh" handler.action }/bin/${name}.sh '%e'" >> $fn
+           '';
+-        in concatStringsSep "\n" (mapAttrsToList f (canonicalHandlers // cfg.handlers))
++        in lib.concatStringsSep "\n" (lib.mapAttrsToList f (canonicalHandlers // cfg.handlers))
+       }
+     '';
  
--      maxPlayers = mkOption {
--        type        = types.ints.u8;
-+      maxPlayers = lib.mkOption {
-+        type        = lib.types.ints.u8;
-         default     = 255;
-         description = ''
-           Sets the max number of players (between 1 and 255).
-         '';
-       };
+@@ -48,25 +45,25 @@ in
  
--      password = mkOption {
--        type        = types.nullOr types.str;
-+      password = lib.mkOption {
-+        type        = lib.types.nullOr lib.types.str;
-         default     = null;
-         description = ''
-           Sets the server password. Leave `null` for no password.
-         '';
-       };
+     services.acpid = {
  
--      messageOfTheDay = mkOption {
--        type        = types.nullOr types.str;
-+      messageOfTheDay = lib.mkOption {
-+        type        = lib.types.nullOr lib.types.str;
-         default     = null;
-         description = ''
-           Set the server message of the day text.
-         '';
-       };
+-      enable = mkEnableOption "the ACPI daemon";
++      enable = lib.mkEnableOption "the ACPI daemon";
  
--      worldPath = mkOption {
--        type        = types.nullOr types.path;
-+      worldPath = lib.mkOption {
-+        type        = lib.types.nullOr lib.types.path;
-         default     = null;
-         description = ''
-           The path to the world file (`.wld`) which should be loaded.
-@@ -97,8 +94,8 @@ in
-         '';
-       };
- 
--      autoCreatedWorldSize = mkOption {
--        type        = types.enum [ "small" "medium" "large" ];
-+      autoCreatedWorldSize = lib.mkOption {
-+        type        = lib.types.enum [ "small" "medium" "large" ];
-         default     = "medium";
-         description = ''
-           Specifies the size of the auto-created world if `worldPath` does not
-@@ -106,34 +103,34 @@ in
-         '';
-       };
- 
--      banListPath = mkOption {
--        type        = types.nullOr types.path;
-+      banListPath = lib.mkOption {
-+        type        = lib.types.nullOr lib.types.path;
-         default     = null;
-         description = ''
-           The path to the ban list.
-         '';
-       };
- 
--      secure = mkOption {
--        type        = types.bool;
-+      secure = lib.mkOption {
-+        type        = lib.types.bool;
-         default     = false;
-         description = "Adds additional cheat protection to the server.";
-       };
- 
--      noUPnP = mkOption {
--        type        = types.bool;
-+      noUPnP = lib.mkOption {
-+        type        = lib.types.bool;
-         default     = false;
-         description = "Disables automatic Universal Plug and Play.";
-       };
- 
--      openFirewall = mkOption {
+-      logEvents = mkOption {
 -        type = types.bool;
-+      openFirewall = lib.mkOption {
++      logEvents = lib.mkOption {
 +        type = lib.types.bool;
          default = false;
-         description = "Whether to open ports in the firewall";
+         description = "Log all event activity.";
        };
  
--      dataDir = mkOption {
--        type        = types.str;
-+      dataDir = lib.mkOption {
-+        type        = lib.types.str;
-         default     = "/var/lib/terraria";
-         example     = "/srv/terraria";
-         description = "Path to variable state data directory for terraria.";
-@@ -141,7 +138,7 @@ in
-     };
-   };
+-      handlers = mkOption {
+-        type = types.attrsOf (types.submodule {
++      handlers = lib.mkOption {
++        type = lib.types.attrsOf (lib.types.submodule {
+           options = {
+-            event = mkOption {
+-              type = types.str;
+-              example = literalExpression ''"button/power.*" "button/lid.*" "ac_adapter.*" "button/mute.*" "button/volumedown.*" "cd/play.*" "cd/next.*"'';
++            event = lib.mkOption {
++              type = lib.types.str;
++              example = lib.literalExpression ''"button/power.*" "button/lid.*" "ac_adapter.*" "button/mute.*" "button/volumedown.*" "cd/play.*" "cd/next.*"'';
+               description = "Event type.";
+             };
+ 
+-            action = mkOption {
+-              type = types.lines;
++            action = lib.mkOption {
++              type = lib.types.lines;
+               description = "Shell commands to execute when the event is triggered.";
+             };
+           };
+@@ -101,20 +98,20 @@ in
+         };
+       };
+ 
+-      powerEventCommands = mkOption {
+-        type = types.lines;
++      powerEventCommands = lib.mkOption {
++        type = lib.types.lines;
+         default = "";
+         description = "Shell commands to execute on a button/power.* event.";
+       };
+ 
+-      lidEventCommands = mkOption {
+-        type = types.lines;
++      lidEventCommands = lib.mkOption {
++        type = lib.types.lines;
+         default = "";
+         description = "Shell commands to execute on a button/lid.* event.";
+       };
+ 
+-      acEventCommands = mkOption {
+-        type = types.lines;
++      acEventCommands = lib.mkOption {
++        type = lib.types.lines;
+         default = "";
+         description = "Shell commands to execute on an ac_adapter.* event.";
+       };
+@@ -126,7 +123,7 @@ in
+ 
+   ###### implementation
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     users.users.terraria = {
-       description = "Terraria server service user";
-       group       = "terraria";
-@@ -165,12 +162,12 @@ in
-         Type = "forking";
-         GuessMainPID = true;
-         UMask = 007;
--        ExecStart = "${tmuxCmd} new -d ${pkgs.terraria-server}/bin/TerrariaServer ${concatStringsSep " " flags}";
-+        ExecStart = "${tmuxCmd} new -d ${pkgs.terraria-server}/bin/TerrariaServer ${lib.concatStringsSep " " flags}";
-         ExecStop = "${stopScript} $MAINPID";
-       };
-     };
  
--    networking.firewall = mkIf cfg.openFirewall {
-+    networking.firewall = lib.mkIf cfg.openFirewall {
-       allowedTCPPorts = [ cfg.port ];
-       allowedUDPPorts = [ cfg.port ];
-     };
+     systemd.services.acpid = {
+       description = "ACPI Daemon";
+@@ -135,12 +132,12 @@ in
+       wantedBy = [ "multi-user.target" ];
+ 
+       serviceConfig = {
+-        ExecStart = escapeShellArgs
++        ExecStart = lib.escapeShellArgs
+           ([ "${pkgs.acpid}/bin/acpid"
+              "--foreground"
+              "--netlink"
+              "--confdir" "${acpiConfDir}"
+-           ] ++ optional cfg.logEvents "--logevents"
++           ] ++ lib.optional cfg.logEvents "--logevents"
+           );
+       };
+       unitConfig = {

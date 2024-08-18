@@ -1,21 +1,19 @@
-From: "JohnRTitor" <JohnRTitor@users.noreply.github.com>
+From: "auroraanna" <auroraanna@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/uwsm: init
-Date: Sun, 18 Aug 2024 16:30:31 +0000
-Message-ID: <335625.c2295318698@nixpkgs.nixlore.dev>
-In-Reply-To: <335625@nixpkgs.nixlore.dev>
-References: <335625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] peazip: 9.8.0 -> 9.9.1
+Date: Sun, 18 Aug 2024 16:35:09 +0000
+Message-ID: <335622.r2244354826@nixpkgs.nixlore.dev>
+In-Reply-To: <335622@nixpkgs.nixlore.dev>
+References: <335622@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335625#issuecomment-2295318698
-X-GitHub-Login: JohnRTitor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335622#pullrequestreview-2244354826
+X-GitHub-Login: auroraanna
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Build NixOS manual.
+Approved.
 
-![image](https://github.com/user-attachments/assets/3f187557-2006-4d05-a54f-6ac54f70fb6e)
+runs like usual. i tested the new feature (internal drop and drop extraction) and that works :3
 
-![image](https://github.com/user-attachments/assets/e944f3b1-5b88-4791-be78-e49bd97d5732)
-
-![image](https://github.com/user-attachments/assets/5df4a534-8991-4b21-ab4a-14807f189d85)
+Reviewed-by: auroraanna <auroraanna@users.noreply.github.com>

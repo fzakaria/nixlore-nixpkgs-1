@@ -1,12 +1,12 @@
 From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 000/100] calibre-web: allow overriding the data directory
-Date: Sun, 18 Aug 2024 19:31:01 +0000
-Message-ID: <335646.c2295365899@nixpkgs.nixlore.dev>
-In-Reply-To: <335646@nixpkgs.nixlore.dev>
-References: <335646@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 000/100] prowlarr: allow setting data directory
+Date: Sun, 18 Aug 2024 19:31:08 +0000
+Message-ID: <335642.c2295365941@nixpkgs.nixlore.dev>
+In-Reply-To: <335642@nixpkgs.nixlore.dev>
+References: <335642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646#issuecomment-2295365899
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642#issuecomment-2295365941
 X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8

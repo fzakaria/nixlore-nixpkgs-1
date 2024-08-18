@@ -1,15 +1,39 @@
-From: "timschumi" <timschumi@users.noreply.github.com>
+From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gpu-screen-recorder: unstable-2024-07-05 -> 4.1.2
-Date: Sun, 18 Aug 2024 08:46:51 +0000
-Message-ID: <335546.c2295181221@nixpkgs.nixlore.dev>
-In-Reply-To: <335546@nixpkgs.nixlore.dev>
-References: <335546@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.cvxpy: 1.5.2 -> 1.5.3
+Date: Sun, 18 Aug 2024 08:47:15 +0000
+Message-ID: <335544.c2295181331@nixpkgs.nixlore.dev>
+In-Reply-To: <335544@nixpkgs.nixlore.dev>
+References: <335544@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335546#issuecomment-2295181221
-X-GitHub-Login: timschumi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335544#issuecomment-2295181331
+X-GitHub-Login: GaetanLepage
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Just to note, we are also moving back to the major/minor/patch version format, since I found out that gpu-screen-recorder does have a version number in its meson file, which gets updated in lockstep with gpu-screen-recorder-gtk.
+Result of `nixpkgs-review pr 335544` run on aarch64-darwin [1](https://github.com/Mic92/nixpkgs-review)
+
+  2 packages marked as broken and skipped:
+
+- python311Packages.bambi
+- python311Packages.bambi.dist
+
+  16 packages built:
+
+- python311Packages.blackjax
+- python311Packages.blackjax.dist
+- python311Packages.cvxpy
+- python311Packages.cvxpy.dist
+- python311Packages.jaxopt
+- python311Packages.jaxopt.dist
+- python311Packages.qutip
+- python311Packages.qutip.dist
+- python312Packages.blackjax
+- python312Packages.blackjax.dist
+- python312Packages.cvxpy
+- python312Packages.cvxpy.dist
+- python312Packages.jaxopt
+- python312Packages.jaxopt.dist
+- python312Packages.qutip
+- python312Packages.qutip.dist

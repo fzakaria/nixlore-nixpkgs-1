@@ -1,100 +1,123 @@
-From: =?utf-8?q?Tr=C6=B0=C6=A1ng_Huy_Trung?= <truonghuytrung2001@gmail.com>
+From: =?utf-8?q?Nguy=E1=BB=85n_Gia_Phong?= <cnx@loang.net>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/4] transito: init at 0.9.1
-Date: Sun, 18 Aug 2024 13:56:39 +0000
-Message-ID: <335613.patch.135b0e75a440@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/4] mepo: 1.2.1 -> 1.3.3
+Date: Sun, 18 Aug 2024 13:56:40 +0000
+Message-ID: <335613.patch.77bdeb2bfe85@nixpkgs.nixlore.dev>
 In-Reply-To: <335613@nixpkgs.nixlore.dev>
 References: <335613@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335613/commits/135b0e75a440425b9fcbd4167a6bf12fd3c19233
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335613/commits/77bdeb2bfe85cc1420758fc8165706645cbba24b
 X-GitHub-Login: McSinyx
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Co-Authored-By: Nguyễn Gia Phong <cnx@loang.net>
 ---
- pkgs/by-name/tr/transito/package.nix | 74 ++++++++++++++++++++++++++++
- 1 file changed, 74 insertions(+)
- create mode 100644 pkgs/by-name/tr/transito/package.nix
+ .../manual/release-notes/rl-2505.section.md   |  6 +++++
+ pkgs/by-name/me/mepo/package.nix              | 24 +++++++++----------
+ 2 files changed, 18 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/by-name/tr/transito/package.nix b/pkgs/by-name/tr/transito/package.nix
-new file mode 100644
-index 000000000000..a87a00f33753
---- /dev/null
-+++ b/pkgs/by-name/tr/transito/package.nix
-@@ -0,0 +1,74 @@
-+{
-+  lib,
-+  buildGoModule,
-+  fetchFromSourcehut,
-+  pkg-config,
-+  vulkan-headers,
-+  libxkbcommon,
-+  wayland,
-+  xorg,
-+  libGL,
-+  sqlite,
-+}:
+diff --git a/nixos/doc/manual/release-notes/rl-2505.section.md b/nixos/doc/manual/release-notes/rl-2505.section.md
+index 1ca298c684fd..2428a8360648 100644
+--- a/nixos/doc/manual/release-notes/rl-2505.section.md
++++ b/nixos/doc/manual/release-notes/rl-2505.section.md
+@@ -210,6 +210,12 @@
+ 
+ - `zammad` has had its support for MySQL removed, since it was never working correctly and is now deprecated upstream. Check the [migration guide](https://docs.zammad.org/en/latest/appendix/migrate-to-postgresql.html) for how to convert your database to PostgreSQL.
+ 
++- `mepo` was updated to version 1.3.3.  The manual page was removed,
++  a new JSON API was introduced to replace Mepolang for configuration,
++  and a few default key bindings were changed.
++  See the [1.3.0 changelog](https://git.sr.ht/~mil/mepo/refs/1.3.0)
++  for more details.
 +
-+buildGoModule rec {
-+  pname = "transito";
-+  version = "0.9.1";
-+
-+  src = fetchFromSourcehut {
-+    owner = "~mil";
-+    repo = "transito";
-+    rev = "v${version}";
-+    hash = "sha256-5aG/hmpUAN2qYxpqMKLl2WnYgR/sPdtAwLGkFXVyrNs=";
-+  };
-+  vendorHash = "sha256-7QMO+/f+yc5GfxvDLIXuf+QT2cAmbgI6iQqWmQIkMMA=";
-+
-+  nativeBuildInputs = [ pkg-config ];
-+  buildInputs = [
-+    vulkan-headers
-+    libxkbcommon
-+    wayland
-+    xorg.libX11
-+    xorg.libXcursor
-+    xorg.libXfixes
-+    libGL
-+    sqlite
-+  ];
-+
-+  tags = [ "sqlite_math_functions" ];
-+  ldflags = [ "-X git.sr.ht/~mil/transito/src/uipages/pageconfig.Commit=${version}" ];
-+
-+  postInstall = ''
-+    install -Dm644 -t $out/share/applications assets/transito.desktop
-+    install -Dm644 -t $out/share/pixmaps assets/transito.png
-+    for icon in assets/transito_*.png
-+    do
-+      name=$(basename $icon .png)
-+      install -Dm644 -t $out/share/icons/hicolor/''${name#transito_}/apps $icon
-+    done
-+  '';
-+
-+  doCheck = false; # no test
-+
-+  meta = with lib; {
-+    description = "Data-provider-agnostic (GTFS) public transportation app";
-+    longDescription = ''
-+      Transito is a data-provider-agnostic public transportation app
-+      that let's you route between locations using openly available
-+      public GTFS feeds.  Utilizing the Mobroute library,
-+      the Transito app lets you performs routing calculations offline
-+      (no network calls once data is initially fetched).
-+
-+      Overall, Transito aims to be an opensource alternative
-+      to proprietary routing apps to get users from point A to point B
-+      via public transit without comprising privacy or user freedoms.
-+      It works in many well-connected metros which have publicly available
-+      GTFS data, to name a few: Lisbon, NYC, Brussels, Krakow, and Bourges.
-+    '';
-+    homepage = "https://git.sr.ht/~mil/transito";
-+    license = licenses.gpl3Plus;
-+    maintainers = [ maintainers.McSinyx ];
-+    mainProgram = "transito";
-+    platforms = platforms.unix;
-+  };
-+}
+ - The `earlyoom` service is now using upstream systemd service, which enables
+   hardening and filesystem isolation by default. If you need filesystem write
+   access or want to access home directory via `killHook`, hardening setting can
+diff --git a/pkgs/by-name/me/mepo/package.nix b/pkgs/by-name/me/mepo/package.nix
+index 06f6b22d4ea4..12601684e2bb 100644
+--- a/pkgs/by-name/me/mepo/package.nix
++++ b/pkgs/by-name/me/mepo/package.nix
+@@ -8,33 +8,33 @@
+   SDL2_ttf,
+   busybox,
+   curl,
+-  findutils,
+   geoclue2-with-demo-agent,
+   gpsd,
+   jq,
+   makeWrapper,
++  mobroute,
+   ncurses,
+   pkg-config,
+   util-linux,
+   xwininfo,
+   zenity,
+-  zig_0_12,
++  zig_0_13,
+ }:
+ 
+ stdenv.mkDerivation (finalAttrs: {
+   pname = "mepo";
+-  version = "1.2.1";
++  version = "1.3.3";
+ 
+   src = fetchFromSourcehut {
+     owner = "~mil";
+     repo = "mepo";
+     rev = finalAttrs.version;
+-    hash = "sha256-Ii5E9TgUxzlVIdkKS/6RtasOETeclMm1yoU86gs4hB8=";
++    hash = "sha256-hEsQpTrj2WCoRgNWdhcUnQRzhI/6BydcbG9kRePstgg=";
+   };
+ 
+   nativeBuildInputs = [
+     pkg-config
+-    zig_0_12.hook
++    zig_0_13.hook
+     makeWrapper
+   ];
+ 
+@@ -51,8 +51,8 @@ stdenv.mkDerivation (finalAttrs: {
+   doCheck = true;
+ 
+   postInstall = ''
+-    install -d $out/share/man/man1
+-    $out/bin/mepo -docman > $out/share/man/man1/mepo.1
++    install -d $out/share/doc/mepo
++    $out/bin/mepo -docmd > $out/share/doc/mepo/documentation.md
+   '';
+ 
+   postFixup = ''
+@@ -67,9 +67,9 @@ stdenv.mkDerivation (finalAttrs: {
+           lib.makeBinPath ([
+             busybox
+             curl
+-            findutils
+             gpsd
+             jq
++            mobroute
+             ncurses
+             util-linux
+             xwininfo
+@@ -80,7 +80,7 @@ stdenv.mkDerivation (finalAttrs: {
+   '';
+ 
+   meta = {
+-    homepage = "https://mepo.milesalan.com";
++    homepage = "https://mepo.lrdu.org";
+     description = "Fast, simple, and hackable OSM map viewer";
+     longDescription = ''
+       Mepo is a fast, simple, and hackable OSM map viewer for desktop & mobile
+@@ -90,9 +90,9 @@ stdenv.mkDerivation (finalAttrs: {
+       desktop X, and desktop Wayland. Mepo works both offline and online,
+       features a minimalist both touch/mouse and keyboard compatible interface,
+       and offers a UNIX-philosophy inspired underlying design, exposing a
+-      powerful command language called Mepolang capable of being scripted to
+-      provide things like custom bounding-box search scripts, bookmarks, and
+-      more.
++      powerful JSON API to allow the user to change & add functionality
++      such as adding their own search & routing scripts,
++      add arbitrary buttons/keybindings to the UI, and more.
+     '';
+     license = lib.licenses.gpl3Plus;
+     maintainers = with lib.maintainers; [

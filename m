@@ -1,19 +1,29 @@
-From: "viraptor" <viraptor@users.noreply.github.com>
+From: "Sigmanificient" <Sigmanificient@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] stdenv: create `env-vars` file before writing data to it
-Date: Sun, 18 Aug 2024 12:25:38 +0000
-Message-ID: <335593.r2244296401@nixpkgs.nixlore.dev>
-In-Reply-To: <335593@nixpkgs.nixlore.dev>
-References: <335593@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python3Packages.hebg: init 0.2.4
+Date: Sun, 18 Aug 2024 12:26:16 +0000
+Message-ID: <335566.rc1720965498@nixpkgs.nixlore.dev>
+In-Reply-To: <335566.patch.b8393db28431@nixpkgs.nixlore.dev>
+References: <335566@nixpkgs.nixlore.dev> <335566.patch.b8393db28431@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335593#pullrequestreview-2244296401
-X-GitHub-Login: viraptor
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335566#discussion_r1720965498
+X-GitHub-Login: Sigmanificient
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+> diff --git a/pkgs/development/python-modules/hebg/default.nix b/pkgs/development/python-modules/hebg/default.nix
+> @@ -0,0 +1,59 @@
+> [...]
+> +  ];
+> +
+> +  meta = {
+> +    description = "Hierarchial Explainations of Behavior as Graph";
+> +    homepage = "https://github.com/IRLL/HEB_graphs";
+> +    downloadPage = "https://github.com/IRLL/HEB_graphs";
+> +    changelog = "https://github.com/IRLL/HEB_graphs/releases";
+> +    license = lib.licenses.gpl3;
 
-Tested locally. I'm not familiar with this functionality enough to tell if it works, but the error is gone and isolated testing of the commands does the right thing.
-
-Reviewed-by: viraptor <viraptor@users.noreply.github.com>
+```suggestion
+    license = lib.licenses.gpl3Only;
+```

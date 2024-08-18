@@ -1,49 +1,84 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "Fabian Affolter" <mail@fabian-affolter.ch>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] wapiti: 3.1.8 -> 3.2.0
-Date: Sun, 18 Aug 2024 08:30:32 +0000
-Message-ID: <335543@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] python312Packages.prance: refactor
+Date: Sun, 18 Aug 2024 08:30:33 +0000
+Message-ID: <335543.patch.58fa3c0b06ba@nixpkgs.nixlore.dev>
+In-Reply-To: <335543@nixpkgs.nixlore.dev>
+References: <335543@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335543
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335543/commits/58fa3c0b06baa866ca260c793eebccba5b41082e
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Changelog: https://github.com/wapiti-scanner/wapiti/blob/3.2.0/doc/ChangeLog_Wapiti
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../python-modules/prance/default.nix         | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335543
-base-commit: 55de6395573e3aa71ea1511da86e5d1cc3632f81
+diff --git a/pkgs/development/python-modules/prance/default.nix b/pkgs/development/python-modules/prance/default.nix
+index 36d40f0711d9..0017582e25cc 100644
+--- a/pkgs/development/python-modules/prance/default.nix
++++ b/pkgs/development/python-modules/prance/default.nix
+@@ -13,6 +13,7 @@
+   setuptools-scm,
+   six,
+   swagger-spec-validator,
++  pytest-cov-stub,
+   pytestCheckHook,
+   openapi-spec-validator,
+ }:
+@@ -20,26 +21,21 @@
+ buildPythonPackage rec {
+   pname = "prance";
+   version = "23.06.21.0";
+-  format = "pyproject";
++  pyproject = true;
+ 
+   disabled = pythonOlder "3.8";
+ 
+   src = fetchFromGitHub {
+     owner = "RonnyPfannschmidt";
+-    repo = pname;
+-    rev = "v${version}";
++    repo = "prance";
++    rev = "refs/tags/v${version}";
+     fetchSubmodules = true;
+     hash = "sha256-p+LZbQal4DPeMp+eJ2O83rCaL+QIUDcU34pZhYdN4bE=";
+   };
+ 
+-  postPatch = ''
+-    substituteInPlace setup.cfg \
+-      --replace "--cov=prance --cov-report=term-missing --cov-fail-under=90" ""
+-  '';
++  build-system = [ setuptools-scm ];
+ 
+-  nativeBuildInputs = [ setuptools-scm ];
+-
+-  propagatedBuildInputs = [
++  dependencies = [
+     chardet
+     packaging
+     requests
+@@ -56,6 +52,7 @@ buildPythonPackage rec {
+   };
+ 
+   nativeCheckInputs = [
++    pytest-cov-stub
+     pytestCheckHook
+   ] ++ lib.flatten (lib.attrValues passthru.optional-dependencies);
+ 
+@@ -70,11 +67,11 @@ buildPythonPackage rec {
+   pythonImportsCheck = [ "prance" ];
+ 
+   meta = with lib; {
+-    changelog = "https://github.com/RonnyPfannschmidt/prance/blob/${src.rev}/CHANGES.rst";
+     description = "Resolving Swagger/OpenAPI 2.0 and 3.0.0 Parser";
+-    mainProgram = "prance";
+     homepage = "https://github.com/RonnyPfannschmidt/prance";
++    changelog = "https://github.com/RonnyPfannschmidt/prance/blob/${src.rev}/CHANGES.rst";
+     license = licenses.mit;
+     maintainers = [ ];
++    mainProgram = "prance";
+   };
+ }

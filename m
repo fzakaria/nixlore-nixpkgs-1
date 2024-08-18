@@ -1,25 +1,29 @@
-From: "philiptaron" <philiptaron@users.noreply.github.com>
+From: "roberth" <roberth@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/17] treewide: support structuredAttrs in setup hooks (part 2)
-Date: Sun, 18 Aug 2024 23:52:32 +0000
-Message-ID: <335666.rc1721091148@nixpkgs.nixlore.dev>
-In-Reply-To: <335666.patch.e3191276d9e3@nixpkgs.nixlore.dev>
-References: <335666@nixpkgs.nixlore.dev> <335666.patch.e3191276d9e3@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] containers.*.config.nixpkgs: use `host.pkgs.stdenv.hostPlatform`
+Date: Sun, 18 Aug 2024 23:52:35 +0000
+Message-ID: <335660.rc1721091156@nixpkgs.nixlore.dev>
+In-Reply-To: <335660.rc1721067990@nixpkgs.nixlore.dev>
+References: <335660@nixpkgs.nixlore.dev> <335660.rc1721067990@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335666#discussion_r1721091148
-X-GitHub-Login: philiptaron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335660#discussion_r1721091156
+X-GitHub-Login: roberth
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/compilers/zig/setup-hook.sh b/pkgs/development/compilers/zig/setup-hook.sh
-> @@ -1,5 +1,6 @@
->  # shellcheck shell=bash disable=SC2154,SC2086
+> diff --git a/nixos/modules/virtualisation/nixos-containers.nix b/nixos/modules/virtualisation/nixos-containers.nix
+> @@ -488,7 +488,9 @@ in
+> [...]
+>                          _file = "module at ${__curPos.file}:${toString __curPos.line}";
+>                          config = {
+> -                          nixpkgs = if options.nixpkgs?hostPlatform && host.options.nixpkgs.hostPlatform.isDefined
+> +                          nixpkgs = if options.nixpkgs?pkgs && host.options.nixpkgs.pkgs.isDefined
+> +                                    then { inherit (host.config.nixpkgs) pkgs; }
+> +                                    else if options.nixpkgs?hostPlatform && host.options.nixpkgs.hostPlatform.isDefined
+>                                      then { inherit (host.config.nixpkgs) hostPlatform; }
+>                                      else { inherit (host.config.nixpkgs) localSystem; }
 
-## [SC2154](https://www.shellcheck.net/wiki/SC2154) var is referenced but not assigned.
-
-What triggers this lint?
-
-## [SC2086](https://www.shellcheck.net/wiki/SC2086) Double quote to prevent globbing and word splitting.
-
-What triggers this lint?
+That's the goal. I think we had that originally, but it was causing an issue for someone.
+That was very early on and the new platform flavored options have proven themselves a bit, so maybe it's time to move all containers over to the new syntax.
+That does increase the scope a bit, so I'd recommend to do that in a follow-up.

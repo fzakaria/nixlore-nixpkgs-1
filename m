@@ -1,52 +1,53 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 026/100] nixos/hardware.ubertooth: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:18:40 +0000
-Message-ID: <335618.patch.8f0023457d46@nixpkgs.nixlore.dev>
+Subject: [PATCH 027/100] nixos/hardware.usb-modeswitch: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:18:41 +0000
+Message-ID: <335618.patch.1f149110c4da@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/8f0023457d46f4a243a3e909dc6635672084a50c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/1f149110c4da322f3a18ba9464bac38803e05a94
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/ubertooth.nix | 11 ++++-------
+ nixos/modules/hardware/usb-modeswitch.nix | 11 ++++-------
  1 file changed, 4 insertions(+), 7 deletions(-)
 
-diff --git a/nixos/modules/hardware/ubertooth.nix b/nixos/modules/hardware/ubertooth.nix
-index f65c2da25522..98cd0a0fb047 100644
---- a/nixos/modules/hardware/ubertooth.nix
-+++ b/nixos/modules/hardware/ubertooth.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/hardware/usb-modeswitch.nix b/nixos/modules/hardware/usb-modeswitch.nix
+index f36d293a867f..cbce5daa840d 100644
+--- a/nixos/modules/hardware/usb-modeswitch.nix
++++ b/nixos/modules/hardware/usb-modeswitch.nix
+@@ -1,15 +1,12 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
- let
-   cfg = config.hardware.ubertooth;
+ {
+   ###### interface
  
-@@ -10,17 +7,17 @@ let
-   };
- in {
-   options.hardware.ubertooth = {
--    enable = mkEnableOption "Ubertooth software and its udev rules";
-+    enable = lib.mkEnableOption "Ubertooth software and its udev rules";
+   options = {
  
--    group = mkOption {
--      type = types.str;
-+    group = lib.mkOption {
-+      type = lib.types.str;
-       default = "ubertooth";
-       example = "wheel";
-       description = "Group for Ubertooth's udev rules.";
-     };
-   };
+     hardware.usb-modeswitch = {
+-      enable = mkOption {
+-        type = types.bool;
++      enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           Enable this option to support certain USB WLAN and WWAN adapters.
+@@ -24,10 +21,10 @@ with lib;
+   ###### implementation
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ ubertoothPkg ];
+   imports = [
+-    (mkRenamedOptionModule ["hardware" "usbWwan" ] ["hardware" "usb-modeswitch" ])
++    (lib.mkRenamedOptionModule ["hardware" "usbWwan" ] ["hardware" "usb-modeswitch" ])
+   ];
  
-     services.udev.packages = [ ubertoothPkg ];
+-  config = mkIf config.hardware.usb-modeswitch.enable {
++  config = lib.mkIf config.hardware.usb-modeswitch.enable {
+     # Attaches device specific handlers.
+     services.udev.packages = with pkgs; [ usb-modeswitch-data ];
+ 

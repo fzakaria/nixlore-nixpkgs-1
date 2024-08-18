@@ -1,15 +1,15 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "adisbladis" <adisbladis@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.jsonschema-spec: 0.2.4 -> 0.3.2
-Date: Sun, 18 Aug 2024 00:20:56 +0000
-Message-ID: <301888.closed.1723940456@nixpkgs.nixlore.dev>
-In-Reply-To: <301888@nixpkgs.nixlore.dev>
-References: <301888@nixpkgs.nixlore.dev>
+Subject: Re: Build failure: Emacs with ELPA package `p4-16-mode`
+Date: Sun, 18 Aug 2024 04:32:22 +0000
+Message-ID: <301795.closed.1723955542@nixpkgs.nixlore.dev>
+In-Reply-To: <301795@nixpkgs.nixlore.dev>
+References: <301795@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/301888
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/301795
+X-GitHub-Login: adisbladis
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed without merging.
+Closed.

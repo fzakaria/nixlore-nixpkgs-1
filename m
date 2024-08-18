@@ -1,15 +1,15 @@
-From: "Mic92" <Mic92@users.noreply.github.com>
+From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] bandwhich: 0.22.2 -> 0.23.0
-Date: Sun, 18 Aug 2024 07:12:39 +0000
-Message-ID: <335325.c2295156069@nixpkgs.nixlore.dev>
-In-Reply-To: <335325@nixpkgs.nixlore.dev>
-References: <335325@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.instructor: 1.3.3 -> 1.3.7
+Date: Sun, 18 Aug 2024 07:17:05 +0000
+Message-ID: <335527.c2295157068@nixpkgs.nixlore.dev>
+In-Reply-To: <335527@nixpkgs.nixlore.dev>
+References: <335527@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335325#issuecomment-2295156069
-X-GitHub-Login: Mic92
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335527#issuecomment-2295157068
+X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Maybe it was caused by me having a different bandwhich revision to begin with and than rebasing onto master.
+`langchain`-related failures will be fixed by #334715.

@@ -1,303 +1,227 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 024/100] nixos/services.lighthouse: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:34:36 +0000
-Message-ID: <335631.patch.1a519763fbfc@nixpkgs.nixlore.dev>
+Subject: [PATCH 025/100] nixos/services.k3s: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:34:37 +0000
+Message-ID: <335631.patch.6ebec4f09751@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/1a519763fbfce0f4475c67558e7819db5e267cba
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/6ebec4f097510f2b3de5d1b8569701d9b03265e3
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../blockchain/ethereum/lighthouse.nix        | 108 +++++++++---------
- 1 file changed, 53 insertions(+), 55 deletions(-)
+ .../modules/services/cluster/k3s/default.nix  | 80 +++++++++----------
+ 1 file changed, 39 insertions(+), 41 deletions(-)
 
-diff --git a/nixos/modules/services/blockchain/ethereum/lighthouse.nix b/nixos/modules/services/blockchain/ethereum/lighthouse.nix
-index a5ace1a9450f..66a762763cb8 100644
---- a/nixos/modules/services/blockchain/ethereum/lighthouse.nix
-+++ b/nixos/modules/services/blockchain/ethereum/lighthouse.nix
-@@ -1,6 +1,4 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/cluster/k3s/default.nix b/nixos/modules/services/cluster/k3s/default.nix
+index 83dfe2067147..2925745c9e09 100644
+--- a/nixos/modules/services/cluster/k3s/default.nix
++++ b/nixos/modules/services/cluster/k3s/default.nix
+@@ -4,8 +4,6 @@
+   pkgs,
+   ...
+ }:
 -
 -with lib;
  let
+   cfg = config.services.k3s;
+   removeOption =
+@@ -98,7 +96,7 @@ let
+       }
+     );
  
-   cfg = config.services.lighthouse;
-@@ -8,47 +6,47 @@ in {
+-  enabledManifests = with builtins; filter (m: m.enable) (attrValues cfg.manifests);
++  enabledManifests = lib.filter (m: m.enable) (lib.attrValues cfg.manifests);
+   linkManifestEntry = m: "${pkgs.coreutils-full}/bin/ln -sfn ${m.source} ${manifestDir}/${m.target}";
+   linkImageEntry = image: "${pkgs.coreutils-full}/bin/ln -sfn ${image} ${imageDir}/${image.name}";
+   linkChartEntry =
+@@ -132,11 +130,11 @@ in
  
-   options = {
-     services.lighthouse = {
--      beacon = mkOption {
-+      beacon = lib.mkOption {
-         description = "Beacon node";
-         default = {};
--        type = types.submodule {
-+        type = lib.types.submodule {
-           options = {
-             enable = lib.mkEnableOption "Lightouse Beacon node";
+   # interface
+   options.services.k3s = {
+-    enable = mkEnableOption "k3s";
++    enable = lib.mkEnableOption "k3s";
  
--            dataDir = mkOption {
--              type = types.str;
-+            dataDir = lib.mkOption {
-+              type = lib.types.str;
-               default = "/var/lib/lighthouse-beacon";
-               description = ''
-                 Directory where data will be stored. Each chain will be stored under it's own specific subdirectory.
-               '';
-             };
+-    package = mkPackageOption pkgs "k3s" { };
++    package = lib.mkPackageOption pkgs "k3s" { };
  
--            address = mkOption {
--              type = types.str;
-+            address = lib.mkOption {
-+              type = lib.types.str;
-               default = "0.0.0.0";
-               description = ''
-                 Listen address of Beacon node.
-               '';
-             };
+-    role = mkOption {
++    role = lib.mkOption {
+       description = ''
+         Whether k3s should run as a server or agent.
  
--            port = mkOption {
--              type = types.port;
-+            port = lib.mkOption {
-+              type = lib.types.port;
-               default = 9000;
-               description = ''
-                 Port number the Beacon node will be listening on.
-               '';
-             };
- 
--            openFirewall = mkOption {
--              type = types.bool;
-+            openFirewall = lib.mkOption {
-+              type = lib.types.bool;
-               default = false;
-               description = ''
-                 Open the port in the firewall
-               '';
-             };
- 
--            disableDepositContractSync = mkOption {
--              type = types.bool;
-+            disableDepositContractSync = lib.mkOption {
-+              type = lib.types.bool;
-               default = false;
-               description = ''
-                 Explicitly disables syncing of deposit logs from the execution node.
-@@ -58,24 +56,24 @@ in {
-             };
- 
-             execution = {
--              address = mkOption {
--                type = types.str;
-+              address = lib.mkOption {
-+                type = lib.types.str;
-                 default = "127.0.0.1";
-                 description = ''
-                   Listen address for the execution layer.
-                 '';
-               };
- 
--              port = mkOption {
--                type = types.port;
-+              port = lib.mkOption {
-+                type = lib.types.port;
-                 default = 8551;
-                 description = ''
-                   Port number the Beacon node will be listening on for the execution layer.
-                 '';
-               };
- 
--              jwtPath = mkOption {
--                type = types.str;
-+              jwtPath = lib.mkOption {
-+                type = lib.types.str;
-                 default = "";
-                 description = ''
-                   Path for the jwt secret required to connect to the execution layer.
-@@ -85,16 +83,16 @@ in {
- 
-             http = {
-               enable = lib.mkEnableOption "Beacon node http api";
--              port = mkOption {
--                type = types.port;
-+              port = lib.mkOption {
-+                type = lib.types.port;
-                 default = 5052;
-                 description = ''
-                   Port number of Beacon node RPC service.
-                 '';
-               };
- 
--              address = mkOption {
--                type = types.str;
-+              address = lib.mkOption {
-+                type = lib.types.str;
-                 default = "127.0.0.1";
-                 description = ''
-                   Listen address of Beacon node RPC service.
-@@ -104,16 +102,16 @@ in {
- 
-             metrics = {
-               enable = lib.mkEnableOption "Beacon node prometheus metrics";
--              address = mkOption {
--                type = types.str;
-+              address = lib.mkOption {
-+                type = lib.types.str;
-                 default = "127.0.0.1";
-                 description = ''
-                   Listen address of Beacon node metrics service.
-                 '';
-               };
- 
--              port = mkOption {
--                type = types.port;
-+              port = lib.mkOption {
-+                type = lib.types.port;
-                 default = 5054;
-                 description = ''
-                   Port number of Beacon node metrics service.
-@@ -121,8 +119,8 @@ in {
-               };
-             };
- 
--            extraArgs = mkOption {
--              type = types.str;
-+            extraArgs = lib.mkOption {
-+              type = lib.types.str;
-               description = ''
-                 Additional arguments passed to the lighthouse beacon command.
-               '';
-@@ -133,27 +131,27 @@ in {
-         };
-       };
- 
--      validator = mkOption {
-+      validator = lib.mkOption {
-         description = "Validator node";
-         default = {};
--        type = types.submodule {
-+        type = lib.types.submodule {
-           options = {
--            enable = mkOption {
--              type = types.bool;
-+            enable = lib.mkOption {
-+              type = lib.types.bool;
-               default = false;
-               description = "Enable Lightouse Validator node.";
-             };
- 
--            dataDir = mkOption {
--              type = types.str;
-+            dataDir = lib.mkOption {
-+              type = lib.types.str;
-               default = "/var/lib/lighthouse-validator";
-               description = ''
-                 Directory where data will be stored. Each chain will be stored under it's own specific subdirectory.
-               '';
-             };
- 
--            beaconNodes = mkOption {
--              type = types.listOf types.str;
-+            beaconNodes = lib.mkOption {
-+              type = lib.types.listOf lib.types.str;
-               default = ["http://localhost:5052"];
-               description = ''
-                 Beacon nodes to connect to.
-@@ -162,16 +160,16 @@ in {
- 
-             metrics = {
-               enable = lib.mkEnableOption "Validator node prometheus metrics";
--              address = mkOption {
--                type = types.str;
-+              address = lib.mkOption {
-+                type = lib.types.str;
-                 default = "127.0.0.1";
-                 description = ''
-                   Listen address of Validator node metrics service.
-                 '';
-               };
- 
--              port = mkOption {
--                type = types.port;
-+              port = lib.mkOption {
-+                type = lib.types.port;
-                 default = 5056;
-                 description = ''
-                   Port number of Validator node metrics service.
-@@ -179,8 +177,8 @@ in {
-               };
-             };
- 
--            extraArgs = mkOption {
--              type = types.str;
-+            extraArgs = lib.mkOption {
-+              type = lib.types.str;
-               description = ''
-                 Additional arguments passed to the lighthouse validator command.
-               '';
-@@ -191,16 +189,16 @@ in {
-         };
-       };
- 
--      network = mkOption {
--        type = types.enum [ "mainnet" "gnosis" "chiado" "sepolia" "holesky" ];
-+      network = lib.mkOption {
-+        type = lib.types.enum [ "mainnet" "gnosis" "chiado" "sepolia" "holesky" ];
-         default = "mainnet";
-         description = ''
-           The network to connect to. Mainnet is the default ethereum network.
-         '';
-       };
- 
--      extraArgs = mkOption {
--        type = types.str;
-+      extraArgs = lib.mkOption {
-+        type = lib.types.str;
-         description = ''
-           Additional arguments passed to every lighthouse command.
-         '';
-@@ -210,17 +208,17 @@ in {
-     };
-   };
- 
--  config = mkIf (cfg.beacon.enable || cfg.validator.enable) {
-+  config = lib.mkIf (cfg.beacon.enable || cfg.validator.enable) {
- 
-     environment.systemPackages = [ pkgs.lighthouse ] ;
- 
--    networking.firewall = mkIf cfg.beacon.enable {
--      allowedTCPPorts = mkIf cfg.beacon.openFirewall [ cfg.beacon.port ];
--      allowedUDPPorts = mkIf cfg.beacon.openFirewall [ cfg.beacon.port ];
-+    networking.firewall = lib.mkIf cfg.beacon.enable {
-+      allowedTCPPorts = lib.mkIf cfg.beacon.openFirewall [ cfg.beacon.port ];
-+      allowedUDPPorts = lib.mkIf cfg.beacon.openFirewall [ cfg.beacon.port ];
-     };
- 
- 
--    systemd.services.lighthouse-beacon = mkIf cfg.beacon.enable {
-+    systemd.services.lighthouse-beacon = lib.mkIf cfg.beacon.enable {
-       description = "Lighthouse beacon node (connect to P2P nodes and verify blocks)";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-@@ -268,7 +266,7 @@ in {
-       };
-     };
- 
--    systemd.services.lighthouse-validator = mkIf cfg.validator.enable {
-+    systemd.services.lighthouse-validator = lib.mkIf cfg.validator.enable {
-       description = "Lighthouse validtor node (manages validators, using data obtained from the beacon node via a HTTP API)";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
-@@ -281,7 +279,7 @@ in {
-           --network ${cfg.network} \
-           --beacon-nodes ${lib.concatStringsSep "," cfg.validator.beaconNodes} \
-           --datadir ${cfg.validator.dataDir}/${cfg.network} \
--          ${optionalString cfg.validator.metrics.enable ''--metrics --metrics-address ${cfg.validator.metrics.address} --metrics-port ${toString cfg.validator.metrics.port}''} \
-+          ${lib.optionalString cfg.validator.metrics.enable ''--metrics --metrics-address ${cfg.validator.metrics.address} --metrics-port ${toString cfg.validator.metrics.port}''} \
-           ${cfg.extraArgs} ${cfg.validator.extraArgs}
+@@ -152,14 +150,14 @@ in
+         - `serverAddr` is required.
        '';
+       default = "server";
+-      type = types.enum [
++      type = lib.types.enum [
+         "server"
+         "agent"
+       ];
+     };
  
+-    serverAddr = mkOption {
+-      type = types.str;
++    serverAddr = lib.mkOption {
++      type = lib.types.str;
+       description = ''
+         The k3s server to connect to.
+ 
+@@ -171,8 +169,8 @@ in
+       default = "";
+     };
+ 
+-    clusterInit = mkOption {
+-      type = types.bool;
++    clusterInit = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = ''
+         Initialize HA cluster using an embedded etcd datastore.
+@@ -193,8 +191,8 @@ in
+       '';
+     };
+ 
+-    token = mkOption {
+-      type = types.str;
++    token = lib.mkOption {
++      type = lib.types.str;
+       description = ''
+         The k3s token to use when connecting to a server.
+ 
+@@ -204,15 +202,15 @@ in
+       default = "";
+     };
+ 
+-    tokenFile = mkOption {
+-      type = types.nullOr types.path;
++    tokenFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
+       description = "File path containing k3s token to use when connecting to the server.";
+       default = null;
+     };
+ 
+-    extraFlags = mkOption {
++    extraFlags = lib.mkOption {
+       description = "Extra flags to pass to the k3s command.";
+-      type = with types; either str (listOf str);
++      type = with lib.types; either str (listOf str);
+       default = [ ];
+       example = [
+         "--no-deploy traefik"
+@@ -220,28 +218,28 @@ in
+       ];
+     };
+ 
+-    disableAgent = mkOption {
+-      type = types.bool;
++    disableAgent = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = "Only run the server. This option only makes sense for a server.";
+     };
+ 
+-    environmentFile = mkOption {
+-      type = types.nullOr types.path;
++    environmentFile = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
+       description = ''
+         File path containing environment variables for configuring the k3s service in the format of an EnvironmentFile. See systemd.exec(5).
+       '';
+       default = null;
+     };
+ 
+-    configPath = mkOption {
+-      type = types.nullOr types.path;
++    configPath = lib.mkOption {
++      type = lib.types.nullOr lib.types.path;
+       default = null;
+       description = "File path containing the k3s YAML config. This is useful when the config is generated (for example on boot).";
+     };
+ 
+-    manifests = mkOption {
+-      type = types.attrsOf manifestModule;
++    manifests = lib.mkOption {
++      type = lib.types.attrsOf manifestModule;
+       default = { };
+       example = lib.literalExpression ''
+         deployment.source = ../manifests/deployment.yaml;
+@@ -328,8 +326,8 @@ in
+       '';
+     };
+ 
+-    charts = mkOption {
+-      type = with types; attrsOf (either path package);
++    charts = lib.mkOption {
++      type = with lib.types; attrsOf (either path package);
+       default = { };
+       example = lib.literalExpression ''
+         nginx = ../charts/my-nginx-chart.tgz;
+@@ -346,8 +344,8 @@ in
+       '';
+     };
+ 
+-    containerdConfigTemplate = mkOption {
+-      type = types.nullOr types.str;
++    containerdConfigTemplate = lib.mkOption {
++      type = lib.types.nullOr lib.types.str;
+       default = null;
+       example = lib.literalExpression ''
+         # Base K3s config
+@@ -366,8 +364,8 @@ in
+       '';
+     };
+ 
+-    images = mkOption {
+-      type = with types; listOf package;
++    images = lib.mkOption {
++      type = with lib.types; listOf package;
+       default = [ ];
+       example = lib.literalExpression ''
+         [
+@@ -440,7 +438,7 @@ in
+ 
+   # implementation
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     warnings =
+       (lib.optional (cfg.role != "server" && cfg.manifests != { })
+         "k3s: Auto deploying manifests are only installed on server nodes (role == server), they will be ignored by this node."
+@@ -500,7 +498,7 @@ in
+           "network-online.target"
+         ];
+         wantedBy = [ "multi-user.target" ];
+-        path = optional config.boot.zfs.enabled config.boot.zfs.package;
++        path = lib.optional config.boot.zfs.enabled config.boot.zfs.package;
+         serviceConfig = {
+           # See: https://github.com/rancher/k3s/blob/dddbd16305284ae4bd14c0aade892412310d7edc/install.sh#L197
+           Type = if cfg.role == "agent" then "exec" else "notify";
+@@ -514,15 +512,15 @@ in
+           TasksMax = "infinity";
+           EnvironmentFile = cfg.environmentFile;
+           ExecStartPre = activateK3sContent;
+-          ExecStart = concatStringsSep " \\\n " (
++          ExecStart = lib.concatStringsSep " \\\n " (
+             [ "${cfg.package}/bin/k3s ${cfg.role}" ]
+-            ++ (optional cfg.clusterInit "--cluster-init")
+-            ++ (optional cfg.disableAgent "--disable-agent")
+-            ++ (optional (cfg.serverAddr != "") "--server ${cfg.serverAddr}")
+-            ++ (optional (cfg.token != "") "--token ${cfg.token}")
+-            ++ (optional (cfg.tokenFile != null) "--token-file ${cfg.tokenFile}")
+-            ++ (optional (cfg.configPath != null) "--config ${cfg.configPath}")
+-            ++ (optional (kubeletParams != { }) "--kubelet-arg=config=${kubeletConfig}")
++            ++ (lib.optional cfg.clusterInit "--cluster-init")
++            ++ (lib.optional cfg.disableAgent "--disable-agent")
++            ++ (lib.optional (cfg.serverAddr != "") "--server ${cfg.serverAddr}")
++            ++ (lib.optional (cfg.token != "") "--token ${cfg.token}")
++            ++ (lib.optional (cfg.tokenFile != null) "--token-file ${cfg.tokenFile}")
++            ++ (lib.optional (cfg.configPath != null) "--config ${cfg.configPath}")
++            ++ (lib.optional (kubeletParams != { }) "--kubelet-arg=config=${kubeletConfig}")
+             ++ (lib.flatten cfg.extraFlags)
+           );
+         };

@@ -1,30 +1,17 @@
-From: "natsukium" <natsukium@users.noreply.github.com>
+From: "LeSuisse" <LeSuisse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/11] python312Packages.langchain: 0.2.9 -> 0.2.14
-Date: Sun, 18 Aug 2024 12:13:19 +0000
-Message-ID: <334715.rc1720963104@nixpkgs.nixlore.dev>
-In-Reply-To: <334715.patch.ffc8e10d0894@nixpkgs.nixlore.dev>
-References: <334715@nixpkgs.nixlore.dev> <334715.patch.ffc8e10d0894@nixpkgs.nixlore.dev>
+Subject: Re: Darwin shows `install: skipping file '/dev/fd/63', as it was replaced while being copied` when building derivations
+Date: Sun, 18 Aug 2024 12:13:31 +0000
+Message-ID: <335016.c2295240157@nixpkgs.nixlore.dev>
+In-Reply-To: <335016@nixpkgs.nixlore.dev>
+References: <335016@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334715#discussion_r1720963104
-X-GitHub-Login: natsukium
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335016#issuecomment-2295240157
+X-GitHub-Login: LeSuisse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> diff --git a/pkgs/development/python-modules/langgraph-checkpoint/default.nix b/pkgs/development/python-modules/langgraph-checkpoint/default.nix
-> @@ -0,0 +1,56 @@
-> [...]
-> +}:
-> +
-> +buildPythonPackage rec {
-> +  pname = "langgraph-checkpoint";
-> +  version = "1.0.3";
-> +  pyproject = true;
-> +
-> +  disabled = pythonOlder "3.10";
+> What is the reason behind the `|| true` here? Shouldn't this just fail -- leading to us potentially having caught this much earlier / perhaps prior to merge?
 
-```suggestion
-  disabled = pythonOlder "3.9";
-```
-https://github.com/langchain-ai/langgraph/blob/855139d869aa0a7391b73f0708c9d1168e2355f4/libs/checkpoint/pyproject.toml#L12
+I kept it as close as it was initially, I'm guessing it was made this way because it is a debugging thing and it should not be a big deal if it breaks.

@@ -1,185 +1,118 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 080/100] nixos/services.infinoted: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:16:35 +0000
-Message-ID: <335603.patch.fe2d014a0968@nixpkgs.nixlore.dev>
+Subject: [PATCH 081/100] nixos/services.odoo: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:16:36 +0000
+Message-ID: <335603.patch.6b5ef2138abd@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/fe2d014a096812a673c64226c9fa8d05fbbcc6fc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/6b5ef2138abd8379f294813c49412f64d85c184e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/editors/infinoted.nix | 67 ++++++++++----------
- 1 file changed, 32 insertions(+), 35 deletions(-)
+ nixos/modules/services/finance/odoo.nix | 37 ++++++++++++-------------
+ 1 file changed, 17 insertions(+), 20 deletions(-)
 
-diff --git a/nixos/modules/services/editors/infinoted.nix b/nixos/modules/services/editors/infinoted.nix
-index 2a7f1d45c2d8..b6e353b637e8 100644
---- a/nixos/modules/services/editors/infinoted.nix
-+++ b/nixos/modules/services/editors/infinoted.nix
-@@ -1,33 +1,30 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/finance/odoo.nix b/nixos/modules/services/finance/odoo.nix
+index 074617d35e3d..1414500389d6 100644
+--- a/nixos/modules/services/finance/odoo.nix
++++ b/nixos/modules/services/finance/odoo.nix
+@@ -1,7 +1,4 @@
+ { config, pkgs, lib, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.infinoted;
- in {
-   options.services.infinoted = {
--    enable = mkEnableOption "infinoted";
-+    enable = lib.mkEnableOption "infinoted";
+   cfg = config.services.odoo;
+   format = pkgs.formats.ini {};
+@@ -9,35 +6,35 @@ in
+ {
+   options = {
+     services.odoo = {
+-      enable = mkEnableOption "odoo, an open source ERP and CRM system";
++      enable = lib.mkEnableOption "odoo, an open source ERP and CRM system";
  
--    package = mkPackageOption pkgs "libinfinity" { };
-+    package = lib.mkPackageOption pkgs "libinfinity" { };
+-      package = mkPackageOption pkgs "odoo" { };
++      package = lib.mkPackageOption pkgs "odoo" { };
  
--    keyFile = mkOption {
--      type = types.nullOr types.path;
-+    keyFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
-       description = ''
-         Private key to use for TLS
-       '';
-     };
+-      addons = mkOption {
+-        type = with types; listOf package;
++      addons = lib.mkOption {
++        type = with lib.types; listOf package;
+         default = [];
+-        example = literalExpression "[ pkgs.odoo_enterprise ]";
++        example = lib.literalExpression "[ pkgs.odoo_enterprise ]";
+         description = "Odoo addons.";
+       };
  
--    certificateFile = mkOption {
--      type = types.nullOr types.path;
-+    certificateFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
-       description = ''
-         Server certificate to use for TLS
-       '';
-     };
+-      autoInit = mkEnableOption "automatically initialize the DB";
++      autoInit = lib.mkEnableOption "automatically initialize the DB";
  
--    certificateChain = mkOption {
--      type = types.nullOr types.path;
-+    certificateChain = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
-       description = ''
-         Chain of CA-certificates to which our `certificateFile` is relative.
-@@ -35,48 +32,48 @@ in {
-       '';
-     };
+-      autoInitExtraFlags = mkOption {
+-        type = with types; listOf str;
++      autoInitExtraFlags = lib.mkOption {
++        type = with lib.types; listOf str;
+         default = [ ];
+-        example = literalExpression /*nix*/ ''
++        example = lib.literalExpression /*nix*/ ''
+           [ "--without-demo=all" ]
+         '';
+         description = "Extra flags passed to odoo when run for the first time by autoInit";
+       };
  
--    securityPolicy = mkOption {
--      type = types.enum ["no-tls" "allow-tls" "require-tls"];
-+    securityPolicy = lib.mkOption {
-+      type = lib.types.enum ["no-tls" "allow-tls" "require-tls"];
-       default = "require-tls";
-       description = ''
-         How strictly to enforce clients connection with TLS.
-       '';
-     };
+-      settings = mkOption {
++      settings = lib.mkOption {
+         type = format.type;
+         default = {};
+         description = ''
+           Odoo configuration settings. For more details see <https://www.odoo.com/documentation/15.0/administration/install/deploy.html>
+         '';
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           options = {
+             db_user = "odoo";
+             db_password="odoo";
+@@ -45,18 +42,18 @@ in
+         '';
+       };
  
--    port = mkOption {
--      type = types.port;
-+    port = lib.mkOption {
-+      type = lib.types.port;
-       default = 6523;
-       description = ''
-         Port to listen on
-       '';
-     };
- 
--    rootDirectory = mkOption {
--      type = types.path;
-+    rootDirectory = lib.mkOption {
-+      type = lib.types.path;
-       default = "/var/lib/infinoted/documents/";
-       description = ''
-         Root of the directory structure to serve
-       '';
-     };
- 
--    plugins = mkOption {
--      type = types.listOf types.str;
-+    plugins = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [ "note-text" "note-chat" "logging" "autosave" ];
-       description = ''
-         Plugins to enable
-       '';
-     };
- 
--    passwordFile = mkOption {
--      type = types.nullOr types.path;
-+    passwordFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
-       description = ''
-         File to read server-wide password from
-       '';
-     };
- 
--    extraConfig = mkOption {
--      type = types.lines;
-+    extraConfig = lib.mkOption {
-+      type = lib.types.lines;
-       default = ''
-         [autosave]
-         interval=10
-@@ -86,16 +83,16 @@ in {
-       '';
-     };
- 
--    user = mkOption {
--      type = types.str;
-+    user = lib.mkOption {
-+      type = lib.types.str;
-       default = "infinoted";
-       description = ''
-         What to call the dedicated user under which infinoted is run
-       '';
-     };
- 
--    group = mkOption {
--      type = types.str;
-+    group = lib.mkOption {
-+      type = lib.types.str;
-       default = "infinoted";
-       description = ''
-         What to call the primary group of the dedicated user under which infinoted is run
-@@ -103,15 +100,15 @@ in {
+-      domain = mkOption {
+-        type = with types; nullOr str;
++      domain = lib.mkOption {
++        type = with lib.types; nullOr str;
+         description = "Domain to host Odoo with nginx";
+         default = null;
+       };
      };
    };
  
--  config = mkIf (cfg.enable) {
--    users.users = optionalAttrs (cfg.user == "infinoted")
-+  config = lib.mkIf (cfg.enable) {
-+    users.users = lib.optionalAttrs (cfg.user == "infinoted")
-       { infinoted = {
-           description = "Infinoted user";
-           group = cfg.group;
-           isSystemUser = true;
-         };
-       };
--    users.groups = optionalAttrs (cfg.group == "infinoted")
-+    users.groups = lib.optionalAttrs (cfg.group == "infinoted")
-       { infinoted = { };
-       };
+-  config = mkIf (cfg.enable) (let
++  config = lib.mkIf (cfg.enable) (let
+     cfgFile = format.generate "odoo.cfg" cfg.settings;
+   in {
+-    services.nginx = mkIf (cfg.domain != null) {
++    services.nginx = lib.mkIf (cfg.domain != null) {
+       upstreams = {
+         odoo.servers = {
+           "127.0.0.1:8069" = {};
+@@ -98,7 +95,7 @@ in
+       data_dir = "/var/lib/private/odoo/data";
+       proxy_mode = cfg.domain != null;
+     } // (lib.optionalAttrs (cfg.addons != []) {
+-      addons_path = concatMapStringsSep "," escapeShellArg cfg.addons;
++      addons_path = lib.concatMapStringsSep "," lib.escapeShellArg cfg.addons;
+     });
  
-@@ -134,14 +131,14 @@ in {
-           install -o ${cfg.user} -g ${cfg.group} -m 0600 /dev/null /var/lib/infinoted/infinoted.conf
-           cat >>/var/lib/infinoted/infinoted.conf <<EOF
-           [infinoted]
--          ${optionalString (cfg.keyFile != null) "key-file=${cfg.keyFile}"}
--          ${optionalString (cfg.certificateFile != null) "certificate-file=${cfg.certificateFile}"}
--          ${optionalString (cfg.certificateChain != null) "certificate-chain=${cfg.certificateChain}"}
-+          ${lib.optionalString (cfg.keyFile != null) "key-file=${cfg.keyFile}"}
-+          ${lib.optionalString (cfg.certificateFile != null) "certificate-file=${cfg.certificateFile}"}
-+          ${lib.optionalString (cfg.certificateChain != null) "certificate-chain=${cfg.certificateChain}"}
-           port=${toString cfg.port}
-           security-policy=${cfg.securityPolicy}
-           root-directory=${cfg.rootDirectory}
--          plugins=${concatStringsSep ";" cfg.plugins}
--          ${optionalString (cfg.passwordFile != null) "password=$(head -n 1 ${cfg.passwordFile})"}
-+          plugins=${lib.concatStringsSep ";" cfg.plugins}
-+          ${lib.optionalString (cfg.passwordFile != null) "password=$(head -n 1 ${cfg.passwordFile})"}
- 
-           ${cfg.extraConfig}
-           EOF
+     users.users.odoo = {
+@@ -137,7 +134,7 @@ in
+           echo "pre-start: auto-init"
+           INITIALIZED="${cfg.settings.options.data_dir}/.odoo.initialized"
+           if [ ! -e "$INITIALIZED" ]; then
+-            ${cfg.package}/bin/odoo  --init=INIT --database=odoo --db_user=odoo --stop-after-init ${concatStringsSep " " cfg.autoInitExtraFlags}
++            ${cfg.package}/bin/odoo  --init=INIT --database=odoo --db_user=odoo --stop-after-init ${lib.concatStringsSep " " cfg.autoInitExtraFlags}
+             touch "$INITIALIZED"
+           fi
+           '')

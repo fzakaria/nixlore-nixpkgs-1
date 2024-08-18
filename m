@@ -1,23 +1,23 @@
 From: "fabaff" <fabaff@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.python-homewizard-energy: 6.3.0 -> 6.3.0
-Date: Sun, 18 Aug 2024 22:20:16 +0000
-Message-ID: <335692.c2295415980@nixpkgs.nixlore.dev>
-In-Reply-To: <335692@nixpkgs.nixlore.dev>
-References: <335692@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiohomekit: 3.2.2 -> 3.2.3
+Date: Sun, 18 Aug 2024 22:20:23 +0000
+Message-ID: <335695.c2295415996@nixpkgs.nixlore.dev>
+In-Reply-To: <335695@nixpkgs.nixlore.dev>
+References: <335695@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335692#issuecomment-2295415980
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335695#issuecomment-2295415996
 X-GitHub-Login: fabaff
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335692` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+Result of `nixpkgs-review pr 335695` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
   5 packages built:
 
-- home-assistant-component-tests.homewizard
-- python311Packages.python-homewizard-energy
-- python311Packages.python-homewizard-energy.dist
-- python312Packages.python-homewizard-energy
-- python312Packages.python-homewizard-energy.dist
+- home-assistant-component-tests.homekit_controller
+- python311Packages.aiohomekit
+- python311Packages.aiohomekit.dist
+- python312Packages.aiohomekit
+- python312Packages.aiohomekit.dist

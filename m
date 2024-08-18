@@ -1,254 +1,112 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 002/100] nixos/shells-environment: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:18:16 +0000
-Message-ID: <335618.patch.3ff6eebd21df@nixpkgs.nixlore.dev>
+Subject: [PATCH 003/100] nixos/sysctl: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:18:17 +0000
+Message-ID: <335618.patch.6db0587bdb4c@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/3ff6eebd21dfd22ba06dc783f5bd809d23662750
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/6db0587bdb4cc5fb2e3d1a27042c3a9e612f489d
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/shells-environment.nix | 84 ++++++++++-----------
- 1 file changed, 40 insertions(+), 44 deletions(-)
+ nixos/modules/config/sysctl.nix | 39 +++++++++++++++------------------
+ 1 file changed, 18 insertions(+), 21 deletions(-)
 
-diff --git a/nixos/modules/config/shells-environment.nix b/nixos/modules/config/shells-environment.nix
-index 50796f8bc6f1..9289eced109f 100644
---- a/nixos/modules/config/shells-environment.nix
-+++ b/nixos/modules/config/shells-environment.nix
-@@ -1,10 +1,6 @@
- # This module defines a global environment configuration and
- # a common configuration for all shells.
--
- { config, lib, utils, pkgs, ... }:
+diff --git a/nixos/modules/config/sysctl.nix b/nixos/modules/config/sysctl.nix
+index 34028ce82dd7..1495215db902 100644
+--- a/nixos/modules/config/sysctl.nix
++++ b/nixos/modules/config/sysctl.nix
+@@ -1,17 +1,14 @@
+ { config, lib, ... }:
 -
 -with lib;
 -
  let
  
-   cfg = config.environment;
-@@ -12,27 +8,27 @@ let
-   exportedEnvVars =
-     let
-       absoluteVariables =
--        mapAttrs (n: toList) cfg.variables;
-+        lib.mapAttrs (n: lib.toList) cfg.variables;
+-  sysctlOption = mkOptionType {
++  sysctlOption = lib.mkOptionType {
+     name = "sysctl option value";
+     check = val:
+       let
+-        checkType = x: isBool x || isString x || isInt x || x == null;
++        checkType = x: lib.isBool x || lib.isString x || lib.isInt x || x == null;
+       in
+         checkType val || (val._type or "" == "override" && checkType val.content);
+-    merge = loc: defs: mergeOneOption loc (filterOverrides defs);
++    merge = loc: defs: lib.mergeOneOption loc (lib.filterOverrides defs);
+   };
  
-       suffixedVariables =
--        flip mapAttrs cfg.profileRelativeEnvVars (envVar: listSuffixes:
--          concatMap (profile: map (suffix: "${profile}${suffix}") listSuffixes) cfg.profiles
-+        lib.flip lib.mapAttrs cfg.profileRelativeEnvVars (envVar: listSuffixes:
-+          lib.concatMap (profile: map (suffix: "${profile}${suffix}") listSuffixes) cfg.profiles
-         );
- 
-       allVariables =
--        zipAttrsWith (n: concatLists) [ absoluteVariables suffixedVariables ];
-+        lib.zipAttrsWith (n: lib.concatLists) [ absoluteVariables suffixedVariables ];
- 
-       exportVariables =
--        mapAttrsToList (n: v: ''export ${n}="${concatStringsSep ":" v}"'') allVariables;
-+        lib.mapAttrsToList (n: v: ''export ${n}="${lib.concatStringsSep ":" v}"'') allVariables;
-     in
--      concatStringsSep "\n" exportVariables;
-+      lib.concatStringsSep "\n" exportVariables;
  in
- 
- {
+@@ -20,33 +17,33 @@ in
  
    options = {
  
--    environment.variables = mkOption {
-+    environment.variables = lib.mkOption {
+-    boot.kernel.sysctl = mkOption {
++    boot.kernel.sysctl = lib.mkOption {
+       type = let
+-        highestValueType = types.ints.unsigned // {
++        highestValueType = lib.types.ints.unsigned // {
+           merge = loc: defs:
+-            foldl
++            lib.foldl
+               (a: b: if b.value == null then null else lib.max a b.value)
+               0
+-              (filterOverrides defs);
++              (lib.filterOverrides defs);
+         };
+-      in types.submodule {
+-        freeformType = types.attrsOf sysctlOption;
++      in lib.types.submodule {
++        freeformType = lib.types.attrsOf sysctlOption;
+         options = {
+-          "net.core.rmem_max" = mkOption {
+-            type = types.nullOr highestValueType;
++          "net.core.rmem_max" = lib.mkOption {
++            type = lib.types.nullOr highestValueType;
+             default = null;
+             description = "The maximum receive socket buffer size in bytes. In case of conflicting values, the highest will be used.";
+           };
+ 
+-          "net.core.wmem_max" = mkOption {
+-            type = types.nullOr highestValueType;
++          "net.core.wmem_max" = lib.mkOption {
++            type = lib.types.nullOr highestValueType;
+             default = null;
+             description = "The maximum send socket buffer size in bytes. In case of conflicting values, the highest will be used.";
+           };
+         };
+       };
        default = {};
-       example = { EDITOR = "nvim"; VISUAL = "nvim"; };
-       description = ''
-@@ -42,22 +38,22 @@ in
-         strings.  The latter is concatenated, interspersed with colon
-         characters.
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         { "net.ipv4.tcp_syncookies" = false; "vm.swappiness" = 60; }
        '';
--      type = with types; attrsOf (oneOf [ (listOf (oneOf [ int str path ])) int str path ]);
-+      type = with lib.types; attrsOf (oneOf [ (listOf (oneOf [ int str path ])) int str path ]);
-       apply = let
--        toStr = v: if isPath v then "${v}" else toString v;
--      in mapAttrs (n: v: if isList v then concatMapStringsSep ":" toStr v else toStr v);
-+        toStr = v: if lib.isPath v then "${v}" else toString v;
-+      in lib.mapAttrs (n: v: if lib.isList v then lib.concatMapStringsSep ":" toStr v else toStr v);
-     };
- 
--    environment.profiles = mkOption {
-+    environment.profiles = lib.mkOption {
-       default = [];
        description = ''
-         A list of profiles used to setup the global environment.
-       '';
--      type = types.listOf types.str;
-+      type = lib.types.listOf lib.types.str;
-     };
+@@ -66,8 +63,8 @@ in
+   config = {
  
--    environment.profileRelativeEnvVars = mkOption {
--      type = types.attrsOf (types.listOf types.str);
-+    environment.profileRelativeEnvVars = lib.mkOption {
-+      type = lib.types.attrsOf (lib.types.listOf lib.types.str);
-       example = { PATH = [ "/bin" ]; MANPATH = [ "/man" "/share/man" ]; };
-       description = ''
-         Attribute set of environment variable.  Each attribute maps to a list
-@@ -68,7 +64,7 @@ in
-     };
+     environment.etc."sysctl.d/60-nixos.conf".text =
+-      concatStrings (mapAttrsToList (n: v:
+-        optionalString (v != null) "${n}=${if v == false then "0" else toString v}\n"
++      lib.concatStrings (lib.mapAttrsToList (n: v:
++        lib.optionalString (v != null) "${n}=${if v == false then "0" else toString v}\n"
+       ) config.boot.kernel.sysctl);
  
-     # !!! isn't there a better way?
--    environment.extraInit = mkOption {
-+    environment.extraInit = lib.mkOption {
-       default = "";
-       description = ''
-         Shell script code called during global environment initialisation
-@@ -76,40 +72,40 @@ in
-         This code is assumed to be shell-independent, which means you should
-         stick to pure sh without sh word split.
-       '';
--      type = types.lines;
-+      type = lib.types.lines;
-     };
+     systemd.services.systemd-sysctl =
+@@ -77,10 +74,10 @@ in
  
--    environment.shellInit = mkOption {
-+    environment.shellInit = lib.mkOption {
-       default = "";
-       description = ''
-         Shell script code called during shell initialisation.
-         This code is assumed to be shell-independent, which means you should
-         stick to pure sh without sh word split.
-       '';
--      type = types.lines;
-+      type = lib.types.lines;
-     };
+     # Hide kernel pointers (e.g. in /proc/modules) for unprivileged
+     # users as these make it easier to exploit kernel vulnerabilities.
+-    boot.kernel.sysctl."kernel.kptr_restrict" = mkDefault 1;
++    boot.kernel.sysctl."kernel.kptr_restrict" = lib.mkDefault 1;
  
--    environment.loginShellInit = mkOption {
-+    environment.loginShellInit = lib.mkOption {
-       default = "";
-       description = ''
-         Shell script code called during login shell initialisation.
-         This code is assumed to be shell-independent, which means you should
-         stick to pure sh without sh word split.
-       '';
--      type = types.lines;
-+      type = lib.types.lines;
-     };
- 
--    environment.interactiveShellInit = mkOption {
-+    environment.interactiveShellInit = lib.mkOption {
-       default = "";
-       description = ''
-         Shell script code called during interactive shell initialisation.
-         This code is assumed to be shell-independent, which means you should
-         stick to pure sh without sh word split.
-       '';
--      type = types.lines;
-+      type = lib.types.lines;
-     };
- 
--    environment.shellAliases = mkOption {
-+    environment.shellAliases = lib.mkOption {
-       example = { l = null; ll = "ls -l"; };
-       description = ''
-         An attribute set that maps aliases (the top level attribute names in
-@@ -117,30 +113,30 @@ in
-         aliases are added to all users' shells.
-         Aliases mapped to `null` are ignored.
-       '';
--      type = with types; attrsOf (nullOr (either str path));
-+      type = with lib.types; attrsOf (nullOr (either str path));
-     };
- 
--    environment.homeBinInPath = mkOption {
-+    environment.homeBinInPath = lib.mkOption {
-       description = ''
-         Include ~/bin/ in $PATH.
-       '';
-       default = false;
--      type = types.bool;
-+      type = lib.types.bool;
-     };
- 
--    environment.localBinInPath = mkOption {
-+    environment.localBinInPath = lib.mkOption {
-       description = ''
-         Add ~/.local/bin/ to $PATH
-       '';
-       default = false;
--      type = types.bool;
-+      type = lib.types.bool;
-     };
- 
--    environment.binsh = mkOption {
-+    environment.binsh = lib.mkOption {
-       default = "${config.system.build.binsh}/bin/sh";
--      defaultText = literalExpression ''"''${config.system.build.binsh}/bin/sh"'';
--      example = literalExpression ''"''${pkgs.dash}/bin/dash"'';
--      type = types.path;
-+      defaultText = lib.literalExpression ''"''${config.system.build.binsh}/bin/sh"'';
-+      example = lib.literalExpression ''"''${pkgs.dash}/bin/dash"'';
-+      type = lib.types.path;
-       visible = false;
-       description = ''
-         The shell executable that is linked system-wide to
-@@ -150,15 +146,15 @@ in
-       '';
-     };
- 
--    environment.shells = mkOption {
-+    environment.shells = lib.mkOption {
-       default = [];
--      example = literalExpression "[ pkgs.bashInteractive pkgs.zsh ]";
-+      example = lib.literalExpression "[ pkgs.bashInteractive pkgs.zsh ]";
-       description = ''
-         A list of permissible login shells for user accounts.
-         No need to mention `/bin/sh`
-         here, it is placed into this list implicitly.
-       '';
--      type = types.listOf (types.either types.shellPackage types.path);
-+      type = lib.types.listOf (lib.types.either lib.types.shellPackage lib.types.path);
-     };
- 
+     # Improve compatibility with applications that allocate
+     # a lot of memory, like modern games
+-    boot.kernel.sysctl."vm.max_map_count" = mkDefault 1048576;
++    boot.kernel.sysctl."vm.max_map_count" = lib.mkDefault 1048576;
    };
-@@ -175,7 +171,7 @@ in
- 
-     environment.profileRelativeEnvVars = config.environment.profileRelativeSessionVariables;
- 
--    environment.shellAliases = mapAttrs (name: mkDefault) {
-+    environment.shellAliases = lib.mapAttrs (name: lib.mkDefault) {
-       ls = "ls --color=tty";
-       ll = "ls -l";
-       l  = "ls -alh";
-@@ -183,7 +179,7 @@ in
- 
-     environment.etc.shells.text =
-       ''
--        ${concatStringsSep "\n" (map utils.toShellPath cfg.shells)}
-+        ${lib.concatStringsSep "\n" (map utils.toShellPath cfg.shells)}
-         /bin/sh
-       '';
- 
-@@ -202,17 +198,17 @@ in
- 
-         ${cfg.extraInit}
- 
--        ${optionalString cfg.homeBinInPath ''
-+        ${lib.optionalString cfg.homeBinInPath ''
-           # ~/bin if it exists overrides other bin directories.
-           export PATH="$HOME/bin:$PATH"
-         ''}
- 
--        ${optionalString cfg.localBinInPath ''
-+        ${lib.optionalString cfg.localBinInPath ''
-           export PATH="$HOME/.local/bin:$PATH"
-         ''}
-       '';
- 
--    system.activationScripts.binsh = stringAfter [ "stdio" ]
-+    system.activationScripts.binsh = lib.stringAfter [ "stdio" ]
-       ''
-         # Create the required /bin/sh symlink; otherwise lots of things
-         # (notably the system() function) won't work.
+ }

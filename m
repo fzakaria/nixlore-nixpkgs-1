@@ -1,15 +1,17 @@
-From: "Aleksanaa" <Aleksanaa@users.noreply.github.com>
+From: "DerDennisOP" <DerDennisOP@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] paru: init at 2.0.3
-Date: Sun, 18 Aug 2024 12:33:52 +0000
-Message-ID: <328180.merged.1723984432@nixpkgs.nixlore.dev>
-In-Reply-To: <328180@nixpkgs.nixlore.dev>
-References: <328180@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/6] python3Packages.triton*: 2.1.0 -> 3.0.0
+Date: Sun, 18 Aug 2024 12:44:55 +0000
+Message-ID: <328247.rc1720968927@nixpkgs.nixlore.dev>
+In-Reply-To: <328247.rc1720423533@nixpkgs.nixlore.dev>
+References: <328247@nixpkgs.nixlore.dev> <328247.rc1720423533@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328180
-X-GitHub-Login: Aleksanaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/328247#discussion_r1720968927
+X-GitHub-Login: DerDennisOP
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 6f8f4b981f4f8567ba54e5550ac21e9993107dd8.
+> diff --git a/pkgs/development/python-modules/triton/default.nix b/pkgs/development/python-modules/triton/default.nix
+
+I don't think I'm smart enough to continue this. I have almost no idea how this all works.

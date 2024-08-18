@@ -1,188 +1,109 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 039/100] nixos/services.clamsmtp: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:18:53 +0000
-Message-ID: <335618.patch.68dee151ef64@nixpkgs.nixlore.dev>
+Subject: [PATCH 040/100] nixos/services.davmail: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:18:54 +0000
+Message-ID: <335618.patch.aa62d49bd700@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/68dee151ef64cd072f3167e60ad7119b8f3d038a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/aa62d49bd70058f862b0d8b614597400badc7e91
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/clamsmtp.nix | 66 ++++++++++++------------
- 1 file changed, 32 insertions(+), 34 deletions(-)
+ nixos/modules/services/mail/davmail.nix | 37 ++++++++++++-------------
+ 1 file changed, 17 insertions(+), 20 deletions(-)
 
-diff --git a/nixos/modules/services/mail/clamsmtp.nix b/nixos/modules/services/mail/clamsmtp.nix
-index 5bcf8ecdde1a..d40ed7bf6e2d 100644
---- a/nixos/modules/services/mail/clamsmtp.nix
-+++ b/nixos/modules/services/mail/clamsmtp.nix
-@@ -1,6 +1,4 @@
+diff --git a/nixos/modules/services/mail/davmail.nix b/nixos/modules/services/mail/davmail.nix
+index 46ddaedd4bf6..00e1ecb3852b 100644
+--- a/nixos/modules/services/mail/davmail.nix
++++ b/nixos/modules/services/mail/davmail.nix
+@@ -1,39 +1,36 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
+-
  let
-   cfg = config.services.clamsmtp;
-   clamdSocket = "/run/clamav/clamd.ctl"; # See services/security/clamav.nix
-@@ -9,17 +7,17 @@ in
-   ##### interface
-   options = {
-     services.clamsmtp = {
--      enable = mkOption {
--        type = types.bool;
-+      enable = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Whether to enable clamsmtp.";
+ 
+   cfg = config.services.davmail;
+ 
+-  configType = with types;
++  configType = with lib.types;
+     oneOf [ (attrsOf configType) str int bool ] // {
+       description = "davmail config type (str, int, bool or attribute set thereof)";
+     };
+ 
+-  toStr = val: if isBool val then boolToString val else toString val;
++  toStr = val: if lib.isBool val then lib.boolToString val else toString val;
+ 
+-  linesForAttrs = attrs: concatMap (name: let value = attrs.${name}; in
+-    if isAttrs value
++  linesForAttrs = attrs: lib.concatMap (name: let value = attrs.${name}; in
++    if lib.isAttrs value
+       then map (line: name + "." + line) (linesForAttrs value)
+       else [ "${name}=${toStr value}" ]
+-  ) (attrNames attrs);
++  ) (lib.attrNames attrs);
+ 
+-  configFile = pkgs.writeText "davmail.properties" (concatStringsSep "\n" (linesForAttrs cfg.config));
++  configFile = pkgs.writeText "davmail.properties" (lib.concatStringsSep "\n" (linesForAttrs cfg.config));
+ 
+ in
+ 
+   {
+     options.services.davmail = {
+-      enable = mkEnableOption "davmail, an MS Exchange gateway";
++      enable = lib.mkEnableOption "davmail, an MS Exchange gateway";
+ 
+-      url = mkOption {
+-        type = types.str;
++      url = lib.mkOption {
++        type = lib.types.str;
+         description = "Outlook Web Access URL to access the exchange server, i.e. the base webmail URL.";
+         example = "https://outlook.office365.com/EWS/Exchange.asmx";
        };
  
--      instances = mkOption {
-+      instances = lib.mkOption {
-         description = "Instances of clamsmtp to run.";
--        type = types.listOf (types.submodule { options = {
--          action = mkOption {
--            type = types.enum [ "bounce" "drop" "pass" ];
-+        type = lib.types.listOf (lib.types.submodule { options = {
-+          action = lib.mkOption {
-+            type = lib.types.enum [ "bounce" "drop" "pass" ];
-             default = "drop";
-             description = ''
-                 Action to take when a virus is detected.
-@@ -29,8 +27,8 @@ in
-               '';
-           };
+-      config = mkOption {
++      config = lib.mkOption {
+         type = configType;
+         default = {};
+         description = ''
+@@ -42,7 +39,7 @@ in
+           and <http://davmail.sourceforge.net/advanced.html>
+           for details on supported values.
+         '';
+-        example = literalExpression ''
++        example = lib.literalExpression ''
+           {
+             davmail.allowRemote = true;
+             davmail.imapPort = 55555;
+@@ -56,10 +53,10 @@ in
+       };
+     };
  
--          header = mkOption {
--            type = types.str;
-+          header = lib.mkOption {
-+            type = lib.types.str;
-             default = "";
-             example = "X-Virus-Scanned: ClamAV using ClamSMTP";
-             description = ''
-@@ -39,8 +37,8 @@ in
-               '';
-           };
+-    config = mkIf cfg.enable {
++    config = lib.mkIf cfg.enable {
  
--          keepAlives = mkOption {
--            type = types.int;
-+          keepAlives = lib.mkOption {
-+            type = lib.types.int;
-             default = 0;
-             description = ''
-                 Number of seconds to wait between each NOOP sent to the sending
-@@ -51,8 +49,8 @@ in
-               '';
-           };
+       services.davmail.config = {
+-        davmail = mapAttrs (name: mkDefault) {
++        davmail = lib.mapAttrs (name: lib.mkDefault) {
+           server = true;
+           disableUpdateCheck = true;
+           logFilePath = "/var/log/davmail/davmail.log";
+@@ -73,10 +70,10 @@ in
+           smtpPort = 1025;
+         };
+         log4j = {
+-          logger.davmail = mkDefault "WARN";
+-          logger.httpclient.wire = mkDefault "WARN";
+-          logger.org.apache.commons.httpclient = mkDefault "WARN";
+-          rootLogger = mkDefault "WARN";
++          logger.davmail = lib.mkDefault "WARN";
++          logger.httpclient.wire = lib.mkDefault "WARN";
++          logger.org.apache.commons.httpclient = lib.mkDefault "WARN";
++          rootLogger = lib.mkDefault "WARN";
+         };
+       };
  
--          listen = mkOption {
--            type = types.str;
-+          listen = lib.mkOption {
-+            type = lib.types.str;
-             example = "127.0.0.1:10025";
-             description = ''
-                 Address to wait for incoming SMTP connections on. See
-@@ -60,8 +58,8 @@ in
-               '';
-           };
- 
--          quarantine = mkOption {
--            type = types.bool;
-+          quarantine = lib.mkOption {
-+            type = lib.types.bool;
-             default = false;
-             description = ''
-                 Whether to quarantine files that contain viruses by leaving them
-@@ -69,22 +67,22 @@ in
-               '';
-           };
- 
--          maxConnections = mkOption {
--            type = types.int;
-+          maxConnections = lib.mkOption {
-+            type = lib.types.int;
-             default = 64;
-             description = "Maximum number of connections to accept at once.";
-           };
- 
--          outAddress = mkOption {
--            type = types.str;
-+          outAddress = lib.mkOption {
-+            type = lib.types.str;
-             description = ''
-                 Address of the SMTP server to send email to once it has been
-                 scanned.
-               '';
-           };
- 
--          tempDirectory = mkOption {
--            type = types.str;
-+          tempDirectory = lib.mkOption {
-+            type = lib.types.str;
-             default = "/tmp";
-             description = ''
-                 Temporary directory that needs to be accessible to both clamd
-@@ -92,20 +90,20 @@ in
-               '';
-           };
- 
--          timeout = mkOption {
--            type = types.int;
-+          timeout = lib.mkOption {
-+            type = lib.types.int;
-             default = 180;
-             description = "Time-out for network connections.";
-           };
- 
--          transparentProxy = mkOption {
--            type = types.bool;
-+          transparentProxy = lib.mkOption {
-+            type = lib.types.bool;
-             default = false;
-             description = "Enable clamsmtp's transparent proxy support.";
-           };
- 
--          virusAction = mkOption {
--            type = with types; nullOr path;
-+          virusAction = lib.mkOption {
-+            type = with lib.types; nullOr path;
-             default = null;
-             description = ''
-                 Command to run when a virus is found. Please see VIRUS ACTION in
-@@ -113,8 +111,8 @@ in
-               '';
-           };
- 
--          xClient = mkOption {
--            type = types.bool;
-+          xClient = lib.mkOption {
-+            type = lib.types.bool;
-             default = false;
-             description = ''
-                 Send the XCLIENT command to the receiving server, for forwarding
-@@ -143,19 +141,19 @@ in
-         TimeOut: ${toString conf.timeout}
-         TransparentProxy: ${if conf.transparentProxy then "on" else "off"}
-         User: clamav
--        ${optionalString (conf.virusAction != null) "VirusAction: ${conf.virusAction}"}
-+        ${lib.optionalString (conf.virusAction != null) "VirusAction: ${conf.virusAction}"}
-         XClient: ${if conf.xClient then "on" else "off"}
-       '';
-   in
--    mkIf cfg.enable {
-+    lib.mkIf cfg.enable {
-       assertions = [
-         { assertion = config.services.clamav.daemon.enable;
-           message = "clamsmtp requires clamav to be enabled";
-         }
-       ];
- 
--      systemd.services = listToAttrs (imap1 (i: conf:
--        nameValuePair "clamsmtp-${toString i}" {
-+      systemd.services = lib.listToAttrs (lib.imap1 (i: conf:
-+        lib.nameValuePair "clamsmtp-${toString i}" {
-           description = "ClamSMTP instance ${toString i}";
-           wantedBy = [ "multi-user.target" ];
-           script = "exec ${pkgs.clamsmtp}/bin/clamsmtpd -f ${configfile conf}";

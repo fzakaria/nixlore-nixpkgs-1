@@ -1,48 +1,116 @@
-From: "emilylange" <git@emilylange.de>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 098/100] grafana-agent: 0.41.0 -> 0.41.1
+Subject: [PATCH 18/44] nixos/services.kubernetes.scheduler: remove `with lib;`
 Date: Sun, 18 Aug 2024 17:18:13 +0000
-Message-ID: <335646.patch.d6a5e6f994cd@nixpkgs.nixlore.dev>
-In-Reply-To: <335646@nixpkgs.nixlore.dev>
-References: <335646@nixpkgs.nixlore.dev>
+Message-ID: <335647.patch.c41bc079d16b@nixpkgs.nixlore.dev>
+In-Reply-To: <335647@nixpkgs.nixlore.dev>
+References: <335647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646/commits/d6a5e6f994cded940760c86bf1a628b1aadb63ce
-X-GitHub-Login: aymanbagabas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647/commits/c41bc079d16bb4539181ea063361e57b9bbecaf6
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-https://github.com/grafana/agent/releases/tag/v0.41.1
-
-https://github.com/grafana/agent/blob/v0.41.1/CHANGELOG.md
-
-diff: https://github.com/grafana/agent/compare/v0.41.0...v0.41.1
-(cherry picked from commit e3e25fdfbab6c24fa1e4336b7c3aaebfced8a525)
 ---
- pkgs/servers/monitoring/grafana-agent/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../services/cluster/kubernetes/scheduler.nix | 31 +++++++++----------
+ 1 file changed, 14 insertions(+), 17 deletions(-)
 
-diff --git a/pkgs/servers/monitoring/grafana-agent/default.nix b/pkgs/servers/monitoring/grafana-agent/default.nix
-index a1738695604b..ec0729b2717f 100644
---- a/pkgs/servers/monitoring/grafana-agent/default.nix
-+++ b/pkgs/servers/monitoring/grafana-agent/default.nix
-@@ -15,16 +15,16 @@
+diff --git a/nixos/modules/services/cluster/kubernetes/scheduler.nix b/nixos/modules/services/cluster/kubernetes/scheduler.nix
+index 6fb90469c706..05205a529f8d 100644
+--- a/nixos/modules/services/cluster/kubernetes/scheduler.nix
++++ b/nixos/modules/services/cluster/kubernetes/scheduler.nix
+@@ -1,7 +1,4 @@
+ { config, lib, options, pkgs, ... }:
+-
+-with lib;
+-
+ let
+   top = config.services.kubernetes;
+   otop = options.services.kubernetes;
+@@ -11,42 +8,42 @@ in
+   ###### interface
+   options.services.kubernetes.scheduler = with lib.types; {
  
- buildGoModule rec {
-   pname = "grafana-agent";
--  version = "0.41.0";
-+  version = "0.41.1";
+-    address = mkOption {
++    address = lib.mkOption {
+       description = "Kubernetes scheduler listening address.";
+       default = "127.0.0.1";
+       type = str;
+     };
  
-   src = fetchFromGitHub {
-     owner = "grafana";
-     repo = "agent";
-     rev = "v${version}";
--    hash = "sha256-I763iHBMWnfGzh6KyGGzZekafseEIetnflnVVvro/cE=";
-+    hash = "sha256-A/h8Mwtor4VUT7e7TsNiE/0OOXCSq38GAf9j7c8ZDKk=";
+-    enable = mkEnableOption "Kubernetes scheduler";
++    enable = lib.mkEnableOption "Kubernetes scheduler";
+ 
+-    extraOpts = mkOption {
++    extraOpts = lib.mkOption {
+       description = "Kubernetes scheduler extra command line options.";
+       default = "";
+       type = separatedString " ";
+     };
+ 
+-    featureGates = mkOption {
++    featureGates = lib.mkOption {
+       description = "Attribute set of feature gates.";
+       default = top.featureGates;
+-      defaultText = literalExpression "config.${otop.featureGates}";
++      defaultText = lib.literalExpression "config.${otop.featureGates}";
+       type = attrsOf bool;
+     };
+ 
+     kubeconfig = top.lib.mkKubeConfigOptions "Kubernetes scheduler";
+ 
+-    leaderElect = mkOption {
++    leaderElect = lib.mkOption {
+       description = "Whether to start leader election before executing main loop.";
+       type = bool;
+       default = true;
+     };
+ 
+-    port = mkOption {
++    port = lib.mkOption {
+       description = "Kubernetes scheduler listening port.";
+       default = 10251;
+       type = port;
+     };
+ 
+-    verbosity = mkOption {
++    verbosity = lib.mkOption {
+       description = ''
+         Optional glog verbosity level for logging statements. See
+         <https://github.com/kubernetes/community/blob/master/contributors/devel/logging.md>
+@@ -58,7 +55,7 @@ in
    };
  
--  vendorHash = "sha256-ueU9n57KUiUe2kXcxDsxpidjwmDLN8eoFO9nQRkZyKY=";
-+  vendorHash = "sha256-W29GZoZfgjdSwGiFz4udGA9gXgmM0xIDEGld7ZE1ycQ=";
-   proxyVendor = true; # darwin/linux hash mismatch
+   ###### implementation
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     systemd.services.kube-scheduler = {
+       description = "Kubernetes Scheduler Service";
+       wantedBy = [ "kubernetes.target" ];
+@@ -67,12 +64,12 @@ in
+         Slice = "kubernetes.slice";
+         ExecStart = ''${top.package}/bin/kube-scheduler \
+           --bind-address=${cfg.address} \
+-          ${optionalString (cfg.featureGates != {})
+-            "--feature-gates=${concatStringsSep "," (builtins.attrValues (mapAttrs (n: v: "${n}=${trivial.boolToString v}") cfg.featureGates))}"} \
++          ${lib.optionalString (cfg.featureGates != {})
++            "--feature-gates=${lib.concatStringsSep "," (builtins.attrValues (lib.mapAttrs (n: v: "${n}=${lib.trivial.boolToString v}") cfg.featureGates))}"} \
+           --kubeconfig=${top.lib.mkKubeConfig "kube-scheduler" cfg.kubeconfig} \
+-          --leader-elect=${boolToString cfg.leaderElect} \
++          --leader-elect=${lib.boolToString cfg.leaderElect} \
+           --secure-port=${toString cfg.port} \
+-          ${optionalString (cfg.verbosity != null) "--v=${toString cfg.verbosity}"} \
++          ${lib.optionalString (cfg.verbosity != null) "--v=${toString cfg.verbosity}"} \
+           ${cfg.extraOpts}
+         '';
+         WorkingDirectory = top.dataDir;
+@@ -94,7 +91,7 @@ in
+       };
+     };
  
-   frontendYarnOfflineCache = fetchYarnDeps {
+-    services.kubernetes.scheduler.kubeconfig.server = mkDefault top.apiserverAddress;
++    services.kubernetes.scheduler.kubeconfig.server = lib.mkDefault top.apiserverAddress;
+   };
+ 
+   meta.buildDocsInSandbox = false;

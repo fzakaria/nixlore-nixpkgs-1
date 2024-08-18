@@ -1,40 +1,16 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "clot27" <clot27@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] cowsay: 3.8.1 -> 3.8.2
-Date: Sun, 18 Aug 2024 02:41:22 +0000
-Message-ID: <335495.patch.51e2b64eee8b@nixpkgs.nixlore.dev>
-In-Reply-To: <335495@nixpkgs.nixlore.dev>
-References: <335495@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] _64gram: 1.1.31 -> 1.1.34 and disable self update
+Date: Sun, 18 Aug 2024 02:43:34 +0000
+Message-ID: <335448.c2295077420@nixpkgs.nixlore.dev>
+In-Reply-To: <335448@nixpkgs.nixlore.dev>
+References: <335448@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335495/commits/51e2b64eee8bf5ec35c1af3fb6622fe21dbc964d
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335448#issuecomment-2295077420
+X-GitHub-Login: clot27
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/co/cowsay/package.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
-
-diff --git a/pkgs/by-name/co/cowsay/package.nix b/pkgs/by-name/co/cowsay/package.nix
-index b3a4cd87cb1c..4e277a0b64a0 100644
---- a/pkgs/by-name/co/cowsay/package.nix
-+++ b/pkgs/by-name/co/cowsay/package.nix
-@@ -10,7 +10,7 @@
- 
- stdenv.mkDerivation (finalAttrs: {
-   pname = "cowsay";
--  version = "3.8.1";
-+  version = "3.8.2";
- 
-   outputs = [
-     "out"
-@@ -21,7 +21,7 @@ stdenv.mkDerivation (finalAttrs: {
-     owner = "cowsay-org";
-     repo = "cowsay";
-     rev = "v${finalAttrs.version}";
--    hash = "sha256-4y+k1CzgTFq48g9gCzPTHdQFf3zgGTBm6tZTEXb7uTU=";
-+    hash = "sha256-IvodIoPrXI0D9pB95JPUBAIfxxnGDWl30P+WRf8VXIw=";
-   };
- 
-   nativeBuildInputs = [ makeWrapper ];
+Aha, thanks for fixing this, seems like this is what causing issues with ryantm's auto updates too.
+64gram has a new update btw

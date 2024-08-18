@@ -1,66 +1,47 @@
-From: "Malo Bourgon" <mbourgon@gmail.com>
+From: "shivaraj-bh" <sbh69840@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 087/100] python311Packages.pyreqwest-impersonate: fix Darwin builds
-Date: Sun, 18 Aug 2024 17:07:55 +0000
-Message-ID: <335642.patch.82f0b17c4534@nixpkgs.nixlore.dev>
+Subject: [PATCH 088/100] python3Packages.pyreqwest-impersonate: 0.4.7 -> 0.4.9
+Date: Sun, 18 Aug 2024 17:07:56 +0000
+Message-ID: <335642.patch.3483d8f47de4@nixpkgs.nixlore.dev>
 In-Reply-To: <335642@nixpkgs.nixlore.dev>
 References: <335642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/82f0b17c453486b7d21467130ac4b809ba2c576b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/3483d8f47de41067da4bfbc1c8562fcc9aa7aee4
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 0775dba689d1457380700e43480a69025d337c63)
+(cherry picked from commit d3d16f9f17b27dfc1e27a3b44fd4f0db0b89773c)
 ---
- .../python-modules/pyreqwest-impersonate/default.nix      | 8 ++++++++
- pkgs/top-level/python-packages.nix                        | 4 +++-
- 2 files changed, 11 insertions(+), 1 deletion(-)
+ .../python-modules/pyreqwest-impersonate/default.nix        | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
 
 diff --git a/pkgs/development/python-modules/pyreqwest-impersonate/default.nix b/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
-index 39e57b633170..bdb4bb06c167 100644
+index bdb4bb06c167..465615b99ed8 100644
 --- a/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
 +++ b/pkgs/development/python-modules/pyreqwest-impersonate/default.nix
-@@ -1,11 +1,14 @@
- {
-   lib,
-+  stdenv,
-   buildPythonPackage,
-   fetchFromGitHub,
-   rustPlatform,
-   pytest,
-   runCommand,
-   boringssl,
-+  libiconv,
-+  SystemConfiguration,
- }:
+@@ -22,20 +22,20 @@ let
+ in
+ buildPythonPackage rec {
+   pname = "pyreqwest-impersonate";
+-  version = "0.4.7";
++  version = "0.4.9";
+   pyproject = true;
  
- let
-@@ -41,6 +44,11 @@ buildPythonPackage rec {
-     rustPlatform.maturinBuildHook
-   ];
+   src = fetchFromGitHub {
+     owner = "deedy5";
+     repo = "pyreqwest_impersonate";
+     rev = "v${version}";
+-    hash = "sha256-ck5RqSUgnLAjZ+1A1wQRyRMahJRq3nzYvE+WBpu6wk0=";
++    hash = "sha256-U22NNYN8p3IQIAVb6dOrErFvuJ5m5yXi2ELbyuaNlFc=";
+   };
  
-+  buildInputs = lib.optionals stdenv.isDarwin [
-+    libiconv
-+    SystemConfiguration
-+  ];
-+
-   env.BORING_BSSL_PATH = boringssl-wrapper;
+   cargoDeps = rustPlatform.fetchCargoTarball {
+     inherit src;
+     name = "${pname}-${version}";
+-    hash = "sha256-eGmx4ftS1D7qb2pPZxp4XE44teXcRwKs3tcKm8otsaM=";
++    hash = "sha256-rj9tfOzhzfWBoxBGlTXHAmiH5qxyoLnHhlEijy/q+Ws=";
+   };
  
-   optional-dependencies = {
-diff --git a/pkgs/top-level/python-packages.nix b/pkgs/top-level/python-packages.nix
-index 089e38e67c73..73e090c944ce 100644
---- a/pkgs/top-level/python-packages.nix
-+++ b/pkgs/top-level/python-packages.nix
-@@ -10040,7 +10040,9 @@ self: super: with self; {
- 
-   pyrender = callPackage ../development/python-modules/pyrender { };
- 
--  pyreqwest-impersonate = callPackage ../development/python-modules/pyreqwest-impersonate { };
-+  pyreqwest-impersonate = callPackage ../development/python-modules/pyreqwest-impersonate {
-+    inherit (pkgs.darwin.apple_sdk.frameworks) SystemConfiguration;
-+  };
- 
-   pyrevolve = callPackage ../development/python-modules/pyrevolve { };
- 
+   nativeBuildInputs = [

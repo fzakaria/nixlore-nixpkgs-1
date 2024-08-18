@@ -1,15 +1,15 @@
-From: "rvl" <rvl@users.noreply.github.com>
+From: "niklaskorz" <niklaskorz@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/7] phosh: 0.39.0 -> 0.41.0, feedbackd: 0.2.0 -> 0.4.1, squeekboard: 1.38.0 -> 1.41.0, gmobile: init at 0.2.1
-Date: Sun, 18 Aug 2024 04:52:22 +0000
-Message-ID: <329938.r2244212684@nixpkgs.nixlore.dev>
-In-Reply-To: <329938@nixpkgs.nixlore.dev>
-References: <329938@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] zed-editor: fix darwin
+Date: Sun, 18 Aug 2024 12:15:59 +0000
+Message-ID: <329653.c2295241005@nixpkgs.nixlore.dev>
+In-Reply-To: <329653@nixpkgs.nixlore.dev>
+References: <329653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329938#pullrequestreview-2244212684
-X-GitHub-Login: rvl
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/329653#issuecomment-2295241005
+X-GitHub-Login: niklaskorz
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks @donovanglover .
+Fixed build by applying the patch from https://github.com/zed-industries/zed/pull/13343#issuecomment-2294797663. Will hopefully be fixed upstream so we don't have to patch dependencies in the long run.

@@ -1,55 +1,74 @@
-From: "flokli" <flokli@users.noreply.github.com>
+From: "Florian Klink" <flokli@flokli.de>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/1] zerotierone: fix build with Rust 1.80
-Date: Sun, 18 Aug 2024 20:45:05 +0000
-Message-ID: <335676@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/1] zerotierone: fix build with Rust 1.80
+Date: Sun, 18 Aug 2024 20:45:06 +0000
+Message-ID: <335676.patch.b1a8cf5b3d61@nixpkgs.nixlore.dev>
+In-Reply-To: <335676@nixpkgs.nixlore.dev>
+References: <335676@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335676
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335676/commits/b1a8cf5b3d61a285ff72225d7968b66d45618448
 X-GitHub-Login: flokli
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Manually bump the `time` crate in the `Cargo.lock` file, and the `time-macros` dependency that needs to be bumped as well.
+Manually bump the `time` crate in the `Cargo.lock` file, and the
+`time-macros` dependency that needs to be bumped as well.
 
-This fixes the build for zerotierone without having to wait for https://github.com/NixOS/nixpkgs/pull/300532 and the staging cycle it needs to go through.
+This fixes the build for zerotierone without having to wait for
+https://github.com/NixOS/nixpkgs/pull/300532 and the staging cycle it
+needs to go through.
 
-Alternative to https://github.com/NixOS/nixpkgs/pull/335051, which depends on above functionality.
+Alternative to https://github.com/NixOS/nixpkgs/pull/335051, which
+depends on above functionality.
 
 See https://github.com/NixOS/nixpkgs/issues/332957 for context.
-
-## Description of changes
-
-## Things done
-
-- Built on platform(s)
-  - [x] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ pkgs/by-name/ze/zerotierone/Cargo.lock  | 8 ++++----
+ pkgs/by-name/ze/zerotierone/package.nix | 5 ++++-
+ 2 files changed, 8 insertions(+), 5 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335676
-base-commit: f567598371a8dc32ae018dd97127d0a62c4e5aed
+diff --git a/pkgs/by-name/ze/zerotierone/Cargo.lock b/pkgs/by-name/ze/zerotierone/Cargo.lock
+index 1b01a0df3e12..09d9ced0cfc9 100644
+--- a/pkgs/by-name/ze/zerotierone/Cargo.lock
++++ b/pkgs/by-name/ze/zerotierone/Cargo.lock
+@@ -2855,9 +2855,9 @@ dependencies = [
+ 
+ [[package]]
+ name = "time"
+-version = "0.3.34"
++version = "0.3.36"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "c8248b6521bb14bc45b4067159b9b6ad792e2d6d754d6c41fb50e29fefe38749"
++checksum = "5dfd88e563464686c916c7e46e623e520ddc6d79fa6641390f2e3fa86e83e885"
+ dependencies = [
+  "deranged",
+  "itoa",
+@@ -2876,9 +2876,9 @@ checksum = "ef927ca75afb808a4d64dd374f00a2adf8d0fcff8e7b184af886c3c87ec4a3f3"
+ 
+ [[package]]
+ name = "time-macros"
+-version = "0.2.17"
++version = "0.2.18"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+-checksum = "7ba3a3ef41e6672a2f0f001392bb5dcd3ff0a9992d618ca761a11c3121547774"
++checksum = "3f252a68540fde3a3877aeea552b832b40ab9a69e318efd078774a01ddee1ccf"
+ dependencies = [
+  "num-conv",
+  "time-core",
+diff --git a/pkgs/by-name/ze/zerotierone/package.nix b/pkgs/by-name/ze/zerotierone/package.nix
+index 6f34be09b871..8cadec450c94 100644
+--- a/pkgs/by-name/ze/zerotierone/package.nix
++++ b/pkgs/by-name/ze/zerotierone/package.nix
+@@ -44,7 +44,10 @@ in stdenv.mkDerivation {
+     })
+     ./0001-darwin-disable-link-time-optimization.patch
+   ];
+-  postPatch = "cp ${./Cargo.lock} Cargo.lock";
++  postPatch = ''
++    cp ${./Cargo.lock} Cargo.lock
++    cp ${./Cargo.lock} rustybits/Cargo.lock
++  '';
+ 
+ 
+   preConfigure = ''

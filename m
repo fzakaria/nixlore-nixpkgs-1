@@ -1,91 +1,98 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] nixos/services.autofs: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:19:26 +0000
-Message-ID: <335618.patch.686be24d1b45@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] nixos/services.bazarr: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:19:27 +0000
+Message-ID: <335618.patch.b8142ce7cafe@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/686be24d1b45a5937e30362b4970e062204621d2
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/b8142ce7cafe5eca9c0a4fd2c07457c4a1d4f9f1
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/autofs.nix | 25 +++++++++++--------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ nixos/modules/services/misc/bazarr.nix | 29 ++++++++++++--------------
+ 1 file changed, 13 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/modules/services/misc/autofs.nix b/nixos/modules/services/misc/autofs.nix
-index d94fae3edebf..6c3ab8e57df9 100644
---- a/nixos/modules/services/misc/autofs.nix
-+++ b/nixos/modules/services/misc/autofs.nix
-@@ -1,7 +1,4 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/misc/bazarr.nix b/nixos/modules/services/misc/bazarr.nix
+index 99343a146a7a..e81b5d2b736e 100644
+--- a/nixos/modules/services/misc/bazarr.nix
++++ b/nixos/modules/services/misc/bazarr.nix
+@@ -1,42 +1,39 @@
+ { config, pkgs, lib, ... }:
 -
 -with lib;
 -
  let
+   cfg = config.services.bazarr;
+ in
+ {
+   options = {
+     services.bazarr = {
+-      enable = mkEnableOption "bazarr, a subtitle manager for Sonarr and Radarr";
++      enable = lib.mkEnableOption "bazarr, a subtitle manager for Sonarr and Radarr";
  
-   cfg = config.services.autofs;
-@@ -18,8 +15,8 @@ in
- 
-     services.autofs = {
- 
--      enable = mkOption {
+-      openFirewall = mkOption {
 -        type = types.bool;
-+      enable = lib.mkOption {
++      openFirewall = lib.mkOption {
 +        type = lib.types.bool;
          default = false;
-         description = ''
-           Mount filesystems on demand. Unmount them automatically.
-@@ -27,9 +24,9 @@ in
-         '';
+         description = "Open ports in the firewall for the bazarr web interface.";
        };
  
--      autoMaster = mkOption {
+-      listenPort = mkOption {
+-        type = types.port;
++      listenPort = lib.mkOption {
++        type = lib.types.port;
+         default = 6767;
+         description = "Port on which the bazarr web interface should listen";
+       };
+ 
+-      user = mkOption {
 -        type = types.str;
--        example = literalExpression ''
-+      autoMaster = lib.mkOption {
++      user = lib.mkOption {
 +        type = lib.types.str;
-+        example = lib.literalExpression ''
-           let
-             mapConf = pkgs.writeText "auto" '''
-              kernel    -ro,soft,intr       ftp.kernel.org:/pub/linux
-@@ -51,14 +48,14 @@ in
-         '';
+         default = "bazarr";
+         description = "User account under which bazarr runs.";
        };
  
--      timeout = mkOption {
--        type = types.int;
-+      timeout = lib.mkOption {
-+        type = lib.types.int;
-         default = 600;
-         description = "Set the global minimum timeout, in seconds, until directories are unmounted";
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = "bazarr";
+         description = "Group under which bazarr runs.";
        };
- 
--      debug = mkOption {
--        type = types.bool;
-+      debug = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = ''
-           Pass -d and -7 to automount and write log to the system journal.
-@@ -72,7 +69,7 @@ in
- 
-   ###### implementation
+     };
+   };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
- 
-     boot.kernelModules = [ "autofs" ];
- 
-@@ -90,7 +87,7 @@ in
-         serviceConfig = {
-           Type = "forking";
-           PIDFile = "/run/autofs.pid";
--          ExecStart = "${pkgs.autofs5}/bin/automount ${optionalString cfg.debug "-d"} -p /run/autofs.pid -t ${builtins.toString cfg.timeout} ${autoMaster}";
-+          ExecStart = "${pkgs.autofs5}/bin/automount ${lib.optionalString cfg.debug "-d"} -p /run/autofs.pid -t ${builtins.toString cfg.timeout} ${autoMaster}";
-           ExecReload = "${pkgs.coreutils}/bin/kill -HUP $MAINPID";
-         };
+     systemd.services.bazarr = {
+       description = "bazarr";
+       after = [ "network.target" ];
+@@ -58,11 +55,11 @@ in
        };
+     };
+ 
+-    networking.firewall = mkIf cfg.openFirewall {
++    networking.firewall = lib.mkIf cfg.openFirewall {
+       allowedTCPPorts = [ cfg.listenPort ];
+     };
+ 
+-    users.users = mkIf (cfg.user == "bazarr") {
++    users.users = lib.mkIf (cfg.user == "bazarr") {
+       bazarr = {
+         isSystemUser = true;
+         group = cfg.group;
+@@ -70,7 +67,7 @@ in
+       };
+     };
+ 
+-    users.groups = mkIf (cfg.group == "bazarr") {
++    users.groups = lib.mkIf (cfg.group == "bazarr") {
+       bazarr = {};
+     };
+   };

@@ -1,74 +1,132 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 019/100] nixos/services.goxlr-utility: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:42:07 +0000
-Message-ID: <335623.patch.dfd031a486d3@nixpkgs.nixlore.dev>
+Subject: [PATCH 020/100] nixos/services.hqplayerd: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:42:08 +0000
+Message-ID: <335623.patch.1d19c390cf02@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/dfd031a486d37a801105c62dbb5e0eecd0b0f9b6
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/1d19c390cf02e80b81466d860a1fe2b871667d94
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/audio/goxlr-utility.nix  | 21 ++++++++-----------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ nixos/modules/services/audio/hqplayerd.nix | 37 ++++++++++------------
+ 1 file changed, 17 insertions(+), 20 deletions(-)
 
-diff --git a/nixos/modules/services/audio/goxlr-utility.nix b/nixos/modules/services/audio/goxlr-utility.nix
-index 00aaa77a24d5..bd8f285d6739 100644
---- a/nixos/modules/services/audio/goxlr-utility.nix
-+++ b/nixos/modules/services/audio/goxlr-utility.nix
-@@ -1,25 +1,22 @@
+diff --git a/nixos/modules/services/audio/hqplayerd.nix b/nixos/modules/services/audio/hqplayerd.nix
+index d6ac8c58c03a..85e633b64457 100644
+--- a/nixos/modules/services/audio/hqplayerd.nix
++++ b/nixos/modules/services/audio/hqplayerd.nix
+@@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
- let
-   cfg = config.services.goxlr-utility;
- in
--
 -with lib;
+-
+ let
+   cfg = config.services.hqplayerd;
+   pkg = pkgs.hqplayerd;
+@@ -12,11 +9,11 @@ in
  {
- 
    options = {
-     services.goxlr-utility = {
--      enable = mkOption {
-+      enable = lib.mkOption {
-         default = false;
--        type = types.bool;
-+        type = lib.types.bool;
-         description = ''
-           Whether to enable goxlr-utility for controlling your TC-Helicon GoXLR or GoXLR Mini
-         '';
-       };
--      package = mkPackageOption pkgs "goxlr-utility" { };
--      autoStart.xdg = mkOption {
-+      package = lib.mkPackageOption pkgs "goxlr-utility" { };
-+      autoStart.xdg = lib.mkOption {
-         default = true;
--        type = with types; bool;
-+        type = with lib.types; bool;
-         description = ''
-           Start the daemon automatically using XDG autostart.
-           Sets `xdg.autostart.enable = true` if not already enabled.
-@@ -44,16 +41,16 @@ with lib;
-         '';
-       };
-     in
--    mkIf config.services.goxlr-utility.enable {
-+    lib.mkIf config.services.goxlr-utility.enable {
-       services.udev.packages = [ cfg.package ];
+     services.hqplayerd = {
+-      enable = mkEnableOption "HQPlayer Embedded";
++      enable = lib.mkEnableOption "HQPlayer Embedded";
  
--      xdg.autostart.enable = mkIf cfg.autoStart.xdg true;
--      environment.systemPackages = mkIf cfg.autoStart.xdg
-+      xdg.autostart.enable = lib.mkIf cfg.autoStart.xdg true;
-+      environment.systemPackages = lib.mkIf cfg.autoStart.xdg
-         [
-           cfg.package
-           goxlr-autostart
-         ];
+       auth = {
+-        username = mkOption {
+-          type = types.nullOr types.str;
++        username = lib.mkOption {
++          type = lib.types.nullOr lib.types.str;
+           default = null;
+           description = ''
+             Username used for HQPlayer's WebUI.
+@@ -26,8 +23,8 @@ in
+           '';
+         };
+ 
+-        password = mkOption {
+-          type = types.nullOr types.str;
++        password = lib.mkOption {
++          type = lib.types.nullOr lib.types.str;
+           default = null;
+           description = ''
+             Password used for HQPlayer's WebUI.
+@@ -38,8 +35,8 @@ in
+         };
+       };
+ 
+-      licenseFile = mkOption {
+-        type = types.nullOr types.path;
++      licenseFile = lib.mkOption {
++        type = lib.types.nullOr lib.types.path;
+         default = null;
+         description = ''
+           Path to the HQPlayer license key file.
+@@ -49,16 +46,16 @@ in
+         '';
+       };
+ 
+-      openFirewall = mkOption {
+-        type = types.bool;
++      openFirewall = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = ''
+           Opens ports needed for the WebUI and controller API.
+         '';
+       };
+ 
+-      config = mkOption {
+-        type = types.nullOr types.lines;
++      config = lib.mkOption {
++        type = lib.types.nullOr lib.types.lines;
+         default = null;
+         description = ''
+           HQplayer daemon configuration, written to /etc/hqplayer/hqplayerd.xml.
+@@ -69,7 +66,7 @@ in
+     };
+   };
+ 
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     assertions = [
+       {
+         assertion = (cfg.auth.username != null -> cfg.auth.password != null)
+@@ -80,13 +77,13 @@ in
+ 
+     environment = {
+       etc = {
+-        "hqplayer/hqplayerd.xml" = mkIf (cfg.config != null) { source = pkgs.writeText "hqplayerd.xml" cfg.config; };
+-        "hqplayer/hqplayerd4-key.xml" = mkIf (cfg.licenseFile != null) { source = cfg.licenseFile; };
++        "hqplayer/hqplayerd.xml" = lib.mkIf (cfg.config != null) { source = pkgs.writeText "hqplayerd.xml" cfg.config; };
++        "hqplayer/hqplayerd4-key.xml" = lib.mkIf (cfg.licenseFile != null) { source = cfg.licenseFile; };
+       };
+       systemPackages = [ pkg ];
      };
  
--  meta.maintainers = with maintainers; [ errnoh ];
-+  meta.maintainers = with lib.maintainers; [ errnoh ];
- }
+-    networking.firewall = mkIf cfg.openFirewall {
++    networking.firewall = lib.mkIf cfg.openFirewall {
+       allowedTCPPorts = [ 8088 4321 ];
+     };
+ 
+@@ -107,7 +104,7 @@ in
+ 
+         unitConfig.ConditionPathExists = [ configDir stateDir ];
+ 
+-        restartTriggers = optionals (cfg.config != null) [ config.environment.etc."hqplayer/hqplayerd.xml".source ];
++        restartTriggers = lib.optionals (cfg.config != null) [ config.environment.etc."hqplayer/hqplayerd.xml".source ];
+ 
+         preStart = ''
+           cp -r "${pkg}/var/lib/hqplayer/web" "${stateDir}"
+@@ -117,7 +114,7 @@ in
+             echo "creating initial config file"
+             install -m 0644 "${pkg}/etc/hqplayer/hqplayerd.xml" "${configDir}/hqplayerd.xml"
+           fi
+-        '' + optionalString (cfg.auth.username != null && cfg.auth.password != null) ''
++        '' + lib.optionalString (cfg.auth.username != null && cfg.auth.password != null) ''
+           ${pkg}/bin/hqplayerd -s ${cfg.auth.username} ${cfg.auth.password}
+         '';
+       };

@@ -1,31 +1,15 @@
-From: "rok" <acadx0@gmail.com>
+From: "Mic92" <Mic92@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 4/4] oracle-instantclient: add aca as a maintainer
-Date: Sun, 18 Aug 2024 07:11:54 +0000
-Message-ID: <335529.patch.7ec6cf05642e@nixpkgs.nixlore.dev>
-In-Reply-To: <335529@nixpkgs.nixlore.dev>
-References: <335529@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] bandwhich: 0.22.2 -> 0.23.0
+Date: Sun, 18 Aug 2024 07:12:39 +0000
+Message-ID: <335325.c2295156069@nixpkgs.nixlore.dev>
+In-Reply-To: <335325@nixpkgs.nixlore.dev>
+References: <335325@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335529/commits/7ec6cf05642e3dce56e08a93110922a00c82f2dc
-X-GitHub-Login: aca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335325#issuecomment-2295156069
+X-GitHub-Login: Mic92
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/development/libraries/oracle-instantclient/default.nix | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/pkgs/development/libraries/oracle-instantclient/default.nix b/pkgs/development/libraries/oracle-instantclient/default.nix
-index 1b388ca74b41..e90066966abc 100644
---- a/pkgs/development/libraries/oracle-instantclient/default.nix
-+++ b/pkgs/development/libraries/oracle-instantclient/default.nix
-@@ -157,7 +157,7 @@ in stdenv.mkDerivation {
-     license = licenses.unfree;
-     platforms =
-       [ "x86_64-linux" "aarch64-linux" "x86_64-darwin" "aarch64-darwin" ];
--    maintainers = with maintainers; [ dylanmtaylor ];
-+    maintainers = with maintainers; [ dylanmtaylor aca ];
-     hydraPlatforms = [ ];
-   };
- }
+Maybe it was caused by me having a different bandwhich revision to begin with and than rebasing onto master.

@@ -1,15 +1,17 @@
-From: "trofi" <trofi@users.noreply.github.com>
+From: "thiagokokada" <thiagokokada@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] gcc11: update darwin support patch to 11.5.0
-Date: Sun, 18 Aug 2024 19:26:12 +0000
-Message-ID: <335554.c2295364584@nixpkgs.nixlore.dev>
-In-Reply-To: <335554@nixpkgs.nixlore.dev>
-References: <335554@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] libretro.play: unstable-2024-08-09 -> unstable-2024-08-16
+Date: Sun, 18 Aug 2024 19:42:59 +0000
+Message-ID: <335541.r2244385261@nixpkgs.nixlore.dev>
+In-Reply-To: <335541@nixpkgs.nixlore.dev>
+References: <335541@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335554#issuecomment-2295364584
-X-GitHub-Login: trofi
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335541#pullrequestreview-2244385261
+X-GitHub-Login: thiagokokada
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-@reckenrode noted that the patch is not needed anymore. Pushed it as `gcc11: drop libgcc-aarch64-darwin-detection upstreamed patch`. Please try that one as well.
+Approved.
+
+Reviewed-by: thiagokokada <thiagokokada@users.noreply.github.com>

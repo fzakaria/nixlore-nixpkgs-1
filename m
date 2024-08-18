@@ -1,163 +1,98 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 074/100] nixos/services.jupyterhub: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:16:29 +0000
-Message-ID: <335603.patch.df4401eac86f@nixpkgs.nixlore.dev>
+Subject: [PATCH 075/100] nixos/services.livebook: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:16:30 +0000
+Message-ID: <335603.patch.f65c35866a57@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/df4401eac86fcc7528f02f143aa802997ab9a562
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/f65c35866a57a1860318bd6cef3681b07e68c7c2
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/jupyterhub/default.nix        | 53 +++++++++----------
- 1 file changed, 25 insertions(+), 28 deletions(-)
+ .../modules/services/development/livebook.nix | 28 +++++++++----------
+ 1 file changed, 13 insertions(+), 15 deletions(-)
 
-diff --git a/nixos/modules/services/development/jupyterhub/default.nix b/nixos/modules/services/development/jupyterhub/default.nix
-index d9a37ad915d4..196d4aafabd4 100644
---- a/nixos/modules/services/development/jupyterhub/default.nix
-+++ b/nixos/modules/services/development/jupyterhub/default.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/services/development/livebook.nix b/nixos/modules/services/development/livebook.nix
+index 859083635201..3861d18e4ab5 100644
+--- a/nixos/modules/services/development/livebook.nix
++++ b/nixos/modules/services/development/livebook.nix
+@@ -1,6 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
--
  let
+   cfg = config.services.livebook;
+ in
+@@ -10,12 +8,12 @@ in
+     # either has access to all the data or none at all), the decision
+     # was made to run this as a user service.  If that changes in the
+     # future, this can be changed to a system service.
+-    enableUserService = mkEnableOption "a user service for Livebook";
++    enableUserService = lib.mkEnableOption "a user service for Livebook";
  
-   cfg = config.services.jupyterhub;
-@@ -27,13 +24,13 @@ let
-     ${cfg.extraConfig}
-   '';
- in {
--  meta.maintainers = with maintainers; [ costrouc ];
-+  meta.maintainers = with lib.maintainers; [ costrouc ];
+-    package = mkPackageOption pkgs "livebook" { };
++    package = lib.mkPackageOption pkgs "livebook" { };
  
-   options.services.jupyterhub = {
--    enable = mkEnableOption "Jupyterhub development server";
-+    enable = lib.mkEnableOption "Jupyterhub development server";
- 
--    authentication = mkOption {
--      type = types.str;
-+    authentication = lib.mkOption {
-+      type = lib.types.str;
-       default = "jupyterhub.auth.PAMAuthenticator";
+-    environment = mkOption {
+-      type = with types; attrsOf (nullOr (oneOf [ bool int str ]));
++    environment = lib.mkOption {
++      type = with lib.types; attrsOf (nullOr (oneOf [ bool int str ]));
+       default = { };
        description = ''
-         Jupyterhub authentication to use
-@@ -43,8 +40,8 @@ in {
+         Environment variables to set.
+@@ -37,15 +35,15 @@ in
+         variables specified in this option.
        '';
-     };
  
--    spawner = mkOption {
--      type = types.str;
-+    spawner = lib.mkOption {
-+      type = lib.types.str;
-       default = "systemdspawner.SystemdSpawner";
-       description = ''
-         Jupyterhub spawner to use
-@@ -54,8 +51,8 @@ in {
-       '';
-     };
- 
--    extraConfig = mkOption {
--      type = types.lines;
-+    extraConfig = lib.mkOption {
-+      type = lib.types.lines;
-       default = "";
-       description = ''
-         Extra contents appended to the jupyterhub configuration
-@@ -72,13 +69,13 @@ in {
-       '';
-     };
- 
--    jupyterhubEnv = mkOption {
--      type = types.package;
-+    jupyterhubEnv = lib.mkOption {
-+      type = lib.types.package;
-       default = pkgs.python3.withPackages (p: with p; [
-         jupyterhub
-         jupyterhub-systemdspawner
-       ]);
--      defaultText = literalExpression ''
-+      defaultText = lib.literalExpression ''
-         pkgs.python3.withPackages (p: with p; [
-           jupyterhub
-           jupyterhub-systemdspawner
-@@ -94,13 +91,13 @@ in {
-       '';
-     };
- 
--    jupyterlabEnv = mkOption {
--      type = types.package;
-+    jupyterlabEnv = lib.mkOption {
-+      type = lib.types.package;
-       default = pkgs.python3.withPackages (p: with p; [
-         jupyterhub
-         jupyterlab
-       ]);
--      defaultText = literalExpression ''
-+      defaultText = lib.literalExpression ''
-         pkgs.python3.withPackages (p: with p; [
-           jupyterhub
-           jupyterlab
-@@ -117,13 +114,13 @@ in {
-       '';
-     };
- 
--    kernels = mkOption {
--      type = types.nullOr (types.attrsOf(types.submodule (import ../jupyter/kernel-options.nix {
-+    kernels = lib.mkOption {
-+      type = lib.types.nullOr (lib.types.attrsOf(lib.types.submodule (import ../jupyter/kernel-options.nix {
-         inherit lib pkgs;
-       })));
- 
-       default = null;
 -      example = literalExpression ''
 +      example = lib.literalExpression ''
          {
-           python3 = let
-             env = (pkgs.python3.withPackages (pythonPackages: with pythonPackages; [
-@@ -156,24 +153,24 @@ in {
+           LIVEBOOK_PORT = 8080;
+         }
        '';
      };
  
--    port = mkOption {
--      type = types.port;
-+    port = lib.mkOption {
-+      type = lib.types.port;
-       default = 8000;
+-    environmentFile = mkOption {
+-      type = with types; nullOr types.path;
++    environmentFile = lib.mkOption {
++      type = with lib.types; nullOr lib.types.path;
+       default = null;
        description = ''
-         Port number Jupyterhub will be listening on
-       '';
+         Additional dnvironment file as defined in {manpage}`systemd.exec(5)`.
+@@ -72,17 +70,17 @@ in
+       example = "/var/lib/livebook.env";
      };
  
--    host = mkOption {
--      type = types.str;
-+    host = lib.mkOption {
-+      type = lib.types.str;
-       default = "0.0.0.0";
+-    extraPackages = mkOption {
+-      type = with types; listOf package;
++    extraPackages = lib.mkOption {
++      type = with lib.types; listOf package;
+       default = [ ];
        description = ''
-         Bind IP JupyterHub will be listening on
+         Extra packages to make available to the Livebook service.
        '';
-     };
- 
--    stateDirectory = mkOption {
--      type = types.str;
-+    stateDirectory = lib.mkOption {
-+      type = lib.types.str;
-       default = "jupyterhub";
-       description = ''
-         Directory for jupyterhub state (token + database)
-@@ -181,8 +178,8 @@ in {
+-      example = literalExpression "with pkgs; [ gcc gnumake ]";
++      example = lib.literalExpression "with pkgs; [ gcc gnumake ]";
      };
    };
  
--  config = mkMerge [
--    (mkIf cfg.enable  {
-+  config = lib.mkMerge [
-+    (lib.mkIf cfg.enable  {
-       systemd.services.jupyterhub = {
-         description = "Jupyterhub development server";
- 
+-  config = mkIf cfg.enableUserService {
++  config = lib.mkIf cfg.enableUserService {
+     systemd.user.services.livebook = {
+       serviceConfig = {
+         Restart = "always";
+@@ -97,8 +95,8 @@ in
+         # stuck running a `cat /dev/urandom | tr | fold` pipeline.
+         IgnoreSIGPIPE = false;
+       };
+-      environment = mapAttrs (name: value:
+-        if isBool value then boolToString value else toString value)
++      environment = lib.mapAttrs (name: value:
++        if lib.isBool value then lib.boolToString value else toString value)
+         cfg.environment;
+       path = [ pkgs.bash ] ++ cfg.extraPackages;
+       wantedBy = [ "default.target" ];

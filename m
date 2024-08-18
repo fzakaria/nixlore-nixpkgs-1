@@ -1,17 +1,21 @@
-From: "nicknovitski" <nicknovitski@users.noreply.github.com>
+From: "Zebradil" <Zebradil@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] linuxkit: 1.4.0 -> 1.5.0
-Date: Sun, 18 Aug 2024 23:08:07 +0000
-Message-ID: <332601.r2244429234@nixpkgs.nixlore.dev>
-In-Reply-To: <332601@nixpkgs.nixlore.dev>
-References: <332601@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] go-task: fix shell completion
+Date: Sun, 18 Aug 2024 23:16:58 +0000
+Message-ID: <332696.c2295430095@nixpkgs.nixlore.dev>
+In-Reply-To: <332696@nixpkgs.nixlore.dev>
+References: <332696@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332601#pullrequestreview-2244429234
-X-GitHub-Login: nicknovitski
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332696#issuecomment-2295430095
+X-GitHub-Login: Zebradil
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Approved.
+Sorry for the late follow up. I was struggling to get testing environment configured to test in all shells.
 
-Reviewed-by: nicknovitski <nicknovitski@users.noreply.github.com>
+
+
+> What about bash and fish? Do they have the same problem?
+
+@Aleksanaa yes, you were right, the same issue was in fish and bash. I have updated the PR accordingly.

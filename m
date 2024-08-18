@@ -1,17 +1,30 @@
-From: "PerchunPak" <PerchunPak@users.noreply.github.com>
+From: "pbsbot" <pbsbot@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.luvit-meta: init at 2024-01-20
-Date: Sun, 18 Aug 2024 18:55:05 +0000
-Message-ID: <331008.c2295356238@nixpkgs.nixlore.dev>
-In-Reply-To: <331008@nixpkgs.nixlore.dev>
-References: <331008@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312packages.paramz: drop nose dependency
+Date: Sun, 18 Aug 2024 21:00:30 +0000
+Message-ID: <330865.c2295388411@nixpkgs.nixlore.dev>
+In-Reply-To: <330865@nixpkgs.nixlore.dev>
+References: <330865@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331008#issuecomment-2295356238
-X-GitHub-Login: PerchunPak
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/330865#issuecomment-2295388411
+X-GitHub-Login: pbsbot
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> Should I also run vim-plugins-updater itself to generate the generated.nix change too? I wasn't sure if that was going to attempt to update all plugin revs.
+Result of `nixpkgs-review pr 330865` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
 
-It will, just commit only changes related to this plugin (as it is done in other PRs: [1](https://github.com/NixOS/nixpkgs/pull/334228/files#diff-54bef7a6c9c5497e77086f7935fbfe5c45e285f36f12f15b7044f42430e8e3eb), [2](https://github.com/NixOS/nixpkgs/pull/329264/files#diff-54bef7a6c9c5497e77086f7935fbfe5c45e285f36f12f15b7044f42430e8e3eb), [3](https://github.com/NixOS/nixpkgs/pull/334213/files#diff-54bef7a6c9c5497e77086f7935fbfe5c45e285f36f12f15b7044f42430e8e3eb))
+  4 packages failed to build:
+
+- python311Packages.gpy
+- python311Packages.gpy.dist
+- python312Packages.gpy
+- python312Packages.gpy.dist
+
+  5 packages built:
+
+- nixpkgs-manual
+- python311Packages.paramz
+- python311Packages.paramz.dist
+- python312Packages.paramz
+- python312Packages.paramz.dist

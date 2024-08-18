@@ -1,147 +1,174 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 060/100] nixos/services.matrix-appservice-discord: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:19:14 +0000
-Message-ID: <335618.patch.0db184a1321a@nixpkgs.nixlore.dev>
+Subject: [PATCH 061/100] nixos/services.matrix-appservice-irc: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:19:15 +0000
+Message-ID: <335618.patch.ca941e19f3e2@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/0db184a1321a74fe289bc3d83e57fc43db726d5d
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/ca941e19f3e25f2f4ed2f92d1297792b9267143e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../services/matrix/appservice-discord.nix    | 53 +++++++++----------
- 1 file changed, 25 insertions(+), 28 deletions(-)
+ .../services/matrix/appservice-irc.nix        | 41 +++++++++----------
+ 1 file changed, 19 insertions(+), 22 deletions(-)
 
-diff --git a/nixos/modules/services/matrix/appservice-discord.nix b/nixos/modules/services/matrix/appservice-discord.nix
-index 7f3a1ed3e20a..cbe265d35944 100644
---- a/nixos/modules/services/matrix/appservice-discord.nix
-+++ b/nixos/modules/services/matrix/appservice-discord.nix
+diff --git a/nixos/modules/services/matrix/appservice-irc.nix b/nixos/modules/services/matrix/appservice-irc.nix
+index f4539a90f2e6..55a04059abe4 100644
+--- a/nixos/modules/services/matrix/appservice-irc.nix
++++ b/nixos/modules/services/matrix/appservice-irc.nix
 @@ -1,7 +1,4 @@
- { config, options, pkgs, lib, ... }:
+ { config, pkgs, lib, ... }:
 -
 -with lib;
 -
  let
-   dataDir = "/var/lib/matrix-appservice-discord";
-   registrationFile = "${dataDir}/discord-registration.yaml";
-@@ -13,14 +10,14 @@ let
+   cfg = config.services.matrix-appservice-irc;
+ 
+@@ -25,29 +22,29 @@ let
+   '';
+   registrationFile = "/var/lib/matrix-appservice-irc/registration.yml";
  in {
-   options = {
-     services.matrix-appservice-discord = {
--      enable = mkEnableOption "a bridge between Matrix and Discord";
-+      enable = lib.mkEnableOption "a bridge between Matrix and Discord";
+-  options.services.matrix-appservice-irc = with types; {
+-    enable = mkEnableOption "the Matrix/IRC bridge";
++  options.services.matrix-appservice-irc = with lib.types; {
++    enable = lib.mkEnableOption "the Matrix/IRC bridge";
  
--      package = mkPackageOption pkgs "matrix-appservice-discord" { };
-+      package = lib.mkPackageOption pkgs "matrix-appservice-discord" { };
+-    port = mkOption {
++    port = lib.mkOption {
+       type = port;
+       description = "The port to listen on";
+       default = 8009;
+     };
  
--      settings = mkOption rec {
--        # TODO: switch to types.config.json as prescribed by RFC42 once it's implemented
--        type = types.attrs;
--        apply = recursiveUpdate default;
-+      settings = lib.mkOption rec {
-+        # TODO: switch to lib.types.config.json as prescribed by RFC42 once it's implemented
-+        type = lib.types.attrs;
-+        apply = lib.recursiveUpdate default;
-         default = {
-           database = {
-             filename = "${dataDir}/discord.db";
-@@ -33,7 +30,7 @@ in {
-             botToken = "";
+-    needBindingCap = mkOption {
++    needBindingCap = lib.mkOption {
+       type = bool;
+       description = "Whether the daemon needs to bind to ports below 1024 (e.g. for the ident service)";
+       default = false;
+     };
+ 
+-    passwordEncryptionKeyLength = mkOption {
++    passwordEncryptionKeyLength = lib.mkOption {
+       type = ints.unsigned;
+       description = "Length of the key to encrypt IRC passwords with";
+       default = 4096;
+       example = 8192;
+     };
+ 
+-    registrationUrl = mkOption {
++    registrationUrl = lib.mkOption {
+       type = str;
+       description = ''
+         The URL where the application service is listening for homeserver requests,
+@@ -56,13 +53,13 @@ in {
+       example = "http://localhost:8009";
+     };
+ 
+-    localpart = mkOption {
++    localpart = lib.mkOption {
+       type = str;
+       description = "The user_id localpart to assign to the appservice";
+       default = "appservice-irc";
+     };
+ 
+-    settings = mkOption {
++    settings = lib.mkOption {
+       description = ''
+         Configuration for the appservice, see
+         <https://github.com/matrix-org/matrix-appservice-irc/blob/${pkgs.matrix-appservice-irc.version}/config.sample.yaml>
+@@ -73,19 +70,19 @@ in {
+         freeformType = jsonType;
+ 
+         options = {
+-          homeserver = mkOption {
++          homeserver = lib.mkOption {
+             description = "Homeserver configuration";
+             default = {};
+             type = submodule {
+               freeformType = jsonType;
+ 
+               options = {
+-                url = mkOption {
++                url = lib.mkOption {
+                   type = str;
+                   description = "The URL to the home server for client-server API calls";
+                 };
+ 
+-                domain = mkOption {
++                domain = lib.mkOption {
+                   type = str;
+                   description = ''
+                     The 'domain' part for user IDs on this home server. Usually
+@@ -96,21 +93,21 @@ in {
+             };
            };
-         };
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           {
-             bridge = {
-               domain = "public-domain.tld";
-@@ -55,8 +52,8 @@ in {
-         '';
-       };
  
--      environmentFile = mkOption {
--        type = types.nullOr types.path;
-+      environmentFile = lib.mkOption {
-+        type = lib.types.nullOr lib.types.path;
-         default = null;
-         description = ''
-           File containing environment variables to be passed to the matrix-appservice-discord service,
-@@ -66,36 +63,36 @@ in {
-         '';
-       };
+-          database = mkOption {
++          database = lib.mkOption {
+             default = {};
+             description = "Configuration for the database";
+             type = submodule {
+               freeformType = jsonType;
  
--      url = mkOption {
--        type = types.str;
-+      url = lib.mkOption {
-+        type = lib.types.str;
-         default = "http://localhost:${toString cfg.port}";
--        defaultText = literalExpression ''"http://localhost:''${toString config.${opt.port}}"'';
-+        defaultText = lib.literalExpression ''"http://localhost:''${toString config.${opt.port}}"'';
-         description = ''
-           The URL where the application service is listening for HS requests.
-         '';
-       };
+               options = {
+-                engine = mkOption {
++                engine = lib.mkOption {
+                   type = str;
+                   description = "Which database engine to use";
+                   default = "nedb";
+                   example = "postgres";
+                 };
  
--      port = mkOption {
--        type = types.port;
-+      port = lib.mkOption {
-+        type = lib.types.port;
-         default = 9005; # from https://github.com/Half-Shot/matrix-appservice-discord/blob/master/package.json#L11
-         description = ''
-           Port number on which the bridge should listen for internal communication with the Matrix homeserver.
-         '';
-       };
+-                connectionString = mkOption {
++                connectionString = lib.mkOption {
+                   type = str;
+                   description = "The database connection string";
+                   default = "nedb://var/lib/matrix-appservice-irc/data";
+@@ -120,14 +117,14 @@ in {
+             };
+           };
  
--      localpart = mkOption {
--        type = with types; nullOr str;
-+      localpart = lib.mkOption {
-+        type = with lib.types; nullOr str;
-         default = null;
-         description = ''
-           The user_id localpart to assign to the AS.
-         '';
-       };
+-          ircService = mkOption {
++          ircService = lib.mkOption {
+             default = {};
+             description = "IRC bridge configuration";
+             type = submodule {
+               freeformType = jsonType;
  
--      serviceDependencies = mkOption {
--        type = with types; listOf str;
--        default = optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit;
--        defaultText = literalExpression ''
--          optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit
-+      serviceDependencies = lib.mkOption {
-+        type = with lib.types; listOf str;
-+        default = lib.optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit;
-+        defaultText = lib.literalExpression ''
-+          lib.optional config.services.matrix-synapse.enable config.services.matrix-synapse.serviceUnit
-         '';
-         description = ''
-           List of Systemd services to require and wait for when starting the application service,
-@@ -105,7 +102,7 @@ in {
+               options = {
+-                passwordEncryptionKeyPath = mkOption {
++                passwordEncryptionKeyPath = lib.mkOption {
+                   type = str;
+                   description = ''
+                     Location of the key with which IRC passwords are encrypted
+@@ -136,7 +133,7 @@ in {
+                   default = "/var/lib/matrix-appservice-irc/passkey.pem";
+                 };
+ 
+-                servers = mkOption {
++                servers = lib.mkOption {
+                   type = submodule { freeformType = jsonType; };
+                   description = "IRC servers to connect to";
+                 };
+@@ -147,7 +144,7 @@ in {
+       };
      };
    };
- 
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     systemd.services.matrix-appservice-discord = {
-       description = "A bridge between Matrix and Discord.";
+     systemd.services.matrix-appservice-irc = {
+       description = "Matrix-IRC bridge";
+       before = [ "matrix-synapse.service" ]; # So the registration can be used by Synapse
+@@ -206,7 +203,7 @@ in {
+         User = "matrix-appservice-irc";
+         Group = "matrix-appservice-irc";
  
-@@ -117,8 +114,8 @@ in {
-         if [ ! -f '${registrationFile}' ]; then
-           ${cfg.package}/bin/matrix-appservice-discord \
-             --generate-registration \
--            --url=${escapeShellArg cfg.url} \
--            ${optionalString (cfg.localpart != null) "--localpart=${escapeShellArg cfg.localpart}"} \
-+            --url=${lib.escapeShellArg cfg.url} \
-+            ${lib.optionalString (cfg.localpart != null) "--localpart=${lib.escapeShellArg cfg.localpart}"} \
-             --config='${settingsFile}' \
-             --file='${registrationFile}'
-         fi
-@@ -151,5 +148,5 @@ in {
-     };
-   };
+-        CapabilityBoundingSet = [ "CAP_CHOWN" ] ++ optional (cfg.needBindingCap) "CAP_NET_BIND_SERVICE";
++        CapabilityBoundingSet = [ "CAP_CHOWN" ] ++ lib.optional (cfg.needBindingCap) "CAP_NET_BIND_SERVICE";
+         AmbientCapabilities = CapabilityBoundingSet;
+         NoNewPrivileges = true;
  
--  meta.maintainers = with maintainers; [ pacien ];
-+  meta.maintainers = with lib.maintainers; [ pacien ];
- }

@@ -1,15 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "Cryolitia" <Cryolitia@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] wastebin: 2.4.3 -> 2.5.0
-Date: Sun, 18 Aug 2024 18:58:42 +0000
-Message-ID: <335578.c2295357117@nixpkgs.nixlore.dev>
-In-Reply-To: <335578@nixpkgs.nixlore.dev>
-References: <335578@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] wechat-uos: fix crashing issue caused by zerocallusedregs hardening
+Date: Sun, 18 Aug 2024 18:58:47 +0000
+Message-ID: <335658.r2244379889@nixpkgs.nixlore.dev>
+In-Reply-To: <335658@nixpkgs.nixlore.dev>
+References: <335658@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335578#issuecomment-2295357117
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335658#pullrequestreview-2244379889
+X-GitHub-Login: Cryolitia
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Has upstream been asked for a release?
+Approved.
+
+Good work!
+
+test on x86_64-linux
+
+Reviewed-by: Cryolitia <Cryolitia@users.noreply.github.com>

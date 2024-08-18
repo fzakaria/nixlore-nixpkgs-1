@@ -1,22 +1,29 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "kittyifcat" <kittyifcat@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.equinox: 0.11.4 -> 0.11.5
-Date: Sun, 18 Aug 2024 19:21:19 +0000
-Message-ID: <335667.c2295363273@nixpkgs.nixlore.dev>
-In-Reply-To: <335667@nixpkgs.nixlore.dev>
-References: <335667@nixpkgs.nixlore.dev>
+Subject: Package request: OwOCR
+Date: Sun, 18 Aug 2024 19:26:02 +0000
+Message-ID: <335668@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335667#issuecomment-2295363273
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335668
+X-GitHub-Login: kittyifcat
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335667` run on aarch64-linux [1](https://github.com/Mic92/nixpkgs-review)
+**Command line client for several Japanese OCR providers derived from [Manga OCR](https://github.com/kha-white/manga-ocr).**
 
-  4 packages built:
+it's a useful utility for extracting japanese text out of games and such.
+unlike manga ocr it also supports websocket, which makes it easy to view through another device and make anki cards thereof without needing alt tabbing (which can break some games) or clipboard syncing, and google lens, which is significantly more accurate if you don't crop each screenshot (saving a lot of time)
 
-- python311Packages.equinox
-- python311Packages.equinox.dist
-- python312Packages.equinox
-- python312Packages.equinox.dist
+**Metadata**
+
+* homepage URL: https://github.com/AuroraWright/owocr
+* source URL: https://github.com/AuroraWright/owocr
+* license: apache 2
+* platforms: unix, linux, darwin, ...
+
+---
+> Add a 👍 [reaction](https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/) to [issues you find important](https://github.com/NixOS/nixpkgs/issues?q=is%3Aissue+is%3Aopen+sort%3Areactions-%2B1-desc).
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335668

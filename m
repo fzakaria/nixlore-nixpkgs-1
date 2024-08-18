@@ -1,51 +1,132 @@
-From: "Samasaur1" <Samasaur1@users.noreply.github.com>
+From: "Sam" <30577766+Samasaur1@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/3] nixos/lubelogger: init
-Date: Sun, 18 Aug 2024 18:06:08 +0000
-Message-ID: <335653@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/3] services.lubelogger: init
+Date: Sun, 18 Aug 2024 18:06:09 +0000
+Message-ID: <335653.patch.5f9eecfee34f@nixpkgs.nixlore.dev>
+In-Reply-To: <335653@nixpkgs.nixlore.dev>
+References: <335653@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335653
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335653/commits/5f9eecfee34f76b3d24f23dc32dcf0dc565c940c
 X-GitHub-Login: Samasaur1
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Adds a module for Lubelogger. Also removes myself as maintainer from the lubelogger package, as I no longer use this package. I have been doing simple testing of lubelogger for updates, but would like for someone to take it over.
-
-Closes #333954
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [ ] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../modules/services/web-apps/lubelogger.nix  | 93 +++++++++++++++++++
+ pkgs/by-name/lu/lubelogger/package.nix        |  2 +-
+ 2 files changed, 94 insertions(+), 1 deletion(-)
+ create mode 100644 nixos/modules/services/web-apps/lubelogger.nix
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335653
-base-commit: db49bfb6795fce7b911c38d6b61e36c356b37389
+diff --git a/nixos/modules/services/web-apps/lubelogger.nix b/nixos/modules/services/web-apps/lubelogger.nix
+new file mode 100644
+index 000000000000..d06af1288c94
+--- /dev/null
++++ b/nixos/modules/services/web-apps/lubelogger.nix
+@@ -0,0 +1,93 @@
++{ config, lib, pkgs, ... }:
++
++with lib;
++
++let
++  cfg = config.services.lubelogger;
++in
++{
++  options = {
++    services.lubelogger = {
++      enable = mkEnableOption "Lubelogger, a self-hosted, open-source, web-based vehicle maintenance and fuel milage tracker";
++
++      package = mkPackageOption pkgs "lubelogger" { };
++
++      dataDir = mkOption {
++        description = "Path to Lubelogger config and metadata inside of /var/lib.";
++        default = "lubelogger";
++        type = types.str;
++      };
++
++      port = mkOption {
++        description = "The TCP port Lubelogger will listen on.";
++        default = 5000;
++        readOnly = true; # Lubelogger does not allow you to configure the port it runs on
++        type = types.port;
++      };
++
++      user = mkOption {
++        description = "User account under which Lubelogger runs.";
++        default = "audiobookshelf";
++        type = types.str;
++      };
++
++      group = mkOption {
++        description = "Group under which Lubelogger runs.";
++        default = "lubelogger";
++        type = types.str;
++      };
++
++      openFirewall = mkOption {
++        description = "Open ports in the firewall for the Lubelogger web interface.";
++        default = false;
++        type = types.bool;
++      };
++    };
++  };
++
++  config = mkIf cfg.enable {
++    systemd.services.lubelogger = {
++      description = "Lubeloger is a self-hosted vehicle maintenance and fuel mileage tracker";
++
++      after = [ "network.target" ];
++      wantedBy = [ "multi-user.target" ];
++
++      environment.DOTNET_CONTENTROOT = "/var/lib/${cfg.dataDir}";
++
++      serviceConfig = {
++        Type = "simple";
++        User = cfg.user;
++        Group = cfg.group;
++        StateDirectory = cfg.dataDir;
++        WorkingDirectory = "/var/lib/${cfg.dataDir}";
++        ExecStart = "${lib.getExe cfg.package}";
++        Restart = "on-failure";
++
++        ExecStartPre = pkgs.writeShellScript "lubelogger-prestart" ''
++          cd $STATE_DIRECTORY
++          if [ ! -e .nixos-lubelogger-contentroot-copied ]; then
++            cp -r ${cfg.package}/lib/lubelogger/* .
++            chmod -R 744 .
++            touch .nixos-lubelogger-contentroot-copied
++          fi
++        '';
++      };
++    };
++
++    users.users = mkIf (cfg.user == "lubelogger") {
++      lubelogger = {
++        isSystemUser = true;
++        group = cfg.group;
++        home = "/var/lib/${cfg.dataDir}";
++      };
++    };
++
++    users.groups = mkIf (cfg.group == "lubelogger") {
++      lubelogger = { };
++    };
++
++    networking.firewall = mkIf cfg.openFirewall {
++      allowedTCPPorts = [ cfg.port ];
++    };
++  };
++}
+diff --git a/pkgs/by-name/lu/lubelogger/package.nix b/pkgs/by-name/lu/lubelogger/package.nix
+index 39e137046703..ee2d86ecfd48 100644
+--- a/pkgs/by-name/lu/lubelogger/package.nix
++++ b/pkgs/by-name/lu/lubelogger/package.nix
+@@ -22,7 +22,7 @@ buildDotnetModule rec {
+   dotnet-runtime = dotnetCorePackages.aspnetcore_8_0;
+ 
+   makeWrapperArgs = [
+-    "--set DOTNET_CONTENTROOT ${placeholder "out"}/lib/lubelogger"
++    "--set-default DOTNET_CONTENTROOT ${placeholder "out"}/lib/lubelogger"
+   ];
+ 
+   executables = [ "CarCareTracker" ]; # This wraps "$out/lib/$pname/foo" to `$out/bin/foo`.

@@ -1,13 +1,13 @@
-From: "ereslibre" <ereslibre@users.noreply.github.com>
+From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
 Subject: Re: [PATCH 0/7] nvidia-container-toolkit: only mount existing paths in the host
-Date: Sat, 17 Aug 2024 21:57:25 +0000
-Message-ID: <319772.rc1720839309@nixpkgs.nixlore.dev>
-In-Reply-To: <319772.rc1720430589@nixpkgs.nixlore.dev>
-References: <319772@nixpkgs.nixlore.dev> <319772.rc1720430589@nixpkgs.nixlore.dev>
+Date: Sun, 18 Aug 2024 20:31:28 +0000
+Message-ID: <319772.rc1721051202@nixpkgs.nixlore.dev>
+In-Reply-To: <319772.rc1720427821@nixpkgs.nixlore.dev>
+References: <319772@nixpkgs.nixlore.dev> <319772.rc1720427821@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319772#discussion_r1720839309
-X-GitHub-Login: ereslibre
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/319772#discussion_r1721051202
+X-GitHub-Login: SomeoneSerge
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
@@ -15,13 +15,13 @@ Content-Transfer-Encoding: 8bit
 > diff --git a/nixos/tests/nvidia-container-toolkit.nix b/nixos/tests/nvidia-container-toolkit.nix
 > @@ -0,0 +1,158 @@
 > [...]
-> +    testScript = ''
-> +      start_all()
+> +                    ${pkgs.glibc.bin}/bin/ldd "$1" | \
+> +                    ${pkgs.gnugrep}/bin/grep '=>' | \
+> +                    ${pkgs.gnused}/bin/sed "s/.* => //" | \
+> +                    ${pkgs.gnused}/bin/sed "s/ (.*//") || exit 1
 > +
-> +      with subtest("Generate the CDI spec (empty) for a machine with no Nvidia GPU"):
-> +        no_nvidia_gpus.wait_for_unit("nvidia-container-toolkit-cdi-generator.service")
-> +        no_nvidia_gpus.succeed("cat /var/run/cdi/nvidia-container-toolkit.json | jq")
-> +
-> +      with subtest("Generate the CDI spec for a machine with an Nvidia GPU"):
+> +            for file in $files; do
+> +              if [ ! -f "$file" ]; then
+> +                die "$file does not exist in the container filesystem"
 
-Yes exactly, and that the JSON is valid etc. I'll name the test in a more descriptive way.
+Aah I see, we don't automatically know if a line is a path or a not-found 👍🏻

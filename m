@@ -1,25 +1,22 @@
-From: "SigmaSquadron" <SigmaSquadron@users.noreply.github.com>
+From: "smancill" <smancill@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] nixos/xen: refactor dom0 configuration
-Date: Sat, 17 Aug 2024 19:51:11 +0000
-Message-ID: <324911.c2294959172@nixpkgs.nixlore.dev>
-In-Reply-To: <324911@nixpkgs.nixlore.dev>
-References: <324911@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] plantuml: 1.2024.5 -> 1.2024.6
+Date: Sun, 18 Aug 2024 02:44:20 +0000
+Message-ID: <325031.c2295078351@nixpkgs.nixlore.dev>
+In-Reply-To: <325031@nixpkgs.nixlore.dev>
+References: <325031@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/324911#issuecomment-2294959172
-X-GitHub-Login: SigmaSquadron
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/325031#issuecomment-2295078351
+X-GitHub-Login: smancill
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Reordered some stuff to not hide more important options behind the sea of `cfg.domains.settings`, and removed the Boot Counting assertion as it was reverted again. (third time's the charm?)
+The `plantuml-c4` error is:
 
-I can't think of anything else to do for this PR, so here's a `nixpkgs-review`:
----
+```
+plantuml-c4> Error: A JNI error has occurred, please check your installation and try again
+plantuml-c4> Exception in thread "main" java.lang.SecurityException: Invalid signature file digest for Manifest main attributes
+```
 
-  Result of `nixpkgs-review pr 324911` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
-
-    2 packages blacklisted:
-
-- nixos-install-tools
-- tests.nixos-functions.nixos-test
+So it looks like https://github.com/plantuml/plantuml/issues/1850

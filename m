@@ -1,53 +1,66 @@
-From: "Peder Bergebakken Sundt" <pbsds@hotmail.com>
+From: "Gabriella439" <Gabriella439@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] harper: init at 0.9.5
-Date: Sun, 18 Aug 2024 18:44:04 +0000
-Message-ID: <335659.patch.cd15dea2e2a7@nixpkgs.nixlore.dev>
-In-Reply-To: <335659@nixpkgs.nixlore.dev>
-References: <335659@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/3] containers.*.config.nixpkgs: use `host.pkgs.stdenv.hostPlatform`
+Date: Sun, 18 Aug 2024 18:46:55 +0000
+Message-ID: <335660@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335659/commits/cd15dea2e2a7f6f724a6bebccd63ef2507960e97
-X-GitHub-Login: pbsds
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335660
+X-GitHub-Login: Gabriella439
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/by-name/ha/harper/package.nix | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
- create mode 100644 pkgs/by-name/ha/harper/package.nix
+The minimum reproduction for the problem I'm trying to solve is that the following NixOS test with a trivial NixOS container:
+```nix
+{ inputs = {
+    nixpkgs.url = "github:NixOS/nixpkgs/24.05";
 
-diff --git a/pkgs/by-name/ha/harper/package.nix b/pkgs/by-name/ha/harper/package.nix
-new file mode 100644
-index 000000000000..e09609e1cf14
---- /dev/null
-+++ b/pkgs/by-name/ha/harper/package.nix
-@@ -0,0 +1,28 @@
-+{
-+  lib,
-+  rustPlatform,
-+  fetchFromGitHub,
-+}:
-+
-+rustPlatform.buildRustPackage rec {
-+  pname = "harper";
-+  version = "0.9.5";
-+
-+  src = fetchFromGitHub {
-+    owner = "elijah-potter";
-+    repo = "harper";
-+    rev = "v${version}";
-+    hash = "sha256-Tk2YOY9myAGHrNTpgwyqo+P6gGQ+2cpKAJbsA3ZfhUA=";
-+  };
-+
-+  cargoHash = "sha256-9ITfjrtc8LPQ3u3G59xESzqky/PCiea5mJiTIiEAmSA=";
-+
-+  meta = {
-+    description = "Grammar Checker for Developers";
-+    homepage = "https://github.com/elijah-potter/harper";
-+    changelog = "https://github.com/elijah-potter/harper/releases/tag/v${version}";
-+    license = lib.licenses.asl20;
-+    maintainers = with lib.maintainers; [ pbsds ];
-+    mainProgram = "harper-cli";
-+  };
-+}
+    flake-utils.url = "github:numtide/flake-utils/v1.0.0";
+  };
+
+  outputs = { flake-utils, nixpkgs, self, ... }:
+    flake-utils.lib.eachDefaultSystem (system: {
+      checks.default = nixpkgs.legacyPackages."${system}".nixosTest {
+        name = "test";
+
+        nodes.machine.containers.tutorial.config = { };
+
+        testScript = "";
+      };
+    });
+}
+```
+… fails with the following error message:
+```
+error: Neither nodes.machine.nixpkgs.hostPlatform nor the legacy option nodes.machine.nixpkgs.system has been set.
+You can set nodes.machine.nixpkgs.hostPlatform in hardware-configuration.nix by re-running
+a recent version of nixos-generate-config.
+The option nodes.machine.nixpkgs.system is still fully supported for NixOS 22.05 interoperability,
+but will be deprecated in the future, so we recommend to set nodes.machine.nixpkgs.hostPlatform.
+```
+The root of the problem appears to be that in
+`nixos/modules/virtualisation/nixos-containers.nix` there is support for deriving the guest's `nixpkgs.hostPlatform` or `nixpkgs.localSystem` from the corresponding host's values, but this doesn't work if the host sets `nixpkgs.pkgs` instead of one of those values.  In fact, this is what happens when using `pkgs.nixosTest` (which sets `nixpkgs.pkgs` in
+`pkgs/build-support/testers/default.nix`).
+
+The solution I went with was to forward the `nixpkgs.pkgs` setting from the host to the guest, but only if it is defined (matching the same treatment as `nixpkgs.hostPlatform` and `nixpkgs.localSystem`).
+
+## Description of changes
+
+## Things done
+
+- Built on platform(s)
+  - [x] aarch64-linux
+- [x] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
+
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335660
+base-commit: b2fbbdb46604c7adfa5f9d0ba82c2b15a17d374d

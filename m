@@ -1,92 +1,90 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 047/100] nixos/services.mailhog: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:19:01 +0000
-Message-ID: <335618.patch.0d8ce0d47c98@nixpkgs.nixlore.dev>
+Subject: [PATCH 048/100] nixos/services.mlmmj: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:19:02 +0000
+Message-ID: <335618.patch.2f79bd3b5cae@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/0d8ce0d47c98672a5783fb5cf5dc2c716147db8c
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/2f79bd3b5caed0a958a019592e5029f7cc70875a
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/mail/mailhog.nix | 29 +++++++++++--------------
+ nixos/modules/services/mail/mlmmj.nix | 29 ++++++++++++---------------
  1 file changed, 13 insertions(+), 16 deletions(-)
 
-diff --git a/nixos/modules/services/mail/mailhog.nix b/nixos/modules/services/mail/mailhog.nix
-index 455e5095495e..93400167a209 100644
---- a/nixos/modules/services/mail/mailhog.nix
-+++ b/nixos/modules/services/mail/mailhog.nix
+diff --git a/nixos/modules/services/mail/mlmmj.nix b/nixos/modules/services/mail/mlmmj.nix
+index 80fd6d9f4e57..ea0a7ad3144b 100644
+--- a/nixos/modules/services/mail/mlmmj.nix
++++ b/nixos/modules/services/mail/mlmmj.nix
 @@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.mailhog;
  
-@@ -21,40 +18,40 @@ in
-   ###### interface
+   concatMapLines = f: l: lib.concatStringsSep "\n" (map f l);
+@@ -53,38 +50,38 @@ in
  
-   imports = [
--    (mkRemovedOptionModule [ "services" "mailhog" "user" ] "")
-+    (lib.mkRemovedOptionModule [ "services" "mailhog" "user" ] "")
-   ];
+     services.mlmmj = {
  
-   options = {
- 
-     services.mailhog = {
--      enable = mkEnableOption "MailHog, web and API based SMTP testing";
-+      enable = lib.mkEnableOption "MailHog, web and API based SMTP testing";
- 
--      storage = mkOption {
--        type = types.enum [ "maildir" "memory" ];
-+      storage = lib.mkOption {
-+        type = lib.types.enum [ "maildir" "memory" ];
-         default = "memory";
-         description = "Store mails on disk or in memory.";
+-      enable = mkOption {
+-        type = types.bool;
++      enable = lib.mkOption {
++        type = lib.types.bool;
+         default = false;
+         description = "Enable mlmmj";
        };
  
--      apiPort = mkOption {
--        type = types.port;
-+      apiPort = lib.mkOption {
-+        type = lib.types.port;
-         default = 8025;
-         description = "Port on which the API endpoint will listen.";
+-      user = mkOption {
+-        type = types.str;
++      user = lib.mkOption {
++        type = lib.types.str;
+         default = "mlmmj";
+         description = "mailinglist local user";
        };
  
--      smtpPort = mkOption {
--        type = types.port;
-+      smtpPort = lib.mkOption {
-+        type = lib.types.port;
-         default = 1025;
-         description = "Port on which the SMTP endpoint will listen.";
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = "mlmmj";
+         description = "mailinglist local group";
        };
  
--      uiPort = mkOption {
--        type = types.port;
-+      uiPort = lib.mkOption {
-+        type = lib.types.port;
-         default = 8025;
-         description = "Port on which the HTTP UI will listen.";
+-      listDomain = mkOption {
+-        type = types.str;
++      listDomain = lib.mkOption {
++        type = lib.types.str;
+         default = "localhost";
+         description = "Set the mailing list domain";
        };
  
--      extraArgs = mkOption {
+-      mailLists = mkOption {
 -        type = types.listOf types.str;
-+      extraArgs = lib.mkOption {
++      mailLists = lib.mkOption {
 +        type = lib.types.listOf lib.types.str;
          default = [];
-         description = "List of additional arguments to pass to the MailHog process.";
+         description = "The collection of hosted maillists";
        };
-@@ -64,7 +61,7 @@ in
+ 
+-      maintInterval = mkOption {
+-        type = types.str;
++      maintInterval = lib.mkOption {
++        type = lib.types.str;
+         default = "20min";
+         description = ''
+           Time interval between mlmmj-maintd runs, see
+@@ -98,7 +95,7 @@ in
  
    ###### implementation
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
  
-     systemd.services.mailhog = {
-       description = "MailHog - Web and API based SMTP testing";
+     users.users.${cfg.user} = {
+       description = "mlmmj user";

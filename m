@@ -1,118 +1,162 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] nixos/services.odoo: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:16:36 +0000
-Message-ID: <335603.patch.6b5ef2138abd@nixpkgs.nixlore.dev>
+Subject: [PATCH 082/100] nixos/services.crossfire-server: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:16:37 +0000
+Message-ID: <335603.patch.eb3a044360ed@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/6b5ef2138abd8379f294813c49412f64d85c184e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/eb3a044360edb46dce95ab76ef7525df7abe26bf
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/finance/odoo.nix | 37 ++++++++++++-------------
- 1 file changed, 17 insertions(+), 20 deletions(-)
+ .../services/games/crossfire-server.nix       | 47 +++++++++----------
+ 1 file changed, 22 insertions(+), 25 deletions(-)
 
-diff --git a/nixos/modules/services/finance/odoo.nix b/nixos/modules/services/finance/odoo.nix
-index 074617d35e3d..1414500389d6 100644
---- a/nixos/modules/services/finance/odoo.nix
-+++ b/nixos/modules/services/finance/odoo.nix
-@@ -1,7 +1,4 @@
- { config, pkgs, lib, ... }:
+diff --git a/nixos/modules/services/games/crossfire-server.nix b/nixos/modules/services/games/crossfire-server.nix
+index 314b4bad9a29..91a684873c2a 100644
+--- a/nixos/modules/services/games/crossfire-server.nix
++++ b/nixos/modules/services/games/crossfire-server.nix
+@@ -1,21 +1,18 @@
+ { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.odoo;
-   format = pkgs.formats.ini {};
-@@ -9,35 +6,35 @@ in
- {
-   options = {
-     services.odoo = {
--      enable = mkEnableOption "odoo, an open source ERP and CRM system";
-+      enable = lib.mkEnableOption "odoo, an open source ERP and CRM system";
+   cfg = config.services.crossfire-server;
+   serverPort = 13327;
+ in {
+   options.services.crossfire-server = {
+-    enable = mkOption {
+-      type = types.bool;
++    enable = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = ''
+         If enabled, the Crossfire game server will be started at boot.
+       '';
+     };
  
--      package = mkPackageOption pkgs "odoo" { };
-+      package = lib.mkPackageOption pkgs "odoo" { };
+-    package = mkPackageOption pkgs "crossfire-server" {
++    package = lib.mkPackageOption pkgs "crossfire-server" {
+       extraDescription = ''
+         ::: {.note}
+         This will also be used for map/arch data, if you don't change {option}`dataDir`
+@@ -23,10 +20,10 @@ in {
+       '';
+     };
  
--      addons = mkOption {
--        type = with types; listOf package;
-+      addons = lib.mkOption {
-+        type = with lib.types; listOf package;
-         default = [];
--        example = literalExpression "[ pkgs.odoo_enterprise ]";
-+        example = lib.literalExpression "[ pkgs.odoo_enterprise ]";
-         description = "Odoo addons.";
-       };
+-    dataDir = mkOption {
+-      type = types.str;
++    dataDir = lib.mkOption {
++      type = lib.types.str;
+       default = "${cfg.package}/share/crossfire";
+-      defaultText = literalExpression ''"''${config.services.crossfire.package}/share/crossfire"'';
++      defaultText = lib.literalExpression ''"''${config.services.crossfire.package}/share/crossfire"'';
+       description = ''
+         Where to load readonly data from -- maps, archetypes, treasure tables,
+         and the like. If you plan to edit the data on the live server (rather
+@@ -36,8 +33,8 @@ in {
+       '';
+     };
  
--      autoInit = mkEnableOption "automatically initialize the DB";
-+      autoInit = lib.mkEnableOption "automatically initialize the DB";
+-    stateDir = mkOption {
+-      type = types.str;
++    stateDir = lib.mkOption {
++      type = lib.types.str;
+       default = "/var/lib/crossfire";
+       description = ''
+         Where to store runtime data (save files, persistent items, etc).
+@@ -49,16 +46,16 @@ in {
+       '';
+     };
  
--      autoInitExtraFlags = mkOption {
--        type = with types; listOf str;
-+      autoInitExtraFlags = lib.mkOption {
-+        type = with lib.types; listOf str;
-         default = [ ];
--        example = literalExpression /*nix*/ ''
-+        example = lib.literalExpression /*nix*/ ''
-           [ "--without-demo=all" ]
-         '';
-         description = "Extra flags passed to odoo when run for the first time by autoInit";
-       };
+-    openFirewall = mkOption {
+-      type = types.bool;
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = ''
+         Whether to open ports in the firewall for the server.
+       '';
+     };
  
--      settings = mkOption {
-+      settings = lib.mkOption {
-         type = format.type;
-         default = {};
-         description = ''
-           Odoo configuration settings. For more details see <https://www.odoo.com/documentation/15.0/administration/install/deploy.html>
-         '';
--        example = literalExpression ''
-+        example = lib.literalExpression ''
-           options = {
-             db_user = "odoo";
-             db_password="odoo";
-@@ -45,18 +42,18 @@ in
-         '';
-       };
- 
--      domain = mkOption {
--        type = with types; nullOr str;
-+      domain = lib.mkOption {
-+        type = with lib.types; nullOr str;
-         description = "Domain to host Odoo with nginx";
-         default = null;
-       };
+-    configFiles = mkOption {
+-      type = types.attrsOf types.str;
++    configFiles = lib.mkOption {
++      type = lib.types.attrsOf lib.types.str;
+       description = ''
+         Text to append to the corresponding configuration files. Note that the
+         files given in the example are *not* the complete set of files available
+@@ -70,7 +67,7 @@ in {
+         overwrite the example files that come with the server, rather than being
+         appended to them as the other configuration files are.
+       '';
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         {
+           dm_file = '''
+             admin:secret_password:localhost
+@@ -101,7 +98,7 @@ in {
      };
    };
  
--  config = mkIf (cfg.enable) (let
-+  config = lib.mkIf (cfg.enable) (let
-     cfgFile = format.generate "odoo.cfg" cfg.settings;
-   in {
--    services.nginx = mkIf (cfg.domain != null) {
-+    services.nginx = lib.mkIf (cfg.domain != null) {
-       upstreams = {
-         odoo.servers = {
-           "127.0.0.1:8069" = {};
-@@ -98,7 +95,7 @@ in
-       data_dir = "/var/lib/private/odoo/data";
-       proxy_mode = cfg.domain != null;
-     } // (lib.optionalAttrs (cfg.addons != []) {
--      addons_path = concatMapStringsSep "," escapeShellArg cfg.addons;
-+      addons_path = lib.concatMapStringsSep "," lib.escapeShellArg cfg.addons;
-     });
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     users.users.crossfire = {
+       description     = "Crossfire server daemon user";
+       home            = cfg.stateDir;
+@@ -120,8 +117,8 @@ in {
+       (name: value: lib.attrsets.nameValuePair "crossfire/${name}" {
+         mode = "0644";
+         text =
+-          (optionalString (!elem name ["motd" "news" "rules"])
+-            (fileContents "${cfg.package}/etc/crossfire/${name}"))
++          (lib.optionalString (!lib.elem name ["motd" "news" "rules"])
++            (lib.fileContents "${cfg.package}/etc/crossfire/${name}"))
+           + "\n${value}";
+       }) ({
+         ban_file = "";
+@@ -129,9 +126,9 @@ in {
+         exp_table = "";
+         forbid = "";
+         metaserver2 = "";
+-        motd = fileContents "${cfg.package}/etc/crossfire/motd";
+-        news = fileContents "${cfg.package}/etc/crossfire/news";
+-        rules = fileContents "${cfg.package}/etc/crossfire/rules";
++        motd = lib.fileContents "${cfg.package}/etc/crossfire/motd";
++        news = lib.fileContents "${cfg.package}/etc/crossfire/news";
++        rules = lib.fileContents "${cfg.package}/etc/crossfire/rules";
+         settings = "";
+         stat_bonus = "";
+       } // cfg.configFiles);
+@@ -141,7 +138,7 @@ in {
+       wantedBy      = [ "multi-user.target" ];
+       after         = [ "network.target" ];
  
-     users.users.odoo = {
-@@ -137,7 +134,7 @@ in
-           echo "pre-start: auto-init"
-           INITIALIZED="${cfg.settings.options.data_dir}/.odoo.initialized"
-           if [ ! -e "$INITIALIZED" ]; then
--            ${cfg.package}/bin/odoo  --init=INIT --database=odoo --db_user=odoo --stop-after-init ${concatStringsSep " " cfg.autoInitExtraFlags}
-+            ${cfg.package}/bin/odoo  --init=INIT --database=odoo --db_user=odoo --stop-after-init ${lib.concatStringsSep " " cfg.autoInitExtraFlags}
-             touch "$INITIALIZED"
-           fi
-           '')
+-      serviceConfig = mkMerge [
++      serviceConfig = lib.mkMerge [
+         {
+           ExecStart = "${cfg.package}/bin/crossfire-server -conf /etc/crossfire -local '${cfg.stateDir}' -data '${cfg.dataDir}'";
+           Restart = "always";
+@@ -149,7 +146,7 @@ in {
+           Group = "crossfire";
+           WorkingDirectory = cfg.stateDir;
+         }
+-        (mkIf (cfg.stateDir == "/var/lib/crossfire") {
++        (lib.mkIf (cfg.stateDir == "/var/lib/crossfire") {
+           StateDirectory = "crossfire";
+         })
+       ];
+@@ -170,7 +167,7 @@ in {
+       '';
+     };
+ 
+-    networking.firewall = mkIf cfg.openFirewall {
++    networking.firewall = lib.mkIf cfg.openFirewall {
+       allowedTCPPorts = [ serverPort ];
+     };
+   };

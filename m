@@ -1,78 +1,81 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 086/100] nixos/services.coredns: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:35:38 +0000
-Message-ID: <335631.patch.c4bbbbbb1043@nixpkgs.nixlore.dev>
+Subject: [PATCH 087/100] nixos/services.corerad: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:35:39 +0000
+Message-ID: <335631.patch.bd2d5c89ce54@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/c4bbbbbb10438bb650cab7ca2ac1b262091d9369
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/bd2d5c89ce54bc7e385222028b00faf21c6523f8
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/coredns.nix | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ nixos/modules/services/networking/corerad.nix | 25 ++++++++-----------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/services/networking/coredns.nix b/nixos/modules/services/networking/coredns.nix
-index 370b9e6e8043..14602e06fe82 100644
---- a/nixos/modules/services/networking/coredns.nix
-+++ b/nixos/modules/services/networking/coredns.nix
-@@ -1,39 +1,36 @@
+diff --git a/nixos/modules/services/networking/corerad.nix b/nixos/modules/services/networking/corerad.nix
+index 2203aa30c161..edeee881008f 100644
+--- a/nixos/modules/services/networking/corerad.nix
++++ b/nixos/modules/services/networking/corerad.nix
+@@ -1,20 +1,17 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.coredns;
-   configFile = pkgs.writeText "Corefile" cfg.config;
+   cfg = config.services.corerad;
+   settingsFormat = pkgs.formats.toml {};
+ 
  in {
-   options.services.coredns = {
--    enable = mkEnableOption "Coredns dns server";
-+    enable = lib.mkEnableOption "Coredns dns server";
+-  meta.maintainers = with maintainers; [ mdlayher ];
++  meta.maintainers = with lib.maintainers; [ mdlayher ];
  
--    config = mkOption {
-+    config = lib.mkOption {
-       default = "";
-       example = ''
-         . {
-           whoami
-         }
-       '';
--      type = types.lines;
-+      type = lib.types.lines;
-       description = ''
-         Verbatim Corefile to use.
-         See <https://coredns.io/manual/toc/#configuration> for details.
+   options.services.corerad = {
+-    enable = mkEnableOption "CoreRAD IPv6 NDP RA daemon";
++    enable = lib.mkEnableOption "CoreRAD IPv6 NDP RA daemon";
+ 
+-    settings = mkOption {
++    settings = lib.mkOption {
+       type = settingsFormat.type;
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         {
+           interfaces = [
+             # eth0 is an upstream interface monitoring for IPv6 router advertisements.
+@@ -42,18 +39,18 @@ in {
        '';
      };
  
--    package = mkPackageOption pkgs "coredns" { };
-+    package = lib.mkPackageOption pkgs "coredns" { };
- 
--    extraArgs = mkOption {
-+    extraArgs = lib.mkOption {
-       default = [];
-       example = [ "-dns.port=53" ];
--      type = types.listOf types.str;
-+      type = lib.types.listOf lib.types.str;
-       description = "Extra arguments to pass to coredns.";
+-    configFile = mkOption {
+-      type = types.path;
+-      example = literalExpression ''"''${pkgs.corerad}/etc/corerad/corerad.toml"'';
++    configFile = lib.mkOption {
++      type = lib.types.path;
++      example = lib.literalExpression ''"''${pkgs.corerad}/etc/corerad/corerad.toml"'';
+       description = "Path to CoreRAD TOML configuration file.";
      };
+ 
+-    package = mkPackageOption pkgs "corerad" { };
++    package = lib.mkPackageOption pkgs "corerad" { };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     systemd.services.coredns = {
-       description = "Coredns dns server";
-       after = [ "network.target" ];
-@@ -46,7 +43,7 @@ in {
-         AmbientCapabilities = "cap_net_bind_service";
-         NoNewPrivileges = true;
+     # Prefer the config file over settings if both are set.
+-    services.corerad.configFile = mkDefault (settingsFormat.generate "corerad.toml" cfg.settings);
++    services.corerad.configFile = lib.mkDefault (settingsFormat.generate "corerad.toml" cfg.settings);
+ 
+     systemd.services.corerad = {
+       description = "CoreRAD IPv6 NDP RA daemon";
+@@ -68,7 +65,7 @@ in {
          DynamicUser = true;
--        ExecStart = "${getBin cfg.package}/bin/coredns -conf=${configFile} ${lib.escapeShellArgs cfg.extraArgs}";
-+        ExecStart = "${lib.getBin cfg.package}/bin/coredns -conf=${configFile} ${lib.escapeShellArgs cfg.extraArgs}";
-         ExecReload = "${pkgs.coreutils}/bin/kill -SIGUSR1 $MAINPID";
+         Type = "notify";
+         NotifyAccess = "main";
+-        ExecStart = "${getBin cfg.package}/bin/corerad -c=${cfg.configFile}";
++        ExecStart = "${lib.getBin cfg.package}/bin/corerad -c=${cfg.configFile}";
          Restart = "on-failure";
+         RestartKillSignal = "SIGHUP";
        };

@@ -1,41 +1,53 @@
-From: "Martin Weinelt" <hexa@darmstadt.ccc.de>
+From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 072/100] python3Packages.langchain-chroma: 0.1.1 -> 0.2.9
-Date: Sun, 18 Aug 2024 17:07:40 +0000
-Message-ID: <335642.patch.b6de5d28535f@nixpkgs.nixlore.dev>
+Subject: [PATCH 073/100] python3Packages.langchain-chroma: 0.2.9 -> 0.1.2
+Date: Sun, 18 Aug 2024 17:07:41 +0000
+Message-ID: <335642.patch.2dfc7e07be98@nixpkgs.nixlore.dev>
 In-Reply-To: <335642@nixpkgs.nixlore.dev>
 References: <335642@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/b6de5d28535f3973ca0c96fd10b4f5e7d1c4dfaa
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335642/commits/2dfc7e07be98cfe3da3b79c6e924f731556be4cc
 X-GitHub-Login: aymanbagabas
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 13f08ccd518e99bdc6767c10e1f9df56dec5cd64)
+(cherry picked from commit 44e67b69f8fa8e6c50501b9ab9a98726015cdf3e)
 ---
- .../development/python-modules/langchain-chroma/default.nix | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+ .../python-modules/langchain-chroma/default.nix       | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
 diff --git a/pkgs/development/python-modules/langchain-chroma/default.nix b/pkgs/development/python-modules/langchain-chroma/default.nix
-index fb11a1abeed4..8afb70b1a467 100644
+index 8afb70b1a467..2331babc4d7e 100644
 --- a/pkgs/development/python-modules/langchain-chroma/default.nix
 +++ b/pkgs/development/python-modules/langchain-chroma/default.nix
 @@ -12,14 +12,14 @@
  
  buildPythonPackage rec {
    pname = "langchain-chroma";
--  version = "0.1.1";
-+  version = "0.2.9";
+-  version = "0.2.9";
++  version = "0.1.2";
    pyproject = true;
  
    src = fetchFromGitHub {
      owner = "langchain-ai";
      repo = "langchain";
--    rev = "refs/tags/langchain-chroma==${version}";
--    hash = "sha256-PW4vfZVccuYnaR0jtOfHVaXXYoUyQbCfB8NwM+mXFGc=";
-+    rev = "refs/tags/langchain-core==${version}";
-+    hash = "sha256-/BUn/NxaE9l3VY6dPshr1JJaHTGzn9NMQhSQ2De65Jg=";
+-    rev = "refs/tags/langchain-core==${version}";
+-    hash = "sha256-/BUn/NxaE9l3VY6dPshr1JJaHTGzn9NMQhSQ2De65Jg=";
++    rev = "refs/tags/langchain-chroma==${version}";
++    hash = "sha256-PQ3bepiAqzWhQdKofQSzQKxRrwI6dxBfSNV91462aJE=";
    };
  
    sourceRoot = "${src.name}/libs/partners/chroma";
+@@ -44,8 +44,9 @@ buildPythonPackage rec {
+   };
+ 
+   meta = {
+-    description = "Build context-aware reasoning applications";
+-    homepage = "https://github.com/langchain-ai/langchain";
++    changelog = "https://github.com/langchain-ai/langchain/releases/tag/langchain-chroma==${version}";
++    description = "Integration package connecting Chroma and LangChain";
++    homepage = "https://github.com/langchain-ai/langchain/tree/master/libs/partners/chroma";
+     license = lib.licenses.mit;
+     maintainers = with lib.maintainers; [ natsukium ];
+   };

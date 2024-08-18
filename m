@@ -1,233 +1,262 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 091/100] nixos/services.ddclient: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:35:43 +0000
-Message-ID: <335631.patch.8681b42c6218@nixpkgs.nixlore.dev>
+Subject: [PATCH 092/100] nixos/networking.dhcpcd: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:35:44 +0000
+Message-ID: <335631.patch.630754ae201e@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/8681b42c62186f8aff19a8b36ed56537decbc8c0
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/630754ae201efe4ea340b546bb6b108b35ab27c9
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/networking/ddclient.nix  | 57 +++++++++----------
- 1 file changed, 26 insertions(+), 31 deletions(-)
+ nixos/modules/services/networking/dhcpcd.nix | 87 ++++++++++----------
+ 1 file changed, 42 insertions(+), 45 deletions(-)
 
-diff --git a/nixos/modules/services/networking/ddclient.nix b/nixos/modules/services/networking/ddclient.nix
-index 272a50eb92de..da76ff5153d6 100644
---- a/nixos/modules/services/networking/ddclient.nix
-+++ b/nixos/modules/services/networking/ddclient.nix
-@@ -1,5 +1,4 @@
- { config, pkgs, lib, ... }:
--
- let
-   cfg = config.services.ddclient;
-   boolToStr = bool: if bool then "yes" else "no";
-@@ -39,21 +38,17 @@ let
-       sed -i '/^password=@password_placeholder@$/d' /run/${RuntimeDirectory}/ddclient.conf
-     '')}
-   '';
--
- in
+diff --git a/nixos/modules/services/networking/dhcpcd.nix b/nixos/modules/services/networking/dhcpcd.nix
+index a88ce0f1b5a5..9b3269e965f5 100644
+--- a/nixos/modules/services/networking/dhcpcd.nix
++++ b/nixos/modules/services/networking/dhcpcd.nix
+@@ -1,28 +1,25 @@
+ { config, lib, pkgs, ... }:
 -
 -with lib;
 -
- {
+ let
  
-   imports = [
--    (mkChangedOptionModule [ "services" "ddclient" "domain" ] [ "services" "ddclient" "domains" ]
-+    (lib.mkChangedOptionModule [ "services" "ddclient" "domain" ] [ "services" "ddclient" "domains" ]
-       (config:
--        let value = getAttrFromPath [ "services" "ddclient" "domain" ] config;
--        in optional (value != "") value))
--    (mkRemovedOptionModule [ "services" "ddclient" "homeDir" ] "")
--    (mkRemovedOptionModule [ "services" "ddclient" "password" ] "Use services.ddclient.passwordFile instead.")
--    (mkRemovedOptionModule [ "services" "ddclient" "ipv6" ] "")
-+        let value = lib.getAttrFromPath [ "services" "ddclient" "domain" ] config;
-+        in lib.optional (value != "") value))
-+    (lib.mkRemovedOptionModule [ "services" "ddclient" "homeDir" ] "")
-+    (lib.mkRemovedOptionModule [ "services" "ddclient" "password" ] "Use services.ddclient.passwordFile instead.")
-+    (lib.mkRemovedOptionModule [ "services" "ddclient" "ipv6" ] "")
-   ];
+   dhcpcd = if !config.boot.isContainer then pkgs.dhcpcd else pkgs.dhcpcd.override { udev = null; };
  
-   ###### interface
-@@ -62,7 +57,7 @@ with lib;
+   cfg = config.networking.dhcpcd;
  
-     services.ddclient = with lib.types; {
+-  interfaces = attrValues config.networking.interfaces;
++  interfaces = lib.attrValues config.networking.interfaces;
  
--      enable = mkOption {
-+      enable = lib.mkOption {
-         default = false;
-         type = bool;
-         description = ''
-@@ -70,7 +65,7 @@ with lib;
-         '';
-       };
+   enableDHCP = config.networking.dhcpcd.enable &&
+-        (config.networking.useDHCP || any (i: i.useDHCP == true) interfaces);
++        (config.networking.useDHCP || lib.any (i: i.useDHCP == true) interfaces);
  
--      package = mkOption {
-+      package = lib.mkOption {
-         type = package;
-         default = pkgs.ddclient;
-         defaultText = lib.literalExpression "pkgs.ddclient";
-@@ -79,7 +74,7 @@ with lib;
-         '';
-       };
+   enableNTPService = (config.services.ntp.enable || config.services.ntpd-rs.enable || config.services.openntpd.enable || config.services.chrony.enable);
  
--      domains = mkOption {
-+      domains = lib.mkOption {
-         default = [ "" ];
-         type = listOf str;
-         description = ''
-@@ -87,7 +82,7 @@ with lib;
-         '';
-       };
+   # Don't start dhcpcd on explicitly configured interfaces or on
+   # interfaces that are part of a bridge, bond or sit device.
+   ignoredInterfaces =
+-    map (i: i.name) (filter (i: if i.useDHCP != null then !i.useDHCP else i.ipv4.addresses != [ ]) interfaces)
+-    ++ mapAttrsToList (i: _: i) config.networking.sits
+-    ++ concatLists (attrValues (mapAttrs (n: v: v.interfaces) config.networking.bridges))
+-    ++ flatten (concatMap (i: attrNames (filterAttrs (_: config: config.type != "internal") i.interfaces)) (attrValues config.networking.vswitches))
+-    ++ concatLists (attrValues (mapAttrs (n: v: v.interfaces) config.networking.bonds))
++    map (i: i.name) (lib.filter (i: if i.useDHCP != null then !i.useDHCP else i.ipv4.addresses != [ ]) interfaces)
++    ++ lib.mapAttrsToList (i: _: i) config.networking.sits
++    ++ lib.concatLists (lib.attrValues (lib.mapAttrs (n: v: v.interfaces) config.networking.bridges))
++    ++ lib.flatten (lib.concatMap (i: lib.attrNames (lib.filterAttrs (_: config: config.type != "internal") i.interfaces)) (lib.attrValues config.networking.vswitches))
++    ++ lib.concatLists (lib.attrValues (lib.mapAttrs (n: v: v.interfaces) config.networking.bonds))
+     ++ config.networking.dhcpcd.denyInterfaces;
  
--      username = mkOption {
-+      username = lib.mkOption {
-         # For `nsupdate` username contains the path to the nsupdate executable
-         default = lib.optionalString (config.services.ddclient.protocol == "nsupdate") "${pkgs.bind.dnsutils}/bin/nsupdate";
-         defaultText = "";
-@@ -97,7 +92,7 @@ with lib;
-         '';
-       };
+   arrayAppendOrNull = a1: a2: if a1 == null && a2 == null then null
+@@ -33,11 +30,11 @@ let
+   # we need to provide dhcp just for those interfaces.
+   allowInterfaces = arrayAppendOrNull cfg.allowInterfaces
+     (if !config.networking.useDHCP && enableDHCP then
+-      map (i: i.name) (filter (i: i.useDHCP == true) interfaces) else null);
++      map (i: i.name) (lib.filter (i: i.useDHCP == true) interfaces) else null);
  
--      passwordFile = mkOption {
-+      passwordFile = lib.mkOption {
-         default = null;
-         type = nullOr str;
-         description = ''
-@@ -105,7 +100,7 @@ with lib;
-         '';
-       };
+-  staticIPv6Addresses = map (i: i.name) (filter (i: i.ipv6.addresses != [ ]) interfaces);
++  staticIPv6Addresses = map (i: i.name) (lib.filter (i: i.ipv6.addresses != [ ]) interfaces);
  
--      interval = mkOption {
-+      interval = lib.mkOption {
-         default = "10min";
-         type = str;
-         description = ''
-@@ -114,7 +109,7 @@ with lib;
-         '';
-       };
+-  noIPv6rs = concatStringsSep "\n" (map (name: ''
++  noIPv6rs = lib.concatStringsSep "\n" (map (name: ''
+     interface ${name}
+     noipv6rs
+   '') staticIPv6Addresses);
+@@ -66,7 +63,7 @@ let
+       denyinterfaces ${toString ignoredInterfaces} lo peth* vif* tap* tun* virbr* vnet* vboxnet* sit*
  
--      configFile = mkOption {
-+      configFile = lib.mkOption {
-         default = null;
-         type = nullOr path;
-         description = ''
-@@ -124,7 +119,7 @@ with lib;
-         example = "/root/nixos/secrets/ddclient.conf";
-       };
+       # Use the list of allowed interfaces if specified
+-      ${optionalString (allowInterfaces != null) "allowinterfaces ${toString allowInterfaces}"}
++      ${lib.optionalString (allowInterfaces != null) "allowinterfaces ${toString allowInterfaces}"}
  
--      protocol = mkOption {
-+      protocol = lib.mkOption {
-         default = "dyndns2";
-         type = str;
-         description = ''
-@@ -132,7 +127,7 @@ with lib;
-         '';
-       };
+       # Immediately fork to background if specified, otherwise wait for IP address to be assigned
+       ${{
+@@ -78,13 +75,13 @@ let
+         if-carrier-up = "";
+       }.${cfg.wait}}
  
--      server = mkOption {
-+      server = lib.mkOption {
-         default = "";
-         type = str;
-         description = ''
-@@ -140,7 +135,7 @@ with lib;
-         '';
-       };
+-      ${optionalString (config.networking.enableIPv6 == false) ''
++      ${lib.optionalString (config.networking.enableIPv6 == false) ''
+         # Don't solicit or accept IPv6 Router Advertisements and DHCPv6 if disabled IPv6
+         noipv6
+       ''}
  
--      ssl = mkOption {
-+      ssl = lib.mkOption {
-         default = true;
-         type = bool;
-         description = ''
-@@ -148,7 +143,7 @@ with lib;
-         '';
-       };
+-      ${optionalString (config.networking.enableIPv6 && cfg.IPv6rs == null && staticIPv6Addresses != [ ]) noIPv6rs}
+-      ${optionalString (config.networking.enableIPv6 && cfg.IPv6rs == false) ''
++      ${lib.optionalString (config.networking.enableIPv6 && cfg.IPv6rs == null && staticIPv6Addresses != [ ]) noIPv6rs}
++      ${lib.optionalString (config.networking.enableIPv6 && cfg.IPv6rs == false) ''
+         noipv6rs
+       ''}
  
--      quiet = mkOption {
-+      quiet = lib.mkOption {
-         default = false;
-         type = bool;
-         description = ''
-@@ -156,7 +151,7 @@ with lib;
-         '';
-       };
+@@ -92,16 +89,16 @@ let
+     '';
  
--      script = mkOption {
-+      script = lib.mkOption {
-         default = "";
-         type = str;
-         description = ''
-@@ -164,21 +159,21 @@ with lib;
-         '';
-       };
+   exitHook = pkgs.writeText "dhcpcd.exit-hook" ''
+-    ${optionalString enableNTPService ''
++    ${lib.optionalString enableNTPService ''
+       if [ "$reason" = BOUND -o "$reason" = REBOOT ]; then
+         # Restart ntpd. We need to restart it to make sure that it will actually do something:
+         # if ntpd cannot resolve the server hostnames in its config file, then it will never do
+         # anything ever again ("couldn't resolve ..., giving up on it"), so we silently lose
+         # time synchronisation. This also applies to openntpd.
+-        ${optionalString config.services.ntp.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart ntpd.service || true"}
+-        ${optionalString config.services.ntpd-rs.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart ntpd-rs.service || true"}
+-        ${optionalString config.services.openntpd.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart openntpd.service || true"}
+-        ${optionalString config.services.chrony.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart chronyd.service || true"}
++        ${lib.optionalString config.services.ntp.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart ntpd.service || true"}
++        ${lib.optionalString config.services.ntpd-rs.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart ntpd-rs.service || true"}
++        ${lib.optionalString config.services.openntpd.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart openntpd.service || true"}
++        ${lib.optionalString config.services.chrony.enable "/run/current-system/systemd/bin/systemctl try-reload-or-restart chronyd.service || true"}
+       fi
+     ''}
  
--      use = mkOption {
-+      use = lib.mkOption {
-         default = "";
-         type = str;
-         description = ''
-           Method to determine the IP address to send to the dynamic DNS provider.
-         '';
-       };
--      usev4 = mkOption {
-+      usev4 = lib.mkOption {
-         default = "webv4, webv4=checkip.dyndns.com/, webv4-skip='Current IP Address: '";
-         type = str;
-         description = ''
-           Method to determine the IPv4 address to send to the dynamic DNS provider. Only used if `use` is not set.
-         '';
-       };
--      usev6 = mkOption {
-+      usev6 = lib.mkOption {
-         default = "webv6, webv6=checkipv6.dyndns.com/, webv6-skip='Current IP Address: '";
-         type = str;
-         description = ''
-@@ -186,7 +181,7 @@ with lib;
-         '';
-       };
+@@ -116,8 +113,8 @@ in
  
--      verbose = mkOption {
-+      verbose = lib.mkOption {
-         default = false;
-         type = bool;
-         description = ''
-@@ -194,7 +189,7 @@ with lib;
-         '';
-       };
+   options = {
  
--      zone = mkOption {
-+      zone = lib.mkOption {
-         default = "";
-         type = str;
-         description = ''
-@@ -202,7 +197,7 @@ with lib;
-         '';
-       };
+-    networking.dhcpcd.enable = mkOption {
+-      type = types.bool;
++    networking.dhcpcd.enable = lib.mkOption {
++      type = lib.types.bool;
+       default = true;
+       description = ''
+         Whether to enable dhcpcd for device configuration. This is mainly to
+@@ -125,8 +122,8 @@ in
+       '';
+     };
  
--      extraConfig = mkOption {
-+      extraConfig = lib.mkOption {
-         default = "";
-         type = lines;
-         description = ''
-@@ -219,14 +214,14 @@ with lib;
+-    networking.dhcpcd.persistent = mkOption {
+-      type = types.bool;
++    networking.dhcpcd.persistent = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = ''
+           Whenever to leave interfaces configured on dhcpcd daemon
+@@ -137,8 +134,8 @@ in
+       '';
+     };
+ 
+-    networking.dhcpcd.denyInterfaces = mkOption {
+-      type = types.listOf types.str;
++    networking.dhcpcd.denyInterfaces = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [];
+       description = ''
+          Disable the DHCP client for any interface whose name matches
+@@ -148,8 +145,8 @@ in
+       '';
+     };
+ 
+-    networking.dhcpcd.allowInterfaces = mkOption {
+-      type = types.nullOr (types.listOf types.str);
++    networking.dhcpcd.allowInterfaces = lib.mkOption {
++      type = lib.types.nullOr (lib.types.listOf lib.types.str);
+       default = null;
+       description = ''
+          Enable the DHCP client for any interface whose name matches
+@@ -159,16 +156,16 @@ in
+       '';
+     };
+ 
+-    networking.dhcpcd.extraConfig = mkOption {
+-      type = types.lines;
++    networking.dhcpcd.extraConfig = lib.mkOption {
++      type = lib.types.lines;
+       default = "";
+       description = ''
+          Literal string to append to the config file generated for dhcpcd.
+       '';
+     };
+ 
+-    networking.dhcpcd.IPv6rs = mkOption {
+-      type = types.nullOr types.bool;
++    networking.dhcpcd.IPv6rs = lib.mkOption {
++      type = lib.types.nullOr lib.types.bool;
+       default = null;
+       description = ''
+         Force enable or disable solicitation and receipt of IPv6 Router Advertisements.
+@@ -177,8 +174,8 @@ in
+       '';
+     };
+ 
+-    networking.dhcpcd.runHook = mkOption {
+-      type = types.lines;
++    networking.dhcpcd.runHook = lib.mkOption {
++      type = lib.types.lines;
+       default = "";
+       example = "if [[ $reason =~ BOUND ]]; then echo $interface: Routers are $new_routers - were $old_routers; fi";
+       description = ''
+@@ -187,8 +184,8 @@ in
+       '';
+     };
+ 
+-    networking.dhcpcd.wait = mkOption {
+-      type = types.enum [ "background" "any" "ipv4" "ipv6" "both" "if-carrier-up" ];
++    networking.dhcpcd.wait = lib.mkOption {
++      type = lib.types.enum [ "background" "any" "ipv4" "ipv6" "both" "if-carrier-up" ];
+       default = "any";
+       description = ''
+         This option specifies when the dhcpcd service will fork to background.
+@@ -207,14 +204,14 @@ in
  
    ###### implementation
  
--  config = mkIf config.services.ddclient.enable {
-+  config = lib.mkIf config.services.ddclient.enable {
-     warnings = lib.optional (cfg.use != "") "Setting `use` is deprecated, ddclient now supports `usev4` and `usev6` for separate IPv4/IPv6 configuration.";
+-  config = mkIf enableDHCP {
++  config = lib.mkIf enableDHCP {
  
-     systemd.services.ddclient = {
-       description = "Dynamic DNS Client";
-       wantedBy = [ "multi-user.target" ];
-       after = [ "network.target" ];
--      restartTriggers = optional (cfg.configFile != null) cfg.configFile;
-+      restartTriggers = lib.optional (cfg.configFile != null) cfg.configFile;
-       path = lib.optional (lib.hasPrefix "if," cfg.use) pkgs.iproute2;
+     assertions = [ {
+       # dhcpcd doesn't start properly with malloc ∉ [ libc scudo ]
+       # see https://github.com/NixOS/nixpkgs/issues/151696
+       assertion =
+         dhcpcd.enablePrivSep
+-          -> elem config.environment.memoryAllocator.provider [ "libc" "scudo" ];
++          -> lib.elem config.environment.memoryAllocator.provider [ "libc" "scudo" ];
+       message = ''
+         dhcpcd with privilege separation is incompatible with chosen system malloc.
+           Currently only the `libc` and `scudo` allocators are known to work.
+@@ -232,11 +229,11 @@ in
+     in
+       { description = "DHCP Client";
  
-       serviceConfig = {
+-        wantedBy = [ "multi-user.target" ] ++ optional (!hasDefaultGatewaySet) "network-online.target";
++        wantedBy = [ "multi-user.target" ] ++ lib.optional (!hasDefaultGatewaySet) "network-online.target";
+         wants = [ "network.target" ];
+         before = [ "network-online.target" ];
+ 
+-        restartTriggers = optional (enableNTPService || cfg.runHook != "") [ exitHook ];
++        restartTriggers = lib.optional (enableNTPService || cfg.runHook != "") [ exitHook ];
+ 
+         # Stopping dhcpcd during a reconfiguration is undesirable
+         # because it brings down the network interfaces configured by
+@@ -251,7 +248,7 @@ in
+           { Type = "forking";
+             PIDFile = "/run/dhcpcd/pid";
+             RuntimeDirectory = "dhcpcd";
+-            ExecStart = "@${dhcpcd}/sbin/dhcpcd dhcpcd --quiet ${optionalString cfg.persistent "--persistent"} --config ${dhcpcdConf}";
++            ExecStart = "@${dhcpcd}/sbin/dhcpcd dhcpcd --quiet ${lib.optionalString cfg.persistent "--persistent"} --config ${dhcpcdConf}";
+             ExecReload = "${dhcpcd}/sbin/dhcpcd --rebind";
+             Restart = "always";
+           };
+@@ -265,11 +262,11 @@ in
+ 
+     environment.systemPackages = [ dhcpcd ];
+ 
+-    environment.etc."dhcpcd.exit-hook" = mkIf (enableNTPService || cfg.runHook != "") {
++    environment.etc."dhcpcd.exit-hook" = lib.mkIf (enableNTPService || cfg.runHook != "") {
+       source = exitHook;
+     };
+ 
+-    powerManagement.resumeCommands = mkIf config.systemd.services.dhcpcd.enable
++    powerManagement.resumeCommands = lib.mkIf config.systemd.services.dhcpcd.enable
+       ''
+         # Tell dhcpcd to rebind its interfaces if it's running.
+         /run/current-system/systemd/bin/systemctl reload dhcpcd.service

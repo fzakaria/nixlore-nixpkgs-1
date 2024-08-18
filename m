@@ -1,15 +1,15 @@
-From: "afh" <afh@users.noreply.github.com>
+From: "aanderse" <aanderse@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/2] meteor-git: init at 0.22.0 (and add self to maintainer-list.nix)
-Date: Sun, 18 Aug 2024 18:26:59 +0000
-Message-ID: <335282.c2295349767@nixpkgs.nixlore.dev>
-In-Reply-To: <335282@nixpkgs.nixlore.dev>
-References: <335282@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kodi: 21.0 -> 21.1
+Date: Sun, 18 Aug 2024 18:36:48 +0000
+Message-ID: <335380.merged.1724006208@nixpkgs.nixlore.dev>
+In-Reply-To: <335380@nixpkgs.nixlore.dev>
+References: <335380@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335282#issuecomment-2295349767
-X-GitHub-Login: afh
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335380
+X-GitHub-Login: aanderse
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Thanks for making the changes, @nebunebu, much appreciated. Any particular reason you dislike or oppose the [changes suggested to `meta.description`](https://github.com/NixOS/nixpkgs/pull/335282/files#r1720734199)?
+Merged into master as b2fbbdb46604c7adfa5f9d0ba82c2b15a17d374d.

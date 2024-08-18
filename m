@@ -1,146 +1,171 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 079/100] nixos/services.bosun: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:43:07 +0000
-Message-ID: <335623.patch.278fc7501c9c@nixpkgs.nixlore.dev>
+Subject: [PATCH 080/100] nixos/services.cadvisor: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:43:08 +0000
+Message-ID: <335623.patch.5ced735a898a@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/278fc7501c9cc7e710dc56c6e6699bf90d636a79
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/5ced735a898a49dbfa68e28a54170f36593fe225
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/monitoring/bosun.nix | 49 ++++++++++-----------
- 1 file changed, 23 insertions(+), 26 deletions(-)
+ .../modules/services/monitoring/cadvisor.nix  | 63 +++++++++----------
+ 1 file changed, 30 insertions(+), 33 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/bosun.nix b/nixos/modules/services/monitoring/bosun.nix
-index 4b855b96e949..08288f644e77 100644
---- a/nixos/modules/services/monitoring/bosun.nix
-+++ b/nixos/modules/services/monitoring/bosun.nix
-@@ -1,13 +1,10 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/monitoring/cadvisor.nix b/nixos/modules/services/monitoring/cadvisor.nix
+index 6b0852cfe3ef..b801cde833d6 100644
+--- a/nixos/modules/services/monitoring/cadvisor.nix
++++ b/nixos/modules/services/monitoring/cadvisor.nix
+@@ -1,55 +1,52 @@
+ { config, pkgs, lib, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.bosun;
+   cfg = config.services.cadvisor;
  
-   configFile = pkgs.writeText "bosun.conf" ''
--    ${optionalString (cfg.opentsdbHost !=null) "tsdbHost = ${cfg.opentsdbHost}"}
--    ${optionalString (cfg.influxHost !=null) "influxHost = ${cfg.influxHost}"}
-+    ${lib.optionalString (cfg.opentsdbHost !=null) "tsdbHost = ${cfg.opentsdbHost}"}
-+    ${lib.optionalString (cfg.influxHost !=null) "influxHost = ${cfg.influxHost}"}
-     httpListen = ${cfg.listenAddress}
-     stateFile = ${cfg.stateFile}
-     ledisDir = ${cfg.ledisDir}
-@@ -22,28 +19,28 @@ in {
- 
-     services.bosun = {
- 
--      enable = mkEnableOption "bosun";
-+      enable = lib.mkEnableOption "bosun";
- 
--      package = mkPackageOption pkgs "bosun" { };
-+      package = lib.mkPackageOption pkgs "bosun" { };
- 
--      user = mkOption {
--        type = types.str;
-+      user = lib.mkOption {
-+        type = lib.types.str;
-         default = "bosun";
-         description = ''
-           User account under which bosun runs.
-         '';
-       };
- 
--      group = mkOption {
--        type = types.str;
-+      group = lib.mkOption {
-+        type = lib.types.str;
-         default = "bosun";
-         description = ''
-           Group account under which bosun runs.
-         '';
-       };
- 
--      opentsdbHost = mkOption {
--        type = types.nullOr types.str;
-+      opentsdbHost = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = "localhost:4242";
-         description = ''
-           Host and port of the OpenTSDB database that stores bosun data.
-@@ -51,8 +48,8 @@ in {
-         '';
-       };
- 
--      influxHost = mkOption {
--        type = types.nullOr types.str;
-+      influxHost = lib.mkOption {
-+        type = lib.types.nullOr lib.types.str;
-         default = null;
-         example = "localhost:8086";
-         description = ''
-@@ -60,40 +57,40 @@ in {
-         '';
-       };
+ in {
+   options = {
+     services.cadvisor = {
+-      enable = mkEnableOption "Cadvisor service";
++      enable = lib.mkEnableOption "Cadvisor service";
  
 -      listenAddress = mkOption {
--        type = types.str;
 +      listenAddress = lib.mkOption {
-+        type = lib.types.str;
-         default = ":8070";
-         description = ''
-           The host address and port that bosun's web interface will listen on.
-         '';
-       };
- 
--      stateFile = mkOption {
--        type = types.path;
-+      stateFile = lib.mkOption {
-+        type = lib.types.path;
-         default = "/var/lib/bosun/bosun.state";
-         description = ''
-           Path to bosun's state file.
-         '';
-       };
- 
--      ledisDir = mkOption {
--        type = types.path;
-+      ledisDir = lib.mkOption {
-+        type = lib.types.path;
-         default = "/var/lib/bosun/ledis_data";
-         description = ''
-           Path to bosun's ledis data dir
-         '';
-       };
- 
--      checkFrequency = mkOption {
+         default = "127.0.0.1";
 -        type = types.str;
-+      checkFrequency = lib.mkOption {
 +        type = lib.types.str;
-         default = "5m";
+         description = "Cadvisor listening host";
+       };
+ 
+-      port = mkOption {
++      port = lib.mkOption {
+         default = 8080;
+-        type = types.port;
++        type = lib.types.port;
+         description = "Cadvisor listening port";
+       };
+ 
+-      storageDriver = mkOption {
++      storageDriver = lib.mkOption {
+         default = null;
+-        type = types.nullOr types.str;
++        type = lib.types.nullOr lib.types.str;
+         example = "influxdb";
+         description = "Cadvisor storage driver.";
+       };
+ 
+-      storageDriverHost = mkOption {
++      storageDriverHost = lib.mkOption {
+         default = "localhost:8086";
+-        type = types.str;
++        type = lib.types.str;
+         description = "Cadvisor storage driver host.";
+       };
+ 
+-      storageDriverDb = mkOption {
++      storageDriverDb = lib.mkOption {
+         default = "root";
+-        type = types.str;
++        type = lib.types.str;
+         description = "Cadvisord storage driver database name.";
+       };
+ 
+-      storageDriverUser = mkOption {
++      storageDriverUser = lib.mkOption {
+         default = "root";
+-        type = types.str;
++        type = lib.types.str;
+         description = "Cadvisor storage driver username.";
+       };
+ 
+-      storageDriverPassword = mkOption {
++      storageDriverPassword = lib.mkOption {
+         default = "root";
+-        type = types.str;
++        type = lib.types.str;
          description = ''
-           Bosun's check frequency
+           Cadvisor storage driver password.
+ 
+@@ -60,8 +57,8 @@ in {
          '';
        };
  
--      extraConfig = mkOption {
--        type = types.lines;
-+      extraConfig = lib.mkOption {
-+        type = lib.types.lines;
-         default = "";
+-      storageDriverPasswordFile = mkOption {
+-        type = types.str;
++      storageDriverPasswordFile = lib.mkOption {
++        type = lib.types.str;
          description = ''
-           Extra configuration options for Bosun. You should describe your
-@@ -109,7 +106,7 @@ in {
+           File that contains the cadvisor storage driver password.
  
+@@ -75,14 +72,14 @@ in {
+         '';
+       };
+ 
+-      storageDriverSecure = mkOption {
++      storageDriverSecure = lib.mkOption {
+         default = false;
+-        type = types.bool;
++        type = lib.types.bool;
+         description = "Cadvisor storage driver, enable secure communication.";
+       };
+ 
+-      extraOptions = mkOption {
+-        type = types.listOf types.str;
++      extraOptions = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [];
+         description = ''
+           Additional cadvisor options.
+@@ -93,23 +90,23 @@ in {
+     };
    };
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
+-  config = mkMerge [
+-    { services.cadvisor.storageDriverPasswordFile = mkIf (cfg.storageDriverPassword != "") (
+-        mkDefault (toString (pkgs.writeTextFile {
++  config = lib.mkMerge [
++    { services.cadvisor.storageDriverPasswordFile = lib.mkIf (cfg.storageDriverPassword != "") (
++        lib.mkDefault (toString (pkgs.writeTextFile {
+           name = "cadvisor-storage-driver-password";
+           text = cfg.storageDriverPassword;
+         }))
+       );
+     }
  
-     systemd.services.bosun = {
-       description = "bosun metrics collector (part of Bosun)";
+-    (mkIf cfg.enable {
++    (lib.mkIf cfg.enable {
+       systemd.services.cadvisor = {
+         wantedBy = [ "multi-user.target" ];
+         after = [ "network.target" "docker.service" "influxdb.service" ];
+ 
+-        path = optionals config.boot.zfs.enabled [ pkgs.zfs ];
++        path = lib.optionals config.boot.zfs.enabled [ pkgs.zfs ];
+ 
+-        postStart = mkBefore ''
++        postStart = lib.mkBefore ''
+           until ${pkgs.curl.bin}/bin/curl -s -o /dev/null 'http://${cfg.listenAddress}:${toString cfg.port}/containers/'; do
+             sleep 1;
+           done
+@@ -120,14 +117,14 @@ in {
+             -logtostderr=true \
+             -listen_ip="${cfg.listenAddress}" \
+             -port="${toString cfg.port}" \
+-            ${escapeShellArgs cfg.extraOptions} \
+-            ${optionalString (cfg.storageDriver != null) ''
++            ${lib.escapeShellArgs cfg.extraOptions} \
++            ${lib.optionalString (cfg.storageDriver != null) ''
+               -storage_driver "${cfg.storageDriver}" \
+               -storage_driver_host "${cfg.storageDriverHost}" \
+               -storage_driver_db "${cfg.storageDriverDb}" \
+               -storage_driver_user "${cfg.storageDriverUser}" \
+               -storage_driver_password "$(cat "${cfg.storageDriverPasswordFile}")" \
+-              ${optionalString cfg.storageDriverSecure "-storage_driver_secure"}
++              ${lib.optionalString cfg.storageDriverSecure "-storage_driver_secure"}
+             ''}
+         '';
+ 

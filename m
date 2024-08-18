@@ -1,92 +1,118 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 076/100] nixos/services.rstudio-server: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:16:31 +0000
-Message-ID: <335603.patch.45bc5974dd41@nixpkgs.nixlore.dev>
+Subject: [PATCH 077/100] nixos/services.greetd: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:16:32 +0000
+Message-ID: <335603.patch.260654677f1e@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/45bc5974dd41d4fcfcea29e8f575cfb7ea77a671
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/260654677f1e4c502bfe01c73b7795c9e1c4b2d4
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../development/rstudio-server/default.nix    | 27 +++++++++----------
- 1 file changed, 12 insertions(+), 15 deletions(-)
+ .../services/display-managers/greetd.nix      | 36 +++++++++----------
+ 1 file changed, 17 insertions(+), 19 deletions(-)
 
-diff --git a/nixos/modules/services/development/rstudio-server/default.nix b/nixos/modules/services/development/rstudio-server/default.nix
-index 0126e105b3d3..70f665b09e31 100644
---- a/nixos/modules/services/development/rstudio-server/default.nix
-+++ b/nixos/modules/services/development/rstudio-server/default.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/services/display-managers/greetd.nix b/nixos/modules/services/display-managers/greetd.nix
+index 118a3e1df378..9774b6a4d12e 100644
+--- a/nixos/modules/services/display-managers/greetd.nix
++++ b/nixos/modules/services/display-managers/greetd.nix
+@@ -1,6 +1,4 @@
  { config, lib, pkgs, ... }:
--
 -with lib;
 -
  let
- 
-   cfg = config.services.rstudio-server;
-@@ -18,41 +15,41 @@ let
- 
+   cfg = config.services.greetd;
+   tty = "tty${toString cfg.vt}";
+@@ -8,13 +6,13 @@ let
  in
  {
--  meta.maintainers = with maintainers; [ jbedo cfhammill ];
-+  meta.maintainers = with lib.maintainers; [ jbedo cfhammill ];
+   options.services.greetd = {
+-    enable = mkEnableOption "greetd, a minimal and flexible login manager daemon";
++    enable = lib.mkEnableOption "greetd, a minimal and flexible login manager daemon";
  
-   options.services.rstudio-server = {
--    enable = mkEnableOption "RStudio server";
-+    enable = lib.mkEnableOption "RStudio server";
+-    package = mkPackageOption pkgs [ "greetd" "greetd" ] { };
++    package = lib.mkPackageOption pkgs [ "greetd" "greetd" ] { };
  
--    serverWorkingDir = mkOption {
--      type = types.str;
-+    serverWorkingDir = lib.mkOption {
-+      type = lib.types.str;
-       default = "/var/lib/rstudio-server";
-       description = ''
-         Default working directory for server (server-working-dir in rserver.conf).
+-    settings = mkOption {
++    settings = lib.mkOption {
+       type = settingsFormat.type;
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         {
+           default_session = {
+             command = "''${pkgs.greetd.greetd}/bin/agreety --cmd sway";
+@@ -27,8 +25,8 @@ in
        '';
      };
  
--    listenAddr = mkOption {
--      type = types.str;
-+    listenAddr = lib.mkOption {
-+      type = lib.types.str;
-       default = "127.0.0.1";
+-    greeterManagesPlymouth = mkOption {
+-      type = types.bool;
++    greeterManagesPlymouth = lib.mkOption {
++      type = lib.types.bool;
+       internal = true;
+       default = false;
        description = ''
-         Address to listen on (www-address in rserver.conf).
+@@ -38,18 +36,18 @@ in
        '';
      };
  
--    package = mkPackageOption pkgs "rstudio-server" {
-+    package = lib.mkPackageOption pkgs "rstudio-server" {
-       example = "rstudioServerWrapper.override { packages = [ pkgs.rPackages.ggplot2 ]; }";
-     };
- 
--    rserverExtraConfig = mkOption {
--      type = types.str;
-+    rserverExtraConfig = lib.mkOption {
-+      type = lib.types.str;
-       default = "";
+-    vt = mkOption {
+-      type = types.int;
++    vt = lib.mkOption {
++      type = lib.types.int;
+       default = 1;
        description = ''
-         Extra contents for rserver.conf.
+         The virtual console (tty) that greetd should use. This option also disables getty on that tty.
        '';
      };
  
--    rsessionExtraConfig = mkOption {
--      type = types.str;
-+    rsessionExtraConfig = lib.mkOption {
-+      type = lib.types.str;
-       default = "";
+-    restart = mkOption {
+-      type = types.bool;
++    restart = lib.mkOption {
++      type = lib.types.bool;
+       default = !(cfg.settings ? initial_session);
+-      defaultText = literalExpression "!(config.services.greetd.settings ? initial_session)";
++      defaultText = lib.literalExpression "!(config.services.greetd.settings ? initial_session)";
        description = ''
-         Extra contents for resssion.conf.
-@@ -61,7 +58,7 @@ in
+         Whether to restart greetd when it terminates (e.g. on failure).
+         This is usually desirable so a user can always log in, but should be disabled when using 'settings.initial_session' (autologin),
+@@ -57,15 +55,15 @@ in
+       '';
+     };
+   };
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
  
+-    services.greetd.settings.terminal.vt = mkDefault cfg.vt;
+-    services.greetd.settings.default_session.user = mkDefault "greeter";
++    services.greetd.settings.terminal.vt = lib.mkDefault cfg.vt;
++    services.greetd.settings.default_session.user = lib.mkDefault "greeter";
+ 
+     security.pam.services.greetd = {
+       allowNullPassword = true;
+       startSession = true;
+-      enableGnomeKeyring = mkDefault config.services.gnome.gnome-keyring.enable;
++      enableGnomeKeyring = lib.mkDefault config.services.gnome.gnome-keyring.enable;
+     };
+ 
+     # This prevents nixos-rebuild from killing greetd by activating getty again
+@@ -95,7 +93,7 @@ in
+       serviceConfig = {
+         ExecStart = "${pkgs.greetd.greetd}/bin/greetd --config ${settingsFormat.generate "greetd.toml" cfg.settings}";
+ 
+-        Restart = mkIf cfg.restart "on-success";
++        Restart = lib.mkIf cfg.restart "on-success";
+ 
+         # Defaults from greetd upstream configuration
+         IgnoreSIGPIPE = false;
+@@ -128,5 +126,5 @@ in
+     users.groups.greeter = { };
    };
  
--  config = mkIf cfg.enable
-+  config = lib.mkIf cfg.enable
-     {
-       systemd.services.rstudio-server = {
-         description = "Rstudio server";
+-  meta.maintainers = with maintainers; [ queezle ];
++  meta.maintainers = with lib.maintainers; [ queezle ];
+ }

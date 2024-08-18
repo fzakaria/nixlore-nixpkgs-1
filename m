@@ -1,17 +1,15 @@
-From: "Vladimir-csp" <Vladimir-csp@users.noreply.github.com>
+From: "drupol" <drupol@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] nixos/uwsm: init
-Date: Sun, 18 Aug 2024 20:52:43 +0000
-Message-ID: <335625.c2295386651@nixpkgs.nixlore.dev>
-In-Reply-To: <335625@nixpkgs.nixlore.dev>
-References: <335625@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] python312Packages.aiowithings: 3.0.2 -> 3.0.3
+Date: Sun, 18 Aug 2024 20:53:46 +0000
+Message-ID: <335630.merged.1724014426@nixpkgs.nixlore.dev>
+In-Reply-To: <335630@nixpkgs.nixlore.dev>
+References: <335630@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335625#issuecomment-2295386651
-X-GitHub-Login: Vladimir-csp
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335630
+X-GitHub-Login: drupol
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> UWSM could read from a config file in /etc
-
-What should be in this config? Extra items on top of `$XDG_DATA_DIRS`?
+Merged into master as e00cce55eb88915e387858e29d8b107bf69bc553.

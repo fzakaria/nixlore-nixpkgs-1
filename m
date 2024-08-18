@@ -1,146 +1,172 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 077/100] nixos/services.bepasty: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:19:31 +0000
-Message-ID: <335618.patch.02617d5a2a05@nixpkgs.nixlore.dev>
+Subject: [PATCH 078/100] nixos/services.calibre-server: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:19:32 +0000
+Message-ID: <335618.patch.5e8ed975efe2@nixpkgs.nixlore.dev>
 In-Reply-To: <335618@nixpkgs.nixlore.dev>
 References: <335618@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/02617d5a2a0512d47c7d742f4fe58bafe272daca
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335618/commits/5e8ed975efe26ea5273cbf2341d64ae98522a715
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/bepasty.nix | 44 ++++++++++++-------------
- 1 file changed, 21 insertions(+), 23 deletions(-)
+ .../modules/services/misc/calibre-server.nix  | 53 +++++++++----------
+ 1 file changed, 25 insertions(+), 28 deletions(-)
 
-diff --git a/nixos/modules/services/misc/bepasty.nix b/nixos/modules/services/misc/bepasty.nix
-index fad4827c6650..76e85a91317c 100644
---- a/nixos/modules/services/misc/bepasty.nix
-+++ b/nixos/modules/services/misc/bepasty.nix
-@@ -1,6 +1,4 @@
+diff --git a/nixos/modules/services/misc/calibre-server.nix b/nixos/modules/services/misc/calibre-server.nix
+index 8e2ce2909239..5fa3c11a48aa 100644
+--- a/nixos/modules/services/misc/calibre-server.nix
++++ b/nixos/modules/services/misc/calibre-server.nix
+@@ -1,7 +1,4 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
+-
  let
-   gunicorn = pkgs.python3Packages.gunicorn;
-   bepasty = pkgs.bepasty;
-@@ -13,20 +11,20 @@ let
+ 
+   cfg = config.services.calibre-server;
+@@ -9,21 +6,21 @@ let
+   documentationLink = "https://manual.calibre-ebook.com";
+   generatedDocumentationLink = documentationLink + "/generated/en/calibre-server.html";
+ 
+-  execFlags = (concatStringsSep " "
+-    (mapAttrsToList (k: v: "${k} ${toString v}") (filterAttrs (name: value: value != null) {
++  execFlags = (lib.concatStringsSep " "
++    (lib.mapAttrsToList (k: v: "${k} ${toString v}") (lib.filterAttrs (name: value: value != null) {
+       "--listen-on" = cfg.host;
+       "--port" = cfg.port;
+       "--auth-mode" = cfg.auth.mode;
+       "--userdb" = cfg.auth.userDb;
+-    }) ++ [(optionalString (cfg.auth.enable == true) "--enable-auth")])
++    }) ++ [(lib.optionalString (cfg.auth.enable == true) "--enable-auth")])
+   );
  in
+ 
  {
-   options.services.bepasty = {
--    enable = mkEnableOption "bepasty, a binary pastebin server";
-+    enable = lib.mkEnableOption "bepasty, a binary pastebin server";
+   imports = [
+-    (mkChangedOptionModule [ "services" "calibre-server" "libraryDir" ] [ "services" "calibre-server" "libraries" ]
++    (lib.mkChangedOptionModule [ "services" "calibre-server" "libraryDir" ] [ "services" "calibre-server" "libraries" ]
+       (config:
+-        let libraryDir = getAttrFromPath [ "services" "calibre-server" "libraryDir" ] config;
++        let libraryDir = lib.getAttrFromPath [ "services" "calibre-server" "libraryDir" ] config;
+         in [ libraryDir ]
+       )
+     )
+@@ -32,11 +29,11 @@ in
+   options = {
+     services.calibre-server = {
  
--    servers = mkOption {
-+    servers = lib.mkOption {
-       default = {};
-       description = ''
-         configure a number of bepasty servers which will be started with
-         gunicorn.
+-      enable = mkEnableOption "calibre-server (e-book software)";
++      enable = lib.mkEnableOption "calibre-server (e-book software)";
+       package = lib.mkPackageOption pkgs "calibre" { };
+ 
+-      libraries = mkOption {
+-        type = types.listOf types.path;
++      libraries = lib.mkOption {
++        type = lib.types.listOf lib.types.path;
+         default = [ "/var/lib/calibre-server" ];
+         description = ''
+           Make sure each library path is initialized before service startup.
+@@ -45,20 +42,20 @@ in
          '';
--      type = with types ; attrsOf (submodule ({ config, ... } : {
-+      type = with lib.types ; attrsOf (submodule ({ config, ... } : {
+       };
  
-         options = {
+-      user = mkOption {
+-        type = types.str;
++      user = lib.mkOption {
++        type = lib.types.str;
+         default = "calibre-server";
+         description = "The user under which calibre-server runs.";
+       };
  
--          bind = mkOption {
--            type = types.str;
-+          bind = lib.mkOption {
-+            type = lib.types.str;
-             description = ''
-               Bind address to be used for this server.
-               '';
-@@ -34,16 +32,16 @@ in
-             default = "127.0.0.1:8000";
-           };
+-      group = mkOption {
+-        type = types.str;
++      group = lib.mkOption {
++        type = lib.types.str;
+         default = "calibre-server";
+         description = "The group under which calibre-server runs.";
+       };
  
--          dataDir = mkOption {
--            type = types.str;
-+          dataDir = lib.mkOption {
-+            type = lib.types.str;
-             description = ''
-               Path to the directory where the pastes will be saved to
-               '';
-             default = default_home+"/data";
-           };
+-      host = mkOption {
+-        type = types.str;
++      host = lib.mkOption {
++        type = lib.types.str;
+         default = "0.0.0.0";
+         example = "::1";
+         description = ''
+@@ -67,9 +64,9 @@ in
+         '';
+       };
  
--          defaultPermissions = mkOption {
--            type = types.str;
-+          defaultPermissions = lib.mkOption {
-+            type = lib.types.str;
-             description = ''
-               default permissions for all unauthenticated accesses.
-               '';
-@@ -51,8 +49,8 @@ in
-             default = "read";
-           };
+-      port = mkOption {
++      port = lib.mkOption {
+         default = 8080;
+-        type = types.port;
++        type = lib.types.port;
+         description = ''
+           The port on which to listen for connections.
+           See the [calibre-server documentation](${generatedDocumentationLink}#cmdoption-calibre-server-port) for details.
+@@ -77,8 +74,8 @@ in
+       };
  
--          extraConfig = mkOption {
--            type = types.lines;
-+          extraConfig = lib.mkOption {
-+            type = lib.types.lines;
-             description = ''
-               Extra configuration for bepasty server to be appended on the
-               configuration.
-@@ -68,8 +66,8 @@ in
-               '';
-           };
- 
--          secretKey = mkOption {
--            type = types.str;
-+          secretKey = lib.mkOption {
-+            type = lib.types.str;
-             description = ''
-               server secret for safe session cookies, must be set.
- 
-@@ -81,8 +79,8 @@ in
-             default = "";
-           };
- 
--          secretKeyFile = mkOption {
--            type = types.nullOr types.str;
-+          secretKeyFile = lib.mkOption {
-+            type = lib.types.nullOr lib.types.str;
-             default = null;
-             description = ''
-               A file that contains the server secret for safe session cookies, must be set.
-@@ -94,8 +92,8 @@ in
-               '';
-           };
- 
--          workDir = mkOption {
--            type = types.str;
-+          workDir = lib.mkOption {
-+            type = lib.types.str;
-             description = ''
-               Path to the working directory (used for config and pidfile).
-               Defaults to the users home directory.
-@@ -105,7 +103,7 @@ in
- 
+       auth = {
+-        enable = mkOption {
+-          type = types.bool;
++        enable = lib.mkOption {
++          type = lib.types.bool;
+           default = false;
+           description = ''
+             Password based authentication to access the server.
+@@ -86,8 +83,8 @@ in
+           '';
          };
-         config = {
--          secretKeyFile = mkDefault (
-+          secretKeyFile = lib.mkDefault (
-             if config.secretKey != ""
-             then toString (pkgs.writeTextFile {
-               name = "bepasty-secret-key";
-@@ -118,13 +116,13 @@ in
+ 
+-        mode = mkOption {
+-          type = types.enum [ "auto" "basic" "digest" ];
++        mode = lib.mkOption {
++          type = lib.types.enum [ "auto" "basic" "digest" ];
+           default = "auto";
+           description = ''
+             Choose the type of authentication used.
+@@ -96,9 +93,9 @@ in
+           '';
+         };
+ 
+-        userDb = mkOption {
++        userDb = lib.mkOption {
+           default = null;
+-          type = types.nullOr types.path;
++          type = lib.types.nullOr lib.types.path;
+           description = ''
+             Choose users database file to use for authentication.
+             Make sure users database file is initialized before service startup.
+@@ -109,7 +106,7 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
  
-     environment.systemPackages = [ bepasty ];
+     systemd.services.calibre-server = {
+       description = "Calibre Server";
+@@ -125,7 +122,7 @@ in
  
-     # creates gunicorn systemd service for each configured server
--    systemd.services = mapAttrs' (name: server:
--      nameValuePair ("bepasty-server-${name}-gunicorn")
-+    systemd.services = lib.mapAttrs' (name: server:
-+      lib.nameValuePair ("bepasty-server-${name}-gunicorn")
-         ({
-           description = "Bepasty Server ${name}";
-           wantedBy = [ "multi-user.target" ];
+     environment.systemPackages = [ pkgs.calibre ];
+ 
+-    users.users = optionalAttrs (cfg.user == "calibre-server") {
++    users.users = lib.optionalAttrs (cfg.user == "calibre-server") {
+       calibre-server = {
+         home = "/var/lib/calibre-server";
+         createHome = true;
+@@ -134,7 +131,7 @@ in
+       };
+     };
+ 
+-    users.groups = optionalAttrs (cfg.group == "calibre-server") {
++    users.groups = lib.optionalAttrs (cfg.group == "calibre-server") {
+       calibre-server = {
+         gid = config.ids.gids.calibre-server;
+       };

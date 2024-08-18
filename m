@@ -1,18 +1,30 @@
-From: "GaetanLepage" <GaetanLepage@users.noreply.github.com>
+From: "risicle" <risicle@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] vimPlugins.helpview-nvim: init at 2024-08-12
-Date: Sun, 18 Aug 2024 21:46:04 +0000
-Message-ID: <334208.c2295406051@nixpkgs.nixlore.dev>
-In-Reply-To: <334208@nixpkgs.nixlore.dev>
-References: <334208@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] kata-runtime: init at 3.7.0
+Date: Sun, 18 Aug 2024 21:47:12 +0000
+Message-ID: <334274.rc1721068849@nixpkgs.nixlore.dev>
+In-Reply-To: <334274.patch.4a8caa04a807@nixpkgs.nixlore.dev>
+References: <334274@nixpkgs.nixlore.dev> <334274.patch.4a8caa04a807@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334208#issuecomment-2295406051
-X-GitHub-Login: GaetanLepage
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334274#discussion_r1721068849
+X-GitHub-Login: risicle
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> it's using nvim-treesitter here https://github.com/OXY2DEV/helpview.nvim/blob/c5e6446135a2ef9790f543d21a2b4aff68b6a020/ftplugin/help.lua#L4 but seems like it can fallback just fine. vimdoc is builtins in latest neovim https://github.com/neovim/neovim/blob/master/cmake.deps/deps.txt so it's not necessary.
+> diff --git a/pkgs/by-name/ka/kata-runtime/package.nix b/pkgs/by-name/ka/kata-runtime/package.nix
+> @@ -0,0 +1,118 @@
+> [...]
+> +    homepage = "https://github.com/kata-containers/kata-containers";
+> +    changelog = "https://github.com/kata-containers/kata-containers/releases/tag/${version}";
+> +    license = lib.licenses.asl20;
+> +    maintainers = with lib.maintainers; [ thomasjm ];
+> +    platforms = [
+> +      "x86_64-linux"
+> +      "aarch64-linux"
+> +    ];
 
-Ok thanks !
-Let's not have it then.
+```suggestion
+    ];
+    sourceProvenance = with lib.sourceTypes; [ binaryNativeCode ];
+```

@@ -1,17 +1,17 @@
-From: "ulrikstrid" <ulrikstrid@users.noreply.github.com>
+From: "NickCao" <NickCao@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] nixos/streamcontroller: init, streamcontroller: init at 1.5.0-beta.6-unstable-2024-08-13, pythonPackages.usb-monitor: init at 1.21
-Date: Sun, 18 Aug 2024 13:45:29 +0000
-Message-ID: <335545.c2295269408@nixpkgs.nixlore.dev>
-In-Reply-To: <335545@nixpkgs.nixlore.dev>
-References: <335545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] screego: 1.10.3 -> 1.10.4
+Date: Sun, 18 Aug 2024 13:48:42 +0000
+Message-ID: <335150.r2244318872@nixpkgs.nixlore.dev>
+In-Reply-To: <335150@nixpkgs.nixlore.dev>
+References: <335150@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335545#issuecomment-2295269408
-X-GitHub-Login: ulrikstrid
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335150#pullrequestreview-2244318872
+X-GitHub-Login: NickCao
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I packaged streamcomtroller here: https://github.com/nixpkgs-friendly/nixpkgs-friendly-overlay/tree/master/pkgs%2Fmisc%2Fstream-controller
+Approved.
 
-It has packaging of plugins with a update script as well. I can look closer att this PR tomorrow.
+Reviewed-by: NickCao <NickCao@users.noreply.github.com>

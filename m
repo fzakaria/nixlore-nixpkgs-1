@@ -1,93 +1,119 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 015/100] nixos/environment: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:15:30 +0000
-Message-ID: <335603.patch.21d7a61b1ad0@nixpkgs.nixlore.dev>
+Subject: [PATCH 016/100] nixos/environment.paths: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:15:31 +0000
+Message-ID: <335603.patch.d6666338463e@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/21d7a61b1ad02a75f382486f64d5a06562626eff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/d6666338463e9c33c741b93d076dc6d915a2cecf
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/system-environment.nix | 25 +++++++++------------
- 1 file changed, 11 insertions(+), 14 deletions(-)
+ nixos/modules/config/system-path.nix | 36 +++++++++++++---------------
+ 1 file changed, 16 insertions(+), 20 deletions(-)
 
-diff --git a/nixos/modules/config/system-environment.nix b/nixos/modules/config/system-environment.nix
-index 3fd4ac730ab9..ef49701fb492 100644
---- a/nixos/modules/config/system-environment.nix
-+++ b/nixos/modules/config/system-environment.nix
-@@ -1,9 +1,6 @@
- # This module defines a system-wide environment that will be
- # initialised by pam_env (that is, not only in shells).
- { config, lib, options, pkgs, ... }:
+diff --git a/nixos/modules/config/system-path.nix b/nixos/modules/config/system-path.nix
+index 83353761b7b8..6757078dbd9f 100644
+--- a/nixos/modules/config/system-path.nix
++++ b/nixos/modules/config/system-path.nix
+@@ -1,13 +1,9 @@
+ # This module defines the packages that appear in
+ # /run/current-system/sw.
+-
+ { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
  
-   cfg = config.environment;
-@@ -14,7 +11,7 @@ in
+-  requiredPackages = map (pkg: setPrio ((pkg.meta.priority or lib.meta.defaultPriority) + 3) pkg)
++  requiredPackages = map (pkg: lib.setPrio ((pkg.meta.priority or lib.meta.defaultPriority) + 3) pkg)
+     [ pkgs.acl
+       pkgs.attr
+       pkgs.bashInteractive # bash with ncurses support
+@@ -48,9 +44,9 @@ let
+     ];
+   defaultPackages =
+     map
+-      (n: let pkg = pkgs.${n}; in setPrio ((pkg.meta.priority or lib.meta.defaultPriority) + 3) pkg)
++      (n: let pkg = pkgs.${n};in lib.setPrio ((pkg.meta.priority or lib.meta.defaultPriority) + 3) pkg)
+       defaultPackageNames;
+-  defaultPackagesText = "[ ${concatMapStringsSep " " (n: "pkgs.${n}") defaultPackageNames } ]";
++  defaultPackagesText = "[ ${lib.concatMapStringsSep " " (n: "pkgs.${n}") defaultPackageNames } ]";
  
-   options = {
+ in
  
--    environment.sessionVariables = mkOption {
-+    environment.sessionVariables = lib.mkOption {
-       default = {};
-       description = ''
-         A set of environment variables used in the global environment.
-@@ -35,8 +32,8 @@ in
-       inherit (options.environment.variables) type apply;
-     };
+@@ -59,10 +55,10 @@ in
  
--    environment.profileRelativeSessionVariables = mkOption {
--      type = types.attrsOf (types.listOf types.str);
-+    environment.profileRelativeSessionVariables = lib.mkOption {
-+      type = lib.types.attrsOf (lib.types.listOf lib.types.str);
-       example = { PATH = [ "/bin" ]; MANPATH = [ "/man" "/share/man" ]; };
-       description = ''
-         Attribute set of environment variable used in the global
-@@ -63,8 +60,8 @@ in
-   config = {
-     environment.etc."pam/environment".text = let
-       suffixedVariables =
--        flip mapAttrs cfg.profileRelativeSessionVariables (envVar: suffixes:
--          flip concatMap cfg.profiles (profile:
-+        lib.flip lib.mapAttrs cfg.profileRelativeSessionVariables (envVar: suffixes:
-+          lib.flip lib.concatMap cfg.profiles (profile:
-             map (suffix: "${profile}${suffix}") suffixes
-           )
-         );
-@@ -72,15 +69,15 @@ in
-       # We're trying to use the same syntax for PAM variables and env variables.
-       # That means we need to map the env variables that people might use to their
-       # equivalent PAM variable.
--      replaceEnvVars = replaceStrings ["$HOME" "$USER"] ["@{HOME}" "@{PAM_USER}"];
-+      replaceEnvVars = lib.replaceStrings ["$HOME" "$USER"] ["@{HOME}" "@{PAM_USER}"];
+     environment = {
  
-       pamVariable = n: v:
--        ''${n}   DEFAULT="${concatStringsSep ":" (map replaceEnvVars (toList v))}"'';
-+        ''${n}   DEFAULT="${lib.concatStringsSep ":" (map replaceEnvVars (lib.toList v))}"'';
+-      systemPackages = mkOption {
+-        type = types.listOf types.package;
++      systemPackages = lib.mkOption {
++        type = lib.types.listOf lib.types.package;
+         default = [];
+-        example = literalExpression "[ pkgs.firefox pkgs.thunderbird ]";
++        example = lib.literalExpression "[ pkgs.firefox pkgs.thunderbird ]";
+         description = ''
+           The set of packages that appear in
+           /run/current-system/sw.  These packages are
+@@ -74,10 +70,10 @@ in
+         '';
+       };
  
-       pamVariables =
--        concatStringsSep "\n"
--        (mapAttrsToList pamVariable
--        (zipAttrsWith (n: concatLists)
-+        lib.concatStringsSep "\n"
-+        (lib.mapAttrsToList pamVariable
-+        (lib.zipAttrsWith (n: lib.concatLists)
-           [
-             # Make sure security wrappers are prioritized without polluting
-             # shell environments with an extra entry. Sessions which depend on
-@@ -89,7 +86,7 @@ in
-             # environment from a shell.
-             { PATH = [ config.security.wrapperDir ]; }
+-      defaultPackages = mkOption {
+-        type = types.listOf types.package;
++      defaultPackages = lib.mkOption {
++        type = lib.types.listOf lib.types.package;
+         default = defaultPackages;
+-        defaultText = literalMD ''
++        defaultText = lib.literalMD ''
+           these packages, with their `meta.priority` numerically increased
+           (thus lowering their installation priority):
  
--            (mapAttrs (n: toList) cfg.sessionVariables)
-+            (lib.mapAttrs (n: lib.toList) cfg.sessionVariables)
-             suffixedVariables
-           ]));
-     in ''
+@@ -97,8 +93,8 @@ in
+         '';
+       };
+ 
+-      pathsToLink = mkOption {
+-        type = types.listOf types.str;
++      pathsToLink = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         # Note: We need `/lib' to be among `pathsToLink' for NSS modules
+         # to work.
+         default = [];
+@@ -106,8 +102,8 @@ in
+         description = "List of directories to be symlinked in {file}`/run/current-system/sw`.";
+       };
+ 
+-      extraOutputsToInstall = mkOption {
+-        type = types.listOf types.str;
++      extraOutputsToInstall = lib.mkOption {
++        type = lib.types.listOf lib.types.str;
+         default = [ ];
+         example = [ "dev" "info" ];
+         description = ''
+@@ -119,8 +115,8 @@ in
+         '';
+       };
+ 
+-      extraSetup = mkOption {
+-        type = types.lines;
++      extraSetup = lib.mkOption {
++        type = lib.types.lines;
+         default = "";
+         description = "Shell fragments to be run after the system environment has been created. This should only be used for things that need to modify the internals of the environment, e.g. generating MIME caches. The environment being built can be accessed at $out.";
+       };
+@@ -129,7 +125,7 @@ in
+ 
+     system = {
+ 
+-      path = mkOption {
++      path = lib.mkOption {
+         internal = true;
+         description = ''
+           The packages you want in the boot environment.

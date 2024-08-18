@@ -1,15 +1,15 @@
-From: "smancill" <smancill@users.noreply.github.com>
+From: "donovanglover" <donovanglover@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] circt: 1.80.1 -> 1.81.1
-Date: Sun, 18 Aug 2024 01:40:40 +0000
-Message-ID: <334841.merged.1723945240@nixpkgs.nixlore.dev>
-In-Reply-To: <334841@nixpkgs.nixlore.dev>
-References: <334841@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] xlsxgrep: 0.0.23 -> 0.0.29
+Date: Sun, 18 Aug 2024 03:15:46 +0000
+Message-ID: <335019.merged.1723950946@nixpkgs.nixlore.dev>
+In-Reply-To: <335019@nixpkgs.nixlore.dev>
+References: <335019@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/334841
-X-GitHub-Login: smancill
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335019
+X-GitHub-Login: donovanglover
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 445718104cab5ad08cf095c7c875f784fc72a590.
+Merged into master as 86e6400bad1698c548856ce98df865daac4586e2.

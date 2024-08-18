@@ -1,15 +1,17 @@
-From: "robert-elles" <robert-elles@users.noreply.github.com>
+From: "bjornfor" <bjornfor@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build/launch failure: jcm-deepfilternet (easyeffects plugin)
-Date: Sun, 18 Aug 2024 10:04:26 +0000
-Message-ID: <335551.c2295204082@nixpkgs.nixlore.dev>
-In-Reply-To: <335551@nixpkgs.nixlore.dev>
-References: <335551@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] avrdude: add libusb-compat-0_1 dependency
+Date: Sun, 18 Aug 2024 10:19:51 +0000
+Message-ID: <335354.r2244274914@nixpkgs.nixlore.dev>
+In-Reply-To: <335354@nixpkgs.nixlore.dev>
+References: <335354@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335551#issuecomment-2295204082
-X-GitHub-Login: robert-elles
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335354#pullrequestreview-2244274914
+X-GitHub-Login: bjornfor
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-I experience the same issue
+Approved.
+
+Reviewed-by: bjornfor <bjornfor@users.noreply.github.com>

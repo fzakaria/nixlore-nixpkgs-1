@@ -1,85 +1,93 @@
-From: "Pol Dellaiera" <pol.dellaiera@protonmail.com>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 081/100] python3Packages.duckduckgo-search: use `orjson` and `curl-cffi`
+Subject: [PATCH 01/44] nixos/security.pki: remove `with lib;`
 Date: Sun, 18 Aug 2024 17:17:56 +0000
-Message-ID: <335646.patch.e5ae056e83e3@nixpkgs.nixlore.dev>
-In-Reply-To: <335646@nixpkgs.nixlore.dev>
-References: <335646@nixpkgs.nixlore.dev>
+Message-ID: <335647.patch.8d0fd7394626@nixpkgs.nixlore.dev>
+In-Reply-To: <335647@nixpkgs.nixlore.dev>
+References: <335647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646/commits/e5ae056e83e37ad17cadc246ada035e037dbb2a7
-X-GitHub-Login: aymanbagabas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647/commits/8d0fd739462685a1e9a1081c1c9778bd6b17e55c
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 715b4dadb6a011ddd594710b5e6d4ed429542d5b)
-
-Reason: chromadb and duckduckgo-search, both of which are a dependency of open-webui are dependent on different versions of orjson
 ---
- .../duckduckgo-search/default.nix             | 40 ++-----------------
- 1 file changed, 4 insertions(+), 36 deletions(-)
+ nixos/modules/security/ca.nix | 25 +++++++++++--------------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/pkgs/development/python-modules/duckduckgo-search/default.nix b/pkgs/development/python-modules/duckduckgo-search/default.nix
-index a06c16586b0a..c97b3fc9c551 100644
---- a/pkgs/development/python-modules/duckduckgo-search/default.nix
-+++ b/pkgs/development/python-modules/duckduckgo-search/default.nix
-@@ -8,42 +8,10 @@
-   orjson,
-   curl-cffi,
- 
--  # To build orjson
--  rustPlatform,
+diff --git a/nixos/modules/security/ca.nix b/nixos/modules/security/ca.nix
+index 76c1010f4199..9e5ad9fcf3a8 100644
+--- a/nixos/modules/security/ca.nix
++++ b/nixos/modules/security/ca.nix
+@@ -1,7 +1,4 @@
+ { config, lib, pkgs, ... }:
 -
-   # Optional dependencies
-   lxml,
- }:
--let
--  curl-cffi_0_7_0 = curl-cffi.overrideAttrs (
--    final: old: {
--      version = "0.7.0b4";
--      src = fetchFromGitHub {
--        owner = "yifeikong";
--        repo = "curl_cffi";
--        rev = "v${final.version}";
--        hash = "sha256-txrJNUzswAPeH4Iazn0iKJI0Rqk0HHRoDrtTfDHKMoo=";
--      };
--    }
--  );
+-with lib;
+-
+ let
  
--  orjson_3_10_3 = orjson.overrideAttrs (
--    final: old: {
--      version = "3.10.3";
--      src = fetchFromGitHub {
--        owner = "ijl";
--        repo = "orjson";
--        rev = "refs/tags/${final.version}";
--        hash = "sha256-bK6wA8P/IXEbiuJAx7psd0nUUKjR1jX4scFfJr1MBAk=";
--      };
--      cargoDeps = rustPlatform.fetchCargoTarball {
--        inherit (final) src;
--        name = "${old.pname}-${final.version}";
--        hash = "sha256-ilGq+/gPSuNwURUWy2ZxInzmUv+PxYMxd8esxrMpr2o=";
--      };
--    }
--  );
--in
- buildPythonPackage rec {
-   pname = "duckduckgo-search";
-   version = "v5.3.1";
-@@ -58,12 +26,12 @@ buildPythonPackage rec {
-     hash = "sha256-T7rlB3dU7y+HbHr1Ss9KkejlXFORhnv9Va7cFTRtfQU=";
+   cfg = config.security.pki;
+@@ -19,12 +16,12 @@ in
+ {
+ 
+   options = {
+-    security.pki.installCACerts = mkEnableOption "installing CA certificates to the system" // {
++    security.pki.installCACerts = lib.mkEnableOption "installing CA certificates to the system" // {
+       default = true;
+       internal = true;
+     };
+ 
+-    security.pki.useCompatibleBundle = mkEnableOption ''
++    security.pki.useCompatibleBundle = lib.mkEnableOption ''
+       usage of a compatibility bundle.
+ 
+       Such a bundle consists exclusively of `BEGIN CERTIFICATE` and no `BEGIN TRUSTED CERTIFICATE`,
+@@ -36,10 +33,10 @@ in
+       certificates themselves. This can have security consequences depending on your usecases
+     '';
+ 
+-    security.pki.certificateFiles = mkOption {
+-      type = types.listOf types.path;
++    security.pki.certificateFiles = lib.mkOption {
++      type = lib.types.listOf lib.types.path;
+       default = [];
+-      example = literalExpression ''[ "''${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt" ]'';
++      example = lib.literalExpression ''[ "''${pkgs.cacert}/etc/ssl/certs/ca-bundle.crt" ]'';
+       description = ''
+         A list of files containing trusted root certificates in PEM
+         format. These are concatenated to form
+@@ -49,10 +46,10 @@ in
+       '';
+     };
+ 
+-    security.pki.certificates = mkOption {
+-      type = types.listOf types.str;
++    security.pki.certificates = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [];
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         [ '''
+             NixOS.org
+             =========
+@@ -69,8 +66,8 @@ in
+       '';
+     };
+ 
+-    security.pki.caCertificateBlacklist = mkOption {
+-      type = types.listOf types.str;
++    security.pki.caCertificateBlacklist = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [];
+       example = [
+         "WoSign" "WoSign China"
+@@ -87,7 +84,7 @@ in
+ 
    };
  
--  nativeBuildInputs = [ setuptools ];
-+  build-system = [ setuptools ];
+-  config = mkIf cfg.installCACerts {
++  config = lib.mkIf cfg.installCACerts {
  
--  propagatedBuildInputs = [
-+  dependencies = [
-     click
--    orjson_3_10_3
--    curl-cffi_0_7_0
-+    curl-cffi
-+    orjson
-   ];
- 
-   passthru.optional-dependencies = {
+     # NixOS canonical location + Debian/Ubuntu/Arch/Gentoo compatibility.
+     environment.etc."ssl/certs/ca-certificates.crt".source = caBundle;

@@ -1,36 +1,23 @@
-From: "R. Ryantm" <ryantm-bot@ryantm.com>
+From: "timschumi" <timschumi@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] libretro.mupen64plus: unstable-2024-07-19 -> unstable-2024-08-13
-Date: Sun, 18 Aug 2024 08:39:20 +0000
-Message-ID: <335547.patch.967457901951@nixpkgs.nixlore.dev>
-In-Reply-To: <335547@nixpkgs.nixlore.dev>
-References: <335547@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] gpu-screen-recorder: unstable-2024-07-05 -> 4.1.2
+Date: Sun, 18 Aug 2024 08:40:50 +0000
+Message-ID: <335546.rc1720925712@nixpkgs.nixlore.dev>
+In-Reply-To: <335546.patch.6a565a077f6b@nixpkgs.nixlore.dev>
+References: <335546@nixpkgs.nixlore.dev> <335546.patch.6a565a077f6b@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335547/commits/9674579019512975587820fea0ada9c8b30099e0
-X-GitHub-Login: r-ryantm
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335546#discussion_r1720925712
+X-GitHub-Login: timschumi
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/emulators/retroarch/hashes.json | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
+> diff --git a/nixos/modules/programs/gpu-screen-recorder.nix b/nixos/modules/programs/gpu-screen-recorder.nix
+> @@ -34,6 +34,8 @@ in {
+>        capabilities = "cap_sys_nice+ep";
+>        source = "${package}/bin/gpu-screen-recorder";
+>      };
+> +
+> +    environment.etc."modprobe.d/gsr-nvidia.conf".source = "${package}/lib/modprobe.d/gsr-nvidia.conf";
 
-diff --git a/pkgs/applications/emulators/retroarch/hashes.json b/pkgs/applications/emulators/retroarch/hashes.json
-index 0231400254ca..74c99f95b5a3 100644
---- a/pkgs/applications/emulators/retroarch/hashes.json
-+++ b/pkgs/applications/emulators/retroarch/hashes.json
-@@ -540,10 +540,10 @@
-         "src": {
-             "owner": "libretro",
-             "repo": "mupen64plus-libretro-nx",
--            "rev": "c7cd8edcd015ddcbd4a2e984573c9c1d1ddd0b6e",
--            "hash": "sha256-QSGPfl29darzo5p8TiJbSMvezYkfRxon/XiObh5PULY="
-+            "rev": "af797557b0e6d339d047b43f73d0ade021da1637",
-+            "hash": "sha256-P/AqgijQ8rHTMM3X/9ZjDG5/1NGS51dZYlLy4cEYbng="
-         },
--        "version": "unstable-2024-07-19"
-+        "version": "unstable-2024-08-13"
-     },
-     "neocd": {
-         "fetcher": "fetchFromGitHub",
+I just need a confirmation here, it seems like nixpkgs makes no attempt to automatically link any files from a packages `lib/modprobe.d` and `etc/modprobe.d` to the systems `/run/modprobe.d` or `/etc/modprobe.d`, correct?

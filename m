@@ -1,60 +1,51 @@
 From: "DontEatOreo" <57304299+DontEatOreo@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 3/5] karabiner-elements: simplify updateScript
-Date: Sun, 18 Aug 2024 22:55:37 +0000
-Message-ID: <335700.patch.b941404ab94f@nixpkgs.nixlore.dev>
+Subject: [PATCH 4/5] karabiner-elements: switch to finalAttrs pattern
+Date: Sun, 18 Aug 2024 22:55:38 +0000
+Message-ID: <335700.patch.e5aa8e21821e@nixpkgs.nixlore.dev>
 In-Reply-To: <335700@nixpkgs.nixlore.dev>
 References: <335700@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335700/commits/b941404ab94f4a96545957c2655caaf5b1ce591b
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335700/commits/e5aa8e21821e0591434db3ab6281569d86ebef30
 X-GitHub-Login: 4evy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../darwin/karabiner-elements/default.nix           |  3 ++-
- .../darwin/karabiner-elements/updater.sh            | 13 -------------
- 2 files changed, 2 insertions(+), 14 deletions(-)
- delete mode 100755 pkgs/os-specific/darwin/karabiner-elements/updater.sh
+ pkgs/os-specific/darwin/karabiner-elements/default.nix | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
 diff --git a/pkgs/os-specific/darwin/karabiner-elements/default.nix b/pkgs/os-specific/darwin/karabiner-elements/default.nix
-index 1d2d6834e0ed..d9c6360226dc 100644
+index d9c6360226dc..ac8eac4ab623 100644
 --- a/pkgs/os-specific/darwin/karabiner-elements/default.nix
 +++ b/pkgs/os-specific/darwin/karabiner-elements/default.nix
-@@ -5,6 +5,7 @@
-   cpio,
-   xar,
-   undmg,
-+  nix-update-script,
+@@ -8,12 +8,12 @@
+   nix-update-script,
  }:
  
- stdenv.mkDerivation rec {
-@@ -54,7 +55,7 @@ stdenv.mkDerivation rec {
-     cp "$out/Library/Application Support/org.pqrs/Karabiner-Elements/package-version" "$out/Library/Application Support/org.pqrs/Karabiner-Elements/version"
-   '';
+-stdenv.mkDerivation rec {
++stdenv.mkDerivation (finalAttrs: {
+   pname = "karabiner-elements";
+   version = "14.13.0";
  
--  passthru.updateScript = ./updater.sh;
-+  passthru.updateScript = nix-update-script { };
+   src = fetchurl {
+-    url = "https://github.com/pqrs-org/Karabiner-Elements/releases/download/v${version}/Karabiner-Elements-${version}.dmg";
++    url = "https://github.com/pqrs-org/Karabiner-Elements/releases/download/v${finalAttrs.version}/Karabiner-Elements-${finalAttrs.version}.dmg";
+     sha256 = "sha256-gmJwoht/Tfm5qMecmq1N6PSAIfWOqsvuHU8VDJY8bLw=";
+   };
+ 
+@@ -58,11 +58,11 @@ stdenv.mkDerivation rec {
+   passthru.updateScript = nix-update-script { };
  
    meta = {
-     changelog = "https://github.com/pqrs-org/Karabiner-Elements/releases/tag/v${version}";
-diff --git a/pkgs/os-specific/darwin/karabiner-elements/updater.sh b/pkgs/os-specific/darwin/karabiner-elements/updater.sh
-deleted file mode 100755
-index eb0dd7b9ce5c..000000000000
---- a/pkgs/os-specific/darwin/karabiner-elements/updater.sh
-+++ /dev/null
-@@ -1,13 +0,0 @@
--#!/usr/bin/env nix-shell
--#!nix-shell -I nixpkgs=./. -i bash -p curl jq common-updater-scripts
--set -eo pipefail
--
--new_version="$(curl -s  "https://api.github.com/repos/pqrs-org/Karabiner-Elements/releases/latest" | jq -r '.tag_name | ltrimstr("v")')"
--old_version="$(sed -nE 's/\s*version = "(.*)".*/\1/p' ./default.nix)"
--
--if [[ "$new_version" == "$old_version" ]]; then
--  echo "Already up to date!"
--  exit 0
--fi
--
--update-source-version karabiner-elements "${new_version}"
+-    changelog = "https://github.com/pqrs-org/Karabiner-Elements/releases/tag/v${version}";
++    changelog = "https://github.com/pqrs-org/Karabiner-Elements/releases/tag/v${finalAttrs.version}";
+     description = "Karabiner-Elements is a powerful utility for keyboard customization on macOS Ventura (13) or later";
+     homepage = "https://karabiner-elements.pqrs.org/";
+     license = lib.licenses.unlicense;
+     maintainers = [ ];
+     platforms = lib.platforms.darwin;
+   };
+-}
++})

@@ -1,355 +1,187 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 061/100] nixos/services._3proxy: remove `with lib;`
-Date: Sun, 18 Aug 2024 15:35:13 +0000
-Message-ID: <335631.patch.02bb53fbc36d@nixpkgs.nixlore.dev>
+Subject: [PATCH 062/100] nixos/services.adguardhome: remove `with lib;`
+Date: Sun, 18 Aug 2024 15:35:14 +0000
+Message-ID: <335631.patch.b1bbe81c8d63@nixpkgs.nixlore.dev>
 In-Reply-To: <335631@nixpkgs.nixlore.dev>
 References: <335631@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/02bb53fbc36d8f3bb9417b38f8e7bc39deba3ccc
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335631/commits/b1bbe81c8d630ba8a8a7198e7fba8f49bd0e8a64
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/networking/3proxy.nix | 139 +++++++++----------
- 1 file changed, 69 insertions(+), 70 deletions(-)
+ .../services/networking/adguardhome.nix       | 51 +++++++++----------
+ 1 file changed, 24 insertions(+), 27 deletions(-)
 
-diff --git a/nixos/modules/services/networking/3proxy.nix b/nixos/modules/services/networking/3proxy.nix
-index 865916f7aff5..03c67ed2f6f8 100644
---- a/nixos/modules/services/networking/3proxy.nix
-+++ b/nixos/modules/services/networking/3proxy.nix
-@@ -1,21 +1,20 @@
+diff --git a/nixos/modules/services/networking/adguardhome.nix b/nixos/modules/services/networking/adguardhome.nix
+index 5be3e0bea224..dab81ce18b29 100644
+--- a/nixos/modules/services/networking/adguardhome.nix
++++ b/nixos/modules/services/networking/adguardhome.nix
+@@ -1,12 +1,9 @@
  { config, lib, pkgs, ... }:
+-
 -with lib;
+-
  let
-   pkg = pkgs._3proxy;
-   cfg = config.services._3proxy;
--  optionalList = list: if list == [ ] then "*" else concatMapStringsSep "," toString list;
-+  optionalList = list: if list == [ ] then "*" else lib.concatMapStringsSep "," toString list;
+   cfg = config.services.adguardhome;
+   settingsFormat = pkgs.formats.yaml { };
+ 
+-  args = concatStringsSep " " ([
++  args = lib.concatStringsSep " " ([
+     "--no-check-update"
+     "--pidfile /run/AdGuardHome/AdGuardHome.pid"
+     "--work-dir /var/lib/AdGuardHome/"
+@@ -28,19 +25,19 @@ let
+       checkPhase = "${cfg.package}/bin/adguardhome -c $out --check-config";
+     });
  in {
-   options.services._3proxy = {
--    enable = mkEnableOption "3proxy";
--    confFile = mkOption {
--      type = types.path;
-+    enable = lib.mkEnableOption "3proxy";
-+    confFile = lib.mkOption {
-+      type = lib.types.path;
-       example = "/var/lib/3proxy/3proxy.conf";
+-  options.services.adguardhome = with types; {
+-    enable = mkEnableOption "AdGuard Home network-wide ad blocker";
++  options.services.adguardhome = with lib.types; {
++    enable = lib.mkEnableOption "AdGuard Home network-wide ad blocker";
+ 
+-    package = mkOption {
++    package = lib.mkOption {
+       type = package;
+       default = pkgs.adguardhome;
+-      defaultText = literalExpression "pkgs.adguardhome";
++      defaultText = lib.literalExpression "pkgs.adguardhome";
        description = ''
-         Ignore all other 3proxy options and load configuration from this file.
+         The package that runs adguardhome.
        '';
      };
--    usersFile = mkOption {
--      type = types.nullOr types.path;
-+    usersFile = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       default = null;
-       example = "/var/lib/3proxy/3proxy.passwd";
+ 
+-    openFirewall = mkOption {
++    openFirewall = lib.mkOption {
+       default = false;
+       type = bool;
        description = ''
-@@ -40,11 +39,11 @@ in {
-         Consult [documentation](https://github.com/z3APA3A/3proxy/wiki/How-To-%28incomplete%29#USERS) for more information.
+@@ -49,9 +46,9 @@ in {
        '';
      };
--    services = mkOption {
--      type = types.listOf (types.submodule {
-+    services = lib.mkOption {
-+      type = lib.types.listOf (lib.types.submodule {
-         options = {
--          type = mkOption {
--            type = types.enum [
-+          type = lib.mkOption {
-+            type = lib.types.enum [
-               "proxy"
-               "socks"
-               "pop3p"
-@@ -68,32 +67,32 @@ in {
-               - `"udppm"`: UDP portmapper.
-             '';
-           };
--          bindAddress = mkOption {
--            type = types.str;
-+          bindAddress = lib.mkOption {
-+            type = lib.types.str;
-             default = "[::]";
-             example = "127.0.0.1";
-             description = ''
-               Address used for service.
-             '';
-           };
--          bindPort = mkOption {
--            type = types.nullOr types.int;
-+          bindPort = lib.mkOption {
-+            type = lib.types.nullOr lib.types.int;
-             default = null;
-             example = 3128;
-             description = ''
-               Override default port used for service.
-             '';
-           };
--          maxConnections = mkOption {
--            type = types.int;
-+          maxConnections = lib.mkOption {
-+            type = lib.types.int;
-             default = 100;
-             example = 1000;
-             description = ''
-               Maximum number of simulationeous connections to this service.
-             '';
-           };
--          auth = mkOption {
--            type = types.listOf (types.enum [ "none" "iponly" "strong" ]);
-+          auth = lib.mkOption {
-+            type = lib.types.listOf (lib.types.enum [ "none" "iponly" "strong" ]);
-             example = [ "iponly" "strong" ];
-             description = ''
-               Authentication type. The following values are valid:
-@@ -122,11 +121,11 @@ in {
-               In this example strong username authentication is not required to access 192.168.0.0/16.
-             '';
-           };
--          acl = mkOption {
--            type = types.listOf (types.submodule {
-+          acl = lib.mkOption {
-+            type = lib.types.listOf (lib.types.submodule {
-               options = {
--                rule = mkOption {
--                  type = types.enum [ "allow" "deny" ];
-+                rule = lib.mkOption {
-+                  type = lib.types.enum [ "allow" "deny" ];
-                   example = "allow";
-                   description = ''
-                     ACL rule. The following values are valid:
-@@ -135,24 +134,24 @@ in {
-                     - `"deny"`: connections not allowed.
-                   '';
-                 };
--                users = mkOption {
--                  type = types.listOf types.str;
-+                users = lib.mkOption {
-+                  type = lib.types.listOf lib.types.str;
-                   default = [ ];
-                   example = [ "user1" "user2" "user3" ];
-                   description = ''
-                     List of users, use empty list for any.
-                   '';
-                 };
--                sources = mkOption {
--                  type = types.listOf types.str;
-+                sources = lib.mkOption {
-+                  type = lib.types.listOf lib.types.str;
-                   default = [ ];
-                   example = [ "127.0.0.1" "192.168.1.0/24" ];
-                   description = ''
-                     List of source IP range, use empty list for any.
-                   '';
-                 };
--                targets = mkOption {
--                  type = types.listOf types.str;
-+                targets = lib.mkOption {
-+                  type = lib.types.listOf lib.types.str;
-                   default = [ ];
-                   example = [ "127.0.0.1" "192.168.1.0/24" ];
-                   description = ''
-@@ -162,8 +161,8 @@ in {
-                     Hostname is only checked if hostname presents in request.
-                   '';
-                 };
--                targetPorts = mkOption {
--                  type = types.listOf types.int;
-+                targetPorts = lib.mkOption {
-+                  type = lib.types.listOf lib.types.int;
-                   default = [ ];
-                   example = [ 80 443 ];
-                   description = ''
-@@ -173,7 +172,7 @@ in {
-               };
-             });
-             default = [ ];
--            example = literalExpression ''
-+            example = lib.literalExpression ''
-               [
-                 {
-                   rule = "allow";
-@@ -192,8 +191,8 @@ in {
-               Use this option to limit user access to resources.
-             '';
-           };
--          extraArguments = mkOption {
--            type = types.nullOr types.str;
-+          extraArguments = lib.mkOption {
-+            type = lib.types.nullOr lib.types.str;
-             default = null;
-             example = "-46";
-             description = ''
-@@ -201,8 +200,8 @@ in {
-               Consult "Options" section in [documentation](https://github.com/z3APA3A/3proxy/wiki/3proxy.cfg) for available arguments.
-             '';
-           };
--          extraConfig = mkOption {
--            type = types.nullOr types.lines;
-+          extraConfig = lib.mkOption {
-+            type = lib.types.nullOr lib.types.lines;
-             default = null;
-             description = ''
-               Extra configuration for service. Use this to configure things like bandwidth limiter or ACL-based redirection.
-@@ -212,7 +211,7 @@ in {
-         };
-       });
-       default = [ ];
--      example = literalExpression ''
-+      example = lib.literalExpression ''
-         [
-           {
-             type = "proxy";
-@@ -238,15 +237,15 @@ in {
-         Use this option to define 3proxy services.
+ 
+-    allowDHCP = mkOption {
++    allowDHCP = lib.mkOption {
+       default = settings.dhcp.enabled or false;
+-      defaultText = literalExpression "config.services.adguardhome.settings.dhcp.enabled or false";
++      defaultText = lib.literalExpression "config.services.adguardhome.settings.dhcp.enabled or false";
+       type = bool;
+       description = ''
+         Allows AdGuard Home to open raw sockets (`CAP_NET_RAW`), which is
+@@ -63,7 +60,7 @@ in {
        '';
      };
--    denyPrivate = mkOption {
--      type = types.bool;
-+    denyPrivate = lib.mkOption {
-+      type = lib.types.bool;
+ 
+-    mutableSettings = mkOption {
++    mutableSettings = lib.mkOption {
        default = true;
+       type = bool;
        description = ''
-         Whether to deny access to private IP ranges including loopback.
+@@ -72,7 +69,7 @@ in {
        '';
      };
--    privateRanges = mkOption {
--      type = types.listOf types.str;
-+    privateRanges = lib.mkOption {
-+      type = lib.types.listOf lib.types.str;
-       default = [
-         "0.0.0.0/8"
-         "127.0.0.0/8"
-@@ -262,11 +261,11 @@ in {
-         What IP ranges to deny access when denyPrivate is set tu true.
+ 
+-    host = mkOption {
++    host = lib.mkOption {
+       default = "0.0.0.0";
+       type = str;
+       description = ''
+@@ -80,7 +77,7 @@ in {
        '';
      };
--    resolution = mkOption {
--      type = types.submodule {
-+    resolution = lib.mkOption {
-+      type = lib.types.submodule {
-         options = {
--          nserver = mkOption {
--            type = types.listOf types.str;
-+          nserver = lib.mkOption {
-+            type = lib.types.listOf lib.types.str;
-             default = [ ];
-             example = [ "127.0.0.53" "192.168.1.3:5353/tcp" ];
-             description = ''
-@@ -276,20 +275,20 @@ in {
-               default system name resolution functions are used.
-             '';
-           };
--          nscache = mkOption {
--            type = types.int;
-+          nscache = lib.mkOption {
-+            type = lib.types.int;
-             default = 65535;
-             description = "Set name cache size for IPv4.";
-           };
--          nscache6 = mkOption {
--            type = types.int;
-+          nscache6 = lib.mkOption {
-+            type = lib.types.int;
-             default = 65535;
-             description = "Set name cache size for IPv6.";
-           };
--          nsrecord = mkOption {
--            type = types.attrsOf types.str;
-+          nsrecord = lib.mkOption {
-+            type = lib.types.attrsOf lib.types.str;
-             default = { };
--            example = literalExpression ''
-+            example = lib.literalExpression ''
-               {
-                 "files.local" = "192.168.1.12";
-                 "site.local" = "192.168.1.43";
-@@ -304,8 +303,8 @@ in {
-         Use this option to configure name resolution and DNS caching.
+ 
+-    port = mkOption {
++    port = lib.mkOption {
+       default = 3000;
+       type = port;
+       description = ''
+@@ -88,14 +85,14 @@ in {
        '';
      };
--    extraConfig = mkOption {
--      type = types.nullOr types.lines;
-+    extraConfig = lib.mkOption {
-+      type = lib.types.nullOr lib.types.lines;
+ 
+-    settings = mkOption {
++    settings = lib.mkOption {
        default = null;
+       type = nullOr (submodule {
+         freeformType = settingsFormat.type;
+         options = {
+-          schema_version = mkOption {
++          schema_version = lib.mkOption {
+             default = cfg.package.schema_version;
+-            defaultText = literalExpression "cfg.package.schema_version";
++            defaultText = lib.literalExpression "cfg.package.schema_version";
+             type = int;
+             description = ''
+               Schema version for the configuration.
+@@ -121,7 +118,7 @@ in {
+       '';
+     };
+ 
+-    extraArgs = mkOption {
++    extraArgs = lib.mkOption {
+       default = [ ];
+       type = listOf str;
        description = ''
-         Extra configuration, appended to the 3proxy configuration file.
-@@ -314,33 +313,33 @@ in {
+@@ -130,27 +127,27 @@ in {
      };
    };
  
 -  config = mkIf cfg.enable {
--    services._3proxy.confFile = mkDefault (pkgs.writeText "3proxy.conf" ''
 +  config = lib.mkIf cfg.enable {
-+    services._3proxy.confFile = lib.mkDefault (pkgs.writeText "3proxy.conf" ''
-       # log to stdout
-       log
- 
--      ${concatMapStringsSep "\n" (x: "nserver " + x) cfg.resolution.nserver}
-+      ${lib.concatMapStringsSep "\n" (x: "nserver " + x) cfg.resolution.nserver}
- 
-       nscache ${toString cfg.resolution.nscache}
-       nscache6 ${toString cfg.resolution.nscache6}
- 
--      ${concatMapStringsSep "\n" (x: "nsrecord " + x)
--      (mapAttrsToList (name: value: "${name} ${value}")
-+      ${lib.concatMapStringsSep "\n" (x: "nsrecord " + x)
-+      (lib.mapAttrsToList (name: value: "${name} ${value}")
-         cfg.resolution.nsrecord)}
- 
--      ${optionalString (cfg.usersFile != null)
-+      ${lib.optionalString (cfg.usersFile != null)
-         ''users $"${cfg.usersFile}"''
+     assertions = [
+       {
+         assertion = cfg.settings != null
+-          -> !(hasAttrByPath [ "bind_host" ] cfg.settings);
++          -> !(lib.hasAttrByPath [ "bind_host" ] cfg.settings);
+         message = "AdGuard option `settings.bind_host' has been superseded by `services.adguardhome.host'";
        }
+       {
+         assertion = cfg.settings != null
+-          -> !(hasAttrByPath [ "bind_port" ] cfg.settings);
++          -> !(lib.hasAttrByPath [ "bind_port" ] cfg.settings);
+         message = "AdGuard option `settings.bind_port' has been superseded by `services.adguardhome.port'";
+       }
+       {
+         assertion = settings != null -> cfg.mutableSettings
+-          || hasAttrByPath [ "dns" "bootstrap_dns" ] settings;
++          || lib.hasAttrByPath [ "dns" "bootstrap_dns" ] settings;
+         message = "AdGuard setting dns.bootstrap_dns needs to be configured for a minimal working configuration";
+       }
+       {
+         assertion = settings != null -> cfg.mutableSettings
+-          || hasAttrByPath [ "dns" "bootstrap_dns" ] settings
+-          && isList settings.dns.bootstrap_dns;
++          || lib.hasAttrByPath [ "dns" "bootstrap_dns" ] settings
++          && lib.isList settings.dns.bootstrap_dns;
+         message = "AdGuard setting dns.bootstrap_dns needs to be a list";
+       }
+     ];
+@@ -164,7 +161,7 @@ in {
+         StartLimitBurst = 10;
+       };
  
--      ${concatMapStringsSep "\n" (service: ''
--        auth ${concatStringsSep " " service.auth}
-+      ${lib.concatMapStringsSep "\n" (service: ''
-+        auth ${lib.concatStringsSep " " service.auth}
- 
--        ${optionalString (cfg.denyPrivate)
-+        ${lib.optionalString (cfg.denyPrivate)
-         "deny * * ${optionalList cfg.privateRanges}"}
- 
--        ${concatMapStringsSep "\n" (acl:
-+        ${lib.concatMapStringsSep "\n" (acl:
-           "${acl.rule} ${
--            concatMapStringsSep " " optionalList [
-+            lib.concatMapStringsSep " " optionalList [
-               acl.users
-               acl.sources
-               acl.targets
-@@ -350,18 +349,18 @@ in {
- 
-         maxconn ${toString service.maxConnections}
- 
--        ${optionalString (service.extraConfig != null) service.extraConfig}
-+        ${lib.optionalString (service.extraConfig != null) service.extraConfig}
- 
-         ${service.type} -i${toString service.bindAddress} ${
--          optionalString (service.bindPort != null)
-+          lib.optionalString (service.bindPort != null)
-           "-p${toString service.bindPort}"
-         } ${
--          optionalString (service.extraArguments != null) service.extraArguments
-+          lib.optionalString (service.extraArguments != null) service.extraArguments
-         }
- 
-         flush
-       '') cfg.services}
--      ${optionalString (cfg.extraConfig != null) cfg.extraConfig}
-+      ${lib.optionalString (cfg.extraConfig != null) cfg.extraConfig}
-     '');
-     systemd.services."3proxy" = {
-       description = "Tiny free proxy server";
-@@ -377,5 +376,5 @@ in {
+-      preStart = optionalString (settings != null) ''
++      preStart = lib.optionalString (settings != null) ''
+         if    [ -e "$STATE_DIRECTORY/AdGuardHome.yaml" ] \
+            && [ "${toString cfg.mutableSettings}" = "1" ]; then
+           # First run a schema_version update on the existing configuration
+@@ -185,7 +182,7 @@ in {
+         DynamicUser = true;
+         ExecStart = "${lib.getExe cfg.package} ${args}";
+         AmbientCapabilities = [ "CAP_NET_BIND_SERVICE" ]
+-          ++ optionals cfg.allowDHCP [ "CAP_NET_RAW" ];
++          ++ lib.optionals cfg.allowDHCP [ "CAP_NET_RAW" ];
+         Restart = "always";
+         RestartSec = 10;
+         RuntimeDirectory = "AdGuardHome";
+@@ -193,6 +190,6 @@ in {
+       };
      };
-   };
  
--  meta.maintainers = with maintainers; [ misuzu ];
-+  meta.maintainers = with lib.maintainers; [ misuzu ];
+-    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.port ];
++    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.port ];
+   };
  }

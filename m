@@ -1,55 +1,77 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 018/100] nixos/environment.unix-odbc-drivers.nix: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:15:33 +0000
-Message-ID: <335603.patch.a39c4671d8e4@nixpkgs.nixlore.dev>
+Subject: [PATCH 019/100] nixos/vte: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:15:34 +0000
+Message-ID: <335603.patch.e50a74b6f9d8@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/a39c4671d8e48d214323560d6c195acbff5fd9f8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/e50a74b6f9d8e13404ca0abd0ea5b14a0c894da2
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/unix-odbc-drivers.nix | 13 +++++--------
- 1 file changed, 5 insertions(+), 8 deletions(-)
+ nixos/modules/config/vte.nix | 21 +++++++++------------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/nixos/modules/config/unix-odbc-drivers.nix b/nixos/modules/config/unix-odbc-drivers.nix
-index 28cf7e84b7bc..8bf7f3b28af6 100644
---- a/nixos/modules/config/unix-odbc-drivers.nix
-+++ b/nixos/modules/config/unix-odbc-drivers.nix
+diff --git a/nixos/modules/config/vte.nix b/nixos/modules/config/vte.nix
+index e0b48c3fb4a8..a86a148b54f9 100644
+--- a/nixos/modules/config/vte.nix
++++ b/nixos/modules/config/vte.nix
 @@ -1,7 +1,4 @@
- { config, lib, ... }:
+ { config, pkgs, lib, ... }:
 -
 -with lib;
 -
- # unixODBC drivers (this solution is not perfect.. Because the user has to
- # ask the admin to add a driver.. but it's simple and works
+ let
  
-@@ -16,10 +13,10 @@ in {
-   ###### interface
+   vteInitSnippet = ''
+@@ -15,14 +12,14 @@ in
+ {
  
-   options = {
--    environment.unixODBCDrivers = mkOption {
--      type = types.listOf types.package;
-+    environment.unixODBCDrivers = lib.mkOption {
-+      type = lib.types.listOf lib.types.package;
-       default = [];
--      example = literalExpression "with pkgs.unixODBCDrivers; [ sqlite psql ]";
-+      example = lib.literalExpression "with pkgs.unixODBCDrivers; [ sqlite psql ]";
-       description = ''
-         Specifies Unix ODBC drivers to be registered in
-         {file}`/etc/odbcinst.ini`.  You may also want to
-@@ -31,8 +28,8 @@ in {
- 
-   ###### implementation
- 
--  config = mkIf (config.environment.unixODBCDrivers != []) {
--    environment.etc."odbcinst.ini".text = concatMapStringsSep "\n" iniDescription config.environment.unixODBCDrivers;
-+  config = lib.mkIf (config.environment.unixODBCDrivers != []) {
-+    environment.etc."odbcinst.ini".text = lib.concatMapStringsSep "\n" iniDescription config.environment.unixODBCDrivers;
+   meta = {
+-    maintainers = teams.gnome.members;
++    maintainers = lib.teams.gnome.members;
    };
  
- }
+   options = {
+ 
+-    programs.bash.vteIntegration = mkOption {
++    programs.bash.vteIntegration = lib.mkOption {
+       default = false;
+-      type = types.bool;
++      type = lib.types.bool;
+       description = ''
+         Whether to enable Bash integration for VTE terminals.
+         This allows it to preserve the current directory of the shell
+@@ -30,9 +27,9 @@ in
+       '';
+     };
+ 
+-    programs.zsh.vteIntegration = mkOption {
++    programs.zsh.vteIntegration = lib.mkOption {
+       default = false;
+-      type = types.bool;
++      type = lib.types.bool;
+       description = ''
+         Whether to enable Zsh integration for VTE terminals.
+         This allows it to preserve the current directory of the shell
+@@ -42,12 +39,12 @@ in
+ 
+   };
+ 
+-  config = mkMerge [
+-    (mkIf config.programs.bash.vteIntegration {
+-      programs.bash.interactiveShellInit = mkBefore vteInitSnippet;
++  config = lib.mkMerge [
++    (lib.mkIf config.programs.bash.vteIntegration {
++      programs.bash.interactiveShellInit = lib.mkBefore vteInitSnippet;
+     })
+ 
+-    (mkIf config.programs.zsh.vteIntegration {
++    (lib.mkIf config.programs.zsh.vteIntegration {
+       programs.zsh.interactiveShellInit = vteInitSnippet;
+     })
+   ];

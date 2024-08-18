@@ -1,197 +1,126 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 092/100] nixos/services.kapacitor: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:43:20 +0000
-Message-ID: <335623.patch.588c1c985b21@nixpkgs.nixlore.dev>
+Subject: [PATCH 093/100] nixos/services.karma: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:43:21 +0000
+Message-ID: <335623.patch.1e44f5e3df81@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/588c1c985b2187281b37880f3ae6fd47353d9aaf
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/1e44f5e3df81545a4682a9a3192379abf52e9832
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- .../modules/services/monitoring/kapacitor.nix | 77 +++++++++----------
- 1 file changed, 37 insertions(+), 40 deletions(-)
+ nixos/modules/services/monitoring/karma.nix | 39 ++++++++++-----------
+ 1 file changed, 19 insertions(+), 20 deletions(-)
 
-diff --git a/nixos/modules/services/monitoring/kapacitor.nix b/nixos/modules/services/monitoring/kapacitor.nix
-index 01919e73f734..f42dfff623a0 100644
---- a/nixos/modules/services/monitoring/kapacitor.nix
-+++ b/nixos/modules/services/monitoring/kapacitor.nix
-@@ -1,7 +1,4 @@
- { config, lib, pkgs, ... }:
--
+diff --git a/nixos/modules/services/monitoring/karma.nix b/nixos/modules/services/monitoring/karma.nix
+index b7ec5e4ae6fb..2300067719ff 100644
+--- a/nixos/modules/services/monitoring/karma.nix
++++ b/nixos/modules/services/monitoring/karma.nix
+@@ -1,17 +1,16 @@
+ { config, pkgs, lib, ... }:
 -with lib;
--
  let
-   cfg = config.services.kapacitor;
- 
-@@ -26,13 +23,13 @@ let
-       [storage]
-         boltdb = "${cfg.dataDir}/kapacitor.db"
- 
--      ${optionalString (cfg.loadDirectory != null) ''
-+      ${lib.optionalString (cfg.loadDirectory != null) ''
-         [load]
-           enabled = true
-           dir = "${cfg.loadDirectory}"
-       ''}
- 
--      ${optionalString (cfg.defaultDatabase.enable) ''
-+      ${lib.optionalString (cfg.defaultDatabase.enable) ''
-         [[influxdb]]
-           name = "default"
-           enabled = true
-@@ -42,7 +39,7 @@ let
-           password = "${cfg.defaultDatabase.password}"
-       ''}
- 
--      ${optionalString (cfg.alerta.enable) ''
-+      ${lib.optionalString (cfg.alerta.enable) ''
-         [alerta]
-           enabled = true
-           url = "${cfg.alerta.url}"
-@@ -57,107 +54,107 @@ let
+   cfg = config.services.karma;
+   yaml = pkgs.formats.yaml { };
  in
  {
-   options.services.kapacitor = {
--    enable = mkEnableOption "kapacitor";
-+    enable = lib.mkEnableOption "kapacitor";
+   options.services.karma = {
+-    enable = mkEnableOption "the Karma dashboard service";
++    enable = lib.mkEnableOption "the Karma dashboard service";
  
--    dataDir = mkOption {
+-    package = mkPackageOption pkgs "karma" { };
++    package = lib.mkPackageOption pkgs "karma" { };
+ 
+-    configFile = mkOption {
 -      type = types.path;
-+    dataDir = lib.mkOption {
++    configFile = lib.mkOption {
 +      type = lib.types.path;
-       default = "/var/lib/kapacitor";
-       description = "Location where Kapacitor stores its state";
+       default = yaml.generate "karma.yaml" cfg.settings;
+       defaultText = "A configuration file generated from the provided nix attributes settings option.";
+       description = ''
+@@ -20,8 +19,8 @@ in
+       example = "/etc/karma/karma.conf";
      };
  
--    port = mkOption {
--      type = types.port;
-+    port = lib.mkOption {
-+      type = lib.types.port;
-       default = 9092;
-       description = "Port of Kapacitor";
-     };
- 
--    bind = mkOption {
--      type = types.str;
-+    bind = lib.mkOption {
-+      type = lib.types.str;
-       default = "";
-       example = "0.0.0.0";
-       description = "Address to bind to. The default is to bind to all addresses";
-     };
- 
--    extraConfig = mkOption {
-+    extraConfig = lib.mkOption {
-       description = "These lines go into kapacitord.conf verbatim.";
-       default = "";
--      type = types.lines;
-+      type = lib.types.lines;
-     };
- 
--    user = mkOption {
--      type = types.str;
-+    user = lib.mkOption {
-+      type = lib.types.str;
-       default = "kapacitor";
-       description = "User account under which Kapacitor runs";
-     };
- 
--    group = mkOption {
--      type = types.str;
-+    group = lib.mkOption {
-+      type = lib.types.str;
-       default = "kapacitor";
-       description = "Group under which Kapacitor runs";
-     };
- 
--    taskSnapshotInterval = mkOption {
--      type = types.str;
-+    taskSnapshotInterval = lib.mkOption {
-+      type = lib.types.str;
-       description = "Specifies how often to snapshot the task state  (in InfluxDB time units)";
-       default = "1m0s";
-     };
- 
--    loadDirectory = mkOption {
--      type = types.nullOr types.path;
-+    loadDirectory = lib.mkOption {
-+      type = lib.types.nullOr lib.types.path;
-       description = "Directory where to load services from, such as tasks, templates and handlers (or null to disable service loading on startup)";
-       default = null;
-     };
- 
-     defaultDatabase = {
--      enable = mkEnableOption "kapacitor.defaultDatabase";
-+      enable = lib.mkEnableOption "kapacitor.defaultDatabase";
- 
--      url = mkOption {
-+      url = lib.mkOption {
-         description = "The URL to an InfluxDB server that serves as the default database";
-         example = "http://localhost:8086";
--        type = types.str;
-+        type = lib.types.str;
-       };
- 
--      username = mkOption {
-+      username = lib.mkOption {
-         description = "The username to connect to the remote InfluxDB server";
--        type = types.str;
-+        type = lib.types.str;
-       };
- 
--      password = mkOption {
-+      password = lib.mkOption {
-         description = "The password to connect to the remote InfluxDB server";
--        type = types.str;
-+        type = lib.types.str;
+-    environment = mkOption {
+-      type = with types; attrsOf str;
++    environment = lib.mkOption {
++      type = with lib.types; attrsOf str;
+       default = {};
+       description = ''
+         Additional environment variables to provide to karma.
+@@ -32,16 +31,16 @@ in
        };
      };
  
-     alerta = {
--      enable = mkEnableOption "kapacitor alerta integration";
-+      enable = lib.mkEnableOption "kapacitor alerta integration";
+-    openFirewall = mkOption {
+-      type = types.bool;
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = ''
+         Whether to open ports in the firewall needed for karma to function.
+       '';
+     };
  
--      url = mkOption {
-+      url = lib.mkOption {
-         description = "The URL to the Alerta REST API";
-         default = "http://localhost:5000";
--        type = types.str;
-+        type = lib.types.str;
-       };
+-    extraOptions = mkOption {
+-      type = with types; listOf str;
++    extraOptions = lib.mkOption {
++      type = with lib.types; listOf str;
+       default = [];
+       description = ''
+         Extra command line options.
+@@ -51,13 +50,13 @@ in
+       ];
+     };
  
--      token = mkOption {
-+      token = lib.mkOption {
-         description = "Default Alerta authentication token";
--        type = types.str;
-+        type = lib.types.str;
-         default = "";
-       };
+-    settings = mkOption {
+-      type = types.submodule {
++    settings = lib.mkOption {
++      type = lib.types.submodule {
+         freeformType = yaml.type;
  
--      environment = mkOption {
-+      environment = lib.mkOption {
-         description = "Default Alerta environment";
--        type = types.str;
-+        type = lib.types.str;
-         default = "Production";
-       };
+         options.listen = {
+-          address = mkOption {
+-            type = types.str;
++          address = lib.mkOption {
++            type = lib.types.str;
+             default = "127.0.0.1";
+             description = ''
+               Hostname or IP to listen on.
+@@ -65,8 +64,8 @@ in
+             example = "[::]";
+           };
  
--      origin = mkOption {
-+      origin = lib.mkOption {
-         description = "Default origin of alert";
--        type = types.str;
-+        type = lib.types.str;
-         default = "kapacitor";
-       };
+-          port = mkOption {
+-            type = types.port;
++          port = lib.mkOption {
++            type = lib.types.port;
+             default = 8080;
+             description = ''
+               HTTP port to listen on.
+@@ -104,7 +103,7 @@ in
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     environment.systemPackages = [ pkgs.kapacitor ];
- 
-     systemd.tmpfiles.settings."10-kapacitor".${cfg.dataDir}.d = {
+     systemd.services.karma = {
+       description = "Alert dashboard for Prometheus Alertmanager";
+       wantedBy = [ "multi-user.target" ];
+@@ -113,9 +112,9 @@ in
+         Type = "simple";
+         DynamicUser = true;
+         Restart = "on-failure";
+-        ExecStart = "${pkgs.karma}/bin/karma --config.file ${cfg.configFile} ${concatStringsSep " " cfg.extraOptions}";
++        ExecStart = "${pkgs.karma}/bin/karma --config.file ${cfg.configFile} ${lib.concatStringsSep " " cfg.extraOptions}";
+       };
+     };
+-    networking.firewall.allowedTCPPorts = mkIf cfg.openFirewall [ cfg.settings.listen.port ];
++    networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewall [ cfg.settings.listen.port ];
+   };
+ }

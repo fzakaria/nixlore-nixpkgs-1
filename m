@@ -1,17 +1,27 @@
-From: "SomeoneSerge" <SomeoneSerge@users.noreply.github.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] check-meta: warn about misinterpreted *Array variables
-Date: Sun, 18 Aug 2024 22:23:45 +0000
-Message-ID: <335110.c2295416759@nixpkgs.nixlore.dev>
-In-Reply-To: <335110@nixpkgs.nixlore.dev>
-References: <335110@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/2] python312Packages.openstep-parser: init at 2.0.1
+Date: Sun, 18 Aug 2024 22:27:20 +0000
+Message-ID: <335100.rc1721076394@nixpkgs.nixlore.dev>
+In-Reply-To: <335100.patch.0cdca2f803ff@nixpkgs.nixlore.dev>
+References: <335100@nixpkgs.nixlore.dev> <335100.patch.0cdca2f803ff@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335110#issuecomment-2295416759
-X-GitHub-Login: SomeoneSerge
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335100#discussion_r1721076394
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> out‐of‐tree derivations always felt like a bit of an awkward case to me and it’s hard to keep stuff working when we don’t have any visibility into it
+> diff --git a/pkgs/development/python-modules/openstep-parser/default.nix b/pkgs/development/python-modules/openstep-parser/default.nix
+> @@ -0,0 +1,45 @@
+> [...]
+> +}:
+> +
+> +buildPythonPackage rec {
+> +  pname = "openstep-parser";
+> +  version = "2.0.0";
+> +  pyproject = true;
+> +
+> +  disabled = pythonOlder "3.7";
 
-Yeah about that specifically, I think we're under no obligation wrt out-of-tree, and it's just the good will if we're averse to surprising and disruptive changes. There's currently just one "channel" for out-of-tree projects to cast light on themselves and prevent nixpkgs changes that negatively affect them: direct participation, investing human hours in nixpkgs discussions and maintenance. Idk if this can be improved, but it's not unreasonable
+We don’t ship Pythons this old, this can be removed.

@@ -1,17 +1,29 @@
-From: "beardhatcode" <beardhatcode@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 00/14] nextcloud: add recognize app
-Date: Sun, 18 Aug 2024 14:55:41 +0000
-Message-ID: <333545.c2295290429@nixpkgs.nixlore.dev>
-In-Reply-To: <333545@nixpkgs.nixlore.dev>
-References: <333545@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/3] hydra: 2024-08-20 -> 2024-08-21; nixos/hydra: use configured compression in hydra-compress-logs service
+Date: Sun, 18 Aug 2024 16:00:06 +0000
+Message-ID: <333212.rc1721009008@nixpkgs.nixlore.dev>
+In-Reply-To: <333212.patch.771ee692b303@nixpkgs.nixlore.dev>
+References: <333212@nixpkgs.nixlore.dev> <333212.patch.771ee692b303@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333545#issuecomment-2295290429
-X-GitHub-Login: beardhatcode
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/333212#discussion_r1721009008
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> This means we don't need something like https://github.com/NuschtOS/nixos-modules/blob/da5286bc062adee0e0aaf2bd3b784b477c623422/modules/nextcloud.nix#L172-L183 but still https://github.com/NuschtOS/nixos-modules/blob/da5286bc062adee0e0aaf2bd3b784b477c623422/modules/nextcloud.nix#L210-L217 ?
+> diff --git a/nixos/modules/services/continuous-integration/hydra/default.nix b/nixos/modules/services/continuous-integration/hydra/default.nix
+> @@ -500,10 +501,15 @@ in
+> [...]
+> +      { path = [ pkgs.bzip2 pkgs.zstd ];
+>          script =
+>            ''
+> -            find /var/lib/hydra/build-logs -type f -name "*.drv" -mtime +3 -size +0c | xargs -r bzip2 -v -f
+> +            set -eou pipefail
+> +            compression=$(sed -nr 's/compress_build_logs_compression = ()/\1/p' ${baseDir}/hydra.conf)
+> +            if [[ $compression == zstd ]]; then
+> +              compression=zstd --rm
 
-I was planning to wrap the `nodejs` to add those packages so they do not need to be in the module. This way it "just works" if you enable this. But I'm still figuring out how to do this nicely.
+```suggestion
+              compression="zstd --rm"
+```

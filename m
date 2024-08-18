@@ -1,77 +1,65 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 006/100] nixos/crashdump: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:41:54 +0000
-Message-ID: <335623.patch.4feff6c9b5b1@nixpkgs.nixlore.dev>
+Subject: [PATCH 007/100] nixos/label: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:41:55 +0000
+Message-ID: <335623.patch.0334b1bf8ebf@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/4feff6c9b5b112f6eb2014115e572f23758ef162
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/0334b1bf8ebf9ed58de2b6de279bae0bd237c69b
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/crashdump.nix | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ nixos/modules/misc/label.nix | 17 +++++++----------
+ 1 file changed, 7 insertions(+), 10 deletions(-)
 
-diff --git a/nixos/modules/misc/crashdump.nix b/nixos/modules/misc/crashdump.nix
-index b0f75d9caaa3..d67a4aa412ce 100644
---- a/nixos/modules/misc/crashdump.nix
-+++ b/nixos/modules/misc/crashdump.nix
-@@ -1,11 +1,8 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/misc/label.nix b/nixos/modules/misc/label.nix
+index c7177f65a0fd..aba5ae23dc39 100644
+--- a/nixos/modules/misc/label.nix
++++ b/nixos/modules/misc/label.nix
+@@ -1,7 +1,4 @@
+ { config, lib, ... }:
 -
 -with lib;
 -
  let
-   crashdump = config.boot.crashDump;
- 
--  kernelParams = concatStringsSep " " crashdump.kernelParams;
-+  kernelParams = lib.concatStringsSep " " crashdump.kernelParams;
- 
+   cfg = config.system.nixos;
  in
- ###### interface
-@@ -13,8 +10,8 @@ in
-   options = {
-     boot = {
-       crashDump = {
--        enable = mkOption {
--          type = types.bool;
-+        enable = lib.mkOption {
-+          type = lib.types.bool;
-           default = false;
-           description = ''
-             If enabled, NixOS will set up a kernel that will
-@@ -24,17 +21,17 @@ in
-             It also activates the NMI watchdog.
-           '';
-         };
--        reservedMemory = mkOption {
-+        reservedMemory = lib.mkOption {
-           default = "128M";
--          type = types.str;
-+          type = lib.types.str;
-           description = ''
-             The amount of memory reserved for the crashdump kernel.
-             If you choose a too high value, dmesg will mention
-             "crashkernel reservation failed".
-           '';
-         };
--        kernelParams = mkOption {
--          type = types.listOf types.str;
-+        kernelParams = lib.mkOption {
-+          type = lib.types.listOf lib.types.str;
-           default = [ "1" "boot.shell_on_fail" ];
-           description = ''
-             Parameters that will be passed to the kernel kexec-ed on crash.
-@@ -46,7 +43,7 @@ in
+@@ -10,8 +7,8 @@ in
  
- ###### implementation
+   options.system = {
  
--  config = mkIf crashdump.enable {
-+  config = lib.mkIf crashdump.enable {
-     boot = {
-       postBootCommands = ''
-         echo "loading crashdump kernel...";
+-    nixos.label = mkOption {
+-      type = types.strMatching "[a-zA-Z0-9:_\\.-]*";
++    nixos.label = lib.mkOption {
++      type = lib.types.strMatching "[a-zA-Z0-9:_\\.-]*";
+       description = ''
+         NixOS version name to be used in the names of generated
+         outputs and boot labels.
+@@ -43,8 +40,8 @@ in
+       '';
+     };
+ 
+-    nixos.tags = mkOption {
+-      type = types.listOf types.str;
++    nixos.tags = lib.mkOption {
++      type = lib.types.listOf lib.types.str;
+       default = [];
+       example = [ "with-xen" ];
+       description = ''
+@@ -68,9 +65,9 @@ in
+   config = {
+     # This is set here rather than up there so that changing it would
+     # not rebuild the manual
+-    system.nixos.label = mkDefault (maybeEnv "NIXOS_LABEL"
+-                                             (concatStringsSep "-" ((sort (x: y: x < y) cfg.tags)
+-                                              ++ [ (maybeEnv "NIXOS_LABEL_VERSION" cfg.version) ])));
++    system.nixos.label = lib.mkDefault (lib.maybeEnv "NIXOS_LABEL"
++                                             (lib.concatStringsSep "-" ((lib.sort (x: y: x < y) cfg.tags)
++                                              ++ [ (lib.maybeEnv "NIXOS_LABEL_VERSION" cfg.version) ])));
+   };
+ 
+ }

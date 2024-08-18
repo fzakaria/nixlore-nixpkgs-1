@@ -1,49 +1,146 @@
-From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
+From: =?utf-8?q?Sandro_J=C3=A4ckel?= <sandro.jaeckel@gmail.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] nextcloudApps: allow specific multiple licenses
-Date: Sun, 18 Aug 2024 12:32:09 +0000
-Message-ID: <335595@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nextcloudApps: allow specific multiple licenses
+Date: Sun, 18 Aug 2024 12:32:10 +0000
+Message-ID: <335595.patch.0fb5011ba1bb@nixpkgs.nixlore.dev>
+In-Reply-To: <335595@nixpkgs.nixlore.dev>
+References: <335595@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335595
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335595/commits/0fb5011ba1bb7ee7b0023c17ef87bd656e46e150
 X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-## Description of changes
-
-Closes #332780
-
-## Things done
-
-- Built on platform(s)
-  - [ ] x86_64-linux
-  - [ ] aarch64-linux
-  - [ ] x86_64-darwin
-  - [ ] aarch64-darwin
-- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
-  - [ ] `sandbox = relaxed`
-  - [ ] `sandbox = true`
-- [ ] Tested, as applicable:
-  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
-  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
-  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
-  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
-- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
-- [ ] Tested basic functionality of all binary files (usually in `./result/bin/`)
-- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
-  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
-  - [ ] (Module updates) Added a release notes entry if the change is significant
-  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
-- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
-
 ---
+ .../fetchnextcloudapp/default.nix             |  4 +-
+ pkgs/servers/nextcloud/packages/default.nix   |  3 +-
+ .../nextcloud/packages/nextcloud-apps.json    | 76 +++++++++----------
+ 3 files changed, 41 insertions(+), 42 deletions(-)
 
-Add a :+1: [reaction] to [pull requests you find important].
-
-[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
-[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
-
----
-GitHub: https://github.com/NixOS/nixpkgs/pull/335595
-base-commit: d52c8e7ca0f72b8433eaf67877df068d7a1ff1e5
+diff --git a/pkgs/build-support/fetchnextcloudapp/default.nix b/pkgs/build-support/fetchnextcloudapp/default.nix
+index 2f5b7504c091..4f80848bad12 100644
+--- a/pkgs/build-support/fetchnextcloudapp/default.nix
++++ b/pkgs/build-support/fetchnextcloudapp/default.nix
+@@ -4,7 +4,7 @@
+ , sha256 ? ""
+ , appName ? null
+ , appVersion ? null
+-, license
++, licenses
+ , patches ? [ ]
+ , description ? null
+ , homepage ? null
+@@ -15,7 +15,7 @@ applyPatches ({
+   src = (if unpack then fetchzip else fetchurl) {
+     inherit url hash sha256;
+     meta = {
+-      license = lib.licenses.${license};
++      license = map (license: lib.licenses.${license}) licenses;
+       longDescription = description;
+       inherit homepage;
+     } // lib.optionalAttrs (description != null) {
+diff --git a/pkgs/servers/nextcloud/packages/default.nix b/pkgs/servers/nextcloud/packages/default.nix
+index 7158bf8a2d0a..a70314441cf2 100644
+--- a/pkgs/servers/nextcloud/packages/default.nix
++++ b/pkgs/servers/nextcloud/packages/default.nix
+@@ -7,7 +7,6 @@
+   pkgs,
+   newScope,
+   apps,
+-  callPackage,
+ }:
+ 
+ let
+@@ -29,7 +28,7 @@ let
+         pkgs.fetchNextcloudApp {
+           appName = pname;
+           appVersion = data.version;
+-          license = appBaseDefs.${pname};
++          licenses = appBaseDefs.${pname};
+           inherit (data)
+             url
+             hash
+diff --git a/pkgs/servers/nextcloud/packages/nextcloud-apps.json b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
+index 3118d4418cfd..c8931a48e709 100644
+--- a/pkgs/servers/nextcloud/packages/nextcloud-apps.json
++++ b/pkgs/servers/nextcloud/packages/nextcloud-apps.json
+@@ -1,40 +1,40 @@
+ {
+-  "bookmarks": "agpl3Plus"
+-, "calendar": "agpl3Plus"
+-, "contacts": "agpl3Plus"
+-, "cookbook": "agpl3Plus"
+-, "cospend": "agpl3Plus"
+-, "deck": "agpl3Plus"
+-, "end_to_end_encryption": "agpl3Plus"
+-, "files_texteditor": "agpl3Plus"
+-, "files_markdown": "agpl3Plus"
+-, "forms": "agpl3Plus"
+-, "gpoddersync": "agpl3Only"
+-, "groupfolders": "agpl3Plus"
+-, "impersonate": "agpl3Plus"
+-, "integration_openai": "agpl3Only"
+-, "integration_paperless": "agpl3Plus"
+-, "mail": "agpl3Plus"
+-, "maps": "agpl3Plus"
+-, "memories": "agpl3Plus"
+-, "music": "agpl3Plus"
+-, "news": "agpl3Plus"
+-, "notes": "agpl3Plus"
+-, "notify_push": "agpl3Plus"
+-, "onlyoffice": "asl20"
+-, "phonetrack": "agpl3Plus"
+-, "polls": "agpl3Plus"
+-, "previewgenerator": "agpl3Plus"
+-, "qownnotesapi": "agpl3Plus"
+-, "registration": "agpl3Plus"
+-, "richdocuments": "agpl3Only"
+-, "spreed": "agpl3Plus"
+-, "tasks": "agpl3Plus"
+-, "twofactor_nextcloud_notification": "agpl3Only"
+-, "twofactor_totp": "agpl3Plus"
+-, "twofactor_webauthn": "agpl3Plus"
+-, "unroundedcorners": "agpl3Only"
+-, "unsplash": "agpl3Only"
+-, "user_oidc": "agpl3Plus"
+-, "user_saml": "agpl3Plus"
++  "bookmarks": [ "agpl3Plus" ]
++, "calendar": [ "agpl3Plus" ]
++, "contacts": [ "agpl3Plus" ]
++, "cookbook": [ "agpl3Plus" ]
++, "cospend": [ "agpl3Plus" ]
++, "deck": [ "agpl3Plus" ]
++, "end_to_end_encryption": [ "agpl3Plus" ]
++, "files_texteditor": [ "agpl3Plus" ]
++, "files_markdown": [ "agpl3Plus" ]
++, "forms": [ "agpl3Plus" ]
++, "gpoddersync": [ "agpl3Only" ]
++, "groupfolders": [ "agpl3Plus" ]
++, "impersonate": [ "agpl3Plus" ]
++, "integration_openai": [ "agpl3Only" ]
++, "integration_paperless": [ "agpl3Plus" ]
++, "mail": [ "agpl3Plus" ]
++, "maps": [ "agpl3Plus" ]
++, "memories": [ "agpl3Plus" ]
++, "music": [ "agpl3Plus" ]
++, "news": [ "agpl3Plus" ]
++, "notes": [ "agpl3Plus" ]
++, "notify_push": [ "agpl3Plus" ]
++, "onlyoffice": [ "asl20" ]
++, "phonetrack": [ "agpl3Plus" ]
++, "polls": [ "agpl3Plus" ]
++, "previewgenerator": [ "agpl3Plus" ]
++, "qownnotesapi": [ "agpl3Plus" ]
++, "registration": [ "agpl3Plus" ]
++, "richdocuments": [ "agpl3Only" ]
++, "spreed": [ "agpl3Plus" ]
++, "tasks": [ "agpl3Plus" ]
++, "twofactor_nextcloud_notification": [ "agpl3Only" ]
++, "twofactor_totp": [ "agpl3Plus" ]
++, "twofactor_webauthn": [ "agpl3Plus" ]
++, "unroundedcorners": [ "agpl3Only" ]
++, "unsplash": [ "agpl3Only" ]
++, "user_oidc": [ "agpl3Plus" ]
++, "user_saml": [ "agpl3Plus" ]
+ }

@@ -1,39 +1,24 @@
-From: "Ivan Mincik" <ivan.mincik@gmail.com>
+From: "emilazy" <emilazy@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 1/1] qgis-ltr: 3.34.9 -> 3.34.10
-Date: Sun, 18 Aug 2024 13:55:52 +0000
-Message-ID: <335610.patch.19f6a13e7852@nixpkgs.nixlore.dev>
-In-Reply-To: <335610@nixpkgs.nixlore.dev>
-References: <335610@nixpkgs.nixlore.dev>
+Subject: GitLab test reliably hangs with erofs-utils 1.8.1
+Date: Sun, 18 Aug 2024 13:55:55 +0000
+Message-ID: <335611@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335610/commits/19f6a13e7852d15ab2dde836621abea9ed0bb21f
-X-GitHub-Login: imincik
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335611
+X-GitHub-Login: emilazy
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
----
- pkgs/applications/gis/qgis/unwrapped-ltr.nix | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Build log: https://hydra.nixos.org/build/269883391/nixlog/20/tail
 
-diff --git a/pkgs/applications/gis/qgis/unwrapped-ltr.nix b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-index 5e55f8c75e3e..8b47329cd4a2 100644
---- a/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-+++ b/pkgs/applications/gis/qgis/unwrapped-ltr.nix
-@@ -78,14 +78,14 @@ let
-     urllib3
-   ];
- in mkDerivation rec {
--  version = "3.34.9";
-+  version = "3.34.10";
-   pname = "qgis-ltr-unwrapped";
- 
-   src = fetchFromGitHub {
-     owner = "qgis";
-     repo = "QGIS";
-     rev = "final-${lib.replaceStrings [ "." ] [ "_" ] version}";
--    hash = "sha256-4ZgCvg3VSa1LJQ8yr45nY4ZI7tyVVdW7WPK/jwBI+HU=";
-+    hash = "sha256-E2Ak14h1kWdGq+JNbCeh5YJkr/S9g/0HD834MtgACSA=";
-   };
- 
-   passthru = {
+Update PR: https://github.com/NixOS/nixpkgs/pull/334894
+
+Revert PR: https://github.com/NixOS/nixpkgs/pull/335604
+
+This blocked the channel. It seems most likely to be an upstream regression. There’s nothing obvious in [the changelog](https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/tree/ChangeLog?h=v1.8.1). Probably we’ll have to report it upstream and/or peruse the [commit log](https://git.kernel.org/pub/scm/linux/kernel/git/xiang/erofs-utils.git/log/?h=v1.8.1).
+
+cc @ehmry @nikstur @jmbaur
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/issues/335611

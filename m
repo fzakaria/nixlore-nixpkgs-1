@@ -1,49 +1,94 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 022/100] nixos/xdg.menus: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:15:37 +0000
-Message-ID: <335603.patch.56adb6a6b233@nixpkgs.nixlore.dev>
+Subject: [PATCH 023/100] nixos/xdg.mime: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:15:38 +0000
+Message-ID: <335603.patch.62782850ea60@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/56adb6a6b233c9b1de0022586da1c88226e3b10a
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/62782850ea60d8b97f066d28660e8e5288f4992e
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/config/xdg/menus.nix | 10 ++++------
- 1 file changed, 4 insertions(+), 6 deletions(-)
+ nixos/modules/config/xdg/mime.nix | 25 +++++++++++--------------
+ 1 file changed, 11 insertions(+), 14 deletions(-)
 
-diff --git a/nixos/modules/config/xdg/menus.nix b/nixos/modules/config/xdg/menus.nix
-index 8510c2db654e..a71a46dd36cc 100644
---- a/nixos/modules/config/xdg/menus.nix
-+++ b/nixos/modules/config/xdg/menus.nix
-@@ -1,14 +1,12 @@
- { config, lib, ... }:
+diff --git a/nixos/modules/config/xdg/mime.nix b/nixos/modules/config/xdg/mime.nix
+index 2cd88be5b023..9bd1af397002 100644
+--- a/nixos/modules/config/xdg/mime.nix
++++ b/nixos/modules/config/xdg/mime.nix
+@@ -1,22 +1,19 @@
+ { config, lib, pkgs, ... }:
 -
 -with lib;
+-
+ let
+   cfg = config.xdg.mime;
+-  associationOptions = with types; attrsOf (
+-    coercedTo (either (listOf str) str) (x: concatStringsSep ";" (toList x)) str
++  associationOptions = with lib.types; attrsOf (
++    coercedTo (either (listOf str) str) (x: lib.concatStringsSep ";" (lib.toList x)) str
+   );
+ in
+ 
  {
    meta = {
--    maintainers = teams.freedesktop.members;
-+    maintainers = lib.teams.freedesktop.members;
+-    maintainers = teams.freedesktop.members ++ (with maintainers; [ figsoda ]);
++    maintainers = lib.teams.freedesktop.members ++ (with lib.maintainers; [ figsoda ]);
    };
  
    options = {
--    xdg.menus.enable = mkOption {
+-    xdg.mime.enable = mkOption {
 -      type = types.bool;
-+    xdg.menus.enable = lib.mkOption {
++    xdg.mime.enable = lib.mkOption {
 +      type = lib.types.bool;
        default = true;
        description = ''
          Whether to install files to support the
-@@ -17,7 +15,7 @@ with lib;
+@@ -25,7 +22,7 @@ in
+       '';
+     };
+ 
+-    xdg.mime.addedAssociations = mkOption {
++    xdg.mime.addedAssociations = lib.mkOption {
+       type = associationOptions;
+       default = {};
+       example = {
+@@ -39,7 +36,7 @@ in
+       '';
+     };
+ 
+-    xdg.mime.defaultApplications = mkOption {
++    xdg.mime.defaultApplications = lib.mkOption {
+       type = associationOptions;
+       default = {};
+       example = {
+@@ -53,7 +50,7 @@ in
+       '';
+     };
+ 
+-    xdg.mime.removedAssociations = mkOption {
++    xdg.mime.removedAssociations = lib.mkOption {
+       type = associationOptions;
+       default = {};
+       example = {
+@@ -68,13 +65,13 @@ in
      };
    };
  
--  config = mkIf config.xdg.menus.enable {
-+  config = lib.mkIf config.xdg.menus.enable {
-     environment.pathsToLink = [
-       "/share/applications"
-       "/share/desktop-directories"
+-  config = mkIf cfg.enable {
+-    environment.etc."xdg/mimeapps.list" = mkIf (
++  config = lib.mkIf cfg.enable {
++    environment.etc."xdg/mimeapps.list" = lib.mkIf (
+       cfg.addedAssociations != {}
+       || cfg.defaultApplications != {}
+       || cfg.removedAssociations != {}
+     ) {
+-      text = generators.toINI { } {
++      text = lib.generators.toINI { } {
+         "Added Associations" = cfg.addedAssociations;
+         "Default Applications" = cfg.defaultApplications;
+         "Removed Associations" = cfg.removedAssociations;

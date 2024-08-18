@@ -1,17 +1,17 @@
-From: "wolfgangwalther" <wolfgangwalther@users.noreply.github.com>
+From: "luochen1990" <luochen1990@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/3] check-meta: warn about misinterpreted *Array variables
-Date: Sun, 18 Aug 2024 10:32:33 +0000
-Message-ID: <335110.c2295212194@nixpkgs.nixlore.dev>
-In-Reply-To: <335110@nixpkgs.nixlore.dev>
-References: <335110@nixpkgs.nixlore.dev>
+Subject: Re: [changedetection-io] bad default environment variables setting HIDE_REFERER=true
+Date: Sun, 18 Aug 2024 10:33:28 +0000
+Message-ID: <335542.c2295212461@nixpkgs.nixlore.dev>
+In-Reply-To: <335542@nixpkgs.nixlore.dev>
+References: <335542@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335110#issuecomment-2295212194
-X-GitHub-Login: wolfgangwalther
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/335542#issuecomment-2295212461
+X-GitHub-Login: luochen1990
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-> * [ ]  [`pkgs/by-name/op/open62541/package.nix`](https://github.com/NixOS/nixpkgs/blob/5c82cc835ae9d7d7aed8e338d577c3241e60cdcd/pkgs/by-name/op/open62541/package.nix#L114)
+> Please open a PR to fix that.
 
-This is a false-positive. `checkFlagsArray` is used in bash code here, so that's fine. There are probably a lot more of those in the list.
+I find that only delete this setting will not fix that, it might be a bug from upstream.  closing this issue without solve it :(

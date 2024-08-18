@@ -1,15 +1,21 @@
-From: "alyssais" <alyssais@users.noreply.github.com>
+From: "SuperSandro2000" <SuperSandro2000@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Rust 1.80.0 breaks some packages
-Date: Sun, 18 Aug 2024 14:57:55 +0000
-Message-ID: <332957.c2295290986@nixpkgs.nixlore.dev>
-In-Reply-To: <332957@nixpkgs.nixlore.dev>
-References: <332957@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] nixos/mailman: wrap mailman cli to start as mailman user
+Date: Sun, 18 Aug 2024 15:40:31 +0000
+Message-ID: <332847.c2295304924@nixpkgs.nixlore.dev>
+In-Reply-To: <332847@nixpkgs.nixlore.dev>
+References: <332847@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2295290986
-X-GitHub-Login: alyssais
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332847#issuecomment-2295304924
+X-GitHub-Login: SuperSandro2000
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Also [already tracked](https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2278578158)
+> Feels like a more correct fix would be to fix mailman to not do that, and instead explain that it's running as the wrong user…
+
+I don't know. Probably but I didn't plan to interact with upstream about this 😅 
+
+> Maybe we could disable the wrapper if sudo is not enabled? If we do this widely, we should have a more generic mechanism for this that takes into account doas, etc…
+
+Done

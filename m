@@ -1,20 +1,36 @@
-From: "github-actions" <github-actions@users.noreply.github.com>
+From: "Thomas Gerbet" <thomas@gerbet.me>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 0/2] [Backport release-24.05] nginx: 1.26.1 -> 1.26.2, nginxMainline: 1.27.0 -> 1.27.1
-Date: Sun, 18 Aug 2024 16:04:57 +0000
-Message-ID: <335635@nixpkgs.nixlore.dev>
+Subject: [PATCH 1/2] nginx: 1.26.1 -> 1.26.2
+Date: Sun, 18 Aug 2024 16:04:58 +0000
+Message-ID: <335635.patch.b5cefb00d8db@nixpkgs.nixlore.dev>
+In-Reply-To: <335635@nixpkgs.nixlore.dev>
+References: <335635@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335635
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335635/commits/b5cefb00d8db1e87936e80ef21e468aa6f750a62
 X-GitHub-Login: github-actions
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Bot-based backport to `release-24.05`, triggered by a label in #334925.
+Fixes CVE-2024-7347
 
-* [x] Before merging, ensure that this backport is [acceptable for the release](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md#changes-acceptable-for-releases).
-  * Even as a non-commiter, if you find that it is not acceptable, leave a comment.
-
+Changes:
+https://nginx.org/en/CHANGES-1.26
+(cherry picked from commit a46766ea9190681670e65823a2176ab8359247d4)
 ---
-GitHub: https://github.com/NixOS/nixpkgs/pull/335635
-base-commit: 38fb99e12ff992a05641086dba26d1a5849929d1
+ pkgs/servers/http/nginx/stable.nix | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/pkgs/servers/http/nginx/stable.nix b/pkgs/servers/http/nginx/stable.nix
+index 3a6a049c1206..48c1f99b240c 100644
+--- a/pkgs/servers/http/nginx/stable.nix
++++ b/pkgs/servers/http/nginx/stable.nix
+@@ -1,6 +1,6 @@
+ { callPackage, ... } @ args:
+ 
+ callPackage ./generic.nix args {
+-  version = "1.26.1";
+-  hash = "sha256-+Rh0aP8usVkmC/1Thnwl/44zRyYjes8ie56HDlPT42s=";
++  version = "1.26.2";
++  hash = "sha256-Yn/ghiCbuoCihToK3Z2VjX673/oahGeleEyaa08D1zg=";
+ }

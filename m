@@ -1,15 +1,15 @@
-From: "mattpolzin" <mattpolzin@users.noreply.github.com>
+From: "jonathan-conder" <jonathan-conder@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] usbguard: 1.1.2 -> 1.1.3
-Date: Sun, 18 Aug 2024 05:12:18 +0000
-Message-ID: <332826.merged.1723957938@nixpkgs.nixlore.dev>
-In-Reply-To: <332826@nixpkgs.nixlore.dev>
-References: <332826@nixpkgs.nixlore.dev>
+Subject: Re: Rust 1.80.0 breaks some packages
+Date: Sun, 18 Aug 2024 05:41:34 +0000
+Message-ID: <332957.c2295122079@nixpkgs.nixlore.dev>
+In-Reply-To: <332957@nixpkgs.nixlore.dev>
+References: <332957@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/332826
-X-GitHub-Login: mattpolzin
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/332957#issuecomment-2295122079
+X-GitHub-Login: jonathan-conder
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Merged into master as 335121e70293cab021dfa9290f98b2654166518f.
+Here is a fix for `neovim-gtk`: https://github.com/NixOS/nixpkgs/pull/335518

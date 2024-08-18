@@ -1,71 +1,64 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] nixos/hardware.ckb-next: remove `with lib;`
-Date: Sun, 18 Aug 2024 13:15:46 +0000
-Message-ID: <335603.patch.dd9302597298@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] nixos/hardware.corectrl: remove `with lib;`
+Date: Sun, 18 Aug 2024 13:15:47 +0000
+Message-ID: <335603.patch.f41312d75139@nixpkgs.nixlore.dev>
 In-Reply-To: <335603@nixpkgs.nixlore.dev>
 References: <335603@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/dd9302597298f0ac56399b8d3e781612b8737f96
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335603/commits/f41312d75139b832d1684f39632cdd0c57509540
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/hardware/ckb-next.nix | 19 ++++++++-----------
- 1 file changed, 8 insertions(+), 11 deletions(-)
+ nixos/modules/hardware/corectrl.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/hardware/ckb-next.nix b/nixos/modules/hardware/ckb-next.nix
-index 1fb97c16d75f..5de5666d20c9 100644
---- a/nixos/modules/hardware/ckb-next.nix
-+++ b/nixos/modules/hardware/ckb-next.nix
-@@ -1,22 +1,19 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/hardware/corectrl.nix b/nixos/modules/hardware/corectrl.nix
+index 9e8b69cf6277..88b94e12f6b6 100644
+--- a/nixos/modules/hardware/corectrl.nix
++++ b/nixos/modules/hardware/corectrl.nix
+@@ -1,27 +1,24 @@
+ { config, pkgs, lib, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.hardware.ckb-next;
- 
+   cfg = config.programs.corectrl;
  in
-   {
-     imports = [
--      (mkRenamedOptionModule [ "hardware" "ckb" "enable" ] [ "hardware" "ckb-next" "enable" ])
--      (mkRenamedOptionModule [ "hardware" "ckb" "package" ] [ "hardware" "ckb-next" "package" ])
-+      (lib.mkRenamedOptionModule [ "hardware" "ckb" "enable" ] [ "hardware" "ckb-next" "enable" ])
-+      (lib.mkRenamedOptionModule [ "hardware" "ckb" "package" ] [ "hardware" "ckb-next" "package" ])
-     ];
+ {
+   options.programs.corectrl = {
+-    enable = mkEnableOption ''
++    enable = lib.mkEnableOption ''
+       CoreCtrl, a tool to overclock amd graphics cards and processors.
+       Add your user to the corectrl group to run corectrl without needing to enter your password
+     '';
  
-     options.hardware.ckb-next = {
--      enable = mkEnableOption "the Corsair keyboard/mouse driver";
-+      enable = lib.mkEnableOption "the Corsair keyboard/mouse driver";
- 
--      gid = mkOption {
--        type = types.nullOr types.int;
-+      gid = lib.mkOption {
-+        type = lib.types.nullOr lib.types.int;
-         default = null;
-         example = 100;
-         description = ''
-@@ -24,17 +21,17 @@ in
-         '';
-       };
- 
--      package = mkPackageOption pkgs "ckb-next" { };
-+      package = lib.mkPackageOption pkgs "ckb-next" { };
+-    package = mkPackageOption pkgs "corectrl" {
++    package = lib.mkPackageOption pkgs "corectrl" {
+       extraDescription = "Useful for overriding the configuration options used for the package.";
      };
  
--    config = mkIf cfg.enable {
-+    config = lib.mkIf cfg.enable {
+     gpuOverclock = {
+-      enable = mkEnableOption ''
++      enable = lib.mkEnableOption ''
+         GPU overclocking
+       '';
+-      ppfeaturemask = mkOption {
+-        type = types.str;
++      ppfeaturemask = lib.mkOption {
++        type = lib.types.str;
+         default = "0xfffd7fff";
+         example = "0xffffffff";
+         description = ''
+@@ -34,7 +31,7 @@ in
+     };
+   };
+ 
+-  config = mkIf cfg.enable (lib.mkMerge [
++  config = lib.mkIf cfg.enable (lib.mkMerge [
+     {
        environment.systemPackages = [ cfg.package ];
  
-       systemd.services.ckb-next = {
-         description = "Corsair Keyboards and Mice Daemon";
-         wantedBy = ["multi-user.target"];
-         serviceConfig = {
--          ExecStart = "${cfg.package}/bin/ckb-next-daemon ${optionalString (cfg.gid != null) "--gid=${builtins.toString cfg.gid}"}";
-+          ExecStart = "${cfg.package}/bin/ckb-next-daemon ${lib.optionalString (cfg.gid != null) "--gid=${builtins.toString cfg.gid}"}";
-           Restart = "on-failure";
-         };
-       };

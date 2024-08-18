@@ -1,74 +1,135 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 031/100] nixos/services.ympd: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:42:19 +0000
-Message-ID: <335623.patch.f600d6a3b162@nixpkgs.nixlore.dev>
+Subject: [PATCH 032/100] nixos/services.borgmatic: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:42:20 +0000
+Message-ID: <335623.patch.ef50268985fd@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/f600d6a3b162322731da51b0ecec4ee55d765dc8
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/ef50268985fdef382c2c990bc6395020edd771db
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/audio/ympd.nix | 21 +++++++++------------
- 1 file changed, 9 insertions(+), 12 deletions(-)
+ nixos/modules/services/backup/borgmatic.nix | 41 ++++++++++-----------
+ 1 file changed, 19 insertions(+), 22 deletions(-)
 
-diff --git a/nixos/modules/services/audio/ympd.nix b/nixos/modules/services/audio/ympd.nix
-index ebbe59ca67c3..96977581a245 100644
---- a/nixos/modules/services/audio/ympd.nix
-+++ b/nixos/modules/services/audio/ympd.nix
-@@ -1,7 +1,4 @@
+diff --git a/nixos/modules/services/backup/borgmatic.nix b/nixos/modules/services/backup/borgmatic.nix
+index 4d744a735582..1112182e8d23 100644
+--- a/nixos/modules/services/backup/borgmatic.nix
++++ b/nixos/modules/services/backup/borgmatic.nix
+@@ -1,20 +1,17 @@
  { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
-   cfg = config.services.ympd;
- in {
-@@ -12,26 +9,26 @@ in {
+   cfg = config.services.borgmatic;
+   settingsFormat = pkgs.formats.yaml { };
  
-     services.ympd = {
- 
--      enable = mkEnableOption "ympd, the MPD Web GUI";
-+      enable = lib.mkEnableOption "ympd, the MPD Web GUI";
- 
--      webPort = mkOption {
--        type = types.either types.str types.port; # string for backwards compat
-+      webPort = lib.mkOption {
-+        type = lib.types.either lib.types.str lib.types.port; # string for backwards compat
-         default = "8080";
-         description = "The port where ympd's web interface will be available.";
-         example = "ssl://8080:/path/to/ssl-private-key.pem";
+-  repository = with types; submodule {
++  repository = with lib.types; submodule {
+     options = {
+-      path = mkOption {
++      path = lib.mkOption {
+         type = str;
+         description = ''
+           Path to the repository
+         '';
        };
+-      label = mkOption {
++      label = lib.mkOption {
+         type = str;
+         description = ''
+           Label to the repository
+@@ -22,10 +19,10 @@ let
+       };
+     };
+   };
+-  cfgType = with types; submodule {
++  cfgType = with lib.types; submodule {
+     freeformType = settingsFormat.type;
+     options = {
+-      source_directories = mkOption {
++      source_directories = lib.mkOption {
+         type = listOf str;
+         default = [];
+         description = ''
+@@ -34,7 +31,7 @@ let
+         '';
+         example = [ "/home" "/etc" "/var/log/syslog*" "/home/user/path with spaces" ];
+       };
+-      repositories = mkOption {
++      repositories = lib.mkOption {
+         type = listOf repository;
+         default = [];
+         description = ''
+@@ -59,33 +56,33 @@ let
+ in
+ {
+   options.services.borgmatic = {
+-    enable = mkEnableOption "borgmatic";
++    enable = lib.mkEnableOption "borgmatic";
  
-       mpd = {
--        host = mkOption {
--          type = types.str;
-+        host = lib.mkOption {
-+          type = lib.types.str;
-           default = "localhost";
-           description = "The host where MPD is listening.";
-         };
+-    settings = mkOption {
++    settings = lib.mkOption {
+       description = ''
+         See https://torsion.org/borgmatic/docs/reference/configuration/
+       '';
+       default = null;
+-      type = types.nullOr cfgType;
++      type = lib.types.nullOr cfgType;
+     };
  
--        port = mkOption {
--          type = types.port;
-+        port = lib.mkOption {
-+          type = lib.types.port;
-           default = config.services.mpd.network.port;
--          defaultText = literalExpression "config.services.mpd.network.port";
-+          defaultText = lib.literalExpression "config.services.mpd.network.port";
-           description = "The port where MPD is listening.";
-           example = 6600;
-         };
-@@ -44,7 +41,7 @@ in {
+-    configurations = mkOption {
++    configurations = lib.mkOption {
+       description = ''
+         Set of borgmatic configurations, see https://torsion.org/borgmatic/docs/reference/configuration/
+       '';
+       default = { };
+-      type = types.attrsOf cfgType;
++      type = lib.types.attrsOf cfgType;
+     };
  
-   ###### implementation
+-    enableConfigCheck = mkEnableOption "checking all configurations during build time" // { default = true; };
++    enableConfigCheck = lib.mkEnableOption "checking all configurations during build time" // { default = true; };
+   };
  
--  config = mkIf cfg.enable {
-+  config = lib.mkIf cfg.enable {
+   config =
+     let
+       configFiles =
+-        (optionalAttrs (cfg.settings != null) { "borgmatic/config.yaml".source = cfgfile; }) //
+-        mapAttrs'
+-          (name: value: nameValuePair
++        (lib.optionalAttrs (cfg.settings != null) { "borgmatic/config.yaml".source = cfgfile; }) //
++        lib.mapAttrs'
++          (name: value: lib.nameValuePair
+             "borgmatic.d/${name}.yaml"
+             { source = settingsFormat.generate "${name}.yaml" value; })
+           cfg.configurations;
+@@ -94,12 +91,12 @@ in
+             touch $out
+           '';
+     in
+-      mkIf cfg.enable {
++      lib.mkIf cfg.enable {
  
-     systemd.services.ympd = {
-       description = "Standalone MPD Web GUI written in C";
+         warnings = []
+-          ++ optional (cfg.settings != null && cfg.settings ? location)
++          ++ lib.optional (cfg.settings != null && cfg.settings ? location)
+             "`services.borgmatic.settings.location` is deprecated, please move your options out of sections to the global scope"
+-          ++ optional (catAttrs "location" (attrValues cfg.configurations) != [])
++          ++ lib.optional (lib.catAttrs "location" (lib.attrValues cfg.configurations) != [])
+             "`services.borgmatic.configurations.<name>.location` is deprecated, please move your options out of sections to the global scope"
+         ;
+ 
+@@ -112,6 +109,6 @@ in
+         # Workaround: https://github.com/NixOS/nixpkgs/issues/81138
+         systemd.timers.borgmatic.wantedBy = [ "timers.target" ];
+ 
+-        system.checks = mkIf cfg.enableConfigCheck (mapAttrsToList borgmaticCheck configFiles);
++        system.checks = lib.mkIf cfg.enableConfigCheck (lib.mapAttrsToList borgmaticCheck configFiles);
+       };
+ }

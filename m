@@ -1,102 +1,102 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 043/100] nixos/services.pykms: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:42:31 +0000
-Message-ID: <335623.patch.f5c2c7bbf2d9@nixpkgs.nixlore.dev>
+Subject: [PATCH 044/100] nixos/services.radarr: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:42:32 +0000
+Message-ID: <335623.patch.39d9937d053e@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/f5c2c7bbf2d99e3d68fb4e3a98f4fcd06736558e
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/39d9937d053ee7867330d6cf7ddbf61e42869db2
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/services/misc/pykms.nix | 34 +++++++++++++--------------
- 1 file changed, 16 insertions(+), 18 deletions(-)
+ nixos/modules/services/misc/radarr.nix | 31 ++++++++++++--------------
+ 1 file changed, 14 insertions(+), 17 deletions(-)
 
-diff --git a/nixos/modules/services/misc/pykms.nix b/nixos/modules/services/misc/pykms.nix
-index d1b209e38932..5bdb0bd52c0f 100644
---- a/nixos/modules/services/misc/pykms.nix
-+++ b/nixos/modules/services/misc/pykms.nix
-@@ -1,6 +1,4 @@
- { config, lib, pkgs, ... }:
+diff --git a/nixos/modules/services/misc/radarr.nix b/nixos/modules/services/misc/radarr.nix
+index d9f78c4e8ee6..54c6e9577b31 100644
+--- a/nixos/modules/services/misc/radarr.nix
++++ b/nixos/modules/services/misc/radarr.nix
+@@ -1,7 +1,4 @@
+ { config, pkgs, lib, ... }:
 -
 -with lib;
+-
  let
-   cfg = config.services.pykms;
-   libDir = "/var/lib/pykms";
-@@ -10,56 +8,56 @@ in
-   meta.maintainers = with lib.maintainers; [ peterhoeg ];
+   cfg = config.services.radarr;
  
-   imports = [
--    (mkRemovedOptionModule [ "services" "pykms" "verbose" ] "Use services.pykms.logLevel instead")
-+    (lib.mkRemovedOptionModule [ "services" "pykms" "verbose" ] "Use services.pykms.logLevel instead")
-   ];
- 
+@@ -9,37 +6,37 @@ in
+ {
    options = {
-     services.pykms = {
--      enable = mkOption {
+     services.radarr = {
+-      enable = mkEnableOption "Radarr, a UsetNet/BitTorrent movie downloader";
++      enable = lib.mkEnableOption "Radarr, a UsetNet/BitTorrent movie downloader";
+ 
+-      package = mkPackageOption pkgs "radarr" { };
++      package = lib.mkPackageOption pkgs "radarr" { };
+ 
+-      dataDir = mkOption {
+-        type = types.str;
++      dataDir = lib.mkOption {
++        type = lib.types.str;
+         default = "/var/lib/radarr/.config/Radarr";
+         description = "The directory where Radarr stores its data files.";
+       };
+ 
+-      openFirewall = mkOption {
 -        type = types.bool;
-+      enable = lib.mkOption {
++      openFirewall = lib.mkOption {
 +        type = lib.types.bool;
          default = false;
-         description = "Whether to enable the PyKMS service.";
+         description = "Open ports in the firewall for the Radarr web interface.";
        };
  
--      listenAddress = mkOption {
+-      user = mkOption {
 -        type = types.str;
-+      listenAddress = lib.mkOption {
++      user = lib.mkOption {
 +        type = lib.types.str;
-         default = "0.0.0.0";
-         description = "The IP address on which to listen.";
+         default = "radarr";
+         description = "User account under which Radarr runs.";
        };
  
--      port = mkOption {
--        type = types.port;
-+      port = lib.mkOption {
-+        type = lib.types.port;
-         default = 1688;
-         description = "The port on which to listen.";
-       };
- 
--      openFirewallPort = mkOption {
--        type = types.bool;
-+      openFirewallPort = lib.mkOption {
-+        type = lib.types.bool;
-         default = false;
-         description = "Whether the listening port should be opened automatically.";
-       };
- 
--      memoryLimit = mkOption {
+-      group = mkOption {
 -        type = types.str;
-+      memoryLimit = lib.mkOption {
++      group = lib.mkOption {
 +        type = lib.types.str;
-         default = "64M";
-         description = "How much memory to use at most.";
-       };
- 
--      logLevel = mkOption {
--        type = types.enum [ "CRITICAL" "ERROR" "WARNING" "INFO" "DEBUG" "MININFO" ];
-+      logLevel = lib.mkOption {
-+        type = lib.types.enum [ "CRITICAL" "ERROR" "WARNING" "INFO" "DEBUG" "MININFO" ];
-         default = "INFO";
-         description = "How much to log";
-       };
- 
--      extraArgs = mkOption {
--        type = types.listOf types.str;
-+      extraArgs = lib.mkOption {
-+        type = lib.types.listOf lib.types.str;
-         default = [ ];
-         description = "Additional arguments";
+         default = "radarr";
+         description = "Group under which Radarr runs.";
        };
      };
    };
  
 -  config = mkIf cfg.enable {
 +  config = lib.mkIf cfg.enable {
-     networking.firewall.allowedTCPPorts = lib.mkIf cfg.openFirewallPort [ cfg.port ];
+     systemd.tmpfiles.settings."10-radarr".${cfg.dataDir}.d = {
+       inherit (cfg) user group;
+       mode = "0700";
+@@ -59,11 +56,11 @@ in
+       };
+     };
  
-     systemd.services.pykms = {
+-    networking.firewall = mkIf cfg.openFirewall {
++    networking.firewall = lib.mkIf cfg.openFirewall {
+       allowedTCPPorts = [ 7878 ];
+     };
+ 
+-    users.users = mkIf (cfg.user == "radarr") {
++    users.users = lib.mkIf (cfg.user == "radarr") {
+       radarr = {
+         group = cfg.group;
+         home = cfg.dataDir;
+@@ -71,7 +68,7 @@ in
+       };
+     };
+ 
+-    users.groups = mkIf (cfg.group == "radarr") {
++    users.groups = lib.mkIf (cfg.group == "radarr") {
+       radarr.gid = config.ids.gids.radarr;
+     };
+   };

@@ -1,15 +1,27 @@
-From: "JulienMalka" <JulienMalka@users.noreply.github.com>
+From: "alyssais" <alyssais@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: Build failure: ocf-resource-agents
-Date: Sun, 18 Aug 2024 08:09:42 +0000
-Message-ID: <331107.closed.1723968582@nixpkgs.nixlore.dev>
-In-Reply-To: <331107@nixpkgs.nixlore.dev>
-References: <331107@nixpkgs.nixlore.dev>
+Subject: Re: [PATCH 0/1] fh: 0.1.10 -> 0.1.16, fix build
+Date: Sun, 18 Aug 2024 09:32:18 +0000
+Message-ID: <331327.rc1720934654@nixpkgs.nixlore.dev>
+In-Reply-To: <331327.patch.b9cfdcdd0cae@nixpkgs.nixlore.dev>
+References: <331327@nixpkgs.nixlore.dev> <331327.patch.b9cfdcdd0cae@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/issues/331107
-X-GitHub-Login: JulienMalka
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/331327#discussion_r1720934654
+X-GitHub-Login: alyssais
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Closed.
+> diff --git a/pkgs/tools/nix/fh/default.nix b/pkgs/tools/nix/fh/default.nix
+> @@ -6,30 +6,34 @@
+> [...]
+>    ];
+>  
+> -  buildInputs = lib.optionals stdenv.isDarwin [
+> -    darwin.apple_sdk.frameworks.Security
+> -    gcc.cc.lib
+> -  ];
+> +  buildInputs =
+> +    [ cacert ]
+
+Are these used at runtime by the package, or just for tests?  If just for tests, it should be in checkInputs.

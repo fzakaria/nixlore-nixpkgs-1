@@ -1,51 +1,96 @@
-From: "eljamm" <fedi.jamoussi@protonmail.ch>
+From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 094/100] albert: remove `with lib;` in meta
+Subject: [PATCH 14/44] nixos/services.kubernetes.addonManager: remove `with lib;`
 Date: Sun, 18 Aug 2024 17:18:09 +0000
-Message-ID: <335646.patch.bcc4a22dcc91@nixpkgs.nixlore.dev>
-In-Reply-To: <335646@nixpkgs.nixlore.dev>
-References: <335646@nixpkgs.nixlore.dev>
+Message-ID: <335647.patch.42a84adc1c43@nixpkgs.nixlore.dev>
+In-Reply-To: <335647@nixpkgs.nixlore.dev>
+References: <335647@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335646/commits/bcc4a22dcc912df74b49580ced6804a87baf5d27
-X-GitHub-Login: aymanbagabas
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335647/commits/42a84adc1c43fc3d1c31718ea35d826c2b8e0edb
+X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-(cherry picked from commit 2d06eed03ccce14f242e2a5f5da7f77b2c830df2)
 ---
- pkgs/applications/misc/albert/default.nix | 10 +++++-----
- 1 file changed, 5 insertions(+), 5 deletions(-)
+ .../cluster/kubernetes/addon-manager.nix      | 21 ++++++++-----------
+ 1 file changed, 9 insertions(+), 12 deletions(-)
 
-diff --git a/pkgs/applications/misc/albert/default.nix b/pkgs/applications/misc/albert/default.nix
-index d2bfcd2a3ea2..90e8a7d2bebd 100644
---- a/pkgs/applications/misc/albert/default.nix
-+++ b/pkgs/applications/misc/albert/default.nix
-@@ -74,8 +74,8 @@ stdenv.mkDerivation (finalAttrs: {
-     updateScript = nix-update-script { };
+diff --git a/nixos/modules/services/cluster/kubernetes/addon-manager.nix b/nixos/modules/services/cluster/kubernetes/addon-manager.nix
+index 522cb0dd16da..af4346d3c3ce 100644
+--- a/nixos/modules/services/cluster/kubernetes/addon-manager.nix
++++ b/nixos/modules/services/cluster/kubernetes/addon-manager.nix
+@@ -1,17 +1,14 @@
+ { config, lib, pkgs, ... }:
+-
+-with lib;
+-
+ let
+   top = config.services.kubernetes;
+   cfg = top.addonManager;
+ 
+-  isRBACEnabled = elem "RBAC" top.apiserver.authorizationMode;
++  isRBACEnabled = lib.elem "RBAC" top.apiserver.authorizationMode;
+ 
+   addons = pkgs.runCommand "kubernetes-addons" { } ''
+     mkdir -p $out
+     # since we are mounting the addons to the addon manager, they need to be copied
+-    ${concatMapStringsSep ";" (a: "cp -v ${a}/* $out/") (mapAttrsToList (name: addon:
++    ${lib.concatMapStringsSep ";" (a: "cp -v ${a}/* $out/") (lib.mapAttrsToList (name: addon:
+       pkgs.writeTextDir "${name}.json" (builtins.toJSON addon)
+     ) (cfg.addons))}
+   '';
+@@ -20,14 +17,14 @@ in
+   ###### interface
+   options.services.kubernetes.addonManager = with lib.types; {
+ 
+-    bootstrapAddons = mkOption {
++    bootstrapAddons = lib.mkOption {
+       description = ''
+         Bootstrap addons are like regular addons, but they are applied with cluster-admin rights.
+         They are applied at addon-manager startup only.
+       '';
+       default = { };
+       type = attrsOf attrs;
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         {
+           "my-service" = {
+             "apiVersion" = "v1";
+@@ -42,11 +39,11 @@ in
+       '';
+     };
+ 
+-    addons = mkOption {
++    addons = lib.mkOption {
+       description = "Kubernetes addons (any kind of Kubernetes resource can be an addon).";
+       default = { };
+       type = attrsOf (either attrs (listOf attrs));
+-      example = literalExpression ''
++      example = lib.literalExpression ''
+         {
+           "my-service" = {
+             "apiVersion" = "v1";
+@@ -62,11 +59,11 @@ in
+       '';
+     };
+ 
+-    enable = mkEnableOption "Kubernetes addon manager";
++    enable = lib.mkEnableOption "Kubernetes addon manager";
    };
  
--  meta = with lib; {
--    description = "A fast and flexible keyboard launcher";
-+  meta = {
-+    description = "Fast and flexible keyboard launcher";
-     longDescription = ''
-       Albert is a desktop agnostic launcher. Its goals are usability and beauty,
-       performance and extensibility. It is written in C++ and based on the Qt
-@@ -84,13 +84,13 @@ stdenv.mkDerivation (finalAttrs: {
-     homepage = "https://albertlauncher.github.io";
-     changelog = "https://github.com/albertlauncher/albert/blob/${finalAttrs.src.rev}/CHANGELOG.md";
-     # See: https://github.com/NixOS/nixpkgs/issues/279226
--    license = licenses.unfree;
--    maintainers = with maintainers; [
-+    license = lib.licenses.unfree;
-+    maintainers = with lib.maintainers; [
-       ericsagnes
-       synthetica
-       eljamm
-     ];
-     mainProgram = "albert";
--    platforms = platforms.linux;
-+    platforms = lib.platforms.linux;
-   };
- })
+   ###### implementation
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     environment.etc."kubernetes/addons".source = "${addons}/";
+ 
+     systemd.services.kube-addon-manager = {
+@@ -89,7 +86,7 @@ in
+       };
+     };
+ 
+-    services.kubernetes.addonManager.bootstrapAddons = mkIf isRBACEnabled
++    services.kubernetes.addonManager.bootstrapAddons = lib.mkIf isRBACEnabled
+     (let
+       name = "system:kube-addon-manager";
+       namespace = "kube-system";

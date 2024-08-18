@@ -1,98 +1,57 @@
 From: "Felix Buehler" <account@buehler.rocks>
 To: nixpkgs@nixlore.dev
-Subject: [PATCH 008/100] nixos/meta: remove `with lib;`
-Date: Sun, 18 Aug 2024 14:41:56 +0000
-Message-ID: <335623.patch.9a8512f4600d@nixpkgs.nixlore.dev>
+Subject: [PATCH 009/100] nixos/fcast-receiver: remove `with lib;`
+Date: Sun, 18 Aug 2024 14:41:57 +0000
+Message-ID: <335623.patch.b1a2522f05c2@nixpkgs.nixlore.dev>
 In-Reply-To: <335623@nixpkgs.nixlore.dev>
 References: <335623@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/9a8512f4600d34289b197402c37f079add5835e5
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335623/commits/b1a2522f05c23ad8795985d827c059afb367c2cf
 X-GitHub-Login: Stunkymonkey
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
 ---
- nixos/modules/misc/meta.nix | 29 +++++++++++++----------------
- 1 file changed, 13 insertions(+), 16 deletions(-)
+ nixos/modules/programs/fcast-receiver.nix | 15 ++++++---------
+ 1 file changed, 6 insertions(+), 9 deletions(-)
 
-diff --git a/nixos/modules/misc/meta.nix b/nixos/modules/misc/meta.nix
-index e5ab3a951537..1569662b403c 100644
---- a/nixos/modules/misc/meta.nix
-+++ b/nixos/modules/misc/meta.nix
-@@ -1,28 +1,25 @@
- { lib, ... }:
+diff --git a/nixos/modules/programs/fcast-receiver.nix b/nixos/modules/programs/fcast-receiver.nix
+index 2e4e6bf8b242..73e13cd1bc8d 100644
+--- a/nixos/modules/programs/fcast-receiver.nix
++++ b/nixos/modules/programs/fcast-receiver.nix
+@@ -1,7 +1,4 @@
+ { config, lib, pkgs, ... }:
 -
 -with lib;
 -
  let
--  maintainer = mkOptionType {
-+  maintainer = lib.mkOptionType {
-     name = "maintainer";
--    check = email: elem email (attrValues lib.maintainers);
--    merge = loc: defs: listToAttrs (singleton (nameValuePair (last defs).file (last defs).value));
-+    check = email: lib.elem email (lib.attrValues lib.maintainers);
-+    merge = loc: defs: lib.listToAttrs (lib.singleton (lib.nameValuePair (lib.last defs).file (lib.last defs).value));
+   cfg = config.programs.fcast-receiver;
+ in
+@@ -11,20 +8,20 @@ in
    };
  
--  listOfMaintainers = types.listOf maintainer // {
-+  listOfMaintainers = lib.types.listOf maintainer // {
-     # Returns list of
-     #   { "module-file" = [
-     #        "maintainer1 <first@nixos.org>"
-     #        "maintainer2 <second@nixos.org>" ];
-     #   }
-     merge = loc: defs:
--      zipAttrs
--        (flatten (imap1 (n: def: imap1 (m: def':
-+      lib.zipAttrs
-+        (lib.flatten (lib.imap1 (n: def: lib.imap1 (m: def':
-           maintainer.merge (loc ++ ["[${toString n}-${toString m}]"])
-             [{ inherit (def) file; value = def'; }]) def.value) defs));
+   options.programs.fcast-receiver = {
+-    enable = mkEnableOption "FCast Receiver";
+-    openFirewall = mkOption {
+-      type = types.bool;
++    enable = lib.mkEnableOption "FCast Receiver";
++    openFirewall = lib.mkOption {
++      type = lib.types.bool;
+       default = false;
+       description = ''
+         Open ports needed for the functionality of the program.
+       '';
+     };
+-    package = mkPackageOption pkgs "fcast-receiver" { };
++    package = lib.mkPackageOption pkgs "fcast-receiver" { };
    };
  
--  docFile = types.path // {
-+  docFile = lib.types.path // {
-     # Returns tuples of
-     #   { file = "module location"; value = <path/to/doc.xml>; }
-     merge = loc: defs: defs;
-@@ -33,18 +30,18 @@ in
-   options = {
-     meta = {
- 
--      maintainers = mkOption {
-+      maintainers = lib.mkOption {
-         type = listOfMaintainers;
-         internal = true;
-         default = [];
--        example = literalExpression ''[ lib.maintainers.all ]'';
-+        example = lib.literalExpression ''[ lib.maintainers.all ]'';
-         description = ''
-           List of maintainers of each module.  This option should be defined at
-           most once per module.
-         '';
-       };
- 
--      doc = mkOption {
-+      doc = lib.mkOption {
-         type = docFile;
-         internal = true;
-         example = "./meta.chapter.md";
-@@ -54,8 +51,8 @@ in
-         '';
-       };
- 
--      buildDocsInSandbox = mkOption {
--        type = types.bool // {
-+      buildDocsInSandbox = lib.mkOption {
-+        type = lib.types.bool // {
-           merge = loc: defs: defs;
-         };
-         internal = true;
-@@ -72,5 +69,5 @@ in
+-  config = mkIf cfg.enable {
++  config = lib.mkIf cfg.enable {
+     environment.systemPackages = [ cfg.package ];
+-    networking.firewall = mkIf cfg.openFirewall {
++    networking.firewall = lib.mkIf cfg.openFirewall {
+       allowedTCPPorts = [ 46899 ];
      };
    };
- 
--  meta.maintainers = singleton lib.maintainers.pierron;
-+  meta.maintainers = lib.singleton lib.maintainers.pierron;
- }

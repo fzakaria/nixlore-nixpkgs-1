@@ -1,80 +1,55 @@
-From: "fabaff" <fabaff@users.noreply.github.com>
+From: "aca" <aca@users.noreply.github.com>
 To: nixpkgs@nixlore.dev
-Subject: Re: [PATCH 0/1] python312Packages.instructor: 1.3.3 -> 1.3.7
-Date: Sun, 18 Aug 2024 07:10:41 +0000
-Message-ID: <335527.c2295155638@nixpkgs.nixlore.dev>
-In-Reply-To: <335527@nixpkgs.nixlore.dev>
-References: <335527@nixpkgs.nixlore.dev>
+Subject: [PATCH 0/4] oracle-instantclient: support aarch64-darwin
+Date: Sun, 18 Aug 2024 07:11:50 +0000
+Message-ID: <335529@nixpkgs.nixlore.dev>
 List-Id: <nixpkgs.nixlore.dev>
-X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335527#issuecomment-2295155638
-X-GitHub-Login: fabaff
+X-GitHub-URL: https://github.com/NixOS/nixpkgs/pull/335529
+X-GitHub-Login: aca
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Result of `nixpkgs-review pr 335527` run on x86_64-linux [1](https://github.com/Mic92/nixpkgs-review)
+## Description of changes
 
-  2 packages marked as broken and skipped:
+Add support for aarch64-darwin (m1) for oracle-instantclient.
+https://www.oracle.com/database/technologies/instant-client/macos-arm64-downloads.html
 
-- khoj
-- khoj.dist
+Oracle only release libs in DMG files, so unpack cmd is bit different. x86-64_darwin should also be updated later.
+It also includes minor patch (rel). Tested working on M1.
 
-  24 packages failed to build:
+My team is using this package actively, I will maintain this package if it's okay.
 
-- open-webui
-- open-webui.dist
-- pentestgpt
-- pentestgpt.dist
-- python312Packages.langchain
-- python312Packages.langchain-azure-dynamic-sessions
-- python312Packages.langchain-azure-dynamic-sessions.dist
-- python312Packages.langchain-chroma
-- python312Packages.langchain-chroma.dist
-- python312Packages.langchain-community
-- python312Packages.langchain-community.dist
-- python312Packages.langchain-core
-- python312Packages.langchain-core.dist
-- python312Packages.langchain-huggingface
-- python312Packages.langchain-huggingface.dist
-- python312Packages.langchain-mongodb
-- python312Packages.langchain-mongodb.dist
-- python312Packages.langchain-openai
-- python312Packages.langchain-openai.dist
-- python312Packages.langchain-text-splitters
-- python312Packages.langchain-text-splitters.dist
-- python312Packages.langchain.dist
-- python312Packages.langgraph
-- python312Packages.langgraph.dist
+## Things done
 
-  30 packages built:
+- Built on platform(s)
+  - [ ] x86_64-linux
+  - [ ] aarch64-linux
+  - [ ] x86_64-darwin
+  - [x] aarch64-darwin
+- For non-Linux: Is sandboxing enabled in `nix.conf`? (See [Nix manual](https://nixos.org/manual/nix/stable/command-ref/conf-file.html))
+  - [ ] `sandbox = relaxed`
+  - [ ] `sandbox = true`
+- [ ] Tested, as applicable:
+  - [NixOS test(s)](https://nixos.org/manual/nixos/unstable/index.html#sec-nixos-tests) (look inside [nixos/tests](https://github.com/NixOS/nixpkgs/blob/master/nixos/tests))
+  - and/or [package tests](https://github.com/NixOS/nixpkgs/blob/master/pkgs/README.md#package-tests)
+  - or, for functions and "core" functionality, tests in [lib/tests](https://github.com/NixOS/nixpkgs/blob/master/lib/tests) or [pkgs/test](https://github.com/NixOS/nixpkgs/blob/master/pkgs/test)
+  - made sure NixOS tests are [linked](https://nixos.org/manual/nixpkgs/unstable/#ssec-nixos-tests-linking) to the relevant packages
+- [ ] Tested compilation of all packages that depend on this change using `nix-shell -p nixpkgs-review --run "nixpkgs-review rev HEAD"`. Note: all changes have to be committed, also see [nixpkgs-review usage](https://github.com/Mic92/nixpkgs-review#usage)
+- [x] Tested basic functionality of all binary files (usually in `./result/bin/`)
+- [24.11 Release Notes](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2411.section.md) (or backporting [23.11](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2311.section.md) and [24.05](https://github.com/NixOS/nixpkgs/blob/master/nixos/doc/manual/release-notes/rl-2405.section.md) Release notes)
+  - [ ] (Package updates) Added a release notes entry if the change is major or breaking
+  - [x] (Module updates) Added a release notes entry if the change is significant
+  - [ ] (Module addition) Added a release notes entry if adding a new NixOS module
+- [x] Fits [CONTRIBUTING.md](https://github.com/NixOS/nixpkgs/blob/master/CONTRIBUTING.md).
 
-- python311Packages.instructor
-- python311Packages.instructor.dist
-- python311Packages.langchain
-- python311Packages.langchain-azure-dynamic-sessions
-- python311Packages.langchain-azure-dynamic-sessions.dist
-- python311Packages.langchain-chroma
-- python311Packages.langchain-chroma.dist
-- python311Packages.langchain-community
-- python311Packages.langchain-community.dist
-- python311Packages.langchain-core
-- python311Packages.langchain-core.dist
-- python311Packages.langchain-huggingface
-- python311Packages.langchain-huggingface.dist
-- python311Packages.langchain-mongodb
-- python311Packages.langchain-mongodb.dist
-- python311Packages.langchain-openai
-- python311Packages.langchain-openai.dist
-- python311Packages.langchain-text-splitters
-- python311Packages.langchain-text-splitters.dist
-- python311Packages.langchain.dist
-- python311Packages.langgraph
-- python311Packages.langgraph.dist
-- python311Packages.langsmith
-- python311Packages.langsmith.dist
-- python312Packages.instructor
-- python312Packages.instructor.dist
-- python312Packages.langsmith
-- python312Packages.langsmith.dist
-- shell-gpt
-- shell-gpt.dist
+---
+
+Add a :+1: [reaction] to [pull requests you find important].
+
+[reaction]: https://github.blog/2016-03-10-add-reactions-to-pull-requests-issues-and-comments/
+[pull requests you find important]: https://github.com/NixOS/nixpkgs/pulls?q=is%3Aopen+sort%3Areactions-%2B1-desc
+
+---
+GitHub: https://github.com/NixOS/nixpkgs/pull/335529
+base-commit: bd346e9f29610cbedaa56104174ff1e656efe521
